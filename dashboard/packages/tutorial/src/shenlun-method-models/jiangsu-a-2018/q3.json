@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2018/q3",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "请以“给定资料5”中李阿姨女儿的名义，",
+        "role": "requirement",
+        "note": "严禁写考生本名或胡乱编姓氏，材料 5 首段明确交代“女儿小张”，结尾落款须署名「患者家属 小张」或「小张」。"
+      },
+      {
+        "text": "给刘医生所在的W市第一人民医院",
+        "role": "scope",
+        "note": "锁定收信对象（称谓「W市第一人民医院：」或兼致刘医生），全篇材料只用资料 5。"
+      },
+      {
+        "text": "写",
+        "role": "verb",
+        "note": "应用文起草动作：以第一人称患者家属口吻写作，情感真挚有感染力。"
+      },
+      {
+        "text": "一封感谢信。",
+        "role": "noun",
+        "note": "文种与作答对象为「感谢信」：标题 + 称谓 + 缘由与感谢事迹（医术+耐心+医德）+ 致谢学习承诺 + 落款日期。"
+      },
+      {
+        "text": "（25分）",
+        "role": "score",
+        "note": "25 分、400 字左右；不要遗漏深夜辨症胸痛与 300 人病友群、拒收礼物两大亮点。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "李阿姨女儿小张致W市第一人民医院感谢皮肤科刘医生的书信",
+      "scopeMaterialIds": ["m5"],
+      "answerForm": "official-doc",
+      "sentenceRange": [5, 7],
+      "pointCountRange": [6, 6]
+    },
+    "traps": [
+      "没看清材料中女儿名字叫「小张」，结尾自写「李某某」「李小姐」或「XXX」。",
+      "把“去年 2 月深夜胸痛”那整段对话大篇幅摘抄下来，挤到 450 字以上超限且像记流水账（概括为精准辨症排除心梗即可）。",
+      "把“表达敬佩、代表全家致谢、学习传递正能量”写的太潦草甚至直接结尾落款，漏掉第 6 采分点。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q3-p2-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "退休职工李阿姨曾是一名“干燥综合征”患者，多年来被口眼干燥、全身乏力、低热等病征困扰，痛苦不堪",
+      "role": "background",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "写信缘由（患病）：母亲长期患“干燥综合征”，症状痛苦。"
+    },
+    {
+      "candidateId": "c-q3-p2-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "如今，李阿姨的病已经痊愈，因为生病变得性格孤僻、见人都不愿打招呼的她恢复了原先的开朗",
+      "role": "effect",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "康复成效：在皮肤科主任刘医生悉心治疗下病愈、重拾开朗。"
+    },
+    {
+      "candidateId": "c-q3-p3-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "650天的治疗时间里，两人有5000多条微信互动，有问询、有指导、有安慰",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "耐心守护指标：650 天治疗、5000 余条微信互动（问询、指导、安慰）。"
+    },
+    {
+      "candidateId": "c-q3-p3-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "引起胸痛最常见的心绞痛或心梗，不会在短短30秒的时间内就缓解",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "医术精湛指标：深夜 11 点突发胸痛时迅速安抚、精准辨症排除心梗并指导就诊用药。"
+    },
+    {
+      "candidateId": "c-q3-p4-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "刘医生建立的病友微信群里有300多人呢",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "医德大爱一：建立 300 多人的病友微信群普及指导、惠及更多患者。"
+    },
+    {
+      "candidateId": "c-q3-p4-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "在这个微信群中得到了很多指导和帮助，感受到了刘医生的医者仁心",
+      "role": "effect",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "病友群体好评与医者仁心体现。"
+    },
+    {
+      "candidateId": "c-q3-p5-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "她总想送点礼物，向刘主任表达感激之情，可刘主任从未接受",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "医德清廉指标：多次拒收患者馈赠礼物、无私奉献。"
+    },
+    {
+      "candidateId": "c-q3-p5-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "你们健康了，就是给我的最好的礼物。",
+      "role": "meaning",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "原话点睛：把患者健康当作最好礼物，感染力极强。"
+    },
+    {
+      "candidateId": "c-q3-p6-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "女儿小张更是揪心",
+      "role": "background",
+      "pointId": "q3-p6",
+      "trap": null,
+      "note": "明确写信人署名身份「小张」，以第一人称代表全家表达谢意与敬意。"
+    },
+    {
+      "candidateId": "c-q3-p6-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "常跟姐妹们一起去唱歌、旅游",
+      "role": "effect",
+      "pointId": "q3-p6",
+      "trap": null,
+      "note": "家庭幸福回归：传递感谢之情，并承诺学习传播刘医生的敬业温暖精神。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "疼痛从前胸一直游走到了后背，人像被冰冻了一样。大概30秒钟的样子，现在已经缓解了",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "病发细节对白：在感谢信中不必大段重写医患问答逐句，浓缩为“深夜突发胸痛立即指导辨症缓解危机”即可。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "如果继续出现疼痛，马上去就近的医院；如果没有，你明天来医院，我给你配点药",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体医嘱流水账，提炼成“给出针对性观察与诊疗建议”更精炼。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "她红着眼睛告诉记者",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "记者采访视角动作：现在是女儿小张直接写感谢信给医院，不能保留“告诉记者”等第三人称痕迹！"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "李阿姨告诉记者",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "视角切换禁区：写信时请自称「我母亲」，不要照抄材料原话写成“李阿姨”“记者”。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q3-p1",
+      "label": "感谢信完整书信四件套",
+      "labelSource": "derived",
+      "rationale": "严格具备标题《感谢信》、称谓（致W市第一人民医院）、第一人称正文、结尾致谢与「小张」+日期落款。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q3-p1"
+    },
+    {
+      "bucketId": "b-q3-p2",
+      "label": "患病困苦与康复缘由",
+      "labelSource": "material",
+      "rationale": "首段交代写信人身份（患者李某女儿小张），说明母亲患干燥综合征多年后经刘医生治愈。",
+      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "order": 2,
+      "pointId": "q3-p2"
+    },
+    {
+      "bucketId": "b-q3-p3",
+      "label": "日夜守护与精湛医术",
+      "labelSource": "material",
+      "rationale": "用「650天、5000多条微信互动」展现耐心细致，以深夜胸痛精准辨症排险彰显精湛医术。",
+      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "order": 3,
+      "pointId": "q3-p3"
+    },
+    {
+      "bucketId": "b-q3-p4",
+      "label": "三百人病友群见大爱",
+      "labelSource": "material",
+      "rationale": "赞扬刘医生建起 300 多人微信病友群，让更多患者收获科学指导与关爱。",
+      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2"],
+      "order": 4,
+      "pointId": "q3-p4"
+    },
+    {
+      "bucketId": "b-q3-p5",
+      "label": "拒收馈赠显廉洁医德",
+      "labelSource": "material",
+      "rationale": "感谢刘医生婉拒礼物、“你们健康就是最好礼物”的高尚医德与无私奉献。",
+      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "order": 5,
+      "pointId": "q3-p5"
+    },
+    {
+      "bucketId": "b-q3-p6",
+      "label": "代表全家致谢与传承",
+      "labelSource": "derived",
+      "rationale": "结尾代表全家向刘医生及贵院致以最诚挚谢意，并表态学习传递这份温暖敬业精神。",
+      "candidateIds": ["c-q3-p6-1", "c-q3-p6-2"],
+      "order": 6,
+      "pointId": "q3-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "“一谢/二谢/三谢”清晰感谢体（小马哥版）",
+      "structure": "《感谢信》+ 称谓 + 首段交代身份、病史与康复结果 → 「一谢耐心细致（650天5000条）/ 二谢医术精湛（深夜排险）/ 三谢医者仁心（病友群+拒礼）」 → 诚挚致谢并传递温暖 + 落款「患者家属 小张」。",
+      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "sentencePattern": "一谢他……；二谢他……；三谢他……。请允许我代表全家向……致以……！",
+      "wordCount": 388,
+      "risk": "排比分谢要注意防止流于枯燥清单，结尾须加一句走心抒情与感恩承诺。",
+      "bestFor": "适合既想在 400 字内稳稳踩齐全部采分点、又想保持书信诚恳结构时选用。"
+    },
+    {
+      "version": "bailu",
+      "label": "细节切入+深情书信散文体（白鹭版）",
+      "structure": "以「母亲正在厨房哼着歌」生活场景开篇 → 回溯病中阴霾与 650 天陪伴 → 细腻再现深夜 11 点胸痛微信定心丸瞬间 → 点出 300 人群与拒礼金句 → 升华“医者仁心不在别处”致谢 + 落款。",
+      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "sentencePattern": "写下这封信时……；650天，5000多条微信……；医者仁心，不在别处，就在……谢谢您！",
+      "wordCount": 412,
+      "risk": "情感渲染与对话细节不可超过 430 字，且必须保留全部硬采分数字（650/5000/300）。",
+      "bestFor": "适合发挥题干“情感真挚，有感染力”要求、打造考场高分文学质感感谢信。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r1",
+      "quote": "感谢信\nW市第一人民医院:",
+      "note": "粉笔库：标题、称谓、第一人称与落款齐全。"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r2",
+      "quote": "感谢信\nW市第一人民医院：",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r3",
+      "quote": "感谢信\n尊敬的W市第一人民医院领导、皮肤科刘医生：",
+      "note": "白鹭：在称谓中同时敬称院领导与刘医生。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r1",
+      "quote": "我是贵院病患李XX的女儿小张。我母亲曾是一名“干燥综合征”患者，多年来深受病症困扰，如今已经痊愈，这主要得益于贵院皮肤科主任刘医生的守护。",
+      "note": "粉笔库：自报家门+干燥综合征+痊愈。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r2",
+      "quote": "母亲患“干燥综合征”多年，口眼干燥、全身乏力、低热，痛苦不堪。如今她已痊愈，重拾开朗，这一切都要感谢皮肤科主任刘医生。",
+      "note": "小马哥：补出典型症状与性格回暖。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r3",
+      "quote": "两年前，母亲被“干燥综合征”困住：口眼干燥、全身乏力、低热不退。她不愿见人，话也少了。是您，让她重新笑了起来。",
+      "note": "白鹭：用生活细节表现治愈前后的对比。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r1",
+      "quote": "在为我母亲治疗的650天里，两人有5000多条微信互动，有问询、有指导、有安慰。刘医生医术精湛，不辞辛劳，呕心沥血。去年2月的一天深夜，母亲突发胸痛，刘医生根据我母亲的描述准确辨症，提供有针对性指导，减轻了病痛。",
+      "note": "粉笔库：覆盖 650 天 5000 条 + 深夜辨症。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r2",
+      "quote": "650天治疗，5000多条微信互动，有问询、有指导、有安慰，无论多晚都及时回复。\n二谢他医术精湛。去年2月深夜，母亲突发胸痛、无法动弹，刘医生凭描述准确判断，指导深呼吸平复，排除心梗可能，给出观察与就诊建议，如一剂定心丸。",
+      "note": "小马哥：明确排除心梗并定心。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r3",
+      "quote": "650天，5000多条微信。有问询，有指导，有安慰。",
+      "note": "白鹭：短句凝练数字张力。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r1",
+      "quote": "受到刘医生帮助关爱的不止我母亲，他还建立了微信病友群达300多人。",
+      "note": "粉笔库：300 多人微信病友群。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r2",
+      "quote": "他建起300多人的病友群，让病友都得到指导和帮助",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r3",
+      "quote": "您还建起300多人的病友群。",
+      "note": "白鹭：简洁点出群体关爱。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r1",
+      "quote": "我母亲多次想向刘医生送点礼物表达感谢，但都被拒绝了，刘医生这种无私奉献的精神真的让我们非常敬佩。",
+      "note": "粉笔库：拒收礼物、无私奉献。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r2",
+      "quote": "母亲多次想送礼物，他总说“你们健康了，就是给我的最好的礼物”。",
+      "note": "小马哥：引入高光原话。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r3",
+      "quote": "母亲想送点礼物，您只说：“你们健康了，就是给我的最好的礼物。”",
+      "note": "白鹭：直接引用增温度。"
+    },
+    {
+      "pointId": "q3-p6",
+      "referenceId": "q3-r1",
+      "quote": "请允许我代表全家向刘医生及贵院表达最诚挚的谢意！我将认真学习并传递刘医生的精神！",
+      "note": "粉笔库：代表全家致谢+学习传递。"
+    },
+    {
+      "pointId": "q3-p6",
+      "referenceId": "q3-r2",
+      "quote": "请允许我代表全家，向刘医生及贵院致以最诚挚的谢意！我们也会把这份温暖传递下去。",
+      "note": "小马哥：敬谢医院与医生并传递温暖。"
+    },
+    {
+      "pointId": "q3-p6",
+      "referenceId": "q3-r3",
+      "quote": "医者仁心，不在别处，就在这一条条深夜的回复里，在这一句句“别慌”里。谢谢您，刘医生！谢谢贵院！",
+      "note": "白鹭：共鸣式收尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "感谢信全格式：标题《感谢信》、称谓（W市第一人民医院：）、第一人称「我母亲/女儿小张」、结尾致谢 + 落款「小张」与日期；400字左右。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "标题",
+        "keywords": ["感谢信"],
+        "required": true,
+        "note": "首行居中写《感谢信》或《致……的感谢信》。"
+      },
+      {
+        "label": "收信单位称谓",
+        "keywords": ["W市第一人民医院", "第一人民医院"],
+        "required": true,
+        "note": "题干明确指明写给「W市第一人民医院」，不可只写“刘医生：”。"
+      },
+      {
+        "label": "第一人称与关键数字",
+        "keywords": ["我", "母亲", "650", "5000", "300"],
+        "required": true,
+        "note": "切忌残存第三人称“李阿姨告诉记者”；三大硬数字（650天/5000条/300人）很有感染力。"
+      },
+      {
+        "label": "落款",
+        "keywords": ["小张", "年"],
+        "required": true,
+        "note": "材料明确点名李阿姨女儿为「小张」，落款不要写成“XXX”。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "没留神人物人称转化，信里仍写成“退休职工李阿姨曾患干燥综合征，她红着眼睛告诉记者……”。",
+    "称谓漏写收信单位「W市第一人民医院」，落款漏写材料已知姓名「小张」。",
+    "照搬材料 5 第二段几十行看病对话细节，把感谢信写成了问诊笔录。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2023/q3",
+    "jiangsu-a-2022/q3",
+    "zhejiang-a-2023/q1"
+  ]
+}

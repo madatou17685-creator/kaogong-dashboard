@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Eye, Plus, Star, Trash2, X } from "lucide-react";
+import { Check, Eye, Plus, Star, Trash2, X } from "lucide-react";
 import type { ShenlunMaterial } from "@kg/tutorial";
-import type { ShenlunMethodModelArtifact } from "@kg/tutorial/shenlun-method-model";
+import type {
+  ShenlunMethodCandidate,
+  ShenlunMethodModelArtifact,
+} from "@kg/tutorial/shenlun-method-model";
 import type {
   ShenlunAnnotationRecord,
   ShenlunAnnotationTag,
@@ -54,47 +57,143 @@ interface PendingSelection {
   quote: string;
 }
 
-function renderHighlightedParagraph(
-  text: string,
-  annotations: readonly ShenlunAnnotationRecord[],
-  onSelectAnnotation: (ann: ShenlunAnnotationRecord) => void,
-) {
-  if (annotations.length === 0) return text;
-  const sorted = [...annotations].sort((a, b) => a.startOffset - b.startOffset);
-  const nodes: React.ReactNode[] = [];
-  let cursor = 0;
+interface XRaySpan {
+  start: number;
+  end: number;
+  candidate: ShenlunMethodCandidate;
+}
 
-  for (const ann of sorted) {
-    const start = Math.max(cursor, Math.min(ann.startOffset, text.length));
-    const end = Math.max(start, Math.min(ann.endOffset, text.length));
-    if (start > cursor) {
-      nodes.push(text.slice(cursor, start));
+/**
+ * 把连续或忽略空白的 quote 精确映射回原文 [start, end] 区间，保证句级透视镜在真实材料上精准高亮。
+ */
+function findQuoteSpanInParagraph(
+  paragraphText: string,
+  quote: string,
+): { start: number; end: number } | null {
+  const direct = paragraphText.indexOf(quote);
+  if (direct >= 0) {
+    return { start: direct, end: direct + quote.length };
+  }
+  const cleanNeedle = quote.replace(/\s+/gu, "");
+  if (cleanNeedle.length === 0) return null;
+
+  let cleanHay = "";
+  const indexMap: number[] = [];
+  for (let i = 0; i < paragraphText.length; i += 1) {
+    if (!/\s/u.test(paragraphText[i]!)) {
+      cleanHay += paragraphText[i];
+      indexMap.push(i);
     }
-    if (end > start) {
-      const style = TAG_STYLE[ann.tag];
-      nodes.push(
-        <mark
-          key={ann.id}
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectAnnotation(ann);
-          }}
-          title={`${SHENLUN_ANNOTATION_TAG_META[ann.tag].label}${ann.refinedPhrase ? `：${ann.refinedPhrase}` : ""}`}
-          className={cn(
-            "cursor-pointer rounded-[2px] border-b px-0.5 text-ink transition-colors hover:brightness-95",
-            style.bg,
-            style.border,
-          )}
-        >
-          {text.slice(start, end)}
-        </mark>,
+  }
+  const idx = cleanHay.indexOf(cleanNeedle);
+  if (idx < 0) return null;
+  const start = indexMap[idx]!;
+  const end = indexMap[idx + cleanNeedle.length - 1]! + 1;
+  return { start, end };
+}
+
+function renderParagraphWithHighlights(input: {
+  text: string;
+  annotations: readonly ShenlunAnnotationRecord[];
+  xraySpans: readonly XRaySpan[];
+  selectedCandidateId: string | null;
+  onSelectAnnotation: (ann: ShenlunAnnotationRecord) => void;
+  onSelectCandidate: (cand: ShenlunMethodCandidate) => void;
+}): React.ReactNode {
+  const {
+    text,
+    annotations,
+    xraySpans,
+    selectedCandidateId,
+    onSelectAnnotation,
+    onSelectCandidate,
+  } = input;
+
+  if (annotations.length === 0 && xraySpans.length === 0) return text;
+
+  // 收集全部切分边界，不丢失重叠划词或透视跨度
+  const boundaries = new Set<number>([0, text.length]);
+  for (const ann of annotations) {
+    boundaries.add(Math.max(0, Math.min(ann.startOffset, text.length)));
+    boundaries.add(Math.max(0, Math.min(ann.endOffset, text.length)));
+  }
+  for (const sp of xraySpans) {
+    boundaries.add(Math.max(0, Math.min(sp.start, text.length)));
+    boundaries.add(Math.max(0, Math.min(sp.end, text.length)));
+  }
+  const pts = [...boundaries].sort((a, b) => a - b);
+
+  const nodes: React.ReactNode[] = [];
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const start = pts[i]!;
+    const end = pts[i + 1]!;
+    if (end <= start) continue;
+
+    const slice = text.slice(start, end);
+    const matchingAnns = annotations.filter(
+      (a) => a.startOffset <= start && a.endOffset >= end,
+    );
+    const matchingXRay = xraySpans.filter(
+      (x) => x.start <= start && x.end >= end,
+    );
+
+    if (matchingAnns.length === 0 && matchingXRay.length === 0) {
+      nodes.push(slice);
+      continue;
+    }
+
+    const topAnn = matchingAnns[matchingAnns.length - 1] ?? null;
+    const topXRay = matchingXRay[0]?.candidate ?? null;
+    const isTrap = topXRay ? topXRay.trap !== null : false;
+    const xraySelected =
+      topXRay !== null && selectedCandidateId === topXRay.candidateId;
+
+    const annStyle = topAnn ? TAG_STYLE[topAnn.tag] : null;
+    const xrayClass = topXRay
+      ? isTrap
+        ? "bg-negative/10 text-muted line-through decoration-negative/70"
+        : "bg-positive/15 underline decoration-positive/75 decoration-2 underline-offset-4"
+      : "";
+
+    const titleParts: string[] = [];
+    if (topAnn) {
+      titleParts.push(
+        `${SHENLUN_ANNOTATION_TAG_META[topAnn.tag].label}${topAnn.refinedPhrase ? `：${topAnn.refinedPhrase}` : ""}`,
       );
-      cursor = end;
     }
+    if (topXRay) {
+      titleParts.push(`${isTrap ? "陷阱干扰" : "采分依据"}：${topXRay.note}`);
+    }
+
+    nodes.push(
+      <mark
+        key={`${start}-${end}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (topXRay && !topAnn) {
+            onSelectCandidate(topXRay);
+            return;
+          }
+          if (topAnn) {
+            onSelectAnnotation(topAnn);
+          }
+          if (topXRay) {
+            onSelectCandidate(topXRay);
+          }
+        }}
+        title={titleParts.join(" ｜ ")}
+        className={cn(
+          "cursor-pointer rounded-[2px] px-0.5 text-ink transition-colors hover:brightness-95",
+          annStyle ? cn(annStyle.bg, "border-b", annStyle.border) : "",
+          topXRay ? xrayClass : "",
+          xraySelected && "ring-1 ring-mark",
+        )}
+      >
+        {slice}
+      </mark>,
+    );
   }
-  if (cursor < text.length) {
-    nodes.push(text.slice(cursor));
-  }
+
   return nodes;
 }
 
@@ -107,6 +206,7 @@ export function MaterialAnnotator({
   focusedParagraphId,
   evidenceParagraphIds,
   methodModel,
+  forceXRay,
   onCreateAnnotation,
   onUpdateAnnotation,
   onDeleteAnnotation,
@@ -116,11 +216,13 @@ export function MaterialAnnotator({
   questionMaterialIds: readonly string[];
   isEssay: boolean;
   annotations: readonly ShenlunAnnotationRecord[];
-  /** 仅复盘阶段为 true，严防写作期剧透 */
+  /** 仅复盘或核对找点后为 true，严防写作期剧透 */
   allowXRay: boolean;
   focusedParagraphId: string | null;
   evidenceParagraphIds: readonly string[];
   methodModel: ShenlunMethodModelArtifact | null;
+  /** 可选外部受控开启句级透视镜（如小题专项第 2 步核对找点后） */
+  forceXRay?: boolean;
   onCreateAnnotation: (input: {
     materialId: string;
     paragraphId: string;
@@ -141,11 +243,22 @@ export function MaterialAnnotator({
   onInsertPhrase?: (phrase: string) => void;
 }) {
   const [showOtherMaterials, setShowOtherMaterials] = useState(isEssay);
-  const [xrayOn, setXrayOn] = useState(false);
+  const [xrayOn, setXrayOn] = useState(Boolean(forceXRay));
   const [pending, setPending] = useState<PendingSelection | null>(null);
   const [activeAnnId, setActiveAnnId] = useState<string | null>(null);
   const [editingPhrase, setEditingPhrase] = useState("");
+  const [phraseSavedTick, setPhraseSavedTick] = useState(false);
+  const [selectedCandidate, setSelectedCandidate] =
+    useState<ShenlunMethodCandidate | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (forceXRay !== undefined) {
+      setXrayOn(forceXRay);
+    }
+  }, [forceXRay]);
+
+  const effectiveXRay = allowXRay && xrayOn;
 
   const qMatSet = useMemo(
     () => new Set(questionMaterialIds),
@@ -176,19 +289,28 @@ export function MaterialAnnotator({
     [allowXRay, evidenceParagraphIds],
   );
 
-  const trapByParagraph = useMemo(() => {
-    const map = new Map<
-      string,
-      Array<{ quote: string; trap: string | null; note: string }>
-    >();
-    if (!allowXRay || !xrayOn || !methodModel) return map;
+  const xrayByParagraph = useMemo(() => {
+    const map = new Map<string, XRaySpan[]>();
+    if (!effectiveXRay || !methodModel) return map;
+
+    const paraTextMap = new Map<string, string>();
+    for (const m of materials) {
+      for (const p of m.paragraphs) {
+        paraTextMap.set(p.paragraphId, p.text);
+      }
+    }
+
     for (const c of methodModel.model.candidates) {
+      const pText = paraTextMap.get(c.paragraphId);
+      if (!pText) continue;
+      const span = findQuoteSpanInParagraph(pText, c.quote);
+      if (!span) continue;
       const list = map.get(c.paragraphId) ?? [];
-      list.push({ quote: c.quote, trap: c.trap, note: c.note });
+      list.push({ start: span.start, end: span.end, candidate: c });
       map.set(c.paragraphId, list);
     }
     return map;
-  }, [allowXRay, methodModel, xrayOn]);
+  }, [effectiveXRay, materials, methodModel]);
 
   const annsByParagraph = useMemo(() => {
     const map = new Map<string, ShenlunAnnotationRecord[]>();
@@ -307,6 +429,14 @@ export function MaterialAnnotator({
     if (el) scrollIntoViewSafe(el, { block: "start" });
   };
 
+  const commitActivePhrase = async (ann: ShenlunAnnotationRecord) => {
+    const trimmed = editingPhrase.trim() || null;
+    if (trimmed === (ann.refinedPhrase ?? null)) return;
+    await onUpdateAnnotation(ann, { refinedPhrase: trimmed });
+    setPhraseSavedTick(true);
+    window.setTimeout(() => setPhraseSavedTick(false), 1400);
+  };
+
   return (
     <div
       ref={containerRef}
@@ -346,20 +476,76 @@ export function MaterialAnnotator({
             <button
               type="button"
               data-shenlun-xray-toggle
-              onClick={() => setXrayOn((v) => !v)}
+              onClick={() => {
+                setXrayOn((v) => !v);
+                setSelectedCandidate(null);
+              }}
               className={cn(
                 "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors",
-                xrayOn
+                effectiveXRay
                   ? "border-mark/50 bg-mark/15 text-mark"
                   : "border-line text-muted hover:text-ink",
               )}
             >
               <Eye className="size-3" />
-              {xrayOn ? "关闭透视镜" : "采分/陷阱透视"}
+              {effectiveXRay ? "关闭透视镜" : "采分/陷阱透视"}
             </button>
           )}
         </div>
       </div>
+
+      {/* 句级透视镜图例与点击批注浮条 */}
+      {effectiveXRay && methodModel && (
+        <div
+          data-shenlun-xray-bar
+          className="space-y-1.5 border-b border-line bg-surface-2/70 px-3 py-2 text-2xs"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-subtle">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1">
+                <span className="inline-block size-2 rounded-[1px] bg-positive/60" />
+                绿底：有效采分句
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="inline-block size-2 rounded-[1px] bg-negative/60" />
+                红删线：流程/背景陷阱句
+              </span>
+              <span>点击正文高亮句可看教研点评</span>
+            </div>
+            <span className="num">
+              采分句 {methodModel.model.candidates.filter((c) => c.trap === null).length} · 陷阱 {methodModel.model.candidates.filter((c) => c.trap !== null).length}
+            </span>
+          </div>
+          {selectedCandidate && (
+            <div
+              className={cn(
+                "flex items-start justify-between gap-2 rounded-control border px-2.5 py-1.5 text-2xs leading-5",
+                selectedCandidate.trap
+                  ? "border-negative/40 bg-negative/10 text-negative"
+                  : "border-positive/40 bg-positive/10 text-positive",
+              )}
+            >
+              <div className="min-w-0">
+                <span className="font-semibold">
+                  {selectedCandidate.trap
+                    ? `陷阱干扰（${selectedCandidate.trap === "process" ? "做法/流程" : selectedCandidate.trap === "background" ? "背景" : selectedCandidate.trap === "out-of-scope" ? "超范围" : "重复"}）`
+                    : `采分依据（${selectedCandidate.pointId ?? "要点"}）`}
+                  ：
+                </span>
+                <span className="text-ink">{selectedCandidate.note}</span>
+              </div>
+              <button
+                type="button"
+                aria-label="收起透视点评"
+                onClick={() => setSelectedCandidate(null)}
+                className="shrink-0 p-0.5 text-subtle hover:text-ink"
+              >
+                <X className="size-3" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 划词快速标色浮条 */}
       {pending && (
@@ -451,9 +637,10 @@ export function MaterialAnnotator({
               {onInsertPhrase && (
                 <button
                   type="button"
-                  onClick={() =>
-                    onInsertPhrase(editingPhrase.trim() || activeAnn.quote)
-                  }
+                  onClick={async () => {
+                    await commitActivePhrase(activeAnn);
+                    onInsertPhrase(editingPhrase.trim() || activeAnn.quote);
+                  }}
                   className="inline-flex items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-2 py-0.5 text-2xs text-accent hover:bg-accent/15"
                 >
                   <Plus className="size-3" />
@@ -487,14 +674,22 @@ export function MaterialAnnotator({
               type="text"
               value={editingPhrase}
               onChange={(e) => setEditingPhrase(e.target.value)}
-              onBlur={() =>
-                void onUpdateAnnotation(activeAnn, {
-                  refinedPhrase: editingPhrase.trim() || null,
-                })
-              }
-              placeholder="提炼成申论规范短语（自动同步右侧要点箱）…"
+              onBlur={() => void commitActivePhrase(activeAnn)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void commitActivePhrase(activeAnn);
+                }
+              }}
+              placeholder="提炼成申论规范短语（Enter 或失焦自动保存并同步右侧要点箱）…"
               className="flex-1 rounded-control border border-line bg-surface px-2 py-1 text-xs text-ink focus:border-accent"
             />
+            {phraseSavedTick && (
+              <span className="inline-flex shrink-0 items-center gap-0.5 text-2xs text-positive">
+                <Check className="size-3" />
+                已保存
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -524,8 +719,8 @@ export function MaterialAnnotator({
                 const isFocused = focusedParagraphId === paragraph.paragraphId;
                 const isEvidence = evidenceSet.has(paragraph.paragraphId);
                 const pAnns = annsByParagraph.get(paragraph.paragraphId) ?? [];
-                const xrayItems =
-                  trapByParagraph.get(paragraph.paragraphId) ?? [];
+                const xraySpans =
+                  xrayByParagraph.get(paragraph.paragraphId) ?? [];
                 return (
                   <div
                     key={paragraph.paragraphId}
@@ -560,34 +755,54 @@ export function MaterialAnnotator({
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span data-para-body={paragraph.paragraphId}>
-                        {renderHighlightedParagraph(
-                          paragraph.text,
-                          pAnns,
-                          (ann) => {
+                        {renderParagraphWithHighlights({
+                          text: paragraph.text,
+                          annotations: pAnns,
+                          xraySpans,
+                          selectedCandidateId:
+                            selectedCandidate?.candidateId ?? null,
+                          onSelectAnnotation: (ann) => {
                             setPending(null);
                             setActiveAnnId(ann.id);
                             setEditingPhrase(ann.refinedPhrase ?? "");
                           },
-                        )}
+                          onSelectCandidate: (cand) => {
+                            setSelectedCandidate(cand);
+                          },
+                        })}
                       </span>
                     </p>
-                    {xrayItems.length > 0 && (
-                      <div className="mt-2 space-y-1 border-t border-dashed border-line pt-1.5 text-2xs">
-                        {xrayItems.map((item, i) => (
-                          <div
-                            key={i}
+                    {effectiveXRay && xraySpans.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-subtle">
+                        <span>
+                          本段透视：
+                          <strong className="text-positive num">
+                            {xraySpans.filter((s) => s.candidate.trap === null).length}
+                          </strong>{" "}
+                          采分 ·{" "}
+                          <strong className="text-negative num">
+                            {xraySpans.filter((s) => s.candidate.trap !== null).length}
+                          </strong>{" "}
+                          陷阱
+                        </span>
+                        {xraySpans.map((sp) => (
+                          <button
+                            key={sp.candidate.candidateId}
+                            type="button"
+                            onClick={() => setSelectedCandidate(sp.candidate)}
                             className={cn(
-                              "rounded-[2px] px-2 py-1",
-                              item.trap
-                                ? "bg-negative/10 text-negative"
-                                : "bg-positive/10 text-positive",
+                              "rounded-[2px] border px-1.5 py-0.5 text-[11px] transition-colors",
+                              selectedCandidate?.candidateId ===
+                                sp.candidate.candidateId
+                                ? "border-mark bg-mark/15 text-mark"
+                                : sp.candidate.trap
+                                  ? "border-negative/30 bg-negative/5 text-negative hover:bg-negative/10"
+                                  : "border-positive/30 bg-positive/5 text-positive hover:bg-positive/10",
                             )}
                           >
-                            <span className="font-medium">
-                              {item.trap ? "陷阱干扰" : "采分依据"}：
-                            </span>
-                            <span className="text-ink/85">{item.note}</span>
-                          </div>
+                            {sp.candidate.trap ? "陷阱" : sp.candidate.pointId}：
+                            {sp.candidate.quote.slice(0, 12)}…
+                          </button>
                         ))}
                       </div>
                     )}

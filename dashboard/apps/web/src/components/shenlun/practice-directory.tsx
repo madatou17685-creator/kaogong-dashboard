@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Clock3, Layers, Play } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import type {
@@ -45,22 +45,48 @@ export function PracticeDirectory({
   methodModelKeys,
   initialView,
   initialType,
+  initialStage = "all",
+  initialProvince,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
   methodModelKeys: readonly string[];
   initialView: DirectoryView;
   initialType: TypeFilter;
+  initialStage?: StageFilter;
+  initialProvince?: ShenlunProvinceFilter;
 }) {
   const router = useRouter();
   const prefProv = overview.prefs.province;
   const [view, setView] = useState<DirectoryView>(initialView);
   const [province, setProvince] = useState<ShenlunProvinceFilter>(
-    prefProv === "jiangsu-a" || prefProv === "zhejiang-a" ? prefProv : "all",
+    initialProvince ??
+      (prefProv === "jiangsu-a" || prefProv === "zhejiang-a" ? prefProv : "all"),
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
-  const [stageFilter, setStageFilter] = useState<StageFilter>("all");
+  const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sp = new URLSearchParams();
+    if (view !== "papers") sp.set("view", view);
+    if (province !== "all") sp.set("province", province);
+    if (view === "questions" && typeFilter !== "all") sp.set("type", typeFilter);
+    if (view === "questions" && stageFilter !== "all") sp.set("stage", stageFilter);
+    const qs = sp.toString();
+    const nextUrl = qs ? `/shenlun/practice?${qs}` : "/shenlun/practice";
+    window.history.replaceState(null, "", nextUrl);
+  }, [province, stageFilter, typeFilter, view]);
+
+  const currentListPath = useMemo(() => {
+    const sp = new URLSearchParams();
+    if (view !== "papers") sp.set("view", view);
+    if (province !== "all") sp.set("province", province);
+    if (view === "questions" && typeFilter !== "all") sp.set("type", typeFilter);
+    if (view === "questions" && stageFilter !== "all") sp.set("stage", stageFilter);
+    const qs = sp.toString();
+    return qs ? `/shenlun/practice?${qs}` : "/shenlun/practice";
+  }, [province, stageFilter, typeFilter, view]);
 
   const modelKeySet = useMemo(() => new Set(methodModelKeys), [methodModelKeys]);
 
@@ -356,7 +382,7 @@ export function PracticeDirectory({
               return (
                 <li key={q.questionKey}>
                   <Link
-                    href={questionPath(q.paperId, q.questionKey)}
+                    href={`${questionPath(q.paperId, q.questionKey)}?returnTo=${encodeURIComponent(currentListPath)}`}
                     prefetch={false}
                     className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-surface-2/40"
                   >

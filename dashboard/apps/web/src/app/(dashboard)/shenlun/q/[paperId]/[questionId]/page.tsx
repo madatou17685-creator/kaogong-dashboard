@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import {
+  getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
   listMigratedStorageKeys,
 } from "@kg/db";
@@ -67,15 +68,29 @@ export default async function ShenlunQuestionRoute({
   }
 
   const question = result.data;
-  const { initialData, migratedKeys } = withLearningReader(
-    (db) => ({
-      initialData: getShenlunQuestionWorkspaceData(
+  const { initialData, migratedKeys, paperQuestionStages } = withLearningReader(
+    (db) => {
+      const data = getShenlunQuestionWorkspaceData(
         db,
         question.questionKey,
         question.paperId,
-      ),
-      migratedKeys: listMigratedStorageKeys(db),
-    }),
+      );
+      const stages: Record<string, "submitted" | "draft" | "none"> = {};
+      if (data.activePaperSession && question.paperQuestions) {
+        const ov = getShenlunOverviewSnapshot(db);
+        for (const pq of question.paperQuestions) {
+          const sum = ov.questions[pq.questionKey];
+          if (sum && sum.submittedCount > 0) stages[pq.questionKey] = "submitted";
+          else if (sum?.hasDraft) stages[pq.questionKey] = "draft";
+          else stages[pq.questionKey] = "none";
+        }
+      }
+      return {
+        initialData: data,
+        migratedKeys: listMigratedStorageKeys(db),
+        paperQuestionStages: stages,
+      };
+    },
     {
       initialData: {
         questionKey: question.questionKey,
@@ -86,6 +101,7 @@ export default async function ShenlunQuestionRoute({
         activePaperSession: null,
       },
       migratedKeys: [] as string[],
+      paperQuestionStages: {} as Record<string, "submitted" | "draft" | "none">,
     },
   );
 
@@ -93,6 +109,10 @@ export default async function ShenlunQuestionRoute({
     query.stage === "revise" || query.stage === "review"
       ? query.stage
       : undefined;
+  const backHref =
+    typeof query.returnTo === "string" && query.returnTo.startsWith("/shenlun/")
+      ? query.returnTo
+      : "/shenlun/practice";
 
   return (
     <SplitWorkspace
@@ -100,6 +120,8 @@ export default async function ShenlunQuestionRoute({
       initialData={initialData}
       migratedKeys={migratedKeys}
       initialStage={stageParam}
+      backHref={backHref}
+      paperQuestionStages={paperQuestionStages}
     />
   );
 }

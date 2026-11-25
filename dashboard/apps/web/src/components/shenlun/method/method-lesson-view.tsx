@@ -715,13 +715,22 @@ export function ShenlunMethodLessonView({
                   用真实江浙真题验证本节方法
                 </h2>
               </div>
-              {lesson.essayStudioHref && (
+              {lesson.essayStudioHref ? (
                 <Link
                   href={lesson.essayStudioHref}
                   prefetch={false}
                   className="inline-flex items-center gap-1 text-xs font-medium text-mark hover:underline"
                 >
                   进入大作文专项工坊
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              ) : (
+                <Link
+                  href="/shenlun/xiaoti"
+                  prefetch={false}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+                >
+                  进入小题专项工坊（四步精拆 + 微练）
                   <ArrowRight className="size-3.5" />
                 </Link>
               )}

@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 4;
+export const LEARNING_SCHEMA_VERSION = 5;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -242,4 +242,28 @@ CREATE TABLE IF NOT EXISTS suansuan_runs (
 
 CREATE INDEX IF NOT EXISTS idx_suansuan_runs_at
   ON suansuan_runs (at DESC);
+
+-- ============================================================
+-- 申论 2.0 小题专项工坊表（Schema v5）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS shenlun_small_work (
+  question_key TEXT PRIMARY KEY,
+  audit_json TEXT,
+  find_json TEXT,
+  buckets_json TEXT,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS shenlun_micro_drills (
+  id TEXT PRIMARY KEY,
+  skill_kind TEXT NOT NULL CHECK(skill_kind IN ('trap-hunt', 'compress', 'grouping', 'gongwen-format')),
+  total_count INTEGER NOT NULL,
+  correct_count INTEGER NOT NULL,
+  payload_json TEXT,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_micro_drills_skill
+  ON shenlun_micro_drills (skill_kind, created_at DESC);
 `;

@@ -51,9 +51,17 @@ export default async function ShenlunHomeRoute() {
     );
   }
 
+  const expectedItemCounts: Record<string, number> = {};
+  for (const q of manifest.questions) {
+    expectedItemCounts[q.questionKey] =
+      q.questionType === "综合写作"
+        ? Math.max(5, q.criterionIds.length)
+        : q.pointIds.length;
+  }
+
   const { overview, methodReadCount } = withLearningReader(
     (db) => {
-      const ov = getShenlunOverviewSnapshot(db);
+      const ov = getShenlunOverviewSnapshot(db, { expectedItemCounts });
       const methodSnap = getCourseLearningSnapshot(db, SHENLUN_METHOD_COURSE_KEY);
       const readCount = Object.values(methodSnap.lessons).filter(
         (l) => l.status !== "unstarted",

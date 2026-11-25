@@ -26,9 +26,17 @@ export interface ShenlunEssayOutlineScaffold {
   materialBasis: string;
 }
 
+export interface ShenlunSmallGroupDraft {
+  id: string;
+  label: string;
+  noteIds: string[];
+  draft: string;
+}
+
 export interface ShenlunScaffoldData {
   audit?: ShenlunAuditScaffold;
   essayOutline?: ShenlunEssayOutlineScaffold;
+  smallGroups?: ShenlunSmallGroupDraft[];
 }
 
 export function resolveEffectiveWordLimit(
@@ -117,7 +125,7 @@ export interface ShenlunUnifiedQuestionProjection {
   answerNote: string | null;
   sourceLabel: string;
   isRecollection: boolean;
-  /** 可选：来自 20 份 method-models 的审题与陷阱句透视资产 */
+  /** 可选：来自 32 份 method-models 的审题与陷阱句透视资产 */
   methodModel: ShenlunMethodModelArtifact | null;
   /** 可选：来自 11 份大作文拆题的范文结构解剖 */
   essayDrill: ShenlunEssayDrill | null;
@@ -128,6 +136,14 @@ export interface ShenlunUnifiedQuestionProjection {
     index: number;
     total: number;
   };
+  /** 同卷全量小题/大作文索引（用于模考答题卡条） */
+  paperQuestions?: ReadonlyArray<{
+    questionId: string;
+    questionKey: string;
+    ordinal: number;
+    questionType: string;
+    isShortReview: boolean;
+  }>;
 }
 
 import type {

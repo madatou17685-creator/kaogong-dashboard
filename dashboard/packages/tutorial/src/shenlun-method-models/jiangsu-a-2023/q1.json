@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2023/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料1-4”",
+        "role": "scope",
+        "note": "范围锁定资料 1–4：含六尺巷/和为贵（m1）、河长制（m2）、亚洲象南返（m3）、耕读阅读与疫情驰援（m4），一共 6 个实体样本。"
+      },
+      {
+        "text": "中，一些地方和部门",
+        "role": "noun",
+        "note": "明确主体是“地方和部门”（大山村、小雪街道、梅林村、Y省、Z市、全国），提炼时保留核心地名。"
+      },
+      {
+        "text": "借鉴传统文化中的相关智慧赋能现代社会治理，在不同领域取得了显著成效",
+        "role": "noun",
+        "note": "双要素成对：传统文化智慧/具体做法 + 现代治理成效；绝不能只抄古代典故不写现代治理效果。"
+      },
+      {
+        "text": "，请用一段话",
+        "role": "requirement",
+        "note": "江苏高频形式红线「一段话」：全文不分自然段、不列小标题，用分号隔开各组要点。"
+      },
+      {
+        "text": "对此进行归纳概括",
+        "role": "verb",
+        "note": "归纳概括直列要点，不写空泛引入语（如“近年来……”），直接从第一个地方切入。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 250 字；按 6 个要点平均分配每条约 35–40 字。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "各地方和部门借鉴传统文化智慧赋能现代社会治理的做法与成效",
+      "scopeMaterialIds": ["m1", "m2", "m3", "m4"],
+      "answerForm": "one-paragraph",
+      "sentenceRange": [4, 6],
+      "pointCountRange": [6, 6]
+    },
+    "traps": [
+      "花大量字数复述清代张英「六尺巷」历史典故或苏轼修苏堤经过，挤占现代治理采分点。",
+      "把倪姓莫姓争地细节、象群北移路径或新冠疫情援建省份谐音梗（兵“桂”神速等）照抄进答案。",
+      "只写做法（设调解室/实行河长制/推广阅读），漏掉对应成效（民风改善/水质提升至Ⅲ类/习惯改善）。",
+      "写成长篇空总括，导致 250 字内塞不下全部 6 个实体案例。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q1-p1-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "当地党员干部从“六尺巷”故事中得到启发，不久前成功化解了一起村民之间的土地纠纷",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "大山村做法与直接成效：借六尺巷故事劝解，化解村民土地纠纷。"
+    },
+    {
+      "candidateId": "c-q1-p1-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "相邻地块的村民们也主动让出了一部分土地，村里借此建成了公共绿地",
+      "role": "effect",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "大山村延伸成效：带动互让建成公共绿地，改善人居环境。"
+    },
+    {
+      "candidateId": "c-q1-p2-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "在Q市小雪街道的“和为贵”调解室，墙上鲜红的行楷字格外醒目，经典名句的点缀，营造出和谐温馨的氛围",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "小雪街道做法：设立“和为贵”调解室，用经典名句营造和谐氛围。"
+    },
+    {
+      "candidateId": "c-q1-p2-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "邻里纠纷的减少反映的是民风的改善",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "小雪街道核心成效：邻里纠纷大幅减少、民风改善。"
+    },
+    {
+      "candidateId": "c-q1-p3-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "清淤泥、连水系、治污水，一套组合拳下来，河畅流、水碧清",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "梅林村村级河长履职动作：清淤泥、连水系、治污水。"
+    },
+    {
+      "candidateId": "c-q1-p3-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "目前墩子河水质由劣V类变为Ⅲ类",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "梅林村量化成效：水质由劣V类变为Ⅲ类，风景变美。"
+    },
+    {
+      "candidateId": "c-q1-p4-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "我们一路上都在努力让象群南返",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "Y省部门工作核心：监测引导保障象群安全南返、人象平安。"
+    },
+    {
+      "candidateId": "c-q1-p4-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "生动展现了儒家文化的生态理想",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "传统文化理念来源：儒家文化人与自然和谐相处的生态理想。"
+    },
+    {
+      "candidateId": "c-q1-p4-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "我们利用大象北移事件加大生态保护宣传，受到沿途百姓的普遍欢迎",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "群众与宣传成效：沿途静默避让投喂、生态保护理念深入人心。"
+    },
+    {
+      "candidateId": "c-q1-p5-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "Z市不断推广全民阅读，精准对接城乡群众需求，在实践中探索出一条符合港城实际的“书香城市”建设新路子",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "Z市做法：延续耕读传统，推广全民阅读、建设书香城市。"
+    },
+    {
+      "candidateId": "c-q1-p5-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "通过阅读活动，村民的不良习惯改变了很多",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "Z市成果：改变村民不良习惯、提升文明风尚，传播思想成就梦想。"
+    },
+    {
+      "candidateId": "c-q1-p6-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "在最短时间内实现医疗资源和物资供应的有序保障",
+      "role": "effect",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "国内抗疫成效：高效调度驰援，实现医疗资源和物资有序保障。"
+    },
+    {
+      "candidateId": "c-q1-p6-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "中华优秀传统文化中这种“天下为公”“先集体后个人”的文化自觉，在构建人类命运共同体尤其是面对公共卫生危机时，有着不容抹杀的积极意义",
+      "role": "meaning",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "传统文化自觉与国际担当：积极履行国际义务，为国际社会提供援助。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "清康熙年间，张英担任文华殿大学士兼礼部尚书。他老家的宅院与吴家为邻，两家院落之间有条巷子，供双方出入使用",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "历史背景铺垫：清代张英“六尺巷”典故详情，不是现代地方治理成效。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "该村倪姓、莫姓两户人家一直为了一块六分大的土地权属问题争执不下",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体矛盾细节：村民姓氏与六分地面积属于细节描写，压缩时须全砍。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "唐宋八大家之一的苏轼就是古代众多“河长”中十分出色的一位",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "古代先例铺垫：苏轼浚治西湖属于制度溯源，本题只问现代部门借鉴后的成效。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "这群大象是2021年4月16日突然出现在元江县的一座山头上的",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "时间行踪流水账：大象北移具体日期与路线不是治理做法与成效。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "兵“桂”神速、“湘”互扶持、竭“晋”全力、鼓足“赣”劲、力“皖”狂澜、“粵”来越好",
+      "role": "background",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "文采修辞举例：各省谐音梗属于宣传例证，概括为“全国一盘棋驰援”即可。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "六尺巷化解土地纠纷",
+      "labelSource": "material",
+      "rationale": "资料 1 大山村案例：借“六尺巷”劝解互让，化解土地纠纷并建成公共绿地。",
+      "candidateIds": ["c-q1-p1-1", "c-q1-p1-2"],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "和为贵调解室改民风",
+      "labelSource": "material",
+      "rationale": "资料 1 小雪街道案例：设“和为贵”调解室，减少邻里纠纷、改善民风。",
+      "candidateIds": ["c-q1-p2-1", "c-q1-p2-2"],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "河长制治水改善水质",
+      "labelSource": "material",
+      "rationale": "资料 2 梅林村案例：落实河长制清淤治污，水质由劣V类升为Ⅲ类。",
+      "candidateIds": ["c-q1-p3-1", "c-q1-p3-2"],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "儒家生态护象群南返",
+      "labelSource": "material",
+      "rationale": "资料 3 Y省案例：贯彻儒家生态理想，保障象群安全南返、促进人象和谐。",
+      "candidateIds": ["c-q1-p4-1", "c-q1-p4-2", "c-q1-p4-3"],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-q1-p5",
+      "label": "耕读传统建设书香城",
+      "labelSource": "material",
+      "rationale": "资料 4 Z市案例：延续“耕读”传统推广全民阅读，改掉陋习、涵养文明。",
+      "candidateIds": ["c-q1-p5-1", "c-q1-p5-2"],
+      "order": 5,
+      "pointId": "q1-p5"
+    },
+    {
+      "bucketId": "b-q1-p6",
+      "label": "天下为公统筹战疫情",
+      "labelSource": "material",
+      "rationale": "资料 4 抗疫案例：弘扬“天下为公”自觉，统筹驰援并履行国际援助义务。",
+      "candidateIds": ["c-q1-p6-1", "c-q1-p6-2"],
+      "order": 6,
+      "pointId": "q1-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "案例并列直出式（小马哥版）",
+      "structure": "不分自然段、不写领域分类词，按资料 1–4 顺序用分号串联 6 个主体：地名+传统文化借鉴+具体做法+治理成效。",
+      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "sentencePattern": "【主体】借鉴/延续【传统智慧】，【具体举措】，【治理成效】；",
+      "wordCount": 236,
+      "risk": "主体与案例较多，若单条保留过多细节很容易突破 250 字上限。",
+      "bestFor": "适合资料按地名并列排布、考生想稳妥保住全部地名+关键词时使用。"
+    },
+    {
+      "version": "bailu",
+      "label": "四大领域合并式（白鹭版）",
+      "structure": "用 1 句极短总起后，按「矛盾化解—生态治理—文明培育—应急动员」四大领域归并 6 个案例，每领域统一提炼传统智慧与成效。",
+      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "sentencePattern": "【领域名称】——借鉴【传统理念】，【合并做法】，成效是【共同成效】；",
+      "wordCount": 228,
+      "risk": "高度归并时切忌省略具体抓手（如河长制、调解室、书香城市）而只剩抽象概念。",
+      "bestFor": "适合追求高度条理感、需要体现“不同领域”显性呼应题干时使用。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "大山村借用“六尺巷”故事，化解村民间的土地纠纷",
+      "note": "粉笔库：大山村借故事化纠纷。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "大山村借“六尺巷”故事劝解村民各让一步，化解土地纠纷、建成公共绿地",
+      "note": "小马哥：补足建成公共绿地的直接结果。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "矛盾化解领域——借鉴“六尺巷”“和为贵”理念，以劝解调解代替对抗，成效是土地纠纷化解、邻里纠纷减少、民风改善",
+      "note": "白鹭：合并进矛盾化解领域。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "小雪街道成立“和为贵”调解室，减少邻里纠纷，改善民风",
+      "note": "粉笔库：和为贵调解室。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "小雪街道设“和为贵”调解室，用经典名句营造和谐氛围，邻里纠纷减少、民风改善",
+      "note": "小马哥：突出经典名句营造氛围。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "以劝解调解代替对抗，成效是土地纠纷化解、邻里纠纷减少、民风改善",
+      "note": "白鹭：体现调解与民风。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "梅林村贯彻落实“河长制”，畅通河道，改善水质，美化风景",
+      "note": "粉笔库：梅林村河长制。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "梅林村落实河长制，村级河长清淤泥、连水系、治污水，水质由劣Ⅴ类升为Ⅲ类",
+      "note": "小马哥：保留劣Ⅴ类升为Ⅲ类硬数据。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "生态治理领域——借鉴古代河长设置与儒家生态理想，落实河长制、保障象群南返，成效是水质提升、人象和谐",
+      "note": "白鹭：归入生态治理领域。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "Y省贯彻儒家生态理想，保障象群南返，促进人和自然和谐相处",
+      "note": "粉笔库：Y省儒家生态理想。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "Y省传承儒家生态理念，保障象群安全南返，群众自发投喂、静默避让，促进人象和谐",
+      "note": "小马哥：补出群众配合的具体表现。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "落实河长制、保障象群南返，成效是水质提升、人象和谐",
+      "note": "白鹭：人象和谐。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "Z市延续“耕读”传统，推广全民阅读，精准对接群众需求，建设“书香城市”，提升文明习惯，传播思想、成就梦想",
+      "note": "粉笔库：Z市耕读传统与书香城市。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "Z市延续“耕读”传统，推广全民阅读、建设书香城市，改变村民不良习惯",
+      "note": "小马哥：突出改掉不良习惯。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "文明培育领域——延续“耕读传家”传统，推广全民阅读、建设书香城市，成效是改变不良习惯、涵养文明风尚",
+      "note": "白鹭：归入文明培育领域。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r1",
+      "quote": "全国上下以“天下为公”“先集体后个人”的文化自觉，在疫情防控期间调度人员和物资，为国际社会提供援助",
+      "note": "粉笔库：天下为公与抗疫援助。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r2",
+      "quote": "全国上下以“天下为公”的文化自觉，疫情防控中千里驰援、援助国际社会",
+      "note": "小马哥：凝练成千里驰援与国际援助。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r3",
+      "quote": "应急动员领域——弘扬“天下为公”“先集体后个人”的文化自觉，成效是凝聚八方支援合力、展现大国担当",
+      "note": "白鹭：归入应急动员领域。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 45,
+    "formRequirement": "一段话；不分段、不加序号，用分号隔开；不超过250字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "写太多张英让墙、苏轼筑堤的古代历史故事，250 字用完还没写到后两条。",
+    "只列“建立了调解室、推广了阅读”，漏写“纠纷减少民风改善、水质升为Ⅲ类、习惯改变”等成效。",
+    "未注意「用一段话」要求，习惯性写成“1. 2. 3.”六行分条。",
+    "遗漏资料 4 后半段的疫情驰援与国际援助，丢失整个第 6 采分点。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2024/q1",
+    "jiangsu-a-2022/q1",
+    "jiangsu-a-2025/q1"
+  ]
+}

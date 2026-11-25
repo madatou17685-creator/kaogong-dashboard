@@ -10,10 +10,16 @@ function selectPromptMaterials(
   explicit?: readonly ShenlunMaterial[],
 ): readonly ShenlunMaterial[] {
   if (explicit && explicit.length > 0) return explicit;
-  if (question.isEssay || question.questionMaterialIds.length === 0) {
+  const scopedIds =
+    !question.isEssay &&
+    question.methodModel &&
+    question.methodModel.model.audit.expected.scopeMaterialIds.length > 0
+      ? question.methodModel.model.audit.expected.scopeMaterialIds
+      : question.questionMaterialIds;
+  if (question.isEssay || scopedIds.length === 0) {
     return question.paperMaterials;
   }
-  const idSet = new Set(question.questionMaterialIds);
+  const idSet = new Set(scopedIds);
   const filtered = question.paperMaterials.filter((m) =>
     idSet.has(m.materialId),
   );

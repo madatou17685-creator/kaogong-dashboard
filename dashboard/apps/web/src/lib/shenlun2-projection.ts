@@ -89,6 +89,18 @@ export async function loadShenlunUnifiedQuestion(
       methodModel: methodModelResult.data,
       essayDrill,
       neighbors,
+      paperQuestions: manifestResult.data
+        ? manifestResult.data.questions
+            .filter((mq) => mq.paperId === entry.paperId)
+            .sort((a, b) => a.ordinal - b.ordinal)
+            .map((mq) => ({
+              questionId: mq.questionKey.split("/")[1] ?? "q1",
+              questionKey: mq.questionKey,
+              ordinal: mq.ordinal,
+              questionType: mq.questionType,
+              isShortReview: isShenlunShortReviewTitle(mq.title),
+            }))
+        : undefined,
     },
     error: null,
   };

@@ -270,6 +270,14 @@ export function ShenlunHomeView({
         secondary={
           <>
             <ButtonLink
+              href="/shenlun/xiaoti"
+              prefetch={false}
+              variant="secondary"
+              size="sm"
+            >
+              小题四步精拆
+            </ButtonLink>
+            <ButtonLink
               href="/shenlun/essay"
               prefetch={false}
               variant="secondary"
@@ -355,7 +363,7 @@ export function ShenlunHomeView({
                 href={
                   type === "综合写作"
                     ? "/shenlun/essay"
-                    : `/shenlun/practice?view=questions&type=${encodeURIComponent(type)}`
+                    : `/shenlun/xiaoti?type=${encodeURIComponent(type)}`
                 }
                 prefetch={false}
                 className="group flex flex-col gap-2 bg-surface p-5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/50"

@@ -368,6 +368,7 @@ export function emptyShenlunOverviewSnapshot(): ShenlunOverviewSnapshot {
 
 export function getShenlunOverviewSnapshot(
   db: DatabaseSync,
+  options?: { expectedItemCounts?: Readonly<Record<string, number>> },
 ): ShenlunOverviewSnapshot {
   if (!hasShenlunTables(db)) {
     return emptyShenlunOverviewSnapshot();
@@ -423,6 +424,7 @@ export function getShenlunOverviewSnapshot(
       }
     }
 
+    const expectedCount = options?.expectedItemCounts?.[questionKey];
     let stage: ShenlunQuestionStage = "not-started";
     if (!latestSubmitted) {
       stage = draft ? "drafting" : "not-started";
@@ -430,6 +432,12 @@ export function getShenlunOverviewSnapshot(
       stage = "reviewing";
     } else if (weakReviews.length > 0) {
       stage = "needs-revision";
+    } else if (
+      typeof expectedCount === "number" &&
+      expectedCount > 0 &&
+      latestReviews.length < expectedCount
+    ) {
+      stage = "reviewing";
     } else if (revisionCount > 0) {
       stage = "revised";
     } else {
@@ -1581,5 +1589,205 @@ export function deleteShenlunEssayAsset(
     .prepare(`DELETE FROM shenlun_essay_assets WHERE id = ?`)
     .run(id);
   return Number(res.changes ?? 0) > 0;
+}
+
+// ============================================================
+// 申论 2.0 小题专项工坊（Schema v5）
+// ============================================================
+
+export type ShenlunMicroDrillSkillKind =
+  | "trap-hunt"
+  | "compress"
+  | "grouping"
+  | "gongwen-format";
+
+export interface ShenlunSmallWorkRecord {
+  questionKey: string;
+  auditJson: string | null;
+  findJson: string | null;
+  bucketsJson: string | null;
+  updatedAt: number;
+}
+
+export interface ShenlunMicroDrillRecord {
+  id: string;
+  skillKind: ShenlunMicroDrillSkillKind;
+  totalCount: number;
+  correctCount: number;
+  payloadJson: string | null;
+  createdAt: number;
+}
+
+export interface ShenlunSmallStudioSnapshot {
+  workByQuestion: Record<string, ShenlunSmallWorkRecord>;
+  microDrills: ShenlunMicroDrillRecord[];
+  starredAnnotations: ShenlunAnnotationRecord[];
+}
+
+const MICRO_SKILL_SET = new Set<string>([
+  "trap-hunt",
+  "compress",
+  "grouping",
+  "gongwen-format",
+]);
+
+export function hasShenlunSmallWorkTables(db: DatabaseSync): boolean {
+  const row = db
+    .prepare(
+      `SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'shenlun_small_work'`,
+    )
+    .get() as { name?: string } | undefined;
+  return row?.name === "shenlun_small_work";
+}
+
+function mapSmallWorkRow(row: Record<string, unknown>): ShenlunSmallWorkRecord {
+  return {
+    questionKey: String(row.question_key),
+    auditJson: typeof row.audit_json === "string" ? row.audit_json : null,
+    findJson: typeof row.find_json === "string" ? row.find_json : null,
+    bucketsJson: typeof row.buckets_json === "string" ? row.buckets_json : null,
+    updatedAt: Number(row.updated_at ?? 0),
+  };
+}
+
+function mapMicroDrillRow(
+  row: Record<string, unknown>,
+): ShenlunMicroDrillRecord {
+  const rawSkill = String(row.skill_kind ?? "trap-hunt");
+  const skillKind: ShenlunMicroDrillSkillKind = MICRO_SKILL_SET.has(rawSkill)
+    ? (rawSkill as ShenlunMicroDrillSkillKind)
+    : "trap-hunt";
+  return {
+    id: String(row.id),
+    skillKind,
+    totalCount: Number(row.total_count ?? 0),
+    correctCount: Number(row.correct_count ?? 0),
+    payloadJson: typeof row.payload_json === "string" ? row.payload_json : null,
+    createdAt: Number(row.created_at ?? 0),
+  };
+}
+
+export function emptyShenlunSmallStudioSnapshot(): ShenlunSmallStudioSnapshot {
+  return {
+    workByQuestion: {},
+    microDrills: [],
+    starredAnnotations: [],
+  };
+}
+
+export function getShenlunSmallStudioSnapshot(
+  db: DatabaseSync,
+): ShenlunSmallStudioSnapshot {
+  const starredAnnotations = listShenlunAnnotations(db, { starredOnly: true });
+  if (!hasShenlunSmallWorkTables(db)) {
+    return {
+      workByQuestion: {},
+      microDrills: [],
+      starredAnnotations,
+    };
+  }
+
+  const workRows = db
+    .prepare(`SELECT * FROM shenlun_small_work ORDER BY updated_at DESC`)
+    .all() as Record<string, unknown>[];
+  const workByQuestion: Record<string, ShenlunSmallWorkRecord> = {};
+  for (const row of workRows) {
+    const rec = mapSmallWorkRow(row);
+    workByQuestion[rec.questionKey] = rec;
+  }
+
+  const drillRows = db
+    .prepare(
+      `SELECT * FROM shenlun_micro_drills ORDER BY created_at DESC LIMIT 60`,
+    )
+    .all() as Record<string, unknown>[];
+  const microDrills = drillRows.map(mapMicroDrillRow);
+
+  return {
+    workByQuestion,
+    microDrills,
+    starredAnnotations,
+  };
+}
+
+export function saveShenlunSmallWork(
+  db: DatabaseSync,
+  input: {
+    questionKey: string;
+    auditJson?: string | null;
+    findJson?: string | null;
+    bucketsJson?: string | null;
+    now?: number;
+  },
+): ShenlunSmallWorkRecord {
+  const now = input.now ?? Date.now();
+  return withTransaction(db, () => {
+    const existing = db
+      .prepare(`SELECT * FROM shenlun_small_work WHERE question_key = ?`)
+      .get(input.questionKey) as Record<string, unknown> | undefined;
+    const prev = existing ? mapSmallWorkRow(existing) : null;
+
+    const auditJson =
+      input.auditJson !== undefined ? input.auditJson : (prev?.auditJson ?? null);
+    const findJson =
+      input.findJson !== undefined ? input.findJson : (prev?.findJson ?? null);
+    const bucketsJson =
+      input.bucketsJson !== undefined
+        ? input.bucketsJson
+        : (prev?.bucketsJson ?? null);
+
+    db.prepare(
+      `INSERT INTO shenlun_small_work (
+         question_key, audit_json, find_json, buckets_json, updated_at
+       ) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(question_key) DO UPDATE SET
+         audit_json = excluded.audit_json,
+         find_json = excluded.find_json,
+         buckets_json = excluded.buckets_json,
+         updated_at = excluded.updated_at`,
+    ).run(input.questionKey, auditJson, findJson, bucketsJson, now);
+
+    const row = db
+      .prepare(`SELECT * FROM shenlun_small_work WHERE question_key = ?`)
+      .get(input.questionKey) as Record<string, unknown>;
+    return mapSmallWorkRow(row);
+  });
+}
+
+export function recordShenlunMicroDrill(
+  db: DatabaseSync,
+  input: {
+    skillKind: ShenlunMicroDrillSkillKind;
+    totalCount: number;
+    correctCount: number;
+    payloadJson?: string | null;
+    now?: number;
+  },
+): ShenlunMicroDrillRecord {
+  const now = input.now ?? Date.now();
+  const id = makeId("slmd");
+  const skillKind: ShenlunMicroDrillSkillKind = MICRO_SKILL_SET.has(
+    input.skillKind,
+  )
+    ? input.skillKind
+    : "trap-hunt";
+  return withTransaction(db, () => {
+    db.prepare(
+      `INSERT INTO shenlun_micro_drills (
+         id, skill_kind, total_count, correct_count, payload_json, created_at
+       ) VALUES (?, ?, ?, ?, ?, ?)`,
+    ).run(
+      id,
+      skillKind,
+      Math.max(0, Math.round(input.totalCount)),
+      Math.max(0, Math.round(input.correctCount)),
+      input.payloadJson ?? null,
+      now,
+    );
+    const row = db
+      .prepare(`SELECT * FROM shenlun_micro_drills WHERE id = ?`)
+      .get(id) as Record<string, unknown>;
+    return mapMicroDrillRow(row);
+  });
 }
 

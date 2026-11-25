@@ -3,6 +3,7 @@ const AUTO_REFRESH_SKIP_PREFIXES = [
   "/tutorials",
   "/shenlun/q/",
   "/shenlun/essay",
+  "/shenlun/xiaoti",
   "/suansuan/drill",
 ] as const;
 

@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2021/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料3”与“给定资料4”",
+        "role": "scope",
+        "note": "范围极清楚：资料 3（新江区二维码公示牌、N市点位长治污）是正面；资料 4（吃肉问卷改口径、项目三度签约、企业成迎检专业户）是反面。"
+      },
+      {
+        "text": "中提到了一些地方在应对社会发展变化新情况时所采用的两种“绣花功夫”，",
+        "role": "noun",
+        "note": "作答对象是「两种“绣花功夫”」：先分别定性两种功夫是什么，不能只挑一种写。"
+      },
+      {
+        "text": "请对其进行比较分析。",
+        "role": "verb",
+        "note": "动词是「比较分析」：先界定双方本质，再从「出发点 / 方式 / 效果」三维度逐一对比，最后一句态度收束。"
+      },
+      {
+        "text": "（15分）",
+        "role": "score",
+        "note": "15 分、250 字左右；不要写冗长案例，高度提炼共性与维度差异。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "精细为民的真“绣花功夫”与重形式应付检查的假“绣花功夫”的比较分析",
+      "scopeMaterialIds": ["m3", "m4"],
+      "answerForm": "bullets",
+      "sentenceRange": [4, 6],
+      "pointCountRange": [5, 5]
+    },
+    "traps": [
+      "把题目答成两段材料概括——第一段抄资料 3 案例，第二段抄资料 4 案例，完全没有「比较维度」（出发点/方式/效果）。",
+      "遗漏「1. 定性界定双方概念」或「结尾价值褒贬判断」，直接上来列三点不同。",
+      "花大量字数复述“一个礼拜吃几次肉”“焦化厂签三遍约”故事详情，250 字不够用。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q2-p1-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "新江区河长制公示牌“升级”，这一细微处的治理创新正是城市治理能力现代化的体现",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "第一种定性：精细为民、依靠细微处治理创新的真“绣花功夫”。"
+    },
+    {
+      "candidateId": "c-q2-p1-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "精细化管控下，N市PM2.5年均浓度5年来下降近一半，细微处的“绣花功夫”显著提升了老百姓的蓝天幸福",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "第一种特征与成效：以民生获得感为标尺的精细化治理。"
+    },
+    {
+      "candidateId": "c-q2-p2-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "但为了检查能过关，他们还是进行了一番“绣花功夫”式的研究",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "第二种定性：为应付考核检查而在表面细节做文章的形式主义假功夫。"
+    },
+    {
+      "candidateId": "c-q2-p2-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "但如果聚焦点歪了，精力就会用错地方。“绣花”是绣好了，味道却变了",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "第二种本质评价：政绩观扭曲、精力和功夫用错地方。"
+    },
+    {
+      "candidateId": "c-q2-p3-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "基层工作细、碎、难，用的多是“绣花功夫”。社会新变化、新现象、新需要层出不穷",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "出发点对比（正面）：着眼解决基层工作细碎难与群众现实需要。"
+    },
+    {
+      "candidateId": "c-q2-p3-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "此类签约现象愈演愈烈，不少地方争相表现“发展成果”",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "出发点对比（反面）：盲目追求虚高数字、应付上级与营造表面政绩。"
+    },
+    {
+      "candidateId": "c-q2-p4-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "N市在治理大气污染方面大力推行“点位长”领导责任制，全市划出35个重点区域",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "方式对比（正面）：借助信息化工具（二维码）与领导责任制（点位长）精准施治。"
+    },
+    {
+      "candidateId": "c-q2-p4-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "有的地方实招不多，虚活不少，做一些自以为领导满意却让群众失望的蠢事",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "方式对比（反面）：教人改口、重复签约、安排迎检，搞形式主义与弄虚作假。"
+    },
+    {
+      "candidateId": "c-q2-p5-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "信息更新在网络后台操作即可，节约了维护经费，也提高了工作效率",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "效果对比（正面）：降本增效、方便群众反馈监督、实实在在提升幸福感。"
+    },
+    {
+      "candidateId": "c-q2-p5-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "如此“绣花”，给企业造成困扰，既耗费了基层干部的精力，也浪费了财政资金",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "效果对比（反面）：增加企业负担、消耗基层干部精力、浪费财政资金并让群众失望。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "其中一个问题是“一个星期可以吃几次肉”，有位村民回答“一个礼拜吃一次”",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "问答细节举例：只需提炼为“教村民应对问卷改口、弄虚作假”，不要复述吃肉次数。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "高经理所在的某大型公司在中部省份的一个开发区设立了子公司",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "企业背景铺垫，不是比较分析要点。"
+    },
+    {
+      "candidateId": "t-proc-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "严厂长是中部地区一位焦化企业的负责人。疫情期间他们抓住“无接触经济”和5G新基建的机遇",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "迎检企业自身经营情况铺垫，真正的痛点是之后“被变相拉去当迎检专业户”。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "全市2000多家工地都配备了喷淋降尘设备、防尘网，让扬尘“扬”不起来",
+      "role": "background",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "具体扬尘设备清单细节，概括成“精准开展大气专项整治”即可。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "真功夫精细为民治理",
+      "labelSource": "material",
+      "rationale": "定性第一种：聚焦民生细处创新，依靠二维码与点位长实现精细为民治理。",
+      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "假功夫虚活应付检查",
+      "labelSource": "material",
+      "rationale": "定性第二种：政绩观偏差，为过考核和造政绩在形式上做文章。",
+      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "出发点为民vs迎检",
+      "labelSource": "derived",
+      "rationale": "对比第一维：前者破解基层难题满足群众需要，后者只图过关和摆政绩。",
+      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "方式求精vs形式作假",
+      "labelSource": "derived",
+      "rationale": "对比第二维：前者信息化+责任制精准治理，后者改口径+重复签约+演迎检。",
+      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "效果增效vs添乱耗资",
+      "labelSource": "material",
+      "rationale": "对比第三维：前者省经费提效增幸福，后者扰企耗干浪费财政、失信群众；褒前戒后。",
+      "candidateIds": ["c-q2-p5-1", "c-q2-p5-2"],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "双定义 + 三维度直接对位式（小马哥版）",
+      "structure": "先用两句话对比定义两种“绣花功夫” → 分「1.出发点不同 / 2.方式不同 / 3.效果不同」每条内置“前者……；后者……”对比 → 结尾一句肯定前者纠治后者。",
+      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "sentencePattern": "【维度】不同：前者【微实招/成效】；后者【形式主义表现/后果】。",
+      "wordCount": 265,
+      "risk": "容易把例子写得像总结报道，切记只用 4–6 字词核带出示例（如“二维码公示牌”“重复签约”）。",
+      "bestFor": "适合典型「比较分析」题目，结构整齐、得分率最稳定。"
+    },
+    {
+      "version": "bailu",
+      "label": "总括对照卡点式（白鹭版）",
+      "structure": "先破题「形似而神异」→ 按「出发点—方式—成效」三段并置对比（融入具体关键词）→ 点明真伪功夫边界与态度结论。",
+      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "sentencePattern": "【维度】——前者【四字概括】……；后者【四字概括】……。可见……",
+      "wordCount": 258,
+      "risk": "需注意同时包含“前者/后者定性”与“结尾明确态度表态”，不要只比较不作判断。",
+      "bestFor": "适合字数偏紧的 250 字比较分析，对比张力鲜明。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "第一种是指精细全面、为民服务的工作方式",
+      "note": "粉笔库：精确给出第一种概念定义。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "第一种是精细为民的真功夫：新江区以二维码替代传统公示牌，节约经费、提高效率、方便群众监督；N市推行“点位长”责任制，精准治理污染，PM2.5五年下降近一半，提升群众蓝天幸福。",
+      "note": "小马哥：真功夫定义 + 两例核心成效。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "前者是治理能力现代化的真功夫，后者是形式主义的假功夫",
+      "note": "白鹭：升格为治理能力现代化。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "第二种是指注重数字化政绩、不作为的工作方式",
+      "note": "粉笔库：点明第二种表面政绩本质。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "第二种是应付检查的假功夫：为让问卷“合格”教村民改口，为显政绩让企业重复签约，为迎检把企业变成“专业户”",
+      "note": "小马哥：概括资料 4 全部三种假绣花。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "后者是形式主义的假功夫，应褒前者、戒后者",
+      "note": "白鹭：精准点明形式主义与态度结论。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "1.出发点不同：前者解决基层工作细碎难的问题，满足群众需求；后者是为了应付检查，营造高政绩。",
+      "note": "粉笔库：出发点维度对照。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "二者出发点、方式、效果均不同：前者为民务实，后者为己务虚。",
+      "note": "小马哥：四字总结双维落差。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "出发点——前者为民，解决基层工作细碎难、满足群众需求；后者为己，应付检查、营造政绩。",
+      "note": "白鹭：清晰点明为民 vs 为己。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "2.方式不同：前者创新工作方式，充分利用信息化技术，明确责任制度、针对性治理；后者盲目设置目标，形式主义，弄虚作假，糊弄上级。",
+      "note": "粉笔库：方式维度对照。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "为让问卷“合格”教村民改口，为显政绩让企业重复签约，为迎检把企业变成“专业户”",
+      "note": "小马哥：列出形式主义三大典型做法。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "方式——前者求精，用信息化手段（二维码公示牌）、责任制（点位长）和针对性治理；后者务虚，盲目设目标、弄虚作假、重复签约。",
+      "note": "白鹭：方式上具体对比微实招与造假。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "3.效果不同：前者节约成本，提高效率，方便群众，提升民众幸福感；后者增加企业负担，耗费干部精力，浪费财政资金，让群众失望。",
+      "note": "粉笔库：正反效果各四句对称。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "耗费干部精力、浪费财政资金、困扰企业群众。",
+      "note": "小马哥：完整踩中三大负面后果。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "成效——前者增效，节约经费、提高效率、方便群众、提升幸福感；后者添乱，增加企业负担、耗费干部精力、浪费财政资金、让群众失望。",
+      "note": "白鹭：正反成效全覆盖。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "比较分析：先界定两种绣花功夫性质，再按「出发点/方式/效果」分条对比，结尾明确褒贬态度；250字左右。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "写成“资料 3 说了……；资料 4 说了……”的纯概括，缺少「出发点/方式/效果」对比维度直接丢一半分。",
+    "忘记写出「褒扬前者、杜绝后者」的价值判断结尾句。",
+    "重复展开村民被问吃几次肉、焦化厂迎检细节，导致后半部分“浪费财政资金、耗费精力、让群众失望”写不全。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2020/q2",
+    "jiangsu-a-2022/q2",
+    "jiangsu-a-2025/q2"
+  ]
+}

@@ -24,6 +24,7 @@ export function EssayStepWrite({
   assembledFromTemplate,
   outlineScaffoldJson,
   externalInsertText,
+  onConsumedAssembled,
   onConsumedInsert,
   onSubmitted,
 }: {
@@ -32,6 +33,7 @@ export function EssayStepWrite({
   assembledFromTemplate: string | null;
   outlineScaffoldJson?: string | null;
   externalInsertText: { seq: number; text: string } | null;
+  onConsumedAssembled?: () => void;
   onConsumedInsert: () => void;
   onSubmitted?: (attempt: ShenlunAttemptRecord) => void;
 }) {
@@ -99,6 +101,7 @@ export function EssayStepWrite({
       inputMedium,
       scaffoldJson: effectiveScaffoldJson,
     });
+    onConsumedAssembled?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assembledFromTemplate]);
 

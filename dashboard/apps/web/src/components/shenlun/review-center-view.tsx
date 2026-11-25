@@ -13,6 +13,7 @@ import {
   SHENLUN_ANNOTATION_TAG_META,
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
+  isShenlunShortReviewTitle,
 } from "@/lib/shenlun2-types";
 import {
   SHENLUN_EXPRESSION_THEMES,
@@ -26,6 +27,13 @@ import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { cn } from "@/lib/cn";
 
 type ReviewTab = "errors" | "notebook";
+type ErrorTypeFilter =
+  | "all"
+  | "归纳概括"
+  | "综合分析"
+  | "公文写作"
+  | "浙江短评"
+  | "综合写作";
 
 export function ReviewCenterView({
   manifest,
@@ -44,6 +52,7 @@ export function ReviewCenterView({
   const [causeFilter, setCauseFilter] = useState<
     "all" | ShenlunUnifiedErrorCause
   >("all");
+  const [typeFilter, setTypeFilter] = useState<ErrorTypeFilter>("all");
   const [exprTheme, setExprTheme] = useState<"全部" | ShenlunExpressionTheme>(
     "全部",
   );
@@ -72,9 +81,22 @@ export function ReviewCenterView({
   }, [errorItems]);
 
   const filteredErrors = useMemo(() => {
-    if (causeFilter === "all") return errorItems;
-    return errorItems.filter((item) => item.errorCauses.includes(causeFilter));
-  }, [causeFilter, errorItems]);
+    return errorItems.filter((item) => {
+      if (causeFilter !== "all" && !item.errorCauses.includes(causeFilter)) {
+        return false;
+      }
+      if (typeFilter !== "all") {
+        const q = questionByKey.get(item.questionKey);
+        if (!q) return false;
+        if (typeFilter === "浙江短评") {
+          if (!isShenlunShortReviewTitle(q.title)) return false;
+        } else if (q.questionType !== typeFilter) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [causeFilter, errorItems, questionByKey, typeFilter]);
 
   const filteredExpressions = useMemo(() => {
     return SHENLUN_PHRASE_CONVERSIONS.filter((item) => {
@@ -166,6 +188,35 @@ export function ReviewCenterView({
             })}
           </div>
 
+          {/* 题型筛选胶囊 */}
+          <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+            <span className="text-subtle">题型</span>
+            {(
+              [
+                ["all", "全部题型"],
+                ["归纳概括", "归纳概括"],
+                ["综合分析", "综合分析"],
+                ["公文写作", "公文写作"],
+                ["浙江短评", "浙江短评"],
+                ["综合写作", "大作文"],
+              ] as const
+            ).map(([val, label]) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => setTypeFilter(val)}
+                className={cn(
+                  "rounded-control border px-2.5 py-1 font-medium transition-colors",
+                  typeFilter === val
+                    ? "border-mark/50 bg-mark/15 text-mark"
+                    : "border-line bg-surface text-muted hover:text-ink",
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
           <Panel
             title={`待二稿精修的薄弱项（${filteredErrors.length} 条）`}
             description="仅统计每道题最新一稿中标为「遗漏 / 部分 / 待改进」的要点；二稿补齐后自动清零。"
@@ -199,6 +250,15 @@ export function ReviewCenterView({
                               ? `${q.year} ${q.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} Q${q.ordinal}`
                               : item.questionKey}
                           </span>
+                          {q && (
+                            <span className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 text-muted">
+                              {isShenlunShortReviewTitle(q.title)
+                                ? "浙江短评"
+                                : q.questionType === "综合写作"
+                                  ? "大作文"
+                                  : q.questionType}
+                            </span>
+                          )}
                           <span className="rounded-[2px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative">
                             {item.status === "missed"
                               ? "遗漏"

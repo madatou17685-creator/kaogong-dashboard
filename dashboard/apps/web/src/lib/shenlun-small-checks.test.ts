@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  assembleSmallQuestionDraft,
+  checkLeadingWordBasis,
+  estimatePointCoverageClue,
+  runShenlunSmallChecks,
+} from "./shenlun-small-checks.ts";
+
+test("runShenlunSmallChecks flags one-paragraph violation, summary cap, and water words", () => {
+  const items = runShenlunSmallChecks({
+    answerText:
+      "综上所述，各地取得成效：\n1. 不断推进南京《大梦·红楼》沉浸展陈，进一步吸引年轻人重读原著。",
+    gridCells: 45,
+    wordLimitMax: 250,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "请用一段话归纳概括显著成效。（20分）",
+    requirements: ["不超过250字"],
+    checks: null,
+  });
+
+  const ids = new Set(items.map((i) => i.id));
+  assert.equal(ids.has("one-paragraph"), true);
+  assert.equal(ids.has("summary-cap-warn"), true);
+  assert.equal(ids.has("water-words"), true);
+});
+
+test("runShenlunSmallChecks detects short-review numbering and gongwen checklist", () => {
+  const shortReview = runShenlunSmallChecks({
+    answerText: "1. 为人类点亮民生福祉。\n2. 为全球驱动绿色转型。",
+    gridCells: 26,
+    wordLimitMax: 600,
+    questionType: "公文写作",
+    isShortReview: true,
+    prompt: "围绕中国电力扬帆出海写一则短评",
+    requirements: ["不超过600字"],
+  });
+  assert.equal(shortReview.some((i) => i.id === "short-review-list"), true);
+
+  const gongwen = runShenlunSmallChecks({
+    answerText: "电力出海新篇章\n中国电力行业为人类点亮民生福祉，人类命运共同体。",
+    gridCells: 30,
+    wordLimitMax: 600,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "写简报",
+    requirements: [],
+    checks: {
+      summarySentence: "optional",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 80,
+      formRequirement: "标题+正文",
+      waterWords: ["进一步"],
+      formatChecklist: [
+        { label: "自拟标题", keywords: ["电力", "出海"], required: true },
+        { label: "称谓", keywords: ["各位："], required: true },
+      ],
+    },
+  });
+  const warn = gongwen.find((i) => i.id === "gongwen-checklist-warn");
+  assert.ok(warn);
+  assert.match(warn.detail, /称谓/);
+});
+
+test("checkLeadingWordBasis and estimatePointCoverageClue evaluate bigram coverage", () => {
+  const grounded = checkLeadingWordBasis(
+    "沉浸展陈",
+    "南京打造《大梦·红楼》全沉浸式展陈，还原原著。",
+  );
+  assert.equal(grounded.grounded, true);
+
+  const ungrounded = checkLeadingWordBasis(
+    "量子跃迁赋能",
+    "南京打造《大梦·红楼》全沉浸式展陈，还原原著。",
+  );
+  assert.equal(ungrounded.grounded, false);
+
+  assert.equal(
+    estimatePointCoverageClue(
+      "南京打造沉浸展陈，吸引年轻人重读原著。",
+      "南京：沉浸展陈、带动重读经典",
+    ),
+    "likely-covered",
+  );
+  assert.equal(
+    estimatePointCoverageClue(
+      "南京打造沉浸展陈。",
+      "自贡：恐龙超级IP延伸产业链",
+    ),
+    "likely-missed",
+  );
+});
+
+test("assembleSmallQuestionDraft formats one-paragraph and bullets cleanly", () => {
+  const onePara = assembleSmallQuestionDraft({
+    format: "one-paragraph",
+    groups: [
+      { label: "沉浸展陈", content: "1. 南京带动重读原著。" },
+      { label: "对诗潮玩", content: "西安增强情感共鸣；" },
+    ],
+  });
+  assert.equal(onePara, "沉浸展陈：南京带动重读原著；对诗潮玩：西安增强情感共鸣。");
+
+  const bullets = assembleSmallQuestionDraft({
+    format: "bullets",
+    analysisSummary: "统筹发展与安全需把握三方面",
+    groups: [
+      { label: "技术转化", content: "推动标准引领" },
+      { label: "市场规范", content: "打击假冒伪劣" },
+    ],
+  });
+  assert.equal(
+    bullets,
+    "统筹发展与安全需把握三方面\n1. 技术转化：推动标准引领。\n2. 市场规范：打击假冒伪劣。",
+  );
+});

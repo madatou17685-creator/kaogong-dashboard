@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2017/q1",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "如果你是“给定资料1”中J省文化部门的一名工作人员，",
+        "role": "requirement",
+        "note": "身份限定为「J省文化部门工作人员」，制定面向全省落地的工作方案，结尾可署「J省文化厅」或对应工作机构。"
+      },
+      {
+        "text": "请你借鉴H省评选“最美基层文化人”的成功做法，",
+        "role": "scope",
+        "note": "核心经验全在资料 1 后半段（p7–p8）：主办承办单位、四大参评群体、多元报名推荐渠道、四步评审流程、四大投票媒介、名额分级表彰。"
+      },
+      {
+        "text": "拟定一份",
+        "role": "verb",
+        "note": "动词「拟定」：方案重在可操作条理清楚，结构化分块呈现「目的—组织者—范围条件—报名与评审表彰模式」。"
+      },
+      {
+        "text": "本省开展类似活动的工作方案。",
+        "role": "noun",
+        "note": "作答对象与文种为「工作方案」：须包含标题、前言、组织机制与报名评选细则。"
+      },
+      {
+        "text": "（25分）",
+        "role": "score",
+        "note": "25 分、350 字左右；要把 p7–p8 的活动机制条目一条不落压进方案里。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "借鉴H省经验拟定的J省“最美基层文化人”评选工作方案",
+      "scopeMaterialIds": ["m1"],
+      "answerForm": "official-doc",
+      "sentenceRange": [5, 7],
+      "pointCountRange": [6, 6]
+    },
+    "traps": [
+      "把大半篇幅用来概括欧阳老师写童谣、王先生写专著、小何做拼布绣、田大爷唱灯戏四个事迹（这些只是评选对象的具体事迹举例），反而漏掉 p7–p8 的主办方、四大群体、投票渠道与评审环节！",
+      "照抄原文出现“H省文化厅”“华声在线”字样——本题是「J省借鉴H省做法拟本省方案」，必须替换为本省主体与通用渠道。",
+      "写方案忘了保留「标题 + 前言 + 组织/范围条件/报名评选模式」的公文基本骨架。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q1-p2-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "本次“最美基层文化人”评选活动由H省文化厅、H省委网信办、H省报业集团主办，各市州文（体）广新局承办",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织架构借鉴：省文化厅、省委网信办、省报业集团主办，各市县区文化部门承办。"
+    },
+    {
+      "candidateId": "c-q1-p2-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "活动自2016年3月31日启动以来，共有1568名基层文化人报名，产生了热烈的社会反响",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "筹备要求：联动省市县三级并预留充足报名周期、成立组委会发动参与。"
+    },
+    {
+      "candidateId": "c-q1-p3-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "涵盖了基层文化工作者、艺术工作者、文化传承者、文化创意者四大群体",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "四大评选范围：基层文化工作者、艺术工作者、文化传承者、文化创意者。"
+    },
+    {
+      "candidateId": "c-q1-p3-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "既有80多岁默默坚守一线的老艺术家，也有20多岁走时尚路线的文艺新秀",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "不限年龄资历、覆盖老中青各阶层基层文化人。"
+    },
+    {
+      "candidateId": "c-q1-p4-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "或俯首案前，呕心沥血研究民间文化；或献身舞台，孜孜以求编演老百姓喜闻乐见的精彩节目；或走村串寨，把精神文化食粮播撒在田间地头",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "入选核心条件：长期扎根基层一线、服务群众精神文化需求并作出突出贡献。"
+    },
+    {
+      "candidateId": "c-q1-p4-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p5",
+      "quote": "培养出300多位年轻的熟练绣娘，让她们在家就实现了就业",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "影响力与实绩条件：事迹感人、群众认可、有积极社会反响与示范带动作用。"
+    },
+    {
+      "candidateId": "c-q1-p5-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p8",
+      "quote": "通过全省各市州、区县文化部门推荐以及文化工作者自荐、群众举荐等途径",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "打破自上而下单一模式，开通部门推荐、个人自荐、群众举荐及线上线下多元报名方式。"
+    },
+    {
+      "candidateId": "c-q1-p5-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p8",
+      "quote": "主办方开通了H省文化厅官方网站、文化江湖微信、微博、华声在线等网络投票渠道",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "融媒体投票渠道（替换本省名称）：官网、微信、微博及省级重点新闻网站。"
+    },
+    {
+      "candidateId": "c-q1-p6-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p8",
+      "quote": "经过专家评审、网络投票、集体决定、社会公示等环节，寻找出“最美基层文化人”候选人50名，最终评选出H省“最美基层文化人”10名、“最美基层文化人”提名奖40名",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "评选程序与名额设置：专家评审→网络投票→集体决定→社会公示；设候选人、获奖者、提名奖。"
+    },
+    {
+      "candidateId": "c-q1-p6-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "2017年1月9日晚，“最美基层文化人”颁奖典礼在H省音乐厅举行",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "宣传表彰环节：举办颁奖典礼、广泛宣传先进事迹、树立基层文化标杆。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "欧阳老师捐出自己的全部藏书和住房公积金创建“十里山留守儿童文化街”和“十里山书香文化社区”",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "单个获选人具体感人事迹细节，工作方案不应复述欧阳、王先生、田大爷的个人故事。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "利用在当地流传的“孟姜女传说”“荆河戏”等资料撰写了五部学术专著",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "个人著作成果举证细节，只需在条件中提炼为“长期奉献且有实绩影响力”。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p6",
+      "quote": "他14岁开始走上灯戏舞台，70年来坚守传承灯戏文化",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "田大爷事迹铺垫，用于论证基层文化人不限年龄即可，不可作为方案内容主体。"
+    },
+    {
+      "candidateId": "t-out-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p8",
+      "quote": "共有两千多万人次参与了投票。H省“最美基层文化人”评选活动的成功举办，引起了广泛的社会反响",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "H省既成结果数据（2000 万人次）：写本省未来方案时不能直接写成“已共有两千万人次投票”。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "工作方案规范结构",
+      "labelSource": "derived",
+      "rationale": "包含标题《J省“最美基层文化人”评选活动工作方案》、指导思想/前言、分条主体与落款。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "联办组织与推进架构",
+      "labelSource": "material",
+      "rationale": "明确J省文化厅、省委网信办、省报业集团主办，各市县文化部门承办，组建专班。",
+      "candidateIds": ["c-q1-p2-1", "c-q1-p2-2"],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "四大文化群体评选面",
+      "labelSource": "material",
+      "rationale": "涵盖基层文化工作者、艺术工作者、文化传承者、文化创意者四大群体，兼顾老中青。",
+      "candidateIds": ["c-q1-p3-1", "c-q1-p3-2"],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "扎根基层有实绩条件",
+      "labelSource": "derived",
+      "rationale": "长期扎根基层服务群众精神需求，事迹突出、群众认可、富有积极社会影响力。",
+      "candidateIds": ["c-q1-p4-1", "c-q1-p4-2"],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-q1-p5",
+      "label": "三荐报名与全媒投票",
+      "labelSource": "material",
+      "rationale": "打破自上而下，采取部门推荐、个人自荐、群众举荐，畅通官网/微信/微博投票。",
+      "candidateIds": ["c-q1-p5-1", "c-q1-p5-2"],
+      "order": 5,
+      "pointId": "q1-p5"
+    },
+    {
+      "bucketId": "b-q1-p6",
+      "label": "四步评定分级宣传",
+      "labelSource": "material",
+      "rationale": "经专家评审、网络投票、集体决定、社会公示产生获奖与提名奖，举办典礼并宣传。",
+      "candidateIds": ["c-q1-p6-1", "c-q1-p6-2"],
+      "order": 6,
+      "pointId": "q1-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "要素分条式工作方案（小马哥版）",
+      "structure": "标题 + 1 句目的前言 → 一、组织机构 二、评选范围及条件 三、评选程序与渠道 四、时间安排 五、工作要求 → 落款「J省文化厅」与日期。",
+      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "sentencePattern": "一、组织机构。由……主办，……承办。二、评选范围。面向……；三、评选程序。采取……经过……",
+      "wordCount": 342,
+      "risk": "容易直接照抄“H省”“市州文广新局”“华声在线”，答题时须转换为本省或通用表述。",
+      "bestFor": "适合各类政府评优表彰工作方案题，模块齐备、可直接照模板执行。"
+    },
+    {
+      "version": "bailu",
+      "label": "时间阶段推进式方案（白鹭版）",
+      "structure": "标题 + 按工作流程分五个阶段推进：「一、筹备阶段 二、推荐阶段 三、评选阶段 四、表彰阶段 五、保障措施」+ 落款。",
+      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "sentencePattern": "一、筹备阶段（×月）。制定方案，明确……；二、推荐阶段（×月）。打通三条渠道：……",
+      "wordCount": 348,
+      "risk": "按阶段推进时需特别注意把「条件与四大群体」稳稳放进推荐阶段，不能只顾写时间表而丢门槛条件。",
+      "bestFor": "适合需要突出「可操作性」与时序闭环的高级工作方案写法。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "关于评选“最美基层文化人”的工作方案",
+      "note": "粉笔库：方案标题 + 目的前言 + 组织/范围/模式。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "J省“最美基层文化人”评选活动工作方案",
+      "note": "小马哥：准确替换为 J 省及完整落款。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "J省“最美基层文化人”评选活动工作方案",
+      "note": "白鹭：标题与四阶段加保障推进结构。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "一、活动组织者：省文化厅、网信办、报业集团主办，各市州文（体）广新局承办。",
+      "note": "粉笔库：明确主承办机构。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "一、组织机构。由省文化厅、省委网信办、省报业集团主办，各市州文（体）广新局承办，成立评选组委会。",
+      "note": "小马哥：成立评选组委会统筹。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "明确由省文化厅、省委网信办、省报业集团主办，各市州文（体）广新局承办",
+      "note": "白鹭：纳入筹备阶段交代。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "1.评选范围：基层文化工作者、艺术工作者、文化传承者、文化创意者；",
+      "note": "粉笔库：四大群体一字不落。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "面向基层文化工作者、艺术工作者、文化传承者、文化创意者四类群体",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "覆盖基层文化工作者、艺术工作者、文化传承者、文化创意者四类群体",
+      "note": "白鹭：纳入推荐阶段。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "2.入选条件：长期从事基层文化工作，做出贡献并有影响力。",
+      "note": "粉笔库：长期+贡献+影响力。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "长期扎根基层、实绩突出、群众认可者均可参评。",
+      "note": "小马哥：补充群众认可标准。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "让欧阳老师式的坚守、小何式的传承被更多人看见。",
+      "note": "白鹭：凝练基层坚守与传承特质。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "采用线上报名、现场报名、主动邀请、部门推荐、文化工作者自荐、群众举荐等方式；",
+      "note": "粉笔库：六路报名推荐途径。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "采取部门推荐、个人自荐、群众举荐相结合",
+      "note": "小马哥：凝练三大核心推荐渠道。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "打通三条渠道：部门推荐、个人自荐、群众举荐",
+      "note": "白鹭：突出“身边人荐身边人”。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r1",
+      "quote": "2.评选环节：专家评审、网络投票、集体决定、社会公示；3.投票渠道：网站、微信、微博等；4.名额设置：候选人、获奖者、提名奖各若干名；5.宣传表彰：举办颁奖典礼，宣传先进事迹。",
+      "note": "粉笔库：环节+渠道+名额+表彰全覆盖。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r2",
+      "quote": "经专家评审、网络投票、集体决定、社会公示，评出候选人50名，最终产生“最美基层文化人”10名、提名奖40名。",
+      "note": "小马哥：明确四步环节与分级名额。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r3",
+      "quote": "专家评审看实绩，网络投票聚人气，集体决定守公正，社会公示受监督",
+      "note": "白鹭：精妙阐释四步环节各自功能。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "工作方案：含标题、制定依据前言、分条主体（组织/范围条件/报名/评选表彰）及落款「J省文化厅」，350字左右。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "标题",
+        "keywords": ["方案", "最美基层文化人"],
+        "required": true,
+        "note": "标明「J省“最美基层文化人”评选工作方案」。"
+      },
+      {
+        "label": "主承办与四大群体",
+        "keywords": ["文化厅", "网信办", "基层文化工作者", "文化创意者"],
+        "required": true,
+        "note": "主办三部门与四类参评群体必须写入，避免直接照抄“H省”。"
+      },
+      {
+        "label": "多元推荐与四步评审",
+        "keywords": ["自荐", "举荐", "专家评审", "网络投票", "公示"],
+        "required": true,
+        "note": "三荐模式与四步评审环节（专家/投票/集体决定/公示）是关键机制。"
+      },
+      {
+        "label": "落款",
+        "keywords": ["J省文化", "年"],
+        "required": false,
+        "note": "方案类结尾建议补上「J省文化厅」与日期。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "在写工作方案时去概括欧阳老师编童谣、小何绣花、田大爷唱戏的个人事迹，导致本末倒置。",
+    "照搬材料里的“H省文化厅”“华声在线”，忘记转化成面向「J省」的工作方案视角。",
+    "遗漏“部门推荐、个人自荐、群众举荐”三路报名方式或“官网/微信/微博”投票渠道。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2021/q3",
+    "jiangsu-a-2023/q3",
+    "jiangsu-a-2020/q3"
+  ]
+}

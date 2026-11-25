@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Grid3X3, Keyboard, PenTool, Send } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Grid3X3, Info, Keyboard, PenTool, Send } from "lucide-react";
 import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
+import type { SmallCheckItem } from "@/lib/shenlun-small-checks";
 import { cn } from "@/lib/cn";
 
 const GRID_PROFILE = createDefaultProfile();
@@ -27,6 +28,7 @@ export function WritingEditor({
   placeholder,
   submitLabel,
   submitting,
+  liveChecks,
   onChangeText,
   onChangeMedium,
   onSubmit,
@@ -38,6 +40,7 @@ export function WritingEditor({
   placeholder: string;
   submitLabel: string;
   submitting: boolean;
+  liveChecks?: readonly SmallCheckItem[];
   onChangeText: (text: string, charCount: number, gridCells: number) => void;
   onChangeMedium: (medium: ShenlunInputMedium) => void;
   onSubmit: (paperEstimatedChars?: number) => void;
@@ -46,6 +49,7 @@ export function WritingEditor({
   const [paperChars, setPaperChars] = useState(
     wordLimitMax ? String(Math.round(wordLimitMax * 0.9)) : "",
   );
+  const [activeCheckId, setActiveCheckId] = useState<string | null>(null);
 
   const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
   const capacity = wordLimitMax ?? 1200;
@@ -182,6 +186,57 @@ export function WritingEditor({
         </div>
       )}
 
+      {/* 小题实时体检条（确定性规则，仅提醒不判分） */}
+      {inputMedium === "keyboard" && liveChecks && liveChecks.length > 0 && (
+        <div
+          data-shenlun-live-checks
+          className="space-y-1.5 rounded-card border border-line bg-surface-2/40 px-2.5 py-2"
+        >
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="font-medium text-subtle">实时体检</span>
+            {liveChecks.map((item) => {
+              const expanded = activeCheckId === item.id;
+              const Icon =
+                item.level === "warn"
+                  ? AlertTriangle
+                  : item.level === "ok"
+                    ? CheckCircle2
+                    : Info;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    setActiveCheckId(expanded ? null : item.id)
+                  }
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 transition-colors",
+                    item.level === "warn"
+                      ? "border-warning/50 bg-warning/15 text-warning"
+                      : item.level === "ok"
+                        ? "border-positive/40 bg-positive/10 text-positive"
+                        : "border-line bg-surface text-muted hover:text-ink",
+                    expanded && "ring-1 ring-mark/60",
+                  )}
+                >
+                  <Icon className="size-3 shrink-0" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+          {(() => {
+            const activeItem = liveChecks.find((c) => c.id === activeCheckId);
+            if (!activeItem) return null;
+            return (
+              <p className="border-t border-line/60 pt-1.5 text-[11px] leading-5 text-muted">
+                {activeItem.detail}
+              </p>
+            );
+          })()}
+        </div>
+      )}
+
       {/* 主书写区 */}
       {inputMedium === "paper" ? (
         <div
@@ -276,7 +331,7 @@ export function WritingEditor({
                       ))}
                     </div>
                     {(isRuler || isLimitRow) && (
-                      <div className="flex justify-end pr-0.5 font-mono text-[10px] num text-subtle">
+                      <div className="flex justify-end pr-0.5 font-mono text-2xs num text-subtle">
                         {isLimitRow
                           ? `▲ 第 ${endCell} 格（红线 ${limit} 格）`
                           : `${endCell} 格`}

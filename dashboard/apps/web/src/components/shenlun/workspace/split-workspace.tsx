@@ -28,6 +28,7 @@ import {
   countNonSpaceChars,
   layoutShenlunText,
 } from "@/components/shenlun/workspace/writing-editor";
+import { runShenlunSmallChecks } from "@/lib/shenlun-small-checks";
 import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
 import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
 import { cn } from "@/lib/cn";
@@ -112,11 +113,15 @@ export function SplitWorkspace({
   initialData,
   migratedKeys,
   initialStage,
+  backHref = "/shenlun/practice",
+  paperQuestionStages = {},
 }: {
   question: ShenlunUnifiedQuestionProjection;
   initialData: ShenlunQuestionWorkspaceData;
   migratedKeys: readonly string[];
   initialStage?: "write" | "review" | "revise";
+  backHref?: string;
+  paperQuestionStages?: Readonly<Record<string, "submitted" | "draft" | "none">>;
 }) {
   const ws = useShenlunWorkspace({
     questionKey: question.questionKey,
@@ -166,6 +171,7 @@ export function SplitWorkspace({
   const [timerResetToken, setTimerResetToken] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [finishingExam, setFinishingExam] = useState(false);
+  const [confirmAbandonExam, setConfirmAbandonExam] = useState(false);
   const [examSavedFeedback, setExamSavedFeedback] = useState(false);
   const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
     null,
@@ -258,6 +264,36 @@ export function SplitWorkspace({
   };
 
   const wordLimitCapacity = question.wordLimit?.max ?? 1200;
+
+  const currentGridCells = useMemo(
+    () => layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount,
+    [answerText, wordLimitCapacity],
+  );
+
+  const liveChecks = useMemo(() => {
+    if (question.isEssay || inExamMode) return undefined;
+    return runShenlunSmallChecks({
+      answerText,
+      gridCells: currentGridCells,
+      wordLimitMax: question.wordLimit?.max ?? null,
+      questionType: question.questionType,
+      isShortReview: question.isShortReview,
+      prompt: question.prompt,
+      requirements: question.requirements,
+      checks: question.methodModel?.model.checks ?? null,
+    });
+  }, [
+    answerText,
+    currentGridCells,
+    inExamMode,
+    question.isEssay,
+    question.isShortReview,
+    question.methodModel,
+    question.prompt,
+    question.questionType,
+    question.requirements,
+    question.wordLimit?.max,
+  ]);
 
   const handleInsertText = (snippet: string) => {
     const trimmed = snippet.trim();
@@ -375,7 +411,7 @@ export function SplitWorkspace({
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <Link
-            href="/shenlun/practice"
+            href={backHref}
             className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
           >
             <ArrowLeft className="size-3.5" />
@@ -401,16 +437,48 @@ export function SplitWorkspace({
             elapsedSecRef={elapsedSecRef}
           />
 
-          {/* 整卷考场模式下的一键交卷（交卷前自动保存当前题未提交答卷） */}
+          {/* 整卷考场模式下的一键交卷与放弃入口 */}
           {inExamMode && (
-            <button
-              type="button"
-              disabled={finishingExam}
-              onClick={() => void handleFinishPaperExam()}
-              className="rounded-control border border-accent/50 bg-accent/15 px-2.5 py-1 font-medium text-accent hover:bg-accent/20 disabled:opacity-50"
-            >
-              {finishingExam ? "交卷保存中…" : "交卷并解锁全部复盘"}
-            </button>
+            <>
+              {confirmAbandonExam ? (
+                <div className="inline-flex items-center gap-1 rounded-control border border-negative/40 bg-negative/10 px-2 py-0.5">
+                  <span className="text-negative">确认放弃整卷模考？</span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await ws.finishPaperSession("abandon");
+                      setConfirmAbandonExam(false);
+                    }}
+                    className="rounded-[2px] bg-negative px-1.5 py-0.5 text-white"
+                  >
+                    确认放弃
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmAbandonExam(false)}
+                    className="px-1 text-muted hover:text-ink"
+                  >
+                    取消
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmAbandonExam(true)}
+                  className="rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-negative/40 hover:text-negative"
+                >
+                  放弃模考
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={finishingExam}
+                onClick={() => void handleFinishPaperExam()}
+                className="rounded-control border border-accent/50 bg-accent/15 px-2.5 py-1 font-medium text-accent hover:bg-accent/20 disabled:opacity-50"
+              >
+                {finishingExam ? "交卷保存中…" : "交卷并解锁全部复盘"}
+              </button>
+            </>
           )}
 
           {/* 阶段切换（未交卷/考场锁定期间不可偷看复盘） */}
@@ -465,6 +533,53 @@ export function SplitWorkspace({
           </div>
         </div>
       </header>
+
+      {/* 考场整卷答题卡条 */}
+      {inExamMode && question.paperQuestions && question.paperQuestions.length > 0 && (
+        <div
+          data-shenlun-exam-card
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/60 px-4 py-1.5 text-2xs"
+        >
+          <span className="font-medium text-muted">
+            整卷模考答题卡（交卷前锁定答案与透视）：
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {question.paperQuestions.map((pq) => {
+              const isCurrent = pq.questionId === question.questionId;
+              const status =
+                isCurrent && examSavedFeedback
+                  ? "submitted"
+                  : (paperQuestionStages[pq.questionKey] ?? "none");
+              return (
+                <Link
+                  key={pq.questionId}
+                  href={`/shenlun/q/${question.paperId}/${pq.questionId}`}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 font-mono transition-colors",
+                    isCurrent
+                      ? "border-mark/60 bg-mark/15 font-semibold text-mark"
+                      : status === "submitted"
+                        ? "border-positive/40 bg-positive/10 text-positive"
+                        : status === "draft"
+                          ? "border-warning/40 bg-warning/10 text-warning"
+                          : "border-line bg-surface text-muted hover:text-ink",
+                  )}
+                >
+                  Q{pq.ordinal}
+                  <span className="font-sans">
+                    {pq.isShortReview ? "短评" : pq.questionType.slice(0, 2)}
+                  </span>
+                  {status === "submitted"
+                    ? " · 已存"
+                    : status === "draft"
+                      ? " · 草稿"
+                      : ""}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* 窄屏切换条 */}
       <div className="grid grid-cols-2 border-b border-line bg-surface-2 text-xs lg:hidden">
@@ -632,6 +747,7 @@ export function SplitWorkspace({
                   isEssay={question.isEssay}
                   questionType={question.questionType}
                   isShortReview={question.isShortReview}
+                  promptText={question.prompt}
                   scaffold={scaffold}
                   annotations={ws.annotations}
                   methodModel={question.methodModel}
@@ -659,6 +775,7 @@ export function SplitWorkspace({
                       : "提交并进入对照复盘"
                 }
                 submitting={submitting}
+                liveChecks={liveChecks}
                 onChangeText={handleChangeText}
                 onChangeMedium={setInputMedium}
                 onSubmit={(chars) => void handleSubmit(chars)}

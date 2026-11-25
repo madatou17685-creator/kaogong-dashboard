@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2019/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定材料3”",
+        "role": "scope",
+        "note": "范围全锁定材料 3：咪蒙爆红及封禁（p1）、粉丝信仰与狂刷流量（p2）、Z演员学术不端曝光与知网垄断进入视野（p3）、网友两派直接争论（p4–p5）。"
+      },
+      {
+        "text": "中的“粉丝文化”引起热议，",
+        "role": "noun",
+        "note": "注意材料 3 第四段直接亮出了两种对立网友观点：一派全盘否定（「低俗文化、占用公共资源」），一派过度肯定（「揭露隐藏问题推动社会进步」）。"
+      },
+      {
+        "text": "请对网友的不同观点进行评析。",
+        "role": "verb",
+        "note": "观点评析经典结构：① 先判定两派均片面；② 辩证分析粉丝文化的正面作用与负面危害；③ 最后补齐多方引导对策（偶像/粉丝/平台/政府）。"
+      },
+      {
+        "text": "（15分）",
+        "role": "score",
+        "note": "15 分、250 字左右；正反事实依据 + 四主体治理对策要完整收齐。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "网友关于“粉丝文化”全盘否定与过度肯定两种片面观点的辩证评析及多方治理路径",
+      "scopeMaterialIds": ["m3"],
+      "answerForm": "bullets",
+      "sentenceRange": [3, 5],
+      "pointCountRange": [5, 5]
+    },
+    "traps": [
+      "盲目站队第一派网友（把粉丝文化完全定性为“低俗垃圾”），丢掉全部正面作用采分点（精神动力、揭露学术不端与资源垄断）。",
+      "花了半篇幅复述咪蒙两篇文章标题或 Z 演员“知网是什么东西”的八卦剧情，压缩了多主体对策空间。",
+      "写治理对策时只写“政府要加强监管”，漏掉「偶像自律」「粉丝理性」「平台监管（如今日头条监测封号）」三大并列主体。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q2-p1-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "粉丝文化是一个比较复杂的现象",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "总体判断一：粉丝文化具有两面复杂性，两种对立网友观点均失之偏颇、各执一端。"
+    },
+    {
+      "candidateId": "c-q2-p1-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "无论喜不喜欢，粉丝力量的崛起是谁也无法回避的一个事实",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "总体判断二：既不能因弊端全盘否定其存在，也不能因局部正面作用就盲目赞誉。"
+    },
+    {
+      "candidateId": "c-q2-p2-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "粉上一个人，就像是一种信仰，爱ta，支持ta，保护ta，并以此为动力，不断前进",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "正面作用一：为粉丝提供精神力量、助力偶像增长人气与收益。"
+    },
+    {
+      "candidateId": "c-q2-p2-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "也有网友认为：许多隐蔽未显的社会问题正是在粉丝和网友的披露下才得以暴露，粉丝文化正推动着社会不断进步",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "正面作用二（结合 p3 Z 演员事件）：围观披露客观上推动学术不端、行业垄断等隐蔽问题进入公众视野。"
+    },
+    {
+      "candidateId": "c-q2-p3-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "部分账号存在发布虚假内容，传播污文化、丧文化，贩卖焦虑情绪、骗取流量的行为",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "负面危害一：部分创作者与团队唯利是图、发布虚假信息、传播“污文化/丧文化”、贩卖焦虑。"
+    },
+    {
+      "candidateId": "c-q2-p3-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "粉丝文化就是低俗文化，明星、博主与粉丝之间相互迎合，这些内容大量占用公共资源和社会注意力",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "负面危害二：相互迎合、内容低俗、大量占用公共资源与社会注意力，扰乱网络秩序。"
+    },
+    {
+      "candidateId": "c-q2-p4-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "通过新鲜、新奇甚至出格的言行来吸引眼球是各路明星的惯常手法，但一不小心，有时也会事与愿违",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "治理主体 1+2：明星博主应加强自律传递正向价值；粉丝应理性追星、克制狂刷并积极举报。"
+    },
+    {
+      "candidateId": "c-q2-p4-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "对@才华有限青年@咪蒙等账号进行了封禁处理",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "治理主体 3（平台端）：压实平台监管责任，强化内容监测与违规封号处理。"
+    },
+    {
+      "candidateId": "c-q2-p5-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "根据相关政策法规和平台规定",
+      "role": "countermeasure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "治理主体 4（政府端）：完善网络法规政策，依法加强治理与监督执法。"
+    },
+    {
+      "candidateId": "c-q2-p5-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "多个自媒体平台也陆续宣布，永久关闭“咪蒙”“才华有限青年”账号",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "处罚刚性：对发布虚假不良信息、突破底线账号依法严厉惩处、永久关停。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "2015年初，马某在自己的公众号“咪蒙”上，发表了一篇后来被称为“始祖级”的爆款网文《致贱人：我凭什么要帮你？》",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "时间篇名叙事细节，评析题只需提炼“自媒体靠戾气粗鄙文章收割粉丝获利”。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "他晒出了自己北大某学院的博士后录取通知书，但随后又在直播中冒出了“知网是什么东西啊”的弱智发问",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "八卦具体言行细节，只需概括为“推动学术不端、资源垄断等隐蔽社会问题暴露”。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "打开微博，很多粉丝的ID都与爱豆有着千丝万缕的联系：“XXX今天穿秋裤了没有？”“我是XXX家的大可爱。”",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "微博 ID 举证细节，反映粉丝黏性与应援热度即可，不可抄进正式作答。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "现在的新闻热搜中与明星相关的内容超过一半。今天他结婚，明天她离婚，全是一地鸡毛",
+      "role": "background",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "热搜一地鸡毛举例，核心采分词已经落在后面的“大量占用公共资源和社会注意力”。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "总评双派观点失偏颇",
+      "labelSource": "derived",
+      "rationale": "首句定性：一派全盘否定不见其利，一派盲目赞誉无视其弊，均失之偏颇。",
+      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "正面精神动力与监督",
+      "labelSource": "material",
+      "rationale": "肯定积极面：提供精神动力、助偶像增人气收入、促学术不端/垄断等隐蔽问题曝光。",
+      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "负面低俗占资源乱象",
+      "labelSource": "material",
+      "rationale": "剖析危害：迎合低俗、唯利是图、散播焦虑与污/丧文化、占用公共资源扰乱网络秩序。",
+      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "偶像粉丝与平台协同",
+      "labelSource": "derived",
+      "rationale": "多元引导前三维：偶像自律传正能量、粉丝理性举报、平台强化内容审核监测。",
+      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "政府依法治网严惩处",
+      "labelSource": "derived",
+      "rationale": "治理底线：政府完善法规依法监管，严惩恶意骗流量和传播不良信息行为，兴利除弊。",
+      "candidateIds": ["c-q2-p5-1", "c-q2-p5-2"],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "表态—双面剖析—四方共治式（小马哥版）",
+      "structure": "1 句亮明两派皆偏颇 → 一层写清积极作用（精神动力+揭露问题）→ 二层写清负面危害（唯利是图+污丧文化+占资源）→ 结尾按「偶像/粉丝/平台/政府」四主体收束对策。",
+      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "sentencePattern": "两种观点均有失偏颇：……确实有积极作用：……；但负面影响不容小觑：……。因此，偶像应……；粉丝……；平台……；政府……。",
+      "wordCount": 248,
+      "risk": "对策部分四主体各写一句短语即可（约 55 字），切勿反客为主写成长篇大论。",
+      "bestFor": "适合传统双派观点评析题，逻辑顺畅、采分关键词覆盖最全。"
+    },
+    {
+      "version": "bailu",
+      "label": "逐一剖析观点一/二合理与偏颇式（白鹭版）",
+      "structure": "先破题「各执一端」→ 观点一（全盘否定）合理处 vs 偏颇处 → 观点二（全盘肯定）合理处 vs 偏颇处 → 四方协同兴利除弊。",
+      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "sentencePattern": "两种网友观点各执一端，均不全面。观点一——合理处：……；偏颇处：……。观点二——……可见……",
+      "wordCount": 265,
+      "risk": "两条观点分别拆“合理/偏颇”时注意不要把同一堆现象反复写两遍，讲究互补交代。",
+      "bestFor": "适合题干明确指出“网友不同观点”、突出逐一回应双方论据的高分结构。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "关于“粉丝文化”的两种观点，前者只看到其弊端，不见其好处；后者对“粉丝文化”赞誉过度，忽视其不良影响。两者均失之偏颇。",
+      "note": "粉笔库：一针见血点破各自盲区。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "两种观点均有失偏颇：前者只见弊端，后者赞誉过度。",
+      "note": "小马哥：极简破题。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "两种网友观点各执一端，均不全面。",
+      "note": "白鹭：总评定性。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "粉丝文化能为粉丝提供精神力量，推动其前进；帮助偶像增加人气和收入；揭露不端行为，引发大众对社会问题的关注。",
+      "note": "粉笔库：正面三点完整覆盖。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "粉丝文化确有积极作用：为粉丝提供精神力量，助偶像提升人气收入，也能通过围观披露推动学术不端、行业垄断等问题暴露。",
+      "note": "小马哥：补出学术不端与行业垄断具体例证关键词。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "粉丝与网友的围观披露，确使学术不端、行业垄断等隐蔽问题进入公众视野",
+      "note": "白鹭：回应观点二合理处。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "助长唯利是图的风气，扰乱网络秩序，渲染焦虑情绪，破坏网络理性氛围，助推虚假信息、污文化、丧文化等不良文化的传播。",
+      "note": "粉笔库：精准覆盖污文化/丧文化/焦虑/秩序。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "明星博主与粉丝相互迎合，助长唯利是图，渲染焦虑、传播污文化丧文化，占用公共资源，扰乱网络秩序。",
+      "note": "小马哥：补上“占用公共资源”。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "确实看到明星博主与粉丝相互迎合、内容低俗、占用公共资源等问题",
+      "note": "白鹭：回应观点一合理处。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "偶像应加强自律，规范自身行为，传递正确价值观；粉丝应理性追星，及时举报不良信息；平台应加强监管，规范网络行为",
+      "note": "粉笔库：偶像+粉丝+平台三方举措。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "偶像加强自律、传递正确价值观；粉丝理性追星、举报不良信息；平台加强监管",
+      "note": "小马哥：凝练前三大主体责任。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "偶像自律、粉丝理性、平台监管、政府依法治理，方能兴其利、除其弊",
+      "note": "白鹭：四方共治收束。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "政府要依法管理，严格处罚违法现象。",
+      "note": "粉笔库：政府依法管理与严惩。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "政府依法治理，严格处罚违法行为。",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "政府依法治理，方能兴其利、除其弊。",
+      "note": "白鹭：兴利除弊目标。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "观点评析题：首句明确判定两派均片面，中间正反双向剖析利弊，最后四方协同对策收束；250字左右。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "一边倒痛批粉丝文化和咪蒙“低俗毒瘤”，漏掉正面的「提供精神力量」「推动学术不端/行业垄断暴露」。",
+    "写成咪蒙和 Z 演员八卦事件复盘，忘记提炼「污文化/丧文化、贩卖焦虑、占用公共资源」等采分词。",
+    "收尾对策主体残缺，漏掉粉丝理性或平台封号审核责任。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2020/q2",
+    "jiangsu-a-2022/q2",
+    "jiangsu-a-2025/q2"
+  ]
+}

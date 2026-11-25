@@ -833,6 +833,7 @@ export function EssayStudio({
                     },
                   })}
                   externalInsertText={writeInsert}
+                  onConsumedAssembled={() => setAssembledDraft(null)}
                   onConsumedInsert={() => setWriteInsert(null)}
                   onSubmitted={(createdAttempt: ShenlunAttemptRecord) => {
                     const qk = activeItem.question.questionKey;

@@ -4,15 +4,19 @@ import {
   deleteShenlunEssayAsset,
   emptyShenlunEssayStudioSnapshot,
   emptyShenlunOverviewSnapshot,
+  emptyShenlunSmallStudioSnapshot,
   finishShenlunPaperSession,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
+  getShenlunSmallStudioSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
+  recordShenlunMicroDrill,
   saveShenlunDraft,
   saveShenlunEssayWork,
+  saveShenlunSmallWork,
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
@@ -23,6 +27,7 @@ import {
   type ShenlunAttemptMode,
   type ShenlunEssayAssetKind,
   type ShenlunInputMedium,
+  type ShenlunMicroDrillSkillKind,
   type ShenlunReviewItemKind,
   type ShenlunReviewStatus,
 } from "@kg/db";
@@ -171,6 +176,50 @@ export async function GET(request: Request): Promise<Response> {
         {
           question: loaded.data,
           drill,
+          workspace,
+        },
+        { headers: NO_STORE },
+      );
+    }
+
+    if (mode === "small") {
+      const data = withLearningReader(
+        (db) => getShenlunSmallStudioSnapshot(db),
+        emptyShenlunSmallStudioSnapshot(),
+      );
+      return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "small-item") {
+      const questionKey = str(url.searchParams.get("questionKey"));
+      const [paperId, questionId] = questionKey ? questionKey.split("/") : [];
+      if (!questionKey || !paperId || !questionId) {
+        return Response.json(
+          { error: "无效的小题 questionKey" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const loaded = await loadShenlunUnifiedQuestion(paperId, questionId);
+      if (!loaded.data || loaded.data.isEssay) {
+        return Response.json(
+          { error: loaded.error ?? "小题不存在或未就绪" },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+      const workspace = withLearningReader(
+        (db) => getShenlunQuestionWorkspaceData(db, questionKey, paperId),
+        {
+          questionKey,
+          draft: null,
+          attempts: [],
+          reviewsByAttempt: {},
+          annotations: [],
+          activePaperSession: null,
+        },
+      );
+      return Response.json(
+        {
+          question: loaded.data,
           workspace,
         },
         { headers: NO_STORE },
@@ -501,6 +550,70 @@ export async function POST(request: Request): Promise<Response> {
         deleteShenlunEssayAsset(db, id),
       );
       return Response.json({ ok: true, deleted }, { headers: NO_STORE });
+    }
+
+    if (action === "saveSmallWork") {
+      const questionKey = str(body.questionKey);
+      if (!questionKey) {
+        return Response.json(
+          { error: "缺少 questionKey" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const work = withLearningWriter((db) =>
+        saveShenlunSmallWork(db, {
+          questionKey,
+          auditJson:
+            body.auditJson === undefined
+              ? undefined
+              : typeof body.auditJson === "string"
+                ? body.auditJson
+                : null,
+          findJson:
+            body.findJson === undefined
+              ? undefined
+              : typeof body.findJson === "string"
+                ? body.findJson
+                : null,
+          bucketsJson:
+            body.bucketsJson === undefined
+              ? undefined
+              : typeof body.bucketsJson === "string"
+                ? body.bucketsJson
+                : null,
+        }),
+      );
+      return Response.json({ ok: true, work }, { headers: NO_STORE });
+    }
+
+    if (action === "recordMicroDrill") {
+      const skillKind = str(body.skillKind);
+      if (
+        skillKind !== "trap-hunt" &&
+        skillKind !== "compress" &&
+        skillKind !== "grouping" &&
+        skillKind !== "gongwen-format"
+      ) {
+        return Response.json(
+          { error: "无效的 skillKind" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const totalCount = Math.max(1, Math.round(num(body.totalCount, 1)));
+      const correctCount = Math.max(
+        0,
+        Math.min(totalCount, Math.round(num(body.correctCount, 0))),
+      );
+      const record = withLearningWriter((db) =>
+        recordShenlunMicroDrill(db, {
+          skillKind: skillKind as ShenlunMicroDrillSkillKind,
+          totalCount,
+          correctCount,
+          payloadJson:
+            typeof body.payloadJson === "string" ? body.payloadJson : null,
+        }),
+      );
+      return Response.json({ ok: true, record }, { headers: NO_STORE });
     }
 
     if (action === "migrateLegacy") {

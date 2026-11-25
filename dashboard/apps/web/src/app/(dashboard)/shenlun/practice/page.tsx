@@ -50,8 +50,16 @@ export default async function ShenlunPracticeRoute({
     );
   }
 
+  const expectedItemCounts: Record<string, number> = {};
+  for (const q of manifest.questions) {
+    expectedItemCounts[q.questionKey] =
+      q.questionType === "综合写作"
+        ? Math.max(5, q.criterionIds.length)
+        : q.pointIds.length;
+  }
+
   const overview = withLearningReader(
-    (db) => getShenlunOverviewSnapshot(db),
+    (db) => getShenlunOverviewSnapshot(db, { expectedItemCounts }),
     emptyShenlunOverviewSnapshot(),
   );
   const mm = readShenlunMethodModelManifest();
@@ -76,6 +84,19 @@ export default async function ShenlunPracticeRoute({
     | "公文写作"
     | "浙江短评"
     | "综合写作";
+  const rawStage = typeof params.stage === "string" ? params.stage : "all";
+  const initialStage = (
+    rawStage === "not-started" ||
+    rawStage === "needs-revision" ||
+    rawStage === "done"
+      ? rawStage
+      : "all"
+  ) as "all" | "not-started" | "needs-revision" | "done";
+  const rawProv = typeof params.province === "string" ? params.province : undefined;
+  const initialProvince =
+    rawProv === "all" || rawProv === "jiangsu-a" || rawProv === "zhejiang-a"
+      ? rawProv
+      : undefined;
 
   return (
     <PracticeDirectory
@@ -84,6 +105,8 @@ export default async function ShenlunPracticeRoute({
       methodModelKeys={methodModelKeys}
       initialView={initialView}
       initialType={initialType}
+      initialStage={initialStage}
+      initialProvince={initialProvince}
     />
   );
 }

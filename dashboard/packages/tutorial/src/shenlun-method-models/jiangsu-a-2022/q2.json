@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2022/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料4”中说“老一代有老一代的经验，新一代有新一代的兴趣，在鲜活的时代画板上，社会成员间的互相理解与政府的适当引导往往是最好的调色剂。”",
+        "role": "noun",
+        "note": "审句抓双核：「互相理解」（老一辈vs新一代）+「政府适当引导」；这句话就是整题的答题总框架！"
+      },
+      {
+        "text": "请结合给定资料4、5，",
+        "role": "scope",
+        "note": "范围横跨资料 4（小胡父子电竞职业冲突）与资料 5（人社部发布新职业大典、新兴行业增设职称制度）。"
+      },
+      {
+        "text": "谈谈你的理解和认识。",
+        "role": "verb",
+        "note": "综合分析：必须先亮明总体阐释（为何有矛盾、如何解决），再分「冲突现状 → 相互理解 → 政府引导 → 结语」展开。"
+      },
+      {
+        "text": "（20分）",
+        "role": "score",
+        "note": "20 分、250 字左右；5 个采分点必须吃透资料 5 两项具体政策举措。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "新职业引发代际职业观差异的原因与化解路径（互相理解+政府引导）",
+      "scopeMaterialIds": ["m4", "m5"],
+      "answerForm": "bullets",
+      "sentenceRange": [4, 6],
+      "pointCountRange": [5, 5]
+    },
+    "traps": [
+      "把重心全耗在资料 4 EDG 夺冠热闹和小胡父子吵架剧情，几乎没写资料 5 的「职业分类大典 + 新兴职业职称评审」。",
+      "只写“老一代应该理解年轻人”，漏掉了“新一代也要提升能力、讲清职业社会价值并与长辈沟通”。",
+      "空喊“政府要加强宣传引导”，没有精准写出「纳入职业分类大典」「增设职称系列/破除唯学历资历」两大实招。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q2-p1-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "新职业的不断出现也在呼唤传统就业观念的升级",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "总括定位：新职业呼唤传统就业观念升级，代际差异须主动化解。"
+    },
+    {
+      "candidateId": "c-q2-p1-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "社会飞速发展，职业的内涵在不断延伸",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "背景阐释：社会发展与职业内涵延伸导致两代人认知错位。"
+    },
+    {
+      "candidateId": "c-q2-p2-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "打游戏不就是玩吗？这能有什么前途，我看就是不务正业！说出去我都觉得丢人！",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "冲突现状：老一代以传统经验否定新职业，视之为不务正业。"
+    },
+    {
+      "candidateId": "c-q2-p2-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "最后，高考和电竞两头都落空了",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "冲突后果：父子阻挠与对立引发家庭矛盾、耽误青年成长。"
+    },
+    {
+      "candidateId": "c-q2-p3-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p10",
+      "quote": "我要告诉他，我所选择的，也是个有社会价值、有未来的职业",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "相互理解（新一代）：认识职业要求并主动向长辈沟通规划与社会价值。"
+    },
+    {
+      "candidateId": "c-q2-p3-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "老一代有老一代的经验，新一代有新一代的兴趣，在鲜活的时代画板上，社会成员间的互相理解与政府的适当引导往往是最好的调色剂",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "相互理解核心：老一代与时俱进包容兴趣，新一代认真沟通消除疑虑。"
+    },
+    {
+      "candidateId": "c-q2-p4-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "这些新收录的职业和工种，基本上对应着时下热门的行业，既反映着就业方向的重大变化，也体现着政府服务的与时俱进",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "政府引导一：动态更新《职业分类大典》，及时收录新职业、确认官方身份。"
+    },
+    {
+      "candidateId": "c-q2-p4-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "弱化学历、资历等要求，突出人才在专业领域取得的业绩、成果和行业认可度，实行“干什么，评什么”",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "政府引导二：在新兴领域增设职称系列，量身定制评审标准、弱化学历资历。"
+    },
+    {
+      "candidateId": "c-q2-p5-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p10",
+      "quote": "职业竞技跟打游戏完全是两回事，不仅需要天赋和苦练，还需要良好的心态和沟通能力",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "收束落脚（青年）：理性评估兴趣与能力，苦练本领、承担社会责任。"
+    },
+    {
+      "candidateId": "c-q2-p5-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "形成人才促进产业发展，产业发展又促进人才发展的良好生态",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "收束落脚（社会产业）：各方协同尊重职业选择，实现人才与产业双向互促。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "网友A：央视新闻第一时间发文祝贺，太牛了！短短半小时，点赞数量就超过了180万",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "网络热度细节：EDG 夺冠点赞数据属于引入热场，不直接构成理解认识。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p9",
+      "quote": "至于学校里电子竞技的实训课，也只是为了熟悉各款游戏运营方面的课程，比如营销、解说、直播、数据分析等等",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "课程清单细节：了解电竞≠单纯打游戏即可，不需要罗列各门课名称。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "第一次在朋友圈看到这个消息，果壳网首席执行官嵇先生眼前一亮，马上打电话让公司的HR去打听具体情况",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "人物叙事细节：姬十三打听职称的过程不必抄，重点在「增设科学传播专业职称」。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "据《2021年中国电竞行业研究报告》，电竞市场规模预计到2022年将增长至1843.3亿元",
+      "role": "background",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "具体预测产值数字，只需提炼出“新职业行业前景广阔、已获社会认可”即可。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "总括定位职业观差异",
+      "labelSource": "material",
+      "rationale": "开篇点题：新职业涌现引发代际职业观差异，呼唤理解与引导共同化解。",
+      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "认知冲突致矛盾对立",
+      "labelSource": "material",
+      "rationale": "指出老一辈以旧经验视新职业为不务正业、阻挠择业，导致家庭矛盾。",
+      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "两代成员相向理解",
+      "labelSource": "material",
+      "rationale": "老一代转变观念包容新兴趣；新一代讲清职业规划与社会价值、主动沟通。",
+      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "政府入典与职称引导",
+      "labelSource": "material",
+      "rationale": "政府及时将新职业纳入职业分类大典，并在新兴领域增设重业绩的职称系列。",
+      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "青年筑基与产业互促",
+      "labelSource": "material",
+      "rationale": "收束结语：青年提升专业能力担起责任，全社会共育新职业良性生态。",
+      "candidateIds": ["c-q2-p5-1", "c-q2-p5-2"],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "总分总三段解析式（小马哥版）",
+      "structure": "1 句总括点明代际差异需要理解与引导 → 一、冲突源于认知错位；二、理解需要双向奔赴；三、引导关键在政府（大典+职称）→ 1 句结尾呼吁尊重新职业。",
+      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "sentencePattern": "这句话指出……；一、冲突源于……；二、理解需要……；三、引导关键在……；因此……",
+      "wordCount": 276,
+      "risk": "中段解释“双向理解”与“政府举措”务必紧贴资料 4–5 原词，不要写泛化议论。",
+      "bestFor": "适合所有言论阐释类综合分析题，逻辑起承转合极清晰。"
+    },
+    {
+      "version": "bailu",
+      "label": "主体双维+例证收束式（白鹭版）",
+      "structure": "先破题 → 「社会成员层面」（老一代转变+新一代沟通，嵌入小胡父子微缩例证）→ 「政府层面」（职业大典+职称指挥棒）→ 一句点睛。",
+      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "sentencePattern": "社会成员层面——老一代……；新一代……；政府层面——……，以“指挥棒”促进……",
+      "wordCount": 268,
+      "risk": "若嵌入小胡案例必须控制在半句内点透教训，切忌把对话故事写成叙事段。",
+      "bestFor": "适合题干直接给出「社会成员+政府」两个主体的分析题，结构天然对称。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "这句话指随着社会发展，新职业不断涌现，产生职业观念代际差异，需要积极解决",
+      "note": "粉笔库：总括句直接阐释题干名言。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "这句话指出新职业带来职业观念代际差异，需靠理解与引导化解",
+      "note": "小马哥：一句话点透核心解法。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "这句话点明新职业引发的观念代际差异，需以理解与引导化解",
+      "note": "白鹭：同上。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "1.职业观念的冲突表现在：长辈不理解新职业的工作内容，认为新职业是不务正业、没有前途，阻挠年轻人择业，引发家庭冲突",
+      "note": "粉笔库：点出认知不理解与阻挠矛盾。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "老一代以传统经验看待新职业，视电竞等为不务正业，阻挠子女择业，引发家庭矛盾",
+      "note": "小马哥：保留“不务正业”。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "小胡父亲视电竞为“不务正业”，致父子冲突、两头落空，说明以旧经验否定新兴趣只会两败俱伤",
+      "note": "白鹭：凝练案例教训。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "2.这需要两代人相互理解：老一代人要与时俱进，转变传统就业观念，理解包容新一代选择；新一代人明确所选职业的社会价值和发展前景，跟长辈深入沟通，消除疑虑",
+      "note": "粉笔库：老一辈与新一代双向责任齐全。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "老一代应与时俱进、包容新选择；新一代应讲清职业的社会价值与发展前景，以规划消除疑虑",
+      "note": "小马哥：浓缩为双向奔赴。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "新一代要主动沟通：小胡认清电竞需天赋、苦练、心态与协作，立志做电竞教育并向父亲说明职业价值，说明用事实与规划才能赢得理解",
+      "note": "白鹭：具体化新一代行动。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "将新兴职业纳入国家职业分类大典，及时反映就业方向变化；探索新兴职业职称制度，评审中取消非必要限制，突出专业成绩，实现人才和产业双向促进",
+      "note": "粉笔库：紧扣资料 5 两项核心制度举措。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "将新职业纳入职业分类大典，反映就业方向变化；在新兴领域增设职称系列，弱化学历资历、突出业绩贡献，形成人才与产业互促的生态",
+      "note": "小马哥：精准保留“弱化学历资历、突出业绩”。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "政府层面——做好引导：将新职业纳入职业分类大典，反映就业方向变化；在新兴领域增设职称系列，弱化学历资历、突出业绩，以“指挥棒”促进人才与产业互促",
+      "note": "白鹭：突出职称“指挥棒”词根。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "总之，年轻人在选择职业时，要积极承担社会责任，不断提升能力，做出贡献",
+      "note": "粉笔库：结论落回青年自身担当与能力。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "因此，社会多一分理解、政府多一分引导，新职业才能获得应有尊重",
+      "note": "小马哥：回扣题干“调色剂”。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "故代际多一分理解、政府多一分引导，新职业才能被看见、被尊重",
+      "note": "白鹭：简洁点题收尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "综合分析：必须先一句总括阐释题干名言，再从「冲突—双向理解—政府引导（大典+职称）」分层写；250字左右。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "全篇只绕着小胡打电竞、考职院和 EDG 夺冠写资料 4，漏掉资料 5 最硬核的「职业分类大典 + 职称系列改革」。",
+    "在「互相理解」里只顾批老一辈太固执，漏掉青年自己也要靠规划与社会价值主动沟通。",
+    "漏写开篇总括阐释句，直接开始“1. 父母要理解 2. 政府要引导”，降格成提出对策题。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2021/q2",
+    "jiangsu-a-2020/q2",
+    "jiangsu-a-2024/q2"
+  ]
+}

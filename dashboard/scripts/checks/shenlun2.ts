@@ -6,17 +6,28 @@ import {
   deleteShenlunEssayAsset,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
+  getShenlunSmallStudioSnapshot,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
   openLearningWriter,
+  recordShenlunMicroDrill,
   saveShenlunDraft,
   saveShenlunEssayWork,
+  saveShenlunSmallWork,
   submitShenlunAttempt,
   upsertShenlunEssayAsset,
   upsertShenlunReview,
 } from "../../packages/db/src/index.ts";
 import { readShenlunBankManifest, readShenlunBankQuestion } from "../../packages/tutorial/src/shenlun-bank-io.ts";
-import { readShenlunMethodModelManifest } from "../../packages/tutorial/src/shenlun-method-model-io.ts";
+import {
+  readShenlunMethodModel,
+  readShenlunMethodModelManifest,
+} from "../../packages/tutorial/src/shenlun-method-model-io.ts";
+import { auditShenlunMethodModel } from "../../packages/tutorial/src/shenlun-method-model-audit.ts";
+import {
+  SHENLUN_METHOD_LESSONS,
+  getMicroPracticeBlocks,
+} from "../../packages/tutorial/src/shenlun-method/index.ts";
 import {
   SHENLUN_EXPRESSION_THEMES,
   SHENLUN_PHRASE_CONVERSIONS,
@@ -30,6 +41,7 @@ import {
 import { SHENLUN_ESSAY_DRILLS } from "../../packages/tutorial/src/shenlun-essay-drills.ts";
 import { diffShenlunDrafts } from "../../apps/web/src/lib/shenlun2-diff.ts";
 import { buildShenlunAiGradingPrompt } from "../../apps/web/src/lib/shenlun2-prompt.ts";
+import { runShenlunSmallChecks } from "../../apps/web/src/lib/shenlun-small-checks.ts";
 import type { ShenlunUnifiedQuestionProjection } from "../../apps/web/src/lib/shenlun2-types.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
@@ -429,6 +441,168 @@ function checkSL215(): CheckResult {
   return pass("大作文工坊第 3 步复用 WritingEditor + DiagnosisPanel，成文直入 shenlun_attempts");
 }
 
+function checkSL216(): CheckResult {
+  if (SHENLUN_PHRASE_CONVERSIONS.length < 60 || SHENLUN_EXPRESSION_THEMES.length < 8) {
+    return fail(
+      "SL2-16",
+      "小题高频规范词库扩容未达标",
+      `count=${SHENLUN_PHRASE_CONVERSIONS.length}, themes=${SHENLUN_EXPRESSION_THEMES.length}`,
+    );
+  }
+  const checks = runShenlunSmallChecks({
+    answerText: "综上所述，随着进一步大力推进工作，取得了以下显著成效：1. 举办培训。",
+    gridCells: 36,
+    wordLimitMax: 250,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "概括成效，不超过250字。",
+    requirements: [],
+    checks: {
+      summarySentence: "forbidden",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 45,
+      formRequirement: "一段话",
+      waterWords: ["随着", "进一步", "大力"],
+    },
+  });
+  const ids = new Set(checks.map((c) => c.id));
+  if (!ids.has("summary-cap-warn") || !ids.has("water-words")) {
+    return fail("SL2-16", "小题实时确定性体检规则未触发预期提醒", [...ids].join(","));
+  }
+  return pass(
+    `小题实时体检规则生效且规范词库已扩充至 ${SHENLUN_PHRASE_CONVERSIONS.length} 条 / ${SHENLUN_EXPRESSION_THEMES.length} 主题`,
+  );
+}
+
+function checkSL217(): CheckResult {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-sl2-v5-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    // v1 无新表只读容错
+    const v1 = new DatabaseSync(file);
+    v1.exec(`CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+    v1.close();
+    const ro = new DatabaseSync(file, { readOnly: true });
+    const emptySnap = getShenlunSmallStudioSnapshot(ro);
+    ro.close();
+    if (
+      Object.keys(emptySnap.workByQuestion).length !== 0 ||
+      emptySnap.microDrills.length !== 0
+    ) {
+      return fail("SL2-17", "v1 只读回退空快照异常");
+    }
+
+    const db = openLearningWriter(file);
+    saveShenlunSmallWork(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      auditJson: JSON.stringify({ checked: true }),
+      findJson: JSON.stringify({ checked: true }),
+      bucketsJson: JSON.stringify({ format: "one-paragraph", groups: [] }),
+    });
+    recordShenlunMicroDrill(db, {
+      skillKind: "trap-hunt",
+      totalCount: 5,
+      correctCount: 4,
+      payloadJson: JSON.stringify({ roundSeed: 0 }),
+    });
+    const snap = getShenlunSmallStudioSnapshot(db);
+    db.close();
+    if (!snap.workByQuestion["jiangsu-a-2025/q1"] || snap.microDrills.length !== 1) {
+      return fail("SL2-17", "learning.db v5 小题工作台或微练读写失败");
+    }
+    return pass("learning.db v5 小题四步档案与子技能微练读写及 v1 只读回退通过");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function checkSL218(): CheckResult {
+  const required = [
+    "apps/web/src/app/(dashboard)/shenlun/xiaoti/page.tsx",
+    "apps/web/src/components/shenlun/xiaoti/xiaoti-studio.tsx",
+    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-audit.tsx",
+    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-find.tsx",
+    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-group.tsx",
+    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-write.tsx",
+    "apps/web/src/components/shenlun/xiaoti/xiaoti-micro-drill-panel.tsx",
+  ];
+  for (const p of required) {
+    if (!fs.existsSync(rel(p))) {
+      return fail("SL2-18", "小题专项工坊路由或组件缺失", p);
+    }
+  }
+  const navCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/shenlun-nav.tsx"),
+    "utf8",
+  );
+  const writeCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/xiaoti/xiaoti-step-write.tsx"),
+    "utf8",
+  );
+  if (!navCode.includes('key: "xiaoti"') || !navCode.includes("/shenlun/xiaoti")) {
+    return fail("SL2-18", "ShenlunNav 六格导航未接入小题专项");
+  }
+  if (!writeCode.includes("WritingEditor") || !writeCode.includes("DiagnosisPanel")) {
+    return fail("SL2-18", "小题第 4 步未复用 WritingEditor + DiagnosisPanel");
+  }
+  return pass("/shenlun/xiaoti 路由、六格顶栏导航及统一作答复盘组件复用就绪");
+}
+
+function checkSL219(): CheckResult {
+  const bank = readShenlunBankManifest();
+  const mm = readShenlunMethodModelManifest();
+  if (!bank.data || !mm.data) {
+    return fail("SL2-19", "题库或方法模型 manifest 不可读");
+  }
+  const smallQuestions = bank.data.questions.filter(
+    (q) => q.questionType !== "综合写作",
+  );
+  const modelKeySet = new Set(mm.data.models.map((m) => m.questionKey));
+  const missing = smallQuestions
+    .filter((q) => !modelKeySet.has(q.questionKey))
+    .map((q) => q.questionKey);
+  if (smallQuestions.length !== 32 || mm.data.models.length !== 32 || missing.length > 0) {
+    return fail(
+      "SL2-19",
+      "小题方法模型未实现 32/32 全覆盖",
+      `small=${smallQuestions.length}, models=${mm.data.models.length}, missing=${missing.join(",")}`,
+    );
+  }
+
+  let hardTotal = 0;
+  for (const entry of mm.data.models) {
+    const modelRes = readShenlunMethodModel(entry.paperId, entry.questionId);
+    const qRes = readShenlunBankQuestion(entry.paperId, entry.questionId);
+    if (!modelRes.data || !qRes.data) {
+      return fail("SL2-19", "模型或题库读取失败", entry.questionKey);
+    }
+    const audit = auditShenlunMethodModel(modelRes.data.model, qRes.data);
+    hardTotal += audit.hardIssueCount;
+  }
+  if (hardTotal > 0) {
+    return fail("SL2-19", "32 份方法模型存在 hard 审计错误", `hard=${hardTotal}`);
+  }
+
+  const part2 = SHENLUN_METHOD_LESSONS.filter((l) => l.partId === "questions");
+  const gongwenLesson = part2.find((l) => l.slug === "07-gongwen-blueprint");
+  const matrix = gongwenLesson?.blocks.find((b) => b.type === "gongwen-matrix");
+  const genreCount = matrix && "genres" in matrix ? matrix.genres.length : 0;
+  const totalMicro = SHENLUN_METHOD_LESSONS.reduce(
+    (sum, lesson) => sum + getMicroPracticeBlocks(lesson).length,
+    0,
+  );
+  if (part2.some((l) => l.blocks.length < 4) || genreCount < 8 || totalMicro < 18) {
+    return fail(
+      "SL2-19",
+      "方法手册第 2 篇小题实战扩充未达标",
+      `genres=${genreCount}, totalMicro=${totalMicro}`,
+    );
+  }
+  return pass(
+    `全部 32 道小题方法模型 100% 覆盖（hard=0），第 2 篇公文图谱 ${genreCount} 文种、微判别共 ${totalMicro} 题`,
+  );
+}
+
 export const shenlun2Group: CheckGroup = {
   prefix: "SL2",
   label: "申论 2.0 精练工坊",
@@ -448,5 +622,9 @@ export const shenlun2Group: CheckGroup = {
     { id: "SL2-13", name: "大作文冲刺素材库与 11 题拆题", run: async () => checkSL213() },
     { id: "SL2-14", name: "learning.db v3 大作文工作台读写", run: async () => checkSL214() },
     { id: "SL2-15", name: "大作文成文与题库复盘同源", run: async () => checkSL215() },
+    { id: "SL2-16", name: "小题确定性实时体检与 60+ 规范词库", run: async () => checkSL216() },
+    { id: "SL2-17", name: "learning.db v5 小题工作流与微练持久化", run: async () => checkSL217() },
+    { id: "SL2-18", name: "/shenlun/xiaoti 工坊与六格顶栏收敛", run: async () => checkSL218() },
+    { id: "SL2-19", name: "32 道小题方法模型全覆盖与方法手册扩充", run: async () => checkSL219() },
   ],
 };

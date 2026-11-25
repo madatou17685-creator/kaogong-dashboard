@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2023/q3",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "假如你是“给定资料6”中Y市文明办的一名工作人员，",
+        "role": "requirement",
+        "note": "明确身份是「Y市文明办工作人员」，结尾落款写「Y市文明办」，口吻亲民又有组织动员力。"
+      },
+      {
+        "text": "请你为即将举办的“微视频大赛”",
+        "role": "scope",
+        "note": "材料全锁定资料 6；大赛名称为「清风廉韵」微视频大赛，切忌把所有宣传载体混作一团。"
+      },
+      {
+        "text": "拟写",
+        "role": "verb",
+        "note": "动作是「拟写启事」：属于公开动员类应用文，结构重在把“谁能参加—拍什么—怎么拍—怎么投—怎么评展”交代清晰。"
+      },
+      {
+        "text": "一则微视频作品征集启事。",
+        "role": "noun",
+        "note": "文种锁定「征集启事」：必须带标题、缘由/导语、征集主体条目以及发文落款。"
+      },
+      {
+        "text": "（20分）",
+        "role": "score",
+        "note": "20 分、350 字左右；格式要素与四大正文要点共同构成 5 个采分点。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "“清风廉韵”微视频大赛作品征集启事",
+      "scopeMaterialIds": ["m6"],
+      "answerForm": "official-doc",
+      "sentenceRange": [5, 7],
+      "pointCountRange": [5, 5]
+    },
+    "traps": [
+      "花大量篇幅复述示例《棋局人生 勿忘初心》的象棋博弈和“红衣美女心魔”剧情，仅需注明「参考作品」片名即可。",
+      "把市妇联“最美清廉家庭”、教育局“廉情寄语”误写成此次征集活动的内容（它们只是过往经验，本次三部门联办的主题是微视频大赛）。",
+      "漏写微视频载体自带硬指标：时长 30 秒—10 分钟、终端（PC/手机/DV 等）、形态（纪录短片/动画/动漫等）。",
+      "忘记启事必备的落款单位（Y市文明办）或时间/联系方式占位符。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q3-p2-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "如何用现代方式来讲好廉政故事",
+      "role": "meaning",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "大赛核心初衷：顺应微视频兴起，用新时代新方式讲好廉政/廉洁故事。"
+    },
+    {
+      "candidateId": "c-q3-p2-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "廉文化又是社会主义核心价值观的重要组成部分",
+      "role": "meaning",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "活动价值高度：廉文化源远流长，是社会主义核心价值观重要组成部分。"
+    },
+    {
+      "candidateId": "c-q3-p3-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "决定由Y市文明办、市妇联、市教育局牵头，在新年来临之际举办一次以“清风廉韵”为主题的微视频大赛活动",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "主办方、时间节点与活动主题：三部门联合于新年之际办“清风廉韵”微视频大赛。"
+    },
+    {
+      "candidateId": "c-q3-p3-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "面向全体市民征集作品并进行评比，鼓励参赛者用独具创意的方式讲述古今廉洁故事",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "征集对象与内容导向：面向全体市民，创意讲述古今廉洁故事。"
+    },
+    {
+      "candidateId": "c-q3-p4-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "由个体通过PC、手机、摄像头、DV等多种视频终端摄录",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "拍摄设备门槛：PC、手机、摄像头、DV 等多种终端均可，降低门槛。"
+    },
+    {
+      "candidateId": "c-q3-p4-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "短则30秒，长的一般在10分钟以内",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "时长规定：控制在 30 秒至 10 分钟内。"
+    },
+    {
+      "candidateId": "c-q3-p4-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "形态多样，有纪录短片、DV短片、动画、动漫等",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "体裁形态：纪录短片、DV短片、动画、动漫等多种形态。"
+    },
+    {
+      "candidateId": "c-q3-p5-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "该视频在廉政教育基地平台上广泛传播，经“廉洁人家”公众号展播后累计播放超过50000+",
+      "role": "effect",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "后续展播平台与效果支撑：优秀作品可通过教育基地平台及“廉洁人家”公众号展播。"
+    },
+    {
+      "candidateId": "c-q3-p5-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "活动计划以《棋局人生 勿忘初心》微视频为示例",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "参考标杆：附《棋局人生 勿忘初心》作示范引导。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "在双方博弈中，棋子“金钱”吃掉了棋子“良知”，棋子“权力”吃掉了棋子“廉洁”，而躲在后面的红衣美女“心魔”则露出诡异的笑",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体剧情复述：示例视频的画面情节不应写进征集启事正文，仅提片名作参考即可。"
+    },
+    {
+      "candidateId": "t-out-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "如市妇联开展的“最美清廉家庭”评选、教育局开展的“廉情寄语我来嘱”等活动深受群众好评",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "既往无关活动：此为各部门以前办过的其他活动，不是本次微视频征集内容。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "试着制作了这部3分28秒的作品，没想到这么受欢迎",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "个人制作感言：胡干部个人感受与 3 分 28 秒播放花絮不属于启事硬规定。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "“每个人都是生活的导演”“把自己对世界的新鲜感受说出来”",
+      "role": "background",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "一般性网络科普语录，若照搬会冲淡“清风廉韵”的廉洁主题针对性。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q3-p1",
+      "label": "标题导语与落款",
+      "labelSource": "derived",
+      "rationale": "征集启事标准格式：居中有力标题 + 缘由导语 + 分条正文 + 落款单位「Y市文明办」及日期。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q3-p1"
+    },
+    {
+      "bucketId": "b-q3-p2",
+      "label": "传承廉文化目的",
+      "labelSource": "material",
+      "rationale": "点明廉文化价值，响应以新时代新方式讲好廉洁故事、传递清风正气的目的。",
+      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "order": 2,
+      "pointId": "q3-p2"
+    },
+    {
+      "bucketId": "b-q3-p3",
+      "label": "联办主体与对象",
+      "labelSource": "material",
+      "rationale": "明确文明办/妇联/教育局三部门联办、征集时间与「全体市民」对象及创意主题。",
+      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "order": 3,
+      "pointId": "q3-p3"
+    },
+    {
+      "bucketId": "b-q3-p4",
+      "label": "时长形态与终端",
+      "labelSource": "material",
+      "rationale": "交代作品要求：紧扣廉洁主题有教育意义、30秒–10分钟、多终端摄录、形态多样及原创。",
+      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2", "c-q3-p4-3"],
+      "order": 4,
+      "pointId": "q3-p4"
+    },
+    {
+      "bucketId": "b-q3-p5",
+      "label": "示范评比与展播",
+      "labelSource": "material",
+      "rationale": "列明示例《棋局人生 勿忘初心》、投稿方式（邮箱/联系人占位）、专家评审及公众号展播。",
+      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "order": 5,
+      "pointId": "q3-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "规范公文分条式（小马哥版）",
+      "structure": "标题 + 缘由导语 + 一至七条分项说明（主题/时间/对象/要求/参考/投稿/评奖展播）+ 右下角落款日期。",
+      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5"],
+      "sentencePattern": "一、征集对象：……；四、作品要求：紧扣……；时长……；可用……摄录；七、评选展播：……",
+      "wordCount": 334,
+      "risk": "分条项目较多时每条宜精简在 1–2 句，避免条目零碎超字。",
+      "bestFor": "适合考场常规征集启事/公告类题目，格式工整、阅卷老师一眼扫全所有采分条目。"
+    },
+    {
+      "version": "bailu",
+      "label": "Q&A 传播动员式（白鹭版）",
+      "structure": "标题 + 导语引入 → 用「一、谁能参加 / 二、拍什么 / 三、怎么拍 / 四、怎么投 / 五、有何收获」五步设问组织，兼顾亲和力与完备信息。",
+      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5"],
+      "sentencePattern": "一、谁能参加：……；二、拍什么：……；三、怎么拍：……；四、怎么投：……；五、有何收获：……",
+      "wordCount": 318,
+      "risk": "语气不可过于随意口语，仍要保持「市文明办」的公信力并带齐落款日期。",
+      "bestFor": "适合面向全体市民征稿的宣传类应用文，易读性与动员感最强。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r1",
+      "quote": "Y市“清风廉韵”微视频大赛作品征集启事",
+      "note": "粉笔版：标题点明主办城市、主题与文种。"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r2",
+      "quote": "Y市“清风廉韵”微视频大赛作品征集启事",
+      "note": "小马哥版：完整标题与文尾署名。"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r3",
+      "quote": "Y市“清风廉韵”微视频大赛作品征集启事",
+      "note": "白鹭版：标题与导语、落款齐全。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r1",
+      "quote": "我市特举办“清风廉韵”微视频大赛，鼓励市民用现代方式来讲好古今廉政故事",
+      "note": "粉笔版：现代方式讲廉政故事。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r2",
+      "quote": "为用新时代新方式讲好廉洁故事、传递清风正气",
+      "note": "小马哥版：点明举办目的。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r3",
+      "quote": "廉文化源远流长，是社会主义核心价值观的重要组成部分",
+      "note": "白鹭版：由廉文化价值导入。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r1",
+      "quote": "三、征集对象：全体市民",
+      "note": "粉笔版：明确全体市民对象与联办单位。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r2",
+      "quote": "Y市文明办、市妇联、市教育局决定联合举办“清风廉韵”微视频大赛，现面向全体市民征集作品",
+      "note": "小马哥版：三部门联办 + 面向全体市民。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r3",
+      "quote": "一、谁能参加：全体市民，无论年龄职业，只要您有创意、有故事",
+      "note": "白鹭版：面向全体市民的动员语气。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r1",
+      "quote": "2.作品时长上，控制在30秒~10分钟内；3.视频内容上，要发人深省，具有深刻的教育意义；4.作品形态上，包括但不限于纪录短片、DV短片、动画、动漫等",
+      "note": "粉笔版：覆盖终端、时长、内容、形态四项硬参数。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r2",
+      "quote": "四、作品要求：内容紧扣廉洁主题，发人深省、教育意义强；时长30秒至10分钟；形态包括纪录短片、DV短片、动画、动漫等；可用PC、手机、摄像头、DV等终端摄录，须为原创",
+      "note": "小马哥版：把材料里散落的拍摄指标一次性聚齐。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r3",
+      "quote": "三、怎么拍：时长30秒至10分钟；纪录短片、DV短片、动画、动漫等形式不限；手机、相机、DV均可拍摄，作品须原创",
+      "note": "白鹭版：凝练拍摄要求。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r1",
+      "quote": "五、参考作品：微视频《棋局人生 勿忘初心》\n六、投稿方式：发送至投稿邮箱xxxxx@xxxxx.com",
+      "note": "粉笔版：给示例作品与投稿方式。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r2",
+      "quote": "七、评选奖励：组织专家评审，评选优秀作品并予以奖励，择优在市级平台展播",
+      "note": "小马哥版：专家评审与市级平台展播。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r3",
+      "quote": "五、有何收获：专家评审、择优展播、颁发奖励，让好作品被更多人看见",
+      "note": "白鹭版：激励反馈机制。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 60,
+    "formRequirement": "征集启事：350字左右，必须含标题、导语、征集核心条目与「Y市文明办」落款。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "标题",
+        "keywords": ["征集启事", "启事", "清风廉韵"],
+        "required": true,
+        "note": "必须有明确的「征集启事」标题。"
+      },
+      {
+        "label": "导语缘由",
+        "keywords": ["举办", "征集", "廉", "故事"],
+        "required": true,
+        "note": "先说明三部门联办目的及邀请背景，再引出分项条款。"
+      },
+      {
+        "label": "征集参数（时长/形态/邮箱）",
+        "keywords": ["30秒", "10分钟", "全体市民", "邮箱", "@"],
+        "required": true,
+        "note": "材料明确给定的时间、对象、时长、体裁及投稿占位符不可缺失。"
+      },
+      {
+        "label": "落款",
+        "keywords": ["文明办", "年"],
+        "required": true,
+        "note": "启事末尾应写落款「Y市文明办」与日期占位（无需“各位市民：”称谓也可，加了亦合理）。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "大段复述示例短片《棋局人生 勿忘初心》的棋盘和“心魔”剧情，直接丢分。",
+    "错把市妇联“最美清廉家庭”等既往活动写进本次征集范畴。",
+    "只写了“欢迎大家踊跃投稿”，漏掉材料 4 给出的 30 秒–10 分钟、终端、形态硬条件。",
+    "漏写标题或落款单位（Y市文明办），导致公文格式分丢失。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2022/q3",
+    "jiangsu-a-2025/q3",
+    "jiangsu-a-2024/q3"
+  ]
+}

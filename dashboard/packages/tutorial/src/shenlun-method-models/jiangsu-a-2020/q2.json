@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2020/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料2”",
+        "role": "scope",
+        "note": "材料全锁定资料 2：前半段（p1–p4）写青年网络公益身份与张先生，后半段（p5–p7）写“风口潮人”小胡三次跳槽。"
+      },
+      {
+        "text": "中的张先生与小胡通过自身在互联网世界的经历，总结出各自的职业观，",
+        "role": "noun",
+        "note": "明确有两个具体评价对象：「张先生」+「小胡」，且先要简点各自的观点内容，切忌混淆二人。"
+      },
+      {
+        "text": "请对他们的职业观分别进行评析。",
+        "role": "verb",
+        "note": "动词「分别评析」：必须各自辩证剖析（既肯定积极合理一面，也剖析局限偏颇一面），最后再给 1 句总体结论。"
+      },
+      {
+        "text": "（15分）",
+        "role": "score",
+        "note": "15 分、250 字左右；正反评价须均衡落地，不能一味批判或一味点赞。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "张先生与小胡各自互联网职业观的合理性与局限性辩证评析",
+      "scopeMaterialIds": ["m2"],
+      "answerForm": "bullets",
+      "sentenceRange": [3, 5],
+      "pointCountRange": [4, 4]
+    },
+    "traps": [
+      "把整道题答成对两人做法的单一批判（全盘否定张先生与小胡），忽略材料前面大幅篇幅在肯定“做好事、时间价值最大化、敢试新行业”。",
+      "把“91.9% 青年利用业余时间做公益（小周、小孔、小马）”混同成张先生本人，张先生的反面问题恰恰出在「工作时间看手机、消解本职工作边界」。",
+      "详述小胡在微软、Uber、小蓝单车、饿了么跳槽全史，250 字用尽还没点出「功利追风口、稳定性差、缺责任沉淀」。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q2-p1-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "只要我做的事是有价值的，就是正业",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "张先生核心观点与可取点：做有价值的事、参与公益助人亦悦己。"
+    },
+    {
+      "candidateId": "c-q2-p1-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "每隔半小时就看一次手机，还干不干其他事？在工作时间不就是不务正业吗？",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "张先生偏颇之处：消解职业边界、主次不分，在工作时间频繁看手机影响本职工作与同事关系。"
+    },
+    {
+      "candidateId": "c-q2-p2-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "年轻人就得抓风口，风口就意味着财富和名声，我必须站在风口上",
+      "role": "meaning",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "小胡核心观点与积极面：敢闯敢试新事物、积极拥抱互联网新行业。"
+    },
+    {
+      "candidateId": "c-q2-p2-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "在他看来，大部分人都是打工者的角色，对于打工者而言，去风口公司工作是一笔绝对划算的买卖",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "小胡偏颇之处：以财富名声为唯一功利尺度、随风口频繁跳槽，职业稳定性差且缺乏长期责任担当。"
+    },
+    {
+      "candidateId": "c-q2-p3-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "在有限的时间内，年轻人将自己的时间价值最大化，在丰富自己的同时，也带给他人和社会更多回馈",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "正确导向一：把个人时间与价值追求同回馈社会、承担社会责任统一起来。"
+    },
+    {
+      "candidateId": "c-q2-p3-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "他们大都利用课余、下班时间、周末和节假日在网上经营着新身份",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "正确导向二：平衡本职工作与生活兴趣，立足岗位尽责后再拓展多元价值。"
+    },
+    {
+      "candidateId": "c-q2-p4-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "这样的行为不值得提倡",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "总评定位一：肯定积极面同时指出偏颇不可提倡。"
+    },
+    {
+      "candidateId": "c-q2-p4-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "在风口的变换中，他们有自己的生活感悟，是成长的烦恼，也是成长的代价",
+      "role": "meaning",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "总评定位二：青年在时代变革中形成的观念各有合理处亦有局限，须辩证理性看待。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "小周在十几个APP上都有自己的身份，例如文学吧的10级用户、重度网瘾网友互助会成员、养鸡公益爱心大户等等",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "他者背景事例：小周、小孔、小马用的是“业余时间”，题干只要求评析「张先生」与「小胡」。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "已有1.25亿人通过这个新身份，为19个公益项目捐赠了92亿颗鸡蛋，帮助了432万人",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "公益平台整体规模数据，无需抄入对张先生的评析。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "2018年，共享单车彻底坠落。小胡在小蓝单车被并购后离开，加入饿了么再次成为一名职业经理人",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "小胡跳槽履历流水账（微软→Uber→小蓝→饿了么），直接提炼“随风口频繁跳槽”即可。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "此前因为捐赠爱心最多，被评为全球最有爱养鸡大户，还获得了1265个真鸡蛋",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "奖项花絮数字（1265 个鸡蛋），不构成职业观评析要点。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p4",
+      "label": "总评各有可取亦偏颇",
+      "labelSource": "derived",
+      "rationale": "开篇或分述首句先作总体辩证定性：二人职业观均有合理之处，但都存在单一偏颇，须理性看待。",
+      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "order": 1,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p1",
+      "label": "张：做公益却主次不分",
+      "labelSource": "material",
+      "rationale": "评析张先生：肯其顺应网络潮流做公益、将时间价值最大化；批其混淆工作界限、上班刷手机主次不分。",
+      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "order": 2,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "胡：勇试风口缺沉淀",
+      "labelSource": "material",
+      "rationale": "评析小胡：肯其敢试新行业、主动谋发展；批其唯名利风口标尺、频繁跳槽稳定性差、缺责任沉淀。",
+      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "order": 3,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "结论兼顾本职与担当",
+      "labelSource": "material",
+      "rationale": "收束结语：平衡本职工作与兴趣生活，将个人发展同价值创造、社会责任相统一。",
+      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "order": 4,
+      "pointId": "q2-p3"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "分人辩证评析+结论式（小马哥版）",
+      "structure": "先分两段「张先生：合理处+偏差」与「小胡：积极面+偏差」→ 结尾一句给出正确职业观总要求。",
+      "bucketOrder": ["b-q2-p4", "b-q2-p1", "b-q2-p2", "b-q2-p3"],
+      "sentencePattern": "【人物】的职业观有其合理处，但存在偏差。他【肯定】；但【剖析偏差】。因此……",
+      "wordCount": 238,
+      "risk": "如开篇没有先一句话总括两人观点核心，阅卷时容易在总评维度扣 1–2 分。",
+      "bestFor": "适合「分别评析两个人物/观点」的传统江苏综合分析题，结构清晰、无重复。"
+    },
+    {
+      "version": "bailu",
+      "label": "总分总“观点-可取-偏颇”卡片式（白鹭版）",
+      "structure": "开篇 1 句总评定调 → 张先生与小胡严格按「观点—可取—偏颇」三段对称拆解 → 一句结语点明正确标尺。",
+      "bucketOrder": ["b-q2-p4", "b-q2-p1", "b-q2-p2", "b-q2-p3"],
+      "sentencePattern": "两种职业观各有可取，也各有偏颇。【人物】——观点：……可取：……偏颇：……可见……",
+      "wordCount": 248,
+      "risk": "加入固定四字标签较紧绷，每段表述要控制在 60–75 字以内。",
+      "bestFor": "适合需要一眼展现「辩证性+条理性」的高分评析题。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "张先生的职业观有可以肯定的地方，但有一定负面影响，总体并不值得提倡。",
+      "note": "粉笔库：分人总评定调。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "张先生的职业观有其合理处，但存在偏差。",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "两种职业观各有可取，也各有偏颇。",
+      "note": "白鹭：统摄两人的一句总评。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "张先生能够顺应网络潮流，积极参与公益事业，将时间价值最大化，丰富自己，帮助他人，回馈社会，获得成就感。但同时，他没有平衡个人工作与网络爱好之间的关系，主次不分，工作效率低下，影响人际关系。",
+      "note": "粉笔库：正反各 3–4 个关键词齐全。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "他顺应网络潮流参与公益，将时间价值最大化，助人亦获得成就感；但以“有价值即正业”模糊职业边界，主次不分，工作时间频繁看手机，影响本职与人际关系。",
+      "note": "小马哥：精准点出“以有价值即正业模糊职业边界”。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "可取：顺应网络潮流参与公益，把时间价值最大化，助人亦悦己。偏颇：以“有价值”消解职业边界，主次不分，工作时间频繁看手机，影响本职与人际关系。",
+      "note": "白鹭：凝练对称。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "小胡敢于尝试新鲜事物，投身互联网新行业，寻求职业发展，挑战自我。但他过度重视名声和金钱，职业稳定性差，缺少社会责任感。",
+      "note": "粉笔库：试新/新行业 vs 重名利/稳定性差/缺责任。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "他敢于尝试、投身新行业，主动寻求发展；但过度看重财富与名声，随风口频繁跳槽，职业稳定性差，缺少社会责任。",
+      "note": "小马哥：补充随风口频繁跳槽表现。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "可取：敢试新事物，投身互联网新行业，主动寻求发展。偏颇：以财富名声为唯一标尺，随风口频繁跳槽，职业稳定性差，缺少责任沉淀。",
+      "note": "白鹭：点明“单一标尺”错误根源。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "因此，我们要勇于承担社会责任，平衡工作与生活关系，理性选择职业，努力实现个人价值。",
+      "note": "粉笔库：社会责任 + 工作生活平衡 + 理性择业。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "因此，青年应平衡工作与生活，理性选择职业，把个人价值融入社会需要，而非以“有价值”或“风口”为唯一标准。",
+      "note": "小马哥：双向回扣二人偏颇。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "可见，职业观应与价值创造、责任担当相统一，而非以“有价值”或“风口”为单一尺度。",
+      "note": "白鹭：凝练升华结论。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "评析题：先作整体定性判断，再分别辩证剖析张先生与小胡「可取之处+偏颇之处」，最后一句总结正确职业观；250字左右。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "只批评张先生“上班看手机不务正业”和小胡“唯利是图”，完全没肯定两人的时代积极面（公益、敢闯新业态），导致“评析”变单向批判丢一半分数。",
+    "把只用业余时间做公益的小周等人当成张先生来夸，忽略材料明确指出张先生是在工作时间刷手机引发同事微词。",
+    "忘掉结尾收束句（承担社会责任、平衡工作与生活、理性择业）。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2019/q2",
+    "jiangsu-a-2022/q2",
+    "jiangsu-a-2021/q2"
+  ]
+}

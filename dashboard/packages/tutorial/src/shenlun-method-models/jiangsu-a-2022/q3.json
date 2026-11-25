@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2022/q3",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料6”中的W市总工会在新业态群体中发展新会员的工作正在持续推进中，",
+        "role": "scope",
+        "note": "材料全锁定资料 6：包含工会已提供的物资、体检、55 家驿站、24 小时咨询及入会 APP。"
+      },
+      {
+        "text": "假如你是该总工会一名工作人员，",
+        "role": "requirement",
+        "note": "身份是「W市总工会工作人员」，需用服务群众的亲切动员语气，结尾落款「W市总工会」。"
+      },
+      {
+        "text": "请你为招新工作",
+        "role": "noun",
+        "note": "写作目的是吸引快递员、外卖员、网约车司机等新就业形态劳动者入会。"
+      },
+      {
+        "text": "拟定一份宣传单。",
+        "role": "verb",
+        "note": "文种为「宣传单」：须具备吸睛标题、对工友称呼、开篇引入、核心服务权益清单、入会方式与落款。"
+      },
+      {
+        "text": "（20分）",
+        "role": "score",
+        "note": "20 分、350 字左右；按格式 + 背景 + 三大类服务权益 + 入会指引 = 6 个采分点组织。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "面向W市新业态群体（快递员/外卖员/网约车司机）的工会招新宣传单",
+      "scopeMaterialIds": ["m6"],
+      "answerForm": "official-doc",
+      "sentenceRange": [5, 7],
+      "pointCountRange": [6, 6]
+    },
+    "traps": [
+      "把“许多新就业人员对工会职能不了解、发展会员遇挑战”当内部汇报问题写给职工看，宣传单只需讲清好处和痛点关切。",
+      "把快递小哥小田念叨的话、小张在广场测血压的过程写成记叙故事，占去大半篇幅。",
+      "漏掉“下载并注册‘暖心工惠APP’在线入会”这一最关键的操作落地指令。",
+      "宣传单未加称谓或落款「W市总工会」，丢失基本格式分。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q3-p2-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "针对新业态职工增长快、权益维护难等情况，力推新就业形态建会入会工作",
+      "role": "background",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "缘由定位：新业态职工人数增长快（已破百万）、权益维护难。"
+    },
+    {
+      "candidateId": "c-q3-p2-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "有效提升了新业态职工的归属感、幸福感",
+      "role": "meaning",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "入会核心目的：打造多元普惠服务体系，让工友维权有门、提升归属感和幸福感。"
+    },
+    {
+      "candidateId": "c-q3-p3-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "这是工会给我们免费提供的围脖和手套",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "服务一（实物关怀）：天冷免费发放围脖、手套等御寒物资与慰问。"
+    },
+    {
+      "candidateId": "c-q3-p3-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "送出8000个体检名额、合计200万元的体检服务在内的线上线下两大活动和六大类二十个服务项目",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "服务一（健康活动）：定期活动 + 8000 个免费体检名额 + 现场义诊与健康科普。"
+    },
+    {
+      "candidateId": "c-q3-p4-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "喝喝水，歇歇脚，充充电，感觉很暖心",
+      "role": "effect",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "服务二（生活便利）：服务驿站提供喝水、歇脚、充电等暖心歇脚功能。"
+    },
+    {
+      "candidateId": "c-q3-p4-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "联建共建快递小哥服务驿站55家，解决了快递末端用房紧张、快递员进小区难等问题",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "服务二（硬件规模与破难）：55 家服务驿站解决用房紧张与进小区难。"
+    },
+    {
+      "candidateId": "c-q3-p5-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "常态化开展交通安全培训，开通线上线下24小时心理和法律咨询服务",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "服务三（安全与维权）：交通安全培训 + 线上线下 24 小时心理和法律咨询。"
+    },
+    {
+      "candidateId": "c-q3-p5-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "广泛开展政策咨询、技能培训、劳动权益维护等普惠服务",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "服务三（成长与保障）：政策咨询、技能培训、劳动权益维护。"
+    },
+    {
+      "candidateId": "c-q3-p6-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "您下载并注册‘暖心工惠APP’，就可以在线申请网上入会",
+      "role": "measure",
+      "pointId": "q3-p6",
+      "trap": null,
+      "note": "入会操作指南：下载并注册「暖心工惠 APP」即可在线申请入会。"
+    },
+    {
+      "candidateId": "c-q3-p6-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "成为工会会员后就能参加我们定期组织的各项活动",
+      "role": "effect",
+      "pointId": "q3-p6",
+      "trap": null,
+      "note": "入会门槛低、即刻享权益的号召动作。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "参加义诊的市人民医院医务人员正在为顺丰快递员小张测量血压",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "现场新闻描写细节：不用写具体哪位快递员量血压，概括成“提供免费体检与义诊”。"
+    },
+    {
+      "candidateId": "t-out-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "其中许多人对工会的职能、意义缺乏了解，这给我们发展新会员带来挑战",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "工会内部工作难点总结：面向工友发宣传单时不能吐槽“招新面临挑战”。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "W市高新区快递小哥小田逢人就念叨加入工会的好处，小田是11月初加入到工会组织中",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "人物引入花絮：提取御寒物资本身即可，不必写小田入会的月份与感叹。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "11月27日上午，在W市人才交流中心广场，市总工会工作人员正在进行“招新”宣传",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "往期活动现场时间地点，宣传单无需复述工作推进会新闻。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q3-p1",
+      "label": "标题称谓与落款",
+      "labelSource": "derived",
+      "rationale": "宣传单格式：有力标题 + 针对新业态工友称谓 + 服务清单 + 入会引导 + W市总工会落款日期。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q3-p1"
+    },
+    {
+      "bucketId": "b-q3-p2",
+      "label": "缘由目的引共鸣",
+      "labelSource": "material",
+      "rationale": "交代新业态人群破百万、维权难痛点，亮明工会送温暖、增归属感初衷。",
+      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "order": 2,
+      "pointId": "q3-p2"
+    },
+    {
+      "bucketId": "b-q3-p3",
+      "label": "物资关怀与体检",
+      "labelSource": "material",
+      "rationale": "送围脖手套御寒、8000 免费体检名额与进站义诊、科普健康知识。",
+      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "order": 3,
+      "pointId": "q3-p3"
+    },
+    {
+      "bucketId": "b-q3-p4",
+      "label": "五十五家暖心驿站",
+      "labelSource": "material",
+      "rationale": "55 家驿站供喝水、歇脚、充电，破解用房紧张与进小区难。",
+      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2"],
+      "order": 4,
+      "pointId": "q3-p4"
+    },
+    {
+      "bucketId": "b-q3-p5",
+      "label": "培训与廿四时维权",
+      "labelSource": "material",
+      "rationale": "常态化安全/技能/政策培训 + 24 小时心理和法律咨询平台。",
+      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "order": 5,
+      "pointId": "q3-p5"
+    },
+    {
+      "bucketId": "b-q3-p6",
+      "label": "下载暖心工惠入会",
+      "labelSource": "material",
+      "rationale": "给出明确操作：下载注册「暖心工惠 APP」在线申请入会 + 热烈号召。",
+      "candidateIds": ["c-q3-p6-1", "c-q3-p6-2"],
+      "order": 6,
+      "pointId": "q3-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "五大权益清单式（小马哥版）",
+      "structure": "亲切主标题 + 称呼与背景关切 + 「一、暖心物资 二、健康服务 三、歇脚驿站 四、成长支持 五、权益保障」 + APP 入会指引 + 落款日期。",
+      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "sentencePattern": "一、暖心物资：……；三、歇脚驿站：全市 55 家……；入会很简单：下载并注册……",
+      "wordCount": 335,
+      "risk": "条目数达 5 条时每条须控制在 1 句话内，避免写成繁琐公文报告。",
+      "bestFor": "适合宣传单既要条目清晰、又要一眼看全全部惠民福利数字的场景。"
+    },
+    {
+      "version": "bailu",
+      "label": "痛点设问+四包揽式（白鹭版）",
+      "structure": "先用 3 个贴身痛点设问拉近新业态工友距离 → 「暖心包 / 避风港 / 成长路 / 连心线」四大板块承接全部服务 → 一步 APP 入会号召 + 落款。",
+      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "sentencePattern": "这里有一份“暖心包”：……；这里有一个“避风港”：……；入会只需一步：……",
+      "wordCount": 318,
+      "risk": "修辞抓手生动的同时不可漏掉 8000 名额、55 家驿站、24 小时咨询与 APP 名称等硬指标。",
+      "bestFor": "适合强调题干「有吸引力、操作性强」要求的对外招生/招新宣传单。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r1",
+      "quote": "工会纳新送温暖 你的需要我来管\n从事新职业的工友们：",
+      "note": "粉笔版：押韵标题 + 工友称谓。"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r2",
+      "quote": "加入工会大家庭 温暖一路同行\n亲爱的快递员、外卖配送员、网约车司机朋友们：",
+      "note": "小马哥：精准点名三类新业态群体。"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r3",
+      "quote": "工会喊你入会啦！\n快递小哥、外卖骑手、网约车司机朋友们：",
+      "note": "白鹭：口语化吸睛标题 + 群体称谓。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r1",
+      "quote": "为了提升大家的幸福感、归属感，解决维权难等问题，我市总工会围绕新业态成立工会组织",
+      "note": "粉笔版：幸福感、归属感与维权难。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r2",
+      "quote": "为让大家维权有门、困难有帮，W市总工会持续推进新就业形态建会入会工作",
+      "note": "小马哥：维权有门、困难有帮。"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r3",
+      "quote": "可你想过吗——权益受了损找谁？身体扛不住了去哪查？累了渴了在哪歇脚？",
+      "note": "白鹭：三问戳中痛点。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r1",
+      "quote": "一、定期举办活动。比如，天冷时会免费提供围脖手套等御寒物资；提供免费体检服务，普及健康知识。",
+      "note": "粉笔版：御寒物资 + 免费体检。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r2",
+      "quote": "一、暖心物资。天冷有围脖手套，节日有慰问关怀。\n二、健康服务。8000个免费体检名额，义诊进站点，为身体提个醒。",
+      "note": "小马哥：补出 8000 名额与义诊进站点。"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r3",
+      "quote": "这里有一份“暖心包”：天冷送围脖手套，全年8000个免费体检名额，义诊直接开进站点。",
+      "note": "白鹭：凝练成暖心包。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r1",
+      "quote": "二、提供服务驿站。现已建设驿站55家，让大家休息、充电，同时解决快递用房紧张、进小区难等问题。",
+      "note": "粉笔版：55 家驿站及解决难题。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r2",
+      "quote": "三、歇脚驿站。全市55家服务驿站，可喝水、歇脚、充电，帮您解决进小区难。",
+      "note": "小马哥：驿站功能全覆盖。"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r3",
+      "quote": "这里有一个“避风港”：全市55家服务驿站，喝水、歇脚、充电，还能帮您解决进小区难。",
+      "note": "白鹭：用“避风港”意象呈现。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r1",
+      "quote": "三、构建关爱平台。如开展常态化交通安全培训，开通线上线下24小时心理和法律咨询服务，让大家困难有处说，问题有人解。",
+      "note": "粉笔版：关爱平台与 24 小时咨询。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r2",
+      "quote": "四、成长支持。政策咨询、技能培训、交通安全培训，助您提升本领。\n五、权益保障。线上线下24小时心理和法律咨询，困难有处说、问题有人解。",
+      "note": "小马哥：拆成成长+维权两项更醒目。"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r3",
+      "quote": "这里有一部“连心线”：24小时心理和法律咨询，困难有处说、问题有人解。",
+      "note": "白鹭：24 小时心理与法律咨询。"
+    },
+    {
+      "pointId": "q3-p6",
+      "referenceId": "q3-r1",
+      "quote": "现在，只需要下载并注册“暖心工惠APP”，就可以在线申请入会，成为会员。",
+      "note": "粉笔版：APP 在线申请入会。"
+    },
+    {
+      "pointId": "q3-p6",
+      "referenceId": "q3-r2",
+      "quote": "入会很简单：下载并注册“暖心工惠APP”，在线提交申请即可。",
+      "note": "小马哥：APP 名称一字不差。"
+    },
+    {
+      "pointId": "q3-p6",
+      "referenceId": "q3-r3",
+      "quote": "入会只需一步：下载注册“暖心工惠APP”，在线申请，马上成为会员。",
+      "note": "白鹭：强调零门槛便捷入会。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 55,
+    "formRequirement": "宣传单：350字左右，必须有吸引人标题、新业态工友称呼、分条服务清单、APP 入会指引与落款。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "标题",
+        "keywords": ["工会", "入会", "纳新", "温暖"],
+        "required": true,
+        "note": "宣传单标题建议有号召力，不要干写「关于……的通知」。"
+      },
+      {
+        "label": "工友称谓",
+        "keywords": ["工友", "朋友", "骑手", "快递", "司机"],
+        "required": true,
+        "note": "顶格面向快递员/外卖员/网约车司机等新业态工友问候。"
+      },
+      {
+        "label": "核心权益数据与APP",
+        "keywords": ["55", "24小时", "暖心工惠"],
+        "required": true,
+        "note": "55 家驿站、24 小时咨询与「暖心工惠APP」操作指引不可遗漏。"
+      },
+      {
+        "label": "落款",
+        "keywords": ["W市总工会", "总工会"],
+        "required": true,
+        "note": "右下角须写发文单位「W市总工会」及日期。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "写成向领导汇报的“新业态建会工作存在对工会职能不了解的挑战”，完全搞错受众。",
+    "把快递小哥小田与小张测血压的场景写太细，漏掉 24 小时咨询或技能培训。",
+    "忘了写具体的入会路径——下载并注册「暖心工惠APP」，失去「操作性强」得分点。",
+    "宣传单缺少落款「W市总工会」与对工友们的直接称谓。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2023/q3",
+    "zhejiang-a-2025/q1",
+    "jiangsu-a-2020/q3"
+  ]
+}

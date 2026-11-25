@@ -1,8 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
+  ArrowRight,
+  BookOpen,
   Check,
+  ChevronDown,
+  ChevronRight,
   Copy,
   FileDiff,
   MapPin,
@@ -17,6 +22,7 @@ import type {
   ShenlunReviewStatus,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
+import { PRIMARY_LESSON_FOR_ERROR_CAUSE } from "@kg/tutorial/shenlun-method";
 import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
@@ -26,6 +32,10 @@ import {
   buildShenlunAiGradingPrompt,
   type ShenlunAiPromptStyle,
 } from "@/lib/shenlun2-prompt";
+import {
+  estimatePointCoverageClue,
+  type SmallPointClue,
+} from "@/lib/shenlun-small-checks";
 import { RevisionDiffPanel } from "@/components/shenlun/workspace/revision-diff-panel";
 import { cn } from "@/lib/cn";
 
@@ -73,6 +83,24 @@ const ESSAY_STATUSES: ReadonlyArray<{
   },
 ];
 
+const CLUE_BADGE: Record<
+  Exclude<SmallPointClue, "unknown">,
+  { label: string; cls: string }
+> = {
+  "likely-covered": {
+    label: "线索：疑似写到",
+    cls: "border-positive/35 bg-positive/10 text-positive",
+  },
+  "likely-partial": {
+    label: "线索：部分沾边",
+    cls: "border-warning/35 bg-warning/10 text-warning",
+  },
+  "likely-missed": {
+    label: "线索：可能遗漏",
+    cls: "border-negative/35 bg-negative/10 text-negative",
+  },
+};
+
 function cleanOrgLabel(org: string, index: number): string {
   if (/小马哥/u.test(org)) return "小马哥版";
   if (/白鹭/u.test(org)) return "白鹭版";
@@ -113,6 +141,8 @@ export function DiagnosisPanel({
     null,
   );
   const [showDiff, setShowDiff] = useState(false);
+  const [showSmallNote, setShowSmallNote] = useState(true);
+  const [openAnchorPoints, setOpenAnchorPoints] = useState<Record<string, boolean>>({});
 
   const reviewMap = useMemo(() => {
     const map = new Map<string, ShenlunReviewRecord>();
@@ -121,6 +151,65 @@ export function DiagnosisPanel({
     }
     return map;
   }, [reviews]);
+
+  const refOrgById = useMemo(() => {
+    const map = new Map<string, string>();
+    question.references.forEach((r, idx) => {
+      map.set(r.referenceId, cleanOrgLabel(r.organization, idx));
+    });
+    return map;
+  }, [question.references]);
+
+  const anchorsByPoint = useMemo(() => {
+    const map = new Map<
+      string,
+      Array<{ referenceId: string; orgLabel: string; quote: string; note?: string }>
+    >();
+    if (!question.methodModel) return map;
+    for (const anchor of question.methodModel.model.referenceAnchors) {
+      const list = map.get(anchor.pointId) ?? [];
+      list.push({
+        referenceId: anchor.referenceId,
+        orgLabel: refOrgById.get(anchor.referenceId) ?? anchor.referenceId,
+        quote: anchor.quote,
+        note: anchor.note,
+      });
+      map.set(anchor.pointId, list);
+    }
+    return map;
+  }, [question.methodModel, refOrgById]);
+
+  const reviewProgress = useMemo(() => {
+    const total = question.isEssay
+      ? question.essayCriteria.length
+      : question.points.length;
+    let done = 0;
+    let covered = 0;
+    let partial = 0;
+    let missed = 0;
+    if (question.isEssay) {
+      for (const c of question.essayCriteria) {
+        const st = reviewMap.get(`essay_criterion:${c.criterionId}`)?.status;
+        if (st) {
+          done += 1;
+          if (st === "strong") covered += 1;
+          else if (st === "adequate") partial += 1;
+          else missed += 1;
+        }
+      }
+    } else {
+      for (const p of question.points) {
+        const st = reviewMap.get(`point:${p.pointId}`)?.status;
+        if (st) {
+          done += 1;
+          if (st === "covered") covered += 1;
+          else if (st === "partial") partial += 1;
+          else missed += 1;
+        }
+      }
+    }
+    return { total, done, covered, partial, missed };
+  }, [question.essayCriteria, question.isEssay, question.points, reviewMap]);
 
   // 上一稿用于 Diff（按时间找到当前稿的前一稿）
   const previousAttempt = useMemo(() => {
@@ -176,6 +265,7 @@ export function DiagnosisPanel({
       }
     }
 
+    // 不传 materials 覆盖，让 selectPromptMaterials 按小题关联材料精准过滤（防 12,000 字截断丢题）
     const text = buildShenlunAiGradingPrompt({
       question,
       answerText: selectedAttempt.answerText,
@@ -184,7 +274,6 @@ export function DiagnosisPanel({
       gridCells: selectedAttempt.gridCells,
       style,
       outlineSummary,
-      materials: question.paperMaterials,
     });
     void navigator.clipboard.writeText(text).then(() => {
       setCopiedStyle(style);
@@ -233,6 +322,15 @@ export function DiagnosisPanel({
   };
 
   const primaryRef = question.references[activeRefIndex] ?? question.references[0];
+  const smallShapes = !question.isEssay
+    ? (question.methodModel?.model.shapes ?? [])
+    : [];
+  const smallTraps = !question.isEssay
+    ? (question.methodModel?.model.commonTraps ?? [])
+    : [];
+  const nextQuestions = !question.isEssay
+    ? (question.methodModel?.model.nextQuestions ?? [])
+    : [];
 
   return (
     <div data-shenlun-diagnosis className="space-y-4 pb-6">
@@ -466,14 +564,114 @@ export function DiagnosisPanel({
         </section>
       )}
 
+      {/* 小题答案思路、名师结构对比（小马哥 vs 白鹭）与常见陷阱 */}
+      {!question.isEssay &&
+        (question.answerNote || smallShapes.length > 0 || smallTraps.length > 0) && (
+          <section
+            data-shenlun-small-answernote
+            className="space-y-2.5 rounded-card border border-line bg-surface p-3.5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold text-ink">
+                小题解题思路与名师结构对照
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowSmallNote((v) => !v)}
+                className="inline-flex items-center gap-1 text-2xs text-subtle hover:text-ink"
+              >
+                {showSmallNote ? (
+                  <>
+                    <ChevronDown className="size-3.5" />
+                    收起
+                  </>
+                ) : (
+                  <>
+                    <ChevronRight className="size-3.5" />
+                    展开
+                  </>
+                )}
+              </button>
+            </div>
+
+            {showSmallNote && (
+              <div className="space-y-3">
+                {question.answerNote && (
+                  <div className="whitespace-pre-wrap rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-xs leading-6 text-muted">
+                    {question.answerNote}
+                  </div>
+                )}
+
+                {smallShapes.length > 0 && (
+                  <div
+                    className={cn(
+                      "grid gap-2.5",
+                      smallShapes.length > 1 ? "md:grid-cols-2" : "grid-cols-1",
+                    )}
+                  >
+                    {smallShapes.map((shape) => (
+                      <div
+                        key={shape.version}
+                        className="space-y-1.5 rounded-[2px] border border-line bg-surface-2/30 p-2.5 text-2xs leading-5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-ink">
+                            {shape.label}
+                          </span>
+                          <span className="font-mono text-subtle num">
+                            {shape.wordCount} 字参考
+                          </span>
+                        </div>
+                        <p className="text-ink/90">{shape.structure}</p>
+                        <p className="rounded-[2px] bg-surface px-2 py-1 text-muted">
+                          句式：{shape.sentencePattern}
+                        </p>
+                        <p className="text-positive">适用：{shape.bestFor}</p>
+                        <p className="text-warning">风险：{shape.risk}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {smallTraps.length > 0 && (
+                  <div className="rounded-[2px] border border-negative/25 bg-negative/5 p-2.5 text-2xs">
+                    <p className="font-semibold text-negative">本题高频失分陷阱：</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted">
+                      {smallTraps.map((trap) => (
+                        <li key={trap}>{trap}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+
       {/* 逐点三态自评（小题）或 5 维盲评（大作文）+ 统一 6 类错因 */}
       <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-xs font-semibold text-ink">
-            {question.isEssay
-              ? "大作文 5 维盲评与错因归档"
-              : `逐点自评与错因归档（共 ${question.points.length} 条要点）`}
-          </h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-xs font-semibold text-ink">
+              {question.isEssay
+                ? "大作文 5 维盲评与错因归档"
+                : `逐点自评与错因归档（共 ${question.points.length} 条要点）`}
+            </h3>
+            <span
+              data-shenlun-review-progress
+              className={cn(
+                "rounded-[2px] border px-1.5 py-0.5 text-[11px] num",
+                reviewProgress.done >= reviewProgress.total && reviewProgress.total > 0
+                  ? "border-positive/40 bg-positive/10 text-positive"
+                  : "border-mark/40 bg-mark/10 text-mark",
+              )}
+            >
+              已自评 {reviewProgress.done}/{reviewProgress.total}
+              {reviewProgress.done > 0 && !question.isEssay
+                ? `（覆盖 ${reviewProgress.covered} · 部分 ${reviewProgress.partial} · 遗漏 ${reviewProgress.missed}）`
+                : ""}
+            </span>
+          </div>
           <span className="text-2xs text-subtle">
             标为未达标后勾选错因，自动同步全库复盘档案
           </span>
@@ -486,7 +684,17 @@ export function DiagnosisPanel({
                 const status = rec?.status ?? null;
                 const causes = rec?.errorCauses ?? [];
                 const isWeak = status === "partial" || status === "missed";
-                const firstPara = point.materialEvidence[0]?.paragraphId ?? null;
+                const pointAnchors = anchorsByPoint.get(point.pointId) ?? [];
+                const anchorsOpen = Boolean(openAnchorPoints[point.pointId]);
+                const clue =
+                  selectedAttempt.answerText.trim().length > 0
+                    ? estimatePointCoverageClue(
+                        selectedAttempt.answerText,
+                        point.label,
+                        pointAnchors.map((a) => a.quote),
+                      )
+                    : "unknown";
+
                 return (
                   <div
                     key={point.pointId}
@@ -494,31 +702,80 @@ export function DiagnosisPanel({
                     className="space-y-2 rounded-[2px] border border-line bg-surface-2/30 p-3"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <p className="text-xs font-medium text-ink">
-                          <span className="mr-1.5 font-mono text-2xs text-subtle">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          {point.label}
-                        </p>
-                        {point.materialEvidence.length > 0 && (
-                          <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
-                            <span>
-                              依据：「{point.materialEvidence[0]!.quote.slice(0, 36)}
-                              {point.materialEvidence[0]!.quote.length > 36
-                                ? "…"
-                                : ""}
-                              」
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-xs font-medium text-ink">
+                            <span className="mr-1.5 font-mono text-2xs text-subtle">
+                              {String(idx + 1).padStart(2, "0")}
                             </span>
-                            {firstPara && (
-                              <button
-                                type="button"
-                                onClick={() => onLocateParagraph(firstPara)}
-                                className="inline-flex items-center gap-0.5 text-accent hover:underline"
+                            {point.label}
+                          </p>
+                          {!status && clue !== "unknown" && (
+                            <span
+                              title="基于二字词根的本地线索，仅作辅助判断，请结合语义自评"
+                              className={cn(
+                                "rounded-[2px] border px-1.5 py-0.5 text-[11px]",
+                                CLUE_BADGE[clue].cls,
+                              )}
+                            >
+                              {CLUE_BADGE[clue].label}
+                            </span>
+                          )}
+                        </div>
+
+                        {point.materialEvidence.length > 0 && (
+                          <div className="space-y-1 text-2xs text-subtle">
+                            {point.materialEvidence.map((ev, evIdx) => (
+                              <div
+                                key={`${ev.paragraphId}-${evIdx}`}
+                                className="flex flex-wrap items-baseline gap-2"
                               >
-                                <MapPin className="size-3" />
-                                定位原文
-                              </button>
+                                <span className="leading-5">
+                                  {evIdx === 0 ? "依据" : `补充${evIdx + 1}`}：「{ev.quote}」
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => onLocateParagraph(ev.paragraphId)}
+                                  className="inline-flex shrink-0 items-center gap-0.5 text-accent hover:underline"
+                                >
+                                  <MapPin className="size-3" />
+                                  定位原文
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {pointAnchors.length > 0 && (
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setOpenAnchorPoints((prev) => ({
+                                  ...prev,
+                                  [point.pointId]: !anchorsOpen,
+                                }))
+                              }
+                              className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
+                            >
+                              {anchorsOpen ? (
+                                <ChevronDown className="size-3" />
+                              ) : (
+                                <ChevronRight className="size-3" />
+                              )}
+                              参考答案落实句对照（{pointAnchors.length} 版）
+                            </button>
+                            {anchorsOpen && (
+                              <div className="mt-1 space-y-1 rounded-[2px] border border-line/70 bg-surface p-2 text-[11px] leading-5">
+                                {pointAnchors.map((anc, aIdx) => (
+                                  <p key={`${anc.referenceId}-${aIdx}`} className="text-muted">
+                                    <strong className="text-ink">
+                                      {anc.orgLabel}：
+                                    </strong>
+                                    {anc.quote}
+                                  </p>
+                                ))}
+                              </div>
                             )}
                           </div>
                         )}
@@ -584,6 +841,16 @@ export function DiagnosisPanel({
                               </button>
                             );
                           })}
+                          {causes[0] && (
+                            <Link
+                              href={`/shenlun/method/${PRIMARY_LESSON_FOR_ERROR_CAUSE[causes[0]]}`}
+                              prefetch={false}
+                              className="ml-auto inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
+                            >
+                              <BookOpen className="size-3" />
+                              回看对应方法课
+                            </Link>
+                          )}
                         </div>
                         <input
                           type="text"
@@ -737,6 +1004,26 @@ export function DiagnosisPanel({
               })}
         </div>
       </section>
+
+      {/* 同题型趁热迁移 */}
+      {nextQuestions.length > 0 && (
+        <section className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2/40 px-3.5 py-2.5 text-2xs">
+          <span className="font-medium text-ink">同题型趁热迁移练：</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {nextQuestions.map((nq) => (
+              <Link
+                key={nq}
+                href={`/shenlun/q/${nq}`}
+                prefetch={false}
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 font-mono text-ink hover:border-accent/50 hover:text-accent"
+              >
+                {nq}
+                <ArrowRight className="size-3" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

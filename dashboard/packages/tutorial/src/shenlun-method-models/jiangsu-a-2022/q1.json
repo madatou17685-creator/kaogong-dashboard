@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-25.1",
+  "questionKey": "jiangsu-a-2022/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料1～3中”",
+        "role": "scope",
+        "note": "范围锁定资料 1–3：资料 1 外卖员、资料 2 网络监督师/网上导购师/社群管理师、资料 3 制冰师/助老员，共 6 个新职业。"
+      },
+      {
+        "text": "列举了新时代出现的一些新职业，",
+        "role": "noun",
+        "note": "主体清单就是这 6 类新职业；逐段对应抓全，不要遗漏资料 2 中间一拖三的导购师与社群管理师。"
+      },
+      {
+        "text": "这些新职业对社会发展起到了一定的积极作用，",
+        "role": "noun",
+        "note": "核心问「积极作用」：对群众生活、行业就业、城市与赛事、养老与社会稳定的正向价值；删掉个人打拼史与收费数字。"
+      },
+      {
+        "text": "请用一段话对此进行概括。",
+        "role": "verb",
+        "note": "江苏「一段话」归纳概括：不分段、不加编号，分号串连，开头直接进要点或用极简半句引出。"
+      },
+      {
+        "text": "（20分）",
+        "role": "score",
+        "note": "20 分、不超过 250 字；6 个新职业平均每条约 35–38 字，重在留住动宾短语。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "六类新职业对社会发展起到的积极作用",
+      "scopeMaterialIds": ["m1", "m2", "m3"],
+      "answerForm": "one-paragraph",
+      "sentenceRange": [4, 6],
+      "pointCountRange": [6, 6]
+    },
+    "traps": [
+      "把外卖员小宋进城经过、买毛绒玩具道歉、给骑手送姜茶等个人故事当积极作用去写。",
+      "照抄“500元监督一个月、最贵199元一小时、管理近300个群”等细节价格数字，浪费字数。",
+      "把制冰师中外交接过程、滑雪场增长百分比全抄进答案，反而漏写服务冬奥与助力冰雪规划。",
+      "在开头写长段“新时代背景下新职业不断涌现，提出了新要求新挑战”，跑题且占字数。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q1-p1-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p5",
+      "quote": "不仅是给客户送餐，还能在基础物资保障、城市发展，甚至社会稳定方面发挥重要作用",
+      "role": "effect",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "外卖骑手核心积极作用：便利生活、提供基础物资保障、促进城市发展和社会稳定。"
+    },
+    {
+      "candidateId": "c-q1-p1-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p5",
+      "quote": "在新冠肺炎疫情防控中，小宋和其他外卖骑手就发挥了独特作用",
+      "role": "effect",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "特殊时期保供作用：抗疫期间承担高风险配送保障民生。"
+    },
+    {
+      "candidateId": "c-q1-p2-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "体验了两周后，复习效率明显提高了",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "网络监督师直接效果：监督克服拖延，提高学习复习效率。"
+    },
+    {
+      "candidateId": "c-q1-p2-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "监督师会和客户一起制定计划，并给出备考建议，增加复习信心",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "网络监督师拓展价值：监督学习与作息，制定计划、满足个性化需求并增强信心。"
+    },
+    {
+      "candidateId": "c-q1-p3-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "导购师不仅可以帮助客户以最合理的价格达成交易，还会根据客户的需求提出合理购物建议",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "网上导购师作用一：提供合理建议、减少支出，引导理性消费。"
+    },
+    {
+      "candidateId": "c-q1-p3-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "但提供了最大限度的平等和自由，因而越来越被年轻人所接受",
+      "role": "meaning",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "网上导购师就业价值：提供平等自由的就业新模式。"
+    },
+    {
+      "candidateId": "c-q1-p4-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "帮助企业维持群的活跃度、增强用户粘性",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "社群管理师对企业作用：维持社群活跃度、增强用户粘性。"
+    },
+    {
+      "candidateId": "c-q1-p4-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "而对于一些偏内向的年轻人来说，当社群管理师则既提供了相对稳定的收入，又能扬个人所长",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "社群管理师对就业群体作用：满足偏内向年轻人等特定群体稳定就业需求、扬其所长。"
+    },
+    {
+      "candidateId": "c-q1-p5-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "仅用10天时间就完成了比赛场地制冰工作",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "制冰师作用一：高质量满足冬奥等大型冰雪赛事制冰需求。"
+    },
+    {
+      "candidateId": "c-q1-p5-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "群众参与冰雪运动的热情持续高涨，冰雪场地设施的供给量也正在跟上",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "制冰师宏观作用：助推冰雪运动规划落实、保障场地设施供给，推动群众冰雪运动并培养本土人才。"
+    },
+    {
+      "candidateId": "c-q1-p6-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "为老人营造一个舒适整洁的环境。接下来的工作就随着老人的兴趣和需求来安排",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "助老员作用一：根据需求提供舒适贴心的社区居家养老服务、照顾空巢老人。"
+    },
+    {
+      "candidateId": "c-q1-p6-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "随着老龄社会的到来，助老服务的社会需求越来越大",
+      "role": "meaning",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "助老员社会意义：满足养老需求、应对老龄社会，弘扬敬老爱老助老传统美德。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "思来想去，第二天小宋买了个毛绒玩具作为礼物向客人道歉，得到了对方的谅解",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "个人服务细节故事，不是外卖员群体对社会发展的宏观积极作用。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "小宋曾在暴雨天给骑手送电瓶，曾在阴雨天和严寒时，熬上一锅红糖姜茶送到骑手休息的地铁站",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "站长关爱下属的具体生活细节，概括时应直接略过。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "可提供500元监督一个月、1200元监督一个季度的服务",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "网店收费定价细节，挤占字数且无积极作用得分。"
+    },
+    {
+      "candidateId": "t-out-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "也对政府服务提出了新要求、新挑战",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "负面/挑战侧信息：题干只问“积极作用”，写政府面临挑战属于审题跑偏。"
+    },
+    {
+      "candidateId": "t-dup-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "在冰面上水时，马克要求必须在45分钟内完成一圈，这样能够让冰面更平整",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "技术操作流程参数（45 分钟一圈），无需写入社会作用要点。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "外卖骑手稳供保民生",
+      "labelSource": "material",
+      "rationale": "外卖员：便利群众生活、提供基础物资保障、促进城市发展与社会稳定。",
+      "candidateIds": ["c-q1-p1-1", "c-q1-p1-2"],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "网络监督提效增信心",
+      "labelSource": "material",
+      "rationale": "网络监督师：在线监督学习作息、高效利用时间、提升效率与信心。",
+      "candidateIds": ["c-q1-p2-1", "c-q1-p2-2"],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "网上导购促理性消费",
+      "labelSource": "material",
+      "rationale": "网上导购师：提供购物建议、引导理性消费、提供平等自由就业模式。",
+      "candidateIds": ["c-q1-p3-1", "c-q1-p3-2"],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "社群管理助企拓就业",
+      "labelSource": "material",
+      "rationale": "社群管理师：维持社群活跃、增强用户粘性，为偏内向群体提供稳定就业。",
+      "candidateIds": ["c-q1-p4-1", "c-q1-p4-2"],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-q1-p5",
+      "label": "制冰师助赛事兴冰雪",
+      "labelSource": "material",
+      "rationale": "制冰师：服务冬奥赛事、助推冰雪规划落实、保障场地供给并推动群众运动。",
+      "candidateIds": ["c-q1-p5-1", "c-q1-p5-2"],
+      "order": 5,
+      "pointId": "q1-p5"
+    },
+    {
+      "bucketId": "b-q1-p6",
+      "label": "助老员护养老传美德",
+      "labelSource": "material",
+      "rationale": "助老员：提供贴心居家养老服务、应对老龄社会、弘扬敬老爱老传统美德。",
+      "candidateIds": ["c-q1-p6-1", "c-q1-p6-2"],
+      "order": 6,
+      "pointId": "q1-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "六职业逐一分号式（小马哥版）",
+      "structure": "不写总起空帽，按资料 1–3 顺序直列六大新职业名称 + 核心积极作用，分号串联在 250 字一段话内。",
+      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "sentencePattern": "【职业名】【动作+直接效果+社会积极作用】；",
+      "wordCount": 237,
+      "risk": "6 个主体挤在 250 字内，每个职业只能保留 3 个左右动宾词组，不可写例证。",
+      "bestFor": "适合一材一主题并列明确的材料，得分点核对最直接。"
+    },
+    {
+      "version": "bailu",
+      "label": "三维归类式（白鹭版）",
+      "structure": "将 6 个新职业按「便利生活与兜底民生（外卖+助老）/ 引导自律与理性（监督+导购）/ 支撑产业与大局（社群+制冰）」三组归纳。",
+      "bucketOrder": ["b-q1-p1", "b-q1-p6", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5"],
+      "sentencePattern": "一是【维度总词】：【职业A】……；【职业B】……。二是……",
+      "wordCount": 244,
+      "risk": "加入“一是/二是/三是”维度词会耗掉约 30 字空间，各职业作用词必须压缩得极精炼。",
+      "bestFor": "适合想把同质功能合并、突出更高概括层次的高阶练法。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "外卖员便利群众生活，提供基础物资保障，促进城市发展和社会稳定",
+      "note": "粉笔库：外卖员三大积极作用。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "外卖骑手便利群众生活，提供基础物资保障，促进城市发展和社会稳定",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "外卖骑手送餐保供，维护城市运行与社会稳定",
+      "note": "白鹭：凝练为送餐保供、稳城市运行。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "网络监督师监督他人自律，使其高效利用时间，提升其效率和信心，满足个性化需求",
+      "note": "粉笔库：效率、信心与个性化需求。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "网络监督师在线监督学习作息，帮助客户高效利用时间，提升复习效率和信心",
+      "note": "小马哥：覆盖学习作息与效率信心。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "网络监督师监督学习作息，提升效率与信心",
+      "note": "白鹭：精炼留核心效果。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "网上导购师为客户提供购物建议，减少支出，引导其自我约束和理性消费，并提供平等自由的工作模式",
+      "note": "粉笔库：建议省钱、理性消费、平等自由模式。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "网上导购师提供合理购物建议，帮助客户减少支出、理性消费，并提供平等自由的就业模式",
+      "note": "小马哥：兼顾消费与就业模式。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "网上导购师提供购物建议，引导理性消费",
+      "note": "白鹭：聚焦理性消费核心点。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "社群管理师帮助企业维持用户活跃度，增强粘性，满足特定群体就业需求",
+      "note": "粉笔库：用户粘性 + 特定群体就业。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "社群管理师帮助企业维持社群活跃度、增强用户粘性，为偏内向年轻人提供稳定收入",
+      "note": "小马哥：明确指出偏内向年轻人收入。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "社群管理师维持社群活跃、增强用户粘性，拓宽灵活就业渠道",
+      "note": "白鹭：升格为拓宽灵活就业渠道。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "制冰师满足冬奥会等赛事需求，助推国家规划落实，保证场地设施供给，推动群众冰雪运动",
+      "note": "粉笔库：赛事、规划、供给、群众运动。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "制冰师满足冬奥等赛事制冰需求，助推冰雪运动规划落实，保障场地设施供给",
+      "note": "小马哥：突出赛事与规划落实。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "制冰师服务冬奥赛事、保障场地供给，推动群众冰雪运动",
+      "note": "白鹭：精简版。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r1",
+      "quote": "助老员提供贴心舒适的养老服务，应对老龄社会，弘扬敬老爱老助老的传统美德",
+      "note": "粉笔库：服务、应对老龄社会、弘扬美德。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r2",
+      "quote": "助老员提供贴心养老服务，应对老龄社会，弘扬敬老爱老助老美德",
+      "note": "小马哥：同上。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r3",
+      "quote": "助老员提供居家养老服务，应对老龄社会、弘扬传统美德",
+      "note": "白鹭：补上“居家养老”限定。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 45,
+    "formRequirement": "一段话；不分段不加序号；不超过250字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "写进小宋买毛绒玩具、送红糖姜茶、培训站长等个人职场成长经历，超字又没分。",
+    "把“对政府服务提出了新要求新挑战”误当积极作用抄进答案。",
+    "资料 2 一段里挤了 3 个新职业（监督师/导购师/社群管理师），考生容易读完前面就漏掉导购师或社群管理师。",
+    "忘记「一段话」硬要求，手动换行分段写 1–6 条。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2023/q1",
+    "jiangsu-a-2024/q1",
+    "jiangsu-a-2026/q1"
+  ]
+}

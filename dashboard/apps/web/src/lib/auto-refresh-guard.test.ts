@@ -9,6 +9,7 @@ test("auto-refresh-guard: 专注学习/写作/计时路径跳过自动刷新，�
   assert.equal(shouldSkipAutoRefreshPath("/tutorials/practice"), true);
   assert.equal(shouldSkipAutoRefreshPath("/shenlun/q/jiangsu-a-2025/q1"), true);
   assert.equal(shouldSkipAutoRefreshPath("/shenlun/essay"), true);
+  assert.equal(shouldSkipAutoRefreshPath("/shenlun/xiaoti"), true);
   assert.equal(shouldSkipAutoRefreshPath("/suansuan/drill"), true);
 
   assert.equal(shouldSkipAutoRefreshPath("/overview"), false);

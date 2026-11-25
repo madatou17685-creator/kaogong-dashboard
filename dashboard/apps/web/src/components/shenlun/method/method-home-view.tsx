@@ -186,16 +186,29 @@ export function ShenlunMethodHomeView({
               learning.db
             </p>
           </div>
-          <div className="flex items-center justify-between border-t border-line pt-2.5 text-2xs">
-            <span className="text-subtle">大作文套壳速练？</span>
-            <Link
-              href="/shenlun/essay"
-              prefetch={false}
-              className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-            >
-              直达大作文工坊
-              <ArrowRight className="size-3" />
-            </Link>
+          <div className="space-y-2 border-t border-line pt-2.5 text-2xs">
+            <div className="flex items-center justify-between">
+              <span className="text-subtle">小题四步精拆 & 3 分钟微练</span>
+              <Link
+                href="/shenlun/xiaoti"
+                prefetch={false}
+                className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+              >
+                直达小题专项工坊
+                <ArrowRight className="size-3" />
+              </Link>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-subtle">大作文套壳速练？</span>
+              <Link
+                href="/shenlun/essay"
+                prefetch={false}
+                className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+              >
+                直达大作文工坊
+                <ArrowRight className="size-3" />
+              </Link>
+            </div>
           </div>
         </section>
       </div>

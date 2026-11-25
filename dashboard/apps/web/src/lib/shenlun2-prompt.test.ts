@@ -152,3 +152,36 @@ test("buildShenlunAiGradingPrompt includes associated materials and resolveEffec
     { min: 900, max: 1100, label: "1000字左右" },
   );
 });
+
+test("buildShenlunAiGradingPrompt keeps late-paper materials for scoped small questions without truncation", () => {
+  const filler = "背景材料无关内容。".repeat(250);
+  const materials = Array.from({ length: 9 }, (_, i) => ({
+    materialId: `m${i + 1}`,
+    ordinal: i + 1,
+    label: `给定资料 ${i + 1}`,
+    title: `材料 ${i + 1}`,
+    paragraphs: [
+      {
+        paragraphId: `m${i + 1}-p1`,
+        text: i >= 7 ? `第${i + 1}份核心采分材料：中国电力出海点亮民生福祉。` : filler,
+      },
+    ],
+  }));
+
+  const prompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionMaterialIds: ["m8", "m9"],
+      paperMaterials: materials,
+    }),
+    answerText: "中国电力扬帆出海。",
+    inputMedium: "keyboard",
+    charCount: 9,
+    gridCells: 9,
+    style: "standard",
+  });
+
+  assert.match(prompt, /给定资料 8/);
+  assert.match(prompt, /给定资料 9/);
+  assert.match(prompt, /中国电力出海点亮民生福祉/);
+  assert.doesNotMatch(prompt, /给定资料 1\n/);
+});

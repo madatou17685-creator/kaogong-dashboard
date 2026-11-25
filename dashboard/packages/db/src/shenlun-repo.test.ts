@@ -12,11 +12,14 @@ import {
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
+  getShenlunSmallStudioSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
+  recordShenlunMicroDrill,
   saveShenlunDraft,
   saveShenlunEssayWork,
+  saveShenlunSmallWork,
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
@@ -263,6 +266,75 @@ test("essay studio v3 work and custom assets CRUD", () => {
 
     assert.equal(deleteShenlunEssayAsset(db, asset.id), true);
     assert.equal(getShenlunEssayStudioSnapshot(db).assets.length, 0);
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
+test("small studio v5 work, micro drills, and expectedItemCounts stage guard", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    // v1 readonly safety for small studio
+    const v1 = new DatabaseSync(file);
+    v1.exec(`CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+    v1.close();
+    const ro = new DatabaseSync(file, { readOnly: true });
+    const emptySmall = getShenlunSmallStudioSnapshot(ro);
+    assert.deepEqual(emptySmall.workByQuestion, {});
+    assert.deepEqual(emptySmall.microDrills, []);
+    ro.close();
+
+    const db = openLearningWriter(file);
+    const w1 = saveShenlunSmallWork(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      auditJson: JSON.stringify({ checked: true }),
+    });
+    assert.ok(w1.auditJson?.includes("checked"));
+
+    const w2 = saveShenlunSmallWork(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      bucketsJson: JSON.stringify([{ id: "g1", label: "沉浸展陈" }]),
+    });
+    assert.ok(w2.auditJson?.includes("checked"));
+    assert.ok(w2.bucketsJson?.includes("沉浸展陈"));
+
+    const drill = recordShenlunMicroDrill(db, {
+      skillKind: "trap-hunt",
+      totalCount: 5,
+      correctCount: 4,
+      payloadJson: JSON.stringify({ elapsedSec: 95 }),
+    });
+    assert.equal(drill.correctCount, 4);
+
+    const snap = getShenlunSmallStudioSnapshot(db);
+    assert.ok(snap.workByQuestion["jiangsu-a-2025/q1"]);
+    assert.equal(snap.microDrills.length, 1);
+
+    // Partial review guard when expectedItemCounts is passed
+    const att = submitShenlunAttempt(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "南京沉浸展陈。",
+      charCount: 7,
+      gridCells: 7,
+      elapsedSec: 60,
+    });
+    upsertShenlunReview(db, {
+      attemptId: att.id,
+      questionKey: "jiangsu-a-2025/q1",
+      itemKind: "point",
+      itemId: "q1-p1",
+      status: "covered",
+    });
+
+    const ovWithExpect = getShenlunOverviewSnapshot(db, {
+      expectedItemCounts: { "jiangsu-a-2025/q1": 5 },
+    });
+    assert.equal(ovWithExpect.questions["jiangsu-a-2025/q1"]?.stage, "reviewing");
 
     db.close();
   } finally {
