@@ -692,7 +692,6 @@ function parseDocxEssay(
     }
     if (/^袁东版范文/u.test(text)) {
       section = "essay";
-      analysisLines.push(text);
       continue;
     }
     if (/^范文拆解/u.test(text)) {

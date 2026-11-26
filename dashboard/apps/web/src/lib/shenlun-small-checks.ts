@@ -50,6 +50,7 @@ const BULLET_OR_NUMBER_RE =
 const DEFAULT_SHORT_LINE_MAX: Record<string, number> = {
   归纳概括: 50,
   综合分析: 65,
+  提出对策: 65,
   公文写作: 80,
 };
 

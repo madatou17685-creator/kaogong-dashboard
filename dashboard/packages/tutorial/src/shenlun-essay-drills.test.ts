@@ -142,6 +142,33 @@ test("参考提纲逐条锚定本题参考答案", () => {
         `${drill.drillId} 分论点锚点未在参考答案中找到：${point.quote}`,
       );
     }
+    for (const extraPoint of drill.extraReferencePoints ?? []) {
+      assert.ok(
+        extraPoint.text.trim().length > 0 && extraPoint.quote.trim().length > 0,
+        `${drill.drillId} extraReferencePoints 存在空字段`,
+      );
+      assert.ok(
+        reference.answerText.includes(extraPoint.quote),
+        `${drill.drillId} 补充论点锚点未在参考答案中找到：${extraPoint.quote}`,
+      );
+    }
+    const note = question.answerNote ?? "";
+    assert.equal(
+      /^袁东版范文[（(]\d+字[)）]$/mu.test(note),
+      false,
+      `${drill.drillId} answerNote 不应残留孤立“袁东版范文（xxxx字）”标题行`,
+    );
+    assert.equal(
+      note.includes("**"),
+      false,
+      `${drill.drillId} answerNote 不应含未渲染的 ** 星号`,
+    );
+    if (note.includes("主题类型：单主题")) {
+      assert.ok(
+        drill.themeType === "单主题" || drill.themeType === "单主题多维度",
+        `${drill.drillId} themeType=${drill.themeType} 与 answerNote“主题类型：单主题”矛盾`,
+      );
+    }
   }
 });
 

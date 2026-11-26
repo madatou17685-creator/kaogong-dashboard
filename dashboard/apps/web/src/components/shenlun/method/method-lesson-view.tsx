@@ -712,7 +712,7 @@ export function ShenlunMethodLessonView({
                   学完即练 · 真题检验
                 </p>
                 <h2 className="mt-0.5 text-sm font-semibold text-ink">
-                  用真实江浙真题验证本节方法
+                  用真实真题验证本节方法
                 </h2>
               </div>
               {lesson.essayStudioHref ? (
@@ -901,7 +901,7 @@ export function ShenlunMethodLessonView({
                   <ArrowRight className="size-3" />
                 </span>
                 <span className="text-xs font-semibold text-ink">
-                  进入江浙真题库整卷实战
+                  进入江浙粤真题库整卷实战
                 </span>
               </Link>
             )}

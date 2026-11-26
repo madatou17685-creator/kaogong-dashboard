@@ -101,12 +101,30 @@ const CLUE_BADGE: Record<
   },
 };
 
-function cleanOrgLabel(org: string, index: number): string {
+function resolveBaseRefLabel(org: string, index: number): string {
   if (/小马哥/u.test(org)) return "小马哥版";
   if (/白鹭/u.test(org)) return "白鹭版";
   if (/袁东/u.test(org)) return "袁东范文";
-  if (/粉笔/u.test(org)) return index === 0 ? "粉笔参考" : org;
+  if (/粉笔/u.test(org)) return "粉笔参考";
   return org || `参考 ${index + 1}`;
+}
+
+function buildReferenceTabLabels(
+  refs: ReadonlyArray<{ organization: string }>,
+): string[] {
+  const baseLabels = refs.map((r, idx) => resolveBaseRefLabel(r.organization, idx));
+  const totals = new Map<string, number>();
+  for (const label of baseLabels) {
+    totals.set(label, (totals.get(label) ?? 0) + 1);
+  }
+  const seen = new Map<string, number>();
+  return baseLabels.map((label) => {
+    const count = totals.get(label) ?? 0;
+    if (count <= 1) return label;
+    const seq = (seen.get(label) ?? 0) + 1;
+    seen.set(label, seq);
+    return `${label} ${seq}`;
+  });
 }
 
 export function DiagnosisPanel({
@@ -152,13 +170,18 @@ export function DiagnosisPanel({
     return map;
   }, [reviews]);
 
+  const refTabLabels = useMemo(
+    () => buildReferenceTabLabels(question.references),
+    [question.references],
+  );
+
   const refOrgById = useMemo(() => {
     const map = new Map<string, string>();
     question.references.forEach((r, idx) => {
-      map.set(r.referenceId, cleanOrgLabel(r.organization, idx));
+      map.set(r.referenceId, refTabLabels[idx] ?? `参考 ${idx + 1}`);
     });
     return map;
-  }, [question.references]);
+  }, [question.references, refTabLabels]);
 
   const anchorsByPoint = useMemo(() => {
     const map = new Map<
@@ -502,7 +525,7 @@ export function DiagnosisPanel({
                       : "border-line text-muted hover:text-ink",
                   )}
                 >
-                  {cleanOrgLabel(ref.organization, idx)}
+                  {refTabLabels[idx] ?? `参考 ${idx + 1}`}
                 </button>
               ))}
             </div>
@@ -525,7 +548,7 @@ export function DiagnosisPanel({
                   className="space-y-1 rounded-[2px] border border-line bg-surface-2/40 p-2.5"
                 >
                   <p className="text-2xs font-semibold text-ink">
-                    {cleanOrgLabel(ref.organization, idx)}
+                    {refTabLabels[idx] ?? `参考 ${idx + 1}`}
                   </p>
                   <p className="whitespace-pre-wrap text-xs leading-6 text-muted">
                     {ref.answerText}
@@ -569,10 +592,18 @@ export function DiagnosisPanel({
                 </span>
               </p>
               <ol className="list-decimal space-y-1 pl-4 text-muted">
-                {question.essayDrill.referencePoints.map((pt) => (
+                {[
+                  ...question.essayDrill.referencePoints,
+                  ...(question.essayDrill.extraReferencePoints ?? []),
+                ].map((pt) => (
                   <li key={pt.text}>{pt.text}</li>
                 ))}
               </ol>
+              {question.essayDrill.note && (
+                <p className="text-2xs text-subtle">
+                  {question.essayDrill.note}
+                </p>
+              )}
             </div>
           )}
           {question.answerNote && (

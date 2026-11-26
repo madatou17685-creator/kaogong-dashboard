@@ -31,7 +31,7 @@ import {
 import {
   isShenlunBankProvince,
   isShenlunShortReviewTitle,
-  shenlunProvinceShortLabel,
+  shenlunPaperProvinceDisplay,
   type ShenlunProvinceFilter,
 } from "@/lib/shenlun2-types";
 
@@ -120,7 +120,7 @@ export default async function ShenlunXiaotiRoute({
     ordinal: q.ordinal,
     year: q.year,
     province: q.province,
-    provinceLabel: shenlunProvinceShortLabel(q.province),
+    provinceLabel: shenlunPaperProvinceDisplay(q.province, q.paperId),
     questionType: q.questionType,
     isShortReview: isShenlunShortReviewTitle(q.title),
     title: q.title,

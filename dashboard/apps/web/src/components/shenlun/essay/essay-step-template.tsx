@@ -131,27 +131,44 @@ export function EssayStepTemplate({
     SHENLUN_TEMPLATES[0]!;
   const patterns = template.pointPatterns[genre];
 
-  // 实时 5 项防跑题体检（覆盖全部核心词 A / B / C）
+  // 实时 5 项防跑题体检（按 themeType 判定必含词；含 "/" 的备选词组命中任一即可）
   const checks = useMemo(() => {
-    const cleanKw = (raw?: string | null) =>
-      (raw ?? "").replace(/（.*?）/gu, "").trim();
-    const requiredKws = [
-      cleanKw(drill.keywords.a),
-      cleanKw(drill.keywords.b),
-      cleanKw(drill.keywords.c),
-    ].filter((kw) => kw.length > 0);
-    const kwJoin = requiredKws.join(" · ");
+    const parseAltGroup = (raw?: string | null): string[] =>
+      (raw ?? "")
+        .replace(/（.*?）/gu, "")
+        .split(/[\/／]/u)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
 
-    const missingInTitle = requiredKws.filter((kw) => !slots.title.includes(kw));
-    const missingInThesis = requiredKws.filter(
-      (kw) => !slots.thesis.includes(kw),
-    );
-    const missingInEnding = requiredKws.filter(
-      (kw) => !slots.ending.includes(kw),
-    );
+    const rawGroups: string[][] =
+      drill.themeType === "单主题" || drill.themeType === "单主题多维度"
+        ? [parseAltGroup(drill.keywords.a)]
+        : drill.themeType === "双主题 AB"
+          ? [parseAltGroup(drill.keywords.a), parseAltGroup(drill.keywords.b)]
+          : [
+              parseAltGroup(drill.keywords.a),
+              parseAltGroup(drill.keywords.b),
+              parseAltGroup(drill.keywords.c),
+            ];
 
-    const hasKwTitle = requiredKws.length > 0 && missingInTitle.length === 0;
-    const hasKwThesis = requiredKws.length > 0 && missingInThesis.length === 0;
+    const requiredGroups = rawGroups.filter((g) => g.length > 0);
+    const groupLabel = (g: string[]) => g.join("/");
+    const kwJoin = requiredGroups.map(groupLabel).join(" · ");
+    const matchesGroup = (text: string, g: string[]) =>
+      g.some((alt) => text.includes(alt));
+
+    const missingInTitle = requiredGroups
+      .filter((g) => !matchesGroup(slots.title, g))
+      .map(groupLabel);
+    const missingInThesis = requiredGroups
+      .filter((g) => !matchesGroup(slots.thesis, g))
+      .map(groupLabel);
+    const missingInEnding = requiredGroups
+      .filter((g) => !matchesGroup(slots.ending, g))
+      .map(groupLabel);
+
+    const hasKwTitle = requiredGroups.length > 0 && missingInTitle.length === 0;
+    const hasKwThesis = requiredGroups.length > 0 && missingInThesis.length === 0;
     const allThreePoints =
       slots.point1.trim().length >= 6 &&
       slots.point2.trim().length >= 6 &&
@@ -166,8 +183,8 @@ export function EssayStepTemplate({
       {
         label:
           missingInTitle.length > 0
-            ? `标题需含全部核心词（缺：${missingInTitle.join("、")}）`
-            : `标题含全部核心词「${kwJoin}」`,
+            ? `标题需含核心词（缺：${missingInTitle.join("、")}）`
+            : `标题含核心词「${kwJoin}」`,
         ok: hasKwTitle,
       },
       {
@@ -185,11 +202,17 @@ export function EssayStepTemplate({
             ? "结尾回扣主题词（至少 10 字）"
             : missingInEnding.length > 0
               ? `结尾需回扣核心词（缺：${missingInEnding.join("、")}）`
-              : "结尾已回扣全部主题词",
+              : "结尾已回扣核心主题词",
         ok: endingEcho,
       },
     ];
-  }, [drill.keywords.a, drill.keywords.b, drill.keywords.c, slots]);
+  }, [
+    drill.keywords.a,
+    drill.keywords.b,
+    drill.keywords.c,
+    drill.themeType,
+    slots,
+  ]);
 
   const applyPatterns = () => {
     onChangeSlots({

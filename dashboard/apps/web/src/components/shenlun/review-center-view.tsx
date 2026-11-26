@@ -340,7 +340,7 @@ export function ReviewCenterView({
               <EmptyState
                 compact
                 title="还没有标星摘录"
-                description="读真题材料时划出好句并点星标，打造属于你自己的江浙申论素材本。"
+                description="读真题材料时划出好句并点星标，打造属于你自己的江浙粤申论素材本。"
               />
             ) : (
               <ul className="space-y-2.5">
@@ -377,7 +377,7 @@ export function ReviewCenterView({
 
           {/* 大白话 → 申论规范词转化库 */}
           <Panel
-            eyebrow="江浙高频规范词"
+            eyebrow="江浙粤高频规范词"
             title="材料大白话 → 申论规范词转化表"
             description="摒弃空洞八股套话，专注把材料口语压成精准采分规范词。"
           >

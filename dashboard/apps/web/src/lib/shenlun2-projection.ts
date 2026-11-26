@@ -16,7 +16,7 @@ import {
 import {
   isShenlunShortReviewTitle,
   resolveEffectiveWordLimit,
-  shenlunProvinceShortLabel,
+  shenlunPaperProvinceDisplay,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 
@@ -63,7 +63,7 @@ export async function loadShenlunUnifiedQuestion(
       paperId: entry.paperId,
       paperTitle: paper.title,
       province: entry.province,
-      provinceLabel: shenlunProvinceShortLabel(entry.province),
+      provinceLabel: shenlunPaperProvinceDisplay(entry.province, entry.paperId),
       year: entry.year,
       questionId: q.questionId,
       ordinal: q.ordinal,

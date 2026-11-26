@@ -105,6 +105,8 @@ export interface ShenlunEssayDrill {
     ShenlunEssayReferencePoint,
     ShenlunEssayReferencePoint,
   ];
+  /** 第四分论点等补充支撑（仅完整剖析展示，不改变三段兜底模板槽位） */
+  extraReferencePoints?: readonly ShenlunEssayReferencePoint[];
   checks: readonly string[];
   note: string;
   /** 题干逐字切块；chunks.map(text).join("") 必须等于题库 prompt */
@@ -692,6 +694,13 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
           "做强适配科创发展的产业金融服务，为新质生产力注入资本活水。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "做强一体化现代物流供应链服务，深度嵌入产业体系，畅通循环脉络。",
+        quote:
+          "做强一体化现代物流供应链服务，深度嵌入产业体系，畅通循环脉络。",
+      },
+    ],
     checks: [
       "标题是否同时出现「生产性服务业」与「新质生产力」？",
       "总论点是否把生产性服务业落到新质生产力 / 高质量发展，而不是泛谈服务业？",
@@ -801,9 +810,8 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     year: 2024,
     themeType: "单主题多维度",
     keywords: {
-      a: "高水平科技自立自强",
-      b: "广东实践",
-      c: "中国式现代化",
+      a: "科技自立自强",
+      b: "中国式现代化",
     },
     referenceId: "q3-r2",
     referenceTitle: "以自立自强之光，照亮中国式现代化之路",
@@ -823,6 +831,12 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
         quote: "强化企业创新主体地位，让创新链与产业链同频共振。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "厚植人才沃土，为自立自强注入不竭动力。",
+        quote: "厚植人才沃土，为自立自强注入不竭动力。",
+      },
+    ],
     checks: [
       "标题是否紧扣「高水平科技自立自强」与中国式现代化，而非泛泛谈发展？",
       "开头是否体现变体⑤（名言＋竞争背景＋广东意义＋成绩问题＋总论点）？",
@@ -831,7 +845,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
       "结尾是否回扣广东“继续走在全国前列”与民族复兴前程？",
     ],
     note:
-      "单主题多维度（广东 2024 省市）：袁东版范文采用四分论点（基础研究／关键技术／企业市场／人才精神），本训练抽取前三条作核心三段对齐，第四条「厚植人才沃土，为自立自强注入不竭动力」可作并列第四段补充。",
+      "单主题多维度（广东 2024 省市）：袁东版范文采用四分论点（基础研究／关键技术／企业市场／人才精神），前三段为核心兜底槽位，第四条「厚植人才沃土，为自立自强注入不竭动力」见下方完整剖析。",
     chunks: [
       {
         text: "2023年4月，习近平总书记在广东考察时强调，实现高水平科技自立自强，是中国式现代化建设的关键。广东要在提升科技自立自强能力等方面继续走在全国前列。",
@@ -866,7 +880,6 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     keywords: {
       a: "百千万工程",
       b: "高质量发展",
-      c: "城乡区域协调",
     },
     referenceId: "q3-r3",
     referenceTitle: "以\"百千万工程\"破题，答好高质量发展答卷",
@@ -886,6 +899,12 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
         quote: "促融合，以服务和生态为纽带，畅通高质量发展\"循环\"。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "活要素，以改革为钥匙，激活高质量发展“动能”。",
+        quote: "活要素，以改革为钥匙，激活高质量发展\"动能\"。",
+      },
+    ],
     checks: [
       "标题与开头是否同时出现「百千万工程」与「高质量发展」？",
       "开头是否点出“城乡区域发展不平衡是广东最大短板”与珠三角/粤东西北差距？",
@@ -894,7 +913,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
       "字数是否严格控制在 800–1000 字区间？",
     ],
     note:
-      "单主题多维度（广东 2024 县镇）：袁东版范文采用四分论点（强县域／强镇村／促融合／活要素），第4条「活要素，以改革为钥匙，激活高质量发展\"动能\"」可作为拓展第四段。",
+      "单主题多维度（广东 2024 县镇）：袁东版范文采用四分论点（强县域／强镇村／促融合／活要素），第 4 条「活要素，以改革为钥匙，激活高质量发展“动能”」已并入完整剖析。",
     chunks: [
       { text: "高质量发展是全面建设社会主义现代化国家的首要任务。", role: "limit" },
       { text: "请结合给定材料，", role: "material" },
@@ -922,11 +941,10 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     province: "guangdong",
     questionKey: "guangdong-shishi-2025/q3",
     year: 2025,
-    themeType: "双主题 AB",
+    themeType: "单主题多维度",
     keywords: {
-      a: "创新大文章",
+      a: "创新",
       b: "新质生产力",
-      c: "广东力量",
     },
     referenceId: "q3-r3",
     referenceTitle: "以创新之笔，续写新质生产力大文章",
@@ -946,15 +964,21 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
         quote: "向\"活\"发力，以企业为主体畅通成果转化通道。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "向“深”攻坚，以体制机制改革激发创新活力。",
+        quote: "向\"深\"攻坚，以体制机制改革激发创新活力。",
+      },
+    ],
     checks: [
-      "标题与开头是否把「创新大文章」与「新质生产力」绑定？",
+      "标题与开头是否把「创新」与「新质生产力」绑定？",
       "是否结合 14 万亿 GDP、10 个国家大科学装置、广东造机器人等材料数据？",
       "是否覆盖“科技创新+产业创新+企业成果转化+体制改革”多维链条？",
       "每段是否包含“但……”问题短板分析，而不是纯夸成绩？",
       "篇幅是否贴近 1000 字左右？",
     ],
     note:
-      "双主题 AB / 多维度（广东 2025 省市）：袁东版范文以「高—实—活—深」四层对应材料 3、6、4、8；第四条「向\"深\"攻坚，以体制机制改革激发创新活力」可补作第四段。",
+      "单主题多维度（广东 2025 省市）：以「创新」为核心展开「高—实—活—深」四维对策并指向「新质生产力」，第 4 条「向“深”攻坚，以体制机制改革激发创新活力」见下方完整剖析。",
     chunks: [
       {
         text: "习近平总书记指出，“新质生产力的显著特点是创新”，“必须继续做好创新这篇大文章，推动新质生产力加快发展”。",
@@ -978,18 +1002,17 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     phraseIds: ["title-02", "open-03", "point-04", "argue-03", "effect-09", "end-11"],
     genre: "议论文",
     genreReason:
-      "题干要求围绕广东「继续做好创新这篇大文章」写议论文，紧扣“创新→新质生产力”的因果链展开。",
+      "题干要求围绕广东「继续做好创新这篇大文章」写议论文，以「创新」为主轴按多维对策（高、实、活、深）落到「新质生产力」。",
   },
   {
     drillId: "gd-xz-2025",
     province: "guangdong",
     questionKey: "guangdong-xianzhen-2025/q3",
     year: 2025,
-    themeType: "双主题 AB",
+    themeType: "单主题多维度",
     keywords: {
       a: "产业振兴",
       b: "乡村振兴",
-      c: "百千万工程",
     },
     referenceId: "q3-r3",
     referenceTitle: "以产业之笔，绘就乡村全面振兴画卷",
@@ -1009,6 +1032,12 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
         quote: "推动三产融合，拓展产业增值新空间。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "完善利益联结，让农民更多分享产业红利。",
+        quote: "完善利益联结，让农民更多分享产业红利。",
+      },
+    ],
     checks: [
       "标题与总论点是否点明「产业振兴」是「乡村振兴」的关键？",
       "开头是否提到县域面积 71.7% 与 GDP 占比 12.39% 的材料核心反差？",
@@ -1017,7 +1046,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
       "字数是否控制在 800–1000 字范围内？",
     ],
     note:
-      "双主题 AB（广东 2025 县镇）：袁东版范文采用「土特产／科技赋能／三产融合／利益联结」四分论点，第四条「完善利益联结，让农民更多分享产业红利」深化“产业兴→农民富”。",
+      "单主题多维度（广东 2025 县镇）：以「产业振兴」为切入点按「土特产／科技赋能／三产融合／利益联结」四维展开并指向「乡村全面振兴」。",
     chunks: [
       {
         text: "广东聚焦实施“百县千镇万村高质量发展工程”，始终抓住产业这个高质量发展的根本，推动乡村全面振兴。",
@@ -1041,18 +1070,17 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     phraseIds: ["title-02", "open-04", "point-05", "argue-04", "effect-03", "end-12"],
     genre: "议论文",
     genreReason:
-      "题干明确「撰写一篇议论文」；「产业振兴→乡村振兴」可按产业全链条四个环节展开。",
+      "题干明确「撰写一篇议论文」；以「产业振兴」为抓手按产业链四个维度展开，落点在「乡村全面振兴」。",
   },
   {
     drillId: "gd-ss-2026",
     province: "guangdong",
     questionKey: "guangdong-shishi-2026/q3",
     year: 2026,
-    themeType: "双主题 AB",
+    themeType: "单主题多维度",
     keywords: {
-      a: "绿色发展",
+      a: "绿色发展 / 绿色转型",
       b: "高质量发展",
-      c: "绿色转型",
     },
     referenceId: "q3-r2",
     referenceTitle: "以绿色转型为笔，厚植高质量发展底色",
@@ -1072,6 +1100,12 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
         quote: "以生态治理为本，让绿水青山成为发展优势。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "以绿色生活为魂，让绿色成为普遍形态。",
+        quote: "以绿色生活为魂，让绿色成为普遍形态。",
+      },
+    ],
     checks: [
       "标题与开头是否直接回应「绿色发展是高质量发展的底色」？",
       "是否写出“含绿量越足、含金量越高”的辩证关系，而非只谈保护环境？",
@@ -1080,7 +1114,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
       "篇幅是否贴近 1000 字左右？",
     ],
     note:
-      "双主题 AB（广东 2026 省市）：袁东版范文采用「产业转型／能源革命／生态治理／绿色生活」四分论点，第四条「以绿色生活为魂，让绿色成为普遍形态」收束于全民生活日常。",
+      "单主题多维度（广东 2026 省市）：以「绿色发展 / 绿色转型」为主轴，按「产业转型／能源革命／生态治理／绿色生活」四维对策推进并落点「高质量发展」。",
     chunks: [
       { text: "请结合给定材料，", role: "material" },
       { text: "联系广东实际，", role: "limit" },
@@ -1100,18 +1134,17 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     phraseIds: ["title-02", "open-05", "point-06", "argue-05", "effect-05", "end-10"],
     genre: "议论文",
     genreReason:
-      "题干明确「撰写一篇议论文」；「绿色发展」与「高质量发展」属于互为支撑的底色关系，适合四维对策展开。",
+      "题干明确「撰写一篇议论文」；以「绿色发展（绿色转型）」为核心主轴，按四维对策展开并回扣「高质量发展」底色。",
   },
   {
     drillId: "gd-xz-2026",
     province: "guangdong",
     questionKey: "guangdong-xianzhen-2026/q3",
     year: 2026,
-    themeType: "双主题 ABC",
+    themeType: "单主题多维度",
     keywords: {
-      a: "绿美广东生态建设",
-      b: "长远发展",
-      c: "民生福祉",
+      a: "绿美广东 / 绿美",
+      b: "长远发展 / 民生福祉",
     },
     referenceId: "q3-r4",
     referenceTitle: "以绿美为笔，绘就民生福祉新画卷",
@@ -1131,6 +1164,12 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
         quote: "以绿惠民，提升生活品质。",
       },
     ],
+    extraReferencePoints: [
+      {
+        text: "以绿养心，繁荣生态文化。",
+        quote: "以绿养心，繁荣生态文化。",
+      },
+    ],
     checks: [
       "总论点是否同时兼顾「长远发展」和「民生福祉」两个落点？",
       "分论点是否呼应材料2的“生态美、产业强、文化兴、百姓富相促进”？",
@@ -1139,7 +1178,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
       "字数是否控制在 800–1000 字范围内？",
     ],
     note:
-      "双主题 ABC（广东 2026 县镇）：袁东版范文严格对应材料 2“生态美、产业强、文化兴、百姓富相促进”，四分论点为增绿护绿／点绿成金／以绿惠民／以绿养心。",
+      "单主题多维度（广东 2026 县镇）：围绕「绿美广东」单一核心工程，对应材料 2“生态美、产业强、文化兴、百姓富相促进”展开增绿护绿／点绿成金／以绿惠民／以绿养心四维论证。",
     chunks: [
       {
         text: "习近平总书记指出：“良好生态环境是最普惠的民生福祉。”",
@@ -1166,7 +1205,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     phraseIds: ["title-02", "open-06", "point-07", "argue-06", "effect-06", "end-11"],
     genre: "议论文",
     genreReason:
-      "题干明确「撰写一篇议论文」，且同时限定「长远发展」与「民生福祉」，适合生态—产业—民生—文化多维论证。",
+      "题干明确「撰写一篇议论文」；围绕「绿美广东生态建设」从生态、产业、民生、文化四个维度展开，落点兼顾长远发展与民生福祉。",
   },
 ];
 
