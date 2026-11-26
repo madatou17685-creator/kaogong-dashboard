@@ -43,6 +43,7 @@ import { suansuanGroup } from "./checks/suansuan.ts";
 import {
   dingyiGroup,
   irGroup,
+  leibiGroup,
   yituowuGroup,
 } from "./checks/tutorial-ir.ts";
 import { tutorialWorkbenchGroup } from "./checks/tutorial-workbench.ts";
@@ -82,6 +83,7 @@ const ALL_GROUPS: readonly CheckGroup[] = [
   shuliangGroup,
   dingyiGroup,
   yituowuGroup,
+  leibiGroup,
   irGroup,
   tutorialWorkbenchGroup,
   tutorialPracticeGroup,
@@ -107,7 +109,7 @@ function formatVerifyHelp(): string {
     "  --only=RPT,!RPT-03   报告组但排除 03",
     "  --only=FRZ           只跑 frozen fixture 组",
     "  --only=WB,PR,IR      只跑新教程工作台 / 错题本 / IR 组",
-    "  --only=DY,YTW        只跑定义判断 / 一拖五组",
+    "  --only=DY,YTW,LB     只跑定义判断 / 一拖五 / 类比推理组",
     "  --only=SL2           只跑申论 2.0 组",
     "  --only=COL           只跑采集载荷完整性闸门组",
     "  --only=UI            只跑前端不变量组",

@@ -9,6 +9,7 @@
     "./ir-types": "./src/ir/types.ts",
     "./dingyi": "./src/dingyi/build.ts",
     "./yituowu": "./src/yituowu/build.ts",
+    "./leibi": "./src/leibi/build.ts",
     "./asset-url": "./src/asset-url.ts",
     "./argument-blocks": "./src/argument-blocks.ts",
     "./interactive-blocks": "./src/interactive-blocks.ts",

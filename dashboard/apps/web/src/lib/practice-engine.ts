@@ -161,6 +161,18 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "ytw-hybrid", label: "队列+分组混合型", hint: "先贴 3~4 组时间队列上下界，再用组内席位上限与局部先后一锤定音" },
     { key: "ytw-sudoku", label: "数独与异形宫格方阵", hint: "行列交叉缺一锁定、同行剩 2/3 排斥，对角线与异形拐角格优先破局" },
   ],
+  leibi: [
+    { key: "lb-sentence", label: "造句法与综合排除", hint: "少加字、同句式、盯变化方向（提高/减小），先横后纵不乱联想" },
+    { key: "lb-same-disjoint", label: "全同与全异（矛盾/反对）", hint: "别名全同；全异先分有无第三者（矛盾 vs 反对），再查紧邻顺序/层级" },
+    { key: "lb-include-cross", label: "种属、交叉与集合文氏图", hint: "“是一种/一个”判种属（泛特/标级）；双维度判交叉；文氏图先看包含相离" },
+    { key: "lb-causal-cond", label: "顺承、因果、方式目的与条件", hint: "多动作查顺序主体同时；因果查天然好坏；目的查能否实现；必要写 B→A" },
+    { key: "lb-func-comp-mat", label: "功能、组成与加工原材料", hint: "功能主次耗材；组成核心内外（防混种属）；加工化学(生新) vs 物理" },
+    { key: "lb-naming-attr", label: "命名方式与特征属性对应", hint: "11 种命名角度拆词；属性查必然/或然并剔除功能词" },
+    { key: "lb-job-loc-rule", label: "职业、位置、依据与性能指标", hint: "工具≠耗材≠证件；场所专属唯一；规则标准法律→依据；主体∶关键参数" },
+    { key: "lb-syn-ant-logic", label: "近反义五维与成语逻辑", hint: "近义查色彩/程度修辞/对象/结构/词性；反义不比轻重；成语查因果/条件对策" },
+    { key: "lb-grammar-split", label: "语法结构与构词拆分思维", hint: "主谓/动宾/偏正/并列；比喻构词严分「本体+喻体」与「喻体+本体」" },
+    { key: "lb-metaphor-poem", label: "释义、指代象征与长诗句", hint: "重复字判本义vs引申义；指代物vs人；长诗句查因果/目的/主题/修辞" },
+  ],
 };
 
 function findCategory(
@@ -347,6 +359,20 @@ export function resolveRecognitionCategory(input: {
         return findCategory(courseKey, "ytw-sudoku");
       }
       return findCategory(courseKey, "ytw-logic-base");
+    }
+
+    case "leibi": {
+      if (lessonId === "leibi-c1-p1") return findCategory(courseKey, "lb-sentence");
+      if (lessonId === "leibi-c2-p1") return findCategory(courseKey, "lb-same-disjoint");
+      if (lessonId === "leibi-c2-p2") return findCategory(courseKey, "lb-include-cross");
+      if (lessonId === "leibi-c3-p1") return findCategory(courseKey, "lb-causal-cond");
+      if (lessonId === "leibi-c4-p1") return findCategory(courseKey, "lb-func-comp-mat");
+      if (lessonId === "leibi-c4-p2") return findCategory(courseKey, "lb-naming-attr");
+      if (lessonId === "leibi-c4-p3") return findCategory(courseKey, "lb-job-loc-rule");
+      if (lessonId === "leibi-c5-p1") return findCategory(courseKey, "lb-syn-ant-logic");
+      if (lessonId === "leibi-c5-p2") return findCategory(courseKey, "lb-grammar-split");
+      if (lessonId === "leibi-c5-p3") return findCategory(courseKey, "lb-metaphor-poem");
+      return findCategory(courseKey, "lb-sentence");
     }
 
     default:

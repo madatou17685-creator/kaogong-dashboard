@@ -32,7 +32,7 @@ export const tutorialPracticeGroup: CheckGroup = {
   checks: [
     {
       id: "PR-01",
-      name: "全 8 门行测课互斥识别分类覆盖 6–10 类且无重复名称",
+      name: "全 9 门行测课互斥识别分类覆盖 6–10 类且无重复名称",
       run: async () => {
         const keys = listXingceCourseKeys();
         const bad: string[] = [];
@@ -46,10 +46,10 @@ export const tutorialPracticeGroup: CheckGroup = {
           }
         }
         return {
-          ok: keys.length === 8 && bad.length === 0,
+          ok: keys.length === 9 && bad.length === 0,
           detail:
             bad.length === 0
-              ? `8 门课均已建立 6–10 个互斥识别模型`
+              ? `9 门课均已建立 6–10 个互斥识别模型`
               : bad.join("；"),
         };
       },

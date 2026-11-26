@@ -5,6 +5,7 @@ import { TUXING_KEYPOINTS } from "./tuxing-keypoints.ts";
 import { XINGSHI_KEYPOINTS } from "./xingshi-keypoints.ts";
 import { YANYU_KEYPOINTS } from "./yanyu-keypoints.ts";
 import { YITUOWU_KEYPOINTS } from "./yituowu-keypoints.ts";
+import { LEIBI_KEYPOINTS } from "./leibi-keypoints.ts";
 import { ZILIAOFENXI_KEYPOINTS } from "./ziliaofenxi-keypoints.ts";
 
 export interface TutorialLinkTarget {
@@ -61,6 +62,11 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
     courseKey: "yituowu",
     courseTitle: "一拖五（薛睿）",
     basePath: "/tutorials/yituowu",
+  },
+  leibi: {
+    courseKey: "leibi",
+    courseTitle: "类比推理",
+    basePath: "/tutorials/leibi",
   },
 };
 
@@ -122,6 +128,7 @@ function buildReverseIndex(): {
     { courseKey: "tuxing", table: TUXING_KEYPOINTS },
     { courseKey: "shuliang", table: SHULIANG_KEYPOINTS },
     { courseKey: "dingyi", table: DINGYI_KEYPOINTS },
+    { courseKey: "leibi", table: LEIBI_KEYPOINTS },
   ];
 
   for (const { courseKey, table } of tables) {
@@ -223,11 +230,6 @@ export function resolveKeypointTutorialLink(
   const normalized = keypointPath.trim();
   if (normalized.length === 0) return null;
 
-  // 类比推理暂无独立课程页时返回 null
-  if (normalized.startsWith("判断推理 > 类比推理")) {
-    return null;
-  }
-
   const parts = normalized.split(/\s*>\s*/u).filter((s) => s.length > 0);
   if (parts.length === 0) return null;
 
@@ -256,6 +258,9 @@ export function resolveKeypointTutorialLink(
   }
 
   // 4. 分支兜底
+  if (normalized.startsWith("判断推理 > 类比推理")) {
+    return toTarget("leibi", "leibi-c1-p1", "类比推理方法");
+  }
   if (normalized.startsWith("判断推理 > 图形推理")) {
     return toTarget("tuxing", "tuxing-c1-p0", "图形推理方法");
   }

@@ -18,6 +18,7 @@ const TUTORIAL_BASE_PATHS: Record<string, string> = {
   shuliang: "/tutorials/shuliang",
   dingyi: "/tutorials/dingyi",
   yituowu: "/tutorials/yituowu",
+  leibi: "/tutorials/leibi",
   shenlun: "/tutorials/shenlun",
   "shenlun-fangfa": "/shenlun/method",
 };

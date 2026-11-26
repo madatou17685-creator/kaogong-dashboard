@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getTutorialCheatsheet } from "./tutorial-cheatsheet.ts";
 
-test("8 门行测核心课程速查表全部存在且每节非空", () => {
+test("9 门行测核心课程速查表全部存在且每节非空", () => {
   const keys = [
     "xingshi",
     "lunzheng",
@@ -12,6 +12,7 @@ test("8 门行测核心课程速查表全部存在且每节非空", () => {
     "shuliang",
     "dingyi",
     "yituowu",
+    "leibi",
   ];
   for (const key of keys) {
     const sections = getTutorialCheatsheet(key);
@@ -65,6 +66,15 @@ test("shuliang 与 dingyi 速查包含核心高频章节", () => {
     .join("\n");
   for (const leaf of ["主客体", "大前提", "方式目的", "原因结果", "拆词", "多定义"]) {
     assert.ok(dingyiText.includes(leaf), `dingyi 速查缺少 ${leaf}`);
+  }
+  const leibi = getTutorialCheatsheet("leibi");
+  assert.equal(leibi.length, 4);
+  const leibiText = leibi
+    .flatMap((s) => s.rows)
+    .map((r) => `${r.left}:${r.right}`)
+    .join("\n");
+  for (const kw of ["先横后纵", "二级五维", "种属", "同字不同义", "比喻象征"]) {
+    assert.ok(leibiText.includes(kw), `leibi 速查缺少 ${kw}`);
   }
 });
 

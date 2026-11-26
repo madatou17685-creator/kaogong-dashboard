@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   DASHBOARD_ROOT,
+  LEIBI_KEYPOINTS,
   YITUOWU_KEYPOINTS,
   getTutorialDefinition,
   resolveKeypointTutorialLink,
@@ -91,13 +92,13 @@ export const irGroup: CheckGroup = {
   checks: [
     {
       id: "IR-01",
-      name: "全部 8 门行测课 IR 产物落盘完整可读",
+      name: "全部 9 门行测课 IR 产物落盘完整可读",
       run: async () => {
         const keys = listXingceCourseKeys();
-        if (keys.length !== 8) {
+        if (keys.length !== 9) {
           return {
             ok: false,
-            detail: `行测课程数=${keys.length}，期望 8（${keys.join(", ")}）`,
+            detail: `行测课程数=${keys.length}，期望 9（${keys.join(", ")}）`,
           };
         }
         const problems: string[] = [];
@@ -382,13 +383,14 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-11",
-      name: "全部 6+2 门行测课有题课节 100% 覆盖 worked-example 母题精讲（262/262 讲）",
+      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（272/272 讲）",
       run: async () => {
         const courses = loadAllLessons();
         const bad: string[] = [];
         let totalWorked = 0;
         let dingyiCovered = 0;
         let ytwCh4Covered = 0;
+        let leibiCovered = 0;
         const synthCounts: Record<string, { covered: number; expected: number }> = {
           shuliang: { covered: 0, expected: 0 },
           xingshi: { covered: 0, expected: 0 },
@@ -417,6 +419,7 @@ export const irGroup: CheckGroup = {
               }
             }
             if (key === "dingyi" && worked.length > 0) dingyiCovered += 1;
+            if (key === "leibi" && worked.length > 0) leibiCovered += 1;
             if (
               key === "yituowu" &&
               lesson.lessonId.startsWith("yituowu-c4-") &&
@@ -442,18 +445,20 @@ export const irGroup: CheckGroup = {
         const totalCovered =
           dingyiCovered +
           ytwCh4Covered +
+          leibiCovered +
           Object.values(synthCounts).reduce((acc, s) => acc + s.covered, 0);
         const ok =
           bad.length === 0 &&
           dingyiCovered === 6 &&
           ytwCh4Covered === 4 &&
+          leibiCovered === 10 &&
           allSynthCovered &&
-          totalCovered === 262;
+          totalCovered === 272;
         return {
           ok,
           detail:
             bad.length === 0
-              ? `262/262 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
+              ? `272/272 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
               : bad.slice(0, 5).join("；"),
         };
       },
@@ -950,6 +955,203 @@ export const yituowuGroup: CheckGroup = {
           detail: ok
             ? `26/26 节触发卡与教学密度达标（mindMaps=${mindMaps}, checklists=${checklists}, ctas=${ctas}）`
             : `weak=[${weak.join(",")}], mindMaps=${mindMaps}, checklists=${checklists}, ctas=${ctas}`,
+        };
+      },
+    },
+  ],
+};
+
+export const leibiGroup: CheckGroup = {
+  prefix: "LB",
+  label: "判断推理 · 类比推理（超格＋聂佳）（leibi）",
+  checks: [
+    {
+      id: "LB-01",
+      name: "content/leibi 11 讲 / 83 题结构完整并通过通用校验（0 unknown / 0 missingAssets）",
+      run: async () => {
+        const def = getTutorialDefinition("leibi");
+        if (!def) return { ok: false, detail: "registry 未注册 leibi" };
+        const dir = tutorialContentDir(def);
+        const verified = verifyTutorial({ contentDir: dir });
+        const failed = verified.checks.filter((c) => !c.ok);
+        const ok =
+          verified.ok &&
+          verified.counts.pages === 11 &&
+          verified.counts.questions === 83 &&
+          verified.counts.unknownBlocks === 0 &&
+          verified.missingAssets === 0;
+        return {
+          ok,
+          detail: ok
+            ? `11 讲 / 83 题 / unknown=0 / missingAssets=0`
+            : failed.map((c) => `${c.id}:${c.detail}`).join("；") ||
+              `pages=${verified.counts.pages}, questions=${verified.counts.questions}, missing=${verified.missingAssets}`,
+          ...(!ok ? { repro: "npm run tutorial:build:leibi" } : {}),
+        };
+      },
+    },
+    {
+      id: "LB-02",
+      name: "LEIBI_KEYPOINTS 覆盖 data/fenbi.db 全部 14 条「判断推理 > 类比推理」考点路径",
+      run: async () => {
+        const paths = [...new Set(Object.values(LEIBI_KEYPOINTS).flat())];
+        if (paths.length !== 14) {
+          return { ok: false, detail: `leibi 映射路径 ${paths.length} 条，期望 14` };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const allCatalog = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 类比推理%'`,
+            )
+            .all() as Array<{ path: string }>;
+          const catalogSet = new Set(allCatalog.map((r) => r.path));
+          const missing = [...catalogSet].filter((p) => !paths.includes(p));
+          const phantom = paths.filter((p) => !catalogSet.has(p));
+          return {
+            ok: missing.length === 0 && phantom.length === 0,
+            detail:
+              missing.length === 0 && phantom.length === 0
+                ? `14/14 节点精确覆盖真实 keypoint_catalog`
+                : `缺失=${missing.join(",")}; 虚构=${phantom.join(",")}`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "LB-03",
+      name: "83 道题 100% 标为真题、4 选项、332/332 选项诊断极性一致且含 3 张可读 SVG 文氏图",
+      run: async () => {
+        const manifest = loadCourseManifestIR("leibi", DASHBOARD_ROOT);
+        if (!manifest || manifest.lessons.length !== 11) {
+          return {
+            ok: false,
+            detail: `lessons=${manifest?.lessons.length ?? 0}，期望 11`,
+          };
+        }
+        let opts = 0;
+        let noted = 0;
+        let svgQuestions = 0;
+        const bad: string[] = [];
+        const assetsDir = path.join(DASHBOARD_ROOT, "content", "leibi", "assets");
+
+        for (const item of manifest.lessons) {
+          const lesson = loadLessonIR("leibi", item.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`missing:${item.lessonId}`);
+            continue;
+          }
+          for (const q of lesson.practiceQuestions) {
+            if (!q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 true`);
+            if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
+            if (q.stemMedia) {
+              svgQuestions += 1;
+              const name = path.basename(q.stemMedia.src);
+              if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
+                bad.push(`${q.id}: 非法 SVG 文件名 ${name}`);
+              } else if (!existsSync(path.join(assetsDir, name))) {
+                bad.push(`${q.id}: 缺少 SVG 文件 ${name}`);
+              }
+            }
+            for (const o of q.options) {
+              opts += 1;
+              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
+              if (txt.length > 0) noted += 1;
+              const exp = o.key === q.answer ? "positive" : "negative";
+              if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
+            }
+          }
+        }
+
+        const ok =
+          bad.length === 0 &&
+          opts === 332 &&
+          noted === 332 &&
+          svgQuestions === 3;
+        return {
+          ok,
+          detail: ok
+            ? `83 题 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 张文氏图 SVG 就绪`
+            : bad.slice(0, 5).join("；") || `opts=${opts}, noted=${noted}, svg=${svgQuestions}`,
+        };
+      },
+    },
+    {
+      id: "LB-04",
+      name: "keypoint-links 将「判断推理 > 类比推理」核心分支与叶子直连 leibi",
+      run: async () => {
+        const checks: Array<[string, string]> = [
+          ["判断推理 > 类比推理", "leibi-c1-p1"],
+          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-全同关系", "leibi-c2-p1"],
+          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-并列关系", "leibi-c2-p1"],
+          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-包容关系", "leibi-c2-p2"],
+          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-交叉关系", "leibi-c2-p2"],
+          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-对应关系", "leibi-c3-p1"],
+          ["判断推理 > 类比推理 > 拆分思维", "leibi-c4-p2"],
+          ["判断推理 > 类比推理 > 语义关系 > 语义关系-近义关系", "leibi-c5-p1"],
+          ["判断推理 > 类比推理 > 语义关系 > 语义关系-反义关系", "leibi-c5-p1"],
+          ["判断推理 > 类比推理 > 语法关系", "leibi-c5-p2"],
+          ["判断推理 > 类比推理 > 语义关系 > 语义关系-比喻象征义", "leibi-c5-p3"],
+          ["判断推理 > 类比推理 > 语义关系 > 语义-其他", "leibi-c5-p3"],
+        ];
+        const bad: string[] = [];
+        for (const [kp, pageId] of checks) {
+          const hit = resolveKeypointTutorialLink(kp);
+          if (!hit || hit.courseKey !== "leibi" || hit.pageId !== pageId) {
+            bad.push(`${kp} -> ${hit?.courseKey ?? "null"}/${hit?.pageId ?? "null"}`);
+          }
+        }
+        return {
+          ok: bad.length === 0,
+          detail: bad.length === 0 ? `${checks.length}/${checks.length} 考点精确链接 leibi` : bad.join("；"),
+        };
+      },
+    },
+    {
+      id: "LB-05",
+      name: "leibi 识别训练分类（10 类）与速查手册（4 节）齐全有效",
+      run: async () => {
+        const cats = COURSE_RECOGNITION_CATEGORIES.leibi ?? [];
+        const sections = getTutorialCheatsheet("leibi");
+        const nonEmpty = sections.every(
+          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
+        );
+        return {
+          ok: cats.length === 10 && sections.length === 4 && nonEmpty,
+          detail: `recognitionCats=${cats.length}, cheatsheetSections=${sections.length}, nonEmpty=${nonEmpty}`,
+        };
+      },
+    },
+    {
+      id: "LB-06",
+      name: "content/leibi/pages/*.json 零占位符、零内部编号泄漏、零草稿口吻",
+      run: async () => {
+        const pagesDir = path.join(DASHBOARD_ROOT, "content", "leibi", "pages");
+        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
+        const combinedRe = new RegExp(
+          `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|我（AI）|非两册笔记原文`,
+          "iu",
+        );
+        const hits: string[] = [];
+        for (const file of files) {
+          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as unknown;
+          scanJsonText(parsed, file, hits, combinedRe);
+        }
+        return {
+          ok: files.length === 11 && hits.length === 0,
+          detail:
+            hits.length === 0
+              ? `${files.length} 个页面 JSON 0 处违规文案`
+              : hits.slice(0, 5).join("；"),
         };
       },
     },

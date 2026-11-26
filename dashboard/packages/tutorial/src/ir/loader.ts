@@ -96,6 +96,14 @@ const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
     externalDrillHref: null,
     externalDrillLabel: null,
   },
+  leibi: {
+    hasPdfSources: false,
+    hasVisualOptions: false,
+    supportsCalcEstimate: false,
+    hasFiveOptionExt: false,
+    externalDrillHref: "/tutorials/practice?mode=recognize&course=leibi",
+    externalDrillLabel: "类比题型秒判专项",
+  },
 };
 
 function collectTocLabels(

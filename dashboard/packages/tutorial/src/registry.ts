@@ -35,6 +35,10 @@ import {
   YITUOWU_KEYPOINTS,
   resolveYituowuKeypointPaths,
 } from "./yituowu-keypoints.ts";
+import {
+  LEIBI_KEYPOINTS,
+  resolveLeibiKeypointPaths,
+} from "./leibi-keypoints.ts";
 
 /**
  * dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级。
@@ -167,6 +171,19 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     keypoints: YITUOWU_KEYPOINTS,
   },
   {
+    key: "leibi",
+    contentDirName: "leibi",
+    title: "类比推理（超格＋聂佳）",
+    subtitle: "判断推理 · 6 章 11 讲 / 逻辑·常识·言语·造句 & 83 道真题",
+    moduleName: "判断推理",
+    basePath: "/tutorials/leibi",
+    sourceLabel:
+      "融合超格《判断推理·第二篇 类比推理》讲义（含课堂批注）与《聂佳·类比推理系统化复习笔记》（对齐粉笔「类比推理」全部 14 个考点路径，仅个人本地学习使用）。",
+    sourceNote:
+      "全课共 83 道完整四选项真题（超格讲义 72 道＋聂佳笔记 11 道，均保留原卷年份考区与逐项诊断；其余 4 则未印全四选项的笔记案例作正文精讲）。校勘记录：超格讲义第 12 题（2019 江苏事业单位文氏图）原手写紫勾误标 A，已按同册第 126 页印刷答案总表「11~15: CCCBC」与集合关系核正为 C；《笔记》个别传抄字形（屈驾/庐州/骨肉/反受其殃）已统一校勘。",
+    keypoints: LEIBI_KEYPOINTS,
+  },
+  {
     key: "shenlun",
     contentDirName: "shenlun",
     title: "申论 · 2025 江苏 A 卷",
@@ -223,6 +240,7 @@ export function resolveTutorialKeypointPaths(
   if (tutorialKey === "shuliang") return resolveShuliangKeypointPaths(pageId);
   if (tutorialKey === "dingyi") return resolveDingyiKeypointPaths(pageId);
   if (tutorialKey === "yituowu") return resolveYituowuKeypointPaths(pageId);
+  if (tutorialKey === "leibi") return resolveLeibiKeypointPaths(pageId);
   return [];
 }
 

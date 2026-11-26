@@ -592,6 +592,49 @@ const YITUOWU: CheatsheetSection[] = [
   },
 ];
 
+const LEIBI: CheatsheetSection[] = [
+  {
+    id: "lb-quick-rules",
+    title: "一、判关系速查与三句口诀",
+    rows: [
+      { left: "核心三原则", right: "常态思维 · 先横后纵（禁先纵向乱配）· 先整体后局部（成语先看整体再拆字）" },
+      { left: "三句口诀", right: "没思路就造句，词性做辅助；造句三不：少加字、同句式、盯变化方向；砍不掉干扰项的不是判据" },
+      { left: "两词/三词/括号", right: "两词先查语义/范围，形容词→近反；三词用就近原则造句；括号题两空必须同时同向成立" },
+      { left: "词性辅助", right: "名∶动＝功能；名∶形＝属性；名∶名＝原料/全同/种属/并列；动∶动＝顺承/近反" },
+    ],
+  },
+  {
+    id: "lb-second-level",
+    title: "二、二级辨析五维与 6 步排除顺序",
+    rows: [
+      { left: "二级五维（按序砍）", right: "①感情色彩(褒中贬) → ②程度(+修辞) → ③范畴/具体抽象 → ④顺序/结构/词性 → ⑤象征指向" },
+      { left: "6 步排除顺序", right: "一级不符砍 → 括号单边不通砍 → 方向写反砍 → 色彩不合砍 → 找隐藏限定词 → 拆词结构/词性" },
+      { left: "13 大高频陷阱", right: "种属vs组成｜矛盾vs反对｜词序颠倒｜色彩反转｜程度突变｜主体/同时不同｜方式目的vs因果｜必要写反" },
+    ],
+  },
+  {
+    id: "lb-logic-exp",
+    title: "三、逻辑外延与经验常识高频判据",
+    rows: [
+      { left: "全同与全异", right: "全同：古今/中外/俗称简称；矛盾：非A即B无第三者；反对：有第三者(紧邻/层级/古今)" },
+      { left: "种属 vs 组成 vs 交叉", right: "种属“是一种/一个”(泛指/特指/标级)；组成“是一部分”(核心/内外)；交叉：两维度+两句有的不是" },
+      { left: "事理箭头方向", right: "顺承(顺序/主体/同时)；因果(天然人为/结果好坏)；目的(为了+达成否)；必要(没A没B ⇒ B→A)" },
+      { left: "功能·加工·属性", right: "功能(主次/耗材/防避)；加工(化学生新物质 vs 物理不生)；属性(必然/或然/区分功能)" },
+      { left: "命名·职业·位置·依据", right: "命名11角度(外形/功能/材料等)；职业(工具≠耗材≠证件)；位置(专属唯一)；依据(规则标准法律)" },
+    ],
+  },
+  {
+    id: "lb-verbal-syntax",
+    title: "四、言语、语法结构、比喻象征与长诗句",
+    rows: [
+      { left: "近反义高频要点", right: "反义不比语义轻重；近义带修辞(一丝不苟/万籁俱寂/举世无双)优先比程度；前褒后贬严格对齐" },
+      { left: "语法与拆分思维", right: "主谓/动宾/偏正(功能·原理·材料·属性)/并列；比喻构词严分「本体+喻体(花海)」vs「喻体+本体(霜剑)」" },
+      { left: "同字不同义", right: "先判「本义 vs 引申义」顺序，再分外形像 / 内在像 / 味道像；A:B:AB 给单字组词判近义或衍生比喻" },
+      { left: "比喻象征与长诗句", right: "先分「指代物(汗青:史册)」vs「指代人(园丁:教师)」与褒贬；长诗句查因果/目的/并列/对象/喻人/主题" },
+    ],
+  },
+];
+
 const CHEATSHEETS: Record<string, CheatsheetSection[]> = {
   xingshi: XINGSHI,
   lunzheng: LUNZHENG,
@@ -601,6 +644,7 @@ const CHEATSHEETS: Record<string, CheatsheetSection[]> = {
   shuliang: SHULIANG,
   dingyi: DINGYI,
   yituowu: YITUOWU,
+  leibi: LEIBI,
 };
 
 export function getTutorialCheatsheet(

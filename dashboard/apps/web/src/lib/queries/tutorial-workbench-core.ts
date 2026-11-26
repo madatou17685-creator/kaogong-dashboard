@@ -52,6 +52,11 @@ export const COURSE_DIAGNOSTIC_MAP: Record<string, CourseDiagnosticSpec> = {
     primaryPath: "判断推理 > 逻辑判断 > 组合排列-材料",
     pathLabel: "报告·组合排列-材料",
   },
+  leibi: {
+    moduleName: "判断推理",
+    primaryPath: "判断推理 > 类比推理",
+    pathLabel: "报告·类比推理",
+  },
 };
 
 /** 百分比均为 0..100 口径，gapPt 为百分点（>=0） */

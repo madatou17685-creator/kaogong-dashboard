@@ -44,6 +44,18 @@ test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {
     ["判断推理 > 定义判断 > 单定义 > 故事类", "dingyi", "dingyi-c4-p1"],
     ["判断推理 > 定义判断 > 多定义 > 常规问法", "dingyi", "dingyi-c5-p1"],
     ["判断推理 > 定义判断 > 多定义 > 特殊问法", "dingyi", "dingyi-c6-p1"],
+    ["判断推理 > 类比推理", "leibi", "leibi-c1-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-全同关系", "leibi", "leibi-c2-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-并列关系", "leibi", "leibi-c2-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-包容关系", "leibi", "leibi-c2-p2"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-交叉关系", "leibi", "leibi-c2-p2"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-对应关系", "leibi", "leibi-c3-p1"],
+    ["判断推理 > 类比推理 > 拆分思维", "leibi", "leibi-c4-p2"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义关系-近义关系", "leibi", "leibi-c5-p1"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义关系-反义关系", "leibi", "leibi-c5-p1"],
+    ["判断推理 > 类比推理 > 语法关系", "leibi", "leibi-c5-p2"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义关系-比喻象征义", "leibi", "leibi-c5-p3"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义-其他", "leibi", "leibi-c5-p3"],
   ];
 
   const cache = new Map<string, Set<string>>();
@@ -71,8 +83,7 @@ test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {
   }
 });
 
-test("尚未上线专项教程的分支（类比推理 / 常识）不误导去图形推理", () => {
-  assert.equal(resolveKeypointTutorialLink("判断推理 > 类比推理 > 语义关系"), null);
+test("尚未上线专项教程的分支（常识）不误导去图形推理", () => {
   assert.equal(resolveKeypointTutorialLink("常识判断 > 法律"), null);
 });
 
