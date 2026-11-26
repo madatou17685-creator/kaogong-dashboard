@@ -60,6 +60,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
   );
 
   const topRows = rows.filter((row) => row.parentModule === null);
+  const hasChildren = rows.some((row) => row.parentModule !== null);
   const showNote = rows.some(
     (row) => row.note !== null && row.note.trim() !== "",
   );
@@ -92,8 +93,12 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
           >
             {topSum} / {totalQuestions}
           </span>
-          <span className="mx-1 text-subtle">·</span>
-          子行合计必须 ≤ 父行
+          {hasChildren ? (
+            <>
+              <span className="mx-1 text-subtle">·</span>
+              子行合计必须 ≤ 父行
+            </>
+          ) : null}
         </div>
         <button
           type="submit"
@@ -238,7 +243,8 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
 
       <p className="text-xs leading-5 text-subtle">
         只允许改题量与目标正确率；模块名和父子关系只读。保存时由 collector
-        再校验一次：一级 Σ={totalQuestions}、子 Σ≤父、target 0–100。
+        再校验一次：一级 Σ={totalQuestions}
+        {hasChildren ? "、子 Σ≤父" : ""}、target 0–100。
       </p>
     </form>
   );

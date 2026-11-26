@@ -28,6 +28,7 @@ export function ScoreComposition({
 }: {
   projection: ProjectionResult;
 }) {
+  const hasDigital = projection.lines.some(isDigitalLine);
   return (
     <section
       data-score-composition
@@ -84,7 +85,8 @@ export function ScoreComposition({
       </ul>
 
       <p className="border-t border-line bg-surface-2/40 px-6 py-3 text-2xs leading-4 text-subtle">
-        各模块报告 n 不同，不合计为总分样本；数字推理为数量关系子项。
+        各模块报告 n 不同，不合计为总分样本
+        {hasDigital ? "；数字推理为数量关系子项" : ""}。
       </p>
     </section>
   );

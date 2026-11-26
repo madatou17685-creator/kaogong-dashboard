@@ -709,7 +709,12 @@ async function PlanContent() {
         <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
           公式：Σ(题量 × 正确率) /{" "}
           {data.projection?.totalQuestions ?? data.totalQuestions} × 100。
-          正确率来自报告口径；数字推理按报告子节点，数学运算是数量父行减去数字推理后的剩余。
+          {data.projection?.lines.some(
+            (line) =>
+              line.module === "数字推理" && line.parentModule === "数量关系",
+          )
+            ? "正确率来自报告口径；数字推理按报告子节点，数学运算是数量父行减去数字推理后的剩余。"
+            : "正确率来自报告口径（按一级模块直接加权）。"}
         </p>
       </Panel>
     </div>

@@ -133,6 +133,7 @@ function buildScenarioLines(
     政治理论: "politics",
     常识判断: "common",
     言语理解与表达: "verbal",
+    数量关系: "math",
     数字推理: "digital",
     判断推理: "judgment",
     资料分析: "data",

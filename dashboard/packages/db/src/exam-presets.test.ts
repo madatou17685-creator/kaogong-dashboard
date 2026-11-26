@@ -44,11 +44,26 @@ test("exam-presets: resolveExamPresetByName 与 applyExamPreset 单事务切换�
   const db = openTestDb();
   const zj = applyExamPreset(db, "zhejiang-a");
   assert.equal(zj.name, "浙江省考（A类）");
-  assert.equal(zj.totalQuestions, 130);
+  assert.equal(zj.totalQuestions, 120);
   const bpZj = loadActiveBlueprint(db);
   assert.equal(bpZj.name, "浙江省考（A类）");
-  assert.equal(bpZj.totalQuestions, 130);
-  assert.equal(bpZj.modules.length, 7);
+  assert.equal(bpZj.totalQuestions, 120);
+  assert.equal(bpZj.modules.length, 6);
+  assert.deepEqual(
+    bpZj.modules.map((m) => [m.module, m.questionCount]),
+    [
+      ["政治理论", 10],
+      ["常识判断", 10],
+      ["言语理解与表达", 25],
+      ["数量关系", 20],
+      ["判断推理", 40],
+      ["资料分析", 15],
+    ],
+  );
+  assert.equal(
+    bpZj.modules.some((m) => m.module === "数字推理"),
+    false,
+  );
 
   const gk = applyExamPreset(db, "guokao-zhifa");
   assert.equal(gk.name, "国考行政执法");
