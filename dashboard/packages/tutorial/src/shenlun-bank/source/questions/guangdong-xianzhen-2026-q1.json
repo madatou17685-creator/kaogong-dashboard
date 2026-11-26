@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "paperId": "guangdong-xianzhen-2026",
+  "year": 2026,
+  "questionKey": "guangdong-xianzhen-2026/q1",
+  "province": "guangdong",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：“绿色工厂”的“绿”体现在哪些方面",
+    "prompt": "请根据材料5，谈谈“绿色工厂”的“绿”体现在哪些方面。（20分）",
+    "requirements": [
+      "概括全面、准确，条理清晰，篇幅不超过200字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 200,
+      "label": "不超过200字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m5"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "1.绿色景观。广泛种植优质乡土阔叶树种，巧妙搭配灌木和花草绿植，层次丰富。\n2.绿色能源。屋顶安装光伏板，生产清洁电力，满足自用并输送多余绿电至电网。\n3.绿色产品。开发新材料新技术，实现配件循环利用，减轻产品重量，节能减碳。\n4.绿色办公。不提供一次性用品，培养绿色办公习惯；全流程网上办公，实现无纸化。\n5.绿色原料。要求供应商提供物料环保数据，鼓励回收利用可循环物料，节能环保。",
+        "sourceName": "2026年广东省公考《申论》题（县镇卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "一、厂区绿色环境。种植5000多株树木，搭配灌木花草、垂直绿墙，吸收二氧化碳，美化园区，夏季更凉爽。\n二、绿色能源供给。屋顶光伏年发电91万千瓦时，满足自用、余电上网，减少碳排放。\n三、绿色产品设计。纳米涂层替代喷胶，便于拆解维修、配件循环，产品减重2克、节能减碳。\n四、绿色办公与供应链。不提供一次性用品，推行无纸化办公；要求供应商提供环保数据，回收利用包材。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "结构固定·要素融合"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "绿色环境。种植5000多株树木，乡土阔叶树种搭配灌木花草，建垂直绿墙，吸收二氧化碳。\n绿色能源。屋顶光伏年发电91万千瓦时，自用有余、余电上网，助力能源绿色转型。\n绿色产品。纳米涂层替代喷胶，可拆解维修、配件循环利用，单只耳机减重2克。\n绿色办公。不提供一次性用品，办公全流程无纸化，年节约数百万张A4纸。\n绿色材料。要求供应商提供环保数据，原材料绿色低碳，回收利用包材、线圈等物料。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "前置提炼·材料原词密集"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-27.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "绿色环境：种植5000多株树木，乡土阔叶树种搭配灌木花草、垂直绿墙，吸收二氧化碳美化厂区",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p4",
+              "quote": "这家工厂种有5000多株树木，除了广泛种植优质乡土阔叶树种外，还通过巧妙搭配灌木和花草绿植，充分利用植物的光合作用来吸收二氧化碳",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p7",
+              "quote": "屋顶上，光伏板整齐地排列着，在阳光的照耀下默默地“生产”着清洁的电力，年平均发电量可达91万千瓦时",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p7",
+              "quote": "不仅能满足自用，还能将多余的绿电输送至电网",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "绿色产品：研发纳米涂层替代喷胶，实现可拆解维修与配件循环利用，单只耳机减重2克节能减碳",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p8",
+              "quote": "开发了新的纳米涂层，不仅能防水，出现问题后还不用整体更换，有利于产品配件循环利用",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p9",
+              "quote": "单只耳机减轻了2克重量",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "绿色办公：不提供一次性用品，全流程网上无纸化办公，年节约数百万张A4纸",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p10",
+              "quote": "厂里不提供一次性纸杯和其他一次性用品",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p10",
+              "quote": "所有办公流程都在网上完成，实现了无纸化办公",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "绿色材料：延伸至供应链，要求供应商提供环保数据保证原料低碳，回收利用包材、线圈等物料",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p11",
+              "quote": "要求供应商提供物料的相关环保数据，保证生产原材料绿色低碳",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p11",
+              "quote": "对可循环使用的产品及包材、线圈等物料进行回收利用",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案从“绿色景观”“绿色能源”“绿色产品”“绿色办公”“绿色原料”五个方面进行了分条撰写。各条答案要点之间在内容上相互并列，没有交叉。\n\n本题与2026年省市卷第一题同题同材料（县镇卷材料5与省市卷材料3内容一致），两版答案可通用。\n小马哥版（178字）\n白鹭版（188字）\n【两版差异对照】\n【概括词】｜小马哥版：动宾式：厂区绿色环境／绿色能源供给／绿色产品设计／绿色办公与供应链｜白鹭版：统一\"绿色X\"：环境／能源／产品／办公／材料\n【条目数】｜小马哥版：4条（办公＋供应链合并）｜白鹭版：5条（办公、材料分列）\n【句子形态】｜小马哥版：概括词＋做法，一句到底｜白鹭版：前置提炼＋材料原词，短句排列\n【踩点覆盖】｜小马哥版：五方面齐全｜白鹭版：五方面齐全，句式更齐\n【字数风险】｜小马哥版：稳（178字）｜白鹭版：稳（188字）\n【适用场景】｜小马哥版：四层好背、省字数｜白鹭版：考\"方面\"题，五栏对齐最稳\n落点：题干问\"哪些方面\"，最稳的是白鹭式五栏\"绿色环境—能源—产品—办公—材料\"，一眼可见五个方面；小马哥版把办公与供应链合并，省字但第五方面不够醒目。此题建议以白鹭结构为主、用小马哥的简省句子填内容。",
+  "source": {
+    "volume": "广东县镇卷真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；粉笔参考答案来自粉笔题库（已登录账号导出）；小马哥/白鹭小题双版及袁东体系范文为本地学习整理；仅个人本地学习，不公开、不分发。"
+}

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-xianzhen-2025/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "请根据",
+        "role": "noun",
+        "note": "作答对象：请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料3",
+        "role": "scope",
+        "note": "材料范围锁定为「材料3」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，",
+        "role": "noun",
+        "note": "作答对象：，；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "概括",
+        "role": "verb",
+        "note": "动词定题型：归纳概括；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "A县做好荔枝“土特产”文章的主要做法。（",
+        "role": "noun",
+        "note": "作答对象：A县做好荔枝“土特产”文章的主要做法。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "20分",
+        "role": "score",
+        "note": "分值「20分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "A县做好荔枝“土特产”文章的主要做法",
+      "scopeMaterialIds": [
+        "m3"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把唐代名句“一日而色变……”和产量增长数据当成主要做法。",
+      "漏掉“气调保鲜移动集装箱/保鲜技术攻关”这一独立层次。",
+      "把荔枝咖啡、荔枝冰淇淋、荔枝文创帆布袋等细目全抄导致超 200 字。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "县农业推广中心和农业院校、科研院所合作培育新品种",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "改良品种：与农业院校、科研院所合作育种，建种质资源圃，推广无“大小年”、高产高值良种 · 材料证据",
+      "candidateId": "c-q1-p1-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "引进荔枝新品种对本地品种进行改良",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "改良品种：与农业院校、科研院所合作育种，建种质资源圃，推广无“大小年”、高产高值良种 · 材料证据",
+      "candidateId": "c-q1-p1-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "汇集了国内外荔枝种质资源700多份、3500多株",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "改良品种：与农业院校、科研院所合作育种，建种质资源圃，推广无“大小年”、高产高值良种 · 材料证据",
+      "candidateId": "c-q1-p1-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "“荔枝产业大数据平台”正在实时监测着荔枝主产区6个乡镇的荔枝果园生长情况",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "数字种植：建设荔枝产业大数据平台实时监测长势虫害，在线请教专家，智能浇灌、无人机防虫 · 材料证据",
+      "candidateId": "c-q1-p2-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "利用智能浇灌系统实现精准浇水",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "数字种植：建设荔枝产业大数据平台实时监测长势虫害，在线请教专家，智能浇灌、无人机防虫 · 材料证据",
+      "candidateId": "c-q1-p2-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "或利用无人机及时开展虫害防治",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "数字种植：建设荔枝产业大数据平台实时监测长势虫害，在线请教专家，智能浇灌、无人机防虫 · 材料证据",
+      "candidateId": "c-q1-p2-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p6",
+      "quote": "解决了荔枝保鲜‘最先一公里’的难题",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "保鲜技术：投用气调保鲜移动集装箱解决“最先一公里”，引进国家级团队攻关保鲜技术延长保鲜期 · 材料证据",
+      "candidateId": "c-q1-p3-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "引进国家级科研团队",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "保鲜技术：投用气调保鲜移动集装箱解决“最先一公里”，引进国家级团队攻关保鲜技术延长保鲜期 · 材料证据",
+      "candidateId": "c-q1-p3-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "开展植物源保鲜技术、物理源保鲜技术和微生物源保鲜技术等方面的研究",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "保鲜技术：投用气调保鲜移动集装箱解决“最先一公里”，引进国家级团队攻关保鲜技术延长保鲜期 · 材料证据",
+      "candidateId": "c-q1-p3-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p9",
+      "quote": "A县也一直发展荔枝的初加工以及深加工产业",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "精深加工：发展初加工和深加工，开发荔枝蜜、酒、醋、干果等产品，提高附加值并带动就业增收 · 材料证据",
+      "candidateId": "c-q1-p4-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p9",
+      "quote": "挑选着荔枝蜜、荔枝酒、荔枝醋等各类荔枝加工产品",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "精深加工：发展初加工和深加工，开发荔枝蜜、酒、醋、干果等产品，提高附加值并带动就业增收 · 材料证据",
+      "candidateId": "c-q1-p4-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p10",
+      "quote": "走进A县桥头村荔枝主题夜市",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "农旅融合：打造荔枝主题夜市、荔乡景观大道与荔乡风情园，发展“荔枝+旅游”丰富文旅业态 · 材料证据",
+      "candidateId": "c-q1-p5-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p12",
+      "quote": "A县积极发展“荔枝+旅游”模式",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "农旅融合：打造荔枝主题夜市、荔乡景观大道与荔乡风情园，发展“荔枝+旅游”丰富文旅业态 · 材料证据",
+      "candidateId": "c-q1-p5-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p12",
+      "quote": "加大农业与文旅融合的步伐",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "农旅融合：打造荔枝主题夜市、荔乡景观大道与荔乡风情园，发展“荔枝+旅游”丰富文旅业态 · 材料证据",
+      "candidateId": "c-q1-p5-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "广东荔枝种植历史悠久，种植面积全国第一，是省内品种特色最鲜明、区域优势最明显的水果",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "“若离本枝，一日而色变，二日而香变，三日而味变，四五日外，色香味尽去矣",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p8",
+      "quote": "新鲜荔枝只能卖三个多月，剩下八九个月，就必须在荔枝的附加值上要效益",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-3"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "改良品种：与农业院校、科研院所合作育种，建种质资源圃，推广无“大小年”、高产高值良种",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p1-1",
+        "c-q1-p1-2",
+        "c-q1-p1-3"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "数字种植：建设荔枝产业大数据平台实时监测长势虫害，在线请教专家，智能浇灌、无人机防虫",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2",
+        "c-q1-p2-3"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "保鲜技术：投用气调保鲜移动集装箱解决“最先一公里”，引进国家级团队攻关保鲜技术延长保鲜期",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2",
+        "c-q1-p3-3"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "精深加工：发展初加工和深加工，开发荔枝蜜、酒、醋、干果等产品，提高附加值并带动就业增收",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-q1-p5",
+      "label": "农旅融合：打造荔枝主题夜市、荔乡景观大道与荔乡风情园，发展“荔枝+旅游”丰富文旅业态",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p5-1",
+        "c-q1-p5-2",
+        "c-q1-p5-3"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（动宾四条·保鲜并入科技）",
+      "structure": "一、改良荔枝品种；二、强化科技赋能（大数据监测种植+气调保鲜攻关）；三、发展精深加工；四、推动农旅融合。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "一、改良荔枝品种。…… 二、强化科技赋能。建产业大数据平台……；引进保鲜技术延长保鲜期。",
+      "risk": "把保鲜并入“科技赋能”时，务必写明“气调保鲜/保鲜技术”，不可只写大数据种植。",
+      "bestFor": "四条骨架清晰省字，适合 200 字上限。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（五层单列·保鲜独立）",
+      "structure": "品种改良 / 数字种植 / 保鲜延链 / 加工增值 / 农旅融合（对应材料“品种—种植—保鲜—加工—文旅”五层）。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "品种改良。…… 数字种植。…… 保鲜延链。…… 加工增值。…… 农旅融合。……",
+      "risk": "五条并列刚好贴近200字，每条限35–40字，需删去具体增收数字。",
+      "bestFor": "怕“保鲜”采分点被合并漏掉时，五栏单列最保险。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "县农业推广中心与农业院校、科研院所合作，建设种质资源圃，引进国内外新品种，培育杂交品种",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "与院校院所合作培育新品种，建成全省最大种质资源圃，推广无\"大小年\"、高产高值的良种",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "与农业院校、科研院所合作培育新品种，汇集种质资源700多份，推广无\"大小年\"优质品种",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "建产业大数据平台监测长势虫害，指导智能浇灌、无人机防虫",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "建荔枝产业大数据平台，监测土壤温湿度、长势虫害，指导智能浇灌、无人机防治",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "引进国家级科研团队，研究保鲜技术，打造气调保鲜移动集装箱汽车，调节荔枝呼吸，延长最佳食用期",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "引进保鲜技术延长保鲜期",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "投用气调保鲜移动集装箱，引进国家级团队攻关保鲜技术，破解\"最先一公里\"",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "发展初加工、深加工，开发荔枝蜜、酒、醋等产品，提高附加值，带动就业增收",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "发展初加工、深加工，开发荔枝蜜、荔枝酒、荔枝醋等，年加工产值达1亿元",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "打造荔枝主题夜市、荔乡风情园，发展\"荔枝+旅游\"，丰富文旅产品供给",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "办荔枝主题夜市、荔乡风情园，发展\"荔枝+旅游\"",
+      "note": "锚定参考答案核心句。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过200字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "抄写古诗背景或“去年产量16万吨”成效句占字。",
+    "漏掉“最先一公里”气调保鲜与国家级保鲜团队攻关。",
+    "罗列过多产品名与旅游人次突破 200 字。"
+  ],
+  "nextQuestions": [
+    "guangdong-xianzhen-2024/q1",
+    "guangdong-xianzhen-2026/q1",
+    "guangdong-shishi-2025/q1"
+  ]
+}

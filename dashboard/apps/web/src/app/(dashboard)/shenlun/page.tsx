@@ -18,10 +18,11 @@ import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
+import type { ShenlunProvinceFilter } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "申论精练台",
-  description: "江苏 A / 浙江 A 申论真题精练、整卷模考、统一错因诊断与二稿精修。",
+  description: "江苏 A / 浙江 A / 广东申论真题精练、整卷模考、统一错因诊断与二稿精修。",
 };
 
 export const instant = false;
@@ -74,12 +75,13 @@ export default async function ShenlunHomeRoute() {
     },
   );
 
-  let defaultProvince: "all" | "jiangsu-a" | "zhejiang-a" = "all";
+  let defaultProvince: ShenlunProvinceFilter = "all";
   try {
     const bp = withReader(loadActiveBlueprint);
     const preset = resolveExamPresetByName(bp.name);
     if (preset.id === "zhejiang-a") defaultProvince = "zhejiang-a";
     else if (preset.id === "jiangsu-a") defaultProvince = "jiangsu-a";
+    else if (preset.id === "guangdong") defaultProvince = "guangdong";
   } catch {
     defaultProvince = "all";
   }

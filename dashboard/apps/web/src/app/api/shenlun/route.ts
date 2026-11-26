@@ -446,7 +446,13 @@ export async function POST(request: Request): Promise<Response> {
 
     if (action === "startPaperSession") {
       const paperId = str(body.paperId);
-      const province = str(body.province) ?? (paperId?.startsWith("zhejiang") ? "zhejiang-a" : "jiangsu-a");
+      const province =
+        str(body.province) ??
+        (paperId?.startsWith("zhejiang")
+          ? "zhejiang-a"
+          : paperId?.startsWith("guangdong")
+            ? "guangdong"
+            : "jiangsu-a");
       if (!paperId) {
         return Response.json(
           { error: "缺少 paperId" },

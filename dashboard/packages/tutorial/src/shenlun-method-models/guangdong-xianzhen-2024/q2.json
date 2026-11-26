@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-xianzhen-2024/q2",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "材料5",
+        "role": "scope",
+        "note": "材料范围锁定为「材料5」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "中反映了Z市推进“百县千镇万村高质量发展工程”中的一些问题。调研组拟向领导汇报调研发现的问题，并提出对策建议。假如你是调研组成员，请草拟汇报的主要内容。（",
+        "role": "verb",
+        "note": "动词定题型：公文写作；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "30分",
+        "role": "score",
+        "note": "分值「30分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "Z市推进“百千万工程”调研汇报主要内容（问题与对策建议）",
+      "scopeMaterialIds": [
+        "m5"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "题干只要求“草拟汇报的主要内容”，盲目套完整公文标题/称谓/落款浪费 40+ 字。",
+      "材料5包含6个层面问题，300字内未将“文化资源利用不足”与“经费缺口”合理归并而超字。",
+      "只写问题不配对策，或漏掉“规划十余年未修编、缺规划资金与指导”。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "沿街存在占道经营、乱摆乱卖、路边随意晾晒衣物等现象",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "人居环境整治反弹（占道经营、乱搭乱建、整治后无人管）→建立长效管护机制、常态化巡查、群众监督 · 材料证据",
+      "candidateId": "c-q2-p1-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "刚整治完还好",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "人居环境整治反弹（占道经营、乱搭乱建、整治后无人管）→建立长效管护机制、常态化巡查、群众监督 · 材料证据",
+      "candidateId": "c-q2-p1-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "但平时没人管",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "人居环境整治反弹（占道经营、乱搭乱建、整治后无人管）→建立长效管护机制、常态化巡查、群众监督 · 材料证据",
+      "candidateId": "c-q2-p1-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "不知道什么时候又乱糟糟了",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "人居环境整治反弹（占道经营、乱搭乱建、整治后无人管）→建立长效管护机制、常态化巡查、群众监督 · 材料证据",
+      "candidateId": "c-q2-p1-4"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "镇上的学校教学质量不如县里",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "公共服务配套不足（镇校质量差、缺图书馆、公园医院弱）→补齐教育医疗文化设施、推动县城服务下乡 · 材料证据",
+      "candidateId": "c-q2-p2-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "也没有像样的图书馆",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "公共服务配套不足（镇校质量差、缺图书馆、公园医院弱）→补齐教育医疗文化设施、推动县城服务下乡 · 材料证据",
+      "candidateId": "c-q2-p2-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "公园、医院等公共配套也不行",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "公共服务配套不足（镇校质量差、缺图书馆、公园医院弱）→补齐教育医疗文化设施、推动县城服务下乡 · 材料证据",
+      "candidateId": "c-q2-p2-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "抗风险能力不强",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "产业支撑不强（园区龙头企业困难、其余主体规模小抗风险弱）→助企纾困、培育龙头、延链补链增强带农能力 · 材料证据",
+      "candidateId": "c-q2-p3-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "服务带动周边片区农户的能力有限",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "产业支撑不强（园区龙头企业困难、其余主体规模小抗风险弱）→助企纾困、培育龙头、延链补链增强带农能力 · 材料证据",
+      "candidateId": "c-q2-p3-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "但土地使用、道路建设、产业布局等都受到规划制约",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "规划滞后、要素制约（十余年未修编、土地道路受限、缺资金与指导）→修编规划、上级指导、安排专项资金 · 材料证据",
+      "candidateId": "c-q2-p4-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "影响了工作进展",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "规划滞后、要素制约（十余年未修编、土地道路受限、缺资金与指导）→修编规划、上级指导、安排专项资金 · 材料证据",
+      "candidateId": "c-q2-p4-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "没有规划专项资金",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "规划滞后、要素制约（十余年未修编、土地道路受限、缺资金与指导）→修编规划、上级指导、安排专项资金 · 材料证据",
+      "candidateId": "c-q2-p4-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "也不知道怎么推进规划工作",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "规划滞后、要素制约（十余年未修编、土地道路受限、缺资金与指导）→修编规划、上级指导、安排专项资金 · 材料证据",
+      "candidateId": "c-q2-p4-4"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "非常需要上级指导支持",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "规划滞后、要素制约（十余年未修编、土地道路受限、缺资金与指导）→修编规划、上级指导、安排专项资金 · 材料证据",
+      "candidateId": "c-q2-p4-5"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "因常年无人居住",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "屋顶早已破损",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p9",
+      "quote": "目前未能进行更有效、更充分利用",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p9",
+      "quote": "更别说转化为资产了",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-4"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p10",
+      "quote": "经济基础薄弱",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-5"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p10",
+      "quote": "历史欠账较多",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-6"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p10",
+      "quote": "在建设经费上仍存在较大的缺口",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本 · 材料证据",
+      "candidateId": "c-q2-p5-7"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "为更实更细推进“百千万工程”，充分发挥乡镇连接城市与农村的节点和纽带作用，近期Z市“百千万工程”指挥部办公室深入部分镇街开展专题调研",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程性描述或操作细节，避免堆砌铺陈而挤占字数。",
+      "candidateId": "t-process-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p5",
+      "quote": "在G镇园墨村，独具岭南特色的历史文化建筑风格让调研组眼前一亮",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "人居环境整治反弹（占道经营、乱搭乱建、整治后无人管）→建立长效管护机制、常态化巡查、群众监督",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2",
+        "c-q2-p1-3",
+        "c-q2-p1-4"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "公共服务配套不足（镇校质量差、缺图书馆、公园医院弱）→补齐教育医疗文化设施、推动县城服务下乡",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2",
+        "c-q2-p2-3"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "产业支撑不强（园区龙头企业困难、其余主体规模小抗风险弱）→助企纾困、培育龙头、延链补链增强带农能力",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "规划滞后、要素制约（十余年未修编、土地道路受限、缺资金与指导）→修编规划、上级指导、安排专项资金",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2",
+        "c-q2-p4-3",
+        "c-q2-p4-4",
+        "c-q2-p4-5"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "文化资源利用不足且建设经费缺口大（古建筑失修闲置、零工业镇缺钱）→摸底修缮活化、整合资金与引入社会资本",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2",
+        "c-q2-p5-3",
+        "c-q2-p5-4",
+        "c-q2-p5-5",
+        "c-q2-p5-6",
+        "c-q2-p5-7"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（五条合并·建议统摄）",
+      "structure": "汇报提纲（不套头尾），分五条：人居环境反弹 / 公共服务不足 / 产业支撑不强 / 规划要素制约 / 资源资金短板。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "一、人居环境反弹。……建议：……。…… 五、资源资金短板。古建筑闲置失修，零工业镇资金缺口大。建议：修缮保护、文旅活化，整合资金、引入社会资本。",
+      "risk": "第5条合并“文化资源”与“资金缺口”时，必须同时保住“古建筑修缮活化”与“整合资金/引入社会资本”两组关键词。",
+      "bestFor": "300字极限压缩下保住全部6类问题与对应对策。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（主体前置·问题对策齐列）",
+      "structure": "环境管护 / 公共服务 / 产业支撑 / 规划用地 / 资源资金，每条显性标出“问题：……对策：……”。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "环境管护。问题：……对策：……。…… 资源资金。问题：……对策：……。",
+      "risk": "双标签占字较多，295字贴近上限，不可再展开村镇案例名字（如园墨村、廊下村）。",
+      "bestFor": "突出调研汇报“问题—对策”一一对应逻辑。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "占道经营、乱摆乱卖、乱搭乱建，整治后无人管",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "对策：建立长效管护机制，常态化巡查，群众监督",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "建议：补齐教育医疗文化设施，推动县城服务下乡",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "对策：补齐教育医疗文化设施，推动公共服务下乡",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "3.产业园内企业规模小，抗风险能力弱，服务带动能力弱",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "园区龙头企业困难，花卉、粮食等主体规模小、抗风险弱",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "对策：助企纾困，培育龙头，延链补链，增强带农能力",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "建议：修编规划，上级指导，安排专项资金",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "问题：规划十余年未修编，申报AAA景区受土地道路制约，缺规划资金与指导",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "文化资源利用不足、保护不力",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "古建筑闲置失修，零工业镇资金缺口大。建议：修缮保护、文旅活化，整合资金、引入社会资本",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "古建筑闲置失修，零工业镇历史欠账多、资金缺口大。对策：修缮保护、文旅活化，整合资金、引入社会资本",
+      "note": "人工校对锚点。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过300字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "误加完整报告头尾（标题、称谓、落款）挤占 300 字正文空间。",
+    "漏掉“农村规划十余年未修编”及“缺上级指导与规划资金”。",
+    "遗漏零工业镇“历史欠账多、建设经费缺口大”。"
+  ],
+  "nextQuestions": [
+    "guangdong-xianzhen-2025/q2",
+    "guangdong-shishi-2024/q2",
+    "guangdong-xianzhen-2026/q2"
+  ]
+}

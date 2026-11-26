@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "paperId": "guangdong-xianzhen-2025",
+  "year": 2025,
+  "questionKey": "guangdong-xianzhen-2025/q1",
+  "province": "guangdong",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：A县做好荔枝“土特产”文章的主要做法",
+    "prompt": "请根据材料3，概括A县做好荔枝“土特产”文章的主要做法。（20分）",
+    "requirements": [
+      "概括全面、准确，条理清晰，篇幅不超过200字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 200,
+      "label": "不超过200字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m3"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "1.改良本地品种。县农业推广中心与农业院校、科研院所合作，建设种质资源圃，引进国内外新品种，培育杂交品种。\n2.借助科技手段。建设大数据平台，实时监测果园生长情况，提供及时的科学指导，解决种植难题。\n3.解决保鲜难题。引进国家级科研团队，研究保鲜技术，打造气调保鲜移动集装箱汽车，调节荔枝呼吸，延长最佳食用期。\n4.延长产业链。发展初深加工产业，丰富加工产品；发展荔枝+旅游模式，推动农文旅融合，丰富文旅产品供给。",
+        "sourceName": "2025年广东省公考《申论》题（县镇卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "一、改良荔枝品种。与院校院所合作培育新品种，建成全省最大种质资源圃，推广无\"大小年\"、高产高值的良种。\n二、强化科技赋能。建产业大数据平台监测长势虫害，指导智能浇灌、无人机防虫；引进保鲜技术延长保鲜期。\n三、发展精深加工。发展初加工、深加工，开发荔枝蜜、酒、醋等产品，提高附加值，带动就业增收。\n四、推动农旅融合。打造荔枝主题夜市、荔乡风情园，发展\"荔枝+旅游\"，丰富文旅产品供给。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "结构固定·要素融合"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "品种改良。与农业院校、科研院所合作培育新品种，汇集种质资源700多份，推广无\"大小年\"优质品种。\n数字种植。建荔枝产业大数据平台，监测土壤温湿度、长势虫害，指导智能浇灌、无人机防治。\n保鲜延链。投用气调保鲜移动集装箱，引进国家级团队攻关保鲜技术，破解\"最先一公里\"。\n加工增值。发展初加工、深加工，开发荔枝蜜、荔枝酒、荔枝醋等，年加工产值达1亿元。\n农旅融合。办荔枝主题夜市、荔乡风情园，发展\"荔枝+旅游\"。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "前置提炼·材料原词密集"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-27.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "改良品种：与农业院校、科研院所合作育种，建种质资源圃，推广无“大小年”、高产高值良种",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p2",
+              "quote": "县农业推广中心和农业院校、科研院所合作培育新品种，引进荔枝新品种对本地品种进行改良",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p3",
+              "quote": "汇集了国内外荔枝种质资源700多份、3500多株",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "数字种植：建设荔枝产业大数据平台实时监测长势虫害，在线请教专家，智能浇灌、无人机防虫",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "“荔枝产业大数据平台”正在实时监测着荔枝主产区6个乡镇的荔枝果园生长情况",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "利用智能浇灌系统实现精准浇水，或利用无人机及时开展虫害防治",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "保鲜技术：投用气调保鲜移动集装箱解决“最先一公里”，引进国家级团队攻关保鲜技术延长保鲜期",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p6",
+              "quote": "解决了荔枝保鲜‘最先一公里’的难题",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p7",
+              "quote": "引进国家级科研团队，开展植物源保鲜技术、物理源保鲜技术和微生物源保鲜技术等方面的研究",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "精深加工：发展初加工和深加工，开发荔枝蜜、酒、醋、干果等产品，提高附加值并带动就业增收",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p9",
+              "quote": "A县也一直发展荔枝的初加工以及深加工产业",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p9",
+              "quote": "挑选着荔枝蜜、荔枝酒、荔枝醋等各类荔枝加工产品",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "农旅融合：打造荔枝主题夜市、荔乡景观大道与荔乡风情园，发展“荔枝+旅游”丰富文旅业态",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p10",
+              "quote": "走进A县桥头村荔枝主题夜市",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p12",
+              "quote": "A县积极发展“荔枝+旅游”模式，加大农业与文旅融合的步伐",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案从“改良本地品种”“借助科技手段”“解决保鲜难题”“延长产业链”这四个方面展开，各条答案要点之间在内容上相互并列，没有交叉。\n\n小马哥版（188字）\n白鹭版（200字）\n【两版差异对照】\n【概括词】｜小马哥版：动宾式：改良／强化／发展／推动｜白鹭版：名词式：品种改良／数字种植／保鲜延链／加工增值／农旅融合\n【条目数】｜小马哥版：4条（保鲜并入科技）｜白鹭版：5条（保鲜单列）\n【句子形态】｜小马哥版：概括词＋做法，一句到底｜白鹭版：前置提炼＋材料原词，短句排列\n【踩点覆盖】｜小马哥版：四点齐全｜白鹭版：五点齐全，保鲜技术单列更醒目\n【字数风险】｜小马哥版：稳（193字）｜白鹭版：贴限（198字），五条挤压每条篇幅\n【适用场景】｜小马哥版：四条结构好背｜白鹭版：材料层次多、怕漏\"保鲜\"这一层\n落点：本题材料的层次其实是\"品种—种植—保鲜—加工—文旅\"五层，小马哥版把保鲜并进科技，白鹭版单列。若考场只写四条，务必在\"科技赋能\"里点出\"气调保鲜/保鲜技术\"关键词，否则丢一层分。",
+  "source": {
+    "volume": "广东县镇卷真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；粉笔参考答案来自粉笔题库（已登录账号导出）；小马哥/白鹭小题双版及袁东体系范文为本地学习整理；仅个人本地学习，不公开、不分发。"
+}

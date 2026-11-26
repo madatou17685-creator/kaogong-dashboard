@@ -7,7 +7,7 @@ import {
   pickMicroDrillBatch,
 } from "./shenlun-micro-drills.ts";
 
-test("buildShenlunMicroDrillPool generates 4 skills from real 32 method models", () => {
+test("buildShenlunMicroDrillPool generates 4 skills from real 44 method models", () => {
   const mm = readShenlunMethodModelManifest();
   assert.ok(mm.data);
   const models: ShenlunMethodModel[] = [];
@@ -15,7 +15,7 @@ test("buildShenlunMicroDrillPool generates 4 skills from real 32 method models",
     const loaded = readShenlunMethodModel(entry.paperId, entry.questionId);
     if (loaded.data) models.push(loaded.data.model);
   }
-  assert.equal(models.length, 32);
+  assert.equal(models.length, 44);
 
   const pool = buildShenlunMicroDrillPool(models);
   assert.ok(pool.trapHunt.length >= 40);

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-shishi-2026/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "请根据",
+        "role": "noun",
+        "note": "作答对象：请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料3",
+        "role": "scope",
+        "note": "材料范围锁定为「材料3」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，谈谈“绿色工厂”的“绿”体现在哪些方面。（",
+        "role": "verb",
+        "note": "动词定题型：归纳概括；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "20分",
+        "role": "score",
+        "note": "分值「20分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "“绿色工厂”的“绿”体现在哪些方面",
+      "scopeMaterialIds": [
+        "m3"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把结尾“国际订单增长20%、产值突破11亿元”等经营成效当成“绿”的体现。",
+      "把“绿色办公”和“绿色原材料/供应链”混成一条导致第五个方面不醒目。",
+      "把曾女士、陈先生访谈铺垫抄入正文，超出 200 字。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "这家工厂种有5000多株树木",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "绿色环境：种植5000多株树木，乡土阔叶树种搭配灌木花草、垂直绿墙，吸收二氧化碳美化厂区 · 材料证据",
+      "candidateId": "c-q1-p1-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "除了广泛种植优质乡土阔叶树种外",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "绿色环境：种植5000多株树木，乡土阔叶树种搭配灌木花草、垂直绿墙，吸收二氧化碳美化厂区 · 材料证据",
+      "candidateId": "c-q1-p1-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "还通过巧妙搭配灌木和花草绿植",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "绿色环境：种植5000多株树木，乡土阔叶树种搭配灌木花草、垂直绿墙，吸收二氧化碳美化厂区 · 材料证据",
+      "candidateId": "c-q1-p1-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "充分利用植物的光合作用来吸收二氧化碳",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "绿色环境：种植5000多株树木，乡土阔叶树种搭配灌木花草、垂直绿墙，吸收二氧化碳美化厂区 · 材料证据",
+      "candidateId": "c-q1-p1-4"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "光伏板整齐地排列着",
+      "role": "countermeasure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型 · 材料证据",
+      "candidateId": "c-q1-p2-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "在阳光的照耀下默默地“生产”着清洁的电力",
+      "role": "countermeasure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型 · 材料证据",
+      "candidateId": "c-q1-p2-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "年平均发电量可达91万千瓦时",
+      "role": "countermeasure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型 · 材料证据",
+      "candidateId": "c-q1-p2-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "不仅能满足自用",
+      "role": "countermeasure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型 · 材料证据",
+      "candidateId": "c-q1-p2-4"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p7",
+      "quote": "还能将多余的绿电输送至电网",
+      "role": "countermeasure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型 · 材料证据",
+      "candidateId": "c-q1-p2-5"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p8",
+      "quote": "开发了新的纳米涂层",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "绿色产品：研发纳米涂层替代喷胶，实现可拆解维修与配件循环利用，单只耳机减重2克节能减碳 · 材料证据",
+      "candidateId": "c-q1-p3-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p8",
+      "quote": "出现问题后还不用整体更换",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "绿色产品：研发纳米涂层替代喷胶，实现可拆解维修与配件循环利用，单只耳机减重2克节能减碳 · 材料证据",
+      "candidateId": "c-q1-p3-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p8",
+      "quote": "有利于产品配件循环利用",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "绿色产品：研发纳米涂层替代喷胶，实现可拆解维修与配件循环利用，单只耳机减重2克节能减碳 · 材料证据",
+      "candidateId": "c-q1-p3-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p9",
+      "quote": "单只耳机减轻了2克重量",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "绿色产品：研发纳米涂层替代喷胶，实现可拆解维修与配件循环利用，单只耳机减重2克节能减碳 · 材料证据",
+      "candidateId": "c-q1-p3-4"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p10",
+      "quote": "厂里不提供一次性纸杯和其他一次性用品",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "绿色办公：不提供一次性用品，全流程网上无纸化办公，年节约数百万张A4纸 · 材料证据",
+      "candidateId": "c-q1-p4-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p10",
+      "quote": "所有办公流程都在网上完成",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "绿色办公：不提供一次性用品，全流程网上无纸化办公，年节约数百万张A4纸 · 材料证据",
+      "candidateId": "c-q1-p4-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p10",
+      "quote": "实现了无纸化办公",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "绿色办公：不提供一次性用品，全流程网上无纸化办公，年节约数百万张A4纸 · 材料证据",
+      "candidateId": "c-q1-p4-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p11",
+      "quote": "要求供应商提供物料的相关环保数据",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "绿色材料：延伸至供应链，要求供应商提供环保数据保证原料低碳，回收利用包材、线圈等物料 · 材料证据",
+      "candidateId": "c-q1-p5-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p11",
+      "quote": "保证生产原材料绿色低碳",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "绿色材料：延伸至供应链，要求供应商提供环保数据保证原料低碳，回收利用包材、线圈等物料 · 材料证据",
+      "candidateId": "c-q1-p5-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p11",
+      "quote": "对可循环使用的产品及包材、线圈等物料进行回收利用",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "绿色材料：延伸至供应链，要求供应商提供环保数据保证原料低碳，回收利用包材、线圈等物料 · 材料证据",
+      "candidateId": "c-q1-p5-3"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "走进位于D县的智能耳机生产企业H电子，宛如闯入一座生机勃勃的植物园",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "办公楼里，员工工位绿植环绕；车间内，阳光透过层层枝叶洒在工人身上",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    },
+    {
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "多种树！这是H电子董事长陈先生对于建造一座“绿色工厂”最朴素的认知。“小时候老人常讲，房前屋后要多种树，这是一种财富。在规划时，我就想用绿树把厂房内外的空间填满",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-3"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "绿色环境：种植5000多株树木，乡土阔叶树种搭配灌木花草、垂直绿墙，吸收二氧化碳美化厂区",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p1-1",
+        "c-q1-p1-2",
+        "c-q1-p1-3",
+        "c-q1-p1-4"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "绿色能源：屋顶安装光伏板年发电91万千瓦时，自发自用、余电上网，推动减碳与能源转型",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2",
+        "c-q1-p2-3",
+        "c-q1-p2-4",
+        "c-q1-p2-5"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "绿色产品：研发纳米涂层替代喷胶，实现可拆解维修与配件循环利用，单只耳机减重2克节能减碳",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2",
+        "c-q1-p3-3",
+        "c-q1-p3-4"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "绿色办公：不提供一次性用品，全流程网上无纸化办公，年节约数百万张A4纸",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2",
+        "c-q1-p4-3"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-q1-p5",
+      "label": "绿色材料：延伸至供应链，要求供应商提供环保数据保证原料低碳，回收利用包材、线圈等物料",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p5-1",
+        "c-q1-p5-2",
+        "c-q1-p5-3"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（四条概括·办公供应链合并）",
+      "structure": "一、厂区绿色环境；二、绿色能源供给；三、绿色产品设计；四、绿色办公与供应链。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "一、厂区绿色环境。…… 二、绿色能源供给。…… 三、绿色产品设计。…… 四、绿色办公与供应链。……",
+      "risk": "将“绿色办公”和“绿色材料/供应链”并入第四条时，若略写“供应链环保数据/回收包材”，易丢最后1个采分点。",
+      "bestFor": "习惯四段式记忆且想留字写“余电上网”“减重2克”等细节。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（五栏齐列·对应“哪些方面”）",
+      "structure": "绿色环境 / 绿色能源 / 绿色产品 / 绿色办公 / 绿色材料（统一“绿色X”五栏结构）。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "绿色环境。…… 绿色能源。…… 绿色产品。…… 绿色办公。…… 绿色材料。……",
+      "risk": "五栏每栏平均约36字，需去掉背景人物与经营数据。",
+      "bestFor": "题干问“哪些方面”时，五栏“绿色X”排比阅卷识别度最高。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "种植5000多株树木，搭配灌木花草、垂直绿墙，吸收二氧化碳，美化园区，夏季更凉爽",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "种植5000多株树木，乡土阔叶树种搭配灌木花草，建垂直绿墙，吸收二氧化碳",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "屋顶安装光伏板，生产清洁电力，满足自用并输送多余绿电至电网",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "屋顶光伏年发电91万千瓦时，满足自用、余电上网，减少碳排放",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "屋顶光伏年发电91万千瓦时，自用有余、余电上网，助力能源绿色转型",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "纳米涂层替代喷胶，便于拆解维修、配件循环，产品减重2克、节能减碳",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "纳米涂层替代喷胶，可拆解维修、配件循环利用，单只耳机减重2克",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "不提供一次性用品，培养绿色办公习惯",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "不提供一次性用品，推行无纸化办公",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "不提供一次性用品，办公全流程无纸化，年节约数百万张A4纸",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "要求供应商提供物料环保数据，鼓励回收利用可循环物料，节能环保",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "要求供应商提供环保数据，回收利用包材",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "要求供应商提供环保数据，原材料绿色低碳，回收利用包材、线圈等物料",
+      "note": "锚定参考答案核心句。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过200字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "混入“产值突破11亿元”“创造就业岗位数千个”等经济成效（非“绿”的体现）。",
+    "漏掉“纳米涂层实现配件循环利用”或“要求供应商提供环保数据”。",
+    "超过 200 字。"
+  ],
+  "nextQuestions": [
+    "guangdong-xianzhen-2026/q1",
+    "guangdong-xianzhen-2025/q1",
+    "guangdong-shishi-2025/q1"
+  ]
+}

@@ -146,15 +146,22 @@ export interface ShenlunQuestion {
 }
 
 /** 已接入/预留的省级申论卷类型；新增省份先加到这里，再补 authoring 源。 */
-export const SHENLUN_PAPER_EXAM_TYPES = ["江苏省考", "浙江省考"] as const;
+export const SHENLUN_PAPER_EXAM_TYPES = [
+  "江苏省考",
+  "浙江省考",
+  "广东省考",
+] as const;
 export type ShenlunPaperExamType = (typeof SHENLUN_PAPER_EXAM_TYPES)[number];
+
+export const SHENLUN_PAPER_CATEGORIES = ["A类", "省市/县镇"] as const;
+export type ShenlunPaperCategory = (typeof SHENLUN_PAPER_CATEGORIES)[number];
 
 export interface ShenlunPaper {
   schemaVersion: 1;
   paperId: string;
   title: string;
   examType: ShenlunPaperExamType;
-  paperCategory: "A类";
+  paperCategory: ShenlunPaperCategory;
   year: number;
   sourceKind: ShenlunSourceKind;
   sourceName: string;
@@ -690,9 +697,12 @@ export function parseShenlunPaper(raw: unknown): ShenlunParseResult {
     "examType",
     SHENLUN_PAPER_EXAM_TYPES,
   );
-  const paperCategory = readEnum(errors, raw.paperCategory, "paperCategory", [
-    "A类",
-  ] as const);
+  const paperCategory = readEnum(
+    errors,
+    raw.paperCategory,
+    "paperCategory",
+    SHENLUN_PAPER_CATEGORIES,
+  );
   const year = readInt(errors, raw.year, "year", {
     min: 2000,
     max: 2100,

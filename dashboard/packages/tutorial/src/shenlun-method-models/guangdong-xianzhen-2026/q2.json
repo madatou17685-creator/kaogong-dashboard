@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-xianzhen-2026/q2",
+  "questionType": "提出对策",
+  "audit": {
+    "chunks": [
+      {
+        "text": "S市调研组经过实地走访和召开座谈会，了解了当地古树名木的保护情况。假如你是调研组成员，请根据",
+        "role": "noun",
+        "note": "作答对象：S市调研组经过实地走访和召开座谈会，了解了当地古树名木的保护情况。假如你是调研组成员，请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料7",
+        "role": "scope",
+        "note": "材料范围锁定为「材料7」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，梳理S市古树名木保护遇到的问题，并就做好全市古树名木保护工作",
+        "role": "noun",
+        "note": "作答对象：，梳理S市古树名木保护遇到的问题，并就做好全市古树名木保护工作；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "提出",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "对策",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "建议",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "。（",
+        "role": "noun",
+        "note": "作答对象：。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "30分",
+        "role": "score",
+        "note": "分值「30分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "提出对策",
+      "object": "S市古树名木保护的问题与对策建议",
+      "scopeMaterialIds": [
+        "m7"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把开篇“绿色活化石”与“六大行动”背景照抄占字。",
+      "漏掉“豪华围栏/铺地砖/填树洞”属于“保护性破坏”的定性，或遗漏“护林员巡山遇到野生动物/滑坡风险”。",
+      "只写“加强宣传”而未点出《古树名木保护条例》普法与表彰奖励。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "发现古树树干周围都修建了豪华围栏",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "“保护性破坏”增多（建豪华围栏、铺地砖、填补树洞好心办坏事）→制定保护技术规范、科学修复并及时纠偏 · 材料证据",
+      "candidateId": "c-q2-p1-1"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "有树洞的地方还拿材料填补",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "“保护性破坏”增多（建豪华围栏、铺地砖、填补树洞好心办坏事）→制定保护技术规范、科学修复并及时纠偏 · 材料证据",
+      "candidateId": "c-q2-p1-2"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p11",
+      "quote": "各种形式的“保护性破坏”是当前我国古树名木保护中较为突出的问题",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "“保护性破坏”增多（建豪华围栏、铺地砖、填补树洞好心办坏事）→制定保护技术规范、科学修复并及时纠偏 · 材料证据",
+      "candidateId": "c-q2-p1-3"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "申请这笔钱太麻烦了",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "抢救资金申请流程繁琐（跑多部门、填多表、等数天错过黄金期）→简化审批流程、设立专项应急资金与绿色通道 · 材料证据",
+      "candidateId": "c-q2-p2-1"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "跟区里要钱得跑好几个部门",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "抢救资金申请流程繁琐（跑多部门、填多表、等数天错过黄金期）→简化审批流程、设立专项应急资金与绿色通道 · 材料证据",
+      "candidateId": "c-q2-p2-2"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "很多时候就错过了古树抢救的黄金时间",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "抢救资金申请流程繁琐（跑多部门、填多表、等数天错过黄金期）→简化审批流程、设立专项应急资金与绿色通道 · 材料证据",
+      "candidateId": "c-q2-p2-3"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p7",
+      "quote": "院子里一株古树的根部都快要被盖住了",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励 · 材料证据",
+      "candidateId": "c-q2-p3-1"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p10",
+      "quote": "更重要的是要让群众知道",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励 · 材料证据",
+      "candidateId": "c-q2-p3-2"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p10",
+      "quote": "他们才是保护古树名木的“基本盘”",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励 · 材料证据",
+      "candidateId": "c-q2-p3-3"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p13",
+      "quote": "按照《古树名木保护条例》",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励 · 材料证据",
+      "candidateId": "c-q2-p3-4"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p13",
+      "quote": "是可以给予表彰和奖励的",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励 · 材料证据",
+      "candidateId": "c-q2-p3-5"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p13",
+      "quote": "我们要贯彻落实好",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励 · 材料证据",
+      "candidateId": "c-q2-p3-6"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "都散落在深山各处",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "深山古树管护难、护林员巡山有风险（坡陡崎岖、野生动物出没）→借助科技手段动态监管并加强巡护保障 · 材料证据",
+      "candidateId": "c-q2-p4-1"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "而且林间坡陡崎岖难行",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "深山古树管护难、护林员巡山有风险（坡陡崎岖、野生动物出没）→借助科技手段动态监管并加强巡护保障 · 材料证据",
+      "candidateId": "c-q2-p4-2"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p12",
+      "quote": "充分借助科技手段",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "深山古树管护难、护林员巡山有风险（坡陡崎岖、野生动物出没）→借助科技手段动态监管并加强巡护保障 · 材料证据",
+      "candidateId": "c-q2-p4-3"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p12",
+      "quote": "及时掌握深山古树的长势状况",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "深山古树管护难、护林员巡山有风险（坡陡崎岖、野生动物出没）→借助科技手段动态监管并加强巡护保障 · 材料证据",
+      "candidateId": "c-q2-p4-4"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p12",
+      "quote": "做到动态监管、全程保护",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "深山古树管护难、护林员巡山有风险（坡陡崎岖、野生动物出没）→借助科技手段动态监管并加强巡护保障 · 材料证据",
+      "candidateId": "c-q2-p4-5"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p12",
+      "quote": "古树抢救单靠政府的力量是不够的",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "保护力量单一且文化价值未挖掘→引导社会多元参与、讲好古树文化故事、与旅游融合富民 · 材料证据",
+      "candidateId": "c-q2-p5-1"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p13",
+      "quote": "挖掘和讲好古树名木背后的历史文化故事",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "保护力量单一且文化价值未挖掘→引导社会多元参与、讲好古树文化故事、与旅游融合富民 · 材料证据",
+      "candidateId": "c-q2-p5-2"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p13",
+      "quote": "与周边旅游资源相结合",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "保护力量单一且文化价值未挖掘→引导社会多元参与、讲好古树文化故事、与旅游融合富民 · 材料证据",
+      "candidateId": "c-q2-p5-3"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p13",
+      "quote": "让群众靠保护古树也能致富",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "保护力量单一且文化价值未挖掘→引导社会多元参与、讲好古树文化故事、与旅游融合富民 · 材料证据",
+      "candidateId": "c-q2-p5-4"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p1",
+      "quote": "古树名木是珍贵的自然遗产和独特的历史文化资源，被称为绿色“活化石”，承载着中华文明悠久的历史和灿烂的文化",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p2",
+      "quote": "广东省S市历史文化悠久，古树资源丰富",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    },
+    {
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "为进一步提升区域古树名木保护管理水平，市林业部门联合自然资源部门组成调研组，深入辖区开展专题调研",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程性描述或操作细节，避免堆砌铺陈而挤占字数。",
+      "candidateId": "t-process-1"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "“保护性破坏”增多（建豪华围栏、铺地砖、填补树洞好心办坏事）→制定保护技术规范、科学修复并及时纠偏",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2",
+        "c-q2-p1-3"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "抢救资金申请流程繁琐（跑多部门、填多表、等数天错过黄金期）→简化审批流程、设立专项应急资金与绿色通道",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2",
+        "c-q2-p2-3"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "群众不知法且护树积极性不高（树根铺水泥不知违法）→加强《古树名木保护条例》普法宣传并落实表彰奖励",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2",
+        "c-q2-p3-3",
+        "c-q2-p3-4",
+        "c-q2-p3-5",
+        "c-q2-p3-6"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "深山古树管护难、护林员巡山有风险（坡陡崎岖、野生动物出没）→借助科技手段动态监管并加强巡护保障",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2",
+        "c-q2-p4-3",
+        "c-q2-p4-4",
+        "c-q2-p4-5"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "保护力量单一且文化价值未挖掘→引导社会多元参与、讲好古树文化故事、与旅游融合富民",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2",
+        "c-q2-p5-3",
+        "c-q2-p5-4"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（五条归并·建议统摄）",
+      "structure": "保护性破坏突出 / 抢救资金难申请 / 群众护树意识弱 / 深山管护难度大 / 保护力量单一。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "一、保护性破坏突出。……建议：……。…… 五、保护力量单一。……建议：……。",
+      "risk": "第3条和第5条都涉及群众参与，注意将“普法+表彰”与“多元参与+文旅融合富民”区分清楚。",
+      "bestFor": "300字内以单“建议：”标签写全5组问题与具体对策。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（主体前置·问题对策齐列）",
+      "structure": "保护方式 / 资金审批 / 群众参与 / 深山管护 / 多元利用（每条显性标出“问题：……对策：……”）。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "保护方式。问题：……对策：……。…… 多元利用。问题：……对策：……。",
+      "risk": "294字接近上限，需精简白水景区、江心岛、乐业镇等地名。",
+      "bestFor": "要求问题与对策一一对应极其清晰时使用。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "豪华围栏、铺地砖、填料补树洞，好心办坏事",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "问题：豪华围栏、铺地砖、填树洞等\"保护性破坏\"增多，好心办坏事",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "建议：简化审批流程，设立专项应急资金和绿色通道",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "问题：抢救资金要跑多部门、填多表、等数天，错过黄金期",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "借助摄像头、无人机等科技手段，掌握深山古树情况，动态监管、全程保护",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "宣传工作不力，群众缺乏古树保护法律知识",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "村民在树根铺水泥，不知违法，护树积极性不高。建议：加强条例普法宣传，表彰奖励，激发护树热情",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "村民在树根铺水泥，不知违法，护树积极性低。对策：普法宣传，让群众知法守法，成为保护\"基本盘\"，表彰奖励",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "挖掘历史文化价值，结合旅游资源促进群众增收",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "单靠政府不够，文化故事未挖掘。建议：多元参与，讲好古树故事，与旅游融合，让群众靠护树致富",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "单靠政府力量不够，文化价值未挖掘。对策：多元参与，探索认养，讲好古树故事，文旅融合富民",
+      "note": "人工校对锚点。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过300字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "抄写景物描写或老马遇到野猪的故事细节，导致超字。",
+    "漏掉“抢救资金跑多部门填多表、错过黄金期”及“绿色通道/并联审批”对策。",
+    "遗漏“借助科技手段动态监管深山古树”。"
+  ],
+  "nextQuestions": [
+    "guangdong-shishi-2026/q2",
+    "guangdong-xianzhen-2025/q2",
+    "guangdong-xianzhen-2024/q2"
+  ]
+}

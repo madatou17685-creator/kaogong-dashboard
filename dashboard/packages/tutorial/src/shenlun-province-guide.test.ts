@@ -5,10 +5,12 @@ import { readShenlunBankManifest } from "./shenlun-bank-io.ts";
 
 const manifest = readShenlunBankManifest();
 const zhejiang = getShenlunProvinceGuide("zhejiang-a");
+const guangdong = getShenlunProvinceGuide("guangdong");
 
-test("浙江考情卡存在，江苏不渲染考情卡", () => {
+test("浙江与广东考情卡存在，江苏不渲染考情卡", () => {
   assert.ok(manifest.data, manifest.error ?? "题库 manifest 未构建");
   assert.ok(zhejiang, "浙江考情卡未定义");
+  assert.ok(guangdong, "广东考情卡未定义");
   assert.equal(getShenlunProvinceGuide("jiangsu-a"), null);
 });
 
@@ -109,4 +111,56 @@ test("大作文 Q3 / 50 分 / 1000–1200 字，复习建议不是官方要求",
   assert.ok(zhejiang.reviewSteps.length > 0);
   assert.ok(zhejiang.dataNote.includes("n=15"));
   assert.ok(zhejiang.comparison.some((item) => item.includes("江苏")));
+});
+
+test("广东考情卡：2024–2026 六卷（省市/县镇）18 题与 manifest 完全一致", () => {
+  assert.ok(manifest.data && guangdong);
+  const papers = manifest.data.papers.filter(
+    (paper) => paper.province === "guangdong",
+  );
+  const questions = manifest.data.questions.filter(
+    (question) => question.province === "guangdong",
+  );
+  assert.deepEqual(
+    [...new Set(papers.map((paper) => paper.year))].sort((a, b) => a - b),
+    [...guangdong.years].sort((a, b) => a - b),
+  );
+  assert.equal(guangdong.papers, papers.length);
+  assert.equal(guangdong.questions, questions.length);
+  assert.equal(guangdong.questionsPerPaper, 3);
+  assert.equal(
+    papers.every((paper) => paper.questionKeys.length === guangdong.questionsPerPaper),
+    true,
+  );
+  assert.deepEqual(guangdong.missingYears, []);
+
+  for (const paper of papers) {
+    const scores = paper.questionKeys.map((key) => {
+      const question = manifest.data?.questions.find(
+        (item) => item.questionKey === key,
+      );
+      return question?.maxScore ?? 0;
+    });
+    assert.deepEqual(scores, [...guangdong.scoreSplit]);
+    assert.equal(
+      scores.reduce((sum, score) => sum + score, 0),
+      guangdong.totalScore,
+    );
+  }
+
+  const counts = manifest.data.counts.byProvince.guangdong.byQuestionType;
+  const actual = guangdong.questionTypes.map((item) => ({
+    type: item.type,
+    count: counts[item.type] ?? 0,
+  }));
+  assert.deepEqual(actual, [...guangdong.questionTypes]);
+  assert.equal(
+    guangdong.questionTypes.reduce((sum, item) => sum + item.count, 0),
+    guangdong.questions,
+  );
+  assert.equal(guangdong.shortReview.count, 0);
+  assert.equal(guangdong.shortReview.sampleSize, guangdong.questions);
+  assert.ok(guangdong.dataNote.includes("n=18"));
+  assert.equal(guangdong.essay.questionId, "q3");
+  assert.equal(guangdong.essay.score, 50);
 });

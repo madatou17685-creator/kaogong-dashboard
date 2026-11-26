@@ -929,7 +929,7 @@ export interface RawShenlunWorkbenchBlock extends RawBlockBase {
   /** `${paperId}/${questionId}`，如 `jiangsu-a-2025/q1` */
   questionKey: string;
   /** 方法页按当前省份只显示匹配入口；不填则始终显示 */
-  province?: "jiangsu-a" | "zhejiang-a";
+  province?: "jiangsu-a" | "zhejiang-a" | "guangdong";
   title?: string;
   description?: string;
 }

@@ -13,13 +13,22 @@ import { Panel } from "@/components/panel";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
 import {
+  isShenlunBankProvince,
   isShenlunShortReviewTitle,
+  shenlunPaperProvinceDisplay,
   type ShenlunProvinceFilter,
 } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 
 type DirectoryView = "papers" | "questions";
-type TypeFilter = "all" | "归纳概括" | "综合分析" | "公文写作" | "浙江短评" | "综合写作";
+type TypeFilter =
+  | "all"
+  | "归纳概括"
+  | "综合分析"
+  | "提出对策"
+  | "公文写作"
+  | "浙江短评"
+  | "综合写作";
 type StageFilter = "all" | "not-started" | "needs-revision" | "done";
 
 const STAGE_LABEL: Record<ShenlunQuestionStage, { text: string; tone: string }> = {
@@ -60,8 +69,7 @@ export function PracticeDirectory({
   const prefProv = overview.prefs.province;
   const [view, setView] = useState<DirectoryView>(initialView);
   const [province, setProvince] = useState<ShenlunProvinceFilter>(
-    initialProvince ??
-      (prefProv === "jiangsu-a" || prefProv === "zhejiang-a" ? prefProv : "all"),
+    initialProvince ?? (isShenlunBankProvince(prefProv) ? prefProv : "all"),
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
@@ -171,7 +179,7 @@ export function PracticeDirectory({
       active="practice"
       eyebrow="学习 / 申论 / 题库与整卷"
       title="真题与整卷"
-      description="按整卷开启 150 分钟考场限时模考，或按题型逐题精练（江苏 A 28 题 · 浙江 A 15 题）。"
+      description={`按整卷开启 150 分钟考场限时模考，或按题型逐题精练（江苏 A ${manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0} 题 · 浙江 A ${manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0} 题 · 广东 ${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）。`}
       actions={
         <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
           <button
@@ -211,6 +219,7 @@ export function PracticeDirectory({
             ["all", "全部"],
             ["jiangsu-a", "江苏 A"],
             ["zhejiang-a", "浙江 A"],
+            ["guangdong", "广东"],
           ] as const
         ).map(([val, label]) => (
           <button
@@ -236,6 +245,7 @@ export function PracticeDirectory({
                 ["all", "全部"],
                 ["归纳概括", "归纳概括"],
                 ["综合分析", "综合分析"],
+                ["提出对策", "提出对策"],
                 ["公文写作", "公文写作"],
                 ["浙江短评", "浙江短评"],
                 ["综合写作", "大作文"],
@@ -295,7 +305,7 @@ export function PracticeDirectory({
             return (
               <Panel
                 key={paper.paperId}
-                eyebrow={`${paper.year} · ${paper.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} · ${paper.complete ? "完整真卷" : "部分收录"}`}
+                eyebrow={`${paper.year} · ${shenlunPaperProvinceDisplay(paper.province, paper.paperId)} · ${paper.complete ? "完整真卷" : "部分收录"}`}
                 title={paper.title}
                 actions={
                   paper.complete && firstQ ? (
@@ -390,7 +400,7 @@ export function PracticeDirectory({
                       <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
                         <span className="font-mono">
                           {q.year} ·{" "}
-                          {q.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} ·
+                          {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·
                           Q{q.ordinal}
                         </span>
                         <span className="rounded-[2px] border border-line px-1.5 py-0.5 text-muted">

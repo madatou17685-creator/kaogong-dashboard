@@ -220,8 +220,44 @@ export function isShenlunShortReviewTitle(title: string): boolean {
   return /短评|微评论/u.test(title);
 }
 
+export function isShenlunBankProvince(
+  value: unknown,
+): value is ShenlunBankProvince {
+  return (
+    value === "jiangsu-a" || value === "zhejiang-a" || value === "guangdong"
+  );
+}
+
 export function shenlunProvinceShortLabel(
   province: ShenlunBankProvince,
 ): string {
-  return province === "zhejiang-a" ? "浙江 A" : "江苏 A";
+  if (province === "zhejiang-a") return "浙江 A";
+  if (province === "guangdong") return "广东";
+  return "江苏 A";
+}
+
+export function shenlunPaperShortBadge(
+  province: ShenlunBankProvince,
+  paperId?: string,
+): string {
+  if (province === "zhejiang-a") return "浙";
+  if (province === "guangdong") {
+    if (paperId?.includes("shishi")) return "粤·市";
+    if (paperId?.includes("xianzhen")) return "粤·镇";
+    return "粤";
+  }
+  return "苏";
+}
+
+export function shenlunPaperProvinceDisplay(
+  province: ShenlunBankProvince,
+  paperId?: string,
+): string {
+  if (province === "zhejiang-a") return "浙江 A";
+  if (province === "guangdong") {
+    if (paperId?.includes("shishi")) return "广东·省市卷";
+    if (paperId?.includes("xianzhen")) return "广东·县镇卷";
+    return "广东";
+  }
+  return "江苏 A";
 }

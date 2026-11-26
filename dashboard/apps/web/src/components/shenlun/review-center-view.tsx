@@ -14,6 +14,7 @@ import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
   isShenlunShortReviewTitle,
+  shenlunPaperProvinceDisplay,
 } from "@/lib/shenlun2-types";
 import {
   SHENLUN_EXPRESSION_THEMES,
@@ -261,7 +262,7 @@ export function ReviewCenterView({
                         <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
                           <span className="font-mono">
                             {q
-                              ? `${q.year} ${q.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} Q${q.ordinal}`
+                              ? `${q.year} ${shenlunPaperProvinceDisplay(q.province, q.paperId)} Q${q.ordinal}`
                               : item.questionKey}
                           </span>
                           {q && (

@@ -8,19 +8,26 @@
  * `shenlun-bank.ts` 从这里 re-export，老的
  * `@kg/tutorial/shenlun-bank` 公开 API 保持不变。
  */
-import type { ShenlunPaperExamType } from "./shenlun-build.ts";
+import type {
+  ShenlunPaperCategory,
+  ShenlunPaperExamType,
+} from "./shenlun-build.ts";
 import {
   SHENLUN_QUESTION_TYPES,
   type ShenlunQuestionType,
 } from "./shenlun-question-types.ts";
 
 /** 题库已接入/预留的省份；新增省份必须先在这里登记 meta。 */
-export const SHENLUN_BANK_PROVINCES = ["jiangsu-a", "zhejiang-a"] as const;
+export const SHENLUN_BANK_PROVINCES = [
+  "jiangsu-a",
+  "zhejiang-a",
+  "guangdong",
+] as const;
 export type ShenlunBankProvince = (typeof SHENLUN_BANK_PROVINCES)[number];
 
 export interface ShenlunBankProvinceMeta {
   examType: ShenlunPaperExamType;
-  paperCategory: "A类";
+  paperCategory: ShenlunPaperCategory;
   label: string;
   shortLabel: string;
   expectedQuestionIds: readonly string[];
@@ -45,6 +52,15 @@ export const SHENLUN_BANK_PROVINCE_META = {
     /** 浙江 A 固定 3 题；缺题只标注，不补造 */
     expectedQuestionIds: ["q1", "q2", "q3"],
     defaultPaperId: "zhejiang-a-2026",
+  },
+  guangdong: {
+    examType: "广东省考",
+    paperCategory: "省市/县镇",
+    label: "广东",
+    shortLabel: "广东",
+    /** 广东省考（省市卷/县镇卷）固定 3 题；缺题只标注，不补造 */
+    expectedQuestionIds: ["q1", "q2", "q3"],
+    defaultPaperId: "guangdong-shishi-2026",
   },
 } as const satisfies Record<ShenlunBankProvince, ShenlunBankProvinceMeta>;
 

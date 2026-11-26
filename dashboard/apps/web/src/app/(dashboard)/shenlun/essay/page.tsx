@@ -21,7 +21,7 @@ import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
 
 export const metadata: Metadata = {
   title: "大作文专项 · 申论",
-  description: "江浙 11 道大作文真题冲刺兜底工坊：快拆题、填兜底模板、四合一素材库与上手精批。",
+  description: "江浙粤 17 道大作文真题冲刺兜底工坊：快拆题、填兜底模板、四合一素材库与上手精批。",
 };
 
 export const instant = false;
@@ -34,7 +34,9 @@ export default async function ShenlunEssayRoute({
   await io();
   const params = await searchParams;
 
-  const orderedDrills = [...SHENLUN_ESSAY_DRILLS].sort((a, b) => b.year - a.year);
+  const orderedDrills = [...SHENLUN_ESSAY_DRILLS].sort(
+    (a, b) => b.year - a.year || a.questionKey.localeCompare(b.questionKey),
+  );
   const summaries: EssayStudioSummary[] = orderedDrills
     .map((drill) => {
       const [paperId, questionId] = drill.questionKey.split("/");

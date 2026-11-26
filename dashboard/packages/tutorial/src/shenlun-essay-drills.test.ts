@@ -27,7 +27,7 @@ import { shenlunTemplateIdForThemeType } from "./shenlun-templates.ts";
 
 const manifest = readShenlunBankManifest();
 
-function essayQuestionKeys(province: "jiangsu-a" | "zhejiang-a"): string[] {
+function essayQuestionKeys(province: "jiangsu-a" | "zhejiang-a" | "guangdong"): string[] {
   assert.ok(manifest.data, manifest.error ?? "题库 manifest 未构建");
   return manifest.data.questions
     .filter(
@@ -39,11 +39,13 @@ function essayQuestionKeys(province: "jiangsu-a" | "zhejiang-a"): string[] {
     .sort();
 }
 
-test("江苏 6 道 Q4 / 浙江 5 道 Q3，drillId 与 questionKey 全库唯一", () => {
+test("江苏 6 道 Q4 / 浙江 5 道 Q3 / 广东 6 道 Q3，drillId 与 questionKey 全库唯一", () => {
   const jiangsuKeys = essayQuestionKeys("jiangsu-a");
   const zhejiangKeys = essayQuestionKeys("zhejiang-a");
+  const guangdongKeys = essayQuestionKeys("guangdong");
   assert.equal(jiangsuKeys.length, 6);
   assert.equal(zhejiangKeys.length, 5);
+  assert.equal(guangdongKeys.length, 6);
   assert.deepEqual(
     shenlunEssayDrillsByProvince("jiangsu-a")
       .map((drill) => drill.questionKey)
@@ -56,14 +58,20 @@ test("江苏 6 道 Q4 / 浙江 5 道 Q3，drillId 与 questionKey 全库唯一",
       .sort(),
     zhejiangKeys,
   );
-  assert.equal(new Set(SHENLUN_ESSAY_DRILLS.map((drill) => drill.drillId)).size, 11);
+  assert.deepEqual(
+    shenlunEssayDrillsByProvince("guangdong")
+      .map((drill) => drill.questionKey)
+      .sort(),
+    guangdongKeys,
+  );
+  assert.equal(new Set(SHENLUN_ESSAY_DRILLS.map((drill) => drill.drillId)).size, 17);
   assert.equal(
     new Set(SHENLUN_ESSAY_DRILLS.map((drill) => drill.questionKey)).size,
-    11,
+    17,
   );
   assert.deepEqual(
     [...new Set(SHENLUN_ESSAY_DRILLS.map((drill) => drill.province))].sort(),
-    ["jiangsu-a", "zhejiang-a"],
+    ["guangdong", "jiangsu-a", "zhejiang-a"],
   );
   for (const drill of shenlunEssayDrillsByProvince("zhejiang-a")) {
     assert.equal(
@@ -73,6 +81,15 @@ test("江苏 6 道 Q4 / 浙江 5 道 Q3，drillId 与 questionKey 全库唯一",
     );
     assert.match(drill.drillId, /^zj-/u);
     assert.equal(shenlunEssayReferenceSourceLabel(drill.province), "粉笔参考答案");
+  }
+  for (const drill of shenlunEssayDrillsByProvince("guangdong")) {
+    assert.equal(
+      drill.questionKey.split("/")[1],
+      "q3",
+      `${drill.drillId} 必须引用 Q3`,
+    );
+    assert.match(drill.drillId, /^gd-(?:ss|xz)-/u);
+    assert.equal(shenlunEssayReferenceSourceLabel(drill.province), "袁东版范文");
   }
   assert.equal(shenlunEssayReferenceSourceLabel("jiangsu-a"), "袁东版范文");
 });
@@ -131,10 +148,16 @@ test("参考提纲逐条锚定本题参考答案", () => {
 test("按 questionKey / 年份 + 省份定位，同年不混省", () => {
   for (const drill of SHENLUN_ESSAY_DRILLS) {
     assert.equal(findShenlunEssayDrill(drill.questionKey)?.drillId, drill.drillId);
-    assert.equal(
-      shenlunEssayDrillByYear(drill.year, drill.province)?.drillId,
-      drill.drillId,
-    );
+    if (drill.province === "guangdong") {
+      const byYear = shenlunEssayDrillByYear(drill.year, drill.province);
+      assert.equal(byYear?.province, "guangdong");
+      assert.equal(byYear?.year, drill.year);
+    } else {
+      assert.equal(
+        shenlunEssayDrillByYear(drill.year, drill.province)?.drillId,
+        drill.drillId,
+      );
+    }
   }
   assert.equal(findShenlunEssayDrill("jiangsu-a-2025/q1"), null);
   assert.equal(shenlunEssayDrillByYear(1999, "jiangsu-a"), null);

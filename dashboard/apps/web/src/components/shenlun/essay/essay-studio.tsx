@@ -43,7 +43,11 @@ import {
 } from "@/components/shenlun/essay/essay-step-template";
 import { EssayStepWrite } from "@/components/shenlun/essay/essay-step-write";
 import type { MaterialDrawerTab } from "@/components/shenlun/essay/essay-material-drawer";
-import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
+import {
+  shenlunPaperShortBadge,
+  type ShenlunProvinceFilter,
+  type ShenlunUnifiedQuestionProjection,
+} from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 
 const DynamicEssayMaterialDrawer = dynamic(
@@ -101,9 +105,8 @@ export function EssayStudio({
   >(() => ({
     [initialItem.question.questionKey]: initialItem,
   }));
-  const [provinceFilter, setProvinceFilter] = useState<
-    "all" | "jiangsu-a" | "zhejiang-a"
-  >("all");
+  const [provinceFilter, setProvinceFilter] =
+    useState<ShenlunProvinceFilter>("all");
   const [questionKey, setQuestionKey] = useState<string>(
     initialItem.question.questionKey,
   );
@@ -613,10 +616,10 @@ export function EssayStudio({
         </section>
       )}
 
-      {/* 11 道江浙大作文真题切换带 */}
+      {/* 江浙粤大作文真题切换带 */}
       <section className="space-y-2 rounded-card border border-line bg-surface p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-subtle">选择真题</span>
             {(
               [
@@ -628,6 +631,10 @@ export function EssayStudio({
                 [
                   "zhejiang-a",
                   `浙江 A (${summaries.filter((s) => s.province === "zhejiang-a").length})`,
+                ],
+                [
+                  "guangdong",
+                  `广东 (${summaries.filter((s) => s.province === "guangdong").length})`,
                 ],
               ] as const
             ).map(([val, label]) => (
@@ -673,7 +680,7 @@ export function EssayStudio({
               >
                 <span className="font-mono">
                   {item.year}
-                  {item.province === "zhejiang-a" ? "浙" : "苏"}
+                  {shenlunPaperShortBadge(item.province, item.paperId)}
                 </span>
                 <span className="max-w-[110px] truncate">
                   {item.keywordA}
@@ -781,8 +788,11 @@ export function EssayStudio({
               ) : (
                 <span>
                   正在按需加载 {activeSummary.year}
-                  {activeSummary.province === "zhejiang-a" ? "浙" : "苏"}（
-                  {activeSummary.keywordA}）材料与作答记录
+                  {shenlunPaperShortBadge(
+                    activeSummary.province,
+                    activeSummary.paperId,
+                  )}
+                  （{activeSummary.keywordA}）材料与作答记录
                   {loadingKey === activeSummary.questionKey ? "…" : ""}
                 </span>
               )}

@@ -69,15 +69,16 @@ function checkSL201(): CheckResult {
   const { papers, questions } = m.data;
   const js = questions.filter((q) => q.province === "jiangsu-a").length;
   const zj = questions.filter((q) => q.province === "zhejiang-a").length;
+  const gd = questions.filter((q) => q.province === "guangdong").length;
   const complete = papers.filter((p) => p.complete).length;
-  if (questions.length !== 43 || js !== 28 || zj !== 15 || complete !== 10) {
+  if (questions.length !== 61 || js !== 28 || zj !== 15 || gd !== 18 || complete !== 16) {
     return fail(
       "SL2-01",
       "题库基线漂移",
-      `questions=${questions.length} (JS=${js}, ZJ=${zj}), complete=${complete}`,
+      `questions=${questions.length} (JS=${js}, ZJ=${zj}, GD=${gd}), complete=${complete}`,
     );
   }
-  return pass("申论题库基线完整（43 题 / 10 完整卷 / 江苏28+浙江15）");
+  return pass("申论题库基线完整（61 题 / 16 完整卷 / 江苏28+浙江15+广东18）");
 }
 
 function checkSL202(): CheckResult {
@@ -87,10 +88,17 @@ function checkSL202(): CheckResult {
     const len = res.data?.answerNote?.trim().length ?? 0;
     if (len < 300) missing.push(`zhejiang-a-${yr}/q3(${len}字)`);
   }
-  if (missing.length > 0) {
-    return fail("SL2-02", "浙江大作文结构点评缺失或过短", missing.join(", "));
+  for (const yr of [2024, 2025, 2026]) {
+    for (const track of ["shishi", "xianzhen"] as const) {
+      const res = readShenlunBankQuestion(`guangdong-${track}-${yr}`, "q3");
+      const len = res.data?.answerNote?.trim().length ?? 0;
+      if (len < 300) missing.push(`guangdong-${track}-${yr}/q3(${len}字)`);
+    }
   }
-  return pass("浙江 A 全部 5 篇 50 分大作文结构点评齐全（均 ≥300 字）");
+  if (missing.length > 0) {
+    return fail("SL2-02", "浙江或广东大作文结构点评缺失或过短", missing.join(", "));
+  }
+  return pass("浙江 A（5 篇）与广东（6 篇）全部 50 分大作文结构点评齐全（均 ≥300 字）");
 }
 
 function checkSL203(): CheckResult {
@@ -331,7 +339,32 @@ function checkSL211(): CheckResult {
   if (!prompt.includes("新闻短评") || !prompt.includes("高分改写示范")) {
     return fail("SL2-11", "外部 AI 精批 Prompt 生成缺失关键指令");
   }
-  return pass("外部 AI 精批与高分升格 Prompt 按题型精准生成");
+  const gdPrompt = buildShenlunAiGradingPrompt({
+    question: {
+      ...fake,
+      questionKey: "guangdong-shishi-2026/q2",
+      paperId: "guangdong-shishi-2026",
+      paperTitle: "2026年广东省考申论（省市卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "提出对策",
+      isShortReview: false,
+      title: "提出对策：优化营商环境举措",
+      prompt: "提出针对性解决举措",
+      requirements: ["不超过300字"],
+      wordLimit: { min: null, max: 300, label: "不超过300字" },
+      sourceLabel: "广东省考真题",
+    },
+    answerText: "对策示例",
+    inputMedium: "keyboard",
+    charCount: 4,
+    gridCells: 4,
+    style: "standard",
+  });
+  if (!gdPrompt.includes("广东省考申论省市卷")) {
+    return fail("SL2-11", "广东卷外部 AI 精批 Prompt 缺失考情标签");
+  }
+  return pass("外部 AI 精批与高分升格 Prompt 按题型精准生成（含江浙粤）");
 }
 
 function checkSL212(): CheckResult {
@@ -378,7 +411,7 @@ function checkSL213(): CheckResult {
   const caseThemes = new Set(ESSAY_CLASSIC_CASES.map((c) => c.theme));
   const quoteThemes = new Set(ESSAY_AUTHORITATIVE_QUOTES.map((q) => q.theme));
   if (
-    SHENLUN_ESSAY_DRILLS.length !== 11 ||
+    SHENLUN_ESSAY_DRILLS.length !== 17 ||
     ESSAY_CLASSIC_CASES.length < 24 ||
     ESSAY_AUTHORITATIVE_QUOTES.length < 24 ||
     ESSAY_MASTER_CHEAT_SHEETS.length !== 4 ||
@@ -392,7 +425,7 @@ function checkSL213(): CheckResult {
     );
   }
   return pass(
-    `11 道江浙大作文拆题 + 24 案例 + 24 金句 + 4 套速背母版齐全（覆盖 ${caseThemes.size} 主题）`,
+    `17 道江浙粤大作文拆题 + 24 案例 + 24 金句 + 4 套速背母版齐全（覆盖 ${caseThemes.size} 主题）`,
   );
 }
 
@@ -561,10 +594,10 @@ function checkSL219(): CheckResult {
   const missing = smallQuestions
     .filter((q) => !modelKeySet.has(q.questionKey))
     .map((q) => q.questionKey);
-  if (smallQuestions.length !== 32 || mm.data.models.length !== 32 || missing.length > 0) {
+  if (smallQuestions.length !== 44 || mm.data.models.length !== 44 || missing.length > 0) {
     return fail(
       "SL2-19",
-      "小题方法模型未实现 32/32 全覆盖",
+      "小题方法模型未实现 44/44 全覆盖",
       `small=${smallQuestions.length}, models=${mm.data.models.length}, missing=${missing.join(",")}`,
     );
   }
@@ -580,7 +613,7 @@ function checkSL219(): CheckResult {
     hardTotal += audit.hardIssueCount;
   }
   if (hardTotal > 0) {
-    return fail("SL2-19", "32 份方法模型存在 hard 审计错误", `hard=${hardTotal}`);
+    return fail("SL2-19", "44 份方法模型存在 hard 审计错误", `hard=${hardTotal}`);
   }
 
   const part2 = SHENLUN_METHOD_LESSONS.filter((l) => l.partId === "questions");
@@ -599,7 +632,7 @@ function checkSL219(): CheckResult {
     );
   }
   return pass(
-    `全部 32 道小题方法模型 100% 覆盖（hard=0），第 2 篇公文图谱 ${genreCount} 文种、微判别共 ${totalMicro} 题`,
+    `全部 44 道小题方法模型 100% 覆盖（hard=0），第 2 篇公文图谱 ${genreCount} 文种、微判别共 ${totalMicro} 题`,
   );
 }
 
@@ -607,8 +640,8 @@ export const shenlun2Group: CheckGroup = {
   prefix: "SL2",
   label: "申论 2.0 精练工坊",
   checks: [
-    { id: "SL2-01", name: "43 题与 10 完整卷基线", run: async () => checkSL201() },
-    { id: "SL2-02", name: "浙江 5 篇大作文结构点评", run: async () => checkSL202() },
+    { id: "SL2-01", name: "61 题与 16 完整卷基线", run: async () => checkSL201() },
+    { id: "SL2-02", name: "浙江 5 篇与广东 6 篇大作文结构点评", run: async () => checkSL202() },
     { id: "SL2-03", name: "方法手册清洗与江浙专题", run: async () => checkSL203() },
     { id: "SL2-04", name: "20 份方法透视模型", run: async () => checkSL204() },
     { id: "SL2-05", name: "规范词转化库覆盖", run: async () => checkSL205() },
@@ -619,12 +652,12 @@ export const shenlun2Group: CheckGroup = {
     { id: "SL2-10", name: "二稿逐字 Diff 与压字统计", run: async () => checkSL210() },
     { id: "SL2-11", name: "外部 AI 精批 Prompt 生成", run: async () => checkSL211() },
     { id: "SL2-12", name: "5+1 路由收敛与旧债拆除", run: async () => checkSL212() },
-    { id: "SL2-13", name: "大作文冲刺素材库与 11 题拆题", run: async () => checkSL213() },
+    { id: "SL2-13", name: "大作文冲刺素材库与 17 题拆题", run: async () => checkSL213() },
     { id: "SL2-14", name: "learning.db v3 大作文工作台读写", run: async () => checkSL214() },
     { id: "SL2-15", name: "大作文成文与题库复盘同源", run: async () => checkSL215() },
     { id: "SL2-16", name: "小题确定性实时体检与 60+ 规范词库", run: async () => checkSL216() },
     { id: "SL2-17", name: "learning.db v5 小题工作流与微练持久化", run: async () => checkSL217() },
     { id: "SL2-18", name: "/shenlun/xiaoti 工坊与六格顶栏收敛", run: async () => checkSL218() },
-    { id: "SL2-19", name: "32 道小题方法模型全覆盖与方法手册扩充", run: async () => checkSL219() },
+    { id: "SL2-19", name: "44 道小题方法模型全覆盖与方法手册扩充", run: async () => checkSL219() },
   ],
 };

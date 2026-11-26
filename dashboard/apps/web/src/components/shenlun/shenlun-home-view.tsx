@@ -9,7 +9,9 @@ import type { ShenlunOverviewSnapshot } from "@kg/db";
 import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
+  isShenlunBankProvince,
   isShenlunShortReviewTitle,
+  shenlunPaperProvinceDisplay,
   type ShenlunProvinceFilter,
 } from "@/lib/shenlun2-types";
 import { Panel } from "@/components/panel";
@@ -21,16 +23,13 @@ import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
 import { cn } from "@/lib/cn";
 
-const PROVINCE_OPTIONS: ReadonlyArray<{
-  value: ShenlunProvinceFilter;
-  label: string;
-}> = [
-  { value: "all", label: "全部（43 题）" },
-  { value: "jiangsu-a", label: "江苏 A（28 题）" },
-  { value: "zhejiang-a", label: "浙江 A（15 题）" },
-];
-
-const QUESTION_TYPES = ["归纳概括", "综合分析", "公文写作", "综合写作"] as const;
+const QUESTION_TYPES = [
+  "归纳概括",
+  "综合分析",
+  "提出对策",
+  "公文写作",
+  "综合写作",
+] as const;
 
 function questionHref(paperId: string, questionKey: string, stage?: string): string {
   const qid = questionKey.split("/")[1] ?? "q1";
@@ -53,9 +52,27 @@ export function ShenlunHomeView({
   const router = useRouter();
   const initialPref = overview.prefs.province;
   const [province, setProvince] = useState<ShenlunProvinceFilter>(
-    initialPref === "jiangsu-a" || initialPref === "zhejiang-a"
-      ? initialPref
-      : defaultProvince,
+    isShenlunBankProvince(initialPref) ? initialPref : defaultProvince,
+  );
+  const provinceOptions = useMemo<
+    ReadonlyArray<{ value: ShenlunProvinceFilter; label: string }>
+  >(
+    () => [
+      { value: "all", label: `全部（${manifest.counts.questions} 题）` },
+      {
+        value: "jiangsu-a",
+        label: `江苏 A（${manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0} 题）`,
+      },
+      {
+        value: "zhejiang-a",
+        label: `浙江 A（${manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0} 题）`,
+      },
+      {
+        value: "guangdong",
+        label: `广东（${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）`,
+      },
+    ],
+    [manifest.counts],
   );
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
@@ -125,7 +142,7 @@ export function ShenlunHomeView({
     if (drafting) {
       return {
         eyebrow: "继续未完草稿",
-        title: `${drafting.year} ${drafting.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} · ${drafting.title}`,
+        title: `${drafting.year} ${shenlunPaperProvinceDisplay(drafting.province, drafting.paperId)} · ${drafting.title}`,
         detail: "你上次在本题留有草稿，接着写完并进入对照复盘。",
         href: questionHref(drafting.paperId, drafting.questionKey),
         cta: "继续作答",
@@ -145,7 +162,7 @@ export function ShenlunHomeView({
       const weak = overview.questions[needsRev.questionKey]?.weakItemCount ?? 0;
       return {
         eyebrow: "今日优先 · 红笔二稿精修",
-        title: `${needsRev.year} ${needsRev.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} · ${needsRev.title}`,
+        title: `${needsRev.year} ${shenlunPaperProvinceDisplay(needsRev.province, needsRev.paperId)} · ${needsRev.title}`,
         detail: `上一稿尚有 ${weak} 条未达标要点；写 10 道新题不如改透 1 道旧题，进二稿精修并看逐字 Diff。`,
         href: questionHref(needsRev.paperId, needsRev.questionKey, "revise"),
         cta: "进入二稿精修",
@@ -158,7 +175,7 @@ export function ShenlunHomeView({
     if (reviewing) {
       return {
         eyebrow: "待完成自评",
-        title: `${reviewing.year} ${reviewing.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} · ${reviewing.title}`,
+        title: `${reviewing.year} ${shenlunPaperProvinceDisplay(reviewing.province, reviewing.paperId)} · ${reviewing.title}`,
         detail: "已交卷但尚未完成逐点自评与错因归档，趁记忆清晰完成复盘。",
         href: questionHref(reviewing.paperId, reviewing.questionKey, "review"),
         cta: "去对照复盘",
@@ -171,7 +188,7 @@ export function ShenlunHomeView({
     if (fresh) {
       return {
         eyebrow: "今日推荐精练",
-        title: `${fresh.year} ${fresh.province === "zhejiang-a" ? "浙江 A" : "江苏 A"} · ${fresh.title}`,
+        title: `${fresh.year} ${shenlunPaperProvinceDisplay(fresh.province, fresh.paperId)} · ${fresh.title}`,
         detail: "在双栏精练台先划词标要素、限时限格完成一稿，再多版对照诊断。",
         href: questionHref(fresh.paperId, fresh.questionKey),
         cta: "开始精练",
@@ -239,7 +256,7 @@ export function ShenlunHomeView({
           aria-label="省份范围"
           className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-1 text-2xs shadow-control"
         >
-          {PROVINCE_OPTIONS.map((opt) => (
+          {provinceOptions.map((opt) => (
             <button
               key={opt.value}
               type="button"
@@ -335,14 +352,14 @@ export function ShenlunHomeView({
         />
       </StatRibbon>
 
-      {/* 3. 四题型能力矩阵 */}
+      {/* 3. 五题型能力矩阵 */}
       <Panel
         eyebrow="题型矩阵"
         title="按题型精练"
-        description="覆盖江苏 A / 浙江 A 全量真题；浙江公文含 4 道新闻短评与微评论。"
+        description="覆盖江苏 A / 浙江 A / 广东全量真题（含广东问题＋对策与浙江新闻短评）。"
         bodyClassName="p-0"
       >
-        <div className="grid gap-[2px] bg-line sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-[2px] bg-line sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {QUESTION_TYPES.map((type, idx) => {
             const list = questions.filter((q) => q.questionType === type);
             const done = list.filter(
@@ -439,7 +456,7 @@ export function ShenlunHomeView({
                   <div className="flex items-center justify-between gap-1 text-2xs">
                     <span className="font-mono font-medium text-subtle">
                       {paper.year} ·{" "}
-                      {paper.province === "zhejiang-a" ? "浙江 A" : "江苏 A"}
+                      {shenlunPaperProvinceDisplay(paper.province, paper.paperId)}
                     </span>
                     <span
                       className={cn(

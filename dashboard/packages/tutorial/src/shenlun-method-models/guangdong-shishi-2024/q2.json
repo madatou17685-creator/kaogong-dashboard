@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-shishi-2024/q2",
+  "questionType": "提出对策",
+  "audit": {
+    "chunks": [
+      {
+        "text": "假如你是G市高质量发展座谈会组织人员，请根据",
+        "role": "noun",
+        "note": "作答对象：假如你是G市高质量发展座谈会组织人员，请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料8",
+        "role": "scope",
+        "note": "材料范围锁定为「材料8」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "中的与会代表发言，梳理问题并",
+        "role": "noun",
+        "note": "作答对象：中的与会代表发言，梳理问题并；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "提出",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "相应",
+        "role": "noun",
+        "note": "作答对象：相应；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "对策",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "建议",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "。（",
+        "role": "noun",
+        "note": "作答对象：。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "30分",
+        "role": "score",
+        "note": "分值「30分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "提出对策",
+      "object": "G市高质量发展座谈会问题梳理与相应对策建议",
+      "scopeMaterialIds": [
+        "m8"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把许局长表态“螺旋式上升”当成单独问题，或忽略问题与对策的一一对应。",
+      "遗漏“数据孤岛/隐形壁垒”或高校考核未体现成果转化。",
+      "超过 300 字；对策空泛喊口号而不落到座谈会建议实处。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "如何吸引更多相关企业落户",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "产业集聚度不高，影响人才选择与研发团队组建→加大招商引资、延续优惠政策、吸引上下游企业集聚 · 材料证据",
+      "candidateId": "c-q2-p1-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "还是需要政府部门加大力度去推动",
+      "role": "countermeasure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "产业集聚度不高，影响人才选择与研发团队组建→加大招商引资、延续优惠政策、吸引上下游企业集聚 · 材料证据",
+      "candidateId": "c-q2-p1-2"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "产业聚集度不高",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "产业集聚度不高，影响人才选择与研发团队组建→加大招商引资、延续优惠政策、吸引上下游企业集聚 · 材料证据",
+      "candidateId": "c-q2-p1-3"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "会影响到人才的就业选择",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "产业集聚度不高，影响人才选择与研发团队组建→加大招商引资、延续优惠政策、吸引上下游企业集聚 · 材料证据",
+      "candidateId": "c-q2-p1-4"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "多以本科生培养为主",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "AI硕博占比低、缺顶级人才、研发周期长压力大→引进顶级人才、优化培养结构、扩大硕博规模、加大资金投入 · 材料证据",
+      "candidateId": "c-q2-p2-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "硕士博士培养占比偏低",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "AI硕博占比低、缺顶级人才、研发周期长压力大→引进顶级人才、优化培养结构、扩大硕博规模、加大资金投入 · 材料证据",
+      "candidateId": "c-q2-p2-2"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "缺乏顶级科研人才",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "AI硕博占比低、缺顶级人才、研发周期长压力大→引进顶级人才、优化培养结构、扩大硕博规模、加大资金投入 · 材料证据",
+      "candidateId": "c-q2-p2-3"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "组建顶级科研团队有难度",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "AI硕博占比低、缺顶级人才、研发周期长压力大→引进顶级人才、优化培养结构、扩大硕博规模、加大资金投入 · 材料证据",
+      "candidateId": "c-q2-p2-4"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "部分平台供应商出于自身利益最大化考虑",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "平台不愿共享数据端口、存在隐形壁垒与“数据孤岛”→出台政策要求共享端口、统筹省市系统对接 · 材料证据",
+      "candidateId": "c-q2-p3-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "往往不愿共享数据端口",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "平台不愿共享数据端口、存在隐形壁垒与“数据孤岛”→出台政策要求共享端口、统筹省市系统对接 · 材料证据",
+      "candidateId": "c-q2-p3-2"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "结果导致不同部门不同层级之间的数据对接存在隐形壁垒",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "平台不愿共享数据端口、存在隐形壁垒与“数据孤岛”→出台政策要求共享端口、统筹省市系统对接 · 材料证据",
+      "candidateId": "c-q2-p3-3"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "也导致大量“数据孤岛”出现",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "平台不愿共享数据端口、存在隐形壁垒与“数据孤岛”→出台政策要求共享端口、统筹省市系统对接 · 材料证据",
+      "candidateId": "c-q2-p3-4"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p6",
+      "quote": "有些高校对兼职创新、离岗创业等方面约束性条件较多、政策稳定性不足",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "高校兼职离岗创业约束多、政策不稳、考核未体现转化→放宽限制、稳定政策、将成果转化纳入绩效考核 · 材料证据",
+      "candidateId": "c-q2-p4-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p6",
+      "quote": "高校现有的绩效考核评价体系仍然以项目、论文、教学情况等为主要依据",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "高校兼职离岗创业约束多、政策不稳、考核未体现转化→放宽限制、稳定政策、将成果转化纳入绩效考核 · 材料证据",
+      "candidateId": "c-q2-p4-2"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p8",
+      "quote": "导致产品以生物仿制药为主",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "创新药研发投入大周期长、仿制为主、精准治疗力量薄弱→按市场需求凝练科研问题、加大投入、强化金融赋能 · 材料证据",
+      "candidateId": "c-q2-p5-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p8",
+      "quote": "但行业内聚焦这个研究方向的科研力量很薄弱",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "创新药研发投入大周期长、仿制为主、精准治疗力量薄弱→按市场需求凝练科研问题、加大投入、强化金融赋能 · 材料证据",
+      "candidateId": "c-q2-p5-2"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p8",
+      "quote": "根据市场需求凝练科研问题",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "创新药研发投入大周期长、仿制为主、精准治疗力量薄弱→按市场需求凝练科研问题、加大投入、强化金融赋能 · 材料证据",
+      "candidateId": "c-q2-p5-3"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p9",
+      "quote": "努力构建“股、贷、债、保”联动的金融服务支撑体系",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "创新药研发投入大周期长、仿制为主、精准治疗力量薄弱→按市场需求凝练科研问题、加大投入、强化金融赋能 · 材料证据",
+      "candidateId": "c-q2-p5-4"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p1",
+      "quote": "科技是第一生产力，人才是第一资源，创新是第一动力",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "近期，G市召开高质量发展座谈会，围绕产业科技互促，持续推动高质量发展，来自各行各业的代表踊跃建言献策",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程性描述或操作细节，避免堆砌铺陈而挤占字数。",
+      "candidateId": "t-process-1"
+    },
+    {
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "市科技局许局长：科技研发与成果转化两者协同推进、“螺旋式上升”，才能促进传统产业转型升级、塑造新兴产业新动能、开辟未来产业新领域，进而形成新质生产力，持续推动高",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "产业集聚度不高，影响人才选择与研发团队组建→加大招商引资、延续优惠政策、吸引上下游企业集聚",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2",
+        "c-q2-p1-3",
+        "c-q2-p1-4"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "AI硕博占比低、缺顶级人才、研发周期长压力大→引进顶级人才、优化培养结构、扩大硕博规模、加大资金投入",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2",
+        "c-q2-p2-3",
+        "c-q2-p2-4"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "平台不愿共享数据端口、存在隐形壁垒与“数据孤岛”→出台政策要求共享端口、统筹省市系统对接",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2",
+        "c-q2-p3-3",
+        "c-q2-p3-4"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "高校兼职离岗创业约束多、政策不稳、考核未体现转化→放宽限制、稳定政策、将成果转化纳入绩效考核",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "创新药研发投入大周期长、仿制为主、精准治疗力量薄弱→按市场需求凝练科研问题、加大投入、强化金融赋能",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2",
+        "c-q2-p5-3",
+        "c-q2-p5-4"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（概括词+问题+建议）",
+      "structure": "按五位发言人顺序成五条，每条“一、概括词。问题表现。建议：对策举措。”",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "一、产业集聚不足。……建议：……。二、人才支撑薄弱。……建议：……。",
+      "risk": "第5条“创新药研制弱”与银行“股贷债保”金融支持需合并落点，避免漏掉金融赋能。",
+      "bestFor": "300字内兼顾问题全面与对策具体，单“建议：”标签更省字。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（主体前置+问题/对策配对）",
+      "structure": "产业集聚 / 人才支撑 / 数据共享 / 成果转化 / 创新药研发（每条显性标出“问题：……对策：……”）。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "产业集聚。问题：……对策：……。人才支撑。问题：……对策：……。",
+      "risk": "每条重复“问题：”“对策：”双标签多占约20字，极易贴近300字红线。",
+      "bestFor": "阅卷要求“问题梳理与对策建议一一对应”极其醒目时使用。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "建议：政府加大招商引资力度，长期延续优惠政策，围绕现有企业，吸引更多上下游企业聚集",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "建议：加大招商引资，延续优惠政策，吸引上下游集聚",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "对策：加大招商引资，延续优惠政策，围绕现有企业吸引上下游集聚",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "人工智能硕博占比低，缺顶级人才，研发周期长、资金压力大",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "对策：引进顶级人才，优化培养结构，扩大硕博规模",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "建议：出台政策要求平台供应商共享数据端口",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "平台不愿共享端口，部门层级存在隐形壁垒，系统重复开发成\"孤岛\"",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "对策：出台政策要求共享端口，统筹省市系统对接",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "建议：高校放宽兼职创新、离岗创业等限制，确保政策稳定，将科技成果转化纳入绩效考评依据",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "高校对兼职离岗创业约束多、政策不稳，考核未体现转化",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "问题：高校对兼职离岗创业约束多、政策不稳，考核以项目论文为主",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "投入大周期长，企业多以仿制为主，精准治疗科研力量薄弱",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "问题：投入大周期长，企业多以仿制为主，精准治疗科研力量薄弱",
+      "note": "锚定参考答案核心句。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过300字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "只抄与会代表抱怨，未反推对应可操作对策（如扩大硕博规模、放宽高校兼职限制）。",
+    "漏掉吴女士提到的“省级与市级系统重复开发”“隐形壁垒”。",
+    "对策脱离材料，只写“加大重视、加强宣传”。"
+  ],
+  "nextQuestions": [
+    "guangdong-shishi-2025/q2",
+    "guangdong-shishi-2026/q2",
+    "guangdong-xianzhen-2024/q2"
+  ]
+}

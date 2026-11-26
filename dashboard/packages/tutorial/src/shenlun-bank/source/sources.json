@@ -108,7 +108,9 @@
       "displayName": "粉笔题库导出（浙江 A，2021/2023–2026）",
       "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。",
       "notes": "2022 年 A 卷粉笔题库无收录，以 2021 补足五套；2024 年第 3 题粉笔未提供「规范词积累」，如实缺省；2025/2026 第 3 题参考答案含「参考答案一/二」，均按同源答案保留。",
-      "missingYears": [2022],
+      "missingYears": [
+        2022
+      ],
       "files": [
         {
           "kind": "json",
@@ -148,6 +150,113 @@
           "bytes": 241889,
           "sha256": "cd2526cbec27dd950cd426dde59e63c2e5efc831e1225cd0ce103345f9ee6c69",
           "checkedAt": "2026-11-19",
+          "status": "verified"
+        }
+      ],
+      "paperOverrides": {}
+    },
+    "guangdong": {
+      "province": "guangdong",
+      "sourceKind": "fenbi-export",
+      "displayName": "粉笔题库 + 三师体系（广东 2024–2026 省市/县镇 6 卷）",
+      "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；粉笔参考答案来自粉笔题库（已登录账号导出）；小马哥/白鹭小题双版及袁东体系范文为本地学习整理；仅个人本地学习，不公开、不分发。",
+      "notes": "包含 2024–2026 年广东省考申论省市卷与县镇卷共 6 套完整真题（18 题）。小题保留粉笔原答案、小马哥版与白鹭版对照；大作文保留粉笔范文与袁东体系范文及公式拆解。",
+      "missingYears": [],
+      "files": [
+        {
+          "kind": "json",
+          "name": "2026_shixian_8485529.json",
+          "bytes": 110789,
+          "sha256": "435d83d883f8eb76fdd2e5aea332a3d2b6694942d5b0262be67907539f02249e",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2026_xianzhen_8485530.json",
+          "bytes": 117636,
+          "sha256": "abcf305a959b6985c81d1a62fdea08d0f117e4b492bf5ab047bdffae33d74963",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2025_shixian_7613274.json",
+          "bytes": 123202,
+          "sha256": "6d51d521f4aeaa2d5a0af1739253fe5b3f56d6180d6c283530e8157543c58888",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2025_xianzhen_4549046.json",
+          "bytes": 122085,
+          "sha256": "7153642c1c3f2c7a9e9807fd59653602f28e28c0a848afec5543c58936438a01",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2024_shixian_7528577.json",
+          "bytes": 114514,
+          "sha256": "f2caf179226aeeb77fabd498aeacc08ea0217763ba8ca3d174e6d21cbd3c972c",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2024_xianzhen_7528573.json",
+          "bytes": 119252,
+          "sha256": "f43fc3ef7be27133766354664bf0f42f8b2793615d1815373da73aad97ce8db2",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "2026年广东省考申论（省市卷）·参考答案.docx",
+          "bytes": 43037,
+          "sha256": "e49ae27061a15cba89537eb53af91a25fcaf6a68f78a2219c275987d608d965c",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "2026年广东省考申论（县镇卷）·参考答案.docx",
+          "bytes": 43284,
+          "sha256": "2a6b263a1d08bffc457f002fb9ca900d802b4b2250549400f1e3ba276cfc8949",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "2025年广东省考申论（省市卷）·参考答案.docx",
+          "bytes": 43029,
+          "sha256": "3b5dfb6408bdf7a99d696b3b5e5770ee94679faeba75a92ac0ced3b37a5134db",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "2025年广东省考申论（县镇卷）·参考答案.docx",
+          "bytes": 43361,
+          "sha256": "386c0ac6653f9c7acbfe172a81710890156b3bafbcdc763473f66280de7675d7",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "2024年广东省考申论（省市卷）·参考答案.docx",
+          "bytes": 43248,
+          "sha256": "5d52e2d287270be80932258b03a5ac7e604bba4b2c83ae80a96fb3baef5f9c63",
+          "checkedAt": "2026-11-27",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "2024年广东省考申论（县镇卷）·参考答案.docx",
+          "bytes": 43650,
+          "sha256": "e73cf49ce022ee2193880ab0be3e097b328e9d56b6459f17d620c254fdae5cf0",
+          "checkedAt": "2026-11-27",
           "status": "verified"
         }
       ],
@@ -287,6 +396,79 @@
       ],
       "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。",
       "notes": "2022 年 A 卷粉笔题库无收录，以 2021 补足五套；2024 年第 3 题粉笔未提供「规范词积累」，如实缺省；2025/2026 第 3 题参考答案含「参考答案一/二」，均按同源答案保留。"
+    },
+    "guangdong": {
+      "sourceDirectory": "/Users/faust/Downloads/考公资料/广东省考申论真题2024-2026",
+      "exportedAt": "2026-11-27",
+      "rawFiles": [
+        {
+          "paperId": "guangdong-shishi-2026",
+          "year": 2026,
+          "track": "省市卷",
+          "file": "2026_shixian_8485529.json",
+          "docxFile": "2026年广东省考申论（省市卷）·参考答案.docx",
+          "materials": 8,
+          "paragraphs": 73,
+          "questions": 3
+        },
+        {
+          "paperId": "guangdong-xianzhen-2026",
+          "year": 2026,
+          "track": "县镇卷",
+          "file": "2026_xianzhen_8485530.json",
+          "docxFile": "2026年广东省考申论（县镇卷）·参考答案.docx",
+          "materials": 8,
+          "paragraphs": 67,
+          "questions": 3
+        },
+        {
+          "paperId": "guangdong-shishi-2025",
+          "year": 2025,
+          "track": "省市卷",
+          "file": "2025_shixian_7613274.json",
+          "docxFile": "2025年广东省考申论（省市卷）·参考答案.docx",
+          "materials": 8,
+          "paragraphs": 61,
+          "questions": 3
+        },
+        {
+          "paperId": "guangdong-xianzhen-2025",
+          "year": 2025,
+          "track": "县镇卷",
+          "file": "2025_xianzhen_4549046.json",
+          "docxFile": "2025年广东省考申论（县镇卷）·参考答案.docx",
+          "materials": 8,
+          "paragraphs": 69,
+          "questions": 3
+        },
+        {
+          "paperId": "guangdong-shishi-2024",
+          "year": 2024,
+          "track": "省市卷",
+          "file": "2024_shixian_7528577.json",
+          "docxFile": "2024年广东省考申论（省市卷）·参考答案.docx",
+          "materials": 8,
+          "paragraphs": 61,
+          "questions": 3
+        },
+        {
+          "paperId": "guangdong-xianzhen-2024",
+          "year": 2024,
+          "track": "县镇卷",
+          "file": "2024_xianzhen_7528573.json",
+          "docxFile": "2024年广东省考申论（县镇卷）·参考答案.docx",
+          "materials": 8,
+          "paragraphs": 73,
+          "questions": 3
+        }
+      ],
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "missingYears": [],
+      "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；粉笔参考答案来自粉笔题库（已登录账号导出）；小马哥/白鹭小题双版及袁东体系范文为本地学习整理；仅个人本地学习，不公开、不分发。"
     }
   }
 }

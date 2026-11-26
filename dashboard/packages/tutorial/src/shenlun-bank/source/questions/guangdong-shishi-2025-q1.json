@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "paperId": "guangdong-shishi-2025",
+  "year": 2025,
+  "questionKey": "guangdong-shishi-2025/q1",
+  "province": "guangdong",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：S市强化企业科技创新主体地位的主要做法",
+    "prompt": "请根据材料4，概括S市强化企业科技创新主体地位的主要做法。（20分）",
+    "requirements": [
+      "概括全面、准确，条理清晰。篇幅不超过200字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 200,
+      "label": "不超过200字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m4"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "1.增强企业话语权。召开座谈会，邀请企业参会发言；制定科技政策时，征求企业意见。\n2.增强创新投入。健全多元科技创新投入体系，企业为主，财政投入、信贷融资、个人投入并举。\n3.优化金融服务。建立科技型企业全生命周期金融服务机制，提供多元接力式金融服务。\n4.创新科研组织模式。企业主导，推行“企业出题、研究院遴选、高校揭榜”工作机制。\n5.企业主导成果转化。出台产学研专项政策，搭建平台聚合企业需求，针对性解决问题。",
+        "sourceName": "2025年广东省公考《申论》题（省市卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "一、参与政策制定。召开座谈会邀请企业发言，制定科技政策征求企业意见，让企业有话语权。\n二、健全投入体系。以企业研发投入为主，财政、信贷、个人并举，引导企业持续加大研发，探索全生命周期金融服务。\n三、创新科研组织。推行企业\"发榜\"，需求由市场提出、主体由市场选择、成果由市场验证，企业出题、高校揭榜。\n四、深化产学研融合。出台以企业为主体的产学研政策，政府搭台聚合需求，企业主导研发和产业化。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "结构固定·要素融合"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "政策参与。召开座谈会邀请企业发言，制定科技政策征求企业意见，让企业有话语权。\n多元投入。健全以企业研发投入为主、财政信贷个人并举的投入体系，企业研发投入占比93.3%，探索全生命周期金融服务。\n科研组织。推行企业\"发榜\"，创新需求由市场提出、主体由市场选择、成果由市场验证，2024年遴选300多个企业课题。\n产学研融合。出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业掌握成果转化主动权。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "前置提炼·材料原词密集"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-27.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "政策参与：召开座谈会邀请企业发言，制定科技政策征求企业意见，让“听得见市场炮声的人”有话语权",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "政府制定科技政策时，征求我们企业的意见已经是一个‘规定动作’",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "让“听得见市场‘炮声’的人”有话语权",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "多元投入与金融服务：建立企业研发投入为主的多元投入体系，建立科技型企业全生命周期接力式金融服务机制",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p3",
+              "quote": "不断健全以企业研发投入为主，财政投入、信贷融资、个人投入并举的多元化科技创新投入体系",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p5",
+              "quote": "探索建立了科技型企业全生命周期金融服务机制，为企业提供多元化接力式金融服务",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "创新科研组织：推行企业向社会“发榜”与“企业出题、研究院遴选、高校揭榜”，实现需求与成果由市场决定",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p6",
+              "quote": "强调创新需求由市场提出、创新主体由市场选择、创新成果由市场验证，构建起以企业为主体的科研组织体系",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p6",
+              "quote": "依靠“企业出题、研究院遴选、高校揭榜”工作机制",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "深化产学研融合：出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业主导研发与成果转化",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p7",
+              "quote": "率先出台以企业为主体的产学研专项政策，有效打通产学研融合的“最后一公里”",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p8",
+              "quote": "企业主导产学研深度融合，能够产出更多适合市场需求的产品",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案从“增强企业话语权”“增强创新投入”“优化金融服务”“创新科研组织模式”“企业主导成果转化”这五个方面给出了做法，各条答案要点之间在内容上互相并列，没有交叉。\n\n小马哥版（192字）\n白鹭版（196字）\n【两版差异对照】\n【概括词】｜小马哥版：动宾式：参与／健全／创新／深化｜白鹭版：名词式：政策参与／多元投入／科研组织／产学研融合\n【句子形态】｜小马哥版：概括词＋做法，一句到底｜白鹭版：前置提炼＋材料原词，短句排列\n【材料原词】｜小马哥版：部分归纳，如\"引导企业加大研发\"｜白鹭版：直录\"听得见市场炮声的人\"\"成果由市场验证\"\n【踩点覆盖】｜小马哥版：四点齐全｜白鹭版：四点齐全，原词更密\n【字数风险】｜小马哥版：紧（198字）｜白鹭版：稳（191字）\n【适用场景】｜小马哥版：要动宾结构好背｜白鹭版：材料金句多、想抄原词\n落点：材料4的五组做法已够四条，关键是别把\"金融服务\"漏掉。小马哥版把它并入投入体系，白鹭版以\"多元投入\"一并收下——两版处理一致，此处不分歧。若考场只想到三条，优先保留\"科研组织（企业发榜）\"，这是本题最独特的采分点。",
+  "source": {
+    "volume": "广东省市卷真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；粉笔参考答案来自粉笔题库（已登录账号导出）；小马哥/白鹭小题双版及袁东体系范文为本地学习整理；仅个人本地学习，不公开、不分发。"
+}

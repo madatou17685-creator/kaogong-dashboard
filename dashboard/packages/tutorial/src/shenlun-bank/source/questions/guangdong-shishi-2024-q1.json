@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "paperId": "guangdong-shishi-2024",
+  "year": 2024,
+  "questionKey": "guangdong-shishi-2024/q1",
+  "province": "guangdong",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：广东推进产业科技创新、发展新质生产力的主要举措",
+    "prompt": "请根据材料2，概括2024年全省高质量发展大会上，广东就“推进产业科技创新、发展新质生产力”提出的主要举措。（20分）",
+    "requirements": [
+      "概括全面、准确，条理清晰。篇幅不超过200字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 200,
+      "label": "不超过200字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m2"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "1.加强人才建设。精准引进、自主培养，实施人才工程；创造平台机会，保障人才从成果中转化获益。\n2.支持企业创新。集聚创新资源，政产学研协同发力；支持运用四新技术，提升质量、效率，带动产业转型升级。\n3.把握市场优势。根据市场凝练科研问题，吸聚创新资源，兑现创新价值，推出新应用场景，发展创新要素市场。\n4.推动体制创新。推进科技管理机构改革，探索新型举国体制路径，营造利于创新的政策制度环境，推动国际科技产业合作。",
+        "sourceName": "2024年广东省公考《申论》题（省市卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "一、加强人才引育。精准引进、自主培养，实施重大人才工程，携手港澳建设人才高地；搭建平台，保障成果转化收益。\n二、支持企业创新。资源向企业集聚，政产学研攻关\"卡脖子\"技术；运用新技术新工艺提质增效，带动产业升级。\n三、发挥市场优势。依需求凝练科研问题，吸聚资源、兑现价值；推出应用场景，发展创新要素市场。\n四、深化体制改革。推进机构改革，探索新型举国体制，加强知识产权保护，以开放促创新。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "结构固定·要素融合"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "人才引育。真心爱才、悉心育才、倾心引才、精心用才，高标准精准引进、高质量自主培养，让人才有用武之地。\n企业主体。创新资源向优质企业集聚，政产学研攻克\"卡脖子\"技术，以技术改造带动产业转型升级。\n市场牵引。根据市场需求凝练科研问题，依托市场吸聚创新资源，兑现创新价值，推出应用场景，发展创新要素市场。\n体制保障。推进科技管理机构改革，探索新型举国体制，包容审慎监管，加强知识产权保护。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "前置提炼·材料原词密集"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-27.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p5",
+              "quote": "要真心爱才、悉心育才、倾心引才、精心用才，携手港澳加快建设大湾区高水平人才高地",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p5",
+              "quote": "坚持高标准精准引进和高质量自主培养两手抓，优化实施省市重大人才工程",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p5",
+              "quote": "在成果转移转化中获得应有收益",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p6",
+              "quote": "要全力支持企业做创新的主角，推动创新资源向优质企业集聚，政产学研协同发力，攻克“卡脖子”技术",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p6",
+              "quote": "支持企业积极运用新技术、新设备、新材料、新工艺，提升产品品质，提高生产效率",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p7",
+              "quote": "要根据市场需求凝练科研问题，依托市场优势吸聚创新资源，运用市场机制兑现创新价值",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p7",
+              "quote": "推出一批新的应用场景",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p7",
+              "quote": "积极发展科技金融、技术、数据等创新要素市场",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p8",
+              "quote": "抓紧推进地方科技管理机构改革，带动科技体制改革向纵深和具体处发展",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p8",
+              "quote": "新型举国体制是攻克关键核心技术的利器",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p8",
+              "quote": "实施包容审慎监管，加强知识产权保护",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p8",
+              "quote": "在开放合作中提升科技自立自强能力",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案与采分点人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案从“加强人才建设”“支持企业创新”“把握市场优势”“推动体制创新”四个方面展开，各条答案要点之间在内容上相互并列，没有交叉。\n\n小马哥版（190字）\n白鹭版（188字）\n【两版差异对照】\n【概括词】｜小马哥版：动宾式：加强／支持／发挥／深化｜白鹭版：名词式：人才引育／企业主体／市场牵引／体制保障\n【句子形态】｜小马哥版：概括词＋做法＋目的，融合成句｜白鹭版：前置提炼＋材料原词短句，分号断开\n【材料原词】｜小马哥版：适度归纳，如\"提质增效\"｜白鹭版：直录\"悉心育才\"\"有用武之地\"等原句片段\n【踩点覆盖】｜小马哥版：四点齐全｜白鹭版：四点齐全，原词密度更高\n【字数风险】｜小马哥版：稳（196字）｜白鹭版：偏紧（192字），再添细节即超限\n【适用场景】｜小马哥版：考场求稳、怕漏点｜白鹭版：材料原词好抄、想拿\"准确\"分\n落点：本题题干单要素、材料四段并列，两版骨架一致（这一点两版不分歧，不必强求结构差异）；差别在概括词句式与语言密度。常漏点、写得干→学小马哥；要点齐但表述平淡→学白鹭的名词前置。",
+  "source": {
+    "volume": "广东省市卷真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；粉笔参考答案来自粉笔题库（已登录账号导出）；小马哥/白鹭小题双版及袁东体系范文为本地学习整理；仅个人本地学习，不公开、不分发。"
+}

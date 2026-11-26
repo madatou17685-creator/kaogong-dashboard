@@ -185,3 +185,43 @@ test("buildShenlunAiGradingPrompt keeps late-paper materials for scoped small qu
   assert.match(prompt, /中国电力出海点亮民生福祉/);
   assert.doesNotMatch(prompt, /给定资料 1\n/);
 });
+
+test("buildShenlunAiGradingPrompt labels Guangdong shishi and xianzhen papers accurately", () => {
+  const shishiPrompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-shishi-2026/q1",
+      paperId: "guangdong-shishi-2026",
+      paperTitle: "2026年广东省考申论（省市卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "归纳概括",
+      isEssay: false,
+      isShortReview: false,
+    }),
+    answerText: "要点一：聚焦企业诉求。",
+    inputMedium: "keyboard",
+    charCount: 11,
+    gridCells: 11,
+    style: "standard",
+  });
+  assert.match(shishiPrompt, /广东省考申论省市卷/);
+
+  const xianzhenPrompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-xianzhen-2025/q2",
+      paperId: "guangdong-xianzhen-2025",
+      paperTitle: "2025年广东省考申论（县镇卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "提出对策",
+      isEssay: false,
+      isShortReview: false,
+    }),
+    answerText: "对策一：完善镇域产业配套。",
+    inputMedium: "keyboard",
+    charCount: 13,
+    gridCells: 13,
+    style: "standard",
+  });
+  assert.match(xianzhenPrompt, /广东省考申论县镇卷/);
+});

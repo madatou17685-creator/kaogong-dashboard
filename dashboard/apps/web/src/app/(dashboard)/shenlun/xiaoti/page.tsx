@@ -29,6 +29,7 @@ import {
   loadShenlunUnifiedQuestion,
 } from "@/lib/shenlun2-projection";
 import {
+  isShenlunBankProvince,
   isShenlunShortReviewTitle,
   shenlunProvinceShortLabel,
   type ShenlunProvinceFilter,
@@ -37,7 +38,7 @@ import {
 export const metadata: Metadata = {
   title: "小题专项 · 申论",
   description:
-    "江浙 32 道小题精拆工坊：30 秒审题切块、句级透视镜排雷、归并定类压字与 3 分钟子技能快刷。",
+    "江浙粤 44 道小题精拆工坊：30 秒审题切块、句级透视镜排雷、归并定类压字与 3 分钟子技能快刷。",
 };
 
 export const instant = false;
@@ -130,10 +131,11 @@ export default async function ShenlunXiaotiRoute({
 
   const requestedType =
     typeof params.type === "string" ? params.type : "all";
-  const initialProvinceFilter: ShenlunProvinceFilter =
-    params.province === "jiangsu-a" || params.province === "zhejiang-a"
-      ? params.province
-      : "all";
+  const initialProvinceFilter: ShenlunProvinceFilter = isShenlunBankProvince(
+    params.province,
+  )
+    ? params.province
+    : "all";
 
   const requestedKey =
     typeof params.question === "string" &&

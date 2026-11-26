@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-shishi-2025/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "请根据",
+        "role": "noun",
+        "note": "作答对象：请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料4",
+        "role": "scope",
+        "note": "材料范围锁定为「材料4」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，",
+        "role": "noun",
+        "note": "作答对象：，；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "概括",
+        "role": "verb",
+        "note": "动词定题型：归纳概括；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "S市强化企业科技创新主体地位的主要做法。（",
+        "role": "noun",
+        "note": "作答对象：S市强化企业科技创新主体地位的主要做法。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "20分",
+        "role": "score",
+        "note": "分值「20分」；按 4 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "S市强化企业科技创新主体地位的主要做法",
+      "scopeMaterialIds": [
+        "m4"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
+    },
+    "traps": [
+      "把开篇背景数据“四个90%”当成做法本身。",
+      "遗漏“全生命周期金融服务机制”或“企业出题、研究院遴选、高校揭榜”。",
+      "照抄Y科技公司、H科技公司、R镇具体介绍而超出 200 字。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "政府制定科技政策时",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "政策参与：召开座谈会邀请企业发言，制定科技政策征求企业意见，让“听得见市场炮声的人”有话语权 · 材料证据",
+      "candidateId": "c-q1-p1-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "征求我们企业的意见已经是一个‘规定动作’",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "政策参与：召开座谈会邀请企业发言，制定科技政策征求企业意见，让“听得见市场炮声的人”有话语权 · 材料证据",
+      "candidateId": "c-q1-p1-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "让“听得见市场‘炮声’的人”有话语权",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "政策参与：召开座谈会邀请企业发言，制定科技政策征求企业意见，让“听得见市场炮声的人”有话语权 · 材料证据",
+      "candidateId": "c-q1-p1-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "不断健全以企业研发投入为主",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "多元投入与金融服务：建立企业研发投入为主的多元投入体系，建立科技型企业全生命周期接力式金融服务机制 · 材料证据",
+      "candidateId": "c-q1-p2-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "财政投入、信贷融资、个人投入并举的多元化科技创新投入体系",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "多元投入与金融服务：建立企业研发投入为主的多元投入体系，建立科技型企业全生命周期接力式金融服务机制 · 材料证据",
+      "candidateId": "c-q1-p2-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "探索建立了科技型企业全生命周期金融服务机制",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "多元投入与金融服务：建立企业研发投入为主的多元投入体系，建立科技型企业全生命周期接力式金融服务机制 · 材料证据",
+      "candidateId": "c-q1-p2-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "为企业提供多元化接力式金融服务",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "多元投入与金融服务：建立企业研发投入为主的多元投入体系，建立科技型企业全生命周期接力式金融服务机制 · 材料证据",
+      "candidateId": "c-q1-p2-4"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p6",
+      "quote": "强调创新需求由市场提出、创新主体由市场选择、创新成果由市场验证",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "创新科研组织：推行企业向社会“发榜”与“企业出题、研究院遴选、高校揭榜”，实现需求与成果由市场决定 · 材料证据",
+      "candidateId": "c-q1-p3-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p6",
+      "quote": "构建起以企业为主体的科研组织体系",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "创新科研组织：推行企业向社会“发榜”与“企业出题、研究院遴选、高校揭榜”，实现需求与成果由市场决定 · 材料证据",
+      "candidateId": "c-q1-p3-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p6",
+      "quote": "依靠“企业出题、研究院遴选、高校揭榜”工作机制",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "创新科研组织：推行企业向社会“发榜”与“企业出题、研究院遴选、高校揭榜”，实现需求与成果由市场决定 · 材料证据",
+      "candidateId": "c-q1-p3-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p7",
+      "quote": "率先出台以企业为主体的产学研专项政策",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "深化产学研融合：出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业主导研发与成果转化 · 材料证据",
+      "candidateId": "c-q1-p4-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p7",
+      "quote": "有效打通产学研融合的“最后一公里”",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "深化产学研融合：出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业主导研发与成果转化 · 材料证据",
+      "candidateId": "c-q1-p4-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "企业主导产学研深度融合",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "深化产学研融合：出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业主导研发与成果转化 · 材料证据",
+      "candidateId": "c-q1-p4-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "能够产出更多适合市场需求的产品",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "深化产学研融合：出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业主导研发与成果转化 · 材料证据",
+      "candidateId": "c-q1-p4-4"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "企业是广东S市科技创新当之无愧的主体和主力军，该市近年来的一组数据足以证明：约90%的科研机构、90%的科研人员、90%的研发经费、90%的发明专利申请都来源于",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "2025年1月，S市某新能源汽车公司举办“梦想日”活动，行业首个智电融合的智能化架构“筑梦”亮相",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "政策参与：召开座谈会邀请企业发言，制定科技政策征求企业意见，让“听得见市场炮声的人”有话语权",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p1-1",
+        "c-q1-p1-2",
+        "c-q1-p1-3"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "多元投入与金融服务：建立企业研发投入为主的多元投入体系，建立科技型企业全生命周期接力式金融服务机制",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2",
+        "c-q1-p2-3",
+        "c-q1-p2-4"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "创新科研组织：推行企业向社会“发榜”与“企业出题、研究院遴选、高校揭榜”，实现需求与成果由市场决定",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2",
+        "c-q1-p3-3"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "深化产学研融合：出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业主导研发与成果转化",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2",
+        "c-q1-p4-3",
+        "c-q1-p4-4"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（动宾四条·金融并入投入）",
+      "structure": "一、参与政策制定；二、健全投入体系（含全生命周期金融服务）；三、创新科研组织；四、深化产学研融合。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "一、参与政策制定。…… 二、健全投入体系。以企业研发投入为主，财政、信贷、个人并举……",
+      "risk": "若“健全投入体系”忘记点出“全生命周期金融服务”，会丢掉银行一段采分点。",
+      "bestFor": "200字内以动宾四条涵盖5段做法，结构稳健。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（名词前置·金句原词）",
+      "structure": "政策参与 / 多元投入 / 科研组织 / 产学研融合（直录原词“听得见市场炮声的人”等价要点与93.3%等标志事实）。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "政策参与。…… 多元投入。健全以企业研发投入为主…… 科研组织。推行企业“发榜”……",
+      "risk": "引用具体数字（如2236.61亿元、300多个）过多易超字，保留核心机制词即可。",
+      "bestFor": "材料金句密集、需要精准踩中“企业发榜”“成果由市场验证”等原词。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "制定科技政策时，征求企业意见",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "召开座谈会邀请企业发言，制定科技政策征求企业意见，让企业有话语权",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "召开座谈会邀请企业发言，制定科技政策征求企业意见，让企业有话语权",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "建立科技型企业全生命周期金融服务机制，提供多元接力式金融服务",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "以企业研发投入为主，财政、信贷、个人并举，引导企业持续加大研发，探索全生命周期金融服务",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "健全以企业研发投入为主、财政信贷个人并举的投入体系，企业研发投入占比93.3%，探索全生命周期金融服务",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "企业主导，推行“企业出题、研究院遴选、高校揭榜”工作机制",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "推行企业\"发榜\"，需求由市场提出、主体由市场选择、成果由市场验证，企业出题、高校揭榜",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "推行企业\"发榜\"，创新需求由市场提出、主体由市场选择、成果由市场验证，2024年遴选300多个企业课题",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "出台产学研专项政策，搭建平台聚合企业需求，针对性解决问题",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "出台以企业为主体的产学研政策，政府搭台聚合需求，企业主导研发和产业化",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "出台以企业为主体的产学研专项政策，政府搭台聚合需求，企业掌握成果转化主动权",
+      "note": "锚定参考答案核心句。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过200字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "漏写“金融服务机制”（材料第5段）。",
+    "把刘教授的理论评价当成S市实操做法。",
+    "字数超过 200 字。"
+  ],
+  "nextQuestions": [
+    "guangdong-shishi-2024/q1",
+    "guangdong-xianzhen-2025/q1",
+    "guangdong-shishi-2026/q1"
+  ]
+}

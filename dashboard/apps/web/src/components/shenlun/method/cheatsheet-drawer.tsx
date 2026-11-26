@@ -57,7 +57,7 @@ export function ShenlunCheatsheetDrawer({
           <div className="flex items-center gap-2">
             <BookOpenCheck className="size-4 text-mark" />
             <h2 className="text-sm font-semibold text-ink">
-              申论考场速查卡（江苏 A + 浙江 A）
+              申论考场速查卡（江苏 A + 浙江 A + 广东）
             </h2>
           </div>
           <button

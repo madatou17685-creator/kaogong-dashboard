@@ -258,9 +258,10 @@ test("parseShenlunBankPaperSource：province 必填且必须是登记省份", ()
   assert.match(invalid.errors.join("\n"), /province/u);
 });
 
-test("expectedQuestionIds：江苏 q1–q4，浙江 q1–q3", () => {
+test("expectedQuestionIds：江苏 q1–q4，浙江 q1–q3，广东 q1–q3", () => {
   assert.deepEqual(expectedQuestionIds("jiangsu-a"), ["q1", "q2", "q3", "q4"]);
   assert.deepEqual(expectedQuestionIds("zhejiang-a"), ["q1", "q2", "q3"]);
+  assert.deepEqual(expectedQuestionIds("guangdong"), ["q1", "q2", "q3"]);
 });
 
 test("parseShenlunBankPaperSource：题号上限放宽到 q9，q10 仍非法", () => {
@@ -489,6 +490,52 @@ test("manifest byProvince 与 slice：两省不混算，切片不回写原 manif
   assert.deepEqual(
     jiangsuSlice.questions.map((entry) => entry.questionKey),
     ["test-bank-2025/q1"],
+  );
+});
+
+test("buildShenlunBankPaper 与 sliceShenlunBankManifest：广东 3 题完整，两类卷别归并广东", () => {
+  const { paperSource, question } = fixture();
+  const built = buildShenlunBankQuestion(questionSource(question), paperSource);
+  assert.ok(built.entry);
+  const entry = built.entry;
+
+  const gdSource: ShenlunBankPaperSource = {
+    schemaVersion: 1,
+    paperId: "guangdong-shishi-2026",
+    year: 2026,
+    title: "TEST 广东卷",
+    province: "guangdong",
+    materials: paperSource.materials,
+    questionIds: ["q1", "q2", "q3"],
+    rightsNote: paperSource.rightsNote,
+  };
+  const gdEntries = [1, 2, 3].map((ordinal) =>
+    cloneEntry(entry, "guangdong-shishi-2026", "guangdong", ordinal),
+  );
+  const gdPaper = buildShenlunBankPaper(gdSource, gdEntries);
+  assert.equal(gdPaper.complete, true);
+  assert.deepEqual(gdPaper.missingQuestionIds, []);
+  assert.equal(gdPaper.province, "guangdong");
+  assert.equal(gdEntries[0]?.examType, "广东省考");
+  assert.equal(gdEntries[0]?.paperCategory, "省市/县镇");
+
+  const manifest = buildShenlunBankManifest(gdEntries, [gdPaper], {
+    builtAt: "2026-11-27T00:00:00.000Z",
+    sourceHash: "test-gd",
+  });
+  assert.equal(manifest.counts.byProvince.guangdong.papers, 1);
+  assert.equal(manifest.counts.byProvince.guangdong.questions, 3);
+  assert.equal(manifest.counts.byProvince.guangdong.completePapers, 1);
+
+  const gdSlice = sliceShenlunBankManifest(manifest, "guangdong");
+  assert.equal(gdSlice.counts.questions, 3);
+  assert.deepEqual(
+    gdSlice.questions.map((q) => q.questionKey),
+    [
+      "guangdong-shishi-2026/q1",
+      "guangdong-shishi-2026/q2",
+      "guangdong-shishi-2026/q3",
+    ],
   );
 });
 

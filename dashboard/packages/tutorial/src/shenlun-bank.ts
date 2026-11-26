@@ -18,6 +18,7 @@ import {
   parseShenlunPaper,
   resolveShenlunQuote,
   type ShenlunMaterial,
+  type ShenlunPaperCategory,
   type ShenlunQuestion,
 } from "./shenlun-build.ts";
 import {
@@ -79,7 +80,7 @@ export interface ShenlunBankQuestion {
   /** 所属省份；题目源可省略，构建时从卷派生 */
   province: ShenlunBankProvince;
   examType: ShenlunBankExamType;
-  paperCategory: typeof SHENLUN_BANK_PAPER_CATEGORY;
+  paperCategory: ShenlunPaperCategory;
   /** 恒等于 `${paperId}/${question.questionId}`，构建器强制校验 */
   questionKey: string;
   /** 与 paper.json 完全同构；ordinal 即卷内题序 */

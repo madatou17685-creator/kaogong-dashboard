@@ -215,7 +215,9 @@ export function migrateLegacyShenlunLocalStorage(
                 : makeId("slses_leg");
             const province = raw.paperId.startsWith("zhejiang")
               ? "zhejiang-a"
-              : "jiangsu-a";
+              : raw.paperId.startsWith("guangdong")
+                ? "guangdong"
+                : "jiangsu-a";
             db.prepare(
               `INSERT OR IGNORE INTO shenlun_paper_sessions (
                  id, paper_id, province, exam_mode, duration_limit_sec,

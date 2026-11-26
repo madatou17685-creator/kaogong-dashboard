@@ -47,7 +47,17 @@ export function buildShenlunAiGradingPrompt(input: {
   const examLabel =
     question.province === "zhejiang-a"
       ? "浙江省考申论 A 卷"
-      : "江苏省考申论 A 卷";
+      : question.province === "guangdong"
+        ? question.paperId.includes("xianzhen")
+          ? "广东省考申论县镇卷"
+          : "广东省考申论省市卷"
+        : "江苏省考申论 A 卷";
+  const standardNote =
+    question.province === "guangdong"
+      ? "广东省考真实阅卷标准（重材料要点全覆盖、问题与对策一一对应、规范表达、紧扣广东实践）"
+      : "江浙 A 类真实阅卷标准（重材料转化、重逻辑精准、反空洞套话）";
+  const tierScopeLabel =
+    question.province === "guangdong" ? "广东省考" : "江浙";
   const subType = question.isShortReview
     ? "公文写作（新闻短评 / 微评论）"
     : question.isEssay
@@ -56,7 +66,7 @@ export function buildShenlunAiGradingPrompt(input: {
 
   const lines: string[] = [];
   lines.push(
-    `请你担任「${examLabel}」资深申论阅卷组长，按江浙 A 类真实阅卷标准（重材料转化、重逻辑精准、反空洞套话），对我的以下作答进行${
+    `请你担任「${examLabel}」资深申论阅卷组长，按${standardNote}，对我的以下作答进行${
       style === "upgrade" ? "深度提档精批与高分升格改写" : "逐项客观精批"
     }。`,
   );
@@ -148,17 +158,17 @@ export function buildShenlunAiGradingPrompt(input: {
   lines.push("## 四、请按以下结构输出批改结果");
   if (question.isEssay) {
     lines.push(
-      "1. **立意与档位预判**：明确判断是否切题、紧扣全卷材料主旨，给出江浙阅卷预估档位（一/二/三/四类文）及核心依据。",
+      `1. **立意与档位预判**：明确判断是否切题、紧扣全卷材料主旨，给出${tierScopeLabel}阅卷预估档位（一/二/三/四类文）及核心依据。`,
     );
     lines.push(
-      "2. **总分论点逻辑诊断**：检查标题、总论点与三分论点是否逻辑严密，是否存在套话空转或脱离材料。",
+      "2. **总分论点逻辑诊断**：检查标题、总论点与分论点是否逻辑严密，是否存在套话空转或脱离材料。",
     );
     lines.push(
       "3. **材料转化与论证点评**：指出哪些段落把材料用活了，哪些段落沦为了简单堆砌或空喊口号。",
     );
     lines.push(
       style === "upgrade"
-        ? "4. **升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至江浙一类文表达。"
+        ? `4. **升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至${tierScopeLabel}一类文表达。`
         : "4. **最优先的 3 条修改清单**：按提分性价比排序，给出可直接动笔修改的具体指令。",
     );
   } else if (question.isShortReview) {

@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-xianzhen-2025/q2",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "G市专题调研组准备提交一份关于全市“科技赋能农业产业建设情况”的调研报告。如果你是调研组成员，请根据",
+        "role": "noun",
+        "note": "作答对象：G市专题调研组准备提交一份关于全市“科技赋能农业产业建设情况”的调研报告。如果你是调研组成员，请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料4",
+        "role": "scope",
+        "note": "材料范围锁定为「材料4」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，",
+        "role": "noun",
+        "note": "作答对象：，；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "拟写",
+        "role": "verb",
+        "note": "动词定题型：公文写作；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "报告中“存在问题”和“对策建议”两部分的主要内容。（",
+        "role": "noun",
+        "note": "作答对象：报告中“存在问题”和“对策建议”两部分的主要内容。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "30分",
+        "role": "score",
+        "note": "分值「30分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "G市“科技赋能农业产业建设情况”调研报告中存在问题与对策建议",
+      "scopeMaterialIds": [
+        "m4"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "题干明确要求“拟写报告中‘存在问题’和‘对策建议’两部分的主要内容”，不必补标题、称谓和落款。",
+      "材料4分三段（柚子、竹林与茶园、南药）实含6类问题，漏掉“企业被排除在申报之外”或“农民年龄偏大受教育程度低”。",
+      "超过 300 字。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "缺乏柚子深加工前油胞层、柚皮、柚肉、柚核自动分解处理技术设备",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "柚子加工装备与人才短板（缺自动分解设备、前处理靠人工、缺深加工人才）→研发引进自动化设备与建全自动生产线、培育专业人才 · 材料证据",
+      "candidateId": "c-q2-p1-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "无法形成全自动化“前处理-提取-精深加工”机械化生产线",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "柚子加工装备与人才短板（缺自动分解设备、前处理靠人工、缺深加工人才）→研发引进自动化设备与建全自动生产线、培育专业人才 · 材料证据",
+      "candidateId": "c-q2-p1-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "这方面的人才还比较欠缺",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "柚子加工装备与人才短板（缺自动分解设备、前处理靠人工、缺深加工人才）→研发引进自动化设备与建全自动生产线、培育专业人才 · 材料证据",
+      "candidateId": "c-q2-p1-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "影响了公司的扩大生产",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "柚子加工装备与人才短板（缺自动分解设备、前处理靠人工、缺深加工人才）→研发引进自动化设备与建全自动生产线、培育专业人才 · 材料证据",
+      "candidateId": "c-q2-p1-4"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "项目牵头申报单位必须是本地科研院所、高等院校和事业单位",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "企业科研参与受限（项目申报限本地科研院所、高校和事业单位牵头）→放宽申报条件、支持有能力企业牵头攻关 · 材料证据",
+      "candidateId": "c-q2-p2-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "但很多时候却不知道怎么参与",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "企业科研参与受限（项目申报限本地科研院所、高校和事业单位牵头）→放宽申报条件、支持有能力企业牵头攻关 · 材料证据",
+      "candidateId": "c-q2-p2-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "或者被排除在外了",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "企业科研参与受限（项目申报限本地科研院所、高校和事业单位牵头）→放宽申报条件、支持有能力企业牵头攻关 · 材料证据",
+      "candidateId": "c-q2-p2-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "上山缺乏平缓的道路",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "竹林基础设施薄弱（缺乏平缓道路、机械难上山、伐竹运竹靠人工）→完善林区道路、研发引进机械化采伐运输装备 · 材料证据",
+      "candidateId": "c-q2-p3-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "仅有农户自己用锄头辟出的林间小道",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "竹林基础设施薄弱（缺乏平缓道路、机械难上山、伐竹运竹靠人工）→完善林区道路、研发引进机械化采伐运输装备 · 材料证据",
+      "candidateId": "c-q2-p3-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "上下山通行不便",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "竹林基础设施薄弱（缺乏平缓道路、机械难上山、伐竹运竹靠人工）→完善林区道路、研发引进机械化采伐运输装备 · 材料证据",
+      "candidateId": "c-q2-p3-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "影响了机械的使用",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "竹林基础设施薄弱（缺乏平缓道路、机械难上山、伐竹运竹靠人工）→完善林区道路、研发引进机械化采伐运输装备 · 材料证据",
+      "candidateId": "c-q2-p3-4"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p9",
+      "quote": "建议市里加强竹子、茶叶、柚子等这类产业的机械化、智能化设备研发和引进推广",
+      "role": "countermeasure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "竹林基础设施薄弱（缺乏平缓道路、机械难上山、伐竹运竹靠人工）→完善林区道路、研发引进机械化采伐运输装备 · 材料证据",
+      "candidateId": "c-q2-p3-5"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "茶农对参与智慧茶园建设的热情和意愿并不高",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民传统观念制约（年龄偏大受教育低、不愿学用智能设备）→开展培训示范、用增产增收效益引导转变观念 · 材料证据",
+      "candidateId": "c-q2-p4-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p12",
+      "quote": "这些农民大多数年纪偏大",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民传统观念制约（年龄偏大受教育低、不愿学用智能设备）→开展培训示范、用增产增收效益引导转变观念 · 材料证据",
+      "candidateId": "c-q2-p4-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p12",
+      "quote": "受教育程度偏低",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民传统观念制约（年龄偏大受教育低、不愿学用智能设备）→开展培训示范、用增产增收效益引导转变观念 · 材料证据",
+      "candidateId": "c-q2-p4-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p12",
+      "quote": "主要依靠个人经验开展劳作",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民传统观念制约（年龄偏大受教育低、不愿学用智能设备）→开展培训示范、用增产增收效益引导转变观念 · 材料证据",
+      "candidateId": "c-q2-p4-4"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p16",
+      "quote": "尤其是没有建立国家级标准",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "南药缺标准及研究与技术人才不足（20多种无标准、缺国标、提取炮制人才难招）→政企学共建标准体系、引育研发与深加工人才 · 材料证据",
+      "candidateId": "c-q2-p5-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p16",
+      "quote": "影响了南药的开发和市场进一步推广",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "南药缺标准及研究与技术人才不足（20多种无标准、缺国标、提取炮制人才难招）→政企学共建标准体系、引育研发与深加工人才 · 材料证据",
+      "candidateId": "c-q2-p5-2"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p17",
+      "quote": "特别是提取技术、炮制工艺等方面的人才很难招到",
+      "role": "problem",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "南药缺标准及研究与技术人才不足（20多种无标准、缺国标、提取炮制人才难招）→政企学共建标准体系、引育研发与深加工人才 · 材料证据",
+      "candidateId": "c-q2-p5-3"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "科技是第一生产力",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "为深入了解全市科技赋能农业产业建设情况，G市农业部门、科技部门和有关农业科技专家组成调研组开展专题调研，以下是调研有关情况",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程性描述或操作细节，避免堆砌铺陈而挤占字数。",
+      "candidateId": "t-process-1"
+    },
+    {
+      "materialId": "m4",
+      "paragraphId": "m4-p7",
+      "quote": "D县素有“粤东竹海”之称，全县毛竹林面积约15万亩",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "柚子加工装备与人才短板（缺自动分解设备、前处理靠人工、缺深加工人才）→研发引进自动化设备与建全自动生产线、培育专业人才",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2",
+        "c-q2-p1-3",
+        "c-q2-p1-4"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "企业科研参与受限（项目申报限本地科研院所、高校和事业单位牵头）→放宽申报条件、支持有能力企业牵头攻关",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2",
+        "c-q2-p2-3"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "竹林基础设施薄弱（缺乏平缓道路、机械难上山、伐竹运竹靠人工）→完善林区道路、研发引进机械化采伐运输装备",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2",
+        "c-q2-p3-3",
+        "c-q2-p3-4",
+        "c-q2-p3-5"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "农民传统观念制约（年龄偏大受教育低、不愿学用智能设备）→开展培训示范、用增产增收效益引导转变观念",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2",
+        "c-q2-p4-3",
+        "c-q2-p4-4"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "南药缺标准及研究与技术人才不足（20多种无标准、缺国标、提取炮制人才难招）→政企学共建标准体系、引育研发与深加工人才",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2",
+        "c-q2-p5-3"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（五条合并·建议统摄）",
+      "structure": "装备人才不足 / 企业参与受限 / 基础设施薄弱 / 科技意愿不强 / 标准人才短板（共五条，合并两处人才问题）。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "一、装备人才不足。……建议：……。…… 五、标准人才短板。……建议：……。",
+      "risk": "合并人才时需兼顾“柚子深加工人才”与“南药提取炮制人才”。",
+      "bestFor": "300字内保留全部对策细节（如设立专项资金、放宽申报条件）。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（六条单列·问题对策配对）",
+      "structure": "加工装备 / 人才支撑 / 科研参与 / 基础设施 / 标准体系 / 观念引导（六组问题与对策一一对应）。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "加工装备。问题：……对策：……。…… 观念引导。问题：……对策：……。",
+      "risk": "六条双标签接近296字极限，每条对策必须压缩到一句话。",
+      "bestFor": "怕合并失分、追求六个细分采分点全部显性呈现。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "建议：设立专项资金，研发引进自动化设备，建全自动生产线，培育人才",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "项目申报要求科研院所、高校和事业单位牵头，企业被排除在外",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r4",
+      "quote": "问题：项目申报限科研院所、高校牵头，企业被排除",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "研发和引进推广机械化、智能化设备，完善道路设施",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r4",
+      "quote": "问题：竹林无路、机械难上山，伐竹运竹靠人工",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "部分农民观念传统，抵触智慧化设备",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "村民生产观念传统，智慧化建设意愿弱",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "茶农习惯手工炒茶，不愿学用智能设备。建议：加强培训示范，用效益引导",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r4",
+      "quote": "观念引导。问题：茶农信手艺不信机器，不愿用智能设备。对策：办培训示范，用效益引导",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "标准不完善。产业多环节缺乏标准，国家级标准缺失",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "研究力量不足，缺乏产业标准",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "南药缺标准、无国家级标准，研发和深加工人才难招。建议：加快标准体系建设，产学研合作，引育人才",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r4",
+      "quote": "标准体系。问题：南药缺标准，20多种药材无国标。对策：加快标准立项，产学研合作争创国标，壮大研究力量",
+      "note": "人工校对锚点。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过300字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "多写调研报告完整头尾格式导致正文字数不够。",
+    "遗漏“南药20多种药材无标准、无国家级标准”。",
+    "把茶农案例当成唯一对象，忽略“其他农业产业农民同样年纪偏大、受教育偏低”。"
+  ],
+  "nextQuestions": [
+    "guangdong-xianzhen-2024/q2",
+    "guangdong-xianzhen-2026/q2",
+    "guangdong-shishi-2025/q2"
+  ]
+}

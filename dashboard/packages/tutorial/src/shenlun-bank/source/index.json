@@ -291,6 +291,132 @@
         "m8",
         "m9"
       ]
+    },
+    {
+      "paperId": "guangdong-shishi-2026",
+      "province": "guangdong",
+      "year": 2026,
+      "title": "2026 年广东省考申论（省市卷）",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "paperId": "guangdong-xianzhen-2026",
+      "province": "guangdong",
+      "year": 2026,
+      "title": "2026 年广东省考申论（县镇卷）",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "paperId": "guangdong-shishi-2025",
+      "province": "guangdong",
+      "year": 2025,
+      "title": "2025 年广东省考申论（省市卷）",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "paperId": "guangdong-xianzhen-2025",
+      "province": "guangdong",
+      "year": 2025,
+      "title": "2025 年广东省考申论（县镇卷）",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "paperId": "guangdong-shishi-2024",
+      "province": "guangdong",
+      "year": 2024,
+      "title": "2024 年广东省考申论（省市卷）",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "paperId": "guangdong-xianzhen-2024",
+      "province": "guangdong",
+      "year": 2024,
+      "title": "2024 年广东省考申论（县镇卷）",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
     }
   ]
 }

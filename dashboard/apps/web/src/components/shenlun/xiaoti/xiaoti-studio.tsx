@@ -24,9 +24,10 @@ import {
   SHENLUN_PHRASE_CONVERSIONS,
 } from "@kg/tutorial/shenlun-expressions";
 import { getCheatsheetTabForQuestionType } from "@kg/tutorial/shenlun-method";
-import type {
-  ShenlunSmallGroupDraft,
-  ShenlunUnifiedQuestionProjection,
+import {
+  shenlunPaperShortBadge,
+  type ShenlunSmallGroupDraft,
+  type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 import type { ShenlunMicroDrillPool } from "@/lib/shenlun-micro-drills";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
@@ -491,6 +492,7 @@ export function XiaotiStudio({
                     { id: "all", label: "全部省卷" },
                     { id: "jiangsu-a", label: "江苏 A" },
                     { id: "zhejiang-a", label: "浙江 A" },
+                    { id: "guangdong", label: "广东" },
                   ] as const
                 ).map((p) => (
                   <button
@@ -512,6 +514,7 @@ export function XiaotiStudio({
                   { id: "all", label: "全部题型" },
                   { id: "归纳概括", label: "归纳概括" },
                   { id: "综合分析", label: "综合分析" },
+                  { id: "提出对策", label: "提出对策" },
                   { id: "公文写作", label: "公文写作" },
                   { id: "浙江短评", label: "浙江短评" },
                 ].map((t) => (
@@ -557,8 +560,8 @@ export function XiaotiStudio({
                   >
                     <div className="flex items-center gap-1.5 font-medium">
                       <span className="tabular-nums">
-                        {s.year} {s.province === "zhejiang-a" ? "浙" : "苏"}·Q
-                        {s.ordinal}
+                        {s.year} {shenlunPaperShortBadge(s.province, s.paperId)}
+                        ·Q{s.ordinal}
                       </span>
                       {s.hasMethodModel && (
                         <Layers3

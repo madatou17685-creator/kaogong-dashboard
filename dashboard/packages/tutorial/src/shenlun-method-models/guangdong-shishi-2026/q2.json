@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-shishi-2026/q2",
+  "questionType": "提出对策",
+  "audit": {
+    "chunks": [
+      {
+        "text": "假如你是S市发展和改革局工作人员，请根据",
+        "role": "noun",
+        "note": "作答对象：假如你是S市发展和改革局工作人员，请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料5",
+        "role": "scope",
+        "note": "材料范围锁定为「材料5」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，梳理S市零碳园区建设遇到的问题，并就进一步推进零碳园区建设",
+        "role": "noun",
+        "note": "作答对象：，梳理S市零碳园区建设遇到的问题，并就进一步推进零碳园区建设；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "提出",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "对策",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "建议",
+        "role": "verb",
+        "note": "动词定题型：提出对策；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "。（",
+        "role": "noun",
+        "note": "作答对象：。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "30分",
+        "role": "score",
+        "note": "分值「30分」；按 5 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "提出对策",
+      "object": "S市零碳园区建设遇到的问题与对策建议",
+      "scopeMaterialIds": [
+        "m5"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把材料第1–2段“零碳园区定义”与国家通知背景当成问题或对策。",
+      "遗漏B园区“绿电直连怎么买、怎么连”或C园区结尾“部分园区半路退出”。",
+      "对策只写“加强管理、加大投入”，未落到“评价考核”“综合能源服务商”“绿电交易机制”等材料要点。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p5",
+      "quote": "尤其需要更多零碳园区运营管理相关专业的人才",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "专业人才紧缺（零碳运营管理及能源、数字技术复合型人才不足）→校企合作培养、精准引进人才 · 材料证据",
+      "candidateId": "c-q2-p1-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "能源管理、数字技术、信息工程等领域的复合型技术人才的紧缺程度更加突出",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "专业人才紧缺（零碳运营管理及能源、数字技术复合型人才不足）→校企合作培养、精准引进人才 · 材料证据",
+      "candidateId": "c-q2-p1-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "有些园区前期大搞建设",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "重建设轻运营、评价考核未跟上（后期缺乏实质运营及企业变化跟踪）→健全评价考核与政府持续跟踪 · 材料证据",
+      "candidateId": "c-q2-p2-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "后期没有实质性的运营",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "重建设轻运营、评价考核未跟上（后期缺乏实质运营及企业变化跟踪）→健全评价考核与政府持续跟踪 · 材料证据",
+      "candidateId": "c-q2-p2-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "并不一定能够达到“零碳”",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "重建设轻运营、评价考核未跟上（后期缺乏实质运营及企业变化跟踪）→健全评价考核与政府持续跟踪 · 材料证据",
+      "candidateId": "c-q2-p2-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "而相关评价考核还没有跟上",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "重建设轻运营、评价考核未跟上（后期缺乏实质运营及企业变化跟踪）→健全评价考核与政府持续跟踪 · 材料证据",
+      "candidateId": "c-q2-p2-4"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "是否能够符合零碳标准也需要政府持续跟踪",
+      "role": "countermeasure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "重建设轻运营、评价考核未跟上（后期缺乏实质运营及企业变化跟踪）→健全评价考核与政府持续跟踪 · 材料证据",
+      "candidateId": "c-q2-p2-5"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p9",
+      "quote": "现在还在想办法",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "绿电直连“怎么买、怎么连”未解决（市场交易对接与配套设施不足）→完善绿电交易机制与配套设施 · 材料证据",
+      "candidateId": "c-q2-p3-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p11",
+      "quote": "绿电市场交易如何对接、配套设施如何完善",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "绿电直连“怎么买、怎么连”未解决（市场交易对接与配套设施不足）→完善绿电交易机制与配套设施 · 材料证据",
+      "candidateId": "c-q2-p3-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p11",
+      "quote": "都是当前本市必须解决的现实问题",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "绿电直连“怎么买、怎么连”未解决（市场交易对接与配套设施不足）→完善绿电交易机制与配套设施 · 材料证据",
+      "candidateId": "c-q2-p3-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p12",
+      "quote": "虽然市政府在这方面有一些相关的补贴",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "光伏储能资金投入大、政府补贴远远不够→加大财政补贴、引入社会资本与创新绿色金融 · 材料证据",
+      "candidateId": "c-q2-p4-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p12",
+      "quote": "对于园区光伏发电项目来说是远远不够的",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "光伏储能资金投入大、政府补贴远远不够→加大财政补贴、引入社会资本与创新绿色金融 · 材料证据",
+      "candidateId": "c-q2-p4-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p15",
+      "quote": "当地提供零碳园区建设和运营服务的专业公司比较少",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划 · 材料证据",
+      "candidateId": "c-q2-p5-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p15",
+      "quote": "但都不能提供全流程服务",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划 · 材料证据",
+      "candidateId": "c-q2-p5-2"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p17",
+      "quote": "导致零碳园区建设难以推进",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划 · 材料证据",
+      "candidateId": "c-q2-p5-3"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p17",
+      "quote": "最后不得不半路退出",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划 · 材料证据",
+      "candidateId": "c-q2-p5-4"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p18",
+      "quote": "关于园区建设的政策需要细化和明确",
+      "role": "countermeasure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划 · 材料证据",
+      "candidateId": "c-q2-p5-5"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p18",
+      "quote": "摸清家底之后探索适合的发展模式",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划 · 材料证据",
+      "candidateId": "c-q2-p5-6"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "零碳园区是指通过规划、设计、技术、管理等方式，使园区内生产生活活动产生的二氧化碳排放降至“近零”水平，并具备进一步达到“净零”条件的园区",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程性描述或操作细节，避免堆砌铺陈而挤占字数。",
+      "candidateId": "t-process-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "加快零碳园区建设是党中央、国务院对“双碳”工作的最新部署，也是深入推进绿色转型的重要抓手",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "近年来，S市加大零碳园区建设力度，一批零碳园区落地见效，但在推进过程中也遇到了一些问题",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-p1",
+      "label": "专业人才紧缺（零碳运营管理及能源、数字技术复合型人才不足）→校企合作培养、精准引进人才",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-p2",
+      "label": "重建设轻运营、评价考核未跟上（后期缺乏实质运营及企业变化跟踪）→健全评价考核与政府持续跟踪",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2",
+        "c-q2-p2-3",
+        "c-q2-p2-4",
+        "c-q2-p2-5"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-p3",
+      "label": "绿电直连“怎么买、怎么连”未解决（市场交易对接与配套设施不足）→完善绿电交易机制与配套设施",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2",
+        "c-q2-p3-3"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-p4",
+      "label": "光伏储能资金投入大、政府补贴远远不够→加大财政补贴、引入社会资本与创新绿色金融",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-q2-p5",
+      "label": "专业全流程服务商少、部分园区盲目上马半路退出→培育综合能源服务商、细化政策、摸清家底科学规划",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2",
+        "c-q2-p5-3",
+        "c-q2-p5-4",
+        "c-q2-p5-5",
+        "c-q2-p5-6"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（五条归并·建议统摄）",
+      "structure": "专业人才紧缺 / 运营考核缺位 / 绿电接入不畅 / 建设资金不足 / 专业服务薄弱（按A/B/C园区及专家发言归为五条）。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "一、专业人才紧缺。……建议：……。…… 五、专业服务薄弱。……建议：……。",
+      "risk": "第5条同时包含“全流程服务商少”和“盲目上马半路退出”，两个问题与对应对策不可缺一。",
+      "bestFor": "300字内以单“建议：”标签腾出字数写清具体举措。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（主体前置·问题对策齐列）",
+      "structure": "人才支撑 / 运营监管 / 绿电接入 / 资金保障 / 专业服务（每条显性标出“问题：……对策：……”）。",
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
+      "wordCount": 300,
+      "sentencePattern": "人才支撑。问题：……对策：……。…… 专业服务。问题：……对策：……。",
+      "risk": "双标签结构偏紧，需压缩A/B/C园区介绍语。",
+      "bestFor": "强调问题与对策一一对应关系。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "零碳运营管理专业人才及能源、数字技术复合型人才不足",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "问题：零碳运营管理、能源数字技术等复合型人才紧缺，系统难替代人",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "重建设轻运营，评价考核未跟上，企业变化缺跟踪",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "问题：重建设轻运营，评价考核未跟上，园区企业数量门类变化缺跟踪",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "绿电直连\"怎么买、怎么连\"尚未解决，区域能源互济、交易对接和配套不足",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "问题：绿电直连\"怎么买、怎么连\"未解决，能源互济与配套不足",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "问题：光伏、储能投入大，财政补贴远远不够",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "缺全链条综合能源服务商，部分园区盲目上马后退出",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "人才紧缺，缺少运营管理、复合型技术人才",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "重建设轻运营，缺少考评和持续跟踪机制",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "绿电交易对接机制不明、缺少配套",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "光伏项目补贴力度弱、缺少资金",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "光伏、储能投入大，财政补贴有限",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "部分园区脱离实际盲目推进，导致中途退出",
+      "note": "人工校对锚点。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "缺全链条服务商，园区盲目上马后半路退出",
+      "note": "人工校对锚点。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过300字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "把A园区“风光储80%绿电自供”的成绩当成问题背景照抄。",
+    "漏掉“企业数量门类变化后是否符合标准需要持续跟踪”。",
+    "超过 300 字。"
+  ],
+  "nextQuestions": [
+    "guangdong-xianzhen-2026/q2",
+    "guangdong-shishi-2025/q2",
+    "guangdong-shishi-2024/q2"
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "guangdong-shishi-2024/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "请根据",
+        "role": "noun",
+        "note": "作答对象：请根据；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "材料2",
+        "role": "scope",
+        "note": "材料范围锁定为「材料2」；先确认只读这几份，别把范围外材料写进答案。"
+      },
+      {
+        "text": "，",
+        "role": "noun",
+        "note": "作答对象：，；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "概括",
+        "role": "verb",
+        "note": "动词定题型：归纳概括；先确认问的是概括、分析、对策还是公文。"
+      },
+      {
+        "text": "2024年全省高质量发展大会上，广东就“推进产业科技创新、发展新质生产力”提出的主要举措。（",
+        "role": "noun",
+        "note": "作答对象：2024年全省高质量发展大会上，广东就“推进产业科技创新、发展新质生产力”提出的主要举措。（；先确认问的是谁、问什么，要素要不要成对。"
+      },
+      {
+        "text": "20分",
+        "role": "score",
+        "note": "分值「20分」；按 4 个采分点准备，先不要估分。"
+      },
+      {
+        "text": "）",
+        "role": "noun",
+        "note": "作答对象：）；先确认问的是谁、问什么，要素要不要成对。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "广东推进产业科技创新、发展新质生产力的主要举措",
+      "scopeMaterialIds": [
+        "m2"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
+    },
+    "traps": [
+      "把“岭南处处是春天”“大会致辞背景”等宏观表态当成具体举措。",
+      "遗漏“市场优势（凝练科研问题、应用场景、要素市场）”或“体制改革（机构改革、新型举国体制）”。",
+      "超过 200 字红线，未删掉9000家技改等铺陈细节。"
+    ]
+  },
+  "candidates": [
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "要真心爱才、悉心育才、倾心引才、精心用才",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益 · 材料证据",
+      "candidateId": "c-q1-p1-1"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "携手港澳加快建设大湾区高水平人才高地",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益 · 材料证据",
+      "candidateId": "c-q1-p1-2"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "坚持高标准精准引进和高质量自主培养两手抓",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益 · 材料证据",
+      "candidateId": "c-q1-p1-3"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "优化实施省市重大人才工程",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益 · 材料证据",
+      "candidateId": "c-q1-p1-4"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "在成果转移转化中获得应有收益",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益 · 材料证据",
+      "candidateId": "c-q1-p1-5"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "要全力支持企业做创新的主角",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-1"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "推动创新资源向优质企业集聚",
+      "role": "countermeasure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-2"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "政产学研协同发力",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-3"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "攻克“卡脖子”技术",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-4"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "支持企业积极运用新技术、新设备、新材料、新工艺",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-5"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "提升产品品质",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-6"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "提高生产效率",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改 · 材料证据",
+      "candidateId": "c-q1-p2-7"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "要根据市场需求凝练科研问题",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场 · 材料证据",
+      "candidateId": "c-q1-p3-1"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "依托市场优势吸聚创新资源",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场 · 材料证据",
+      "candidateId": "c-q1-p3-2"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "运用市场机制兑现创新价值",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场 · 材料证据",
+      "candidateId": "c-q1-p3-3"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "推出一批新的应用场景",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场 · 材料证据",
+      "candidateId": "c-q1-p3-4"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "积极发展科技金融、技术、数据等创新要素市场",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场 · 材料证据",
+      "candidateId": "c-q1-p3-5"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p8",
+      "quote": "抓紧推进地方科技管理机构改革",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作 · 材料证据",
+      "candidateId": "c-q1-p4-1"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p8",
+      "quote": "带动科技体制改革向纵深和具体处发展",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作 · 材料证据",
+      "candidateId": "c-q1-p4-2"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p8",
+      "quote": "新型举国体制是攻克关键核心技术的利器",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作 · 材料证据",
+      "candidateId": "c-q1-p4-3"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p8",
+      "quote": "实施包容审慎监管",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作 · 材料证据",
+      "candidateId": "c-q1-p4-4"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p8",
+      "quote": "加强知识产权保护",
+      "role": "countermeasure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作 · 材料证据",
+      "candidateId": "c-q1-p4-5"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p8",
+      "quote": "在开放合作中提升科技自立自强能力",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作 · 材料证据",
+      "candidateId": "c-q1-p4-6"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "岭南处处是春天，一年四季好干活",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-1"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "2023年春节后上班第一天，广东首次召开全省高质量发展大会，向全社会释放苦干实干、聚力前行的鲜明信号",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程性描述或操作细节，避免堆砌铺陈而挤占字数。",
+      "candidateId": "t-process-1"
+    },
+    {
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "以下内容摘自中央政治局委员，广东省委书记黄坤明同志在2024年广东省高质量发展大会上的讲话实录：",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料背景或导入语，用来理解语境，不能当成核心作答要点照抄。",
+      "candidateId": "t-background-2"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q1-p1",
+      "label": "人才举措：真心爱才育才引才用才，精准引进与自主培养并重，建强人才高地并保障成果转化收益",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p1-1",
+        "c-q1-p1-2",
+        "c-q1-p1-3",
+        "c-q1-p1-4",
+        "c-q1-p1-5"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-q1-p2",
+      "label": "企业举措：支持企业做创新主角，创新资源向优质企业集聚，政产学研协同攻关并运用“四新”技改",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2",
+        "c-q1-p2-3",
+        "c-q1-p2-4",
+        "c-q1-p2-5",
+        "c-q1-p2-6",
+        "c-q1-p2-7"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-q1-p3",
+      "label": "市场举措：发挥超大规模市场优势，按市场需求凝练科研问题，推出应用场景并发展创新要素市场",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2",
+        "c-q1-p3-3",
+        "c-q1-p3-4",
+        "c-q1-p3-5"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-q1-p4",
+      "label": "体制举措：推进科技管理机构改革，探索新型举国体制，包容审慎监管与知识产权保护，扩大开放合作",
+      "labelSource": "derived",
+      "rationale": "据参考答案与采分点人工拆条，非官方评分标准。",
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2",
+        "c-q1-p4-3",
+        "c-q1-p4-4",
+        "c-q1-p4-5",
+        "c-q1-p4-6"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥版（动宾四条·要素融合）",
+      "structure": "一、加强人才引育；二、支持企业创新；三、发挥市场优势；四、深化体制改革（四条并列，每条=动宾概括词+核心做法）。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "一、加强人才引育。精准引进、自主培养…… 二、支持企业创新。…… 三、发挥市场优势。…… 四、深化体制改革。……",
+      "risk": "200字极紧，每条平均不足48字，需要压缩“四新”、省市重大人才工程等修饰语。",
+      "bestFor": "材料四段结构清晰、考场求稳不漏大类采分点。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭版（名词前置·原词高密）",
+      "structure": "人才引育 / 企业主体 / 市场牵引 / 体制保障（四组名词前置词 + 高密度材料原词短句）。",
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4"
+      ],
+      "wordCount": 200,
+      "sentencePattern": "人才引育。真心爱才、悉心育才…… 企业主体。创新资源向优质企业集聚…… 市场牵引。…… 体制保障。……",
+      "risk": "直录材料四字排比（如“真心爱才、悉心育才、倾心引才、精心用才”）占字较高，容易挤掉“开放合作”或“成果转化收益”。",
+      "bestFor": "材料原词规范度高、希望提升阅卷词命中率。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r2",
+      "quote": "精准引进、自主培养，实施重大人才工程，携手港澳建设人才高地",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "真心爱才、悉心育才、倾心引才、精心用才，高标准精准引进、高质量自主培养，让人才有用武之地",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "资源向企业集聚，政产学研攻关\"卡脖子\"技术",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "创新资源向优质企业集聚，政产学研攻克\"卡脖子\"技术，以技术改造带动产业转型升级",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "根据市场凝练科研问题，吸聚创新资源，兑现创新价值，推出新应用场景，发展创新要素市场",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "推出应用场景，发展创新要素市场",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "根据市场需求凝练科研问题，依托市场吸聚创新资源，兑现创新价值，推出应用场景，发展创新要素市场",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "推进科技管理机构改革，探索新型举国体制路径，营造利于创新的政策制度环境，推动国际科技产业合作",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "推进机构改革，探索新型举国体制，加强知识产权保护，以开放促创新",
+      "note": "锚定参考答案核心句。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "推进科技管理机构改革，探索新型举国体制，包容审慎监管，加强知识产权保护",
+      "note": "锚定参考答案核心句。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 40,
+    "formRequirement": "分条；不超过200字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "把讲话背景与会议时间当成举措写进正文。",
+    "四条只写人才、企业、体制，漏掉材料第7段“市场是孵化器”里的凝练科研问题与创新要素市场。",
+    "未删减铺陈事例（华为、美的、比亚迪）导致超出 200 字。"
+  ],
+  "nextQuestions": [
+    "guangdong-xianzhen-2024/q1",
+    "guangdong-shishi-2025/q1",
+    "guangdong-shishi-2026/q1"
+  ]
+}
