@@ -27,15 +27,48 @@ import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import {
   dbPath as resolveDbPath,
+  learningDbPath,
   openReader,
 } from "@kg/db";
 
 const USAGE =
-  "用法：npm run restore -- <备份文件> [--force]\n" +
+  "用法：npm run restore -- <备份文件> [--target=fenbi|learning] [--force]\n" +
   "  恢复前先停止 web/collector；恢复后重启 web。";
+
+type RestoreTarget = "fenbi" | "learning";
 
 interface MigrationRow {
   id: string;
+}
+
+function tableExists(db: DatabaseSync, name: string): boolean {
+  const row = db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?")
+    .get(name);
+  return row !== undefined;
+}
+
+function parseTargetFlag(argv: readonly string[]): RestoreTarget | null {
+  const flag = argv.find((arg) => arg.startsWith("--target="));
+  if (!flag) return null;
+  const val = flag.slice("--target=".length);
+  if (val === "fenbi" || val === "learning") return val;
+  throw new Error(`非法 --target 参数：${val}（仅支持 fenbi 或 learning）`);
+}
+
+function detectRestoreTarget(
+  source: string,
+  sourceDb: DatabaseSync,
+  explicit: RestoreTarget | null,
+): RestoreTarget {
+  if (explicit) return explicit;
+  if (/^learning-\d{8}-\d{6}\.db$/.test(path.basename(source))) {
+    return "learning";
+  }
+  if (!tableExists(sourceDb, "schema_migrations") && tableExists(sourceDb, "schema_meta")) {
+    return "learning";
+  }
+  return "fenbi";
 }
 
 function integrityCheck(db: DatabaseSync): string {
@@ -61,16 +94,19 @@ function realOrResolved(file: string): string {
 }
 
 function removeSidecars(target: string, force: boolean): void {
-  for (const suffix of ["-wal", "-shm"]) {
-    const file = `${target}${suffix}`;
-    if (!existsSync(file)) continue;
-
-    const size = statSync(file).size;
+  const shmFile = `${target}-shm`;
+  if (existsSync(shmFile)) {
+    // 主库已通过 renameSync 原子替换，旧 WAL-index (-shm) 必须无条件清除，避免与新库冲突。
+    unlinkSync(shmFile);
+  }
+  const walFile = `${target}-wal`;
+  if (existsSync(walFile)) {
+    const size = statSync(walFile).size;
     if (force || size === 0) {
-      unlinkSync(file);
+      unlinkSync(walFile);
     } else {
       // 默认模式不删非空文件；-wal 非空已在前面拒绝。
-      console.warn(`  保留非空 ${file}（${size} bytes）`);
+      console.warn(`  保留非空 ${walFile}（${size} bytes）`);
     }
   }
 }
@@ -78,6 +114,7 @@ function removeSidecars(target: string, force: boolean): void {
 function main(): void {
   const argv = process.argv.slice(2);
   const force = argv.includes("--force");
+  const explicitTarget = parseTargetFlag(argv);
   const sourceArg = argv.find((arg) => !arg.startsWith("--"));
 
   if (!sourceArg) {
@@ -87,7 +124,6 @@ function main(): void {
   }
 
   const source = path.resolve(sourceArg);
-  const target = resolveDbPath();
 
   if (!existsSync(source)) {
     throw new Error(`备份文件不存在：${source}`);
@@ -99,14 +135,12 @@ function main(): void {
   }
   accessSync(source, constants.R_OK);
 
-  if (realOrResolved(source) === realOrResolved(target)) {
-    throw new Error(`来源与目标相同，拒绝恢复：${source}`);
-  }
-
   const sourceDb = openReader(source);
-  let migrationCount: number;
-  let latestMigration: string;
-  let sourceSessions: number;
+  let restoreTarget: RestoreTarget;
+  let migrationCount = 0;
+  let latestMigration = "(none)";
+  let sourceSessions = 0;
+  let learningSchemaVersion = "(none)";
 
   try {
     const integrity = integrityCheck(sourceDb);
@@ -114,36 +148,53 @@ function main(): void {
       throw new Error(`备份 integrity_check 失败：${integrity}`);
     }
 
-    const ledger = sourceDb
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'",
-      )
-      .get();
-    if (!ledger) {
-      throw new Error("备份缺少 schema_migrations 表");
-    }
+    restoreTarget = detectRestoreTarget(source, sourceDb, explicitTarget);
 
-    const countRow = sourceDb
-      .prepare("SELECT COUNT(*) AS n FROM schema_migrations")
-      .get() as { n: number } | undefined;
-    migrationCount = Number(countRow?.n ?? 0);
-    if (migrationCount < 5) {
-      throw new Error(`schema_migrations 只有 ${migrationCount} 条，少于 5 条`);
-    }
+    if (restoreTarget === "learning") {
+      if (!tableExists(sourceDb, "schema_meta")) {
+        throw new Error("learning 备份缺少 schema_meta 表");
+      }
+      const metaRow = sourceDb
+        .prepare("SELECT value FROM schema_meta WHERE key = 'schema_version'")
+        .get() as { value?: string } | undefined;
+      learningSchemaVersion = metaRow?.value ?? "(unknown)";
+    } else {
+      if (!tableExists(sourceDb, "schema_migrations")) {
+        throw new Error("备份缺少 schema_migrations 表");
+      }
 
-    const latest = sourceDb
-      .prepare("SELECT id FROM schema_migrations ORDER BY id DESC LIMIT 1")
-      .get() as MigrationRow | undefined;
-    latestMigration = latest?.id ?? "(none)";
-    sourceSessions = countSessions(sourceDb);
+      const countRow = sourceDb
+        .prepare("SELECT COUNT(*) AS n FROM schema_migrations")
+        .get() as { n: number } | undefined;
+      migrationCount = Number(countRow?.n ?? 0);
+      if (migrationCount < 5) {
+        throw new Error(`schema_migrations 只有 ${migrationCount} 条，少于 5 条`);
+      }
+
+      const latest = sourceDb
+        .prepare("SELECT id FROM schema_migrations ORDER BY id DESC LIMIT 1")
+        .get() as MigrationRow | undefined;
+      latestMigration = latest?.id ?? "(none)";
+      sourceSessions = countSessions(sourceDb);
+    }
   } finally {
     sourceDb.close();
   }
 
-  console.log(`source:           ${source}`);
-  console.log(`integrity_check:  ok`);
-  console.log(`schema_migrations: ${migrationCount} 条，最新 ${latestMigration}`);
-  console.log(`sessions:         ${sourceSessions}`);
+  const target = restoreTarget === "learning" ? learningDbPath() : resolveDbPath();
+  if (realOrResolved(source) === realOrResolved(target)) {
+    throw new Error(`来源与目标相同，拒绝恢复：${source}`);
+  }
+
+  console.log(`source:            ${source}`);
+  console.log(`restore_target:    ${restoreTarget}`);
+  console.log(`integrity_check:   ok`);
+  if (restoreTarget === "learning") {
+    console.log(`schema_version:    ${learningSchemaVersion}`);
+  } else {
+    console.log(`schema_migrations: ${migrationCount} 条，最新 ${latestMigration}`);
+    console.log(`sessions:          ${sourceSessions}`);
+  }
 
   const wal = `${target}-wal`;
   if (existsSync(wal) && statSync(wal).size > 0 && !force) {
@@ -171,23 +222,29 @@ function main(): void {
 
   const targetDb = openReader(target);
   let integrity: string;
-  let sessions: number;
+  let sessions: number | null = null;
 
   try {
     integrity = integrityCheck(targetDb);
     if (integrity !== "ok") {
       throw new Error(`恢复后 integrity_check 失败：${integrity}`);
     }
-    sessions = countSessions(targetDb);
+    if (restoreTarget === "fenbi") {
+      sessions = countSessions(targetDb);
+    }
   } finally {
     targetDb.close();
   }
 
-  console.log(`target:           ${target}`);
-  console.log(`sessions:         ${sessions}`);
-  console.log(`integrity_check:  ${integrity}`);
+  console.log(`target:            ${target}`);
+  if (sessions !== null) {
+    console.log(`sessions:          ${sessions}`);
+  }
+  console.log(`integrity_check:   ${integrity}`);
   console.log(
-    "恢复完成；请重启 web（cacheLife(\"max\") 不会自动失效）；若备份早于 0006，先 npm run db:migrate",
+    restoreTarget === "learning"
+      ? "恢复完成；若 web 正在运行，请重启 web 避免长连接/内存态残留"
+      : "恢复完成；请重启 web（cacheLife(\"max\") 不会自动失效）；若备份早于 0006，先 npm run db:migrate",
   );
 }
 

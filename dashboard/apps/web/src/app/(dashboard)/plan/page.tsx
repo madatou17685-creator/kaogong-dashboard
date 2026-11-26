@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowUpRight, CalendarDays, Info } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, CalendarDays } from "lucide-react";
 import {
   BlueprintMissingState,
   DbErrorState,
@@ -10,6 +10,7 @@ import {
 } from "@/components/db-states";
 import { Panel } from "@/components/panel";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
+import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { WeaknessSubnav } from "@/components/section-subnav";
 import { EmptyState, Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +28,10 @@ import {
 } from "@/lib/format";
 import { loadPlan } from "@/lib/queries/plan-loader";
 import type { PlanPageData, PlanWeekRow } from "@/lib/queries/plan";
+import {
+  readOverviewLearningSummary,
+  type OverviewLearningSummary,
+} from "@/lib/queries/overview-learning";
 import { pickTopCluster } from "@/lib/top-cluster";
 import { resolveExamPresetByName } from "@kg/db";
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
@@ -57,15 +62,10 @@ function Header() {
 
 function ScopeNotice() {
   return (
-    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
-      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
-      <p>
-        <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">·</span>
-        折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
-        周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
-      </p>
-    </div>
+    <SharedScopeNotice>
+      折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
+      周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
+    </SharedScopeNotice>
   );
 }
 
@@ -341,7 +341,13 @@ function CountdownCards({ data }: { data: PlanPageData }) {
   );
 }
 
-function TodayAdvice({ data }: { data: PlanPageData }) {
+function TodayAdvice({
+  data,
+  learningSummary,
+}: {
+  data: PlanPageData;
+  learningSummary: OverviewLearningSummary;
+}) {
   const current = data.weeks.find((week) => week.status === "current");
   const incomplete = data.latestIncomplete;
   const topCluster = pickTopCluster(data.clusters);
@@ -514,6 +520,90 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
           </div>
         </div>
       </div>
+
+      <div className="mt-5 border-t border-line pt-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-xs font-medium text-ink">本机工坊待办</h3>
+          <span className="font-mono text-2xs text-subtle">
+            learning.db 独立口径，不与粉笔统计混算
+          </span>
+        </div>
+        <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
+          <Link
+            href={
+              learningSummary.tutorial.dueReviews > 0
+                ? "/tutorials/practice?mode=due"
+                : "/tutorials"
+            }
+            className="rounded-control border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/50"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-muted">行测到期复习</span>
+              <span
+                className={cn(
+                  "font-mono text-xs font-medium num",
+                  learningSummary.tutorial.dueReviews > 0
+                    ? "text-warning"
+                    : "text-positive",
+                )}
+              >
+                {learningSummary.tutorial.dueReviews > 0
+                  ? `${formatInt(learningSummary.tutorial.dueReviews)} 道待刷`
+                  : "已清零"}
+              </span>
+            </div>
+            <p className="mt-1 text-2xs text-subtle">
+              {learningSummary.tutorial.dueReviews > 0
+                ? "直达统一刷题到期队列 →"
+                : "进入行测教程工作台 →"}
+            </p>
+          </Link>
+
+          <Link
+            href={
+              learningSummary.shenlun.pendingDiagnosis > 0
+                ? "/shenlun/review"
+                : "/shenlun"
+            }
+            className="rounded-control border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/50"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-muted">申论待自批诊断</span>
+              <span
+                className={cn(
+                  "font-mono text-xs font-medium num",
+                  learningSummary.shenlun.pendingDiagnosis > 0
+                    ? "text-warning"
+                    : "text-positive",
+                )}
+              >
+                {learningSummary.shenlun.pendingDiagnosis > 0
+                  ? `${formatInt(learningSummary.shenlun.pendingDiagnosis)} 题待自批`
+                  : "闭环齐备"}
+              </span>
+            </div>
+            <p className="mt-1 text-2xs text-subtle">
+              {learningSummary.shenlun.pendingDiagnosis > 0
+                ? "补齐采分点自批与错因 →"
+                : "前往申论精练工坊 →"}
+            </p>
+          </Link>
+
+          <Link
+            href="/suansuan"
+            className="rounded-control border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/50"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-muted">速算近 7 天</span>
+              <span className="font-mono text-xs font-medium num text-ink">
+                {formatInt(learningSummary.suansuan.last7dRuns)} 轮 /{" "}
+                {formatInt(learningSummary.suansuan.last7dQuestions)} 题
+              </span>
+            </div>
+            <p className="mt-1 text-2xs text-subtle">进入速算限时练习 →</p>
+          </Link>
+        </div>
+      </div>
     </Panel>
   );
 }
@@ -537,6 +627,7 @@ async function PlanContent() {
   }
 
   const data = result.data;
+  const learningSummary = readOverviewLearningSummary();
 
   if (data.weeks.length === 0) {
     return (
@@ -567,7 +658,7 @@ async function PlanContent() {
       <CountdownCards data={data} />
 
       <div data-plan-today>
-        <TodayAdvice data={data} />
+        <TodayAdvice data={data} learningSummary={learningSummary} />
       </div>
 
       <Panel

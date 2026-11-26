@@ -35,6 +35,7 @@ import { syncErrors } from "./syncErrors.ts";
 import type { SyncErrorsResult } from "./syncErrors.ts";
 import { formatIncrementalResult, syncIncremental } from "./syncIncremental.ts";
 import type { SyncIncrementalResult } from "./syncIncremental.ts";
+import { hasIncrementalWrites } from "./rollup-guard.ts";
 import {
   LOCK_STALE_MS,
   beginRun,
@@ -691,8 +692,8 @@ async function runIncrementalOnce(
       }),
     );
 
-    // locked 没有任何写入；其余状态（ok/partial/auth_error/failed）都可能有写入。
-    if (result.status !== "locked") needsRollup = true;
+    // 只有确实写入新数据时才重算 daily_rollup，空跑与 locked 不触发无效写事务
+    if (hasIncrementalWrites(result)) needsRollup = true;
 
     for (const line of formatIncrementalResult(result)) console.log(line);
 
@@ -904,6 +905,25 @@ async function runWatch(options: {
   console.log(`watch 已退出（共 ${rounds} 轮）`);
 }
 
+async function runLockedPhase(
+  db: DatabaseSync,
+  mode: string,
+  state: { runExplicitRollup: boolean },
+  execute: (runId: number) => Promise<"continue" | "stop">,
+): Promise<"continue" | "stop"> {
+  const runId = beginRun(db, mode);
+  const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
+  if (blockedBy !== null) {
+    const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
+    console.log(message);
+    finishRun(db, runId, "locked", 0, 0, message);
+    state.runExplicitRollup = false;
+    process.exitCode = 2;
+    return "stop";
+  }
+  return execute(runId);
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
@@ -984,64 +1004,63 @@ async function main(): Promise<void> {
   }
 
   const db = openWriter();
-  // --rollup 单独使用时也要在 finally 里重算；采集命令成功后置 true。
-  let needsRollup = args.rollup;
-  const explicitRollup = args.rollup;
+  // 区分「本次已有业务写入」与「显式 --rollup」：locked 只跳过显式 rollup，绝不抹掉前序阶段已写数据。
+  let dataWritten = false;
+  const rollupState = { runExplicitRollup: args.rollup };
   try {
     // --history 与 --reports 可同时执行：先建/更新 sessions，再拉 report
     if (args.history) {
-      const runId = beginRun(db, "history");
-      const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
-      if (blockedBy !== null) {
-        const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
-        console.log(message);
-        finishRun(db, runId, "locked", 0, 0, message);
-        // locked 是「一条业务数据都没写」，绝不能触发 finally 里的 rollup 重算
-        needsRollup = false;
-        process.exitCode = 2;
-        return;
-      }
-      let result: SyncHistoryResult | null = null;
+      const outcome = await runLockedPhase(
+        db,
+        "history",
+        rollupState,
+        async (runId) => {
+          let result: SyncHistoryResult | null = null;
+          try {
+            console.log("拉取练习历史（每页 30 条，游标翻页直到 cursor=null）");
+            result = await withHeartbeat(db, runId, () =>
+              syncHistory(db, {
+                startCursor: args.cursor,
+                verbose: args.verbose || Boolean(args.cursor),
+              }),
+            );
+            if (result.inserted > 0 || result.updated > 0) {
+              dataWritten = true;
+            }
 
-      try {
-        console.log("拉取练习历史（每页 30 条，游标翻页直到 cursor=null）");
-        result = await withHeartbeat(db, runId, () =>
-          syncHistory(db, {
-            startCursor: args.cursor,
-            verbose: args.verbose || Boolean(args.cursor),
-          }),
-        );
-        needsRollup = true;
+            if (!result.ok) {
+              console.error(`✗ 中止：${result.error}`);
+              console.error(
+                `  requests=${result.requests} received=${result.received} unique=${result.unique}（未写库）`,
+              );
+              finishRun(db, runId, result.status, result.requests, 1, result.error);
+              process.exitCode = 1;
+              return "stop";
+            }
 
-        if (!result.ok) {
-          console.error(`✗ 中止：${result.error}`);
-          console.error(
-            `  requests=${result.requests} received=${result.received} unique=${result.unique}（未写库）`,
-          );
-          finishRun(db, runId, result.status, result.requests, 1, result.error);
-          process.exitCode = 1;
-          return;
-        }
-
-        console.log(
-          `✓ requests=${result.requests} received=${result.received} unique=${result.unique}` +
-            ` inserted=${result.inserted} updated=${result.updated} deduped=${result.deduped}`,
-        );
-        finishRun(db, runId, "ok", result.requests, 0, null);
-        printHistoryStats(db);
-      } catch (e) {
-        console.error(friendlyError(e));
-        finishRun(
-          db,
-          runId,
-          "failed",
-          result?.requests ?? 0,
-          1,
-          e instanceof Error ? e.message : String(e),
-        );
-        process.exitCode = 1;
-        return;
-      }
+            console.log(
+              `✓ requests=${result.requests} received=${result.received} unique=${result.unique}` +
+                ` inserted=${result.inserted} updated=${result.updated} deduped=${result.deduped}`,
+            );
+            finishRun(db, runId, "ok", result.requests, 0, null);
+            printHistoryStats(db);
+            return "continue";
+          } catch (e) {
+            console.error(friendlyError(e));
+            finishRun(
+              db,
+              runId,
+              "failed",
+              result?.requests ?? 0,
+              1,
+              e instanceof Error ? e.message : String(e),
+            );
+            process.exitCode = 1;
+            return "stop";
+          }
+        },
+      );
+      if (outcome === "stop") return;
 
       if (!args.reports) {
         if (args.details) console.log("");
@@ -1050,284 +1069,264 @@ async function main(): Promise<void> {
       }
     }
     if (args.reports) {
-      const runId = beginRun(db, "session_report");
-      const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
-      if (blockedBy !== null) {
-        const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
-        console.log(message);
-        finishRun(db, runId, "locked", 0, 0, message);
-        needsRollup = false;
-        process.exitCode = 2;
-        return;
-      }
-    let result: SyncSessionResult | null = null;
-
-    try {
-      const ids = parseIds(args.ids);
-      if (ids) {
-        console.log(`拉取指定会话的 report：${ids.join(", ")}`);
-      } else if (args.force) {
-        console.log("强制重拉全部 status=1 会话的 report（忽略断点）");
-      } else {
-        console.log("拉取待补 report 的会话（断点判据：report_fetched_at IS NULL）");
-      }
-
-      result = await withHeartbeat(db, runId, () =>
-        syncSession(db, {
-          ids,
-          force: args.force,
-          verbose: args.verbose,
-        }),
-      );
-      needsRollup = true;
-
-      printSessionResult(result);
-
-      const failed = result.absentCount + result.invalidCount + result.errorCount;
-      finishRun(db, runId, result.status, result.requests, failed, summarizeFailures(result.failures));
-
-      if (result.status === "auth_error") {
-        console.error(friendlyError(new Error(result.error ?? "登录已失效")));
-        console.error("已成功的场次已保留；更新 cookie 后重跑即可续跑。");
-        process.exitCode = 1;
-        return;
-      }
-
-      if (result.status === "failed") process.exitCode = 1;
-    } catch (e) {
-      console.error(friendlyError(e));
-      finishRun(
+      const outcome = await runLockedPhase(
         db,
-        runId,
-        "failed",
-        result?.requests ?? 0,
-        1,
-        e instanceof Error ? e.message : String(e),
+        "session_report",
+        rollupState,
+        async (runId) => {
+          let result: SyncSessionResult | null = null;
+          try {
+            const ids = parseIds(args.ids);
+            if (ids) {
+              console.log(`拉取指定会话的 report：${ids.join(", ")}`);
+            } else if (args.force) {
+              console.log("强制重拉全部 status=1 会话的 report（忽略断点）");
+            } else {
+              console.log("拉取待补 report 的会话（断点判据：report_fetched_at IS NULL）");
+            }
+
+            result = await withHeartbeat(db, runId, () =>
+              syncSession(db, {
+                ids,
+                force: args.force,
+                verbose: args.verbose,
+              }),
+            );
+            if (result.okCount > 0) {
+              dataWritten = true;
+            }
+
+            printSessionResult(result);
+
+            const failed = result.absentCount + result.invalidCount + result.errorCount;
+            finishRun(db, runId, result.status, result.requests, failed, summarizeFailures(result.failures));
+
+            if (result.status === "auth_error") {
+              console.error(friendlyError(new Error(result.error ?? "登录已失效")));
+              console.error("已成功的场次已保留；更新 cookie 后重跑即可续跑。");
+              process.exitCode = 1;
+              return "stop";
+            }
+
+            if (result.status === "failed") process.exitCode = 1;
+            return "continue";
+          } catch (e) {
+            console.error(friendlyError(e));
+            finishRun(
+              db,
+              runId,
+              "failed",
+              result?.requests ?? 0,
+              1,
+              e instanceof Error ? e.message : String(e),
+            );
+            process.exitCode = 1;
+            return "continue";
+          }
+        },
       );
-      process.exitCode = 1;
+      if (outcome === "stop") return;
     }
-    }
 
-    if (!args.details) {
-      // 继续往下走：--report-snapshot / --errors 可能单独指定
-    } else {
-    console.log("");
+    if (args.details) {
+      console.log("");
 
-    // ── T1.5 逐题明细 ──────────────────────────────────────────────────
-    const detailRunId = beginRun(db, "session_detail");
-    const detailBlockedBy = findRunningWrite(
-      db,
-      Date.now(),
-      detailRunId,
-      LOCK_STALE_MS,
-    );
-    if (detailBlockedBy !== null) {
-      const message = `上一轮写任务仍在运行（sync_runs.id=${detailBlockedBy}），本次跳过`;
-      console.log(message);
-      finishRun(db, detailRunId, "locked", 0, 0, message);
-      needsRollup = false;
-      process.exitCode = 2;
-      return;
-    }
-    let detailResult: SyncDetailResult | null = null;
-
-    try {
-      const ids = parseIds(args.ids);
-      if (ids) {
-        console.log(`补指定会话的逐题明细：${ids.join(", ")}`);
-      } else if (args.force) {
-        console.log("强制重拉全部练习的逐题明细（忽略断点）");
-      } else {
-        console.log("补逐题明细（断点判据：detail_fetched_at IS NULL；真题永久排除）");
-      }
-
-      detailResult = await withHeartbeat(db, detailRunId, () =>
-        syncDetail(db, {
-          ids,
-          force: args.force,
-          verbose: args.verbose,
-        }),
-      );
-      needsRollup = true;
-
-      console.log(
-        `requests=${detailResult.requests} ok=${detailResult.okCount}` +
-          ` absent=${detailResult.absentCount} invalid=${detailResult.invalidCount}` +
-          ` error=${detailResult.errorCount} skipped=${detailResult.skippedCount}` +
-          ` not_applicable=${detailResult.notApplicableCount}`,
-      );
-      if (detailResult.missingSkeletonCount > 0) {
-        console.log(
-          `⚠ ${detailResult.missingSkeletonCount} 场缺 answers 骨架，请先跑 ` +
-            `npm run sync -- --reports --force 再重试`,
-        );
-      }
-      console.log(
-        `updated=${detailResult.updatedRows} timed=${detailResult.timedRows}` +
-          ` orphan=${detailResult.orphanEntries}`,
-      );
-      const detailFailures = summarizeDetailFailures(detailResult.failures);
-      if (detailFailures) console.log(`失败明细: ${detailFailures}`);
-
-      const detailFailed =
-        detailResult.absentCount + detailResult.invalidCount + detailResult.errorCount;
-      finishRun(
+      // ── T1.5 逐题明细 ──────────────────────────────────────────────────
+      const outcome = await runLockedPhase(
         db,
-        detailRunId,
-        detailResult.status,
-        detailResult.requests,
-        detailFailed,
-        detailFailures,
-      );
+        "session_detail",
+        rollupState,
+        async (detailRunId) => {
+          let detailResult: SyncDetailResult | null = null;
+          try {
+            const ids = parseIds(args.ids);
+            if (ids) {
+              console.log(`补指定会话的逐题明细：${ids.join(", ")}`);
+            } else if (args.force) {
+              console.log("强制重拉全部练习的逐题明细（忽略断点）");
+            } else {
+              console.log("补逐题明细（断点判据：detail_fetched_at IS NULL；真题永久排除）");
+            }
 
-      if (detailResult.status === "auth_error") {
-        console.error(friendlyError(new Error(detailResult.error ?? "登录已失效")));
-        process.exitCode = 1;
-        return;
-      }
-      if (detailResult.status === "failed") process.exitCode = 1;
-    } catch (e) {
-      console.error(friendlyError(e));
-      finishRun(
-        db,
-        detailRunId,
-        "failed",
-        detailResult?.requests ?? 0,
-        1,
-        e instanceof Error ? e.message : String(e),
+            detailResult = await withHeartbeat(db, detailRunId, () =>
+              syncDetail(db, {
+                ids,
+                force: args.force,
+                verbose: args.verbose,
+              }),
+            );
+            if (detailResult.okCount > 0 || detailResult.updatedRows > 0) {
+              dataWritten = true;
+            }
+
+            console.log(
+              `requests=${detailResult.requests} ok=${detailResult.okCount}` +
+                ` absent=${detailResult.absentCount} invalid=${detailResult.invalidCount}` +
+                ` error=${detailResult.errorCount} skipped=${detailResult.skippedCount}` +
+                ` not_applicable=${detailResult.notApplicableCount}`,
+            );
+            if (detailResult.missingSkeletonCount > 0) {
+              console.log(
+                `⚠ ${detailResult.missingSkeletonCount} 场缺 answers 骨架，请先跑 ` +
+                  `npm run sync -- --reports --force 再重试`,
+              );
+            }
+            console.log(
+              `updated=${detailResult.updatedRows} timed=${detailResult.timedRows}` +
+                ` orphan=${detailResult.orphanEntries}`,
+            );
+            const detailFailures = summarizeDetailFailures(detailResult.failures);
+            if (detailFailures) console.log(`失败明细: ${detailFailures}`);
+
+            const detailFailed =
+              detailResult.absentCount + detailResult.invalidCount + detailResult.errorCount;
+            finishRun(
+              db,
+              detailRunId,
+              detailResult.status,
+              detailResult.requests,
+              detailFailed,
+              detailFailures,
+            );
+
+            if (detailResult.status === "auth_error") {
+              console.error(friendlyError(new Error(detailResult.error ?? "登录已失效")));
+              process.exitCode = 1;
+              return "stop";
+            }
+            if (detailResult.status === "failed") process.exitCode = 1;
+            return "continue";
+          } catch (e) {
+            console.error(friendlyError(e));
+            finishRun(
+              db,
+              detailRunId,
+              "failed",
+              detailResult?.requests ?? 0,
+              1,
+              e instanceof Error ? e.message : String(e),
+            );
+            process.exitCode = 1;
+            return "continue";
+          }
+        },
       );
-      process.exitCode = 1;
-    }
+      if (outcome === "stop") return;
     }
 
     // ── T1.6 报告快照 ──────────────────────────────────────────────────
     if (args.reportSnapshot) {
-      const snapRunId = beginRun(db, "report_snapshot");
-      const snapBlockedBy = findRunningWrite(
+      const outcome = await runLockedPhase(
         db,
-        Date.now(),
-        snapRunId,
-        LOCK_STALE_MS,
-      );
-      if (snapBlockedBy !== null) {
-        const message = `上一轮写任务仍在运行（sync_runs.id=${snapBlockedBy}），本次跳过`;
-        console.log(message);
-        finishRun(db, snapRunId, "locked", 0, 0, message);
-        needsRollup = false;
-        process.exitCode = 2;
-        return;
-      }
-      let snapResult: SyncReportResult | null = null;
-      try {
-        console.log("拉取用户报告，写快照 + 考点树（append-only）");
-        snapResult = await withHeartbeat(db, snapRunId, () =>
-          syncReport(db, { verbose: args.verbose }),
-        );
+        "report_snapshot",
+        rollupState,
+        async (snapRunId) => {
+          let snapResult: SyncReportResult | null = null;
+          try {
+            console.log("拉取用户报告，写快照 + 考点树（append-only）");
+            snapResult = await withHeartbeat(db, snapRunId, () =>
+              syncReport(db, { verbose: args.verbose }),
+            );
 
-        if (!snapResult.ok) {
-          console.error(`✗ ${snapResult.error ?? "快照写入失败"}`);
-          finishRun(db, snapRunId, "failed", 1, 1, snapResult.error);
-          process.exitCode = 1;
-        } else {
-          const m = snapResult.metrics;
-          console.log(
-            `snapshot_id=${snapResult.snapshotId} stats=${snapResult.statRows} 行 ` +
-              `catalog=${snapResult.catalogRows} 行（清理 ${snapResult.catalogDeleted}）`,
-          );
-          console.log(`depth 分布: ${JSON.stringify(snapResult.depthHistogram)}`);
-          console.log(
-            `口径: ${m?.quizName ?? "-"} | 预测分 ${m?.forecastScore?.toFixed(4) ?? "-"} | ` +
-              `答题 ${m?.answerCount ?? "-"}/${m?.correctCount ?? "-"} | ` +
-              `套数 ${m?.exerciseCount ?? "-"} | 天数 ${m?.exerciseDay ?? "-"}`,
-          );
-          finishRun(db, snapRunId, "ok", 1, 0, null);
-        }
-      } catch (e) {
-        console.error(friendlyError(e));
-        finishRun(
-          db,
-          snapRunId,
-          "failed",
-          1,
-          1,
-          e instanceof Error ? e.message : String(e),
-        );
-        process.exitCode = 1;
-      }
+            if (!snapResult.ok) {
+              console.error(`✗ ${snapResult.error ?? "快照写入失败"}`);
+              finishRun(db, snapRunId, "failed", 1, 1, snapResult.error);
+              process.exitCode = 1;
+            } else {
+              const m = snapResult.metrics;
+              console.log(
+                `snapshot_id=${snapResult.snapshotId} stats=${snapResult.statRows} 行 ` +
+                  `catalog=${snapResult.catalogRows} 行（清理 ${snapResult.catalogDeleted}）`,
+              );
+              console.log(`depth 分布: ${JSON.stringify(snapResult.depthHistogram)}`);
+              console.log(
+                `口径: ${m?.quizName ?? "-"} | 预测分 ${m?.forecastScore?.toFixed(4) ?? "-"} | ` +
+                  `答题 ${m?.answerCount ?? "-"}/${m?.correctCount ?? "-"} | ` +
+                  `套数 ${m?.exerciseCount ?? "-"} | 天数 ${m?.exerciseDay ?? "-"}`,
+              );
+              finishRun(db, snapRunId, "ok", 1, 0, null);
+            }
+          } catch (e) {
+            console.error(friendlyError(e));
+            finishRun(
+              db,
+              snapRunId,
+              "failed",
+              1,
+              1,
+              e instanceof Error ? e.message : String(e),
+            );
+            process.exitCode = 1;
+          }
+          return "continue";
+        },
+      );
+      if (outcome === "stop") return;
     }
 
     // ── T1.7 错题清单 ──────────────────────────────────────────────────
     if (args.errors) {
-      const errRunId = beginRun(db, "wrong_questions");
-      const errBlockedBy = findRunningWrite(
+      const outcome = await runLockedPhase(
         db,
-        Date.now(),
-        errRunId,
-        LOCK_STALE_MS,
-      );
-      if (errBlockedBy !== null) {
-        const message = `上一轮写任务仍在运行（sync_runs.id=${errBlockedBy}），本次跳过`;
-        console.log(message);
-        finishRun(db, errRunId, "locked", 0, 0, message);
-        needsRollup = false;
-        process.exitCode = 2;
-        return;
-      }
-      let errResult: SyncErrorsResult | null = null;
-      try {
-        console.log("同步错题清单（父子重复按 questionId 去重；空树视为失败）");
-        errResult = await withHeartbeat(db, errRunId, () =>
-          syncErrors(db, { verbose: args.verbose }),
-        );
+        "wrong_questions",
+        rollupState,
+        async (errRunId) => {
+          let errResult: SyncErrorsResult | null = null;
+          try {
+            console.log("同步错题清单（父子重复按 questionId 去重；空树视为失败）");
+            errResult = await withHeartbeat(db, errRunId, () =>
+              syncErrors(db, { verbose: args.verbose }),
+            );
 
-        if (!errResult.ok) {
-          console.error(`✗ ${errResult.error ?? "错题同步失败"}`);
-          finishRun(db, errRunId, "failed", 2, 1, errResult.error);
-          process.exitCode = 1;
-        } else {
-          console.log(
-            `出现 ${errResult.present} 道 | 多标签 ${errResult.tags} 条 | ` +
-              `未出现累计 ${errResult.missed} 道 | 清除 ${errResult.cleared} 道 | ` +
-              `接口总数 ${errResult.apiCount ?? "-"}`,
-          );
-          console.log(
-            `模块分布: ${errResult.byModule.map((m) => `${m.module}:${m.n}`).join(" | ")}`,
-          );
-          if (errResult.error) console.log(`⚠ ${errResult.error}`);
-          finishRun(db, errRunId, "ok", 2, 0, errResult.error);
-        }
-      } catch (e) {
-        console.error(friendlyError(e));
-        finishRun(
-          db,
-          errRunId,
-          "failed",
-          2,
-          1,
-          e instanceof Error ? e.message : String(e),
-        );
-        process.exitCode = 1;
-      }
+            if (!errResult.ok) {
+              console.error(`✗ ${errResult.error ?? "错题同步失败"}`);
+              finishRun(db, errRunId, "failed", 2, 1, errResult.error);
+              process.exitCode = 1;
+            } else {
+              console.log(
+                `出现 ${errResult.present} 道 | 多标签 ${errResult.tags} 条 | ` +
+                  `未出现累计 ${errResult.missed} 道 | 清除 ${errResult.cleared} 道 | ` +
+                  `接口总数 ${errResult.apiCount ?? "-"}`,
+              );
+              console.log(
+                `模块分布: ${errResult.byModule.map((m) => `${m.module}:${m.n}`).join(" | ")}`,
+              );
+              if (errResult.error) console.log(`⚠ ${errResult.error}`);
+              finishRun(db, errRunId, "ok", 2, 0, errResult.error);
+            }
+          } catch (e) {
+            console.error(friendlyError(e));
+            finishRun(
+              db,
+              errRunId,
+              "failed",
+              2,
+              1,
+              e instanceof Error ? e.message : String(e),
+            );
+            process.exitCode = 1;
+          }
+          return "continue";
+        },
+      );
+      if (outcome === "stop") return;
     }
   } finally {
-    if (needsRollup) {
-      // 先复位：只有成功拿到锁的分支才允许重算。
-      // locked 分支已在上面把它置 false；这里是双保险，防止将来插分支时漏掉。
-      needsRollup = false;
-      if (explicitRollup) {
-        // 显式 --rollup 是独立写命令：与采集共用同一把锁，拿不到就完全不写。
-        // 成功/失败行由 recomputeRollupAfterWrite 自己记（失败另有一条 failed 行）。
-        const outcome = runWithLock(db, "rollup", () =>
-          recomputeRollupAfterWrite(db),
-        );
-        if (!outcome.ok) {
-          console.log(outcome.message ?? "daily_rollup 重算已跳过");
-          if (process.exitCode !== 1) process.exitCode = 2;
-        }
-      } else {
-        // 隐式 rollup（采集成功后触发）：写锁已由本次采集的 run 承担；
-        // 沿用原行为，不额外记成功行，避免 --incremental 每天多 288 条噪音。
-        recomputeRollupAfterWrite(db);
+    const shouldImplicitRollup = dataWritten;
+    const shouldExplicitRollup = !dataWritten && rollupState.runExplicitRollup;
+    dataWritten = false;
+    rollupState.runExplicitRollup = false;
+    if (shouldImplicitRollup) {
+      // 隐式 rollup（前序采集实际写库后触发）：写锁已由本次采集承担
+      recomputeRollupAfterWrite(db);
+    } else if (shouldExplicitRollup) {
+      // 显式 --rollup 是独立写命令：与采集共用同一把锁，拿不到就完全不写
+      const outcome = runWithLock(db, "rollup", () =>
+        recomputeRollupAfterWrite(db),
+      );
+      if (!outcome.ok) {
+        console.log(outcome.message ?? "daily_rollup 重算已跳过");
+        if (process.exitCode !== 1) process.exitCode = 2;
       }
     }
     db.close();

@@ -1,97 +1,40 @@
-import crypto from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { withTransaction } from "./db.ts";
+import {
+  ANNOTATION_TAG_SET,
+  ERROR_CAUSE_SET,
+  REVIEW_STATUS_SET,
+  SHENLUN_ANNOTATION_TAGS,
+  SHENLUN_ANNOTATION_TAG_META,
+  SHENLUN_ERROR_CAUSE_META,
+  SHENLUN_UNIFIED_ERROR_CAUSES,
+  makeId,
+  type ShenlunAnnotationTag,
+  type ShenlunAttemptMode,
+  type ShenlunInputMedium,
+  type ShenlunReviewItemKind,
+  type ShenlunReviewStatus,
+  type ShenlunUnifiedErrorCause,
+} from "./shenlun-common.ts";
+import {
+  migrateLegacyShenlunLocalStorage,
+  type LegacyShenlunMigrationResult,
+} from "./shenlun-legacy.ts";
 
-export type ShenlunAttemptMode = "draft" | "initial" | "revision" | "retest";
-export type ShenlunInputMedium = "keyboard" | "paper";
-export type ShenlunReviewItemKind = "point" | "essay_criterion";
-export type ShenlunReviewStatus =
-  | "covered"
-  | "partial"
-  | "missed"
-  | "strong"
-  | "adequate"
-  | "needs-work";
-
-export const SHENLUN_UNIFIED_ERROR_CAUSES = [
-  "audit-drift",
-  "material-miss",
-  "process-as-result",
-  "grouping-weak",
-  "word-overflow",
-  "format-defect",
-] as const;
-
-export type ShenlunUnifiedErrorCause =
-  (typeof SHENLUN_UNIFIED_ERROR_CAUSES)[number];
-
-export const SHENLUN_ERROR_CAUSE_META: Record<
-  ShenlunUnifiedErrorCause,
-  { label: string; shortLabel: string; hint: string }
-> = {
-  "audit-drift": {
-    label: "审题偏差",
-    shortLabel: "审题偏差",
-    hint: "作答对象、材料范围、文体或限定要求抓偏",
-  },
-  "material-miss": {
-    label: "材料漏读",
-    shortLabel: "材料漏读",
-    hint: "遗漏关键段落或藏在事例背后的隐含采分点",
-  },
-  "process-as-result": {
-    label: "要素混淆",
-    shortLabel: "要素混淆",
-    hint: "把做法/流程/背景当成效，或把现象当原因",
-  },
-  "grouping-weak": {
-    label: "归并失序",
-    shortLabel: "归并失序",
-    hint: "分类维度混乱、总括词不准或要点重复堆砌",
-  },
-  "word-overflow": {
-    label: "表达冗余",
-    shortLabel: "表达冗余",
-    hint: "超字数红线、大白话照抄或语言不够精炼规范",
-  },
-  "format-defect": {
-    label: "格式/结构缺漏",
-    shortLabel: "格式结构",
-    hint: "公文缺标题/称谓/落款，或大作文论点结构失衡",
-  },
+export {
+  SHENLUN_ANNOTATION_TAGS,
+  SHENLUN_ANNOTATION_TAG_META,
+  SHENLUN_ERROR_CAUSE_META,
+  SHENLUN_UNIFIED_ERROR_CAUSES,
+  migrateLegacyShenlunLocalStorage,
+  type LegacyShenlunMigrationResult,
+  type ShenlunAnnotationTag,
+  type ShenlunAttemptMode,
+  type ShenlunInputMedium,
+  type ShenlunReviewItemKind,
+  type ShenlunReviewStatus,
+  type ShenlunUnifiedErrorCause,
 };
-
-export const SHENLUN_ANNOTATION_TAGS = [
-  "problem",
-  "cause",
-  "measure",
-  "effect",
-  "quote",
-] as const;
-
-export type ShenlunAnnotationTag = (typeof SHENLUN_ANNOTATION_TAGS)[number];
-
-export const SHENLUN_ANNOTATION_TAG_META: Record<
-  ShenlunAnnotationTag,
-  { label: string; shortcut: string }
-> = {
-  problem: { label: "问题/短板", shortcut: "1" },
-  cause: { label: "原因/背景", shortcut: "2" },
-  measure: { label: "做法/对策", shortcut: "3" },
-  effect: { label: "成效/意义", shortcut: "4" },
-  quote: { label: "观点/金句", shortcut: "5" },
-};
-
-const ERROR_CAUSE_SET = new Set<string>(SHENLUN_UNIFIED_ERROR_CAUSES);
-const ANNOTATION_TAG_SET = new Set<string>(SHENLUN_ANNOTATION_TAGS);
-const REVIEW_STATUS_SET = new Set<string>([
-  "covered",
-  "partial",
-  "missed",
-  "strong",
-  "adequate",
-  "needs-work",
-]);
 
 export interface ShenlunAttemptRecord {
   id: string;
@@ -207,10 +150,6 @@ export interface ShenlunQuestionWorkspaceData {
   reviewsByAttempt: Record<string, ShenlunReviewRecord[]>;
   annotations: ShenlunAnnotationRecord[];
   activePaperSession: ShenlunPaperSessionRecord | null;
-}
-
-function makeId(prefix: string): string {
-  return `${prefix}_${Date.now().toString(36)}_${crypto.randomBytes(4).toString("hex")}`;
 }
 
 export function hasShenlunTables(db: DatabaseSync): boolean {
@@ -366,6 +305,37 @@ export function emptyShenlunOverviewSnapshot(): ShenlunOverviewSnapshot {
   };
 }
 
+export function listShenlunSubmittedQuestionKeys(db: DatabaseSync): string[] {
+  if (!hasShenlunTables(db)) return [];
+  const rows = db
+    .prepare(
+      `SELECT DISTINCT question_key FROM shenlun_attempts WHERE mode != 'draft'`,
+    )
+    .all() as Array<{ question_key: string }>;
+  return rows.map((row) => row.question_key);
+}
+
+export function getShenlunPaperQuestionStages(
+  db: DatabaseSync,
+  paperId: string,
+): Record<string, "submitted" | "draft"> {
+  if (!hasShenlunTables(db)) return {};
+  const rows = db
+    .prepare(
+      `SELECT question_key, mode FROM shenlun_attempts WHERE paper_id = ?`,
+    )
+    .all(paperId) as Array<{ question_key: string; mode: string }>;
+  const stages: Record<string, "submitted" | "draft"> = {};
+  for (const row of rows) {
+    if (row.mode !== "draft") {
+      stages[row.question_key] = "submitted";
+    } else if (!stages[row.question_key]) {
+      stages[row.question_key] = "draft";
+    }
+  }
+  return stages;
+}
+
 export function getShenlunOverviewSnapshot(
   db: DatabaseSync,
   options?: { expectedItemCounts?: Readonly<Record<string, number>> },
@@ -376,27 +346,59 @@ export function getShenlunOverviewSnapshot(
 
   const attemptRows = db
     .prepare(
-      `SELECT * FROM shenlun_attempts ORDER BY updated_at DESC, created_at DESC`,
+      `SELECT id, question_key, paper_id, mode, input_medium, char_count,
+              elapsed_sec, created_at, updated_at, submitted_at
+       FROM shenlun_attempts
+       ORDER BY updated_at DESC, created_at DESC`,
     )
-    .all() as Record<string, unknown>[];
-  const attempts = attemptRows.map(mapAttemptRow);
+    .all() as Array<{
+    id: string;
+    question_key: string;
+    paper_id: string;
+    mode: ShenlunAttemptMode;
+    input_medium: ShenlunInputMedium;
+    char_count: number;
+    elapsed_sec: number;
+    created_at: number;
+    updated_at: number;
+    submitted_at: number | null;
+  }>;
 
   const reviewRows = db
-    .prepare(`SELECT * FROM shenlun_reviews ORDER BY updated_at DESC`)
-    .all() as Record<string, unknown>[];
-  const reviewsByAttempt = new Map<string, ShenlunReviewRecord[]>();
+    .prepare(
+      `SELECT attempt_id, status, error_causes_json
+       FROM shenlun_reviews
+       ORDER BY updated_at DESC`,
+    )
+    .all() as Array<{
+    attempt_id: string;
+    status: string;
+    error_causes_json: string | null;
+  }>;
+  const reviewsByAttempt = new Map<
+    string,
+    Array<{
+      status: ShenlunReviewStatus;
+      errorCauses: ShenlunUnifiedErrorCause[];
+    }>
+  >();
   for (const row of reviewRows) {
-    const record = mapReviewRow(row);
-    const list = reviewsByAttempt.get(record.attemptId) ?? [];
-    list.push(record);
-    reviewsByAttempt.set(record.attemptId, list);
+    const status = REVIEW_STATUS_SET.has(row.status)
+      ? (row.status as ShenlunReviewStatus)
+      : "missed";
+    const list = reviewsByAttempt.get(row.attempt_id) ?? [];
+    list.push({
+      status,
+      errorCauses: parseErrorCauses(row.error_causes_json),
+    });
+    reviewsByAttempt.set(row.attempt_id, list);
   }
 
-  const byQuestion = new Map<string, ShenlunAttemptRecord[]>();
-  for (const attempt of attempts) {
-    const list = byQuestion.get(attempt.questionKey) ?? [];
+  const byQuestion = new Map<string, typeof attemptRows>();
+  for (const attempt of attemptRows) {
+    const list = byQuestion.get(attempt.question_key) ?? [];
     list.push(attempt);
-    byQuestion.set(attempt.questionKey, list);
+    byQuestion.set(attempt.question_key, list);
   }
 
   const questions: Record<string, ShenlunQuestionProgressSummary> = {};
@@ -447,7 +449,7 @@ export function getShenlunOverviewSnapshot(
     const latestAny = list[0]!;
     questions[questionKey] = {
       questionKey,
-      paperId: latestAny.paperId,
+      paperId: latestAny.paper_id,
       stage,
       hasDraft: draft !== null,
       submittedCount: submitted.length,
@@ -455,11 +457,18 @@ export function getShenlunOverviewSnapshot(
       latestAttemptId: latestSubmitted?.id ?? null,
       latestMode: latestSubmitted?.mode ?? (draft ? "draft" : null),
       latestInputMedium:
-        latestSubmitted?.inputMedium ?? draft?.inputMedium ?? null,
-      latestUpdatedAt: latestAny.updatedAt,
-      latestSubmittedAt: latestSubmitted?.submittedAt ?? null,
-      latestElapsedSec: latestSubmitted?.elapsedSec ?? draft?.elapsedSec ?? 0,
-      latestCharCount: latestSubmitted?.charCount ?? draft?.charCount ?? 0,
+        latestSubmitted?.input_medium ?? draft?.input_medium ?? null,
+      latestUpdatedAt: Number(latestAny.updated_at ?? 0),
+      latestSubmittedAt:
+        typeof latestSubmitted?.submitted_at === "number"
+          ? latestSubmitted.submitted_at
+          : null,
+      latestElapsedSec: Number(
+        latestSubmitted?.elapsed_sec ?? draft?.elapsed_sec ?? 0,
+      ),
+      latestCharCount: Number(
+        latestSubmitted?.char_count ?? draft?.char_count ?? 0,
+      ),
       reviewedItemCount: latestReviews.length,
       weakItemCount: weakReviews.length,
       errorCauses: [...questionCauseSet],
@@ -993,395 +1002,6 @@ export function setShenlunPref(
      VALUES (?, ?, ?)
      ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`,
   ).run(key, JSON.stringify(value), now);
-}
-
-// ============================================================
-// 旧 15 个 localStorage key → learning.db 幂等无损迁移器
-// ============================================================
-
-function isObj(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function mapLegacyCause(cause: unknown): ShenlunUnifiedErrorCause | null {
-  if (typeof cause !== "string") return null;
-  switch (cause) {
-    case "material-reading":
-    case "missing-point":
-      return "material-miss";
-    case "method":
-      return "audit-drift";
-    case "structure":
-      return "grouping-weak";
-    case "expression":
-      return "word-overflow";
-    case "time":
-      return "word-overflow";
-    default:
-      return null;
-  }
-}
-
-function mapLegacyTag(kind: unknown): ShenlunAnnotationTag {
-  if (typeof kind !== "string") return "quote";
-  if (kind === "problem" || kind === "issue") return "problem";
-  if (kind === "cause" || kind === "reason") return "cause";
-  if (kind === "measure" || kind === "action") return "measure";
-  if (kind === "effect" || kind === "result") return "effect";
-  return "quote";
-}
-
-export interface LegacyShenlunMigrationResult {
-  migratedKeys: string[];
-  importedAttempts: number;
-  importedReviews: number;
-  importedAnnotations: number;
-  importedSessions: number;
-  importedMethodLessons: number;
-}
-
-export function migrateLegacyShenlunLocalStorage(
-  db: DatabaseSync,
-  stores: Record<string, string>,
-  now: number = Date.now(),
-): LegacyShenlunMigrationResult {
-  const result: LegacyShenlunMigrationResult = {
-    migratedKeys: [],
-    importedAttempts: 0,
-    importedReviews: 0,
-    importedAnnotations: 0,
-    importedSessions: 0,
-    importedMethodLessons: 0,
-  };
-
-  return withTransaction(db, () => {
-    const existingKeys = new Set(
-      (
-        db
-          .prepare(`SELECT storage_key FROM migration_log`)
-          .all() as Array<{ storage_key: string }>
-      ).map((r) => r.storage_key),
-    );
-
-    const markMigrated = (key: string, count: number): void => {
-      db.prepare(
-        `INSERT OR IGNORE INTO migration_log (storage_key, migrated_at, item_count) VALUES (?, ?, ?)`,
-      ).run(key, now, count);
-      result.migratedKeys.push(key);
-    };
-
-    // 1. kg:shenlun:v1 (草稿 + 历史 attempts + 逐点/大作文自评)
-    const mainKey = "kg:shenlun:v1";
-    if (stores[mainKey] && !existingKeys.has(mainKey)) {
-      let count = 0;
-      try {
-        const parsed: unknown = JSON.parse(stores[mainKey]);
-        if (isObj(parsed) && isObj(parsed.questions)) {
-          for (const [questionKey, qVal] of Object.entries(parsed.questions)) {
-            if (!isObj(qVal)) continue;
-            const paperId = questionKey.split("/")[0] ?? "unknown";
-
-            if (isObj(qVal.draft) && typeof qVal.draft.text === "string" && qVal.draft.text.trim().length > 0) {
-              const updatedAt = Number(qVal.draft.updatedAt ?? now);
-              db.prepare(
-                `INSERT OR IGNORE INTO shenlun_attempts (
-                   id, question_key, paper_id, paper_session_id, mode, input_medium,
-                   answer_text, char_count, grid_cells, elapsed_sec, scaffold_json,
-                   question_hash, rubric_version, created_at, updated_at, submitted_at
-                 ) VALUES (?, ?, ?, NULL, 'draft', 'keyboard', ?, ?, ?, ?, NULL, ?, ?, ?, ?, NULL)`,
-              ).run(
-                `legacy_draft_${questionKey}`,
-                questionKey,
-                paperId,
-                qVal.draft.text,
-                qVal.draft.text.replace(/\s+/g, "").length,
-                Number(qVal.draft.occupiedCells ?? 0),
-                Number(qVal.draft.elapsedSeconds ?? 0),
-                typeof qVal.draft.questionHash === "string" ? qVal.draft.questionHash : null,
-                typeof qVal.draft.rubricVersion === "string" ? qVal.draft.rubricVersion : null,
-                updatedAt,
-                updatedAt,
-              );
-              result.importedAttempts += 1;
-              count += 1;
-            }
-
-            if (Array.isArray(qVal.attempts)) {
-              for (const rawAttempt of qVal.attempts) {
-                if (!isObj(rawAttempt) || typeof rawAttempt.id !== "string") continue;
-                const mode: ShenlunAttemptMode =
-                  rawAttempt.mode === "revision" || rawAttempt.mode === "retest"
-                    ? rawAttempt.mode
-                    : "initial";
-                const text = typeof rawAttempt.text === "string" ? rawAttempt.text : "";
-                const submittedAt = Number(rawAttempt.submittedAt ?? now);
-                db.prepare(
-                  `INSERT OR IGNORE INTO shenlun_attempts (
-                     id, question_key, paper_id, paper_session_id, mode, input_medium,
-                     answer_text, char_count, grid_cells, elapsed_sec, scaffold_json,
-                     question_hash, rubric_version, created_at, updated_at, submitted_at
-                   ) VALUES (?, ?, ?, NULL, ?, 'keyboard', ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)`,
-                ).run(
-                  rawAttempt.id,
-                  questionKey,
-                  paperId,
-                  mode,
-                  text,
-                  text.replace(/\s+/g, "").length,
-                  Number(rawAttempt.occupiedCells ?? 0),
-                  Number(rawAttempt.elapsedSeconds ?? 0),
-                  typeof rawAttempt.questionHash === "string" ? rawAttempt.questionHash : null,
-                  typeof rawAttempt.rubricVersion === "string" ? rawAttempt.rubricVersion : null,
-                  submittedAt,
-                  submittedAt,
-                  submittedAt,
-                );
-                result.importedAttempts += 1;
-                count += 1;
-
-                if (isObj(rawAttempt.pointReviews)) {
-                  for (const [pointId, rawPr] of Object.entries(rawAttempt.pointReviews)) {
-                    if (!isObj(rawPr) || !REVIEW_STATUS_SET.has(String(rawPr.status))) continue;
-                    const mappedCause = mapLegacyCause(rawPr.cause);
-                    db.prepare(
-                      `INSERT OR IGNORE INTO shenlun_reviews (
-                         attempt_id, question_key, item_kind, item_id, status,
-                         error_causes_json, matched_quote, note, updated_at
-                       ) VALUES (?, ?, 'point', ?, ?, ?, ?, ?, ?)`,
-                    ).run(
-                      rawAttempt.id,
-                      questionKey,
-                      pointId,
-                      String(rawPr.status),
-                      mappedCause ? JSON.stringify([mappedCause]) : null,
-                      typeof rawPr.quote === "string" ? rawPr.quote : null,
-                      typeof rawPr.note === "string" ? rawPr.note : null,
-                      Number(rawPr.updatedAt ?? submittedAt),
-                    );
-                    result.importedReviews += 1;
-                  }
-                }
-
-                if (isObj(rawAttempt.essayReviews)) {
-                  for (const [criterionId, rawEr] of Object.entries(rawAttempt.essayReviews)) {
-                    if (!isObj(rawEr) || !REVIEW_STATUS_SET.has(String(rawEr.rating))) continue;
-                    db.prepare(
-                      `INSERT OR IGNORE INTO shenlun_reviews (
-                         attempt_id, question_key, item_kind, item_id, status,
-                         error_causes_json, matched_quote, note, updated_at
-                       ) VALUES (?, ?, 'essay_criterion', ?, ?, NULL, NULL, ?, ?)`,
-                    ).run(
-                      rawAttempt.id,
-                      questionKey,
-                      criterionId,
-                      String(rawEr.rating),
-                      typeof rawEr.note === "string" ? rawEr.note : null,
-                      Number(rawEr.updatedAt ?? submittedAt),
-                    );
-                    result.importedReviews += 1;
-                  }
-                }
-              }
-            }
-          }
-        }
-      } catch {
-        // 坏 JSON 忽略，不阻断其它 key
-      }
-      markMigrated(mainKey, count);
-    }
-
-    // 2. kg:shenlun-paper:v1 (整卷会话)
-    const paperKey = "kg:shenlun-paper:v1";
-    if (stores[paperKey] && !existingKeys.has(paperKey)) {
-      let count = 0;
-      try {
-        const parsed: unknown = JSON.parse(stores[paperKey]);
-        if (isObj(parsed)) {
-          const insertSession = (raw: unknown, completed: boolean): void => {
-            if (!isObj(raw) || typeof raw.paperId !== "string") return;
-            const id =
-              typeof raw.sessionId === "string"
-                ? raw.sessionId
-                : makeId("slses_leg");
-            const province = raw.paperId.startsWith("zhejiang")
-              ? "zhejiang-a"
-              : "jiangsu-a";
-            db.prepare(
-              `INSERT OR IGNORE INTO shenlun_paper_sessions (
-                 id, paper_id, province, exam_mode, duration_limit_sec,
-                 started_at, completed_at, abandoned_at
-               ) VALUES (?, ?, ?, 1, 9000, ?, ?, NULL)`,
-            ).run(
-              id,
-              raw.paperId,
-              province,
-              Number(raw.startedAt ?? now),
-              completed ? Number(raw.completedAt ?? now) : null,
-            );
-            result.importedSessions += 1;
-            count += 1;
-          };
-          if (isObj(parsed.active)) {
-            for (const s of Object.values(parsed.active)) insertSession(s, false);
-          }
-          if (isObj(parsed.completed)) {
-            for (const s of Object.values(parsed.completed)) insertSession(s, true);
-          }
-        }
-      } catch {
-        // ignore
-      }
-      markMigrated(paperKey, count);
-    }
-
-    // 3. kg:shenlun-annotation:v1 (材料批注)
-    const annKey = "kg:shenlun-annotation:v1";
-    if (stores[annKey] && !existingKeys.has(annKey)) {
-      let count = 0;
-      try {
-        const parsed: unknown = JSON.parse(stores[annKey]);
-        if (isObj(parsed) && isObj(parsed.byScope)) {
-          for (const [scopeKey, list] of Object.entries(parsed.byScope)) {
-            if (!Array.isArray(list)) continue;
-            const paperId = scopeKey.split("/")[0] ?? "unknown";
-            for (const item of list) {
-              if (!isObj(item) || typeof item.id !== "string") continue;
-              const quote = typeof item.quote === "string" ? item.quote : "";
-              if (!quote) continue;
-              db.prepare(
-                `INSERT OR IGNORE INTO shenlun_annotations (
-                   id, question_key, paper_id, material_id, paragraph_id,
-                   start_offset, end_offset, quote, tag, refined_phrase,
-                   starred, created_at, updated_at
-                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
-              ).run(
-                item.id,
-                scopeKey,
-                paperId,
-                typeof item.materialId === "string" ? item.materialId : "m1",
-                typeof item.paragraphId === "string" ? item.paragraphId : "m1-p1",
-                Number(item.start ?? 0),
-                Number(item.end ?? quote.length),
-                quote,
-                mapLegacyTag(item.tag ?? item.kind),
-                typeof item.note === "string" && item.note.trim().length > 0
-                  ? item.note.trim()
-                  : null,
-                Number(item.createdAt ?? now),
-                Number(item.updatedAt ?? now),
-              );
-              result.importedAnnotations += 1;
-              count += 1;
-            }
-          }
-        }
-      } catch {
-        // ignore
-      }
-      markMigrated(annKey, count);
-    }
-
-    // 4. kg:shenlun-essay-outline:v1 (大作文提纲合并入草稿 scaffold_json)
-    const outlineKey = "kg:shenlun-essay-outline:v1";
-    if (stores[outlineKey] && !existingKeys.has(outlineKey)) {
-      let count = 0;
-      try {
-        const parsed: unknown = JSON.parse(stores[outlineKey]);
-        if (isObj(parsed) && isObj(parsed.outlines)) {
-          for (const [questionKey, outline] of Object.entries(parsed.outlines)) {
-            if (!isObj(outline)) continue;
-            const paperId = questionKey.split("/")[0] ?? "unknown";
-            const scaffold = JSON.stringify({ essayOutline: outline });
-            const existingDraft = db
-              .prepare(
-                `SELECT id FROM shenlun_attempts WHERE question_key = ? AND mode = 'draft' LIMIT 1`,
-              )
-              .get(questionKey) as { id?: string } | undefined;
-            if (existingDraft?.id) {
-              db.prepare(
-                `UPDATE shenlun_attempts SET scaffold_json = COALESCE(scaffold_json, ?), updated_at = ? WHERE id = ?`,
-              ).run(scaffold, now, existingDraft.id);
-            } else {
-              db.prepare(
-                `INSERT OR IGNORE INTO shenlun_attempts (
-                   id, question_key, paper_id, paper_session_id, mode, input_medium,
-                   answer_text, char_count, grid_cells, elapsed_sec, scaffold_json,
-                   question_hash, rubric_version, created_at, updated_at, submitted_at
-                 ) VALUES (?, ?, ?, NULL, 'draft', 'keyboard', '', 0, 0, 0, ?, NULL, NULL, ?, ?, NULL)`,
-              ).run(
-                `legacy_outline_${questionKey}`,
-                questionKey,
-                paperId,
-                scaffold,
-                Number(outline.updatedAt ?? now),
-                Number(outline.updatedAt ?? now),
-              );
-            }
-            count += 1;
-          }
-        }
-      } catch {
-        // ignore
-      }
-      markMigrated(outlineKey, count);
-    }
-
-    // 5. kg:tutorial:v1:shenlun-fangfa (方法论阅读进度 → lesson_progress)
-    const methodKey = "kg:tutorial:v1:shenlun-fangfa";
-    if (stores[methodKey] && !existingKeys.has(methodKey)) {
-      let count = 0;
-      try {
-        const parsed: unknown = JSON.parse(stores[methodKey]);
-        if (isObj(parsed) && isObj(parsed.pages)) {
-          for (const [lessonId, pageState] of Object.entries(parsed.pages)) {
-            if (!isObj(pageState)) continue;
-            const read = pageState.read === true || Number(pageState.readPercent ?? 0) >= 85;
-            const pct = Math.min(100, Math.max(0, Math.round(Number(pageState.readPercent ?? (read ? 100 : 0)))));
-            const ts = Number(pageState.lastVisitedAt ?? now);
-            db.prepare(
-              `INSERT OR IGNORE INTO lesson_progress (
-                 course_key, lesson_id, status, read_percent, bookmarked,
-                 last_visited_at, methods_read_at, mastered_at
-               ) VALUES ('shenlun-fangfa', ?, ?, ?, ?, ?, ?, NULL)`,
-            ).run(
-              lessonId,
-              read ? "methods_read" : "unstarted",
-              pct,
-              pageState.bookmarked === true ? 1 : 0,
-              ts,
-              read ? ts : null,
-            );
-            result.importedMethodLessons += 1;
-            count += 1;
-          }
-        }
-      } catch {
-        // ignore
-      }
-      markMigrated(methodKey, count);
-    }
-
-    // 其余已弃用旧 key 直接标记已迁移（避免反复检测）
-    for (const retiredKey of [
-      "kg:shenlun-hub:v1:errors",
-      "kg:shenlun-hub:v1:plan",
-      "kg:shenlun-hub:v1:target",
-      "kg:shenlun-template:v1",
-      "kg:shenlun-essay-train:v1",
-      "kg:shenlun-method-workbench:v1",
-      "kg:shenlun-method-guide:v1",
-      "kg:shenlun-queue:v1",
-      "kg:shenlun-material-view:v1",
-      "kg:shenlun-draft-handoff:v1",
-    ]) {
-      if (stores[retiredKey] && !existingKeys.has(retiredKey)) {
-        markMigrated(retiredKey, 0);
-      }
-    }
-
-    return result;
-  });
 }
 
 // ============================================================

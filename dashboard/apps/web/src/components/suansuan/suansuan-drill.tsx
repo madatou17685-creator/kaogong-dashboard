@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -170,6 +170,44 @@ function ScratchToggle({
   );
 }
 
+function SuansuanElapsedClock({
+  running,
+  totalActiveRef,
+  resumeAtRef,
+  syncToken,
+}: {
+  running: boolean;
+  totalActiveRef: RefObject<number>;
+  resumeAtRef: RefObject<number>;
+  syncToken: string;
+}) {
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    setTick((value) => value + 1);
+  }, [syncToken, running]);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => setTick((value) => value + 1), 250);
+    return () => window.clearInterval(timer);
+  }, [running]);
+
+  const elapsedDisplay =
+    totalActiveRef.current +
+    (running ? performance.now() - resumeAtRef.current : 0);
+
+  return (
+    <span
+      aria-live="off"
+      className="inline-flex min-w-16 justify-end rounded-control border border-line bg-surface-2 px-2 py-1 text-sm num text-ink"
+      title="有效用时：暂停与切后台不计"
+    >
+      {formatSuansuanDuration(elapsedDisplay)}
+    </span>
+  );
+}
+
 export function SuansuanDrill({
   config,
   questions,
@@ -196,7 +234,6 @@ export function SuansuanDrill({
   const [exitConfirm, setExitConfirm] = useState(false);
   const [scratchOpen, setScratchOpen] = useState(false);
   const [scratchStrokes, setScratchStrokes] = useState<ScratchStroke[]>([]);
-  const [, setTick] = useState(0);
 
   const resultsRef = useRef<SuansuanItemResult[]>([]);
   const sessionIdRef = useRef("");
@@ -422,13 +459,6 @@ export function SuansuanDrill({
     advance();
   }, [advance, phase]);
 
-  // 计时器刷新（只在答题态，暂停时冻结）
-  useEffect(() => {
-    if (phase !== "answering") return;
-    const timer = setInterval(() => setTick((value) => value + 1), 250);
-    return () => clearInterval(timer);
-  }, [phase]);
-
   // 暂停弹窗：原生 dialog 负责 inert / 焦点包含 / Esc；这里只做 showModal 与初始焦点。
   useEffect(() => {
     if (phase !== "paused") return;
@@ -580,10 +610,6 @@ export function SuansuanDrill({
     setDraft(next);
     setInputError(null);
   }, []);
-
-  const elapsedDisplay =
-    totalActiveRef.current +
-    (runningRef.current ? performance.now() - resumeAtRef.current : 0);
 
   const practiceModeLabel = config.practiceMode === "timed" ? "计时" : "练习";
   const rubricSection = question?.section ?? null;
@@ -820,13 +846,12 @@ export function SuansuanDrill({
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span
-                aria-live="off"
-                className="inline-flex min-w-16 justify-end rounded-control border border-line bg-surface-2 px-2 py-1 text-sm num text-ink"
-                title="有效用时：暂停与切后台不计"
-              >
-                {formatSuansuanDuration(elapsedDisplay)}
-              </span>
+              <SuansuanElapsedClock
+                running={phase === "answering"}
+                totalActiveRef={totalActiveRef}
+                resumeAtRef={resumeAtRef}
+                syncToken={`${phase}-${index}`}
+              />
               <button
                 type="button"
                 onClick={() => pause("manual")}

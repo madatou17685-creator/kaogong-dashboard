@@ -5,6 +5,7 @@ import {
   SUANSUAN_SESSION_LIMIT,
   SUANSUAN_STORAGE_KEY,
   emptySuansuanStorage,
+  mergeSuansuanStorage,
   parseSuansuanStorage,
   recordSuansuanAttempt,
   recordSuansuanSession,
@@ -306,4 +307,31 @@ test("settings 缺省/非法回退 practice", () => {
     settings: { practiceMode: "fast" },
   });
   assert.equal(parsed.settings.practiceMode, "practice");
+});
+
+test("mergeSuansuanStorage: 跨设备无损合并会话/作答，且新答对自动移出错题", () => {
+  let server = emptySuansuanStorage();
+  server = recordSuansuanAttempt(
+    server,
+    attemptInput("ss-61-01-sum-01", 100, false),
+  );
+  server = recordSuansuanAttempt(
+    server,
+    attemptInput("ss-61-01-sum-02", 150, false),
+  );
+  server = recordSuansuanSession(server, makeSession("s-mac", 160));
+
+  let local = emptySuansuanStorage();
+  local = recordSuansuanAttempt(
+    local,
+    { ...attemptInput("ss-61-01-sum-01", 300, true), sessionId: "s-ipad" },
+  );
+  local = recordSuansuanSession(local, makeSession("s-ipad", 310));
+
+  const merged = mergeSuansuanStorage(server, local);
+  assert.equal(merged.sessions.length, 2);
+  assert.equal(merged.sessions[0]?.id, "s-ipad");
+  assert.equal(merged.attempts["ss-61-01-sum-01"]?.length, 2);
+  assert.equal(merged.wrong["ss-61-01-sum-01"], undefined);
+  assert.equal(merged.wrong["ss-61-01-sum-02"]?.wrongCount, 1);
 });

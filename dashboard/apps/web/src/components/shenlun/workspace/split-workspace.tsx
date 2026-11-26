@@ -181,25 +181,6 @@ export function SplitWorkspace({
   const draggingRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  // 桌面分栏拖拽
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      if (!draggingRef.current || !containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const pct = ((e.clientX - rect.left) / rect.width) * 100;
-      setSplitPct(Math.max(32, Math.min(68, Math.round(pct))));
-    };
-    const onUp = () => {
-      draggingRef.current = false;
-    };
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
-    };
-  }, []);
-
   const selectedAttempt = useMemo(() => {
     if (selectedAttemptId) {
       const found = ws.attempts.find((a) => a.id === selectedAttemptId);
@@ -247,12 +228,19 @@ export function SplitWorkspace({
     [question.points],
   );
 
+  const wordLimitCapacity = question.wordLimit?.max ?? 1200;
+
+  const [currentGridCells, setCurrentGridCells] = useState<number>(
+    () => layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount,
+  );
+
   const handleChangeText = (
     nextText: string,
     charCount: number,
     gridCells: number,
   ) => {
     setAnswerText(nextText);
+    setCurrentGridCells(gridCells);
     ws.scheduleDraftSave({
       answerText: nextText,
       charCount,
@@ -262,13 +250,6 @@ export function SplitWorkspace({
       scaffoldJson: JSON.stringify(scaffold),
     });
   };
-
-  const wordLimitCapacity = question.wordLimit?.max ?? 1200;
-
-  const currentGridCells = useMemo(
-    () => layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount,
-    [answerText, wordLimitCapacity],
-  );
 
   const liveChecks = useMemo(() => {
     if (question.isEssay || inExamMode) return undefined;
@@ -389,9 +370,12 @@ export function SplitWorkspace({
   };
 
   const handleStartRevision = (mode: "revision" | "retest") => {
+    const nextText =
+      mode === "revision" && selectedAttempt ? selectedAttempt.answerText : "";
     setWriteMode(mode);
-    setAnswerText(
-      mode === "revision" && selectedAttempt ? selectedAttempt.answerText : "",
+    setAnswerText(nextText);
+    setCurrentGridCells(
+      layoutShenlunText(nextText, wordLimitCapacity).occupiedCellCount,
     );
     elapsedSecRef.current = 0;
     setTimerResetToken((prev) => prev + 1);
@@ -403,7 +387,7 @@ export function SplitWorkspace({
   return (
     <div
       data-shenlun-workspace={question.questionKey}
-      className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden"
+      className="flex -my-7 h-[calc(100dvh-60px)] min-h-[480px] flex-col overflow-hidden lg:-my-9"
     >
       <ShenlunLegacyMigrator migratedKeys={migratedKeys} />
 
@@ -658,10 +642,42 @@ export function SplitWorkspace({
         <div
           role="separator"
           aria-orientation="vertical"
-          onMouseDown={() => {
+          onPointerDown={(e) => {
             draggingRef.current = true;
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            } catch {
+              // 非触摸/不支持捕获环境忽略
+            }
           }}
-          className="hidden w-1.5 cursor-col-resize items-center justify-center bg-surface-2/60 hover:bg-accent/20 lg:flex"
+          onPointerMove={(e) => {
+            if (!draggingRef.current || !containerRef.current) return;
+            const rect = containerRef.current.getBoundingClientRect();
+            if (rect.width <= 0) return;
+            const pct = ((e.clientX - rect.left) / rect.width) * 100;
+            setSplitPct(Math.max(32, Math.min(68, Math.round(pct))));
+          }}
+          onPointerUp={(e) => {
+            draggingRef.current = false;
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {
+              // ignore
+            }
+          }}
+          onPointerCancel={(e) => {
+            draggingRef.current = false;
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {
+              // ignore
+            }
+          }}
+          className="hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2/60 hover:bg-accent/20 lg:flex"
         >
           <GripVertical className="size-3 text-subtle" />
         </div>

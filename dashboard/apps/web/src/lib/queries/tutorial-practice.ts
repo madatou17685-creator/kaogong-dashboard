@@ -106,13 +106,12 @@ function readFenbiWeakTargets(): {
  */
 export function loadPracticeHomeData(): PracticeHomeData {
   const manifests = getAllXingceCourseManifestsIR();
-  const summaries = withLearningReader(
-    (db) => getAllCourseSummaries(db),
-    {},
-  );
-  const ledger = withLearningReader(
-    (db) => getPracticeLedgerSnapshot(db),
-    EMPTY_LEDGER,
+  const { summaries, ledger } = withLearningReader(
+    (db) => ({
+      summaries: getAllCourseSummaries(db),
+      ledger: getPracticeLedgerSnapshot(db),
+    }),
+    { summaries: {}, ledger: EMPTY_LEDGER },
   );
   const fenbi = readFenbiWeakTargets();
 
@@ -252,30 +251,36 @@ export function buildPracticeQueue(
   );
   const progressMap = new Map<string, QuestionProgressMeta>();
   const relevantLessonIds = new Set<string>();
+  const coursesMissingLessonId = new Set<string>();
 
   for (const q of ledger.questions) {
     const key = `${q.courseKey}::${q.questionId}`;
     progressMap.set(key, toProgressMeta(q));
-    if (q.lessonId) {
-      if (filter.mode === "due") {
-        if (filter.includeScheduled ? q.dueAt !== null : q.isDue) {
-          relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
-        }
-      } else if (filter.mode === "error-tag") {
-        if (
-          q.errorTags.length > 0 ||
-          q.latestAttemptCorrect === false ||
-          q.firstAttemptCorrect === false
-        ) {
-          relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
-        }
-      } else if (filter.favoritesOnly && q.favorite) {
-        relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
+    if (filter.mode === "due") {
+      if (filter.includeScheduled ? q.dueAt !== null : q.isDue) {
+        if (q.lessonId) relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
+        else coursesMissingLessonId.add(q.courseKey);
       }
+    } else if (filter.mode === "error-tag") {
+      if (
+        q.errorTags.length > 0 ||
+        q.latestAttemptCorrect === false ||
+        q.firstAttemptCorrect === false
+      ) {
+        if (q.lessonId) relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
+        else coursesMissingLessonId.add(q.courseKey);
+      }
+    } else if (filter.favoritesOnly && q.favorite) {
+      if (q.lessonId) relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
+      else coursesMissingLessonId.add(q.courseKey);
     }
   }
 
-  // 若模式只涉及少量历史错题/收藏题，可按课程-lessonId 定向读取；若缺 lessonId 则回退读取所属课
+  // 若模式只涉及少量历史错题/收藏题，可按课程-lessonId 定向读取；仅对缺 lessonId 的课程回退全扫
+  const filterUsesRelevantLessons =
+    filter.mode === "due" ||
+    filter.mode === "error-tag" ||
+    filter.favoritesOnly;
   const gapByPath =
     filter.mode === "weak"
       ? readGapByPathMap(targetManifests)
@@ -287,6 +292,8 @@ export function buildPracticeQueue(
     const courseFallbackGap = courseSpec
       ? (gapByPath.get(courseSpec.primaryPath) ?? 0)
       : 0;
+    const courseNeedsFullScan =
+      !filterUsesRelevantLessons || coursesMissingLessonId.has(manifest.courseKey);
 
     for (const lsMeta of manifest.lessons) {
       if (lsMeta.questionCount <= 0) continue;
@@ -294,20 +301,7 @@ export function buildPracticeQueue(
         continue;
       }
       if (
-        (filter.mode === "due" ||
-          filter.mode === "error-tag" ||
-          filter.favoritesOnly) &&
-        relevantLessonIds.size === 0 &&
-        ledger.questions.every((q) => q.lessonId !== null)
-      ) {
-        continue;
-      }
-      if (
-        (filter.mode === "due" ||
-          filter.mode === "error-tag" ||
-          filter.favoritesOnly) &&
-        relevantLessonIds.size > 0 &&
-        ledger.questions.every((q) => q.lessonId !== null) &&
+        !courseNeedsFullScan &&
         !relevantLessonIds.has(`${manifest.courseKey}::${lsMeta.lessonId}`)
       ) {
         continue;

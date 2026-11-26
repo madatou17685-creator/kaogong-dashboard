@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { resolveFromRoot, withTransaction } from "./db.ts";
@@ -6,6 +6,8 @@ import {
   LEARNING_SCHEMA_SQL,
   LEARNING_SCHEMA_VERSION,
 } from "./learning-schema.ts";
+
+const initializedFileKeys = new Set<string>();
 
 /**
  * 个人教程学习数据库路径（默认 data/learning.db，可用 KG_LEARNING_DB_PATH 覆盖）。
@@ -44,7 +46,28 @@ export function openLearningWriter(
   db.exec("PRAGMA synchronous = NORMAL");
   db.exec("PRAGMA busy_timeout = 5000");
   db.exec("PRAGMA foreign_keys = ON");
-  ensureLearningSchema(db);
+
+  if (file === ":memory:") {
+    ensureLearningSchema(db);
+    return db;
+  }
+
+  const resolved = path.resolve(file);
+  const existingIno = existsSync(resolved) ? statSync(resolved).ino : null;
+  const cacheKey =
+    existingIno !== null
+      ? `${resolved}:${existingIno}:${LEARNING_SCHEMA_VERSION}`
+      : null;
+
+  if (!cacheKey || !initializedFileKeys.has(cacheKey)) {
+    ensureLearningSchema(db);
+    const currentIno = existsSync(resolved) ? statSync(resolved).ino : null;
+    if (currentIno !== null) {
+      initializedFileKeys.add(
+        `${resolved}:${currentIno}:${LEARNING_SCHEMA_VERSION}`,
+      );
+    }
+  }
   return db;
 }
 

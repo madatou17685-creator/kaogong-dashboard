@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { DbUnavailableError } from "@/lib/db";
 import { runManualSync } from "@/lib/manual-sync";
+import { isReadonlySite } from "@/lib/readonly-site";
 import { isSameOrigin } from "@/lib/same-origin";
 import { syncResultToHttp } from "@/lib/sync-http";
 
@@ -23,6 +24,13 @@ function json(
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  if (isReadonlySite()) {
+    return json(
+      { ok: false, reason: "readonly_site", error: "只读展示模式已禁用手动同步" },
+      403,
+    );
+  }
+
   if (!isSameOrigin(request)) {
     return json({ ok: false, reason: "forbidden" }, 403);
   }

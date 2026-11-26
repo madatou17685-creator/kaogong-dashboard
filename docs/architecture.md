@@ -1,13 +1,14 @@
 # 架构
 
-> 最后更新：2026-10-20 ｜ 对应 M7 结项
+> 最后更新：2026-11-26 ｜ 对应架构与工程演进对齐（双库 + 申论 2.0 + 8 门 IR 教程）
 > 口径细节见 [`adr/0001-metrics.md`](adr/0001-metrics.md)，指标字典见 [`metrics.md`](metrics.md)，
 > 运维步骤见 [`handover.md`](handover.md)。
 
 ## 1. 一句话
 
-一个 Node 24 进程跑 Next.js RSC，一个独立 collector 进程按 150ms 串行队列采集粉笔数据，
-两者共享一个 SQLite 文件；web 只读，collector 是唯一写库者。
+一个 Node 24 进程跑 Next.js RSC，一个独立 collector 进程按 150ms 串行队列采集粉笔数据。
+系统采用**双 SQLite** 分工：`data/fenbi.db` 由 collector 唯一写入、web 只读打开；
+`data/learning.db`（Schema v7）承接全站本地学习、申论 2.0 与速算账本，由 web 的同源 API 读写并在 Mac / iPad 间实时同步。
 
 ## 2. 数据流
 
@@ -88,12 +89,12 @@ flowchart LR
 | 包 | 路径 | 职责 | 写库 |
 |---|---|---|---|
 | `@kg/fenbi` | `packages/fenbi` | 粉笔 HTTP 客户端：cookie、150ms 串行队列、重试、超时、接口封装 | 否 |
-| `@kg/db` | `packages/db` | schema/迁移、读写连接、repo、查询与指标纯函数 | writer 供 collector |
-| `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **是（唯一）** |
-| `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、图表、`/api/health`、`/api/sync` | 否（只读） |
+| `@kg/db` | `packages/db` | 双库 schema/迁移（`fenbi.db` + `learning.db` v7）、读写连接、repo、查询与指标纯函数 | `fenbi.db` writer + `learning.db` repo |
+| `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **`fenbi.db` 唯一写进程** |
+| `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、工作台、`/api/health`、`/api/sync`、`/api/learning`、`/api/shenlun` | `fenbi.db` 只读；`learning.db` 同源 API 读写 |
 
-脚本：`scripts/verify.ts`（193 条数据断言，含 TUT 17 / YAN 17 / XSL 18 / LUN 19）、`scripts/backup.ts` / `restore.ts`、
-`screenshots.ts` / `a11y.ts` / `e2e-lunzheng.ts`（CDP 证据）、`perf.ts`、`explain.ts`。
+脚本：`scripts/verify.ts`（动态分组，实时列表见 `npm run verify -- --help`）、`scripts/backup.ts` / `restore.ts`（双库快照与恢复）、
+`scripts/build-site-stage.ts`（`KG_READONLY_SITE=1` 只读站打包）、`screenshots.ts` / `a11y.ts` / 各类 `e2e-*.ts`、`perf.ts`、`explain.ts`。
 
 ## 4. 数据库与新鲜度
 
@@ -135,12 +136,11 @@ launchd
 └── com.kaogong.dashboard.collector npm run sync -- --watch（SYNC_INTERVAL_MS=300000）
 ```
 
-- web 只监听 loopback；开发用 3107，生产用 3108。
+- web 只监听 `127.0.0.1:3108`；开发用 3107，生产用 3108；远程访问通过 Tailscale Serve（不改 `0.0.0.0`、不用 Funnel）。
+- `KG_READONLY_SITE=1` 时，`api/sync`、`api/learning`、`api/shenlun` 与设置 Server Action 全部返回只读拒绝；静态/部署打包由 `scripts/build-site-stage.ts` 复制 `learning.db`、`method-models/`、`deepening/option-notes.json` 与 `content/.ir/`。
 - 日志：`logs/web.log`、`logs/web.err.log`、`logs/collector.log`、`logs/collector.err.log`。
-- 备份：`npm run backup`（`VACUUM INTO`，保留 14 份）；恢复：`npm run restore -- <file>`。
-- 恢复前停 web/collector；恢复后必须重启 web（`cacheLife("max")` 不会自动失效）。
-- Docker 为可选项（T6.3 未做）；远程访问用 Tailscale（T6.4 文档已写、未启用），
-  不用 Funnel、不开放公网端口。
+- 备份：`npm run backup`（`VACUUM INTO` 同时导出 `fenbi.db` 与 `learning.db`，各保留 14 份）；恢复：`npm run restore -- <file>`（支持 `--target learning`）。
+- 恢复前停 web/collector；恢复后需重启 web（清理进程内缓存）。
 
 ## 7. 失败与降级
 
@@ -148,7 +148,7 @@ launchd
 |---|---|
 | cookie 失效 | HTTP 401/453 或文案命中 → `AuthError` → `sync_runs.status=auth_error`，页面红横幅 |
 | 网络断 | 指数退避重试 3 次 → `failed`；页面红横幅，保留旧数据 |
-| 两个 collector 并发 | `sync_runs` 10 分钟僵尸窗口 + `id < selfRunId` 互斥 → 后到者 `locked`，不写库 |
+| 两个 collector 并发 | `sync_runs` 3 分钟僵尸窗口 + 30 秒心跳（`COALESCE(heartbeat_at, started_at)`）+ `id < selfRunId` 互斥 → 后到者 `locked`，不写库 |
 | 空库 | 页面显示中文空态与首次采集引导，不造假数字 |
 | DB 被移走/不可读 | `/api/health` 503；web 显示数据库不可用，不白屏 |
 | 报告树父节点 | 每个节点用自己的值；禁止 sum 子节点（D19） |
@@ -424,5 +424,5 @@ flowchart LR
 - `packages/tutorial/src/shenlun-essay-drills.ts`：两省作文 drills；
   江苏 6 Q4、浙江 5 Q3，`shenlunEssayDrillByYear(year, province)` 必传省份。
 
-**不变量**：旧 M24 的 `kg:shenlun-hub:v1:target` 语义仍只属江苏；
-新浙江 key 不迁移旧数据；两省统计、目标卷、训练/模板记录都不混算。
+- 当前状态随后续里程碑持续演进：行测已扩展至 **8 门 IR 教程**（含资料分析、言语、形式逻辑、论证逻辑、图形推理、数量关系、定义判断、一拖五）+ 统一刷题中心 `/tutorials/practice` + 错题本 `/tutorials/notebook`；申论已演进为 **申论 2.0（`learning.db` 持久化 + `/shenlun/*`）**，所有学习、速算、申论记录不再依赖浏览器隔离的 `localStorage` 作为主存。
+- 下方章节保留早期流水线与 key 契约记录作历史口径参考。

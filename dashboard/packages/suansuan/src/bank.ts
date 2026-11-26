@@ -5,7 +5,7 @@
  * 避免客户端 bundle 引入 fs。
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
@@ -423,6 +423,16 @@ export function validateSuansuanManifest(value: unknown): SuansuanManifest {
   return value as unknown as SuansuanManifest;
 }
 
+interface SuansuanBankCacheEntry {
+  bankMtimeMs: number;
+  bankSize: number;
+  manifestMtimeMs: number;
+  manifestSize: number;
+  result: ReadSuansuanBankResult;
+}
+
+const suansuanBankCache = new Map<string, SuansuanBankCacheEntry>();
+
 /**
  * 读取并校验题库。
  *
@@ -435,7 +445,9 @@ export function readSuansuanBank(root = SUANS_DASHBOARD_ROOT): ReadSuansuanBankR
   const buildHint =
     'npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"';
 
-  if (!existsSync(bankPath)) {
+  const bankStat = statSync(bankPath, { throwIfNoEntry: false });
+  if (!bankStat) {
+    suansuanBankCache.delete(root);
     return {
       bank: null,
       manifest: null,
@@ -445,10 +457,24 @@ export function readSuansuanBank(root = SUANS_DASHBOARD_ROOT): ReadSuansuanBankR
     };
   }
 
+  const manifestStat = statSync(manifestPath, { throwIfNoEntry: false });
+  const cached = suansuanBankCache.get(root);
+  if (
+    cached &&
+    manifestStat &&
+    cached.bankMtimeMs === bankStat.mtimeMs &&
+    cached.bankSize === bankStat.size &&
+    cached.manifestMtimeMs === manifestStat.mtimeMs &&
+    cached.manifestSize === manifestStat.size
+  ) {
+    return cached.result;
+  }
+
   let bank: SuansuanBank;
   try {
     bank = validateSuansuanBank(JSON.parse(readFileSync(bankPath, "utf8")));
   } catch (error) {
+    suansuanBankCache.delete(root);
     return {
       bank: null,
       manifest: null,
@@ -458,7 +484,8 @@ export function readSuansuanBank(root = SUANS_DASHBOARD_ROOT): ReadSuansuanBankR
     };
   }
 
-  if (!existsSync(manifestPath)) {
+  if (!manifestStat) {
+    suansuanBankCache.delete(root);
     return {
       bank,
       manifest: null,
@@ -474,6 +501,7 @@ export function readSuansuanBank(root = SUANS_DASHBOARD_ROOT): ReadSuansuanBankR
       JSON.parse(readFileSync(manifestPath, "utf8")),
     );
   } catch (error) {
+    suansuanBankCache.delete(root);
     return {
       bank,
       manifest: null,
@@ -485,6 +513,7 @@ export function readSuansuanBank(root = SUANS_DASHBOARD_ROOT): ReadSuansuanBankR
 
   const actualHash = computeBankHash(bank.questions);
   if (actualHash !== manifest.bankHash) {
+    suansuanBankCache.delete(root);
     return {
       bank,
       manifest,
@@ -494,5 +523,19 @@ export function readSuansuanBank(root = SUANS_DASHBOARD_ROOT): ReadSuansuanBankR
     };
   }
 
-  return { bank, manifest, error: null, bankPath, manifestPath };
+  const result: ReadSuansuanBankResult = {
+    bank,
+    manifest,
+    error: null,
+    bankPath,
+    manifestPath,
+  };
+  suansuanBankCache.set(root, {
+    bankMtimeMs: bankStat.mtimeMs,
+    bankSize: bankStat.size,
+    manifestMtimeMs: manifestStat.mtimeMs,
+    manifestSize: manifestStat.size,
+    result,
+  });
+  return result;
 }

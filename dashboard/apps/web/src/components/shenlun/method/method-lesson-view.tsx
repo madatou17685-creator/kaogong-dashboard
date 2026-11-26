@@ -516,7 +516,7 @@ export function ShenlunMethodLessonView({
       {!focusMode && <ShenlunNav active="method" />}
 
       {/* 顶部黏性操作条 */}
-      <div className="sticky top-14 z-20 rounded-card border border-line bg-canvas/95 px-3 py-2">
+      <div className="sticky top-[60px] z-20 rounded-card border border-line bg-canvas/95 px-3 py-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 text-xs">
             <Link

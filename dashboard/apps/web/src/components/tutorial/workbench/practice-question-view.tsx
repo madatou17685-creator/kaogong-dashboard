@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -80,6 +80,31 @@ function SourceBadge({ question }: { question: PracticeQuestionIR }) {
       )}
     >
       {question.sourceLabel}
+    </span>
+  );
+}
+
+function QuestionElapsedClock({
+  startedAtRef,
+  resetKey,
+}: {
+  startedAtRef: RefObject<number>;
+  resetKey: string;
+}) {
+  const [elapsedSec, setElapsedSec] = useState(0);
+
+  useEffect(() => {
+    setElapsedSec(0);
+    const timer = window.setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [resetKey, startedAtRef]);
+
+  return (
+    <span className="inline-flex items-center gap-1 font-mono text-xs num text-subtle">
+      <Clock className="size-3.5" aria-hidden />
+      {elapsedSec}s
     </span>
   );
 }
@@ -174,7 +199,6 @@ export function PracticeQuestionView({
   );
   const [noteDraft, setNoteDraft] = useState<string>(adapterNoteText ?? "");
   const [noteSaved, setNoteSaved] = useState(false);
-  const [elapsedSec, setElapsedSec] = useState(0);
   const startedAtRef = useRef<number>(Date.now());
   const draftChoiceRef = useRef(qState?.draftChoice ?? null);
   const draftPayloadRef = useRef(qState?.draftPayload ?? "");
@@ -199,17 +223,8 @@ export function PracticeQuestionView({
     setShowEstimateHint(false);
     if (!submitted) {
       startedAtRef.current = Date.now();
-      setElapsedSec(0);
     }
   }, [question.id, submitted]);
-
-  useEffect(() => {
-    if (submitted) return;
-    const timer = window.setInterval(() => {
-      setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [submitted, question.id]);
 
   const selectChoice = useCallback(
     (key: string) => {
@@ -419,10 +434,10 @@ export function PracticeQuestionView({
 
           <div className="flex items-center gap-2">
             {!submitted ? (
-              <span className="inline-flex items-center gap-1 font-mono text-xs num text-subtle">
-                <Clock className="size-3.5" aria-hidden />
-                {elapsedSec}s
-              </span>
+              <QuestionElapsedClock
+                startedAtRef={startedAtRef}
+                resetKey={question.id}
+              />
             ) : (
               <span
                 className={cn(

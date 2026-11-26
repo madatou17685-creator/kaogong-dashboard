@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Eye, Plus, Star, Trash2, X } from "lucide-react";
 import type { ShenlunMaterial } from "@kg/tutorial";
 import type {
@@ -251,6 +251,17 @@ export function MaterialAnnotator({
   const [selectedCandidate, setSelectedCandidate] =
     useState<ShenlunMethodCandidate | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const scrollAreaRef = useRef<HTMLDivElement | null>(null);
+
+  const paragraphMetaById = useMemo(() => {
+    const map = new Map<string, { materialId: string; text: string }>();
+    for (const m of materials) {
+      for (const p of m.paragraphs) {
+        map.set(p.paragraphId, { materialId: m.materialId, text: p.text });
+      }
+    }
+    return map;
+  }, [materials]);
 
   useEffect(() => {
     if (forceXRay !== undefined) {
@@ -369,60 +380,108 @@ export function MaterialAnnotator({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onCreateAnnotation, pending]);
 
-  const captureParagraphSelection = (
-    containerEl: HTMLElement,
-    materialId: string,
-    paragraphId: string,
-    paragraphText: string,
-  ) => {
-    const selection = window.getSelection();
-    if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
-      return;
-    }
-    const range = selection.getRangeAt(0);
-    const bodyEl = containerEl.querySelector("[data-para-body]");
-    const rawText = selection.toString();
-    const selectedText = rawText.trim();
-    if (selectedText.length < 2) return;
-
-    let startOffset = -1;
-    if (
-      bodyEl &&
-      bodyEl.contains(range.startContainer) &&
-      bodyEl.contains(range.endContainer)
-    ) {
-      const preRange = range.cloneRange();
-      preRange.selectNodeContents(bodyEl);
-      preRange.setEnd(range.startContainer, range.startOffset);
-      const leadingTrim = rawText.length - rawText.trimStart().length;
-      const candidate = preRange.toString().length + leadingTrim;
-      if (
-        paragraphText.slice(candidate, candidate + selectedText.length) ===
-        selectedText
-      ) {
-        startOffset = candidate;
-      } else {
-        startOffset = paragraphText.indexOf(
-          selectedText,
-          Math.max(0, candidate - 4),
-        );
+  const captureParagraphSelection = useCallback(
+    (
+      containerEl: HTMLElement,
+      materialId: string,
+      paragraphId: string,
+      paragraphText: string,
+    ) => {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+        return;
       }
-    }
+      const range = selection.getRangeAt(0);
+      const bodyEl = containerEl.querySelector("[data-para-body]");
+      const rawText = selection.toString();
+      const selectedText = rawText.trim();
+      if (selectedText.length < 2) return;
 
-    if (startOffset < 0) {
-      startOffset = paragraphText.indexOf(selectedText);
-    }
-    if (startOffset < 0) return;
+      let startOffset = -1;
+      if (
+        bodyEl &&
+        bodyEl.contains(range.startContainer) &&
+        bodyEl.contains(range.endContainer)
+      ) {
+        const preRange = range.cloneRange();
+        preRange.selectNodeContents(bodyEl);
+        preRange.setEnd(range.startContainer, range.startOffset);
+        const leadingTrim = rawText.length - rawText.trimStart().length;
+        const candidate = preRange.toString().length + leadingTrim;
+        if (
+          paragraphText.slice(candidate, candidate + selectedText.length) ===
+          selectedText
+        ) {
+          startOffset = candidate;
+        } else {
+          startOffset = paragraphText.indexOf(
+            selectedText,
+            Math.max(0, candidate - 4),
+          );
+        }
+      }
 
-    setActiveAnnId(null);
-    setPending({
-      materialId,
-      paragraphId,
-      startOffset,
-      endOffset: startOffset + selectedText.length,
-      quote: selectedText,
-    });
-  };
+      if (startOffset < 0) {
+        startOffset = paragraphText.indexOf(selectedText);
+      }
+      if (startOffset < 0) return;
+
+      setActiveAnnId(null);
+      setPending({
+        materialId,
+        paragraphId,
+        startOffset,
+        endOffset: startOffset + selectedText.length,
+        quote: selectedText,
+      });
+    },
+    [],
+  );
+
+  // iPad Safari 拖动原生蓝色选区手柄时不触发段落 touchend，监听 scoped selectionchange 兜底
+  useEffect(() => {
+    let timer: number | null = null;
+    const resolveElement = (node: Node | null): HTMLElement | null => {
+      if (!node) return null;
+      return node instanceof HTMLElement ? node : node.parentElement;
+    };
+    const onSelectionChange = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        const area = scrollAreaRef.current;
+        if (!area) return;
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+          return;
+        }
+        const range = selection.getRangeAt(0);
+        const startEl = resolveElement(range.startContainer);
+        const endEl = resolveElement(range.endContainer);
+        if (!startEl || !endEl || !area.contains(startEl) || !area.contains(endEl)) {
+          return;
+        }
+        const startPara = startEl.closest<HTMLElement>("[data-paragraph-id]");
+        const endPara = endEl.closest<HTMLElement>("[data-paragraph-id]");
+        if (!startPara || startPara !== endPara) return;
+        const paragraphId = startPara.dataset.paragraphId;
+        if (!paragraphId) return;
+        const meta = paragraphMetaById.get(paragraphId);
+        if (!meta) return;
+        captureParagraphSelection(
+          startPara,
+          meta.materialId,
+          paragraphId,
+          meta.text,
+        );
+      }, 150);
+    };
+    document.addEventListener("selectionchange", onSelectionChange);
+    return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      document.removeEventListener("selectionchange", onSelectionChange);
+    };
+  }, [captureParagraphSelection, paragraphMetaById]);
 
   const scrollToMaterial = (materialId: string) => {
     const el = document.getElementById(`sl2-mat-${materialId}`);
@@ -695,7 +754,10 @@ export function MaterialAnnotator({
       )}
 
       {/* 材料正文滚动区 */}
-      <div className="flex-1 space-y-6 overflow-y-auto px-5 py-4">
+      <div
+        ref={scrollAreaRef}
+        className="flex-1 space-y-6 overflow-y-auto px-5 py-4"
+      >
         {visibleMaterials.map((material) => (
           <article
             key={material.materialId}
@@ -725,6 +787,8 @@ export function MaterialAnnotator({
                   <div
                     key={paragraph.paragraphId}
                     id={`sl2-para-${paragraph.paragraphId}`}
+                    data-material-id={material.materialId}
+                    data-paragraph-id={paragraph.paragraphId}
                     onMouseUp={(e) =>
                       captureParagraphSelection(
                         e.currentTarget,

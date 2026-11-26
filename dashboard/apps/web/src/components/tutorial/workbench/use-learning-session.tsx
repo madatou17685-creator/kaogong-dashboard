@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -141,6 +142,7 @@ export function LearningSessionProvider({
   const [snapshot, setSnapshot] =
     useState<CourseLearningSnapshot>(initialSnapshot);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const annotationChainsRef = useRef<Map<string, Promise<void>>>(new Map());
 
   useEffect(() => {
     setSnapshot(initialSnapshot);
@@ -154,10 +156,13 @@ export function LearningSessionProvider({
       onServerResult?: (data: Record<string, unknown>) => void,
     ) => {
       try {
+        const body = JSON.stringify(payload);
+        const useKeepalive = body.length <= 60_000;
         const res = await fetch("/api/learning", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body,
+          ...(useKeepalive ? { keepalive: true } : {}),
         });
         if (!res.ok) {
           const errJson = (await res.json().catch(() => null)) as {
@@ -504,14 +509,21 @@ export function LearningSessionProvider({
         }
         return { ...prev, annotations: nextAnnotations };
       });
-      void postLearning({
-        action: "annotation",
-        courseKey,
-        targetId,
-        strokesJson,
-        aspect: aspect ?? null,
-        at,
-      });
+      const prevChain =
+        annotationChainsRef.current.get(targetId) ?? Promise.resolve();
+      const nextChain = prevChain
+        .catch(() => undefined)
+        .then(() =>
+          postLearning({
+            action: "annotation",
+            courseKey,
+            targetId,
+            strokesJson,
+            aspect: aspect ?? null,
+            at,
+          }),
+        );
+      annotationChainsRef.current.set(targetId, nextChain);
     },
     [courseKey, postLearning],
   );

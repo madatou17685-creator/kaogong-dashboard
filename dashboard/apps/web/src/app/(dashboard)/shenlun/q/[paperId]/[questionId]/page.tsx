@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import {
-  getShenlunOverviewSnapshot,
+  getShenlunPaperQuestionStages,
   getShenlunQuestionWorkspaceData,
   listMigratedStorageKeys,
 } from "@kg/db";
@@ -77,12 +77,9 @@ export default async function ShenlunQuestionRoute({
       );
       const stages: Record<string, "submitted" | "draft" | "none"> = {};
       if (data.activePaperSession && question.paperQuestions) {
-        const ov = getShenlunOverviewSnapshot(db);
+        const paperStages = getShenlunPaperQuestionStages(db, question.paperId);
         for (const pq of question.paperQuestions) {
-          const sum = ov.questions[pq.questionKey];
-          if (sum && sum.submittedCount > 0) stages[pq.questionKey] = "submitted";
-          else if (sum?.hasDraft) stages[pq.questionKey] = "draft";
-          else stages[pq.questionKey] = "none";
+          stages[pq.questionKey] = paperStages[pq.questionKey] ?? "none";
         }
       }
       return {

@@ -130,6 +130,44 @@ function formatSeconds(sec: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function PracticeCountdownBadge({
+  initialSeconds,
+  running,
+  resetKey,
+}: {
+  initialSeconds: number;
+  running: boolean;
+  resetKey: number;
+}) {
+  const [countdownSec, setCountdownSec] = useState(initialSeconds);
+
+  useEffect(() => {
+    setCountdownSec(initialSeconds);
+  }, [initialSeconds, resetKey]);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => {
+      setCountdownSec((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [running, resetKey]);
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5",
+        countdownSec <= 60
+          ? "border-negative/40 bg-negative-soft text-negative"
+          : "border-line bg-surface-2 text-ink",
+      )}
+    >
+      <Clock className="size-3" aria-hidden />
+      {formatSeconds(countdownSec)}
+    </span>
+  );
+}
+
 export function PracticeHub({
   homeData,
   initialMode,
@@ -186,7 +224,8 @@ export function PracticeHub({
 
   const sessionStartedAtRef = useRef<number>(Date.now());
   const runRecordedRef = useRef<boolean>(false);
-  const [countdownSec, setCountdownSec] = useState<number>(0);
+  const [countdownInitialSec, setCountdownInitialSec] = useState<number>(0);
+  const [countdownResetKey, setCountdownResetKey] = useState<number>(0);
 
   const courseTitleMap = useMemo(
     () =>
@@ -295,7 +334,8 @@ export function PracticeHub({
         setHasFetched(true);
         sessionStartedAtRef.current = Date.now();
         runRecordedRef.current = false;
-        setCountdownSec(nextItems.length * 50);
+        setCountdownInitialSec(nextItems.length * 50);
+        setCountdownResetKey((k) => k + 1);
       } catch (err) {
         setLoadError(
           err instanceof Error ? err.message : "组卷失败，请稍后重试",
@@ -324,15 +364,6 @@ export function PracticeHub({
     // 仅在首次挂载按 URL 初始参数启动一次
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // 限时模式倒计时
-  useEffect(() => {
-    if (!enableTimer || !hasFetched || queue.length === 0) return;
-    const timer = window.setInterval(() => {
-      setCountdownSec((s) => Math.max(0, s - 1));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [enableTimer, hasFetched, queue.length]);
 
   const currentItem = queue[cursor] ?? null;
 
@@ -392,10 +423,21 @@ export function PracticeHub({
     void postLearning({ action: "drill-run", run });
   }, [courseKey, isCompleted, mode, postLearning, summary.correct, summary.total]);
 
-  // 构造传入 PracticeQuestionView 的跨课适配器
-  const makeSessionAdapter = useCallback(
-    (item: PracticeQueueItem): PracticeQuestionSessionAdapter => ({
-      questionState: questionStates[item.question.id],
+  // 构造传入 PracticeQuestionView 的稳定跨课适配器
+  const currentQuestionId = currentItem?.question.id ?? null;
+  const currentQuestionState = currentQuestionId
+    ? questionStates[currentQuestionId]
+    : undefined;
+  const currentQuestionNote = currentQuestionId
+    ? (questionNotes[currentQuestionId] ?? "")
+    : "";
+
+  const currentSessionAdapter = useMemo<
+    PracticeQuestionSessionAdapter | undefined
+  >(() => {
+    if (!currentItem) return undefined;
+    return {
+      questionState: currentQuestionState,
       submitAnswer: ({
         questionId,
         lessonId,
@@ -406,7 +448,7 @@ export function PracticeHub({
       }) => {
         const at = Date.now();
         setQuestionStates((prev) => {
-          const cur = prev[questionId] ?? createEmptyQuestionState(item);
+          const cur = prev[questionId] ?? createEmptyQuestionState(currentItem);
           return {
             ...prev,
             [questionId]: {
@@ -431,7 +473,7 @@ export function PracticeHub({
         void postLearning(
           {
             action: "answer",
-            courseKey: item.question.courseKey,
+            courseKey: currentItem.question.courseKey,
             questionId,
             lessonId,
             source: (source ?? "practice") as AttemptSource,
@@ -454,7 +496,7 @@ export function PracticeHub({
       },
       saveDraft: ({ questionId, choice, excludedKeys, payload }) => {
         setQuestionStates((prev) => {
-          const cur = prev[questionId] ?? createEmptyQuestionState(item);
+          const cur = prev[questionId] ?? createEmptyQuestionState(currentItem);
           return {
             ...prev,
             [questionId]: {
@@ -486,13 +528,13 @@ export function PracticeHub({
         });
         void postLearning({
           action: "redo",
-          courseKey: item.question.courseKey,
+          courseKey: currentItem.question.courseKey,
           questionIds,
         });
       },
       setErrorTags: (questionId, tags) => {
         setQuestionStates((prev) => {
-          const cur = prev[questionId] ?? createEmptyQuestionState(item);
+          const cur = prev[questionId] ?? createEmptyQuestionState(currentItem);
           return {
             ...prev,
             [questionId]: {
@@ -503,14 +545,14 @@ export function PracticeHub({
         });
         void postLearning({
           action: "error-tags",
-          courseKey: item.question.courseKey,
+          courseKey: currentItem.question.courseKey,
           questionId,
           tags,
         });
       },
       toggleFavorite: (questionId, lessonId) => {
         setQuestionStates((prev) => {
-          const cur = prev[questionId] ?? createEmptyQuestionState(item);
+          const cur = prev[questionId] ?? createEmptyQuestionState(currentItem);
           return {
             ...prev,
             [questionId]: {
@@ -521,25 +563,24 @@ export function PracticeHub({
         });
         void postLearning({
           action: "favorite",
-          courseKey: item.question.courseKey,
+          courseKey: currentItem.question.courseKey,
           questionId,
           lessonId,
         });
       },
-      noteText: questionNotes[item.question.id] ?? "",
+      noteText: currentQuestionNote,
       onSaveNote: (questionId, text, lessonId) => {
         setQuestionNotes((prev) => ({ ...prev, [questionId]: text }));
         void postLearning({
           action: "note",
-          courseKey: item.question.courseKey,
+          courseKey: currentItem.question.courseKey,
           targetId: questionId,
           lessonId,
           text,
         });
       },
-    }),
-    [postLearning, questionNotes, questionStates],
-  );
+    };
+  }, [currentItem, currentQuestionNote, currentQuestionState, postLearning]);
 
   // 回炉重刷本次做错题
   const retryWrongItems = () => {
@@ -556,6 +597,8 @@ export function PracticeHub({
     setCursor(0);
     sessionStartedAtRef.current = Date.now();
     runRecordedRef.current = false;
+    setCountdownInitialSec(wrong.length * 50);
+    setCountdownResetKey((k) => k + 1);
   };
 
   return (
@@ -906,17 +949,11 @@ export function PracticeHub({
                 已答 {summary.answered}/{summary.total}（候选池 {poolTotal} 题）
               </span>
               {enableTimer ? (
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5",
-                    countdownSec <= 60
-                      ? "border-negative/40 bg-negative-soft text-negative"
-                      : "border-line bg-surface-2 text-ink",
-                  )}
-                >
-                  <Clock className="size-3" aria-hidden />
-                  {formatSeconds(countdownSec)}
-                </span>
+                <PracticeCountdownBadge
+                  initialSeconds={countdownInitialSec}
+                  running={enableTimer && hasFetched && queue.length > 0}
+                  resetKey={countdownResetKey}
+                />
               ) : null}
             </div>
           </div>
@@ -1036,7 +1073,7 @@ export function PracticeHub({
                   indexLabel={`练习 ${cursor + 1}/${queue.length}`}
                   courseKey={currentItem.question.courseKey}
                   attemptSource="practice"
-                  sessionAdapter={makeSessionAdapter(currentItem)}
+                  sessionAdapter={currentSessionAdapter}
                   lessonHref={`/tutorials/${currentItem.question.courseKey}/${currentItem.question.lessonId}`}
                   lessonLabel={currentItem.lessonTitle}
                   scheduleFeedback={

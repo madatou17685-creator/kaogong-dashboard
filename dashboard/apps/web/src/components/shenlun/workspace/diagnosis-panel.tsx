@@ -179,6 +179,25 @@ export function DiagnosisPanel({
     return map;
   }, [question.methodModel, refOrgById]);
 
+  const cluesByPointId = useMemo(() => {
+    const map = new Map<string, SmallPointClue>();
+    if (question.isEssay || selectedAttempt.answerText.trim().length === 0) {
+      return map;
+    }
+    for (const point of question.points) {
+      const pointAnchors = anchorsByPoint.get(point.pointId) ?? [];
+      map.set(
+        point.pointId,
+        estimatePointCoverageClue(
+          selectedAttempt.answerText,
+          point.label,
+          pointAnchors.map((a) => a.quote),
+        ),
+      );
+    }
+    return map;
+  }, [anchorsByPoint, question.isEssay, question.points, selectedAttempt.answerText]);
+
   const reviewProgress = useMemo(() => {
     const total = question.isEssay
       ? question.essayCriteria.length
@@ -686,14 +705,7 @@ export function DiagnosisPanel({
                 const isWeak = status === "partial" || status === "missed";
                 const pointAnchors = anchorsByPoint.get(point.pointId) ?? [];
                 const anchorsOpen = Boolean(openAnchorPoints[point.pointId]);
-                const clue =
-                  selectedAttempt.answerText.trim().length > 0
-                    ? estimatePointCoverageClue(
-                        selectedAttempt.answerText,
-                        point.label,
-                        pointAnchors.map((a) => a.quote),
-                      )
-                    : "unknown";
+                const clue = cluesByPointId.get(point.pointId) ?? "unknown";
 
                 return (
                   <div

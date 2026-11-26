@@ -7,9 +7,9 @@
  * 根目录推导与 registry 一致：默认按本文件位置向上三级；standalone 部署可用
  * `KG_DASHBOARD_ROOT` 覆盖。不要依赖 process.cwd()（Next 在 apps/web 下启动）。
  */
-import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readValidatedJsonCached } from "./json-cache.ts";
 import type {
   ShenlunBankManifest,
   ShenlunBankManifestPaper,
@@ -128,29 +128,25 @@ function isPaper(value: unknown): value is ShenlunBankPaper {
   );
 }
 
-function readJson(file: string): unknown {
-  return JSON.parse(readFileSync(file, "utf8"));
-}
-
 function missing(file: string): string {
   return `题库未构建：缺少 ${path.relative(DASHBOARD_ROOT, file)}。先运行 npm run shenlun:bank:build`;
 }
 
 export function readShenlunBankManifest(): ShenlunBankReadResult<ShenlunBankManifest> {
   const file = path.join(BANK_DIR, "manifest.json");
-  if (!existsSync(file)) return { data: null, error: missing(file) };
-  try {
-    const raw = readJson(file);
-    if (!isManifest(raw)) {
-      return { data: null, error: "题库 manifest.json 结构不合法，请重新构建" };
-    }
-    return { data: raw, error: null };
-  } catch (error) {
-    return {
-      data: null,
-      error: `题库 manifest.json 读取失败：${error instanceof Error ? error.message : String(error)}`,
-    };
-  }
+  const res = readValidatedJsonCached<ShenlunBankManifest>(file, (raw) =>
+    isManifest(raw)
+      ? { ok: true, value: raw }
+      : { ok: false, error: "题库 manifest.json 结构不合法，请重新构建" },
+  );
+  if (res.kind === "missing") return { data: null, error: missing(file) };
+  if (res.kind === "ok") return { data: res.value, error: null };
+  return {
+    data: null,
+    error: res.error.startsWith("题库 ")
+      ? res.error
+      : `题库 manifest.json 读取失败：${res.error}`,
+  };
 }
 
 export function readShenlunBankPaper(
@@ -160,19 +156,19 @@ export function readShenlunBankPaper(
     return { data: null, error: `非法卷 id：${paperId}` };
   }
   const file = path.join(BANK_DIR, "papers", `${paperId}.json`);
-  if (!existsSync(file)) return { data: null, error: missing(file) };
-  try {
-    const raw = readJson(file);
-    if (!isPaper(raw)) {
-      return { data: null, error: `卷 ${paperId} 结构不合法，请重新构建` };
-    }
-    return { data: raw, error: null };
-  } catch (error) {
-    return {
-      data: null,
-      error: `卷 ${paperId} 读取失败：${error instanceof Error ? error.message : String(error)}`,
-    };
-  }
+  const res = readValidatedJsonCached<ShenlunBankPaper>(file, (raw) =>
+    isPaper(raw)
+      ? { ok: true, value: raw }
+      : { ok: false, error: `卷 ${paperId} 结构不合法，请重新构建` },
+  );
+  if (res.kind === "missing") return { data: null, error: missing(file) };
+  if (res.kind === "ok") return { data: res.value, error: null };
+  return {
+    data: null,
+    error: res.error.startsWith("卷 ")
+      ? res.error
+      : `卷 ${paperId} 读取失败：${res.error}`,
+  };
 }
 
 export function readShenlunBankQuestion(
@@ -186,22 +182,19 @@ export function readShenlunBankQuestion(
     return { data: null, error: `非法题号：${questionId}` };
   }
   const file = path.join(BANK_DIR, "questions", paperId, `${questionId}.json`);
-  if (!existsSync(file)) return { data: null, error: missing(file) };
-  try {
-    const raw = readJson(file);
-    if (!isQuestion(raw)) {
-      return {
-        data: null,
-        error: `题 ${paperId}/${questionId} 结构不合法，请重新构建`,
-      };
-    }
-    return { data: raw, error: null };
-  } catch (error) {
-    return {
-      data: null,
-      error: `题 ${paperId}/${questionId} 读取失败：${error instanceof Error ? error.message : String(error)}`,
-    };
-  }
+  const res = readValidatedJsonCached<ShenlunBankQuestion>(file, (raw) =>
+    isQuestion(raw)
+      ? { ok: true, value: raw }
+      : { ok: false, error: `题 ${paperId}/${questionId} 结构不合法，请重新构建` },
+  );
+  if (res.kind === "missing") return { data: null, error: missing(file) };
+  if (res.kind === "ok") return { data: res.value, error: null };
+  return {
+    data: null,
+    error: res.error.startsWith("题 ")
+      ? res.error
+      : `题 ${paperId}/${questionId} 读取失败：${res.error}`,
+  };
 }
 
 /** 按卷的 questionKeys 顺序读全部单题；任何一题缺失即整体失败 */

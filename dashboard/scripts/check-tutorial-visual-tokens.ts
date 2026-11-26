@@ -28,7 +28,7 @@ const ROOTS = [
 ];
 
 const EXTRA_FILES = [
-  "apps/web/src/components/shenlun/shenlun-annotation-popover.tsx",
+  "apps/web/src/components/shenlun/workspace/material-annotator.tsx",
 ];
 
 const RULES: Array<{ id: string; label: string; pattern: RegExp }> = [

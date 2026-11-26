@@ -59,13 +59,14 @@ function readFenbiHomeFacts(): {
       }
 
       const activeWrongByModule: Record<string, number> = {};
-      for (const mod of modules) {
-        const row = db
-          .prepare(
-            `SELECT COUNT(*) AS c FROM wrong_questions WHERE cleared_at IS NULL AND module = ?`,
-          )
-          .get(mod) as { c: number } | undefined;
-        activeWrongByModule[mod] = row?.c ?? 0;
+      for (const mod of modules) activeWrongByModule[mod] = 0;
+      const wrongRows = db
+        .prepare(
+          `SELECT module, COUNT(*) AS c FROM wrong_questions WHERE cleared_at IS NULL GROUP BY module`,
+        )
+        .all() as Array<{ module: string; c: number }>;
+      for (const row of wrongRows) {
+        activeWrongByModule[row.module] = row.c ?? 0;
       }
 
       const topRoi = getTopRoi(db, 20);
@@ -207,13 +208,12 @@ export function loadCourseWorkbenchData(
   const manifest = getCourseManifestIR(courseKey);
   if (!manifest) return null;
 
-  const snapshot = withLearningReader(
-    (db) => getCourseLearningSnapshot(db, courseKey),
-    emptyCourseSnapshot(courseKey),
-  );
-  const dueCount = withLearningReader(
-    (db) => getDueReviewQueue(db, { courseKey }).filter((i) => i.isDue).length,
-    0,
+  const { snapshot, dueCount } = withLearningReader(
+    (db) => ({
+      snapshot: getCourseLearningSnapshot(db, courseKey),
+      dueCount: getDueReviewQueue(db, { courseKey }).filter((i) => i.isDue).length,
+    }),
+    { snapshot: emptyCourseSnapshot(courseKey), dueCount: 0 },
   );
 
   const spec = COURSE_DIAGNOSTIC_MAP[courseKey];
@@ -283,8 +283,16 @@ export function loadLessonWorkbenchData(
       ? manifest.lessons[idx + 1]
       : null;
 
+  const annotationTargetIds = [
+    ...lesson.practiceQuestions.map((q) => q.id),
+    ...lesson.practiceGroups
+      .filter((g) => Boolean(g.materialGroupId))
+      .map((g) => `mat:${g.materialGroupId}`),
+    ...lesson.teachBlocks.map((b) => b.id),
+  ];
+
   const snapshot = withLearningReader(
-    (db) => getCourseLearningSnapshot(db, courseKey),
+    (db) => getCourseLearningSnapshot(db, courseKey, { annotationTargetIds }),
     emptyCourseSnapshot(courseKey),
   );
 

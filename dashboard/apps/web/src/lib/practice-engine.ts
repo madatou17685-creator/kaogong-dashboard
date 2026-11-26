@@ -461,6 +461,18 @@ function sampleBalancedByCategory(
   return picked;
 }
 
+function scoreWeakStatus(c: PracticeCandidate): number {
+  const p = c.progress;
+  if (!p) return 1;
+  if (p.latestAttemptCorrect === false || p.isDue) return 2;
+  if (p.attemptCount === 0) return 1;
+  return 0;
+}
+
+function weakGapBucket(c: PracticeCandidate): number {
+  return Math.round(c.maxGapPt * 20);
+}
+
 /**
  * 纯函数组卷入口：根据 5 种模式与过滤条件从候选全池组装本次练习题包。
  */
@@ -543,17 +555,12 @@ export function selectPracticeQueue(
 
   if (filter.mode === "weak") {
     const ranked = [...baseFiltered].sort((a, b) => {
-      // 粉笔缺口高的优先；同缺口下优先最近答错或未作答题；同级引入微小扰动避免每次同顺序
-      const gapDiff = b.maxGapPt - a.maxGapPt;
-      if (Math.abs(gapDiff) > 0.05) return gapDiff;
-      const scoreStatus = (c: PracticeCandidate): number => {
-        const p = c.progress;
-        if (!p) return 1;
-        if (p.latestAttemptCorrect === false || p.isDue) return 2;
-        if (p.attemptCount === 0) return 1;
-        return 0;
-      };
-      return scoreStatus(b) - scoreStatus(a);
+      // 按 0.05pt 分桶以保证比较器满足严格弱序（传递性），再按作答薄弱状态与精确缺口排序
+      const bucketDiff = weakGapBucket(b) - weakGapBucket(a);
+      if (bucketDiff !== 0) return bucketDiff;
+      const statusDiff = scoreWeakStatus(b) - scoreWeakStatus(a);
+      if (statusDiff !== 0) return statusDiff;
+      return b.maxGapPt - a.maxGapPt;
     });
     // 从高优先梯队做适度打散抽样（取前 max(size * 2, 24) 题再均衡抽样，避免每轮完全一模一样）
     const topTier = ranked.slice(0, Math.max(size * 2, 24));

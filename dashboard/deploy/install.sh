@@ -5,8 +5,8 @@
 #   ./deploy/install.sh
 #
 # - 只写 ~/Library/LaunchAgents，不加 sudo、不重启 Mac
-# - 模板占位符：__DASHBOARD_ROOT__ / __NPM__，写盘前逐份 plutil -lint
-# - 先 bootout 旧 agent（不存在则忽略），再 bootstrap + kickstart
+# - 模板占位符：__DASHBOARD_ROOT__ / __NPM__ / __NPM_BIN_DIR__，写盘前逐份 plutil -lint
+# - 先 bootout 旧 agent（不存在则忽略），再 bootstrap（RunAtLoad=true 自动拉起）
 # - 轮询 /api/health，最多 30 次（约 30 秒）
 set -euo pipefail
 
@@ -29,6 +29,7 @@ NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
 
 command -v npm >/dev/null 2>&1 || die "找不到 npm"
 NPM="$(command -v npm)"
+NPM_BIN_DIR="$(dirname "$NPM")"
 
 [ -d "$ROOT/apps/web/.next" ] || die "未找到 apps/web/.next；先执行 npm run build"
 [ -f "$ROOT/data/fenbi.db" ] || die "未找到 data/fenbi.db；先执行 npm run db:migrate"
@@ -48,6 +49,7 @@ render_plist() {
 
   sed -e "s|__DASHBOARD_ROOT__|${ROOT}|g" \
       -e "s|__NPM__|${NPM}|g" \
+      -e "s|__NPM_BIN_DIR__|${NPM_BIN_DIR}|g" \
       "$src" > "$tmp"
 
   if ! plutil -lint "$tmp"; then
@@ -70,10 +72,6 @@ done
 
 for label in "${LABELS[@]}"; do
   launchctl bootstrap "$DOMAIN" "$LA_DIR/$label.plist"
-done
-
-for label in "${LABELS[@]}"; do
-  launchctl kickstart -k "$DOMAIN/$label"
 done
 
 # ── 等 web 健康检查 ─────────────────────────────────────────────────────

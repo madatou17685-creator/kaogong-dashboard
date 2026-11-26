@@ -29,6 +29,8 @@ export type SettingsWriterResult =
   | { ok: false; errors: BlueprintEditError[]; message: string };
 
 const TIMEOUT_MS = 10_000;
+const STDOUT_LIMIT = 64 * 1024;
+const STDERR_LIMIT = 8 * 1024;
 
 function failure(message: string): SettingsWriterResult {
   return {
@@ -100,24 +102,31 @@ export function runSettingsWriter(
     let stderr = "";
     let settled = false;
     let timedOut = false;
+    let killTimer: NodeJS.Timeout | null = null;
 
     const finish = (result: SettingsWriterResult): void => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      if (killTimer !== null) clearTimeout(killTimer);
       resolve(result);
     };
 
     const timer = setTimeout(() => {
       timedOut = true;
-      child.kill("SIGKILL");
+      child.kill("SIGTERM");
+      killTimer = setTimeout(() => {
+        child.kill("SIGKILL");
+      }, 1_000);
     }, TIMEOUT_MS);
 
     child.stdout.on("data", (chunk: Buffer | string) => {
       stdout += chunk.toString();
+      if (stdout.length > STDOUT_LIMIT) stdout = stdout.slice(-STDOUT_LIMIT);
     });
     child.stderr.on("data", (chunk: Buffer | string) => {
       stderr += chunk.toString();
+      if (stderr.length > STDERR_LIMIT) stderr = stderr.slice(-STDERR_LIMIT);
     });
 
     child.on("error", (error) => {

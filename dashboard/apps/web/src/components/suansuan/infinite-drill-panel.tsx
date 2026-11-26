@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Play, RotateCcw, Sparkles, XCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  PenTool,
+  Play,
+  RotateCcw,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import {
   INFINITE_DRILL_KINDS,
   INFINITE_DRILL_LABELS,
@@ -11,9 +18,14 @@ import {
   type InfiniteDrillSelection,
   type InfiniteGradeResult,
 } from "@kg/suansuan";
+import { ScratchPad, type ScratchStroke } from "./scratch-pad";
 import { cn } from "@/lib/cn";
 
-export function InfiniteDrillPanel() {
+export function InfiniteDrillPanel({
+  onRunSynced,
+}: {
+  onRunSynced?: () => void;
+} = {}) {
   const [selection, setSelection] = useState<InfiniteDrillSelection>("mixed");
   const [count, setCount] = useState<10 | 20>(10);
   const [questions, setQuestions] = useState<InfiniteDrillQuestion[]>([]);
@@ -24,8 +36,15 @@ export function InfiniteDrillPanel() {
   const [answeredCount, setAnsweredCount] = useState(0);
   const [finished, setFinished] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
+  const [scratchOpen, setScratchOpen] = useState(false);
+  const [scratchStrokes, setScratchStrokes] = useState<ScratchStroke[]>([]);
+  const [syncStatus, setSyncStatus] = useState<
+    "idle" | "syncing" | "synced" | "error"
+  >("idle");
+  const [syncError, setSyncError] = useState<string | null>(null);
   const startedAtRef = useRef<number>(0);
   const syncedRef = useRef<boolean>(false);
+  const runIdRef = useRef<string>("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const active = questions.length > 0 && !finished;
@@ -49,8 +68,12 @@ export function InfiniteDrillPanel() {
     setAnsweredCount(0);
     setFinished(false);
     setElapsedMs(0);
+    setScratchStrokes([]);
+    setSyncStatus("idle");
+    setSyncError(null);
     startedAtRef.current = Date.now();
     syncedRef.current = false;
+    runIdRef.current = `ss-inf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
     window.setTimeout(() => inputRef.current?.focus(), 0);
   };
 
@@ -61,18 +84,18 @@ export function InfiniteDrillPanel() {
     inputRef.current?.focus();
   };
 
-  const syncRun = (finalAnswered: number, finalCorrect: number) => {
-    if (syncedRef.current) return;
-    syncedRef.current = true;
-    const activeMs = Math.max(1000, Date.now() - startedAtRef.current);
-    setElapsedMs(activeMs);
-    void fetch("/api/learning", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+  const postSyncRun = async (
+    finalAnswered: number,
+    finalCorrect: number,
+    activeMs: number,
+  ) => {
+    setSyncStatus("syncing");
+    setSyncError(null);
+    try {
+      const body = JSON.stringify({
         action: "suansuan-run",
         run: {
-          id: `ss-inf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+          id: runIdRef.current,
           mode: "infinite",
           practiceMode: "practice",
           label: `资料高频无限练 · ${INFINITE_DRILL_LABELS[selection]}`,
@@ -82,8 +105,35 @@ export function InfiniteDrillPanel() {
           activeMs,
           at: Date.now(),
         },
-      }),
-    }).catch(() => {});
+      });
+      const res = await fetch("/api/learning", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: true,
+      });
+      if (!res.ok) {
+        const errJson = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(errJson?.error ?? `HTTP ${res.status}`);
+      }
+      setSyncStatus("synced");
+      onRunSynced?.();
+    } catch (error) {
+      setSyncStatus("error");
+      setSyncError(
+        error instanceof Error ? error.message : "同步 learning.db 失败",
+      );
+    }
+  };
+
+  const syncRun = (finalAnswered: number, finalCorrect: number) => {
+    if (syncedRef.current) return;
+    syncedRef.current = true;
+    const activeMs = Math.max(1000, Date.now() - startedAtRef.current);
+    setElapsedMs(activeMs);
+    void postSyncRun(finalAnswered, finalCorrect, activeMs);
   };
 
   const handleSubmit = () => {
@@ -109,6 +159,7 @@ export function InfiniteDrillPanel() {
     setCursor((c) => c + 1);
     setInput("");
     setGrade(null);
+    setScratchStrokes([]);
     window.setTimeout(() => inputRef.current?.focus(), 0);
   };
 
@@ -181,10 +232,28 @@ export function InfiniteDrillPanel() {
             </p>
             <p className="mt-0.5 text-2xs num text-muted">
               用时 {(elapsedMs / 1000).toFixed(1)}s · 均题{" "}
-              {(elapsedMs / 1000 / Math.max(1, questions.length)).toFixed(1)}s · 已同步 learning.db
+              {(elapsedMs / 1000 / Math.max(1, questions.length)).toFixed(1)}s ·{" "}
+              {syncStatus === "synced" ? (
+                <span className="text-positive">已同步 learning.db</span>
+              ) : syncStatus === "error" ? (
+                <span className="text-negative">
+                  同步失败（{syncError ?? "请重试"}）
+                </span>
+              ) : (
+                <span>正在同步 learning.db…</span>
+              )}
             </p>
           </div>
           <div className="flex items-center gap-2">
+            {syncStatus === "error" ? (
+              <button
+                type="button"
+                onClick={() => void postSyncRun(answeredCount, correctCount, elapsedMs)}
+                className="inline-flex items-center gap-1 rounded-control border border-negative/40 bg-negative-soft px-3 py-1.5 text-xs font-medium text-negative hover:opacity-90"
+              >
+                重试同步
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={startSet}
@@ -213,16 +282,40 @@ export function InfiniteDrillPanel() {
     <div className="space-y-4 rounded-control border border-line bg-surface-2/30 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
         <span className="font-medium text-accent">{current.title}</span>
-        <span className="num">
-          第 {cursor + 1}/{questions.length} 题 · 对 {correctCount}/{answeredCount} ·{" "}
-          {(elapsedMs / 1000).toFixed(1)}s
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setScratchOpen((open) => !open)}
+            aria-pressed={scratchOpen}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 text-2xs transition-colors",
+              scratchOpen
+                ? "border-accent bg-accent-soft font-medium text-accent"
+                : "border-line bg-surface text-muted hover:text-ink",
+            )}
+          >
+            <PenTool className="size-3" aria-hidden />
+            草稿
+          </button>
+          <span className="num">
+            第 {cursor + 1}/{questions.length} 题 · 对 {correctCount}/{answeredCount} ·{" "}
+            {(elapsedMs / 1000).toFixed(1)}s
+          </span>
+        </div>
       </div>
 
-      <div>
-        <p className="text-base font-medium num text-ink">{current.prompt}</p>
-        <p className="mt-1 text-2xs text-muted">{current.subHint}</p>
-      </div>
+      <ScratchPad
+        open={scratchOpen}
+        strokes={scratchStrokes}
+        onStrokesChange={setScratchStrokes}
+        onClose={() => setScratchOpen(false)}
+        label={current.prompt}
+      >
+        <p className="text-lg font-medium num text-ink">{current.prompt}</p>
+        <p className="mt-1.5 font-sans text-xs font-normal text-muted">
+          {current.subHint}
+        </p>
+      </ScratchPad>
 
       <form
         onSubmit={(e) => {
@@ -247,7 +340,7 @@ export function InfiniteDrillPanel() {
         <input
           ref={inputRef}
           type="text"
-          inputMode="text"
+          inputMode="decimal"
           value={input}
           disabled={grade !== null && grade.parsed !== null}
           onChange={(e) => {

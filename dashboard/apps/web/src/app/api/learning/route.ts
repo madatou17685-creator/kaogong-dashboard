@@ -4,6 +4,7 @@ import {
   getAllCourseSummaries,
   getCourseLearningSnapshot,
   getDueReviewQueue,
+  getSuansuanStateJson,
   importAllLearningData,
   importLegacyLocalStorage,
   listMigratedStorageKeys,
@@ -13,6 +14,7 @@ import {
   recordSuansuanRun,
   redoQuestions,
   saveQuestionDraft,
+  saveSuansuanStateJson,
   saveUserAnnotation,
   saveUserNote,
   setLessonStatus,
@@ -25,6 +27,7 @@ import {
   type LegacyStorageEntry,
   type LessonStatus,
 } from "@kg/db";
+import { isReadonlySite } from "@/lib/readonly-site";
 import { isSameOrigin } from "@/lib/same-origin";
 import { withLearningReader, withLearningWriter } from "@/lib/learning-db";
 
@@ -128,11 +131,30 @@ export async function GET(request: Request): Promise<Response> {
       return Response.json({ items }, { headers: NO_STORE });
     }
 
+    if (mode === "suansuan") {
+      const stored = withLearningReader(
+        (db) => getSuansuanStateJson(db),
+        null,
+      );
+      let state: unknown = null;
+      if (stored) {
+        try {
+          state = JSON.parse(stored.valueJson);
+        } catch {
+          state = null;
+        }
+      }
+      return Response.json(
+        { state, updatedAt: stored?.updatedAt ?? null },
+        { headers: NO_STORE },
+      );
+    }
+
     if (mode === "export") {
       const payload = withLearningReader(
         (db) => exportAllLearningData(db),
         {
-          schemaVersion: 2,
+          schemaVersion: 3,
           exportedAt: new Date().toISOString(),
           courseMeta: [],
           lessonProgress: [],
@@ -141,6 +163,17 @@ export async function GET(request: Request): Promise<Response> {
           userNotes: [],
           userAnnotations: [],
           drillRuns: [],
+          suansuanRuns: [],
+          suansuanState: [],
+          shenlunAttempts: [],
+          shenlunReviews: [],
+          shenlunAnnotations: [],
+          shenlunPaperSessions: [],
+          shenlunPrefs: [],
+          shenlunEssayWork: [],
+          shenlunEssayAssets: [],
+          shenlunSmallWork: [],
+          shenlunMicroDrills: [],
         },
       );
       return Response.json(payload, { headers: NO_STORE });
@@ -169,6 +202,13 @@ export async function GET(request: Request): Promise<Response> {
  * 写入本地学习记录（仅允许同源请求，只写入 data/learning.db，绝不接触 data/fenbi.db）。
  */
 export async function POST(request: Request): Promise<Response> {
+  if (isReadonlySite()) {
+    return Response.json(
+      { ok: false, error: "只读展示模式已禁用写入" },
+      { status: 403, headers: NO_STORE },
+    );
+  }
+
   if (!isSameOrigin(request)) {
     return Response.json(
       { ok: false, error: "仅允许同源请求写入学习记录" },
@@ -530,6 +570,26 @@ export async function POST(request: Request): Promise<Response> {
           }),
         );
         return Response.json({ ok: true }, { headers: NO_STORE });
+      }
+
+      case "suansuan-state": {
+        if (!isRecord(body.state)) {
+          return Response.json(
+            { ok: false, error: "suansuan-state 缺少合法 state 对象" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        const serialized = JSON.stringify(body.state);
+        if (serialized.length > 2 * 1024 * 1024) {
+          return Response.json(
+            { ok: false, error: "速算状态体积超出限制（最大 2MB）" },
+            { status: 413, headers: NO_STORE },
+          );
+        }
+        const saved = withLearningWriter((db) =>
+          saveSuansuanStateJson(db, serialized, asOptionalNumber(body.at)),
+        );
+        return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
       }
 
       default:

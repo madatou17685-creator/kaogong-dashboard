@@ -4,9 +4,9 @@
  * 读 `content/shenlun/method-models/**`。使用 node:fs，不得从 `index.ts` re-export。
  * 模型由 `npm run shenlun:method:build` 从作者态 JSON 校验后生成。
  */
-import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readValidatedJsonCached } from "./json-cache.ts";
 import {
   parseShenlunMethodModel,
   type ShenlunMethodModelArtifact,
@@ -36,10 +36,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function readJson(file: string): unknown {
-  return JSON.parse(readFileSync(file, "utf8"));
-}
-
 function missing(file: string): string {
   return `方法模型未构建：缺少 ${path.relative(DASHBOARD_ROOT, file)}。先运行 npm run shenlun:method:build`;
 }
@@ -67,24 +63,19 @@ function isManifest(value: unknown): value is ShenlunMethodModelManifest {
 
 export function readShenlunMethodModelManifest(): ShenlunMethodModelReadResult<ShenlunMethodModelManifest> {
   const file = path.join(MODEL_DIR, "manifest.json");
-  if (!existsSync(file)) return { data: null, error: missing(file) };
-  try {
-    const raw = readJson(file);
-    if (!isManifest(raw)) {
-      return {
-        data: null,
-        error: "方法模型 manifest.json 结构不合法，请重新构建",
-      };
-    }
-    return { data: raw, error: null };
-  } catch (error) {
-    return {
-      data: null,
-      error: `方法模型 manifest.json 读取失败：${
-        error instanceof Error ? error.message : String(error)
-      }`,
-    };
-  }
+  const res = readValidatedJsonCached<ShenlunMethodModelManifest>(file, (raw) =>
+    isManifest(raw)
+      ? { ok: true, value: raw }
+      : { ok: false, error: "方法模型 manifest.json 结构不合法，请重新构建" },
+  );
+  if (res.kind === "missing") return { data: null, error: missing(file) };
+  if (res.kind === "ok") return { data: res.value, error: null };
+  return {
+    data: null,
+    error: res.error.startsWith("方法模型 ")
+      ? res.error
+      : `方法模型 manifest.json 读取失败：${res.error}`,
+  };
 }
 
 export function readShenlunMethodModel(
@@ -98,15 +89,13 @@ export function readShenlunMethodModel(
     return { data: null, error: `非法题号：${questionId}` };
   }
   const file = path.join(MODEL_DIR, paperId, `${questionId}.json`);
-  if (!existsSync(file)) return { data: null, error: missing(file) };
-  try {
-    const raw = readJson(file);
+  const res = readValidatedJsonCached<ShenlunMethodModelArtifact>(file, (raw) => {
     if (!isRecord(raw)) {
-      return { data: null, error: `方法模型 ${paperId}/${questionId} 结构不合法` };
+      return { ok: false, error: `方法模型 ${paperId}/${questionId} 结构不合法` };
     }
     if (raw.schemaVersion !== 1) {
       return {
-        data: null,
+        ok: false,
         error: `方法模型 ${paperId}/${questionId} schemaVersion 不匹配，请重新构建`,
       };
     }
@@ -115,33 +104,34 @@ export function readShenlunMethodModel(
       typeof raw.questionHash !== "string" ||
       typeof raw.rubricVersion !== "string"
     ) {
-      return { data: null, error: `方法模型 ${paperId}/${questionId} 构建元数据缺失` };
+      return { ok: false, error: `方法模型 ${paperId}/${questionId} 构建元数据缺失` };
     }
     const model = parseShenlunMethodModel(raw.model);
     if (!model) {
       return {
-        data: null,
+        ok: false,
         error: `方法模型 ${paperId}/${questionId} 的 model 结构不合法，请重新构建`,
       };
     }
     return {
-      data: {
+      ok: true,
+      value: {
         schemaVersion: 1,
         builtAt: raw.builtAt,
         questionHash: raw.questionHash,
         rubricVersion: raw.rubricVersion,
         model,
       },
-      error: null,
     };
-  } catch (error) {
-    return {
-      data: null,
-      error: `方法模型 ${paperId}/${questionId} 读取失败：${
-        error instanceof Error ? error.message : String(error)
-      }`,
-    };
-  }
+  });
+  if (res.kind === "missing") return { data: null, error: missing(file) };
+  if (res.kind === "ok") return { data: res.value, error: null };
+  return {
+    data: null,
+    error: res.error.startsWith("方法模型 ")
+      ? res.error
+      : `方法模型 ${paperId}/${questionId} 读取失败：${res.error}`,
+  };
 }
 
 export function readShenlunMethodModelForQuestion(

@@ -35,10 +35,15 @@ export default async function ZiliaofenxiTutorialPage({
   }
   const data = loadLessonWorkbenchData("ziliaofenxi", pageId);
   if (!data) notFound();
+  const workbenchLesson = {
+    ...data.lesson,
+    teachBlocks: [],
+    triggerCard: null,
+  };
   return (
     <LessonWorkbench
       manifest={data.manifest}
-      lesson={data.lesson}
+      lesson={workbenchLesson}
       prevLesson={data.prevLesson}
       nextLesson={data.nextLesson}
       initialSnapshot={data.snapshot}

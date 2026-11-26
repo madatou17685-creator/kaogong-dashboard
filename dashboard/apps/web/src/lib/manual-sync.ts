@@ -2,8 +2,7 @@ import "server-only";
 
 import { spawn } from "node:child_process";
 import path from "node:path";
-import { PROJECT_ROOT } from "@kg/db";
-import { withReader } from "@/lib/db";
+import { getDashboardRoot, withReader } from "@/lib/db";
 import {
   evaluateSyncGuard,
   readRecentIncrementalRunFromDb,
@@ -92,6 +91,7 @@ function parseLastJson(stdout: string): CollectorJson | null {
 
 function spawnCollector(): Promise<ManualSyncResult> {
   return new Promise((resolve) => {
+    const PROJECT_ROOT = getDashboardRoot();
     const startedAt = Date.now();
     const script = path.join(
       PROJECT_ROOT,

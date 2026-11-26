@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   SUANSUAN_STORAGE_KEY,
   emptySuansuanStorage,
+  mergeSuansuanStorage,
   parseSuansuanStorage,
   recordSuansuanAttempt,
   recordSuansuanSession,
@@ -17,12 +18,13 @@ import {
 } from "@kg/suansuan";
 
 /**
- * 速算练习本机存储的 React 读写层（M20 SS3）
+ * 速算练习本机与跨设备存储的 React 读写层（M20 SS3 + learning.db 跨端同步）
  *
  * key：`kg:suansuan:v1`（schema 与容错解析在 `@kg/suansuan`）。
+ * - 写入同时镜像至 localStorage 并异步同步至 `data/learning.db`（`suansuan_state`）
  * - attempt 与 session 立即写；settings / lastConfig 走 500ms 防抖
- * - pagehide / visibilitychange(hidden) / 卸载前 flush
- * - 三态保存：saving / saved / error；写失败保留内存态、错误可见，
+ * - pagehide / visibilitychange(hidden) / 卸载前 flush（含 keepalive）
+ * - 三态保存：saving / saved / error；同步失败保留内存态、错误可见，
  *   页面提供「复制备份」，**绝不显示「已保存」**
  * - 同页 CustomEvent + 跨 Tab storage 事件同步；本页有未落盘改动时不覆盖
  * - 只存 attempts / sessions / wrong / lastConfig / settings，不存题库
@@ -32,6 +34,15 @@ export type SuansuanSaveState = "idle" | "saving" | "saved" | "error";
 
 export const SUANSUAN_AUTOSAVE_DELAY_MS = 500;
 export const SUANSUAN_STORAGE_EVENT = "kg:suansuan:storage";
+
+function hasSuansuanEntries(storage: SuansuanStorageV1): boolean {
+  return (
+    storage.sessions.length > 0 ||
+    Object.keys(storage.attempts).length > 0 ||
+    Object.keys(storage.wrong).length > 0 ||
+    storage.lastConfig !== null
+  );
+}
 
 function describeError(error: unknown): string {
   if (error instanceof Error && error.message.trim().length > 0) {
@@ -78,6 +89,7 @@ export function useSuansuanStorage(): SuansuanStorageController {
   const valueRef = useRef<SuansuanStorageV1>(snapshot.value);
   const dirtyRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -106,37 +118,88 @@ export function useSuansuanStorage(): SuansuanStorageController {
     }
   }, []);
 
-  const persist = useCallback((): boolean => {
-    clearTimer();
-    if (typeof window === "undefined") return true;
-    try {
-      window.localStorage.setItem(
-        SUANSUAN_STORAGE_KEY,
-        JSON.stringify(valueRef.current),
-      );
-      dirtyRef.current = false;
-      setSnapshot((previous) => ({
-        ...previous,
-        saveState: "saved",
-        savedAt: Date.now(),
-        storageError: null,
-      }));
-      window.dispatchEvent(
-        new CustomEvent(SUANSUAN_STORAGE_EVENT, {
-          detail: { key: SUANSUAN_STORAGE_KEY },
-        }),
-      );
-      return true;
-    } catch (error) {
-      dirtyRef.current = true;
-      setSnapshot((previous) => ({
-        ...previous,
-        saveState: "error",
-        storageError: `保存失败（${describeError(error)}）。改动仍保留在页面上，请用「复制备份」备份后重试。`,
-      }));
-      return false;
-    }
-  }, [clearTimer]);
+  const syncToServer = useCallback(
+    async (
+      state: SuansuanStorageV1,
+      options?: { keepalive?: boolean },
+    ): Promise<boolean> => {
+      try {
+        const body = JSON.stringify({ action: "suansuan-state", state });
+        const useKeepalive =
+          options?.keepalive === true && body.length <= 60_000;
+        const res = await fetch("/api/learning", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          ...(useKeepalive ? { keepalive: true } : {}),
+        });
+        if (!res.ok) {
+          const errJson = (await res.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(errJson?.error ?? `HTTP ${res.status}`);
+        }
+        if (mountedRef.current) {
+          setSnapshot((previous) => ({
+            ...previous,
+            saveState: "saved",
+            savedAt: Date.now(),
+            storageError: null,
+          }));
+        }
+        return true;
+      } catch (error) {
+        if (mountedRef.current) {
+          setSnapshot((previous) => ({
+            ...previous,
+            saveState: "error",
+            storageError: `同步到 learning.db 失败（${describeError(error)}）。本机改动仍保留，请用「复制备份」或重试。`,
+          }));
+        }
+        return false;
+      }
+    },
+    [],
+  );
+
+  const persist = useCallback(
+    (options?: { keepalive?: boolean }): boolean => {
+      clearTimer();
+      if (typeof window === "undefined") return true;
+      try {
+        window.localStorage.setItem(
+          SUANSUAN_STORAGE_KEY,
+          JSON.stringify(valueRef.current),
+        );
+        dirtyRef.current = false;
+        if (mountedRef.current) {
+          setSnapshot((previous) => ({
+            ...previous,
+            saveState: "saving",
+            storageError: null,
+          }));
+        }
+        window.dispatchEvent(
+          new CustomEvent(SUANSUAN_STORAGE_EVENT, {
+            detail: { key: SUANSUAN_STORAGE_KEY },
+          }),
+        );
+        void syncToServer(valueRef.current, options);
+        return true;
+      } catch (error) {
+        dirtyRef.current = true;
+        if (mountedRef.current) {
+          setSnapshot((previous) => ({
+            ...previous,
+            saveState: "error",
+            storageError: `保存失败（${describeError(error)}）。改动仍保留在页面上，请用「复制备份」备份后重试。`,
+          }));
+        }
+        return false;
+      }
+    },
+    [clearTimer, syncToServer],
+  );
 
   const schedulePersist = useCallback(() => {
     dirtyRef.current = true;
@@ -161,6 +224,7 @@ export function useSuansuanStorage(): SuansuanStorageController {
   );
 
   useEffect(() => {
+    mountedRef.current = true;
     setSnapshot((previous) => ({ ...previous, ready: false }));
     clearTimer();
     dirtyRef.current = false;
@@ -173,7 +237,64 @@ export function useSuansuanStorage(): SuansuanStorageController {
       savedAt: null,
       storageError: stored.error,
     });
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/learning?mode=suansuan", {
+          cache: "no-store",
+        });
+        if (!res.ok || cancelled) return;
+        const json = (await res.json()) as { state?: unknown };
+        if (cancelled) return;
+        const serverRaw = json.state;
+        const serverValue =
+          serverRaw !== null && serverRaw !== undefined
+            ? parseSuansuanStorage(serverRaw)
+            : null;
+        const currentLocal = valueRef.current;
+
+        if (serverValue === null) {
+          if (hasSuansuanEntries(currentLocal)) {
+            await syncToServer(currentLocal);
+          }
+          return;
+        }
+
+        const merged = mergeSuansuanStorage(serverValue, currentLocal);
+        const mergedJson = JSON.stringify(merged);
+        const localChanged = mergedJson !== JSON.stringify(currentLocal);
+        const serverChanged = mergedJson !== JSON.stringify(serverValue);
+
+        if (localChanged && !cancelled) {
+          valueRef.current = merged;
+          try {
+            window.localStorage.setItem(SUANSUAN_STORAGE_KEY, mergedJson);
+            window.dispatchEvent(
+              new CustomEvent(SUANSUAN_STORAGE_EVENT, {
+                detail: { key: SUANSUAN_STORAGE_KEY },
+              }),
+            );
+          } catch {
+            // 隐私模式本地镜像写入失败不阻断内存态展示
+          }
+          setSnapshot((previous) => ({
+            ...previous,
+            value: merged,
+          }));
+        }
+
+        if (serverChanged && !cancelled) {
+          await syncToServer(merged);
+        }
+      } catch {
+        // 离线或服务未就绪时保留 localStorage 数据，不阻塞首页渲染
+      }
+    })();
+
     return () => {
+      cancelled = true;
+      mountedRef.current = false;
       clearTimer();
       if (!dirtyRef.current) return;
       try {
@@ -182,22 +303,22 @@ export function useSuansuanStorage(): SuansuanStorageController {
           JSON.stringify(valueRef.current),
         );
         dirtyRef.current = false;
+        void syncToServer(valueRef.current, { keepalive: true });
       } catch (caught) {
-        setSnapshot((previous) => ({
-          ...previous,
-          saveState: "error",
-          storageError: `保存失败（${describeError(caught)}）。改动仍保留在页面上，请用「复制备份」备份后重试。`,
-        }));
+        // 卸载期间只做尽力同步
+        void caught;
       }
     };
-  }, [clearTimer, readStored]);
+  }, [clearTimer, readStored, syncToServer]);
 
   useEffect(() => {
     const onHide = (): void => {
-      if (document.visibilityState === "hidden" && dirtyRef.current) persist();
+      if (document.visibilityState === "hidden" && dirtyRef.current) {
+        persist({ keepalive: true });
+      }
     };
     const onPageHide = (): void => {
-      if (dirtyRef.current) persist();
+      if (dirtyRef.current) persist({ keepalive: true });
     };
     document.addEventListener("visibilitychange", onHide);
     window.addEventListener("pagehide", onPageHide);

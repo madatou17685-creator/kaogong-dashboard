@@ -6,6 +6,7 @@ import {
   getDueReviewQueue,
   getShenlunOverviewSnapshot,
 } from "@kg/db";
+import { readShenlunBankManifest } from "@kg/tutorial/shenlun-bank-io";
 import { withLearningReader } from "@/lib/learning-db";
 
 export interface OverviewLearningSummary {
@@ -129,7 +130,22 @@ export function readOverviewLearningSummary(
       }
     }
 
-    const shenlunSnap = getShenlunOverviewSnapshot(db);
+    const expectedItemCounts: Record<string, number> = {};
+    try {
+      const manifest = readShenlunBankManifest().data;
+      if (manifest) {
+        for (const q of manifest.questions) {
+          expectedItemCounts[q.questionKey] =
+            q.questionType === "综合写作"
+              ? Math.max(5, q.criterionIds.length)
+              : q.pointIds.length;
+        }
+      }
+    } catch {
+      // 题库未构建时回退空映射
+    }
+
+    const shenlunSnap = getShenlunOverviewSnapshot(db, { expectedItemCounts });
     const shenlunList = Object.values(shenlunSnap.questions);
     const shenlunAnswered = shenlunList.filter((q) => q.submittedCount > 0).length;
     const shenlunPending = shenlunList.filter(

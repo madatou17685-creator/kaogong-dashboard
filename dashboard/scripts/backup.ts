@@ -27,11 +27,13 @@ import type { DatabaseSync } from "node:sqlite";
 import {
   PROJECT_ROOT,
   dbPath as resolveDbPath,
+  learningDbPath,
   openReader,
 } from "@kg/db";
 
 export const KEEP = 14;
 export const BACKUP_FILE_RE = /^fenbi-\d{8}-\d{6}\.db$/;
+export const LEARNING_BACKUP_FILE_RE = /^learning-\d{8}-\d{6}\.db$/;
 
 const SHANGHAI_FORMAT = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai",
@@ -55,14 +57,15 @@ export function shanghaiStamp(date: Date = new Date()): string {
 
 /**
  * 纯函数：从文件名列表里挑出应删除的备份（最旧的在前）。
- * 只认 fenbi-YYYYMMDD-HHmmss.db；其他文件完全不参与。
+ * 默认只认 fenbi-YYYYMMDD-HHmmss.db；传入 pattern 时可匹配 learning-* 等其它备份。
  */
 export function selectBackupsToDelete(
   files: readonly string[],
   keep: number = KEEP,
+  pattern: RegExp = BACKUP_FILE_RE,
 ): string[] {
   const matched = files
-    .filter((file) => BACKUP_FILE_RE.test(file))
+    .filter((file) => pattern.test(file))
     .sort((a, b) => a.localeCompare(b));
   const excess = Math.max(0, matched.length - Math.max(0, keep));
   return matched.slice(0, excess);
@@ -93,6 +96,57 @@ function formatBytes(bytes: number): string {
   return `${bytes.toLocaleString("en-US")} bytes (${mib.toFixed(2)} MiB)`;
 }
 
+function vacuumBackup(source: string, target: string): { size: number; integrity: string } {
+  // VACUUM INTO 只需读源库；路径不能参数绑定，单引号按 SQL 规则双写。
+  const quotedTarget = target.replace(/'/g, "''");
+  const sourceDb = openReader(source);
+
+  try {
+    // openReader 默认 PRAGMA query_only=ON（供 Web 查询缓存识别只读连接）；
+    // SQLite 把 VACUUM INTO 视为写操作，会被 query_only 拒绝。
+    // 连接本身仍是 readOnly，这里只放行「写目标文件」，源库不会被写。
+    sourceDb.exec("PRAGMA query_only = OFF");
+    sourceDb.exec(`VACUUM INTO '${quotedTarget}'`);
+  } finally {
+    sourceDb.close();
+  }
+
+  if (!existsSync(target)) {
+    throw new Error(`VACUUM INTO 未生成备份文件：${target}`);
+  }
+
+  const size = statSync(target).size;
+  const targetDb = openReader(target);
+  try {
+    const integrity = integrityCheck(targetDb);
+    if (integrity !== "ok") {
+      throw new Error(`备份 integrity_check 失败：${integrity}`);
+    }
+    return { size, integrity };
+  } finally {
+    targetDb.close();
+  }
+}
+
+function pruneBackups(dir: string, pattern: RegExp): { kept: number; deleted: number } {
+  const matching = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name);
+  const toDelete = selectBackupsToDelete(matching, KEEP, pattern);
+
+  for (const name of toDelete) {
+    unlinkSync(path.join(dir, name));
+    // 正常 VACUUM INTO 不会产生伴随文件；若历史遗留则一并清掉。
+    for (const suffix of ["-wal", "-shm"]) {
+      const sidecar = path.join(dir, `${name}${suffix}`);
+      if (existsSync(sidecar)) unlinkSync(sidecar);
+    }
+  }
+
+  const kept = matching.filter((name) => pattern.test(name)).length - toDelete.length;
+  return { kept, deleted: toDelete.length };
+}
+
 function main(): void {
   const source = resolveDbPath();
   const dir = backupDir();
@@ -110,50 +164,15 @@ function main(): void {
     throw new Error(`目标备份已存在，拒绝覆盖：${target}（同一秒重复备份）`);
   }
 
-  // VACUUM INTO 只需读源库；路径不能参数绑定，单引号按 SQL 规则双写。
-  const quotedTarget = target.replace(/'/g, "''");
-  const sourceDb = openReader(source);
-
-  try {
-    sourceDb.exec(`VACUUM INTO '${quotedTarget}'`);
-  } finally {
-    sourceDb.close();
-  }
-
-  if (!existsSync(target)) {
-    throw new Error(`VACUUM INTO 未生成备份文件：${target}`);
-  }
-
-  const size = statSync(target).size;
+  const { size, integrity } = vacuumBackup(source, target);
   const targetDb = openReader(target);
-  let integrity: string;
   let sessions: number;
-
   try {
-    integrity = integrityCheck(targetDb);
-    if (integrity !== "ok") {
-      throw new Error(`备份 integrity_check 失败：${integrity}`);
-    }
     sessions = countSessions(targetDb);
   } finally {
     targetDb.close();
   }
-
-  const matching = readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => entry.name);
-  const toDelete = selectBackupsToDelete(matching, KEEP);
-
-  for (const name of toDelete) {
-    unlinkSync(path.join(dir, name));
-    // 正常 VACUUM INTO 不会产生伴随文件；若历史遗留则一并清掉。
-    for (const suffix of ["-wal", "-shm"]) {
-      const sidecar = path.join(dir, `${name}${suffix}`);
-      if (existsSync(sidecar)) unlinkSync(sidecar);
-    }
-  }
-
-  const kept = matching.filter((name) => BACKUP_FILE_RE.test(name)).length - toDelete.length;
+  const { kept, deleted } = pruneBackups(dir, BACKUP_FILE_RE);
 
   console.log("✓ backup 完成");
   console.log(`  file:            ${target}`);
@@ -161,7 +180,26 @@ function main(): void {
   console.log(`  sessions:        ${sessions}`);
   console.log(`  integrity_check: ${integrity}`);
   console.log(`  kept:            ${kept}`);
-  console.log(`  deleted:         ${toDelete.length}`);
+  console.log(`  deleted:         ${deleted}`);
+
+  const learningSource = learningDbPath();
+  if (!existsSync(learningSource)) {
+    console.log("  learning_db:     (未创建，跳过)");
+    return;
+  }
+
+  const learningTarget = path.join(dir, `learning-${stamp}.db`);
+  if (existsSync(learningTarget)) {
+    throw new Error(`目标备份已存在，拒绝覆盖：${learningTarget}（同一秒重复备份）`);
+  }
+
+  const learningRes = vacuumBackup(learningSource, learningTarget);
+  const learningPrune = pruneBackups(dir, LEARNING_BACKUP_FILE_RE);
+  console.log(`  learning_file:      ${learningTarget}`);
+  console.log(`  learning_size:      ${formatBytes(learningRes.size)}`);
+  console.log(`  learning_integrity: ${learningRes.integrity}`);
+  console.log(`  learning_kept:      ${learningPrune.kept}`);
+  console.log(`  learning_deleted:   ${learningPrune.deleted}`);
 }
 
 function isMainModule(): boolean {

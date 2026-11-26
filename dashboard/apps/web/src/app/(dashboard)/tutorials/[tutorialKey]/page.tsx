@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { EmptyState } from "@/components/states";
-import { TutorialCourseDetail } from "@/components/tutorial/tutorial-course-detail";
 import { CourseWorkbenchOverview } from "@/components/tutorial/workbench/course-workbench-overview";
 import { getTutorialDefinition } from "@kg/tutorial";
-import { getTutorialIndex } from "@/lib/tutorial";
-import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 import { loadCourseWorkbenchData } from "@/lib/queries/tutorial-workbench";
 
 export const instant = false;
@@ -63,39 +60,8 @@ export default async function TutorialCoursePage({
     return <CourseWorkbenchOverview data={data} />;
   }
 
-  const index = getTutorialIndex(tutorialKey);
-  const catalog = await buildTutorialLearningCatalog([tutorialKey]);
-  const tutorial =
-    catalog.tutorials.find((entry) => entry.tutorialKey === tutorialKey) ??
-    null;
-
-  if (!index || index.pages.length === 0 || !tutorial) {
-    return (
-      <section className="rounded-card border border-line bg-surface p-5">
-        <EmptyState
-          icon={<BookOpen className="size-6" aria-hidden />}
-          title="教程内容尚未导入"
-          description={
-            <span>
-              运行{" "}
-              <code className="text-muted">
-                {tutorial?.buildCommand ?? "npm run tutorial:build:shenlun"}
-              </code>{" "}
-              后再回到本页。
-            </span>
-          }
-        />
-      </section>
-    );
+  if (tutorialKey === "shenlun-fangfa") {
+    permanentRedirect("/shenlun/method");
   }
-
-  return (
-    <TutorialCourseDetail
-      tutorial={tutorial}
-      index={index}
-      sourceLabel={definition.sourceLabel}
-      sourceNote={definition.sourceNote ?? null}
-      reviewHref="/tutorials/review"
-    />
-  );
+  permanentRedirect("/shenlun");
 }

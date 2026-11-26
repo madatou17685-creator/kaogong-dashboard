@@ -9,6 +9,8 @@ build/
 
 # ZCode 站点部署暂存（含 node_modules）与本地预览
 .zcode-site/
+.zcode-site*.json
+dashboard/apps/web/.impeccable/
 
 # 数据与凭据（绝不入库）
 .secrets/

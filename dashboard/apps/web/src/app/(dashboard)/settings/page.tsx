@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import path from "node:path";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpen, Database, Info, RefreshCw } from "lucide-react";
+import { BookOpen, Database, RefreshCw } from "lucide-react";
 import { BlueprintForm } from "@/components/blueprint-form";
 import {
   BlueprintMissingState,
@@ -12,12 +11,12 @@ import {
 import { ExamDateForm } from "@/components/exam-date-form";
 import { ExamPresetPicker } from "@/components/exam-preset-picker";
 import { Panel } from "@/components/panel";
+import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { EmptyState, Skeleton } from "@/components/states";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatInt } from "@/lib/format";
-import { getDashboardRoot } from "@/lib/db";
 import { loadSettings } from "@/lib/queries/settings-loader";
 import type { SettingsPageData, SyncRunView } from "@/lib/queries/settings";
 
@@ -47,15 +46,10 @@ function Header() {
 
 function ScopeNotice() {
   return (
-    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
-      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
-      <p>
-        <span className="font-medium text-ink">写路径</span>
-        <span className="mx-2 text-subtle">·</span>
-        Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
-        支持切换江苏 A / 浙江 A / 国考行政执法蓝图预设；模块表格只改题量与目标正确率。
-      </p>
-    </div>
+    <SharedScopeNotice label="写路径">
+      Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
+      支持切换江苏 A / 浙江 A / 国考行政执法蓝图预设；模块表格只改题量与目标正确率。
+    </SharedScopeNotice>
   );
 }
 
@@ -181,21 +175,20 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
 }
 
 function LocalDocs() {
-  const repoRoot = path.resolve(getDashboardRoot(), "..");
   const docs = [
     {
       label: "指标口径决策",
-      file: path.join(repoRoot, "docs", "adr", "0001-metrics.md"),
+      relPath: "docs/adr/0001-metrics.md",
       note: "D1/D2/D3/D21/D25/D26/D27/D28/D29/D30",
     },
     {
       label: "进展与偏差",
-      file: path.join(repoRoot, "docs", "progress.md"),
+      relPath: "docs/progress.md",
       note: "每个任务的实际耗时与偏差",
     },
     {
       label: "任务书",
-      file: path.join(repoRoot, "学习仪表盘-任务书.md"),
+      relPath: "学习仪表盘-任务书.md",
       note: "验收标准与数据基线",
     },
   ];
@@ -204,18 +197,13 @@ function LocalDocs() {
     <ul className="divide-y divide-line overflow-hidden rounded-control border border-line bg-surface">
       {docs.map((doc) => (
         <li
-          key={doc.file}
+          key={doc.relPath}
           className="p-3.5"
         >
           <p className="text-xs font-medium text-ink">{doc.label}</p>
-          <a
-            href={`file://${doc.file}`}
-            className="tap-control mt-1 block break-all font-mono text-2xs leading-5 text-accent hover:underline"
-            title="本地文件路径；浏览器可能限制 file:// 跳转"
-          >
-            <span>{path.dirname(doc.file)}{path.sep}</span>
-            <span className="whitespace-nowrap">{path.basename(doc.file)}</span>
-          </a>
+          <code className="mt-1 block break-all font-mono text-2xs leading-5 text-accent">
+            {doc.relPath}
+          </code>
           <p className="mt-0.5 text-2xs text-subtle">{doc.note}</p>
         </li>
       ))}
@@ -322,7 +310,7 @@ async function SettingsContent() {
 
           <Panel
             title="数据口径"
-            description="本地文件路径，不新增 /docs 路由"
+            description="仓库相对路径，不新增 /docs 路由"
             className="min-w-0"
           >
             <LocalDocs />

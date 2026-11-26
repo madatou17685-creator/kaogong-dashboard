@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, type ReactNode } from "react";
-import type { TutorialStroke } from "@/lib/annotation/ink";
-import { emptyProgress, parseProgress, type TutorialProgress } from "@/lib/tutorial-learning";
+import { sanitizeStrokes, type TutorialAnnotation, type TutorialStroke } from "@/lib/annotation/ink";
+import { emptyProgress, type TutorialProgress } from "@/lib/tutorial-learning";
 import { TutorialProgressContext } from "@/components/tutorial/use-tutorial-progress";
 import { useLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 
@@ -20,6 +20,28 @@ export function LearningSessionProgressBridge({
 }) {
   const session = useLearningSession();
   const { snapshot } = session;
+
+  const bridgedAnnotations = useMemo<Record<string, TutorialAnnotation>>(() => {
+    const out: Record<string, TutorialAnnotation> = {};
+    for (const [targetId, ann] of Object.entries(snapshot.annotations)) {
+      try {
+        const parsed: unknown = JSON.parse(ann.strokesJson);
+        if (!Array.isArray(parsed)) continue;
+        const strokes = sanitizeStrokes(parsed);
+        if (strokes.length === 0) continue;
+        out[targetId] = {
+          strokes,
+          ...(ann.aspect !== null && Number.isFinite(ann.aspect) && ann.aspect > 0
+            ? { aspect: ann.aspect }
+            : {}),
+          updatedAt: ann.updatedAt,
+        };
+      } catch {
+        // 损坏笔画静默跳过
+      }
+    }
+    return out;
+  }, [snapshot.annotations]);
 
   const bridgedProgress = useMemo<TutorialProgress>(() => {
     const base = emptyProgress();
@@ -51,6 +73,20 @@ export function LearningSessionProgressBridge({
           updatedAt: qState.latestAttemptAt ?? Date.now(),
         };
       }
+      if (
+        qState.draftChoice !== null ||
+        qState.draftExcludedKeys.length > 0 ||
+        qState.draftPayload !== null
+      ) {
+        base.drafts[qid] = {
+          choice: qState.draftChoice,
+          excludedKeys: qState.draftExcludedKeys,
+          updatedAt: qState.latestAttemptAt ?? qState.currentAt ?? Date.now(),
+          ...(qState.draftPayload !== null
+            ? { payload: qState.draftPayload }
+            : {}),
+        };
+      }
     }
 
     for (const [targetId, note] of Object.entries(snapshot.notes)) {
@@ -60,24 +96,17 @@ export function LearningSessionProgressBridge({
       };
     }
 
-    const rawAnn: Record<string, unknown> = {};
-    for (const [targetId, ann] of Object.entries(snapshot.annotations)) {
-      try {
-        rawAnn[targetId] = {
-          strokes: JSON.parse(ann.strokesJson),
-          aspect: ann.aspect ?? undefined,
-          updatedAt: ann.updatedAt,
-        };
-      } catch {
-        // 损坏笔画静默跳过
-      }
-    }
-    base.annotations = parseProgress(
-      JSON.stringify({ schemaVersion: 3, annotations: rawAnn }),
-    ).annotations;
+    base.annotations = bridgedAnnotations;
 
     return base;
-  }, [snapshot]);
+  }, [
+    bridgedAnnotations,
+    snapshot.lastLessonId,
+    snapshot.lastVisitedAt,
+    snapshot.lessons,
+    snapshot.notes,
+    snapshot.questions,
+  ]);
 
   const value = useMemo(
     () => ({

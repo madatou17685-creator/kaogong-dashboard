@@ -20,22 +20,30 @@ export class FenbiApiError extends Error {
 // 之间仍至少间隔 GAP_MS，全程严格串行；退避（1s/2s/4s）远大于 GAP_MS。
 // ---------------------------------------------------------------------------
 const GAP_MS = 150;
-let lastRequestAt = 0;
-let chain: Promise<unknown> = Promise.resolve();
 
-function enqueue<T>(fn: () => Promise<T>): Promise<T> {
-  const run = chain.then(async () => {
-    const wait = lastRequestAt + GAP_MS - Date.now();
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    lastRequestAt = Date.now();
-    return fn();
-  });
-  chain = run.then(
-    () => undefined,
-    () => undefined,
-  );
-  return run;
+export function createSerialRateLimiter(gapMs: number = GAP_MS) {
+  let lastRequestAt = 0;
+  let chain: Promise<unknown> = Promise.resolve();
+
+  return function enqueue<T>(fn: () => Promise<T>): Promise<T> {
+    const run = chain.then(async () => {
+      const wait = lastRequestAt + gapMs - Date.now();
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      try {
+        return await fn();
+      } finally {
+        lastRequestAt = Date.now();
+      }
+    });
+    chain = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  };
 }
+
+const enqueue = createSerialRateLimiter(GAP_MS);
 
 // ---------------------------------------------------------------------------
 // 重试策略（T1.2）

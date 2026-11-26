@@ -198,3 +198,51 @@ test("practice-engine: recognize 模式生成 4 选 1 互斥选项，其他模�
     recog.options.some((o) => o.categoryKey === recog.correctCategoryKey),
   );
 });
+
+test("selectPracticeQueue weak 模式排序满足严格传递性（与输入排列无关）", () => {
+  const mkWeak = (
+    id: string,
+    maxGapPt: number,
+    latestAttemptCorrect: boolean | null,
+    chapterTitle = "第 1 箭",
+  ): PracticeCandidate =>
+    makeStubCandidate({
+      id,
+      courseKey: "yanyu",
+      lessonId: "yanyu-c1-p1",
+      chapterTitle,
+      maxGapPt,
+      ...(latestAttemptCorrect === null ? {} : { latestAttemptCorrect }),
+    });
+
+  const fillers = Array.from({ length: 23 }, (_, idx) =>
+    mkWeak(`qFill-${idx}`, 10.0, true, "第 1 箭"),
+  );
+  const a = mkWeak("qA", 0.1, true, "第 3 箭");
+  const b = mkWeak("qB", 0.06, true, "第 3 箭");
+  const c = mkWeak("qC", 0.02, false, "第 3 箭");
+
+  const perms = [
+    [a, b, c],
+    [c, b, a],
+    [b, c, a],
+    [b, a, c],
+  ];
+  for (const perm of perms) {
+    const picked = selectPracticeQueue([...fillers, ...perm], {
+      mode: "weak",
+      courseKey: "yanyu",
+      chapterTitle: null,
+      errorTag: null,
+      onlyFourOption: false,
+      includeScheduled: false,
+      favoritesOnly: false,
+      size: 12,
+      seed: 7,
+    });
+    const ids = new Set(picked.map((item) => item.question.id));
+    assert.equal(ids.has("qA"), true);
+    assert.equal(ids.has("qB"), false);
+    assert.equal(ids.has("qC"), false);
+  }
+});

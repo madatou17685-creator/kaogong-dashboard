@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 5;
+export const LEARNING_SCHEMA_VERSION = 7;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -54,6 +54,10 @@ CREATE TABLE IF NOT EXISTS question_states (
 
 CREATE INDEX IF NOT EXISTS idx_question_states_due
   ON question_states (course_key, due_at)
+  WHERE due_at IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_question_states_due_global
+  ON question_states (due_at)
   WHERE due_at IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS question_attempts (
@@ -266,4 +270,14 @@ CREATE TABLE IF NOT EXISTS shenlun_micro_drills (
 
 CREATE INDEX IF NOT EXISTS idx_sl_micro_drills_skill
   ON shenlun_micro_drills (skill_kind, created_at DESC);
+
+-- ============================================================
+-- 速算完整状态跨端同步表（Schema v6）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS suansuan_state (
+  key TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
 `;

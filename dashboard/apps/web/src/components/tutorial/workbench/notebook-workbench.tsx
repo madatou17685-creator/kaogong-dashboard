@@ -251,13 +251,27 @@ export function NotebookWorkbench({
         title="个人讲义夹"
         description={`沉淀错题档案、收藏母题、上下文随堂笔记与全 ${data.cheatsheetCourses.length} 门行测考前总速查手册（均持久化在 learning.db）。`}
         actions={
-          <Link
-            href="/tutorials/practice?mode=due"
-            className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong"
-          >
-            <Play className="size-3.5" aria-hidden />
-            进入统一刷题引擎
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/errors"
+              className="tap-control inline-flex items-center rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+            >
+              粉笔错题
+            </Link>
+            <Link
+              href="/shenlun/review"
+              className="tap-control inline-flex items-center rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+            >
+              申论错因
+            </Link>
+            <Link
+              href="/tutorials/practice?mode=due"
+              className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong"
+            >
+              <Play className="size-3.5" aria-hidden />
+              进入统一刷题引擎
+            </Link>
+          </div>
         }
       />
 

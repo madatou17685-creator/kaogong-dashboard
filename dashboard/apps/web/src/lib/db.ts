@@ -14,12 +14,23 @@ export class DbUnavailableError extends Error {
   }
 }
 
+const g = globalThis as unknown as {
+  __kgReader?: { path: string; db: DatabaseSync };
+  __kgResolvedPath?: string;
+  __kgDashboardRoot?: string;
+};
+
 /**
  * 从 start 向上逐级查找 dashboard 根目录（package.json name=kaogong-dashboard）。
  * Next 的 cwd 是 apps/web，因此不能依赖 @kg/db 的 import.meta.url
  * （打包后可能指向 .next/server）。
  */
 export function getDashboardRoot(start: string = process.cwd()): string {
+  const isDefaultStart = start === process.cwd();
+  if (isDefaultStart && g.__kgDashboardRoot) {
+    return g.__kgDashboardRoot;
+  }
+
   let dir = path.resolve(start);
 
   while (true) {
@@ -30,7 +41,10 @@ export function getDashboardRoot(start: string = process.cwd()): string {
         const pkg = JSON.parse(readFileSync(packageFile, "utf8")) as {
           name?: unknown;
         };
-        if (pkg.name === "kaogong-dashboard") return dir;
+        if (pkg.name === "kaogong-dashboard") {
+          if (isDefaultStart) g.__kgDashboardRoot = dir;
+          return dir;
+        }
       } catch {
         // package.json 损坏时继续向上找
       }
@@ -43,11 +57,6 @@ export function getDashboardRoot(start: string = process.cwd()): string {
     dir = parent;
   }
 }
-
-const g = globalThis as unknown as {
-  __kgReader?: { path: string; db: DatabaseSync };
-  __kgResolvedPath?: string;
-};
 
 /**
  * 解析 DB_PATH 为绝对路径。

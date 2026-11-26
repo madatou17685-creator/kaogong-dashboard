@@ -151,6 +151,8 @@ components:
 
 # Design System: 岸标
 
+> **实现对齐说明（2026-11）：** 当前线上界面以 [`apps/web/src/app/globals.css`](src/app/globals.css) 为唯一视觉令牌真源，在暖白画布与双主色基础上采用 **Paper-and-Ink Risograph** 实体纸感规范：标准 1px/2px 实线边框（`border-2 border-line-strong`）、硬边胶印偏移投影（`shadow-card` / `shadow-card-sm`，无柔边渐变阴影与玻璃拟态）、以及 `--riso-butter` / `--riso-coral` / `--riso-cobalt` / `--riso-mint` 等高明度低刺眼点缀色。下文部分早期章节（如 Manila 配色与 2px 直角卡片旧述）仅作设计演进背景参考。
+
 ## Overview
 
 **Creative North Star: "暖白讲义与索引台账 / Warm Alabaster Reading Room"**

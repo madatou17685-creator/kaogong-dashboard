@@ -11,6 +11,7 @@ import {
   getDueReviewQueue,
   getNotebookSnapshot,
   getPracticeLedgerSnapshot,
+  getSuansuanStateJson,
   getSuansuanSummary,
   importAllLearningData,
   importLegacyLocalStorage,
@@ -21,6 +22,7 @@ import {
   recordSuansuanRun,
   redoQuestions,
   saveQuestionDraft,
+  saveSuansuanStateJson,
   saveUserAnnotation,
   saveUserNote,
   setLessonStatus,
@@ -28,6 +30,20 @@ import {
   toggleLessonBookmark,
   toggleQuestionFavorite,
 } from "./learning-repo.ts";
+import {
+  getShenlunEssayStudioSnapshot,
+  getShenlunOverviewSnapshot,
+  getShenlunSmallStudioSnapshot,
+  recordShenlunMicroDrill,
+  saveShenlunEssayWork,
+  saveShenlunSmallWork,
+  setShenlunPref,
+  startShenlunPaperSession,
+  submitShenlunAttempt,
+  upsertShenlunAnnotation,
+  upsertShenlunEssayAsset,
+  upsertShenlunReview,
+} from "./shenlun-repo.ts";
 
 function withTempDb(fn: (dbFile: string) => void): void {
   const dir = mkdtempSync(path.join(tmpdir(), "kg-learning-test-"));
@@ -237,7 +253,7 @@ test("learning-repo: 课节状态、笔记、收藏、书签、批注与训练�
     assert.equal(summaries.dingyi?.notesCount, 1);
 
     const exported = exportAllLearningData(db);
-    assert.equal(exported.schemaVersion, 2);
+    assert.equal(exported.schemaVersion, 3);
     db.close();
   });
 });
@@ -488,5 +504,163 @@ test("learning-repo: suansuan_runs 写入汇总与 JSON v2 备份导出/恢复�
       assert.equal(summaryB.totalCorrect, 9);
       dbB.close();
     });
+  });
+});
+
+test("learning-repo: JSON v3 完整导出/恢复含申论 9 表（不触发 CASCADE 误删）与 suansuan_state", () => {
+  withTempDb((fileA) => {
+    const dbA = openLearningWriter(fileA);
+    const now = 1_760_000_000_000;
+
+    saveSuansuanStateJson(
+      dbA,
+      JSON.stringify({ schemaVersion: 1, sessions: [{ id: "s1" }] }),
+      now,
+    );
+    const session = startShenlunPaperSession(dbA, {
+      paperId: "jiangsu-a-2025",
+      province: "jiangsu-a",
+      examMode: true,
+      durationLimitSec: 9000,
+    });
+    const att = submitShenlunAttempt(dbA, {
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      paperSessionId: session.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "一稿作答正文",
+      charCount: 6,
+      gridCells: 6,
+      elapsedSec: 120,
+    });
+    upsertShenlunReview(dbA, {
+      attemptId: att.id,
+      questionKey: "jiangsu-a-2025/q1",
+      itemKind: "point",
+      itemId: "p1",
+      status: "missed",
+      errorCauses: ["material-miss"],
+      note: "漏掉第二段数据",
+    });
+    upsertShenlunAnnotation(dbA, {
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      materialId: "m1",
+      paragraphId: "m1-p1",
+      startOffset: 0,
+      endOffset: 4,
+      quote: "关键做法",
+      tag: "measure",
+      starred: true,
+    });
+    setShenlunPref(dbA, "province", "jiangsu-a");
+    saveShenlunEssayWork(dbA, {
+      questionKey: "jiangsu-a-2025/q4",
+      drillJson: JSON.stringify({ ok: true }),
+      templateId: "t1",
+      genre: "议论文",
+      slotsJson: JSON.stringify({ title: "题" }),
+    });
+    upsertShenlunEssayAsset(dbA, {
+      kind: "saved_template",
+      title: "母版A",
+      theme: "治理",
+      payloadJson: "{}",
+    });
+    saveShenlunSmallWork(dbA, {
+      questionKey: "jiangsu-a-2025/q1",
+      auditJson: JSON.stringify({ done: true }),
+    });
+    recordShenlunMicroDrill(dbA, {
+      skillKind: "trap-hunt",
+      totalCount: 5,
+      correctCount: 5,
+      payloadJson: "{}",
+    });
+
+    const exported = exportAllLearningData(dbA);
+    assert.equal(exported.schemaVersion, 3);
+    dbA.close();
+
+    withTempDb((fileB) => {
+      const dbB = openLearningWriter(fileB);
+      const res1 = importAllLearningData(dbB, exported);
+      assert.equal(res1.imported.suansuanState, 1);
+      assert.equal(res1.imported.shenlunAttempts, 1);
+      assert.equal(res1.imported.shenlunReviews, 1);
+      assert.equal(res1.imported.shenlunAnnotations, 1);
+      assert.equal(res1.imported.shenlunPaperSessions, 1);
+      assert.equal(res1.imported.shenlunPrefs, 1);
+      assert.equal(res1.imported.shenlunEssayWork, 1);
+      assert.equal(res1.imported.shenlunEssayAssets, 1);
+      assert.equal(res1.imported.shenlunSmallWork, 1);
+      assert.equal(res1.imported.shenlunMicroDrills, 1);
+
+      // 二次重复导入不得因 CASCADE 抹掉 shenlun_reviews
+      const res2 = importAllLearningData(dbB, exported);
+      assert.equal(res2.imported.shenlunAttempts, 1);
+      assert.equal(res2.imported.shenlunReviews, 1);
+
+      const ov = getShenlunOverviewSnapshot(dbB);
+      assert.equal(ov.questions["jiangsu-a-2025/q1"]?.weakItemCount, 1);
+      assert.equal(ov.starredAnnotationsCount, 1);
+      assert.equal(ov.prefs.province, "jiangsu-a");
+      assert.equal(getShenlunEssayStudioSnapshot(dbB).assets.length, 1);
+      assert.equal(getShenlunSmallStudioSnapshot(dbB).microDrills.length, 1);
+      assert.ok(getSuansuanStateJson(dbB)?.valueJson.includes("s1"));
+
+      // 兼容旧版 schemaVersion: 2 备份导入
+      const legacyV2Res = importAllLearningData(dbB, {
+        schemaVersion: 2,
+        courseMeta: [],
+        lessonProgress: [],
+        questionStates: [],
+        questionAttempts: [],
+        userNotes: [],
+        userAnnotations: [],
+        drillRuns: [],
+        suansuanRuns: [],
+      });
+      assert.equal(legacyV2Res.imported.shenlunAttempts, 0);
+      dbB.close();
+    });
+  });
+});
+
+test("learning-repo: getCourseLearningSnapshot 支持按 annotationTargetIds 过滤且空数组返回空批注", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const nonEmptyStrokes = JSON.stringify([
+      { points: [[0.1, 0.1], [0.2, 0.2]], color: "#b54825", width: 0.004 },
+    ]);
+    saveUserAnnotation(db, {
+      courseKey: "shuliang",
+      targetId: "q1",
+      strokesJson: nonEmptyStrokes,
+      aspect: 1.5,
+      at: 1000,
+    });
+    saveUserAnnotation(db, {
+      courseKey: "shuliang",
+      targetId: "q2",
+      strokesJson: nonEmptyStrokes,
+      aspect: 1.5,
+      at: 1001,
+    });
+
+    const filtered = getCourseLearningSnapshot(db, "shuliang", {
+      annotationTargetIds: ["q1", "q1"],
+    });
+    assert.deepEqual(Object.keys(filtered.annotations), ["q1"]);
+
+    const empty = getCourseLearningSnapshot(db, "shuliang", {
+      annotationTargetIds: [],
+    });
+    assert.deepEqual(empty.annotations, {});
+
+    const all = getCourseLearningSnapshot(db, "shuliang");
+    assert.deepEqual(Object.keys(all.annotations).sort(), ["q1", "q2"]);
+    db.close();
   });
 });

@@ -83,6 +83,7 @@ test("today action: 冲刺期且有到期复习 ≥5 题时优先推复习清零
   };
   const primary = pickTodayAction(input);
   assert.equal(primary?.kind, "due-reviews");
+  assert.equal(primary?.href, "/tutorials/practice?mode=due");
 
   const list = pickTodayActions(input);
   assert.equal(list.length, 3);

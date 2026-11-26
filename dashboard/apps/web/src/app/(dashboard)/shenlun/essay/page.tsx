@@ -3,8 +3,8 @@ import { io } from "next/cache";
 import {
   emptyShenlunEssayStudioSnapshot,
   getShenlunEssayStudioSnapshot,
-  getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
+  listShenlunSubmittedQuestionKeys,
 } from "@kg/db";
 import { SHENLUN_ESSAY_DRILLS } from "@kg/tutorial/shenlun-essay-drills";
 import { Panel } from "@/components/panel";
@@ -91,10 +91,7 @@ export default async function ShenlunEssayRoute({
   const { snapshot, initialWorkspace, submittedKeys } = withLearningReader(
     (db) => {
       const snap = getShenlunEssayStudioSnapshot(db);
-      const overview = getShenlunOverviewSnapshot(db);
-      const submitted = Object.entries(overview.questions)
-        .filter(([, q]) => q.submittedCount > 0)
-        .map(([qk]) => qk);
+      const submitted = listShenlunSubmittedQuestionKeys(db);
       const workspace = getShenlunQuestionWorkspaceData(
         db,
         initialQuestion.questionKey,

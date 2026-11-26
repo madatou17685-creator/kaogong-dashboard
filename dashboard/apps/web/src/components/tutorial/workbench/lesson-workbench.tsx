@@ -32,6 +32,10 @@ import {
   useLearningSession,
 } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
+import {
+  readWorkbenchScaleIdx,
+  writeWorkbenchScaleIdx,
+} from "@/lib/workbench-prefs";
 import type { FenbiDiagnosticMetric } from "@/lib/queries/tutorial-workbench-core";
 
 export type WorkbenchMode = "study" | "practice";
@@ -100,6 +104,10 @@ function WorkbenchBody({
   const bookmarked = lessonState?.bookmarked ?? false;
 
   useEffect(() => {
+    setScaleIdx(readWorkbenchScaleIdx(SCALE_STEPS.length, 1));
+  }, []);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requestedTab = params.get("tab");
     const requestedQ = params.get("q");
@@ -141,7 +149,7 @@ function WorkbenchBody({
       style={{ ["--wb-scale" as string]: String(scale) }}
     >
       {/* ── 极简单行粘性工作台顶栏 ─────────────────────────────────── */}
-      <header className="sticky top-0 z-30 -mx-4 border-b border-line bg-canvas/95 px-4 py-2.5 sm:-mx-6 sm:px-6">
+      <header className="sticky top-[60px] z-20 -mx-5 border-b border-line bg-canvas/95 px-5 py-2.5 lg:-mx-10 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* 左：返回课程 + 课节标题 + 状态 */}
           <div className="flex min-w-0 items-center gap-2">
@@ -260,7 +268,11 @@ function WorkbenchBody({
             <button
               type="button"
               onClick={() =>
-                setScaleIdx((idx) => (idx + 1) % SCALE_STEPS.length)
+                setScaleIdx((idx) => {
+                  const next = (idx + 1) % SCALE_STEPS.length;
+                  writeWorkbenchScaleIdx(next);
+                  return next;
+                })
               }
               title="切换正文阅读字号"
               className="hidden rounded-control border border-line bg-surface px-2 py-1 font-mono text-2xs text-muted hover:text-ink sm:inline-flex"

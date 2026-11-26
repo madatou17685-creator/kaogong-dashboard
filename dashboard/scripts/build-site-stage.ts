@@ -112,18 +112,31 @@ function rewriteRefs(raw: string, refs: Set<string>): string {
   });
 }
 
-function latestBackup(): string {
-  if (!existsSync(BACKUP_DIR)) fail(`备份目录不存在：${BACKUP_DIR}`);
-  const candidates = readdirSync(BACKUP_DIR)
-    .filter((name) => /^fenbi-\d{8}-\d{6}\.db$/.test(name))
+function listSortedBackups(prefix: "fenbi" | "learning"): string[] {
+  if (!existsSync(BACKUP_DIR)) return [];
+  const pattern =
+    prefix === "fenbi"
+      ? /^fenbi-\d{8}-\d{6}\.db$/
+      : /^learning-\d{8}-\d{6}\.db$/;
+  return readdirSync(BACKUP_DIR)
+    .filter((name) => pattern.test(name))
     .map((name) => ({
       name,
       mtime: statSync(path.join(BACKUP_DIR, name)).mtimeMs,
     }))
-    .sort((a, b) => b.mtime - a.mtime);
-  const first = candidates[0];
-  if (!first) fail("没有找到 fenbi-*.db 备份");
-  return path.join(BACKUP_DIR, first.name);
+    .sort((a, b) => b.mtime - a.mtime)
+    .map((item) => path.join(BACKUP_DIR, item.name));
+}
+
+function latestBackup(prefix: "fenbi" | "learning" = "fenbi"): string {
+  if (!existsSync(BACKUP_DIR)) fail(`备份目录不存在：${BACKUP_DIR}`);
+  const first = listSortedBackups(prefix)[0];
+  if (!first) fail(`没有找到 ${prefix}-*.db 备份`);
+  return first;
+}
+
+function latestOptionalBackup(prefix: "learning"): string | null {
+  return listSortedBackups(prefix)[0] ?? null;
 }
 
 function readMagic(file: string, length: number): Buffer {
@@ -199,6 +212,24 @@ async function buildContent(): Promise<ModuleStats[]> {
     const bankSrc = path.join(srcDir, "bank");
     if (existsSync(bankSrc)) {
       cpSync(bankSrc, path.join(destDir, "bank"), { recursive: true });
+    }
+
+    // 申论小题方法模型（M63）：Web 从 content/shenlun/method-models/** 读取
+    const methodModelsSrc = path.join(srcDir, "method-models");
+    if (existsSync(methodModelsSrc)) {
+      cpSync(methodModelsSrc, path.join(destDir, "method-models"), {
+        recursive: true,
+      });
+    }
+
+    // 图形推理深化选项解析（IR-08）：避免冷启动编译丢失 644 条逐项解析
+    const optionNotesSrc = path.join(srcDir, "deepening", "option-notes.json");
+    if (existsSync(optionNotesSrc)) {
+      mkdirSync(path.join(destDir, "deepening"), { recursive: true });
+      copyFileSync(
+        optionNotesSrc,
+        path.join(destDir, "deepening", "option-notes.json"),
+      );
     }
 
     const stat: ModuleStats = {
@@ -285,6 +316,24 @@ async function buildContent(): Promise<ModuleStats[]> {
     copyFileSync(src, path.join(suansuanDest, name));
   }
 
+  // 预编译行测 2.0 Lesson IR（content/.ir/**）：同步复制并改写内嵌图片后缀为 .webp
+  const irSrcRoot = path.join(CONTENT_ROOT, ".ir");
+  if (existsSync(irSrcRoot)) {
+    const irDestRoot = path.join(STAGE, "content", ".ir");
+    const irRefs = new Set<string>();
+    for (const file of walkFiles(irSrcRoot)) {
+      const relPath = path.relative(irSrcRoot, file);
+      const destFile = path.join(irDestRoot, relPath);
+      mkdirSync(path.dirname(destFile), { recursive: true });
+      if (file.endsWith(".json")) {
+        const raw = readFileSync(file, "utf8");
+        writeFileSync(destFile, rewriteRefs(raw, irRefs));
+      } else {
+        copyFileSync(file, destFile);
+      }
+    }
+  }
+
   return stats;
 }
 
@@ -335,9 +384,15 @@ function buildStage(): { entryRel: string } {
     cwd: DASHBOARD_ROOT,
     stdio: "inherit",
   });
-  const snapshot = latestBackup();
+  const snapshot = latestBackup("fenbi");
   copyFileSync(snapshot, path.join(STAGE, "data/fenbi.db"));
-  console.log(`  数据库快照：${mb(statSync(snapshot).size)}`);
+  console.log(`  fenbi 数据库快照：${mb(statSync(snapshot).size)}`);
+
+  const learningSnapshot = latestOptionalBackup("learning");
+  if (learningSnapshot) {
+    copyFileSync(learningSnapshot, path.join(STAGE, "data/learning.db"));
+    console.log(`  learning 数据库快照：${mb(statSync(learningSnapshot).size)}`);
+  }
 
   const entryRel = path.relative(STAGE, path.join(serverDir, "server.js"));
   const startSh = `#!/usr/bin/env bash
@@ -352,7 +407,9 @@ export TZ=Asia/Shanghai
 export HOSTNAME=0.0.0.0
 export PORT="\${PORT:-3000}"
 export DB_PATH="$ROOT/data/fenbi.db"
+export KG_LEARNING_DB_PATH="$ROOT/data/learning.db"
 export KG_DASHBOARD_ROOT="$ROOT"
+export KG_READONLY_SITE=1
 
 exec node ${entryRel}
 `;
@@ -407,13 +464,32 @@ function verifyStage(stats: ModuleStats[]): void {
     }
   }
 
-  // 子目录内容（如申论题库）也必须进入 stage，否则线上会显示“题库未构建”
+  // 子目录内容（如申论题库、方法模型、IR 产物）也必须进入 stage
   for (const definition of TUTORIAL_REGISTRY) {
     const srcBank = path.join(CONTENT_ROOT, definition.contentDirName, "bank");
     const destBank = path.join(STAGE, "content", definition.contentDirName, "bank");
     if (existsSync(srcBank) && !existsSync(path.join(destBank, "manifest.json"))) {
       fail(`内容子目录未打包：content/${definition.contentDirName}/bank`);
     }
+    const srcModels = path.join(
+      CONTENT_ROOT,
+      definition.contentDirName,
+      "method-models",
+      "manifest.json",
+    );
+    const destModels = path.join(
+      STAGE,
+      "content",
+      definition.contentDirName,
+      "method-models",
+      "manifest.json",
+    );
+    if (existsSync(srcModels) && !existsSync(destModels)) {
+      fail(`内容子目录未打包：content/${definition.contentDirName}/method-models`);
+    }
+  }
+  if (existsSync(path.join(CONTENT_ROOT, ".ir")) && !existsSync(path.join(STAGE, "content", ".ir"))) {
+    fail("内容子目录未打包：content/.ir");
   }
 
   const files = walkFiles(STAGE);

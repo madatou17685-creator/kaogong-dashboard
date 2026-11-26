@@ -21,10 +21,10 @@
     <string>Asia/Shanghai</string>
     <key>DB_PATH</key>
     <string>__DASHBOARD_ROOT__/data/fenbi.db</string>
-    <key>FENBI_COOKIE_FILE</key>
-    <string>__DASHBOARD_ROOT__/.secrets/cookie.txt</string>
+    <key>KG_LEARNING_DB_PATH</key>
+    <string>__DASHBOARD_ROOT__/data/learning.db</string>
     <key>PATH</key>
-    <string>/opt/homebrew/bin:/Users/faust/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <string>__NPM_BIN_DIR__:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
   </dict>
 
   <key>RunAtLoad</key>

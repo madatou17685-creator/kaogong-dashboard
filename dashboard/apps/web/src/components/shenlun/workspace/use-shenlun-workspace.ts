@@ -64,6 +64,7 @@ export function useShenlunWorkspace(input: {
     scaffoldJson: string | null;
   } | null>(null);
   const timerRef = useRef<number | null>(null);
+  const flushDraftRef = useRef<() => Promise<void>>(async () => {});
 
   const flushDraft = useCallback(async () => {
     const payload = pendingDraftRef.current;
@@ -76,18 +77,20 @@ export function useShenlunWorkspace(input: {
     setSaveState("saving");
     setSaveError(null);
     try {
+      const body = JSON.stringify({
+        action: "saveDraft",
+        questionKey,
+        paperId,
+        paperSessionId: activePaperSession?.id ?? null,
+        questionHash,
+        rubricVersion,
+        ...payload,
+      });
       const res = await fetch("/api/shenlun", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "saveDraft",
-          questionKey,
-          paperId,
-          paperSessionId: activePaperSession?.id ?? null,
-          questionHash,
-          rubricVersion,
-          ...payload,
-        }),
+        body,
+        ...(body.length <= 60_000 ? { keepalive: true } : {}),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = (await res.json()) as { draft?: ShenlunAttemptRecord };
@@ -98,6 +101,10 @@ export function useShenlunWorkspace(input: {
       setSaveError(err instanceof Error ? err.message : "草稿保存失败");
     }
   }, [activePaperSession?.id, paperId, questionHash, questionKey, rubricVersion]);
+
+  useEffect(() => {
+    flushDraftRef.current = flushDraft;
+  }, [flushDraft]);
 
   const scheduleDraftSave = useCallback(
     (payload: {
@@ -123,20 +130,24 @@ export function useShenlunWorkspace(input: {
   useEffect(() => {
     const onHide = () => {
       if (document.visibilityState === "hidden") {
-        void flushDraft();
+        void flushDraftRef.current();
       }
     };
     const onPageHide = () => {
-      void flushDraft();
+      void flushDraftRef.current();
     };
     document.addEventListener("visibilitychange", onHide);
     window.addEventListener("pagehide", onPageHide);
     return () => {
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onPageHide);
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      void flushDraftRef.current();
     };
-  }, [flushDraft]);
+  }, []);
 
   const submitAttempt = useCallback(
     async (payload: {
@@ -210,9 +221,13 @@ export function useShenlunWorkspace(input: {
             ...payload,
           }),
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          throw new Error(`自评保存失败（HTTP ${res.status}）`);
+        }
         const json = (await res.json()) as { review?: ShenlunReviewRecord };
-        if (!json.review) return;
+        if (!json.review) {
+          throw new Error("自评响应缺失 review 数据");
+        }
         const saved = json.review;
         setReviewsByAttempt((prev) => {
           const list = prev[saved.attemptId] ?? [];
@@ -221,8 +236,11 @@ export function useShenlunWorkspace(input: {
           );
           return { ...prev, [saved.attemptId]: [...next, saved] };
         });
-      } catch {
-        // ignore transient errors
+        setSaveState("saved");
+        setSaveError(null);
+      } catch (err) {
+        setSaveState("error");
+        setSaveError(err instanceof Error ? err.message : "自评保存失败");
       }
     },
     [questionKey],

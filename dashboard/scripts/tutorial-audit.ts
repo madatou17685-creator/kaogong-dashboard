@@ -21,30 +21,39 @@ const AUDITORS: Record<string, string> = {
   xingshi: "audit-xingshi.ts",
   lunzheng: "audit-lunzheng.ts",
   tuxing: "audit-tuxing.ts",
+  shuliang: "audit-shuliang.ts",
+  yituowu: "audit-yituowu.ts",
 };
+
+function printUsage(): void {
+  console.log(
+    [
+      "用法：npm run tutorial:audit -- --tutorial <key> [--check]",
+      "",
+      "  yanyu     复制/审计 14 个笔记 PDF，渲染试点页 + Vision OCR",
+      "  xingshi   提取形式逻辑 PDF（印刷层/手写层/荧光笔）+ 250dpi 原稿",
+      "  lunzheng  提取论证逻辑 p1–200（题面/红色笔迹）+ 250dpi 原稿",
+      "  tuxing    审计/渲染图形推理 PDF 原稿",
+      "  shuliang  复制/审计数量关系 17 份 PDF + 250dpi 原稿与 OCR",
+      "  yituowu   审计/提取一拖五分析推理 PDF 原稿与结构清单",
+    ].join("\n"),
+  );
+}
 
 function main(): void {
   const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    printUsage();
+    return;
+  }
   const index = args.findIndex((arg) => arg === "--tutorial");
   const key = index >= 0 ? args[index + 1] : null;
 
   if (!key) {
     console.error(
-      "用法：npm run tutorial:audit -- --tutorial <yanyu|xingshi|lunzheng> [--check]",
+      `用法：npm run tutorial:audit -- --tutorial <${Object.keys(AUDITORS).join("|")}> [--check]`,
     );
     process.exitCode = 1;
-    return;
-  }
-  if (key === "--help" || key === "-h") {
-    console.log(
-      [
-        "用法：npm run tutorial:audit -- --tutorial <yanyu|xingshi|lunzheng>",
-        "",
-        "  yanyu     复制/审计 14 个笔记 PDF，渲染试点页 + Vision OCR",
-        "  xingshi   提取形式逻辑 PDF（印刷层/手写层/荧光笔）+ 250dpi 原稿",
-        "  lunzheng  提取论证逻辑 p1–200（题面/红色笔迹）+ 250dpi 原稿",
-      ].join("\n"),
-    );
     return;
   }
 

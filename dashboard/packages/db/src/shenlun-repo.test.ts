@@ -11,10 +11,12 @@ import {
   finishShenlunPaperSession,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
+  getShenlunPaperQuestionStages,
   getShenlunQuestionWorkspaceData,
   getShenlunSmallStudioSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
+  listShenlunSubmittedQuestionKeys,
   migrateLegacyShenlunLocalStorage,
   recordShenlunMicroDrill,
   saveShenlunDraft,
@@ -335,6 +337,22 @@ test("small studio v5 work, micro drills, and expectedItemCounts stage guard", (
       expectedItemCounts: { "jiangsu-a-2025/q1": 5 },
     });
     assert.equal(ovWithExpect.questions["jiangsu-a-2025/q1"]?.stage, "reviewing");
+
+    // 轻查询与显式列投影总览一致性
+    saveShenlunDraft(db, {
+      questionKey: "jiangsu-a-2025/q2",
+      paperId: "jiangsu-a-2025",
+      inputMedium: "keyboard",
+      answerText: "草稿正文",
+      charCount: 4,
+      gridCells: 4,
+      elapsedSec: 15,
+    });
+    assert.deepEqual(listShenlunSubmittedQuestionKeys(db), ["jiangsu-a-2025/q1"]);
+    assert.deepEqual(getShenlunPaperQuestionStages(db, "jiangsu-a-2025"), {
+      "jiangsu-a-2025/q1": "submitted",
+      "jiangsu-a-2025/q2": "draft",
+    });
 
     db.close();
   } finally {

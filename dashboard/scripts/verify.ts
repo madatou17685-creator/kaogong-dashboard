@@ -58,6 +58,69 @@ import {
   ziliaofenxiEnhancementGroup,
 } from "./checks/tutorial.ts";
 
+const ALL_GROUPS: readonly CheckGroup[] = [
+  frozenGroup,
+  reportGroup,
+  historyGroup,
+  sessionGroup,
+  answersGroup,
+  snapshotGroup,
+  errorsGroup,
+  invariantsGroup,
+  collectorGroup,
+  retryGroup,
+  metricsGroup,
+  m4Group,
+  m5Group,
+  webGroup,
+  uiGroup,
+  tutorialGroup,
+  yanyuGroup,
+  xingshiGroup,
+  lunzhengGroup,
+  tuxingGroup,
+  shuliangGroup,
+  dingyiGroup,
+  yituowuGroup,
+  irGroup,
+  tutorialWorkbenchGroup,
+  tutorialPracticeGroup,
+  shenlun2Group,
+  m15Group,
+  suansuanGroup,
+  ziliaofenxiEnhancementGroup,
+];
+
+function formatVerifyHelp(): string {
+  const counts = ALL_GROUPS.map((g) => `${g.prefix} ${g.checks.length}`).join(" / ");
+  const total = ALL_GROUPS.reduce((sum, g) => sum + g.checks.length, 0);
+  return [
+    "用法：npm run verify [-- --mode=<all|frozen|live>] [--only=<pattern>] [--allow-skip=<组前缀>] [--json]",
+    "",
+    "  --mode=all           先跑 frozen fixture，再跑 live（默认）",
+    "  --mode=frozen        只跑 FRZ-01..05（/tmp 合成库，不碰生产库）",
+    "  --mode=live          只跑生产库/实时接口不变量（不跑 FRZ）",
+    "  --only=RPT           只跑报告组",
+    "  --only=RPT-03        只跑单条",
+    "  --only=!RTY          排除重试组",
+    "  --only=RPT,SES       跑两组",
+    "  --only=RPT,!RPT-03   报告组但排除 03",
+    "  --only=FRZ           只跑 frozen fixture 组",
+    "  --only=WB,PR,IR      只跑新教程工作台 / 错题本 / IR 组",
+    "  --only=DY,YTW        只跑定义判断 / 一拖五组",
+    "  --only=SL2           只跑申论 2.0 组",
+    "  --only=COL           只跑采集载荷完整性闸门组",
+    "  --only=UI            只跑前端不变量组",
+    "  --only=SS            只跑速算练习题库组",
+    "  --allow-skip=TUT,YAN 显式放行内容组的 skipped；默认 skipped 不算通过",
+    "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
+    "",
+    "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
+    "",
+    `分组（${ALL_GROUPS.length} 组）：${counts} = ${total}`,
+  ].join("\n");
+}
+
 // ---------------------------------------------------------------------------
 // 参数解析
 // ---------------------------------------------------------------------------
@@ -111,34 +174,7 @@ function parseArgs(argv: string[]): Args {
       args.allowSkip = parseAllowSkip(argv[i + 1]);
       i += 1;
     } else if (a === "--help" || a === "-h") {
-      console.log(
-        [
-          "用法：npm run verify [-- --mode=<all|frozen|live>] [--only=<pattern>] [--allow-skip=<组前缀>] [--json]",
-          "",
-          "  --mode=all           先跑 frozen fixture，再跑 live（默认）",
-          "  --mode=frozen        只跑 FRZ-01..05（/tmp 合成库，不碰生产库）",
-          "  --mode=live          只跑生产库/实时接口不变量（不跑 FRZ）",
-          "  --only=RPT           只跑报告组（9 条）",
-          "  --only=RPT-03        只跑单条",
-          "  --only=!RTY          排除重试组（RTY 5 条）",
-          "  --only=RPT,SES       跑两组",
-          "  --only=RPT,!RPT-03   报告组但排除 03（8 条）",
-          "  --only=FRZ           只跑 frozen fixture 组（5 条）",
-          "  --only=SLH           只跑申论学习中心组（5 条）",
-          "  --only=SBL           只跑申论题库组（11 条）",
-          "  --only=SLX           只跑申论体验组（11 条）",
-          "  --only=SLA           只跑申论给定资料批注组（4 条）",
-          "  --only=COL           只跑采集载荷完整性闸门组（12 条）",
-          "  --only=UI            只跑前端不变量组（7 条）",
-          "  --only=SS            只跑速算练习题库组（14 条）",
-          "  --allow-skip=TUT,YAN 显式放行内容组的 skipped；默认 skipped 不算通过",
-          "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
-          "",
-          "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
-          "",
-          "分组：FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 25 / LUN 24 / TX 33 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 440",
-        ].join("\n"),
-      );
+      console.log(formatVerifyHelp());
       process.exit(0);
     } else {
       throw new Error(`未知参数：${a}`);
@@ -264,41 +300,8 @@ function cleanupFileDb(file: string): void {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
-  const allGroups: readonly CheckGroup[] = [
-    frozenGroup,
-    reportGroup,
-    historyGroup,
-    sessionGroup,
-    answersGroup,
-    snapshotGroup,
-    errorsGroup,
-    invariantsGroup,
-    collectorGroup,
-    retryGroup,
-    metricsGroup,
-    m4Group,
-    m5Group,
-    webGroup,
-    uiGroup,
-    tutorialGroup,
-    yanyuGroup,
-    xingshiGroup,
-    lunzhengGroup,
-    tuxingGroup,
-    shuliangGroup,
-    dingyiGroup,
-    yituowuGroup,
-    irGroup,
-    tutorialWorkbenchGroup,
-    tutorialPracticeGroup,
-    shenlun2Group,
-    m15Group,
-    suansuanGroup,
-    ziliaofenxiEnhancementGroup,
-  ];
-
   // 先按 mode 过滤，再按 --only 过滤（任务书 §4.1）。
-  const groups = filterGroups(filterGroupsByMode(allGroups, args.mode), args.only);
+  const groups = filterGroups(filterGroupsByMode(ALL_GROUPS, args.mode), args.only);
   if (groups.length === 0) {
     const msg =
       `--mode=${args.mode}` +

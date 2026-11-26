@@ -32,6 +32,7 @@ import {
   type ShenlunReviewStatus,
 } from "@kg/db";
 import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import { isReadonlySite } from "@/lib/readonly-site";
 import { isSameOrigin } from "@/lib/same-origin";
 import { withLearningReader, withLearningWriter } from "@/lib/learning-db";
 import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
@@ -242,6 +243,13 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (isReadonlySite()) {
+    return Response.json(
+      { error: "只读展示模式已禁用写入" },
+      { status: 403, headers: NO_STORE },
+    );
+  }
+
   if (!isSameOrigin(request)) {
     return Response.json(
       { error: "仅允许同源请求" },

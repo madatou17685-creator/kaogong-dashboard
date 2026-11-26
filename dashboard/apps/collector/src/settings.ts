@@ -75,11 +75,11 @@ function toNumber(value: unknown): number | null {
   return null;
 }
 
-function normalizeExamDate(value: unknown): string | null {
-  if (value === null || value === undefined) return null;
-  if (typeof value !== "string") return null;
+function normalizeExamDate(value: unknown): { ok: true; value: string | null } | { ok: false } {
+  if (value === null || value === undefined) return { ok: true, value: null };
+  if (typeof value !== "string") return { ok: false };
   const trimmed = value.trim();
-  return trimmed === "" ? null : trimmed;
+  return { ok: true, value: trimmed === "" ? null : trimmed };
 }
 
 function fail(message: string, module = "form"): WriterFail {
@@ -89,10 +89,18 @@ function fail(message: string, module = "form"): WriterFail {
   };
 }
 
+const MAX_STDIN_BYTES = 64 * 1024;
+
 async function readStdin(): Promise<string> {
   const chunks: Buffer[] = [];
+  let totalBytes = 0;
   for await (const chunk of process.stdin) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    totalBytes += buf.byteLength;
+    if (totalBytes > MAX_STDIN_BYTES) {
+      throw new Error(`请求体过大（超过 ${MAX_STDIN_BYTES} 字节）`);
+    }
+    chunks.push(buf);
   }
   return Buffer.concat(chunks).toString("utf8");
 }
@@ -104,6 +112,12 @@ function updateBlueprint(
   const blueprint = loadActiveBlueprint(db);
   if (!Array.isArray(payload.modules)) {
     return fail("modules 必须是数组");
+  }
+
+  for (const raw of payload.modules) {
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+      return fail("modules 项格式无效");
+    }
   }
 
   const input: BlueprintEditInput[] = payload.modules.map((raw) => {
@@ -179,8 +193,8 @@ function updateExamDate(
   payload: RawPayload,
 ): WriterOk | WriterFail {
   const blueprint = loadActiveBlueprint(db);
-  const examDate = normalizeExamDate(payload.examDate);
-  if (!isValidExamDate(examDate)) {
+  const parsedDate = normalizeExamDate(payload.examDate);
+  if (!parsedDate.ok || !isValidExamDate(parsedDate.value)) {
     return {
       ok: false,
       errors: [
@@ -192,6 +206,7 @@ function updateExamDate(
       ],
     };
   }
+  const examDate = parsedDate.value;
 
   withTransaction(db, () => {
     const result = db
@@ -248,24 +263,69 @@ async function main(): Promise<void> {
     return;
   }
 
-  let payload: RawPayload;
+  let parsedRaw: unknown;
   try {
-    payload = JSON.parse(await readStdin()) as RawPayload;
-  } catch {
-    emit(fail("请求不是合法 JSON"));
+    parsedRaw = JSON.parse(await readStdin()) as unknown;
+  } catch (error) {
+    emit(
+      fail(
+        error instanceof Error && error.message.includes("请求体过大")
+          ? error.message
+          : "请求不是合法 JSON",
+      ),
+    );
     return;
   }
 
+  if (
+    typeof parsedRaw !== "object" ||
+    parsedRaw === null ||
+    Array.isArray(parsedRaw)
+  ) {
+    emit(fail("请求必须为 JSON 对象"));
+    return;
+  }
+  const payload = parsedRaw as RawPayload;
+
   const db = openWriter();
+  let activeRunId: number | null = null;
+  let closed = false;
+  const closeDbOnce = (): void => {
+    if (closed) return;
+    closed = true;
+    db.close();
+  };
+  const onSigterm = (): void => {
+    if (activeRunId !== null && !closed) {
+      try {
+        finishRun(
+          db,
+          activeRunId,
+          "failed",
+          0,
+          1,
+          "settings writer terminated (SIGTERM)",
+        );
+      } catch {
+        // 信号退出前尽力释放锁
+      }
+    }
+    closeDbOnce();
+    process.exit(143);
+  };
+  process.once("SIGTERM", onSigterm);
+
   try {
     // settings 也是写命令：与采集共用同一把锁。
     // web 端是同步等待子进程的（10s 超时），所以**不排队**：
     // 拿不到锁就用结构化错误快速返回，退出码 0，让 web 显示「稍后再试」。
     const runId = beginRun(db, "settings");
+    activeRunId = runId;
     const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
     if (blockedBy !== null) {
       const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
       finishRun(db, runId, "locked", 0, 0, message);
+      activeRunId = null;
       emit(fail("采集正在进行，请稍后再试"), 0);
       return;
     }
@@ -293,6 +353,7 @@ async function main(): Promise<void> {
         1,
         e instanceof Error ? e.message : String(e),
       );
+      activeRunId = null;
       throw e;
     }
 
@@ -306,9 +367,11 @@ async function main(): Promise<void> {
         ? null
         : result.errors.map((item) => item.message).join("；").slice(0, 500),
     );
+    activeRunId = null;
     emit(result);
   } finally {
-    db.close();
+    process.off("SIGTERM", onSigterm);
+    closeDbOnce();
   }
 }
 

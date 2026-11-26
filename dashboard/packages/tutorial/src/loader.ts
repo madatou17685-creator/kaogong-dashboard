@@ -6,9 +6,10 @@
  *  - pages/{pageId}.json 决定哪些页**实际存在**
  * 缺失页从目录中过滤掉，不产生 404；不伪造空页。
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readJsonCached, readValidatedJsonCached } from "./json-cache.ts";
 import type {
   RawOutline,
   RawOutlinePage,
@@ -59,13 +60,19 @@ export interface TutorialIndex {
 }
 
 function readJsonFile(filePath: string): unknown {
-  if (!existsSync(filePath)) return null;
-  try {
-    return JSON.parse(readFileSync(filePath, "utf8"));
-  } catch {
-    return null;
-  }
+  return readJsonCached(filePath);
 }
+
+interface TutorialIndexCacheEntry {
+  outlineMtimeMs: number;
+  outlineSize: number;
+  manifestMtimeMs: number;
+  manifestSize: number;
+  pagesDirMtimeMs: number;
+  value: TutorialIndex;
+}
+
+const tutorialIndexCache = new Map<string, TutorialIndexCacheEntry>();
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -104,8 +111,40 @@ export function listAvailablePageIds(
 export function loadTutorialIndex(
   contentDir = DEFAULT_CONTENT_DIR,
 ): TutorialIndex | null {
+  const outlinePath = path.join(contentDir, "outline.json");
+  const manifestPath = path.join(contentDir, "manifest.json");
+  const pagesDir = path.join(contentDir, "pages");
+  const outlineStat = statSync(outlinePath, { throwIfNoEntry: false });
+  if (!outlineStat) {
+    tutorialIndexCache.delete(contentDir);
+    return null;
+  }
+  const manifestStat = statSync(manifestPath, { throwIfNoEntry: false });
+  const pagesDirStat = statSync(pagesDir, { throwIfNoEntry: false });
+
+  const outlineMtimeMs = outlineStat.mtimeMs;
+  const outlineSize = outlineStat.size;
+  const manifestMtimeMs = manifestStat?.mtimeMs ?? -1;
+  const manifestSize = manifestStat?.size ?? -1;
+  const pagesDirMtimeMs = pagesDirStat?.mtimeMs ?? -1;
+
+  const cached = tutorialIndexCache.get(contentDir);
+  if (
+    cached &&
+    cached.outlineMtimeMs === outlineMtimeMs &&
+    cached.outlineSize === outlineSize &&
+    cached.manifestMtimeMs === manifestMtimeMs &&
+    cached.manifestSize === manifestSize &&
+    cached.pagesDirMtimeMs === pagesDirMtimeMs
+  ) {
+    return cached.value;
+  }
+
   const outline = readOutline(contentDir);
-  if (!outline) return null;
+  if (!outline) {
+    tutorialIndexCache.delete(contentDir);
+    return null;
+  }
 
   const available = new Set(listAvailablePageIds(contentDir));
   const pages = outline.pages
@@ -127,7 +166,7 @@ export function loadTutorialIndex(
     ? outline.defaultPageId
     : (pages[0]?.id ?? outline.defaultPageId);
 
-  return {
+  const index: TutorialIndex = {
     tutorial: outline.tutorial,
     defaultPageId,
     pages,
@@ -138,42 +177,61 @@ export function loadTutorialIndex(
     manifest,
     fetchedAt: manifest?.fetchedAt ?? null,
   };
+  tutorialIndexCache.set(contentDir, {
+    outlineMtimeMs,
+    outlineSize,
+    manifestMtimeMs,
+    manifestSize,
+    pagesDirMtimeMs,
+    value: index,
+  });
+  return index;
 }
 
 export function loadTutorialPage(
   pageId: string,
   contentDir = DEFAULT_CONTENT_DIR,
-): RawPage | null {  if (!/^[a-z0-9][a-z0-9-]*$/i.test(pageId)) return null;
+): RawPage | null {
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(pageId)) return null;
 
-  const raw = readJsonFile(path.join(contentDir, "pages", `${pageId}.json`));
-  if (!isRecord(raw)) return null;
-  if (raw.id !== pageId || !Array.isArray(raw.blocks)) return null;
+  const filePath = path.join(contentDir, "pages", `${pageId}.json`);
+  const res = readValidatedJsonCached<RawPage>(filePath, (raw) => {
+    if (!isRecord(raw) || raw.id !== pageId || !Array.isArray(raw.blocks)) {
+      return { ok: false, error: "invalid tutorial page" };
+    }
+    const page = raw as unknown as RawPage;
+    const overrides = SECTION_NAV_OVERRIDES[pageId];
+    if (!overrides || !page.sectionNav) {
+      return { ok: true, value: page };
+    }
 
-  const page = raw as unknown as RawPage;
-  const overrides = SECTION_NAV_OVERRIDES[pageId];
-  if (!overrides || !page.sectionNav) return page;
+    const blockIds = new Set(page.blocks.map((block) => block.id));
+    const fallback =
+      page.blocks.find((block) => block.type === "section-heading")?.id ??
+      page.blocks[0]?.id ??
+      page.sectionNav.items[0]?.targetBlockId;
 
-  const blockIds = new Set(page.blocks.map((block) => block.id));
-  const fallback =
-    page.blocks.find((block) => block.type === "section-heading")?.id ??
-    page.blocks[0]?.id ??
-    page.sectionNav.items[0]?.targetBlockId;
+    return {
+      ok: true,
+      value: {
+        ...page,
+        sectionNav: {
+          ...page.sectionNav,
+          items: page.sectionNav.items.map((item) => {
+            const mapped = overrides[item.targetBlockId] ?? item.targetBlockId;
+            const targetBlockId = blockIds.has(mapped)
+              ? mapped
+              : blockIds.has(item.targetBlockId)
+                ? item.targetBlockId
+                : (fallback ?? item.targetBlockId);
+            return { ...item, targetBlockId };
+          }),
+        },
+      },
+    };
+  });
 
-  return {
-    ...page,
-    sectionNav: {
-      ...page.sectionNav,
-      items: page.sectionNav.items.map((item) => {
-        const mapped = overrides[item.targetBlockId] ?? item.targetBlockId;
-        const targetBlockId = blockIds.has(mapped)
-          ? mapped
-          : blockIds.has(item.targetBlockId)
-            ? item.targetBlockId
-            : (fallback ?? item.targetBlockId);
-        return { ...item, targetBlockId };
-      }),
-    },
-  };
+  return res.kind === "ok" ? res.value : null;
 }
 
 /** 按注册表 key 读取；未知 key 返回 null（页面 notFound） */

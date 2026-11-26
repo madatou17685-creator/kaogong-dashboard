@@ -35,9 +35,17 @@ interface SearchDoc {
   blockId: string;
   blockType: string | null;
   text: string;
+  textLower: string;
   source: "note" | "scan";
   match: TutorialSearchMatch;
   href?: string;
+}
+
+function makeSearchDoc(doc: Omit<SearchDoc, "textLower">): SearchDoc {
+  return {
+    ...doc,
+    textLower: doc.text.toLocaleLowerCase(),
+  };
 }
 
 const EXCLUDED_KEYS = new Set([
@@ -188,32 +196,36 @@ function irSearchDocs(
       .replace(/\s+/g, " ")
       .trim();
 
-    docs.push({
-      pageId: lesson.lessonId,
-      pageTitle: lesson.title,
-      blockId: lesson.teachBlocks[0]?.id ?? "top",
-      blockType: null,
-      text: titleParts,
-      source: "note",
-      match: "title",
-      href: `${basePath}/${lesson.lessonId}`,
-    });
+    docs.push(
+      makeSearchDoc({
+        pageId: lesson.lessonId,
+        pageTitle: lesson.title,
+        blockId: lesson.teachBlocks[0]?.id ?? "top",
+        blockType: null,
+        text: titleParts,
+        source: "note",
+        match: "title",
+        href: `${basePath}/${lesson.lessonId}`,
+      }),
+    );
 
     for (const block of lesson.teachBlocks) {
       const parts: string[] = [];
       collectText(block, parts, undefined, INTERACTIVE_SKIP_KEYS);
       const text = parts.join(" ").replace(/\s+/g, " ").trim();
       if (text.length > 0) {
-        docs.push({
-          pageId: lesson.lessonId,
-          pageTitle: lesson.title,
-          blockId: block.id,
-          blockType: block.type,
-          text,
-          source: "note",
-          match: "stem",
-          href: `${basePath}/${lesson.lessonId}#ir-block-${block.id}`,
-        });
+        docs.push(
+          makeSearchDoc({
+            pageId: lesson.lessonId,
+            pageTitle: lesson.title,
+            blockId: block.id,
+            blockType: block.type,
+            text,
+            source: "note",
+            match: "stem",
+            href: `${basePath}/${lesson.lessonId}#ir-block-${block.id}`,
+          }),
+        );
       }
     }
 
@@ -232,16 +244,18 @@ function irSearchDocs(
       );
       const stemText = stemParts.join(" ").replace(/\s+/g, " ").trim();
       if (stemText.length > 0) {
-        docs.push({
-          pageId: lesson.lessonId,
-          pageTitle: lesson.title,
-          blockId: q.id,
-          blockType: "example-reveal",
-          text: stemText,
-          source: "note",
-          match: "stem",
-          href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
-        });
+        docs.push(
+          makeSearchDoc({
+            pageId: lesson.lessonId,
+            pageTitle: lesson.title,
+            blockId: q.id,
+            blockType: "example-reveal",
+            text: stemText,
+            source: "note",
+            match: "stem",
+            href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
+          }),
+        );
       }
 
       const analysisParts: string[] = [];
@@ -249,31 +263,35 @@ function irSearchDocs(
       collectText(q.analysisSupplements, analysisParts);
       const analysisStr = analysisParts.join(" ").replace(/\s+/g, " ").trim();
       if (analysisStr.length > 0) {
-        docs.push({
-          pageId: lesson.lessonId,
-          pageTitle: lesson.title,
-          blockId: q.id,
-          blockType: "example-reveal",
-          text: analysisStr,
-          source: "note",
-          match: "analysis",
-          href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
-        });
+        docs.push(
+          makeSearchDoc({
+            pageId: lesson.lessonId,
+            pageTitle: lesson.title,
+            blockId: q.id,
+            blockType: "example-reveal",
+            text: analysisStr,
+            source: "note",
+            match: "analysis",
+            href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
+          }),
+        );
       }
     }
 
     for (const page of lesson.sourcePages) {
       if (page.ocrText.trim().length > 0) {
-        docs.push({
-          pageId: lesson.lessonId,
-          pageTitle: lesson.title,
-          blockId: page.id,
-          blockType: "pdf-page",
-          text: page.ocrText,
-          source: "scan",
-          match: "scan",
-          href: `${basePath}/${lesson.lessonId}`,
-        });
+        docs.push(
+          makeSearchDoc({
+            pageId: lesson.lessonId,
+            pageTitle: lesson.title,
+            blockId: page.id,
+            blockType: "pdf-page",
+            text: page.ocrText,
+            source: "scan",
+            match: "scan",
+            href: `${basePath}/${lesson.lessonId}`,
+          }),
+        );
       }
     }
   }
@@ -298,15 +316,17 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
     const page = loadTutorialPage(pageMeta.id, contentDir);
     if (!page) continue;
 
-    docs.push({
-      pageId: page.id,
-      pageTitle: page.title,
-      blockId: page.blocks[0]?.id ?? "",
-      blockType: null,
-      text: pageText(page),
-      source: "note",
-      match: "title",
-    });
+    docs.push(
+      makeSearchDoc({
+        pageId: page.id,
+        pageTitle: page.title,
+        blockId: page.blocks[0]?.id ?? "",
+        blockType: null,
+        text: pageText(page),
+        source: "note",
+        match: "title",
+      }),
+    );
 
     for (const block of page.blocks) {
       // 全卷复盘块的 questions[].points 是评分点标签；提交前不进入搜索索引。
@@ -317,15 +337,17 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
             ? String((block as { ocrText?: string }).ocrText)
             : "";
         if (ocrText.trim().length > 0) {
-          docs.push({
-            pageId: page.id,
-            pageTitle: page.title,
-            blockId: block.id,
-            blockType: block.type,
-            text: ocrText,
-            source: "scan",
-            match: "scan",
-          });
+          docs.push(
+            makeSearchDoc({
+              pageId: page.id,
+              pageTitle: page.title,
+              blockId: block.id,
+              blockType: block.type,
+              text: ocrText,
+              source: "scan",
+              match: "scan",
+            }),
+          );
         }
         continue;
       }
@@ -337,27 +359,31 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
           : ANALYSIS_KEYS;
       const text = collectBlockText(block, skipKeys);
       if (text.length > 0) {
-        docs.push({
-          pageId: page.id,
-          pageTitle: page.title,
-          blockId: block.id,
-          blockType: block.type,
-          text,
-          source: "note",
-          match: "stem",
-        });
+        docs.push(
+          makeSearchDoc({
+            pageId: page.id,
+            pageTitle: page.title,
+            blockId: block.id,
+            blockType: block.type,
+            text,
+            source: "note",
+            match: "stem",
+          }),
+        );
       }
       const analysis = analysisText(block);
       if (analysis.length > 0) {
-        docs.push({
-          pageId: page.id,
-          pageTitle: page.title,
-          blockId: block.id,
-          blockType: block.type,
-          text: analysis,
-          source: "note",
-          match: "analysis",
-        });
+        docs.push(
+          makeSearchDoc({
+            pageId: page.id,
+            pageTitle: page.title,
+            blockId: block.id,
+            blockType: block.type,
+            text: analysis,
+            source: "note",
+            match: "analysis",
+          }),
+        );
       }
     }
   }
@@ -417,8 +443,7 @@ export function searchTutorial({
     definition.basePath,
     contentDir,
   )) {
-    const haystack = doc.text.toLocaleLowerCase();
-    const index = haystack.indexOf(needle);
+    const index = doc.textLower.indexOf(needle);
     if (index === -1) continue;
 
     const key = `${doc.pageId}#${doc.blockId}`;
@@ -438,11 +463,9 @@ export function searchTutorial({
       match: doc.match,
       ...(doc.href ? { href: doc.href } : {}),
     });
-
-    if (results.length >= limit) break;
   }
 
-  return results;
+  return dedupeAndRankSearchHits(results, limit);
 }
 
 /**

@@ -782,7 +782,7 @@ export function SuansuanHome({
         title="资料分析高频速算无限练"
         description="按真题高频场景动态生成：截位直除、间隔增长率、混合增长率、两期比重差；完成后自动记录至 learning.db。"
       >
-        <InfiniteDrillPanel />
+        <InfiniteDrillPanel onRunSynced={() => router.refresh()} />
       </Panel>
 
       <Panel

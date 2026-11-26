@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     agentUpgrade: "security",
+    serverActions: {
+      allowedOrigins: [
+        "*.ts.net",
+        "127.0.0.1:3108",
+        "localhost:3108",
+        "127.0.0.1:3107",
+        "localhost:3107",
+      ],
+    },
   },
   turbopack: {
     rules: {

@@ -138,7 +138,7 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
     actions.push({
       kind: "due-reviews",
       eyebrow: "今日建议",
-      href: "/tutorials",
+      href: "/tutorials/practice?mode=due",
       title: `清零 ${formatInt(dueCount)} 道到期复习题`,
       detail: sprintMode
         ? `距考仅 ${input.daysLeft} 天：先盲测到期错题再学新内容，提分最稳。`

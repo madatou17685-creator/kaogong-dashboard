@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { AlertTriangle, Info, Tags } from "lucide-react";
+import { AlertTriangle, Tags } from "lucide-react";
 import { SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
+import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { WeaknessSubnav } from "@/components/section-subnav";
 import { EmptyState, Skeleton } from "@/components/states";
 import { ButtonLink } from "@/components/ui/button";
@@ -48,15 +49,10 @@ function Header() {
 /** 口径提示条：常驻，不可关闭 */
 function ScopeNotice() {
   return (
-    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
-      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
-      <p>
-        <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">·</span>
-        负债按 <code className="font-mono text-xs">wrong_questions</code>{" "}
-        去重；聚类按接口叶子标签多标签计数。两者不是同一个分母。
-      </p>
-    </div>
+    <SharedScopeNotice>
+      负债按 <code className="font-mono text-xs">wrong_questions</code>{" "}
+      去重；聚类按接口叶子标签多标签计数。两者不是同一个分母。
+    </SharedScopeNotice>
   );
 }
 
@@ -402,6 +398,32 @@ async function ErrorsContent() {
       <Header />
       <WeaknessSubnav />
       <ScopeNotice />
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3.5 py-2.5 text-xs">
+        <span className="text-muted">
+          跨模块复盘（<span className="font-medium text-ink">独立口径</span>
+          ，不与粉笔错题混算）
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/tutorials/notebook"
+            className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            行测教程错题与 SRS →
+          </Link>
+          <Link
+            href="/tutorials/practice?mode=due"
+            className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            行测到期复习 →
+          </Link>
+          <Link
+            href="/shenlun/review"
+            className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            申论错因档案 →
+          </Link>
+        </div>
+      </div>
 
       <StatRibbon label="错题负债指标" columns={3}>
         <Stat

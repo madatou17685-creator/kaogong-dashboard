@@ -120,33 +120,47 @@ export function ReviewCenterView({
       title="复盘与积累本"
       description="面向全 43 道真题的统一 6 类错因诊断档案，与个人材料摘录 / 规范词转化本。"
       actions={
-        <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
-          <button
-            type="button"
-            onClick={() => setTab("errors")}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
-              tab === "errors"
-                ? "bg-surface text-mark"
-                : "text-muted hover:text-ink",
-            )}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
+            <button
+              type="button"
+              onClick={() => setTab("errors")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
+                tab === "errors"
+                  ? "bg-surface text-mark"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <Wrench className="size-3" />
+              错因档案 ({errorItems.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("notebook")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
+                tab === "notebook"
+                  ? "bg-surface text-mark"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <BookMarked className="size-3" />
+              摘录与规范词 ({starredAnnotations.length})
+            </button>
+          </div>
+          <Link
+            href="/errors"
+            className="rounded-control border border-line bg-surface px-2.5 py-1 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
-            <Wrench className="size-3" />
-            错因档案 ({errorItems.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("notebook")}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
-              tab === "notebook"
-                ? "bg-surface text-mark"
-                : "text-muted hover:text-ink",
-            )}
+            粉笔错题
+          </Link>
+          <Link
+            href="/tutorials/notebook"
+            className="rounded-control border border-line bg-surface px-2.5 py-1 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
-            <BookMarked className="size-3" />
-            摘录与规范词 ({starredAnnotations.length})
-          </button>
+            行测讲义夹
+          </Link>
         </div>
       }
     >

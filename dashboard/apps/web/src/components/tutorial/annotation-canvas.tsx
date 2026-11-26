@@ -223,6 +223,69 @@ export function AnnotationCanvas({
   const activeRef = useRef<ActiveGesture | null>(null);
   const wasEditingRef = useRef(false);
   const finishRef = useRef<() => void>(() => {});
+  const saveTimerRef = useRef<number | null>(null);
+  const pendingSaveRef = useRef<{
+    targetId: string;
+    strokes: TutorialStroke[];
+    aspect?: number;
+  } | null>(null);
+
+  const clearSaveTimer = useCallback(() => {
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+  }, []);
+
+  const flushAnnotationSave = useCallback(() => {
+    clearSaveTimer();
+    const pending = pendingSaveRef.current;
+    if (!pending) return;
+    pendingSaveRef.current = null;
+    setAnnotation(pending.targetId, pending.strokes, pending.aspect);
+  }, [clearSaveTimer, setAnnotation]);
+
+  const scheduleAnnotationSave = useCallback(
+    (nextStrokes: TutorialStroke[], aspect?: number) => {
+      pendingSaveRef.current = {
+        targetId: blockId,
+        strokes: nextStrokes,
+        aspect,
+      };
+      clearSaveTimer();
+      saveTimerRef.current = window.setTimeout(() => {
+        saveTimerRef.current = null;
+        const pending = pendingSaveRef.current;
+        if (!pending) return;
+        pendingSaveRef.current = null;
+        setAnnotation(pending.targetId, pending.strokes, pending.aspect);
+      }, 400);
+    },
+    [blockId, clearSaveTimer, setAnnotation],
+  );
+
+  const commitAnnotationImmediate = useCallback(
+    (nextStrokes: TutorialStroke[], aspect?: number) => {
+      clearSaveTimer();
+      pendingSaveRef.current = null;
+      setAnnotation(blockId, nextStrokes, aspect);
+    },
+    [blockId, clearSaveTimer, setAnnotation],
+  );
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flushAnnotationSave();
+    };
+    const onPageHide = () => flushAnnotationSave();
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onPageHide);
+      flushAnnotationSave();
+    };
+  }, [flushAnnotationSave]);
 
   const currentAspect =
     size.width > 0 && size.height > 0 ? size.height / size.width : 0;
@@ -432,15 +495,14 @@ export function AnnotationCanvas({
       const next = [...strokesRef.current, committed];
       applyStrokes(next);
       applyHistory(push(historyRef.current, next));
-      setAnnotation(blockId, next, saveAspect);
+      scheduleAnnotationSave(next, saveAspect);
     },
     [
       applyHistory,
       applyStrokes,
       aspectForSave,
-      blockId,
       replay,
-      setAnnotation,
+      scheduleAnnotationSave,
       unlockDrawingScroll,
     ],
   );
@@ -449,11 +511,12 @@ export function AnnotationCanvas({
     finishRef.current = () => finishPointer();
   }, [finishPointer]);
 
-  // 退出编辑/切题时结束当前笔，避免“粘笔”
+  // 退出编辑/切题时结束当前笔并立即刷写待存笔画，避免“粘笔”或防抖丢笔
   useEffect(() => {
     if (editing) return;
     finishRef.current();
-  }, [editing]);
+    flushAnnotationSave();
+  }, [editing, flushAnnotationSave]);
 
   useEffect(() => {
     if (!editing) return;
@@ -519,12 +582,12 @@ export function AnnotationCanvas({
       setHistory(next);
       strokesRef.current = next.present;
       setStrokes(next.present);
-      setAnnotation(blockId, next.present, aspectForSave);
+      commitAnnotationImmediate(next.present, aspectForSave);
       replay(next.present);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [aspectForSave, blockId, editing, onExit, replay, setAnnotation]);
+  }, [aspectForSave, commitAnnotationImmediate, editing, onExit, replay]);
 
   const eraseAlongPath = useCallback(
     (from: InkPixel | undefined, to: InkPixel, radius: number) => {
@@ -703,9 +766,9 @@ export function AnnotationCanvas({
     setHistory(next);
     strokesRef.current = next.present;
     setStrokes(next.present);
-    setAnnotation(blockId, next.present, aspectForSave);
+    commitAnnotationImmediate(next.present, aspectForSave);
     replay(next.present);
-  }, [aspectForSave, blockId, replay, setAnnotation]);
+  }, [aspectForSave, commitAnnotationImmediate, replay]);
 
   const handleRedo = useCallback(() => {
     finishRef.current();
@@ -716,9 +779,9 @@ export function AnnotationCanvas({
     setHistory(next);
     strokesRef.current = next.present;
     setStrokes(next.present);
-    setAnnotation(blockId, next.present, aspectForSave);
+    commitAnnotationImmediate(next.present, aspectForSave);
     replay(next.present);
-  }, [aspectForSave, blockId, replay, setAnnotation]);
+  }, [aspectForSave, commitAnnotationImmediate, replay]);
 
   const handleClear = useCallback(() => {
     finishRef.current();
@@ -729,9 +792,9 @@ export function AnnotationCanvas({
     setHistory(nextHistory);
     strokesRef.current = [];
     setStrokes([]);
-    setAnnotation(blockId, []);
+    commitAnnotationImmediate([]);
     replay([]);
-  }, [blockId, replay, setAnnotation]);
+  }, [commitAnnotationImmediate, replay]);
 
   const chooseTool = (next: AnnotationTool) => {
     if (next === tool) return;
@@ -752,6 +815,7 @@ export function AnnotationCanvas({
   };
   const handleExit = () => {
     finishRef.current();
+    flushAnnotationSave();
     onExit();
   };
 

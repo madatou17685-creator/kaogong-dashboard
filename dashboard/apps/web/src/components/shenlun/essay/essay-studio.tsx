@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookMarked,
@@ -41,12 +42,17 @@ import {
   type EssayTemplateSlots,
 } from "@/components/shenlun/essay/essay-step-template";
 import { EssayStepWrite } from "@/components/shenlun/essay/essay-step-write";
-import {
-  EssayMaterialDrawer,
-  type MaterialDrawerTab,
-} from "@/components/shenlun/essay/essay-material-drawer";
+import type { MaterialDrawerTab } from "@/components/shenlun/essay/essay-material-drawer";
 import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
+
+const DynamicEssayMaterialDrawer = dynamic(
+  () =>
+    import("@/components/shenlun/essay/essay-material-drawer").then(
+      (mod) => mod.EssayMaterialDrawer,
+    ),
+  { ssr: false },
+);
 
 export type EssayStudioStep = "drill" | "template" | "write";
 
@@ -141,14 +147,16 @@ export function EssayStudio({
 
   const sendWorkPatch = useCallback(async (qk: string, patch: WorkPatch) => {
     try {
+      const body = JSON.stringify({
+        action: "saveEssayWork",
+        questionKey: qk,
+        ...patch,
+      });
       const res = await fetch("/api/shenlun", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "saveEssayWork",
-          questionKey: qk,
-          ...patch,
-        }),
+        body,
+        ...(body.length <= 60_000 ? { keepalive: true } : {}),
       });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
@@ -184,9 +192,16 @@ export function EssayStudio({
 
   useEffect(() => {
     const onUnload = () => flushWork();
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flushWork();
+    };
     window.addEventListener("beforeunload", onUnload);
+    window.addEventListener("pagehide", onUnload);
+    document.addEventListener("visibilitychange", onHide);
     return () => {
       window.removeEventListener("beforeunload", onUnload);
+      window.removeEventListener("pagehide", onUnload);
+      document.removeEventListener("visibilitychange", onHide);
       flushWork();
     };
   }, [flushWork]);
@@ -252,6 +267,17 @@ export function EssayStudio({
   const activeItem = activeSummary
     ? (loadedItems[activeSummary.questionKey] ?? null)
     : null;
+  const currentWork = activeSummary
+    ? (workByQ[activeSummary.questionKey] ?? null)
+    : null;
+  const drillState = useMemo(
+    () => parseJson<EssayDrillProgressState>(currentWork?.drillJson, {}),
+    [currentWork?.drillJson],
+  );
+  const slots = useMemo(
+    () => parseJson<EssayTemplateSlots>(currentWork?.slotsJson, emptyEssaySlots()),
+    [currentWork?.slotsJson],
+  );
 
   if (!activeSummary) {
     return (
@@ -265,11 +291,6 @@ export function EssayStudio({
     );
   }
 
-  const currentWork = workByQ[activeSummary.questionKey] ?? null;
-  const drillState = parseJson<EssayDrillProgressState>(
-    currentWork?.drillJson,
-    {},
-  );
   const templateId =
     currentWork?.templateId ??
     shenlunTemplateIdForThemeType(
@@ -279,10 +300,6 @@ export function EssayStudio({
   const genre = (currentWork?.genre ??
     activeItem?.drill.genre ??
     "议论文") as ShenlunTemplateGenre;
-  const slots = parseJson<EssayTemplateSlots>(
-    currentWork?.slotsJson,
-    emptyEssaySlots(),
-  );
 
   const persistWork = (patch: WorkPatch) => {
     const qk = activeSummary.questionKey;
@@ -867,7 +884,7 @@ export function EssayStudio({
 
         {drawerOpen && (
           <div className="lg:sticky lg:top-4">
-            <EssayMaterialDrawer
+            <DynamicEssayMaterialDrawer
               open={drawerOpen}
               activeTab={drawerTab}
               defaultCategory={drawerCategory}

@@ -49,10 +49,15 @@ export default async function TutorialPage({
     await io();
     const data = loadLessonWorkbenchData(tutorialKey, pageId);
     if (!data) notFound();
+    const workbenchLesson = {
+      ...data.lesson,
+      teachBlocks: [],
+      triggerCard: null,
+    };
     return (
       <LessonWorkbench
         manifest={data.manifest}
-        lesson={data.lesson}
+        lesson={workbenchLesson}
         prevLesson={data.prevLesson}
         nextLesson={data.nextLesson}
         initialSnapshot={data.snapshot}

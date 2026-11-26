@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Info, Target } from "lucide-react";
+import { ArrowUpRight, Target } from "lucide-react";
 import { VolumeAccuracyChart } from "@/components/charts/volume-accuracy-chart";
 import {
   BlueprintMissingState,
@@ -11,6 +11,7 @@ import {
   SectionEmpty,
 } from "@/components/db-states";
 import { Panel } from "@/components/panel";
+import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { ScoreBoard } from "@/components/score-board";
 import { Skeleton } from "@/components/states";
 import { SyncBanner } from "@/components/sync-banner";
@@ -82,20 +83,13 @@ function ScopeNotice({
   outlineBank: number | null;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-card border-2 border-line-strong bg-surface-2 px-4 py-3 text-xs leading-6 text-muted shadow-card-sm">
-      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-line-strong bg-riso-butter text-riso-ink">
-        <Info className="size-3.5" aria-hidden />
-      </span>
-      <p>
-        <span className="font-bold text-ink">口径</span>
-        <span className="mx-2 text-subtle">·</span>
-        报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
-        {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
-        覆盖率分母是题库量（
-        {outlineBank === null ? "—" : formatInt(outlineBank)}），
-        不是考试题量。
-      </p>
-    </div>
+    <SharedScopeNotice>
+      报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
+      {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
+      覆盖率分母是题库量（
+      {outlineBank === null ? "—" : formatInt(outlineBank)}），
+      不是考试题量。
+    </SharedScopeNotice>
   );
 }
 
@@ -242,7 +236,11 @@ async function OverviewContent() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           <Link
-            href="/tutorials"
+            href={
+              learningSummary.tutorial.dueReviews > 0
+                ? "/tutorials/practice?mode=due"
+                : "/tutorials"
+            }
             className="riso-card-sm paper-card-interactive group p-5"
           >
             <div className="flex items-center justify-between gap-2">

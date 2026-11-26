@@ -105,8 +105,12 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
         throw new Error(json.error ?? `HTTP ${res.status}`);
       }
       const counts = json.imported;
+      const shenlunTotal =
+        (counts.shenlunAttempts ?? 0) +
+        (counts.shenlunAnnotations ?? 0) +
+        (counts.shenlunEssayAssets ?? 0);
       setImportMessage(
-        `恢复成功：课时 ${counts.lessonProgress ?? 0} 条、题目状态 ${counts.questionStates ?? 0} 条、答题历史 ${counts.questionAttempts ?? 0} 条、笔记 ${counts.userNotes ?? 0} 条。`,
+        `恢复成功：课时 ${counts.lessonProgress ?? 0} 条、题目状态 ${counts.questionStates ?? 0} 条、答题历史 ${counts.questionAttempts ?? 0} 条、笔记 ${counts.userNotes ?? 0} 条${shenlunTotal > 0 ? `、申论记录 ${shenlunTotal} 条` : ""}。`,
       );
       router.refresh();
     } catch (err) {

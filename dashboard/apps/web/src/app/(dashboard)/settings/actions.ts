@@ -1,14 +1,15 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { getExamPreset, isValidExamDate } from "@kg/db";
 import type { BlueprintEditError } from "@kg/db";
+import { isReadonlySite } from "@/lib/readonly-site";
 import { runSettingsWriter } from "@/lib/settings-writer";
 import type { SettingsActionState } from "@/lib/settings-action-state";
 
 function revalidateBlueprintPages(): void {
-  revalidateTag("blueprint", "max");
-  revalidateTag("plan", "max");
+  updateTag("blueprint");
+  updateTag("plan");
   revalidatePath("/", "layout");
   revalidatePath("/settings");
   revalidatePath("/overview");
@@ -34,6 +35,9 @@ export async function saveBlueprintAction(
   _prev: SettingsActionState,
   formData: FormData,
 ): Promise<SettingsActionState> {
+  if (isReadonlySite()) {
+    return errorState("当前为只读展示部署，已禁用设置修改。");
+  }
   const rows = new Map<
     string,
     { questionCount?: string; targetAccuracy?: string }
@@ -89,6 +93,9 @@ export async function saveExamDateAction(
   _prev: SettingsActionState,
   formData: FormData,
 ): Promise<SettingsActionState> {
+  if (isReadonlySite()) {
+    return errorState("当前为只读展示部署，已禁用设置修改。");
+  }
   const raw = formData.get("examDate");
   const examDate = typeof raw === "string" ? raw.trim() : "";
 
@@ -127,6 +134,9 @@ export async function applyExamPresetAction(
   _prev: SettingsActionState,
   formData: FormData,
 ): Promise<SettingsActionState> {
+  if (isReadonlySite()) {
+    return errorState("当前为只读展示部署，已禁用设置修改。");
+  }
   const raw = formData.get("presetId");
   const presetId = typeof raw === "string" ? raw.trim() : "";
   const preset = getExamPreset(presetId);

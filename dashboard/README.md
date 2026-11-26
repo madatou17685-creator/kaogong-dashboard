@@ -68,7 +68,11 @@ npm run sync -- --incremental  # 之后日常增量
 | 生产 | `npm start` | `http://127.0.0.1:3108` |
 
 - **只监听 `127.0.0.1`**，不是 `0.0.0.0`，局域网其他设备直连会失败。
-- 应用本身没有登录页；默认假设「只有本机能访问」。
+- 应用本身没有登录页；默认假设「只有本机 / 本人 Tailscale tailnet 设备能访问」。
+- 两个 SQLite 库分工明确：
+  - `data/fenbi.db`：collector 唯一写库（设置转发给 collector writer）；`apps/web` 以 `readonly: true` 只读打开。
+  - `data/learning.db`（Schema v7）：`apps/web` 通过 `/api/learning` 与 `/api/shenlun` 读写，持久化教程进度/刷题记录/笔记/手写批注/3-7-14 天遗忘队列、速算练习记录与跨端配置（`suansuan_runs` / `suansuan_state`），以及申论 2.0 全部作答/自评/批注/整卷/大小题工作坊状态；Mac 与 iPad 共用同一份服务端数据。
+- 若构建只读部署包（`npm run site:build`），设置 `KG_READONLY_SITE=1` 后 `/api/sync`、`/api/learning`、`/api/shenlun` 与设置 Server Action 会明确拒绝写入。
 - 不要把端口改成 `0.0.0.0`，也不要做公网端口映射。
 - 确认监听地址：
 
@@ -124,14 +128,16 @@ tail -n 50 logs/collector.log
 
 ```bash
 npm run backup
-# → backups/fenbi-YYYYMMDD-HHmmss.db（Asia/Shanghai，保留最近 14 份）
+# 同时快照 data/fenbi.db 与 data/learning.db → backups/（Asia/Shanghai，保留最近 14 份）
 
 npm run restore -- /abs/path/backups/fenbi-YYYYMMDD-HHmmss.db
+# 或恢复学习库：
+npm run restore -- /abs/path/backups/learning-YYYYMMDD-HHmmss.db --target learning
 ```
 
 规则与顺序：
 
-1. 备份用 `VACUUM INTO`，只读源库，包含 WAL 中已提交的数据。
+1. 备份用 `VACUUM INTO`，只读源库，包含 WAL 中已提交的数据（`fenbi.db` 与 `learning.db` 会配对导出，同时提供 `learning.db` JSON 全量导出检查/恢复接口）。
 2. **恢复前停 web 和 collector**（launchd 用 `bootout`，不要只 `kill`，
    否则 KeepAlive 会拉起）：
    ```bash
@@ -140,13 +146,12 @@ npm run restore -- /abs/path/backups/fenbi-YYYYMMDD-HHmmss.db
    ```
 3. 执行 `npm run restore -- <file>`。目标有非空 `-wal` 时默认拒绝；
    确认进程已停可加 `--force`。
-4. **恢复后必须重启 web**：`cacheLife("max")` 不会自动失效，
-   仅刷新浏览器会看到旧数据。
+4. **恢复后必须重启 web**：Next.js 运行时缓存不会因覆盖磁盘库文件自动刷新。
    ```bash
    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.web.plist
    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.collector.plist
    ```
-5. 若备份早于迁移 `0006`，先跑 `npm run db:migrate` 再启动 web。
+5. 若备份早于迁移，先跑 `npm run db:migrate` 再启动 web。
 
 ## 6. launchd 开机自启
 
@@ -211,9 +216,8 @@ tailscale serve reset                  # 清空全部 Serve 配置
   节点名会出现在公开的 Certificate Transparency 日志里，不要用敏感主机名。
 - `serve` 配置由 tailscaled 持久化，重启后仍在；用 `tailscale serve status` 确认。
 - Mac 睡眠或关机时不可达；使用时保持 Mac 唤醒并联网。
-- 应用无登录，安全性完全依赖 tailnet ACL；只把自己的设备加入 tailnet。
-- iPad 的答题进度与批注是 **origin 级 localStorage**，只存在 iPad，
-  不会同步到 Mac 的 `http://127.0.0.1:3108`（跨设备同步不在当前范围）。
+- 应用无登录，安全性完全依赖 tailnet ACL + 服务端写路由同源校验（Origin/Host）；只把自己的设备加入 tailnet。
+- 教程进度/笔记/批注、申论 2.0 全部状态与速算训练记录均持久化在 `data/learning.db`（由 `/api/learning`、`/api/shenlun` 同步），Mac 本机与 iPad 访问时自动共享同一份学习账本。
 
 约束：
 
@@ -246,130 +250,61 @@ lsof -nP -iTCP:3108 -sTCP:LISTEN                                                
 | 迁移 checksum 冲突 | 已应用的迁移被改过 | 不要改历史迁移；新增 `000N_*.sql`。本地可重建库后重灌 |
 | `npm run verify` 的 RPT 组失败 | 网络 / cookie | 先 `curl /api/health` 与 `npm run sync -- --status`，再按报错重跑 |
 
-## 8.5 申论双省题库（M30–M32）
+## 8.5 申论 2.0 与教程 IR 工作台
 
-- 一个题库 + `province` 维度：`jiangsu-a` / `zhejiang-a`；江苏默认，浙江显式 `?province=zhejiang-a`。
-- 学习分母只取当前省切片：江苏 28 题 / 10 卷 / 5 完整；浙江 15 题 / 5 卷 / 5 完整；
-  全量 43 题仅运维口径，页面不显示 43 分母。
-- 构建/导入：
+- **申论 2.0（`/shenlun`）**：按省份切片（`jiangsu-a` / `zhejiang-a`），包含 `/shenlun/method`（方法图谱与母题精讲）、`/shenlun/xiaoti`（小题工作台与微练）、`/shenlun/essay`（大作文训练工坊）、`/shenlun/papers`（整卷模式）与 `/shenlun/errors`（归因错题与复盘），所有作答/草稿/自评/材料批注/工作坊数据全部存入 `data/learning.db`（兼容旧 `localStorage` 一次性无损迁移）；旧 `/tutorials/shenlun*` 路由永久重定向到 `/shenlun*`。
+- **行测 8 门 IR 教程**：`ziliaofenxi`、`yanyu`、`xingshi`、`lunzheng`、`tuxing`、`shuliang`、`dingyi`、`yituowu` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合全局刷题中心 `/tutorials/practice`（含 3/7/14 天到期复习）与错题/笔记汇总 `/tutorials/notebook`。
+- 题库构建：
 
 ```bash
 npm run shenlun:bank:build -- --dry-run
 npm run shenlun:bank:build
-node --experimental-strip-types scripts/import-zhejiang-bank.ts \
-  --source-dir "/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年"   # 默认 dry-run
+npm run tutorial:ir
 ```
 
-- 关键存储：江苏目标卷 `kg:shenlun-hub:v1:target`；浙江
-  `kg:shenlun-hub:v1:target:zhejiang-a`；作答/整卷/错题/批注/提纲/训练/模板均按
-  `paperId` / `questionKey` 隔离，不迁移旧数据。
-- 大作文：江苏 6 道 Q4（袁东版范文），浙江 5 道 Q3（粉笔参考答案）；
-  浙江考情卡只在浙江 Hub 渲染。
 - 验证：
 
 ```bash
-npm run verify -- --only=SBL   # 11/11
-npm run verify -- --only=SLX   # 11/11
-npm run verify -- --only=SLE   # 7/7
-npm run verify -- --only=SET   # 9/9
-npm run verify -- --only=SLT   # 6/6
+npm run verify -- --only=SL2,WB,PR,IR,DY,YTW
 npm run e2e:shenlun-bank
-npm run e2e:shenlun-experience
-npm run e2e:shenlun-essay-train
-npm run e2e:shenlun-annotation
-npm run e2e:shenlun-zhejiang
+npm run e2e:shenlun-workbench
+npm run e2e:yituowu
 ```
-
-- 文档：[题库契约](../docs/shenlun-bank.md) · [模块说明](../docs/shenlun-module.md) ·
-  [多省 ADR](../docs/adr/0005-shenlun-multi-province.md) · [浙江任务书](../docs/shenlun-zhejiang-plan.md)。
 
 ## 9. 验收
 
+以实时脚本输出为准，可用 `--help` 查看当前全部分组与条数：
+
 ```bash
-npm test          # 纯函数单测：910/910
-npm run verify    # 数据基线：450/451（仅 RPT-07 排名百分位 live 漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
-npm run typecheck
-npm run build
+npm test                                    # 纯函数与数据库单测
+npm run typecheck                           # TypeScript 全量检查
+npm run build                               # Next.js 16 生产构建
+npm run verify -- --help                    # 查看当前动态分组列表与总条数
+npm run verify -- --only=M5,COL,SS,SL2,PR,WB,IR
 ```
 
-分组（本行为内容/学习组子集，不含 FRZ/COL/UI）：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 26 / XSL 26 / LUN 25 / TX 27 / SL 33 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 420`。
-
-教程单独验收（两轨）：
+速算练习：
 
 ```bash
-npm run tutorial:verify -- --tutorial all   # 8 教程 × 22 条内容检查（M33.1 起；各 22/22）
-npm run verify -- --only=YAN                 # YAN 26/26（22 内容 + YAN-23/24/25/26 项目检查）
-# M34/M35 学习闭环与信息架构 E2E（用临时 3109；3108 不自动重启）
-npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-m34.json
-npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-learning.json
-npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --path /tutorials,/tutorials/yanyu,/tutorials/xingshi --viewports 390,768,1024,1440
-npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --path /tutorials/yanyu/yanyu-c1-p1,/tutorials/xingshi/xingshi-c3-p3,/tutorials/ziliaofenxi/ziliaofenxi-c1-p3 --viewports 390,768,1024,1440,1536
-npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y-reader.json
-npm run screenshots -- --base=http://127.0.0.1:3109 --only=tutorials,tutorials-ziliaofenxi-detail,tutorials-yanyu-detail,tutorials-xingshi-detail,tutorials-c1-p3 --viewports=390,768,1024,1440 --out=docs/evidence/m35/screenshots
-# 当前全绿：ziliaofenxi / yanyu / xingshi / lunzheng / tuxing / shuliang / shenlun / shenlun-fangfa
-# M33.3/M33.4 已关闭：LUN-20 / TX-20 / TX-21 归零
-# M34.3/M34.4：计时/答题卡/隐藏提示/考点练习；全局搜索/进度导入（e2e:tutorial-m34 63/63）
-# M35.1/M35.2：详情页/分组课程卡/工具栏/块笔记（e2e:tutorial-learning 185/185）
-# M35.3/M35.4：题卡菜单/图片选项/解析图/视觉 token/移动底栏/题卡 sticky 行
-npm run e2e:tuxing -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-tuxing.json   # 234/234
-npm run e2e:shuliang-drills -- --base=http://127.0.0.1:3109 --out=docs/evidence/m56/e2e-shuliang-drills.json   # 18/18
-npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --tutorial all --pages all --viewports 390,768,1024,1440,1536  # 1335/1335
-npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y.json               # 154 页 0 失败
-npm run a11y:touch -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y-touch.json    # 16 路由 / 462 控件 0 失败
-npm run screenshots -- --base=http://127.0.0.1:3109 --viewports=390,768,1024,1280,1440,1536 --out=docs/evidence/m35/after-screenshots  # 606/606
-node --experimental-strip-types scripts/check-tutorial-visual-tokens.ts                        # token gate 0 命中
-# 资料分析 42 页 / 297 题；言语 29 页 / 141 题 / 556 块（第 1–12 箭 29 页全部精读增强，141 题选项 note 100%，见 M44 / M52 / M55 / M59 证据；c1-p2-q05 断题降级）；形式逻辑 34 页 / 154 题
-# 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
-# 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）
-# 数量关系 48/48 页 / 271 题 / 144 原稿 / 904 块（M56 深化：来源覆盖 83.9%，47 页来源对照，训练场 e2e:shuliang-drills 18/18）
-
-# 论证逻辑证据（3108 已启动时）
-npm run screenshots -- --base=http://127.0.0.1:3108 \
-  --only=tutorials,tutorials-lunzheng-c0-p1,tutorials-lunzheng-c2-p1,tutorials-lunzheng-c3-p1,tutorials-lunzheng-c10-p1 \
-  --out=docs/evidence/t13-lunzheng
-npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/t13-lunzheng/a11y.json
-npm run e2e:lunzheng -- --base=http://127.0.0.1:3108 --out=docs/evidence/t13-lunzheng/e2e.json
-```
-
-```bash
-npm run verify -- --only=RPT
-npm run verify -- --only=RPT-03
-npm run verify -- --only='!RTY'
-```
-
-速算练习（M20）：
-
-```bash
-# 题库：从源 PDF 复现（生成物在 content/suansuan/，gitignored）
 npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"
-
-# 断言与 E2E（3108 已启动时）
-npm run verify -- --only=SS      # 14/14
-npm run verify                   # 311/355（44 条既有 RPT/HIS/SES/ANS/M2/M4 漂移）
+npm run verify -- --only=SS
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
-
-# 答题区「草稿」：题干卡片上直接手写演算（触控笔/鼠标/手指）；换题清空，只在本组内存（M20.6）
-# 首页 /suansuan；练习 /suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=…
-# 题库 1,316 题 / 1,736 作答；1,269 有答案 PDF（matched 1,267 + excluded 2）；
-# 62期作业十三 47 题缺答案 PDF，由公式计算；记录只写 kg:suansuan:v1。
+# 数据页记录写入 learning.db（suansuan_runs / suansuan_state）；草稿板笔迹仅保存在当前题内存，不写 localStorage。
 ```
 
 ## 附录：目录
 
-```
-packages/fenbi   粉笔接口客户端（150ms 串行队列、重试、超时）
-packages/db      Schema、迁移、repo 层（读写分离）
-packages/suansuan 速算题库/判分/会话/存储/统计纯逻辑（. 与 ./bank 分入口）
-apps/collector   采集进程（唯一可写库；--watch 常驻）
-apps/web         Next.js 仪表盘（只读）
-deploy/launchd   launchd plist 模板
-deploy/install.sh / uninstall.sh
-scripts/verify.ts 数据基线校验
-scripts/import-zhejiang-bank.ts 浙江题库 raw 导入器（默认 dry-run）
-scripts/e2e-suansuan.ts 速算练习 CDP E2E
-scripts/e2e-shenlun-zhejiang.ts 申论双省 CDP E2E
-content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑 / 图形推理 / 数量关系）；速算题库生成物（均 gitignore）
-data/fenbi.db    SQLite（gitignore）
-backups/         备份（gitignore）
-logs/            launchd 日志（gitignore）
+```text
+packages/fenbi    粉笔接口客户端（150ms 串行队列、重试、超时）
+packages/db       双库 Schema（fenbi.db + learning.db v7）、迁移、repo 层、查询与指标纯函数
+packages/tutorial 8 门行测 IR 教程 + 申论 2.0 题库 / 方格引擎 / 方法模型
+packages/suansuan 速算题库 / 判分 / 会话 / 统计纯逻辑（. 与 ./bank 分入口）
+apps/collector    fenbi.db 唯一写进程（--watch 常驻 + 心跳互斥锁）
+apps/web          Next.js 16 仪表盘（fenbi.db 只读；learning.db via /api/learning & /api/shenlun）
+deploy/launchd    launchd plist 模板 + install.sh / uninstall.sh
+scripts/verify.ts 数据与工程基线校验（npm run verify -- --help 查看动态分组）
+content/          教程正文与 IR 产物（.ir / assets / ocr 等 gitignored）
+data/             fenbi.db + learning.db（gitignore）
+backups/          双库 VACUUM INTO 备份（gitignore）
+logs/             launchd 日志（gitignore）
 ```

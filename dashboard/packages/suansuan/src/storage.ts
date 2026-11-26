@@ -431,3 +431,119 @@ export function setSuansuanLastConfig(
 export function typeFromQuestionId(id: string): SuansuanType | null {
   return parseSuansuanQuestionId(id)?.type ?? null;
 }
+
+function hasAnySuansuanData(storage: SuansuanStorageV1): boolean {
+  return (
+    storage.sessions.length > 0 ||
+    Object.keys(storage.attempts).length > 0 ||
+    Object.keys(storage.wrong).length > 0 ||
+    storage.lastConfig !== null
+  );
+}
+
+/**
+ * 合并服务端（learning.db）与本机（localStorage）速算进度（跨设备同步无损合并）。
+ * - attempts 按 (sessionId, at) 去重、升序保留最近 20 条；
+ * - sessions 按 id 去重（服务端优先）、降序保留最近 50 轮；
+ * - wrong 按最新尝试纠偏：若另一端已有更新的答对记录（at >= lastWrongAt），则移出错题；
+ * - lastConfig 取较新 session 所属端；settings 优先有记录的服务端。
+ */
+export function mergeSuansuanStorage(
+  server: SuansuanStorageV1,
+  local: SuansuanStorageV1,
+): SuansuanStorageV1 {
+  const attempts: Record<string, SuansuanAttempt[]> = {};
+  const questionIds = new Set([
+    ...Object.keys(server.attempts),
+    ...Object.keys(local.attempts),
+  ]);
+
+  for (const qid of questionIds) {
+    if (parseSuansuanQuestionId(qid) === null) continue;
+    const combined = [
+      ...(server.attempts[qid] ?? []),
+      ...(local.attempts[qid] ?? []),
+    ];
+    const deduped = new Map<string, SuansuanAttempt>();
+    for (const item of combined) {
+      const key = `${item.sessionId}::${item.at}`;
+      if (!deduped.has(key)) deduped.set(key, item);
+    }
+    const sorted = [...deduped.values()]
+      .sort((a, b) => a.at - b.at)
+      .slice(-SUANSUAN_ATTEMPT_LIMIT);
+    if (sorted.length > 0) attempts[qid] = sorted;
+  }
+
+  const sessionMap = new Map<string, SuansuanSession>();
+  for (const s of local.sessions) {
+    sessionMap.set(s.id, s);
+  }
+  for (const s of server.sessions) {
+    sessionMap.set(s.id, s);
+  }
+  const sessions = [...sessionMap.values()]
+    .sort((a, b) => b.at - a.at)
+    .slice(0, SUANSUAN_SESSION_LIMIT);
+
+  const wrong: Record<string, SuansuanWrongEntry> = {};
+  const wrongIds = new Set([
+    ...Object.keys(server.wrong),
+    ...Object.keys(local.wrong),
+  ]);
+  for (const qid of wrongIds) {
+    const sEntry = server.wrong[qid];
+    const lEntry = local.wrong[qid];
+    if (!sEntry && !lEntry) continue;
+    const latestWrongAt = Math.max(
+      sEntry?.lastWrongAt ?? -1,
+      lEntry?.lastWrongAt ?? -1,
+    );
+    const qAttempts = attempts[qid] ?? [];
+    const latestAttempt = qAttempts[qAttempts.length - 1];
+    if (
+      latestAttempt &&
+      latestAttempt.correct &&
+      latestAttempt.at >= latestWrongAt
+    ) {
+      continue;
+    }
+    const newer =
+      (sEntry?.lastWrongAt ?? -1) >= (lEntry?.lastWrongAt ?? -1)
+        ? (sEntry ?? lEntry!)
+        : (lEntry ?? sEntry!);
+    const firstWrongAt = Math.min(
+      sEntry?.firstWrongAt ?? Number.POSITIVE_INFINITY,
+      lEntry?.firstWrongAt ?? Number.POSITIVE_INFINITY,
+    );
+    wrong[qid] = {
+      questionId: qid,
+      wrongCount: Math.max(sEntry?.wrongCount ?? 0, lEntry?.wrongCount ?? 0),
+      firstWrongAt: Number.isFinite(firstWrongAt)
+        ? firstWrongAt
+        : newer.firstWrongAt,
+      lastWrongAt: latestWrongAt,
+      lastAnswer: newer.lastAnswer,
+    };
+  }
+
+  const serverLatestAt = server.sessions[0]?.at ?? -1;
+  const localLatestAt = local.sessions[0]?.at ?? -1;
+  const lastConfig =
+    localLatestAt > serverLatestAt
+      ? (local.lastConfig ?? server.lastConfig)
+      : (server.lastConfig ?? local.lastConfig);
+
+  const settings = hasAnySuansuanData(server)
+    ? server.settings
+    : local.settings;
+
+  return {
+    schemaVersion: SUANSUAN_SCHEMA_VERSION,
+    attempts,
+    sessions,
+    wrong,
+    lastConfig,
+    settings,
+  };
+}

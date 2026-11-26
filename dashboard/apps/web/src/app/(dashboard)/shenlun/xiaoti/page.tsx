@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import {
   emptyShenlunSmallStudioSnapshot,
-  getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
   getShenlunSmallStudioSnapshot,
+  listShenlunSubmittedQuestionKeys,
   type ShenlunMicroDrillSkillKind,
 } from "@kg/db";
 import {
@@ -41,6 +41,28 @@ export const metadata: Metadata = {
 };
 
 export const instant = false;
+
+let cachedMicroDrillPool: {
+  key: string;
+  pool: ReturnType<typeof buildShenlunMicroDrillPool>;
+} | null = null;
+
+function getCachedMicroDrillPool(
+  manifest: ReturnType<typeof readShenlunMethodModelManifest>["data"],
+): ReturnType<typeof buildShenlunMicroDrillPool> {
+  const key = `${manifest?.builtAt ?? "none"}:${manifest?.counts.models ?? 0}`;
+  if (cachedMicroDrillPool && cachedMicroDrillPool.key === key) {
+    return cachedMicroDrillPool.pool;
+  }
+  const loadedModels: ShenlunMethodModel[] = [];
+  for (const entry of manifest?.models ?? []) {
+    const res = readShenlunMethodModel(entry.paperId, entry.questionId);
+    if (res.data) loadedModels.push(res.data.model);
+  }
+  const pool = buildShenlunMicroDrillPool(loadedModels);
+  cachedMicroDrillPool = { key, pool };
+  return pool;
+}
 
 export default async function ShenlunXiaotiRoute({
   searchParams,
@@ -104,12 +126,7 @@ export default async function ShenlunXiaotiRoute({
     hasMethodModel: modelKeySet.has(q.questionKey),
   }));
 
-  const loadedModels: ShenlunMethodModel[] = [];
-  for (const entry of modelManifest.data?.models ?? []) {
-    const res = readShenlunMethodModel(entry.paperId, entry.questionId);
-    if (res.data) loadedModels.push(res.data.model);
-  }
-  const microDrillPool = buildShenlunMicroDrillPool(loadedModels);
+  const microDrillPool = getCachedMicroDrillPool(modelManifest.data);
 
   const requestedType =
     typeof params.type === "string" ? params.type : "all";
@@ -160,21 +177,10 @@ export default async function ShenlunXiaotiRoute({
 
   const initialQuestion = initialLoaded.data;
 
-  const expectedItemCounts: Record<string, number> = {};
-  for (const q of manifest.questions) {
-    expectedItemCounts[q.questionKey] =
-      q.questionType === "综合写作"
-        ? Math.max(5, q.criterionIds.length)
-        : q.pointIds.length;
-  }
-
   const { snapshot, initialWorkspace, submittedKeys } = withLearningReader(
     (db) => {
       const snap = getShenlunSmallStudioSnapshot(db);
-      const overview = getShenlunOverviewSnapshot(db, { expectedItemCounts });
-      const submitted = Object.entries(overview.questions)
-        .filter(([, q]) => q.submittedCount > 0)
-        .map(([qk]) => qk);
+      const submitted = listShenlunSubmittedQuestionKeys(db);
       const workspace = getShenlunQuestionWorkspaceData(
         db,
         initialQuestion.questionKey,

@@ -197,12 +197,16 @@ export function XiaotiStudio({
       bucketsJson?: string | null;
     }) => {
       try {
+        const body = JSON.stringify({ action: "saveSmallWork", ...payload });
         const res = await fetch("/api/shenlun", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "saveSmallWork", ...payload }),
+          body,
+          ...(body.length <= 60_000 ? { keepalive: true } : {}),
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
         const json = (await res.json()) as { work?: ShenlunSmallWorkRecord };
         if (json.work) {
           setWorkByQuestion((prev) => ({
@@ -211,8 +215,10 @@ export function XiaotiStudio({
           }));
           setSaveNotice("进度已存库");
         }
-      } catch {
-        // ignore transient error
+      } catch (err) {
+        setSaveNotice(
+          `保存失败（${err instanceof Error ? err.message : "网络异常"}），请稍后重试`,
+        );
       }
     },
     [],
@@ -269,6 +275,8 @@ export function XiaotiStudio({
     [sendSaveWork],
   );
 
+  const flushPendingSaveRef = useRef<() => void>(() => {});
+
   const flushPendingSave = useCallback(() => {
     if (saveTimerRef.current !== null) {
       window.clearTimeout(saveTimerRef.current);
@@ -280,10 +288,20 @@ export function XiaotiStudio({
   }, [sendSaveWork]);
 
   useEffect(() => {
+    flushPendingSaveRef.current = flushPendingSave;
+  }, [flushPendingSave]);
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flushPendingSaveRef.current();
+    };
+    const onPageHide = () => flushPendingSaveRef.current();
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
     return () => {
-      if (saveTimerRef.current !== null) {
-        window.clearTimeout(saveTimerRef.current);
-      }
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onPageHide);
+      flushPendingSaveRef.current();
     };
   }, []);
 
