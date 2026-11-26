@@ -12,12 +12,12 @@ const SOURCE_LABEL: Record<ProjectionSource, string> = {
   scenario: "情景",
 };
 
-function isDigitalLine(line: ProjectionLine): boolean {
-  return line.module === "数字推理" && line.parentModule === "数量关系";
+function isChildLine(line: ProjectionLine): boolean {
+  return line.parentModule !== null;
 }
 
 function sampleLabel(line: ProjectionLine): string {
-  if (isDigitalLine(line)) {
+  if (isChildLine(line)) {
     return line.n === null ? "子项报告未提供 n" : `子项 n=${line.n}`;
   }
   return line.n === null ? "报告未提供 n" : `报告 n=${line.n}`;
@@ -28,7 +28,7 @@ export function ScoreComposition({
 }: {
   projection: ProjectionResult;
 }) {
-  const hasDigital = projection.lines.some(isDigitalLine);
+  const childLines = projection.lines.filter(isChildLine);
   return (
     <section
       data-score-composition
@@ -86,7 +86,10 @@ export function ScoreComposition({
 
       <p className="border-t border-line bg-surface-2/40 px-6 py-3 text-2xs leading-4 text-subtle">
         各模块报告 n 不同，不合计为总分样本
-        {hasDigital ? "；数字推理为数量关系子项" : ""}。
+        {childLines.length > 0
+          ? `；${childLines.map((line) => `${line.module}为${line.parentModule}子项`).join("、")}`
+          : ""}
+        。
       </p>
     </section>
   );

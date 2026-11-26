@@ -254,6 +254,7 @@ export function getProjection(
           },
         });
       } else {
+        const hasNodeWithoutAnswers = Boolean(node);
         childLines.push({
           child,
           line: {
@@ -265,13 +266,17 @@ export function getProjection(
             n: null,
             contribution: 0,
             residual: false,
-            note: "报告树无该子节点，按 0 计",
+            note: hasNodeWithoutAnswers
+              ? "报告树尚无作答（n=0），按 0 计"
+              : "报告树无该子节点，按 0 计",
           },
         });
         result.missing.push({
           module: child.module,
           questionCount: child.questionCount,
-          reason: "报告树无该子节点",
+          reason: hasNodeWithoutAnswers
+            ? "报告树尚无作答（n=0）"
+            : "报告树无该子节点",
         });
       }
     }

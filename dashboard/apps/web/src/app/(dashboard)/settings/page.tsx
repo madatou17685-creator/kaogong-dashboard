@@ -48,7 +48,7 @@ function ScopeNotice() {
   return (
     <SharedScopeNotice label="写路径">
       Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
-      支持切换江苏 A / 浙江 A / 国考行政执法蓝图预设；模块表格只改题量与目标正确率。
+      支持切换江苏 A / 浙江 A / 广东省考蓝图预设；模块表格只改题量与目标正确率。
     </SharedScopeNotice>
   );
 }

@@ -136,6 +136,7 @@ function buildScenarioLines(
     数量关系: "math",
     数字推理: "digital",
     判断推理: "judgment",
+    科学推理: "science",
     资料分析: "data",
   };
 
@@ -143,14 +144,17 @@ function buildScenarioLines(
     .filter((line) => line.questionCount > 0)
     .map((line) => {
       const isMathResidual = line.module === "数量关系" && line.residual;
+      const isJudgmentResidual = line.module === "判断推理" && line.residual;
       const key = isMathResidual
         ? "math"
-        : (keyByModule[line.module] ??
-          (line.residual ? `${line.module}-residual` : line.module));
+        : isJudgmentResidual
+          ? "judgment"
+          : (keyByModule[line.module] ??
+            (line.residual ? `${line.module}-residual` : line.module));
       const label = isMathResidual
         ? "数学运算（数量剩余）"
-        : line.module === "判断推理"
-          ? "判断推理"
+        : isJudgmentResidual
+          ? "判断推理（图推与逻辑）"
           : line.module;
       const source: ScenarioSource =
         line.source === "report" ? "report" : "zero";
