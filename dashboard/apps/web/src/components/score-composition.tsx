@@ -33,11 +33,11 @@ export function ScoreComposition({
       data-score-composition
       data-score-composition-panel
       aria-label="折算分构成"
-      className="rounded-card border border-line bg-surface"
+      className="riso-card-sm overflow-hidden"
     >
-      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-6 py-4">
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-line bg-surface-2/60 px-6 py-4">
         <div className="min-w-0">
-          <h2 className="font-display text-[17px] font-medium tracking-tight text-ink">
+          <h2 className="font-display text-[18px] font-bold tracking-tight text-ink">
             折算分构成
           </h2>
           <p className="mt-1 text-xs leading-5 text-muted">
@@ -59,7 +59,7 @@ export function ScoreComposition({
             className="grid gap-1.5 px-6 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-baseline sm:gap-4"
           >
             <div className="min-w-0">
-              <p className="break-words text-sm text-ink">
+              <p className="break-words text-sm font-medium text-ink">
                 {line.module}
                 {line.residual ? "（剩余）" : ""}
               </p>
@@ -69,13 +69,13 @@ export function ScoreComposition({
                 </p>
               ) : null}
             </div>
-            <span className="text-2xs num text-muted">
+            <span className="font-mono text-2xs num text-muted">
               {formatInt(line.questionCount)} 题
             </span>
-            <span className="text-2xs num text-subtle">
+            <span className="font-mono text-2xs num text-subtle">
               {sampleLabel(line)}
             </span>
-            <span className="text-2xs num text-subtle">
+            <span className="font-mono text-2xs num text-subtle">
               正确率 {formatPercent(line.accuracy, 1)} · 来源{" "}
               {SOURCE_LABEL[line.source]}
             </span>
@@ -83,7 +83,7 @@ export function ScoreComposition({
         ))}
       </ul>
 
-      <p className="border-t border-line px-5 py-3 text-2xs leading-4 text-subtle">
+      <p className="border-t border-line bg-surface-2/40 px-6 py-3 text-2xs leading-4 text-subtle">
         各模块报告 n 不同，不合计为总分样本；数字推理为数量关系子项。
       </p>
     </section>

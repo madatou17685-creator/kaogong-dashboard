@@ -1,4 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource/fraunces/600.css";
+import "@fontsource/fraunces/700.css";
+import "@fontsource/plus-jakarta-sans/400.css";
+import "@fontsource/plus-jakarta-sans/500.css";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import { BRAND_NAME } from "@/components/brand-mark";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
@@ -20,7 +28,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
+      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased selection:bg-riso-butter selection:text-riso-ink">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

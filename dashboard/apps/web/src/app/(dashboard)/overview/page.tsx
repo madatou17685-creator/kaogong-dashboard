@@ -41,6 +41,12 @@ export const metadata: Metadata = {
   title: "今日作战台",
 };
 
+const RANK_INK_CLASS = [
+  "bg-riso-coral",
+  "bg-riso-mint",
+  "bg-riso-butter",
+] as const;
+
 function Header() {
   return (
     <PageHeader
@@ -51,11 +57,11 @@ function Header() {
         <>
           <ButtonLink href="/plan" variant="secondary" size="sm">
             冲刺计划
-            <ArrowUpRight className="size-3" aria-hidden />
+            <ArrowUpRight className="size-3.5" aria-hidden />
           </ButtonLink>
-          <ButtonLink href="/modules" variant="secondary" size="sm">
+          <ButtonLink href="/modules" variant="mark" size="sm">
             薄弱与错题
-            <ArrowUpRight className="size-3" aria-hidden />
+            <ArrowUpRight className="size-3.5" aria-hidden />
           </ButtonLink>
         </>
       }
@@ -76,10 +82,12 @@ function ScopeNotice({
   outlineBank: number | null;
 }) {
   return (
-    <div className="flex items-start gap-2.5 rounded-control border border-line bg-surface-2/65 px-4 py-2.5 text-xs leading-6 text-muted">
-      <Info className="mt-1 size-3.5 shrink-0 text-accent" aria-hidden />
+    <div className="flex items-start gap-3 rounded-card border-2 border-line-strong bg-surface-2 px-4 py-3 text-xs leading-6 text-muted shadow-card-sm">
+      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-line-strong bg-riso-butter text-riso-ink">
+        <Info className="size-3.5" aria-hidden />
+      </span>
       <p>
-        <span className="font-medium text-ink">口径</span>
+        <span className="font-bold text-ink">口径</span>
         <span className="mx-2 text-subtle">·</span>
         报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
         {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
@@ -214,43 +222,43 @@ async function OverviewContent() {
       />
 
       <section aria-labelledby="workshop-summary-title" className="space-y-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <h2
               id="workshop-summary-title"
-              className="font-display text-[17px] font-medium tracking-[-0.01em] text-ink"
+              className="font-display text-[19px] font-bold tracking-tight text-ink"
             >
               本机工坊进度
             </h2>
-            <span className="text-2xs text-subtle">
+            <span className="font-mono text-2xs text-subtle">
               learning.db · 独立口径，不与粉笔采集混算
             </span>
           </div>
-          <span className="text-2xs num text-subtle">
+          <span className="font-mono text-2xs font-medium num text-subtle">
             {data.daysLeft !== null && data.daysLeft >= 0
               ? `距考 ${data.daysLeft} 天`
               : "未设置考期"}
           </span>
         </div>
-        <div className="grid gap-3.5 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           <Link
             href="/tutorials"
-            className="paper-card-interactive group rounded-card border border-line bg-surface p-5 hover:border-line-strong"
+            className="riso-card-sm paper-card-interactive group p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted">行测教程</span>
+              <span className="text-xs font-bold text-muted">行测教程</span>
               {learningSummary.tutorial.dueReviews > 0 ? (
                 <Badge tone="warning">
                   待复习 {formatInt(learningSummary.tutorial.dueReviews)}
                 </Badge>
               ) : (
-                <Badge tone="neutral">SRS 已清</Badge>
+                <Badge tone="positive">SRS 已清</Badge>
               )}
             </div>
-            <p className="mt-2.5 text-xl font-semibold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
               已掌握 {formatInt(learningSummary.tutorial.masteredLessons)} 课
             </p>
-            <p className="mt-1.5 text-2xs num text-subtle">
+            <p className="mt-1.5 font-mono text-2xs num text-subtle">
               已开启 {formatInt(learningSummary.tutorial.startedLessons)} 课 · 累计作答{" "}
               {formatInt(learningSummary.tutorial.answeredQuestions)} 题
             </p>
@@ -262,10 +270,10 @@ async function OverviewContent() {
                 ? "/shenlun/review"
                 : "/shenlun"
             }
-            className="paper-card-interactive group rounded-card border border-line bg-surface p-5 hover:border-line-strong"
+            className="riso-card-sm paper-card-interactive group p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted">申论工坊</span>
+              <span className="text-xs font-bold text-muted">申论工坊</span>
               {learningSummary.shenlun.pendingDiagnosis > 0 ? (
                 <Badge tone="warning">
                   待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题
@@ -274,10 +282,10 @@ async function OverviewContent() {
                 <Badge tone="neutral">闭环中</Badge>
               )}
             </div>
-            <p className="mt-2.5 text-xl font-semibold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
               已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题
             </p>
-            <p className="mt-1.5 text-2xs num text-subtle">
+            <p className="mt-1.5 font-mono text-2xs num text-subtle">
               已自批 {formatInt(learningSummary.shenlun.reviewedQuestions)} 题 · 总提交/草稿{" "}
               {formatInt(learningSummary.shenlun.totalAttempts)} 次
             </p>
@@ -285,18 +293,18 @@ async function OverviewContent() {
 
           <Link
             href="/suansuan"
-            className="paper-card-interactive group rounded-card border border-line bg-surface p-5 hover:border-line-strong"
+            className="riso-card-sm paper-card-interactive group p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted">速算练习</span>
+              <span className="text-xs font-bold text-muted">速算练习</span>
               <Badge tone="neutral">
                 近 7 天 {formatInt(learningSummary.suansuan.last7dRuns)} 轮
               </Badge>
             </div>
-            <p className="mt-2.5 text-xl font-semibold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
               近 7 天 {formatInt(learningSummary.suansuan.last7dQuestions)} 题
             </p>
-            <p className="mt-1.5 text-2xs num text-subtle">
+            <p className="mt-1.5 font-mono text-2xs num text-subtle">
               累计 {formatInt(learningSummary.suansuan.totalRuns)} 轮
               {learningSummary.suansuan.last7dQuestions > 0
                 ? ` · 近 7 天正确率 ${formatPercent(
@@ -402,21 +410,21 @@ async function OverviewContent() {
         {window ? (
           <>
             <div className="mb-4 flex flex-wrap items-center gap-4 text-2xs text-subtle">
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 font-medium text-muted">
                 <span
-                  className="h-2 w-2 rounded-sm bg-accent/40"
+                  className="size-2.5 rounded-[3px] border border-line-strong bg-riso-butter"
                   aria-hidden
                 />
                 题量
               </span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 font-medium text-muted">
                 <span
-                  className="h-0.5 w-4 rounded-full bg-accent"
+                  className="h-0.5 w-4 rounded-full bg-riso-coral"
                   aria-hidden
                 />
                 正确率
               </span>
-              <span className="ml-auto">无作答日留空，不补 0</span>
+              <span className="ml-auto font-mono">无作答日留空，不补 0</span>
             </div>
             <VolumeAccuracyChart
               data={window.points}
@@ -446,10 +454,10 @@ async function OverviewContent() {
             actions={
               <Link
                 href="/modules"
-                className="inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
+                className="riso-pill inline-flex items-center gap-1 bg-surface px-3 py-1 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
               >
                 全部考点
-                <ArrowUpRight className="size-3" aria-hidden />
+                <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
             }
           />
@@ -461,8 +469,9 @@ async function OverviewContent() {
             />
           ) : (
             <ol className="divide-y divide-line">
-              {topRoi.map((row) => {
+              {topRoi.map((row, idx) => {
                 const tutorial = resolveKeypointTutorialLink(row.path);
+                const rankBg = RANK_INK_CLASS[idx % RANK_INK_CLASS.length];
                 return (
                   <li
                     key={row.keypointId}
@@ -470,15 +479,20 @@ async function OverviewContent() {
                   >
                     <Link
                       href={`/modules/${encodeURIComponent(row.module)}?kp=${row.keypointId}`}
-                      className="group -mx-2 -my-1.5 min-w-0 flex-1 rounded-control px-2.5 py-1.5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="group -mx-2 -my-1.5 min-w-0 flex-1 rounded-control px-2.5 py-1.5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-control border border-line bg-surface-2/70 font-mono text-xs num text-muted">
+                          <span
+                            className={cn(
+                              "mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border-2 border-line-strong font-mono text-xs font-bold num text-riso-ink",
+                              rankBg,
+                            )}
+                          >
                             {row.rank}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent">
+                            <p className="truncate text-sm font-bold text-ink transition-colors group-hover:text-accent">
                               {row.name}
                               {row.lowSample ? (
                                 <Badge tone="warning" className="ml-2">
@@ -487,7 +501,7 @@ async function OverviewContent() {
                               ) : null}
                             </p>
                             <p
-                              className="truncate text-2xs text-subtle"
+                              className="truncate font-mono text-2xs text-subtle"
                               title={row.path}
                             >
                               {row.path}
@@ -495,32 +509,32 @@ async function OverviewContent() {
                           </div>
                         </div>
                         <span
-                          className="shrink-0 font-mono text-2xs num text-subtle"
+                          className="shrink-0 rounded-full border border-line-strong bg-surface-2 px-2 py-0.5 font-mono text-2xs font-medium num text-ink"
                           title="优先级指数：排序用，不是提分预测"
                         >
                           {formatIndex(row.roi)}
                         </span>
                       </div>
 
-                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-9 text-xs text-muted">
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-10 text-xs text-muted">
                         <span>
                           缺口{" "}
-                          <span className="num text-negative">
+                          <span className="font-semibold num text-negative">
                             {(row.gap * 100).toFixed(1)}pt
                           </span>
                         </span>
                         <span>
-                          n <span className="num text-ink">{row.n}</span>
+                          n <span className="font-semibold num text-ink">{row.n}</span>
                         </span>
                         <span>
                           正确率{" "}
-                          <span className="num text-ink">
+                          <span className="font-semibold num text-ink">
                             {formatPercent(row.rawAccuracy, 1)}
                           </span>
                         </span>
                         <span>
                           目标{" "}
-                          <span className="num text-ink">
+                          <span className="font-semibold num text-ink">
                             {formatPercent(row.target, 0)}
                           </span>
                         </span>
@@ -530,7 +544,7 @@ async function OverviewContent() {
                     {tutorial ? (
                       <Link
                         href={tutorial.href}
-                        className="mt-0.5 shrink-0 rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-accent shadow-control transition-[border-color,background-color,color] duration-[160ms] hover:border-accent/50 hover:bg-accent-soft/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="riso-pill mt-0.5 shrink-0 bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         title={`打开${tutorial.label}：${tutorial.pageId ?? tutorial.courseTitle}`}
                       >
                         学方法 →
@@ -552,10 +566,10 @@ async function OverviewContent() {
             actions={
               <Link
                 href="/sessions"
-                className="inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
+                className="riso-pill inline-flex items-center gap-1 bg-surface px-3 py-1 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
               >
                 全部套卷
-                <ArrowUpRight className="size-3" aria-hidden />
+                <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
             }
           />
@@ -579,11 +593,11 @@ async function OverviewContent() {
                   <li key={session.exerciseId} className="py-2.5">
                     <Link
                       href={`/sessions/${session.exerciseId}`}
-                      className="group -mx-2.5 flex items-start justify-between gap-3 rounded-control px-2.5 py-2 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="group -mx-2.5 flex items-start justify-between gap-3 rounded-control px-2.5 py-2 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <div className="min-w-0">
                         <p
-                          className="truncate text-sm text-ink transition-colors group-hover:text-accent"
+                          className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent"
                           title={session.name}
                         >
                           {session.name}
@@ -591,13 +605,13 @@ async function OverviewContent() {
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-2xs text-subtle">
                           <span>{sheetTypeLabel(session.sheetType)}</span>
                           <span aria-hidden>·</span>
-                          <span className="num">
+                          <span className="font-mono num">
                             {formatDateTime(session.updatedTime)}
                           </span>
                           {done && session.questionCount > 0 ? (
                             <>
                               <span aria-hidden>·</span>
-                              <span className="num">
+                              <span className="font-mono num">
                                 答 {session.answerCount}/{session.questionCount}
                               </span>
                             </>
@@ -606,8 +620,10 @@ async function OverviewContent() {
                       </div>
                       <span
                         className={cn(
-                          "shrink-0 text-sm font-medium num",
-                          done ? "text-ink" : "text-subtle",
+                          "shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold num",
+                          done
+                            ? "border-line-strong bg-riso-mint text-riso-ink"
+                            : "border-line bg-surface-2 text-subtle",
                         )}
                         title={
                           done
@@ -628,13 +644,13 @@ async function OverviewContent() {
         </section>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-4 text-2xs text-subtle">
-        <span className="inline-flex items-center gap-1">
-          <Target className="size-3" aria-hidden />
+      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-2 border-line pt-4 text-2xs text-subtle">
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <Target className="size-3.5" aria-hidden />
           活跃日 {habits.activeDays.any}（有记录）/ {habits.activeDays.answered}
           （有作答）
         </span>
-        <span className="num">
+        <span className="font-mono num">
           报告快照 {formatDateTime(data.reportSnapshotAt)}
           <span className="mx-1">·</span>
           汇总重算 {formatDateTime(data.rollupAt)}
@@ -650,12 +666,12 @@ function OverviewSkeleton() {
   return (
     <div className="space-y-8" aria-busy="true">
       <Header />
-      <Skeleton className="h-10 rounded-control" />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <Skeleton className="h-12 rounded-card" />
+      <div className="grid gap-5 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="rounded-card border border-line bg-surface p-6 shadow-card"
+            className="riso-card p-6"
           >
             <Skeleton variant="text" lines={1} className="w-24" />
             <Skeleton className="mt-7 h-12 w-36 rounded-control" />
@@ -663,7 +679,7 @@ function OverviewSkeleton() {
           </div>
         ))}
       </div>
-      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line shadow-card sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-[2px] overflow-hidden rounded-card border-2 border-line-strong bg-line shadow-card sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div key={index} className="bg-surface p-5 sm:p-6">
             <Skeleton variant="text" lines={1} className="w-20" />

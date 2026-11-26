@@ -98,13 +98,13 @@ function layout(data: readonly TreemapDatum[]): Tile[] {
   return out;
 }
 
-/** 缺口 0 → 中性；缺口 ≥ 25pt → 柔和负向暖砖色（不刺眼） */
+/** 缺口 0 → 薄荷绿；缺口渐大 → 奶油黄过渡珊瑚橙（Risograph 三色油墨） */
 function gapBackground(gap: number): string {
-  if (gap <= 0) return "var(--surface-2)";
+  if (gap <= 0) return "color-mix(in oklab, var(--riso-mint) 48%, var(--surface))";
   const ratio = Math.min(1, gap / 0.25);
-  return `color-mix(in oklab, var(--negative) ${Math.round(
-    12 + ratio * 32,
-  )}%, var(--surface-2))`;
+  return `color-mix(in oklab, var(--riso-coral) ${Math.round(
+    22 + ratio * 65,
+  )}%, var(--riso-butter))`;
 }
 
 export function ModuleTreemap({
@@ -122,7 +122,7 @@ export function ModuleTreemap({
         ariaLabel ??
         `六模块题库量 Treemap，合计 ${sum} 题；颜色越深缺口越大`
       }
-      className="relative w-full overflow-hidden rounded-card border border-line"
+      className="relative w-full overflow-hidden rounded-card border-2 border-line-strong shadow-card-sm"
       style={{ height }}
     >
       {tiles.map((tile) => {
@@ -131,7 +131,7 @@ export function ModuleTreemap({
         return (
           <div
             key={tile.datum.name}
-            className="absolute overflow-hidden border border-canvas/80 p-2.5"
+            className="absolute overflow-hidden border border-line-strong p-2.5"
             style={{
               left: `${tile.x}%`,
               top: `${tile.y}%`,
@@ -146,11 +146,11 @@ export function ModuleTreemap({
           >
             <div
               data-treemap-label
-              className="w-fit max-w-full rounded-control border border-line bg-surface/95 px-2 py-1"
+              className="w-fit max-w-full rounded-control border-[1.5px] border-line-strong bg-surface px-2.5 py-1 shadow-control"
             >
               <p
                 className={cn(
-                  "truncate text-[12px] font-medium text-ink",
+                  "truncate text-[12px] font-bold text-ink",
                   showDetails ? undefined : "text-2xs",
                 )}
               >
@@ -158,10 +158,10 @@ export function ModuleTreemap({
               </p>
               {showDetails ? (
                 <>
-                  <p className="mt-0.5 text-2xs num text-muted">
+                  <p className="mt-0.5 font-mono text-2xs num text-muted">
                     覆盖 {formatPercent(tile.datum.coverage, 1)}
                   </p>
-                  <p className="text-2xs num text-subtle">
+                  <p className="font-mono text-2xs num text-subtle">
                     {gapPt <= 0 ? "缺口 0 · 达标" : `缺口 ${gapPt.toFixed(1)}pt`}
                   </p>
                 </>

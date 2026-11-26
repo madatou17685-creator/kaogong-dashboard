@@ -24,11 +24,11 @@ function HourTooltip({ active, payload }: TooltipContentProps) {
   const point = payload[0]?.payload as unknown as TimeOfDayPoint | undefined;
   if (!point) return null;
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs">
-      <p className="num text-ink">
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs shadow-control">
+      <p className="font-mono font-bold num text-ink">
         {String(point.hour).padStart(2, "0")}:00–{String(point.hour).padStart(2, "0")}:59
       </p>
-      <p className="mt-0.5 num text-muted">
+      <p className="mt-0.5 font-mono num text-muted">
         {formatInt(point.sessions)} 场
       </p>
     </div>
@@ -85,17 +85,21 @@ export function TimeOfDayChart({
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ fill: "var(--surface-2)" }}
+            cursor={{ fill: "var(--riso-butter)", opacity: 0.25 }}
             content={(props: TooltipContentProps) => <HourTooltip {...props} />}
           />
-          <Bar dataKey="sessions" isAnimationActive={false} radius={[3, 3, 0, 0]}>
+          <Bar dataKey="sessions" isAnimationActive={false} radius={[4, 4, 0, 0]}>
             {data.map((point) => (
               <Cell
                 key={point.hour}
                 fill={
-                  point.hour === peakHour ? "var(--accent)" : "var(--muted)"
+                  point.hour === peakHour
+                    ? "var(--riso-coral)"
+                    : "var(--riso-butter)"
                 }
-                fillOpacity={point.hour === peakHour ? 1 : 0.25}
+                fillOpacity={point.hour === peakHour ? 1 : 0.7}
+                stroke="var(--line-strong)"
+                strokeWidth={point.sessions > 0 ? 1.5 : 0}
               />
             ))}
           </Bar>

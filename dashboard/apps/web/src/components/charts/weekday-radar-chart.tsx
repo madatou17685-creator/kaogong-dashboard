@@ -22,9 +22,9 @@ function WeekdayTooltip({ active, payload }: TooltipContentProps) {
   const point = payload[0]?.payload as unknown as WeekdayPoint | undefined;
   if (!point) return null;
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs">
-      <p className="text-ink">周{point.label}</p>
-      <p className="mt-0.5 num text-muted">
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs shadow-control">
+      <p className="font-bold text-ink">周{point.label}</p>
+      <p className="mt-0.5 font-mono num text-muted">
         {formatInt(point.sessions)} 场
       </p>
     </div>
@@ -68,7 +68,7 @@ export function WeekdayRadarChart({
           <PolarGrid stroke="var(--line)" />
           <PolarAngleAxis
             dataKey="label"
-            tick={{ fill: "var(--muted)", fontSize: 11 }}
+            tick={{ fill: "var(--ink)", fontSize: 11, fontWeight: 600 }}
           />
           <PolarRadiusAxis tick={false} axisLine={false} />
           <Tooltip
@@ -79,10 +79,10 @@ export function WeekdayRadarChart({
           <Radar
             name="场次"
             dataKey="sessions"
-            stroke="var(--accent)"
-            fill="var(--accent)"
-            fillOpacity={0.22}
-            strokeWidth={1.5}
+            stroke="var(--line-strong)"
+            fill="var(--riso-mint)"
+            fillOpacity={0.55}
+            strokeWidth={2}
             isAnimationActive={false}
           />
         </RadarChart>

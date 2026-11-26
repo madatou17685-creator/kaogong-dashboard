@@ -24,7 +24,7 @@ export function StatRibbon({
     <section
       aria-label={label}
       className={cn(
-        "grid gap-px overflow-hidden rounded-card border border-line bg-line shadow-card",
+        "grid gap-[2px] overflow-hidden rounded-card border-2 border-line-strong bg-line shadow-card",
         columnClass,
         className,
       )}
@@ -60,11 +60,11 @@ export function Stat({
   return (
     <div className={cn("flex flex-col justify-between gap-4 bg-surface p-5 sm:p-6", className)}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-medium text-muted">{label}</p>
+        <p className="text-xs font-semibold text-muted">{label}</p>
         {delta ? (
           <span
             className={cn(
-              "shrink-0 text-2xs font-medium num",
+              "shrink-0 font-mono text-2xs font-semibold num",
               delta.tone === "positive" && "text-positive",
               delta.tone === "negative" && "text-negative",
               (!delta.tone || delta.tone === "neutral") && "text-subtle",
@@ -78,14 +78,14 @@ export function Stat({
       <div>
         <p
           className={cn(
-            "flex items-baseline gap-1.5 font-semibold tracking-tight num",
+            "flex items-baseline gap-1.5 font-display font-bold tracking-tight num",
             tone === "accent" ? "text-accent" : "text-ink",
-            "text-[1.875rem] leading-none",
+            "text-[2rem] leading-none",
           )}
         >
           {value}
           {unit ? (
-            <span className="text-sm font-normal text-muted">{unit}</span>
+            <span className="font-sans text-sm font-medium text-muted">{unit}</span>
           ) : null}
         </p>
         {progress !== undefined ? (

@@ -15,8 +15,8 @@ export interface PanelProps {
 }
 
 const VARIANT_CLASS = {
-  panel: "rounded-card border border-line bg-surface shadow-card",
-  well: "rounded-card border border-line bg-surface-2/60",
+  panel: "rounded-card border-2 border-line-strong bg-surface shadow-card",
+  well: "rounded-card border-2 border-line-strong bg-surface-2 shadow-card-sm",
   plain: "",
 } as const;
 
@@ -42,14 +42,14 @@ export function Panel({
       {hasHeader ? (
         <div
           className={cn(
-            "flex flex-wrap items-start justify-between gap-3 border-b border-line px-6 py-4",
+            "flex flex-wrap items-start justify-between gap-3 border-b-2 border-line px-6 py-4",
             headerClassName,
           )}
         >
           <div className="min-w-0">
             {eyebrow ? <p className="eyebrow mb-1">{eyebrow}</p> : null}
             {title ? (
-              <h2 className="font-display text-[17px] font-medium tracking-[-0.01em] text-ink">
+              <h2 className="font-display text-[19px] font-bold tracking-tight text-ink">
                 {title}
               </h2>
             ) : null}

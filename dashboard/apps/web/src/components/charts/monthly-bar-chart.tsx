@@ -34,14 +34,14 @@ function MonthTooltip({ active, payload, label }: TooltipContentProps) {
   if (!row) return null;
 
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink">
-      <p className="font-medium num">{String(label ?? row.month)}</p>
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs text-ink shadow-control">
+      <p className="font-mono font-bold num">{String(label ?? row.month)}</p>
       <p className="mt-1 text-muted">
-        题量 <span className="num text-ink">{formatInt(row.answered)}</span>
+        题量 <span className="font-semibold num text-ink">{formatInt(row.answered)}</span>
       </p>
       <p className="text-muted">
         正确率{" "}
-        <span className="num text-ink">
+        <span className="font-semibold num text-ink">
           {row.accuracy === null ? "无作答" : formatPercent(row.accuracy, 1)}
         </span>
       </p>
@@ -116,17 +116,17 @@ export function MonthlyBarChart({
 
           <Tooltip
             content={(props: TooltipContentProps) => <MonthTooltip {...props} />}
-            cursor={{ fill: "var(--surface-2)", opacity: 0.6 }}
+            cursor={{ fill: "var(--riso-butter)", opacity: 0.25 }}
           />
 
           <Bar
             dataKey="answered"
             name="题量"
-            fill="var(--accent)"
-            fillOpacity={0.32}
-            stroke="var(--accent)"
-            strokeOpacity={0.5}
-            radius={[3, 3, 0, 0]}
+            fill="var(--riso-mint)"
+            fillOpacity={0.9}
+            stroke="var(--line-strong)"
+            strokeWidth={1.5}
+            radius={[4, 4, 0, 0]}
             maxBarSize={26}
             isAnimationActive={false}
           />

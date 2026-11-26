@@ -4,7 +4,7 @@
  * 根布局崩溃兜底（M38.3）
  *
  * global-error 会替换 root layout，globals.css 不保证生效，
- * 因此这里用内联样式自带 html/body 与暖白可读对比。
+ * 因此这里用内联样式自带 html/body 与 Paper-and-Ink Risograph 可读对比。
  */
 export default function GlobalError({
   error,
@@ -19,85 +19,98 @@ export default function GlobalError({
         style={{
           margin: 0,
           minHeight: "100dvh",
-          background: "#faf9f5",
-          color: "#141413",
+          background: "#faf4e8",
+          color: "#1e1b3a",
           fontFamily:
-            '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif',
+            '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif',
         }}
       >
         <main
           style={{
             maxWidth: 560,
             margin: "0 auto",
-            padding: "16vh 24px 0",
+            padding: "14vh 24px 0",
           }}
         >
-          <h1
+          <div
             style={{
-              margin: 0,
-              fontSize: 28,
-              lineHeight: 1.25,
-              fontWeight: 500,
-              fontFamily:
-                '"Iowan Old Style", Georgia, "Songti SC", "Noto Serif CJK SC", serif',
+              background: "#fffdf7",
+              border: "2px solid #1e1b3a",
+              borderRadius: 14,
+              padding: 28,
+              boxShadow: "4px 4px 0 #1e1b3a",
             }}
           >
-            页面出错了
-          </h1>
-          <p style={{ marginTop: 12, color: "#5e5d59", lineHeight: 1.7 }}>
-            应用根布局渲染失败。可以重试；如果持续失败，先回总览或重启本机服务。
-          </p>
-          {error.digest ? (
-            <pre
+            <h1
               style={{
-                marginTop: 16,
-                overflow: "auto",
-                borderRadius: 12,
-                border: "1px solid rgb(20 20 19 / 9%)",
-                background: "#ffffff",
-                padding: 12,
-                color: "#73726c",
-                fontSize: 12,
+                margin: 0,
+                fontSize: 28,
+                lineHeight: 1.2,
+                fontWeight: 700,
+                fontFamily:
+                  '"Fraunces", "Songti SC", "Noto Serif CJK SC", Georgia, serif',
               }}
             >
-              digest: {error.digest}
-            </pre>
-          ) : null}
-          <div style={{ display: "flex", gap: 8, marginTop: 20 }}>
-            <button
-              type="button"
-              onClick={() => reset()}
-              style={{
-                minHeight: 38,
-                borderRadius: 8,
-                border: "1px solid transparent",
-                background: "#d97757",
-                color: "#ffffff",
-                padding: "0 14px",
-                fontSize: 13,
-                fontWeight: 500,
-                cursor: "pointer",
-              }}
-            >
-              重试
-            </button>
-            <a
-              href="/overview"
-              style={{
-                minHeight: 38,
-                display: "inline-flex",
-                alignItems: "center",
-                borderRadius: 8,
-                border: "1px solid rgb(20 20 19 / 17%)",
-                background: "#ffffff",
-                color: "#141413",
-                padding: "0 14px",
-                fontSize: 13,
-                textDecoration: "none",
-              }}
-            >
-              回总览
-            </a>
+              页面出错了
+            </h1>
+            <p style={{ marginTop: 12, color: "#474368", lineHeight: 1.7 }}>
+              应用根布局渲染失败。可以重试；如果持续失败，先回总览或重启本机服务。
+            </p>
+            {error.digest ? (
+              <pre
+                style={{
+                  marginTop: 16,
+                  overflow: "auto",
+                  borderRadius: 10,
+                  border: "2px solid #1e1b3a",
+                  background: "#f4ecdc",
+                  padding: 12,
+                  color: "#474368",
+                  fontSize: 12,
+                }}
+              >
+                digest: {error.digest}
+              </pre>
+            ) : null}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
+              <button
+                type="button"
+                onClick={() => reset()}
+                style={{
+                  minHeight: 40,
+                  borderRadius: 9999,
+                  border: "2px solid #1e1b3a",
+                  background: "#ffd66b",
+                  color: "#1e1b3a",
+                  padding: "0 18px",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  boxShadow: "2px 2px 0 #1e1b3a",
+                  cursor: "pointer",
+                }}
+              >
+                重试
+              </button>
+              <a
+                href="/overview"
+                style={{
+                  minHeight: 40,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  borderRadius: 9999,
+                  border: "2px solid #1e1b3a",
+                  background: "#fffdf7",
+                  color: "#1e1b3a",
+                  padding: "0 18px",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  boxShadow: "2px 2px 0 #1e1b3a",
+                  textDecoration: "none",
+                }}
+              >
+                回总览
+              </a>
+            </div>
           </div>
         </main>
       </body>

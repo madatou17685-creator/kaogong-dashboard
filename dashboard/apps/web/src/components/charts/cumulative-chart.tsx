@@ -39,11 +39,11 @@ function CumulativeTooltip({ active, payload, label }: TooltipContentProps) {
   if (!row) return null;
 
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink">
-      <p className="font-medium num">{String(label ?? row.date)}</p>
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs text-ink shadow-control">
+      <p className="font-mono font-bold num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
         累计作答{" "}
-        <span className="num text-ink">
+        <span className="font-semibold num text-ink">
           {formatInt(row.cumulative)}
         </span>{" "}
         题
@@ -102,19 +102,24 @@ export function CumulativeChart({
             content={(props: TooltipContentProps) => (
               <CumulativeTooltip {...props} />
             )}
-            cursor={{ stroke: "var(--line)" }}
+            cursor={{ stroke: "var(--line-strong)" }}
           />
 
           <Area
             type="stepAfter"
             dataKey="cumulative"
             name="累计作答"
-            stroke="var(--accent)"
-            strokeWidth={1.75}
-            fill="var(--accent)"
-            fillOpacity={0.12}
+            stroke="var(--riso-coral)"
+            strokeWidth={2.25}
+            fill="var(--riso-coral)"
+            fillOpacity={0.22}
             dot={false}
-            activeDot={{ r: 3, strokeWidth: 0, fill: "var(--accent)" }}
+            activeDot={{
+              r: 4,
+              strokeWidth: 1.5,
+              stroke: "var(--line-strong)",
+              fill: "var(--riso-coral)",
+            }}
             isAnimationActive={false}
           />
         </AreaChart>

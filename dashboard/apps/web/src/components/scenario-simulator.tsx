@@ -58,45 +58,45 @@ export function ScenarioSimulator({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+      <div className="grid gap-[2px] overflow-hidden rounded-card border-2 border-line-strong bg-line shadow-card-sm sm:grid-cols-3">
         <div className="bg-surface px-4 py-4">
-          <p className="text-xs text-muted">当前折算分</p>
-          <p className="mt-1.5 text-2xl font-medium num text-ink">
+          <p className="text-xs font-semibold text-muted">当前折算分</p>
+          <p className="mt-1.5 font-display text-2xl font-bold num text-ink">
             {formatScore(currentScore, 2)}
           </p>
-          <p className="mt-1 text-xs num text-subtle">
+          <p className="mt-1 font-mono text-xs num text-subtle">
             报告口径 · {totalQuestions} 题
           </p>
         </div>
         <div className="bg-surface px-4 py-4">
-          <p className="text-xs text-muted">模拟折算分</p>
-          <p className="mt-1.5 text-2xl font-medium num text-ink">
+          <p className="text-xs font-semibold text-muted">模拟折算分</p>
+          <p className="mt-1.5 font-display text-2xl font-bold num text-ink">
             {formatScore(simulated.score, 2)}
           </p>
-          <p className="mt-1 text-xs num text-subtle">
+          <p className="mt-1 font-mono text-xs num text-subtle">
             Σ 加权 {simulated.weightedCorrect.toFixed(2)} / {totalQuestions} 题
           </p>
         </div>
-        <div className="bg-surface px-4 py-4">
-          <p className="text-xs text-muted">差值</p>
+        <div className="bg-today-surface px-4 py-4">
+          <p className="text-xs font-semibold text-today-muted">差值</p>
           <p
             className={cn(
-              "mt-1.5 text-2xl font-medium num",
+              "mt-1.5 font-display text-2xl font-bold num",
               delta > 0
                 ? "text-positive"
                 : delta < 0
                   ? "text-negative"
-                  : "text-ink",
+                  : "text-today-ink",
             )}
           >
             {delta > 0 ? "+" : ""}
             {delta.toFixed(2)}
           </p>
-          <p className="mt-1 text-xs text-subtle">模拟 − 当前</p>
+          <p className="mt-1 text-xs text-today-muted">模拟 − 当前</p>
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         {lines.map((line, index) => {
           const value = values[index] ?? 0;
           const disabled = line.questionCount === 0;
@@ -104,20 +104,20 @@ export function ScenarioSimulator({
             <div
               key={line.key}
               className={cn(
-                "rounded-control border border-line bg-surface px-4 py-3.5",
+                "riso-card-sm px-4 py-3.5",
                 disabled && "opacity-60",
               )}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-ink" title={line.label}>
+                  <p className="truncate text-sm font-bold text-ink" title={line.label}>
                     {line.label}
                   </p>
                   <p className="mt-0.5 text-xs text-subtle">
                     {line.questionCount} 题 · {SOURCE_LABEL[line.source]}
                   </p>
                 </div>
-                <span className="shrink-0 font-mono text-sm font-medium num text-accent">
+                <span className="shrink-0 rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 font-mono text-xs font-bold num text-riso-ink">
                   {value.toFixed(2)}%
                 </span>
               </div>
@@ -130,9 +130,9 @@ export function ScenarioSimulator({
                 disabled={disabled}
                 onChange={(event) => update(index, Number(event.target.value))}
                 aria-label={`${line.label} 正确率`}
-                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-accent disabled:cursor-not-allowed"
+                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent disabled:cursor-not-allowed"
               />
-              <div className="mt-1 flex justify-between text-2xs num text-subtle">
+              <div className="mt-1 flex justify-between font-mono text-2xs num text-subtle">
                 <span>0%</span>
                 <span>当前 {formatAccuracyPercent(line.accuracy, 2)}</span>
                 <span>100%</span>
@@ -142,7 +142,7 @@ export function ScenarioSimulator({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-3">
         <p className="max-w-2xl text-xs leading-5 text-subtle">
           共 {lines.length} 行 / {totalQuestions} 题；滑杆只改正确率，不改题量。
         </p>
@@ -153,9 +153,9 @@ export function ScenarioSimulator({
               lines.map((line) => Math.round(line.accuracy * 10000) / 100),
             )
           }
-          className="inline-flex h-8 items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
+          className="riso-pill inline-flex h-8 items-center gap-1.5 bg-surface px-3.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
         >
-          <RotateCcw className="size-3" aria-hidden />
+          <RotateCcw className="size-3.5" aria-hidden />
           重置为当前
         </button>
       </div>

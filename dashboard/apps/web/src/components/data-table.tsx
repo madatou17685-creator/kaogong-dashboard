@@ -78,7 +78,7 @@ export function DataTable<T>({
           )}
         >
           {caption ? <caption className="sr-only">{caption}</caption> : null}
-          <thead className="bg-surface-2/65">
+          <thead className="bg-surface-2">
             <tr>
               {columns.map((column) => {
                 const active = sort?.key === column.key;
@@ -101,7 +101,7 @@ export function DataTable<T>({
                     scope="col"
                     aria-sort={column.sortable ? ariaSort : undefined}
                     className={cn(
-                      "whitespace-nowrap border-b border-line px-4 py-2.5 text-xs font-medium tracking-wide text-muted",
+                      "whitespace-nowrap border-b-2 border-line-strong/30 px-4 py-3 text-xs font-bold tracking-wide text-ink",
                       ALIGN_CLASS[column.align ?? "left"],
                       column.hideBelow
                         ? HIDE_CLASS[column.hideBelow]
@@ -115,12 +115,12 @@ export function DataTable<T>({
                           dir: nextDir,
                           page: 1,
                         })}
-                        className="tap-control inline-flex items-center gap-1.5 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="tap-control inline-flex items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {column.header}
                         <SortIcon
                           className={cn(
-                            "size-3 shrink-0",
+                            "size-3.5 shrink-0",
                             active ? "text-accent" : "text-subtle",
                           )}
                           aria-hidden
@@ -150,7 +150,7 @@ export function DataTable<T>({
                 <tr
                   key={rowKey(row)}
                   className={cn(
-                    "border-b border-line transition-[background-color] duration-[140ms] last:border-0 hover:bg-surface-2/45",
+                    "border-b border-line transition-[background-color] duration-[140ms] last:border-0 hover:bg-riso-butter/20",
                     rowClassName,
                   )}
                 >
@@ -176,33 +176,33 @@ export function DataTable<T>({
       </div>
 
       {hideFooter ? null : (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3 text-xs text-subtle">
-          <span className="num">共 {total} 条</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-line bg-surface-2/40 px-4 py-3 text-xs text-muted">
+          <span className="font-mono font-medium num">共 {total} 条</span>
           <div className="flex items-center gap-2">
             {currentPage > 1 ? (
               <Link
                 href={hrefFor({ page: currentPage - 1 })}
-                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted shadow-control transition-[color,border-color,background-color] duration-[150ms] hover:border-line-strong hover:bg-surface-2 hover:text-ink"
+                className="riso-pill tap-control inline-flex h-8 items-center bg-surface px-3.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
               >
                 上一页
               </Link>
             ) : (
-              <span className="inline-flex h-8 items-center rounded-control border border-line px-3 text-xs text-subtle opacity-40">
+              <span className="inline-flex h-8 items-center rounded-full border-2 border-line px-3.5 text-xs font-medium text-subtle opacity-45">
                 上一页
               </span>
             )}
-            <span className="num px-1 text-muted">
+            <span className="font-mono num px-1.5 font-medium text-ink">
               {currentPage} / {totalPages}
             </span>
             {currentPage < totalPages ? (
               <Link
                 href={hrefFor({ page: currentPage + 1 })}
-                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted shadow-control transition-[color,border-color,background-color] duration-[150ms] hover:border-line-strong hover:bg-surface-2 hover:text-ink"
+                className="riso-pill tap-control inline-flex h-8 items-center bg-surface px-3.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
               >
                 下一页
               </Link>
             ) : (
-              <span className="inline-flex h-8 items-center rounded-control border border-line px-3 text-xs text-subtle opacity-40">
+              <span className="inline-flex h-8 items-center rounded-full border-2 border-line px-3.5 text-xs font-medium text-subtle opacity-45">
                 下一页
               </span>
             )}

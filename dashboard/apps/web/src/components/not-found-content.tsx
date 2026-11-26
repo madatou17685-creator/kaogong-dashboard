@@ -8,9 +8,11 @@ import Link from "next/link";
  */
 export function NotFoundContent() {
   return (
-    <div className="w-full max-w-md rounded-card border border-line bg-surface px-6 py-10 text-center">
-      <p className="font-mono text-3xl font-normal num text-subtle">404</p>
-      <h1 className="mt-4 font-display text-2xl font-normal tracking-tight text-ink">
+    <div className="w-full max-w-md rounded-card border-2 border-line-strong bg-surface px-6 py-10 text-center shadow-card">
+      <p className="inline-block rounded-full border-2 border-line-strong bg-riso-butter px-3 py-0.5 font-mono text-lg font-bold num text-riso-ink shadow-control">
+        404
+      </p>
+      <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink">
         页面不存在
       </h1>
       <p className="mt-2 text-sm leading-6 text-muted">
@@ -19,13 +21,13 @@ export function NotFoundContent() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
         <Link
           href="/sessions"
-          className="tap-control inline-flex min-h-10 items-center justify-center rounded-control border border-line bg-surface-2 px-3.5 py-2 text-ink transition-colors hover:border-line-strong hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="riso-pill tap-control inline-flex min-h-10 items-center justify-center bg-riso-butter px-4 py-2 font-semibold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           ← 返回套卷列表
         </Link>
         <Link
           href="/overview"
-          className="tap-control inline-flex min-h-10 items-center justify-center rounded-control border border-line bg-surface px-3.5 py-2 text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="riso-pill tap-control inline-flex min-h-10 items-center justify-center bg-surface px-4 py-2 font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           去总览
         </Link>

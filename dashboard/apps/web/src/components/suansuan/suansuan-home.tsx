@@ -60,8 +60,8 @@ export interface SuansuanHomeProps {
 }
 
 const selectClass =
-  "min-h-10 w-full rounded-control border border-line bg-surface px-3 text-sm text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
-const labelClass = "text-2xs font-medium text-muted";
+  "min-h-10 w-full rounded-control border-2 border-line-strong bg-surface px-3 text-sm font-medium text-ink shadow-control focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
+const labelClass = "text-2xs font-bold text-muted";
 
 function createSeed(): string {
   return `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -308,11 +308,11 @@ export function SuansuanHome({
 
       <details
         open
-        className="rounded-card border border-line bg-surface px-5 py-4"
+        className="riso-card-sm px-5 py-4"
       >
-        <summary className="cursor-pointer select-none text-sm font-semibold text-ink">
+        <summary className="cursor-pointer select-none font-display text-sm font-bold text-ink">
           题库口径
-          <span className="ml-2 text-2xs font-normal text-subtle">
+          <span className="ml-2 font-sans text-2xs font-normal text-subtle">
             来源与统计范围
           </span>
         </summary>
@@ -386,7 +386,7 @@ export function SuansuanHome({
           <button
             type="button"
             onClick={startNextAction}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-accent bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-sm font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {nextActionLabel}
             <ArrowRight className="size-4" aria-hidden />
@@ -547,7 +547,7 @@ export function SuansuanHome({
                 ids: [],
               })
             }
-            className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-card border border-accent/40 bg-accent/10 px-4 text-sm font-medium text-accent hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-pill mt-3 inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-sm font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Timer className="size-4" aria-hidden />
             开始整套
@@ -707,7 +707,7 @@ export function SuansuanHome({
                     ids: [],
                   })
                 }
-                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-card border border-accent/40 bg-accent/10 px-4 text-sm font-medium text-accent hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-2 disabled:text-subtle"
+                className="riso-pill inline-flex min-h-10 w-full items-center justify-center gap-1.5 bg-riso-butter px-4 text-sm font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-subtle disabled:opacity-55"
               >
                 <ListChecks className="size-4" aria-hidden />
                 开始专项
@@ -770,7 +770,7 @@ export function SuansuanHome({
                 ids: reviewIds,
               })
             }
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-card border border-accent/40 bg-accent/10 px-4 text-sm font-medium text-accent hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-2 disabled:text-subtle"
+            className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-sm font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-subtle disabled:opacity-55"
           >
             <RotateCcw className="size-4" aria-hidden />
             开始重练
@@ -867,9 +867,9 @@ export function SuansuanHome({
             <div
               role="group"
               aria-label={`近 14 天活跃：共 ${total14} 次作答，${activeDays} 天有练习`}
-              className="rounded-card border border-line bg-surface-2 px-3 pb-2 pt-3"
+              className="rounded-card border-2 border-line-strong bg-surface-2 px-3 pb-2 pt-3"
             >
-              <ul className="flex h-20 items-end gap-1">
+              <ul className="flex h-20 items-end gap-1.5">
                 {days.map((day) => {
                   const height =
                     day.count === 0
@@ -884,7 +884,7 @@ export function SuansuanHome({
                     >
                       <span
                         aria-hidden
-                        className={`block w-full rounded-t ${day.count === 0 ? "bg-line" : "bg-accent/70"}`}
+                        className={`block w-full rounded-t ${day.count === 0 ? "bg-line" : "border border-line-strong bg-riso-coral"}`}
                         style={{ height }}
                       />
                     </li>

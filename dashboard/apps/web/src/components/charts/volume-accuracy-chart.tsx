@@ -64,14 +64,14 @@ function ChartTooltip({
   if (!row) return null;
 
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink shadow-none">
-      <p className="font-medium num">{String(label ?? row.date)}</p>
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs text-ink shadow-control">
+      <p className="font-mono font-bold num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
-        题量 <span className="num text-ink">{formatInt(row.answered)}</span>
+        题量 <span className="font-semibold num text-ink">{formatInt(row.answered)}</span>
       </p>
       <p className="text-muted">
         正确率{" "}
-        <span className="num text-ink">
+        <span className="font-semibold num text-ink">
           {row.accuracy === null
             ? "无作答"
             : formatPercent(row.accuracy, 1)}
@@ -92,7 +92,7 @@ export function VolumeAccuracyChart({
   if (data.length === 0) {
     return (
       <div
-        className="flex items-center justify-center rounded-card border border-dashed border-line text-sm text-muted"
+        className="flex items-center justify-center rounded-card border-2 border-dashed border-line-strong/40 text-sm text-muted"
         style={{ height }}
       >
         {emptyLabel ?? "该区间没有记录"}
@@ -155,18 +155,18 @@ export function VolumeAccuracyChart({
             content={(props: TooltipContentProps) => (
               <ChartTooltip {...props} />
             )}
-            cursor={{ fill: "var(--surface-2)", opacity: 0.6 }}
+            cursor={{ fill: "var(--riso-butter)", opacity: 0.25 }}
           />
 
           <Bar
             yAxisId="volume"
             dataKey="answered"
             name="题量"
-            fill="var(--accent)"
-            fillOpacity={0.24}
-            stroke="var(--accent)"
-            strokeOpacity={0.45}
-            radius={[3, 3, 0, 0]}
+            fill="var(--riso-butter)"
+            fillOpacity={0.85}
+            stroke="var(--line-strong)"
+            strokeWidth={1.5}
+            radius={[4, 4, 0, 0]}
             maxBarSize={18}
             isAnimationActive={false}
           />
@@ -176,14 +176,24 @@ export function VolumeAccuracyChart({
             type="monotone"
             dataKey="accuracy"
             name="正确率"
-            stroke="var(--accent)"
-            strokeWidth={1.75}
+            stroke="var(--riso-coral)"
+            strokeWidth={2.25}
             dot={
               data.length <= 120
-                ? { r: 2, strokeWidth: 0, fill: "var(--accent)" }
+                ? {
+                    r: 3,
+                    strokeWidth: 1.5,
+                    stroke: "var(--line-strong)",
+                    fill: "var(--riso-coral)",
+                  }
                 : false
             }
-            activeDot={{ r: 3, strokeWidth: 0, fill: "var(--accent)" }}
+            activeDot={{
+              r: 4.5,
+              strokeWidth: 1.5,
+              stroke: "var(--line-strong)",
+              fill: "var(--riso-coral)",
+            }}
             connectNulls={false}
             isAnimationActive={false}
           />

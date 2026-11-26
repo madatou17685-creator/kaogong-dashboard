@@ -28,11 +28,11 @@ export function EmptyState({
       )}
     >
       {icon ? (
-        <div className="mb-4 grid size-11 place-items-center rounded-card border border-line bg-surface-2/80 text-muted shadow-control">
+        <div className="mb-4 grid size-11 place-items-center rounded-full border-2 border-line-strong bg-riso-butter text-riso-ink shadow-control">
           {icon}
         </div>
       ) : null}
-      <p className="font-display text-base font-medium text-ink">{title}</p>
+      <p className="font-display text-base font-bold text-ink">{title}</p>
       {description ? (
         <div className="mt-1.5 max-w-md text-sm leading-6 text-muted">
           {description}
@@ -58,7 +58,7 @@ export function Skeleton({
   lines = 1,
   variant = "block",
 }: SkeletonProps) {
-  const base = "skeleton-shimmer";
+  const base = "skeleton-shimmer border border-line";
 
   if (variant === "text") {
     return (
@@ -67,7 +67,7 @@ export function Skeleton({
           <div
             key={index}
             className={cn(
-              "h-3 rounded-[5px]",
+              "h-3 rounded-full",
               base,
               index === lines - 1 && lines > 1 ? "w-3/5" : "w-full",
             )}
@@ -117,20 +117,20 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "rounded-card border border-negative/25 bg-surface p-6 shadow-card",
+        "rounded-card border-2 border-line-strong bg-surface p-6 shadow-card",
         className,
       )}
       role="alert"
     >
-      <div className="flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-control bg-negative-soft text-negative">
+      <div className="flex items-start gap-3.5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-line-strong bg-riso-coral text-riso-ink shadow-control">
           <AlertTriangle className="size-4" aria-hidden />
         </span>
         <div className="min-w-0">
-          <Title className="text-sm font-medium text-ink">{title}</Title>
+          <Title className="font-display text-base font-bold text-ink">{title}</Title>
           <p className="mt-1 text-sm leading-6 text-muted">{message}</p>
           {detail ? (
-            <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-control border border-line bg-surface-2/60 p-3 font-mono text-xs leading-5 text-subtle">
+            <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-control border-2 border-line-strong bg-surface-2 p-3 font-mono text-xs leading-5 text-muted">
               {detail}
             </pre>
           ) : null}

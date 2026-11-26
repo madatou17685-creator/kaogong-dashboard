@@ -76,6 +76,16 @@ function isActive(pathname: string, item: NavItemDef): boolean {
   );
 }
 
+function SpotSwatches() {
+  return (
+    <span className="inline-flex items-center gap-1" aria-hidden>
+      <span className="size-2.5 rounded-full border-[1.5px] border-line-strong bg-riso-coral" />
+      <span className="size-2.5 rounded-full border-[1.5px] border-line-strong bg-riso-mint" />
+      <span className="size-2.5 rounded-full border-[1.5px] border-line-strong bg-riso-butter" />
+    </span>
+  );
+}
+
 function Brand({
   collapsed,
   brandSubtitle,
@@ -86,18 +96,18 @@ function Brand({
   return (
     <div
       className={cn(
-        "flex h-14 items-center border-b border-line",
-        collapsed ? "justify-center px-0" : "gap-3 px-5",
+        "flex h-[60px] items-center border-b-2 border-line-strong",
+        collapsed ? "justify-center px-0" : "gap-3 px-4",
       )}
     >
-      <BrandMark className="size-7 shrink-0" />
+      <BrandMark className="size-8 shrink-0" />
       {collapsed ? null : (
         <span className="min-w-0">
-          <span className="block truncate font-display text-[17px] font-medium tracking-normal text-shell-ink">
+          <span className="block truncate font-display text-[19px] font-bold tracking-tight text-shell-ink">
             {BRAND_NAME}
           </span>
           {brandSubtitle ?? (
-            <span className="block truncate text-2xs text-shell-muted">
+            <span className="block truncate font-mono text-2xs text-shell-muted">
               备考看板 · 本机
             </span>
           )}
@@ -109,9 +119,15 @@ function Brand({
 
 function LocalOnly() {
   return (
-    <p className="flex items-center gap-2 border-t border-line px-5 py-4 text-2xs text-shell-muted">
-      <span className="size-1.5 rounded-full bg-positive" aria-hidden />
-      卷 2026 · 仅本机
+    <p className="flex items-center justify-between gap-2 border-t-2 border-line-strong px-4 py-3.5 font-mono text-2xs text-shell-muted">
+      <span className="flex items-center gap-2">
+        <span
+          className="size-2 rounded-full border border-line-strong bg-riso-mint"
+          aria-hidden
+        />
+        卷 2026 · 仅本机
+      </span>
+      <SpotSwatches />
     </p>
   );
 }
@@ -126,7 +142,7 @@ function SidebarFooter({
 }) {
   const label = collapsed ? "展开侧边栏" : "收起侧边栏";
   return (
-    <div className="border-t border-line px-4 py-2">
+    <div className="border-t-2 border-line-strong px-3.5 py-2.5">
       <div
         className={cn(
           "flex items-center gap-2",
@@ -134,10 +150,12 @@ function SidebarFooter({
         )}
       >
         {collapsed ? null : (
-          <p className="flex items-center gap-2 text-2xs text-shell-muted">
-            <span className="size-1.5 rounded-full bg-positive" aria-hidden />
-            卷 2026 · 仅本机
-          </p>
+          <div className="flex min-w-0 items-center gap-2">
+            <SpotSwatches />
+            <p className="truncate font-mono text-2xs text-shell-muted">
+              卷 2026 · 本机
+            </p>
+          </div>
         )}
         <button
           type="button"
@@ -147,7 +165,7 @@ function SidebarFooter({
           aria-controls="desktop-sidebar"
           aria-keyshortcuts="["
           title={`${label}（[）`}
-          className="tap-control inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-transparent text-shell-muted transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line hover:bg-surface hover:text-shell-ink active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:transform-none"
+          className="riso-pill tap-control inline-flex size-8 shrink-0 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:transform-none"
         >
           {collapsed ? (
             <PanelLeftOpen className="size-4" aria-hidden />
@@ -173,7 +191,7 @@ function NavItems({
     <nav
       className={cn(
         "flex-1 overflow-y-auto",
-        collapsed ? "space-y-1 p-2" : "space-y-1 p-3",
+        collapsed ? "space-y-1.5 p-2" : "space-y-1.5 p-3",
       )}
       aria-label="主导航"
     >
@@ -190,12 +208,12 @@ function NavItems({
               <div className="mx-2 mb-2 h-px bg-line" aria-hidden />
             ) : null
           ) : (
-            <p className="px-3 pb-1.5 text-2xs font-medium tracking-[0.06em] text-subtle">
+            <p className="px-3 pb-1.5 font-mono text-2xs font-medium tracking-[0.04em] text-subtle">
               {group.label}
             </p>
           )}
 
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             {group.items.map((item) => {
               const active = isActive(pathname, item);
               const Icon = item.icon;
@@ -209,25 +227,19 @@ function NavItems({
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "tap-control group relative flex min-h-9 items-center rounded-control border text-[13.5px] transition-[color,background-color,border-color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "tap-control group relative flex min-h-9 items-center rounded-full border-2 text-[13.5px] transition-[color,background-color,border-color,box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                    collapsed ? "justify-center px-0" : "gap-3 px-3",
+                    collapsed ? "justify-center px-0" : "gap-2.5 px-3.5",
                     active
-                      ? "border-line/80 bg-surface font-medium text-shell-ink shadow-control"
-                      : "border-transparent text-shell-muted hover:bg-ink/[0.04] hover:text-shell-ink",
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                      : "border-transparent text-shell-muted hover:border-line-strong/35 hover:bg-surface/85 hover:text-shell-ink",
                   )}
                 >
-                  {active ? (
-                    <span
-                      className="absolute left-0 top-1/2 h-4 w-[2.5px] -translate-y-1/2 rounded-full bg-accent"
-                      aria-hidden
-                    />
-                  ) : null}
                   <Icon
                     className={cn(
-                      "size-4 shrink-0 transition-colors duration-[160ms]",
+                      "size-4 shrink-0 transition-colors duration-[150ms]",
                       active
-                        ? "text-accent"
+                        ? "text-riso-ink"
                         : "text-shell-muted group-hover:text-shell-ink",
                     )}
                     aria-hidden
@@ -391,10 +403,10 @@ export function AppShell({
   }, [open]);
 
   return (
-    <div className="flex min-h-dvh w-full bg-canvas">
+    <div className="flex min-h-dvh w-full">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border-2 focus:border-line-strong focus:bg-riso-butter focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-riso-ink focus:shadow-control focus:outline-2 focus:outline-offset-2 focus:outline-accent"
       >
         跳到主内容
       </a>
@@ -403,8 +415,8 @@ export function AppShell({
         id="desktop-sidebar"
         data-shell-chrome
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
-          sidebarCollapsed ? "w-16" : "w-[232px]",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r-2 border-line-strong bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
+          sidebarCollapsed ? "w-16" : "w-[236px]",
         )}
       >
         <Brand collapsed={sidebarCollapsed} brandSubtitle={brandSubtitle} />
@@ -418,7 +430,7 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-shell-chrome
-          className="sticky top-0 z-30 flex h-14 items-center gap-2.5 border-b border-line bg-canvas px-4 lg:px-10"
+          className="sticky top-0 z-30 flex h-[60px] items-center gap-2.5 border-b-2 border-line-strong bg-canvas/95 px-4 backdrop-blur-sm lg:px-10"
         >
           <button
             ref={menuRef}
@@ -427,7 +439,7 @@ export function AppShell({
             aria-label="打开导航"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="tap-control inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted shadow-control transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-strong hover:bg-surface-2 hover:text-ink active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none lg:hidden"
+            className="riso-pill tap-control inline-flex size-9 shrink-0 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none motion-reduce:transform-none lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
           </button>
@@ -454,7 +466,7 @@ export function AppShell({
           <div
             aria-hidden
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/30 dark:bg-black/60"
+            className="absolute inset-0 bg-ink/35 dark:bg-black/65"
           />
 
           <aside
@@ -464,14 +476,14 @@ export function AppShell({
             aria-modal="true"
             aria-labelledby="mobile-nav-title"
             tabIndex={-1}
-            className="relative flex h-full w-[min(86vw,300px)] flex-col border-r border-line bg-shell"
+            className="relative flex h-full w-[min(86vw,300px)] flex-col border-r-2 border-line-strong bg-shell shadow-card"
           >
-            <div className="flex h-14 items-center justify-between border-b border-line px-4">
+            <div className="flex h-[60px] items-center justify-between border-b-2 border-line-strong px-4">
               <div className="flex items-center gap-3">
-                <BrandMark className="size-7 shrink-0" />
+                <BrandMark className="size-8 shrink-0" />
                 <span
                   id="mobile-nav-title"
-                  className="font-display text-[17px] font-medium tracking-normal text-shell-ink"
+                  className="font-display text-[19px] font-bold tracking-tight text-shell-ink"
                 >
                   {BRAND_NAME}
                 </span>
@@ -481,7 +493,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭导航"
-                className="tap-control inline-flex size-9 items-center justify-center rounded-control border border-transparent text-shell-muted transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line hover:bg-surface hover:text-shell-ink active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none"
+                className="riso-pill tap-control inline-flex size-9 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none motion-reduce:transform-none"
               >
                 <X className="size-4" aria-hidden />
               </button>

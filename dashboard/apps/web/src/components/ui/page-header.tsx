@@ -20,18 +20,18 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn("border-b border-line pb-6", className)}>
+    <header className={cn("border-b-2 border-line-strong pb-5", className)}>
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div className="min-w-0 max-w-[72ch]">
           {eyebrow ? (
             <nav
               aria-label="当前位置"
-              className="text-2xs leading-4 text-subtle"
+              className="font-mono text-2xs font-medium leading-4 text-subtle"
             >
               {eyebrow}
             </nav>
           ) : null}
-          <h1 className="mt-1.5 font-display text-display font-normal leading-[1.2] text-ink">
+          <h1 className="mt-1.5 font-display text-display font-bold leading-[1.08] tracking-[-0.025em] text-ink">
             {title}
           </h1>
           {description ? (

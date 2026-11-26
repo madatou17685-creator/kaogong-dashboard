@@ -21,14 +21,14 @@ const SYNC_COMMANDS = [
 
 function CommandList({ commands }: { commands: readonly string[] }) {
   return (
-    <ol className="mx-auto mt-4 w-full max-w-lg overflow-hidden rounded-card border border-line bg-surface-2/60 text-left">
+    <ol className="mx-auto mt-4 w-full max-w-lg overflow-hidden rounded-card border-2 border-line-strong bg-surface-2 text-left shadow-card-sm">
       {commands.map((command, index) => (
         <li
           key={command}
-          className="flex items-baseline gap-2.5 border-b border-line px-3.5 py-2.5 font-mono text-xs leading-5 text-muted transition-colors duration-[140ms] last:border-b-0 hover:bg-surface/60"
+          className="flex items-baseline gap-2.5 border-b border-line px-3.5 py-2.5 font-mono text-xs leading-5 text-muted transition-colors duration-[140ms] last:border-b-0 hover:bg-surface/70"
         >
           <span className="w-4 shrink-0 text-subtle">{index + 1}.</span>
-          <code className="break-all">{command}</code>
+          <code className="break-all text-ink">{command}</code>
         </li>
       ))}
     </ol>
@@ -46,7 +46,7 @@ export function DbErrorState({ detail }: { detail?: string }) {
           <CommandList commands={SYNC_COMMANDS.slice(0, 2)} />
           <Link
             href="/settings"
-            className="inline-flex h-9 items-center rounded-control border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+            className="riso-pill inline-flex h-9 items-center bg-surface px-4 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
           >
             查看设置与数据口径
           </Link>
@@ -58,13 +58,13 @@ export function DbErrorState({ detail }: { detail?: string }) {
 
 export function BlueprintMissingState() {
   return (
-    <section className="rounded-card border border-line bg-surface px-5 py-10 shadow-card">
+    <section className="rounded-card border-2 border-line-strong bg-surface px-5 py-10 shadow-card">
       <EmptyState
         icon={<Database className="size-5" aria-hidden />}
         title="蓝图未初始化"
         description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
         action={
-          <code className="rounded-control border border-line bg-surface-2/70 px-3 py-1.5 font-mono text-2xs text-muted">
+          <code className="rounded-full border-2 border-line-strong bg-surface-2 px-3.5 py-1.5 font-mono text-2xs font-medium text-ink shadow-control">
             npm run db:migrate
           </code>
         }
@@ -75,13 +75,13 @@ export function BlueprintMissingState() {
 
 export function NoDataGuide({ scope }: { scope: string }) {
   return (
-    <section className="rounded-card border border-line bg-surface px-5 py-10 shadow-card">
+    <section className="rounded-card border-2 border-line-strong bg-surface px-5 py-10 shadow-card">
       <EmptyState
         icon={<Database className="size-5" aria-hidden />}
         title="还没有学习数据"
         description={
           <>
-            数据库已经建好，但 <span className="text-ink">{scope}</span>{" "}
+            数据库已经建好，但 <span className="font-semibold text-ink">{scope}</span>{" "}
             还没有任何记录。按下面顺序跑一遍采集（约 2-3 分钟，150ms 串行限速）：
           </>
         }
@@ -89,7 +89,7 @@ export function NoDataGuide({ scope }: { scope: string }) {
       <CommandList commands={SYNC_COMMANDS} />
       <p className="mt-5 text-center text-xs text-subtle">
         只需回填一次；之后用{" "}
-        <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-muted">
+        <code className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-ink">
           npm run sync -- --incremental
         </code>{" "}
         增量更新。

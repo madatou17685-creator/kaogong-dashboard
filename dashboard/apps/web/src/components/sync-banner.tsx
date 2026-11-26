@@ -45,28 +45,31 @@ export function SyncBanner({ state }: { state: SyncBannerState | null }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "rounded-card border px-4 py-3 text-xs leading-5",
-        negative
-          ? "border-negative/25 bg-negative-soft text-negative"
-          : "border-warning/25 bg-warning-soft text-warning",
+        "rounded-card border-2 border-line-strong px-4 py-3 text-xs leading-5 shadow-card-sm",
+        negative ? "bg-riso-coral/22 text-ink" : "bg-riso-butter/30 text-ink",
       )}
     >
-      <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
-        <span className="inline-flex items-center gap-1.5 font-medium">
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line-strong px-2.5 py-0.5 font-semibold text-riso-ink",
+            negative ? "bg-riso-coral" : "bg-riso-butter",
+          )}
+        >
           <Icon className="size-3.5 shrink-0" aria-hidden />
           {title}
         </span>
         <span className="min-w-0 text-muted">{detail}</span>
         <Link
           href="/settings"
-          className="ml-auto shrink-0 text-accent hover:underline"
+          className="ml-auto shrink-0 font-semibold text-accent hover:underline"
         >
           查看同步状态
         </Link>
       </div>
       {extra ? (
         <p
-          className="mt-1 line-clamp-2 break-all font-mono text-xs text-subtle"
+          className="mt-1.5 line-clamp-2 break-all font-mono text-xs text-muted"
           title={extra}
         >
           {extra}

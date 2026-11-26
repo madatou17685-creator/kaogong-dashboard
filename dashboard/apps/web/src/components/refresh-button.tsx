@@ -132,7 +132,7 @@ export function RefreshButton() {
         aria-label={pending ? "正在同步" : "立即同步"}
         title={pending ? "正在同步…" : "立即增量同步（约 30 秒）"}
         data-sync-button
-        className="tap-control group inline-flex size-9 items-center justify-center rounded-control border border-line bg-surface text-muted shadow-control transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-strong hover:bg-surface-2 hover:text-ink active:scale-[0.97] disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none motion-reduce:transform-none"
+        className="riso-pill tap-control group inline-flex size-9 items-center justify-center bg-surface text-ink hover:bg-riso-mint hover:text-riso-ink disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none motion-reduce:transform-none"
       >
         <RefreshCw
           className={cn(
@@ -154,26 +154,26 @@ export function RefreshButton() {
           data-tone={toast.tone}
           role={toast.tone === "negative" ? "alert" : "status"}
           className={cn(
-            "fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-2.5 rounded-card border px-4 py-3 text-xs leading-5 shadow-card-hover sm:left-auto sm:w-[380px]",
+            "fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-2.5 rounded-card border-2 border-line-strong px-4 py-3 text-xs leading-5 shadow-card sm:left-auto sm:w-[380px]",
             toast.tone === "positive" &&
-              "border-positive/30 bg-surface text-positive",
+              "bg-riso-mint text-riso-ink",
             toast.tone === "warning" &&
-              "border-warning/30 bg-surface text-warning",
+              "bg-riso-butter text-riso-ink",
             toast.tone === "negative" &&
-              "border-negative/30 bg-surface text-negative",
+              "bg-riso-coral text-riso-ink",
           )}
         >
           {toast.tone === "positive" ? (
-            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
           ) : (
-            <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           )}
-          <p className="min-w-0 flex-1 break-words">{toast.text}</p>
+          <p className="min-w-0 flex-1 break-words font-medium">{toast.text}</p>
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="关闭提示"
-            className="shrink-0 rounded-control p-1 text-subtle transition-colors duration-[140ms] hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="shrink-0 rounded-full border border-line-strong/40 bg-surface/60 p-1 text-riso-ink transition-colors duration-[140ms] hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-3.5" aria-hidden />
           </button>

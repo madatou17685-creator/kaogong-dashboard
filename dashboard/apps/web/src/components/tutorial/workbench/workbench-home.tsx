@@ -10,7 +10,6 @@ import {
   Clock,
   Download,
   Flame,
-  RotateCcw,
   Sparkles,
   Upload,
   Zap,
@@ -138,28 +137,28 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
             <TutorialSearch tutorialKey={null} defaultScope="all" />
             <Link
               href="/tutorials/practice"
-              className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <Zap className="size-3.5 text-accent" aria-hidden />
+              <Zap className="size-3.5" aria-hidden />
               统一刷题
               {data.totalDueReviews > 0 ? (
-                <span className="ml-0.5 rounded-[2px] bg-mark px-1.5 py-0.5 font-mono text-2xs num text-mark-ink">
+                <span className="ml-0.5 rounded-full border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-2xs font-bold num text-ink">
                   {data.totalDueReviews}
                 </span>
               ) : null}
             </Link>
             <Link
               href="/tutorials/notebook"
-              className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <BookMarked className="size-3.5 text-muted" aria-hidden />
+              <BookMarked className="size-3.5" aria-hidden />
               讲义夹
             </Link>
             <button
               type="button"
               onClick={handleExport}
               disabled={exporting}
-              className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Download className="size-3.5" aria-hidden />
               {exporting ? "导出中..." : "备份进度"}
@@ -175,7 +174,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={importing}
-              className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Upload className="size-3.5" aria-hidden />
               {importing ? "恢复中..." : "恢复备份"}
@@ -185,12 +184,12 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
       />
 
       {exportError ? (
-        <p className="rounded-control border border-negative/40 bg-negative-soft px-3 py-2 text-xs text-negative">
+        <p className="rounded-card border-2 border-line-strong bg-riso-coral/22 px-4 py-2.5 text-xs font-medium text-ink shadow-card-sm">
           操作失败：{exportError}
         </p>
       ) : null}
       {importMessage ? (
-        <p className="rounded-control border border-positive/30 bg-positive-soft px-3 py-2 text-xs text-positive">
+        <p className="rounded-card border-2 border-line-strong bg-riso-mint/30 px-4 py-2.5 text-xs font-medium text-ink shadow-card-sm">
           {importMessage}
         </p>
       ) : null}
@@ -199,20 +198,20 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
       <section
         data-workbench-prescription
         aria-label="今日学习处方"
-        className="grid gap-4 lg:grid-cols-12"
+        className="grid gap-5 lg:grid-cols-12"
       >
-        <div className="relative flex flex-col justify-between rounded-card border border-accent/25 bg-today-surface p-6 text-today-ink lg:col-span-8">
+        <div className="riso-card-active relative flex flex-col justify-between p-6 text-today-ink lg:col-span-8">
           <div className="space-y-4">
             <span
               aria-hidden
-              className="inline-flex w-fit items-center gap-1.5 rounded-control border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
+              className="inline-flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink"
             >
-              <span className="size-1.5 rounded-full bg-accent" />
+              <span className="size-2 rounded-full border border-line-strong bg-riso-coral" />
               今日处方
             </span>
 
             {prescription.dueReviewCount > 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-accent/25 bg-surface px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-line-strong bg-surface px-4 py-3 shadow-card-sm">
                 <div className="flex items-center gap-2 text-sm text-ink">
                   <Flame className="size-4 shrink-0 text-accent" aria-hidden />
                   <span>
@@ -225,7 +224,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 </div>
                 <Link
                   href={prescription.dueReviewHref}
-                  className="inline-flex items-center gap-1 rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="riso-pill inline-flex items-center gap-1 bg-riso-coral px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   立即复习清零
                   <ArrowRight className="size-3.5" aria-hidden />
@@ -235,27 +234,27 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
 
             {prescription.primaryWeak ? (
               <div>
-                <p className="text-2xs font-medium tracking-wide text-today-muted">
+                <p className="font-mono text-2xs font-medium tracking-wide text-today-muted">
                   粉笔报告头号提分目标 · {prescription.primaryWeak.courseTitle}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="font-display text-2xl font-normal leading-tight text-today-ink">
+                  <h2 className="font-display text-2xl font-bold leading-tight text-today-ink">
                     先补「{prescription.primaryWeak.title}」
                   </h2>
-                  <span className="font-mono text-xs num text-today-muted">
+                  <span className="font-mono text-xs font-medium num text-today-muted">
                     缺口 {prescription.primaryWeak.gapPt.toFixed(1)}pt · 正确率{" "}
                     {formatPct(prescription.primaryWeak.accuracyPct)} · n{" "}
                     {formatInt(prescription.primaryWeak.n)}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-today-muted">
+                <p className="mt-1 font-mono text-xs text-today-muted">
                   考点路径：{prescription.primaryWeak.keypointPath}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
                   <Link
                     href={prescription.primaryWeak.href}
-                    className="inline-flex items-center gap-2 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="riso-pill inline-flex items-center gap-2 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     进入对症课节（学方法 → 盲测）
                     <ArrowRight className="size-3.5" aria-hidden />
@@ -264,7 +263,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     <Link
                       key={`${item.courseKey}/${item.lessonId}`}
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="riso-pill inline-flex items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <span className="truncate">{item.title}</span>
                       <span className="font-mono text-2xs num text-muted">
@@ -276,7 +275,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               </div>
             ) : (
               <div>
-                <h2 className="font-display text-xl font-normal text-today-ink">
+                <h2 className="font-display text-xl font-bold text-today-ink">
                   保持规律节奏，逐节推进盲测过关
                 </h2>
                 <p className="mt-1.5 text-xs text-today-muted">
@@ -288,24 +287,24 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
         </div>
 
         {/* 右侧：续学卡片 + 学习库总览 */}
-        <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 lg:col-span-4">
+        <div className="riso-card flex flex-col justify-between p-6 lg:col-span-4">
           {continueTarget !== null && continueTarget.lastVisitedAt !== null ? (
             <div>
-              <p className="flex items-center gap-1.5 text-2xs text-subtle">
+              <p className="flex items-center gap-1.5 font-mono text-2xs text-subtle">
                 <Clock className="size-3.5" aria-hidden />
                 <span>
                   上次学习 · {formatDateTime(continueTarget.lastVisitedAt)}
                 </span>
               </p>
-              <p className="mt-2 text-xs font-medium text-accent">
+              <p className="mt-2 text-xs font-bold text-accent">
                 {continueTarget.courseTitle}
               </p>
-              <h3 className="mt-1 line-clamp-2 font-display text-lg leading-snug text-ink">
+              <h3 className="mt-1 line-clamp-2 font-display text-lg font-bold leading-snug text-ink">
                 {continueTarget.lessonTitle}
               </h3>
               <Link
                 href={continueTarget.href}
-                className="mt-4 inline-flex w-full items-center justify-between rounded-control border border-accent/40 bg-accent-soft px-3.5 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="riso-pill mt-4 inline-flex w-full items-center justify-between bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span>继续上次课节</span>
                 <ArrowRight className="size-3.5" aria-hidden />
@@ -313,11 +312,11 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
             </div>
           ) : (
             <div>
-              <p className="flex items-center gap-1.5 text-2xs text-subtle">
+              <p className="flex items-center gap-1.5 font-mono text-2xs text-subtle">
                 <Sparkles className="size-3.5 text-accent" aria-hidden />
                 <span>本地学习账本已就绪</span>
               </p>
-              <h3 className="mt-2 font-display text-lg text-ink">
+              <h3 className="mt-2 font-display text-lg font-bold text-ink">
                 从薄弱模块开始第一讲
               </h3>
               <p className="mt-1 text-xs leading-5 text-muted">
@@ -329,7 +328,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
           <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4 text-xs">
             <div>
               <dt className="text-2xs text-subtle">已过关</dt>
-              <dd className="mt-0.5 font-mono text-sm font-medium num text-ink">
+              <dd className="mt-0.5 font-mono text-sm font-bold num text-ink">
                 {data.totalMasteredLessons}/{data.totalLessons}
               </dd>
             </div>
@@ -337,7 +336,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               <dt className="text-2xs text-subtle">待复习</dt>
               <dd
                 className={cn(
-                  "mt-0.5 font-mono text-sm font-medium num",
+                  "mt-0.5 font-mono text-sm font-bold num",
                   data.totalDueReviews > 0 ? "text-mark" : "text-ink",
                 )}
               >
@@ -349,7 +348,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               <dd className="mt-0.5">
                 <Link
                   href="/shenlun"
-                  className="text-xs font-medium text-accent hover:underline"
+                  className="text-xs font-bold text-accent hover:underline"
                 >
                   去申论 →
                 </Link>
@@ -361,19 +360,19 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
 
       {/* ── 第 2 层：7 门行测全景矩阵（双账本并列对照）─────────────────────── */}
       <section aria-labelledby="courses-matrix-heading" className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
           <h2
             id="courses-matrix-heading"
-            className="font-display text-lg text-ink"
+            className="font-display text-[20px] font-bold text-ink"
           >
             行测课程全景（按考情缺口优先级排列）
           </h2>
-          <span className="text-2xs text-subtle">
+          <span className="font-mono text-2xs text-subtle">
             左栏：粉笔报告真实水平 · 右栏：本课练习与过关进度
           </span>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {visibleCourses.map((card) => {
             const { manifest, diagnostic, learning } = card;
             const firstAcc =
@@ -391,23 +390,23 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               <article
                 key={manifest.courseKey}
                 data-course-card={manifest.courseKey}
-                className="flex flex-col justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong"
+                className="riso-card flex flex-col justify-between p-5 transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
               >
                 <div>
                   {/* 顶部标题 */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted">
+                        <span className="rounded-full border-[1.5px] border-line-strong bg-surface-2 px-2.5 py-0.5 text-2xs font-semibold text-ink">
                           {manifest.moduleName}
                         </span>
                         {learning.dueReviews > 0 ? (
-                          <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
+                          <span className="rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
                             待复习 {learning.dueReviews}
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="mt-2 font-display text-lg text-ink">
+                      <h3 className="mt-2.5 font-display text-lg font-bold text-ink">
                         <Link
                           href={manifest.basePath}
                           className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -424,15 +423,15 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                   </div>
 
                   {/* 双账本对照框 */}
-                  <div className="mt-4 grid grid-cols-2 gap-3 rounded-control border border-line bg-surface-2/50 p-3 text-xs">
+                  <div className="mt-4 grid grid-cols-2 gap-3 rounded-card border-2 border-line-strong bg-surface-2 p-3 text-xs">
                     {/* 粉笔真实考情 */}
                     <div className="min-w-0 border-r border-line pr-2">
-                      <p className="truncate text-2xs text-subtle">
+                      <p className="truncate text-2xs font-medium text-subtle">
                         {diagnostic?.label ?? "粉笔考情"}
                       </p>
                       {diagnostic && diagnostic.n !== null && diagnostic.n > 0 ? (
                         <>
-                          <p className="mt-1 font-mono text-base font-medium num text-ink">
+                          <p className="mt-1 font-mono text-base font-bold num text-ink">
                             {formatPct(diagnostic.accuracyPct)}
                             <span className="ml-1 text-2xs font-normal text-subtle">
                               / {formatPct(diagnostic.targetPct, 0)}
@@ -440,11 +439,11 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                           </p>
                           <p className="mt-0.5 font-mono text-2xs num">
                             {hasGap ? (
-                              <span className="text-negative">
+                              <span className="font-semibold text-negative">
                                 缺口 {diagnostic.gapPt?.toFixed(1)}pt
                               </span>
                             ) : (
-                              <span className="text-positive">已达目标</span>
+                              <span className="font-semibold text-positive">已达目标</span>
                             )}
                             <span className="mx-1 text-subtle">·</span>
                             <span className="text-muted">n {diagnostic.n}</span>
@@ -459,10 +458,10 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
 
                     {/* 本地学习账本 */}
                     <div className="min-w-0 pl-1">
-                      <p className="truncate text-2xs text-subtle">
+                      <p className="truncate text-2xs font-medium text-subtle">
                         本课掌握（learning.db）
                       </p>
-                      <p className="mt-1 font-mono text-base font-medium num text-ink">
+                      <p className="mt-1 font-mono text-base font-bold num text-ink">
                         {learning.masteredLessons}
                         <span className="text-2xs font-normal text-subtle">
                           /{manifest.totals.lessons} 节过关
@@ -482,21 +481,21 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={card.recommendedHref}
-                      className="tap-control inline-flex items-center gap-1 rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {hasStarted ? "继续学习" : "开始第 1 讲"}
                       <ArrowRight className="size-3.5" aria-hidden />
                     </Link>
                     <Link
                       href={manifest.basePath}
-                      className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <BookOpen className="size-3" aria-hidden />
                       目录
                     </Link>
                     <Link
                       href={`/tutorials/practice?mode=weak&course=${manifest.courseKey}`}
-                      className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-accent transition-colors hover:border-accent/50 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       专项练
                     </Link>
@@ -508,7 +507,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                   ) ? (
                     <Link
                       href={manifest.capabilities.externalDrillHref}
-                      className="text-2xs text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="text-2xs font-semibold text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {manifest.capabilities.externalDrillLabel ?? "专项练"} →
                     </Link>

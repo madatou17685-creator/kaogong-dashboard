@@ -30,11 +30,11 @@ function ScoreTooltip({ active, payload }: TooltipContentProps) {
   if (!row) return null;
 
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink">
-      <p className="max-w-[240px] truncate font-medium">{row.name}</p>
-      <p className="mt-0.5 text-2xs num text-subtle">{row.date}</p>
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs text-ink shadow-control">
+      <p className="max-w-[240px] truncate font-bold">{row.name}</p>
+      <p className="mt-0.5 font-mono text-2xs num text-subtle">{row.date}</p>
       <p className="mt-1 text-muted">
-        得分 <span className="font-medium num text-ink">{formatScore(row.score, 1)}</span>
+        得分 <span className="font-bold num text-ink">{formatScore(row.score, 1)}</span>
         {row.paperAvgScore !== null ? (
           <span className="ml-2 num text-subtle">
             均分 {formatScore(row.paperAvgScore, 1)}
@@ -42,7 +42,7 @@ function ScoreTooltip({ active, payload }: TooltipContentProps) {
         ) : null}
       </p>
       {row.paperRankPct !== null ? (
-        <p className="text-2xs num text-muted">
+        <p className="font-mono text-2xs num text-muted">
           全站百分位 {row.paperRankPct.toFixed(1)}%
         </p>
       ) : null}
@@ -90,7 +90,7 @@ export function SessionScoreChart({
             dataKey="paperAvgScore"
             name="全站均分"
             stroke="var(--subtle)"
-            strokeWidth={1.25}
+            strokeWidth={1.5}
             strokeDasharray="4 4"
             dot={false}
             connectNulls={false}
@@ -100,10 +100,20 @@ export function SessionScoreChart({
             type="monotone"
             dataKey="score"
             name="我的得分"
-            stroke="var(--accent)"
-            strokeWidth={2}
-            dot={{ r: 3, fill: "var(--accent)", strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
+            stroke="var(--riso-coral)"
+            strokeWidth={2.5}
+            dot={{
+              r: 3.5,
+              fill: "var(--riso-coral)",
+              stroke: "var(--line-strong)",
+              strokeWidth: 1.5,
+            }}
+            activeDot={{
+              r: 5,
+              fill: "var(--riso-butter)",
+              stroke: "var(--line-strong)",
+              strokeWidth: 1.75,
+            }}
             isAnimationActive={false}
           />
         </LineChart>

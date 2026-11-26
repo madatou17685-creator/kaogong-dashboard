@@ -65,23 +65,23 @@ export function ScoreBoard({
     <div className="space-y-4">
       <div
         data-score-board
-        className="grid gap-4 lg:grid-cols-12 lg:items-stretch"
+        className="grid gap-5 lg:grid-cols-12 lg:items-stretch"
       >
         <section
           data-score-card="report"
           aria-label="报告口径分数"
           className={cn(
-            "flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card",
+            "riso-card flex h-full flex-col p-6",
             scoreColumn,
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-medium text-muted">预测分</p>
+            <p className="text-xs font-semibold text-muted">预测分</p>
             <Badge tone="neutral">报告原值</Badge>
           </div>
 
           <p
-            className="mt-5 font-display text-5xl font-normal leading-none tracking-tight num text-ink xl:text-[3.5rem]"
+            className="mt-5 font-display text-5xl font-bold leading-none tracking-tight num text-ink xl:text-[3.5rem]"
             title={
               forecast === null
                 ? forecastTitle
@@ -90,12 +90,12 @@ export function ScoreBoard({
           >
             {formatScore(forecast, 2)}
           </p>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs font-medium text-muted">
             报告口径
             <span className="mx-1.5 text-subtle">·</span>
             {quizName ?? "报告快照缺失"}
           </p>
-          <p className="mt-1 text-2xs num leading-5 text-subtle">
+          <p className="mt-1 font-mono text-2xs num leading-5 text-subtle">
             {reportSample === null
               ? "报告快照缺失"
               : formatReportSample(reportSample)}
@@ -111,28 +111,28 @@ export function ScoreBoard({
           data-score-card="projection"
           aria-label="折算口径分数"
           className={cn(
-            "flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card",
+            "riso-card flex h-full flex-col p-6",
             scoreColumn,
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-medium text-muted">{projectionLabel}</p>
+            <p className="text-xs font-semibold text-muted">{projectionLabel}</p>
             <div className="flex items-center gap-1.5">
               {projection ? (
                 <div
                   role="group"
                   aria-label="折算分口径切换"
-                  className="inline-flex rounded-control border border-line bg-surface-2/70 p-0.5 text-2xs"
+                  className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-0.5 text-2xs shadow-control"
                 >
                   <button
                     type="button"
                     onClick={() => setScoringMode("equal")}
                     aria-pressed={scoringMode === "equal"}
                     className={cn(
-                      "rounded-[5px] px-2 py-0.5 transition-[color,background-color,box-shadow] duration-[150ms]",
+                      "rounded-full px-2.5 py-0.5 transition-[color,background-color] duration-[150ms]",
                       scoringMode === "equal"
-                        ? "bg-surface font-medium text-ink shadow-control"
-                        : "text-muted hover:text-ink",
+                        ? "bg-riso-butter font-bold text-riso-ink"
+                        : "font-medium text-muted hover:text-ink",
                     )}
                   >
                     等权
@@ -142,10 +142,10 @@ export function ScoreBoard({
                     onClick={() => setScoringMode("weighted")}
                     aria-pressed={scoringMode === "weighted"}
                     className={cn(
-                      "rounded-[5px] px-2 py-0.5 transition-[color,background-color,box-shadow] duration-[150ms]",
+                      "rounded-full px-2.5 py-0.5 transition-[color,background-color] duration-[150ms]",
                       scoringMode === "weighted"
-                        ? "bg-surface font-medium text-ink shadow-control"
-                        : "text-muted hover:text-ink",
+                        ? "bg-riso-butter font-bold text-riso-ink"
+                        : "font-medium text-muted hover:text-ink",
                     )}
                   >
                     估算加权
@@ -157,7 +157,7 @@ export function ScoreBoard({
           </div>
 
           <p
-            className="mt-5 font-display text-5xl font-normal leading-none tracking-tight num text-ink xl:text-[3.5rem]"
+            className="mt-5 font-display text-5xl font-bold leading-none tracking-tight num text-ink xl:text-[3.5rem]"
             title={
               scoringMode === "weighted" && projection
                 ? projection.estimatedWeightNote
@@ -166,7 +166,7 @@ export function ScoreBoard({
           >
             {formatScore(displayProjectionScore, 2)}
           </p>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs font-medium text-muted">
             {blueprintName ?? "蓝图缺失"}
             <span className="mx-1.5 text-subtle">·</span>
             {totalQuestions ?? "—"} 题{scoringMode === "weighted" ? "估算加权" : "自算"}
@@ -184,7 +184,7 @@ export function ScoreBoard({
               aria-expanded={compositionOpen}
               aria-controls="score-composition"
               onClick={() => setCompositionOpen((value) => !value)}
-              className="tap-control mt-auto flex min-h-10 w-full items-center justify-between gap-3 border-t border-line pt-3.5 text-left text-xs font-medium text-accent transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="tap-control mt-auto flex min-h-10 w-full items-center justify-between gap-3 border-t border-line pt-3.5 text-left text-xs font-semibold text-accent transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>
                 {compositionOpen ? "收起构成" : "查看构成"} ·{" "}
@@ -196,7 +196,7 @@ export function ScoreBoard({
               </span>
               <ChevronDown
                 className={cn(
-                  "size-3.5 shrink-0 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                  "size-4 shrink-0 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                   compositionOpen && "rotate-180",
                 )}
                 aria-hidden

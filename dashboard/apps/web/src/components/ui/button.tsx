@@ -12,18 +12,18 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary:
-    "border-ink bg-ink text-canvas shadow-control hover:bg-ink/90",
-  mark: "border-accent bg-accent text-accent-ink shadow-control hover:border-accent-strong hover:bg-accent-strong",
+    "border-line-strong bg-ink text-canvas shadow-control hover:bg-ink/90 hover:-translate-x-px hover:-translate-y-px",
+  mark: "border-line-strong bg-riso-butter text-riso-ink font-bold shadow-control hover:bg-riso-coral hover:text-riso-ink hover:-translate-x-px hover:-translate-y-px",
   secondary:
-    "border-line bg-surface text-ink shadow-control hover:border-line-strong hover:bg-surface-2",
+    "border-line-strong bg-surface text-ink shadow-control hover:bg-riso-butter hover:text-riso-ink hover:-translate-x-px hover:-translate-y-px",
   ghost:
-    "border-transparent bg-transparent text-muted hover:bg-surface-2 hover:text-ink",
+    "border-transparent bg-transparent text-muted hover:border-line-strong/30 hover:bg-surface-2 hover:text-ink",
   danger:
-    "border-negative/30 bg-negative-soft text-negative hover:bg-negative/15",
+    "border-line-strong bg-riso-coral text-riso-ink font-semibold shadow-control hover:bg-riso-coral/90 hover:-translate-x-px hover:-translate-y-px",
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs",
+  sm: "h-8 px-3.5 text-xs",
   md: "h-9 px-4 text-sm",
   lg: "h-11 px-5 text-sm",
   icon: "size-9",
@@ -39,7 +39,7 @@ export function buttonStyles({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control border font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:transform-none",
+    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-x-px active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none",
     "tap-control",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",

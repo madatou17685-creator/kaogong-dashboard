@@ -125,7 +125,7 @@ export function KeypointRowTrigger({
         "block w-full rounded-control px-1 py-0.5 text-left",
         "after:absolute after:inset-0 after:content-['']",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-        active ? "bg-surface-2" : undefined,
+        active ? "bg-riso-butter/35" : undefined,
       )}
     >
       {children}
@@ -237,7 +237,7 @@ function KeypointDrawerPanel({
         aria-hidden
         onClick={() => ctx?.close()}
         className={cn(
-          "fixed inset-0 z-40 bg-ink/30 transition-opacity duration-200 dark:bg-black/60",
+          "fixed inset-0 z-40 bg-ink/35 transition-opacity duration-200 dark:bg-black/65",
           isOpen
             ? "opacity-100"
             : "pointer-events-none opacity-0",
@@ -255,21 +255,21 @@ function KeypointDrawerPanel({
         tabIndex={-1}
         className={cn(
           "fixed inset-y-0 right-0 z-50 flex h-dvh w-[min(92vw,480px)] flex-col",
-          "border-l border-line bg-surface",
+          "border-l-2 border-line-strong bg-surface shadow-card",
           "transition-transform duration-200 ease-out motion-reduce:transition-none",
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-line px-6 py-5">
+        <header className="flex items-start justify-between gap-3 border-b-2 border-line bg-surface-2/60 px-6 py-5">
           <div className="min-w-0">
             <h2
               id="keypoint-drawer-title"
               aria-live="polite"
-              className="break-words font-display text-xl font-medium tracking-tight text-ink"
+              className="break-words font-display text-xl font-bold tracking-tight text-ink"
             >
               {item?.name ?? "考点详情"}
             </h2>
-            <p className="mt-1 break-words text-xs leading-5 text-subtle">
+            <p className="mt-1 break-words font-mono text-xs leading-5 text-subtle">
               {item?.path ?? "数据未加载"}
             </p>
           </div>
@@ -278,7 +278,7 @@ function KeypointDrawerPanel({
             type="button"
             aria-label="关闭考点详情"
             onClick={() => ctx?.close()}
-            className="shrink-0 rounded-control p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-pill shrink-0 flex size-8 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -311,7 +311,7 @@ function Stats({ item }: { item: KeypointDrawerItem }) {
 
   return (
     <section aria-label="考点数字">
-      <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-card border border-line bg-line">
+      <dl className="grid grid-cols-3 gap-[2px] overflow-hidden rounded-card border-2 border-line-strong bg-line shadow-card-sm">
         <Stat label="n" hint="报告已答">
           <span
             className={cn(
@@ -381,8 +381,8 @@ function Stat({
 }) {
   return (
     <div className="bg-surface px-3.5 py-3">
-      <dt className="text-2xs text-subtle">{label}</dt>
-      <dd className="mt-0.5 text-sm font-medium">{children}</dd>
+      <dt className="text-2xs font-medium text-subtle">{label}</dt>
+      <dd className="mt-0.5 text-sm font-bold">{children}</dd>
       {hint ? (
         <p className="mt-0.5 text-2xs leading-4 text-subtle">{hint}</p>
       ) : null}
@@ -398,8 +398,8 @@ function DrawerSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border-t border-line pt-5">
-      <h3 className="text-xs font-medium text-muted">{title}</h3>
+    <section className="border-t-2 border-line pt-5">
+      <h3 className="font-display text-sm font-bold text-ink">{title}</h3>
       <div className="mt-2.5">{children}</div>
     </section>
   );
@@ -411,23 +411,23 @@ function TrendSection({ trend }: { trend: readonly KeypointTrendPoint[] }) {
   return (
     <DrawerSection title="走势">
       {trend.length === 0 ? (
-        <p className="rounded-control border border-line bg-surface-2/50 px-3 py-4 text-xs leading-5 text-muted">
+        <p className="rounded-card border-2 border-line-strong bg-surface-2 px-3 py-4 text-xs leading-5 text-muted">
           暂无快照数据；完成一次报告快照同步后生成走势。
         </p>
       ) : trend.length === 1 && latest ? (
         <>
-          <div className="relative flex h-24 items-center justify-center rounded-control border border-line bg-surface-2/50">
+          <div className="relative flex h-24 items-center justify-center rounded-card border-2 border-line-strong bg-surface-2">
             <span
-              className="size-2.5 rounded-full bg-accent"
+              className="size-3 rounded-full border-2 border-line-strong bg-riso-coral"
               title={`${latest.date}：n=${latest.n}，正确率 ${formatPercent(
                 latest.rawAccuracy,
                 1,
               )}`}
             />
-            <span className="absolute left-3 top-2 text-2xs num text-subtle">
+            <span className="absolute left-3 top-2 font-mono text-2xs num text-subtle">
               {latest.date}
             </span>
-            <span className="absolute bottom-2 right-3 text-2xs num text-subtle">
+            <span className="absolute bottom-2 right-3 font-mono text-2xs num text-subtle">
               n={latest.n} · {formatPercent(latest.rawAccuracy, 1)}
             </span>
           </div>
@@ -453,7 +453,7 @@ function TrendLine({ trend }: { trend: readonly KeypointTrendPoint[] }) {
     .filter((point) => point.rawAccuracy !== null);
   if (pts.length === 0) {
     return (
-      <p className="rounded-card border border-line bg-surface-2 px-3 py-4 text-xs text-muted">
+      <p className="rounded-card border-2 border-line-strong bg-surface-2 px-3 py-4 text-xs text-muted">
         快照存在，但没有可用的正确率。
       </p>
     );
@@ -466,7 +466,7 @@ function TrendLine({ trend }: { trend: readonly KeypointTrendPoint[] }) {
   const y = (accuracy: number) => 36 - Math.min(1, Math.max(0, accuracy)) * 32;
 
   return (
-    <div className="rounded-card border border-line bg-surface-2 px-2 py-3">
+    <div className="rounded-card border-2 border-line-strong bg-surface-2 px-2 py-3">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         preserveAspectRatio="none"
@@ -480,8 +480,8 @@ function TrendLine({ trend }: { trend: readonly KeypointTrendPoint[] }) {
               .map((point) => `${x(point.index)},${y(point.rawAccuracy!)}`)
               .join(" ")}
             fill="none"
-            stroke="var(--accent)"
-            strokeWidth="1.5"
+            stroke="var(--riso-coral)"
+            strokeWidth="2"
             vectorEffect="non-scaling-stroke"
           />
         ) : null}
@@ -490,8 +490,10 @@ function TrendLine({ trend }: { trend: readonly KeypointTrendPoint[] }) {
             key={`${point.capturedAt}-${point.index}`}
             cx={x(point.index)}
             cy={y(point.rawAccuracy!)}
-            r="1.4"
-            fill="var(--accent)"
+            r="1.8"
+            fill="var(--riso-coral)"
+            stroke="var(--line-strong)"
+            strokeWidth="0.8"
           >
             <title>
               {point.date}：n={point.n}，正确率{" "}
@@ -508,11 +510,11 @@ function ChildrenSection({ item }: { item: KeypointDrawerItem }) {
   if (item.children.length === 0) return null;
   return (
     <DrawerSection title="子考点">
-      <ul className="divide-y divide-line rounded-control border border-line">
+      <ul className="divide-y divide-line rounded-card border-2 border-line-strong bg-surface-2/40">
         {item.children.map((child) => (
           <li
             key={child.keypointId}
-            className="px-3 py-2 text-xs text-ink"
+            className="px-3.5 py-2 text-xs font-medium text-ink"
           >
             {child.name}
           </li>
@@ -534,18 +536,18 @@ function SiblingsSection({
       {siblings.length === 0 ? (
         <p className="text-xs text-muted">同模块暂无 n≥10 的其他考点。</p>
       ) : (
-        <ul className="space-y-1.5">
+        <ul className="space-y-2">
           {siblings.map((sibling) => (
             <li key={sibling.keypointId}>
               <button
                 type="button"
                 onClick={() => onSwitch(sibling.keypointId)}
-                className="flex w-full items-center justify-between gap-3 rounded-control border border-line bg-surface px-3 py-2 text-left text-xs transition-colors hover:border-accent/40 hover:bg-surface-2/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="flex w-full items-center justify-between gap-3 rounded-control border-2 border-line-strong bg-surface px-3.5 py-2 text-left text-xs font-medium shadow-control transition-[background-color,transform] duration-150 hover:-translate-x-px hover:-translate-y-px hover:bg-riso-butter/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span className="min-w-0 truncate text-ink">
                   {sibling.name}
                 </span>
-                <span className="shrink-0 num text-subtle">
+                <span className="shrink-0 font-mono num text-subtle">
                   <span
                     className={
                       sibling.gap <= 0 ? "text-positive" : "text-negative"
@@ -570,9 +572,9 @@ function WrongSection({ item }: { item: KeypointDrawerItem }) {
   return (
     <DrawerSection title="相关错题">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-lg font-medium num text-ink">
+        <p className="font-display text-xl font-bold num text-ink">
           {item.wrongCount}
-          <span className="ml-1 text-xs font-normal text-muted">道</span>
+          <span className="ml-1 font-sans text-xs font-normal text-muted">道</span>
         </p>
         <p className="text-xs leading-4 text-subtle">
           按 full_path 前缀匹配
@@ -595,7 +597,7 @@ function AdviceSection({
 
   return (
     <DrawerSection title="建议动作与训练入口">
-      <p className="rounded-control border border-accent/25 bg-accent-soft px-3.5 py-3 text-sm leading-6 text-ink">
+      <p className="rounded-card border-2 border-line-strong bg-riso-butter/28 px-4 py-3 text-sm leading-6 text-ink">
         {advice || EMPTY}
       </p>
       {(tutorial || isDataAnalysis) ? (
@@ -603,7 +605,7 @@ function AdviceSection({
           {tutorial ? (
             <Link
               href={tutorial.href}
-              className="inline-flex items-center gap-1.5 rounded-control border border-accent/40 bg-surface px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-pill inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <BookOpen className="size-3.5" aria-hidden />
               去教程补方法：{tutorial.label}
@@ -613,16 +615,16 @@ function AdviceSection({
           {isDataAnalysis ? (
             <Link
               href="/suansuan"
-              className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+              className="riso-pill inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
             >
-              <Calculator className="size-3.5 text-accent" aria-hidden />
+              <Calculator className="size-3.5" aria-hidden />
               资料分析高频速算练习
               <ArrowUpRight className="size-3" aria-hidden />
             </Link>
           ) : null}
         </div>
       ) : null}
-      <p className="mt-2 text-xs leading-4 text-subtle">
+      <p className="mt-2.5 text-xs leading-4 text-subtle">
         规则由缺口、样本量与原始正确率生成，不调用模型。
       </p>
     </DrawerSection>

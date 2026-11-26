@@ -32,12 +32,12 @@ export interface HeatmapProps {
 }
 
 const LEVEL_CLASS: Record<HeatmapLevel, string> = {
-  0: "bg-surface-2",
-  1: "bg-accent/10",
-  2: "bg-accent/30",
-  3: "bg-accent/55",
-  4: "bg-accent/80",
-  5: "bg-accent",
+  0: "bg-surface-2 border border-line-strong/20",
+  1: "bg-riso-butter/50 border border-line-strong/40",
+  2: "bg-riso-mint/55 border border-line-strong/50",
+  3: "bg-riso-mint border border-line-strong/65",
+  4: "bg-riso-coral/75 border border-line-strong/75",
+  5: "bg-riso-coral border border-line-strong",
 };
 
 const LEVEL_TEXT: Record<HeatmapLevel, string> = {
@@ -87,17 +87,17 @@ export function Heatmap({
   const ticks = showMonthLabels ? monthTicks(days) : [];
 
   return (
-    <div className={cn("space-y-2", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-subtle">
-        <span>{legend ?? "学习活跃度"}</span>
-        <span className="flex items-center gap-1">
+    <div className={cn("space-y-2.5", className)}>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+        <span className="font-medium">{legend ?? "学习活跃度"}</span>
+        <span className="flex items-center gap-1 font-mono text-2xs">
           少
           {([0, 1, 2, 3, 4, 5] as const).map((level) => (
             <span
               key={level}
               title={LEVEL_TEXT[level]}
               className={cn(
-                "size-[9px] rounded-[3px]",
+                "size-[10px] rounded-[3px]",
                 LEVEL_CLASS[level],
               )}
             />
@@ -117,7 +117,7 @@ export function Heatmap({
               {ticks.map((tick) => (
                 <span
                   key={`${tick.label}-${tick.left}`}
-                  className="absolute top-0 text-2xs num text-subtle"
+                  className="absolute top-0 font-mono text-2xs num text-subtle"
                   style={{ left: tick.left }}
                 >
                   {tick.label}

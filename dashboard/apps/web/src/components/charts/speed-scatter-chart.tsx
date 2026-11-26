@@ -40,25 +40,25 @@ function ScatterTooltip({ active, payload }: TooltipContentProps) {
   if (!point) return null;
 
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs shadow-none">
-      <p className="font-medium text-ink">{point.name}</p>
-      <p className="mt-1 num text-muted">
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs text-ink shadow-control">
+      <p className="font-bold text-ink">{point.name}</p>
+      <p className="mt-1 font-mono num text-muted">
         {point.secondsPerQuestion.toFixed(1)}s/题 ·{" "}
         {point.scoreRatePct.toFixed(1)}%
       </p>
       {point.budgetSec !== undefined && point.paceRatio !== undefined ? (
-        <p className="mt-0.5 num text-muted">
+        <p className="mt-0.5 font-mono num text-muted">
           模块预算 {point.budgetSec}s/题 ·{" "}
           <span
             className={
-              point.paceRatio > 1.05 ? "text-negative" : "text-positive"
+              point.paceRatio > 1.05 ? "font-semibold text-negative" : "font-semibold text-positive"
             }
           >
             {point.paceRatio.toFixed(2)}× 预算
           </span>
         </p>
       ) : null}
-      <p className="mt-0.5 num text-subtle">
+      <p className="mt-0.5 font-mono num text-subtle">
         {formatInt(point.paperQuestions)} 卷面题 · {point.quadrant}
       </p>
     </div>
@@ -97,8 +97,8 @@ export function SpeedScatterChart({
             x2={avgBudgetSeconds}
             y1={SPEED_TARGET_PCT}
             y2={100}
-            fill="var(--positive)"
-            fillOpacity={0.03}
+            fill="var(--riso-mint)"
+            fillOpacity={0.14}
             stroke="none"
             label={{
               value: "快且准",
@@ -112,8 +112,8 @@ export function SpeedScatterChart({
             x2={xMax}
             y1={SPEED_TARGET_PCT}
             y2={100}
-            fill="var(--positive)"
-            fillOpacity={0.04}
+            fill="var(--riso-butter)"
+            fillOpacity={0.16}
             stroke="none"
             label={{
               value: "慢且准",
@@ -127,8 +127,8 @@ export function SpeedScatterChart({
             x2={avgBudgetSeconds}
             y1={0}
             y2={SPEED_TARGET_PCT}
-            fill="var(--negative)"
-            fillOpacity={0.02}
+            fill="var(--riso-butter)"
+            fillOpacity={0.1}
             stroke="none"
             label={{
               value: "快且错",
@@ -142,8 +142,8 @@ export function SpeedScatterChart({
             x2={xMax}
             y1={0}
             y2={SPEED_TARGET_PCT}
-            fill="var(--negative)"
-            fillOpacity={0.04}
+            fill="var(--riso-coral)"
+            fillOpacity={0.14}
             stroke="none"
             label={{
               value: "慢且错",
@@ -155,12 +155,14 @@ export function SpeedScatterChart({
 
           <ReferenceLine
             x={avgBudgetSeconds}
-            stroke="var(--line)"
+            stroke="var(--line-strong)"
+            strokeOpacity={0.45}
             strokeDasharray="4 4"
           />
           <ReferenceLine
             y={SPEED_TARGET_PCT}
-            stroke="var(--line)"
+            stroke="var(--line-strong)"
+            strokeOpacity={0.45}
             strokeDasharray="4 4"
           />
 
@@ -201,11 +203,11 @@ export function SpeedScatterChart({
           <ZAxis
             type="number"
             dataKey="paperQuestions"
-            range={[90, 420]}
+            range={[110, 440]}
           />
 
           <Tooltip
-            cursor={{ stroke: "var(--line)", strokeDasharray: "3 3" }}
+            cursor={{ stroke: "var(--line-strong)", strokeDasharray: "3 3" }}
             content={(props: TooltipContentProps) => (
               <ScatterTooltip {...props} />
             )}
@@ -214,10 +216,10 @@ export function SpeedScatterChart({
           <Scatter
             name="模块"
             data={points as SpeedScatterPoint[]}
-            fill="var(--accent)"
-            fillOpacity={0.55}
-            stroke="var(--accent)"
-            strokeWidth={1.5}
+            fill="var(--riso-coral)"
+            fillOpacity={0.85}
+            stroke="var(--line-strong)"
+            strokeWidth={1.75}
             isAnimationActive={false}
           >
             <LabelList
@@ -227,14 +229,15 @@ export function SpeedScatterChart({
                 const x = typeof props.x === "number" ? props.x : 0;
                 const y = typeof props.y === "number" ? props.y : 0;
                 // 言语/资料两点很近：资料标签放下方，避免文字互相压住。
-                const dy = value === "资料分析" ? 18 : -8;
+                const dy = value === "资料分析" ? 18 : -10;
                 return (
                   <text
                     x={x}
                     y={y + dy}
                     textAnchor="middle"
-                    fill="var(--muted)"
+                    fill="var(--ink)"
                     fontSize={11}
+                    fontWeight={600}
                   >
                     {value}
                   </text>

@@ -78,14 +78,14 @@ function AreaTooltip({ active, payload, label }: TooltipContentProps) {
   if (!row) return null;
 
   return (
-    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink">
-      <p className="font-medium num">{String(label ?? row.date)}</p>
+    <div className="rounded-control border-2 border-line-strong bg-surface px-3 py-2 text-xs text-ink shadow-control">
+      <p className="font-mono font-bold num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
-        题量 <span className="num text-ink">{formatInt(row.answered)}</span>
+        题量 <span className="font-semibold num text-ink">{formatInt(row.answered)}</span>
       </p>
       <p className="text-muted">
         正确率{" "}
-        <span className="num text-ink">
+        <span className="font-semibold num text-ink">
           {row.accuracy === null ? "无作答" : formatPercent(row.accuracy, 1)}
         </span>
       </p>
@@ -162,7 +162,7 @@ export function DailyAreaChart({
 
           <Tooltip
             content={(props: TooltipContentProps) => <AreaTooltip {...props} />}
-            cursor={{ stroke: "var(--line)" }}
+            cursor={{ stroke: "var(--line-strong)" }}
           />
 
           <Area
@@ -170,11 +170,11 @@ export function DailyAreaChart({
             type="linear"
             dataKey="answered"
             name="题量"
-            stroke="var(--accent)"
-            strokeOpacity={0.45}
-            strokeWidth={1}
-            fill="var(--accent)"
-            fillOpacity={0.16}
+            stroke="var(--line-strong)"
+            strokeOpacity={0.75}
+            strokeWidth={1.5}
+            fill="var(--riso-butter)"
+            fillOpacity={0.55}
             isAnimationActive={false}
           />
 
@@ -183,14 +183,24 @@ export function DailyAreaChart({
             type="monotone"
             dataKey="accuracy"
             name="正确率"
-            stroke="var(--positive)"
-            strokeWidth={1.75}
+            stroke="var(--riso-mint)"
+            strokeWidth={2.25}
             dot={
               data.length <= 120
-                ? { r: 2, strokeWidth: 0, fill: "var(--positive)" }
+                ? {
+                    r: 3,
+                    strokeWidth: 1.5,
+                    stroke: "var(--line-strong)",
+                    fill: "var(--riso-mint)",
+                  }
                 : false
             }
-            activeDot={{ r: 3, strokeWidth: 0, fill: "var(--positive)" }}
+            activeDot={{
+              r: 4.5,
+              strokeWidth: 1.5,
+              stroke: "var(--line-strong)",
+              fill: "var(--riso-mint)",
+            }}
             connectNulls={false}
             isAnimationActive={false}
           />

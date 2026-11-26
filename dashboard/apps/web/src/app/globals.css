@@ -7,61 +7,72 @@
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Claude 风格暖白 / 暖炭黑颜色令牌 ─────────────────────────────────
- * 浅色是温润清透的暖白画布（Warm Alabaster）；深色是暖炭黑（Warm Charcoal）。
- * accent / mark 使用克制的陶土橙（Terracotta），通过留白与 1px 暖石细线建构层级。
+/* ── Paper-and-Ink Risograph 颜色令牌（参考 Cellfolio Press）──────────
+ * 浅色是暖棉纸画布（Warm Paper #FAF4E8）+ 奶油纸卡（#FFFDF7）+ 深靛墨（#1E1B3A），
+ * 配以 Riso Coral / Mint / Butter 三色专色油墨与硬偏移阴影；
+ * 深色为配套 Midnight Risograph，保证双主题正文均满足 WCAG AA ≥ 4.5:1。
  */
 :root {
   color-scheme: light;
 
-  --canvas: #faf9f5;
-  --surface: #ffffff;
-  --surface-2: #f0efe9;
-  --surface-3: #e5e3da;
-  --shell: #f3f2ec;
-  --shell-ink: #1f1e1b;
-  --shell-muted: #595751;
-  --line: rgb(31 30 27 / 9%);
-  --line-strong: rgb(31 30 27 / 16%);
+  --canvas: #faf4e8;
+  --surface: #fffdf7;
+  --surface-2: #f4ecdc;
+  --surface-3: #e8dec8;
+  --shell: #f6efe0;
+  --shell-ink: #1e1b3a;
+  --shell-muted: #474368;
+  --line: rgb(30 27 58 / 22%);
+  --line-strong: #1e1b3a;
 
-  --ink: #1f1e1b;
-  --muted: #595751;
-  --subtle: #64615a;
+  --ink: #1e1b3a;
+  --muted: #474368;
+  --subtle: #595578;
 
-  --accent: #b54825;
-  --accent-strong: #97381a;
-  --accent-soft: rgb(181 72 37 / 10%);
-  --accent-ink: #ffffff;
+  /* Risograph 三色专色油墨（高亮底色统一搭配 --riso-ink 深墨文字） */
+  --riso-coral: #ff7b6b;
+  --riso-mint: #6fd3b8;
+  --riso-butter: #ffd66b;
+  --riso-ink: #1e1b3a;
 
-  --mark: #2a5c73;
-  --mark-strong: #1e4658;
-  --mark-soft: rgb(42 92 115 / 10%);
-  --mark-ink: #ffffff;
+  /* 文本安全的语义强调色 */
+  --accent: #bd3c2f;
+  --accent-strong: #982b20;
+  --accent-soft: rgb(255 123 107 / 18%);
+  --accent-ink: #fffdf7;
 
-  --today-surface: #f5f3ec;
-  --today-ink: #1f1e1b;
-  --today-muted: #595751;
+  --mark: #1a6654;
+  --mark-strong: #124d3f;
+  --mark-soft: rgb(111 211 184 / 22%);
+  --mark-ink: #fffdf7;
 
-  --positive: #2d6a4f;
-  --positive-soft: rgb(45 106 79 / 10%);
-  --negative: #b54332;
-  --negative-soft: rgb(181 67 50 / 9%);
-  --warning: #9a6324;
-  --warning-soft: rgb(154 99 36 / 11%);
+  --today-surface: #fff9e6;
+  --today-ink: #1e1b3a;
+  --today-muted: #474368;
 
-  --focus: #b54825;
-  --chart-grid: rgb(31 30 27 / 7%);
+  --positive: #186650;
+  --positive-soft: rgb(111 211 184 / 22%);
+  --negative: #b83428;
+  --negative-soft: rgb(255 123 107 / 18%);
+  --warning: #7a4f00;
+  --warning-soft: rgb(255 214 107 / 32%);
 
-  --shadow-card: 0 1px 2px rgb(31 30 27 / 3.5%), 0 1px 1px rgb(31 30 27 / 2%);
-  --shadow-card-hover: 0 3px 10px -2px rgb(31 30 27 / 6%), 0 1px 2px rgb(31 30 27 / 3%);
-  --shadow-control: 0 1px 1.5px rgb(31 30 27 / 3%);
-  --skeleton-base: #eceae2;
-  --skeleton-sheen: rgb(255 254 250 / 68%);
+  --focus: #bd3c2f;
+  --chart-grid: rgb(30 27 58 / 12%);
+  --grain-a: rgb(30 27 58 / 5.5%);
+  --grain-b: rgb(255 123 107 / 4%);
+
+  --shadow-card: 4px 4px 0 #1e1b3a;
+  --shadow-card-sm: 3px 3px 0 #1e1b3a;
+  --shadow-card-hover: 5px 5px 0 #ff7b6b;
+  --shadow-control: 2px 2px 0 #1e1b3a;
+  --skeleton-base: #ede3cf;
+  --skeleton-sheen: rgb(255 253 247 / 75%);
 
   /* 教程内容介质与语义 token（M35.3）
    * media-paper 是线稿/PDF/图片底，两主题同值；table-stripe 深色单独覆盖。 */
-  --media-paper: #faf9f5;
-  --table-stripe: rgb(31 30 27 / 2.5%);
+  --media-paper: #faf4e8;
+  --table-stripe: rgb(30 27 58 / 3.5%);
   --annotation-ink: var(--accent);
   --formula-positive: var(--positive);
   --formula-base: var(--accent);
@@ -72,73 +83,81 @@
 .dark {
   color-scheme: dark;
 
-  --canvas: #181715;
-  --surface: #22211e;
-  --surface-2: #2b2a26;
-  --surface-3: #36342e;
-  --shell: #131210;
-  --shell-ink: #f0ede5;
-  --shell-muted: #b4b0a6;
-  --line: rgb(240 237 229 / 10%);
-  --line-strong: rgb(240 237 229 / 18%);
+  --canvas: #151329;
+  --surface: #1e1b3a;
+  --surface-2: #28244a;
+  --surface-3: #35305e;
+  --shell: #100e20;
+  --shell-ink: #faf4e8;
+  --shell-muted: #cdc6e0;
+  --line: rgb(250 244 232 / 22%);
+  --line-strong: rgb(250 244 232 / 78%);
 
-  --ink: #f0ede5;
-  --muted: #b4b0a6;
-  --subtle: #969288;
+  --ink: #faf4e8;
+  --muted: #cdc6e0;
+  --subtle: #b1a9ca;
 
-  --accent: #df8867;
-  --accent-strong: #eb9e80;
-  --accent-soft: rgb(223 136 103 / 13%);
-  --accent-ink: #1a120e;
+  --riso-coral: #ff8676;
+  --riso-mint: #78dcc2;
+  --riso-butter: #ffe082;
+  --riso-ink: #151329;
 
-  --mark: #7cb2cc;
-  --mark-strong: #9ac6db;
-  --mark-soft: rgb(124 178 204 / 14%);
-  --mark-ink: #0f1920;
+  --accent: #ff9486;
+  --accent-strong: #ffaba0;
+  --accent-soft: rgb(255 134 118 / 18%);
+  --accent-ink: #151329;
 
-  --today-surface: #272521;
-  --today-ink: #f0ede5;
-  --today-muted: #b4b0a6;
+  --mark: #78dcc2;
+  --mark-strong: #9be8d4;
+  --mark-soft: rgb(120 220 194 / 16%);
+  --mark-ink: #151329;
 
-  --positive: #74b996;
-  --positive-soft: rgb(116 185 150 / 12%);
-  --negative: #e08272;
-  --negative-soft: rgb(224 130 114 / 12%);
-  --warning: #dfad60;
-  --warning-soft: rgb(223 173 96 / 13%);
+  --today-surface: #252046;
+  --today-ink: #faf4e8;
+  --today-muted: #cdc6e0;
 
-  --focus: #df8867;
-  --chart-grid: rgb(240 237 229 / 7%);
+  --positive: #78dcc2;
+  --positive-soft: rgb(120 220 194 / 16%);
+  --negative: #ff9486;
+  --negative-soft: rgb(255 134 118 / 18%);
+  --warning: #ffe082;
+  --warning-soft: rgb(255 224 130 / 16%);
 
-  --shadow-card: inset 0 1px 0 rgb(255 253 245 / 3.5%), 0 1px 2px rgb(0 0 0 / 24%);
-  --shadow-card-hover: inset 0 1px 0 rgb(255 253 245 / 5%), 0 4px 12px -2px rgb(0 0 0 / 36%);
-  --shadow-control: inset 0 1px 0 rgb(255 253 245 / 3%), 0 1px 1.5px rgb(0 0 0 / 18%);
-  --skeleton-base: #2a2925;
-  --skeleton-sheen: rgb(240 237 229 / 7%);
+  --focus: #ff9486;
+  --chart-grid: rgb(250 244 232 / 12%);
+  --grain-a: rgb(250 244 232 / 5%);
+  --grain-b: rgb(255 134 118 / 4%);
+
+  --shadow-card: 4px 4px 0 #090716;
+  --shadow-card-sm: 3px 3px 0 #090716;
+  --shadow-card-hover: 5px 5px 0 #ff8676;
+  --shadow-control: 2px 2px 0 #090716;
+  --skeleton-base: #2a264d;
+  --skeleton-sheen: rgb(250 244 232 / 9%);
 
   /* media-paper 两主题同值，不覆盖。 */
-  --table-stripe: rgb(240 237 229 / 3%);
+  --table-stripe: rgb(250 244 232 / 4%);
 }
 
 @theme {
   --font-sans:
-    "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-    "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+    system-ui, -apple-system, sans-serif;
   --font-display:
-    "Iowan Old Style", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC",
-    "Source Han Serif SC", serif;
-  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+    "Fraunces", "Songti SC", "STSong", "Noto Serif CJK SC",
+    "Source Han Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 0.75rem;
-  --radius-panel: 0.75rem;
-  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-panel: 0.875rem;
+  --radius-control: 0.625rem;
 
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1.45;
 
-  --text-display: clamp(1.75rem, 2.8vw, 2.25rem);
-  --text-display--line-height: 1.18;
-  --text-display--letter-spacing: -0.02em;
+  --text-display: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.025em;
 
   --text-hero: clamp(2.5rem, 4.8vw, 3.75rem);
   --text-hero--line-height: 1.04;
@@ -163,6 +182,10 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
+  --color-riso-coral: var(--riso-coral);
+  --color-riso-mint: var(--riso-mint);
+  --color-riso-butter: var(--riso-butter);
+  --color-riso-ink: var(--riso-ink);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
@@ -189,13 +212,14 @@
   --color-formula-negative: var(--formula-negative);
 
   --shadow-card: var(--shadow-card);
+  --shadow-card-sm: var(--shadow-card-sm);
   --shadow-card-hover: var(--shadow-card-hover);
   --shadow-control: var(--shadow-control);
 }
 
 @layer base {
   svg.lucide {
-    stroke-width: 1.5;
+    stroke-width: 1.9;
   }
 }
 
@@ -207,17 +231,23 @@ html {
 body {
   min-height: 100%;
   background-color: var(--canvas);
+  background-image:
+    radial-gradient(var(--grain-a) 1px, transparent 1px),
+    radial-gradient(var(--grain-b) 1px, transparent 1px);
+  background-size: 24px 24px, 37px 37px;
+  background-position: 0 0, 11px 13px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-feature-settings: "kern", "liga", "calt";
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--riso-butter);
+  color: var(--riso-ink);
 }
 
 * {
@@ -243,7 +273,7 @@ body {
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   /* 组件上的 outline-* 工具类不得把焦点环改成 currentColor；
-   * 统一用 --focus（陶土橙）。
+   * 统一用 --focus。
    * 长写法避免 shorthand 的颜色在部分组合下被 currentColor 覆盖；
    * 保留 accent shorthand 作为静态回归基线（M5-04）。 */
   outline: 2px solid var(--accent);
@@ -253,40 +283,44 @@ body {
   outline-offset: 2px;
 }
 
-/* 桌面端与触控端统一的细线滑杆 */
+/* 桌面端与触控端统一的 Risograph 细线滑杆 */
 input[type="range"] {
-  accent-color: var(--accent);
+  accent-color: var(--riso-coral);
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
-  block-size: 0.3125rem;
+  block-size: 0.5rem;
+  border: 1.5px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--surface-3);
+  background: var(--surface-2);
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  inline-size: 0.9375rem;
-  block-size: 0.9375rem;
-  margin-block-start: -0.3125rem;
-  border: 2px solid var(--surface);
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: -0.34rem;
+  border: 2px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--riso-butter);
+  box-shadow: 1px 1px 0 var(--line-strong);
 }
 
 input[type="range"]::-moz-range-track {
-  block-size: 0.3125rem;
+  block-size: 0.5rem;
+  border: 1.5px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--surface-3);
+  background: var(--surface-2);
 }
 
 input[type="range"]::-moz-range-thumb {
-  inline-size: 0.9375rem;
-  block-size: 0.9375rem;
-  border: 2px solid var(--surface);
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--riso-butter);
+  box-shadow: 1px 1px 0 var(--line-strong);
 }
 
 /* 自定义排版类放在 components 层：
@@ -300,11 +334,11 @@ input[type="range"]::-moz-range-thumb {
 
   /* 小标题 / 栏目眉标 */
   :where(.eyebrow) {
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: var(--subtle);
   }
 
@@ -313,9 +347,59 @@ input[type="range"]::-moz-range-thumb {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     line-height: 1.45;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     color: var(--subtle);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Risograph 标本卡表面 */
+  .riso-card {
+    background-color: var(--surface);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .riso-card-sm {
+    background-color: var(--surface);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card-sm);
+  }
+
+  .riso-card-active {
+    background-color: var(--today-surface);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    box-shadow: 6px 6px 0 var(--riso-coral);
+  }
+
+  /* Risograph 胶囊交互控件 */
+  .riso-pill {
+    border: 2px solid var(--line-strong);
+    border-radius: 9999px;
+    box-shadow: var(--shadow-control);
+    transition:
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .riso-pill:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-card-sm);
+  }
+
+  .riso-pill:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--line-strong);
+  }
+
+  /* 半色调网点底纹（用于进度尺条与标本头） */
+  .riso-halftone {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 7px 7px;
   }
 
   /* 索引 tab：真实跳转/筛选的视觉标记，不是装饰。 */
@@ -323,25 +407,27 @@ input[type="range"]::-moz-range-thumb {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-control);
+    border: 2px solid var(--line-strong);
+    border-radius: 9999px;
     background: var(--surface);
-    padding: 0.25rem 0.625rem;
+    padding: 0.25rem 0.75rem;
     font-family: var(--font-sans);
     font-size: 0.75rem;
+    font-weight: 600;
     line-height: 1.4;
-    color: var(--muted);
+    color: var(--ink);
+    box-shadow: var(--shadow-control);
     transition:
-      border-color 150ms ease,
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
       background-color 150ms ease,
       color 150ms ease;
   }
 
   .catalog-tab[data-active="true"],
   .catalog-tab:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent-strong);
+    background: var(--riso-butter);
+    color: var(--riso-ink);
+    transform: translate(-1px, -1px);
   }
 
   /* 纸面卡片质感与微交互 */
@@ -352,16 +438,18 @@ input[type="range"]::-moz-range-thumb {
   .paper-card-interactive {
     box-shadow: var(--shadow-card);
     transition:
-      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .paper-card-interactive:hover {
+    transform: translate(-1px, -1px);
     box-shadow: var(--shadow-card-hover);
   }
 
-  /* 柔和单色暖石骨架扫光 */
+  /* 柔和单色暖纸骨架扫光 */
   .skeleton-shimmer {
     position: relative;
     overflow: hidden;
@@ -439,33 +527,36 @@ input[type="range"]::-moz-range-thumb {
   }
 
   input[type="range"]::-webkit-slider-runnable-track {
-    block-size: 0.5rem;
+    block-size: 0.55rem;
+    border: 1.5px solid var(--line-strong);
     border-radius: 999px;
-    background: var(--surface-3);
+    background: var(--surface-2);
   }
 
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    inline-size: 1rem;
-    block-size: 1rem;
-    margin-block-start: -0.25rem;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-block-start: -0.35rem;
+    border: 2px solid var(--line-strong);
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--riso-butter);
   }
 
   input[type="range"]::-moz-range-track {
-    block-size: 0.5rem;
+    block-size: 0.55rem;
+    border: 1.5px solid var(--line-strong);
     border-radius: 999px;
-    background: var(--surface-3);
+    background: var(--surface-2);
   }
 
   input[type="range"]::-moz-range-thumb {
-    inline-size: 1rem;
-    block-size: 1rem;
-    border: 0;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: 2px solid var(--line-strong);
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--riso-butter);
   }
 
   /* 正文内联链接：只扩透明 padding，不改 display / 字号 / 行高 */
@@ -480,6 +571,19 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .riso-pill,
+  .catalog-tab,
+  .paper-card-interactive {
+    transition: none;
+  }
+
+  .riso-pill:hover,
+  .riso-pill:active,
+  .catalog-tab:hover,
+  .paper-card-interactive:hover {
+    transform: none;
   }
 
   .skeleton-shimmer::after {

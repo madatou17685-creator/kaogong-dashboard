@@ -30,9 +30,9 @@ export function ModuleCard({
 }) {
   if (!data.present) {
     return (
-      <div className="flex h-full flex-col rounded-card border border-line bg-surface p-5 opacity-60">
+      <div className="riso-card flex h-full flex-col p-5 opacity-75">
         <div className="flex items-start justify-between gap-3">
-          <p className="text-sm font-medium text-ink">{data.module}</p>
+          <p className="font-display text-base font-bold text-ink">{data.module}</p>
           <Badge tone="neutral">无报告数据</Badge>
         </div>
         <p className="mt-3 text-sm text-muted">报告树无此模块</p>
@@ -59,16 +59,16 @@ export function ModuleCard({
     <>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-center gap-1 text-sm font-medium text-ink">
+          <p className="flex items-center gap-1 font-display text-base font-bold text-ink">
             <span className="truncate">{data.module}</span>
             {href ? (
               <ChevronRight
-                className="size-3.5 shrink-0 text-subtle transition-colors group-hover:text-accent"
+                className="size-4 shrink-0 text-subtle transition-colors group-hover:text-accent"
                 aria-hidden
               />
             ) : null}
           </p>
-          <p className="mt-1 text-2xs num text-subtle">
+          <p className="mt-1 font-mono text-2xs num text-subtle">
             n={data.n} · 题库 {formatInt(data.q)}
           </p>
         </div>
@@ -77,7 +77,7 @@ export function ModuleCard({
           <span className="h-7 w-14 shrink-0" aria-hidden />
         ) : (
           <span
-            className="shrink-0 rounded-control bg-surface-2 px-1.5 py-0.5 font-mono text-2xs num text-subtle"
+            className="shrink-0 rounded-full border border-line-strong bg-surface-2 px-2 py-0.5 font-mono text-2xs font-medium num text-ink"
             title="优先级指数：只用于排序，不是提分预测"
           >
             {data.roi.toFixed(4)}
@@ -87,7 +87,7 @@ export function ModuleCard({
 
       <div className="mt-5 flex items-baseline justify-between gap-3">
         <div>
-          <p className="font-display text-[2.25rem] font-normal leading-none tracking-tight num text-ink">
+          <p className="font-display text-[2.25rem] font-bold leading-none tracking-tight num text-ink">
             {formatPercent(data.accuracy, 1)}
           </p>
           <p className="mt-1.5 text-2xs text-subtle">正确率 · 已答为分母</p>
@@ -98,13 +98,17 @@ export function ModuleCard({
       </div>
 
       <div className="mt-5">
-        <div className="relative h-1 rounded-full bg-surface-3">
+        <div className="relative h-3.5 w-full overflow-hidden rounded-full border-2 border-line-strong bg-surface riso-halftone">
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-accent"
+            className={cn(
+              "h-full",
+              accuracyPct > 0 && accuracyPct < 100 && "border-r-2 border-line-strong",
+              gapPt <= 0 ? "bg-riso-mint" : "bg-riso-coral",
+            )}
             style={{ width: `${accuracyPct}%` }}
           />
           <span
-            className="absolute top-1/2 h-2.5 w-px -translate-y-1/2 bg-ink/50"
+            className="absolute inset-y-0 w-[2px] bg-line-strong"
             style={{ left: `${targetPct}%` }}
             title={`目标 ${formatPercent(data.target, 0)}`}
             aria-hidden
@@ -112,7 +116,7 @@ export function ModuleCard({
         </div>
         <div className="mt-2 flex items-center justify-between text-2xs text-subtle">
           <span>正确率 vs 目标</span>
-          <span className="num">
+          <span className="font-mono num">
             {data.coverage === null
               ? "覆盖 —"
               : `覆盖 ${formatPercent(data.coverage, 2)}`}
@@ -123,7 +127,7 @@ export function ModuleCard({
       <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4 text-xs">
         <div>
           <dt className="text-subtle">目标</dt>
-          <dd className="mt-0.5 num text-ink">
+          <dd className="mt-0.5 font-semibold num text-ink">
             {formatPercent(data.target, 0)}
           </dd>
         </div>
@@ -131,7 +135,7 @@ export function ModuleCard({
           <dt className="text-subtle">缺口</dt>
           <dd
             className={cn(
-              "mt-0.5 num",
+              "mt-0.5 font-semibold num",
               gapPt <= 0 ? "text-positive" : "text-negative",
             )}
           >
@@ -140,7 +144,7 @@ export function ModuleCard({
         </div>
         <div>
           <dt className="text-subtle">秒/题</dt>
-          <dd className="mt-0.5 num text-ink">
+          <dd className="mt-0.5 font-semibold num text-ink">
             {data.secondsPerPaperQuestion === null
               ? "—"
               : `${data.secondsPerPaperQuestion.toFixed(1)}s`}
@@ -151,7 +155,7 @@ export function ModuleCard({
       <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3">
         <p className="text-2xs leading-4 text-subtle">
           单场练习卷面得分率（未答计 0，最近 60 套）{" "}
-          <span className="num text-muted">
+          <span className="font-semibold num text-muted">
             {formatPercent(data.paperScoreRate, 1)}
           </span>
           {data.speedPaperQuestions > 0 ? (
@@ -162,7 +166,7 @@ export function ModuleCard({
           ) : null}
         </p>
         {href ? (
-          <span className="shrink-0 text-2xs font-medium text-accent">
+          <span className="shrink-0 text-2xs font-semibold text-accent">
             考点 {data.keypointCount} →
           </span>
         ) : null}
@@ -171,7 +175,7 @@ export function ModuleCard({
   );
 
   const shellClass =
-    "flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card transition-[border-color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+    "riso-card flex h-full flex-col p-6 transition-[box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none";
 
   return (
     <div className="group relative h-full">
@@ -182,7 +186,7 @@ export function ModuleCard({
           aria-label={`查看${data.module}的考点明细`}
           className={cn(
             shellClass,
-            "hover:border-accent/40 hover:shadow-card-hover focus-visible:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           )}
         >
           {content}
@@ -195,7 +199,7 @@ export function ModuleCard({
         <Link
           href={tutorialHref}
           prefetch={false}
-          className="tap-control group/tut absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 rounded-control border border-line bg-surface px-2.5 text-2xs text-muted shadow-control transition-[color,background-color,border-color] duration-[160ms] hover:border-line-strong hover:bg-surface-2 hover:text-ink"
+          className="riso-pill tap-control group/tut absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 bg-surface px-2.5 text-2xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
         >
           去学
           <ArrowRight className="size-3 transition-transform duration-[160ms] group-hover/tut:translate-x-0.5 motion-reduce:transition-none" aria-hidden />

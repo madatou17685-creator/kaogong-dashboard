@@ -237,7 +237,7 @@ export function ShenlunHomeView({
         <div
           role="group"
           aria-label="省份范围"
-          className="inline-flex rounded-control border border-line bg-surface-2/75 p-1 text-2xs"
+          className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-1 text-2xs shadow-control"
         >
           {PROVINCE_OPTIONS.map((opt) => (
             <button
@@ -245,10 +245,10 @@ export function ShenlunHomeView({
               type="button"
               onClick={() => handleProvinceChange(opt.value)}
               className={cn(
-                "rounded-[6px] px-2.5 py-1 font-medium transition-[color,background-color,border-color,box-shadow] duration-[150ms]",
+                "rounded-full border-[1.5px] px-3 py-1 transition-[color,background-color,border-color] duration-[150ms]",
                 province === opt.value
-                  ? "border border-line bg-surface text-ink shadow-control"
-                  : "border border-transparent text-muted hover:text-ink",
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-transparent font-medium text-muted hover:text-ink",
               )}
             >
               {opt.label}
@@ -342,7 +342,7 @@ export function ShenlunHomeView({
         description="覆盖江苏 A / 浙江 A 全量真题；浙江公文含 4 道新闻短评与微评论。"
         bodyClassName="p-0"
       >
-        <div className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-[2px] bg-line sm:grid-cols-2 xl:grid-cols-4">
           {QUESTION_TYPES.map((type, idx) => {
             const list = questions.filter((q) => q.questionType === type);
             const done = list.filter(
@@ -366,24 +366,24 @@ export function ShenlunHomeView({
                     : `/shenlun/xiaoti?type=${encodeURIComponent(type)}`
                 }
                 prefetch={false}
-                className="group flex flex-col gap-2 bg-surface p-5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/50"
+                className="group flex flex-col gap-2.5 bg-surface p-5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/80"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="catalog-no">
                     题型 0{idx + 1}
                   </span>
-                  <span className="text-2xs num text-muted">
+                  <span className="font-mono text-2xs font-medium num text-muted">
                     {list.length} 题
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-ink transition-colors duration-[160ms] group-hover:text-accent">
+                  <h3 className="font-display text-base font-bold text-ink transition-colors duration-[160ms] group-hover:text-accent">
                     {type === "综合写作" ? "大作文（综合写作）" : type}
                   </h3>
                   <ArrowRight className="size-3.5 text-subtle transition-[transform,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none" />
                 </div>
                 <Progress value={pct} label={`${type} 完成进度`} />
-                <p className="text-2xs num text-muted">
+                <p className="font-mono text-2xs num text-muted">
                   已写 {done}/{list.length} · 精修 {revised}
                   {shortReviewCount > 0 ? ` · 含短评 ${shortReviewCount}` : ""}
                 </p>
@@ -402,7 +402,7 @@ export function ShenlunHomeView({
           <ButtonLink
             href="/shenlun/practice?view=papers"
             prefetch={false}
-            variant="ghost"
+            variant="secondary"
             size="sm"
           >
             查看全部套卷
@@ -411,11 +411,11 @@ export function ShenlunHomeView({
         }
       >
         {sessionError ? (
-          <p className="mb-3 rounded-control border border-negative/40 bg-negative-soft px-3 py-2 text-xs text-negative">
+          <p className="mb-3 rounded-card border-2 border-line-strong bg-riso-coral/22 px-3 py-2 text-xs font-medium text-ink">
             {sessionError}
           </p>
         ) : null}
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {completePapers.map((paper) => {
             const pQs = manifest.questions
               .filter((q) => q.paperId === paper.paperId)
@@ -433,29 +433,29 @@ export function ShenlunHomeView({
             return (
               <div
                 key={paper.paperId}
-                className="paper-card-interactive flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-4 hover:border-line-strong"
+                className="riso-card-sm paper-card-interactive flex flex-col justify-between gap-3 p-4"
               >
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-1 text-2xs">
-                    <span className="font-mono text-subtle">
+                    <span className="font-mono font-medium text-subtle">
                       {paper.year} ·{" "}
                       {paper.province === "zhejiang-a" ? "浙江 A" : "江苏 A"}
                     </span>
                     <span
                       className={cn(
-                        "rounded-[4px] border px-1.5 py-0.5 text-2xs font-medium",
+                        "rounded-full border-[1.5px] border-line-strong px-2 py-0.5 text-2xs font-semibold",
                         isActive
-                          ? "border-mark/25 bg-mark-soft text-mark-strong dark:text-mark"
+                          ? "bg-riso-butter text-riso-ink"
                           : isDone
-                            ? "border-positive/25 bg-positive-soft text-positive"
-                            : "border-line bg-surface-2/80 text-subtle",
+                            ? "bg-riso-mint text-riso-ink"
+                            : "bg-surface-2 text-ink",
                       )}
                     >
                       {isActive ? "模考进行中" : isDone ? "已模考" : "未模考"}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-ink">
-                    已写 <span className="num">{answered}/{pQs.length}</span> 题
+                  <p className="text-xs font-semibold text-ink">
+                    已写 <span className="font-mono num">{answered}/{pQs.length}</span> 题
                   </p>
                 </div>
 
@@ -463,7 +463,7 @@ export function ShenlunHomeView({
                   <Link
                     href={firstHref}
                     prefetch={false}
-                    className="inline-flex flex-1 items-center justify-center rounded-control border border-line bg-surface px-2 py-1.5 text-2xs font-medium text-ink shadow-control transition-[color,background-color,border-color,transform] duration-[150ms] hover:border-line-strong hover:bg-surface-2 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none"
+                    className="riso-pill inline-flex flex-1 items-center justify-center bg-surface px-2 py-1.5 text-2xs font-semibold text-ink hover:bg-surface-2"
                   >
                     自由单题练
                   </Link>
@@ -477,7 +477,7 @@ export function ShenlunHomeView({
                         firstHref,
                       )
                     }
-                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-control bg-accent px-2 py-1.5 text-2xs font-medium text-accent-ink shadow-control transition-[background-color,transform] duration-[150ms] hover:bg-accent-strong active:scale-[0.98] disabled:opacity-50 motion-reduce:transition-none motion-reduce:transform-none"
+                    className="riso-pill inline-flex flex-1 items-center justify-center gap-1 bg-riso-butter px-2 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
                   >
                     <Timer className="size-3" aria-hidden />
                     {isActive
