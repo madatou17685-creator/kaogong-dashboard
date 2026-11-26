@@ -34,7 +34,7 @@ import type {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = path.join(ROOT, "content", "shuliang");
-const MANIFEST_KEY = "shuliang/xiaop-13";
+const MANIFEST_KEY = "shuliang/xiaop-18";
 
 interface Args {
   all: boolean;
@@ -72,11 +72,12 @@ const PLAN: BuildPlanChapter[] = [
   {
     title: "第一讲 · 方程思维",
     pages: [
-      { id: "shuliang-c1-p0", title: "导学：数量关系怎么考、13 讲怎么学" },
+      { id: "shuliang-c1-p0", title: "导学：数量关系怎么考、18 讲怎么学" },
       { id: "shuliang-c1-p1", title: "方程思维总论：两类等量关系与构建方程" },
       { id: "shuliang-c1-p2", title: "鸡兔同笼：不设未知数的盈亏法" },
       { id: "shuliang-c1-p3", title: "不定方程：整数解、系数变化与选项验证" },
       { id: "shuliang-c1-p4", title: "非整数型不定方程：赋零法与整体关系" },
+      { id: "shuliang-c1-p5", title: "课后作业：方程与不定方程强化（15 题）" },
     ],
   },
   {
@@ -93,6 +94,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c3-p1", title: "份数思想：折扣、利润率与成本" },
       { id: "shuliang-c3-p2", title: "和定积最：利润最大化与面积" },
       { id: "shuliang-c3-p3", title: "统筹规划与股份变化" },
+      { id: "shuliang-c3-p4", title: "课后作业：经济利润与统筹极值（15 题）" },
     ],
   },
   {
@@ -102,6 +104,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c4-p2", title: "统筹规划：分工合作与相对优势" },
       { id: "shuliang-c4-p3", title: "消除变化与整体思维" },
       { id: "shuliang-c4-p4", title: "效率增减、合作超时与代入验证" },
+      { id: "shuliang-c4-p5", title: "课后作业：工程问题与统筹合作（15 题）" },
     ],
   },
   {
@@ -111,6 +114,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c5-p2", title: "相遇与追及：相对速度与多主体" },
       { id: "shuliang-c5-p3", title: "环形运动：同起点、不同起点与套圈" },
       { id: "shuliang-c5-p4", title: "流水行船与综合" },
+      { id: "shuliang-c5-p5", title: "课后作业：行程（一）相遇追及与流水行船（15 题）" },
     ],
   },
   {
@@ -120,6 +124,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c6-p2", title: "等路程平均速度与匀变速" },
       { id: "shuliang-c6-p3", title: "钟面问题与间歇运动" },
       { id: "shuliang-c6-p4", title: "发车间隔与换乘综合" },
+      { id: "shuliang-c6-p5", title: "课后作业：行程（二）时钟、平均速度与发车（15 题）" },
     ],
   },
   {
@@ -128,6 +133,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c7-p1", title: "浓度三要素与蒸发加水" },
       { id: "shuliang-c7-p2", title: "溶液混合：线段混合与十字交叉" },
       { id: "shuliang-c7-p3", title: "反复操作与综合" },
+      { id: "shuliang-c7-p4", title: "课后作业：溶液混合与反复操作（15 题）" },
     ],
   },
   {
@@ -137,6 +143,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c8-p2", title: "构造数列" },
       { id: "shuliang-c8-p3", title: "多集合反向构造" },
       { id: "shuliang-c8-p4", title: "非典型最值：多集合、整数倍数与统筹" },
+      { id: "shuliang-c8-p5", title: "课后作业：最值与容斥综合强化（20 题）" },
     ],
   },
   {
@@ -146,6 +153,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c9-p2", title: "分组分配与平均分堆" },
       { id: "shuliang-c9-p3", title: "捆绑法与反面思想" },
       { id: "shuliang-c9-p4", title: "环形排列与综合" },
+      { id: "shuliang-c9-p5", title: "课后作业：排列组合（一）综合练习（15 题）" },
     ],
   },
   {
@@ -180,6 +188,50 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c13-p2", title: "日期与星期问题" },
       { id: "shuliang-c13-p3", title: "周期容斥与交替工作" },
       { id: "shuliang-c13-p4", title: "方阵与规律型周期" },
+    ],
+  },
+  {
+    title: "第十四讲 · 平面几何（一）",
+    pages: [
+      { id: "shuliang-c14-p1", title: "基础几何与勾股定理：角度、特殊三角与常用勾股数" },
+      { id: "shuliang-c14-p2", title: "三角形相似：平行线、梯形调和与子母角" },
+      { id: "shuliang-c14-p3", title: "射影定理与将军饮马：垂线比例与镜像最短路径" },
+      { id: "shuliang-c14-p4", title: "线圆相切：切线垂直半径、捆扎绳长与绕岛航线" },
+    ],
+  },
+  {
+    title: "第十五讲 · 平面几何（二）",
+    pages: [
+      { id: "shuliang-c15-p1", title: "基础面积、相似面积比与「拉窗帘」等积变形" },
+      { id: "shuliang-c15-p2", title: "正弦面积定理：共角与互补角面积比" },
+      { id: "shuliang-c15-p3", title: "蝴蝶定理：对角乘积相等与梯形平方比" },
+      { id: "shuliang-c15-p4", title: "面积割补、圆弧容斥与 π「种族隔离」" },
+    ],
+  },
+  {
+    title: "第十六讲 · 立体几何",
+    pages: [
+      { id: "shuliang-c16-p1", title: "立体基础公式与体积问题：比例关系与球方互切" },
+      { id: "shuliang-c16-p2", title: "立体相似问题：表面积平方与体积立方放缩" },
+      { id: "shuliang-c16-p3", title: "表面积计算：挖孔、切分与重拼最值" },
+      { id: "shuliang-c16-p4", title: "立体展开最短、撑角变形与球截面问题" },
+    ],
+  },
+  {
+    title: "第十七讲 · 特殊题型",
+    pages: [
+      { id: "shuliang-c17-p1", title: "魔方染色切割、称硬币三分法与空瓶换酒" },
+      { id: "shuliang-c17-p2", title: "两两称重、货物集中与轮流取物必胜（巴什博弈）" },
+      { id: "shuliang-c17-p3", title: "联通路径最短与分段折返搬运问题" },
+    ],
+  },
+  {
+    title: "第十八讲 · 数字推理",
+    pages: [
+      { id: "shuliang-c18-p1", title: "数推基本规律与多级数列：作差、作和、作商与作积" },
+      { id: "shuliang-c18-p2", title: "分组数列（一）：机械划分、小数点、根号与分式" },
+      { id: "shuliang-c18-p3", title: "分组数列（二）：幂次、幂次修正与因式分解" },
+      { id: "shuliang-c18-p4", title: "递推数列、数推十条思路总结与「奇怪」数推" },
     ],
   },
 ];
@@ -399,23 +451,23 @@ function main(): void {
   const sourcePages = readSourcePages(CONTENT_DIR);
   const config: TutorialBuildConfig = {
     contentDir: CONTENT_DIR,
-    idPattern: /^shuliang-c(?:[1-9]|1[0-3])-p\d+$/u,
+    idPattern: /^shuliang-c(?:[1-9]|1[0-8])-p\d+$/u,
     plan: PLAN,
     meta: {
       id: 4,
       tutorialKey: "shuliang",
       title: "数量关系（小P）",
-      subtitle: "数量关系 · 13 讲",
+      subtitle: "数量关系 · 18 讲",
       description:
-        "小P 数量关系理论课：13 讲结构化讲义 + 原稿批注 + 互动例题。",
+        "小P 数量关系理论课：18 讲结构化讲义（含数推）+ 8 套课后作业 + 原稿批注 + 互动例题。",
       categoryCode: "shuliang",
     },
     sourceLabel:
-      "小P 数量关系理论课笔记 1–13（本地 PDF，仅个人本地学习，不公开、不分发）",
+      "小P 数量关系理论课笔记 1–18 与课后作业（本地 PDF，仅个人本地学习，不公开、不分发）",
     manifestTutorialKey: MANIFEST_KEY,
     defaultPageId: "shuliang-c1-p0",
     pageNumbers: printedPageSet(sourcePages),
-    idHint: "shuliang-c{讲}-p{页}（讲 1–13）",
+    idHint: "shuliang-c{讲}-p{页}（讲 1–18）",
     tutorialKey: "shuliang",
     enhancementsDir: path.join(ROOT, "content-enhancements", "shuliang"),
   };

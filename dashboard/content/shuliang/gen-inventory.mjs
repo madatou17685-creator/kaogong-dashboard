@@ -8,9 +8,15 @@
  *  - 只有 status=verified 且 selected=true 的题会进作者稿。
  *  - 答案来源统一「解析原文+复算」；冲突题标 needs-review，不猜。
  */
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DIR } from "./gen-lib.mjs";
+import { registerCh14To16 } from "./inventory-14-16.mjs";
+import { deferred17_18, registerCh17To18 } from "./inventory-17-18.mjs";
+
+const svgManifest = JSON.parse(
+  readFileSync(path.join(DIR, "svg-manifest.json"), "utf8"),
+);
 
 const CHAPTER_RANGES = [
   { chapter: 1, from: 1, to: 11, topic: "方程思维" },
@@ -26,6 +32,11 @@ const CHAPTER_RANGES = [
   { chapter: 11, from: 107, to: 116, topic: "排列组合（三）" },
   { chapter: 12, from: 117, to: 131, topic: "概率问题" },
   { chapter: 13, from: 132, to: 144, topic: "周期问题" },
+  { chapter: 14, from: 145, to: 159, topic: "平面几何（一）" },
+  { chapter: 15, from: 160, to: 174, topic: "平面几何（二）" },
+  { chapter: 16, from: 175, to: 189, topic: "立体几何" },
+  { chapter: 17, from: 190, to: 199, topic: "特殊题型" },
+  { chapter: 18, from: 200, to: 219, topic: "数字推理" },
 ];
 
 function chapterOf(page) {
@@ -48,6 +59,7 @@ function q(page, n, data) {
     tutorialBlockId: data.blockId,
     title: data.title,
     stem: data.stem,
+    ...(data.stemMedia ? { stemMedia: data.stemMedia } : {}),
     options: data.options.map(([key, text]) => ({ key, text })),
     answer: data.answer,
     answerSource: "解析原文+复算",
@@ -5302,7 +5314,11 @@ const deferred = [
   { page: 129, label: "例 3", title: "5 名宇航员分 3 个舱", status: "catalogued", reason: "M17.4 未选入互动；原稿 p.129–130，保留原稿页。" },
   { page: 131, label: "例 1", title: "摸球抽奖一二三等奖", status: "catalogued", reason: "M17.4 未选入互动；原稿 p.131，保留原稿页。" },
   { page: 135, label: "例 1", title: "100 多名实习生按 5:9、7:11、3:7 分配", status: "needs-review", reason: "印刷解析写「38+126=166」并答 B=4，但 38+126=164，且 164→170 需补 6；解析算术与复算冲突，按规则不猜、不导入。" },
+  ...deferred17_18,
 ];
+
+registerCh14To16(q, svgManifest);
+registerCh17To18(q, svgManifest);
 
 const selectedByPage = new Map();
 for (const item of questions) {
@@ -5328,7 +5344,7 @@ for (const item of deferred) {
 }
 
 const pageAudit = [];
-for (let page = 1; page <= 144; page += 1) {
+for (let page = 1; page <= 219; page += 1) {
   const items = (selectedByPage.get(page) ?? []).sort((a, b) =>
     a.label.localeCompare(b.label, "zh-Hans-CN"),
   );
@@ -5345,9 +5361,9 @@ const nonDuplicateDeferred = deferred.filter(
 );
 const inventory = {
   scope: "full",
-  source: "数量关系（小P）13 讲",
+  source: "数量关系（小P）18 讲",
   generatedAt: new Date().toISOString(),
-  coveredPrintedPages: { from: 1, to: 144 },
+  coveredPrintedPages: { from: 1, to: 219 },
   selection: {
     imported: questions.length,
     deferred: nonDuplicateDeferred.length,
@@ -5355,7 +5371,7 @@ const inventory = {
     duplicateEntries: deferred.filter((item) => item.status === "duplicate").length,
     uniqueExamples: questions.length + nonDuplicateDeferred.length,
     records: questions.length + deferred.length,
-    rule: `pp.1–144 共 ${questions.length + deferred.length} 条记录 / ${questions.length + nonDuplicateDeferred.length} 个不同例（${questions.length} 导入 + ${nonDuplicateDeferred.length} 保留，其中 ${deferred.filter((item) => item.status === "needs-review").length} 条 needs-review；另 ${deferred.filter((item) => item.status === "duplicate").length} 条重复）。`,
+    rule: `pp.1–219 共 ${questions.length + deferred.length} 条记录 / ${questions.length + nonDuplicateDeferred.length} 个不同例（${questions.length} 导入 + ${nonDuplicateDeferred.length} 保留，其中 ${deferred.filter((item) => item.status === "needs-review").length} 条 needs-review；另 ${deferred.filter((item) => item.status === "duplicate").length} 条重复）。`,
   },
   pageAudit,
   questions,

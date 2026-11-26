@@ -214,7 +214,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-04",
-      name: "清理全部 231 处单源 source-compare 与全部 198 处 step-drill",
+      name: "清理全部 250 处单源 source-compare 与全部 198 处 step-drill",
       run: async () => {
         const courses = loadAllLessons();
         let removedSc = 0;
@@ -224,10 +224,10 @@ export const irGroup: CheckGroup = {
           removedSc += manifest.totals.removedSourceCompare;
           removedSd += manifest.totals.removedStepDrill;
         }
-        const ok = removedSc === 231 && removedSd === 198;
+        const ok = removedSc === 250 && removedSd === 198;
         return {
           ok,
-          detail: `removedSourceCompare=${removedSc}（期望 231），removedStepDrill=${removedSd}（期望 198）`,
+          detail: `removedSourceCompare=${removedSc}（期望 250），removedStepDrill=${removedSd}（期望 198）`,
         };
       },
     },
@@ -287,7 +287,7 @@ export const irGroup: CheckGroup = {
           counts.yanyu === 70 &&
           counts.xingshi === 80 &&
           counts.lunzheng === 200 &&
-          counts.shuliang === 144;
+          counts.shuliang === 219;
         return {
           ok,
           detail: `sourcePages: yanyu=${counts.yanyu}, xingshi=${counts.xingshi}, lunzheng=${counts.lunzheng}, shuliang=${counts.shuliang}`,
@@ -384,7 +384,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-11",
-      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（286/286 讲）",
+      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（313/313 讲）",
       run: async () => {
         const courses = loadAllLessons();
         const bad: string[] = [];
@@ -458,12 +458,12 @@ export const irGroup: CheckGroup = {
           leibiCovered === 10 &&
           ketuiCovered === 14 &&
           allSynthCovered &&
-          totalCovered === 286;
+          totalCovered === 313;
         return {
           ok,
           detail:
             bad.length === 0
-              ? `286/286 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
+              ? `313/313 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
               : bad.slice(0, 5).join("；"),
         };
       },

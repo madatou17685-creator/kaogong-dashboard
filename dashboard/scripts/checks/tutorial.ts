@@ -2237,7 +2237,7 @@ export const shuliangGroup = createTutorialGroup({
     },
     {
       id: "SL-20",
-      name: "逐题 source 带原稿页码（1–144）",
+      name: "逐题 source 带原稿页码（1–219）或课后作业编号",
       run: async (): Promise<CheckResult> => {
         const pages = readShuliangPages();
         if (pages.length === 0) {
@@ -2255,11 +2255,14 @@ export const shuliangGroup = createTutorialGroup({
             total += 1;
             const id = shuliangBlockId(block, file);
             const source = typeof block.source === "string" ? block.source : "";
+            if (/^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source)) {
+              continue;
+            }
             const match = /原稿\s*pp?\.?\s*(\d{1,3})(?:\s*[–—\-~～]\s*(\d{1,3}))?/u.exec(
               source,
             );
             if (!match) {
-              bad.push(`${id} source 缺「原稿 pN」`);
+              bad.push(`${id} source 缺「原稿 pN」或课后作业编号`);
               continue;
             }
             const from = Number(match[1]);
@@ -2268,7 +2271,7 @@ export const shuliangGroup = createTutorialGroup({
               !Number.isInteger(from) ||
               !Number.isInteger(to) ||
               from < 1 ||
-              to > 144 ||
+              to > 219 ||
               from > to
             ) {
               bad.push(`${id} 原稿页码越界：${from}–${to}`);
@@ -2291,7 +2294,7 @@ export const shuliangGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `${total}/${total} 题 source 均带原稿页码（1–144）`,
+          detail: `${total}/${total} 题 source 均带合法原稿页码（1–219）或课后作业编号`,
         };
       },
     },
@@ -2372,7 +2375,7 @@ export const shuliangGroup = createTutorialGroup({
               continue;
             }
             const value = Number(block.pageNumber);
-            if (value < 1 || value > 144) {
+            if (value < 1 || value > 219) {
               problems.push(`${file} pdf-page.pageNumber 越界：${value}`);
             }
             numbers.push(value);
@@ -2393,12 +2396,12 @@ export const shuliangGroup = createTutorialGroup({
         if (!partial) {
           const unique = new Set(numbers);
           const missing: number[] = [];
-          for (let page = 1; page <= 144; page += 1) {
+          for (let page = 1; page <= 219; page += 1) {
             if (!unique.has(page)) missing.push(page);
           }
-          if (numbers.length !== 144 || missing.length > 0) {
+          if (numbers.length !== 219 || missing.length > 0) {
             problems.push(
-              `48/48 时须覆盖 1–144 各一次；实际 ${numbers.length} 次、缺 ${missing.slice(0, 12).join("、")}`,
+              `${total}/${total} 时须覆盖 1–219 各一次；实际 ${numbers.length} 次、缺 ${missing.slice(0, 12).join("、")}`,
             );
           }
         }
@@ -2418,13 +2421,13 @@ export const shuliangGroup = createTutorialGroup({
           ok: true,
           detail: partial
             ? `partial: ${imported}/${total}；已导入页原稿 ${numbers.length} 次 / ${range}，无重复、页码合法`
-            : `${imported}/${total}；原稿 144 页各一次`,
+            : `${imported}/${total}；原稿 219 页各一次`,
         };
       },
     },
     {
       id: "SL-23",
-      name: "精读增强：47 页来源对照",
+      name: "精读增强：66 页来源对照",
       run: async (): Promise<CheckResult> =>
         checkEnhancementLayer("shuliang", {
           requireStepDrill: false,
@@ -2475,9 +2478,9 @@ export const shuliangGroup = createTutorialGroup({
 
         const problems: string[] = [];
         const printed = coverage.pages.map((page) => page.printedPage);
-        if (printed.length !== 144 || new Set(printed).size !== 144) {
+        if (printed.length !== 219 || new Set(printed).size !== 219) {
           problems.push(
-            `coverage 页数 ${printed.length} / 去重 ${new Set(printed).size}，应为 144`,
+            `coverage 页数 ${printed.length} / 去重 ${new Set(printed).size}，应为 219`,
           );
         }
         const examples = inventory.pageAudit.flatMap(
@@ -2576,7 +2579,7 @@ export const shuliangGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `144 页 / ${coverage.totals.records} 条记录 / 导入 ${coverage.totals.imported}（${coverage.totals.coveragePct}%）/ 未导入 ${coverage.totals.deferred} / 待复核 ${coverage.totals.needsReview}；blockId 全部命中`,
+          detail: `219 页 / ${coverage.totals.records} 条记录 / 导入 ${coverage.totals.imported}（${coverage.totals.coveragePct}%）/ 未导入 ${coverage.totals.deferred} / 待复核 ${coverage.totals.needsReview}；blockId 全部命中`,
         };
       },
     },
@@ -2721,7 +2724,7 @@ export const shuliangGroup = createTutorialGroup({
     },
     {
       id: "SL-27",
-      name: "13 讲识别信号表齐全",
+      name: "18 讲识别信号表齐全",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shuliang");
         if (!definition) {
@@ -2740,7 +2743,7 @@ export const shuliangGroup = createTutorialGroup({
         }
         const problems: string[] = [];
         let tables = 0;
-        for (let chapter = 1; chapter <= 13; chapter += 1) {
+        for (let chapter = 1; chapter <= 18; chapter += 1) {
           const pageId = `shuliang-c${chapter}-p1`;
           const pagePath = path.join(pagesDir, `${pageId}.json`);
           if (!existsSync(pagePath)) {
@@ -2797,7 +2800,7 @@ export const shuliangGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `13/13 讲各有 1 张识别信号表（4 列、≥4 行、无空单元格）`,
+          detail: `18/18 讲各有 1 张识别信号表（4 列、≥4 行、无空单元格）`,
         };
       },
     },
@@ -2873,12 +2876,15 @@ export const shuliangGroup = createTutorialGroup({
             }
             const source =
               typeof block.source === "string" ? block.source : "";
-            if (!/原稿\s*pp?\.?\s*\d{1,3}/u.test(source)) {
-              problems.push(`${block.id}: source 缺原稿页码`);
+            if (
+              !/原稿\s*pp?\.?\s*\d{1,3}/u.test(source) &&
+              !/^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source)
+            ) {
+              problems.push(`${block.id}: source 缺原稿页码或课后作业编号`);
             }
           }
         }
-        const missing = Array.from({ length: 13 }, (_, index) => index + 1)
+        const missing = Array.from({ length: 18 }, (_, index) => index + 1)
           .filter((chapter) => !chapters.has(chapter));
         if (missing.length > 0) {
           problems.push(`训练场缺少讲次：${missing.join("、")}`);
@@ -2892,7 +2898,7 @@ export const shuliangGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `${total} 道例题全部可进训练场；13 讲均有题；无重复 blockId`,
+          detail: `${total} 道例题全部可进训练场；18 讲均有题；无重复 blockId`,
         };
       },
     },

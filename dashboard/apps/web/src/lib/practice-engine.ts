@@ -132,16 +132,16 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "tx-space", label: "空间类（六面体/视图/截面）", hint: "六面体相对面与公共点矢量化，三视图/截面可行性" },
   ],
   shuliang: [
-    { key: "sl-eq", label: "方程思维与不定方程", hint: "设中间未知数，结合奇偶/尾数/倍数特性解整数解" },
-    { key: "sl-ratio", label: "和差倍比与比例赋值", hint: "出现分数/百分数/比例时先找倍数整除或赋份数" },
-    { key: "sl-profit", label: "经济利润与分段计费", hint: "理清进价/定价/折扣/利润率，列表拆解分段阈值" },
-    { key: "sl-work", label: "工程问题", hint: "给完工时间赋公倍数总量，给效率比直接赋效率" },
-    { key: "sl-travel", label: "行程问题（相遇/追及/流水）", hint: "画线段图标同反向，用比例法算时间/速度反比" },
+    { key: "sl-eq", label: "方程与和差倍比", hint: "设中间未知数，结合整除、倍数特性与奇偶/赋零法求解" },
+    { key: "sl-profit", label: "经济利润与分段计费", hint: "理清进价/定价/折扣/利润率，列表拆解分段与最值" },
+    { key: "sl-work", label: "工程问题与牛吃草", hint: "给完工时间赋公倍数总量，给效率比直接赋效率或净消耗" },
+    { key: "sl-travel", label: "行程问题（相遇/追及/时钟）", hint: "画线段图标同反向，用比例法算时间/速度反比与时钟夹角" },
     { key: "sl-mix", label: "溶液浓度与十字交叉", hint: "抓溶质守恒，混合浓度直接套十字交叉或线段法" },
-    { key: "sl-extreme", label: "最值问题与最不利构造", hint: "“至少保证”用最不利+1，“最多/最少”数列均分" },
+    { key: "sl-extreme", label: "最值、容斥与周期循环", hint: "“至少保证”用最不利+1，集合画图去重，周期找最小公倍求余" },
     { key: "sl-perm", label: "排列组合（捆绑/插空/隔板）", hint: "分清有序无序；相邻捆绑、不邻插空、分同物隔板" },
     { key: "sl-prob", label: "概率问题（古典/逆向）", hint: "满足数÷总数；复杂条件优先算 1−对立面概率" },
-    { key: "sl-cycle", label: "周期循环与容斥原理", hint: "找最小公倍周期求余；两/三集合画图或套公式去重" },
+    { key: "sl-geo", label: "平面与立体几何", hint: "长度找勾股相似、面积用拉窗帘蝴蝶割补，立体展平面/切球构直角" },
+    { key: "sl-special-series", label: "特殊题型与数字推理", hint: "染块换瓶博弈支点套结论；数推缓变作差、陡倍修正、特征拆分组" },
   ],
   dingyi: [
     { key: "dy-subject", label: "主客体与大前提限定", hint: "圈定动作发出/承受主体身份与前置属概念" },
@@ -295,14 +295,49 @@ export function resolveRecognitionCategory(input: {
     }
 
     case "shuliang": {
-      if (ch.includes("第一讲")) return findCategory(courseKey, "sl-eq");
-      if (ch.includes("第二讲")) return findCategory(courseKey, "sl-ratio");
+      if (lessonId.startsWith("shuliang-c1-") || lessonId.startsWith("shuliang-c2-"))
+        return findCategory(courseKey, "sl-eq");
+      if (lessonId.startsWith("shuliang-c3-"))
+        return findCategory(courseKey, "sl-profit");
+      if (lessonId.startsWith("shuliang-c4-"))
+        return findCategory(courseKey, "sl-work");
+      if (lessonId.startsWith("shuliang-c5-") || lessonId.startsWith("shuliang-c6-"))
+        return findCategory(courseKey, "sl-travel");
+      if (lessonId.startsWith("shuliang-c7-"))
+        return findCategory(courseKey, "sl-mix");
+      if (lessonId.startsWith("shuliang-c8-") || lessonId.startsWith("shuliang-c13-"))
+        return findCategory(courseKey, "sl-extreme");
+      if (
+        lessonId.startsWith("shuliang-c9-") ||
+        lessonId.startsWith("shuliang-c10-") ||
+        lessonId.startsWith("shuliang-c11-")
+      ) {
+        return findCategory(courseKey, "sl-perm");
+      }
+      if (lessonId.startsWith("shuliang-c12-"))
+        return findCategory(courseKey, "sl-prob");
+      if (
+        lessonId.startsWith("shuliang-c14-") ||
+        lessonId.startsWith("shuliang-c15-") ||
+        lessonId.startsWith("shuliang-c16-")
+      ) {
+        return findCategory(courseKey, "sl-geo");
+      }
+      if (lessonId.startsWith("shuliang-c17-") || lessonId.startsWith("shuliang-c18-"))
+        return findCategory(courseKey, "sl-special-series");
+      if (ch.includes("第十四讲") || ch.includes("第十五讲") || ch.includes("第十六讲"))
+        return findCategory(courseKey, "sl-geo");
+      if (ch.includes("第十七讲") || ch.includes("第十八讲"))
+        return findCategory(courseKey, "sl-special-series");
+      if (ch.includes("第一讲") || ch.includes("第二讲"))
+        return findCategory(courseKey, "sl-eq");
       if (ch.includes("第三讲")) return findCategory(courseKey, "sl-profit");
       if (ch.includes("第四讲")) return findCategory(courseKey, "sl-work");
       if (ch.includes("第五讲") || ch.includes("第六讲"))
         return findCategory(courseKey, "sl-travel");
       if (ch.includes("第七讲")) return findCategory(courseKey, "sl-mix");
-      if (ch.includes("第八讲")) return findCategory(courseKey, "sl-extreme");
+      if (ch.includes("第八讲") || ch.includes("第十三讲"))
+        return findCategory(courseKey, "sl-extreme");
       if (
         ch.includes("第九讲") ||
         ch.includes("第十讲") ||
@@ -311,7 +346,6 @@ export function resolveRecognitionCategory(input: {
         return findCategory(courseKey, "sl-perm");
       }
       if (ch.includes("第十二讲")) return findCategory(courseKey, "sl-prob");
-      if (ch.includes("第十三讲")) return findCategory(courseKey, "sl-cycle");
       return findCategory(courseKey, "sl-eq");
     }
 

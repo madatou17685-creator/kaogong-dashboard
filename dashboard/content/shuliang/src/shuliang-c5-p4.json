@@ -630,14 +630,14 @@
       "content": [
         [
           {
-            "text": "第 6 讲继续行程：火车过桥、平均速度、钟面与发车间隔。"
+            "text": "完成 15 道课后作业巩固相对运动与往返追及，再进入第 6 讲行程问题（二）。"
           }
         ]
       ],
       "actions": [
         {
-          "label": "下一讲：行程问题（二）",
-          "targetPageId": "shuliang-c6-p1"
+          "label": "第 5 讲课后作业：行程（一）强化（15 题）",
+          "targetPageId": "shuliang-c5-p5"
         }
       ]
     }

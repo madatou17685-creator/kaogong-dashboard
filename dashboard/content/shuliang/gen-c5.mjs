@@ -556,8 +556,8 @@ function buildP4() {
       pdfPage(p, 3, 49, "原稿 p.49：工具包落水与以水为参照"),
       ctaPanel(
         p,
-        [{ label: "下一讲：行程问题（二）", targetPageId: "shuliang-c6-p1" }],
-        ["第 6 讲继续行程：火车过桥、平均速度、钟面与发车间隔。"],
+        [{ label: "第 5 讲课后作业：行程（一）强化（15 题）", targetPageId: "shuliang-c5-p5" }],
+        ["完成 15 道课后作业巩固相对运动与往返追及，再进入第 6 讲行程问题（二）。"],
       ),
     ],
   };

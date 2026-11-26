@@ -39,7 +39,7 @@ function printUsage(): void {
       "  xingshi         形式逻辑（薛睿）（34 页）",
       "  lunzheng        论证逻辑（薛睿）（78 页）",
       "  tuxing          图形推理（刘义恒）（36 页）",
-      "  shuliang        数量关系（小P）（48 页）",
+      "  shuliang        数量关系（小P）（75 页）",
       "  dingyi          定义判断（刘义恒）",
       "  yituowu         一拖五分析推理（刘义恒）",
       "  leibi           类比推理（超格＋聂佳）",

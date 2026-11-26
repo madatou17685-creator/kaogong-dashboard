@@ -76,9 +76,11 @@ export function question(pageId, index, data) {
     type: "example-reveal",
     source: data.source,
     title: data.title,
-    isRealQuestion: true,
+    isRealQuestion: data.isRealQuestion ?? false,
     wrongNotebookEligible: false,
+    ...(data.reviewOf ? { reviewOf: data.reviewOf } : {}),
     stem: data.stem,
+    ...(data.stemMedia ? { stemMedia: data.stemMedia } : {}),
     options: data.options.map(([key, text, note, tone]) => ({
       key,
       text: [{ text }],
@@ -111,6 +113,7 @@ export function inventoryQuestion(blockId) {
     isRealQuestion: true,
     wrongNotebookEligible: false,
     stem: data.stem,
+    ...(data.stemMedia ? { stemMedia: data.stemMedia } : {}),
     options: data.options.map((option) => ({
       key: option.key,
       text: [{ text: option.text }],

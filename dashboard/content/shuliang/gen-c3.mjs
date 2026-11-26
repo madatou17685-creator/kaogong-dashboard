@@ -356,8 +356,8 @@ function buildP3() {
       pdfPage(p, 3, 29, "原稿 p.29：企业股份获利例题"),
       ctaPanel(
         p,
-        [{ label: "下一讲：工程问题", targetPageId: "shuliang-c4-p1" }],
-        ["第 4 讲进入工程：牛吃草、统筹分工、效率增减、合作超时。"],
+        [{ label: "第 3 讲课后作业：经济利润强化（15 题）", targetPageId: "shuliang-c3-p4" }],
+        ["完成 15 道课后作业巩固折扣、和定积最与调拨运费极值，再进入第 4 讲工程问题。"],
       ),
     ],
   };

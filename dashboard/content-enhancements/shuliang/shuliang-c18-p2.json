@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c18-p2",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c18-p2-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c18-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿对照与笔记拆解",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 207,
+              "text": "题干数列数字位数较多，考虑机械划分。",
+              "note": "机械拆数、小数点、根号、分式是江苏数推的高频外衣。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本页将「拆组看各自规律 / 组内相加减 / 反约分扩分 / 不合群根式变形」与「退回通分或全体入根号比实际大小」结合训练，18 道例题覆盖所有常见变形。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿在 p.210 底部用框强调别忘记小数根号分式本身的真实数值大小；本站直接在提示区总结出秒杀先比大小的两大实例。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c18-p2-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c18-p2-nav-rules",
+      "item": {
+        "id": "shuliang-c18-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c18-p2-sc01"
+      }
+    }
+  ]
+}

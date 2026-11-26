@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c14-p4",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c14-p4-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c14-p4-sc01",
+          "type": "source-compare",
+          "title": "原稿对照与笔记拆解",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 157,
+              "text": "和圆有关的主要考察相切，因为相交和相离不好考。",
+              "note": "指明圆类最短路径题几乎全部围绕切点垂直展开。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把切线四性质、多圆捆扎周长 πd+nd 与绕岛切线「保持平方形式先整体计算再开方」整理为考场标准动作。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿在例 3 末提醒带平方计算；本站将此提醒前置并在错项批注中重点拆解 150√5−100 的误区。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c14-p4-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c14-p4-nav-rules",
+      "item": {
+        "id": "shuliang-c14-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c14-p4-sc01"
+      }
+    }
+  ]
+}

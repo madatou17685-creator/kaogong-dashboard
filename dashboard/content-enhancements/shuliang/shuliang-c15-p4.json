@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c15-p4",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c15-p4-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c15-p4-sc01",
+          "type": "source-compare",
+          "title": "原稿对照与笔记拆解",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 170,
+              "text": "不规则图形切割或者填补成规则图形计算面积",
+              "note": "面积割补的核心思想：用已知规则图形相加减。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "把五边形分割、叶子容斥、正方形双弧面积差、相切圆缝隙及 π 种族隔离秒杀技巧系统串联，不规则曲边面积全部转为扇形与三角形的加减组合。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿 p.170 首题借助中位线放缩出 <15 选 14；本站额外补全梅涅劳斯精确计算 20−6=14，两者互相印证。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c15-p4-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c15-p4-nav-leaf",
+      "item": {
+        "id": "shuliang-c15-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c15-p4-sc01"
+      }
+    }
+  ]
+}

@@ -635,8 +635,8 @@ function buildP4() {
       pdfPage(p, 4, 85, "原稿 p.85：烙饼解析收尾"),
       ctaPanel(
         p,
-        [{ label: "下一讲：排列组合（一）", targetPageId: "shuliang-c9-p1" }],
-        ["第 9 讲开始排列组合：计数规则、分组分配、捆绑、环形。"],
+        [{ label: "第 8 讲课后作业：最值与容斥强化（20 题）", targetPageId: "shuliang-c8-p5" }],
+        ["完成 20 道课后作业巩固最不利+1 与容斥最值，再进入第 9 讲排列组合（一）。"],
       ),
     ],
   };

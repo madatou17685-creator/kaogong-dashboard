@@ -467,8 +467,8 @@ function buildP3() {
       pdfPage(p, 3, 71, "原稿 p.71：音乐系/美术系比例"),
       ctaPanel(
         p,
-        [{ label: "下一讲：最值问题", targetPageId: "shuliang-c8-p1" }],
-        ["第 8 讲换到最值：抽屉原理、构造数列、多集合反向。"],
+        [{ label: "第 7 讲课后作业：溶液混合强化（15 题）", targetPageId: "shuliang-c7-p4" }],
+        ["完成 15 道课后作业巩固线段混合与多次置换，再进入第 8 讲最值问题。"],
       ),
     ],
   };

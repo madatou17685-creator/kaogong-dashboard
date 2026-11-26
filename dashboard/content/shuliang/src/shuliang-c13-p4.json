@@ -899,14 +899,14 @@
       "content": [
         [
           {
-            "text": "全教程完。去复习中心按考点回看错题，再把 13 讲的公式串一遍。"
+            "text": "第 14 讲进入几何部分：先拿稳长度、勾股定理、三角形相似、将军饮马与线圆相切。"
           }
         ]
       ],
       "actions": [
         {
-          "label": "回到导学：复习 13 讲",
-          "targetPageId": "shuliang-c1-p0"
+          "label": "下一讲：平面几何（一）",
+          "targetPageId": "shuliang-c14-p1"
         }
       ]
     }

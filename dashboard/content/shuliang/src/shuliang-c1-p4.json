@@ -381,14 +381,14 @@
       "content": [
         [
           {
-            "text": "第 2 讲把方程用于和差、比例：先找和差，再找不变量。"
+            "text": "正课结束后用 15 道课后作业检验方程列式与整除判别，随后进入第 2 讲和差倍比。"
           }
         ]
       ],
       "actions": [
         {
-          "label": "下一讲：和差倍比",
-          "targetPageId": "shuliang-c2-p1"
+          "label": "第 1 讲课后作业：方程强化（15 题）",
+          "targetPageId": "shuliang-c1-p5"
         }
       ]
     }

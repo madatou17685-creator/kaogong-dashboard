@@ -593,8 +593,8 @@ function buildP4() {
       pdfPage(p, 3, 144, "原稿 p.144：首尾周期、标签、书本标记、纪念品"),
       ctaPanel(
         p,
-        [{ label: "回到导学：复习 13 讲", targetPageId: "shuliang-c1-p0" }],
-        ["全教程完。去复习中心按考点回看错题，再把 13 讲的公式串一遍。"],
+        [{ label: "下一讲：平面几何（一）", targetPageId: "shuliang-c14-p1" }],
+        ["第 14 讲进入几何部分：先拿稳长度、勾股定理、三角形相似、将军饮马与线圆相切。"],
       ),
     ],
   };

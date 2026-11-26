@@ -580,8 +580,8 @@ function buildP4() {
       pdfPage(p, 3, 98, "原稿 p.98：5 对夫妇圆桌"),
       ctaPanel(
         p,
-        [{ label: "下一讲：排列组合（二）", targetPageId: "shuliang-c10-p1" }],
-        ["第 10 讲继续排列组合：插空法与隔板法。"],
+        [{ label: "第 9 讲课后作业：排列组合（一）强化（15 题）", targetPageId: "shuliang-c9-p5" }],
+        ["完成 15 道课后作业巩固平均分组消重与反面容斥，再进入第 10 讲排列组合（二）。"],
       ),
     ],
   };

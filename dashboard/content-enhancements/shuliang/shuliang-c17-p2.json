@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c17-p2",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c17-p2-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c17-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿对照与笔记拆解",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 194,
+              "text": "需要结合题目数据的和差关系确定奇偶性来判断。",
+              "note": "两两称重确定缺失和后，区分中间两项 b+c 与 a+d 的核心抓手。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "三类强模型化题型：两两称重先用首尾和对称补出缺失和再判奇偶；货物集中忽略距离单价直接找重量支点；巴什博弈把周期和的倍数留给对手。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿手写强调了仓库题「不看距离只看重量」；本站进一步明确算具体最少运费时才需把选中仓库乘以距离与运价。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c17-p2-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c17-p2-nav-formulas",
+      "item": {
+        "id": "shuliang-c17-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c17-p2-sc01"
+      }
+    }
+  ]
+}

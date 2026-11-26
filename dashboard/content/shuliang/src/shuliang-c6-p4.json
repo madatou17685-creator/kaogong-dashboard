@@ -584,14 +584,14 @@
       "content": [
         [
           {
-            "text": "第 7 讲换到浓度：蒸发加水、两溶液混合、反复操作。"
+            "text": "完成 15 道课后作业巩固等距离均速、钟面与发车间隔，再进入第 7 讲溶液问题。"
           }
         ]
       ],
       "actions": [
         {
-          "label": "下一讲：溶液问题",
-          "targetPageId": "shuliang-c7-p1"
+          "label": "第 6 讲课后作业：行程（二）强化（15 题）",
+          "targetPageId": "shuliang-c6-p5"
         }
       ]
     }

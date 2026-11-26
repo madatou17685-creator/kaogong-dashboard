@@ -143,11 +143,11 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     key: "shuliang",
     contentDirName: "shuliang",
     title: "数量关系（小P）",
-    subtitle: "数量关系 · 13 讲",
+    subtitle: "数量关系 · 18 讲",
     moduleName: "数量关系",
     basePath: "/tutorials/shuliang",
     sourceLabel:
-      "小P 数量关系理论课笔记 1–13（本地 PDF，仅个人本地学习，不公开、不分发）。",
+      "小P 数量关系理论课笔记 1–18 与课后作业（本地 PDF，仅个人本地学习，不公开、不分发）。",
     keypoints: SHULIANG_KEYPOINTS,
   },
   {
