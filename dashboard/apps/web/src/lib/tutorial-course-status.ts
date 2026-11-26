@@ -18,6 +18,7 @@ const TUTORIAL_COURSE_CODES: Record<string, string> = {
   dingyi: "DY",
   yituowu: "YTW",
   leibi: "LB",
+  ketui: "KT",
 };
 
 export function tutorialCourseCode(tutorialKey: string): string {

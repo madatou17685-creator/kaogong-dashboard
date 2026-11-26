@@ -13,6 +13,7 @@ export * from "./shuliang-keypoints.ts";
 export * from "./dingyi-keypoints.ts";
 export * from "./yituowu-keypoints.ts";
 export * from "./leibi-keypoints.ts";
+export * from "./ketui-keypoints.ts";
 export * from "./keypoint-links.ts";
 export * from "./stats.ts";
 export * from "./latex-theme.ts";

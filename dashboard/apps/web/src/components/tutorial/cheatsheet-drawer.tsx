@@ -14,6 +14,7 @@ const CHEATSHEET_COURSE_KEYS = new Set([
   "dingyi",
   "yituowu",
   "leibi",
+  "ketui",
 ]);
 
 const DynamicCheatsheetDrawerDialog = dynamic(

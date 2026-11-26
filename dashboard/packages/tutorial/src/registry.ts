@@ -39,6 +39,10 @@ import {
   LEIBI_KEYPOINTS,
   resolveLeibiKeypointPaths,
 } from "./leibi-keypoints.ts";
+import {
+  KETUI_KEYPOINTS,
+  resolveKetuiKeypointPaths,
+} from "./ketui-keypoints.ts";
 
 /**
  * dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级。
@@ -184,6 +188,19 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     keypoints: LEIBI_KEYPOINTS,
   },
   {
+    key: "ketui",
+    contentDirName: "ketui",
+    title: "科学推理 · 广东省考突破",
+    subtitle: "判断推理 · 6 章 14 讲 / 物理·化学·生物·地理 & 85 道广东真题",
+    moduleName: "判断推理",
+    basePath: "/tutorials/ketui",
+    sourceLabel:
+      "基于《科学推理物理笔记》《科学推理彩绘笔记》、52 份专项考点与 2019–2026 年广东省考真题整理（对齐粉笔「科学推理」全部 44 个考点路径，仅个人本地学习使用）。",
+    sourceNote:
+      "全课共 85 道完整四选项广东省考真题（覆盖 2024–2026 最新三年全部 14 题及 2019–2023 县级/乡镇精选 71 题，均配矢量示意图与逐项诊断）。校勘记录：《物理专题考点17：浮力》与《科学推理物理笔记》p68 原表误将漂浮条件印作「ρ液 < ρ物 / ρ液 = ρ物」，本课统一按阿基米德原理与二力平衡（同《物理笔记》p69）核正为「漂浮：F浮 = G 且 ρ液 > ρ物」。",
+    keypoints: KETUI_KEYPOINTS,
+  },
+  {
     key: "shenlun",
     contentDirName: "shenlun",
     title: "申论 · 2025 江苏 A 卷",
@@ -241,6 +258,7 @@ export function resolveTutorialKeypointPaths(
   if (tutorialKey === "dingyi") return resolveDingyiKeypointPaths(pageId);
   if (tutorialKey === "yituowu") return resolveYituowuKeypointPaths(pageId);
   if (tutorialKey === "leibi") return resolveLeibiKeypointPaths(pageId);
+  if (tutorialKey === "ketui") return resolveKetuiKeypointPaths(pageId);
   return [];
 }
 

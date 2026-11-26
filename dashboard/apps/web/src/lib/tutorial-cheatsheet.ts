@@ -635,6 +635,49 @@ const LEIBI: CheatsheetSection[] = [
   },
 ];
 
+const KETUI: CheatsheetSection[] = [
+  {
+    id: "kt-mechanics",
+    title: "一、力学、运动图像、压强与浮力",
+    rows: [
+      { left: "s-t 与 v-t 图像", right: "s-t 斜率=速度、水平=静止；v-t 斜率=加速度、过零点=最远折返、面积=位移(上正下负)" },
+      { left: "受力与平衡", right: "静止/匀速 ⇒ F合=0；多物体先整体后隔离；平衡力作用于同一物体，相互作用力异体等大反向" },
+      { left: "压强与浮力", right: "固体 P=F/S、液体 P=ρgh；F浮=ρ液gV排；漂浮 F浮=G 且 ρ液>ρ物；悬浮 ρ液=ρ物" },
+      { left: "功、机械能与杠杆", right: "W=Fs(垂直不做功)；无阻力机械能守恒(斜抛最高点动能>0)；L1>L2 省力(树枝剪/羊角锤)" },
+    ],
+  },
+  {
+    id: "kt-waves-elec",
+    title: "二、光学透镜、声热与电路电功率",
+    rows: [
+      { left: "光学与平面镜", right: "两角对称中间=法线；空气侧夹角最大；平面镜正立等大左右反；近视凹透镜、远视凸透镜" },
+      { left: "声学与物态热学", right: "控噪三关(声源/传播/人耳)；固→液→气吸热；晶体熔化有0℃水平平台；Q=cmΔt 比热容大温变慢" },
+      { left: "电路设计与动态", right: "开关控制逐状态代入防短路；R某减 ⇒ R并减 ⇒ R总减 ⇒ I总增 ⇒ 串联分压增、并联分压减" },
+      { left: "家庭安全用电", right: "220V 交流并联；开关接在火线与用电器之间；三孔插座「左零右火上接地」；保险丝铅锑合金" },
+    ],
+  },
+  {
+    id: "kt-chem-bio",
+    title: "三、化学物质溶液与生物生态遗传",
+    rows: [
+      { left: "化学变化与微观", right: "有新物质=化学变化(石墨→金刚石、指示剂变色)；反应前后原子种类数目不变；CO₂/CO 均属无机物" },
+      { left: "溶液、水与 pH", right: "析出晶体必饱和；过滤不降硬度(需煮沸/蒸馏)；量筒仰视水偏多(偏稀)；pH<7 酸、>7 碱" },
+      { left: "光合呼吸与反射", right: "大棚夜降温减少呼吸消耗；储粮低温低氧干燥；反射需神经系统；体细胞分裂染色体 n→2n→n" },
+      { left: "食物网与遗传", right: "食物链「生产者→消费者」不含分解者和阳光；伴X显性「男患母女必患」，无中生有必为隐性" },
+    ],
+  },
+  {
+    id: "kt-geography",
+    title: "四、等高线地形、地球运动与大气锋面",
+    rows: [
+      { left: "等高线五大部位", right: "凸低为脊(陡宜林)、凸高为谷(河忌宿营)、两峰间鞍(露营)、重叠陡崖(攀岩)" },
+      { left: "自转与昼夜长短", right: "北极俯视逆时针(北极星不动)；春分(3.21)至秋分(9.23)北半球昼长夜短，夏至越往北昼越长" },
+      { left: "锋面与海陆风", right: "暖空气轻在上、冷空气重在下，雨在交锋区；海比热容大：白天海→陆(海风)，夜间陆→海(陆风)" },
+      { left: "等压线风向", right: "水平气压梯度力垂直等压线由高压指向低压，北半球受地转偏向力影响向右偏转" },
+    ],
+  },
+];
+
 const CHEATSHEETS: Record<string, CheatsheetSection[]> = {
   xingshi: XINGSHI,
   lunzheng: LUNZHENG,
@@ -645,6 +688,7 @@ const CHEATSHEETS: Record<string, CheatsheetSection[]> = {
   dingyi: DINGYI,
   yituowu: YITUOWU,
   leibi: LEIBI,
+  ketui: KETUI,
 };
 
 export function getTutorialCheatsheet(

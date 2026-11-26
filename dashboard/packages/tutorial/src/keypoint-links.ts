@@ -6,6 +6,7 @@ import { XINGSHI_KEYPOINTS } from "./xingshi-keypoints.ts";
 import { YANYU_KEYPOINTS } from "./yanyu-keypoints.ts";
 import { YITUOWU_KEYPOINTS } from "./yituowu-keypoints.ts";
 import { LEIBI_KEYPOINTS } from "./leibi-keypoints.ts";
+import { KETUI_KEYPOINTS } from "./ketui-keypoints.ts";
 import { ZILIAOFENXI_KEYPOINTS } from "./ziliaofenxi-keypoints.ts";
 
 export interface TutorialLinkTarget {
@@ -68,6 +69,11 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
     courseTitle: "类比推理",
     basePath: "/tutorials/leibi",
   },
+  ketui: {
+    courseKey: "ketui",
+    courseTitle: "科学推理",
+    basePath: "/tutorials/ketui",
+  },
 };
 
 /** 章节 key → 该章真实首页 pageId（避免生成不存在的 -p1 或无后缀路由） */
@@ -129,6 +135,7 @@ function buildReverseIndex(): {
     { courseKey: "shuliang", table: SHULIANG_KEYPOINTS },
     { courseKey: "dingyi", table: DINGYI_KEYPOINTS },
     { courseKey: "leibi", table: LEIBI_KEYPOINTS },
+    { courseKey: "ketui", table: KETUI_KEYPOINTS },
   ];
 
   for (const { courseKey, table } of tables) {
@@ -260,6 +267,9 @@ export function resolveKeypointTutorialLink(
   // 4. 分支兜底
   if (normalized.startsWith("判断推理 > 类比推理")) {
     return toTarget("leibi", "leibi-c1-p1", "类比推理方法");
+  }
+  if (normalized.startsWith("判断推理 > 科学推理")) {
+    return toTarget("ketui", "ketui-c1-p1", "科学推理方法");
   }
   if (normalized.startsWith("判断推理 > 图形推理")) {
     return toTarget("tuxing", "tuxing-c1-p0", "图形推理方法");

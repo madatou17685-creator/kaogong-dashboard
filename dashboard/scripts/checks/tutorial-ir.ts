@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   DASHBOARD_ROOT,
+  KETUI_KEYPOINTS,
   LEIBI_KEYPOINTS,
   YITUOWU_KEYPOINTS,
   getTutorialDefinition,
@@ -92,13 +93,13 @@ export const irGroup: CheckGroup = {
   checks: [
     {
       id: "IR-01",
-      name: "全部 9 门行测课 IR 产物落盘完整可读",
+      name: "全部 10 门行测课 IR 产物落盘完整可读",
       run: async () => {
         const keys = listXingceCourseKeys();
-        if (keys.length !== 9) {
+        if (keys.length !== 10) {
           return {
             ok: false,
-            detail: `行测课程数=${keys.length}，期望 9（${keys.join(", ")}）`,
+            detail: `行测课程数=${keys.length}，期望 10（${keys.join(", ")}）`,
           };
         }
         const problems: string[] = [];
@@ -383,7 +384,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-11",
-      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（272/272 讲）",
+      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（286/286 讲）",
       run: async () => {
         const courses = loadAllLessons();
         const bad: string[] = [];
@@ -391,6 +392,7 @@ export const irGroup: CheckGroup = {
         let dingyiCovered = 0;
         let ytwCh4Covered = 0;
         let leibiCovered = 0;
+        let ketuiCovered = 0;
         const synthCounts: Record<string, { covered: number; expected: number }> = {
           shuliang: { covered: 0, expected: 0 },
           xingshi: { covered: 0, expected: 0 },
@@ -420,6 +422,7 @@ export const irGroup: CheckGroup = {
             }
             if (key === "dingyi" && worked.length > 0) dingyiCovered += 1;
             if (key === "leibi" && worked.length > 0) leibiCovered += 1;
+            if (key === "ketui" && worked.length > 0) ketuiCovered += 1;
             if (
               key === "yituowu" &&
               lesson.lessonId.startsWith("yituowu-c4-") &&
@@ -446,19 +449,21 @@ export const irGroup: CheckGroup = {
           dingyiCovered +
           ytwCh4Covered +
           leibiCovered +
+          ketuiCovered +
           Object.values(synthCounts).reduce((acc, s) => acc + s.covered, 0);
         const ok =
           bad.length === 0 &&
           dingyiCovered === 6 &&
           ytwCh4Covered === 4 &&
           leibiCovered === 10 &&
+          ketuiCovered === 14 &&
           allSynthCovered &&
-          totalCovered === 272;
+          totalCovered === 286;
         return {
           ok,
           detail:
             bad.length === 0
-              ? `272/272 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
+              ? `286/286 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
               : bad.slice(0, 5).join("；"),
         };
       },
@@ -1148,6 +1153,205 @@ export const leibiGroup: CheckGroup = {
         }
         return {
           ok: files.length === 11 && hits.length === 0,
+          detail:
+            hits.length === 0
+              ? `${files.length} 个页面 JSON 0 处违规文案`
+              : hits.slice(0, 5).join("；"),
+        };
+      },
+    },
+  ],
+};
+
+export const ketuiGroup: CheckGroup = {
+  prefix: "KT",
+  label: "判断推理 · 科学推理（广东省考突破）（ketui）",
+  checks: [
+    {
+      id: "KT-01",
+      name: "content/ketui 14 讲 / 85 题结构完整并通过通用校验（0 unknown / 0 missingAssets）",
+      run: async () => {
+        const def = getTutorialDefinition("ketui");
+        if (!def) return { ok: false, detail: "registry 未注册 ketui" };
+        const dir = tutorialContentDir(def);
+        const verified = verifyTutorial({ contentDir: dir });
+        const failed = verified.checks.filter((c) => !c.ok);
+        const ok =
+          verified.ok &&
+          verified.counts.pages === 14 &&
+          verified.counts.questions === 85 &&
+          verified.counts.unknownBlocks === 0 &&
+          verified.missingAssets === 0;
+        return {
+          ok,
+          detail: ok
+            ? `14 讲 / 85 题 / unknown=0 / missingAssets=0`
+            : failed.map((c) => `${c.id}:${c.detail}`).join("；") ||
+              `pages=${verified.counts.pages}, questions=${verified.counts.questions}, missing=${verified.missingAssets}`,
+          ...(!ok ? { repro: "npm run tutorial:build:ketui" } : {}),
+        };
+      },
+    },
+    {
+      id: "KT-02",
+      name: "KETUI_KEYPOINTS 覆盖 data/fenbi.db 全部 44 条「判断推理 > 科学推理」考点路径",
+      run: async () => {
+        const paths = [...new Set(Object.values(KETUI_KEYPOINTS).flat())];
+        if (paths.length !== 44) {
+          return { ok: false, detail: `ketui 映射路径 ${paths.length} 条，期望 44` };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const allCatalog = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 科学推理%'`,
+            )
+            .all() as Array<{ path: string }>;
+          const catalogSet = new Set(allCatalog.map((r) => r.path));
+          const missing = [...catalogSet].filter((p) => !paths.includes(p));
+          const phantom = paths.filter((p) => !catalogSet.has(p));
+          return {
+            ok: missing.length === 0 && phantom.length === 0,
+            detail:
+              missing.length === 0 && phantom.length === 0
+                ? `44/44 节点精确覆盖真实 keypoint_catalog`
+                : `缺失=${missing.join(",")}; 虚构=${phantom.join(",")}`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "KT-03",
+      name: "85 道题 100% 标为真题、4 选项、340/340 选项诊断极性一致且含 50 张可读 SVG 示意图",
+      run: async () => {
+        const manifest = loadCourseManifestIR("ketui", DASHBOARD_ROOT);
+        if (!manifest || manifest.lessons.length !== 14) {
+          return {
+            ok: false,
+            detail: `lessons=${manifest?.lessons.length ?? 0}，期望 14`,
+          };
+        }
+        let opts = 0;
+        let noted = 0;
+        let svgQuestions = 0;
+        const bad: string[] = [];
+        const assetsDir = path.join(DASHBOARD_ROOT, "content", "ketui", "assets");
+
+        for (const item of manifest.lessons) {
+          const lesson = loadLessonIR("ketui", item.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`missing:${item.lessonId}`);
+            continue;
+          }
+          for (const q of lesson.practiceQuestions) {
+            if (!q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 true`);
+            if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
+            if (q.stemMedia) {
+              svgQuestions += 1;
+              const name = path.basename(q.stemMedia.src);
+              if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
+                bad.push(`${q.id}: 非法 SVG 文件名 ${name}`);
+              } else if (!existsSync(path.join(assetsDir, name))) {
+                bad.push(`${q.id}: 缺少 SVG 文件 ${name}`);
+              }
+            }
+            for (const o of q.options) {
+              opts += 1;
+              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
+              if (txt.length > 0) noted += 1;
+              const exp = o.key === q.answer ? "positive" : "negative";
+              if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
+            }
+          }
+        }
+
+        const ok =
+          bad.length === 0 &&
+          opts === 340 &&
+          noted === 340 &&
+          svgQuestions === 50;
+        return {
+          ok,
+          detail: ok
+            ? `85 题 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 张示意图 SVG 就绪`
+            : bad.slice(0, 5).join("；") || `opts=${opts}, noted=${noted}, svg=${svgQuestions}`,
+        };
+      },
+    },
+    {
+      id: "KT-04",
+      name: "keypoint-links 将「判断推理 > 科学推理」核心分支与叶子直连 ketui",
+      run: async () => {
+        const checks: Array<[string, string]> = [
+          ["判断推理 > 科学推理", "ketui-c1-p1"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 运动图像", "ketui-c2-p1"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 受力分析", "ketui-c2-p2"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 浮力", "ketui-c2-p3"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 简单机械", "ketui-c2-p4"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 光现象", "ketui-c3-p1"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 热现象", "ketui-c3-p2"],
+          ["判断推理 > 科学推理 > 科学推理-物理 > 家庭电路", "ketui-c3-p3"],
+          ["判断推理 > 科学推理 > 科学推理-化学 > 物质的性质", "ketui-c4-p1"],
+          ["判断推理 > 科学推理 > 科学推理-化学 > 水和溶液", "ketui-c4-p2"],
+          ["判断推理 > 科学推理 > 科学推理-生物 > 光合与呼吸", "ketui-c5-p1"],
+          ["判断推理 > 科学推理 > 科学推理-生物 > 生态系统", "ketui-c5-p2"],
+          ["判断推理 > 科学推理 > 科学推理-地理 > 地形地貌", "ketui-c6-p1"],
+          ["判断推理 > 科学推理 > 科学推理-地理 > 气候与气象", "ketui-c6-p2"],
+        ];
+        const bad: string[] = [];
+        for (const [kp, pageId] of checks) {
+          const hit = resolveKeypointTutorialLink(kp);
+          if (!hit || hit.courseKey !== "ketui" || hit.pageId !== pageId) {
+            bad.push(`${kp} -> ${hit?.courseKey ?? "null"}/${hit?.pageId ?? "null"}`);
+          }
+        }
+        return {
+          ok: bad.length === 0,
+          detail: bad.length === 0 ? `${checks.length}/${checks.length} 考点精确链接 ketui` : bad.join("；"),
+        };
+      },
+    },
+    {
+      id: "KT-05",
+      name: "ketui 识别训练分类（9 类）与速查手册（4 节）齐全有效",
+      run: async () => {
+        const cats = COURSE_RECOGNITION_CATEGORIES.ketui ?? [];
+        const sections = getTutorialCheatsheet("ketui");
+        const nonEmpty = sections.every(
+          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
+        );
+        return {
+          ok: cats.length === 9 && sections.length === 4 && nonEmpty,
+          detail: `recognitionCats=${cats.length}, cheatsheetSections=${sections.length}, nonEmpty=${nonEmpty}`,
+        };
+      },
+    },
+    {
+      id: "KT-06",
+      name: "content/ketui/pages/*.json 零占位符、零内部编号泄漏、零草稿口吻",
+      run: async () => {
+        const pagesDir = path.join(DASHBOARD_ROOT, "content", "ketui", "pages");
+        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
+        const combinedRe = new RegExp(
+          `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|我（AI）`,
+          "iu",
+        );
+        const hits: string[] = [];
+        for (const file of files) {
+          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as unknown;
+          scanJsonText(parsed, file, hits, combinedRe);
+        }
+        return {
+          ok: files.length === 14 && hits.length === 0,
           detail:
             hits.length === 0
               ? `${files.length} 个页面 JSON 0 处违规文案`

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getTutorialCheatsheet } from "./tutorial-cheatsheet.ts";
 
-test("9 门行测核心课程速查表全部存在且每节非空", () => {
+test("10 门行测核心课程速查表全部存在且每节非空", () => {
   const keys = [
     "xingshi",
     "lunzheng",
@@ -13,6 +13,7 @@ test("9 门行测核心课程速查表全部存在且每节非空", () => {
     "dingyi",
     "yituowu",
     "leibi",
+    "ketui",
   ];
   for (const key of keys) {
     const sections = getTutorialCheatsheet(key);
@@ -75,6 +76,15 @@ test("shuliang 与 dingyi 速查包含核心高频章节", () => {
     .join("\n");
   for (const kw of ["先横后纵", "二级五维", "种属", "同字不同义", "比喻象征"]) {
     assert.ok(leibiText.includes(kw), `leibi 速查缺少 ${kw}`);
+  }
+  const ketui = getTutorialCheatsheet("ketui");
+  assert.equal(ketui.length, 4);
+  const ketuiText = ketui
+    .flatMap((s) => s.rows)
+    .map((r) => `${r.left}:${r.right}`)
+    .join("\n");
+  for (const kw of ["ρ液>ρ物", "左零右火上接地", "凸低为脊", "暖空气轻在上"]) {
+    assert.ok(ketuiText.includes(kw), `ketui 速查缺少 ${kw}`);
   }
 });
 

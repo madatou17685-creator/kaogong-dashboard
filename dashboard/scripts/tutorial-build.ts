@@ -25,6 +25,7 @@ const BUILDERS: Record<string, string> = {
   dingyi: "build-dingyi.ts",
   yituowu: "build-yituowu.ts",
   leibi: "build-leibi.ts",
+  ketui: "build-ketui.ts",
   shenlun: "build-shenlun.ts",
   "shenlun-fangfa": "build-shenlun-fangfa.ts",
 };
@@ -42,6 +43,7 @@ function printUsage(): void {
       "  dingyi          定义判断（刘义恒）",
       "  yituowu         一拖五分析推理（刘义恒）",
       "  leibi           类比推理（超格＋聂佳）",
+      "  ketui           科学推理 · 广东省考突破（14 讲）",
       "  shenlun         申论示范卷阅读页（兼容投影）",
       "  shenlun-fangfa  申论方法论教程",
     ].join("\n"),

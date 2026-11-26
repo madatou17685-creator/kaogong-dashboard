@@ -173,6 +173,17 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "lb-grammar-split", label: "语法结构与构词拆分思维", hint: "主谓/动宾/偏正/并列；比喻构词严分「本体+喻体」与「喻体+本体」" },
     { key: "lb-metaphor-poem", label: "释义、指代象征与长诗句", hint: "重复字判本义vs引申义；指代物vs人；长诗句查因果/目的/主题/修辞" },
   ],
+  ketui: [
+    { key: "kt-motion-graph", label: "运动学与运动图像", hint: "区分路程/位移与瞬时/平均速率；s-t斜率=速度，v-t斜率=加速度、面积=位移；弯道防滑 μg≥v²/r" },
+    { key: "kt-force-newton", label: "受力分析与牛顿定律", hint: "静止/匀速写 F合=0；多物体先整体后隔离；平衡力同体，相互作用力异体" },
+    { key: "kt-pressure-buoyancy", label: "压强与浮力判据", hint: "固体 P=F/S，液体 P=ρgh；浮力 F浮=ρ液gV排，漂浮 F浮=G 且 ρ液>ρ物" },
+    { key: "kt-work-machine", label: "功、机械能与简单机械", hint: "W=Fs 垂直零功；无阻耗机械能守恒（斜抛最高点动能非零）；比力臂判省费力杠杆" },
+    { key: "kt-optics-waves", label: "光学、声学与热现象", hint: "对称法线+空气角最大；绿玻璃挡红光呈黑；晶体熔化有0℃水平平台；比热容大温变慢" },
+    { key: "kt-electricity", label: "电路分析、欧姆定律与电功率", hint: "开关逐状态代入校验（善用局部短路）；动态看总阻与分压；开关接火线、三孔左零右火上接地" },
+    { key: "kt-chemistry", label: "化学变化、溶液与酸碱盐", hint: "同素异形体转化属化学变化；析晶必饱和；量筒仰视偏稀；pH<7酸性、>7碱性" },
+    { key: "kt-biology", label: "细胞代谢、生态食物网与遗传", hint: "反射需神经系统；大棚夜降温减呼吸；食物链起于生产者无分解者；伴X显性男患母女必患" },
+    { key: "kt-geography", label: "等高线、地球运动与大气锋面", hint: "凸低为脊、凸高为谷；太阳直射半球昼长夜短；锋面暖上冷下；风从高压吹低压（北右偏）" },
+  ],
 };
 
 function findCategory(
@@ -373,6 +384,21 @@ export function resolveRecognitionCategory(input: {
       if (lessonId === "leibi-c5-p2") return findCategory(courseKey, "lb-grammar-split");
       if (lessonId === "leibi-c5-p3") return findCategory(courseKey, "lb-metaphor-poem");
       return findCategory(courseKey, "lb-sentence");
+    }
+
+    case "ketui": {
+      if (lessonId === "ketui-c2-p1") return findCategory(courseKey, "kt-motion-graph");
+      if (lessonId === "ketui-c2-p2") return findCategory(courseKey, "kt-force-newton");
+      if (lessonId === "ketui-c2-p3") return findCategory(courseKey, "kt-pressure-buoyancy");
+      if (lessonId === "ketui-c2-p4") return findCategory(courseKey, "kt-work-machine");
+      if (lessonId === "ketui-c3-p1" || lessonId === "ketui-c3-p2") {
+        return findCategory(courseKey, "kt-optics-waves");
+      }
+      if (lessonId === "ketui-c3-p3") return findCategory(courseKey, "kt-electricity");
+      if (lessonId.startsWith("ketui-c4")) return findCategory(courseKey, "kt-chemistry");
+      if (lessonId.startsWith("ketui-c5")) return findCategory(courseKey, "kt-biology");
+      if (lessonId.startsWith("ketui-c6")) return findCategory(courseKey, "kt-geography");
+      return findCategory(courseKey, "kt-force-newton");
     }
 
     default:

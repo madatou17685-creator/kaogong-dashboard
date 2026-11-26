@@ -57,6 +57,11 @@ export const COURSE_DIAGNOSTIC_MAP: Record<string, CourseDiagnosticSpec> = {
     primaryPath: "判断推理 > 类比推理",
     pathLabel: "报告·类比推理",
   },
+  ketui: {
+    moduleName: "判断推理",
+    primaryPath: "判断推理 > 科学推理",
+    pathLabel: "报告·科学推理",
+  },
 };
 
 /** 百分比均为 0..100 口径，gapPt 为百分点（>=0） */

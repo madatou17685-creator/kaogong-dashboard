@@ -104,6 +104,14 @@ const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
     externalDrillHref: "/tutorials/practice?mode=recognize&course=leibi",
     externalDrillLabel: "类比题型秒判专项",
   },
+  ketui: {
+    hasPdfSources: false,
+    hasVisualOptions: false,
+    supportsCalcEstimate: false,
+    hasFiveOptionExt: false,
+    externalDrillHref: "/tutorials/practice?mode=recognize&course=ketui",
+    externalDrillLabel: "科推题型秒判专项",
+  },
 };
 
 function collectTocLabels(
