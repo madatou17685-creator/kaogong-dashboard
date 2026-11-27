@@ -454,8 +454,9 @@ export const webGroup: CheckGroup = {
           topBlock.includes('href="/modules#keypoints"');
 
         const planTodayIndex = plan.indexOf("data-plan-today");
-        const planTableIndex = plan.indexOf('title="6 周冲刺计划"');
-        const planOrder = planTodayIndex >= 0 && planTodayIndex < planTableIndex;
+        const planSimulatorIndex = plan.indexOf('title="情景模拟器"');
+        const planOrder =
+          planTodayIndex >= 0 && planTodayIndex < planSimulatorIndex;
 
         const hubNextIndex = hub.indexOf("<NextActionCard");
         const hubStatIndex = hub.indexOf("<StatRibbon");

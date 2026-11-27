@@ -18,7 +18,7 @@ export function WeaknessSubnav() {
         错题聚类
       </TabLink>
       <TabLink href="/plan" active={matchesPrefix(pathname, "/plan")}>
-        冲刺计划
+        备考计划
       </TabLink>
     </Tabs>
   );

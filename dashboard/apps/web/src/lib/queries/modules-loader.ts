@@ -18,6 +18,10 @@ export function loadModules(rawParams: {
   sort?: string | string[];
   dir?: string | string[];
   page?: string | string[];
+  module?: string | string[];
+  sample?: string | string[];
+  gap?: string | string[];
+  q?: string | string[];
 }): ModulesResult {
   try {
     const data = withReader((db) => {

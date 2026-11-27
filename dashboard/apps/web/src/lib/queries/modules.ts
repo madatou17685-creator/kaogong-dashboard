@@ -2,15 +2,18 @@ import "server-only";
 
 import type { DatabaseSync } from "node:sqlite";
 import {
+  filterKeypointRows,
   getLeafPriority,
   getModulePriority,
   getSpeedSummary,
   KEYPOINT_PAGE_SIZE,
+  parseKeypointFilterParams,
   parseKeypointListParams,
   paginateKeypoints,
   sortKeypointRows,
 } from "@kg/db";
 import type {
+  KeypointFilterParams,
   KeypointListParams,
   KeypointPriorityRow,
   ModulePriorityRow,
@@ -49,12 +52,15 @@ export interface ModulesPageData {
   cards: ModuleCardData[];
   treemap: TreemapDatum[];
   leaves: KeypointPriorityRow[];
+  filteredLeaves: KeypointPriorityRow[];
   pageRows: KeypointPriorityRow[];
   /** 抽屉数据：全部叶子预算，客户端 Map 查表，零请求 */
   drawerItems: KeypointDrawerItem[];
   params: KeypointListParams;
+  filters: KeypointFilterParams;
   totalPages: number;
   lowSampleCount: number;
+  totalLowSampleCount: number;
   hasSnapshot: boolean;
 }
 
@@ -118,12 +124,18 @@ export function readModules(
     sort?: string | string[];
     dir?: string | string[];
     page?: string | string[];
+    module?: string | string[];
+    sample?: string | string[];
+    gap?: string | string[];
+    q?: string | string[];
   },
 ): ModulesPageData {
   const parsed = parseKeypointListParams(rawParams);
+  const filters = parseKeypointFilterParams(rawParams);
   const leaves = getLeafPriority(db);
+  const filteredLeaves = filterKeypointRows(leaves, filters);
 
-  const sorted = sortKeypointRows(leaves, parsed.sort, parsed.dir as SortDir);
+  const sorted = sortKeypointRows(filteredLeaves, parsed.sort, parsed.dir as SortDir);
   const paginated = paginateKeypoints(sorted, parsed.page, KEYPOINT_PAGE_SIZE);
   const drawerItems = buildKeypointDrawerItems(db, leaves);
 
@@ -163,11 +175,14 @@ export function readModules(
     cards,
     treemap,
     leaves,
+    filteredLeaves,
     pageRows: paginated.rows,
     drawerItems,
     params: { ...parsed, page: paginated.page },
+    filters,
     totalPages: paginated.totalPages,
-    lowSampleCount: leaves.filter((row) => row.lowSample).length,
+    lowSampleCount: filteredLeaves.filter((row) => row.lowSample).length,
+    totalLowSampleCount: leaves.filter((row) => row.lowSample).length,
     hasSnapshot: cards.some((card) => card.present),
   };
 }

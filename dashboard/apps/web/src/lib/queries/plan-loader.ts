@@ -2,7 +2,7 @@ import "server-only";
 
 import { hasActiveBlueprint } from "@kg/db";
 import { withReader } from "@/lib/db";
-import { getCachedBlueprint, getCachedPlanWeeks } from "@/lib/queries/cached-reference";
+import { getCachedBlueprint } from "@/lib/queries/cached-reference";
 import type { LoadFailure } from "@/lib/queries/load-failure";
 import {
   blueprintMissingFailure,
@@ -18,22 +18,18 @@ export type PlanResult =
 /**
  * 计划页取数。
  *
- * 只有蓝图与 plan_weeks 走 "use cache"；daily_rollup / sessions / 错题统计
- * 仍然每请求重读。缓存函数失败时按 PPR-only 回退，页面照常读库。
+ * 只有蓝图走 "use cache"；错题统计 / 习惯 / 预测分仍然每请求重读。
+ * 缓存函数失败时按 PPR-only 回退，页面照常读库。
  */
 export async function loadPlan(today?: string): Promise<PlanResult> {
   try {
-    const [blueprint, weeks] = await Promise.all([
-      getCachedBlueprint().catch(() => null),
-      getCachedPlanWeeks().catch(() => null),
-    ]);
+    const blueprint = await getCachedBlueprint().catch(() => null);
 
     const data = withReader((db) => {
       if (!hasActiveBlueprint(db)) return null;
       return readPlan(db, {
         today,
         ...(blueprint ? { blueprint } : {}),
-        ...(weeks ? { weeks } : {}),
       });
     });
     if (data === null) return blueprintMissingFailure();

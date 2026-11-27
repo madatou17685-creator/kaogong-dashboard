@@ -12,15 +12,21 @@ import {
   SectionEmpty,
 } from "@/components/db-states";
 import { KeypointDrawerProvider } from "@/components/keypoint-drawer";
+import { KeypointFilterBar } from "@/components/keypoint-filter-bar";
 import { buildKeypointColumns } from "@/components/keypoint-table-columns";
 import { ModuleCard } from "@/components/module-card";
 import { Panel } from "@/components/panel";
 import { WeaknessSubnav } from "@/components/section-subnav";
 import { Skeleton } from "@/components/states";
+import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { formatPercent } from "@/lib/format";
 import { moduleHref } from "@/lib/module-routes";
-import { KEYPOINT_PAGE_SIZE } from "@kg/db";
+import {
+  hasActiveKeypointFilters,
+  KEYPOINT_PAGE_SIZE,
+  REPORT_MODULE_ORDER,
+} from "@kg/db";
 import { resolveModuleTutorialLink } from "@kg/tutorial";
 import { loadModules } from "@/lib/queries/modules-loader";
 
@@ -75,6 +81,7 @@ async function ModulesContent({
   }
 
   const data = result.data;
+  const hasFilters = hasActiveKeypointFilters(data.filters);
 
   const hrefFor = (next: {
     sort?: string;
@@ -86,8 +93,18 @@ async function ModulesContent({
       dir: next.dir ?? data.params.dir,
       page: String(next.page ?? data.params.page),
     });
+    if (data.filters.module) query.set("module", data.filters.module);
+    if (data.filters.sample !== "all") query.set("sample", data.filters.sample);
+    if (data.filters.gap !== "all") query.set("gap", data.filters.gap);
+    if (data.filters.q) query.set("q", data.filters.q);
     return `/modules?${query.toString()}#keypoints`;
   };
+
+  const resetFiltersHref = `/modules?${new URLSearchParams({
+    sort: data.params.sort,
+    dir: data.params.dir,
+    page: "1",
+  }).toString()}#keypoints`;
 
   return (
     <div className="space-y-8">
@@ -190,7 +207,9 @@ async function ModulesContent({
           title="考点优先级"
           description={
             <span className="num">
-              叶子考点 {data.leaves.length} 个
+              {hasFilters
+                ? `筛选命中 ${data.filteredLeaves.length} / ${data.leaves.length} 个叶子考点`
+                : `叶子考点 ${data.leaves.length} 个`}
               <span className="mx-1 text-subtle">·</span>
               n&lt;10 共 {data.lowSampleCount} 个（灰标，不剔除）
               <span className="mx-1 text-subtle">·</span>
@@ -201,6 +220,14 @@ async function ModulesContent({
           className="min-w-0"
           bodyClassName="p-0"
         >
+          <KeypointFilterBar
+            modules={REPORT_MODULE_ORDER}
+            filters={data.filters}
+            sort={data.params.sort}
+            dir={data.params.dir}
+            totalCount={data.leaves.length}
+            filteredCount={data.filteredLeaves.length}
+          />
           <KeypointDrawerProvider items={data.drawerItems}>
             <DataTable
               columns={buildKeypointColumns()}
@@ -209,17 +236,37 @@ async function ModulesContent({
               sort={{ key: data.params.sort, dir: data.params.dir }}
               page={data.params.page}
               pageSize={KEYPOINT_PAGE_SIZE}
-              total={data.leaves.length}
+              total={data.filteredLeaves.length}
               hrefFor={hrefFor}
               rowClassName="relative"
               minWidthClass="min-w-[480px]"
               caption="考点优先级表：按报告口径的作答正确率与缺口排序"
               empty={
-                <SectionEmpty
-                  title="暂无已作答考点"
-                  description="当前快照里没有 answer_count>0 的叶子考点。"
-                  command="npm run sync -- --report-snapshot"
-                />
+                hasFilters ? (
+                  <div className="flex flex-col items-center gap-3 py-6 text-center">
+                    <p className="text-sm font-medium text-ink">
+                      没有匹配的考点
+                    </p>
+                    <p className="text-xs text-muted">
+                      当前筛选条件下没有叶子考点，可调整条件或清除筛选。
+                    </p>
+                    <ButtonLink
+                      href={resetFiltersHref}
+                      prefetch={false}
+                      scroll={false}
+                      variant="secondary"
+                      size="sm"
+                    >
+                      清除筛选
+                    </ButtonLink>
+                  </div>
+                ) : (
+                  <SectionEmpty
+                    title="暂无已作答考点"
+                    description="当前快照里没有 answer_count>0 的叶子考点。"
+                    command="npm run sync -- --report-snapshot"
+                  />
+                )
               }
             />
           </KeypointDrawerProvider>

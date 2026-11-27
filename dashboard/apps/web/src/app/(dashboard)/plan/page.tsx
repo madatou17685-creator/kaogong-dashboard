@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowUpRight, CalendarDays } from "lucide-react";
+import { AlertTriangle, ArrowUpRight } from "lucide-react";
 import {
   BlueprintMissingState,
   DbErrorState,
@@ -12,7 +12,7 @@ import { Panel } from "@/components/panel";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
 import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { WeaknessSubnav } from "@/components/section-subnav";
-import { EmptyState, Skeleton } from "@/components/states";
+import { Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -27,7 +27,7 @@ import {
   formatScore,
 } from "@/lib/format";
 import { loadPlan } from "@/lib/queries/plan-loader";
-import type { PlanPageData, PlanWeekRow } from "@/lib/queries/plan";
+import type { PlanPageData } from "@/lib/queries/plan";
 import {
   readOverviewLearningSummary,
   type OverviewLearningSummary,
@@ -45,7 +45,7 @@ function Header() {
     <PageHeader
       eyebrow="数据 / 计划"
       title="计划"
-      description="6 周冲刺目标、今日建议与折算分情景模拟。"
+      description="考期倒计时、今日建议与折算分情景模拟。"
       actions={
         <>
           <ButtonLink href="/errors" variant="secondary" size="sm">
@@ -64,210 +64,12 @@ function ScopeNotice() {
   return (
     <SharedScopeNotice>
       折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
-      周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
+      今日建议基于报告考点优先级与活跃错题生成。
     </SharedScopeNotice>
   );
 }
 
-function statusLabel(week: PlanWeekRow): string {
-  if (week.status === "future") return "未开始";
-  if (week.status === "past") {
-    return week.actual.sets >= week.targetSets
-      ? "已结束 · 达标"
-      : "已结束 · 未达标";
-  }
-  return week.behind ? "进行中 · 落后" : "进行中";
-}
-
-function WeekStatus({ week }: { week: PlanWeekRow }) {
-  const danger =
-    (week.status === "current" && week.behind) ||
-    (week.status === "past" && week.actual.sets < week.targetSets);
-  return (
-    <div className="space-y-0.5">
-      <span
-        className={cn(
-          "inline-flex rounded-[3px] px-1.5 py-0.5 text-2xs",
-          danger
-            ? "bg-negative/10 text-negative"
-            : week.status === "current"
-              ? "bg-accent/10 text-accent"
-              : "bg-surface-2 text-subtle",
-        )}
-      >
-        {statusLabel(week)}
-      </span>
-      {week.status === "current" ? (
-        <p className="text-2xs num text-subtle">
-          已过 {week.elapsedDays}/{week.totalDays} 天
-          {week.expectedSets !== null
-            ? ` · 目标进度 ${week.expectedSets}/${week.targetSets} 套`
-            : ""}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
-  return (
-    <>
-      <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[760px] border-collapse text-sm">
-          <caption className="sr-only">
-            {weeks.length} 周冲刺计划：每周日期、主题、目标与实际套卷、题量与完成场次
-          </caption>
-          <thead className="bg-surface-2/60">
-            <tr className="border-b border-line text-left">
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">周次</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">日期</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">主题</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">目标套卷</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">实际套卷</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">目标题量</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">实际作答</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">完成场次</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">状态</th>
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((week) => (
-              <tr
-                key={week.weekNo}
-                className={cn(
-                  "border-b border-line last:border-b-0",
-                  week.status === "current" && "bg-accent-soft/50",
-                )}
-              >
-                <td className="px-3 py-3 font-medium num text-ink">
-                  W{week.weekNo}
-                </td>
-                <td className="px-3 py-3 text-xs num text-muted">
-                  {week.startDate.slice(5)} → {week.endDate.slice(5)}
-                </td>
-                <td
-                  className="max-w-[240px] px-3 py-3 text-xs text-ink"
-                  title={week.theme}
-                >
-                  <p className="truncate">{week.theme}</p>
-                  {week.note ? (
-                    <p className="truncate text-2xs text-subtle">
-                      {week.note}
-                    </p>
-                  ) : null}
-                </td>
-                <td className="px-3 py-3 text-right num text-muted">
-                  {week.targetSets}
-                </td>
-                <td
-                  className={cn(
-                    "px-3 py-3 text-right font-medium num",
-                    week.status === "current"
-                      ? week.behind
-                        ? "text-negative"
-                        : "text-ink"
-                      : week.status === "past"
-                        ? week.actual.sets < week.targetSets
-                          ? "text-negative"
-                          : "text-positive"
-                        : "text-subtle",
-                  )}
-                >
-                  {week.actual.sets}
-                </td>
-                <td
-                  className="px-3 py-3 text-right num text-subtle"
-                  title="计划未给周题量"
-                >
-                  {week.targetQuestions === null
-                    ? EMPTY
-                    : formatInt(week.targetQuestions)}
-                </td>
-                <td className="px-3 py-3 text-right num text-muted">
-                  {formatInt(week.actual.answered)}
-                </td>
-                <td className="px-3 py-3 text-right num text-muted">
-                  {formatInt(week.actual.completed)}
-                </td>
-                <td className="px-3 py-3">
-                  <WeekStatus week={week} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <ul className="divide-y divide-line md:hidden">
-        {weeks.map((week) => (
-          <li
-            key={week.weekNo}
-            className={cn(
-              "py-3",
-              week.status === "current" && "border-l border-accent/50 pl-3",
-            )}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-ink">
-                  W{week.weekNo}
-                  <span className="ml-2 font-normal num text-subtle">
-                    {week.startDate.slice(5)} → {week.endDate.slice(5)}
-                  </span>
-                </p>
-                <p className="mt-0.5 text-xs text-muted">{week.theme}</p>
-              </div>
-              <WeekStatus week={week} />
-            </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs num text-muted">
-              <span>
-                目标 <span className="text-ink">{week.targetSets}</span> 套
-              </span>
-              <span>
-                实际{" "}
-                <span
-                  className={
-                    week.status === "current"
-                      ? week.behind
-                        ? "text-negative"
-                        : "text-ink"
-                      : week.status === "past"
-                        ? week.actual.sets < week.targetSets
-                          ? "text-negative"
-                          : "text-positive"
-                        : "text-subtle"
-                  }
-                >
-                  {week.actual.sets}
-                </span>{" "}
-                套
-              </span>
-              <span>
-                目标题量{" "}
-                <span className="text-subtle">
-                  {week.targetQuestions === null
-                    ? EMPTY
-                    : formatInt(week.targetQuestions)}
-                </span>
-              </span>
-              <span>
-                实际作答{" "}
-                <span className="text-ink">{formatInt(week.actual.answered)}</span>{" "}
-                题
-              </span>
-            </div>
-            {week.note ? (
-              <p className="mt-1 text-2xs text-subtle">{week.note}</p>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
 function CountdownCards({ data }: { data: PlanPageData }) {
-  const current = data.weeks.find((week) => week.status === "current");
   const daysLeft = data.daysLeft;
   const examText =
     data.examDate === null
@@ -299,21 +101,17 @@ function CountdownCards({ data }: { data: PlanPageData }) {
       />
 
       <Stat
-        label="本周套卷"
-        value={current ? `${current.actual.sets}/${current.targetSets}` : EMPTY}
-        unit={current ? "套" : undefined}
+        label="当前折算分"
+        value={data.projection ? formatScore(data.projection.score, 2) : EMPTY}
+        unit={data.projection ? "分" : undefined}
         note={
-          current ? (
+          data.projection ? (
             <span className="num">
-              W{current.weekNo} · {statusLabel(current)}
-              <span className="mx-1 text-subtle">·</span>
-              已过 {current.elapsedDays}/{current.totalDays} 天
-              {current.expectedSets !== null
-                ? ` · 目标进度 ${current.expectedSets}/${current.targetSets} 套`
-                : ""}
+              {data.projection.blueprintName} · {data.projection.totalQuestions}{" "}
+              题口径
             </span>
           ) : (
-            "今天不在任何计划周内"
+            "蓝图未初始化，暂无折算分"
           )
         }
       />
@@ -348,7 +146,6 @@ function TodayAdvice({
   data: PlanPageData;
   learningSummary: OverviewLearningSummary;
 }) {
-  const current = data.weeks.find((week) => week.status === "current");
   const incomplete = data.latestIncomplete;
   const topCluster = pickTopCluster(data.clusters);
   const lastAnswered = data.habits.streak.lastAnsweredDate;
@@ -359,19 +156,12 @@ function TodayAdvice({
     preset.sessionMatchKeywords.some((kw) => incomplete.name.includes(kw));
   const resumeHint = matchesPreset
     ? `可在粉笔 App 继续完成「${incomplete.name}」，再点右上角同步拉取明细。`
-    : current?.note
-      ? `本周计划：${current.note}；按计划推进，比盲目开新卷更划算。`
-      : "按当前计划周推进，比盲目开新卷更划算。";
+    : "先攻克 Top3 高优先级考点或错题聚类，比盲目开新卷更划算。";
 
   return (
     <Panel
       title="今日建议"
-      description={
-        <span className="num">
-          今天 {data.today}
-          {current ? ` · W${current.weekNo} ${current.theme}` : ""}
-        </span>
-      }
+      description={<span className="num">今天 {data.today}</span>}
       className="min-w-0"
     >
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -629,27 +419,6 @@ async function PlanContent() {
   const data = result.data;
   const learningSummary = readOverviewLearningSummary();
 
-  if (data.weeks.length === 0) {
-    return (
-      <div className="space-y-6">
-        <Header />
-        <ScopeNotice />
-        <section className="rounded-card border border-line bg-surface px-5 py-10">
-          <EmptyState
-            icon={<CalendarDays className="size-5" aria-hidden />}
-            title="计划未初始化"
-            description="plan_weeks 为空；先跑一次迁移，6 周计划会随 0007 种子写入。"
-            action={
-              <code className="rounded-control bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
-                npm run db:migrate
-              </code>
-            }
-          />
-        </section>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-8">
       <Header />
@@ -660,30 +429,6 @@ async function PlanContent() {
       <div data-plan-today>
         <TodayAdvice data={data} learningSummary={learningSummary} />
       </div>
-
-      <Panel
-        title="6 周冲刺计划"
-        description={
-          <span className="num">
-            目标套卷合计 {data.totalTargetSets} 套
-            <span className="mx-1 text-subtle">·</span>
-            实际完成 {data.totalActualSets} 套
-            <span className="mx-1 text-subtle">·</span>
-            目标题量「—」= 计划未给周题量
-          </span>
-        }
-        className="min-w-0"
-      >
-        <WeekTable weeks={data.weeks} />
-        <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
-          实际套卷只算 status=1 且 sheet_type IN (1,2) 的真题/模考；
-          实际作答来自 daily_rollup（含专项练习），两者分母不同，分列展示。
-          「落后」按已完成天数折算（不含今天），不以周末目标提前判定。
-          {data.weeks[0]?.note
-            ? `W1 目标卷：${data.weeks[0].note}；开卷未作答不计完成。`
-            : "开卷未作答不计完成。"}
-        </p>
-      </Panel>
 
       <Panel
         title="情景模拟器"
@@ -736,7 +481,6 @@ function PlanSkeleton() {
         ))}
       </div>
       <Skeleton className="h-80" />
-      <Skeleton className="h-72" />
       <Skeleton className="h-96" />
     </div>
   );

@@ -57,7 +57,7 @@ function Header() {
       actions={
         <>
           <ButtonLink href="/plan" variant="secondary" size="sm">
-            冲刺计划
+            备考计划
             <ArrowUpRight className="size-3.5" aria-hidden />
           </ButtonLink>
           <ButtonLink href="/modules" variant="mark" size="sm">

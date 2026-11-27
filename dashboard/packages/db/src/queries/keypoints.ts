@@ -13,6 +13,7 @@
  *      UI 必须显示「仅 1 个快照」，禁止插值或造点。
  */
 import type { DatabaseSync } from "node:sqlite";
+import { REPORT_MODULE_ORDER } from "./coverage.ts";
 import type { KeypointPriorityRow } from "./priority.ts";
 
 export const KEYPOINT_SORT_KEYS = ["roi", "n", "accuracy", "gap"] as const;
@@ -21,6 +22,14 @@ export const DEFAULT_KEYPOINT_SORT: KeypointSortKey = "roi";
 export const DEFAULT_KEYPOINT_DIR: SortDir = "desc";
 export const KEYPOINT_PAGE_SIZE = 20;
 
+export const KEYPOINT_SAMPLE_FILTERS = ["all", "sufficient", "low"] as const;
+export type KeypointSampleFilter = (typeof KEYPOINT_SAMPLE_FILTERS)[number];
+
+export const KEYPOINT_GAP_FILTERS = ["all", "has_gap", "met"] as const;
+export type KeypointGapFilter = (typeof KEYPOINT_GAP_FILTERS)[number];
+
+export const KEYPOINT_SEARCH_MAX_LEN = 80;
+
 export type SortDir = "asc" | "desc";
 
 export interface KeypointListParams {
@@ -28,6 +37,19 @@ export interface KeypointListParams {
   dir: SortDir;
   page: number;
   /** true = 任一参数非法，已回退默认 */
+  fallback: boolean;
+}
+
+export interface KeypointFilterParams {
+  /** 模块过滤；null = 全部模块 */
+  module: string | null;
+  /** 样本量过滤；all = 全部，sufficient = n≥10，low = n<10 */
+  sample: KeypointSampleFilter;
+  /** 缺口状态过滤；all = 全部，has_gap = gap>0，met = gap<=0 */
+  gap: KeypointGapFilter;
+  /** 考点名称/路径关键词 */
+  q: string;
+  /** true = 任一筛选参数非法，已回退默认 */
   fallback: boolean;
 }
 
@@ -58,6 +80,88 @@ export function parseKeypointListParams(raw: {
   if (rawPage !== undefined && !/^\d+$/.test(rawPage)) fallback = true;
 
   return { sort, dir, page: Math.max(1, parsed), fallback };
+}
+
+export function parseKeypointFilterParams(
+  raw: {
+    module?: string | string[];
+    sample?: string | string[];
+    gap?: string | string[];
+    q?: string | string[];
+  },
+  validModules: readonly string[] = REPORT_MODULE_ORDER,
+): KeypointFilterParams {
+  let fallback = false;
+
+  const rawModule = firstParam(raw.module)?.trim();
+  let module: string | null = null;
+  if (rawModule !== undefined && rawModule !== "" && rawModule !== "all") {
+    if (validModules.includes(rawModule)) {
+      module = rawModule;
+    } else {
+      fallback = true;
+    }
+  }
+
+  const rawSample = firstParam(raw.sample);
+  const sample: KeypointSampleFilter = KEYPOINT_SAMPLE_FILTERS.some(
+    (item) => item === rawSample,
+  )
+    ? (rawSample as KeypointSampleFilter)
+    : "all";
+  if (rawSample !== undefined && rawSample !== "" && sample !== rawSample) {
+    fallback = true;
+  }
+
+  const rawGap = firstParam(raw.gap);
+  const gap: KeypointGapFilter = KEYPOINT_GAP_FILTERS.some(
+    (item) => item === rawGap,
+  )
+    ? (rawGap as KeypointGapFilter)
+    : "all";
+  if (rawGap !== undefined && rawGap !== "" && gap !== rawGap) {
+    fallback = true;
+  }
+
+  const rawQ = firstParam(raw.q);
+  const q = (rawQ ?? "").trim().slice(0, KEYPOINT_SEARCH_MAX_LEN);
+
+  return { module, sample, gap, q, fallback };
+}
+
+export function hasActiveKeypointFilters(
+  filters: Pick<KeypointFilterParams, "module" | "sample" | "gap" | "q">,
+): boolean {
+  return (
+    filters.module !== null ||
+    filters.sample !== "all" ||
+    filters.gap !== "all" ||
+    filters.q !== ""
+  );
+}
+
+export function filterKeypointRows(
+  rows: readonly KeypointPriorityRow[],
+  filters: Pick<KeypointFilterParams, "module" | "sample" | "gap" | "q">,
+): KeypointPriorityRow[] {
+  if (!hasActiveKeypointFilters(filters)) return [...rows];
+  const needle = filters.q.toLowerCase();
+
+  return rows.filter((row) => {
+    if (filters.module !== null && row.module !== filters.module) return false;
+    if (filters.sample === "sufficient" && row.lowSample) return false;
+    if (filters.sample === "low" && !row.lowSample) return false;
+    if (filters.gap === "has_gap" && row.gap <= 0) return false;
+    if (filters.gap === "met" && row.gap > 0) return false;
+    if (
+      needle !== "" &&
+      !row.name.toLowerCase().includes(needle) &&
+      !row.path.toLowerCase().includes(needle)
+    ) {
+      return false;
+    }
+    return true;
+  });
 }
 
 function sortValue(row: KeypointPriorityRow, key: KeypointSortKey): number {

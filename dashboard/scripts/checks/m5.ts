@@ -389,7 +389,6 @@ export const m5Group: CheckGroup = {
       run: async () => {
         const shell = readSource("apps/web/src/components/app-shell.tsx");
         const css = readSource("apps/web/src/app/globals.css");
-        const plan = readSource("apps/web/src/app/(dashboard)/plan/page.tsx");
         const errors = readSource("apps/web/src/app/(dashboard)/errors/page.tsx");
         const blueprint = readSource("apps/web/src/components/blueprint-form.tsx");
 
@@ -429,11 +428,6 @@ export const m5Group: CheckGroup = {
             pass,
             value,
           ] as [string, boolean, string]),
-          [
-            "plan caption+scope",
-            plan.includes("<caption") && plan.includes('scope="col"'),
-            "plan/page.tsx",
-          ],
           [
             "errors caption+scope",
             errors.includes("<caption") && errors.includes('scope="col"'),
