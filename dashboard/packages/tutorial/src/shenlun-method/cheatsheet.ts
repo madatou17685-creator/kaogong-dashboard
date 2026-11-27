@@ -36,6 +36,7 @@ export const SHENLUN_CHEATSHEET_TABS: readonly ShenlunCheatsheetTab[] = [
         rows: [
           { left: "问「成效」≠ 写「做法」", right: "删掉“建展区/领披风/开会”，只留游客、消费、口碑等变化" },
           { left: "总分 vs 并分", right: "总分留总不留碎细节；并分全留或全丢，切忌只抄一半" },
+          { left: "广东「问题＋对策」Q2", right: "不可只堆对策漏问题；每条对策须与痛点一一配对、落到抓手" },
         ],
       },
     ],
@@ -44,7 +45,7 @@ export const SHENLUN_CHEATSHEET_TABS: readonly ShenlunCheatsheetTab[] = [
     id: "gongwen-format",
     label: "公文格式红线",
     shortLabel: "公文格式",
-    description: "按江浙高频文种秒查标题、称谓、落款与语气。",
+    description: "按江浙粤高频文种秒查标题、称谓、落款与免头尾红线。",
     sections: [
       {
         title: "四要素速查（标题 / 称谓 / 落款 / 日期）",
@@ -54,7 +55,7 @@ export const SHENLUN_CHEATSHEET_TABS: readonly ShenlunCheatsheetTab[] = [
           { left: "发言稿 / 讲话稿 / 座谈会总结", right: "标题 + 称谓（无落款、无日期；结尾致谢）" },
           { left: "新闻短评 / 简讯 / 公众号文章", right: "仅标题（无称谓、无落款；短评强调叙议结合）" },
           { left: "200 字微评论 / 编者按 / 内容要点", right: "通常不加复杂格式（微评论可单段成篇或极简短题）" },
-          { left: "题干写「不必考虑格式」", right: "可省称谓落款，但仍建议保留简洁标题点明主题" },
+          { left: "题干写「仅主要内容 / 不必考虑格式」", right: "省去称谓与落款日期（如广东县镇调研汇报），只留短标题＋核心板块" },
         ],
       },
       {
@@ -91,6 +92,8 @@ export const SHENLUN_CHEATSHEET_TABS: readonly ShenlunCheatsheetTab[] = [
           { left: "不等投诉提前发现主动上门解决", right: "推动基层治理从被动响应向主动治理、未诉先办转变" },
           { left: "别让基层干部整天填表拍照留痕", right: "整治指尖上的形式主义，为基层松绑减负、赋能增效" },
           { left: "把老建筑老手艺做成年轻人爱逛的体验", right: "推动中华优秀传统文化创造性转化、创新性发展" },
+          { left: "镇村特色产业带旺、村集体腰包鼓起来", right: "推进“百千万工程”走深走实，实现强镇带村与集体经济提质增收" },
+          { left: "产线机器换人＋算法质检＋帮上下游对接", right: "坚持制造业当家，推动“AI+制造”数智升级与产业链协同跃升" },
         ],
       },
     ],
@@ -115,7 +118,8 @@ export const SHENLUN_CHEATSHEET_TABS: readonly ShenlunCheatsheetTab[] = [
         rows: [
           { left: "事例论证链路", right: "分论点句 → 痛点/原理 → 材料案例（主体+做法+成效）→「这说明/其共性」回扣" },
           { left: "反「只举未证」", right: "例子讲完必须跟 1–2 句机理剖析，把案例拉回本段分论点" },
-          { left: "交卷前 5 维快查", right: "① 题干关键词全进标题/总论点 ② 3 分论点不交叉 ③ 案例扣材 ④ 首尾呼应 ⑤ 1000–1200 字" },
+          { left: "广东双卷大作文抓手", right: "省市紧扣“制造业当家/新质生产力”1000字；县镇紧扣“百千万工程/基层减负实干”800–1000字" },
+          { left: "交卷前 5 维快查", right: "① 题干关键词全进标题/总论点 ② 3 分论点不交叉 ③ 案例扣材 ④ 首尾呼应 ⑤ 达标字数红线" },
         ],
       },
     ],

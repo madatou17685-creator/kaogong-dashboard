@@ -5,11 +5,11 @@ import {
   validateShenlunFangfaContent,
 } from "./build.ts";
 
-test("申论 2.0 方法手册：4 章 17 页、零旧交互块、含江浙高频专题", () => {
+test("申论 2.0 方法手册：4 章 18 页、零旧交互块、含江浙粤高频专题", () => {
   const { pages, outline } = buildShenlunFangfaContent();
   const problems = validateShenlunFangfaContent({ pages, outline });
   assert.deepEqual(problems, []);
-  assert.equal(pages.length, 17);
+  assert.equal(pages.length, 18);
   assert.equal(outline.toc.length, 4);
   assert.equal(outline.defaultPageId, "slm-01");
 
@@ -31,6 +31,8 @@ test("申论 2.0 方法手册：4 章 17 页、零旧交互块、含江浙高频
 
   const p16 = pages.find((p) => p.id === "slm-16");
   const p17 = pages.find((p) => p.id === "slm-17");
+  const p18 = pages.find((p) => p.id === "slm-18");
   assert.ok(p16?.title.includes("短评"));
   assert.ok(p17?.title.includes("一段话"));
+  assert.ok(p18?.title.includes("广东"));
 });

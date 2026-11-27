@@ -18,6 +18,11 @@ import {
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
+import {
+  isShenlunTrackFilter,
+  matchesShenlunTrackFilter,
+  type ShenlunTrackFilter,
+} from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "大作文专项 · 申论",
@@ -53,11 +58,19 @@ export default async function ShenlunEssayRoute({
     })
     .filter((entry): entry is EssayStudioSummary => entry !== null);
 
+  const initialProvinceFilter: ShenlunTrackFilter = isShenlunTrackFilter(
+    params.province,
+  )
+    ? params.province
+    : "all";
+
   const requestedKey =
     typeof params.question === "string" &&
     summaries.some((s) => s.questionKey === params.question)
       ? params.question
-      : summaries[0]?.questionKey;
+      : (summaries.find((s) =>
+          matchesShenlunTrackFilter(s, initialProvinceFilter),
+        )?.questionKey ?? summaries[0]?.questionKey);
 
   const initialDrill = orderedDrills.find((d) => d.questionKey === requestedKey);
   const [initialPaperId, initialQuestionId] = requestedKey
@@ -138,6 +151,7 @@ export default async function ShenlunEssayRoute({
       initialSnapshot={snapshot}
       initialStep={initialStep}
       initialOpenMaterials={initialOpenMaterials}
+      initialProvinceFilter={initialProvinceFilter}
     />
   );
 }

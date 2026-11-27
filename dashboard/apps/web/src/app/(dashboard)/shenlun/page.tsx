@@ -18,7 +18,7 @@ import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
-import type { ShenlunProvinceFilter } from "@/lib/shenlun2-types";
+import type { ShenlunTrackFilter } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "申论精练台",
@@ -75,7 +75,7 @@ export default async function ShenlunHomeRoute() {
     },
   );
 
-  let defaultProvince: ShenlunProvinceFilter = "all";
+  let defaultProvince: ShenlunTrackFilter = "all";
   try {
     const bp = withReader(loadActiveBlueprint);
     const preset = resolveExamPresetByName(bp.name);

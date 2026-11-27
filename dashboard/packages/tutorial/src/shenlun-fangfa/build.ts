@@ -34,9 +34,9 @@ export const SHENLUN_FANGFA_TUTORIAL_ID = 8;
 export const SHENLUN_FANGFA_DEFAULT_PAGE_ID = "slm-01";
 export const SHENLUN_FANGFA_TITLE = "申论方法论 · 小题与大作文";
 export const SHENLUN_FANGFA_SUBTITLE =
-  "方法论 · 17 节 / 通用 + 小题 + 大作文 + 江浙专题";
+  "方法论 · 18 节 / 通用 + 小题 + 大作文 + 江浙粤专题";
 export const SHENLUN_FANGFA_DESCRIPTION =
-  "从审题、阅读、作答到小题、大作文与江浙高频专题的申论方法论手册；纯静读讲义，一键直达真题精练。";
+  "从审题、阅读、作答到小题、大作文与江浙粤高频专题的申论方法论手册；纯静读讲义，一键直达真题精练。";
 
 const PAGE_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/u;
 
@@ -94,10 +94,11 @@ export const SHENLUN_FANGFA_PLAN: readonly ShenlunFangfaPlanChapter[] = [
   },
   {
     id: "slm-c4",
-    title: "江浙省考专题",
+    title: "江浙粤省考专题",
     pages: [
       { id: "slm-16", title: "浙江高频：短评与微评论写作" },
       { id: "slm-17", title: "江浙双省考情策略与一段话压缩" },
+      { id: "slm-18", title: "广东专题：省市/县镇分卷与对策精写" },
     ],
   },
 ];

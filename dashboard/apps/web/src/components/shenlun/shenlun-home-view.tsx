@@ -9,10 +9,11 @@ import type { ShenlunOverviewSnapshot } from "@kg/db";
 import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
-  isShenlunBankProvince,
   isShenlunShortReviewTitle,
+  isShenlunTrackFilter,
+  matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
-  type ShenlunProvinceFilter,
+  type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 import { Panel } from "@/components/panel";
 import { NextActionCard } from "@/components/ui/next-action-card";
@@ -47,15 +48,15 @@ export function ShenlunHomeView({
   overview: ShenlunOverviewSnapshot;
   methodReadCount: number;
   methodTotalCount: number;
-  defaultProvince?: ShenlunProvinceFilter;
+  defaultProvince?: ShenlunTrackFilter;
 }) {
   const router = useRouter();
   const initialPref = overview.prefs.province;
-  const [province, setProvince] = useState<ShenlunProvinceFilter>(
-    isShenlunBankProvince(initialPref) ? initialPref : defaultProvince,
+  const [province, setProvince] = useState<ShenlunTrackFilter>(
+    isShenlunTrackFilter(initialPref) ? initialPref : defaultProvince,
   );
   const provinceOptions = useMemo<
-    ReadonlyArray<{ value: ShenlunProvinceFilter; label: string }>
+    ReadonlyArray<{ value: ShenlunTrackFilter; label: string }>
   >(
     () => [
       { value: "all", label: `全部（${manifest.counts.questions} 题）` },
@@ -69,10 +70,18 @@ export function ShenlunHomeView({
       },
       {
         value: "guangdong",
-        label: `广东（${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）`,
+        label: `广东全部（${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）`,
+      },
+      {
+        value: "guangdong-shishi",
+        label: `广东·省市（${manifest.questions.filter((q) => matchesShenlunTrackFilter(q, "guangdong-shishi")).length} 题）`,
+      },
+      {
+        value: "guangdong-xianzhen",
+        label: `广东·县镇（${manifest.questions.filter((q) => matchesShenlunTrackFilter(q, "guangdong-xianzhen")).length} 题）`,
       },
     ],
-    [manifest.counts],
+    [manifest.counts, manifest.questions],
   );
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
@@ -109,7 +118,7 @@ export function ShenlunHomeView({
     }
   };
 
-  const handleProvinceChange = (next: ShenlunProvinceFilter) => {
+  const handleProvinceChange = (next: ShenlunTrackFilter) => {
     setProvince(next);
     void fetch("/api/shenlun", {
       method: "POST",
@@ -119,17 +128,14 @@ export function ShenlunHomeView({
   };
 
   const questions = useMemo(
-    () =>
-      province === "all"
-        ? manifest.questions
-        : manifest.questions.filter((q) => q.province === province),
+    () => manifest.questions.filter((q) => matchesShenlunTrackFilter(q, province)),
     [manifest.questions, province],
   );
 
   const completePapers = useMemo(
     () =>
       manifest.papers
-        .filter((p) => p.complete && (province === "all" || p.province === province))
+        .filter((p) => p.complete && matchesShenlunTrackFilter(p, province))
         .sort((a, b) => b.year - a.year),
     [manifest.papers, province],
   );

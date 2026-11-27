@@ -115,3 +115,35 @@ test("assembleSmallQuestionDraft formats one-paragraph and bullets cleanly", () 
     "统筹发展与安全需把握三方面\n1. 技术转化：推动标准引领。\n2. 市场规范：打击假冒伪劣。",
   );
 });
+
+test("runShenlunSmallChecks checks problem-countermeasure balance and Guangdong partial gongwen", () => {
+  const missingCountermeasure = runShenlunSmallChecks({
+    answerText:
+      "一、当前存在的主要问题包括产业集聚度不高、研发人才紧缺以及数据端口存在隐形壁垒，影响后续高质量发展。",
+    gridCells: 48,
+    wordLimitMax: 300,
+    questionType: "提出对策",
+    isShortReview: false,
+    prompt: "梳理存在的问题并提出相应对策建议。",
+    requirements: ["不超过300字"],
+  });
+  assert.equal(
+    missingCountermeasure.some((i) => i.id === "problem-countermeasure-balance"),
+    true,
+  );
+
+  const partialGongwenWarn = runShenlunSmallChecks({
+    answerText:
+      "各位领导：\n一、存在问题：缺乏加工装备。\n二、对策建议：加大研发投入。\nG市调研组\n2025年3月",
+    gridCells: 45,
+    wordLimitMax: 300,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "拟写报告中“存在问题”和“对策建议”两部分的主要内容。",
+    requirements: ["不超过300字"],
+  });
+  const ids = new Set(partialGongwenWarn.map((i) => i.id));
+  assert.equal(ids.has("gongwen-partial-overhead"), true);
+  assert.equal(ids.has("gongwen-generic-warn"), false);
+  assert.equal(ids.has("problem-countermeasure-balance"), false);
+});

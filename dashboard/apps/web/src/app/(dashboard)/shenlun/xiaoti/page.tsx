@@ -29,10 +29,11 @@ import {
   loadShenlunUnifiedQuestion,
 } from "@/lib/shenlun2-projection";
 import {
-  isShenlunBankProvince,
   isShenlunShortReviewTitle,
+  isShenlunTrackFilter,
+  matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
-  type ShenlunProvinceFilter,
+  type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
@@ -131,7 +132,7 @@ export default async function ShenlunXiaotiRoute({
 
   const requestedType =
     typeof params.type === "string" ? params.type : "all";
-  const initialProvinceFilter: ShenlunProvinceFilter = isShenlunBankProvince(
+  const initialProvinceFilter: ShenlunTrackFilter = isShenlunTrackFilter(
     params.province,
   )
     ? params.province
@@ -142,10 +143,7 @@ export default async function ShenlunXiaotiRoute({
     summaries.some((s) => s.questionKey === params.question)
       ? params.question
       : (summaries.find((s) => {
-          if (
-            initialProvinceFilter !== "all" &&
-            s.province !== initialProvinceFilter
-          ) {
+          if (!matchesShenlunTrackFilter(s, initialProvinceFilter)) {
             return false;
           }
           if (requestedType === "浙江短评") return s.isShortReview;

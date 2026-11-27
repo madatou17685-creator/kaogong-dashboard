@@ -42,7 +42,7 @@ export const SHENLUN_METHOD_PARTS: readonly ShenlunMethodPart[] = [
     id: "exam",
     ordinal: "第 04 篇",
     title: "整卷作战",
-    subtitle: "江浙双省考情差异 · 150 分钟配速 · 二稿精修闭环",
+    subtitle: "江浙粤考情差异 · 150 分钟配速 · 广东分卷专项 · 二稿闭环",
   },
 ];
 
@@ -76,6 +76,7 @@ export const LEGACY_SLM_REDIRECT_MAP: Readonly<Record<string, string>> = {
   "slm-15": "13-essay-anatomy-and-drills",
   "slm-16": "08-zhejiang-short-review",
   "slm-17": "14-jiangzhe-exam-strategy",
+  "slm-18": "15-guangdong-exam-strategy",
 };
 
 export function resolveShenlunMethodSlug(slugOrLegacy: string): string | null {

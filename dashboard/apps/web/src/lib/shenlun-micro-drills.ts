@@ -91,7 +91,7 @@ export const MICRO_SKILL_META: Record<
   },
   "gongwen-format": {
     title: "公文与短评格式速判",
-    subtitle: "江浙高频文种 15 秒卡准标题/称谓/落款红线",
+    subtitle: "江浙粤高频文种 15 秒卡准标题/称谓/落款红线",
     durationLabel: "约 2 分钟 · 5 题",
     targetError: "治「格式结构缺漏」",
   },
@@ -242,6 +242,42 @@ const BUILTIN_GONGWEN_CASES: readonly GongwenFormatMicroItem[] = [
     explanation:
       "工作方案一般不写收文称谓，直接用方案标题 + 目的 + 分条机制，并在文末署发文单位与日期。",
   },
+  {
+    id: "gw-case-13",
+    skillKind: "gongwen-format",
+    questionKey: "guangdong-xianzhen-2024/q2",
+    genreName: "调研汇报主要内容（广东县镇）",
+    promptSnippet:
+      "调研组拟向领导汇报调研发现的问题，并提出对策建议。假如你是调研组成员，请草拟汇报的主要内容。（30分，不超过300字）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "题干明确限定草拟「汇报的主要内容」，属于局部公文，免写标题、称谓与落款日期，把全部 300 格留给「问题+对策」分条对应。",
+  },
+  {
+    id: "gw-case-14",
+    skillKind: "gongwen-format",
+    questionKey: "guangdong-xianzhen-2025/q2",
+    genreName: "调研报告两部分内容（广东县镇）",
+    promptSnippet:
+      "G市专题调研组准备提交关于“科技赋能农业产业建设情况”的调研报告，请拟写报告中“存在问题”和“对策建议”两部分的主要内容。（30分，不超过300字）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "只要求拟写报告中的「存在问题」和「对策建议」两部分主要内容，严禁盲目套用完整报告标题与落款，直接分条一一对应作答。",
+  },
+  {
+    id: "gw-case-15",
+    skillKind: "gongwen-format",
+    questionKey: "guangdong-shishi-2024/q2",
+    genreName: "座谈会问题+对策建议（广东省市）",
+    promptSnippet:
+      "假如你是G市高质量发展座谈会组织人员，请根据与会代表发言，梳理问题并提出相应对策建议。（30分，不超过300字）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "虽带“座谈会组织人员”角色限定，但任务是直接“梳理问题并提出对策建议”，不属于正式公文，不需要标题、称谓和落款，可分条对应书写。",
+  },
 ];
 
 /**
@@ -250,11 +286,14 @@ const BUILTIN_GONGWEN_CASES: readonly GongwenFormatMicroItem[] = [
 export function buildShenlunMicroDrillPool(
   models: readonly ShenlunMethodModel[],
 ): ShenlunMicroDrillPool {
-  // 1. 陷阱排雷：均衡抽取正向采分句与流程/背景陷阱
+  // 1. 陷阱排雷：均衡抽取正向采分句与流程/背景/范围外干扰陷阱
   const trapHunt: TrapHuntMicroItem[] = [];
   for (const m of models) {
     const traps = m.candidates.filter(
-      (c) => c.trap === "process" || c.trap === "background",
+      (c) =>
+        c.trap === "process" ||
+        c.trap === "background" ||
+        c.trap === "out-of-scope",
     );
     const positives = m.candidates.filter(
       (c) => c.pointId !== null && c.trap === null,
@@ -283,7 +322,9 @@ export function buildShenlunMicroDrillPool(
         label:
           tr.trap === "process"
             ? "过程/做法细节陷阱（删减）"
-            : "背景铺垫干扰（删减）",
+            : tr.trap === "out-of-scope"
+              ? "偏离作答对象/范围外干扰（删减）"
+              : "背景铺垫干扰（删减）",
         explanation: tr.note,
       });
     }
@@ -333,13 +374,17 @@ export function buildShenlunMicroDrillPool(
       if (quotes.length === 0) continue;
 
       const distractors: string[] = [];
-      for (const candidateLabel of allBucketLabels) {
-        if (
-          candidateLabel !== b.label &&
-          !distractors.includes(candidateLabel) &&
-          distractors.length < 3
-        ) {
-          distractors.push(candidateLabel);
+      const totalLabels = allBucketLabels.length;
+      if (totalLabels > 0) {
+        const start = (grouping.length * 5) % totalLabels;
+        for (let step = 0; step < totalLabels && distractors.length < 3; step += 1) {
+          const candidateLabel = allBucketLabels[(start + step * 7) % totalLabels]!;
+          if (
+            candidateLabel !== b.label &&
+            !distractors.includes(candidateLabel)
+          ) {
+            distractors.push(candidateLabel);
+          }
         }
       }
       if (distractors.length < 3) continue;

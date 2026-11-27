@@ -34,11 +34,12 @@ import { Progress } from "@/components/ui/progress";
 import { ShenlunCheatsheetDrawer } from "@/components/shenlun/method/cheatsheet-drawer";
 import { cn } from "@/lib/cn";
 
-type TrackFilter = "all" | "jiangsu-a" | "zhejiang-a";
+type TrackFilter = "all" | "jiangsu-a" | "zhejiang-a" | "guangdong";
 
 function provinceBadge(focus: ShenlunMethodProvinceFocus): string | null {
   if (focus === "jiangsu-a") return "江苏高频";
   if (focus === "zhejiang-a") return "浙江必考";
+  if (focus === "guangdong") return "广东必考";
   return null;
 }
 
@@ -108,7 +109,7 @@ export function ShenlunMethodHomeView({
       active="method"
       eyebrow="学习 / 申论 / 方法手册 2.0"
       title="申论实战方法手册"
-      description={`专攻江苏 A + 浙江 A · 4 篇 14 节实战课（已掌握 ${masteredCount}/${SHENLUN_METHOD_LESSONS.length} · 已读 ${readCount}）；含真实材料解剖、红笔压字 Diff、公文版式器与全真题直连。`}
+      description={`专攻江苏 A + 浙江 A + 广东 · 4 篇 ${SHENLUN_METHOD_LESSONS.length} 节实战课（已掌握 ${masteredCount}/${SHENLUN_METHOD_LESSONS.length} · 已读 ${readCount}）；含真实材料解剖、红笔压字 Diff、公文版式器与全真题直连。`}
       actions={
         <button
           type="button"
@@ -222,9 +223,10 @@ export function ShenlunMethodHomeView({
         >
           {(
             [
-              ["all", "全量通关（14 节）"],
+              ["all", `全量通关（${SHENLUN_METHOD_LESSONS.length} 节）`],
               ["jiangsu-a", "江苏 A 重点高亮"],
               ["zhejiang-a", "浙江 A 重点高亮"],
+              ["guangdong", "广东重点高亮"],
             ] as const
           ).map(([val, label]) => (
             <button
@@ -249,7 +251,7 @@ export function ShenlunMethodHomeView({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索方法：短评、一段话、AB/ABC、倡议书..."
+            placeholder="搜索方法：短评、一段话、AB/ABC、百千万、对策配对..."
             className="h-9 w-full rounded-control border border-line bg-surface pl-8 pr-3 text-xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
         </div>

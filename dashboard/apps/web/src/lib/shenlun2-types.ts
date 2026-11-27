@@ -11,6 +11,14 @@ import type { ShenlunMethodModelArtifact } from "@kg/tutorial/shenlun-method-mod
 
 export type ShenlunProvinceFilter = "all" | ShenlunBankProvince;
 
+export type ShenlunTrackFilter =
+  | "all"
+  | "jiangsu-a"
+  | "zhejiang-a"
+  | "guangdong"
+  | "guangdong-shishi"
+  | "guangdong-xianzhen";
+
 export interface ShenlunAuditScaffold {
   scope: string;
   object: string;
@@ -226,6 +234,33 @@ export function isShenlunBankProvince(
   return (
     value === "jiangsu-a" || value === "zhejiang-a" || value === "guangdong"
   );
+}
+
+export function isShenlunTrackFilter(
+  value: unknown,
+): value is ShenlunTrackFilter {
+  return (
+    value === "all" ||
+    value === "jiangsu-a" ||
+    value === "zhejiang-a" ||
+    value === "guangdong" ||
+    value === "guangdong-shishi" ||
+    value === "guangdong-xianzhen"
+  );
+}
+
+export function matchesShenlunTrackFilter(
+  item: { province: ShenlunBankProvince; paperId: string },
+  filter: ShenlunTrackFilter,
+): boolean {
+  if (filter === "all") return true;
+  if (filter === "guangdong-shishi") {
+    return item.province === "guangdong" && item.paperId.includes("shishi");
+  }
+  if (filter === "guangdong-xianzhen") {
+    return item.province === "guangdong" && item.paperId.includes("xianzhen");
+  }
+  return item.province === filter;
 }
 
 export function shenlunProvinceShortLabel(

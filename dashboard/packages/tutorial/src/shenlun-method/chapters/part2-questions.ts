@@ -670,6 +670,28 @@ export const PART2_QUESTIONS_LESSONS: readonly ShenlunMethodLesson[] = [
             exampleTitle: "标准行政发文四件套规范",
             pitfall: "不要把上行文写成命令语气，也不要把下行通知写成请示请求语气。",
           },
+          {
+            id: "gd-partial-report",
+            name: "广东县镇调研汇报 / 报告主要内容（免头尾）",
+            category: "简报汇总",
+            frequencyNote: "广东县镇卷高频（2024 Q2 / 2025 Q2）",
+            format: {
+              title: "optional",
+              salutation: "none",
+              signature: "none",
+              date: "none",
+            },
+            tone: "基层实务、客观平实、板块清晰",
+            structure: [
+              "短标题或首句总括（如《关于……的调研汇报》）",
+              "板块一：问题 / 现状 / 做法提炼（严格对应题干指定维度）",
+              "板块二：对策 / 措施建议（可执行主体 + 抓手 + 目标）",
+            ],
+            exampleQuestionKey: "guangdong-xianzhen-2024/q2",
+            exampleTitle: "双板块免头尾基层公文控字示范",
+            pitfall:
+              "题干明确「只需要写出调研报告的主要内容 / 不考虑格式」时，严禁强加称谓、落款与日期，300 字内把宝贵格数全留给两个核心板块。",
+          },
         ],
       },
       {
@@ -785,6 +807,11 @@ export const PART2_QUESTIONS_LESSONS: readonly ShenlunMethodLesson[] = [
         questionKey: "jiangsu-a-2018/q3",
         label: "2018 江苏 A Q3 · 致医院的感谢信",
         focus: "第一人称视角转换 + 650/5000/300 感人细节",
+      },
+      {
+        questionKey: "guangdong-xianzhen-2024/q2",
+        label: "2024 广东县镇 Q2 · Z市“百千万工程”调研汇报主要内容",
+        focus: "免头尾调研汇报（300字内）控字与5组镇街问题对策配对",
       },
     ],
   },
@@ -1050,6 +1077,7 @@ export const PART2_QUESTIONS_LESSONS: readonly ShenlunMethodLesson[] = [
         points: [
           "遇到献策约稿（如 2025 浙江 Q1“以旧换新”献策）或工作方案（2021 江苏 Q3），既要写出硬核对策条目，也要保留简洁标题、开头缘由与长效展望，不能丢掉公文外衣。",
           "遇到综合分析（如 2025 江苏 Q2“流量经济”），对策只在每城剖析末尾顺势带 1 句，绝不喧宾夺主写成大段对策。",
+          "遇到广东省考「问题＋对策」复合题（≤300 字，如 2025 省市 Q2、2026 县镇 Q2），必须逐条对齐配对（先点痛点、紧接实招，或分两层一一对应），避免问题与对策两张皮。",
         ],
       },
       {
@@ -1139,6 +1167,16 @@ export const PART2_QUESTIONS_LESSONS: readonly ShenlunMethodLesson[] = [
         questionKey: "jiangsu-a-2025/q2",
         label: "2025 江苏 A Q2 · 流量经济",
         focus: "综合分析中的嵌入式收束对策",
+      },
+      {
+        questionKey: "guangdong-shishi-2025/q2",
+        label: "2025 广东省市 Q2 · G市科研成果转化问题与对策",
+        focus: "6人圆桌发言归并去重 + 科技特派员/技术经理人/容错机制",
+      },
+      {
+        questionKey: "guangdong-xianzhen-2026/q2",
+        label: "2026 广东县镇 Q2 · S市古树名木保护问题与对策",
+        focus: "300字对策题：古树保护痛点梳理与可落地机制抓手",
       },
     ],
   },

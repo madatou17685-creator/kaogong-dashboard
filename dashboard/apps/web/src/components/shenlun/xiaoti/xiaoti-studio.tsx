@@ -25,8 +25,10 @@ import {
 } from "@kg/tutorial/shenlun-expressions";
 import { getCheatsheetTabForQuestionType } from "@kg/tutorial/shenlun-method";
 import {
+  matchesShenlunTrackFilter,
   shenlunPaperShortBadge,
   type ShenlunSmallGroupDraft,
+  type ShenlunTrackFilter,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 import type { ShenlunMicroDrillPool } from "@/lib/shenlun-micro-drills";
@@ -101,13 +103,12 @@ export function XiaotiStudio({
   initialMode: XiaotiStudioMode;
   initialSkill?: ShenlunMicroDrillSkillKind;
   initialTypeFilter: string;
-  initialProvinceFilter: "all" | ShenlunBankProvince;
+  initialProvinceFilter: ShenlunTrackFilter;
 }) {
   const [mode, setMode] = useState<XiaotiStudioMode>(initialMode);
   const [step, setStep] = useState<XiaotiStudioStep>(initialStep);
-  const [provinceFilter, setProvinceFilter] = useState<
-    "all" | ShenlunBankProvince
-  >(initialProvinceFilter);
+  const [provinceFilter, setProvinceFilter] =
+    useState<ShenlunTrackFilter>(initialProvinceFilter);
   const [typeFilter, setTypeFilter] = useState<string>(initialTypeFilter);
 
   const [activeKey, setActiveKey] = useState<string>(
@@ -167,7 +168,7 @@ export function XiaotiStudio({
   const filteredSummaries = useMemo(
     () =>
       summaries.filter((s) => {
-        if (provinceFilter !== "all" && s.province !== provinceFilter) {
+        if (!matchesShenlunTrackFilter(s, provinceFilter)) {
           return false;
         }
         if (typeFilter !== "all") {
@@ -492,7 +493,9 @@ export function XiaotiStudio({
                     { id: "all", label: "全部省卷" },
                     { id: "jiangsu-a", label: "江苏 A" },
                     { id: "zhejiang-a", label: "浙江 A" },
-                    { id: "guangdong", label: "广东" },
+                    { id: "guangdong", label: "广东全部" },
+                    { id: "guangdong-shishi", label: "广东·省市" },
+                    { id: "guangdong-xianzhen", label: "广东·县镇" },
                   ] as const
                 ).map((p) => (
                   <button

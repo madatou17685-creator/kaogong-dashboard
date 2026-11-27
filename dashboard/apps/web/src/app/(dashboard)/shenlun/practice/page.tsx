@@ -11,7 +11,7 @@ import { PracticeDirectory } from "@/components/shenlun/practice-directory";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
-import { isShenlunBankProvince, type ShenlunProvinceFilter } from "@/lib/shenlun2-types";
+import { isShenlunTrackFilter, type ShenlunTrackFilter } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "真题与整卷 · 申论",
@@ -96,8 +96,8 @@ export default async function ShenlunPracticeRoute({
       : "all"
   ) as "all" | "not-started" | "needs-revision" | "done";
   const rawProv = typeof params.province === "string" ? params.province : undefined;
-  const initialProvince: ShenlunProvinceFilter | undefined =
-    rawProv === "all" || isShenlunBankProvince(rawProv) ? rawProv : undefined;
+  const initialProvince: ShenlunTrackFilter | undefined =
+    isShenlunTrackFilter(rawProv) ? rawProv : undefined;
 
   return (
     <PracticeDirectory

@@ -4346,6 +4346,85 @@ const SLM17: RawPage = {
   ],
 };
 
+const SLM18: RawPage = {
+  id: "slm-18",
+  nodeId: "slm-node-18",
+  title: "广东专题：省市/县镇分卷与对策精写",
+  subtitle: "200/300 字极限控字 · 问题＋对策配对 · 广东双卷大作文",
+  accessLevel: "free",
+  accessible: true,
+  sectionNav: {
+    title: "本页",
+    items: [
+      { id: "slm-18-nav-1", label: "双卷差异", targetBlockId: "slm-18-diff" },
+      { id: "slm-18-nav-2", label: "小题铁律", targetBlockId: "slm-18-rules" },
+      { id: "slm-18-nav-3", label: "150 分钟配速", targetBlockId: "slm-18-pace" },
+      { id: "slm-18-nav-4", label: "代表真题", targetBlockId: "slm-18-links" },
+    ],
+  },
+  blocks: [
+    {
+      id: "slm-18-diff",
+      type: "table",
+      title: "广东省市卷 vs 县镇卷核心差异（3 题 100 分）",
+      columns: ["维度", "广东省市卷", "广东县镇卷"],
+      rows: [
+        ["高频主题", "产业科技创新、科研成果转化、绿色工厂与零碳园区高质量发展", "“百千万工程”、荔枝土特产与科技兴农、古树保护与绿美广东生态建设"],
+        ["Q1（20分 · ≤200字）", "产业科创举措、企业创新主体做法、“绿色工厂”之“绿”等归纳", "荔枝“土特产”主要做法、绿色与产业共性做法提炼"],
+        ["Q2（30分 · ≤300字）", "高频考「问题＋对策」建议，要求把圆桌/座谈多方发言去重并配对", "高频考「免头尾调研汇报主要内容」（百千万工程）或古树保护/农业科技对策"],
+        ["Q3（50分 · 大作文）", "政论＋策论兼修（1000字左右），紧扣高水平科技自立自强与绿色发展", "实干策论＋民生情怀（800–1000字），紧扣产业振兴、百千万与绿美民生"],
+      ],
+    },
+    {
+      id: "slm-18-rules",
+      type: "key-point",
+      title: "广东小题与公文三条考场铁律",
+      points: [
+        {
+          content: p(
+            t("Q1（200 字）绝不写总括废话：", "strong"),
+            t("200 字红线只够放 4–5 组「概括词：硬核动宾短语」；砍掉“主要举措包括如下几个方面”，首句直接切分点。"),
+          ),
+        },
+        {
+          content: p(
+            t("Q2（300 字）问题＋对策一一配对：", "strong"),
+            t("先用极简短语定性材料痛点，再紧跟「主体＋数字/制度抓手＋闭环成效」，严禁“加强宣传、高度重视”式空话。"),
+          ),
+        },
+        {
+          content: p(
+            t("县镇调研汇报免写称谓落款：", "strong"),
+            t("凡题干明确「仅写出主要内容 / 不考虑格式」，只留短标题并直接分「一、问题/现状」「二、对策建议」两层展开。"),
+          ),
+        },
+      ],
+    },
+    {
+      id: "slm-18-pace",
+      type: "flow",
+      title: "广东 150 分钟实战配速流程",
+      steps: [
+        { title: "00–10 min · 审全卷定卷型", description: "通览 3 题题干与材料范围，判定 Q2 为纯对策还是免头尾基层公文。" },
+        { title: "10–35 min · Q1 ≤200 字压缩", description: "剥离调研与活动过程描写，高密度提炼 4–5 组动宾规范短语。" },
+        { title: "35–70 min · Q2 ≤300 字精写", description: "逐条核对「痛点与对策配对」或「问题/对策」双板块比例，严防超格。" },
+        { title: "70–150 min · Q3 50 分大作文与终检", description: "12 min 锁定立意与 3 分论点，58 min 写成足字政论/策论，留 5 min 终检。" },
+      ],
+    },
+    {
+      id: "slm-18-links",
+      type: "shenlun-question-links",
+      title: "直达广东代表性真题精练",
+      description: "建议按省市卷与县镇卷成组精练，重点打磨 200/300 字控格与大作文扣材论证。",
+      items: [
+        { questionKey: "guangdong-shishi-2026/q1", label: "2026 广东省市 Q1 · 绿色工厂之“绿”", note: "≤200 字高密度归纳与环保/能源实词压缩" },
+        { questionKey: "guangdong-shishi-2025/q2", label: "2025 广东省市 Q2 · G市科研成果转化", note: "≤300 字 6 人圆桌发言去重与问题对策配对" },
+        { questionKey: "guangdong-xianzhen-2024/q2", label: "2024 广东县镇 Q2 · “百千万工程”汇报", note: "≤300 字免头尾局部公文与 5 组镇街对策" },
+      ],
+    },
+  ],
+};
+
 export const SHENLUN_FANGFA_CHAPTERS: readonly ShenlunFangfaChapter[] = [
   {
     id: "slm-c1",
@@ -4364,7 +4443,7 @@ export const SHENLUN_FANGFA_CHAPTERS: readonly ShenlunFangfaChapter[] = [
   },
   {
     id: "slm-c4",
-    title: "江浙省考专题",
-    pages: [SLM16, SLM17],
+    title: "江浙粤省考专题",
+    pages: [SLM16, SLM17, SLM18],
   },
 ];

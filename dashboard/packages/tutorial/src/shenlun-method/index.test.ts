@@ -16,19 +16,22 @@ import {
 } from "./index.ts";
 
 describe("shenlun-method 2.0 curriculum invariants", () => {
-  it("contains 4 parts and 14 unique lessons in sequential order", () => {
+  it("contains 4 parts and 15 unique lessons in sequential order", () => {
     assert.equal(SHENLUN_METHOD_PARTS.length, 4);
-    assert.equal(SHENLUN_METHOD_LESSONS.length, 14);
+    assert.equal(SHENLUN_METHOD_LESSONS.length, 15);
 
     const slugs = new Set(SHENLUN_METHOD_LESSONS.map((l) => l.slug));
-    assert.equal(slugs.size, 14);
+    assert.equal(slugs.size, 15);
 
     SHENLUN_METHOD_LESSONS.forEach((lesson, idx) => {
       assert.equal(lesson.code, String(idx + 1).padStart(2, "0"));
       assert.ok(lesson.keyTakeaways.length >= 2);
       assert.ok(lesson.relatedQuestions.length >= 2, `${lesson.slug} must link real questions`);
       for (const q of lesson.relatedQuestions) {
-        assert.match(q.questionKey, /^(jiangsu-a|zhejiang-a)-\d{4}\/q[1-4]$/u);
+        assert.match(
+          q.questionKey,
+          /^(jiangsu-a|zhejiang-a|guangdong-(shishi|xianzhen))-\d{4}\/q[1-4]$/u,
+        );
       }
     });
   });
@@ -53,8 +56,8 @@ describe("shenlun-method 2.0 curriculum invariants", () => {
     assert.ok(totalPractice >= 12);
   });
 
-  it("maps every legacy slm-01..17 slug and every unified error cause to valid lessons", () => {
-    for (let i = 1; i <= 17; i += 1) {
+  it("maps every legacy slm-01..18 slug and every unified error cause to valid lessons", () => {
+    for (let i = 1; i <= 18; i += 1) {
       const legacy = `slm-${String(i).padStart(2, "0")}`;
       assert.ok(LEGACY_SLM_REDIRECT_MAP[legacy], `missing legacy map for ${legacy}`);
       const resolved = resolveShenlunMethodSlug(legacy);
@@ -80,5 +83,8 @@ describe("shenlun-method 2.0 curriculum invariants", () => {
 
     const hits = searchShenlunMethod("短评");
     assert.ok(hits.some((h) => h.slug === "08-zhejiang-short-review"));
+
+    const gdHits = searchShenlunMethod("百千万");
+    assert.ok(gdHits.some((h) => h.slug === "15-guangdong-exam-strategy"));
   });
 });

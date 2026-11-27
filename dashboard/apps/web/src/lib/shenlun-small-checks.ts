@@ -157,6 +157,8 @@ function inferGenericGongwenItems(
   isShortReview: boolean,
 ): Array<{ label: string; ok: boolean; hint: string }> {
   const full = `${prompt} ${requirements.join(" ")}`;
+  const isPartialContent =
+    /主要内容|两部分(?:的)?(?:主要)?内容/u.test(full);
   const noFormat = /不必(?:考虑|拘泥|写)(?:行文)?格式|不要求格式/u.test(full);
   if (isShortReview) {
     return [
@@ -164,6 +166,15 @@ function inferGenericGongwenItems(
         label: "自拟标题",
         ok: true,
         hint: "短评建议首行单列克制标题（微评论 200 字可单段直入）",
+      },
+    ];
+  }
+  if (isPartialContent) {
+    return [
+      {
+        label: "免完整头尾（仅写主要内容）",
+        ok: true,
+        hint: "题干只要求写主要内容/两部分内容，不写标题、称谓与落款，把 300 格全留给实质要点",
       },
     ];
   }
@@ -352,6 +363,8 @@ export function runShenlunSmallChecks(input: {
       }
     } else {
       const generic = inferGenericGongwenItems(prompt, requirements, false);
+      const isPartialContent =
+        /主要内容|两部分(?:的)?(?:主要)?内容/u.test(fullPrompt);
       const firstLine = trimmed.split("\n")[0]?.trim() ?? "";
       const hasTitleLine =
         firstLine.length >= 4 &&
@@ -361,25 +374,72 @@ export function runShenlunSmallChecks(input: {
         trimmed,
       );
       const hasDate = /\d{4}年|\d{1,2}月\d{1,2}日|XXXX年/u.test(trimmed);
-      const warns: string[] = [];
-      if (generic.some((g) => g.label.includes("标题")) && !hasTitleLine) {
-        warns.push("首行疑似缺独立标题");
+      if (isPartialContent) {
+        if (hasSalutation || hasDate) {
+          items.push({
+            id: "gongwen-partial-overhead",
+            category: "format",
+            level: "warn",
+            label: "局部公文建议删头尾",
+            detail:
+              "题干仅要求写「主要内容」，建议删去称谓或落款日期，把有限字格全留给存在问题与对策建议。",
+          });
+        }
+      } else {
+        const warns: string[] = [];
+        if (generic.some((g) => g.label.includes("标题")) && !hasTitleLine) {
+          warns.push("首行疑似缺独立标题");
+        }
+        if (generic.some((g) => g.label.includes("称谓")) && !hasSalutation) {
+          warns.push("未检出顶格称谓（如「各位……：」）");
+        }
+        if (generic.some((g) => g.label.includes("落款")) && !hasDate) {
+          warns.push("文末未检出日期/落款");
+        }
+        if (warns.length > 0) {
+          items.push({
+            id: "gongwen-generic-warn",
+            category: "format",
+            level: "warn",
+            label: "公文格式提示",
+            detail: warns.join("；") + "。",
+          });
+        }
       }
-      if (generic.some((g) => g.label.includes("称谓")) && !hasSalutation) {
-        warns.push("未检出顶格称谓（如「各位……：」）");
-      }
-      if (generic.some((g) => g.label.includes("落款")) && !hasDate) {
-        warns.push("文末未检出日期/落款");
-      }
-      if (warns.length > 0) {
-        items.push({
-          id: "gongwen-generic-warn",
-          category: "format",
-          level: "warn",
-          label: "公文格式提示",
-          detail: warns.join("；") + "。",
-        });
-      }
+    }
+  }
+
+  // 4.5 广东高频「问题 + 对策建议」双要素均衡检测
+  const asksProblemAndCountermeasure =
+    (questionType === "提出对策" || questionType === "公文写作") &&
+    /梳理.{0,12}问题|存在问题|发现的问题/u.test(fullPrompt) &&
+    /对策|建议/u.test(fullPrompt);
+  if (asksProblemAndCountermeasure && trimmed.length >= 40) {
+    const hasProblemCue =
+      /问题|不足|短板|缺失|缺乏|薄弱|滞后|脱节|反弹|受限|不畅|繁琐|顾虑|困难|矛盾/u.test(
+        trimmed,
+      );
+    const hasCountermeasureCue =
+      /对策|建议|加强|完善|建立|健全|推进|优化|简化|放宽|引导|培育|强化|加大|设立|制定|开展/u.test(
+        trimmed,
+      );
+    if (!hasProblemCue || !hasCountermeasureCue) {
+      const missingSide = !hasProblemCue ? "问题梳理" : "对策建议";
+      items.push({
+        id: "problem-countermeasure-balance",
+        category: "structure",
+        level: "warn",
+        label: `疑似缺「${missingSide}」`,
+        detail: `题干要求问题与对策一一对应，当前未检出明显的${missingSide}信号词，注意防止漏掉半边得分。`,
+      });
+    } else if (trimmed.length >= 80) {
+      items.push({
+        id: "problem-countermeasure-ok",
+        category: "structure",
+        level: "ok",
+        label: "问题+对策双要素齐备",
+        detail: "已检出问题表述与针对性动宾对策词，交卷前再核对是否一一对应。",
+      });
     }
   }
 

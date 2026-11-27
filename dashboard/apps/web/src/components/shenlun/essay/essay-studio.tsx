@@ -44,8 +44,9 @@ import {
 import { EssayStepWrite } from "@/components/shenlun/essay/essay-step-write";
 import type { MaterialDrawerTab } from "@/components/shenlun/essay/essay-material-drawer";
 import {
+  matchesShenlunTrackFilter,
   shenlunPaperShortBadge,
-  type ShenlunProvinceFilter,
+  type ShenlunTrackFilter,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
@@ -92,6 +93,7 @@ export function EssayStudio({
   initialSnapshot,
   initialStep,
   initialOpenMaterials,
+  initialProvinceFilter = "all",
 }: {
   summaries: readonly EssayStudioSummary[];
   initialItem: EssayStudioItem;
@@ -99,6 +101,7 @@ export function EssayStudio({
   initialSnapshot: ShenlunEssayStudioSnapshot;
   initialStep: EssayStudioStep;
   initialOpenMaterials: boolean;
+  initialProvinceFilter?: ShenlunTrackFilter;
 }) {
   const [loadedItems, setLoadedItems] = useState<
     Record<string, EssayStudioItem>
@@ -106,7 +109,7 @@ export function EssayStudio({
     [initialItem.question.questionKey]: initialItem,
   }));
   const [provinceFilter, setProvinceFilter] =
-    useState<ShenlunProvinceFilter>("all");
+    useState<ShenlunTrackFilter>(initialProvinceFilter);
   const [questionKey, setQuestionKey] = useState<string>(
     initialItem.question.questionKey,
   );
@@ -258,10 +261,7 @@ export function EssayStudio({
   };
 
   const visibleSummaries = useMemo(
-    () =>
-      provinceFilter === "all"
-        ? summaries
-        : summaries.filter((s) => s.province === provinceFilter),
+    () => summaries.filter((s) => matchesShenlunTrackFilter(s, provinceFilter)),
     [provinceFilter, summaries],
   );
 
@@ -634,7 +634,15 @@ export function EssayStudio({
                 ],
                 [
                   "guangdong",
-                  `广东 (${summaries.filter((s) => s.province === "guangdong").length})`,
+                  `广东全部 (${summaries.filter((s) => s.province === "guangdong").length})`,
+                ],
+                [
+                  "guangdong-shishi",
+                  `广东·省市 (${summaries.filter((s) => matchesShenlunTrackFilter(s, "guangdong-shishi")).length})`,
+                ],
+                [
+                  "guangdong-xianzhen",
+                  `广东·县镇 (${summaries.filter((s) => matchesShenlunTrackFilter(s, "guangdong-xianzhen")).length})`,
                 ],
               ] as const
             ).map(([val, label]) => (

@@ -21,7 +21,26 @@ test("buildShenlunMicroDrillPool generates 4 skills from real 44 method models",
   assert.ok(pool.trapHunt.length >= 40);
   assert.ok(pool.compress.length >= 60);
   assert.ok(pool.grouping.length >= 30);
-  assert.ok(pool.gongwenFormat.length >= 12);
+  assert.ok(pool.gongwenFormat.length >= 15);
+
+  const gdTrap = pool.trapHunt.filter((x) =>
+    x.questionKey.startsWith("guangdong-"),
+  );
+  const gdGrouping = pool.grouping.filter((x) =>
+    x.questionKey.startsWith("guangdong-"),
+  );
+  const gdGongwen = pool.gongwenFormat.filter((x) =>
+    x.questionKey.startsWith("guangdong-"),
+  );
+  assert.ok(gdTrap.length >= 16);
+  assert.ok(gdGrouping.length >= 12);
+  assert.ok(gdGongwen.length >= 3);
+  for (const item of gdGrouping) {
+    assert.ok(
+      item.correctLabel.length <= 12,
+      `广东归并概括词过长: ${item.questionKey} -> ${item.correctLabel}`,
+    );
+  }
 
   const b1 = pickMicroDrillBatch(pool.trapHunt, 123, 5);
   const b2 = pickMicroDrillBatch(pool.trapHunt, 456, 5);

@@ -309,9 +309,24 @@ export function EssayStepDrill({
               : "先独立审题拆词；也可随时进入第 2 步填模板"}
           </p>
           {showReferenceThesis ? (
-            <p className="text-2xs text-muted">
-              参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
-            </p>
+            <div className="space-y-1.5 rounded-[2px] border border-line bg-surface p-2.5 text-2xs text-muted">
+              <p className="font-medium text-ink">
+                参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
+              </p>
+              <p className="text-subtle">{drill.note}</p>
+              <ul className="space-y-0.5 pl-3 text-ink/90">
+                {drill.referencePoints.map((pt, idx) => (
+                  <li key={pt.text} className="list-disc">
+                    分论点 {idx + 1}：{pt.text}
+                  </li>
+                ))}
+                {(drill.extraReferencePoints ?? []).map((pt, idx) => (
+                  <li key={pt.text} className="list-disc text-accent">
+                    拓展分论点 {drill.referencePoints.length + idx + 1}：{pt.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
           <button
             type="button"

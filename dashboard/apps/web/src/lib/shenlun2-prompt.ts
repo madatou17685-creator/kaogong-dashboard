@@ -44,20 +44,30 @@ export function buildShenlunAiGradingPrompt(input: {
 }): string {
   const { question, answerText, inputMedium, charCount, gridCells, style } =
     input;
+  const isGuangdong = question.province === "guangdong";
+  const isGdShishi = isGuangdong && question.paperId.includes("shishi");
+  const isGdXianzhen = isGuangdong && question.paperId.includes("xianzhen");
+  const isGdPartialGongwen =
+    isGuangdong &&
+    question.questionType === "公文写作" &&
+    /主要内容|两部分.*内容/u.test(question.prompt);
+
   const examLabel =
     question.province === "zhejiang-a"
       ? "浙江省考申论 A 卷"
-      : question.province === "guangdong"
-        ? question.paperId.includes("xianzhen")
-          ? "广东省考申论县镇卷"
-          : "广东省考申论省市卷"
-        : "江苏省考申论 A 卷";
-  const standardNote =
-    question.province === "guangdong"
-      ? "广东省考真实阅卷标准（重材料要点全覆盖、问题与对策一一对应、规范表达、紧扣广东实践）"
-      : "江浙 A 类真实阅卷标准（重材料转化、重逻辑精准、反空洞套话）";
-  const tierScopeLabel =
-    question.province === "guangdong" ? "广东省考" : "江浙";
+      : isGdXianzhen
+        ? "广东省考申论县镇卷"
+        : isGuangdong
+          ? "广东省考申论省市卷"
+          : "江苏省考申论 A 卷";
+  const standardNote = isGdShishi
+    ? "广东省考省市卷真实阅卷标准（紧扣产业科技创新、科研成果转化与绿色高质量发展主线，重问题与对策一一对应、规范表达、精准压字）"
+    : isGdXianzhen
+      ? "广东省考县镇卷真实阅卷标准（紧扣“百千万工程”、乡村产业振兴、绿美广东与基层治理实务，重问题与对策落地、局部公文免头尾、实干策论）"
+      : isGuangdong
+        ? "广东省考真实阅卷标准（重材料要点全覆盖、问题与对策一一对应、规范表达、紧扣广东实践）"
+        : "江浙 A 类真实阅卷标准（重材料转化、重逻辑精准、反空洞套话）";
+  const tierScopeLabel = isGuangdong ? "广东省考" : "江浙";
   const subType = question.isShortReview
     ? "公文写作（新闻短评 / 微评论）"
     : question.isEssay
@@ -166,10 +176,20 @@ export function buildShenlunAiGradingPrompt(input: {
     lines.push(
       "3. **材料转化与论证点评**：指出哪些段落把材料用活了，哪些段落沦为了简单堆砌或空喊口号。",
     );
+    if (isGdShishi) {
+      lines.push(
+        "4. **广东省市卷专项校验**：核查字数是否写足 1000 字左右，是否兼顾政论高度与策论落地，是否紧扣产业科技创新/成果转化/绿色高质量发展材料实证。",
+      );
+    } else if (isGdXianzhen) {
+      lines.push(
+        "4. **广东县镇卷专项校验**：核查字数是否紧贴 800–1000 字要求，是否突出“百千万工程”/乡村产业振兴/绿美广东与民生福祉，警惕用宏观空话代替基层实干论证。",
+      );
+    }
+    const lastIdx = isGdShishi || isGdXianzhen ? 5 : 4;
     lines.push(
       style === "upgrade"
-        ? `4. **升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至${tierScopeLabel}一类文表达。`
-        : "4. **最优先的 3 条修改清单**：按提分性价比排序，给出可直接动笔修改的具体指令。",
+        ? `${lastIdx}. **升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至${tierScopeLabel}一类文表达。`
+        : `${lastIdx}. **最优先的 3 条修改清单**：按提分性价比排序，给出可直接动笔修改的具体指令。`,
     );
   } else if (question.isShortReview) {
     lines.push(
@@ -190,12 +210,28 @@ export function buildShenlunAiGradingPrompt(input: {
     lines.push(
       "1. **采分点逐条核验**：用 ✅覆盖 / ⚠️表述不准 / ❌遗漏 逐条核对，明确指出是否把「做法/背景」错写成「成效」或审题偏差。",
     );
-    lines.push(
-      "2. **归并与格式诊断**：评价总括词提炼、分类逻辑及公文/一段话格式是否到位。",
-    );
-    lines.push(
-      "3. **逐句删冗压字**：指出哪些表述占格子不给分，如何把大白话替换为申论规范词。",
-    );
+    if (isGdPartialGongwen) {
+      lines.push(
+        "2. **局部公文格式与双板块诊断**：本题为广东「主要内容类」局部公文（免称谓、落款与日期），如我误加头尾浪费格子须直接扣点警示；重点核查「问题定性＋对策建议」两板块是否均衡、条理清晰。",
+      );
+    } else if (isGuangdong && question.questionType === "提出对策") {
+      lines.push(
+        "2. **问题与对策一一对应诊断**：核查广东 300 字对策题是否既精准定性材料痛点，又给出可落地的具体主体与制度抓手，严查「问题与对策两张皮」或“加强重视/加大宣传”式空话。",
+      );
+    } else {
+      lines.push(
+        "2. **归并与格式诊断**：评价总括词提炼、分类逻辑及公文/一段话格式是否到位。",
+      );
+    }
+    if (isGuangdong && question.questionType === "归纳概括") {
+      lines.push(
+        "3. **200 字极限删冗压字**：严格按广东 Q1 ≤200 字红线，指出哪些空帽总起句或案例过程描写占格子不给分，并示范如何转化为精炼规范词。",
+      );
+    } else {
+      lines.push(
+        "3. **逐句删冗压字**：指出哪些表述占格子不给分，如何把大白话替换为申论规范词。",
+      );
+    }
     lines.push(
       style === "upgrade"
         ? "4. **高分定稿示范**：在保留我原有思路的基础上，输出一版严格不超过字数上限、要点全覆盖的高分定稿（附最终字数）。"

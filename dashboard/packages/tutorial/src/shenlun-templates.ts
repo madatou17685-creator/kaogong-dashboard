@@ -136,7 +136,8 @@ export const SHENLUN_TEMPLATES: readonly ShenlunTemplate[] = [
     name: "单主题 · 议论文",
     themeType: "单主题",
     summary: "一个核心词，拆三个维度；三条都写「对策 + 影响」。",
-    bestFor: "2021 重实干、2022 新职业、2025 文化创新赋能新质生产力",
+    bestFor:
+      "2021 江苏实干、2022 江苏新职业、2025 江苏文化创新；2024–2026 广东（科技自立自强 / 创新 / 绿色发展 / 百千万工程 / 绿美广东）",
     fields: [
       TITLE_FIELD(
         "以【A】为【基 / 钥 / 笔】，【动词】【影响】",

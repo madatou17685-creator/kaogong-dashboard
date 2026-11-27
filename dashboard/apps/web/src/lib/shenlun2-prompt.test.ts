@@ -225,3 +225,104 @@ test("buildShenlunAiGradingPrompt labels Guangdong shishi and xianzhen papers ac
   });
   assert.match(xianzhenPrompt, /广东省考申论县镇卷/);
 });
+
+test("buildShenlunAiGradingPrompt specializes Guangdong Q1/Q2/partial-gongwen and Q3 tracks", () => {
+  const gdQ1 = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-shishi-2026/q1",
+      paperId: "guangdong-shishi-2026",
+      paperTitle: "2026年广东省考申论（省市卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "归纳概括",
+      isEssay: false,
+      isShortReview: false,
+    }),
+    answerText: "绿色发展体现为节能减排。",
+    inputMedium: "keyboard",
+    charCount: 12,
+    gridCells: 12,
+    style: "standard",
+  });
+  assert.match(gdQ1, /200 字极限删冗压字/);
+
+  const gdQ2Countermeasure = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-shishi-2025/q2",
+      paperId: "guangdong-shishi-2025",
+      paperTitle: "2025年广东省考申论（省市卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "提出对策",
+      isEssay: false,
+      isShortReview: false,
+    }),
+    answerText: "推行科技特派员制度。",
+    inputMedium: "keyboard",
+    charCount: 11,
+    gridCells: 11,
+    style: "standard",
+  });
+  assert.match(gdQ2Countermeasure, /问题与对策一一对应诊断/);
+
+  const gdPartialGw = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-xianzhen-2024/q2",
+      paperId: "guangdong-xianzhen-2024",
+      paperTitle: "2024年广东省考申论（县镇卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "公文写作",
+      prompt: "请草拟汇报的主要内容（问题与对策建议）。",
+      isEssay: false,
+      isShortReview: false,
+    }),
+    answerText: "存在问题及对策如下：",
+    inputMedium: "keyboard",
+    charCount: 10,
+    gridCells: 10,
+    style: "standard",
+  });
+  assert.match(gdPartialGw, /局部公文格式与双板块诊断/);
+  assert.match(gdPartialGw, /免称谓、落款与日期/);
+
+  const gdShishiEssay = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-shishi-2025/q3",
+      paperId: "guangdong-shishi-2025",
+      paperTitle: "2025年广东省考申论（省市卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "综合写作",
+      isEssay: true,
+      isShortReview: false,
+    }),
+    answerText: "继续做好创新这篇大文章。",
+    inputMedium: "keyboard",
+    charCount: 12,
+    gridCells: 12,
+    style: "upgrade",
+  });
+  assert.match(gdShishiEssay, /广东省市卷专项校验/);
+  assert.match(gdShishiEssay, /1000 字左右/);
+
+  const gdXianzhenEssay = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-xianzhen-2024/q3",
+      paperId: "guangdong-xianzhen-2024",
+      paperTitle: "2024年广东省考申论（县镇卷）",
+      province: "guangdong",
+      provinceLabel: "广东",
+      questionType: "综合写作",
+      isEssay: true,
+      isShortReview: false,
+    }),
+    answerText: "百千万工程推动乡村蝶变。",
+    inputMedium: "keyboard",
+    charCount: 13,
+    gridCells: 13,
+    style: "standard",
+  });
+  assert.match(gdXianzhenEssay, /广东县镇卷专项校验/);
+  assert.match(gdXianzhenEssay, /800–1000 字/);
+});

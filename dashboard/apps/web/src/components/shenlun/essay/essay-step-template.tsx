@@ -315,6 +315,13 @@ export function EssayStepTemplate({
             一键预填分论点骨架
           </button>
         </div>
+        {question.province === "guangdong" && (
+          <p className="rounded-[2px] border border-line bg-surface-2/50 px-2.5 py-1.5 text-2xs text-muted">
+            {question.paperId.includes("xianzhen")
+              ? "广东县镇卷提示：严控 800–1000 字（920–980 字最稳）；立足县镇村基层实践与「百千万工程」富民实效，政论定调+务实策论忌空洞口号。"
+              : "广东省市卷提示：篇幅 1000 字左右；紧扣高质量发展、制造业当家、科技创新或绿色转型，政论高度+广东产业实策兼顾，若按袁东四分论点展开可将第 4 维并入第 3 段或精炼四段主体。"}
+          </p>
+        )}
       </section>
 
       {/* 实时 5 项防跑题体检 */}

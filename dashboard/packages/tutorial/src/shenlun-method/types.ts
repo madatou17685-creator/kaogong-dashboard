@@ -17,7 +17,11 @@ export type ShenlunMethodErrorCause =
   | "word-overflow"
   | "format-defect";
 
-export type ShenlunMethodProvinceFocus = "both" | "jiangsu-a" | "zhejiang-a";
+export type ShenlunMethodProvinceFocus =
+  | "both"
+  | "jiangsu-a"
+  | "zhejiang-a"
+  | "guangdong";
 
 export type ShenlunMethodPartId =
   | "foundation"

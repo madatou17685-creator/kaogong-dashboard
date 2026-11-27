@@ -13,10 +13,11 @@ import { Panel } from "@/components/panel";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
 import {
-  isShenlunBankProvince,
   isShenlunShortReviewTitle,
+  isShenlunTrackFilter,
+  matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
-  type ShenlunProvinceFilter,
+  type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 
@@ -63,13 +64,13 @@ export function PracticeDirectory({
   initialView: DirectoryView;
   initialType: TypeFilter;
   initialStage?: StageFilter;
-  initialProvince?: ShenlunProvinceFilter;
+  initialProvince?: ShenlunTrackFilter;
 }) {
   const router = useRouter();
   const prefProv = overview.prefs.province;
   const [view, setView] = useState<DirectoryView>(initialView);
-  const [province, setProvince] = useState<ShenlunProvinceFilter>(
-    initialProvince ?? (isShenlunBankProvince(prefProv) ? prefProv : "all"),
+  const [province, setProvince] = useState<ShenlunTrackFilter>(
+    initialProvince ?? (isShenlunTrackFilter(prefProv) ? prefProv : "all"),
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
@@ -121,7 +122,7 @@ export function PracticeDirectory({
   const papers = useMemo(
     () =>
       manifest.papers
-        .filter((p) => province === "all" || p.province === province)
+        .filter((p) => matchesShenlunTrackFilter(p, province))
         .sort((a, b) => Number(b.complete) - Number(a.complete) || b.year - a.year),
     [manifest.papers, province],
   );
@@ -129,7 +130,7 @@ export function PracticeDirectory({
   const filteredQuestions = useMemo(() => {
     return manifest.questions
       .filter((q) => {
-        if (province !== "all" && q.province !== province) return false;
+        if (!matchesShenlunTrackFilter(q, province)) return false;
         if (typeFilter === "浙江短评") {
           if (!isShenlunShortReviewTitle(q.title)) return false;
         } else if (typeFilter !== "all" && q.questionType !== typeFilter) {
@@ -219,7 +220,9 @@ export function PracticeDirectory({
             ["all", "全部"],
             ["jiangsu-a", "江苏 A"],
             ["zhejiang-a", "浙江 A"],
-            ["guangdong", "广东"],
+            ["guangdong", "广东全部"],
+            ["guangdong-shishi", "广东·省市"],
+            ["guangdong-xianzhen", "广东·县镇"],
           ] as const
         ).map(([val, label]) => (
           <button
