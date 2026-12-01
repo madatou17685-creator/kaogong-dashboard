@@ -5,15 +5,23 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Sparkles,
   XCircle,
 } from "lucide-react";
+import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { SudokuGrid } from "@/components/tutorial/blocks/sudoku-grid";
 import { Figure } from "@/components/tutorial/figure";
-import { RichParagraph } from "@/components/tutorial/rich-text";
+import {
+  HighlightedParagraph,
+  HighlightedRichText,
+  HintHighlightProvider,
+} from "@/components/tutorial/hint-highlight-context";
 import type { PracticeQueueItem } from "@/lib/practice-engine";
 import { cn } from "@/lib/cn";
 
@@ -45,6 +53,7 @@ export function RecognitionDrillCard({
   const { question, recognition } = item;
   const startedAtRef = useRef<number>(Date.now());
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [showSolution, setShowSolution] = useState(true);
 
   useEffect(() => {
     startedAtRef.current = Date.now();
@@ -109,25 +118,36 @@ export function RecognitionDrillCard({
   const pacePct = Math.min(100, (elapsedSec / TARGET_PACE_SEC) * 100);
   const overtime = !answered && elapsedSec > TARGET_PACE_SEC;
   const lessonHref = `/tutorials/${question.courseKey}/${question.lessonId}`;
+  const hasOptionMedia = question.options.some((opt) => Boolean(opt.media));
+  const hasAnalysis =
+    question.analysis.length > 0 ||
+    Boolean(
+      question.analysisSupplements && question.analysisSupplements.length > 0,
+    );
+  const hasSolutionContent =
+    (question.kind === "numeric-estimate" && Boolean(question.estimateSpec)) ||
+    question.options.length > 0 ||
+    hasAnalysis;
 
   return (
-    <article
-      data-recognition-question={question.id}
-      className="space-y-4 rounded-card border border-line bg-surface p-5"
-    >
-      {/* 头部状态条 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
-            {indexLabel}
-          </span>
-          <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
-            {courseTitle} · 题型秒判（隐去原选项）
-          </span>
-          {answered ? (
-            <span className="text-2xs text-subtle">{question.sourceLabel}</span>
-          ) : null}
-        </div>
+    <HintHighlightProvider>
+      <article
+        data-recognition-question={question.id}
+        className="space-y-4 rounded-card border border-line bg-surface p-5"
+      >
+        {/* 头部状态条 */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
+              {indexLabel}
+            </span>
+            <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
+              {answered ? `${courseTitle} · 题型秒判` : `${courseTitle} · 题型秒判（隐去原选项）`}
+            </span>
+            {answered ? (
+              <span className="text-2xs text-subtle">{question.sourceLabel}</span>
+            ) : null}
+          </div>
 
         <div className="flex items-center gap-2">
           {!answered ? (
@@ -195,13 +215,22 @@ export function RecognitionDrillCard({
                 {question.materialGroup.stem}
               </div>
             ) : (
-              <RichParagraph
+              <HighlightedParagraph
                 tokens={question.materialGroup.stem}
-                courseKey={question.courseKey}
+                tutorialKey={question.courseKey}
+                className="text-[14.5px] leading-[1.85]"
               />
             )}
             {question.materialGroup.stemTable ? (
-              <DataTable table={question.materialGroup.stemTable} />
+              <DataTable
+                table={question.materialGroup.stemTable}
+                renderText={(tokens) => (
+                  <HighlightedRichText
+                    tokens={tokens}
+                    tutorialKey={question.courseKey}
+                  />
+                )}
+              />
             ) : null}
           </div>
         ) : null}
@@ -219,7 +248,11 @@ export function RecognitionDrillCard({
             {question.stem}
           </div>
         ) : (
-          <RichParagraph tokens={question.stem} courseKey={question.courseKey} />
+          <HighlightedParagraph
+            tokens={question.stem}
+            tutorialKey={question.courseKey}
+            className="text-[15px] leading-[1.9]"
+          />
         )}
 
         {question.sudokuSpec ? (
@@ -229,7 +262,15 @@ export function RecognitionDrillCard({
             submitted={Boolean(answered)}
           />
         ) : question.stemTable ? (
-          <DataTable table={question.stemTable} />
+          <DataTable
+            table={question.stemTable}
+            renderText={(tokens) => (
+              <HighlightedRichText
+                tokens={tokens}
+                tutorialKey={question.courseKey}
+              />
+            )}
+          />
         ) : null}
 
         {question.stemMedia && question.stemMediaLayout !== "above" ? (
@@ -335,6 +376,203 @@ export function RecognitionDrillCard({
             </ul>
           ) : null}
 
+          {hasSolutionContent ? (
+            <div
+              data-recognition-solution
+              className="space-y-3 border-t border-line pt-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+                    <BookOpen className="size-3.5 text-accent" aria-hidden />
+                    原题答案与解题思路
+                  </span>
+                  <span className="rounded-[2px] bg-positive-soft px-2 py-0.5 font-mono text-xs font-medium num text-positive">
+                    {question.kind === "numeric-estimate" && question.estimateSpec
+                      ? `参考答案：${question.estimateSpec.answerValue}${question.estimateSpec.unit ? ` ${question.estimateSpec.unit}` : ""}`
+                      : `正确答案：${question.answer}`}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  aria-expanded={showSolution}
+                  onClick={() => setShowSolution((v) => !v)}
+                  className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted transition-colors hover:text-ink"
+                >
+                  {showSolution ? (
+                    <>
+                      收起
+                      <ChevronUp className="size-3.5" aria-hidden />
+                    </>
+                  ) : (
+                    <>
+                      展开
+                      <ChevronDown className="size-3.5" aria-hidden />
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {showSolution ? (
+                <div className="space-y-3">
+                  {question.kind === "numeric-estimate" && question.estimateSpec ? (
+                    <div className="space-y-1.5 rounded-control border border-line bg-surface p-3 text-xs">
+                      <p className="font-mono num text-ink">
+                        参考答案：{question.estimateSpec.answerValue}
+                        {question.estimateSpec.unit ? ` ${question.estimateSpec.unit}` : ""}
+                        （允许容差 ±{question.estimateSpec.tolerance}）
+                      </p>
+                      {question.estimateSpec.hint ? (
+                        <div className="text-muted">
+                          {typeof question.estimateSpec.hint === "string" ? (
+                            question.estimateSpec.hint
+                          ) : (
+                            <HighlightedRichText
+                              tokens={question.estimateSpec.hint}
+                              tutorialKey={question.courseKey}
+                            />
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {question.options.length > 0 ? (
+                    <div className="space-y-2">
+                      <p className="text-2xs font-medium text-subtle">
+                        原题选项与答案
+                      </p>
+                      <ul
+                        className={
+                          hasOptionMedia
+                            ? "grid gap-2.5 sm:grid-cols-2"
+                            : "space-y-2"
+                        }
+                      >
+                        {question.options.map((opt) => {
+                          const isAnswer = opt.key === question.answer;
+                          const hasNote =
+                            opt.note !== undefined &&
+                            (typeof opt.note === "string"
+                              ? opt.note.trim().length > 0
+                              : opt.note.some(
+                                  (t) =>
+                                    Boolean(t.text?.trim()) ||
+                                    Boolean(t.fraction) ||
+                                    Boolean(t.media),
+                                ));
+
+                          return (
+                            <li key={opt.key}>
+                              <div
+                                className={cn(
+                                  "flex h-full items-start gap-2.5 rounded-control border p-3",
+                                  isAnswer
+                                    ? "border-positive/60 bg-positive-soft"
+                                    : "border-line bg-surface",
+                                )}
+                              >
+                                <span
+                                  className={cn(
+                                    "mt-0.5 grid size-6 shrink-0 place-items-center rounded-[4px] border font-mono text-xs font-medium",
+                                    isAnswer
+                                      ? "border-positive bg-positive text-accent-ink"
+                                      : "border-line bg-surface-2 text-ink",
+                                  )}
+                                >
+                                  {opt.key}
+                                </span>
+                                <div className="min-w-0 flex-1 space-y-1.5">
+                                  {isAnswer ? (
+                                    <div>
+                                      <span className="inline-block rounded-[2px] bg-positive/15 px-1.5 py-0.5 text-2xs font-medium text-positive">
+                                        正确答案
+                                      </span>
+                                    </div>
+                                  ) : null}
+
+                                  {opt.text !== undefined ? (
+                                    <div className="text-[13.5px] leading-[1.7] text-ink">
+                                      {typeof opt.text === "string" ? (
+                                        opt.text
+                                      ) : (
+                                        <HighlightedRichText
+                                          tokens={opt.text}
+                                          tutorialKey={question.courseKey}
+                                        />
+                                      )}
+                                    </div>
+                                  ) : null}
+
+                                  {opt.media ? (
+                                    <Figure
+                                      media={opt.media}
+                                      tutorialKey={question.courseKey}
+                                      zoomable
+                                    />
+                                  ) : null}
+
+                                  {hasNote ? (
+                                    <p
+                                      data-option-note={opt.key}
+                                      className={cn(
+                                        "rounded-[4px] px-2.5 py-1.5 text-xs leading-5",
+                                        opt.noteTone === "positive"
+                                          ? "bg-positive/10 text-positive"
+                                          : opt.noteTone === "negative"
+                                            ? "bg-negative/10 text-negative"
+                                            : "bg-surface-2 text-muted",
+                                      )}
+                                    >
+                                      {typeof opt.note === "string" ? (
+                                        opt.note
+                                      ) : (
+                                        <HighlightedRichText
+                                          tokens={opt.note!}
+                                          tutorialKey={question.courseKey}
+                                        />
+                                      )}
+                                    </p>
+                                  ) : null}
+                                </div>
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {hasAnalysis ? (
+                    <div className="space-y-2 rounded-control border border-line bg-surface p-3">
+                      <p className="text-xs font-semibold tracking-wide text-accent">
+                        解题思路
+                      </p>
+                      {question.analysis.length > 0 ? (
+                        <div className="space-y-2">
+                          {question.analysis.map((para, i) => (
+                            <HighlightedParagraph
+                              key={i}
+                              tokens={para}
+                              tutorialKey={question.courseKey}
+                            />
+                          ))}
+                        </div>
+                      ) : null}
+                      {question.analysisSupplements &&
+                      question.analysisSupplements.length > 0 ? (
+                        <AnalysisSupplements
+                          supplements={question.analysisSupplements}
+                          tutorialKey={question.courseKey}
+                        />
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
           <div className="flex justify-end pt-1">
             <button
               type="button"
@@ -347,6 +585,7 @@ export function RecognitionDrillCard({
           </div>
         </div>
       ) : null}
-    </article>
+      </article>
+    </HintHighlightProvider>
   );
 }
