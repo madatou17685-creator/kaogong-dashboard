@@ -913,6 +913,18 @@ export function compileLessonIR(
         ...(block.recognitionCategoryKey
           ? { recognitionCategoryKey: block.recognitionCategoryKey }
           : {}),
+        ...(block.examTag ? { examTag: block.examTag } : {}),
+        ...(block.examTagLabel ? { examTagLabel: block.examTagLabel } : {}),
+        ...(typeof block.examYear === "number"
+          ? { examYear: block.examYear }
+          : {}),
+        ...(block.examPaper ? { examPaper: block.examPaper } : {}),
+        ...(block.relatedLessonId
+          ? { relatedLessonId: block.relatedLessonId }
+          : {}),
+        ...(block.relatedMethodLabel
+          ? { relatedMethodLabel: block.relatedMethodLabel }
+          : {}),
       });
       continue;
     }
@@ -949,13 +961,30 @@ export function compileLessonIR(
     }
   }
 
+  const lessonExamTag = page.examTag ?? (() => {
+    const tags = new Set(
+      practiceQuestions.map((q) => q.examTag).filter((t): t is string => Boolean(t)),
+    );
+    return tags.size === 1 ? [...tags][0] : undefined;
+  })();
+  const lessonExamTagLabel = page.examTagLabel ?? (() => {
+    const labels = new Set(
+      practiceQuestions
+        .map((q) => q.examTagLabel)
+        .filter((t): t is string => Boolean(t)),
+    );
+    return labels.size === 1 ? [...labels][0] : undefined;
+  })();
+
   const trimmedBase = trimTrailingOrphanHeadings(teachBlocks);
-  const withSynthesized = injectSynthesizedWorkedExamples(
-    courseKey,
-    page.id,
-    trimmedBase,
-    practiceQuestions,
-  );
+  const withSynthesized = lessonExamTag
+    ? trimmedBase
+    : injectSynthesizedWorkedExamples(
+        courseKey,
+        page.id,
+        trimmedBase,
+        practiceQuestions,
+      );
   const trimmedTeachBlocks = withSynthesized.map((b) =>
     sanitizeTeachNode(b),
   );
@@ -984,6 +1013,8 @@ export function compileLessonIR(
     practiceQuestions,
     practiceGroups,
     sourcePages,
+    ...(lessonExamTag ? { examTag: lessonExamTag } : {}),
+    ...(lessonExamTagLabel ? { examTagLabel: lessonExamTagLabel } : {}),
     cleaning: stats,
   };
 }
@@ -1020,7 +1051,53 @@ export function compileCourseIR(context: CompileCourseContext): {
     questionCount: lesson.practiceQuestions.length,
     practiceGroupCount: lesson.practiceGroups.length,
     sourcePageCount: lesson.sourcePages.length,
+    ...(lesson.examTag ? { examTag: lesson.examTag } : {}),
+    ...(lesson.examTagLabel ? { examTagLabel: lesson.examTagLabel } : {}),
   }));
+
+  const examTagBuckets = new Map<
+    string,
+    { label: string; lessonIds: Set<string>; questions: number; years: Set<number> }
+  >();
+  for (const lesson of lessons) {
+    if (lesson.examTag) {
+      const entry = examTagBuckets.get(lesson.examTag) ?? {
+        label: lesson.examTagLabel ?? lesson.examTag,
+        lessonIds: new Set<string>(),
+        questions: 0,
+        years: new Set<number>(),
+      };
+      entry.lessonIds.add(lesson.lessonId);
+      examTagBuckets.set(lesson.examTag, entry);
+    }
+    for (const q of lesson.practiceQuestions) {
+      if (!q.examTag) continue;
+      const entry = examTagBuckets.get(q.examTag) ?? {
+        label: q.examTagLabel ?? q.examTag,
+        lessonIds: new Set<string>(),
+        questions: 0,
+        years: new Set<number>(),
+      };
+      entry.lessonIds.add(lesson.lessonId);
+      entry.questions += 1;
+      if (typeof q.examYear === "number") entry.years.add(q.examYear);
+      examTagBuckets.set(q.examTag, entry);
+    }
+  }
+  const examTagCounts: CourseManifestIR["examTagCounts"] =
+    examTagBuckets.size > 0
+      ? Object.fromEntries(
+          [...examTagBuckets.entries()].map(([tag, info]) => [
+            tag,
+            {
+              label: info.label,
+              lessons: info.lessonIds.size,
+              questions: info.questions,
+              years: [...info.years].sort((a, b) => b - a),
+            },
+          ]),
+        )
+      : undefined;
 
   const totals: CourseManifestIR["totals"] = {
     lessons: lessons.length,
@@ -1081,6 +1158,7 @@ export function compileCourseIR(context: CompileCourseContext): {
       hasFiveOptionExt: totals.fiveOptionQuestions > 0 || totals.gmatExtQuestions > 0,
     },
     lessons: lessonSummaries,
+    ...(examTagCounts ? { examTagCounts } : {}),
     totals,
   };
 

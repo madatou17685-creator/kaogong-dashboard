@@ -10,9 +10,9 @@ import {
   type PracticeCandidate,
 } from "./practice-engine.ts";
 
-test("practice-engine: 全 10 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
+test("practice-engine: 全 11 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
   const manifests = loadAllXingceCourseManifestsIR(DASHBOARD_ROOT);
-  assert.equal(manifests.length, 10);
+  assert.equal(manifests.length, 11);
 
   for (const manifest of manifests) {
     const categories = COURSE_RECOGNITION_CATEGORIES[manifest.courseKey] ?? [];
@@ -245,4 +245,132 @@ test("selectPracticeQueue weak 模式排序满足严格传递性（与输入排�
     assert.equal(ids.has("qB"), false);
     assert.equal(ids.has("qC"), false);
   }
+});
+
+test("selectPracticeQueue examScope 三态过滤与 examYear 套卷原序排序", () => {
+  const baseOrig = makeStubCandidate({
+    id: "orig-1",
+    courseKey: "shuliang",
+    lessonId: "shuliang-c1-p1",
+    chapterTitle: "第一讲",
+  });
+  const gd2023Xz40: PracticeCandidate = {
+    ...makeStubCandidate({
+      id: "gd-2023-xz-40",
+      courseKey: "shuliang",
+      lessonId: "shuliang-c19-p7",
+      chapterTitle: "广东省考近 5 年真题复盘（2022–2026）",
+    }),
+    question: {
+      ...makeStubCandidate({
+        id: "gd-2023-xz-40",
+        courseKey: "shuliang",
+        lessonId: "shuliang-c19-p7",
+      }).question,
+      sourceLabel: "2023 广东省考（乡镇卷） · 第 40 题",
+      examTag: "guangdong",
+      examTagLabel: "广东真题",
+      examYear: 2023,
+      examPaper: "2023 乡镇卷",
+    },
+  };
+  const gd2023Xj31: PracticeCandidate = {
+    ...makeStubCandidate({
+      id: "gd-2023-xj-31",
+      courseKey: "shuliang",
+      lessonId: "shuliang-c19-p1",
+      chapterTitle: "广东省考近 5 年真题复盘（2022–2026）",
+    }),
+    question: {
+      ...makeStubCandidate({
+        id: "gd-2023-xj-31",
+        courseKey: "shuliang",
+        lessonId: "shuliang-c19-p1",
+      }).question,
+      sourceLabel: "2023 广东省考（县级卷） · 第 31 题",
+      examTag: "guangdong",
+      examTagLabel: "广东真题",
+      examYear: 2023,
+      examPaper: "2023 县级卷",
+    },
+  };
+  const gd2026Q36: PracticeCandidate = {
+    ...makeStubCandidate({
+      id: "gd-2026-36",
+      courseKey: "shuliang",
+      lessonId: "shuliang-c19-p1",
+      chapterTitle: "广东省考近 5 年真题复盘（2022–2026）",
+    }),
+    question: {
+      ...makeStubCandidate({
+        id: "gd-2026-36",
+        courseKey: "shuliang",
+        lessonId: "shuliang-c19-p1",
+      }).question,
+      sourceLabel: "2026 广东省考 · 第 36 题",
+      examTag: "guangdong",
+      examTagLabel: "广东真题",
+      examYear: 2026,
+      examPaper: "2026",
+    },
+  };
+
+  const pool = [baseOrig, gd2023Xj31, gd2026Q36, gd2023Xz40];
+
+  const onlyGd = selectPracticeQueue(pool, {
+    mode: "timed",
+    courseKey: "shuliang",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    examScope: "only",
+    examTag: "guangdong",
+    size: 10,
+    seed: 1,
+  });
+  assert.equal(onlyGd.length, 3);
+  assert.equal(
+    onlyGd.every((item) => item.question.examTag === "guangdong"),
+    true,
+  );
+
+  const excludeGd = selectPracticeQueue(pool, {
+    mode: "timed",
+    courseKey: "shuliang",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    examScope: "exclude",
+    examTag: "guangdong",
+    size: 10,
+    seed: 1,
+  });
+  assert.deepEqual(
+    excludeGd.map((item) => item.question.id),
+    ["orig-1"],
+  );
+
+  // 2023 年套卷按「乡镇卷先、县级增补后」顺序排列
+  const year2023 = selectPracticeQueue(pool, {
+    mode: "timed",
+    courseKey: "shuliang",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    examScope: "only",
+    examTag: "guangdong",
+    examYear: 2023,
+    size: 20,
+    seed: 1,
+  });
+  assert.deepEqual(
+    year2023.map((item) => item.question.id),
+    ["gd-2023-xz-40", "gd-2023-xj-31"],
+  );
 });

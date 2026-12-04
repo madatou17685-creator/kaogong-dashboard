@@ -1,5 +1,6 @@
 import {
   clampPracticeSize,
+  type PracticeExamScope,
   type PracticeMode,
 } from "@/lib/practice-engine";
 import { buildPracticeQueue } from "@/lib/queries/tutorial-practice";
@@ -13,6 +14,7 @@ const VALID_MODES = new Set<PracticeMode>([
   "timed",
   "error-tag",
 ]);
+const VALID_SCOPES = new Set<PracticeExamScope>(["all", "only", "exclude"]);
 
 /**
  * 按需组卷只读 API（绝不触发空 learning.db 创建，绝不一次返回全站 1,425 题）
@@ -43,6 +45,19 @@ export async function GET(request: Request): Promise<Response> {
       url.searchParams.get("favoritesOnly") === "1" ||
       url.searchParams.get("favoritesOnly") === "true";
     const size = clampPracticeSize(url.searchParams.get("size"), 10);
+    const rawScope = url.searchParams.get("examScope")?.trim() ?? "all";
+    const examScope: PracticeExamScope = VALID_SCOPES.has(
+      rawScope as PracticeExamScope,
+    )
+      ? (rawScope as PracticeExamScope)
+      : "all";
+    const examTag = url.searchParams.get("examTag")?.trim() || null;
+    const rawExamYear = url.searchParams.get("examYear");
+    const parsedExamYear = rawExamYear ? Number(rawExamYear) : NaN;
+    const examYear =
+      Number.isInteger(parsedExamYear) && parsedExamYear >= 2000
+        ? parsedExamYear
+        : null;
     const rawSeed = url.searchParams.get("seed");
     const parsedSeed = rawSeed ? Number(rawSeed) : NaN;
     const seed = Number.isFinite(parsedSeed) ? parsedSeed : Date.now();
@@ -55,6 +70,9 @@ export async function GET(request: Request): Promise<Response> {
       onlyFourOption,
       includeScheduled,
       favoritesOnly,
+      examScope,
+      examTag,
+      examYear,
       size,
       seed,
     });

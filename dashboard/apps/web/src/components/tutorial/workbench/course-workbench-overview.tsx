@@ -19,7 +19,8 @@ import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import type { CourseWorkbenchData } from "@/lib/queries/tutorial-workbench-core";
 
-type ViewFilter = "chapters" | "weak" | "due" | "unmastered";
+type ViewFilter = "chapters" | "exam" | "weak" | "due" | "unmastered";
+type CourseExamScope = "all" | "only" | "exclude";
 
 function StatusBadge({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
@@ -54,7 +55,15 @@ export function CourseWorkbenchOverview({
   const { manifest, snapshot, diagnosticOverall, diagnosticsByPath, dueCount } =
     data;
   const [view, setView] = useState<ViewFilter>("chapters");
+  const [examScope, setExamScope] = useState<CourseExamScope>("all");
   const [showSource, setShowSource] = useState(false);
+
+  const primaryExamEntry = useMemo(() => {
+    const entries = Object.entries(manifest.examTagCounts ?? {});
+    if (entries.length === 0) return null;
+    const [tag, info] = entries[0]!;
+    return { tag, ...info };
+  }, [manifest.examTagCounts]);
 
   const now = Date.now();
 
@@ -130,40 +139,76 @@ export function CourseWorkbenchOverview({
     ).length;
     const totalAnswered = lessonRows.reduce((s, l) => s + l.answered, 0);
     const totalCorrect = lessonRows.reduce((s, l) => s + l.correct, 0);
+
+    const examRows = primaryExamEntry
+      ? lessonRows.filter((l) => l.examTag === primaryExamEntry.tag)
+      : [];
+    const examMastered = examRows.filter((l) => l.status === "mastered").length;
+    const examAnswered = examRows.reduce((s, l) => s + l.answered, 0);
+    const examCorrect = examRows.reduce((s, l) => s + l.correct, 0);
+    const examTotalQuestions = examRows.reduce(
+      (s, l) => s + l.questionCount,
+      0,
+    );
+
     return {
       mastered,
       methodsRead,
       totalAnswered,
       accuracyPct:
         totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : null,
+      examLessons: examRows.length,
+      examMastered,
+      examTotalQuestions,
+      examAnswered,
+      examAccuracyPct:
+        examAnswered > 0 ? (examCorrect / examAnswered) * 100 : null,
     };
-  }, [lessonRows]);
+  }, [lessonRows, primaryExamEntry]);
+
+  const scopedLessonRows = useMemo(() => {
+    if (!primaryExamEntry || examScope === "all") return lessonRows;
+    if (examScope === "only") {
+      return lessonRows.filter((l) => l.examTag === primaryExamEntry.tag);
+    }
+    return lessonRows.filter((l) => l.examTag !== primaryExamEntry.tag);
+  }, [examScope, lessonRows, primaryExamEntry]);
 
   const chapters = useMemo(() => {
     const map = new Map<string, typeof lessonRows>();
-    for (const row of lessonRows) {
+    for (const row of scopedLessonRows) {
       const key = row.chapterTitle ?? "课程讲义";
       const list = map.get(key) ?? [];
       list.push(row);
       map.set(key, list);
     }
-    return [...map.entries()].map(([title, items]) => ({ title, items }));
-  }, [lessonRows]);
+    return [...map.entries()].map(([title, items]) => ({
+      title,
+      items,
+      examTagLabel:
+        items.every((item) => Boolean(item.examTagLabel)) && items[0]?.examTagLabel
+          ? items[0].examTagLabel
+          : null,
+    }));
+  }, [scopedLessonRows]);
 
   const filteredList = useMemo(() => {
+    if (view === "exam" && primaryExamEntry) {
+      return lessonRows.filter((l) => l.examTag === primaryExamEntry.tag);
+    }
     if (view === "weak") {
-      return [...lessonRows].sort(
+      return [...scopedLessonRows].sort(
         (a, b) => b.maxGapPt - a.maxGapPt || a.order - b.order,
       );
     }
     if (view === "due") {
-      return lessonRows.filter((l) => l.due > 0);
+      return scopedLessonRows.filter((l) => l.due > 0);
     }
     if (view === "unmastered") {
-      return lessonRows.filter((l) => l.status !== "mastered");
+      return scopedLessonRows.filter((l) => l.status !== "mastered");
     }
-    return lessonRows;
-  }, [lessonRows, view]);
+    return scopedLessonRows;
+  }, [lessonRows, primaryExamEntry, scopedLessonRows, view]);
 
   const activeLessonId =
     snapshot.lastLessonId &&
@@ -201,6 +246,14 @@ export function CourseWorkbenchOverview({
             >
               题型秒判
             </Link>
+            {primaryExamEntry ? (
+              <Link
+                href={`/tutorials/practice?mode=timed&course=${manifest.courseKey}&examScope=only&examTag=${primaryExamEntry.tag}`}
+                className="tap-control inline-flex items-center gap-1.5 rounded-control border border-mark/40 bg-mark-soft px-3 py-1.5 text-xs font-medium text-mark transition-colors hover:border-mark"
+              >
+                专刷{primaryExamEntry.label}
+              </Link>
+            ) : null}
             {manifest.capabilities.externalDrillHref &&
             !manifest.capabilities.externalDrillHref.startsWith(
               "/tutorials/practice",
@@ -256,26 +309,54 @@ export function CourseWorkbenchOverview({
         <div className="rounded-card border border-line bg-surface p-4">
           <p className="text-2xs text-subtle">课节掌握（learning.db）</p>
           <p className="mt-1 font-mono text-2xl font-medium num text-ink">
-            {stats.mastered}
+            {view === "exam" && primaryExamEntry ? stats.examMastered : stats.mastered}
             <span className="ml-1 text-sm font-normal text-subtle">
-              / {manifest.totals.lessons} 节过关
+              /{" "}
+              {view === "exam" && primaryExamEntry
+                ? stats.examLessons
+                : manifest.totals.lessons}{" "}
+              节过关
             </span>
           </p>
           <p className="mt-1 font-mono text-2xs num text-muted">
             已学方法 {stats.methodsRead} 节 · 盲测 ≥80% 自动过关
+            {primaryExamEntry && view !== "exam" ? (
+              <span>
+                {" "}
+                · {primaryExamEntry.label} {stats.examMastered}/{stats.examLessons} 节
+              </span>
+            ) : null}
           </p>
         </div>
 
         <div className="rounded-card border border-line bg-surface p-4">
-          <p className="text-2xs text-subtle">本课做题正确率</p>
+          <p className="text-2xs text-subtle">
+            {view === "exam" && primaryExamEntry
+              ? `${primaryExamEntry.label}正确率`
+              : "本课做题正确率"}
+          </p>
           <p className="mt-1 font-mono text-2xl font-medium num text-ink">
-            {stats.accuracyPct !== null
-              ? `${stats.accuracyPct.toFixed(1)}%`
-              : "—"}
+            {view === "exam" && primaryExamEntry
+              ? stats.examAccuracyPct !== null
+                ? `${stats.examAccuracyPct.toFixed(1)}%`
+                : "—"
+              : stats.accuracyPct !== null
+                ? `${stats.accuracyPct.toFixed(1)}%`
+                : "—"}
           </p>
           <p className="mt-1 font-mono text-2xs num text-muted">
-            当前已答 {stats.totalAnswered} / {manifest.totals.practiceQuestions} 题
+            {view === "exam" && primaryExamEntry
+              ? `当前已答 ${stats.examAnswered} / ${stats.examTotalQuestions} 题`
+              : `当前已答 ${stats.totalAnswered} / ${manifest.totals.practiceQuestions} 题`}
           </p>
+          {primaryExamEntry && view !== "exam" ? (
+            <p className="mt-0.5 font-mono text-2xs num text-mark">
+              {primaryExamEntry.label} {stats.examAnswered}/{stats.examTotalQuestions} 题 ·{" "}
+              {stats.examAccuracyPct !== null
+                ? `正确率 ${stats.examAccuracyPct.toFixed(1)}%`
+                : "未作答"}
+            </p>
+          ) : null}
         </div>
 
         <div className="rounded-card border border-line bg-surface p-4">
@@ -313,6 +394,15 @@ export function CourseWorkbenchOverview({
           {(
             [
               ["chapters", "按章节目录", Layers],
+              ...(primaryExamEntry
+                ? ([
+                    [
+                      "exam",
+                      `${primaryExamEntry.label} (${primaryExamEntry.questions}题)`,
+                      null,
+                    ],
+                  ] as const)
+                : []),
               ["weak", "按粉笔缺口排序", null],
               ["due", `待复习课节 (${lessonRows.filter((l) => l.due > 0).length})`, Clock],
               ["unmastered", "未过关课节", null],
@@ -336,14 +426,85 @@ export function CourseWorkbenchOverview({
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowSource((v) => !v)}
-          className="text-2xs text-subtle hover:text-ink"
-        >
-          {showSource ? "收起内容说明" : "课程题源说明"}
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {primaryExamEntry && view !== "exam" ? (
+            <div className="flex items-center gap-1 rounded-control border border-line bg-surface-2/60 p-0.5 text-2xs">
+              {(
+                [
+                  ["all", "全部"],
+                  ["only", `仅${primaryExamEntry.label}`],
+                  ["exclude", "仅小P原课"],
+                ] as const
+              ).map(([scopeId, label]) => (
+                <button
+                  key={scopeId}
+                  type="button"
+                  aria-pressed={examScope === scopeId}
+                  onClick={() => setExamScope(scopeId)}
+                  className={cn(
+                    "rounded-[4px] px-2 py-1 transition-colors",
+                    examScope === scopeId
+                      ? "bg-surface font-medium text-ink"
+                      : "text-muted hover:text-ink",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => setShowSource((v) => !v)}
+            className="text-2xs text-subtle hover:text-ink"
+          >
+            {showSource ? "收起内容说明" : "课程题源说明"}
+          </button>
+        </div>
       </div>
+
+      {view === "exam" && primaryExamEntry ? (
+        <section className="rounded-card border border-mark/35 bg-mark-soft/30 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium text-mark">
+                {primaryExamEntry.label}专区 · 独立分型刷题与套卷模考
+              </p>
+              <p className="mt-1 font-mono text-2xs num text-muted">
+                已过关 {stats.examMastered}/{stats.examLessons} 节 · 已答{" "}
+                {stats.examAnswered}/{stats.examTotalQuestions} 题 · 正确率{" "}
+                {stats.examAccuracyPct !== null
+                  ? `${stats.examAccuracyPct.toFixed(1)}%`
+                  : "—"}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/tutorials/practice?mode=timed&course=${manifest.courseKey}&examScope=only&examTag=${primaryExamEntry.tag}`}
+                className="rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink hover:bg-accent-strong"
+              >
+                随机专刷{primaryExamEntry.label}
+              </Link>
+              <Link
+                href={`/tutorials/practice?mode=recognize&course=${manifest.courseKey}&examScope=only&examTag=${primaryExamEntry.tag}`}
+                className="rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink hover:border-line-strong"
+              >
+                {primaryExamEntry.label}题型秒判
+              </Link>
+              {primaryExamEntry.years.map((yr) => (
+                <Link
+                  key={yr}
+                  href={`/tutorials/practice?mode=timed&course=${manifest.courseKey}&examScope=only&examTag=${primaryExamEntry.tag}&examYear=${yr}`}
+                  className="rounded-control border border-line bg-surface px-2.5 py-1.5 font-mono text-2xs num text-ink hover:border-mark hover:text-mark"
+                >
+                  {yr} 卷
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {showSource ? (
         <div className="rounded-control border border-line bg-surface-2/60 p-3.5 text-xs leading-6 text-muted">
@@ -369,7 +530,14 @@ export function CourseWorkbenchOverview({
                 className="rounded-card border border-line bg-surface"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-ink hover:bg-surface-2/40">
-                  <span>{chapter.title}</span>
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span>{chapter.title}</span>
+                    {chapter.examTagLabel ? (
+                      <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                        {chapter.examTagLabel}
+                      </span>
+                    ) : null}
+                  </span>
                   <span className="font-mono text-2xs num text-subtle">
                     {masteredInChap}/{chapter.items.length} 节过关
                   </span>
@@ -384,6 +552,11 @@ export function CourseWorkbenchOverview({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <StatusBadge status={row.status} />
+                            {row.examTagLabel ? (
+                              <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                                {row.examTagLabel}
+                              </span>
+                            ) : null}
                             <span className="truncate text-sm font-medium text-ink">
                               {row.title}
                             </span>
@@ -442,6 +615,11 @@ export function CourseWorkbenchOverview({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={row.status} />
+                    {row.examTagLabel ? (
+                      <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                        {row.examTagLabel}
+                      </span>
+                    ) : null}
                     <span className="truncate text-sm font-medium text-ink">
                       {row.title}
                     </span>
@@ -461,7 +639,9 @@ export function CourseWorkbenchOverview({
                   </p>
                 </div>
                 <span className="font-mono text-2xs num text-accent">
-                  去学习 ({row.answered}/{row.questionCount}) →
+                  {row.questionCount > 0
+                    ? `去学习 (${row.answered}/${row.questionCount}) →`
+                    : "考情地图 →"}
                 </span>
               </Link>
             </li>

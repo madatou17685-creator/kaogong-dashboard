@@ -10,6 +10,7 @@
 import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
 
 export type PracticeMode = "due" | "recognize" | "weak" | "timed" | "error-tag";
+export type PracticeExamScope = "all" | "only" | "exclude";
 
 export interface RecognitionCategory {
   key: string;
@@ -25,6 +26,9 @@ export interface PracticeQueueFilter {
   onlyFourOption: boolean;
   includeScheduled: boolean;
   favoritesOnly: boolean;
+  examScope?: PracticeExamScope;
+  examTag?: string | null;
+  examYear?: number | null;
   size: number;
   seed?: number;
 }
@@ -184,6 +188,17 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "kt-biology", label: "细胞代谢、生态食物网与遗传", hint: "反射需神经系统；大棚夜降温减呼吸；食物链起于生产者无分解者；伴X显性男患母女必患" },
     { key: "kt-geography", label: "等高线、地球运动与大气锋面", hint: "凸低为脊、凸高为谷；太阳直射半球昼长夜短；锋面暖上冷下；风从高压吹低压（北右偏）" },
   ],
+  shutui: [
+    { key: "st-basic", label: "基础数列与特殊兜底", hint: "一眼等比/质合/对称周期；常规全失效查因式乘积、3 的倍数整除与奇偶交替" },
+    { key: "st-multi-diff", label: "多级作差与正负交替", hint: "单向平缓递增/减先作 1–2 次差；平缓交替查负公比等比差或三项循环周期差" },
+    { key: "st-multi-quot-sum", label: "作商、作和与作积数列", hint: "阶梯整倍看作商；正负震荡起伏先作和；含 0/1 简单分数无果试相邻作积" },
+    { key: "st-recurrence", label: "递推数列（一/二/三阶）", hint: "圈出最大项反推前 1–3 项关系（倍增修正 / 两项和修正 / 三项加权）" },
+    { key: "st-power", label: "幂次与负幂次修正", hint: "陡增贴近平方/立方（避开 1 先拆唯一项），整数突现分数立刻想负指数 a⁻¹" },
+    { key: "st-group", label: "分组数列（奇偶/相邻/小数）", hint: "≥7 项或双括号先分奇偶；有小数/根式/幂次符拆两边；8/9/12 项试二二三三四四" },
+    { key: "st-fraction", label: "分数数列（反约分/通分/作差）", hint: "先试通分/约分，起伏卡区间反约分；分母暴涨走联动递推；含大质数直接「分子−分母」" },
+    { key: "st-mechanical", label: "机械拆分（数位内部/外部/移位）", hint: "多位数忽大忽小：各位求和/对半劈/截首位，以及首位移位、前缀递推配末位周期" },
+    { key: "st-graphic", label: "图形数阵（表格与圆圈三角）", hint: "表格先盯特殊小数/幂次或自然数正交线；圆圈三角有中心凑中心、无中心找对角" },
+  ],
 };
 
 function findCategory(
@@ -325,6 +340,13 @@ export function resolveRecognitionCategory(input: {
       }
       if (lessonId.startsWith("shuliang-c17-") || lessonId.startsWith("shuliang-c18-"))
         return findCategory(courseKey, "sl-special-series");
+      if (lessonId === "shuliang-c19-p1") return findCategory(courseKey, "sl-eq");
+      if (lessonId === "shuliang-c19-p2") return findCategory(courseKey, "sl-profit");
+      if (lessonId === "shuliang-c19-p3") return findCategory(courseKey, "sl-work");
+      if (lessonId === "shuliang-c19-p4") return findCategory(courseKey, "sl-travel");
+      if (lessonId === "shuliang-c19-p5") return findCategory(courseKey, "sl-extreme");
+      if (lessonId === "shuliang-c19-p6") return findCategory(courseKey, "sl-perm");
+      if (lessonId === "shuliang-c19-p7") return findCategory(courseKey, "sl-geo");
       if (ch.includes("第十四讲") || ch.includes("第十五讲") || ch.includes("第十六讲"))
         return findCategory(courseKey, "sl-geo");
       if (ch.includes("第十七讲") || ch.includes("第十八讲"))
@@ -433,6 +455,27 @@ export function resolveRecognitionCategory(input: {
       if (lessonId.startsWith("ketui-c5")) return findCategory(courseKey, "kt-biology");
       if (lessonId.startsWith("ketui-c6")) return findCategory(courseKey, "kt-geography");
       return findCategory(courseKey, "kt-force-newton");
+    }
+
+    case "shutui": {
+      if (lessonId === "shutui-c1-p2" || lessonId === "shutui-c4-p2") {
+        return findCategory(courseKey, "st-basic");
+      }
+      if (lessonId === "shutui-c2-p1") return findCategory(courseKey, "st-multi-diff");
+      if (lessonId === "shutui-c2-p2") return findCategory(courseKey, "st-multi-quot-sum");
+      if (lessonId === "shutui-c2-p3") return findCategory(courseKey, "st-recurrence");
+      if (lessonId === "shutui-c2-p4") return findCategory(courseKey, "st-power");
+      if (lessonId === "shutui-c3-p1" || lessonId === "shutui-c3-p2") {
+        return findCategory(courseKey, "st-group");
+      }
+      if (lessonId === "shutui-c3-p3" || lessonId === "shutui-c3-p4") {
+        return findCategory(courseKey, "st-fraction");
+      }
+      if (lessonId === "shutui-c3-p5" || lessonId === "shutui-c3-p6") {
+        return findCategory(courseKey, "st-mechanical");
+      }
+      if (lessonId === "shutui-c4-p1") return findCategory(courseKey, "st-graphic");
+      return findCategory(courseKey, "st-mechanical");
     }
 
     default:
@@ -559,6 +602,15 @@ function weakGapBucket(c: PracticeCandidate): number {
   return Math.round(c.maxGapPt * 20);
 }
 
+function extractPaperOrder(candidate: PracticeCandidate): number {
+  const paper = candidate.question.examPaper ?? "";
+  // 先主卷/乡镇卷，再县级卷增补
+  const trackWeight = paper.includes("县级") ? 1000 : 0;
+  const match = /第\s*(\d+)\s*题/u.exec(candidate.question.sourceLabel);
+  const qNum = match ? Number(match[1]) : 999;
+  return trackWeight + qNum;
+}
+
 /**
  * 纯函数组卷入口：根据 5 种模式与过滤条件从候选全池组装本次练习题包。
  */
@@ -568,6 +620,12 @@ export function selectPracticeQueue(
 ): PracticeQueueItem[] {
   const size = Math.min(40, Math.max(1, Math.round(filter.size || 10)));
   const rng = createRng(filter.seed ?? Date.now());
+  const examScope = filter.examScope ?? "all";
+  const examTag = filter.examTag ?? null;
+  const examYear =
+    typeof filter.examYear === "number" && Number.isFinite(filter.examYear)
+      ? filter.examYear
+      : null;
 
   const baseFiltered = candidates.filter((item) => {
     if (
@@ -588,6 +646,14 @@ export function selectPracticeQueue(
     if (filter.errorTag) {
       const tags = item.progress?.errorTags ?? [];
       if (!tags.includes(filter.errorTag)) return false;
+    }
+    if (examScope === "only" && examTag) {
+      if (item.question.examTag !== examTag) return false;
+    } else if (examScope === "exclude" && examTag) {
+      if (item.question.examTag === examTag) return false;
+    }
+    if (examYear !== null && item.question.examYear !== examYear) {
+      return false;
     }
     return true;
   });
@@ -654,7 +720,13 @@ export function selectPracticeQueue(
     return picked.map((item) => toQueueItem(item));
   }
 
-  // timed（专项/限时小测）：跨章节均衡抽样
+  // timed（专项/限时小测）：若指定年份套卷，按原卷顺序组卷；否则跨章节均衡抽样
+  if (examYear !== null) {
+    const ordered = [...baseFiltered].sort(
+      (a, b) => extractPaperOrder(a) - extractPaperOrder(b),
+    );
+    return ordered.slice(0, size).map((item) => toQueueItem(item));
+  }
   const picked = sampleBalancedByCategory(baseFiltered, size, rng);
   return picked.map((item) => toQueueItem(item));
 }

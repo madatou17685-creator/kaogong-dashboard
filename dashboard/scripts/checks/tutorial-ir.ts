@@ -4,6 +4,7 @@ import {
   DASHBOARD_ROOT,
   KETUI_KEYPOINTS,
   LEIBI_KEYPOINTS,
+  SHUTUI_KEYPOINTS,
   YITUOWU_KEYPOINTS,
   getTutorialDefinition,
   resolveKeypointTutorialLink,
@@ -93,13 +94,13 @@ export const irGroup: CheckGroup = {
   checks: [
     {
       id: "IR-01",
-      name: "全部 10 门行测课 IR 产物落盘完整可读",
+      name: "全部 11 门行测课 IR 产物落盘完整可读",
       run: async () => {
         const keys = listXingceCourseKeys();
-        if (keys.length !== 10) {
+        if (keys.length !== 11) {
           return {
             ok: false,
-            detail: `行测课程数=${keys.length}，期望 10（${keys.join(", ")}）`,
+            detail: `行测课程数=${keys.length}，期望 11（${keys.join(", ")}）`,
           };
         }
         const problems: string[] = [];
@@ -141,7 +142,7 @@ export const irGroup: CheckGroup = {
           ok: problems.length === 0,
           detail:
             problems.length === 0
-              ? `7 门行测课落盘 ${totalLessons} 节 / ${totalQuestions} 题`
+              ? `11 门行测课落盘 ${totalLessons} 节 / ${totalQuestions} 题`
               : problems.slice(0, 5).join("；"),
           ...(problems.length > 0 ? { repro: "npm run tutorial:ir" } : {}),
         };
@@ -384,7 +385,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-11",
-      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（313/313 讲）",
+      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（327/327 讲）",
       run: async () => {
         const courses = loadAllLessons();
         const bad: string[] = [];
@@ -393,6 +394,7 @@ export const irGroup: CheckGroup = {
         let ytwCh4Covered = 0;
         let leibiCovered = 0;
         let ketuiCovered = 0;
+        let shutuiCovered = 0;
         const synthCounts: Record<string, { covered: number; expected: number }> = {
           shuliang: { covered: 0, expected: 0 },
           xingshi: { covered: 0, expected: 0 },
@@ -423,6 +425,7 @@ export const irGroup: CheckGroup = {
             if (key === "dingyi" && worked.length > 0) dingyiCovered += 1;
             if (key === "leibi" && worked.length > 0) leibiCovered += 1;
             if (key === "ketui" && worked.length > 0) ketuiCovered += 1;
+            if (key === "shutui" && worked.length > 0) shutuiCovered += 1;
             if (
               key === "yituowu" &&
               lesson.lessonId.startsWith("yituowu-c4-") &&
@@ -431,7 +434,7 @@ export const irGroup: CheckGroup = {
               ytwCh4Covered += 1;
             }
             const bucket = synthCounts[key];
-            if (bucket && lesson.practiceQuestions.length > 0) {
+            if (bucket && lesson.practiceQuestions.length > 0 && !lesson.examTag) {
               bucket.expected += 1;
               if (worked.length > 0) {
                 bucket.covered += 1;
@@ -450,6 +453,7 @@ export const irGroup: CheckGroup = {
           ytwCh4Covered +
           leibiCovered +
           ketuiCovered +
+          shutuiCovered +
           Object.values(synthCounts).reduce((acc, s) => acc + s.covered, 0);
         const ok =
           bad.length === 0 &&
@@ -457,13 +461,14 @@ export const irGroup: CheckGroup = {
           ytwCh4Covered === 4 &&
           leibiCovered === 10 &&
           ketuiCovered === 14 &&
+          shutuiCovered === 14 &&
           allSynthCovered &&
-          totalCovered === 313;
+          totalCovered === 327;
         return {
           ok,
           detail:
             bad.length === 0
-              ? `313/313 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
+              ? `327/327 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
               : bad.slice(0, 5).join("；"),
         };
       },
@@ -1343,6 +1348,209 @@ export const ketuiGroup: CheckGroup = {
         const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
         const combinedRe = new RegExp(
           `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|我（AI）`,
+          "iu",
+        );
+        const hits: string[] = [];
+        for (const file of files) {
+          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as unknown;
+          scanJsonText(parsed, file, hits, combinedRe);
+        }
+        return {
+          ok: files.length === 14 && hits.length === 0,
+          detail:
+            hits.length === 0
+              ? `${files.length} 个页面 JSON 0 处违规文案`
+              : hits.slice(0, 5).join("；"),
+        };
+      },
+    },
+  ],
+};
+
+export const shutuiGroup: CheckGroup = {
+  prefix: "ST",
+  label: "数量关系 · 数字推理（广东省考突破）（shutui）",
+  checks: [
+    {
+      id: "ST-01",
+      name: "content/shutui 14 讲 / 82 题结构完整并通过通用校验（0 unknown / 0 missingAssets）",
+      run: async () => {
+        const def = getTutorialDefinition("shutui");
+        if (!def) return { ok: false, detail: "registry 未注册 shutui" };
+        const dir = tutorialContentDir(def);
+        const verified = verifyTutorial({ contentDir: dir });
+        const failed = verified.checks.filter((c) => !c.ok);
+        const ok =
+          verified.ok &&
+          verified.counts.pages === 14 &&
+          verified.counts.questions === 82 &&
+          verified.counts.unknownBlocks === 0 &&
+          verified.missingAssets === 0;
+        return {
+          ok,
+          detail: ok
+            ? `14 讲 / 82 题 / unknown=0 / missingAssets=0`
+            : failed.map((c) => `${c.id}:${c.detail}`).join("；") ||
+              `pages=${verified.counts.pages}, questions=${verified.counts.questions}, missing=${verified.missingAssets}`,
+          ...(!ok ? { repro: "npm run tutorial:build:shutui" } : {}),
+        };
+      },
+    },
+    {
+      id: "ST-02",
+      name: "SHUTUI_KEYPOINTS 覆盖 data/fenbi.db 全部 13 条「数量关系 > 数字推理」考点路径",
+      run: async () => {
+        const paths = [...new Set(Object.values(SHUTUI_KEYPOINTS).flat())];
+        if (paths.length !== 13) {
+          return { ok: false, detail: `shutui 映射路径 ${paths.length} 条，期望 13` };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const allCatalog = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path LIKE '数量关系 > 数字推理%'`,
+            )
+            .all() as Array<{ path: string }>;
+          const catalogSet = new Set(allCatalog.map((r) => r.path));
+          const missing = [...catalogSet].filter((p) => !paths.includes(p));
+          const phantom = paths.filter((p) => !catalogSet.has(p));
+          return {
+            ok: missing.length === 0 && phantom.length === 0,
+            detail:
+              missing.length === 0 && phantom.length === 0
+                ? `13/13 节点精确覆盖真实 keypoint_catalog`
+                : `缺失=${missing.join(",")}; 虚构=${phantom.join(",")}`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "ST-03",
+      name: "82 道题 100% 标为真题、4 选项、328/328 选项诊断极性一致且含 12 张可读 SVG 示意图",
+      run: async () => {
+        const manifest = loadCourseManifestIR("shutui", DASHBOARD_ROOT);
+        if (!manifest || manifest.lessons.length !== 14) {
+          return {
+            ok: false,
+            detail: `lessons=${manifest?.lessons.length ?? 0}，期望 14`,
+          };
+        }
+        let opts = 0;
+        let noted = 0;
+        let svgQuestions = 0;
+        const bad: string[] = [];
+        const assetsDir = path.join(DASHBOARD_ROOT, "content", "shutui", "assets");
+        const assetFiles = existsSync(assetsDir)
+          ? readdirSync(assetsDir).filter((f) => /^[a-f0-9]{64}\.svg$/u.test(f))
+          : [];
+
+        for (const item of manifest.lessons) {
+          const lesson = loadLessonIR("shutui", item.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`missing:${item.lessonId}`);
+            continue;
+          }
+          for (const q of lesson.practiceQuestions) {
+            if (!q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 true`);
+            if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
+            if (q.stemMedia) {
+              svgQuestions += 1;
+              const name = path.basename(q.stemMedia.src);
+              if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
+                bad.push(`${q.id}: 非法 SVG 文件名 ${name}`);
+              } else if (!existsSync(path.join(assetsDir, name))) {
+                bad.push(`${q.id}: 缺少 SVG 文件 ${name}`);
+              }
+            }
+            for (const o of q.options) {
+              opts += 1;
+              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
+              if (txt.length > 0) noted += 1;
+              const exp = o.key === q.answer ? "positive" : "negative";
+              if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
+            }
+          }
+        }
+
+        const ok =
+          bad.length === 0 &&
+          opts === 328 &&
+          noted === 328 &&
+          svgQuestions === 10 &&
+          assetFiles.length === 12;
+        return {
+          ok,
+          detail: ok
+            ? `82 题 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 题配图 + ${assetFiles.length} 张 SVG 就绪`
+            : bad.slice(0, 5).join("；") ||
+              `opts=${opts}, noted=${noted}, svgQ=${svgQuestions}, assets=${assetFiles.length}`,
+        };
+      },
+    },
+    {
+      id: "ST-04",
+      name: "keypoint-links 将「数量关系 > 数字推理」及全部 12 个叶子考点优先直连 shutui",
+      run: async () => {
+        const checks: Array<[string, string]> = [
+          ["数量关系 > 数字推理", "shutui-c1-p1"],
+          ["数量关系 > 数字推理 > 基础数列", "shutui-c1-p2"],
+          ["数量关系 > 数字推理 > 多级数列", "shutui-c2-p1"],
+          ["数量关系 > 数字推理 > 作商数列", "shutui-c2-p2"],
+          ["数量关系 > 数字推理 > 作和作积数列", "shutui-c2-p2"],
+          ["数量关系 > 数字推理 > 递推数列", "shutui-c2-p3"],
+          ["数量关系 > 数字推理 > 幂次数列", "shutui-c2-p4"],
+          ["数量关系 > 数字推理 > 多重数列", "shutui-c3-p1"],
+          ["数量关系 > 数字推理 > 分数数列", "shutui-c3-p3"],
+          ["数量关系 > 数字推理 > 机械划分", "shutui-c3-p5"],
+          ["数量关系 > 数字推理 > 图形数阵", "shutui-c4-p1"],
+          ["数量关系 > 数字推理 > 因数分解数列", "shutui-c4-p2"],
+          ["数量关系 > 数字推理 > 数字推理-其他", "shutui-c4-p2"],
+        ];
+        const bad: string[] = [];
+        for (const [kp, pageId] of checks) {
+          const hit = resolveKeypointTutorialLink(kp);
+          if (!hit || hit.courseKey !== "shutui" || hit.pageId !== pageId) {
+            bad.push(`${kp} -> ${hit?.courseKey ?? "null"}/${hit?.pageId ?? "null"}`);
+          }
+        }
+        return {
+          ok: bad.length === 0,
+          detail: bad.length === 0 ? `${checks.length}/${checks.length} 考点精确链接 shutui` : bad.join("；"),
+        };
+      },
+    },
+    {
+      id: "ST-05",
+      name: "shutui 识别训练分类（9 类）与速查手册（4 节）齐全有效",
+      run: async () => {
+        const cats = COURSE_RECOGNITION_CATEGORIES.shutui ?? [];
+        const sections = getTutorialCheatsheet("shutui");
+        const nonEmpty = sections.every(
+          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
+        );
+        return {
+          ok: cats.length === 9 && sections.length === 4 && nonEmpty,
+          detail: `recognitionCats=${cats.length}, cheatsheetSections=${sections.length}, nonEmpty=${nonEmpty}`,
+        };
+      },
+    },
+    {
+      id: "ST-06",
+      name: "content/shutui/pages/*.json 零占位符、零内部编号泄漏、零营销与草稿口吻",
+      run: async () => {
+        const pagesDir = path.join(DASHBOARD_ROOT, "content", "shutui", "pages");
+        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
+        const combinedRe = new RegExp(
+          `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|我（AI）|南陈北侯|红薯|公众号|微信|线下冲刺班|陈默`,
           "iu",
         );
         const hits: string[] = [];

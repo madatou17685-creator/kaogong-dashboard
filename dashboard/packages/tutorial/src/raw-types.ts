@@ -522,6 +522,18 @@ export interface RawExampleRevealBlock extends RawBlockBase {
   sudokuSpec?: RawSudokuSpec;
   /** 题级识别模型键（覆盖课节级映射） */
   recognitionCategoryKey?: string;
+  /** 真题专题标签（如 "guangdong"） */
+  examTag?: string;
+  /** 真题专题展示名（如 "广东真题"） */
+  examTagLabel?: string;
+  /** 真题年份（如 2026） */
+  examYear?: number;
+  /** 真题卷别（如 "2023 乡镇卷"） */
+  examPaper?: string;
+  /** 关联回看方法页 ID（如 "shuliang-c15-p3"） */
+  relatedLessonId?: string;
+  /** 关联回看方法标题（如 "第十五讲 · 蝴蝶定理"） */
+  relatedMethodLabel?: string;
   stem: string | RawRichParagraph;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;
@@ -1082,6 +1094,10 @@ export interface RawPage {
     title?: string;
     items: RawSectionNavItem[];
   };
+  /** 真题专题标签（如 "guangdong"），整节归属专题时设置 */
+  examTag?: string;
+  /** 真题专题展示名（如 "广东真题"） */
+  examTagLabel?: string;
   blocks: RawBlock[];
 }
 

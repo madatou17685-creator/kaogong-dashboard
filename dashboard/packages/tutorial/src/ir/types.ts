@@ -230,6 +230,12 @@ export interface PracticeQuestionIR {
   materialGroup?: MaterialGroupIR;
   sudokuSpec?: SudokuSpecIR;
   recognitionCategoryKey?: string;
+  examTag?: string;
+  examTagLabel?: string;
+  examYear?: number;
+  examPaper?: string;
+  relatedLessonId?: string;
+  relatedMethodLabel?: string;
 }
 
 export interface PracticeGroupIR {
@@ -286,6 +292,8 @@ export interface LessonIR {
   practiceQuestions: PracticeQuestionIR[];
   practiceGroups: PracticeGroupIR[];
   sourcePages: SourcePageRefIR[];
+  examTag?: string;
+  examTagLabel?: string;
   cleaning: LessonCleaningStats;
 }
 
@@ -300,6 +308,8 @@ export interface CourseLessonSummaryIR {
   questionCount: number;
   practiceGroupCount: number;
   sourcePageCount: number;
+  examTag?: string;
+  examTagLabel?: string;
 }
 
 export interface CourseCapabilitiesIR {
@@ -323,6 +333,10 @@ export interface CourseManifestIR {
   sourceNote?: string;
   capabilities: CourseCapabilitiesIR;
   lessons: CourseLessonSummaryIR[];
+  examTagCounts?: Record<
+    string,
+    { label: string; lessons: number; questions: number; years: number[] }
+  >;
   totals: {
     lessons: number;
     teachBlocks: number;

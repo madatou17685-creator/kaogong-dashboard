@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { PracticeHub } from "@/components/tutorial/workbench/practice-hub";
-import type { PracticeMode } from "@/lib/practice-engine";
+import type { PracticeExamScope, PracticeMode } from "@/lib/practice-engine";
 import { loadPracticeHomeData } from "@/lib/queries/tutorial-practice";
 
 export const metadata: Metadata = {
@@ -17,6 +17,7 @@ const MODES = new Set<PracticeMode>([
   "timed",
   "error-tag",
 ]);
+const SCOPES = new Set<PracticeExamScope>(["all", "only", "exclude"]);
 
 function readString(v: string | string[] | undefined): string | null {
   return typeof v === "string" && v.trim().length > 0 ? v.trim() : null;
@@ -49,10 +50,27 @@ export default async function TutorialPracticePage({
 
   const initialErrorTag = readString(params.errorTag);
   const initialFavoritesOnly = readString(params.favorites) === "1";
+  const rawScope = readString(params.examScope);
+  const initialExamScope: PracticeExamScope =
+    rawScope && SCOPES.has(rawScope as PracticeExamScope)
+      ? (rawScope as PracticeExamScope)
+      : "all";
+  const initialExamTag = readString(params.examTag);
+  const rawExamYear = readString(params.examYear);
+  const parsedExamYear = rawExamYear ? Number(rawExamYear) : NaN;
+  const initialExamYear =
+    Number.isInteger(parsedExamYear) && parsedExamYear >= 2000
+      ? parsedExamYear
+      : null;
 
-  // 只要 URL 明确带了 mode/course/errorTag/favorites 参数，首屏自动抽第一组题开练
+  // 只要 URL 明确带了 mode/course/errorTag/favorites/examScope/examYear 参数，首屏自动抽第一组题开练
   const autoStart = Boolean(
-    rawMode || rawCourse || initialErrorTag || initialFavoritesOnly,
+    rawMode ||
+      rawCourse ||
+      initialErrorTag ||
+      initialFavoritesOnly ||
+      rawScope ||
+      initialExamYear,
   );
 
   return (
@@ -62,6 +80,9 @@ export default async function TutorialPracticePage({
       initialCourse={validCourse}
       initialErrorTag={initialErrorTag}
       initialFavoritesOnly={initialFavoritesOnly}
+      initialExamScope={initialExamScope}
+      initialExamTag={initialExamTag}
+      initialExamYear={initialExamYear}
       autoStart={autoStart}
     />
   );

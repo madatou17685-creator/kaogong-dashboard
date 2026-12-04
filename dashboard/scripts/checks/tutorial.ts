@@ -2255,7 +2255,12 @@ export const shuliangGroup = createTutorialGroup({
             total += 1;
             const id = shuliangBlockId(block, file);
             const source = typeof block.source === "string" ? block.source : "";
-            if (/^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source)) {
+            if (
+              /^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source) ||
+              /^202[2-6]\s*广东省考(?:（(?:乡镇卷|县级卷)）)?\s*·\s*第\s*\d+\s*题$/u.test(
+                source,
+              )
+            ) {
               continue;
             }
             const match = /原稿\s*pp?\.?\s*(\d{1,3})(?:\s*[–—\-~～]\s*(\d{1,3}))?/u.exec(
@@ -2878,9 +2883,12 @@ export const shuliangGroup = createTutorialGroup({
               typeof block.source === "string" ? block.source : "";
             if (
               !/原稿\s*pp?\.?\s*\d{1,3}/u.test(source) &&
-              !/^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source)
+              !/^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source) &&
+              !/^202[2-6]\s*广东省考(?:（(?:乡镇卷|县级卷)）)?\s*·\s*第\s*\d+\s*题$/u.test(
+                source,
+              )
             ) {
-              problems.push(`${block.id}: source 缺原稿页码或课后作业编号`);
+              problems.push(`${block.id}: source 缺原稿页码、课后作业编号或广东真题标注`);
             }
           }
         }

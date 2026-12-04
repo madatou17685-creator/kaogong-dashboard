@@ -32,6 +32,7 @@ import { RecognitionDrillCard } from "@/components/tutorial/workbench/recognitio
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import type {
+  PracticeExamScope,
   PracticeMode,
   PracticeQueueItem,
 } from "@/lib/practice-engine";
@@ -174,6 +175,9 @@ export function PracticeHub({
   initialCourse,
   initialErrorTag,
   initialFavoritesOnly,
+  initialExamScope = "all",
+  initialExamTag = null,
+  initialExamYear = null,
   autoStart,
 }: {
   homeData: PracticeHomeData;
@@ -181,13 +185,19 @@ export function PracticeHub({
   initialCourse: string;
   initialErrorTag: string | null;
   initialFavoritesOnly: boolean;
+  initialExamScope?: PracticeExamScope;
+  initialExamTag?: string | null;
+  initialExamYear?: number | null;
   autoStart: boolean;
 }) {
   const [mode, setMode] = useState<PracticeMode>(initialMode);
   const [courseKey, setCourseKey] = useState<string>(initialCourse);
   const [chapterTitle, setChapterTitle] = useState<string>("");
   const [errorTag, setErrorTag] = useState<string>(initialErrorTag ?? "");
-  const [size, setSize] = useState<number>(10);
+  const [examScope, setExamScope] = useState<PracticeExamScope>(initialExamScope);
+  const [examTag, setExamTag] = useState<string | null>(initialExamTag);
+  const [examYear, setExamYear] = useState<number | null>(initialExamYear);
+  const [size, setSize] = useState<number>(initialExamYear ? 20 : 10);
   const [onlyFourOption, setOnlyFourOption] = useState<boolean>(true);
   const [includeScheduled, setIncludeScheduled] = useState<boolean>(false);
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(
@@ -238,10 +248,54 @@ export function PracticeHub({
     [courseKey, homeData.courses],
   );
 
-  // 切换课程时清除不匹配章节
+  const availableExamTags = useMemo(() => {
+    if (activeCourseMeta) {
+      return activeCourseMeta.examTags ?? [];
+    }
+    const map = new Map<
+      string,
+      { tag: string; label: string; questionCount: number; years: Set<number> }
+    >();
+    for (const c of homeData.courses) {
+      for (const et of c.examTags ?? []) {
+        const cur = map.get(et.tag) ?? {
+          tag: et.tag,
+          label: et.label,
+          questionCount: 0,
+          years: new Set<number>(),
+        };
+        cur.questionCount += et.questionCount;
+        for (const y of et.years) cur.years.add(y);
+        map.set(et.tag, cur);
+      }
+    }
+    return [...map.values()].map((entry) => ({
+      tag: entry.tag,
+      label: entry.label,
+      questionCount: entry.questionCount,
+      years: [...entry.years].sort((a, b) => b - a),
+    }));
+  }, [activeCourseMeta, homeData.courses]);
+
+  const primaryExamTagMeta = useMemo(
+    () =>
+      (examTag ? availableExamTags.find((t) => t.tag === examTag) : null) ??
+      availableExamTags[0] ??
+      null,
+    [availableExamTags, examTag],
+  );
+
+  // 切换课程时清除不匹配章节，并校正专题标签
   useEffect(() => {
     setChapterTitle("");
-  }, [courseKey]);
+    if (availableExamTags.length === 0) {
+      setExamScope("all");
+      setExamTag(null);
+      setExamYear(null);
+    } else if (!examTag || !availableExamTags.some((t) => t.tag === examTag)) {
+      setExamTag(availableExamTags[0]!.tag);
+    }
+  }, [availableExamTags, courseKey, examTag]);
 
   const postLearning = useCallback(
     async (
@@ -277,12 +331,24 @@ export function PracticeHub({
       mode?: PracticeMode;
       courseKey?: string;
       errorTag?: string;
+      examScope?: PracticeExamScope;
+      examTag?: string | null;
+      examYear?: number | null;
+      size?: number;
       onlyIds?: string[];
       seed?: number;
     }) => {
       const targetMode = override?.mode ?? mode;
       const targetCourse = override?.courseKey ?? courseKey;
       const targetTag = override?.errorTag ?? errorTag;
+      const targetExamScope = override?.examScope ?? examScope;
+      const targetExamTag =
+        override?.examTag !== undefined
+          ? override.examTag
+          : (examTag ?? primaryExamTagMeta?.tag ?? null);
+      const targetExamYear =
+        override?.examYear !== undefined ? override.examYear : examYear;
+      const targetSize = override?.size ?? size;
 
       setLoading(true);
       setLoadError(null);
@@ -290,7 +356,7 @@ export function PracticeHub({
         const params = new URLSearchParams();
         params.set("mode", targetMode);
         params.set("course", targetCourse);
-        params.set("size", String(size));
+        params.set("size", String(targetSize));
         if (chapterTitle && targetCourse !== "all") {
           params.set("chapter", chapterTitle);
         }
@@ -298,6 +364,13 @@ export function PracticeHub({
         if (onlyFourOption) params.set("onlyFourOption", "1");
         if (includeScheduled) params.set("includeScheduled", "1");
         if (favoritesOnly) params.set("favoritesOnly", "1");
+        if (targetExamScope !== "all" && targetExamTag) {
+          params.set("examScope", targetExamScope);
+          params.set("examTag", targetExamTag);
+        }
+        if (targetExamScope === "only" && targetExamYear !== null) {
+          params.set("examYear", String(targetExamYear));
+        }
         params.set("seed", String(override?.seed ?? Date.now()));
 
         const res = await fetch(`/api/practice/queue?${params.toString()}`, {
@@ -348,10 +421,14 @@ export function PracticeHub({
       chapterTitle,
       courseKey,
       errorTag,
+      examScope,
+      examTag,
+      examYear,
       favoritesOnly,
       includeScheduled,
       mode,
       onlyFourOption,
+      primaryExamTagMeta?.tag,
       size,
     ],
   );
@@ -830,6 +907,82 @@ export function PracticeHub({
                 : "开始本组练习"}
           </button>
         </div>
+
+        {/* 若存在专题真题标签，展示三态筛选与年份套卷快捷条 */}
+        {primaryExamTagMeta ? (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-2xs text-subtle">专题范围：</span>
+              {(
+                [
+                  ["all", `全部（原课+${primaryExamTagMeta.label}）`],
+                  [
+                    "only",
+                    `仅${primaryExamTagMeta.label} (${primaryExamTagMeta.questionCount}题)`,
+                  ],
+                  ["exclude", `仅原课（不含${primaryExamTagMeta.label}）`],
+                ] as const
+              ).map(([scopeId, label]) => (
+                <button
+                  key={scopeId}
+                  type="button"
+                  aria-pressed={examScope === scopeId}
+                  onClick={() => {
+                    setExamScope(scopeId);
+                    setExamTag(primaryExamTagMeta.tag);
+                    if (scopeId !== "only") setExamYear(null);
+                  }}
+                  className={cn(
+                    "rounded-control border px-2.5 py-1 text-2xs transition-colors",
+                    examScope === scopeId
+                      ? "border-mark bg-mark-soft font-medium text-ink"
+                      : "border-line bg-surface-2 text-muted hover:text-ink",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {examScope === "only" && primaryExamTagMeta.years.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-2xs text-subtle">年份套卷：</span>
+                <button
+                  type="button"
+                  aria-pressed={examYear === null}
+                  onClick={() => setExamYear(null)}
+                  className={cn(
+                    "rounded-control border px-2 py-0.5 text-2xs transition-colors",
+                    examYear === null
+                      ? "border-accent bg-accent-soft font-medium text-accent"
+                      : "border-line bg-surface-2 text-muted hover:text-ink",
+                  )}
+                >
+                  全部年份
+                </button>
+                {primaryExamTagMeta.years.map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    aria-pressed={examYear === yr}
+                    onClick={() => {
+                      setExamYear(yr);
+                      if (size < 20) setSize(20);
+                    }}
+                    className={cn(
+                      "rounded-control border px-2 py-0.5 font-mono text-2xs num transition-colors",
+                      examYear === yr
+                        ? "border-accent bg-accent-soft font-medium text-accent"
+                        : "border-line bg-surface-2 text-muted hover:text-ink",
+                    )}
+                  >
+                    {yr}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* 若在薄弱诊断模式，展示来自 fenbi.db 的最高缺口考点直通 */}
         {mode === "weak" && homeData.weakTargets.length > 0 ? (

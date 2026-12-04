@@ -411,6 +411,11 @@ export function PracticeQuestionView({
             <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
               {indexLabel}
             </span>
+            {question.examTagLabel ? (
+              <span className="inline-flex items-center rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                {question.examTagLabel}
+              </span>
+            ) : null}
             <SourceBadge question={question} />
             {question.isFiveOption ? (
               <span className="rounded-[2px] border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
@@ -847,20 +852,33 @@ export function PracticeQuestionView({
         {/* 提交后：排期反馈 + 完整解析 + 快捷错因标签 + 原课直达 / 重做 */}
         {submitted ? (
           <div className="space-y-4 border-t border-line pt-4">
-            {scheduleFeedback || lessonHref ? (
+            {scheduleFeedback ||
+            lessonHref ||
+            (question.relatedLessonId && question.relatedMethodLabel) ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs">
                 <span className="text-muted">
                   {scheduleFeedback ?? "作答已同步至学习账本"}
                 </span>
-                {lessonHref ? (
-                  <Link
-                    href={lessonHref}
-                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-                  >
-                    回原课看方法{lessonLabel ? ` · ${lessonLabel}` : ""}
-                    <ArrowUpRight className="size-3.5" aria-hidden />
-                  </Link>
-                ) : null}
+                <div className="flex flex-wrap items-center gap-3">
+                  {question.relatedLessonId && question.relatedMethodLabel ? (
+                    <Link
+                      href={`/tutorials/${courseKey}/${question.relatedLessonId}`}
+                      className="inline-flex items-center gap-1 font-medium text-mark hover:underline"
+                    >
+                      对应方法：{question.relatedMethodLabel}
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </Link>
+                  ) : null}
+                  {lessonHref ? (
+                    <Link
+                      href={lessonHref}
+                      className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                    >
+                      回原课看方法{lessonLabel ? ` · ${lessonLabel}` : ""}
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </Link>
+                  ) : null}
+                </div>
               </div>
             ) : null}
 

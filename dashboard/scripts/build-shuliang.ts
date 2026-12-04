@@ -234,6 +234,19 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c18-p4", title: "递推数列、数推十条思路总结与「奇怪」数推" },
     ],
   },
+  {
+    title: "广东省考近 5 年真题复盘（2022–2026）",
+    pages: [
+      { id: "shuliang-c19-p0", title: "广东近 5 年考情与题型频次地图（61 题）" },
+      { id: "shuliang-c19-p1", title: "广东真题 · 方程、整除与和差倍比（17 题）" },
+      { id: "shuliang-c19-p2", title: "广东真题 · 经济利润与统筹优化（6 题）" },
+      { id: "shuliang-c19-p3", title: "广东真题 · 工程问题与牛吃草（4 题）" },
+      { id: "shuliang-c19-p4", title: "广东真题 · 行程问题与时钟（8 题）" },
+      { id: "shuliang-c19-p5", title: "广东真题 · 最值、容斥与周期植树（10 题）" },
+      { id: "shuliang-c19-p6", title: "广东真题 · 排列组合与概率（10 题）" },
+      { id: "shuliang-c19-p7", title: "广东真题 · 平面几何与立体几何（6 题）" },
+    ],
+  },
 ];
 
 interface InventoryExample {
@@ -451,23 +464,23 @@ function main(): void {
   const sourcePages = readSourcePages(CONTENT_DIR);
   const config: TutorialBuildConfig = {
     contentDir: CONTENT_DIR,
-    idPattern: /^shuliang-c(?:[1-9]|1[0-8])-p\d+$/u,
+    idPattern: /^shuliang-c(?:[1-9]|1[0-9])-p\d+$/u,
     plan: PLAN,
     meta: {
       id: 4,
       tutorialKey: "shuliang",
       title: "数量关系（小P）",
-      subtitle: "数量关系 · 18 讲",
+      subtitle: "数量关系 · 18 讲 + 广东省考近 5 年真题",
       description:
-        "小P 数量关系理论课：18 讲结构化讲义（含数推）+ 8 套课后作业 + 原稿批注 + 互动例题。",
+        "小P 数量关系理论课：18 讲结构化讲义（含数推）+ 8 套课后作业 + 2022–2026 广东省考近 5 年数学运算真题复盘（61 题）。",
       categoryCode: "shuliang",
     },
     sourceLabel:
-      "小P 数量关系理论课笔记 1–18 与课后作业（本地 PDF，仅个人本地学习，不公开、不分发）",
+      "小P 数量关系理论课笔记 1–18 与课后作业 + 【2022-2026】广东省考近 5 年数量关系真题复盘（本地 PDF，仅个人本地学习，不公开、不分发）",
     manifestTutorialKey: MANIFEST_KEY,
     defaultPageId: "shuliang-c1-p0",
     pageNumbers: printedPageSet(sourcePages),
-    idHint: "shuliang-c{讲}-p{页}（讲 1–18）",
+    idHint: "shuliang-c{讲}-p{页}（讲 1–19）",
     tutorialKey: "shuliang",
     enhancementsDir: path.join(ROOT, "content-enhancements", "shuliang"),
   };
