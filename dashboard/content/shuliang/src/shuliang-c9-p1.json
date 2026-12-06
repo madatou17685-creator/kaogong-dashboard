@@ -467,7 +467,7 @@
     {
       "id": "shuliang-c9-p1-pdf-01",
       "type": "pdf-page",
-      "src": "assets/87a47026bfcbdb59bf0406a1bb627f673b29ed838605b720fcf5cd677f1bba25.jpg",
+      "src": "assets/87a47026bfcbdb59bf0406a1bb627f673b29ed838605b720fcf5cd677f1bba25.webp",
       "alt": "原稿 p.86：分类相加、分步相乘、5 个锦囊允许空盒",
       "pageNumber": 86,
       "sourceLabel": "原稿 p.86（第 9 讲 · 排列组合（一））",
@@ -478,7 +478,7 @@
     {
       "id": "shuliang-c9-p1-pdf-02",
       "type": "pdf-page",
-      "src": "assets/6399a25339cebb421420a816b48b0665fe334d0d88ae7750deb2279dc2dc24c7.jpg",
+      "src": "assets/6399a25339cebb421420a816b48b0665fe334d0d88ae7750deb2279dc2dc24c7.webp",
       "alt": "原稿 p.87：5 个锦囊每盒非空、排列公式",
       "pageNumber": 87,
       "sourceLabel": "原稿 p.87（第 9 讲 · 排列组合（一））",
@@ -489,7 +489,7 @@
     {
       "id": "shuliang-c9-p1-pdf-03",
       "type": "pdf-page",
-      "src": "assets/abaec507bbdafb9b28337393b94ab58c8e605ba3db6b4679d13239f741ddf54c.jpg",
+      "src": "assets/abaec507bbdafb9b28337393b94ab58c8e605ba3db6b4679d13239f741ddf54c.webp",
       "alt": "原稿 p.88：A 与 C、6 个锦囊每盒非空",
       "pageNumber": 88,
       "sourceLabel": "原稿 p.88（第 9 讲 · 排列组合（一））",
@@ -500,7 +500,7 @@
     {
       "id": "shuliang-c9-p1-pdf-04",
       "type": "pdf-page",
-      "src": "assets/20056b491dea81e87de444003d3f4ea04943aa686ae9cc4b34670d35f130130e.jpg",
+      "src": "assets/20056b491dea81e87de444003d3f4ea04943aa686ae9cc4b34670d35f130130e.webp",
       "alt": "原稿 p.89：6 个锦囊解析、平均分堆引入",
       "pageNumber": 89,
       "sourceLabel": "原稿 p.89（第 9 讲 · 排列组合（一））",

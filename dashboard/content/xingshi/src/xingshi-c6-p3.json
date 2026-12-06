@@ -476,7 +476,7 @@
     {
       "id": "xingshi-c6-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/3b5b421591af4fdf1ede8f2b6936a107d622cb20fa83373f8022c9fdb6c42822.jpg",
+      "src": "assets/3b5b421591af4fdf1ede8f2b6936a107d622cb20fa83373f8022c9fdb6c42822.webp",
       "alt": "原稿 p.49：6.2 同真关系、2017 广东",
       "pageNumber": 49,
       "sourceLabel": "原稿 PDF p.49（本册页脚 6）",
@@ -487,7 +487,7 @@
     {
       "id": "xingshi-c6-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/c34c8e577d44cf36844140a02b301118a184d1a8b97ee72de833fac0ce6e769b.jpg",
+      "src": "assets/c34c8e577d44cf36844140a02b301118a184d1a8b97ee72de833fac0ce6e769b.webp",
       "alt": "原稿 p.50：2024 陕西、2022 省联考",
       "pageNumber": 50,
       "sourceLabel": "原稿 PDF p.50（本册页脚 7）",
@@ -498,7 +498,7 @@
     {
       "id": "xingshi-c6-p3-pdf-03",
       "type": "pdf-page",
-      "src": "assets/4a1d2cf7de0aa7b65df00bbf718dfb79d27966fa7103de68962e96375d760fc7.jpg",
+      "src": "assets/4a1d2cf7de0aa7b65df00bbf718dfb79d27966fa7103de68962e96375d760fc7.webp",
       "alt": "原稿 p.51：2019 上海",
       "pageNumber": 51,
       "sourceLabel": "原稿 PDF p.51（本册页脚 8）",

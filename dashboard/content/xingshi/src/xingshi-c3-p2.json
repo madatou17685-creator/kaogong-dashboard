@@ -744,7 +744,7 @@
     {
       "id": "xingshi-c3-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/4aab564075da06daace4822fc676585044425f3982d4a6ab512c2c81e801d93d.jpg",
+      "src": "assets/4aab564075da06daace4822fc676585044425f3982d4a6ab512c2c81e801d93d.webp",
       "alt": "原稿 p.18：2016 国考、2009 管综、2024 北京",
       "pageNumber": 18,
       "sourceLabel": "原稿 PDF p.18（本册页脚 18）",
@@ -755,7 +755,7 @@
     {
       "id": "xingshi-c3-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/88a3d129a45952fb7532b9eee1f7742f3008d95ec30fb60a587c043498c01969.jpg",
+      "src": "assets/88a3d129a45952fb7532b9eee1f7742f3008d95ec30fb60a587c043498c01969.webp",
       "alt": "原稿 p.19：2003 管综、2020 上海、代入验证法",
       "pageNumber": 19,
       "sourceLabel": "原稿 PDF p.19（本册页脚 19）",
@@ -766,7 +766,7 @@
     {
       "id": "xingshi-c3-p2-pdf-03",
       "type": "pdf-page",
-      "src": "assets/ca16fa2d40bf81984db8f07e888bdc141381e21001827e54416e73eb0bc3685c.jpg",
+      "src": "assets/ca16fa2d40bf81984db8f07e888bdc141381e21001827e54416e73eb0bc3685c.webp",
       "alt": "原稿 p.20：例题十问、范例 1/2",
       "pageNumber": 20,
       "sourceLabel": "原稿 PDF p.20（本册页脚 20）",

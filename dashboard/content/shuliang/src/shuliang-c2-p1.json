@@ -644,7 +644,7 @@
     {
       "id": "shuliang-c2-p1-pdf-01",
       "type": "pdf-page",
-      "src": "assets/dfb8925f9a152083acd5e07c7d080db54c18f46848ea1a51a51cb14aa4804a44.jpg",
+      "src": "assets/dfb8925f9a152083acd5e07c7d080db54c18f46848ea1a51a51cb14aa4804a44.webp",
       "alt": "原稿 p.12：和差公式与年龄、图书室例题",
       "pageNumber": 12,
       "sourceLabel": "原稿 p.12（第 2 讲 · 和差倍比）",
@@ -655,7 +655,7 @@
     {
       "id": "shuliang-c2-p1-pdf-02",
       "type": "pdf-page",
-      "src": "assets/74c8010deb8ec979bf79296c12d95035eec8e19a7241030313616cddfa74493e.jpg",
+      "src": "assets/74c8010deb8ec979bf79296c12d95035eec8e19a7241030313616cddfa74493e.webp",
       "alt": "原稿 p.13：奇偶特性、书价与四个班例题",
       "pageNumber": 13,
       "sourceLabel": "原稿 p.13（第 2 讲 · 和差倍比）",
@@ -666,7 +666,7 @@
     {
       "id": "shuliang-c2-p1-pdf-03",
       "type": "pdf-page",
-      "src": "assets/43f5f1510614243a0e630576f04fc00df84ab517564702c143d9c490e6737d9f.jpg",
+      "src": "assets/43f5f1510614243a0e630576f04fc00df84ab517564702c143d9c490e6737d9f.webp",
       "alt": "原稿 p.14：正比关系引入",
       "pageNumber": 14,
       "sourceLabel": "原稿 p.14（第 2 讲 · 和差倍比）",

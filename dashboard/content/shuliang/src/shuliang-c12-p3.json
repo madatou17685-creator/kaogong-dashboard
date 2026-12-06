@@ -398,7 +398,7 @@
     {
       "id": "shuliang-c12-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/0d3f32c9621ecd6baed8e345e1996f52987f675aa9906129d744239d7970e64d.jpg",
+      "src": "assets/0d3f32c9621ecd6baed8e345e1996f52987f675aa9906129d744239d7970e64d.webp",
       "alt": "原稿 p.125：条件概率、3 人入选、容斥",
       "pageNumber": 125,
       "sourceLabel": "原稿 p.125（第 12 讲 · 概率问题）",
@@ -409,7 +409,7 @@
     {
       "id": "shuliang-c12-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/e108d2f746402bc15bac14ee503623fce677114dd3040e3ecb9114f6f041b4b4.jpg",
+      "src": "assets/e108d2f746402bc15bac14ee503623fce677114dd3040e3ecb9114f6f041b4b4.webp",
       "alt": "原稿 p.126：员工入选、几何概率、正方形",
       "pageNumber": 126,
       "sourceLabel": "原稿 p.126（第 12 讲 · 概率问题）",
@@ -420,7 +420,7 @@
     {
       "id": "shuliang-c12-p3-pdf-03",
       "type": "pdf-page",
-      "src": "assets/26405efb14dad9ff3aa16abfcc731740d52bd03bae63a7d567fb4920b7c0df5f.jpg",
+      "src": "assets/26405efb14dad9ff3aa16abfcc731740d52bd03bae63a7d567fb4920b7c0df5f.webp",
       "alt": "原稿 p.127：快递取件、线段截三段",
       "pageNumber": 127,
       "sourceLabel": "原稿 p.127（第 12 讲 · 概率问题）",

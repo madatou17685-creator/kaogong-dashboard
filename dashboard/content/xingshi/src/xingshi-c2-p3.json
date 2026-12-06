@@ -504,7 +504,7 @@
     {
       "id": "xingshi-c2-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/48ee9fa70a11df97a023d75e3ab631714cb3dd0ce42bc213660427a19d320b7a.jpg",
+      "src": "assets/48ee9fa70a11df97a023d75e3ab631714cb3dd0ce42bc213660427a19d320b7a.webp",
       "alt": "原稿 p.7：2020 北京、2018 江苏、两个事实真例题",
       "pageNumber": 7,
       "sourceLabel": "原稿 PDF p.7（本册页脚 7）",
@@ -515,7 +515,7 @@
     {
       "id": "xingshi-c2-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/20620b6bbc68e0e9c01da181ad40bfbf8dad508531e86b71f44c97aaa6cc34cb.jpg",
+      "src": "assets/20620b6bbc68e0e9c01da181ad40bfbf8dad508531e86b71f44c97aaa6cc34cb.webp",
       "alt": "原稿 p.8：2016 江苏、2011 管综、2023 管综",
       "pageNumber": 8,
       "sourceLabel": "原稿 PDF p.8（本册页脚 8）",

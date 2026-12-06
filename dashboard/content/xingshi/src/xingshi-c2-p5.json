@@ -499,7 +499,7 @@
     {
       "id": "xingshi-c2-p5-pdf-01",
       "type": "pdf-page",
-      "src": "assets/01d6c362b31055afa87f3d25e106a6a0ca92371aadef3a362f1e9fa89d955bb9.jpg",
+      "src": "assets/01d6c362b31055afa87f3d25e106a6a0ca92371aadef3a362f1e9fa89d955bb9.webp",
       "alt": "原稿 p.11：2024 浙江、范例 1/2 与 2.3 开头",
       "pageNumber": 11,
       "sourceLabel": "原稿 PDF p.11（本册页脚 11）",
@@ -510,7 +510,7 @@
     {
       "id": "xingshi-c2-p5-pdf-02",
       "type": "pdf-page",
-      "src": "assets/17e8431f42603ff7e24a18f55d75bbf820d63ad759708e7d98ca790255ef1dca.jpg",
+      "src": "assets/17e8431f42603ff7e24a18f55d75bbf820d63ad759708e7d98ca790255ef1dca.webp",
       "alt": "原稿 p.12：2009 管综、2001 管综",
       "pageNumber": 12,
       "sourceLabel": "原稿 PDF p.12（本册页脚 12）",

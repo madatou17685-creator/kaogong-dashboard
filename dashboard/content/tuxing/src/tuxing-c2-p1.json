@@ -186,7 +186,7 @@
         ]
       ],
       "embeddedMedia": {
-        "src": "assets/9c4702eaca57f254364ebbe1f3db8f6941743baad518f42a0a3ae856f6efe14c.png",
+        "src": "assets/9c4702eaca57f254364ebbe1f3db8f6941743baad518f42a0a3ae856f6efe14c.webp",
         "alt": "相关原题及选项图",
         "maxWidth": "25rem"
       },
@@ -257,12 +257,12 @@
       ],
       "embeddedMediaItems": [
         {
-          "src": "assets/7832a2543c662e5b059cfe3da8e07e844a616f56104112b4364d270553d64917.png",
+          "src": "assets/7832a2543c662e5b059cfe3da8e07e844a616f56104112b4364d270553d64917.webp",
           "alt": "相关原题及选项图",
           "maxWidth": "10.5rem"
         },
         {
-          "src": "assets/c1cc765bae4693162e00f9c1c806b4947b1808e2f376345749b7a066a5a9c122.png",
+          "src": "assets/c1cc765bae4693162e00f9c1c806b4947b1808e2f376345749b7a066a5a9c122.webp",
           "alt": "上下两部分运动方式示意图",
           "maxWidth": "14rem"
         }
@@ -394,18 +394,18 @@
         ]
       ],
       "embeddedMedia": {
-        "src": "assets/55f97175f892b2103886a1c8f5b5e0076b9dc1c53ff1a489caa725e78c7331a0.png",
+        "src": "assets/55f97175f892b2103886a1c8f5b5e0076b9dc1c53ff1a489caa725e78c7331a0.webp",
         "alt": "相关原题及选项图",
         "maxWidth": "24rem"
       },
       "embeddedMediaItems": [
         {
-          "src": "assets/271ea2a45aa4ab0aafec0b4a466572e3c5ed98671a3eda950e7f03825e2ef86e.png",
+          "src": "assets/271ea2a45aa4ab0aafec0b4a466572e3c5ed98671a3eda950e7f03825e2ef86e.webp",
           "alt": "原题箭头图：题干和选项统一画箭头",
           "maxWidth": "22rem"
         },
         {
-          "src": "assets/8bdb93c0a6dc7512948a3f2f6376a69b35b5586944199841a4952cca7e807eb4.png",
+          "src": "assets/8bdb93c0a6dc7512948a3f2f6376a69b35b5586944199841a4952cca7e807eb4.webp",
           "alt": "原题时针法图解：用同一起点、同一路径、同一终点判断",
           "maxWidth": "22rem"
         }
@@ -434,7 +434,7 @@
           "layout": "media-right",
           "columnSpan": "full",
           "embeddedMedia": {
-            "src": "assets/c7d5013f92506a4fe65025fbdf8f3f15750678fbc519c154234b35cc6898c36c.png",
+            "src": "assets/c7d5013f92506a4fe65025fbdf8f3f15750678fbc519c154234b35cc6898c36c.webp",
             "alt": "部分一样题面图形示例",
             "maxWidth": "22rem"
           },
@@ -459,7 +459,7 @@
         {
           "layout": "media-top",
           "embeddedMedia": {
-            "src": "assets/499e16cf1daaa56d70aef2442472fbf979e288fe39fcd86eacd7e6b529766b2a.png",
+            "src": "assets/499e16cf1daaa56d70aef2442472fbf979e288fe39fcd86eacd7e6b529766b2a.webp",
             "alt": "加减同异图形示例",
             "maxWidth": "20rem"
           },
@@ -479,7 +479,7 @@
         {
           "layout": "media-top",
           "embeddedMedia": {
-            "src": "assets/eab7a5e3e8a0735bc6994cc81dd2f91ac017fe4e77072182d9e7930db63aedd3.png",
+            "src": "assets/eab7a5e3e8a0735bc6994cc81dd2f91ac017fe4e77072182d9e7930db63aedd3.webp",
             "alt": "黑白运算图形示例",
             "maxWidth": "20rem"
           },

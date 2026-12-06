@@ -438,7 +438,7 @@
     {
       "id": "xingshi-c3-p1-pdf-01",
       "type": "pdf-page",
-      "src": "assets/863fc5cf5ccd4009f820464bf757203b841832106d929b1a6c15667a23aa286f.jpg",
+      "src": "assets/863fc5cf5ccd4009f820464bf757203b841832106d929b1a6c15667a23aa286f.webp",
       "alt": "原稿 p.15：第 3 章题干特征与直接对比法",
       "pageNumber": 15,
       "sourceLabel": "原稿 PDF p.15（本册页脚 15）",
@@ -449,7 +449,7 @@
     {
       "id": "xingshi-c3-p1-pdf-02",
       "type": "pdf-page",
-      "src": "assets/8b499c7830aa942efd784876333aaefa9cd5ae1b5f13251477e41307b75e3997.jpg",
+      "src": "assets/8b499c7830aa942efd784876333aaefa9cd5ae1b5f13251477e41307b75e3997.webp",
       "alt": "原稿 p.16：2020 省联考、2022 北京、2024 江苏",
       "pageNumber": 16,
       "sourceLabel": "原稿 PDF p.16（本册页脚 16）",
@@ -460,7 +460,7 @@
     {
       "id": "xingshi-c3-p1-pdf-03",
       "type": "pdf-page",
-      "src": "assets/4b352a088ec281c1884a8e37c2bdf36687f7828d876f3154903e0485ef91d92c.jpg",
+      "src": "assets/4b352a088ec281c1884a8e37c2bdf36687f7828d876f3154903e0485ef91d92c.webp",
       "alt": "原稿 p.17：2022 陕西",
       "pageNumber": 17,
       "sourceLabel": "原稿 PDF p.17（本册页脚 17）",

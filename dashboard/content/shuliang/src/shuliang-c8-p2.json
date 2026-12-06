@@ -839,7 +839,7 @@
     {
       "id": "shuliang-c8-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/d70af8dc35ec202a91eb9bc1fbaeba2b5b5e76c4dc37a86597044fd76c471104.jpg",
+      "src": "assets/d70af8dc35ec202a91eb9bc1fbaeba2b5b5e76c4dc37a86597044fd76c471104.webp",
       "alt": "原稿 p.75：蛋糕、玩具、20 人考试",
       "pageNumber": 75,
       "sourceLabel": "原稿 p.75（第 8 讲 · 最值问题）",
@@ -850,7 +850,7 @@
     {
       "id": "shuliang-c8-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/7af459ba767a5edff79649cf9038eac9737cd4c90ab298c5977f3fb6588e2ad3.jpg",
+      "src": "assets/7af459ba767a5edff79649cf9038eac9737cd4c90ab298c5977f3fb6588e2ad3.webp",
       "alt": "原稿 p.76：100 名学生、75 人分 3 队、志愿者",
       "pageNumber": 76,
       "sourceLabel": "原稿 p.76（第 8 讲 · 最值问题）",
@@ -861,7 +861,7 @@
     {
       "id": "shuliang-c8-p2-pdf-03",
       "type": "pdf-page",
-      "src": "assets/e2a0392d9cf97e901265532d16cc0a27d7b312c8d926b6843aca61dc92ef6125.jpg",
+      "src": "assets/e2a0392d9cf97e901265532d16cc0a27d7b312c8d926b6843aca61dc92ef6125.webp",
       "alt": "原稿 p.77：96 名志愿者、两集合容斥",
       "pageNumber": 77,
       "sourceLabel": "原稿 p.77（第 8 讲 · 最值问题）",

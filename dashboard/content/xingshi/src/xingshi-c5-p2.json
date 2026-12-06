@@ -545,7 +545,7 @@
     {
       "id": "xingshi-c5-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/82a13abfb9c76485242e84d27bc66e52b27aa55f89aa09b9c6938192aece3be9.jpg",
+      "src": "assets/82a13abfb9c76485242e84d27bc66e52b27aa55f89aa09b9c6938192aece3be9.webp",
       "alt": "原稿 p.40：2008 管综、例题、2021 四川",
       "pageNumber": 40,
       "sourceLabel": "原稿 PDF p.40（本册页脚 12）",
@@ -556,7 +556,7 @@
     {
       "id": "xingshi-c5-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/715958dad15af2bec619c54365e25f4fdabb18437b040618ae3d47d047b2d54f.jpg",
+      "src": "assets/715958dad15af2bec619c54365e25f4fdabb18437b040618ae3d47d047b2d54f.webp",
       "alt": "原稿 p.41：2019 江苏、2025 上海、2023 四川",
       "pageNumber": 41,
       "sourceLabel": "原稿 PDF p.41（本册页脚 13）",

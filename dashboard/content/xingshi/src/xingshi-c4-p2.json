@@ -550,7 +550,7 @@
     {
       "id": "xingshi-c4-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/4c943fb6fcf4d82ee66d721fc42e94736a8c23285e9731d8c7a508ce6ad7fa15.jpg",
+      "src": "assets/4c943fb6fcf4d82ee66d721fc42e94736a8c23285e9731d8c7a508ce6ad7fa15.webp",
       "alt": "原稿 p.32：2023 北京、2017 北京、2020 上海",
       "pageNumber": 32,
       "sourceLabel": "原稿 PDF p.32（本册页脚 4）",
@@ -561,7 +561,7 @@
     {
       "id": "xingshi-c4-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/f915fdc5d5f4d5311a860cc9650ea3c3d881c9bb4d35f58cc4ac5a15ce4c6f02.jpg",
+      "src": "assets/f915fdc5d5f4d5311a860cc9650ea3c3d881c9bb4d35f58cc4ac5a15ce4c6f02.webp",
       "alt": "原稿 p.33：2024 国考、2023 管综、2024 管综",
       "pageNumber": 33,
       "sourceLabel": "原稿 PDF p.33（本册页脚 5）",

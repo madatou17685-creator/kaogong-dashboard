@@ -437,7 +437,7 @@
     {
       "id": "xingshi-c6-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/c5786db6890e944aef2725df5a01431a66412fb1a8cb78e98d00101b9784b4c5.jpg",
+      "src": "assets/c5786db6890e944aef2725df5a01431a66412fb1a8cb78e98d00101b9784b4c5.webp",
       "alt": "原稿 p.47：2023 浙江、2022 国考",
       "pageNumber": 47,
       "sourceLabel": "原稿 PDF p.47（本册页脚 4）",
@@ -448,7 +448,7 @@
     {
       "id": "xingshi-c6-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/0d4537f0a6fff99ed72f42c8200e8a262a8bf032a85934849525b329f77d13f8.jpg",
+      "src": "assets/0d4537f0a6fff99ed72f42c8200e8a262a8bf032a85934849525b329f77d13f8.webp",
       "alt": "原稿 p.48：2025 省联考、2023 省联考、2018 省联考",
       "pageNumber": 48,
       "sourceLabel": "原稿 PDF p.48（本册页脚 5）",

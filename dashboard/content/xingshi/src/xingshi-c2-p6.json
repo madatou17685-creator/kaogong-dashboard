@@ -503,7 +503,7 @@
     {
       "id": "xingshi-c2-p6-pdf-01",
       "type": "pdf-page",
-      "src": "assets/53bd892197e7f957cbe3f254e584508ff2b3434384f48604025b9b2a725c50b9.jpg",
+      "src": "assets/53bd892197e7f957cbe3f254e584508ff2b3434384f48604025b9b2a725c50b9.webp",
       "alt": "原稿 p.13：2016 北京、2018 北京、2008 管综",
       "pageNumber": 13,
       "sourceLabel": "原稿 PDF p.13（本册页脚 13）",
@@ -514,7 +514,7 @@
     {
       "id": "xingshi-c2-p6-pdf-02",
       "type": "pdf-page",
-      "src": "assets/268d9b5a0e65a3e7711775c330c8797a3e7c69fec29661ee0c36de7bd5f0f835.jpg",
+      "src": "assets/268d9b5a0e65a3e7711775c330c8797a3e7c69fec29661ee0c36de7bd5f0f835.webp",
       "alt": "原稿 p.14：2018 上海、2021 北京",
       "pageNumber": 14,
       "sourceLabel": "原稿 PDF p.14（本册页脚 14）",

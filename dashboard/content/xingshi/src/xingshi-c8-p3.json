@@ -582,7 +582,7 @@
     {
       "id": "xingshi-c8-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/a9624bf17deec591061f27e3d37e756d08e2d3179ce3d725ab91ab8bb6bc0973.jpg",
+      "src": "assets/a9624bf17deec591061f27e3d37e756d08e2d3179ce3d725ab91ab8bb6bc0973.webp",
       "alt": "原稿 p.78：2021 北京、2023 管综、2023 上海开头",
       "pageNumber": 78,
       "sourceLabel": "原稿 PDF p.78（本册页脚 35）",
@@ -593,7 +593,7 @@
     {
       "id": "xingshi-c8-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/500ebb63312cb2c9247dccf7c01446ac460b2af1e63f044eaf298f0db1dd7730.jpg",
+      "src": "assets/500ebb63312cb2c9247dccf7c01446ac460b2af1e63f044eaf298f0db1dd7730.webp",
       "alt": "原稿 p.79：2024 江苏、2021 山东、2012 管综",
       "pageNumber": 79,
       "sourceLabel": "原稿 PDF p.79（本册页脚 36）",
@@ -604,7 +604,7 @@
     {
       "id": "xingshi-c8-p3-pdf-03",
       "type": "pdf-page",
-      "src": "assets/acf1194e217791840cdf48a895981b2bf256aeb8ddd74f1499ba183d788dae01.jpg",
+      "src": "assets/acf1194e217791840cdf48a895981b2bf256aeb8ddd74f1499ba183d788dae01.webp",
       "alt": "原稿 p.80：2012 管综与范例",
       "pageNumber": 80,
       "sourceLabel": "原稿 PDF p.80（本册页脚 37）",

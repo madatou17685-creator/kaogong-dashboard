@@ -461,7 +461,7 @@
     {
       "id": "xingshi-c3-p4-pdf-01",
       "type": "pdf-page",
-      "src": "assets/4a78bbf3ea654173cb296507e58a881a433fbcbc1b44a020dab2e4c9357d76b0.jpg",
+      "src": "assets/4a78bbf3ea654173cb296507e58a881a433fbcbc1b44a020dab2e4c9357d76b0.webp",
       "alt": "原稿 p.24：2018 四川、2020 浙江、2019 山东",
       "pageNumber": 24,
       "sourceLabel": "原稿 PDF p.24（本册页脚 24）",
@@ -472,7 +472,7 @@
     {
       "id": "xingshi-c3-p4-pdf-02",
       "type": "pdf-page",
-      "src": "assets/33e125e1e2196d8252a4b8e0b586d5b41cb898583e173f42d92149e627c61043.jpg",
+      "src": "assets/33e125e1e2196d8252a4b8e0b586d5b41cb898583e173f42d92149e627c61043.webp",
       "alt": "原稿 p.25：2025 国考、2024 国考",
       "pageNumber": 25,
       "sourceLabel": "原稿 PDF p.25（本册页脚 25）",

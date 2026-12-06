@@ -482,7 +482,7 @@
     {
       "id": "xingshi-c5-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/19bb77c35c57f82096e9015efbe5a31974679249b93725b75a9ca06959051db8.jpg",
+      "src": "assets/19bb77c35c57f82096e9015efbe5a31974679249b93725b75a9ca06959051db8.webp",
       "alt": "原稿 p.42：2019 广东、2016 国考、2020 上海",
       "pageNumber": 42,
       "sourceLabel": "原稿 PDF p.42（本册页脚 14）",
@@ -493,7 +493,7 @@
     {
       "id": "xingshi-c5-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/05868ddf343a1199520787a8dda1818d5dd8e595ed967b9c10e1d4f635348d48.jpg",
+      "src": "assets/05868ddf343a1199520787a8dda1818d5dd8e595ed967b9c10e1d4f635348d48.webp",
       "alt": "原稿 p.43：2022 广东、2017 北京",
       "pageNumber": 43,
       "sourceLabel": "原稿 PDF p.43（本册页脚 15）",

@@ -795,7 +795,7 @@
     {
       "id": "xingshi-c6-p8-pdf-01",
       "type": "pdf-page",
-      "src": "assets/d926918ae2ae9c6587bddf373278fda0c4b459b3c75bccec5df55e09d56ee965.jpg",
+      "src": "assets/d926918ae2ae9c6587bddf373278fda0c4b459b3c75bccec5df55e09d56ee965.webp",
       "alt": "原稿 p.61：2020 山东、2024 四川、2018 国考",
       "pageNumber": 61,
       "sourceLabel": "原稿 PDF p.61（本册页脚 18）",
@@ -806,7 +806,7 @@
     {
       "id": "xingshi-c6-p8-pdf-02",
       "type": "pdf-page",
-      "src": "assets/bbcf667928dccfc5de1dc7408a97f19ab1e99eca59af116519f711470f4ec2de.jpg",
+      "src": "assets/bbcf667928dccfc5de1dc7408a97f19ab1e99eca59af116519f711470f4ec2de.webp",
       "alt": "原稿 p.62：2018 陕西、2018 山东、2023 福建",
       "pageNumber": 62,
       "sourceLabel": "原稿 PDF p.62（本册页脚 19）",
@@ -817,7 +817,7 @@
     {
       "id": "xingshi-c6-p8-pdf-03",
       "type": "pdf-page",
-      "src": "assets/1eb13e87187264cbe49985f20fd40bcec4655e2621c96a4657ad424df49591a5.jpg",
+      "src": "assets/1eb13e87187264cbe49985f20fd40bcec4655e2621c96a4657ad424df49591a5.webp",
       "alt": "原稿 p.63：2022 北京、2022 上海、2022 山东",
       "pageNumber": 63,
       "sourceLabel": "原稿 PDF p.63（本册页脚 20）",

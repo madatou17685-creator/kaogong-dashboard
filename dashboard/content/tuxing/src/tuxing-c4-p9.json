@@ -214,7 +214,7 @@
       "questionId": 1,
       "stem": "把下面的六个图形分为两类，使每一类都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/627f8d00cef9c4ab23936eeb2b92f8612e3e0040a9166ef65c988459ee427318.png",
+        "src": "assets/627f8d00cef9c4ab23936eeb2b92f8612e3e0040a9166ef65c988459ee427318.webp",
         "alt": "例1 直角 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -393,7 +393,7 @@
       "questionId": 2,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/0b83d711b30ea1a7cd5a95c4ef1d3be1d82d713827e917c28ff49f6569a95773.png",
+        "src": "assets/0b83d711b30ea1a7cd5a95c4ef1d3be1d82d713827e917c28ff49f6569a95773.webp",
         "alt": "例2 直角：递增 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -402,7 +402,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/3b120ec0abeb7303106b186ec20f685d02a2367b7d2b2bfab93ae638e6dc696b.png",
+            "src": "assets/3b120ec0abeb7303106b186ec20f685d02a2367b7d2b2bfab93ae638e6dc696b.webp",
             "alt": "例2 直角：递增 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -411,7 +411,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/cb7e2d4b2cc85cdf1e0aa75070bbab413c023d01180ef7dbf4bb59a3733ba25c.png",
+            "src": "assets/cb7e2d4b2cc85cdf1e0aa75070bbab413c023d01180ef7dbf4bb59a3733ba25c.webp",
             "alt": "例2 直角：递增 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -420,7 +420,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/1959f4e220fe0a2bc0bb8a4f4d9bf10a69f46beaa7259b48a6e876bbf94430ab.png",
+            "src": "assets/1959f4e220fe0a2bc0bb8a4f4d9bf10a69f46beaa7259b48a6e876bbf94430ab.webp",
             "alt": "例2 直角：递增 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -429,7 +429,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/fe9f2059e0cf57d87ac4d347b8c58933e06677eab1ad6e10b7fa809ff614aa6d.png",
+            "src": "assets/fe9f2059e0cf57d87ac4d347b8c58933e06677eab1ad6e10b7fa809ff614aa6d.webp",
             "alt": "例2 直角：递增 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -576,7 +576,7 @@
       "questionId": 3,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/c93c61443c9179c281a094aca4f4208c8d6eece051175f60153fd9dca1a62be2.png",
+        "src": "assets/c93c61443c9179c281a094aca4f4208c8d6eece051175f60153fd9dca1a62be2.webp",
         "alt": "例3 直角：递增（电话卡） 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -585,7 +585,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/567b9ceefce0dba657992661a4d26016713c90c4e17f8fade584494281b8a9da.png",
+            "src": "assets/567b9ceefce0dba657992661a4d26016713c90c4e17f8fade584494281b8a9da.webp",
             "alt": "例3 直角：递增（电话卡） 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -594,7 +594,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/be2fdcd1fd3f8048374c1fb751d54fdce77cf2c5b6fbc7d42743d0d07d9c249d.png",
+            "src": "assets/be2fdcd1fd3f8048374c1fb751d54fdce77cf2c5b6fbc7d42743d0d07d9c249d.webp",
             "alt": "例3 直角：递增（电话卡） 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -603,7 +603,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/0170353471e974b3497146d7dc6965c9628c05977e65c7cb9ef38d70771221d1.png",
+            "src": "assets/0170353471e974b3497146d7dc6965c9628c05977e65c7cb9ef38d70771221d1.webp",
             "alt": "例3 直角：递增（电话卡） 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -612,7 +612,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/d4610fe7e02fd986e922ab6ebe80d7fbed50f7fd4e82d85959f10986b34f9902.png",
+            "src": "assets/d4610fe7e02fd986e922ab6ebe80d7fbed50f7fd4e82d85959f10986b34f9902.webp",
             "alt": "例3 直角：递增（电话卡） 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -907,7 +907,7 @@
       "id": "tuxing-c4-p9-b10",
       "type": "media",
       "title": "第四讲章末：数量规律 3+3 导图",
-      "src": "assets/15e45d8e62877bca3d0253b89358e175ba75fa8da00ca9973e5bf0ecd115e170.png",
+      "src": "assets/15e45d8e62877bca3d0253b89358e175ba75fa8da00ca9973e5bf0ecd115e170.webp",
       "alt": "数量规律 3+3 思维导图",
       "maxWidth": "min(52rem, 100%)",
       "caption": "笔记P121：数量规律（面、笔画、点、线、元素、直角）的完整分支与易错点；来自 3+3 思维导图。"

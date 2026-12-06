@@ -222,7 +222,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/248e813f97791d148f138f5ce73e333ced26aa194c9e888bc5fc0297327f948c.png",
+        "src": "assets/248e813f97791d148f138f5ce73e333ced26aa194c9e888bc5fc0297327f948c.webp",
         "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -230,7 +230,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/c412b92ec88af6e78cc8de44137bd525f4c3096c63d2d55fde10f736a5d0346a.png",
+            "src": "assets/c412b92ec88af6e78cc8de44137bd525f4c3096c63d2d55fde10f736a5d0346a.webp",
             "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -238,7 +238,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/4824bb64a9335c2cc3c0bb387fae7945e90d3e2739cda1b9b47028c1695692aa.png",
+            "src": "assets/4824bb64a9335c2cc3c0bb387fae7945e90d3e2739cda1b9b47028c1695692aa.webp",
             "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -246,7 +246,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/7c68944a31abbdb637a423f70d4196faa3e522a0be550c675d2042a90b2437dc.png",
+            "src": "assets/7c68944a31abbdb637a423f70d4196faa3e522a0be550c675d2042a90b2437dc.webp",
             "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -254,7 +254,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/e613399950ba9fa04c587f9fd7f9adbaabe84af4a7ce33794d2b70dacda2c366.png",
+            "src": "assets/e613399950ba9fa04c587f9fd7f9adbaabe84af4a7ce33794d2b70dacda2c366.webp",
             "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -387,7 +387,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/fd2f8f71944feb1f76169a518aeae1c2fc3c29ae8e022c10f2c79713f529c6ff.png",
+        "src": "assets/fd2f8f71944feb1f76169a518aeae1c2fc3c29ae8e022c10f2c79713f529c6ff.webp",
         "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -395,7 +395,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/c92932118563a1a92a5e4fb02851dd39bf0e46148199ee4481b7fdfa5bf547c3.png",
+            "src": "assets/c92932118563a1a92a5e4fb02851dd39bf0e46148199ee4481b7fdfa5bf547c3.webp",
             "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -403,7 +403,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/79e5a00f9d3c0c1f9fc3e48f96ff6b669211588f9ebc8e6842e25fbf95980b2b.png",
+            "src": "assets/79e5a00f9d3c0c1f9fc3e48f96ff6b669211588f9ebc8e6842e25fbf95980b2b.webp",
             "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -411,7 +411,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/226733b4b37cada0e3685ef6e5f770e7433eceff4e0af3fcb92d57b4274ccb12.png",
+            "src": "assets/226733b4b37cada0e3685ef6e5f770e7433eceff4e0af3fcb92d57b4274ccb12.webp",
             "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -419,7 +419,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/45912775dc31b30729868bf2ed9add56ad48ee21fa44042311f7c0998cb25754.png",
+            "src": "assets/45912775dc31b30729868bf2ed9add56ad48ee21fa44042311f7c0998cb25754.webp",
             "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -561,7 +561,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/e48d3f7290006ec01d953ce79b1ed92031bdd487cddc5a81f6566ac643333968.png",
+        "src": "assets/e48d3f7290006ec01d953ce79b1ed92031bdd487cddc5a81f6566ac643333968.webp",
         "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -569,7 +569,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/400d432327cbed7a160cee5432aec3651c607cce1d0bd9bf1d935097ceef9642.png",
+            "src": "assets/400d432327cbed7a160cee5432aec3651c607cce1d0bd9bf1d935097ceef9642.webp",
             "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -577,7 +577,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/9581d565803b44308daf540bf92e881995e40a20ae9b06d15cc4646585943320.png",
+            "src": "assets/9581d565803b44308daf540bf92e881995e40a20ae9b06d15cc4646585943320.webp",
             "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -585,7 +585,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/b6bafea5d4f8aaecef5bb6b50575c217baa77abf0e532c7f030c5628ef7a67b1.png",
+            "src": "assets/b6bafea5d4f8aaecef5bb6b50575c217baa77abf0e532c7f030c5628ef7a67b1.webp",
             "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -593,7 +593,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/cafcfdf52c624192f703571d597d32ab30c3a5e459d304a1f960b813a8e8fa2b.png",
+            "src": "assets/cafcfdf52c624192f703571d597d32ab30c3a5e459d304a1f960b813a8e8fa2b.webp",
             "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -726,7 +726,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/604da38b495576fdbce214c45436e6254a8cd42949b7f7afc5c29e7bf49c926d.png",
+        "src": "assets/604da38b495576fdbce214c45436e6254a8cd42949b7f7afc5c29e7bf49c926d.webp",
         "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -734,7 +734,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/1266e778e9df66ab5fd84fd5ac0e79fd61d798754fbc91947dae212e46eba100.png",
+            "src": "assets/1266e778e9df66ab5fd84fd5ac0e79fd61d798754fbc91947dae212e46eba100.webp",
             "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -742,7 +742,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/99cf926c3b833abc8a2cfe3c0ef98bbb28890907258886422db81b4f169621ea.png",
+            "src": "assets/99cf926c3b833abc8a2cfe3c0ef98bbb28890907258886422db81b4f169621ea.webp",
             "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -750,7 +750,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/7c8924a731b9a975c131dcd99c43ddd7566e3f21039b24bd4166ee1483541b80.png",
+            "src": "assets/7c8924a731b9a975c131dcd99c43ddd7566e3f21039b24bd4166ee1483541b80.webp",
             "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -758,7 +758,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/c5b4e029a7377f814cb71732e52fb19755366d42fa65bf4e3bcebbedf24c1698.png",
+            "src": "assets/c5b4e029a7377f814cb71732e52fb19755366d42fa65bf4e3bcebbedf24c1698.webp",
             "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -900,7 +900,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/316acaa56f9572f2dae50a161518ee1b6f15c3adda384c4569ef7a5d643ece71.png",
+        "src": "assets/316acaa56f9572f2dae50a161518ee1b6f15c3adda384c4569ef7a5d643ece71.webp",
         "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -908,7 +908,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/62340fb29de4681b7bdf770efa7c504781aaf172200c53d7c3b0d59d4ad7915a.png",
+            "src": "assets/62340fb29de4681b7bdf770efa7c504781aaf172200c53d7c3b0d59d4ad7915a.webp",
             "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -916,7 +916,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/49ccfd9766a406888ee7158717ae32fd2e83c63cacd3d7a40e36b9985e93f17d.png",
+            "src": "assets/49ccfd9766a406888ee7158717ae32fd2e83c63cacd3d7a40e36b9985e93f17d.webp",
             "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -924,7 +924,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/889cb66692e8f7c19b4151db90dfbe51ac0209419deb9c71a0ac247f1a7a50e1.png",
+            "src": "assets/889cb66692e8f7c19b4151db90dfbe51ac0209419deb9c71a0ac247f1a7a50e1.webp",
             "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -932,7 +932,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/cbf6b1db451648398e34d27ace5761d61d116978f28f07872ae5bbcca058a1e8.png",
+            "src": "assets/cbf6b1db451648398e34d27ace5761d61d116978f28f07872ae5bbcca058a1e8.webp",
             "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }

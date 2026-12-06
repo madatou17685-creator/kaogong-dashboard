@@ -188,7 +188,7 @@
     {
       "id": "xingshi-c6-p1-pdf-01",
       "type": "pdf-page",
-      "src": "assets/dbc9a6bb8ff27bf04ef2ec3b752e0a5f00d09306a6cb9ba0e84bcffd5922d728.jpg",
+      "src": "assets/dbc9a6bb8ff27bf04ef2ec3b752e0a5f00d09306a6cb9ba0e84bcffd5922d728.webp",
       "alt": "原稿 p.44：第 6 章开篇",
       "pageNumber": 44,
       "sourceLabel": "原稿 PDF p.44（本册页脚 1）",
@@ -199,7 +199,7 @@
     {
       "id": "xingshi-c6-p1-pdf-02",
       "type": "pdf-page",
-      "src": "assets/355107959e54a33c893876b1ee27515847b7dfe458a33c86ec572797f008662e.jpg",
+      "src": "assets/355107959e54a33c893876b1ee27515847b7dfe458a33c86ec572797f008662e.webp",
       "alt": "原稿 p.45：解题技巧与范例 1.1/1.2",
       "pageNumber": 45,
       "sourceLabel": "原稿 PDF p.45（本册页脚 2）",
@@ -210,7 +210,7 @@
     {
       "id": "xingshi-c6-p1-pdf-03",
       "type": "pdf-page",
-      "src": "assets/8296d3be0ca3ce261220832142218552f6d6433ffc4670a816f10eb4cd01360b.jpg",
+      "src": "assets/8296d3be0ca3ce261220832142218552f6d6433ffc4670a816f10eb4cd01360b.webp",
       "alt": "原稿 p.46：范例 2.1/2.2、6.1 矛盾关系",
       "pageNumber": 46,
       "sourceLabel": "原稿 PDF p.46（本册页脚 3）",

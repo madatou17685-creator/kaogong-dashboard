@@ -224,7 +224,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/49798b6cc8bd246a78eb076a923d011668c2746726abdbd919bf905ac6d0a972.png",
+        "src": "assets/49798b6cc8bd246a78eb076a923d011668c2746726abdbd919bf905ac6d0a972.webp",
         "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -232,7 +232,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/a2699d67b4a5ef838b60e6b0da9189299f5bdc8e9bea9e45d6873195f45feb33.png",
+            "src": "assets/a2699d67b4a5ef838b60e6b0da9189299f5bdc8e9bea9e45d6873195f45feb33.webp",
             "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -240,7 +240,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/51b634302703049263cdc1d4bf88134121712d6a4c2657d6463ad5bc71bc21fb.png",
+            "src": "assets/51b634302703049263cdc1d4bf88134121712d6a4c2657d6463ad5bc71bc21fb.webp",
             "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -248,7 +248,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/3d7574e3ef33e7166216b0e03acc8b0d17e5b9a087cb733b45d2c5a0a7dcc54c.png",
+            "src": "assets/3d7574e3ef33e7166216b0e03acc8b0d17e5b9a087cb733b45d2c5a0a7dcc54c.webp",
             "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -256,7 +256,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/a632811e09bf51bca6cb99a1258fe310ddc93434910459dbd962d37bb5bacff4.png",
+            "src": "assets/a632811e09bf51bca6cb99a1258fe310ddc93434910459dbd962d37bb5bacff4.webp",
             "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -371,7 +371,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/42dc9d356df79be004cc19f6a30705716662b675ac082c179e9b94a193bb8bc3.png",
+        "src": "assets/42dc9d356df79be004cc19f6a30705716662b675ac082c179e9b94a193bb8bc3.webp",
         "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -379,7 +379,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/36f9510fef805663c46d712e67a8f9e35e6cefef5de4b54e82a395e039caaf3b.png",
+            "src": "assets/36f9510fef805663c46d712e67a8f9e35e6cefef5de4b54e82a395e039caaf3b.webp",
             "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -387,7 +387,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/89774d8698d09572c90babea7f675417d0a7b0bade12a19283e4866e900ed0e5.png",
+            "src": "assets/89774d8698d09572c90babea7f675417d0a7b0bade12a19283e4866e900ed0e5.webp",
             "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -395,7 +395,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/191c348e7eab7e079a4e1d4e85d22e3386b49339201609462be020aa46b9277c.png",
+            "src": "assets/191c348e7eab7e079a4e1d4e85d22e3386b49339201609462be020aa46b9277c.webp",
             "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -403,7 +403,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/dd166415d226ecd16e5870823b8df1554d0072d710bbe32593358daa89b09c97.png",
+            "src": "assets/dd166415d226ecd16e5870823b8df1554d0072d710bbe32593358daa89b09c97.webp",
             "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -518,7 +518,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/ff3e9009905cf5c50aba69b7e7ea85f67acd22d553c9b7ec857629f4d2b510c0.png",
+        "src": "assets/ff3e9009905cf5c50aba69b7e7ea85f67acd22d553c9b7ec857629f4d2b510c0.webp",
         "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -526,7 +526,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/e6cb2e1fc3a8bfba401a460b61ffb3c288bbdb8e9948aa6cfeb01c003b8dea81.png",
+            "src": "assets/e6cb2e1fc3a8bfba401a460b61ffb3c288bbdb8e9948aa6cfeb01c003b8dea81.webp",
             "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -534,7 +534,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/5b178f80dd466bee9e46ab9ccf12e74ec9f67811e7c573192518a8411f3e4a17.png",
+            "src": "assets/5b178f80dd466bee9e46ab9ccf12e74ec9f67811e7c573192518a8411f3e4a17.webp",
             "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -542,7 +542,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/bff7f361de6204073d0327f58dee221ab6cef52ab4706464e184af0ec3dd26e8.png",
+            "src": "assets/bff7f361de6204073d0327f58dee221ab6cef52ab4706464e184af0ec3dd26e8.webp",
             "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -550,7 +550,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/b1773974c6f8298fa9c1ed7138e22149291d353b0b5f40760c46c5664de186b6.png",
+            "src": "assets/b1773974c6f8298fa9c1ed7138e22149291d353b0b5f40760c46c5664de186b6.webp",
             "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -692,7 +692,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/1bf64deff0c3e9c0201bc7a088058a2c7e86ef82ceb82c36cdb42cb6ef90e5a4.png",
+        "src": "assets/1bf64deff0c3e9c0201bc7a088058a2c7e86ef82ceb82c36cdb42cb6ef90e5a4.webp",
         "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -700,7 +700,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/e173bd0a5d4f7475899205b700006ed0dd0c62c036a384c327bf69c5c6ede008.png",
+            "src": "assets/e173bd0a5d4f7475899205b700006ed0dd0c62c036a384c327bf69c5c6ede008.webp",
             "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -708,7 +708,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/fa1d7e175c23047491df9b4860b56dc410996707f212baaef1c6ed7b6055ad51.png",
+            "src": "assets/fa1d7e175c23047491df9b4860b56dc410996707f212baaef1c6ed7b6055ad51.webp",
             "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -716,7 +716,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/16e93d9c84dceffcced0756b469264d39589b21a8437e53c8905bb181b98216d.png",
+            "src": "assets/16e93d9c84dceffcced0756b469264d39589b21a8437e53c8905bb181b98216d.webp",
             "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -724,7 +724,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/486103f4da22e3764573fce7046d3cbe3313222f64086f76493c1ad34e52a8cc.png",
+            "src": "assets/486103f4da22e3764573fce7046d3cbe3313222f64086f76493c1ad34e52a8cc.webp",
             "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -866,7 +866,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/761e5a360090f5bb3c99264f541061d9bf2c49ec93dbcef11abfe91487441eec.png",
+        "src": "assets/761e5a360090f5bb3c99264f541061d9bf2c49ec93dbcef11abfe91487441eec.webp",
         "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -874,7 +874,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/04a0caf1e4cd26c95cea01bb2d59f9bb3ec55d4c8653abccf4abe53bac4db21b.png",
+            "src": "assets/04a0caf1e4cd26c95cea01bb2d59f9bb3ec55d4c8653abccf4abe53bac4db21b.webp",
             "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -882,7 +882,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/066e668afa1d62fb38e5ec03673dcd95555e4d5d6c2b937ca728d1c66014d077.png",
+            "src": "assets/066e668afa1d62fb38e5ec03673dcd95555e4d5d6c2b937ca728d1c66014d077.webp",
             "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -890,7 +890,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/14c77bd16f05a6454aac3b149a07a0f5ff0e13b8f70d7568c9e71408339e1a18.png",
+            "src": "assets/14c77bd16f05a6454aac3b149a07a0f5ff0e13b8f70d7568c9e71408339e1a18.webp",
             "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -898,7 +898,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/d9f0f877fff63d7e61f0cc7318dfc60f3476f4607c68d6473a2b28d4d7dc14a5.png",
+            "src": "assets/d9f0f877fff63d7e61f0cc7318dfc60f3476f4607c68d6473a2b28d4d7dc14a5.webp",
             "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1040,7 +1040,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/16b133f51b79b0b24844b036ba96b515ccc6941edfdcb81aafaae134339b70ba.png",
+        "src": "assets/16b133f51b79b0b24844b036ba96b515ccc6941edfdcb81aafaae134339b70ba.webp",
         "alt": "例6 三视图对应 · 讲义印90/笔记P77 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1048,7 +1048,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/ba9b0806afd0c43197e70876eccd3d152150d62b7ead68506d57df70c47fd17d.png",
+            "src": "assets/ba9b0806afd0c43197e70876eccd3d152150d62b7ead68506d57df70c47fd17d.webp",
             "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1056,7 +1056,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/c140971e11e663bdcdbaeeb01bc2f2a881b5582384966873dd2c733147dc8f9e.png",
+            "src": "assets/c140971e11e663bdcdbaeeb01bc2f2a881b5582384966873dd2c733147dc8f9e.webp",
             "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1064,7 +1064,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/6218eab2a97d36296789c9075b8d7a8a982a5d4b0115c01c479a4417abc333f6.png",
+            "src": "assets/6218eab2a97d36296789c9075b8d7a8a982a5d4b0115c01c479a4417abc333f6.webp",
             "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1072,7 +1072,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/002ca34046487e5705c33529de9f44845087f342212f053ea1391fcd9b6ef6a2.png",
+            "src": "assets/002ca34046487e5705c33529de9f44845087f342212f053ea1391fcd9b6ef6a2.webp",
             "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1214,7 +1214,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/2b63ec4ef7f8e669bb42c0b74b0255a72fc68c449cb3c41d3483d7b6641580e1.png",
+        "src": "assets/2b63ec4ef7f8e669bb42c0b74b0255a72fc68c449cb3c41d3483d7b6641580e1.webp",
         "alt": "例7 视图规律 · 讲义印90/笔记P77 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1222,7 +1222,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/355bfd7bb1a5b7350e9c0ce7d4227a2d515a52ca99314cf639002442d8182b14.png",
+            "src": "assets/355bfd7bb1a5b7350e9c0ce7d4227a2d515a52ca99314cf639002442d8182b14.webp",
             "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1230,7 +1230,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/6357d3b6784d5f28e380d97af72de177b6366517f939d5adf7f0bb33f06876c5.png",
+            "src": "assets/6357d3b6784d5f28e380d97af72de177b6366517f939d5adf7f0bb33f06876c5.webp",
             "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1238,7 +1238,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/d90f144adb3ec8ecec0ec7fb8002d080d41d1876b9dbfc12289bda75412c1307.png",
+            "src": "assets/d90f144adb3ec8ecec0ec7fb8002d080d41d1876b9dbfc12289bda75412c1307.webp",
             "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1246,7 +1246,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/e0bceb38fc437c1bba50c23e65ed742dbe6a3e590529bf71b6a06cf7469c7538.png",
+            "src": "assets/e0bceb38fc437c1bba50c23e65ed742dbe6a3e590529bf71b6a06cf7469c7538.webp",
             "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1388,7 +1388,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/ced843682ee8fa048aaefe64cd73497b84a4e31b6713457c5aea608c3843fb16.png",
+        "src": "assets/ced843682ee8fa048aaefe64cd73497b84a4e31b6713457c5aea608c3843fb16.webp",
         "alt": "例8 小方块三视图 · 讲义印91/笔记P78 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1396,7 +1396,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/738f36a184cab4acad5743ed81d1fe8c2861ddc5e01905a99953a8d59386f244.png",
+            "src": "assets/738f36a184cab4acad5743ed81d1fe8c2861ddc5e01905a99953a8d59386f244.webp",
             "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1404,7 +1404,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/89fdfa08be009c2054773de191e9786e7a71fe705c3374fb47a6dc0f5afc21a9.png",
+            "src": "assets/89fdfa08be009c2054773de191e9786e7a71fe705c3374fb47a6dc0f5afc21a9.webp",
             "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1412,7 +1412,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/e6a2ba4c3c0dbbd15480ee15c845824149a5141474fa99ed6a1c93af6bb6375b.png",
+            "src": "assets/e6a2ba4c3c0dbbd15480ee15c845824149a5141474fa99ed6a1c93af6bb6375b.webp",
             "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1420,7 +1420,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/5fbabdf32e6ab1720479de2b0d52be7529d7b85654394bbc8425516f9a83a506.png",
+            "src": "assets/5fbabdf32e6ab1720479de2b0d52be7529d7b85654394bbc8425516f9a83a506.webp",
             "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1562,7 +1562,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/89b3096eb33a1bd80243d598b4ef4c4d8fb7071a28413f9c8ac496a3185ffc0d.png",
+        "src": "assets/89b3096eb33a1bd80243d598b4ef4c4d8fb7071a28413f9c8ac496a3185ffc0d.webp",
         "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1570,7 +1570,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/08718253e519431bd90f6919e2fb613390fcba046593e02ca19ddd5c872a21a6.png",
+            "src": "assets/08718253e519431bd90f6919e2fb613390fcba046593e02ca19ddd5c872a21a6.webp",
             "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1578,7 +1578,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/07b35323abf09acef0ea90003b42021fb50615097b705178a6cf6a6027cc49a0.png",
+            "src": "assets/07b35323abf09acef0ea90003b42021fb50615097b705178a6cf6a6027cc49a0.webp",
             "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1586,7 +1586,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/dde4d9577b1f70257b4e5210a20377d1b5bcd53b9e2868661e26f0c7ca05c223.png",
+            "src": "assets/dde4d9577b1f70257b4e5210a20377d1b5bcd53b9e2868661e26f0c7ca05c223.webp",
             "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1594,7 +1594,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/5374aa5cbf0dfbe685afd75daf9fa4423d06c8543b4866a22e65cc055c422921.png",
+            "src": "assets/5374aa5cbf0dfbe685afd75daf9fa4423d06c8543b4866a22e65cc055c422921.webp",
             "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1736,7 +1736,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/ce13ea3fe6353252d4d95f5cc13e92d31a19d5c91eeb9d3f28faffffcee68681.png",
+        "src": "assets/ce13ea3fe6353252d4d95f5cc13e92d31a19d5c91eeb9d3f28faffffcee68681.webp",
         "alt": "例10 三阶魔方 · 讲义印92/笔记P78 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1744,7 +1744,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/10f60f28f4d1cfde6c28303b4499bf659de6da6fe9e2255f9acf0267e217cab0.png",
+            "src": "assets/10f60f28f4d1cfde6c28303b4499bf659de6da6fe9e2255f9acf0267e217cab0.webp",
             "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1752,7 +1752,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/a520bff554d7dde16766922ef52ca48fd948dadf40c5074e205c9af2e0d3c477.png",
+            "src": "assets/a520bff554d7dde16766922ef52ca48fd948dadf40c5074e205c9af2e0d3c477.webp",
             "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1760,7 +1760,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/1278c37eab3e95506e19d4a7757a0e8bfa5c8592f81e23fbd6f3402855d63879.png",
+            "src": "assets/1278c37eab3e95506e19d4a7757a0e8bfa5c8592f81e23fbd6f3402855d63879.webp",
             "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1768,7 +1768,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/2034a348ba70f05c8b9608400f6038a6ef9c5f2b1e79360fe5042938b14db951.png",
+            "src": "assets/2034a348ba70f05c8b9608400f6038a6ef9c5f2b1e79360fe5042938b14db951.webp",
             "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }

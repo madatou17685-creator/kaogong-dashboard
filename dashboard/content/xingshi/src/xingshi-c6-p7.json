@@ -207,7 +207,7 @@
     {
       "id": "xingshi-c6-p7-pdf-01",
       "type": "pdf-page",
-      "src": "assets/493bb161d3594341223d8230d4e10b485cfc9b82f4e3ee9de35a65ba6b927cbf.jpg",
+      "src": "assets/493bb161d3594341223d8230d4e10b485cfc9b82f4e3ee9de35a65ba6b927cbf.webp",
       "alt": "原稿 p.58：6.5 AEIO 六种命题",
       "pageNumber": 58,
       "sourceLabel": "原稿 PDF p.58（本册页脚 15）",
@@ -218,7 +218,7 @@
     {
       "id": "xingshi-c6-p7-pdf-02",
       "type": "pdf-page",
-      "src": "assets/a7fb75400a2f99bd6565ac2eb0de6c4c06a21d4329e82fa0c7b48e58ee480b08.jpg",
+      "src": "assets/a7fb75400a2f99bd6565ac2eb0de6c4c06a21d4329e82fa0c7b48e58ee480b08.webp",
       "alt": "原稿 p.59：对当关系",
       "pageNumber": 59,
       "sourceLabel": "原稿 PDF p.59（本册页脚 16）",
@@ -229,7 +229,7 @@
     {
       "id": "xingshi-c6-p7-pdf-03",
       "type": "pdf-page",
-      "src": "assets/03bde08b2ac3253dae1a01f8bb96122eb08a41a9cfc3556e9a1f8d486f6fa015.jpg",
+      "src": "assets/03bde08b2ac3253dae1a01f8bb96122eb08a41a9cfc3556e9a1f8d486f6fa015.webp",
       "alt": "原稿 p.60：对当关系练习开头",
       "pageNumber": 60,
       "sourceLabel": "原稿 PDF p.60（本册页脚 17）",

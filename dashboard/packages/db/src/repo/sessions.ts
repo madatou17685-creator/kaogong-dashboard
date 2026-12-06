@@ -140,7 +140,12 @@ export function upsertHistoryRows(
   items: readonly HistoryItem[],
 ): HistoryUpsertResult {
   const stmt = db.prepare(UPSERT_SQL);
-  const exists = db.prepare("SELECT 1 AS hit FROM sessions WHERE exercise_id = ?");
+  const findExisting = db.prepare(
+    `SELECT exercise_key, name, sheet_type, status, difficulty,
+            updated_time, question_count, report_fetched_at
+       FROM sessions
+      WHERE exercise_id = ?`,
+  );
 
   const visited = new Set<number>();
   const unique: HistoryItem[] = [];
@@ -158,7 +163,33 @@ export function upsertHistoryRows(
   let updated = 0;
   for (const item of unique) {
     const p = toParams(item);
-    const hit = exists.get(p.exercise_id) as { hit: number } | undefined;
+    const existing = findExisting.get(p.exercise_id) as
+      | {
+          exercise_key: string | null;
+          name: string;
+          sheet_type: number | null;
+          status: number | null;
+          difficulty: number | null;
+          updated_time: number | null;
+          question_count: number | null;
+          report_fetched_at: number | null;
+        }
+      | undefined;
+
+    if (
+      existing !== undefined &&
+      existing.exercise_key === p.exercise_key &&
+      existing.name === p.name &&
+      existing.sheet_type === p.sheet_type &&
+      existing.status === p.status &&
+      existing.updated_time === p.updated_time &&
+      (existing.report_fetched_at !== null ||
+        (existing.difficulty === p.difficulty &&
+          existing.question_count === p.question_count))
+    ) {
+      continue;
+    }
+
     stmt.run(
       p.exercise_id,
       p.exercise_key,
@@ -169,7 +200,7 @@ export function upsertHistoryRows(
       p.updated_time,
       p.question_count,
     );
-    if (hit) updated += 1;
+    if (existing) updated += 1;
     else inserted += 1;
   }
 

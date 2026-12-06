@@ -41,7 +41,7 @@
           "layout": "media-left",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/faa7652848cb2b7738071f624729f63704ea7cf659aab586a0c8277fa3eeb894.png",
+            "src": "assets/faa7652848cb2b7738071f624729f63704ea7cf659aab586a0c8277fa3eeb894.webp",
             "alt": "没有一样图案宏观思路脑图：属性、数量、图形间位置三类",
             "maxWidth": "34rem"
           },
@@ -187,7 +187,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/08b0f6cfda934de941e001507b9115ce934cd6e6b8f5b7d4cad3ad4b063fa65c.png",
+            "src": "assets/08b0f6cfda934de941e001507b9115ce934cd6e6b8f5b7d4cad3ad4b063fa65c.webp",
             "alt": "数量规律入口示例：每幅图图案不同，先排对称再转数量",
             "maxWidth": "34rem"
           },

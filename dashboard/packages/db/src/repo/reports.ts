@@ -218,6 +218,142 @@ export function insertSnapshot(
   return { snapshotId, rows: flat.length, depthHistogram };
 }
 
+export interface RecordSnapshotResult extends InsertSnapshotResult {
+  /** 是否复用当日已有同状态快照（仅更新 captured_at，未新增行） */
+  deduplicated: boolean;
+}
+
+const SHANGHAI_DAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function shanghaiDay(ms: number): string {
+  return SHANGHAI_DAY_FORMAT.format(new Date(ms));
+}
+
+function sameNullableNum(a: number | null | undefined, b: number | null | undefined): boolean {
+  const va = a ?? null;
+  const vb = b ?? null;
+  if (va === vb) return true;
+  if (va === null || vb === null) return false;
+  return Math.abs(va - vb) < 1e-9;
+}
+
+function buildDepthHistogram(flat: readonly FlatKeypoint[]): Record<number, number> {
+  const depthHistogram: Record<number, number> = {};
+  for (const k of flat) {
+    depthHistogram[k.depth] = (depthHistogram[k.depth] ?? 0) + 1;
+  }
+  return depthHistogram;
+}
+
+/**
+ * 写入一次报告快照，并对「同日完全相同状态」去重（**调用方负责开事务**）。
+ *
+ * - 若最新一条快照与 capturedAt 处于同一 Asia/Shanghai 自然日，且核心聚合指标与
+ *   所有节点的统计值完全一致，则只刷新该条快照的 captured_at（保持新鲜度指示），
+ *   不再重复追加几百行 keypoint_stats。
+ * - 若跨日或任意指标/节点有变化，则正常调用 insertSnapshot() 追加新快照。
+ */
+export function recordSnapshot(
+  db: DatabaseSync,
+  metrics: SnapshotMetrics,
+  flat: readonly FlatKeypoint[],
+  capturedAt: number = Date.now(),
+): RecordSnapshotResult {
+  const latest = db
+    .prepare(
+      `SELECT id, captured_at, quiz_id, quiz_name, forecast_score,
+              answer_count, correct_count, exercise_count, exercise_day
+         FROM report_snapshots
+        ORDER BY captured_at DESC, id DESC
+        LIMIT 1`,
+    )
+    .get() as
+    | {
+        id: number;
+        captured_at: number;
+        quiz_id: number | null;
+        quiz_name: string | null;
+        forecast_score: number | null;
+        answer_count: number | null;
+        correct_count: number | null;
+        exercise_count: number | null;
+        exercise_day: number | null;
+      }
+    | undefined;
+
+  if (
+    latest &&
+    shanghaiDay(latest.captured_at) === shanghaiDay(capturedAt) &&
+    latest.quiz_id === (metrics.quizId ?? null) &&
+    latest.quiz_name === (metrics.quizName ?? null) &&
+    sameNullableNum(latest.forecast_score, metrics.forecastScore) &&
+    latest.answer_count === (metrics.answerCount ?? null) &&
+    latest.correct_count === (metrics.correctCount ?? null) &&
+    latest.exercise_count === (metrics.exerciseCount ?? null) &&
+    latest.exercise_day === (metrics.exerciseDay ?? null)
+  ) {
+    const existingStats = db
+      .prepare(
+        `SELECT keypoint_id, answer_count, correct_count, correct_ratio, score
+           FROM keypoint_stats
+          WHERE snapshot_id = ?`,
+      )
+      .all(latest.id) as unknown as {
+      keypoint_id: number;
+      answer_count: number | null;
+      correct_count: number | null;
+      correct_ratio: number | null;
+      score: number | null;
+    }[];
+
+    if (existingStats.length === flat.length) {
+      const byId = new Map(existingStats.map((row) => [row.keypoint_id, row]));
+      let allMatch = true;
+      for (const k of flat) {
+        const row = byId.get(k.keypointId);
+        if (!row) {
+          allMatch = false;
+          break;
+        }
+        const expectedCorrect =
+          k.answerCount !== null && k.correctRatio !== null
+            ? Math.round((k.answerCount * k.correctRatio) / 100)
+            : null;
+        if (
+          row.answer_count !== (k.answerCount ?? null) ||
+          row.correct_count !== expectedCorrect ||
+          !sameNullableNum(row.correct_ratio, k.correctRatio) ||
+          !sameNullableNum(row.score, k.score)
+        ) {
+          allMatch = false;
+          break;
+        }
+      }
+
+      if (allMatch) {
+        db.prepare("UPDATE report_snapshots SET captured_at = ? WHERE id = ?").run(
+          capturedAt,
+          latest.id,
+        );
+        return {
+          snapshotId: latest.id,
+          rows: 0,
+          depthHistogram: buildDepthHistogram(flat),
+          deduplicated: true,
+        };
+      }
+    }
+  }
+
+  const inserted = insertSnapshot(db, metrics, flat, capturedAt);
+  return { ...inserted, deduplicated: false };
+}
+
 // ---------------------------------------------------------------------------
 // keypoint_catalog：当前大纲树（UPSERT + 清理）
 // ---------------------------------------------------------------------------

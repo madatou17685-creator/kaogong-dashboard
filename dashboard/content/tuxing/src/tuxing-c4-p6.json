@@ -219,7 +219,7 @@
       "questionId": 1,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/20de9745a1d534e952aaffff5aee94bfc8555e1632fcad004b9c4c22ce7a438b.png",
+        "src": "assets/20de9745a1d534e952aaffff5aee94bfc8555e1632fcad004b9c4c22ce7a438b.webp",
         "alt": "例1 曲线与直线：运算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -228,7 +228,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/4c3831bb3fad7b881a58f73a657abb75b1209d79c89e9f6ce87e353d619a12ac.png",
+            "src": "assets/4c3831bb3fad7b881a58f73a657abb75b1209d79c89e9f6ce87e353d619a12ac.webp",
             "alt": "例1 曲线与直线：运算 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -237,7 +237,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/73c66ce08165463145e8423dccc7bcd0f598607c036e489e4ddcbcffb56aee9f.png",
+            "src": "assets/73c66ce08165463145e8423dccc7bcd0f598607c036e489e4ddcbcffb56aee9f.webp",
             "alt": "例1 曲线与直线：运算 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -246,7 +246,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/abd11470b880720fecf4c8d3f4caa2a60478337160e87dddb3e8b94c46815045.png",
+            "src": "assets/abd11470b880720fecf4c8d3f4caa2a60478337160e87dddb3e8b94c46815045.webp",
             "alt": "例1 曲线与直线：运算 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -255,7 +255,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/69dc58cee6df3686b0c9ba38363a6823c8467a453b3592a313e833ae696f800e.png",
+            "src": "assets/69dc58cee6df3686b0c9ba38363a6823c8467a453b3592a313e833ae696f800e.webp",
             "alt": "例1 曲线与直线：运算 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -416,7 +416,7 @@
       "questionId": 2,
       "stem": "请从所给的四个选项中，选出最恰当的一项填入问号处，使之呈现出一定的规律性。",
       "stemMedia": {
-        "src": "assets/e102a792c4046ab4a7bb970f02ef37dba837668dd0ffd2635f5cf803f0e1c33e.png",
+        "src": "assets/e102a792c4046ab4a7bb970f02ef37dba837668dd0ffd2635f5cf803f0e1c33e.webp",
         "alt": "例2 横线与竖线：运算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -425,7 +425,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/b189560c2ad375035ad22cd4018a6656857d07cfa6ccfaafdc38d706ac8ae683.png",
+            "src": "assets/b189560c2ad375035ad22cd4018a6656857d07cfa6ccfaafdc38d706ac8ae683.webp",
             "alt": "例2 横线与竖线：运算 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -434,7 +434,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/12e946ab81a1bc2820d653166db28bea9ca6bfc106af6a3a031512ef63b1041f.png",
+            "src": "assets/12e946ab81a1bc2820d653166db28bea9ca6bfc106af6a3a031512ef63b1041f.webp",
             "alt": "例2 横线与竖线：运算 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -443,7 +443,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/090599607156e1ff1ff090d7ab87ca969e323e87fa72418eafe85f13ac865b49.png",
+            "src": "assets/090599607156e1ff1ff090d7ab87ca969e323e87fa72418eafe85f13ac865b49.webp",
             "alt": "例2 横线与竖线：运算 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -452,7 +452,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/5d8e6bbe0a56f383f9f0b55b7b924fd778bd830cb3f6c20358b1794be3c18932.png",
+            "src": "assets/5d8e6bbe0a56f383f9f0b55b7b924fd778bd830cb3f6c20358b1794be3c18932.webp",
             "alt": "例2 横线与竖线：运算 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -592,7 +592,7 @@
       "questionId": 3,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/39c347866977da00ac31362352f0255f47f84c45c9e5a9ca38f846a6dead609e.png",
+        "src": "assets/39c347866977da00ac31362352f0255f47f84c45c9e5a9ca38f846a6dead609e.webp",
         "alt": "例3 黑框与白框：运算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -601,7 +601,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/4827c59eb0d6e2c69b24c5ee297ce48c4a3f0d1a4e5e3701719454079490471b.png",
+            "src": "assets/4827c59eb0d6e2c69b24c5ee297ce48c4a3f0d1a4e5e3701719454079490471b.webp",
             "alt": "例3 黑框与白框：运算 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -610,7 +610,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/91c458356008e133c78df08a3d967d84654f17884f3725e151a4f49ef8611f23.png",
+            "src": "assets/91c458356008e133c78df08a3d967d84654f17884f3725e151a4f49ef8611f23.webp",
             "alt": "例3 黑框与白框：运算 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -619,7 +619,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/8b5d89e412660b4c264523b7948dc1db7a4c3c723c18f2df9ee42400713adbef.png",
+            "src": "assets/8b5d89e412660b4c264523b7948dc1db7a4c3c723c18f2df9ee42400713adbef.webp",
             "alt": "例3 黑框与白框：运算 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -628,7 +628,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/a44e3bb6d116f8a065a5e9c30406c935e0d62932e141cc75ccb60f2c93704da0.png",
+            "src": "assets/a44e3bb6d116f8a065a5e9c30406c935e0d62932e141cc75ccb60f2c93704da0.webp",
             "alt": "例3 黑框与白框：运算 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -782,7 +782,7 @@
       "questionId": 4,
       "stem": "从所给的四个选项中，选择最合适的一项填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/7fa1b01c10b8d797ed72f0306489e7072f1df359ceb34d5f26590b151c59104d.png",
+        "src": "assets/7fa1b01c10b8d797ed72f0306489e7072f1df359ceb34d5f26590b151c59104d.webp",
         "alt": "例4 大框与小框：运算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -791,7 +791,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/f58f87aa381637f4e3ac4727df2f02fe847ed6df5731d3be169ab4b46e2a1b5d.png",
+            "src": "assets/f58f87aa381637f4e3ac4727df2f02fe847ed6df5731d3be169ab4b46e2a1b5d.webp",
             "alt": "例4 大框与小框：运算 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -800,7 +800,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/8f044934f56ee4a18a80d112e9e839cb2a6ffec1cdc2daab772bb200dd053d5d.png",
+            "src": "assets/8f044934f56ee4a18a80d112e9e839cb2a6ffec1cdc2daab772bb200dd053d5d.webp",
             "alt": "例4 大框与小框：运算 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -809,7 +809,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/e9325e65e2854b06565e46dcdc2a0df3cb6c1ceffc8abd16f955a7b5d5bbfc06.png",
+            "src": "assets/e9325e65e2854b06565e46dcdc2a0df3cb6c1ceffc8abd16f955a7b5d5bbfc06.webp",
             "alt": "例4 大框与小框：运算 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -818,7 +818,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/eaca22d834fdf614909ba07f94968857ff3ef6a2a8e23eddbd614115c783d3b5.png",
+            "src": "assets/eaca22d834fdf614909ba07f94968857ff3ef6a2a8e23eddbd614115c783d3b5.webp",
             "alt": "例4 大框与小框：运算 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -972,7 +972,7 @@
       "questionId": 5,
       "stem": "把下面的六个图形分为两类，使每一类都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/1026b0899d59967096a53bf725d195a61d13b0c076132af093b64fa2f8f8096f.png",
+        "src": "assets/1026b0899d59967096a53bf725d195a61d13b0c076132af093b64fa2f8f8096f.webp",
         "alt": "例5 平行线 题干图",
         "maxWidth": "min(44rem, 100%)"
       },

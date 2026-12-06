@@ -660,7 +660,7 @@
     {
       "id": "xingshi-c2-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/a9646e06791cb337a03e1820f995e1571d32b7a84f4467754df686c0945a4ec4.jpg",
+      "src": "assets/a9646e06791cb337a03e1820f995e1571d32b7a84f4467754df686c0945a4ec4.webp",
       "alt": "原稿 p.4：2023 陕西、2024 省联考",
       "pageNumber": 4,
       "sourceLabel": "原稿 PDF p.4（本册页脚 4）",
@@ -671,7 +671,7 @@
     {
       "id": "xingshi-c2-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/6b8cadf859a41e0d54fa33e3368c776193169b25e3a9a37f926a6443024303a4.jpg",
+      "src": "assets/6b8cadf859a41e0d54fa33e3368c776193169b25e3a9a37f926a6443024303a4.webp",
       "alt": "原稿 p.5：2020 山东、2019 北京",
       "pageNumber": 5,
       "sourceLabel": "原稿 PDF p.5（本册页脚 5）",
@@ -682,7 +682,7 @@
     {
       "id": "xingshi-c2-p2-pdf-03",
       "type": "pdf-page",
-      "src": "assets/f1fb37d12355b47306097212fee031f783ea789a103104e747bef12ba4bef46b.jpg",
+      "src": "assets/f1fb37d12355b47306097212fee031f783ea789a103104e747bef12ba4bef46b.webp",
       "alt": "原稿 p.6：2016 管综、2018 上海",
       "pageNumber": 6,
       "sourceLabel": "原稿 PDF p.6（本册页脚 6）",

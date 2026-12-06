@@ -535,7 +535,7 @@
     {
       "id": "xingshi-c7-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/1b35e3744170dd8acba04ffd5936a528d29fe94ff5e516b8b67317683b70ba5f.jpg",
+      "src": "assets/1b35e3744170dd8acba04ffd5936a528d29fe94ff5e516b8b67317683b70ba5f.webp",
       "alt": "原稿 p.66：茶叶三问、矿物、例题",
       "pageNumber": 66,
       "sourceLabel": "原稿 PDF p.66（本册页脚 23）",
@@ -546,7 +546,7 @@
     {
       "id": "xingshi-c7-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/a67a9bf450ef57f33467cdfc4a53f2a55459f8672325e976f3ec1317a66d8741.jpg",
+      "src": "assets/a67a9bf450ef57f33467cdfc4a53f2a55459f8672325e976f3ec1317a66d8741.webp",
       "alt": "原稿 p.67：例题、2023 国考",
       "pageNumber": 67,
       "sourceLabel": "原稿 PDF p.67（本册页脚 24）",

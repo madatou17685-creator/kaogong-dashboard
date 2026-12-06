@@ -111,7 +111,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/0f5e5524712342bfb074170ab0be227fcbc3ae1f07b816ca5f96bc1776031e2a.png",
+            "src": "assets/0f5e5524712342bfb074170ab0be227fcbc3ae1f07b816ca5f96bc1776031e2a.webp",
             "alt": "旋转方向示意：图形按顺时针或逆时针变化",
             "maxWidth": "22rem"
           },
@@ -164,12 +164,12 @@
       "leftTitle": "左右翻转",
       "rightTitle": "上下翻转",
       "leftMedia": {
-        "src": "assets/9cd2c4cfcf8159543ccfe2d87c21ffe7efad3edd00364110cfe1a014b5df6306.png",
+        "src": "assets/9cd2c4cfcf8159543ccfe2d87c21ffe7efad3edd00364110cfe1a014b5df6306.webp",
         "alt": "左右翻转示意：沿竖轴对称",
         "maxWidth": "18rem"
       },
       "rightMedia": {
-        "src": "assets/d008998e020e3d42b18da03b969a2cf3854a0feec232dad5ad801cb14df6ca55.png",
+        "src": "assets/d008998e020e3d42b18da03b969a2cf3854a0feec232dad5ad801cb14df6ca55.webp",
         "alt": "上下翻转示意：沿横轴对称",
         "maxWidth": "11rem"
       },
@@ -240,7 +240,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/c96ddc35da42e1c8efb47f53a2e56ad73470bea83322f0aa527416ed65e9e9f6.png",
+        "src": "assets/c96ddc35da42e1c8efb47f53a2e56ad73470bea83322f0aa527416ed65e9e9f6.webp",
         "alt": "例13题干：三行内外图形分别旋转",
         "maxWidth": "20rem"
       },
@@ -249,7 +249,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/74283a6c825063ec88292502c3ea9332dc390cb49eb3f1ebc0e10fa7530258eb.png",
+            "src": "assets/74283a6c825063ec88292502c3ea9332dc390cb49eb3f1ebc0e10fa7530258eb.webp",
             "alt": "例13选项A图形",
             "maxWidth": "7rem"
           }
@@ -258,7 +258,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/749807ecfc32d53c8275ed8856559d8fbb381ac1d0e035cf818abff31dc9934f.png",
+            "src": "assets/749807ecfc32d53c8275ed8856559d8fbb381ac1d0e035cf818abff31dc9934f.webp",
             "alt": "例13选项B图形",
             "maxWidth": "7rem"
           }
@@ -267,7 +267,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/3f09d8a2f786e594b4b0ec0ae989278142f0eb98646fb5a2fd49b174fb01fcff.png",
+            "src": "assets/3f09d8a2f786e594b4b0ec0ae989278142f0eb98646fb5a2fd49b174fb01fcff.webp",
             "alt": "例13选项C图形",
             "maxWidth": "7rem"
           }
@@ -276,7 +276,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ed2a9a3ed27b4adca5e36344d549ff965f072e1375176a324ce7c8f8dda8e888.png",
+            "src": "assets/ed2a9a3ed27b4adca5e36344d549ff965f072e1375176a324ce7c8f8dda8e888.webp",
             "alt": "例13选项D图形",
             "maxWidth": "7rem"
           }
@@ -368,7 +368,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/8fee3101b67d524522c57d34a3c9ea6f660bb7e3e9d7a4c919129ca06cbbba96.png",
+        "src": "assets/8fee3101b67d524522c57d34a3c9ea6f660bb7e3e9d7a4c919129ca06cbbba96.webp",
         "alt": "例14题干：黑色三角形旋转并移动",
         "maxWidth": "36rem"
       },
@@ -377,7 +377,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/630cb46a4f5750d745fc09ed521330ea97ea1a80d0cda001207a31c2fe0b9b37.png",
+            "src": "assets/630cb46a4f5750d745fc09ed521330ea97ea1a80d0cda001207a31c2fe0b9b37.webp",
             "alt": "例14选项A图形",
             "maxWidth": "7.5rem"
           }
@@ -386,7 +386,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/3be1a7fcb4cdced183e356580f7b15c446de8c0f145f138c67057415094773bc.png",
+            "src": "assets/3be1a7fcb4cdced183e356580f7b15c446de8c0f145f138c67057415094773bc.webp",
             "alt": "例14选项B图形",
             "maxWidth": "7.5rem"
           }
@@ -395,7 +395,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/d32ee32738085d40459af02a1a1830d93d3647a5e76978eb0e4cbd817f17924d.png",
+            "src": "assets/d32ee32738085d40459af02a1a1830d93d3647a5e76978eb0e4cbd817f17924d.webp",
             "alt": "例14选项C图形",
             "maxWidth": "7.5rem"
           }
@@ -404,7 +404,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/5a13d61ab54aa6b0a007a4a25d1d1a90a8edb0cc1ae48e6ef52fd30429c882fa.png",
+            "src": "assets/5a13d61ab54aa6b0a007a4a25d1d1a90a8edb0cc1ae48e6ef52fd30429c882fa.webp",
             "alt": "例14选项D图形",
             "maxWidth": "7.5rem"
           }
@@ -484,7 +484,7 @@
           "id": "tuxing-c1-p6-q02-s1",
           "insertAfterLine": 1,
           "embeddedMedia": {
-            "src": "assets/f1572a477023ee214d75ab5f59786abd9ad377f875cd7c9ab0a930a2a678a4d1.png",
+            "src": "assets/f1572a477023ee214d75ab5f59786abd9ad377f875cd7c9ab0a930a2a678a4d1.webp",
             "alt": "例14解析图：橙圈标出题干中同一个黑色三角形及A、C最下方的对应三角形",
             "maxWidth": "22rem"
           }
@@ -505,7 +505,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/183860b19bb41c8d691d21afe133bcc866c84ade62f66560b60c680cd569d333.png",
+            "src": "assets/183860b19bb41c8d691d21afe133bcc866c84ade62f66560b60c680cd569d333.webp",
             "alt": "左右翻转对比：只变左右",
             "maxWidth": "15rem"
           },
@@ -530,7 +530,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/91cbe575f4f4a61e610ab7201a21c4b537d8c7012683456e1f6cde68f0568381.png",
+            "src": "assets/91cbe575f4f4a61e610ab7201a21c4b537d8c7012683456e1f6cde68f0568381.webp",
             "alt": "上下翻转对比：只变上下",
             "maxWidth": "15rem"
           },
@@ -555,7 +555,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/4dbe9f5b4cf92767ee6ef49ccce6440423391791b6cf82bfe3ab974699811f33.png",
+            "src": "assets/4dbe9f5b4cf92767ee6ef49ccce6440423391791b6cf82bfe3ab974699811f33.webp",
             "alt": "一百八十度旋转对比：上下左右都变",
             "maxWidth": "15rem"
           },
@@ -601,8 +601,8 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/23bad28e5de8e68b8b3172d4d496f8dcdf10d6af5ed1bacb89f08d86d29bfc5e.png",
-            "markedSrc": "assets/10c33da3596c7fb8b2cba7447d41f9d5e8b48ecab28c5294e5346d384223746b.png",
+            "src": "assets/23bad28e5de8e68b8b3172d4d496f8dcdf10d6af5ed1bacb89f08d86d29bfc5e.webp",
+            "markedSrc": "assets/10c33da3596c7fb8b2cba7447d41f9d5e8b48ecab28c5294e5346d384223746b.webp",
             "alt": "箭头法原图：先找唯一方向，再看其他元素左右",
             "markedAlt": "箭头法标记图：先找唯一方向，再看其他元素左右",
             "maxWidth": "24rem"
@@ -663,8 +663,8 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/01330fab389171059010ad7e39bf063fcb1aacf1ec30eae700f5a03de48e57a9.png",
-            "markedSrc": "assets/b986e3389319792c5e4bb7ce8a829168a937ef7647758a59a55c5f1f3ab8fddc.png",
+            "src": "assets/01330fab389171059010ad7e39bf063fcb1aacf1ec30eae700f5a03de48e57a9.webp",
+            "markedSrc": "assets/b986e3389319792c5e4bb7ce8a829168a937ef7647758a59a55c5f1f3ab8fddc.webp",
             "alt": "常见能作参照箭头的图形原图",
             "markedAlt": "常见能作参照箭头的图形标记图",
             "maxWidth": "24rem"
@@ -690,8 +690,8 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/4a5591aeef02f90cdac076013063f654ddbd0db6fbd8de78f1a68591bc578086.png",
-            "markedSrc": "assets/c58120b4d28ed81efa6b85d87dfe39136fca9e64ade0becf675c5cb095c53d8c.png",
+            "src": "assets/4a5591aeef02f90cdac076013063f654ddbd0db6fbd8de78f1a68591bc578086.webp",
+            "markedSrc": "assets/c58120b4d28ed81efa6b85d87dfe39136fca9e64ade0becf675c5cb095c53d8c.webp",
             "alt": "时针法原图：同一起点同一路径同一终点",
             "markedAlt": "时针法标记图：同一起点同一路径同一终点",
             "maxWidth": "24rem"
@@ -758,7 +758,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/5f847dcec04e9b371ecee5b028d6f65610e57af694a82f19b507ffd55cc99e34.png",
+        "src": "assets/5f847dcec04e9b371ecee5b028d6f65610e57af694a82f19b507ffd55cc99e34.webp",
         "alt": "例15题干：六个卷轴状图形旋转翻转",
         "maxWidth": "34rem"
       },
@@ -767,7 +767,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/8a907aeced059312926bace8847511695a37afc5dc7f24dd5b8fcdcafecc44ee.png",
+            "src": "assets/8a907aeced059312926bace8847511695a37afc5dc7f24dd5b8fcdcafecc44ee.webp",
             "alt": "例15选项A图形",
             "maxWidth": "7rem"
           }
@@ -776,7 +776,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/f23eac60ca90cf0f05e49ef5531c22f375dad94ac50c5e690ab000159c96435f.png",
+            "src": "assets/f23eac60ca90cf0f05e49ef5531c22f375dad94ac50c5e690ab000159c96435f.webp",
             "alt": "例15选项B图形",
             "maxWidth": "7rem"
           }
@@ -785,7 +785,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/60c2d634a1180715a7086ea571ce8f56d36863da5e0b256da973644357530427.png",
+            "src": "assets/60c2d634a1180715a7086ea571ce8f56d36863da5e0b256da973644357530427.webp",
             "alt": "例15选项C图形",
             "maxWidth": "7rem"
           }
@@ -794,7 +794,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/8684bcbd01d523bc560e0d5b5136fe0f63b382404504294b999c52112ad4f056.png",
+            "src": "assets/8684bcbd01d523bc560e0d5b5136fe0f63b382404504294b999c52112ad4f056.webp",
             "alt": "例15选项D图形",
             "maxWidth": "7rem"
           }
@@ -1015,7 +1015,7 @@
           "insertAfterLine": 3,
           "layout": "stack",
           "embeddedMedia": {
-            "src": "assets/4209e036d192e569134c257f362fd12a937a0911ab76d0778c829952e4a4a124.png",
+            "src": "assets/4209e036d192e569134c257f362fd12a937a0911ab76d0778c829952e4a4a124.webp",
             "alt": "例15过程图：先翻转得到两套图，再分别旋转",
             "maxWidth": "24rem"
           }
@@ -1025,7 +1025,7 @@
           "insertAfterLine": 5,
           "layout": "stack",
           "embeddedMedia": {
-            "src": "assets/5535b10bea1ffc5b2c2f332d9d8e99dc17b2d0cf1ba6f3063f5f6621f9cae1c3.png",
+            "src": "assets/5535b10bea1ffc5b2c2f332d9d8e99dc17b2d0cf1ba6f3063f5f6621f9cae1c3.webp",
             "alt": "例15过程图：统一画箭头并比较小球在箭头哪边",
             "maxWidth": "24rem"
           }
@@ -1037,7 +1037,7 @@
           "mediaVerticalAlign": "center",
           "mergeAnalysisLine": true,
           "embeddedMedia": {
-            "src": "assets/271ea2a45aa4ab0aafec0b4a466572e3c5ed98671a3eda950e7f03825e2ef86e.png",
+            "src": "assets/271ea2a45aa4ab0aafec0b4a466572e3c5ed98671a3eda950e7f03825e2ef86e.webp",
             "alt": "例15原题图：在题干和选项中统一画箭头",
             "maxWidth": "24rem"
           }
@@ -1046,7 +1046,7 @@
           "id": "tuxing-c1-p6-q03-s4",
           "insertAfterLine": 8,
           "embeddedMedia": {
-            "src": "assets/1a0b2083b38200e7daf45d93aeda04baedda39a1252a7018acdc5892fdf92a3b.png",
+            "src": "assets/1a0b2083b38200e7daf45d93aeda04baedda39a1252a7018acdc5892fdf92a3b.webp",
             "alt": "例15过程图：遮住1、3、5和A、B后比较2、4、问号与C、D",
             "maxWidth": "22rem"
           }
@@ -1055,7 +1055,7 @@
           "id": "tuxing-c1-p6-q03-s5",
           "insertAfterLine": 9,
           "embeddedMedia": {
-            "src": "assets/cb049a3bf453a87aeb829d6e5ec2ae19a2ea0125a182335d230bda06c4849a60.png",
+            "src": "assets/cb049a3bf453a87aeb829d6e5ec2ae19a2ea0125a182335d230bda06c4849a60.webp",
             "alt": "例15过程图：遮住2、4后检验1、3、5的旋转方向",
             "maxWidth": "22rem"
           }

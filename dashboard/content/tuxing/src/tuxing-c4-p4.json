@@ -74,7 +74,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/1edfeb0b21f4bc7e14739d91880c202782c0cdc68f97dc5c17495dd75cf5089c.png",
+            "src": "assets/1edfeb0b21f4bc7e14739d91880c202782c0cdc68f97dc5c17495dd75cf5089c.webp",
             "alt": "笔画概念示意：点可以重复走，线段不能重复走",
             "maxWidth": "24rem"
           },
@@ -152,7 +152,7 @@
           "layout": "media-top",
           "tone": "info",
           "embeddedMedia": {
-            "src": "assets/df524efbde918075b2d9434a86c32254498c14dab66de025d5db8fc19be699c4.png",
+            "src": "assets/df524efbde918075b2d9434a86c32254498c14dab66de025d5db8fc19be699c4.webp",
             "alt": "加密前的简单笔画图形：竖线、十字、圆、五角星和折线",
             "maxWidth": "26rem"
           },
@@ -174,7 +174,7 @@
           "layout": "media-top",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/2dbddc1dff5da4ce029264ba57d035706db565d27d3f04350cf9f984f28168a7.png",
+            "src": "assets/2dbddc1dff5da4ce029264ba57d035706db565d27d3f04350cf9f984f28168a7.webp",
             "alt": "加外框后的笔画形态示意：日、田、圆相交、五角星以及多端点",
             "maxWidth": "26rem"
           },
@@ -203,7 +203,7 @@
           "layout": "media-top",
           "tone": "accent",
           "embeddedMedia": {
-            "src": "assets/46d9cc3d8f226e837a90f278ab2c8f051aa3077d9b7720da15d7504e5bb70842.png",
+            "src": "assets/46d9cc3d8f226e837a90f278ab2c8f051aa3077d9b7720da15d7504e5bb70842.webp",
             "alt": "加外框数量示意：继续叠加外框后图形变复杂，但笔画数不变",
             "maxWidth": "26rem"
           },
@@ -239,7 +239,7 @@
           "layout": "media-top",
           "tone": "success",
           "embeddedMedia": {
-            "src": "assets/436130fdc2193d3f3cb9ce0e652ecf04b923b70edabcd0bda9415b65c0f514df.png",
+            "src": "assets/436130fdc2193d3f3cb9ce0e652ecf04b923b70edabcd0bda9415b65c0f514df.webp",
             "alt": "同色化后的笔画新趋势：多端点和面特征更像普通真题图",
             "maxWidth": "26rem"
           },
@@ -279,7 +279,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/e31e72ecec056e99be981f1793ea48a95ed8b0e56b738aaa0db4262d8babf80e.png",
+            "src": "assets/e31e72ecec056e99be981f1793ea48a95ed8b0e56b738aaa0db4262d8babf80e.webp",
             "alt": "笔画定位示例题图：日、田、五角星、圆形相交与多端点趋势",
             "maxWidth": "30rem"
           },
@@ -364,7 +364,7 @@
           "mediaPlacement": "after-first-label",
           "tone": "success",
           "embeddedMedia": {
-            "src": "assets/8de5d929de1f5dff8a2c7601a282303569b93530cbaf65fb4ae5202212abf848.png",
+            "src": "assets/8de5d929de1f5dff8a2c7601a282303569b93530cbaf65fb4ae5202212abf848.webp",
             "alt": "一笔画判断示意：两条线、三条线和曲线交点的奇点示例",
             "maxWidth": "20rem"
           },
@@ -428,7 +428,7 @@
           ],
           "mediaPlacement": "after-first-label",
           "embeddedMedia": {
-            "src": "assets/f7dfbd875bc0df17b3e83869cd36d6d566090537d169ccecbb3e68a26a729bfd.png",
+            "src": "assets/f7dfbd875bc0df17b3e83869cd36d6d566090537d169ccecbb3e68a26a729bfd.webp",
             "alt": "端点也是奇点示意：红点标出需要计数的端点",
             "maxWidth": "20rem"
           }
@@ -438,7 +438,7 @@
           "mediaPlacement": "after-first-point",
           "tone": "info",
           "embeddedMedia": {
-            "src": "assets/359e5ff04709145af870aa5232987a700fd9bd554f07b394712f1a1b4f04ef6f.png",
+            "src": "assets/359e5ff04709145af870aa5232987a700fd9bd554f07b394712f1a1b4f04ef6f.webp",
             "alt": "奇点三图练习：红点标出需要计数的奇点",
             "maxWidth": "20rem"
           },
@@ -486,7 +486,7 @@
           "mediaPlacement": "after-first-point",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/049c7178009ccbd82ed1ba80f5a12e59e20e70287e63eca4bca221854459f0f6.png",
+            "src": "assets/049c7178009ccbd82ed1ba80f5a12e59e20e70287e63eca4bca221854459f0f6.webp",
             "alt": "多笔画三图练习：用于判断奇点数和不连通相加",
             "maxWidth": "20rem"
           },
@@ -545,7 +545,7 @@
           "mediaPlacement": "after-first-label",
           "tone": "info",
           "embeddedMedia": {
-            "src": "assets/06d6b7652c46fffbd5eac83f19f3837b960cbff37abb9e2d55f5bad4d3715135.png",
+            "src": "assets/06d6b7652c46fffbd5eac83f19f3837b960cbff37abb9e2d55f5bad4d3715135.webp",
             "alt": "去外框基础示意：外框增加不改变笔画数",
             "maxWidth": "30rem"
           },
@@ -575,7 +575,7 @@
           "mediaPlacement": "after-first-label",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/83e723c250c2fdc444449e603f315f4c980494d49283ab063ae6e94196b9f0dc.png",
+            "src": "assets/83e723c250c2fdc444449e603f315f4c980494d49283ab063ae6e94196b9f0dc.webp",
             "alt": "去外框过程示意：红点为回到原点，绿点提示继续看剩余图形",
             "maxWidth": "22rem",
             "caption": [
@@ -617,7 +617,7 @@
           "mediaPlacement": "after-first-label",
           "tone": "success",
           "embeddedMedia": {
-            "src": "assets/06fd4c301f0bf6bfaa06d2bed925e7032cc1290b01c74f100552f6b01e37bd46.png",
+            "src": "assets/06fd4c301f0bf6bfaa06d2bed925e7032cc1290b01c74f100552f6b01e37bd46.webp",
             "alt": "去外框特殊情况示意：去完无图或只剩一条线仍按一笔画处理",
             "maxWidth": "17rem",
             "imageLabels": [
@@ -668,7 +668,7 @@
           "mediaPlacement": "after-first-label",
           "tone": "danger",
           "embeddedMedia": {
-            "src": "assets/eaa20e29006c4a6b4a000c8bbb4808bca0c32744acb81499658384f37d82460d.png",
+            "src": "assets/eaa20e29006c4a6b4a000c8bbb4808bca0c32744acb81499658384f37d82460d.webp",
             "alt": "不能去的外框示意：没有连在一起的外框要按独立一笔计算",
             "maxWidth": "12rem"
           },
@@ -742,7 +742,7 @@
       "source": "【2025浙江事业】",
       "answer": "C",
       "stemMedia": {
-        "src": "assets/a68adf37c81f355873ee1a6a2a874c2b08ef9a97643c47409789baeb94b10913.png",
+        "src": "assets/a68adf37c81f355873ee1a6a2a874c2b08ef9a97643c47409789baeb94b10913.webp",
         "alt": "例1题干六图：五角星、日、田、圆相交等笔画旧特征",
         "maxWidth": "38rem"
       },
@@ -859,7 +859,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/a3ac529915e3899635d0ab476ba3ffab4353c1d029cdb8f8cce4c5a2c5e535e6.png",
+            "src": "assets/a3ac529915e3899635d0ab476ba3ffab4353c1d029cdb8f8cce4c5a2c5e535e6.webp",
             "alt": "例1解析图：标出各图笔画数",
             "maxWidth": "30rem"
           }
@@ -887,7 +887,7 @@
       "source": "【2026陕西事业】",
       "answer": "B",
       "stemMedia": {
-        "src": "assets/209d7fd7fc39aa17784ed1b0f868798a558833b6f434860618b1eb9d810706bf.png",
+        "src": "assets/209d7fd7fc39aa17784ed1b0f868798a558833b6f434860618b1eb9d810706bf.webp",
         "alt": "例2题干六图：外框与内部线条形成面特征",
         "maxWidth": "38rem"
       },
@@ -1011,7 +1011,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/f8a5550345812b9b3f31483c3ecc9e88f87465cd2fe822575cf03ac8e7407d79.png",
+            "src": "assets/f8a5550345812b9b3f31483c3ecc9e88f87465cd2fe822575cf03ac8e7407d79.webp",
             "alt": "例2解析图：用橙框和数字标出每幅图笔画数",
             "maxWidth": "30rem"
           }
@@ -1039,7 +1039,7 @@
       "source": "【2025国考】",
       "answer": "B",
       "stemMedia": {
-        "src": "assets/9fdb59f155472e9f0be65225491bed24b01ffdad5bbbd5171afb1ee53e21ad78.png",
+        "src": "assets/9fdb59f155472e9f0be65225491bed24b01ffdad5bbbd5171afb1ee53e21ad78.webp",
         "alt": "例3题干六图：多端点图形和外框结构混合",
         "maxWidth": "25rem"
       },
@@ -1193,7 +1193,7 @@
             ]
           ],
           "embeddedMedia": {
-            "src": "assets/12c20958c6f611df201bd40ebbc829a0a7403c3c7d64d5da844364aafe906b2e.png",
+            "src": "assets/12c20958c6f611df201bd40ebbc829a0a7403c3c7d64d5da844364aafe906b2e.webp",
             "alt": "例3两种方法对照图：左侧去外框并保留第⑥图易错点，右侧数奇点复核",
             "maxWidth": "32rem"
           }
@@ -1221,7 +1221,7 @@
       "source": "【2026浙江】",
       "answer": "A",
       "stemMedia": {
-        "src": "assets/a195805a4badc553ee4557a9fa8e907c18c7af9406387cbacd878e361431eeae.png",
+        "src": "assets/a195805a4badc553ee4557a9fa8e907c18c7af9406387cbacd878e361431eeae.webp",
         "alt": "例4题干六图：生活化图形考查笔画数",
         "maxWidth": "26rem"
       },
@@ -1340,7 +1340,7 @@
           "insertAfterLine": 1,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/2a7a2f082644e2f02f3b61ef92774455bfa1bebad9710cec996802181e62c0c7.png",
+            "src": "assets/2a7a2f082644e2f02f3b61ef92774455bfa1bebad9710cec996802181e62c0c7.webp",
             "alt": "例4解析图：标出生活化图形的一笔与三笔分类",
             "maxWidth": "20rem"
           }
@@ -1388,7 +1388,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/a68adf37c81f355873ee1a6a2a874c2b08ef9a97643c47409789baeb94b10913.png",
+                  "src": "assets/a68adf37c81f355873ee1a6a2a874c2b08ef9a97643c47409789baeb94b10913.webp",
                   "alt": "例1题干图：五角星、日、田和圆相交等旧特征",
                   "maxWidth": "23rem"
                 }
@@ -1427,7 +1427,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/209d7fd7fc39aa17784ed1b0f868798a558833b6f434860618b1eb9d810706bf.png",
+                  "src": "assets/209d7fd7fc39aa17784ed1b0f868798a558833b6f434860618b1eb9d810706bf.webp",
                   "alt": "例2题干图：正方形内部线条形成面特征",
                   "maxWidth": "23rem"
                 }
@@ -1473,7 +1473,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/9fdb59f155472e9f0be65225491bed24b01ffdad5bbbd5171afb1ee53e21ad78.png",
+                  "src": "assets/9fdb59f155472e9f0be65225491bed24b01ffdad5bbbd5171afb1ee53e21ad78.webp",
                   "alt": "例3题干图：多端点图形和外框结构混合",
                   "maxWidth": "18rem"
                 }
@@ -1512,7 +1512,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/a195805a4badc553ee4557a9fa8e907c18c7af9406387cbacd878e361431eeae.png",
+                  "src": "assets/a195805a4badc553ee4557a9fa8e907c18c7af9406387cbacd878e361431eeae.webp",
                   "alt": "例4题干图：生活化图形考查一笔与三笔",
                   "maxWidth": "19rem"
                 }
@@ -1561,7 +1561,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/359e5ff04709145af870aa5232987a700fd9bd554f07b394712f1a1b4f04ef6f.png",
+                  "src": "assets/359e5ff04709145af870aa5232987a700fd9bd554f07b394712f1a1b4f04ef6f.webp",
                   "alt": "数奇点示意图：端点、T 字点和 0 个奇点的图形",
                   "maxWidth": "24rem"
                 }
@@ -1598,7 +1598,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/83e723c250c2fdc444449e603f315f4c980494d49283ab063ae6e94196b9f0dc.png",
+                  "src": "assets/83e723c250c2fdc444449e603f315f4c980494d49283ab063ae6e94196b9f0dc.webp",
                   "alt": "去外框示意图：去掉外框后看内部结构的笔画",
                   "maxWidth": "23rem"
                 }

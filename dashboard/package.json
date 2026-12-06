@@ -25,6 +25,7 @@
     "explain": "node --experimental-strip-types scripts/explain.ts",
     "perf": "node --experimental-strip-types scripts/perf.ts",
     "backup": "node --experimental-strip-types scripts/backup.ts",
+    "clean": "node --experimental-strip-types scripts/clean.ts",
     "site:build": "node --experimental-strip-types scripts/build-site-stage.ts",
     "site:pull": "node --experimental-strip-types scripts/pull-site-learning.ts",
     "restore": "node --experimental-strip-types scripts/restore.ts",

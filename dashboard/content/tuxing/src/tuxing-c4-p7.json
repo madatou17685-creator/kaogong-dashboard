@@ -261,7 +261,7 @@
       "questionId": 1,
       "stem": "从所给四个选项中，选择最合适的一个填入问号处，使之呈现一定规律性。",
       "stemMedia": {
-        "src": "assets/da44c58d9bdd4fd0a21994d789f6eb2599fa506390d2d8b249645f81bbd2d52b.png",
+        "src": "assets/da44c58d9bdd4fd0a21994d789f6eb2599fa506390d2d8b249645f81bbd2d52b.webp",
         "alt": "例1 元素的数量与种类 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -270,7 +270,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/e62c9737b9f1c4fce7d72df11b8f04c5bb2cca0860d23a98ae4fc96917276d40.png",
+            "src": "assets/e62c9737b9f1c4fce7d72df11b8f04c5bb2cca0860d23a98ae4fc96917276d40.webp",
             "alt": "例1 元素的数量与种类 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -279,7 +279,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/62eb07ee6848aed807a83b2327e4443a806a617b86a83fbf87fe6cd247972743.png",
+            "src": "assets/62eb07ee6848aed807a83b2327e4443a806a617b86a83fbf87fe6cd247972743.webp",
             "alt": "例1 元素的数量与种类 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -288,7 +288,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/9cf565c9c24e6ca8444c71dd3467aa8e8921bbd007167817205bde7ef125ac62.png",
+            "src": "assets/9cf565c9c24e6ca8444c71dd3467aa8e8921bbd007167817205bde7ef125ac62.webp",
             "alt": "例1 元素的数量与种类 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -297,7 +297,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/23645c53fb31c45391ab92441fe61e3f810b26926325f3caf693bce4fed19a0d.png",
+            "src": "assets/23645c53fb31c45391ab92441fe61e3f810b26926325f3caf693bce4fed19a0d.webp",
             "alt": "例1 元素的数量与种类 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -444,7 +444,7 @@
       "questionId": 2,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/f30bc65b4eb60c83a9f42e79089a66a2e1cbe13c288cfce36aa5051b9dc06101.png",
+        "src": "assets/f30bc65b4eb60c83a9f42e79089a66a2e1cbe13c288cfce36aa5051b9dc06101.webp",
         "alt": "例2 元素分类 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -623,7 +623,7 @@
       "questionId": 3,
       "stem": "把下面六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/2cefc36bbe417e96363dfa59950f674ec3c8d4e06fe22b1767a8d8b1bc997ca4.png",
+        "src": "assets/2cefc36bbe417e96363dfa59950f674ec3c8d4e06fe22b1767a8d8b1bc997ca4.webp",
         "alt": "例3 2 种元素：运算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -802,7 +802,7 @@
       "questionId": 4,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/4466a5f7d310891e446efa3e99d0fac9fc4b1993badff15c1ee3c778bafc6727.png",
+        "src": "assets/4466a5f7d310891e446efa3e99d0fac9fc4b1993badff15c1ee3c778bafc6727.webp",
         "alt": "例4 2 种元素：换算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -811,7 +811,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/4802e4dbcfebde747ad413dc2515afef80507370f26067b303b850764e0b6349.png",
+            "src": "assets/4802e4dbcfebde747ad413dc2515afef80507370f26067b303b850764e0b6349.webp",
             "alt": "例4 2 种元素：换算 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -820,7 +820,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/c79738d9c971d96ff17cd40eb89833222db6a14bfb24bd223f74c838586ff2d8.png",
+            "src": "assets/c79738d9c971d96ff17cd40eb89833222db6a14bfb24bd223f74c838586ff2d8.webp",
             "alt": "例4 2 种元素：换算 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -829,7 +829,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/db6c9bbb9fd8afe5eb404f950ecfa5b5e03a19cb7787c8f39fe72ba159734ecf.png",
+            "src": "assets/db6c9bbb9fd8afe5eb404f950ecfa5b5e03a19cb7787c8f39fe72ba159734ecf.webp",
             "alt": "例4 2 种元素：换算 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -838,7 +838,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/15bf72c4a805f8cb6acd1a2d004db616d2cf3da6ebaca84c922eb539d9d91eb4.png",
+            "src": "assets/15bf72c4a805f8cb6acd1a2d004db616d2cf3da6ebaca84c922eb539d9d91eb4.webp",
             "alt": "例4 2 种元素：换算 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -985,7 +985,7 @@
       "questionId": 5,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/cb2b20c38ebd7328a5ae515b9ffec0096ea6a7805d6e3c27e9739305332df9ee.png",
+        "src": "assets/cb2b20c38ebd7328a5ae515b9ffec0096ea6a7805d6e3c27e9739305332df9ee.webp",
         "alt": "例5 找相同：自身 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -994,7 +994,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/84c677255558133df05a4306ca1e6a33ecb9679555e26d6cb432ea8dc5c38396.png",
+            "src": "assets/84c677255558133df05a4306ca1e6a33ecb9679555e26d6cb432ea8dc5c38396.webp",
             "alt": "例5 找相同：自身 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1003,7 +1003,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/238f8bbbdfea452f79ad3b1c51c98811d73fcf28f9b01de93d2d90d2c38edcc2.png",
+            "src": "assets/238f8bbbdfea452f79ad3b1c51c98811d73fcf28f9b01de93d2d90d2c38edcc2.webp",
             "alt": "例5 找相同：自身 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1012,7 +1012,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/201e9bdfcfbd52dae938cccfbb0c8ee084c3cede040398a4b03315331344c060.png",
+            "src": "assets/201e9bdfcfbd52dae938cccfbb0c8ee084c3cede040398a4b03315331344c060.webp",
             "alt": "例5 找相同：自身 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1021,7 +1021,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/bd62db149b5e3da8260e0a407b92f7fadb3df1b3937dfcc5480bec1352cddc8a.png",
+            "src": "assets/bd62db149b5e3da8260e0a407b92f7fadb3df1b3937dfcc5480bec1352cddc8a.webp",
             "alt": "例5 找相同：自身 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1161,7 +1161,7 @@
       "questionId": 6,
       "stem": "请选择最适合的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/83a44e44dfb861bbe9a29d950ceb833ae5b8d75d759ba472e6b40f3fe702b7a6.png",
+        "src": "assets/83a44e44dfb861bbe9a29d950ceb833ae5b8d75d759ba472e6b40f3fe702b7a6.webp",
         "alt": "例6 找相同：自身（比例） 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1170,7 +1170,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/e47cb3bd4ac38474cdada80006ec034b57fa3047b3c0a73d35c6a65f3bd968bc.png",
+            "src": "assets/e47cb3bd4ac38474cdada80006ec034b57fa3047b3c0a73d35c6a65f3bd968bc.webp",
             "alt": "例6 找相同：自身（比例） 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1179,7 +1179,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/254bc0586d0e675f19bc8d44cfcda79c1ae4e0eabd870378e197fc7eb7995313.png",
+            "src": "assets/254bc0586d0e675f19bc8d44cfcda79c1ae4e0eabd870378e197fc7eb7995313.webp",
             "alt": "例6 找相同：自身（比例） 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1188,7 +1188,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/15b95ca0a8ee66ee4cea6953b9753f12761c6cd6373f12146f12a0bb57baa7b4.png",
+            "src": "assets/15b95ca0a8ee66ee4cea6953b9753f12761c6cd6373f12146f12a0bb57baa7b4.webp",
             "alt": "例6 找相同：自身（比例） 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1197,7 +1197,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/f268b47ab306ecf632cc3e92a6faa30b5888f5242fce5db49393587d6c828f7a.png",
+            "src": "assets/f268b47ab306ecf632cc3e92a6faa30b5888f5242fce5db49393587d6c828f7a.webp",
             "alt": "例6 找相同：自身（比例） 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1344,7 +1344,7 @@
       "questionId": 7,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/ad9447f3738047c5c265e19a94a8e59d91009e12d2adb67f088b550dc5d3c791.png",
+        "src": "assets/ad9447f3738047c5c265e19a94a8e59d91009e12d2adb67f088b550dc5d3c791.webp",
         "alt": "例7 找相同：内外 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1353,7 +1353,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/f5e5ee4090acaec45bb8149e1249c6a583a0a98947a7ed5552dd97f774979985.png",
+            "src": "assets/f5e5ee4090acaec45bb8149e1249c6a583a0a98947a7ed5552dd97f774979985.webp",
             "alt": "例7 找相同：内外 选项 A",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1362,7 +1362,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/f9830d583c19c4208244b731110c4e9c1f1444506546e217c77b9cf76e6de3de.png",
+            "src": "assets/f9830d583c19c4208244b731110c4e9c1f1444506546e217c77b9cf76e6de3de.webp",
             "alt": "例7 找相同：内外 选项 B",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1371,7 +1371,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/0f7e3fdf79cc8b4c046ca46c718081965a15b7d6dbf20cff4af841cee270ee10.png",
+            "src": "assets/0f7e3fdf79cc8b4c046ca46c718081965a15b7d6dbf20cff4af841cee270ee10.webp",
             "alt": "例7 找相同：内外 选项 C",
             "maxWidth": "min(8.5rem, 100%)"
           }
@@ -1380,7 +1380,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/d434fa47dc1c6c62194387a923daabcf5aa976588c65a283b6ba6697e644a30c.png",
+            "src": "assets/d434fa47dc1c6c62194387a923daabcf5aa976588c65a283b6ba6697e644a30c.webp",
             "alt": "例7 找相同：内外 选项 D",
             "maxWidth": "min(8.5rem, 100%)"
           }

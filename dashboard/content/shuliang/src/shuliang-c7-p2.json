@@ -542,7 +542,7 @@
     {
       "id": "shuliang-c7-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/32b486fbf5d9ad4684ca412fb914b95670017a7f2c9b401ee79f5aa6bf61071a.jpg",
+      "src": "assets/32b486fbf5d9ad4684ca412fb914b95670017a7f2c9b401ee79f5aa6bf61071a.webp",
       "alt": "原稿 p.66：线段混合、白糖、24%→36%",
       "pageNumber": 66,
       "sourceLabel": "原稿 p.66（第 7 讲 · 溶液问题）",
@@ -553,7 +553,7 @@
     {
       "id": "shuliang-c7-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/345ae5bd1196603bc70bcc1870f2807def2e474263532fa97eae2f7dd02f35c9.jpg",
+      "src": "assets/345ae5bd1196603bc70bcc1870f2807def2e474263532fa97eae2f7dd02f35c9.webp",
       "alt": "原稿 p.67：硫酸加水、1000 g 酒精、三杯",
       "pageNumber": 67,
       "sourceLabel": "原稿 p.67（第 7 讲 · 溶液问题）",
@@ -564,7 +564,7 @@
     {
       "id": "shuliang-c7-p2-pdf-03",
       "type": "pdf-page",
-      "src": "assets/8b4debc1b499ae2dc02cd6d47586b8d60f5675430f96cc4abb5a7be8fdd2f297.jpg",
+      "src": "assets/8b4debc1b499ae2dc02cd6d47586b8d60f5675430f96cc4abb5a7be8fdd2f297.webp",
       "alt": "原稿 p.68：重复混合、消毒液、120 g 酒精",
       "pageNumber": 68,
       "sourceLabel": "原稿 p.68（第 7 讲 · 溶液问题）",

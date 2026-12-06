@@ -426,7 +426,7 @@
     {
       "id": "shuliang-c12-p2-pdf-01",
       "type": "pdf-page",
-      "src": "assets/bf02785e69f1af9481ee82556b7ee859c0dcec0d7919cd37a5db75f2a7066222.jpg",
+      "src": "assets/bf02785e69f1af9481ee82556b7ee859c0dcec0d7919cd37a5db75f2a7066222.webp",
       "alt": "原稿 p.121：抽签练习、条件概率引入",
       "pageNumber": 121,
       "sourceLabel": "原稿 p.121（第 12 讲 · 概率问题）",
@@ -437,7 +437,7 @@
     {
       "id": "shuliang-c12-p2-pdf-02",
       "type": "pdf-page",
-      "src": "assets/4780b91cf75f1f589117a47c506c4f900ac137ddfc530e37cafaf68ae567a075.jpg",
+      "src": "assets/4780b91cf75f1f589117a47c506c4f900ac137ddfc530e37cafaf68ae567a075.webp",
       "alt": "原稿 p.122：两颗骰子、3 个路口、奇偶概率",
       "pageNumber": 122,
       "sourceLabel": "原稿 p.122（第 12 讲 · 概率问题）",
@@ -448,7 +448,7 @@
     {
       "id": "shuliang-c12-p2-pdf-03",
       "type": "pdf-page",
-      "src": "assets/88b9334244051fa9480775582ebc05dd7380ea2360cbef6a78c6695f5359b5a0.jpg",
+      "src": "assets/88b9334244051fa9480775582ebc05dd7380ea2360cbef6a78c6695f5359b5a0.webp",
       "alt": "原稿 p.123：红黄骰子、位置相邻、100 名学生",
       "pageNumber": 123,
       "sourceLabel": "原稿 p.123（第 12 讲 · 概率问题）",
@@ -459,7 +459,7 @@
     {
       "id": "shuliang-c12-p2-pdf-04",
       "type": "pdf-page",
-      "src": "assets/f48ca7487f94a63b321e23bcfde9ddad8a303c839395bb5009cb61e0bdc77f88.jpg",
+      "src": "assets/f48ca7487f94a63b321e23bcfde9ddad8a303c839395bb5009cb61e0bdc77f88.webp",
       "alt": "原稿 p.124：桥牌、5 人一排、酸奶、两个孩子",
       "pageNumber": 124,
       "sourceLabel": "原稿 p.124（第 12 讲 · 概率问题）",

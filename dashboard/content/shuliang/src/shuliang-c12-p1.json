@@ -419,7 +419,7 @@
     {
       "id": "shuliang-c12-p1-pdf-01",
       "type": "pdf-page",
-      "src": "assets/9b73ce591de24eba8817fb99bac6c240939c113cde2a2f636fc70546978814ab.jpg",
+      "src": "assets/9b73ce591de24eba8817fb99bac6c240939c113cde2a2f636fc70546978814ab.webp",
       "alt": "原稿 p.117：古典概率、10 个球取 1 个/3 个",
       "pageNumber": 117,
       "sourceLabel": "原稿 p.117（第 12 讲 · 概率问题）",
@@ -430,7 +430,7 @@
     {
       "id": "shuliang-c12-p1-pdf-02",
       "type": "pdf-page",
-      "src": "assets/960e9b9ee15acd4e486a6956a39e9efe2c69e6b2abd3dd32912c49e1ebb62433.jpg",
+      "src": "assets/960e9b9ee15acd4e486a6956a39e9efe2c69e6b2abd3dd32912c49e1ebb62433.webp",
       "alt": "原稿 p.118：出租车报时、德语、节目相邻",
       "pageNumber": 118,
       "sourceLabel": "原稿 p.118（第 12 讲 · 概率问题）",
@@ -441,7 +441,7 @@
     {
       "id": "shuliang-c12-p1-pdf-03",
       "type": "pdf-page",
-      "src": "assets/6d5721ec0945370d4f3981ea407c2b1e4d929a44d531b7da1d23ce64773ceea9.jpg",
+      "src": "assets/6d5721ec0945370d4f3981ea407c2b1e4d929a44d531b7da1d23ce64773ceea9.webp",
       "alt": "原稿 p.119：节目解析、至少一女、银行卡",
       "pageNumber": 119,
       "sourceLabel": "原稿 p.119（第 12 讲 · 概率问题）",
@@ -452,7 +452,7 @@
     {
       "id": "shuliang-c12-p1-pdf-04",
       "type": "pdf-page",
-      "src": "assets/690a91e35a08d6bb7d66bddf5fb74cb42efffa3fd96e8cd2d76f5198b6f8637d.jpg",
+      "src": "assets/690a91e35a08d6bb7d66bddf5fb74cb42efffa3fd96e8cd2d76f5198b6f8637d.webp",
       "alt": "原稿 p.120：抽签问题、多次抽奖",
       "pageNumber": 120,
       "sourceLabel": "原稿 p.120（第 12 讲 · 概率问题）",

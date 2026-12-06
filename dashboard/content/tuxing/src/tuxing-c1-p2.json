@@ -169,7 +169,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/4d83f2b4936be9a94c301fe5e18831a79d79c5b98e17f59f54dcedf5648e6968.png",
+                    "src": "assets/4d83f2b4936be9a94c301fe5e18831a79d79c5b98e17f59f54dcedf5648e6968.webp",
                     "alt": "完全一样：位置例题",
                     "maxWidth": "50%"
                   }
@@ -232,7 +232,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/83202753f74d34811e9069a252ad4f91392e4aedb328ca9de7921e015b495e76.png",
+                    "src": "assets/83202753f74d34811e9069a252ad4f91392e4aedb328ca9de7921e015b495e76.webp",
                     "alt": "部分一样：样式例题",
                     "maxWidth": "50%"
                   }
@@ -288,7 +288,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/9af29a7932df089523f4343209b92fc13d3f85a93a32ef832de586afac1977b0.png",
+                    "src": "assets/9af29a7932df089523f4343209b92fc13d3f85a93a32ef832de586afac1977b0.webp",
                     "alt": "小标记一样：标记例题",
                     "maxWidth": "50%"
                   }
@@ -378,7 +378,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/26b5ad8977d2d899d99929a9d9038319da8cb37abc3e80147853eac7947e8b73.png",
+                    "src": "assets/26b5ad8977d2d899d99929a9d9038319da8cb37abc3e80147853eac7947e8b73.webp",
                     "alt": "无相同：属性例题",
                     "maxWidth": "50%"
                   }
@@ -434,7 +434,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/e63ee38dab41d18af30e073434416388872b6161dfab6cf68bec11ef17f3889b.png",
+                    "src": "assets/e63ee38dab41d18af30e073434416388872b6161dfab6cf68bec11ef17f3889b.webp",
                     "alt": "无相同：数量例题",
                     "maxWidth": "50%"
                   }
@@ -483,7 +483,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/5aa3dc2b9b9cc05d2c0ba2cd16c44f1c1d06a6e0403963cb67095a7c3b0b0963.png",
+                    "src": "assets/5aa3dc2b9b9cc05d2c0ba2cd16c44f1c1d06a6e0403963cb67095a7c3b0b0963.webp",
                     "alt": "无相同：图形间位置例题",
                     "maxWidth": "50%"
                   }
@@ -586,7 +586,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/68af8786fca059d56cce78d4a1da70f4914f0f346ab35084b85940c4aaf876c9.png",
+            "src": "assets/68af8786fca059d56cce78d4a1da70f4914f0f346ab35084b85940c4aaf876c9.webp",
             "alt": "3+3 背诵版脑图：相邻比较位于平移和旋转翻转之后",
             "maxWidth": "62rem"
           }
@@ -646,7 +646,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/fd7105d35ae515ab7a2c970d8de3602895e79e709f91a1efea80cefb90afb272.png",
+                    "src": "assets/fd7105d35ae515ab7a2c970d8de3602895e79e709f91a1efea80cefb90afb272.webp",
                     "alt": "图1：黑点在左上",
                     "maxWidth": "50%"
                   }
@@ -656,7 +656,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/36746e70ec1ae8fde66e3ac657893803564b61af2a0ab8753fc3c10f395fd276.png",
+                    "src": "assets/36746e70ec1ae8fde66e3ac657893803564b61af2a0ab8753fc3c10f395fd276.webp",
                     "alt": "图2：黑点在右上",
                     "maxWidth": "50%"
                   }
@@ -666,7 +666,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/fa4ad883fca5a773cca65e80d6bc290aab479d62eb095d82e4c0ef33774f8c06.png",
+                    "src": "assets/fa4ad883fca5a773cca65e80d6bc290aab479d62eb095d82e4c0ef33774f8c06.webp",
                     "alt": "图3：黑点在右下",
                     "maxWidth": "50%"
                   }
@@ -676,7 +676,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/b93c3d30acfaea5edcfb7c3af34961a22af42aa46be901071a7860c08c70c4e0.png",
+                    "src": "assets/b93c3d30acfaea5edcfb7c3af34961a22af42aa46be901071a7860c08c70c4e0.webp",
                     "alt": "图4：黑点在左下",
                     "maxWidth": "50%"
                   }
@@ -743,7 +743,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/df0442412d9fe501a33171c1fe7112d7d69427d237165c9d4cbbd608a4d79150.png",
+                    "src": "assets/df0442412d9fe501a33171c1fe7112d7d69427d237165c9d4cbbd608a4d79150.webp",
                     "alt": "图1：两个运动对象未重合",
                     "maxWidth": "50%"
                   }
@@ -753,7 +753,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/a91f2913736b22c41a7f866e93b3b6ef70bf650957ceb096874d5bc475f15030.png",
+                    "src": "assets/a91f2913736b22c41a7f866e93b3b6ef70bf650957ceb096874d5bc475f15030.webp",
                     "alt": "图2：两个运动对象继续移动",
                     "maxWidth": "50%"
                   }
@@ -763,7 +763,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/d817dda4b90e433e55704333267789622d394f6c6c87fd6b90781c0312174895.png",
+                    "src": "assets/d817dda4b90e433e55704333267789622d394f6c6c87fd6b90781c0312174895.webp",
                     "alt": "图3：两个运动对象接近重合",
                     "maxWidth": "50%"
                   }
@@ -773,7 +773,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/a1febf7073fde0a7b95f45551a21946c3c987daaa95d78271e2aafdba5111d8c.png",
+                    "src": "assets/a1febf7073fde0a7b95f45551a21946c3c987daaa95d78271e2aafdba5111d8c.webp",
                     "alt": "图4：运动对象分开后继续移动",
                     "maxWidth": "50%"
                   }

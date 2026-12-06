@@ -139,7 +139,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/00d575ecdf9f9cb46ab4d12ae7b984c93a10ac9fd499a90de44faa1d80cb7bb2.jpg",
+                "src": "assets/00d575ecdf9f9cb46ab4d12ae7b984c93a10ac9fd499a90de44faa1d80cb7bb2.webp",
                 "alt": "一组图示意",
                 "maxWidth": "50%"
               }
@@ -189,7 +189,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/e269ea21edc14bbb69310aa563fde1a32f7f36e4cf8034b99cdf09ba4b609f58.jpg",
+                "src": "assets/e269ea21edc14bbb69310aa563fde1a32f7f36e4cf8034b99cdf09ba4b609f58.webp",
                 "alt": "两组图示意",
                 "maxWidth": "50%"
               }
@@ -239,7 +239,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/cdb26f1214f9693f264090e3d4fe01a90882249147f6963bb7e79606a53c8dfa.jpg",
+                "src": "assets/cdb26f1214f9693f264090e3d4fe01a90882249147f6963bb7e79606a53c8dfa.webp",
                 "alt": "九宫格示意",
                 "maxWidth": "50%"
               }
@@ -310,7 +310,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/c3194b1c3f5d21e8325bf67568698383f988d6d0dbf5bbc0aef1b2d500dee499.jpg",
+                "src": "assets/c3194b1c3f5d21e8325bf67568698383f988d6d0dbf5bbc0aef1b2d500dee499.webp",
                 "alt": "分组分类示意",
                 "maxWidth": "50%"
               }
@@ -353,7 +353,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/bfd168c775622b171ae5f02fac5e675fab0c2718315133f078e59e2c2dcb0445.jpg",
+                "src": "assets/bfd168c775622b171ae5f02fac5e675fab0c2718315133f078e59e2c2dcb0445.webp",
                 "alt": "空间类示意",
                 "maxWidth": "50%"
               }
@@ -435,7 +435,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/b0afd61400e308bd55745ebd1e9327e811af71e9a2e2f97e03b9cf3cc130581f.jpg",
+                "src": "assets/b0afd61400e308bd55745ebd1e9327e811af71e9a2e2f97e03b9cf3cc130581f.webp",
                 "alt": "一组图等差案例",
                 "maxWidth": "16rem"
               }
@@ -456,7 +456,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/e70ff1cd219416bb06c620d03fbc86b779e7c656a47031499eb32dee05c93482.jpg",
+                "src": "assets/e70ff1cd219416bb06c620d03fbc86b779e7c656a47031499eb32dee05c93482.webp",
                 "alt": "一组图恒定案例",
                 "maxWidth": "16rem"
               }
@@ -477,7 +477,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/e2bfff6163e022d9086b17786d2e3cf1af9b5325008111471dac5fcaa1fb4bda.jpg",
+                "src": "assets/e2bfff6163e022d9086b17786d2e3cf1af9b5325008111471dac5fcaa1fb4bda.webp",
                 "alt": "一组图周期案例",
                 "maxWidth": "16rem"
               }
@@ -534,7 +534,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/b8856fab284c3adbf29c2ed72d37b90dbc08c6c507e3c47b8d2f5b2b6a89932c.jpg",
+                "src": "assets/b8856fab284c3adbf29c2ed72d37b90dbc08c6c507e3c47b8d2f5b2b6a89932c.webp",
                 "alt": "两组图等差案例",
                 "maxWidth": "16rem"
               }
@@ -555,7 +555,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/5a9fc297f6b4cb95581fe92e0606a9ce2c2824adfd760d148800ba86cdac01e7.jpg",
+                "src": "assets/5a9fc297f6b4cb95581fe92e0606a9ce2c2824adfd760d148800ba86cdac01e7.webp",
                 "alt": "两组图恒定案例",
                 "maxWidth": "16rem"
               }
@@ -576,7 +576,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/32f8ff59231a29e8127918d8ac218fc2262ac753462972aba2278afba7f8cd9a.jpg",
+                "src": "assets/32f8ff59231a29e8127918d8ac218fc2262ac753462972aba2278afba7f8cd9a.webp",
                 "alt": "两组图运算案例",
                 "maxWidth": "16rem"
               }
@@ -626,7 +626,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/1c221a10dfc91309bf1eadb148304a247aec3b056fdc3b29ee18c929e7bc7d6a.jpg",
+                "src": "assets/1c221a10dfc91309bf1eadb148304a247aec3b056fdc3b29ee18c929e7bc7d6a.webp",
                 "alt": "九宫格等差案例",
                 "maxWidth": "16rem"
               }
@@ -647,7 +647,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/2cfd3cad621a41be73f70e19c7e8a2061dc60cd61ca70d22626d615bb398d71e.jpg",
+                "src": "assets/2cfd3cad621a41be73f70e19c7e8a2061dc60cd61ca70d22626d615bb398d71e.webp",
                 "alt": "九宫格恒定案例",
                 "maxWidth": "16rem"
               }
@@ -692,7 +692,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/3d393ac2811889fd12df8b5eb4aaf8ca9a011017bcf90ddb3a744b13f5e2d4e6.jpg",
+                "src": "assets/3d393ac2811889fd12df8b5eb4aaf8ca9a011017bcf90ddb3a744b13f5e2d4e6.webp",
                 "alt": "九宫格基础运算案例",
                 "maxWidth": "16rem"
               }
@@ -718,7 +718,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/ecd90e9f47c3ed670889bad5f0efef9c2e589cbd8165483e33e506d5291ae4ff.jpg",
+                "src": "assets/ecd90e9f47c3ed670889bad5f0efef9c2e589cbd8165483e33e506d5291ae4ff.webp",
                 "alt": "九宫格合计型运算案例",
                 "maxWidth": "16rem"
               }
@@ -778,7 +778,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/98873c9dbc53adc252893daf0f53ba1362038ad614cc14f339db0ec7133d7af4.jpg",
+                "src": "assets/98873c9dbc53adc252893daf0f53ba1362038ad614cc14f339db0ec7133d7af4.webp",
                 "alt": "分组分类两种规律案例",
                 "maxWidth": "38rem"
               }
@@ -805,7 +805,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/f7ed1a8663ca41ebaee7359fc344e8360d58fa53412804f55d204352bb045601.jpg",
+                "src": "assets/f7ed1a8663ca41ebaee7359fc344e8360d58fa53412804f55d204352bb045601.webp",
                 "alt": "分组分类有曲线无曲线案例",
                 "maxWidth": "38rem"
               }
@@ -850,7 +850,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/27d6c856ecb51e9a8dd00c554d6736705fa5e8e11a28b765f249fc4d931b0cc3.jpg",
+                "src": "assets/27d6c856ecb51e9a8dd00c554d6736705fa5e8e11a28b765f249fc4d931b0cc3.webp",
                 "alt": "空间类展开与立体选项示意",
                 "maxWidth": "16rem"
               }
@@ -871,7 +871,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/d977a9ab78d50a476aa57cda6f97ab74fb5996368a9304ca55d70f7fe63965f6.jpg",
+                "src": "assets/d977a9ab78d50a476aa57cda6f97ab74fb5996368a9304ca55d70f7fe63965f6.webp",
                 "alt": "空间类三视图和截面示意",
                 "maxWidth": "16rem"
               }
@@ -892,7 +892,7 @@
                 ]
               ],
               "media": {
-                "src": "assets/192cac594e57cd75c46def1e263b3a0e1aa2d6e93c84091f5b51ac6d904eba43.jpg",
+                "src": "assets/192cac594e57cd75c46def1e263b3a0e1aa2d6e93c84091f5b51ac6d904eba43.webp",
                 "alt": "空间类拼合示意",
                 "maxWidth": "16rem"
               }

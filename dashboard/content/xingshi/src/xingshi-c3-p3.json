@@ -710,7 +710,7 @@
     {
       "id": "xingshi-c3-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/f0381e2d68bdfe00a8881e3d7d26b3c18d1c55b3e8dacd53cf9ded1e4e11e81f.jpg",
+      "src": "assets/f0381e2d68bdfe00a8881e3d7d26b3c18d1c55b3e8dacd53cf9ded1e4e11e81f.webp",
       "alt": "原稿 p.21：2022 广东版、判断真假技巧",
       "pageNumber": 21,
       "sourceLabel": "原稿 PDF p.21（本册页脚 21）",
@@ -721,7 +721,7 @@
     {
       "id": "xingshi-c3-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/fbc3bea8c04b8b0dc7efa640a5dc156f0e9da213d1f64fac2c8cbe1d0853d1a3.jpg",
+      "src": "assets/fbc3bea8c04b8b0dc7efa640a5dc156f0e9da213d1f64fac2c8cbe1d0853d1a3.webp",
       "alt": "原稿 p.22：2018 浙江、2022 四川、2021 江苏",
       "pageNumber": 22,
       "sourceLabel": "原稿 PDF p.22（本册页脚 22）",
@@ -732,7 +732,7 @@
     {
       "id": "xingshi-c3-p3-pdf-03",
       "type": "pdf-page",
-      "src": "assets/bcfe704a030ddbd66a8e748318a45fccd04f0b148b3ea08365bdd06d9e2c8957.jpg",
+      "src": "assets/bcfe704a030ddbd66a8e748318a45fccd04f0b148b3ea08365bdd06d9e2c8957.webp",
       "alt": "原稿 p.23：2024 广东、2022 江苏",
       "pageNumber": 23,
       "sourceLabel": "原稿 PDF p.23（本册页脚 23）",

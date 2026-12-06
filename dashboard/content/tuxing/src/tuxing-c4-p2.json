@@ -56,7 +56,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/27f0297f84a24018ec2a347cdc699459ab61d343dcbe6c45114b1eda1d6c5c02.png",
+            "src": "assets/27f0297f84a24018ec2a347cdc699459ab61d343dcbe6c45114b1eda1d6c5c02.webp",
             "alt": "面的定义示例：白色封闭区域才是面，黑色不是面",
             "maxWidth": "25rem"
           },
@@ -122,7 +122,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/d7a1b96dd93c1308b932c28165aed378faeeabb4ba69789a2fa16b157f0d6700.png",
+            "src": "assets/d7a1b96dd93c1308b932c28165aed378faeeabb4ba69789a2fa16b157f0d6700.webp",
             "alt": "数面触发特征：分割、封闭面明显、生活化图形",
             "maxWidth": "30rem"
           },
@@ -233,7 +233,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/a4ad9382370278c8262c33ece5640ed73bd41e84417607c27c728060778fc18e.png",
+        "src": "assets/a4ad9382370278c8262c33ece5640ed73bd41e84417607c27c728060778fc18e.webp",
         "alt": "例1 面数量题图",
         "maxWidth": "44rem"
       },
@@ -242,7 +242,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/410999a0634117dba18ff03347d37a78249a769ab9d8913bc8764d7cb8f87d0a.png",
+            "src": "assets/410999a0634117dba18ff03347d37a78249a769ab9d8913bc8764d7cb8f87d0a.webp",
             "alt": "选项 A 图形",
             "maxWidth": "8.5rem"
           }
@@ -251,7 +251,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/4a0ebb2ddcb1268b3c4b4da55567bb7c75bbae31fb260432aa38bafc75b644fd.png",
+            "src": "assets/4a0ebb2ddcb1268b3c4b4da55567bb7c75bbae31fb260432aa38bafc75b644fd.webp",
             "alt": "选项 B 图形",
             "maxWidth": "8.5rem"
           }
@@ -260,7 +260,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/6ca2ee13396da4057959b65f1381f5b40f0bddec6df080c91748696aa8207c19.png",
+            "src": "assets/6ca2ee13396da4057959b65f1381f5b40f0bddec6df080c91748696aa8207c19.webp",
             "alt": "选项 C 图形",
             "maxWidth": "8.5rem"
           }
@@ -269,7 +269,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/41157ea246fcbeff137bcae50255f86b0a37665e880047eb744e429cae302ce9.png",
+            "src": "assets/41157ea246fcbeff137bcae50255f86b0a37665e880047eb744e429cae302ce9.webp",
             "alt": "选项 D 图形",
             "maxWidth": "8.5rem"
           }
@@ -396,7 +396,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/5465c64e24dc7db1a70aad9c90775d1b2c02e4cdab5d2b8bee9cd9629b3c6e18.png",
+            "src": "assets/5465c64e24dc7db1a70aad9c90775d1b2c02e4cdab5d2b8bee9cd9629b3c6e18.webp",
             "alt": "例1 面数量解析图：橙色数字标出题干和选项的面数量，D 为答案",
             "maxWidth": "34rem"
           }
@@ -421,7 +421,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/10cd4c11912ef8ee2d24259e3f988b6e7d2e5000a1b42aaa2e167155b6492bea.png",
+        "src": "assets/10cd4c11912ef8ee2d24259e3f988b6e7d2e5000a1b42aaa2e167155b6492bea.webp",
         "alt": "例2 面数量-汉字、字母、数字题图",
         "maxWidth": "24rem"
       },
@@ -430,7 +430,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/235da96b90acd19d07e5d33ce0f7dbf9fa1472fdecb5c205f31f39cdbf0c56a9.png",
+            "src": "assets/235da96b90acd19d07e5d33ce0f7dbf9fa1472fdecb5c205f31f39cdbf0c56a9.webp",
             "alt": "选项 A：OAT",
             "maxWidth": "8rem"
           }
@@ -439,7 +439,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/613c8cbaa3122e27dee7f0542af36c3786b5f4318d19e1d2bccb299546971287.png",
+            "src": "assets/613c8cbaa3122e27dee7f0542af36c3786b5f4318d19e1d2bccb299546971287.webp",
             "alt": "选项 B：BAM",
             "maxWidth": "8rem"
           }
@@ -448,7 +448,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/0a4514819c8efeba05b685faaa6a1ea9668c9d0aae596c20c01ddd72262d061f.png",
+            "src": "assets/0a4514819c8efeba05b685faaa6a1ea9668c9d0aae596c20c01ddd72262d061f.webp",
             "alt": "选项 C：TIP",
             "maxWidth": "8rem"
           }
@@ -457,7 +457,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/77070ee57d3251ae7f905c3abe15354e46e46baa1ade373849a2024caa35f8d0.png",
+            "src": "assets/77070ee57d3251ae7f905c3abe15354e46e46baa1ade373849a2024caa35f8d0.webp",
             "alt": "选项 D：LAM",
             "maxWidth": "8rem"
           }
@@ -584,7 +584,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/e6820feab57e7946e23802f7bb54f7d85336b74050d342ea019aa2b2fe18ffa0.png",
+            "src": "assets/e6820feab57e7946e23802f7bb54f7d85336b74050d342ea019aa2b2fe18ffa0.webp",
             "alt": "例2 面数量解析图：橙色数字标出字母封闭面的数量，B 为答案",
             "maxWidth": "24rem"
           }
@@ -609,7 +609,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/cdb92708ca7c439e08a35734240341b9587e9cfcdcff8f2184154f7b09da10b9.png",
+        "src": "assets/cdb92708ca7c439e08a35734240341b9587e9cfcdcff8f2184154f7b09da10b9.webp",
         "alt": "例3 面数量-空间题图",
         "maxWidth": "44rem"
       },
@@ -618,7 +618,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/f1ff9243c9e41f56c8890b02500971e9559de1a7e5067e68952ba1bf7405b5f2.png",
+            "src": "assets/f1ff9243c9e41f56c8890b02500971e9559de1a7e5067e68952ba1bf7405b5f2.webp",
             "alt": "选项 A 图形",
             "maxWidth": "9rem"
           }
@@ -627,7 +627,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/fc3ce8c66bf085cbe3c6ba76067af812d1923834bb32c1086cb6f9c2ee21a09e.png",
+            "src": "assets/fc3ce8c66bf085cbe3c6ba76067af812d1923834bb32c1086cb6f9c2ee21a09e.webp",
             "alt": "选项 B 图形",
             "maxWidth": "9rem"
           }
@@ -636,7 +636,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/84989848a8c28966f5b648ff33ed1f86b8b232c6d11a5f37c09f44859773dc26.png",
+            "src": "assets/84989848a8c28966f5b648ff33ed1f86b8b232c6d11a5f37c09f44859773dc26.webp",
             "alt": "选项 C 图形",
             "maxWidth": "9rem"
           }
@@ -645,7 +645,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/57e265155f65be9824e55adc9aef41f30a0146e50cdac6113b3528dc0b8ef6b5.png",
+            "src": "assets/57e265155f65be9824e55adc9aef41f30a0146e50cdac6113b3528dc0b8ef6b5.webp",
             "alt": "选项 D 图形",
             "maxWidth": "9rem"
           }
@@ -818,7 +818,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/0808071c6c55956acaa559ceeb6838772b800557e92d2b936579b14cad56ddbd.png",
+            "src": "assets/0808071c6c55956acaa559ceeb6838772b800557e92d2b936579b14cad56ddbd.webp",
             "alt": "例3 空间面数量解析图：虚线部分也数面，题干为 4、6、8、10，C 为答案，D 太多",
             "maxWidth": "34rem"
           }

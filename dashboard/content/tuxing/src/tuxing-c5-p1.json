@@ -245,7 +245,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/90ab11be8093647ea0b19c0d8ad4b3905d33d2f5ff2d71a81ee82669739425fe.png",
+        "src": "assets/90ab11be8093647ea0b19c0d8ad4b3905d33d2f5ff2d71a81ee82669739425fe.webp",
         "alt": "例1 包含/相交 · 讲义印71/笔记P58 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -406,7 +406,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/3f1d8639371e6d6a1a1860b84303846d8c65164bb7e639f802d6e6aa993f290a.png",
+        "src": "assets/3f1d8639371e6d6a1a1860b84303846d8c65164bb7e639f802d6e6aa993f290a.webp",
         "alt": "例2 相离：之间的距离 · 讲义印72/笔记P58 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -571,7 +571,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/20503eae47ec12571fe3af0b84fcf46152320b80b2fe2d50e863700e55eb6966.png",
+        "src": "assets/20503eae47ec12571fe3af0b84fcf46152320b80b2fe2d50e863700e55eb6966.webp",
         "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -579,7 +579,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/08783d9802d77041e3506c7ecc2b1b985e2e9dcd5e554ddd54dc492728ef8d08.png",
+            "src": "assets/08783d9802d77041e3506c7ecc2b1b985e2e9dcd5e554ddd54dc492728ef8d08.webp",
             "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -587,7 +587,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/fca60eb936ab6363f1fb65b3b3e703acf0eb08b2ba09bbfea9b458b7fa6dd021.png",
+            "src": "assets/fca60eb936ab6363f1fb65b3b3e703acf0eb08b2ba09bbfea9b458b7fa6dd021.webp",
             "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -595,7 +595,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/c0452c75dcdf10272acad567d6b85494892bd38381b55ce95684f2540b23870a.png",
+            "src": "assets/c0452c75dcdf10272acad567d6b85494892bd38381b55ce95684f2540b23870a.webp",
             "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -603,7 +603,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/fa5de236abe7cfd9e78f0da0cff7dd5d7b6bf772781e311357f608696ba2ae5d.png",
+            "src": "assets/fa5de236abe7cfd9e78f0da0cff7dd5d7b6bf772781e311357f608696ba2ae5d.webp",
             "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -709,7 +709,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/4805b1ceedeedd468aa6d5fa0726bcb4abd7be9d10b745f1325d4f1b99aa7dfe.png",
+        "src": "assets/4805b1ceedeedd468aa6d5fa0726bcb4abd7be9d10b745f1325d4f1b99aa7dfe.webp",
         "alt": "例4 相交线：数量 · 讲义印73/笔记P59 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -717,7 +717,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/ba068fd329487cba5f1fc20a908c290aa8a59c63967be3e7060ff5210278f8f8.png",
+            "src": "assets/ba068fd329487cba5f1fc20a908c290aa8a59c63967be3e7060ff5210278f8f8.webp",
             "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -725,7 +725,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/1db1c87d2ce6d5c3e457642541bd395bbd09e568d2ffb8305ab133fc24805f21.png",
+            "src": "assets/1db1c87d2ce6d5c3e457642541bd395bbd09e568d2ffb8305ab133fc24805f21.webp",
             "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -733,7 +733,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/9b3f900795f0424accff5934698a9faafe6c9c7feae3b795f93f13ad0136bb31.png",
+            "src": "assets/9b3f900795f0424accff5934698a9faafe6c9c7feae3b795f93f13ad0136bb31.webp",
             "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -741,7 +741,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/8d5a53ef1c87a1cb416b00847363bba2ce180bde0987b4e7beb6a7fa4c1f329a.png",
+            "src": "assets/8d5a53ef1c87a1cb416b00847363bba2ce180bde0987b4e7beb6a7fa4c1f329a.webp",
             "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -863,7 +863,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/c9ca3dcb4f6500511111120b1959a9e907cb7ab6e39d3090a4fe21fb41ee52ef.png",
+        "src": "assets/c9ca3dcb4f6500511111120b1959a9e907cb7ab6e39d3090a4fe21fb41ee52ef.webp",
         "alt": "例5 相交线：长短 · 讲义印73/笔记P60 题干图",
         "maxWidth": "min(44rem, 100%)"
       },

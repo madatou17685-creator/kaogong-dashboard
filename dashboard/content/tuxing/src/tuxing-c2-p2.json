@@ -47,7 +47,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/a076d4ac66e19aac8c1b64344fd1da7b3727bcc84f7d0d9c7d169a8eee918a1f.png",
+            "src": "assets/a076d4ac66e19aac8c1b64344fd1da7b3727bcc84f7d0d9c7d169a8eee918a1f.webp",
             "alt": "加减同异要求相同位置对应",
             "maxWidth": "24rem"
           },
@@ -413,7 +413,7 @@
                 }
               ],
               "media": {
-                "src": "assets/e5c8a81a54a7cfbc17a3af3efd055393d27b4673d6e8c8f1453dc3f7cba46569.png",
+                "src": "assets/e5c8a81a54a7cfbc17a3af3efd055393d27b4673d6e8c8f1453dc3f7cba46569.webp",
                 "alt": "相加运算：共同部分和不同部分都保留",
                 "maxWidth": "18rem"
               },
@@ -477,7 +477,7 @@
                 }
               ],
               "media": {
-                "src": "assets/e81e1d4d8b367f27029337758b7427a590256dedf7bf18c005fcf8ba9678cd1b.png",
+                "src": "assets/e81e1d4d8b367f27029337758b7427a590256dedf7bf18c005fcf8ba9678cd1b.webp",
                 "alt": "求同运算：只保留共同部分",
                 "maxWidth": "18rem"
               },
@@ -566,7 +566,7 @@
                 }
               ],
               "media": {
-                "src": "assets/fe614d3e5a7ad18e9009b508e8bd084f9cb8a9f7425a944d87607dffb795798c.png",
+                "src": "assets/fe614d3e5a7ad18e9009b508e8bd084f9cb8a9f7425a944d87607dffb795798c.webp",
                 "alt": "相减运算：图1减去图2的共有部分",
                 "maxWidth": "18rem"
               },
@@ -630,7 +630,7 @@
                 }
               ],
               "media": {
-                "src": "assets/de52d299db0ea6b2d87eed3615543decb4f5342e4cacd8f03dfa6df65c12bf2e.png",
+                "src": "assets/de52d299db0ea6b2d87eed3615543decb4f5342e4cacd8f03dfa6df65c12bf2e.webp",
                 "alt": "求异运算：共同部分删除，不同部分重组",
                 "maxWidth": "18rem"
               },
@@ -707,7 +707,7 @@
                 }
               ],
               "media": {
-                "src": "assets/b20fbac5ed70fc155862501fd75c93c3347150896eafce107b8b08c1ed4ab415.png",
+                "src": "assets/b20fbac5ed70fc155862501fd75c93c3347150896eafce107b8b08c1ed4ab415.webp",
                 "alt": "求异和相减特殊情况：图2没有新的不同部分时结果相同",
                 "maxWidth": "18rem"
               },
@@ -797,7 +797,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/d764c2718bf6c0b247977d610f96c81584431c81b8795bcacdb58a2a41a8a7a6.png",
+        "src": "assets/d764c2718bf6c0b247977d610f96c81584431c81b8795bcacdb58a2a41a8a7a6.webp",
         "alt": "例1题干图（不含选项）",
         "maxWidth": "28rem"
       },
@@ -806,7 +806,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/d0b7575ef198cf20aaacf5bac585cb65ac08adcfbcef2318469d500cbf8c250e.png",
+            "src": "assets/d0b7575ef198cf20aaacf5bac585cb65ac08adcfbcef2318469d500cbf8c250e.webp",
             "alt": "例1选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -815,7 +815,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/7ab0d4d8b8b32b0bce779631aab63e91e495854b8539f6d82f0cf11ddf37a9eb.png",
+            "src": "assets/7ab0d4d8b8b32b0bce779631aab63e91e495854b8539f6d82f0cf11ddf37a9eb.webp",
             "alt": "例1选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -824,7 +824,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/5adabd7fac6a44127e02f70138aae40e85b1b482e91b2a7be80019bd97f045fe.png",
+            "src": "assets/5adabd7fac6a44127e02f70138aae40e85b1b482e91b2a7be80019bd97f045fe.webp",
             "alt": "例1选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -833,7 +833,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/a6568f21a33c721dfb312c7bff4b5ff5f5f94d6297e927dcefe89a5666e49d91.png",
+            "src": "assets/a6568f21a33c721dfb312c7bff4b5ff5f5f94d6297e927dcefe89a5666e49d91.webp",
             "alt": "例1选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -939,7 +939,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/e2b36d26046e5db5bdde61ec0ae8f6a5e5871ab9b8b1d3f13e3aba2f279f2e03.png",
+            "src": "assets/e2b36d26046e5db5bdde61ec0ae8f6a5e5871ab9b8b1d3f13e3aba2f279f2e03.webp",
             "alt": "例1过程图：相加并处理重叠区域",
             "maxWidth": "17rem"
           }
@@ -964,7 +964,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/9922e405151a37c916cede0ee7d28482cf4415a1c5bf50a659066885b58f036a.png",
+        "src": "assets/9922e405151a37c916cede0ee7d28482cf4415a1c5bf50a659066885b58f036a.webp",
         "alt": "例2题干图（不含选项）",
         "maxWidth": "27rem"
       },
@@ -973,7 +973,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/2b172b21f6c34e6bb7411d8d97554bebb2f3a909a010a9b5e4681fa7cf0d60b2.png",
+            "src": "assets/2b172b21f6c34e6bb7411d8d97554bebb2f3a909a010a9b5e4681fa7cf0d60b2.webp",
             "alt": "例2选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -982,7 +982,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/64d7e813c10280ba075c5baeb5febe3c2e92ad48022f3c770f990e210a0c3fbd.png",
+            "src": "assets/64d7e813c10280ba075c5baeb5febe3c2e92ad48022f3c770f990e210a0c3fbd.webp",
             "alt": "例2选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -991,7 +991,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/d95a402b7a863ad0b1c2f3e45c099226fe720d869094581b99a088fc9e198186.png",
+            "src": "assets/d95a402b7a863ad0b1c2f3e45c099226fe720d869094581b99a088fc9e198186.webp",
             "alt": "例2选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -1000,7 +1000,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/f1400b2c21977d475dfcb8930998f80619f8408c78bec37824300a9002da118d.png",
+            "src": "assets/f1400b2c21977d475dfcb8930998f80619f8408c78bec37824300a9002da118d.webp",
             "alt": "例2选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -1090,7 +1090,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/a13c502de5867240f8e3e602aee80aab930388147dfe5e31a054bf6952a3d7f6.png",
+            "src": "assets/a13c502de5867240f8e3e602aee80aab930388147dfe5e31a054bf6952a3d7f6.webp",
             "alt": "例2过程图：保留前两幅图的相同部分",
             "maxWidth": "18rem"
           }
@@ -1115,7 +1115,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/68bf53059a8d2d30627a6e902c905e8e50543e055b47954b02c297bc6ea746fa.png",
+        "src": "assets/68bf53059a8d2d30627a6e902c905e8e50543e055b47954b02c297bc6ea746fa.webp",
         "alt": "例3题干图（不含选项）",
         "maxWidth": "42rem"
       },
@@ -1124,7 +1124,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/95446fb6482ebe5667f89ea85589b121539d899d4e132c22155643488270c5c4.png",
+            "src": "assets/95446fb6482ebe5667f89ea85589b121539d899d4e132c22155643488270c5c4.webp",
             "alt": "例3选项A图形",
             "maxWidth": "8rem"
           }
@@ -1133,7 +1133,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/ad3b396aea858615d428f464565b93eb3bf9f0662519a6af8c71b5a0eded572c.png",
+            "src": "assets/ad3b396aea858615d428f464565b93eb3bf9f0662519a6af8c71b5a0eded572c.webp",
             "alt": "例3选项B图形",
             "maxWidth": "8rem"
           }
@@ -1142,7 +1142,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/bdd9ee82fc3d1874558ac2441ce686b85c4a9d2e9f486aede46785a21f8bee52.png",
+            "src": "assets/bdd9ee82fc3d1874558ac2441ce686b85c4a9d2e9f486aede46785a21f8bee52.webp",
             "alt": "例3选项C图形",
             "maxWidth": "8rem"
           }
@@ -1151,7 +1151,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/e9c2be9e3e390c309642ab750cb031d216cb7503d8372948a2d02215b8c14f85.png",
+            "src": "assets/e9c2be9e3e390c309642ab750cb031d216cb7503d8372948a2d02215b8c14f85.webp",
             "alt": "例3选项D图形",
             "maxWidth": "8rem"
           }
@@ -1241,7 +1241,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/754b509d2fb42bde640896bf91bdeb27a555d01b39190218f984dfdb8817e49e.png",
+            "src": "assets/754b509d2fb42bde640896bf91bdeb27a555d01b39190218f984dfdb8817e49e.webp",
             "alt": "例3过程图：删除相同部分并保留不同部分",
             "maxWidth": "20rem"
           }

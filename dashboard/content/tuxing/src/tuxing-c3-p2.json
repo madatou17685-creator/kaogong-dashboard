@@ -166,7 +166,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/9e170e5ed5bd4649605c0f5aa3f47ee6afa8e43fd28c988607e33df8c5900755.png",
+        "src": "assets/9e170e5ed5bd4649605c0f5aa3f47ee6afa8e43fd28c988607e33df8c5900755.webp",
         "alt": "例1 对称轴识别题图",
         "maxWidth": "28rem"
       },
@@ -295,7 +295,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/a1d11df7919cd9c24075fca27fe258ef60955203da011c683e05bb2922eebb95.png",
+            "src": "assets/a1d11df7919cd9c24075fca27fe258ef60955203da011c683e05bb2922eebb95.webp",
             "alt": "例1 对称轴识别解析图：六个图形的对称类型标记",
             "maxWidth": "22rem"
           }
@@ -320,7 +320,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/7d1273796a5215ed59bc8ecc196b3aca2d401550fb612064889455b64860c442.png",
+        "src": "assets/7d1273796a5215ed59bc8ecc196b3aca2d401550fb612064889455b64860c442.webp",
         "alt": "例2 对称轴识别-创新题图",
         "maxWidth": "48rem"
       },
@@ -472,7 +472,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/f37a503482f32ebf0ba244f9ffcbc464873120c9abd9390a414f43d461612c99.png",
+            "src": "assets/f37a503482f32ebf0ba244f9ffcbc464873120c9abd9390a414f43d461612c99.webp",
             "alt": "例2 对称轴识别创新解析图：讲解版先画轴再删线",
             "maxWidth": "26rem"
           }
@@ -544,7 +544,7 @@
       "middleTitle": "加密后：对称外框迷惑",
       "rightTitle": "解密：关注内部填充",
       "leftMedia": {
-        "src": "assets/da8552005a1ae9ea48dccd7943764118b3d41273c93294997b6136384056483b.png",
+        "src": "assets/da8552005a1ae9ea48dccd7943764118b3d41273c93294997b6136384056483b.webp",
         "alt": "加密前图形：三角形和多边形内部都有明显线条细节",
         "maxWidth": "13rem",
         "caption": [
@@ -561,7 +561,7 @@
         ]
       },
       "middleMedia": {
-        "src": "assets/571f72a44a45588c57278f36f4aad45371593f43f1e034cbdf42bea0e38bba1e.png",
+        "src": "assets/571f72a44a45588c57278f36f4aad45371593f43f1e034cbdf42bea0e38bba1e.webp",
         "alt": "加密后图形：更规则的对称外框容易诱导只看轮廓",
         "maxWidth": "17rem",
         "caption": [
@@ -578,7 +578,7 @@
         ]
       },
       "rightMedia": {
-        "src": "assets/a5f46fc1c16fbfd88829bc9edcd844c3b412ea4a5cde438316808283306a51ec.png",
+        "src": "assets/a5f46fc1c16fbfd88829bc9edcd844c3b412ea4a5cde438316808283306a51ec.webp",
         "alt": "解密示意：内部填充不同会影响整体对称性",
         "maxWidth": "13rem",
         "caption": [
@@ -711,7 +711,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/3a2847f16f17b9e87b8d05e82e74968834de73425bf3822948611f9c861381d6.png",
+        "src": "assets/3a2847f16f17b9e87b8d05e82e74968834de73425bf3822948611f9c861381d6.webp",
         "alt": "例3 对称轴识别-A与非A题图",
         "maxWidth": "30rem"
       },
@@ -869,7 +869,7 @@
           "insertAfterLine": 1,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/74d29469447af35d946fcfdc52cad783aaceb1e509700b52989428f00733f5d8.png",
+            "src": "assets/74d29469447af35d946fcfdc52cad783aaceb1e509700b52989428f00733f5d8.webp",
             "alt": "例3 对称轴识别-A与非A过程图：橙线试画对称轴并标出内部填充影响",
             "maxWidth": "24rem"
           }
@@ -947,7 +947,7 @@
       "leftTitle": "加密：局部对称",
       "rightTitle": "解密：整体思维",
       "leftMedia": {
-        "src": "assets/025a82304fb70f2d0bf81f45a1d3f4f14f6805fbe0a8f26e65c6e7c800d9cce5.png",
+        "src": "assets/025a82304fb70f2d0bf81f45a1d3f4f14f6805fbe0a8f26e65c6e7c800d9cce5.webp",
         "alt": "局部对称线索示意：单个格子里出现局部轴线和问号位",
         "maxWidth": "11.5rem",
         "ratio": "1:1"
@@ -1067,13 +1067,13 @@
       "keyPointShowBullet": false,
       "rightMediaItems": [
         {
-          "src": "assets/c1a0820dbd081bf786ea4b0457f110852f4788b8f38fb7218cfa60e659010c9d.png",
+          "src": "assets/c1a0820dbd081bf786ea4b0457f110852f4788b8f38fb7218cfa60e659010c9d.webp",
           "alt": "整体对称示意：九宫格合成大图后看竖轴整体对应",
           "maxWidth": "11.5rem",
           "ratio": "1:1"
         },
         {
-          "src": "assets/a728128f312dfda7480362dae3d7c8a5bd89dd92ba198663e879ffd696937571.png",
+          "src": "assets/a728128f312dfda7480362dae3d7c8a5bd89dd92ba198663e879ffd696937571.webp",
           "alt": "整体对称示意：九宫格合成大图后看斜轴整体对应",
           "maxWidth": "11.5rem",
           "ratio": "1:1"
@@ -1095,7 +1095,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/417622296361af91f72def080e062caf55ab701c6220205ac6339bf95b10c163.png",
+        "src": "assets/417622296361af91f72def080e062caf55ab701c6220205ac6339bf95b10c163.webp",
         "alt": "例4 对称轴识别题干图（不含选项）",
         "maxWidth": "24rem"
       },
@@ -1104,7 +1104,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/5d0dccef5bc25edbaf60db16fa73fc65eb8a5adb0f9c8e09c34e51c587b4d224.png",
+            "src": "assets/5d0dccef5bc25edbaf60db16fa73fc65eb8a5adb0f9c8e09c34e51c587b4d224.webp",
             "alt": "例4选项A图形",
             "maxWidth": "8rem"
           }
@@ -1113,7 +1113,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/588e46581aa8f0f9a601812a5214f8fc49ade47662a43d94e44b65b7039f478c.png",
+            "src": "assets/588e46581aa8f0f9a601812a5214f8fc49ade47662a43d94e44b65b7039f478c.webp",
             "alt": "例4选项B图形",
             "maxWidth": "8rem"
           }
@@ -1122,7 +1122,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/897111416bea75bb43787981066d172cbaf32d866f3ac6deaf5e7c861346cbf5.png",
+            "src": "assets/897111416bea75bb43787981066d172cbaf32d866f3ac6deaf5e7c861346cbf5.webp",
             "alt": "例4选项C图形",
             "maxWidth": "8rem"
           }
@@ -1131,7 +1131,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/2ee269cb20a861a322128690b7a6bcb194e0bfd7e497ccd3345feae1f8a30ee9.png",
+            "src": "assets/2ee269cb20a861a322128690b7a6bcb194e0bfd7e497ccd3345feae1f8a30ee9.webp",
             "alt": "例4选项D图形",
             "maxWidth": "8rem"
           }
@@ -1294,7 +1294,7 @@
           "id": "tuxing-c3-p2-q04-s1",
           "insertAfterLine": 1,
           "embeddedMedia": {
-            "src": "assets/940c4372a34135740cde40023d1f0e8d252a1cf19fdb7d1ae7aa82e84c1a5300.png",
+            "src": "assets/940c4372a34135740cde40023d1f0e8d252a1cf19fdb7d1ae7aa82e84c1a5300.webp",
             "alt": "例4 对称轴识别-整体过程图：橙色斜向对称轴标出整张九宫格的对应关系，选项 D 被标记为答案",
             "maxWidth": "21rem"
           },
@@ -1415,7 +1415,7 @@
           "layout": "media-top",
           "tone": "info",
           "embeddedMedia": {
-            "src": "assets/7ce851246b59340b6992b23d665597374840d0b900bbcb0c6f4d2f1aaa1f50bf.png",
+            "src": "assets/7ce851246b59340b6992b23d665597374840d0b900bbcb0c6f4d2f1aaa1f50bf.webp",
             "alt": "一条对称轴方向示意：三幅单轴图形配有对称轴方向标记",
             "maxWidth": "21rem"
           },
@@ -1449,7 +1449,7 @@
           "layout": "media-top",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/9c705600e790ec1a01515ac9e4027d3f5791607d3af2349e56ec6fe98640c99b.png",
+            "src": "assets/9c705600e790ec1a01515ac9e4027d3f5791607d3af2349e56ec6fe98640c99b.webp",
             "alt": "多条对称轴数量示意：六幅多轴图形配有对称轴数量标记",
             "maxWidth": "34rem"
           },
@@ -1547,7 +1547,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/9ced02c0ca0a516362353060333529115b2667f700a4c47e811132c42a9defe0.png",
+        "src": "assets/9ced02c0ca0a516362353060333529115b2667f700a4c47e811132c42a9defe0.webp",
         "alt": "例5 对称轴方向题图",
         "maxWidth": "34rem"
       },
@@ -1556,7 +1556,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/3ba0bc0160ee43f0d62ff7fab569a495a7b140fd4977fa2b6a69e3abdb27e4a6.png",
+            "src": "assets/3ba0bc0160ee43f0d62ff7fab569a495a7b140fd4977fa2b6a69e3abdb27e4a6.webp",
             "alt": "例5选项A图形",
             "maxWidth": "7rem"
           }
@@ -1565,7 +1565,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/a78e83d5b59f949713fe7a07f57c5073d5925b78c9f0cb14d30be68da3dccdda.png",
+            "src": "assets/a78e83d5b59f949713fe7a07f57c5073d5925b78c9f0cb14d30be68da3dccdda.webp",
             "alt": "例5选项B图形",
             "maxWidth": "7rem"
           }
@@ -1574,7 +1574,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/70ed3596e29fb938ce1c0e505d201329958c4d6bc7a13dec657bf4ffce4d5d3e.png",
+            "src": "assets/70ed3596e29fb938ce1c0e505d201329958c4d6bc7a13dec657bf4ffce4d5d3e.webp",
             "alt": "例5选项C图形",
             "maxWidth": "7rem"
           }
@@ -1583,7 +1583,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/c4d554509f04e8df42326b362af2988b9932f2f757ab990078d380cd87053441.png",
+            "src": "assets/c4d554509f04e8df42326b362af2988b9932f2f757ab990078d380cd87053441.webp",
             "alt": "例5选项D图形",
             "maxWidth": "7rem"
           }
@@ -1680,7 +1680,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/212a087ee02d5409837f97503935225611cc06074e0b72d219cf5341691514fe.png",
+            "src": "assets/212a087ee02d5409837f97503935225611cc06074e0b72d219cf5341691514fe.webp",
             "alt": "例5 对称轴方向过程图",
             "maxWidth": "24rem"
           }
@@ -1705,7 +1705,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/a5fecdae81003bdfffc35bff27cf5336b505638dc5bd3d6aabcc59e10fadafc9.png",
+        "src": "assets/a5fecdae81003bdfffc35bff27cf5336b505638dc5bd3d6aabcc59e10fadafc9.webp",
         "alt": "例6 对称轴数量题图",
         "maxWidth": "36rem"
       },
@@ -1885,7 +1885,7 @@
           "insertAfterLine": 1,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/bb803384f21893f9e26cd1de1ece034c2733fc06e959fd6ed3a76293dd2a0ac8.png",
+            "src": "assets/bb803384f21893f9e26cd1de1ece034c2733fc06e959fd6ed3a76293dd2a0ac8.webp",
             "alt": "例6 对称轴数量过程图",
             "maxWidth": "26rem"
           }
@@ -1953,7 +1953,7 @@
           "tone": "neutral",
           "embeddedMediaItems": [
             {
-              "src": "assets/f953497931ce71ec60826e92a10bac5a759c067b669ecf0ccfe5be4f9cf5ad2d.png",
+              "src": "assets/f953497931ce71ec60826e92a10bac5a759c067b669ecf0ccfe5be4f9cf5ad2d.webp",
               "alt": "对称轴与线重合示意图",
               "caption": [
                 {
@@ -1963,7 +1963,7 @@
               "maxWidth": "280px"
             },
             {
-              "src": "assets/2bda2b32882bec1701df1796fd150a0831968f958af6fdb1d316c6dc0593a1b8.png",
+              "src": "assets/2bda2b32882bec1701df1796fd150a0831968f958af6fdb1d316c6dc0593a1b8.webp",
               "alt": "对称轴与线平行示意图",
               "caption": [
                 {
@@ -1973,7 +1973,7 @@
               "maxWidth": "280px"
             },
             {
-              "src": "assets/a02e7ccd6af8e80a2c7a987fd6f3df4f9d68f4ee7b31ec9c0ac6e3ba5d8ed884.png",
+              "src": "assets/a02e7ccd6af8e80a2c7a987fd6f3df4f9d68f4ee7b31ec9c0ac6e3ba5d8ed884.webp",
               "alt": "对称轴与线垂直示意图",
               "caption": [
                 {
@@ -1983,7 +1983,7 @@
               "maxWidth": "280px"
             },
             {
-              "src": "assets/3e7ee1074249320f7c1f92be005f0d516cfbbec1fc3424a574fe75ff16628f48.png",
+              "src": "assets/3e7ee1074249320f7c1f92be005f0d516cfbbec1fc3424a574fe75ff16628f48.webp",
               "alt": "对称轴穿过三个点、三个面示意图",
               "caption": [
                 {
@@ -1993,7 +1993,7 @@
               "maxWidth": "280px"
             },
             {
-              "src": "assets/a7138a454b7742f8c748c74a81a1585e5aec5adc339586d055e8fa701edd6bef.png",
+              "src": "assets/a7138a454b7742f8c748c74a81a1585e5aec5adc339586d055e8fa701edd6bef.webp",
               "alt": "对称轴穿过两个点、一个面示意图",
               "caption": [
                 {
@@ -2112,7 +2112,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/21fba9fffc22ab8f70a36e6f00e112a5513f0249f648a973432153cc89852dec.png",
+        "src": "assets/21fba9fffc22ab8f70a36e6f00e112a5513f0249f648a973432153cc89852dec.webp",
         "alt": "例7 对称轴与线题图",
         "maxWidth": "34rem"
       },
@@ -2121,7 +2121,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/77ffb15209113a234690dff1c652e6ecf5c991ef7094ecacf4449601bf8b1e14.png",
+            "src": "assets/77ffb15209113a234690dff1c652e6ecf5c991ef7094ecacf4449601bf8b1e14.webp",
             "alt": "例7选项A图形",
             "maxWidth": "7.2rem"
           }
@@ -2130,7 +2130,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/90fe82f83b256af6f2a4935447e0971a5ca2de271ef93be89d613db7875b6163.png",
+            "src": "assets/90fe82f83b256af6f2a4935447e0971a5ca2de271ef93be89d613db7875b6163.webp",
             "alt": "例7选项B图形",
             "maxWidth": "7.2rem"
           }
@@ -2139,7 +2139,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b1d61e00a061f027471b6341a7096c23afad333052909b0dd564d317858cf4e3.png",
+            "src": "assets/b1d61e00a061f027471b6341a7096c23afad333052909b0dd564d317858cf4e3.webp",
             "alt": "例7选项C图形",
             "maxWidth": "7.2rem"
           }
@@ -2148,7 +2148,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7d5674a052cabf22648cbe2098a365c69254ab3ced5ec877a80f3a2e7939b9c5.png",
+            "src": "assets/7d5674a052cabf22648cbe2098a365c69254ab3ced5ec877a80f3a2e7939b9c5.webp",
             "alt": "例7选项D图形",
             "maxWidth": "7.2rem"
           }
@@ -2240,7 +2240,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/ae5e5590c490f80225bffa33f22cc5573db10cc0e9217c9502323806a0d84b14.png",
+            "src": "assets/ae5e5590c490f80225bffa33f22cc5573db10cc0e9217c9502323806a0d84b14.webp",
             "alt": "例7 对称轴与线过程图",
             "maxWidth": "24rem"
           }
@@ -2265,7 +2265,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/632b9e677f9b5ddd9009407f716214fe38d4a3925096180696212fcc1c90462d.png",
+        "src": "assets/632b9e677f9b5ddd9009407f716214fe38d4a3925096180696212fcc1c90462d.webp",
         "alt": "例8 对称轴与面题图",
         "maxWidth": "34rem"
       },
@@ -2274,7 +2274,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/a4d965543037366f84a370e51dcb7ce17166eb624ceb20b20729c2ebd7eb4cce.png",
+            "src": "assets/a4d965543037366f84a370e51dcb7ce17166eb624ceb20b20729c2ebd7eb4cce.webp",
             "alt": "例8选项A图形",
             "maxWidth": "7.2rem"
           }
@@ -2283,7 +2283,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/e7bd7147ceaafdf0db7657b4961a0df03902d147dab198850e0ef162200877f8.png",
+            "src": "assets/e7bd7147ceaafdf0db7657b4961a0df03902d147dab198850e0ef162200877f8.webp",
             "alt": "例8选项B图形",
             "maxWidth": "7.2rem"
           }
@@ -2292,7 +2292,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/157dc30eb9692b7f8317ec108b7b27212429f873ca7554388bf795c1238d39ff.png",
+            "src": "assets/157dc30eb9692b7f8317ec108b7b27212429f873ca7554388bf795c1238d39ff.webp",
             "alt": "例8选项C图形",
             "maxWidth": "7.2rem"
           }
@@ -2301,7 +2301,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/4cb35ce78eb14d5dcada0182b250c7ae2db8bab74dd8dd104ba56a4796b94a06.png",
+            "src": "assets/4cb35ce78eb14d5dcada0182b250c7ae2db8bab74dd8dd104ba56a4796b94a06.webp",
             "alt": "例8选项D图形",
             "maxWidth": "7.2rem"
           }
@@ -2463,7 +2463,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/a170e1e450cf99e3ba265a382b0f2bab0107b8b3cbb5790b52101e3165a1fc86.png",
+            "src": "assets/a170e1e450cf99e3ba265a382b0f2bab0107b8b3cbb5790b52101e3165a1fc86.webp",
             "alt": "例8 对称轴与面过程图",
             "maxWidth": "24rem"
           }
@@ -2488,7 +2488,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/8cc813d455d7865a62f1cf5c685c993abaa9418a9b0dcf6b375f8fda3cacf7d6.png",
+        "src": "assets/8cc813d455d7865a62f1cf5c685c993abaa9418a9b0dcf6b375f8fda3cacf7d6.webp",
         "alt": "例9 对称轴与点题图",
         "maxWidth": "28rem"
       },
@@ -2644,7 +2644,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/2b903f81ac061361cc03ffdbe32aec7c04c4d2163cc896bb11e11a43d524975e.png",
+            "src": "assets/2b903f81ac061361cc03ffdbe32aec7c04c4d2163cc896bb11e11a43d524975e.webp",
             "alt": "例9 对称轴与点过程图",
             "maxWidth": "18rem"
           }
@@ -2669,7 +2669,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/a5de9f8e5e7fe28f6ac1b7d18fff633b29c262ffc74c65547b33c7c1a6acbeec.png",
+        "src": "assets/a5de9f8e5e7fe28f6ac1b7d18fff633b29c262ffc74c65547b33c7c1a6acbeec.webp",
         "alt": "例10 对称轴与笔画题图",
         "maxWidth": "34rem"
       },
@@ -2678,7 +2678,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/5108ba4faff37f4e180b034a37fdbb08e626cf3abeccc86b911cb3fb67228f93.png",
+            "src": "assets/5108ba4faff37f4e180b034a37fdbb08e626cf3abeccc86b911cb3fb67228f93.webp",
             "alt": "例10选项A图形",
             "maxWidth": "7.2rem"
           }
@@ -2687,7 +2687,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/4ce3972392e660450f24eea6f2d76425619a940a134294ece9d8c67f61c4b33b.png",
+            "src": "assets/4ce3972392e660450f24eea6f2d76425619a940a134294ece9d8c67f61c4b33b.webp",
             "alt": "例10选项B图形",
             "maxWidth": "7.2rem"
           }
@@ -2696,7 +2696,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/6d5e896178baaa20343bae686b395ff7d17ac31143ef23d8c93c44288eb916fb.png",
+            "src": "assets/6d5e896178baaa20343bae686b395ff7d17ac31143ef23d8c93c44288eb916fb.webp",
             "alt": "例10选项C图形",
             "maxWidth": "7.2rem"
           }
@@ -2705,7 +2705,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/97377b2e8f388ceebade8861f11b5f9c162fe3fb1fcc337579ba69bf8ad6f860.png",
+            "src": "assets/97377b2e8f388ceebade8861f11b5f9c162fe3fb1fcc337579ba69bf8ad6f860.webp",
             "alt": "例10选项D图形",
             "maxWidth": "7.2rem"
           }
@@ -2790,7 +2790,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/d4c15b3db51f0bedacd51e03d33fe4e14e10fd84badafa3874017cdbf069b70e.png",
+            "src": "assets/d4c15b3db51f0bedacd51e03d33fe4e14e10fd84badafa3874017cdbf069b70e.webp",
             "alt": "例10 对称轴与笔画过程图",
             "maxWidth": "26rem"
           }
@@ -3001,7 +3001,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/1babe4be5a2574aba36065f1396d28bc85a94e8792f81097c9ad561620ab3f32.png",
+                        "src": "assets/1babe4be5a2574aba36065f1396d28bc85a94e8792f81097c9ad561620ab3f32.webp",
                         "alt": "正方形外框与内部三角形",
                         "maxWidth": "8.2rem"
                       }
@@ -3080,7 +3080,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/d8239932ecce805bade1259dab0967197ea82a5265dec9b16a45b1d5a48c2192.png",
+                        "src": "assets/d8239932ecce805bade1259dab0967197ea82a5265dec9b16a45b1d5a48c2192.webp",
                         "alt": "正方形外框与内部圆",
                         "maxWidth": "8.2rem"
                       }
@@ -3173,7 +3173,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/2bc993ed9d68f3d34ae4e9e7f6af803884b118764989034d6e6ce8abd55a63a1.png",
+        "src": "assets/2bc993ed9d68f3d34ae4e9e7f6af803884b118764989034d6e6ce8abd55a63a1.webp",
         "alt": "例11 多个对称图形-识别题干图（不含选项）",
         "maxWidth": "44rem"
       },
@@ -3182,7 +3182,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/91a1c88d3c1970e4f380163f680d3aea80e18b393a179d094d146cdeb72aed52.png",
+            "src": "assets/91a1c88d3c1970e4f380163f680d3aea80e18b393a179d094d146cdeb72aed52.webp",
             "alt": "例11 多个对称图形-识别选项A图形",
             "maxWidth": "7.8rem"
           }
@@ -3191,7 +3191,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/db74c5760fbf0f1c246786a19c16c9710f70a6ccd1a7e2aa9af6207e4fcd1b5b.png",
+            "src": "assets/db74c5760fbf0f1c246786a19c16c9710f70a6ccd1a7e2aa9af6207e4fcd1b5b.webp",
             "alt": "例11 多个对称图形-识别选项B图形",
             "maxWidth": "7.8rem"
           }
@@ -3200,7 +3200,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/65869a414872469fc00e026aef82f3ead94f5d80fc17464b06d75b5438849875.png",
+            "src": "assets/65869a414872469fc00e026aef82f3ead94f5d80fc17464b06d75b5438849875.webp",
             "alt": "例11 多个对称图形-识别选项C图形",
             "maxWidth": "7.8rem"
           }
@@ -3209,7 +3209,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/61685891e99534aeed4f222847bf2035c1891c5690be65c4ba0a08664eb39125.png",
+            "src": "assets/61685891e99534aeed4f222847bf2035c1891c5690be65c4ba0a08664eb39125.webp",
             "alt": "例11 多个对称图形-识别选项D图形",
             "maxWidth": "7.8rem"
           }
@@ -3385,7 +3385,7 @@
           "insertAfterLine": 1,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/f51ab0047165c39657938494aaf9a55899dfb1a86e0bd4f4b776e5da34038963.png",
+            "src": "assets/f51ab0047165c39657938494aaf9a55899dfb1a86e0bd4f4b776e5da34038963.webp",
             "alt": "例11 多个对称图形-识别解析图：橙色轴线标出内外拆分后的对称类型，D 为答案",
             "maxWidth": "30rem"
           }
@@ -3579,7 +3579,7 @@
           ],
           "columnSpan": "full",
           "embeddedMedia": {
-            "src": "assets/f20a31da1b407f62771521d57136350c7d715a185a10ccc8ce545da561871bc1.png",
+            "src": "assets/f20a31da1b407f62771521d57136350c7d715a185a10ccc8ce545da561871bc1.webp",
             "alt": "多个规则图形 1+1：比较两条稳定对称轴的平行、垂直、相交",
             "maxWidth": "22rem"
           }
@@ -3601,7 +3601,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/eb134868d0c1fa56ef9d66feb4d6454ecbf29e1b51f212e8844da99913e5f91a.png",
+        "src": "assets/eb134868d0c1fa56ef9d66feb4d6454ecbf29e1b51f212e8844da99913e5f91a.webp",
         "alt": "例12 多个对称图形-平行、垂直、相交题干图（不含选项）",
         "maxWidth": "44rem"
       },
@@ -3610,7 +3610,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/9750936aff6aa315150b251791533c9e9f5dbb5d09eecf15203fb04ba6b54aed.png",
+            "src": "assets/9750936aff6aa315150b251791533c9e9f5dbb5d09eecf15203fb04ba6b54aed.webp",
             "alt": "例12 多个对称图形-平行、垂直、相交选项A图形",
             "maxWidth": "7.8rem"
           }
@@ -3619,7 +3619,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/932c22f9cefc6bf28a32704385828677c0ce1d0bd437ae5139aa6625a34e085c.png",
+            "src": "assets/932c22f9cefc6bf28a32704385828677c0ce1d0bd437ae5139aa6625a34e085c.webp",
             "alt": "例12 多个对称图形-平行、垂直、相交选项B图形",
             "maxWidth": "7.8rem"
           }
@@ -3628,7 +3628,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/7328d6080da3619b6141e412580f991952531fe9044c638198b90d424febf2ab.png",
+            "src": "assets/7328d6080da3619b6141e412580f991952531fe9044c638198b90d424febf2ab.webp",
             "alt": "例12 多个对称图形-平行、垂直、相交选项C图形",
             "maxWidth": "7.8rem"
           }
@@ -3637,7 +3637,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/8cecf716f33ee19d6f6f08084a954e2406750289d6f54415ce4b33df05623c7c.png",
+            "src": "assets/8cecf716f33ee19d6f6f08084a954e2406750289d6f54415ce4b33df05623c7c.webp",
             "alt": "例12 多个对称图形-平行、垂直、相交选项D图形",
             "maxWidth": "7.8rem"
           }
@@ -3778,7 +3778,7 @@
           "insertAfterLine": 1,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/f29945b53b90d5579fe696e196f4167dec0f439d79835ddf28eeef749195acb3.png",
+            "src": "assets/f29945b53b90d5579fe696e196f4167dec0f439d79835ddf28eeef749195acb3.webp",
             "alt": "例12 多个对称图形解析图：蓝线标白色规则图形轴，红线标黑色规则图形轴，并展示两轴关系",
             "maxWidth": "30rem"
           }
@@ -3849,7 +3849,7 @@
               "tone": "purple",
               "media": [
                 {
-                  "src": "assets/417622296361af91f72def080e062caf55ab701c6220205ac6339bf95b10c163.png",
+                  "src": "assets/417622296361af91f72def080e062caf55ab701c6220205ac6339bf95b10c163.webp",
                   "alt": "对称性串讲：整体对称性题图",
                   "maxWidth": "22rem"
                 }
@@ -3895,7 +3895,7 @@
               "tone": "blue",
               "media": [
                 {
-                  "src": "assets/9e170e5ed5bd4649605c0f5aa3f47ee6afa8e43fd28c988607e33df8c5900755.png",
+                  "src": "assets/9e170e5ed5bd4649605c0f5aa3f47ee6afa8e43fd28c988607e33df8c5900755.webp",
                   "alt": "对称性串讲：对称轴识别题图",
                   "maxWidth": "22rem"
                 }
@@ -3948,7 +3948,7 @@
               "tone": "orange",
               "media": [
                 {
-                  "src": "assets/7d1273796a5215ed59bc8ecc196b3aca2d401550fb612064889455b64860c442.png",
+                  "src": "assets/7d1273796a5215ed59bc8ecc196b3aca2d401550fb612064889455b64860c442.webp",
                   "alt": "对称性串讲：对称轴识别创新题图",
                   "maxWidth": "22rem"
                 }
@@ -3987,7 +3987,7 @@
               "tone": "cyan",
               "media": [
                 {
-                  "src": "assets/3a2847f16f17b9e87b8d05e82e74968834de73425bf3822948611f9c861381d6.png",
+                  "src": "assets/3a2847f16f17b9e87b8d05e82e74968834de73425bf3822948611f9c861381d6.webp",
                   "alt": "对称性串讲：A与非A题图",
                   "maxWidth": "22rem"
                 }
@@ -4066,7 +4066,7 @@
               "tone": "teal",
               "media": [
                 {
-                  "src": "assets/9ced02c0ca0a516362353060333529115b2667f700a4c47e811132c42a9defe0.png",
+                  "src": "assets/9ced02c0ca0a516362353060333529115b2667f700a4c47e811132c42a9defe0.webp",
                   "alt": "对称性串讲：对称轴方向题图",
                   "maxWidth": "22rem"
                 }
@@ -4112,7 +4112,7 @@
               "tone": "amber",
               "media": [
                 {
-                  "src": "assets/a5fecdae81003bdfffc35bff27cf5336b505638dc5bd3d6aabcc59e10fadafc9.png",
+                  "src": "assets/a5fecdae81003bdfffc35bff27cf5336b505638dc5bd3d6aabcc59e10fadafc9.webp",
                   "alt": "对称性串讲：对称轴数量题图",
                   "maxWidth": "22rem"
                 }
@@ -4219,7 +4219,7 @@
               "tone": "green",
               "media": [
                 {
-                  "src": "assets/21fba9fffc22ab8f70a36e6f00e112a5513f0249f648a973432153cc89852dec.png",
+                  "src": "assets/21fba9fffc22ab8f70a36e6f00e112a5513f0249f648a973432153cc89852dec.webp",
                   "alt": "对称性串讲：对称轴与线题图",
                   "maxWidth": "22rem"
                 }
@@ -4279,7 +4279,7 @@
               "tone": "blue",
               "media": [
                 {
-                  "src": "assets/632b9e677f9b5ddd9009407f716214fe38d4a3925096180696212fcc1c90462d.png",
+                  "src": "assets/632b9e677f9b5ddd9009407f716214fe38d4a3925096180696212fcc1c90462d.webp",
                   "alt": "对称性串讲：对称轴与面题图",
                   "maxWidth": "22rem"
                 }
@@ -4325,7 +4325,7 @@
               "tone": "cyan",
               "media": [
                 {
-                  "src": "assets/8cc813d455d7865a62f1cf5c685c993abaa9418a9b0dcf6b375f8fda3cacf7d6.png",
+                  "src": "assets/8cc813d455d7865a62f1cf5c685c993abaa9418a9b0dcf6b375f8fda3cacf7d6.webp",
                   "alt": "对称性串讲：对称轴与点题图",
                   "maxWidth": "22rem"
                 }
@@ -4364,7 +4364,7 @@
               "tone": "red",
               "media": [
                 {
-                  "src": "assets/a5de9f8e5e7fe28f6ac1b7d18fff633b29c262ffc74c65547b33c7c1a6acbeec.png",
+                  "src": "assets/a5de9f8e5e7fe28f6ac1b7d18fff633b29c262ffc74c65547b33c7c1a6acbeec.webp",
                   "alt": "对称性串讲：对称轴与笔画题图",
                   "maxWidth": "22rem"
                 }
@@ -4457,7 +4457,7 @@
               "tone": "teal",
               "media": [
                 {
-                  "src": "assets/2bc993ed9d68f3d34ae4e9e7f6af803884b118764989034d6e6ce8abd55a63a1.png",
+                  "src": "assets/2bc993ed9d68f3d34ae4e9e7f6af803884b118764989034d6e6ce8abd55a63a1.webp",
                   "alt": "对称性串讲：多个规则图形识别题图",
                   "maxWidth": "22rem"
                 }
@@ -4517,7 +4517,7 @@
               "tone": "purple",
               "media": [
                 {
-                  "src": "assets/eb134868d0c1fa56ef9d66feb4d6454ecbf29e1b51f212e8844da99913e5f91a.png",
+                  "src": "assets/eb134868d0c1fa56ef9d66feb4d6454ecbf29e1b51f212e8844da99913e5f91a.webp",
                   "alt": "对称性串讲：多个规则图形平行垂直相交题图",
                   "maxWidth": "22rem"
                 }

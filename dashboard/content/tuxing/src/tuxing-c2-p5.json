@@ -67,7 +67,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/d21c5b268db667e9aaa2fbf87a8fdca51ac8138227189629243ffc154caba202.png",
+            "src": "assets/d21c5b268db667e9aaa2fbf87a8fdca51ac8138227189629243ffc154caba202.webp",
             "alt": "黑点、白点、箭头、小三角等常见小标记",
             "maxWidth": "11rem"
           },
@@ -121,7 +121,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/148f26cc1528058af6e44c95c4b0c937bddf7c7ce1f72d57d2ed4160040367ba.png",
+            "src": "assets/148f26cc1528058af6e44c95c4b0c937bddf7c7ce1f72d57d2ed4160040367ba.webp",
             "alt": "标记位置示意：上、下、左、右、内、外",
             "maxWidth": "23rem"
           },
@@ -156,7 +156,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/b0e8964cc0b567e80900d0a4a7c7e9068f5649b1ae8d1b891438d64ff54d17f7.png",
+            "src": "assets/b0e8964cc0b567e80900d0a4a7c7e9068f5649b1ae8d1b891438d64ff54d17f7.webp",
             "alt": "标记点示意：点的曲直性和引发线条数量",
             "maxWidth": "10rem"
           },
@@ -228,7 +228,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/52189caf83b8de91c1b9170cc4aaf6d11dfbc8058b413e4e77502a96c9480dac.png",
+        "src": "assets/52189caf83b8de91c1b9170cc4aaf6d11dfbc8058b413e4e77502a96c9480dac.webp",
         "alt": "例1 标记点题干图",
         "maxWidth": "28rem"
       },
@@ -237,7 +237,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/439754cabb98ccac8142bdc6cba7f4300c3d7ba4c023ff4b146b6e83b4616960.png",
+            "src": "assets/439754cabb98ccac8142bdc6cba7f4300c3d7ba4c023ff4b146b6e83b4616960.webp",
             "alt": "例1选项A图形",
             "maxWidth": "4.8rem"
           }
@@ -246,7 +246,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/6249b87776207afbadc476507519006057380996a9fc1e4f490f852b04fc1437.png",
+            "src": "assets/6249b87776207afbadc476507519006057380996a9fc1e4f490f852b04fc1437.webp",
             "alt": "例1选项B图形",
             "maxWidth": "4.8rem"
           }
@@ -255,7 +255,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/ed5eff595a00adf3652896c1231691cc9f172990b6d96f4f808b8a14fab4d0fb.png",
+            "src": "assets/ed5eff595a00adf3652896c1231691cc9f172990b6d96f4f808b8a14fab4d0fb.webp",
             "alt": "例1选项C图形",
             "maxWidth": "4.8rem"
           }
@@ -264,7 +264,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/6c36be2af8da128c2854cdd70362aef2a83b375ec6fcc997d4c87dc8bda6f41c.png",
+            "src": "assets/6c36be2af8da128c2854cdd70362aef2a83b375ec6fcc997d4c87dc8bda6f41c.webp",
             "alt": "例1选项D图形",
             "maxWidth": "4.8rem"
           }
@@ -378,7 +378,7 @@
           "layout": "float-right",
           "mediaVerticalAlign": "start",
           "embeddedMedia": {
-            "src": "assets/de88bbc4b686431ee1b8b0655da59deb0788ee79033cb2552c5e5b97a249ee56.png",
+            "src": "assets/de88bbc4b686431ee1b8b0655da59deb0788ee79033cb2552c5e5b97a249ee56.webp",
             "alt": "例1标注图：比较标记点引发的线条数量",
             "maxWidth": "18rem"
           }
@@ -399,7 +399,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/010f4b694346fc6d414ee2afe53bac5a53ea6894d2506888f115733c688d5992.png",
+            "src": "assets/010f4b694346fc6d414ee2afe53bac5a53ea6894d2506888f115733c688d5992.webp",
             "alt": "标记线示意：直曲长短与首尾中间位置",
             "maxWidth": "16rem"
           },
@@ -489,7 +489,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/8af8c476f73cabd4216f1f00fe9f49c313d53a88659a3367741aaf732e5b3948.png",
+        "src": "assets/8af8c476f73cabd4216f1f00fe9f49c313d53a88659a3367741aaf732e5b3948.webp",
         "alt": "例2 标记线题干图",
         "maxWidth": "28rem"
       },
@@ -498,7 +498,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/926a637ce153450d5611e2bedfd5618d2ad15d15b8ddfba99820c65ba674af27.png",
+            "src": "assets/926a637ce153450d5611e2bedfd5618d2ad15d15b8ddfba99820c65ba674af27.webp",
             "alt": "例2选项A图形",
             "maxWidth": "4.6rem"
           }
@@ -507,7 +507,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/af1a9627549508c0c0d2dac38c38f49953bc9c6b299edc15a3aa6ffe0827ac40.png",
+            "src": "assets/af1a9627549508c0c0d2dac38c38f49953bc9c6b299edc15a3aa6ffe0827ac40.webp",
             "alt": "例2选项B图形",
             "maxWidth": "4.6rem"
           }
@@ -516,7 +516,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/87a2837f140c25773bd7c09f52a5e531bddb7b2199e61543d376c14c6dc2953f.png",
+            "src": "assets/87a2837f140c25773bd7c09f52a5e531bddb7b2199e61543d376c14c6dc2953f.webp",
             "alt": "例2选项C图形",
             "maxWidth": "4.6rem"
           }
@@ -525,7 +525,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/2e2c02f9576d494ed920cac34409549f2bda486abea8b901e86304ee6bed67dd.png",
+            "src": "assets/2e2c02f9576d494ed920cac34409549f2bda486abea8b901e86304ee6bed67dd.webp",
             "alt": "例2选项D图形",
             "maxWidth": "4.6rem"
           }
@@ -678,7 +678,7 @@
           "layout": "float-right",
           "mediaVerticalAlign": "start",
           "embeddedMedia": {
-            "src": "assets/72d23189b2e0c48a8ae9cf40da0e0015bd9827daa9df557136baf988a1cbc30f.png",
+            "src": "assets/72d23189b2e0c48a8ae9cf40da0e0015bd9827daa9df557136baf988a1cbc30f.webp",
             "alt": "例2过程图：按距离端点的线条顺序递增",
             "maxWidth": "15rem"
           }
@@ -699,7 +699,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/02d8172839918a2cabc00882769411d94398bce7547b15d48099e329618c0389.png",
+            "src": "assets/02d8172839918a2cabc00882769411d94398bce7547b15d48099e329618c0389.webp",
             "alt": "标记角示意：直角、锐角、钝角与角大小",
             "maxWidth": "8rem"
           },
@@ -760,7 +760,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/c30f68bd16d02a961e59bbf7606091f3de5d098a44407f8104e061de05804bc1.png",
+        "src": "assets/c30f68bd16d02a961e59bbf7606091f3de5d098a44407f8104e061de05804bc1.webp",
         "alt": "例3 标记角题干图",
         "maxWidth": "18rem"
       },
@@ -876,7 +876,7 @@
           "layout": "float-right",
           "mediaVerticalAlign": "start",
           "embeddedMedia": {
-            "src": "assets/8876103b4e7a49b12ed2ed45c899055576ec84047f56d887b39f733c4bf10805.png",
+            "src": "assets/8876103b4e7a49b12ed2ed45c899055576ec84047f56d887b39f733c4bf10805.webp",
             "alt": "例3过程图：按标记角的大小分类",
             "maxWidth": "17rem"
           }
@@ -897,7 +897,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/5e8a0abede309120303a1a20c17d0a7a1faa1fbbc4fc8872037648d54367e517.png",
+            "src": "assets/5e8a0abede309120303a1a20c17d0a7a1faa1fbbc4fc8872037648d54367e517.webp",
             "alt": "标记面示意：单独面、相交面、相同区域和不同区域",
             "maxWidth": "17rem"
           },
@@ -989,7 +989,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/bce3d082f65145600944acf0a5df061228bc6b3d7276178b3037bf3f60d2813f.png",
+        "src": "assets/bce3d082f65145600944acf0a5df061228bc6b3d7276178b3037bf3f60d2813f.webp",
         "alt": "例4 标记面题干图",
         "maxWidth": "19rem"
       },
@@ -998,7 +998,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/e9453a18dce96001a8b853f1bfa59a2cf49efe3099c688d9ec6e9a3d3588ed17.png",
+            "src": "assets/e9453a18dce96001a8b853f1bfa59a2cf49efe3099c688d9ec6e9a3d3588ed17.webp",
             "alt": "例4选项A图形",
             "maxWidth": "5.8rem"
           }
@@ -1007,7 +1007,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/d04e7d3af734a3f35f64aaf5405d70c9b3e0c054e42fe31d994f1b1b24bace83.png",
+            "src": "assets/d04e7d3af734a3f35f64aaf5405d70c9b3e0c054e42fe31d994f1b1b24bace83.webp",
             "alt": "例4选项B图形",
             "maxWidth": "5.8rem"
           }
@@ -1016,7 +1016,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/ab31bfac503c32f70ad26bb16e9b9918bf3ac3cee27f6da13ab4225ba50b52c3.png",
+            "src": "assets/ab31bfac503c32f70ad26bb16e9b9918bf3ac3cee27f6da13ab4225ba50b52c3.webp",
             "alt": "例4选项C图形",
             "maxWidth": "5.8rem"
           }
@@ -1025,7 +1025,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/8f5d1373b8f3eb4b19b437ab5f71c6a5e341886bfc52e83f8dcbf767faa8569f.png",
+            "src": "assets/8f5d1373b8f3eb4b19b437ab5f71c6a5e341886bfc52e83f8dcbf767faa8569f.webp",
             "alt": "例4选项D图形",
             "maxWidth": "5.8rem"
           }
@@ -1153,7 +1153,7 @@
           "layout": "float-right",
           "mediaVerticalAlign": "start",
           "embeddedMedia": {
-            "src": "assets/a1b280d175b181a7a131bffab7859c42e82527d608fd1872244cc3fd7edc81b5.png",
+            "src": "assets/a1b280d175b181a7a131bffab7859c42e82527d608fd1872244cc3fd7edc81b5.webp",
             "alt": "例4过程图：按标记面的面积大小判断",
             "maxWidth": "14rem"
           }
@@ -1175,7 +1175,7 @@
           "layout": "media-left",
           "tone": "neutral",
           "embeddedMedia": {
-            "src": "assets/c1ef70371bde1ac5ecc34d5ce8fbb03f1cafca334284816ea2d413ad984aba1c.png",
+            "src": "assets/c1ef70371bde1ac5ecc34d5ce8fbb03f1cafca334284816ea2d413ad984aba1c.webp",
             "alt": "多个标记：内部标记先比较标记物之间的关系",
             "maxWidth": "12rem"
           },
@@ -1215,7 +1215,7 @@
           "layout": "media-left",
           "tone": "neutral",
           "embeddedMedia": {
-            "src": "assets/67c5cca183c3f38090db9fafeaa2b1cf138a2ecd2a2ddc0c6a620fac68dac816.png",
+            "src": "assets/67c5cca183c3f38090db9fafeaa2b1cf138a2ecd2a2ddc0c6a620fac68dac816.webp",
             "alt": "多个标记：外侧标记连线后左右图形一样",
             "maxWidth": "9.5rem"
           },
@@ -1255,7 +1255,7 @@
           "layout": "media-left",
           "tone": "neutral",
           "embeddedMedia": {
-            "src": "assets/0d700432c23f3f63da130125e0a31804249601b39d1d07b5f3e6029ddfa8426d.png",
+            "src": "assets/0d700432c23f3f63da130125e0a31804249601b39d1d07b5f3e6029ddfa8426d.webp",
             "alt": "多个标记：连线后上下图形不一样",
             "maxWidth": "10rem"
           },
@@ -1302,7 +1302,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/ec98b72ddb825ea8ef680e4e896d6540fe0a439d3ef1490ea9789ba8fe6ae9c3.png",
+        "src": "assets/ec98b72ddb825ea8ef680e4e896d6540fe0a439d3ef1490ea9789ba8fe6ae9c3.webp",
         "alt": "例5 标记物之间的关系题干图",
         "maxWidth": "28rem"
       },
@@ -1448,7 +1448,7 @@
           "layout": "float-right",
           "mediaVerticalAlign": "start",
           "embeddedMedia": {
-            "src": "assets/37a4d55787d354d6adb2b9a4e8982744012ceb0aedc6f53d05d25aa13e0e99ab.png",
+            "src": "assets/37a4d55787d354d6adb2b9a4e8982744012ceb0aedc6f53d05d25aa13e0e99ab.webp",
             "alt": "例5过程图：比较两个标记面相交于点或线",
             "maxWidth": "19rem"
           }
@@ -1471,7 +1471,7 @@
           "layout": "media-top",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/6169d5849d223f09d1006d0c7e2ee8b33d9250452894a7825ad40fe38632aa26.png",
+            "src": "assets/6169d5849d223f09d1006d0c7e2ee8b33d9250452894a7825ad40fe38632aa26.webp",
             "alt": "标记个数不一样时容易形成迷惑",
             "maxWidth": "18rem"
           },
@@ -1504,7 +1504,7 @@
           "layout": "media-top",
           "tone": "success",
           "embeddedMedia": {
-            "src": "assets/0147c0098f88215d5ef936713ea7b7316c8caa0e3d889821651d956720bedb8b.png",
+            "src": "assets/0147c0098f88215d5ef936713ea7b7316c8caa0e3d889821651d956720bedb8b.webp",
             "alt": "每幅图均为两个标记时提示多个标记考法",
             "maxWidth": "14rem"
           },
@@ -1572,7 +1572,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/0738e45ae8896ffce7e3e38f8bddf67e3506555fd89f2799cc791d984b27c261.png",
+        "src": "assets/0738e45ae8896ffce7e3e38f8bddf67e3506555fd89f2799cc791d984b27c261.webp",
         "alt": "例6 连线后与原图关系题干图",
         "maxWidth": "28rem"
       },
@@ -1711,7 +1711,7 @@
           "layout": "float-right",
           "mediaVerticalAlign": "start",
           "embeddedMedia": {
-            "src": "assets/b2f5c1decb6bdf40f8b0fc237d08d95e5a330fa8e068f6c0210a5e2b646bdff3.png",
+            "src": "assets/b2f5c1decb6bdf40f8b0fc237d08d95e5a330fa8e068f6c0210a5e2b646bdff3.webp",
             "alt": "例6过程图：连线后比较平行与垂直关系",
             "maxWidth": "19rem"
           }
@@ -1753,7 +1753,7 @@
               "tone": "orange",
               "media": [
                 {
-                  "src": "assets/148f26cc1528058af6e44c95c4b0c937bddf7c7ce1f72d57d2ed4160040367ba.png",
+                  "src": "assets/148f26cc1528058af6e44c95c4b0c937bddf7c7ce1f72d57d2ed4160040367ba.webp",
                   "alt": "标记位置串讲图",
                   "maxWidth": "23rem"
                 }
@@ -1781,7 +1781,7 @@
               "tone": "blue",
               "media": [
                 {
-                  "src": "assets/8a07ae118e6e7314142ddfcb45d63fd5e1d0ca6f3c637178db55c32fd48694b9.png",
+                  "src": "assets/8a07ae118e6e7314142ddfcb45d63fd5e1d0ca6f3c637178db55c32fd48694b9.webp",
                   "alt": "标记串讲例1 标记点完整题图",
                   "maxWidth": "23rem"
                 }
@@ -1845,7 +1845,7 @@
               "tone": "orange",
               "media": [
                 {
-                  "src": "assets/ab7e70cbb47040e094a8ff6623d793ef76fc0c250d0faf3b44ff3a37a09be9bd.png",
+                  "src": "assets/ab7e70cbb47040e094a8ff6623d793ef76fc0c250d0faf3b44ff3a37a09be9bd.webp",
                   "alt": "标记串讲例2 标记线完整题图",
                   "maxWidth": "23rem"
                 }
@@ -1923,7 +1923,7 @@
               "tone": "purple",
               "media": [
                 {
-                  "src": "assets/c30f68bd16d02a961e59bbf7606091f3de5d098a44407f8104e061de05804bc1.png",
+                  "src": "assets/c30f68bd16d02a961e59bbf7606091f3de5d098a44407f8104e061de05804bc1.webp",
                   "alt": "标记串讲例3 标记角题干图",
                   "maxWidth": "18rem"
                 }
@@ -1987,7 +1987,7 @@
               "tone": "rose",
               "media": [
                 {
-                  "src": "assets/ed2d88bdb9b38e5de7e6ba473d09ed215fdaca3c7ea284ff173203668a8d1048.png",
+                  "src": "assets/ed2d88bdb9b38e5de7e6ba473d09ed215fdaca3c7ea284ff173203668a8d1048.webp",
                   "alt": "标记串讲例4 标记面完整题图",
                   "maxWidth": "21rem"
                 }
@@ -2085,7 +2085,7 @@
               "tone": "teal",
               "media": [
                 {
-                  "src": "assets/ec98b72ddb825ea8ef680e4e896d6540fe0a439d3ef1490ea9789ba8fe6ae9c3.png",
+                  "src": "assets/ec98b72ddb825ea8ef680e4e896d6540fe0a439d3ef1490ea9789ba8fe6ae9c3.webp",
                   "alt": "标记串讲例5 标记物之间的关系题干图",
                   "maxWidth": "24rem"
                 }
@@ -2142,7 +2142,7 @@
               "tone": "cyan",
               "media": [
                 {
-                  "src": "assets/0738e45ae8896ffce7e3e38f8bddf67e3506555fd89f2799cc791d984b27c261.png",
+                  "src": "assets/0738e45ae8896ffce7e3e38f8bddf67e3506555fd89f2799cc791d984b27c261.webp",
                   "alt": "标记串讲例6 连线后与原图关系题干图",
                   "maxWidth": "24rem"
                 }
@@ -2283,7 +2283,7 @@
           "layout": "media-top",
           "tone": "neutral",
           "embeddedMedia": {
-            "src": "assets/3327ea96fcba507dafba765464d8c0cbc9cd10fadd6cca13cff06edf0182f10a.png",
+            "src": "assets/3327ea96fcba507dafba765464d8c0cbc9cd10fadd6cca13cff06edf0182f10a.webp",
             "alt": "3+3 宏观框架：有一样图案与没有一样图案的六类路径",
             "maxWidth": "38rem"
           },
@@ -2352,7 +2352,7 @@
           "layout": "media-top",
           "tone": "success",
           "embeddedMedia": {
-            "src": "assets/566190fcb39f6c2b72b5ce11def203802bf37f9c2cfa04e69ad332e01ff88555.png",
+            "src": "assets/566190fcb39f6c2b72b5ce11def203802bf37f9c2cfa04e69ad332e01ff88555.webp",
             "alt": "有一样图案的三类判断路径：位置、样式运算、标记",
             "maxWidth": "38rem"
           },

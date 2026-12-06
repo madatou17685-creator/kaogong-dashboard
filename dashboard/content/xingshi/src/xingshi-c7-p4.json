@@ -369,7 +369,7 @@
     {
       "id": "xingshi-c7-p4-pdf-01",
       "type": "pdf-page",
-      "src": "assets/4c74762c9a2f65dda6d8ae233a69416e706c497803140b5adaa01bbbeb486377.jpg",
+      "src": "assets/4c74762c9a2f65dda6d8ae233a69416e706c497803140b5adaa01bbbeb486377.webp",
       "alt": "原稿 p.70：2019 山东、2022 江苏",
       "pageNumber": 70,
       "sourceLabel": "原稿 PDF p.70（本册页脚 27）",
@@ -380,7 +380,7 @@
     {
       "id": "xingshi-c7-p4-pdf-02",
       "type": "pdf-page",
-      "src": "assets/beafa36fdbab2bfe28e829274235deb20d877f07475534202f8c7cd48e71df7a.jpg",
+      "src": "assets/beafa36fdbab2bfe28e829274235deb20d877f07475534202f8c7cd48e71df7a.webp",
       "alt": "原稿 p.71：2022 北京、2025 四川",
       "pageNumber": 71,
       "sourceLabel": "原稿 PDF p.71（本册页脚 28）",

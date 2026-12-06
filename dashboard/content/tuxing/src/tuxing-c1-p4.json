@@ -87,7 +87,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/bdfc6d8b51523987d7961475472e7876f9f49c86c7bd4d0d986a8cceafccb261.png",
+                      "src": "assets/bdfc6d8b51523987d7961475472e7876f9f49c86c7bd4d0d986a8cceafccb261.webp",
                       "alt": "基础题小黑块运动示意",
                       "maxWidth": "24rem"
                     }
@@ -97,7 +97,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/b3a87503b5b881f0816e423e68024d6459c2545fef2dbc7f8ce45b8cd8e38efa.png",
+                      "src": "assets/b3a87503b5b881f0816e423e68024d6459c2545fef2dbc7f8ce45b8cd8e38efa.webp",
                       "alt": "点的运动加密示意",
                       "maxWidth": "24rem"
                     }
@@ -201,7 +201,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/16f5248ba3d6796bdd72881fbaa92f2dcfb6f3afe6d5325d8791b0e40f832710.png",
+                      "src": "assets/16f5248ba3d6796bdd72881fbaa92f2dcfb6f3afe6d5325d8791b0e40f832710.webp",
                       "alt": "线条背景示意",
                       "maxWidth": "5.6rem"
                     }
@@ -224,7 +224,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/696c4c4e82b6a2fa2502b5c5d2c13220b0a95c0927227b74cf613dfed80dbab8.png",
+                      "src": "assets/696c4c4e82b6a2fa2502b5c5d2c13220b0a95c0927227b74cf613dfed80dbab8.webp",
                       "alt": "端点示意",
                       "maxWidth": "5.6rem"
                     }
@@ -247,7 +247,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/aeb272d88444542f19fd5e5635f6993dbc62da467b19c48b1194ff16aec6e671.png",
+                      "src": "assets/aeb272d88444542f19fd5e5635f6993dbc62da467b19c48b1194ff16aec6e671.webp",
                       "alt": "交点示意",
                       "maxWidth": "5.6rem"
                     }
@@ -277,7 +277,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/3538e4ec39930c126f99fda1070ce272e11d15d24e66625400d1739fa2228676.png",
+                      "src": "assets/3538e4ec39930c126f99fda1070ce272e11d15d24e66625400d1739fa2228676.webp",
                       "alt": "十字交点示意",
                       "maxWidth": "5.6rem"
                     }
@@ -307,7 +307,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/fb7b6dd0ad5da6e5d0945a003d98afbc0f758cb011d027f59040c6eb76ff01f1.png",
+                      "src": "assets/fb7b6dd0ad5da6e5d0945a003d98afbc0f758cb011d027f59040c6eb76ff01f1.webp",
                       "alt": "框内球示意",
                       "maxWidth": "5.6rem"
                     }
@@ -355,7 +355,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/1e2dd8480aa91a0004e9be17a9e8e8a3496b2aebb220d2a76e106c333045c446.png",
+        "src": "assets/1e2dd8480aa91a0004e9be17a9e8e8a3496b2aebb220d2a76e106c333045c446.webp",
         "alt": "例5题图：内外分开-点的运动",
         "maxWidth": "44rem"
       },
@@ -364,7 +364,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/0f9d6a4ce846e93e6e99e02f077de52680f5a0e509f2c50361d5d40eb4eb2479.png",
+            "src": "assets/0f9d6a4ce846e93e6e99e02f077de52680f5a0e509f2c50361d5d40eb4eb2479.webp",
             "alt": "例5选项A图形",
             "maxWidth": "7rem"
           }
@@ -373,7 +373,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/9be2b95aa063f9df82a217f591c6d9899ae0b924024854cbe28ec9d6661eb44e.png",
+            "src": "assets/9be2b95aa063f9df82a217f591c6d9899ae0b924024854cbe28ec9d6661eb44e.webp",
             "alt": "例5选项B图形",
             "maxWidth": "7rem"
           }
@@ -382,7 +382,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b89c1f7dd43e1e8939c2e3f3f9a607ce68e3619be4c48ab25fed0f92ae2a5d1f.png",
+            "src": "assets/b89c1f7dd43e1e8939c2e3f3f9a607ce68e3619be4c48ab25fed0f92ae2a5d1f.webp",
             "alt": "例5选项C图形",
             "maxWidth": "7rem"
           }
@@ -391,7 +391,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7886fc479d61d99aff396d4bca7a7803236739664ddd0cc332c7fde099235db2.png",
+            "src": "assets/7886fc479d61d99aff396d4bca7a7803236739664ddd0cc332c7fde099235db2.webp",
             "alt": "例5选项D图形",
             "maxWidth": "7rem"
           }
@@ -538,7 +538,7 @@
           "insertAfterLine": 2,
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/581a0e515fc2d0231327ea278bc969c2fad0e189929e768afce3854aa4f149ca.png",
+            "src": "assets/581a0e515fc2d0231327ea278bc969c2fad0e189929e768afce3854aa4f149ca.webp",
             "alt": "例5内部方向标注过程图",
             "maxWidth": "25rem"
           }
@@ -548,7 +548,7 @@
           "insertAfterLine": 4,
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/6b185205a0a7b98dc542d51939bffda6cccfcfedc137ee935130b1e9f2cfadc4.png",
+            "src": "assets/6b185205a0a7b98dc542d51939bffda6cccfcfedc137ee935130b1e9f2cfadc4.webp",
             "alt": "例5内外端点复核过程图",
             "maxWidth": "24rem"
           }
@@ -573,7 +573,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/fc8a8ba59d5826b8b3c22542f43b4cdce2c6f42bdaa64e96dc74687e56393264.png",
+        "src": "assets/fc8a8ba59d5826b8b3c22542f43b4cdce2c6f42bdaa64e96dc74687e56393264.webp",
         "alt": "例6题图：16宫格三角形顶点运动",
         "maxWidth": "44rem"
       },
@@ -582,7 +582,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/15246fb17152398cbf00ad762cc76d6801626675ff9701745d3fe15729fc3846.png",
+            "src": "assets/15246fb17152398cbf00ad762cc76d6801626675ff9701745d3fe15729fc3846.webp",
             "alt": "例6选项A图形",
             "maxWidth": "5.8rem"
           }
@@ -591,7 +591,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/58e05c6b4d9da769863225932b2e189187734f9012246c2673cf99f7e05c049f.png",
+            "src": "assets/58e05c6b4d9da769863225932b2e189187734f9012246c2673cf99f7e05c049f.webp",
             "alt": "例6选项B图形",
             "maxWidth": "5.8rem"
           }
@@ -600,7 +600,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/f8feb8d00ebefda4730ce5978ad3039b4f31fc50f2265a8b7c2556e7a3290186.png",
+            "src": "assets/f8feb8d00ebefda4730ce5978ad3039b4f31fc50f2265a8b7c2556e7a3290186.webp",
             "alt": "例6选项C图形",
             "maxWidth": "5.8rem"
           }
@@ -609,7 +609,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/5b4d8fc9c4b7edae06aca4cb5f636e2be0ab8648ac1422d1096b33087483fedf.png",
+            "src": "assets/5b4d8fc9c4b7edae06aca4cb5f636e2be0ab8648ac1422d1096b33087483fedf.webp",
             "alt": "例6选项D图形",
             "maxWidth": "5.8rem"
           }
@@ -743,7 +743,7 @@
           "insertAfterLine": 4,
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/181ef621747bedd3043cd51f595850341f6f4a1305c931c4cdf9be3f9f2e1092.png",
+            "src": "assets/181ef621747bedd3043cd51f595850341f6f4a1305c931c4cdf9be3f9f2e1092.webp",
             "alt": "例6内部顶点逆时针一步标注图",
             "maxWidth": "25rem"
           }
@@ -753,7 +753,7 @@
           "insertAfterLine": 5,
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/be46158f543097da82438d7e896203cf9ab9ce6ef6113ec8b65521797a0fb33a.png",
+            "src": "assets/be46158f543097da82438d7e896203cf9ab9ce6ef6113ec8b65521797a0fb33a.webp",
             "alt": "例6外部顶点与答案复核标注图",
             "maxWidth": "25rem"
           }
@@ -806,7 +806,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/d4950445beae7ae7950f684b32a6590020293a946a4055496391d73da5641ec9.png",
+            "src": "assets/d4950445beae7ae7950f684b32a6590020293a946a4055496391d73da5641ec9.webp",
             "alt": "16宫格加密序列示意",
             "maxWidth": "30rem"
           }
@@ -839,7 +839,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/8a77b801ad97f721d5803d6eb76d0daaae1890c8026e31cae9a2e9d8a594296f.png",
+            "src": "assets/8a77b801ad97f721d5803d6eb76d0daaae1890c8026e31cae9a2e9d8a594296f.webp",
             "alt": "拆分成上下两部分示意",
             "maxWidth": "20rem"
           }
@@ -890,7 +890,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/804a5eccbd1540e3a3155f586373f880718436988884cedd7e540b54328f5e46.png",
+                        "src": "assets/804a5eccbd1540e3a3155f586373f880718436988884cedd7e540b54328f5e46.webp",
                         "alt": "横向拆分运动方式示意",
                         "maxWidth": "8.75rem"
                       }
@@ -924,7 +924,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/204b119382ba25ff0a4362d89a8ec1676b6903741da274797d38b45801bffd58.png",
+                        "src": "assets/204b119382ba25ff0a4362d89a8ec1676b6903741da274797d38b45801bffd58.webp",
                         "alt": "纵向拆分运动方式示意",
                         "maxWidth": "8.75rem"
                       }
@@ -950,7 +950,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/e35ef43b23e606be007bbe48064c1df13e3660b699cb74c63e47c95dbf8f7887.png",
+                        "src": "assets/e35ef43b23e606be007bbe48064c1df13e3660b699cb74c63e47c95dbf8f7887.webp",
                         "alt": "斜向拆分低频示意",
                         "maxWidth": "8.75rem"
                       }
@@ -992,7 +992,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/6a1a69b6d7b289d638607b1deb23bd596d36e9035b7acf3b33a032589e105e18.png",
+        "src": "assets/6a1a69b6d7b289d638607b1deb23bd596d36e9035b7acf3b33a032589e105e18.webp",
         "alt": "例7题干图：16宫格横向拆分两部分",
         "maxWidth": "19rem"
       },
@@ -1001,7 +1001,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/b9fdfede0311f542be17a9665ab88ccecf3b0f626bec3634583d8f7c1981b20e.png",
+            "src": "assets/b9fdfede0311f542be17a9665ab88ccecf3b0f626bec3634583d8f7c1981b20e.webp",
             "alt": "例7选项A图形",
             "maxWidth": "8.25rem"
           }
@@ -1010,7 +1010,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/1923024efde001fa9fc758579dde5e67388eb64c6396f0c4ec238184c2076f43.png",
+            "src": "assets/1923024efde001fa9fc758579dde5e67388eb64c6396f0c4ec238184c2076f43.webp",
             "alt": "例7选项B图形",
             "maxWidth": "8.25rem"
           }
@@ -1019,7 +1019,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/456db6613bf42ec2f5cafe5346abfe250a47492126b9a9ec3c598db7467d28c7.png",
+            "src": "assets/456db6613bf42ec2f5cafe5346abfe250a47492126b9a9ec3c598db7467d28c7.webp",
             "alt": "例7选项C图形",
             "maxWidth": "8.25rem"
           }
@@ -1028,7 +1028,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/a33a407c3e8fc8a4ecea5932bc8090aa4904491f5de727092c322274c2be1855.png",
+            "src": "assets/a33a407c3e8fc8a4ecea5932bc8090aa4904491f5de727092c322274c2be1855.webp",
             "alt": "例7选项D图形",
             "maxWidth": "8.25rem"
           }
@@ -1130,7 +1130,7 @@
             ]
           ],
           "embeddedMedia": {
-            "src": "assets/b80f9e5eaf655bfe2bdbc61e5bdaa8402abf1440c15f975308e63d2d5b822e0e.png",
+            "src": "assets/b80f9e5eaf655bfe2bdbc61e5bdaa8402abf1440c15f975308e63d2d5b822e0e.webp",
             "alt": "例7横向拆分上下分开看标注图",
             "maxWidth": "17rem"
           }
@@ -1173,7 +1173,7 @@
             ]
           ],
           "embeddedMedia": {
-            "src": "assets/c1cc765bae4693162e00f9c1c806b4947b1808e2f376345749b7a066a5a9c122.png",
+            "src": "assets/c1cc765bae4693162e00f9c1c806b4947b1808e2f376345749b7a066a5a9c122.webp",
             "alt": "上下两部分运动方式示意图",
             "maxWidth": "17rem"
           }
@@ -1226,7 +1226,7 @@
             ]
           ],
           "embeddedMedia": {
-            "src": "assets/7c8e38c86b0afa23e864ff9e7aab0cc4bfa82c73e7295f404f9716b9a6f7dda3.png",
+            "src": "assets/7c8e38c86b0afa23e864ff9e7aab0cc4bfa82c73e7295f404f9716b9a6f7dda3.webp",
             "alt": "例7上下两套规律与答案复核标注图",
             "maxWidth": "17rem"
           }
@@ -1305,7 +1305,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/b3a87503b5b881f0816e423e68024d6459c2545fef2dbc7f8ce45b8cd8e38efa.png",
+                        "src": "assets/b3a87503b5b881f0816e423e68024d6459c2545fef2dbc7f8ce45b8cd8e38efa.webp",
                         "alt": "点运动加密示意",
                         "maxWidth": "9rem"
                       }
@@ -1334,7 +1334,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/581a0e515fc2d0231327ea278bc969c2fad0e189929e768afce3854aa4f149ca.png",
+                        "src": "assets/581a0e515fc2d0231327ea278bc969c2fad0e189929e768afce3854aa4f149ca.webp",
                         "alt": "例5内部端点方向图",
                         "maxWidth": "10rem"
                       }
@@ -1363,7 +1363,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/181ef621747bedd3043cd51f595850341f6f4a1305c931c4cdf9be3f9f2e1092.png",
+                        "src": "assets/181ef621747bedd3043cd51f595850341f6f4a1305c931c4cdf9be3f9f2e1092.webp",
                         "alt": "例6内部顶点方向图",
                         "maxWidth": "10rem"
                       }
@@ -1392,7 +1392,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/804a5eccbd1540e3a3155f586373f880718436988884cedd7e540b54328f5e46.png",
+                        "src": "assets/804a5eccbd1540e3a3155f586373f880718436988884cedd7e540b54328f5e46.webp",
                         "alt": "横向拆分运动方式示意",
                         "maxWidth": "8rem"
                       }
@@ -1421,7 +1421,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/7c8e38c86b0afa23e864ff9e7aab0cc4bfa82c73e7295f404f9716b9a6f7dda3.png",
+                        "src": "assets/7c8e38c86b0afa23e864ff9e7aab0cc4bfa82c73e7295f404f9716b9a6f7dda3.webp",
                         "alt": "例7两套运动过程图",
                         "maxWidth": "10rem"
                       }

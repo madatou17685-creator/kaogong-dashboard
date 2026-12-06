@@ -56,7 +56,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/59dda4906a545404e9ea35f04f1a6a0adfded1813d52c66098591fff719d2b7a.png",
+            "src": "assets/59dda4906a545404e9ea35f04f1a6a0adfded1813d52c66098591fff719d2b7a.webp",
             "alt": "曲直性出题图形：1/2、2/3 的曲线比例示例",
             "maxWidth": "24rem"
           },
@@ -153,7 +153,7 @@
           ],
           "embeddedMediaItems": [
             {
-              "src": "assets/e4ede5bca25f4910a619458cd20d7c39d87e007826875026a7976a2c1e6a3fd5.png",
+              "src": "assets/e4ede5bca25f4910a619458cd20d7c39d87e007826875026a7976a2c1e6a3fd5.webp",
               "alt": "全直线示意图",
               "maxWidth": "6rem",
               "imageLabels": [
@@ -178,7 +178,7 @@
               ]
             },
             {
-              "src": "assets/68c06707fdaf3b1ebcdfa905144f93ac76f3e13d3264fb15de4f356efb967d09.png",
+              "src": "assets/68c06707fdaf3b1ebcdfa905144f93ac76f3e13d3264fb15de4f356efb967d09.webp",
               "alt": "全曲线和曲线加直线示意图",
               "maxWidth": "13rem",
               "imageLabels": [
@@ -278,7 +278,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/a5e14d92914abd37e87c957bf04c340522de44c7165348a61d9d83a1f661e26f.png",
+        "src": "assets/a5e14d92914abd37e87c957bf04c340522de44c7165348a61d9d83a1f661e26f.webp",
         "alt": "例13 曲直性-1/2（一组图）题干图",
         "maxWidth": "36rem"
       },
@@ -287,7 +287,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/3a679d9124481b91fee485db74b69ea4d51864b24b26b36c6899849aa632cc48.png",
+            "src": "assets/3a679d9124481b91fee485db74b69ea4d51864b24b26b36c6899849aa632cc48.webp",
             "alt": "例13 选项 A",
             "maxWidth": "8.5rem",
             "maxHeight": "5.5rem"
@@ -297,7 +297,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/03900d813eb6d381b9fe6d2b0c1254b156236746389256a82a3ba91ad8e36019.png",
+            "src": "assets/03900d813eb6d381b9fe6d2b0c1254b156236746389256a82a3ba91ad8e36019.webp",
             "alt": "例13 选项 B",
             "maxWidth": "8.5rem",
             "maxHeight": "5.5rem"
@@ -307,7 +307,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/779c55c601b0a2609a4614be233f2bc83149ed74e380eb138330914531d63ead.png",
+            "src": "assets/779c55c601b0a2609a4614be233f2bc83149ed74e380eb138330914531d63ead.webp",
             "alt": "例13 选项 C",
             "maxWidth": "8.5rem",
             "maxHeight": "5.5rem"
@@ -317,7 +317,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/112b90511a38bb2c779909505b0d4f73f8a5f103b29fb1db971ef40630f764c8.png",
+            "src": "assets/112b90511a38bb2c779909505b0d4f73f8a5f103b29fb1db971ef40630f764c8.webp",
             "alt": "例13 选项 D",
             "maxWidth": "8.5rem",
             "maxHeight": "5.5rem"
@@ -416,7 +416,7 @@
           "id": "tuxing-c3-p3-q01-s1",
           "insertAfterLine": 0,
           "embeddedMedia": {
-            "src": "assets/aa0daa812d52bf23be023e239a60841c5ded0c885ff8a98612d1c5be60c59eb6.png",
+            "src": "assets/aa0daa812d52bf23be023e239a60841c5ded0c885ff8a98612d1c5be60c59eb6.webp",
             "alt": "例13 过程图：全直与曲线加直线交替，答案 B",
             "maxWidth": "22rem"
           },
@@ -443,7 +443,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/b6f1929da4b31dfc1e5bf2f906f078d41ff61aed1a82cbf566bf6427bd6064a0.png",
+        "src": "assets/b6f1929da4b31dfc1e5bf2f906f078d41ff61aed1a82cbf566bf6427bd6064a0.webp",
         "alt": "例14 曲直性-1/2（分组分类）题图",
         "maxWidth": "26rem"
       },
@@ -626,7 +626,7 @@
           "id": "tuxing-c3-p3-q02-s1",
           "insertAfterLine": 0,
           "embeddedMedia": {
-            "src": "assets/70c026ecc00ec1d8926df5a3a872469b09479fa88edddae458f8203382a56901.png",
+            "src": "assets/70c026ecc00ec1d8926df5a3a872469b09479fa88edddae458f8203382a56901.webp",
             "alt": "例14 过程图：①②⑥曲线加直线，③④⑤全直线",
             "maxWidth": "20rem"
           },
@@ -653,7 +653,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/3af81c2232477cccb0f1d86a54ff97f78e2fdc7d6344f2545ffc8ea3a5915584.png",
+        "src": "assets/3af81c2232477cccb0f1d86a54ff97f78e2fdc7d6344f2545ffc8ea3a5915584.webp",
         "alt": "例15 曲直性-2/3（九宫格）题干图",
         "maxWidth": "22rem"
       },
@@ -662,7 +662,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/cf7e727681e41de3733298a500d277399c425d76769e5dc6c127cde661cedfd3.png",
+            "src": "assets/cf7e727681e41de3733298a500d277399c425d76769e5dc6c127cde661cedfd3.webp",
             "alt": "例15 选项 A",
             "maxWidth": "7.5rem",
             "maxHeight": "5.5rem"
@@ -672,7 +672,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/0a3faec89ed8f76953a42a0adc22673f97c1766ba0238d0f6482284cfe53b552.png",
+            "src": "assets/0a3faec89ed8f76953a42a0adc22673f97c1766ba0238d0f6482284cfe53b552.webp",
             "alt": "例15 选项 B",
             "maxWidth": "7.5rem",
             "maxHeight": "5.5rem"
@@ -682,7 +682,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/10ee669bc16c770df140bcaab8aea0169ceec2d4c48cbb8dc1fa5e9818955e77.png",
+            "src": "assets/10ee669bc16c770df140bcaab8aea0169ceec2d4c48cbb8dc1fa5e9818955e77.webp",
             "alt": "例15 选项 C",
             "maxWidth": "7.5rem",
             "maxHeight": "5.5rem"
@@ -692,7 +692,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/5eea9dcef779f0fa05a7112771b4acdc0a264417a35a9785bc266bb72d35e06d.png",
+            "src": "assets/5eea9dcef779f0fa05a7112771b4acdc0a264417a35a9785bc266bb72d35e06d.webp",
             "alt": "例15 选项 D",
             "maxWidth": "7.5rem",
             "maxHeight": "5.5rem"
@@ -849,7 +849,7 @@
           "id": "tuxing-c3-p3-q03-s1",
           "insertAfterLine": 0,
           "embeddedMedia": {
-            "src": "assets/70531fc979800699d6d16b4b4eeb6afff727f7d0e9f2344ba3c78de1e9098a25.png",
+            "src": "assets/70531fc979800699d6d16b4b4eeb6afff727f7d0e9f2344ba3c78de1e9098a25.webp",
             "alt": "例15 过程图：第一列全曲、第二列全直、第三列曲线加直线，答案 D",
             "maxWidth": "20rem"
           },
@@ -876,7 +876,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/60eb7b92325e682fdd2c529cc2936b71d50ee615987e633a9ffd8dee91e93150.png",
+            "src": "assets/60eb7b92325e682fdd2c529cc2936b71d50ee615987e633a9ffd8dee91e93150.webp",
             "alt": "开闭性出题信号：生活化图形和明显缺口示意",
             "maxWidth": "34rem"
           },
@@ -981,7 +981,7 @@
           "stackedPairLayout": "split-last-right",
           "embeddedMediaItems": [
             {
-              "src": "assets/d72aa64991c87823fa86680fbe1890e5f9b0103263e8d6325462c6f166228564.png",
+              "src": "assets/d72aa64991c87823fa86680fbe1890e5f9b0103263e8d6325462c6f166228564.webp",
               "alt": "开闭性第一步：C 没有封闭面",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1009,7 +1009,7 @@
               ]
             },
             {
-              "src": "assets/ad67b080071b1f8898fee6fd135249c9469493b030593a8ca798cc1aaa2fd685.png",
+              "src": "assets/ad67b080071b1f8898fee6fd135249c9469493b030593a8ca798cc1aaa2fd685.webp",
               "alt": "开闭性第二步：O 全封闭，Q 半开半封闭",
               "maxWidth": "14rem",
               "imageLabels": [
@@ -1053,7 +1053,7 @@
               ]
             },
             {
-              "src": "assets/6db3bcc4664f3f91ebd2441c8789b3c478e6268fb8150bdeb980daf7339e10f9.png",
+              "src": "assets/6db3bcc4664f3f91ebd2441c8789b3c478e6268fb8150bdeb980daf7339e10f9.webp",
               "alt": "开闭性判断脑图：有面看外部，没面是全开",
               "maxWidth": "20rem",
               "imageLabels": [
@@ -1104,7 +1104,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/55f8bc8f97c29d0d7a8b6f4f3c27cee258ac90721627c82978b5fe3523fa9f0d.png",
+        "src": "assets/55f8bc8f97c29d0d7a8b6f4f3c27cee258ac90721627c82978b5fe3523fa9f0d.webp",
         "alt": "例16 开闭性-全开/全封闭题干图（不含选项）",
         "maxWidth": "34rem"
       },
@@ -1113,7 +1113,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/e48116e28a09fa7be96c72285621c9974b813c994230c60c6fe0beff8a3c99c5.png",
+            "src": "assets/e48116e28a09fa7be96c72285621c9974b813c994230c60c6fe0beff8a3c99c5.webp",
             "alt": "例16 开闭性-全开/全封闭选项A图形",
             "maxWidth": "7.8rem"
           }
@@ -1122,7 +1122,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/79152787c62a753328aef820e58c10a3794d73c62b7873feba5177923eb3c544.png",
+            "src": "assets/79152787c62a753328aef820e58c10a3794d73c62b7873feba5177923eb3c544.webp",
             "alt": "例16 开闭性-全开/全封闭选项B图形",
             "maxWidth": "7.8rem"
           }
@@ -1131,7 +1131,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/8672483106c42e4db7362688af3682464749fc13fbafb3166da7c0c1879e3aa4.png",
+            "src": "assets/8672483106c42e4db7362688af3682464749fc13fbafb3166da7c0c1879e3aa4.webp",
             "alt": "例16 开闭性-全开/全封闭选项C图形",
             "maxWidth": "7.8rem"
           }
@@ -1140,7 +1140,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ccc087c43b1c33baca410b33b88653b7918a14a6661362b087d15b9acbcf4473.png",
+            "src": "assets/ccc087c43b1c33baca410b33b88653b7918a14a6661362b087d15b9acbcf4473.webp",
             "alt": "例16 开闭性-全开/全封闭选项D图形",
             "maxWidth": "7.8rem"
           }
@@ -1293,7 +1293,7 @@
           "id": "tuxing-c3-p3-q04-s1",
           "insertAfterLine": 1,
           "embeddedMedia": {
-            "src": "assets/0e294a59a1c742b26d1763986f0f78f2ad8e54e32ec8e2960b119f5e19e4de85.png",
+            "src": "assets/0e294a59a1c742b26d1763986f0f78f2ad8e54e32ec8e2960b119f5e19e4de85.webp",
             "alt": "例16 解析标注图：全开放与全封闭交替，答案 A",
             "maxWidth": "24rem"
           },
@@ -1579,7 +1579,7 @@
                   "tone": "blue",
                   "media": [
                     {
-                      "src": "assets/a5e14d92914abd37e87c957bf04c340522de44c7165348a61d9d83a1f661e26f.png",
+                      "src": "assets/a5e14d92914abd37e87c957bf04c340522de44c7165348a61d9d83a1f661e26f.webp",
                       "alt": "曲直性串讲：例13 原题题图",
                       "maxWidth": "24rem"
                     }
@@ -1639,7 +1639,7 @@
                   "tone": "purple",
                   "media": [
                     {
-                      "src": "assets/b6f1929da4b31dfc1e5bf2f906f078d41ff61aed1a82cbf566bf6427bd6064a0.png",
+                      "src": "assets/b6f1929da4b31dfc1e5bf2f906f078d41ff61aed1a82cbf566bf6427bd6064a0.webp",
                       "alt": "曲直性串讲：例14 原题题图",
                       "maxWidth": "21rem"
                     }
@@ -1685,7 +1685,7 @@
                   "tone": "cyan",
                   "media": [
                     {
-                      "src": "assets/3af81c2232477cccb0f1d86a54ff97f78e2fdc7d6344f2545ffc8ea3a5915584.png",
+                      "src": "assets/3af81c2232477cccb0f1d86a54ff97f78e2fdc7d6344f2545ffc8ea3a5915584.webp",
                       "alt": "曲直性串讲：例15 原题题图",
                       "maxWidth": "19rem"
                     }
@@ -1753,7 +1753,7 @@
                       "tone": "green",
                       "media": [
                         {
-                          "src": "assets/e4ede5bca25f4910a619458cd20d7c39d87e007826875026a7976a2c1e6a3fd5.png",
+                          "src": "assets/e4ede5bca25f4910a619458cd20d7c39d87e007826875026a7976a2c1e6a3fd5.webp",
                           "alt": "曲直性串讲：全直线示意",
                           "maxWidth": "8rem"
                         }
@@ -1804,7 +1804,7 @@
                       "tone": "purple",
                       "media": [
                         {
-                          "src": "assets/68c06707fdaf3b1ebcdfa905144f93ac76f3e13d3264fb15de4f356efb967d09.png",
+                          "src": "assets/68c06707fdaf3b1ebcdfa905144f93ac76f3e13d3264fb15de4f356efb967d09.webp",
                           "alt": "曲直性串讲：全曲线和曲线加直线示意",
                           "maxWidth": "16rem"
                         }
@@ -2013,7 +2013,7 @@
               "reviewTargetLabel": "回看原题",
               "media": [
                 {
-                  "src": "assets/55f8bc8f97c29d0d7a8b6f4f3c27cee258ac90721627c82978b5fe3523fa9f0d.png",
+                  "src": "assets/55f8bc8f97c29d0d7a8b6f4f3c27cee258ac90721627c82978b5fe3523fa9f0d.webp",
                   "alt": "属性串讲：例16 开闭性原题题干图",
                   "maxWidth": "24rem"
                 }

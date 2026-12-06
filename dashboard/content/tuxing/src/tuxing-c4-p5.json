@@ -84,7 +84,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/6dd29a80f851e278805a6be9d0534ff8c8a56df798a5547f8962a940762dd4b4.png",
+            "src": "assets/6dd29a80f851e278805a6be9d0534ff8c8a56df798a5547f8962a940762dd4b4.webp",
             "alt": "点数量概念示意：交点与端点区别",
             "maxWidth": "28rem"
           },
@@ -193,7 +193,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/ee20c504b44e46f04e69780161602170f70ac5d92d609dd68b33455f0ef266e1.png",
+                        "src": "assets/ee20c504b44e46f04e69780161602170f70ac5d92d609dd68b33455f0ef266e1.webp",
                         "alt": "0个交点：一条线、圆、蚊香式曲线",
                         "maxWidth": "18rem"
                       }
@@ -223,7 +223,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/c23e62011a06b12c1a8c01d42dc467b3ee9b04ea7ccc71936a445ab39f26c0d2.png",
+                        "src": "assets/c23e62011a06b12c1a8c01d42dc467b3ee9b04ea7ccc71936a445ab39f26c0d2.webp",
                         "alt": "1个交点：切点、圆内直线、三线共点",
                         "maxWidth": "16rem"
                       }
@@ -260,7 +260,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/e6cc64b164c2ceffa739687c10402acdd1692597f4f74a7f8ce0bcafded33af4.png",
+                        "src": "assets/e6cc64b164c2ceffa739687c10402acdd1692597f4f74a7f8ce0bcafded33af4.webp",
                         "alt": "2个交点：相交两次、日字形、两个圆相交",
                         "maxWidth": "17rem"
                       }
@@ -297,7 +297,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/454594080e2972365fb1bb7a3174a02302e7bea47f973fd31a5c42755fb2e751.png",
+                        "src": "assets/454594080e2972365fb1bb7a3174a02302e7bea47f973fd31a5c42755fb2e751.webp",
                         "alt": "3个交点：三角形与三线交点",
                         "maxWidth": "13rem"
                       }
@@ -327,7 +327,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/8bb6c9e3fbddd8a42de332a8f8a2fbc5e4fb16e0bad5f5e190e366ed80246a8b.png",
+                        "src": "assets/8bb6c9e3fbddd8a42de332a8f8a2fbc5e4fb16e0bad5f5e190e366ed80246a8b.webp",
                         "alt": "4个交点：圆内三角形与圆三角相交",
                         "maxWidth": "13rem"
                       }
@@ -353,7 +353,7 @@
           "mediaVerticalAlign": "center",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/454594080e2972365fb1bb7a3174a02302e7bea47f973fd31a5c42755fb2e751.png",
+            "src": "assets/454594080e2972365fb1bb7a3174a02302e7bea47f973fd31a5c42755fb2e751.webp",
             "alt": "点数量作图入口示意：面的特征与多端点",
             "maxWidth": "18rem"
           },
@@ -566,7 +566,7 @@
           "layout": "media-right",
           "mediaVerticalAlign": "center",
           "embeddedMedia": {
-            "src": "assets/bbbc5c31be7bcea83596c4da84ff1817ad5efafb1da231326b1a250ec9d3330c.png",
+            "src": "assets/bbbc5c31be7bcea83596c4da84ff1817ad5efafb1da231326b1a250ec9d3330c.webp",
             "alt": "面、笔画、点混淆示意：三组相似图形",
             "maxWidth": "18rem"
           },
@@ -642,7 +642,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/25aec6934960711f22770a9a018e414b8645bcc6e2ed432f839d80dc99f4c026.png",
+        "src": "assets/25aec6934960711f22770a9a018e414b8645bcc6e2ed432f839d80dc99f4c026.webp",
         "alt": "例1 点数量题干六图",
         "maxWidth": "30rem"
       },
@@ -768,7 +768,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/f24b90f789568128e8f0fd08e554081dc84a00825c0d0d79257d6b5d7c3923dd.png",
+            "src": "assets/f24b90f789568128e8f0fd08e554081dc84a00825c0d0d79257d6b5d7c3923dd.webp",
             "alt": "例1解析图：标出六图交点数量",
             "maxWidth": "28rem"
           }
@@ -828,7 +828,7 @@
           "embeddedMediaItemsLayout": "row-fit",
           "embeddedMediaItems": [
             {
-              "src": "assets/8462a6840ae2076fb5b13902b09a6549c94165b4ac8b521897c0850ce3530956.png",
+              "src": "assets/8462a6840ae2076fb5b13902b09a6549c94165b4ac8b521897c0850ce3530956.webp",
               "alt": "切点示意：直线与圆相切",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -853,7 +853,7 @@
               ]
             },
             {
-              "src": "assets/1740b61bc48d25a8a5d5803b7a3112dae3cd26d4bec5d84b654b7d4bca4fa2a6.png",
+              "src": "assets/1740b61bc48d25a8a5d5803b7a3112dae3cd26d4bec5d84b654b7d4bca4fa2a6.webp",
               "alt": "框上点示意：内部线条与圆形外框相交",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -878,7 +878,7 @@
               ]
             },
             {
-              "src": "assets/043b33bf925c901ef77b9520b9f139c2a9019f910900e5101354723efc632390.png",
+              "src": "assets/043b33bf925c901ef77b9520b9f139c2a9019f910900e5101354723efc632390.webp",
               "alt": "框内点示意：内部线条在圆内相交",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -903,7 +903,7 @@
               ]
             },
             {
-              "src": "assets/26bf23847bcb95bda3a9e10d25d9d8ee711cfc5d249636e01580dfbc58c129a8.png",
+              "src": "assets/26bf23847bcb95bda3a9e10d25d9d8ee711cfc5d249636e01580dfbc58c129a8.webp",
               "alt": "易错点示意：圆内竖线端点不算点",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -939,7 +939,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/5bd9dbe88858f3f801edaec26222564f915907a2c371d736628211e332124e62.png",
+        "src": "assets/5bd9dbe88858f3f801edaec26222564f915907a2c371d736628211e332124e62.webp",
         "alt": "例2 切点题干六图",
         "maxWidth": "26rem"
       },
@@ -1061,7 +1061,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/dd3c12c4de0a1ac452e55b376bbe03138431506858acfa36e641e68b35e2e13b.png",
+            "src": "assets/dd3c12c4de0a1ac452e55b376bbe03138431506858acfa36e641e68b35e2e13b.webp",
             "alt": "例2解析图：标出圆和线条的相切位置",
             "maxWidth": "26rem"
           }
@@ -1086,7 +1086,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/d859960e91f77f9a336ff6984fcf7ad04080f8d932bb444697b9fb8a11bdc52c.png",
+        "src": "assets/d859960e91f77f9a336ff6984fcf7ad04080f8d932bb444697b9fb8a11bdc52c.webp",
         "alt": "例3 框上点题干六图",
         "maxWidth": "22rem"
       },
@@ -1238,7 +1238,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/f38104ef131b1cfdd2849f7c7b20de6e59af393802dc3f5971f6fc19759f7178.png",
+            "src": "assets/f38104ef131b1cfdd2849f7c7b20de6e59af393802dc3f5971f6fc19759f7178.webp",
             "alt": "例3解析图：标出框上点",
             "maxWidth": "21rem"
           }
@@ -1264,7 +1264,7 @@
           "embeddedMediaItemsLayout": "row-fit",
           "embeddedMediaItems": [
             {
-              "src": "assets/043b33bf925c901ef77b9520b9f139c2a9019f910900e5101354723efc632390.png",
+              "src": "assets/043b33bf925c901ef77b9520b9f139c2a9019f910900e5101354723efc632390.webp",
               "alt": "圆形外框示意：圆或椭圆是框点最常见的外框载体",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1296,7 +1296,7 @@
               ]
             },
             {
-              "src": "assets/413bc909c76045529a87fc3ec3fb380c8e6c0892a33461ab809c6fef5d776ff6.png",
+              "src": "assets/413bc909c76045529a87fc3ec3fb380c8e6c0892a33461ab809c6fef5d776ff6.webp",
               "alt": "多边形外框示意一：多边形也可以作为外框",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1321,7 +1321,7 @@
               ]
             },
             {
-              "src": "assets/313d8ba31c8fb7e61cc8f5d0a1cfa9eb5579bf502279a2e8561d018c48be6870.png",
+              "src": "assets/313d8ba31c8fb7e61cc8f5d0a1cfa9eb5579bf502279a2e8561d018c48be6870.webp",
               "alt": "多边形外框示意三：内部线条与外框边相交",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1367,7 +1367,7 @@
               ]
             },
             {
-              "src": "assets/0ec7cb159e8ec213ba6d4ec6af89d661065da2cd9f3debf4de5c8f58ad2da662.png",
+              "src": "assets/0ec7cb159e8ec213ba6d4ec6af89d661065da2cd9f3debf4de5c8f58ad2da662.webp",
               "alt": "多边形外框示意二：内部线条形成框内点",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1417,7 +1417,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/79458c6ddd39a5070318ca7e8d24211dc59f3ea151c035bc29a8434983951534.png",
+        "src": "assets/79458c6ddd39a5070318ca7e8d24211dc59f3ea151c035bc29a8434983951534.webp",
         "alt": "例4 框内点：多边形题干六图（不含选项，保留完整底边）",
         "maxWidth": "36rem"
       },
@@ -1426,7 +1426,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/ddee6f67b1e510915b04b32c25c86f7212fbf51e1f2f18dcc9a878e3e0bd6007.png",
+            "src": "assets/ddee6f67b1e510915b04b32c25c86f7212fbf51e1f2f18dcc9a878e3e0bd6007.webp",
             "alt": "例4选项 A 图形",
             "maxWidth": "10rem"
           }
@@ -1435,7 +1435,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/760821155a3c995e9978ee8194505333fa13242be6dfa216100becf6fe7213c5.png",
+            "src": "assets/760821155a3c995e9978ee8194505333fa13242be6dfa216100becf6fe7213c5.webp",
             "alt": "例4选项 B 图形",
             "maxWidth": "10rem"
           }
@@ -1444,7 +1444,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b18b5417062f76de29f817e96362849cde3914d905f7816a97e99a5c3741a2e0.png",
+            "src": "assets/b18b5417062f76de29f817e96362849cde3914d905f7816a97e99a5c3741a2e0.webp",
             "alt": "例4选项 C 图形",
             "maxWidth": "10rem"
           }
@@ -1453,7 +1453,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/be38e86b1fa78b3e36c5e0d84d06c98c3a67f6f6d922867e4f4cce2caa9d8198.png",
+            "src": "assets/be38e86b1fa78b3e36c5e0d84d06c98c3a67f6f6d922867e4f4cce2caa9d8198.webp",
             "alt": "例4选项 D 图形",
             "maxWidth": "10rem"
           }
@@ -1580,7 +1580,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/260604ba4c7699ca45a353f5730207fece96b13d38c9299e6e03710f799fc227.png",
+            "src": "assets/260604ba4c7699ca45a353f5730207fece96b13d38c9299e6e03710f799fc227.webp",
             "alt": "例4解析图：标出多边形框内点",
             "maxWidth": "25rem"
           }
@@ -1676,7 +1676,7 @@
           "embeddedMediaItemsLayout": "row-fit",
           "embeddedMediaItems": [
             {
-              "src": "assets/62366669f069fa5e9e865632cc0ab99abbd09ff31e6d21aa71b8568bce68c858.png",
+              "src": "assets/62366669f069fa5e9e865632cc0ab99abbd09ff31e6d21aa71b8568bce68c858.webp",
               "alt": "切点示意：直线与圆相切",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1701,7 +1701,7 @@
               ]
             },
             {
-              "src": "assets/efa54cf0e0be5626c22ac412e770762eb473ac9a40326acd7c62f52afc14be16.png",
+              "src": "assets/efa54cf0e0be5626c22ac412e770762eb473ac9a40326acd7c62f52afc14be16.webp",
               "alt": "框上点示意：内部线条与圆形外框相交",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1726,7 +1726,7 @@
               ]
             },
             {
-              "src": "assets/44f35f43725331cbe80fde04213bd5597ef2b355ffa3ec226cfd4b75b8fec6be.png",
+              "src": "assets/44f35f43725331cbe80fde04213bd5597ef2b355ffa3ec226cfd4b75b8fec6be.webp",
               "alt": "框内点示意：内部线条在圆内相交",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1751,7 +1751,7 @@
               ]
             },
             {
-              "src": "assets/d2a7a72c9d9805f4ce21ba9458977602d9ae0eee40c37863438d163b92b2247f.png",
+              "src": "assets/d2a7a72c9d9805f4ce21ba9458977602d9ae0eee40c37863438d163b92b2247f.webp",
               "alt": "曲直交点示意：非圆曲线与直线相交",
               "maxWidth": "8rem",
               "imageLabels": [
@@ -1795,7 +1795,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/81b5d9c060b26656d2fe0e6c4f45e553a84f82f76ae1f38d5e5d1e1cc540436f.png",
+        "src": "assets/81b5d9c060b26656d2fe0e6c4f45e553a84f82f76ae1f38d5e5d1e1cc540436f.webp",
         "alt": "例5 曲直交点题干六图（不含选项）",
         "maxWidth": "28rem"
       },
@@ -1804,7 +1804,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/92b3307f65358bba77d11ba8c7de3d52542a138cb2230ec400ff7f2619421fc7.png",
+            "src": "assets/92b3307f65358bba77d11ba8c7de3d52542a138cb2230ec400ff7f2619421fc7.webp",
             "alt": "例5选项 A 图形",
             "maxWidth": "10rem"
           }
@@ -1813,7 +1813,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/9ee15242da14f0393ceff180d680b62b895e11b8f21381dd90abbcec071c7592.png",
+            "src": "assets/9ee15242da14f0393ceff180d680b62b895e11b8f21381dd90abbcec071c7592.webp",
             "alt": "例5选项 B 图形",
             "maxWidth": "10rem"
           }
@@ -1822,7 +1822,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/c75e6d9a792973acda05ad1ca28a2a404d7c5227ff7553200080a24e74d24c1c.png",
+            "src": "assets/c75e6d9a792973acda05ad1ca28a2a404d7c5227ff7553200080a24e74d24c1c.webp",
             "alt": "例5选项 C 图形",
             "maxWidth": "10rem"
           }
@@ -1831,7 +1831,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/c11f285fc25159beb97eef7df746f3b90a52a7ac4d6b5fc3fe43f11e979b9e01.png",
+            "src": "assets/c11f285fc25159beb97eef7df746f3b90a52a7ac4d6b5fc3fe43f11e979b9e01.webp",
             "alt": "例5选项 D 图形",
             "maxWidth": "10rem"
           }
@@ -1914,7 +1914,7 @@
           "insertAfterLine": 2,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/51ba3956517d8703a733cf343124c6e2f8d7fdf451cf0b9beae857a180116330.png",
+            "src": "assets/51ba3956517d8703a733cf343124c6e2f8d7fdf451cf0b9beae857a180116330.webp",
             "alt": "例5解析图：标出曲直交点",
             "maxWidth": "25rem"
           }
@@ -1979,7 +1979,7 @@
               "detailPlacement": "map-bottom",
               "media": [
                 {
-                  "src": "assets/25aec6934960711f22770a9a018e414b8645bcc6e2ed432f839d80dc99f4c026.png",
+                  "src": "assets/25aec6934960711f22770a9a018e414b8645bcc6e2ed432f839d80dc99f4c026.webp",
                   "alt": "点数量串讲：例1 原题题图",
                   "maxWidth": "24rem"
                 }
@@ -2028,7 +2028,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/5bd9dbe88858f3f801edaec26222564f915907a2c371d736628211e332124e62.png",
+                      "src": "assets/5bd9dbe88858f3f801edaec26222564f915907a2c371d736628211e332124e62.webp",
                       "alt": "点数量串讲：例2 切点题图",
                       "maxWidth": "23rem"
                     }
@@ -2065,7 +2065,7 @@
                       "detailPlacement": "map-bottom",
                       "media": [
                         {
-                          "src": "assets/d859960e91f77f9a336ff6984fcf7ad04080f8d932bb444697b9fb8a11bdc52c.png",
+                          "src": "assets/d859960e91f77f9a336ff6984fcf7ad04080f8d932bb444697b9fb8a11bdc52c.webp",
                           "alt": "点数量串讲：例3 框上点题图",
                           "maxWidth": "21rem"
                         }
@@ -2092,7 +2092,7 @@
                       "detailPlacement": "map-bottom",
                       "media": [
                         {
-                          "src": "assets/79458c6ddd39a5070318ca7e8d24211dc59f3ea151c035bc29a8434983951534.png",
+                          "src": "assets/79458c6ddd39a5070318ca7e8d24211dc59f3ea151c035bc29a8434983951534.webp",
                           "alt": "点数量串讲：例4 框内点题图",
                           "maxWidth": "28rem"
                         }
@@ -2133,7 +2133,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/81b5d9c060b26656d2fe0e6c4f45e553a84f82f76ae1f38d5e5d1e1cc540436f.png",
+                      "src": "assets/81b5d9c060b26656d2fe0e6c4f45e553a84f82f76ae1f38d5e5d1e1cc540436f.webp",
                       "alt": "点数量串讲：例5 曲直交点题图",
                       "maxWidth": "24rem"
                     }

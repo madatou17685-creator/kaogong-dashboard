@@ -72,12 +72,12 @@
       "leftTitle": "加减同异",
       "rightTitle": "黑白运算",
       "leftMedia": {
-        "src": "assets/f4d9a37b5e4d0636e32a0e4d6c59cd282d6a853ff96a89345ac320edaa2b3942.png",
+        "src": "assets/f4d9a37b5e4d0636e32a0e4d6c59cd282d6a853ff96a89345ac320edaa2b3942.webp",
         "alt": "加减同异常见线条图形",
         "maxWidth": "20rem"
       },
       "rightMedia": {
-        "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.png",
+        "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.webp",
         "alt": "黑白运算常见黑白块图形",
         "maxWidth": "22rem"
       },
@@ -124,7 +124,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.png",
+            "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.webp",
             "alt": "黑白运算定位示意：外轮廓相同、内部黑块个数不同",
             "maxWidth": "22rem"
           },
@@ -252,7 +252,7 @@
           "sections": [
             {
               "embeddedMedia": {
-                "src": "assets/ab950dabd2e47f7692f4ea13011182f01e528839ef72253374a42f842b39bbd6.png",
+                "src": "assets/ab950dabd2e47f7692f4ea13011182f01e528839ef72253374a42f842b39bbd6.webp",
                 "alt": "相同颜色组合按同一规则运算时结果必须一致的基本原理",
                 "maxWidth": "26rem"
               }
@@ -393,7 +393,7 @@
               ],
               "embeddedMediaItems": [
                 {
-                  "src": "assets/2a4b2d05e00e7100d91b33076908eecb32dbe7c7d77cab505fc0786d25e16caf.png",
+                  "src": "assets/2a4b2d05e00e7100d91b33076908eecb32dbe7c7d77cab505fc0786d25e16caf.webp",
                   "alt": "例1通过3、2、5定位黑白运算并寻找相同颜色区域",
                   "maxWidth": "29rem",
                   "caption": [
@@ -420,7 +420,7 @@
                   ]
                 },
                 {
-                  "src": "assets/c3c355f61aa70bc4c5176772164275eb2692b1a8ebffd2828c41014913023ec0.png",
+                  "src": "assets/c3c355f61aa70bc4c5176772164275eb2692b1a8ebffd2828c41014913023ec0.webp",
                   "alt": "例2通过2、0、2定位黑白运算并寻找三个相同颜色区域",
                   "maxWidth": "15rem",
                   "caption": [
@@ -504,12 +504,12 @@
         }
       ],
       "leftMedia": {
-        "src": "assets/652cf8d3cd46b502cd8fb7b3b85385d504f12a161e8ea046f4785660215188f8.png",
+        "src": "assets/652cf8d3cd46b502cd8fb7b3b85385d504f12a161e8ea046f4785660215188f8.webp",
         "alt": "黑块个数相同的位置规律图形",
         "maxWidth": "25rem"
       },
       "rightMedia": {
-        "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.png",
+        "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.webp",
         "alt": "黑块个数不同的黑白运算图形",
         "maxWidth": "22rem"
       },
@@ -573,7 +573,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/8ce7f8989856b930d6bcc865b7a1a862d3d69861064432b8cf1c37fd8c0da5f0.png",
+        "src": "assets/8ce7f8989856b930d6bcc865b7a1a862d3d69861064432b8cf1c37fd8c0da5f0.webp",
         "alt": "例9外框创新题干图",
         "maxWidth": "18rem"
       },
@@ -582,7 +582,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/7311e1abe802a1d9805b1aff2de1817b859ea2e224979b6c0a59623d081d2715.png",
+            "src": "assets/7311e1abe802a1d9805b1aff2de1817b859ea2e224979b6c0a59623d081d2715.webp",
             "alt": "例9选项A图形",
             "maxWidth": "5rem"
           }
@@ -591,7 +591,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/c749c28b7b3a63bab99850dda5616cd5f0b89f2e57aa5753d3a9ab334740748b.png",
+            "src": "assets/c749c28b7b3a63bab99850dda5616cd5f0b89f2e57aa5753d3a9ab334740748b.webp",
             "alt": "例9选项B图形",
             "maxWidth": "5rem"
           }
@@ -600,7 +600,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/1bbcbc4e6e0173db1ccab2385a53d439ccf20443cb8c6c24c3d54a45e45dd73a.png",
+            "src": "assets/1bbcbc4e6e0173db1ccab2385a53d439ccf20443cb8c6c24c3d54a45e45dd73a.webp",
             "alt": "例9选项C图形",
             "maxWidth": "5rem"
           }
@@ -609,7 +609,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/98a8dfd882cd94a8d9367e03fdbd24a9da64ebbcc291a52269c58dc2f8ceb7b8.png",
+            "src": "assets/98a8dfd882cd94a8d9367e03fdbd24a9da64ebbcc291a52269c58dc2f8ceb7b8.webp",
             "alt": "例9选项D图形",
             "maxWidth": "5rem"
           }
@@ -730,7 +730,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/7356b351921ac1bd32bbd1c42e01f437ae87d326176b9d4098ebd4f6bba8d1e7.png",
+            "src": "assets/7356b351921ac1bd32bbd1c42e01f437ae87d326176b9d4098ebd4f6bba8d1e7.webp",
             "alt": "例9带标记过程图：用两处相同区域锁定选项C",
             "maxWidth": "15rem"
           }
@@ -755,7 +755,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/f7e04b8cf962004187dc60a98dfe0ca009c06741eb0f2fbc9edb190ce7a65bf5.png",
+        "src": "assets/f7e04b8cf962004187dc60a98dfe0ca009c06741eb0f2fbc9edb190ce7a65bf5.webp",
         "alt": "例10颜色创新题干图",
         "maxWidth": "34rem"
       },
@@ -764,7 +764,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/ff0a696a011b059dd0fdd7a2903d60c83e0fcf426ed354c7b023738e1a679252.png",
+            "src": "assets/ff0a696a011b059dd0fdd7a2903d60c83e0fcf426ed354c7b023738e1a679252.webp",
             "alt": "例10选项A图形",
             "maxWidth": "4.5rem"
           }
@@ -773,7 +773,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/f6028edeec4335a2696fa81a4154fa607e4254a514d7b108262c03b26a025ff4.png",
+            "src": "assets/f6028edeec4335a2696fa81a4154fa607e4254a514d7b108262c03b26a025ff4.webp",
             "alt": "例10选项B图形",
             "maxWidth": "4.5rem"
           }
@@ -782,7 +782,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b7e045dd7a53db3376df01b8fccd28456e04b3ff52d5931d5d2d9295ffd92974.png",
+            "src": "assets/b7e045dd7a53db3376df01b8fccd28456e04b3ff52d5931d5d2d9295ffd92974.webp",
             "alt": "例10选项C图形",
             "maxWidth": "4.5rem"
           }
@@ -791,7 +791,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ba5653b8deecd1a90496d1e965d87d3cbdec2ca6671087b347d106d2ec8bbf7d.png",
+            "src": "assets/ba5653b8deecd1a90496d1e965d87d3cbdec2ca6671087b347d106d2ec8bbf7d.webp",
             "alt": "例10选项D图形",
             "maxWidth": "4.5rem"
           }
@@ -880,7 +880,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/64c65863f956bcc7a2a0f59f6b299d78ec3d0a8fead89bdf514069612bee37dd.png",
+            "src": "assets/64c65863f956bcc7a2a0f59f6b299d78ec3d0a8fead89bdf514069612bee37dd.webp",
             "alt": "例10过程图：先排除D，再验证白色与灰色的运算结果",
             "maxWidth": "21rem"
           }
@@ -905,7 +905,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/0e7eb676c51c3eeb46c53e2275c31d42d1ffdd9da773b775ca1abe15ac4a71ce.png",
+        "src": "assets/0e7eb676c51c3eeb46c53e2275c31d42d1ffdd9da773b775ca1abe15ac4a71ce.webp",
         "alt": "例11挖空题干图",
         "maxWidth": "34rem"
       },
@@ -914,7 +914,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/5a9cafe7515e8a1d23fbecaebbab1240b0147ee2632f2bba372fa5200c8cfe6a.png",
+            "src": "assets/5a9cafe7515e8a1d23fbecaebbab1240b0147ee2632f2bba372fa5200c8cfe6a.webp",
             "alt": "例11选项A图形",
             "maxWidth": "4.5rem"
           }
@@ -923,7 +923,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/effa6793c36dd6ddb0928319cecc83467d3bf33612e45b0a6bc1a05aecbd0060.png",
+            "src": "assets/effa6793c36dd6ddb0928319cecc83467d3bf33612e45b0a6bc1a05aecbd0060.webp",
             "alt": "例11选项B图形",
             "maxWidth": "4.5rem"
           }
@@ -932,7 +932,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/a83f5f86e29f0cce10ce356a4ef64bcd160f40ff0069c8d9afd1c75ce05c98fc.png",
+            "src": "assets/a83f5f86e29f0cce10ce356a4ef64bcd160f40ff0069c8d9afd1c75ce05c98fc.webp",
             "alt": "例11选项C图形",
             "maxWidth": "4.5rem"
           }
@@ -941,7 +941,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/3bdcf0deb10e43c3dfe04bdea81ca7d759da0b6d703045d2decbc45857a526a0.png",
+            "src": "assets/3bdcf0deb10e43c3dfe04bdea81ca7d759da0b6d703045d2decbc45857a526a0.webp",
             "alt": "例11选项D图形",
             "maxWidth": "4.5rem"
           }
@@ -1021,7 +1021,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/c5b592d9155c2262b70bcef7e376e37eac3bd0a615aeba6a32c59614724d7bac.png",
+            "src": "assets/c5b592d9155c2262b70bcef7e376e37eac3bd0a615aeba6a32c59614724d7bac.webp",
             "alt": "例11过程图：相同区域直接锁定C并用右下角复核",
             "maxWidth": "20rem"
           }
@@ -1049,12 +1049,12 @@
       "leftTitle": "传统形式",
       "rightTitle": "创新形式：金字塔",
       "leftMedia": {
-        "src": "assets/3ab4295fb4538f4abdda639f30f5bf3b53d548c61e41f8bdc673313a086e2d36.png",
+        "src": "assets/3ab4295fb4538f4abdda639f30f5bf3b53d548c61e41f8bdc673313a086e2d36.webp",
         "alt": "传统横向三图运算形式",
         "maxWidth": "22rem"
       },
       "rightMedia": {
-        "src": "assets/46a4752b36aafc295cb8dcd2ccc6d21006c5ccf428772fc92de1dbbcd48462ca.png",
+        "src": "assets/46a4752b36aafc295cb8dcd2ccc6d21006c5ccf428772fc92de1dbbcd48462ca.webp",
         "alt": "下面两图运算得到上方塔尖的金字塔形式",
         "maxWidth": "22rem"
       },
@@ -1099,7 +1099,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/e8191c5011894194a85cf739581a70c1532d7bc4e21760461f01bbfc5010e60c.png",
+        "src": "assets/e8191c5011894194a85cf739581a70c1532d7bc4e21760461f01bbfc5010e60c.webp",
         "alt": "例12金字塔形式创新题干图",
         "maxWidth": "24rem"
       },
@@ -1108,7 +1108,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/2094c5c6e432ef953a08891b4931e79fb7af0fc9d2f3c0a28ac1cb0d0a5582f7.png",
+            "src": "assets/2094c5c6e432ef953a08891b4931e79fb7af0fc9d2f3c0a28ac1cb0d0a5582f7.webp",
             "alt": "例12选项A图形",
             "maxWidth": "6rem"
           }
@@ -1117,7 +1117,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/1912eae6b74429c390b3acdda07dca5a8a6578ce97ef68985e8cd2096a6e08b7.png",
+            "src": "assets/1912eae6b74429c390b3acdda07dca5a8a6578ce97ef68985e8cd2096a6e08b7.webp",
             "alt": "例12选项B图形",
             "maxWidth": "6rem"
           }
@@ -1126,7 +1126,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/f86b14e4afc2cc0ccdc0816d14b56b521a8005a9546ffab4bef3e5d381464c10.png",
+            "src": "assets/f86b14e4afc2cc0ccdc0816d14b56b521a8005a9546ffab4bef3e5d381464c10.webp",
             "alt": "例12选项C图形",
             "maxWidth": "6rem"
           }
@@ -1135,7 +1135,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/4931f0600b5f73013a83757ead6a1290e0235819ae3f9352b544672a8c530202.png",
+            "src": "assets/4931f0600b5f73013a83757ead6a1290e0235819ae3f9352b544672a8c530202.webp",
             "alt": "例12选项D图形",
             "maxWidth": "6rem"
           }
@@ -1247,7 +1247,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/8f1a5d1a6a424fdc79e9bf8caea95fef265f6583f00f0b384225044435237422.png",
+            "src": "assets/8f1a5d1a6a424fdc79e9bf8caea95fef265f6583f00f0b384225044435237422.webp",
             "alt": "例12完整过程图：沿金字塔对应位置验证第三列",
             "maxWidth": "22rem"
           }
@@ -1268,7 +1268,7 @@
       "questionId": 161,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/bb390b1ae385b2e7510100ad7bb6e8b86aae518b3eca370dbca54eb04adf58bb.png",
+        "src": "assets/bb390b1ae385b2e7510100ad7bb6e8b86aae518b3eca370dbca54eb04adf58bb.webp",
         "alt": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17 题干图",
         "maxWidth": "44rem"
       },
@@ -1277,7 +1277,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/45388574a9442248bb619f2e4a276277621cd7dae5955cd4a219887bd400e16d.png",
+            "src": "assets/45388574a9442248bb619f2e4a276277621cd7dae5955cd4a219887bd400e16d.webp",
             "alt": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17 选项 A",
             "maxWidth": "8.5rem"
           }
@@ -1286,7 +1286,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/51a28624fda7ae4ef2a1c79eb2874bdc40cd08a2899b0c7cdd10ba454ab61d2d.png",
+            "src": "assets/51a28624fda7ae4ef2a1c79eb2874bdc40cd08a2899b0c7cdd10ba454ab61d2d.webp",
             "alt": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17 选项 B",
             "maxWidth": "8.5rem"
           }
@@ -1295,7 +1295,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/fcd20e2d6973b9299c00f4c9b46f09fddf8a83ec3686d35917c985a7dde1c7a4.png",
+            "src": "assets/fcd20e2d6973b9299c00f4c9b46f09fddf8a83ec3686d35917c985a7dde1c7a4.webp",
             "alt": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17 选项 C",
             "maxWidth": "8.5rem"
           }
@@ -1304,7 +1304,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/3ea51d832c01d06e828de5ee7451343fb9c9467e45e91eda4cae56c4c04d9c66.png",
+            "src": "assets/3ea51d832c01d06e828de5ee7451343fb9c9467e45e91eda4cae56c4c04d9c66.webp",
             "alt": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17 选项 D",
             "maxWidth": "8.5rem"
           }
@@ -1376,7 +1376,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/65de0a83d007df1e42dcb51c2731f25d0432db780f04d107686f077a3290ac4d.png",
+            "src": "assets/65de0a83d007df1e42dcb51c2731f25d0432db780f04d107686f077a3290ac4d.webp",
             "alt": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17 解析图",
             "maxWidth": "30rem"
           }
@@ -1463,7 +1463,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/09b09ee0e621fec6db3639ecf7073ff62138f2735ccfd1e6fab0071753aaca13.png",
+                      "src": "assets/09b09ee0e621fec6db3639ecf7073ff62138f2735ccfd1e6fab0071753aaca13.webp",
                       "alt": "黑白运算串讲例9 外框创新完整题图",
                       "maxWidth": "23rem"
                     }
@@ -1490,7 +1490,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/fa37114a1ede4ada0d77f6873a0019e8177df2de48b1ad966f936309e67ce5ab.png",
+                      "src": "assets/fa37114a1ede4ada0d77f6873a0019e8177df2de48b1ad966f936309e67ce5ab.webp",
                       "alt": "黑白运算串讲例10 颜色创新完整题图",
                       "maxWidth": "28rem"
                     }
@@ -1517,7 +1517,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/7d890d7a4a5193549c9645c5964c17f1d6da52d4233a8de977b60391c0fb1d01.png",
+                      "src": "assets/7d890d7a4a5193549c9645c5964c17f1d6da52d4233a8de977b60391c0fb1d01.webp",
                       "alt": "黑白运算串讲例11 挖空完整题图",
                       "maxWidth": "28rem"
                     }
@@ -1544,7 +1544,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/b27da13f88c04e355af521c2733fb6fc8a49570f9a14a5bc5a4e8281019ff8bb.png",
+                      "src": "assets/b27da13f88c04e355af521c2733fb6fc8a49570f9a14a5bc5a4e8281019ff8bb.webp",
                       "alt": "黑白运算串讲例12 形式创新完整题图",
                       "maxWidth": "29rem"
                     }

@@ -364,7 +364,7 @@
     {
       "id": "xingshi-c6-p5-pdf-01",
       "type": "pdf-page",
-      "src": "assets/3ef07e8fd20cc92ff271743cdf769695fa3c5a04852b31f3693e62fe70f5fb09.jpg",
+      "src": "assets/3ef07e8fd20cc92ff271743cdf769695fa3c5a04852b31f3693e62fe70f5fb09.webp",
       "alt": "原稿 p.54：2023 山东、2017 国考",
       "pageNumber": 54,
       "sourceLabel": "原稿 PDF p.54（本册页脚 11）",
@@ -375,7 +375,7 @@
     {
       "id": "xingshi-c6-p5-pdf-02",
       "type": "pdf-page",
-      "src": "assets/c7ea7347984ba58380443a0d947bc60e058e212010cd0151d528e8c41be2888d.jpg",
+      "src": "assets/c7ea7347984ba58380443a0d947bc60e058e212010cd0151d528e8c41be2888d.webp",
       "alt": "原稿 p.55：2022 四川、2025 江苏",
       "pageNumber": 55,
       "sourceLabel": "原稿 PDF p.55（本册页脚 12）",

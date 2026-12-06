@@ -69,12 +69,12 @@
       "leftTitle": "横向求异",
       "rightTitle": "纵向求异",
       "leftMedia": {
-        "src": "assets/76a1a5eef58fac1031e311fa4976d268674966e18adfff6f58c2ae12ce1b3e95.png",
+        "src": "assets/76a1a5eef58fac1031e311fa4976d268674966e18adfff6f58c2ae12ce1b3e95.webp",
         "alt": "横向求异九宫格示例",
         "maxWidth": "15rem"
       },
       "rightMedia": {
-        "src": "assets/30cc0f7f901639982b264b5c5b2bcc9d6028cc8bda8d7867a09169218e2fe893.png",
+        "src": "assets/30cc0f7f901639982b264b5c5b2bcc9d6028cc8bda8d7867a09169218e2fe893.webp",
         "alt": "纵向求异九宫格示例",
         "maxWidth": "15rem"
       },
@@ -147,7 +147,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/f70b72e5b9c093101042930a1fb83288dd37167de3e0b87d301f178f51358f13.png",
+        "src": "assets/f70b72e5b9c093101042930a1fb83288dd37167de3e0b87d301f178f51358f13.webp",
         "alt": "例4题干图（不含选项）",
         "maxWidth": "20rem"
       },
@@ -156,7 +156,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/ba4e5f4583bbe3b3495f7e694691f73cef88d7fdbb16ec7696d597b275c48b62.png",
+            "src": "assets/ba4e5f4583bbe3b3495f7e694691f73cef88d7fdbb16ec7696d597b275c48b62.webp",
             "alt": "例4选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -165,7 +165,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/06d4f5edefa1eb99a4e4c77944d798c842723675cff226da4d8048c6d37847fa.png",
+            "src": "assets/06d4f5edefa1eb99a4e4c77944d798c842723675cff226da4d8048c6d37847fa.webp",
             "alt": "例4选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -174,7 +174,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/2560c2ffe16e0916bdaa7e093b3e9268ee87c1d9d11ec8cd06271001e0c7fa22.png",
+            "src": "assets/2560c2ffe16e0916bdaa7e093b3e9268ee87c1d9d11ec8cd06271001e0c7fa22.webp",
             "alt": "例4选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -183,7 +183,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/23b8ed50a0fe58869b6225723e1c382f5711f1934b772f8dd08230549c6f61a1.png",
+            "src": "assets/23b8ed50a0fe58869b6225723e1c382f5711f1934b772f8dd08230549c6f61a1.webp",
             "alt": "例4选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -263,7 +263,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/8e60df998ec9f077e6e69d1a97dad3f470925d1a05eced8c86c7ea17a797633d.png",
+            "src": "assets/8e60df998ec9f077e6e69d1a97dad3f470925d1a05eced8c86c7ea17a797633d.webp",
             "alt": "例4过程图：改看纵向并逐列求异",
             "maxWidth": "20rem"
           }
@@ -287,12 +287,12 @@
       "leftTitle": "一部分｜整体看",
       "rightTitle": "两部分｜拆开看",
       "leftMedia": {
-        "src": "assets/dee7eee95f922adbfc11bc2ecffde0282450ba63b9dba7e6395e4cc74806a028.png",
+        "src": "assets/dee7eee95f922adbfc11bc2ecffde0282450ba63b9dba7e6395e4cc74806a028.webp",
         "alt": "纯直线且连成一部分的原图",
         "maxWidth": "20rem"
       },
       "rightMedia": {
-        "src": "assets/81ba6ea37aa5c93d88379a3e7dcbf68206f559422aeca8d2dda4f3eedab01076.png",
+        "src": "assets/81ba6ea37aa5c93d88379a3e7dcbf68206f559422aeca8d2dda4f3eedab01076.webp",
         "alt": "曲线和直线被分成两部分的标记图",
         "maxWidth": "20rem"
       },
@@ -430,7 +430,7 @@
           ]
         ],
         "media": {
-          "src": "assets/8be46aca6d060d33361351745cd23d8d208a9aa5cc7293ab7796d78326cc2e42.png",
+          "src": "assets/8be46aca6d060d33361351745cd23d8d208a9aa5cc7293ab7796d78326cc2e42.webp",
           "alt": "曲线求异、直线求同后保留四条直线的结果图",
           "maxWidth": "20rem"
         }
@@ -450,7 +450,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/0d8a2a86ef626566097d4648102165bd38630072f23ba7956bd1bddc23785425.png",
+        "src": "assets/0d8a2a86ef626566097d4648102165bd38630072f23ba7956bd1bddc23785425.webp",
         "alt": "例5题干图（不含选项）",
         "maxWidth": "20rem"
       },
@@ -459,7 +459,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/c5470392f65f56e1b6fbaf4924fdc86a13289907ad2c30309830365873e6de8a.png",
+            "src": "assets/c5470392f65f56e1b6fbaf4924fdc86a13289907ad2c30309830365873e6de8a.webp",
             "alt": "例5选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -468,7 +468,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/d8dfaa71407768ffe33cda09eefb742985ea64883ab3b5da50a9d2e782e38042.png",
+            "src": "assets/d8dfaa71407768ffe33cda09eefb742985ea64883ab3b5da50a9d2e782e38042.webp",
             "alt": "例5选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -477,7 +477,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/279c9cb70c210b6779f638c7b0ef74d0af9919a5a83a08a8216ac0fabf5ec7f0.png",
+            "src": "assets/279c9cb70c210b6779f638c7b0ef74d0af9919a5a83a08a8216ac0fabf5ec7f0.webp",
             "alt": "例5选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -486,7 +486,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/0c71752d2a7e07f25fa85649113182286efd387f335c6206d0f6662609b92323.png",
+            "src": "assets/0c71752d2a7e07f25fa85649113182286efd387f335c6206d0f6662609b92323.webp",
             "alt": "例5选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -595,7 +595,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/d388d463a6b0f6ef1db86de8a94bcf7359a3884bec46d77f7e5a77ee323d28db.png",
+            "src": "assets/d388d463a6b0f6ef1db86de8a94bcf7359a3884bec46d77f7e5a77ee323d28db.webp",
             "alt": "例5过程图：线条求同、小球求异",
             "maxWidth": "20rem"
           }
@@ -694,7 +694,7 @@
           "columnSpan": "full",
           "tone": "warning",
           "embeddedMedia": {
-            "src": "assets/1be542109bb90b41f2b864ecec1ea363cf6e9f40f8cae0873df5812b26e25448.png",
+            "src": "assets/1be542109bb90b41f2b864ecec1ea363cf6e9f40f8cae0873df5812b26e25448.webp",
             "alt": "图几动四种判断关系脑图",
             "maxWidth": "52rem"
           },
@@ -784,7 +784,7 @@
           "layout": "media-top",
           "tone": "success",
           "embeddedMedia": {
-            "src": "assets/e7fed6086cfaaafff84c0a7f1a35b7c5f7058e92f96964b4f25ba78c2e11138c.png",
+            "src": "assets/e7fed6086cfaaafff84c0a7f1a35b7c5f7058e92f96964b4f25ba78c2e11138c.webp",
             "alt": "三角形和L形对应轮廓均已对齐的原图示例",
             "maxWidth": "22rem"
           },
@@ -852,7 +852,7 @@
           "layout": "media-top",
           "tone": "danger",
           "embeddedMedia": {
-            "src": "assets/4be9848ae65298593441b709e4bd99682b5b25fd7d7cd484b7a55f821626b87d.png",
+            "src": "assets/4be9848ae65298593441b709e4bd99682b5b25fd7d7cd484b7a55f821626b87d.webp",
             "alt": "三角形和L形对应轮廓均未对齐、需要旋转图3的原图示例",
             "maxWidth": "22rem"
           },
@@ -924,7 +924,7 @@
           "layout": "media-top",
           "tone": "info",
           "embeddedMedia": {
-            "src": "assets/db024c79c9c211f54cedd0bbbdfe2af88b0eb2185965ab64e6551c4bd2df6d5e.png",
+            "src": "assets/db024c79c9c211f54cedd0bbbdfe2af88b0eb2185965ab64e6551c4bd2df6d5e.webp",
             "alt": "只有L形轮廓对齐、需要旋转图1的原图示例",
             "maxWidth": "22rem"
           },
@@ -999,7 +999,7 @@
           "layout": "media-top",
           "tone": "info",
           "embeddedMedia": {
-            "src": "assets/8e6dd170f20e974a1b3c7c0fe0267dea0ebdce310bcb0743c0cef27179856677.png",
+            "src": "assets/8e6dd170f20e974a1b3c7c0fe0267dea0ebdce310bcb0743c0cef27179856677.webp",
             "alt": "只有三角形轮廓对齐、需要旋转图2的原图示例",
             "maxWidth": "22rem"
           },
@@ -1094,7 +1094,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/04be5d3433bbae9bcbcc2677c6f5cdd1a4815e2b1bb9dad8eb053eb5c0da7306.png",
+        "src": "assets/04be5d3433bbae9bcbcc2677c6f5cdd1a4815e2b1bb9dad8eb053eb5c0da7306.webp",
         "alt": "例6题干图（不含选项）",
         "maxWidth": "20rem"
       },
@@ -1103,7 +1103,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/fb28f4456164526e8b5540032564a7ee788fa0ed32ac57b1c1361564576da762.png",
+            "src": "assets/fb28f4456164526e8b5540032564a7ee788fa0ed32ac57b1c1361564576da762.webp",
             "alt": "例6选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -1112,7 +1112,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/629d2d6337c13de2b8cf30606cda78781690d5b9d66594bedba2b537724951bd.png",
+            "src": "assets/629d2d6337c13de2b8cf30606cda78781690d5b9d66594bedba2b537724951bd.webp",
             "alt": "例6选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -1121,7 +1121,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/97418f553b27c71df971e73ad7d8044de8678e9d7c472f7b8df95bf9664acfe3.png",
+            "src": "assets/97418f553b27c71df971e73ad7d8044de8678e9d7c472f7b8df95bf9664acfe3.webp",
             "alt": "例6选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -1130,7 +1130,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/33578fab5378bf0f05efc253097f24d4bab82258a21ed44e6bed962c0647c463.png",
+            "src": "assets/33578fab5378bf0f05efc253097f24d4bab82258a21ed44e6bed962c0647c463.webp",
             "alt": "例6选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -1338,7 +1338,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/8eb76f71cff7b3793c256103094082b7af41c591f41fa688a78d1ee17a49c1ce.png",
+            "src": "assets/8eb76f71cff7b3793c256103094082b7af41c591f41fa688a78d1ee17a49c1ce.webp",
             "alt": "例6完整逐行验证图：图1旋转后的三排图形、题干对应图与选项",
             "maxWidth": "20rem"
           }
@@ -1363,7 +1363,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/6a4e1a68f9e3ab7817315f4a8f9e14a8fac58f74eaf8a818be5a9e60806a287d.png",
+        "src": "assets/6a4e1a68f9e3ab7817315f4a8f9e14a8fac58f74eaf8a818be5a9e60806a287d.webp",
         "alt": "例7题干图（不含选项）",
         "maxWidth": "20rem"
       },
@@ -1372,7 +1372,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/a47fe75f64113c8ecc3f15ca17a6f0089ae2756a41aa5f1ca5a578a038f9b41f.png",
+            "src": "assets/a47fe75f64113c8ecc3f15ca17a6f0089ae2756a41aa5f1ca5a578a038f9b41f.webp",
             "alt": "例7选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -1381,7 +1381,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/4a3902ce2143d0b555d15a36e9edda8354fc51819be9b20f29008f7bcb0ddd08.png",
+            "src": "assets/4a3902ce2143d0b555d15a36e9edda8354fc51819be9b20f29008f7bcb0ddd08.webp",
             "alt": "例7选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -1390,7 +1390,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/5681659c1dac6a1c96f72b44d6c4628012aaadbeb7a71aeaef2c851d370a88e4.png",
+            "src": "assets/5681659c1dac6a1c96f72b44d6c4628012aaadbeb7a71aeaef2c851d370a88e4.webp",
             "alt": "例7选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -1399,7 +1399,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/89fa02f27ae0ab5bc131f2c5976eca307f0cb3ced401ffcef67333dad04f9704.png",
+            "src": "assets/89fa02f27ae0ab5bc131f2c5976eca307f0cb3ced401ffcef67333dad04f9704.webp",
             "alt": "例7选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -1576,7 +1576,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/5d91de62874cbdde89989331214d654f918b74307b41c576d030789f14041fe1.png",
+            "src": "assets/5d91de62874cbdde89989331214d654f918b74307b41c576d030789f14041fe1.webp",
             "alt": "例7过程图：转动图2后再求异",
             "maxWidth": "22rem"
           }
@@ -1601,7 +1601,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/69a8258e303b095332a9c3a93eb127df784c1663ce10a5707942407636115897.png",
+        "src": "assets/69a8258e303b095332a9c3a93eb127df784c1663ce10a5707942407636115897.webp",
         "alt": "例8题干图（不含选项）",
         "maxWidth": "20rem"
       },
@@ -1610,7 +1610,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/733fd2c44addc453b8afef0bc87058c7961615ece4a4464a90f65e209c329373.png",
+            "src": "assets/733fd2c44addc453b8afef0bc87058c7961615ece4a4464a90f65e209c329373.webp",
             "alt": "例8选项A图形",
             "maxWidth": "8.5rem"
           }
@@ -1619,7 +1619,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/b28cf77363b82f2266d66b9e04b74358aa306547e1c5e4af488a5fba840eb0ea.png",
+            "src": "assets/b28cf77363b82f2266d66b9e04b74358aa306547e1c5e4af488a5fba840eb0ea.webp",
             "alt": "例8选项B图形",
             "maxWidth": "8.5rem"
           }
@@ -1628,7 +1628,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/1d0081583eeeb308faed7f40b60bc9aa1cc7ac2e4baba6fc4484fdab4171d45a.png",
+            "src": "assets/1d0081583eeeb308faed7f40b60bc9aa1cc7ac2e4baba6fc4484fdab4171d45a.webp",
             "alt": "例8选项C图形",
             "maxWidth": "8.5rem"
           }
@@ -1637,7 +1637,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/82e7259c89c335af3877f498579d632228eb59425e9010591574f1275b9630fe.png",
+            "src": "assets/82e7259c89c335af3877f498579d632228eb59425e9010591574f1275b9630fe.webp",
             "alt": "例8选项D图形",
             "maxWidth": "8.5rem"
           }
@@ -1814,7 +1814,7 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/fe49fdc1451b99cc0bf85ca36f2c1e31a5e8770c7f6b0677663bc4d759d23d74.png",
+            "src": "assets/fe49fdc1451b99cc0bf85ca36f2c1e31a5e8770c7f6b0677663bc4d759d23d74.webp",
             "alt": "例8过程图：转动图3并排除选项",
             "maxWidth": "22rem"
           }
@@ -1869,7 +1869,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/3963f093dd8f889613020399f7e3cb91d418b0d587c89c6d7ec0dbb346219db4.png",
+                      "src": "assets/3963f093dd8f889613020399f7e3cb91d418b0d587c89c6d7ec0dbb346219db4.webp",
                       "alt": "例1相加原题",
                       "maxWidth": "18rem"
                     }
@@ -1894,7 +1894,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/70e84fc7ffdd571234d1eb49e6b4ba1a4746ca8f254032737f710d8e3a7ec5b8.png",
+                      "src": "assets/70e84fc7ffdd571234d1eb49e6b4ba1a4746ca8f254032737f710d8e3a7ec5b8.webp",
                       "alt": "例2求同原题",
                       "maxWidth": "17rem"
                     }
@@ -1919,7 +1919,7 @@
                   "detailPlacement": "map-bottom",
                   "media": [
                     {
-                      "src": "assets/5740802f1adbba3a377e8eb2fd70f9800bc9414dc0787cb10113cd64c88252c6.png",
+                      "src": "assets/5740802f1adbba3a377e8eb2fd70f9800bc9414dc0787cb10113cd64c88252c6.webp",
                       "alt": "例3求异原题",
                       "maxWidth": "29rem"
                     }
@@ -2038,7 +2038,7 @@
                               "detailPlacement": "map-bottom",
                               "media": [
                                 {
-                                  "src": "assets/57b450c372af604b182a5d988e1b602715fe61b3b4b97a07b7e4aa54eac79eff.png",
+                                  "src": "assets/57b450c372af604b182a5d988e1b602715fe61b3b4b97a07b7e4aa54eac79eff.webp",
                                   "alt": "例8图3动原题",
                                   "maxWidth": "16rem"
                                 }
@@ -2097,7 +2097,7 @@
                                   "detailPlacement": "map-bottom",
                                   "media": [
                                     {
-                                      "src": "assets/6af7c12bcb29512909d84851b0e6805f20b8ef0700d835a2b9982c453f283864.png",
+                                      "src": "assets/6af7c12bcb29512909d84851b0e6805f20b8ef0700d835a2b9982c453f283864.webp",
                                       "alt": "例7图2动原题",
                                       "maxWidth": "16rem"
                                     }
@@ -2139,7 +2139,7 @@
                                   "detailPlacement": "map-bottom",
                                   "media": [
                                     {
-                                      "src": "assets/8e5d48f08c93f199f87c3826743c63badb20fa296cbbf778d432ac68dc1c129b.png",
+                                      "src": "assets/8e5d48f08c93f199f87c3826743c63badb20fa296cbbf778d432ac68dc1c129b.webp",
                                       "alt": "例6图1动原题",
                                       "maxWidth": "16rem"
                                     }
@@ -2187,7 +2187,7 @@
                       "detailPlacement": "map-bottom",
                       "media": [
                         {
-                          "src": "assets/298733835ae100b9be2a7c152234f4d6ca6e05079e24f741cd426a7d7f64d7f9.png",
+                          "src": "assets/298733835ae100b9be2a7c152234f4d6ca6e05079e24f741cd426a7d7f64d7f9.webp",
                           "alt": "例4纵向规律原题",
                           "maxWidth": "17rem"
                         }
@@ -2219,7 +2219,7 @@
                       "detailPlacement": "map-bottom",
                       "media": [
                         {
-                          "src": "assets/c869afc68912936a63a0b9ca4a748f11227d925deff2a2ac27efb519dff8e675.png",
+                          "src": "assets/c869afc68912936a63a0b9ca4a748f11227d925deff2a2ac27efb519dff8e675.webp",
                           "alt": "例5拆分思维原题",
                           "maxWidth": "17rem"
                         }

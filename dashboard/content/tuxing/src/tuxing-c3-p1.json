@@ -104,7 +104,7 @@
         ]
       ],
       "embeddedMedia": {
-        "src": "assets/3963f093dd8f889613020399f7e3cb91d418b0d587c89c6d7ec0dbb346219db4.png",
+        "src": "assets/3963f093dd8f889613020399f7e3cb91d418b0d587c89c6d7ec0dbb346219db4.webp",
         "alt": "例1相加原题图",
         "maxWidth": "18rem"
       },
@@ -149,7 +149,7 @@
       ],
       "embeddedMediaItems": [
         {
-          "src": "assets/fd2fb4f611c31e35c857c56d327b5e690118994f2d38038ffb697f18ae1e3a02.png",
+          "src": "assets/fd2fb4f611c31e35c857c56d327b5e690118994f2d38038ffb697f18ae1e3a02.webp",
           "alt": "答疑2外框参与运算与直接保留示意",
           "maxWidth": "42rem"
         }
@@ -197,7 +197,7 @@
       ],
       "embeddedMediaItems": [
         {
-          "src": "assets/6157679bf82724241e74886b2fb4a9f1760bf26f62a125f6a9ac5cd0014593f1.png",
+          "src": "assets/6157679bf82724241e74886b2fb4a9f1760bf26f62a125f6a9ac5cd0014593f1.webp",
           "alt": "答疑3纯图示意：相加、求异、求同结果对照",
           "maxWidth": "18rem",
           "caption": [
@@ -229,7 +229,7 @@
           ]
         },
         {
-          "src": "assets/881357528a02d73e1e72f8f2fe7e14c6f7272d3bd1f68a0127da775f51ea5237.png",
+          "src": "assets/881357528a02d73e1e72f8f2fe7e14c6f7272d3bd1f68a0127da775f51ea5237.webp",
           "alt": "答疑3纯图示意：图3不动与图1动两种判断",
           "maxWidth": "18rem",
           "caption": [
@@ -253,7 +253,7 @@
           ]
         },
         {
-          "src": "assets/6599474f3b6fd7de4ba4d341c808d7b15ca7b6bda8746cd71faff4b560b8faa5.png",
+          "src": "assets/6599474f3b6fd7de4ba4d341c808d7b15ca7b6bda8746cd71faff4b560b8faa5.webp",
           "alt": "答疑3纯图示意：图3动与图2动两种判断",
           "maxWidth": "18rem",
           "caption": [
@@ -299,7 +299,7 @@
         {
           "layout": "media-right",
           "embeddedMedia": {
-            "src": "assets/88bcf93b9351067609f1bdfaf79e4d3fbb233b6bf43ff3ac9a190129889154b6.png",
+            "src": "assets/88bcf93b9351067609f1bdfaf79e4d3fbb233b6bf43ff3ac9a190129889154b6.webp",
             "alt": "3+3 思维导图：没有一样图案时优先进入属性规律",
             "maxWidth": "28rem"
           },
@@ -361,7 +361,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/94d01b94a7548df7f97c667b101b3e4d5bbc0c26fa5d4024d304113b130014a4.png",
+            "src": "assets/94d01b94a7548df7f97c667b101b3e4d5bbc0c26fa5d4024d304113b130014a4.webp",
             "alt": "属性规律入口：每幅图图案不同，进入三类属性考点",
             "maxWidth": "24rem"
           },
@@ -448,7 +448,7 @@
           ],
           {
             "media": {
-              "src": "assets/77c7f2d7cf59aee3050cbffa815703c8b3bc5c98c9f498d539d7c1ba74f09e55.png",
+              "src": "assets/77c7f2d7cf59aee3050cbffa815703c8b3bc5c98c9f498d539d7c1ba74f09e55.webp",
               "alt": "对称性图形信号：规则、美观的三组图形",
               "maxWidth": "16rem"
             },
@@ -476,7 +476,7 @@
           ],
           {
             "media": {
-              "src": "assets/bc9f1d48fba77d043308a9e0abb19a3785ff7cf35785aac7b7f05a6261a47c42.png",
+              "src": "assets/bc9f1d48fba77d043308a9e0abb19a3785ff7cf35785aac7b7f05a6261a47c42.webp",
               "alt": "曲直性图形信号：明显曲线的三组图形",
               "maxWidth": "16rem"
             },
@@ -504,7 +504,7 @@
           ],
           {
             "media": {
-              "src": "assets/9cc1cd1aede27326c9f1fc5030f5b5411f67477e68a7d9e933cdb25428ab5156.png",
+              "src": "assets/9cc1cd1aede27326c9f1fc5030f5b5411f67477e68a7d9e933cdb25428ab5156.webp",
               "alt": "开闭性图形信号：生活化图案的三组图形",
               "maxWidth": "16rem"
             },
@@ -546,7 +546,7 @@
           "layout": "media-right",
           "tone": "neutral",
           "embeddedMedia": {
-            "src": "assets/ae3b906e1d9f01446a24b0fd7e6b239d6c087259744f0047abf930baaa236731.png",
+            "src": "assets/ae3b906e1d9f01446a24b0fd7e6b239d6c087259744f0047abf930baaa236731.webp",
             "alt": "对称性高频入口：规则美观的图形信号",
             "maxWidth": "24rem"
           },
@@ -587,7 +587,7 @@
           "layout": "media-right",
           "tone": "neutral",
           "embeddedMedia": {
-            "src": "assets/e030ec1bf742d8bce1b65f199021f04942f0e085f3d3078e6100fe40a4550947.png",
+            "src": "assets/e030ec1bf742d8bce1b65f199021f04942f0e085f3d3078e6100fe40a4550947.webp",
             "alt": "对称性基础考点：轴对称、中心对称、轴+中心对称",
             "maxWidth": "26rem"
           },
@@ -652,7 +652,7 @@
                 ],
                 {
                   "media": {
-                    "src": "assets/b59130265cfb7fd4e8a59b7d683428bf7b2bef5a6fc3cc8eedf740de1d20de06.png",
+                    "src": "assets/b59130265cfb7fd4e8a59b7d683428bf7b2bef5a6fc3cc8eedf740de1d20de06.webp",
                     "alt": "轴对称图形区分方法：抓等腰元素判断左右或上下是否相等",
                     "maxWidth": "20rem"
                   }
@@ -679,7 +679,7 @@
                 ],
                 {
                   "media": {
-                    "src": "assets/b555254412cd59810a9edd28f3babd5d7437c7d8506a30a34c99ce3a82085145.png",
+                    "src": "assets/b555254412cd59810a9edd28f3babd5d7437c7d8506a30a34c99ce3a82085145.webp",
                     "alt": "中心对称图形区分方法：旋转180度后能回到本身",
                     "maxWidth": "20rem"
                   }
@@ -706,7 +706,7 @@
                 ],
                 {
                   "media": {
-                    "src": "assets/121440bd313d3b66407851f32486d5067e722ab4a37c0cec1e4350c2961db15d.png",
+                    "src": "assets/121440bd313d3b66407851f32486d5067e722ab4a37c0cec1e4350c2961db15d.webp",
                     "alt": "轴+中心对称图形区分方法：抓互相垂直的对称轴",
                     "maxWidth": "20rem"
                   }

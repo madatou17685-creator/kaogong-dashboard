@@ -536,7 +536,7 @@
     {
       "id": "shuliang-c6-p4-pdf-01",
       "type": "pdf-page",
-      "src": "assets/6df792bf05507786271d0f5cbb6783e1f09f43f0cb70810664e97bbc3c8ae074.jpg",
+      "src": "assets/6df792bf05507786271d0f5cbb6783e1f09f43f0cb70810664e97bbc3c8ae074.webp",
       "alt": "原稿 p.58：公交车、电车、小李提前出发",
       "pageNumber": 58,
       "sourceLabel": "原稿 p.58（第 6 讲 · 行程问题（二））",
@@ -547,7 +547,7 @@
     {
       "id": "shuliang-c6-p4-pdf-02",
       "type": "pdf-page",
-      "src": "assets/aaf68908fc63c47b6eb63bd2fb8b85ff70f778f92f08678d2bd4145cb3bb47d6.jpg",
+      "src": "assets/aaf68908fc63c47b6eb63bd2fb8b85ff70f778f92f08678d2bd4145cb3bb47d6.webp",
       "alt": "原稿 p.59：出租车追班车、换人坐车",
       "pageNumber": 59,
       "sourceLabel": "原稿 p.59（第 6 讲 · 行程问题（二））",
@@ -558,7 +558,7 @@
     {
       "id": "shuliang-c6-p4-pdf-03",
       "type": "pdf-page",
-      "src": "assets/9b4bd7c1d0e87aca79b3431ecb699909042f02ca24f3da535b3090933f428591.jpg",
+      "src": "assets/9b4bd7c1d0e87aca79b3431ecb699909042f02ca24f3da535b3090933f428591.webp",
       "alt": "原稿 p.60：两班学生、150 公里分组、南北校区",
       "pageNumber": 60,
       "sourceLabel": "原稿 p.60（第 6 讲 · 行程问题（二））",
@@ -569,7 +569,7 @@
     {
       "id": "shuliang-c6-p4-pdf-04",
       "type": "pdf-page",
-      "src": "assets/3f4aeeee86ca719e738596b63c236831b850d4c9930d25afd1bbef504b9cccdb.jpg",
+      "src": "assets/3f4aeeee86ca719e738596b63c236831b850d4c9930d25afd1bbef504b9cccdb.webp",
       "alt": "原稿 p.61：南北校区解析、步行距离比",
       "pageNumber": 61,
       "sourceLabel": "原稿 p.61（第 6 讲 · 行程问题（二））",

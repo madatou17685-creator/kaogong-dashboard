@@ -578,7 +578,7 @@
     {
       "id": "shuliang-c11-p3-pdf-01",
       "type": "pdf-page",
-      "src": "assets/a060ead9ef1cec3f83ced586ba8c16536f826772d23f4cb093c98ffb8af52c03.jpg",
+      "src": "assets/a060ead9ef1cec3f83ced586ba8c16536f826772d23f4cb093c98ffb8af52c03.webp",
       "alt": "原稿 p.113：五个圆涂色、8 区域最少颜色、9 级台阶",
       "pageNumber": 113,
       "sourceLabel": "原稿 p.113（第 11 讲 · 排列组合（三））",
@@ -589,7 +589,7 @@
     {
       "id": "shuliang-c11-p3-pdf-02",
       "type": "pdf-page",
-      "src": "assets/232257e0cb970572f94032f2c95433654db204c935e418c877cfbc507cc86bf9.jpg",
+      "src": "assets/232257e0cb970572f94032f2c95433654db204c935e418c877cfbc507cc86bf9.webp",
       "alt": "原稿 p.114：羊肉串递推、最短路径标数法",
       "pageNumber": 114,
       "sourceLabel": "原稿 p.114（第 11 讲 · 排列组合（三））",
@@ -600,7 +600,7 @@
     {
       "id": "shuliang-c11-p3-pdf-03",
       "type": "pdf-page",
-      "src": "assets/0e0b8a3d68af4bb8b0c35dfc8ea6ee545d8045864508f7095504f4062da0864a.jpg",
+      "src": "assets/0e0b8a3d68af4bb8b0c35dfc8ea6ee545d8045864508f7095504f4062da0864a.webp",
       "alt": "原稿 p.115：不规则路网解析、小赵上班路线",
       "pageNumber": 115,
       "sourceLabel": "原稿 p.115（第 11 讲 · 排列组合（三））",
@@ -611,7 +611,7 @@
     {
       "id": "shuliang-c11-p3-pdf-04",
       "type": "pdf-page",
-      "src": "assets/eb1d6451eac011d4cf16cdfb24fad3965f5cbf7935120cf2aee1593e6212e2f9.jpg",
+      "src": "assets/eb1d6451eac011d4cf16cdfb24fad3965f5cbf7935120cf2aee1593e6212e2f9.webp",
       "alt": "原稿 p.116：电缆经过丙地",
       "pageNumber": 116,
       "sourceLabel": "原稿 p.116（第 11 讲 · 排列组合（三））",

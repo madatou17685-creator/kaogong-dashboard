@@ -117,7 +117,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/e13a60b03ee8b6d5789cd104d0918f01281577d63c70c157c1f7683444138809.png",
+                "src": "assets/e13a60b03ee8b6d5789cd104d0918f01281577d63c70c157c1f7683444138809.webp",
                 "alt": "位置规律图案相同示意",
                 "maxWidth": "50%"
               }
@@ -161,7 +161,7 @@
             {
               "text": "",
               "media": {
-                "src": "assets/1d5866164a5b9eb2ff8fadbb19797ae7336f28e7e067c748f4f134735e220ca2.png",
+                "src": "assets/1d5866164a5b9eb2ff8fadbb19797ae7336f28e7e067c748f4f134735e220ca2.webp",
                 "alt": "重合导致数量减少示意",
                 "maxWidth": "50%"
               }
@@ -315,7 +315,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/9b1ee298425306684f30b30fa95228e3f5849117d7b3eb01b7b537caf1b5a920.png",
+                    "src": "assets/9b1ee298425306684f30b30fa95228e3f5849117d7b3eb01b7b537caf1b5a920.webp",
                     "alt": "直线平移示意",
                     "maxWidth": "50%"
                   }
@@ -366,7 +366,7 @@
                 {
                   "text": "",
                   "media": {
-                    "src": "assets/60b49307c374465821b859441b0d9bd940dcd2d0b606b49ceaade9ccaadae38b.png",
+                    "src": "assets/60b49307c374465821b859441b0d9bd940dcd2d0b606b49ceaade9ccaadae38b.webp",
                     "alt": "绕圈平移示意",
                     "maxWidth": "50%"
                   }
@@ -626,7 +626,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/bc280cbd05038c3cae171ef8d517baa6ed8a21bb78ac03caa7566dfeb4a982cb.png",
+                      "src": "assets/bc280cbd05038c3cae171ef8d517baa6ed8a21bb78ac03caa7566dfeb4a982cb.webp",
                       "alt": "9宫格载体示意",
                       "maxWidth": "50%"
                     }
@@ -663,7 +663,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/d194efb2f99cf99c11d85edd913058476f5bc28277b6f8e9f75e350817b2279f.png",
+                      "src": "assets/d194efb2f99cf99c11d85edd913058476f5bc28277b6f8e9f75e350817b2279f.webp",
                       "alt": "16宫格载体示意",
                       "maxWidth": "50%"
                     }
@@ -700,7 +700,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/3c767c8d56e6b49e046fb6b40ae44439ac354ba2c83961e9d58b28e370b16a5f.png",
+                      "src": "assets/3c767c8d56e6b49e046fb6b40ae44439ac354ba2c83961e9d58b28e370b16a5f.webp",
                       "alt": "25宫格载体示意",
                       "maxWidth": "50%"
                     }
@@ -737,7 +737,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/8e2840acfefb4d8364ed4c32b3eeed6dfddd489ef7615705cf2ac7fdc85af39a.png",
+                      "src": "assets/8e2840acfefb4d8364ed4c32b3eeed6dfddd489ef7615705cf2ac7fdc85af39a.webp",
                       "alt": "蜂窝类载体示意",
                       "maxWidth": "50%"
                     }
@@ -866,7 +866,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/9b1ee298425306684f30b30fa95228e3f5849117d7b3eb01b7b537caf1b5a920.png",
+                      "src": "assets/9b1ee298425306684f30b30fa95228e3f5849117d7b3eb01b7b537caf1b5a920.webp",
                       "alt": "直线运动示意",
                       "maxWidth": "84%"
                     }
@@ -896,7 +896,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/60b49307c374465821b859441b0d9bd940dcd2d0b606b49ceaade9ccaadae38b.png",
+                      "src": "assets/60b49307c374465821b859441b0d9bd940dcd2d0b606b49ceaade9ccaadae38b.webp",
                       "alt": "绕圈运动示意",
                       "maxWidth": "84%"
                     }
@@ -926,7 +926,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/888f2b20df73f121eba3fb04402126df2f76fe7ad46aa5e7a32bfbb92b7086a7.png",
+                      "src": "assets/888f2b20df73f121eba3fb04402126df2f76fe7ad46aa5e7a32bfbb92b7086a7.webp",
                       "alt": "单对象到多对象加密示意",
                       "maxWidth": "84%"
                     }
@@ -1040,7 +1040,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/95bd3411f318713fa90f4018ea7a9d8e7db599f4bf0c57edd3effc539515b1e4.png",
+                      "src": "assets/95bd3411f318713fa90f4018ea7a9d8e7db599f4bf0c57edd3effc539515b1e4.webp",
                       "alt": "九宫格双对象题面",
                       "maxWidth": "78%"
                     }
@@ -1102,7 +1102,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/c3e3c88d5a3a2598c32056a44f0cbff2d86e1fc7cdbedcbb8859e6849eef24c1.png",
+                      "src": "assets/c3e3c88d5a3a2598c32056a44f0cbff2d86e1fc7cdbedcbb8859e6849eef24c1.webp",
                       "alt": "圆的就近路径示意",
                       "maxWidth": "68%"
                     }
@@ -1112,7 +1112,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/ac80b2a44e1e989365d918437eb1c9a8d1469fe7c89bc85daafaaeab6ec0bb01.png",
+                      "src": "assets/ac80b2a44e1e989365d918437eb1c9a8d1469fe7c89bc85daafaaeab6ec0bb01.webp",
                       "alt": "九宫格绕圈远路和近路对比示意",
                       "maxWidth": "68%"
                     }
@@ -1201,7 +1201,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/c3e3c88d5a3a2598c32056a44f0cbff2d86e1fc7cdbedcbb8859e6849eef24c1.png",
+                      "src": "assets/c3e3c88d5a3a2598c32056a44f0cbff2d86e1fc7cdbedcbb8859e6849eef24c1.webp",
                       "alt": "圆的就近路径示意",
                       "maxWidth": "62%"
                     }
@@ -1238,7 +1238,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/95bd3411f318713fa90f4018ea7a9d8e7db599f4bf0c57edd3effc539515b1e4.png",
+                      "src": "assets/95bd3411f318713fa90f4018ea7a9d8e7db599f4bf0c57edd3effc539515b1e4.webp",
                       "alt": "九宫格双对象题面",
                       "maxWidth": "62%"
                     }
@@ -1329,7 +1329,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/4123b63f3657bf98cf7098621d5e2b075591b520e07abe95c01390fca5dbb6a3.png",
+        "src": "assets/4123b63f3657bf98cf7098621d5e2b075591b520e07abe95c01390fca5dbb6a3.webp",
         "alt": "例题1题图：九宫格中黑点和黑块分别移动",
         "maxWidth": "44rem"
       },
@@ -1338,7 +1338,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/d9e9181c0a61d5d69c1ee54492c96f8c95c6a123263362c25661d6e25a99e130.png",
+            "src": "assets/d9e9181c0a61d5d69c1ee54492c96f8c95c6a123263362c25661d6e25a99e130.webp",
             "alt": "例题1选项A图形",
             "maxWidth": "7rem"
           }
@@ -1347,7 +1347,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/311173b6c6740726fcfa2b8b39efadb6a7b3b8870f4ffe08f848ccbd1483e068.png",
+            "src": "assets/311173b6c6740726fcfa2b8b39efadb6a7b3b8870f4ffe08f848ccbd1483e068.webp",
             "alt": "例题1选项B图形",
             "maxWidth": "7rem"
           }
@@ -1356,7 +1356,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/302206b638fa512ff2a9d74d45f89132e8b12ea93d512af14287ee01fac3b404.png",
+            "src": "assets/302206b638fa512ff2a9d74d45f89132e8b12ea93d512af14287ee01fac3b404.webp",
             "alt": "例题1选项C图形",
             "maxWidth": "7rem"
           }
@@ -1365,7 +1365,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/9114c20b84b9402e376c7109b747f0bd771de1ebb4db71a56536a5442a6b3e73.png",
+            "src": "assets/9114c20b84b9402e376c7109b747f0bd771de1ebb4db71a56536a5442a6b3e73.webp",
             "alt": "例题1选项D图形",
             "maxWidth": "7rem"
           }
@@ -1569,7 +1569,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/2f05aad7cdb9efe4eff2c0da8107b9fc05aa57229bd5ea4db3f900acc7faf0e4.png",
+                      "src": "assets/2f05aad7cdb9efe4eff2c0da8107b9fc05aa57229bd5ea4db3f900acc7faf0e4.webp",
                       "alt": "圆和三角形容易区分的九宫格序列",
                       "maxWidth": "92%"
                     }
@@ -1579,7 +1579,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/efcbb80ce2dc46a4322128d2cb5c92a5e99c3744052cee4e29743343696341cd.png",
+                      "src": "assets/efcbb80ce2dc46a4322128d2cb5c92a5e99c3744052cee4e29743343696341cd.webp",
                       "alt": "两个相同黑块构成的双胞胎题型序列",
                       "maxWidth": "92%"
                     }
@@ -1636,7 +1636,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/9f14f36b8537ef4afb4d111e61b8134cc5a8ac67171dc92374cedb2963f14ecf.png",
+                      "src": "assets/9f14f36b8537ef4afb4d111e61b8134cc5a8ac67171dc92374cedb2963f14ecf.webp",
                       "alt": "双胞胎题型先给第一幅图标记1和2",
                       "maxWidth": "92%"
                     }
@@ -1722,7 +1722,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/e95668857cf1727c1443df0e6e63ead35e70ce9e15390e5269dc9f3aaff6458c.png",
+        "src": "assets/e95668857cf1727c1443df0e6e63ead35e70ce9e15390e5269dc9f3aaff6458c.webp",
         "alt": "例题2题图：两个相同黑球在九宫格中移动",
         "maxWidth": "44rem"
       },
@@ -1731,7 +1731,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/3b25ac18a1e9c9212a4b583f8e5fed8f1d679809d761e6b590574f1109d412b5.png",
+            "src": "assets/3b25ac18a1e9c9212a4b583f8e5fed8f1d679809d761e6b590574f1109d412b5.webp",
             "alt": "例题2选项A图形",
             "maxWidth": "7rem"
           }
@@ -1740,7 +1740,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/9f7b2c516be628578c0a2a1344e51a6fd15f80c63f50291f2aa082eb4310abb6.png",
+            "src": "assets/9f7b2c516be628578c0a2a1344e51a6fd15f80c63f50291f2aa082eb4310abb6.webp",
             "alt": "例题2选项B图形",
             "maxWidth": "7rem"
           }
@@ -1749,7 +1749,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/302ef0d7d35591197d9af9a0c8928b4c75b12f7bc5e6176d0e28128f8cdfee26.png",
+            "src": "assets/302ef0d7d35591197d9af9a0c8928b4c75b12f7bc5e6176d0e28128f8cdfee26.webp",
             "alt": "例题2选项C图形",
             "maxWidth": "7rem"
           }
@@ -1758,7 +1758,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ab84497bcf89f9bf6493ddfbdf0377d0223151403360aefb8cc9156c9d4a49b3.png",
+            "src": "assets/ab84497bcf89f9bf6493ddfbdf0377d0223151403360aefb8cc9156c9d4a49b3.webp",
             "alt": "例题2选项D图形",
             "maxWidth": "7rem"
           }
@@ -1917,7 +1917,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/2e7e0be33b3f761a12c6052068fc7be56f69ee82070c09fe5e15f2edd79918af.png",
+            "src": "assets/2e7e0be33b3f761a12c6052068fc7be56f69ee82070c09fe5e15f2edd79918af.webp",
             "alt": "例题2第一幅图给两个黑球标记1和2",
             "maxWidth": "28rem"
           },
@@ -1944,7 +1944,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/8a8555f75bd1aee93429f86e40b80eeab228c49a140724d4629756e552104b97.png",
+            "src": "assets/8a8555f75bd1aee93429f86e40b80eeab228c49a140724d4629756e552104b97.webp",
             "alt": "例题2标出第二幅图中2号黑球的位置",
             "maxWidth": "28rem"
           },
@@ -1978,7 +1978,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/eb347cd2c8b71fa97088d603a9ebfffb5c0964e8faad8cad63b45da5f00ea4fc.png",
+            "src": "assets/eb347cd2c8b71fa97088d603a9ebfffb5c0964e8faad8cad63b45da5f00ea4fc.webp",
             "alt": "例题2完整标记过程：2号逆时针移动3格，最终1号和2号重叠到A",
             "maxWidth": "36rem"
           },
@@ -2057,7 +2057,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/20fcfd173dbca0f0d5714b9564f7e3d0767089d2ead003bcdb6be8ca7e83ffa4.png",
+            "src": "assets/20fcfd173dbca0f0d5714b9564f7e3d0767089d2ead003bcdb6be8ca7e83ffa4.webp",
             "alt": "多胞胎题型示意：多个相同黑块同时移动",
             "maxWidth": "42rem"
           }
@@ -2074,7 +2074,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/a352dfe831f7a003e01bee7cba1926f615bf6e955e37d79acdab99f2026a78b5.png",
+            "src": "assets/a352dfe831f7a003e01bee7cba1926f615bf6e955e37d79acdab99f2026a78b5.webp",
             "alt": "多胞胎题型示意：黑块增加后要找方向和走到头",
             "maxWidth": "28rem"
           }
@@ -2101,7 +2101,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/8a8d5cb0d7ab78b59c60455a79626ab25ab1b7abb3e71c72934262b19370c2fe.png",
+                      "src": "assets/8a8d5cb0d7ab78b59c60455a79626ab25ab1b7abb3e71c72934262b19370c2fe.webp",
                       "alt": "横向黑块数量相同则考虑横向运动",
                       "maxWidth": "92%"
                     }
@@ -2111,7 +2111,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/6de8603a262eb8fea65eb42c98a5a1feda471762ff2ca79dacd57b08c1a70cf7.png",
+                      "src": "assets/6de8603a262eb8fea65eb42c98a5a1feda471762ff2ca79dacd57b08c1a70cf7.webp",
                       "alt": "纵向黑块数量相同则考虑纵向运动",
                       "maxWidth": "92%"
                     }
@@ -2200,7 +2200,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/18ba7e711a07e0094421bd0f903b0008b75b197b33c34b5304c0e33b479e2d63.png",
+                      "src": "assets/18ba7e711a07e0094421bd0f903b0008b75b197b33c34b5304c0e33b479e2d63.webp",
                       "alt": "走到头后回到开头的循环走示意",
                       "maxWidth": "92%"
                     }
@@ -2210,7 +2210,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/7aa592f1f88e45473652f2634b069a374a3731ed7f1bd1f862b65d4ca9ca2c4c.png",
+                      "src": "assets/7aa592f1f88e45473652f2634b069a374a3731ed7f1bd1f862b65d4ca9ca2c4c.webp",
                       "alt": "走到头后回到上一个位置的反弹走示意",
                       "maxWidth": "92%"
                     }
@@ -2220,7 +2220,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/c03c95ace5729ca15afa53193095ded5cbcf21e8a1e6ae6216cf6e355ba7380b.png",
+                      "src": "assets/c03c95ace5729ca15afa53193095ded5cbcf21e8a1e6ae6216cf6e355ba7380b.webp",
                       "alt": "走到头后去下一排的示意",
                       "maxWidth": "92%"
                     }
@@ -2286,7 +2286,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/95fe62e363a17b20eb8c6d123e727a55b5474088c3566488de7fce3b71bed682.png",
+        "src": "assets/95fe62e363a17b20eb8c6d123e727a55b5474088c3566488de7fce3b71bed682.webp",
         "alt": "例题3题图：两组图中多个黑块移动",
         "maxWidth": "42rem"
       },
@@ -2295,7 +2295,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/be973f018edb9094fd88b858860e1e934d09f3783afce496ef1553892b38d710.png",
+            "src": "assets/be973f018edb9094fd88b858860e1e934d09f3783afce496ef1553892b38d710.webp",
             "alt": "例题3选项A图形",
             "maxWidth": "7rem"
           }
@@ -2304,7 +2304,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/61db014475c446fd86021e3e2bcaadea4f9137063603e2bff37c735ed47a42f0.png",
+            "src": "assets/61db014475c446fd86021e3e2bcaadea4f9137063603e2bff37c735ed47a42f0.webp",
             "alt": "例题3选项B图形",
             "maxWidth": "7rem"
           }
@@ -2313,7 +2313,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/3e0c81e63a1804cfa59f310432e057c27f7ab067eb576775172cdb0bd14f06a5.png",
+            "src": "assets/3e0c81e63a1804cfa59f310432e057c27f7ab067eb576775172cdb0bd14f06a5.webp",
             "alt": "例题3选项C图形",
             "maxWidth": "7rem"
           }
@@ -2322,7 +2322,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/8158823b7421f36bcd04e8ccd261f9754c5c26d5d862bb1aef103b19a8438c3d.png",
+            "src": "assets/8158823b7421f36bcd04e8ccd261f9754c5c26d5d862bb1aef103b19a8438c3d.webp",
             "alt": "例题3选项D图形",
             "maxWidth": "7rem"
           }
@@ -2531,7 +2531,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/4c0e0693d69e4c9baf9cdcd6aa1f4dd0b9a136ccf59529f5d8877f691da74c5a.png",
+            "src": "assets/4c0e0693d69e4c9baf9cdcd6aa1f4dd0b9a136ccf59529f5d8877f691da74c5a.webp",
             "alt": "例题3左组横向数量不一致，横向不成立",
             "maxWidth": "20rem"
           },
@@ -2574,7 +2574,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/4613beb81dd2fb2212835088470931c0768bb8856af6c479a31dbf4247a56198.png",
+            "src": "assets/4613beb81dd2fb2212835088470931c0768bb8856af6c479a31dbf4247a56198.webp",
             "alt": "例题3左组按列数量确定纵向运动",
             "maxWidth": "20rem"
           },
@@ -2617,7 +2617,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/8e42b14e0e09b38a77c88ad7f129532686991b2eabd767a8d08c7ddfb3da3d41.png",
+            "src": "assets/8e42b14e0e09b38a77c88ad7f129532686991b2eabd767a8d08c7ddfb3da3d41.webp",
             "alt": "例题3右组承接左组纵向循环规律的完整过程",
             "maxWidth": "20rem"
           },
@@ -2653,7 +2653,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/87b835cd4f1a67df036e1942196cc0fe3ece691160795dddf0e56414342dbae7.png",
+            "src": "assets/87b835cd4f1a67df036e1942196cc0fe3ece691160795dddf0e56414342dbae7.webp",
             "alt": "例题3圈出对应位置对比，B和D位置对不上",
             "maxWidth": "20rem"
           },
@@ -2689,7 +2689,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/66404d849611351bc941cfb957457a1ce09fb6cd6fc51115edf238de787c4bf3.png",
+            "src": "assets/66404d849611351bc941cfb957457a1ce09fb6cd6fc51115edf238de787c4bf3.webp",
             "alt": "例题3对比A和C，第二列黑块循环到最下面",
             "maxWidth": "20rem"
           },
@@ -2808,7 +2808,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/189e53ac9b8673f8a9f7a08813b958c84fd402d0f6de88a50b9cbd9f8c069399.png",
+                      "src": "assets/189e53ac9b8673f8a9f7a08813b958c84fd402d0f6de88a50b9cbd9f8c069399.webp",
                       "alt": "九宫格加密到16宫格的对比示意",
                       "maxWidth": "92%"
                     }
@@ -2818,7 +2818,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/fea667c5edd351d999abf32d89cf3f486c45d367abad743cf5aac26fec337916.png",
+                      "src": "assets/fea667c5edd351d999abf32d89cf3f486c45d367abad743cf5aac26fec337916.webp",
                       "alt": "16宫格内外分开运动示意",
                       "maxWidth": "92%"
                     }
@@ -2888,7 +2888,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/42846f58b222855f85d9e7392e8b505041658cc07ae5eb36fa2678ecf96de753.png",
+            "src": "assets/42846f58b222855f85d9e7392e8b505041658cc07ae5eb36fa2678ecf96de753.webp",
             "alt": "16宫格加密后的题面示意",
             "maxWidth": "40rem"
           }
@@ -2910,7 +2910,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/39c9556e9e1a3b3815f087045a1bb9e2b924e38689e368838cbb9f7152b4d863.png",
+        "src": "assets/39c9556e9e1a3b3815f087045a1bb9e2b924e38689e368838cbb9f7152b4d863.webp",
         "alt": "例题4题干图：16宫格中五角星和交叉图形移动",
         "maxWidth": "48rem"
       },
@@ -2919,7 +2919,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/4796f706c3fca1f39fe0a3c21813f7e5ade9db24c06cb4c824b6d9b844e197d5.png",
+            "src": "assets/4796f706c3fca1f39fe0a3c21813f7e5ade9db24c06cb4c824b6d9b844e197d5.webp",
             "alt": "例题4选项A图形",
             "maxWidth": "8.5rem",
             "maxHeight": "9rem"
@@ -2929,7 +2929,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/a46ba7a99b6a8d7e5f5bab79e13ced054a7ac1494aa0605bdad44db49d8d1455.png",
+            "src": "assets/a46ba7a99b6a8d7e5f5bab79e13ced054a7ac1494aa0605bdad44db49d8d1455.webp",
             "alt": "例题4选项B图形",
             "maxWidth": "8.5rem",
             "maxHeight": "9rem"
@@ -2939,7 +2939,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/0902a83a906a85b2100fdfdfd7673d642458330ce43efa6a4713253a85e9eef8.png",
+            "src": "assets/0902a83a906a85b2100fdfdfd7673d642458330ce43efa6a4713253a85e9eef8.webp",
             "alt": "例题4选项C图形",
             "maxWidth": "8.5rem",
             "maxHeight": "9rem"
@@ -2949,7 +2949,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/c590dbd6ab83cd4d72f3f7347f9a31272f4561b03473076d5932d8d1fd7ac867.png",
+            "src": "assets/c590dbd6ab83cd4d72f3f7347f9a31272f4561b03473076d5932d8d1fd7ac867.webp",
             "alt": "例题4选项D图形",
             "maxWidth": "8.5rem",
             "maxHeight": "9rem"
@@ -3142,7 +3142,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/daed21a56df40315b643fb2394081322a42186b6002eb7a985d112245e8337b0.png",
+            "src": "assets/daed21a56df40315b643fb2394081322a42186b6002eb7a985d112245e8337b0.webp",
             "alt": "例题4橙框标出16宫格内部区域",
             "maxWidth": "34rem"
           },
@@ -3176,7 +3176,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/257c8014a55ce0d04938f263054565c1921bf64493bd4e0a15c68a194b1c5489.png",
+            "src": "assets/257c8014a55ce0d04938f263054565c1921bf64493bd4e0a15c68a194b1c5489.webp",
             "alt": "例题4红框标出外圈交叉的运动轨迹",
             "maxWidth": "34rem"
           },
@@ -3231,7 +3231,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/8ac14bb74782dcb229d3a38fc63410e739e07ce81f67178cff2b4dfb5e1defae.png",
+            "src": "assets/8ac14bb74782dcb229d3a38fc63410e739e07ce81f67178cff2b4dfb5e1defae.webp",
             "alt": "例题4绿色框标出五角星相对距离并圈出C选项",
             "maxWidth": "34rem"
           },
@@ -3373,7 +3373,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/8ae06f363e5295cff2a4790befb4b8e2de8f1c9fbd9d30960638df5e0c661da0.png",
+                      "src": "assets/8ae06f363e5295cff2a4790befb4b8e2de8f1c9fbd9d30960638df5e0c661da0.webp",
                       "alt": "16宫格内部无规律时考虑常规平移",
                       "maxWidth": "92%"
                     }
@@ -3383,7 +3383,7 @@
                   {
                     "text": "",
                     "media": {
-                      "src": "assets/f50081e59b135c73228a8b9881b1c72dbf8c55a82874d95e40b7b82df0028581.png",
+                      "src": "assets/f50081e59b135c73228a8b9881b1c72dbf8c55a82874d95e40b7b82df0028581.webp",
                       "alt": "16宫格内部有规律时考虑内外分开",
                       "maxWidth": "92%"
                     }

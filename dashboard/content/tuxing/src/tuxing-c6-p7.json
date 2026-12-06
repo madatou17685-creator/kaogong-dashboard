@@ -210,7 +210,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/8aefd0693ba9b2000ee63dbe580469c037311e8d5f3b40706a143cf5afd49d16.png",
+        "src": "assets/8aefd0693ba9b2000ee63dbe580469c037311e8d5f3b40706a143cf5afd49d16.webp",
         "alt": "例1 平面拼合 · 讲义印98/笔记P87 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -218,7 +218,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/4b8588b3cb464563d04bb308ab022e80992d4158c898ab377816fa65ba6a772f.png",
+            "src": "assets/4b8588b3cb464563d04bb308ab022e80992d4158c898ab377816fa65ba6a772f.webp",
             "alt": "例1 平面拼合 · 讲义印98/笔记P87 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -226,7 +226,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/2aba0c1ae7dab14004bb3c406254078f6e6a8b53ad90799948bca33916c557b1.png",
+            "src": "assets/2aba0c1ae7dab14004bb3c406254078f6e6a8b53ad90799948bca33916c557b1.webp",
             "alt": "例1 平面拼合 · 讲义印98/笔记P87 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -234,7 +234,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/0d61c66328a4eb213b05bda6befe7b20f5939aea045267786a3454134f25fb08.png",
+            "src": "assets/0d61c66328a4eb213b05bda6befe7b20f5939aea045267786a3454134f25fb08.webp",
             "alt": "例1 平面拼合 · 讲义印98/笔记P87 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -242,7 +242,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/410a65b3b933628458fcfbd6450155268a74f4c7e68bafc0271f484139693366.png",
+            "src": "assets/410a65b3b933628458fcfbd6450155268a74f4c7e68bafc0271f484139693366.webp",
             "alt": "例1 平面拼合 · 讲义印98/笔记P87 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -384,7 +384,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/f438b36897485bc649a8ab6c98726da0b206ef4f6817195df9e9dc3f081b09c6.png",
+        "src": "assets/f438b36897485bc649a8ab6c98726da0b206ef4f6817195df9e9dc3f081b09c6.webp",
         "alt": "例2 平面拼合 · 讲义印99/笔记P87 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -392,7 +392,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/b0d5f36dfcac23462bfeb3de536777cb0fefea659e31d6487bc95acfa4c0422e.png",
+            "src": "assets/b0d5f36dfcac23462bfeb3de536777cb0fefea659e31d6487bc95acfa4c0422e.webp",
             "alt": "例2 平面拼合 · 讲义印99/笔记P87 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -400,7 +400,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/01f4b2a6db70ffa44fbfb29dfb288f9da58459b6871ea0a8939755a05f81828a.png",
+            "src": "assets/01f4b2a6db70ffa44fbfb29dfb288f9da58459b6871ea0a8939755a05f81828a.webp",
             "alt": "例2 平面拼合 · 讲义印99/笔记P87 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -408,7 +408,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/6fbd7834f5b1696be643650a1cf1da71464f43434aea1d5f890f6c6914c99554.png",
+            "src": "assets/6fbd7834f5b1696be643650a1cf1da71464f43434aea1d5f890f6c6914c99554.webp",
             "alt": "例2 平面拼合 · 讲义印99/笔记P87 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -416,7 +416,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/9d68af13783ea9622a1af6f0c4470d12865e608169ce4c760558354299623bcf.png",
+            "src": "assets/9d68af13783ea9622a1af6f0c4470d12865e608169ce4c760558354299623bcf.webp",
             "alt": "例2 平面拼合 · 讲义印99/笔记P87 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -558,7 +558,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/05cead8d1b3d862ed02f5e2b16d6d2365e8d39c8214215e47d02daa0349b067c.png",
+        "src": "assets/05cead8d1b3d862ed02f5e2b16d6d2365e8d39c8214215e47d02daa0349b067c.webp",
         "alt": "例3 平面拼合 · 讲义印99/笔记P88 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -566,7 +566,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/8a5a565bedb36fd984fe79429772dfedc76ef814aff34572b16e823140ecbe83.png",
+            "src": "assets/8a5a565bedb36fd984fe79429772dfedc76ef814aff34572b16e823140ecbe83.webp",
             "alt": "例3 平面拼合 · 讲义印99/笔记P88 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -574,7 +574,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/8be2e7ce1596f5ff7bf6f713cfc81814b1da2cf320e582afc1cdcc193c455075.png",
+            "src": "assets/8be2e7ce1596f5ff7bf6f713cfc81814b1da2cf320e582afc1cdcc193c455075.webp",
             "alt": "例3 平面拼合 · 讲义印99/笔记P88 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -582,7 +582,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/3b76c445fb2a4f6400cf10dc2f95ceffae8c16f7eaac3adf6b15c6604d2e97f4.png",
+            "src": "assets/3b76c445fb2a4f6400cf10dc2f95ceffae8c16f7eaac3adf6b15c6604d2e97f4.webp",
             "alt": "例3 平面拼合 · 讲义印99/笔记P88 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -590,7 +590,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/d5228fb6fbe7112463328a0cbbed4589e75d98a0dda4111308a49ac419a8f2c7.png",
+            "src": "assets/d5228fb6fbe7112463328a0cbbed4589e75d98a0dda4111308a49ac419a8f2c7.webp",
             "alt": "例3 平面拼合 · 讲义印99/笔记P88 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -732,7 +732,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/6932886100f04104cc1613b5452718abb687e068ca4f9063395b26db5e5cda39.png",
+        "src": "assets/6932886100f04104cc1613b5452718abb687e068ca4f9063395b26db5e5cda39.webp",
         "alt": "例4 平面拼合 · 讲义印99/笔记P88 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -740,7 +740,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/8f7a68ac88eb991217688d7827c4c9a474abfdfd6ef1cd9c378d0c6e7a990493.png",
+            "src": "assets/8f7a68ac88eb991217688d7827c4c9a474abfdfd6ef1cd9c378d0c6e7a990493.webp",
             "alt": "例4 平面拼合 · 讲义印99/笔记P88 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -748,7 +748,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/22146500de0bec534044db405d55a91b7bd56d87f160d2de4d4cc74224da6e4f.png",
+            "src": "assets/22146500de0bec534044db405d55a91b7bd56d87f160d2de4d4cc74224da6e4f.webp",
             "alt": "例4 平面拼合 · 讲义印99/笔记P88 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -756,7 +756,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/4a29d09baf332e9bf428b3eb042bd5a14f436066af08be31268e3c24935078e0.png",
+            "src": "assets/4a29d09baf332e9bf428b3eb042bd5a14f436066af08be31268e3c24935078e0.webp",
             "alt": "例4 平面拼合 · 讲义印99/笔记P88 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -764,7 +764,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/de587ca7f16a5ba0794a23f042d4c6edb3d301a890be1b261004f741b8064b80.png",
+            "src": "assets/de587ca7f16a5ba0794a23f042d4c6edb3d301a890be1b261004f741b8064b80.webp",
             "alt": "例4 平面拼合 · 讲义印99/笔记P88 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -906,7 +906,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/156a949fb7ab3d32384d498985de2164bfbf03a048262341f97a9394cabc119d.png",
+        "src": "assets/156a949fb7ab3d32384d498985de2164bfbf03a048262341f97a9394cabc119d.webp",
         "alt": "例5 平面拼合 · 讲义印100/笔记P89 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -914,7 +914,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/06c75293ae038e8940c767e530fe37acc93b2f3f959fc66b87f19b2ec7364070.png",
+            "src": "assets/06c75293ae038e8940c767e530fe37acc93b2f3f959fc66b87f19b2ec7364070.webp",
             "alt": "例5 平面拼合 · 讲义印100/笔记P89 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -922,7 +922,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/77b3444fe88db3156d53c0b35c75469eeb7372ce5a61904f1a4cfa712c9162bb.png",
+            "src": "assets/77b3444fe88db3156d53c0b35c75469eeb7372ce5a61904f1a4cfa712c9162bb.webp",
             "alt": "例5 平面拼合 · 讲义印100/笔记P89 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -930,7 +930,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/dd14c74ba89bbeada8a31fd62fec6f274f94f8a75c0afb9cbec3157ef2caa8f9.png",
+            "src": "assets/dd14c74ba89bbeada8a31fd62fec6f274f94f8a75c0afb9cbec3157ef2caa8f9.webp",
             "alt": "例5 平面拼合 · 讲义印100/笔记P89 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -938,7 +938,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/7956973353976351ab27b88691e799ecab2205682143f722ecfd28add3f71be3.png",
+            "src": "assets/7956973353976351ab27b88691e799ecab2205682143f722ecfd28add3f71be3.webp",
             "alt": "例5 平面拼合 · 讲义印100/笔记P89 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1080,7 +1080,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/5c3170a394bc6356e3e3aa6abc2cfa90f15162d883388b00c70222672d71cfa1.png",
+        "src": "assets/5c3170a394bc6356e3e3aa6abc2cfa90f15162d883388b00c70222672d71cfa1.webp",
         "alt": "例6 平面拼合 · 讲义印100/笔记P89 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1088,7 +1088,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/6aae8a44861669d1b7eac63ff6326e1213a85b2ac3ca6d2fe2211a7927de5ef9.png",
+            "src": "assets/6aae8a44861669d1b7eac63ff6326e1213a85b2ac3ca6d2fe2211a7927de5ef9.webp",
             "alt": "例6 平面拼合 · 讲义印100/笔记P89 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1096,7 +1096,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/4abf24be4dcab434fde80b78a7fa9e588500c22fb7b31b0ef803afdf5bba2a45.png",
+            "src": "assets/4abf24be4dcab434fde80b78a7fa9e588500c22fb7b31b0ef803afdf5bba2a45.webp",
             "alt": "例6 平面拼合 · 讲义印100/笔记P89 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1104,7 +1104,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/3f04ad7ae8eac6d1480ffae9b65942a3d8e22fb54eedcd52dded761f31322cdd.png",
+            "src": "assets/3f04ad7ae8eac6d1480ffae9b65942a3d8e22fb54eedcd52dded761f31322cdd.webp",
             "alt": "例6 平面拼合 · 讲义印100/笔记P89 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1112,7 +1112,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/f6ee7bca6e8c8cacee1284068b901568f88bec82c8e87e3937f13289f734757e.png",
+            "src": "assets/f6ee7bca6e8c8cacee1284068b901568f88bec82c8e87e3937f13289f734757e.webp",
             "alt": "例6 平面拼合 · 讲义印100/笔记P89 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1254,7 +1254,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/06690415738da1883fb5cc3b1b7c43043b5b752162043cf77d695715e0b5593b.png",
+        "src": "assets/06690415738da1883fb5cc3b1b7c43043b5b752162043cf77d695715e0b5593b.webp",
         "alt": "例7 黑白面 · 讲义印101/笔记P90 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1262,7 +1262,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/32ad530bf9ea879c3b3e9c88226c8af847f484a030b88bbbdf152fcbc57e3ecc.png",
+            "src": "assets/32ad530bf9ea879c3b3e9c88226c8af847f484a030b88bbbdf152fcbc57e3ecc.webp",
             "alt": "例7 黑白面 · 讲义印101/笔记P90 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1270,7 +1270,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/62ff614d6777621eab969a76d54bbdec005b49e989eb4076ad9faa6b81f1ee12.png",
+            "src": "assets/62ff614d6777621eab969a76d54bbdec005b49e989eb4076ad9faa6b81f1ee12.webp",
             "alt": "例7 黑白面 · 讲义印101/笔记P90 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1278,7 +1278,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/102436f5201be65e99c9c86d4ef547b22708899bc9d0b1d11f5f1ca97076aa1b.png",
+            "src": "assets/102436f5201be65e99c9c86d4ef547b22708899bc9d0b1d11f5f1ca97076aa1b.webp",
             "alt": "例7 黑白面 · 讲义印101/笔记P90 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1286,7 +1286,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/d9e374c3e58a0b24c712576a6fa15abfaf7eb9bf0e3737058d23f6f1f6ceeb9c.png",
+            "src": "assets/d9e374c3e58a0b24c712576a6fa15abfaf7eb9bf0e3737058d23f6f1f6ceeb9c.webp",
             "alt": "例7 黑白面 · 讲义印101/笔记P90 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1428,7 +1428,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/dccfa15de12187dbf05e2f4bbfbdec6387c6e3f0207f9207d4dc8f05fc953d9e.png",
+        "src": "assets/dccfa15de12187dbf05e2f4bbfbdec6387c6e3f0207f9207d4dc8f05fc953d9e.webp",
         "alt": "例8 黑白面 · 讲义印101/笔记P90 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1436,7 +1436,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/49e0f3bd74717914e0099b4fd4de1c4638f68678dbd306c3efb9541cd9be026e.png",
+            "src": "assets/49e0f3bd74717914e0099b4fd4de1c4638f68678dbd306c3efb9541cd9be026e.webp",
             "alt": "例8 黑白面 · 讲义印101/笔记P90 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1444,7 +1444,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/f943d7af198e19e20fa92cf3e678cb4eb6aa1e7e0b906788f3b0877be17d69f9.png",
+            "src": "assets/f943d7af198e19e20fa92cf3e678cb4eb6aa1e7e0b906788f3b0877be17d69f9.webp",
             "alt": "例8 黑白面 · 讲义印101/笔记P90 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1452,7 +1452,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/9097523d0e90fde0480091a000be77e6cb9ab5380ca2f23cc8d2c665a43b52b2.png",
+            "src": "assets/9097523d0e90fde0480091a000be77e6cb9ab5380ca2f23cc8d2c665a43b52b2.webp",
             "alt": "例8 黑白面 · 讲义印101/笔记P90 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1460,7 +1460,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/8644f72a129337189cc3cfc1746e79cfecd6cb3973471af09fb98c44bc0318c2.png",
+            "src": "assets/8644f72a129337189cc3cfc1746e79cfecd6cb3973471af09fb98c44bc0318c2.webp",
             "alt": "例8 黑白面 · 讲义印101/笔记P90 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1602,7 +1602,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/feb4d874ac30643d0c9523aa08e72355ef4a231019494b2a7714300932de6686.png",
+        "src": "assets/feb4d874ac30643d0c9523aa08e72355ef4a231019494b2a7714300932de6686.webp",
         "alt": "例9 俄罗斯方块 · 讲义印102/笔记P91 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1610,7 +1610,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/cb510323c84c9ac0be5ff417f76fa5b1fb0f9d4830f861efbbe63db5d9787e7d.png",
+            "src": "assets/cb510323c84c9ac0be5ff417f76fa5b1fb0f9d4830f861efbbe63db5d9787e7d.webp",
             "alt": "例9 俄罗斯方块 · 讲义印102/笔记P91 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1618,7 +1618,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/4576dc7a1f2cd958038645807a211d901281d4ce95b4014947bec94431dfbdc2.png",
+            "src": "assets/4576dc7a1f2cd958038645807a211d901281d4ce95b4014947bec94431dfbdc2.webp",
             "alt": "例9 俄罗斯方块 · 讲义印102/笔记P91 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1626,7 +1626,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/e061772c80e02391100d4c414d212499b0f76603862757af1ce819df35b7f63b.png",
+            "src": "assets/e061772c80e02391100d4c414d212499b0f76603862757af1ce819df35b7f63b.webp",
             "alt": "例9 俄罗斯方块 · 讲义印102/笔记P91 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1634,7 +1634,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/5d6d7855bbde0c3ca7787c4901a151ac8b93880e37a4525cf4b58af96523d211.png",
+            "src": "assets/5d6d7855bbde0c3ca7787c4901a151ac8b93880e37a4525cf4b58af96523d211.webp",
             "alt": "例9 俄罗斯方块 · 讲义印102/笔记P91 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1776,7 +1776,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/abe212539aaa432213a3866e150e7e826ab1d0b845611cf783e30a59a275fc89.png",
+        "src": "assets/abe212539aaa432213a3866e150e7e826ab1d0b845611cf783e30a59a275fc89.webp",
         "alt": "例10 规律拼合 · 讲义印102/笔记P91 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1784,7 +1784,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/5c438d0767806468471b91cf44633e5892c71252af2ef385f665e482c9130dbf.png",
+            "src": "assets/5c438d0767806468471b91cf44633e5892c71252af2ef385f665e482c9130dbf.webp",
             "alt": "例10 规律拼合 · 讲义印102/笔记P91 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1792,7 +1792,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/23127b647c68e199bedee21e66141c8790324f821b35cc20f41e646b6e8eb211.png",
+            "src": "assets/23127b647c68e199bedee21e66141c8790324f821b35cc20f41e646b6e8eb211.webp",
             "alt": "例10 规律拼合 · 讲义印102/笔记P91 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1800,7 +1800,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/b9f580ea92a310d9140f21b5a7f8c3eba4a80e4a86401578e69a1c96f4ded651.png",
+            "src": "assets/b9f580ea92a310d9140f21b5a7f8c3eba4a80e4a86401578e69a1c96f4ded651.webp",
             "alt": "例10 规律拼合 · 讲义印102/笔记P91 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1808,7 +1808,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/5b53a91f447b16daef85e9af4a6c47f951634401afabebccaa6853cdebc83f02.png",
+            "src": "assets/5b53a91f447b16daef85e9af4a6c47f951634401afabebccaa6853cdebc83f02.webp",
             "alt": "例10 规律拼合 · 讲义印102/笔记P91 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1950,7 +1950,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/b70f7625e2b088af2a924ff1d4f60859064558b835d7c13465b9b2a8b4be1618.png",
+        "src": "assets/b70f7625e2b088af2a924ff1d4f60859064558b835d7c13465b9b2a8b4be1618.webp",
         "alt": "例11 规则图案 · 讲义印103/笔记P91 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1958,7 +1958,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/05ccae1f1de22692218e6845f42e0a6811984cff683a436a0a4a9bf823f8355f.png",
+            "src": "assets/05ccae1f1de22692218e6845f42e0a6811984cff683a436a0a4a9bf823f8355f.webp",
             "alt": "例11 规则图案 · 讲义印103/笔记P91 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1966,7 +1966,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/6aeb0faaf284d3ab7b56999bdfcfbd66a3fba53bdfbd91abe5ac14a0414da5a2.png",
+            "src": "assets/6aeb0faaf284d3ab7b56999bdfcfbd66a3fba53bdfbd91abe5ac14a0414da5a2.webp",
             "alt": "例11 规则图案 · 讲义印103/笔记P91 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1974,7 +1974,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/73ff4277a264b49c6c223504b70b72b1b8554e6b72d7a29ece0c13e172ad16ba.png",
+            "src": "assets/73ff4277a264b49c6c223504b70b72b1b8554e6b72d7a29ece0c13e172ad16ba.webp",
             "alt": "例11 规则图案 · 讲义印103/笔记P91 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1982,7 +1982,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/0fcc6ad56e7affb3fd79f0738b6b5d3cd5abffcdde84a136be39f98019a438fc.png",
+            "src": "assets/0fcc6ad56e7affb3fd79f0738b6b5d3cd5abffcdde84a136be39f98019a438fc.webp",
             "alt": "例11 规则图案 · 讲义印103/笔记P91 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -2332,7 +2332,7 @@
       "id": "tuxing-c6-p7-b18",
       "type": "media",
       "title": "第六讲章末：空间类总图（一）",
-      "src": "assets/94afaf66e920bc71bf4d913270cb22d135c85adc099dca5698cbb152d5a71ba4.png",
+      "src": "assets/94afaf66e920bc71bf4d913270cb22d135c85adc099dca5698cbb152d5a71ba4.webp",
       "alt": "讲义印131：空间类思维导图（一）",
       "maxWidth": "min(44rem, 100%)",
       "caption": "讲义印131：空间类总图（一）——六面体、四面体、多面体的方法分支。"
@@ -2341,7 +2341,7 @@
       "id": "tuxing-c6-p7-b19",
       "type": "media",
       "title": "第六讲章末：空间类总图（二）",
-      "src": "assets/2d251cd5188affc7855dde4c5608a78037468781aafa1b1790bf8c192eeff7ca.png",
+      "src": "assets/2d251cd5188affc7855dde4c5608a78037468781aafa1b1790bf8c192eeff7ca.webp",
       "alt": "讲义印132：空间类思维导图（二）",
       "maxWidth": "min(44rem, 100%)",
       "caption": "讲义印132：空间类总图（二）——三视图、截面、立体拼合、平面拼合。"

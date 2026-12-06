@@ -213,3 +213,61 @@ test("upsertHistoryRows: 同页重复 exerciseId 去重；0→1 清失败标记"
     db.close();
   }
 });
+
+test("upsertHistoryRows: 字段未变化时不计入 updated（避免误触发快照/错题重拉）", () => {
+  const db = openTestDb();
+  try {
+    const item = {
+      exerciseId: 42,
+      exerciseKey: "key-42",
+      sheetName: "行测模考",
+      sheetType: 3,
+      difficulty: 3.5,
+      status: 1,
+      updatedTime: NOW - 86_400_000,
+      questionCount: 20,
+    };
+
+    assert.deepEqual(upsertHistoryRows(db, [item]), {
+      received: 1,
+      inserted: 1,
+      updated: 0,
+      deduped: 0,
+    });
+
+    // 原样重入 → updated 必须为 0
+    assert.deepEqual(upsertHistoryRows(db, [item]), {
+      received: 1,
+      inserted: 0,
+      updated: 0,
+      deduped: 0,
+    });
+
+    // 已拉过 report 时，仅 history 里的 difficulty / questionCount 不同也不计入 updated
+    db.prepare("UPDATE sessions SET report_fetched_at = ? WHERE exercise_id = 42").run(
+      NOW,
+    );
+    assert.deepEqual(
+      upsertHistoryRows(db, [{ ...item, difficulty: 4.0, questionCount: 0 }]),
+      {
+        received: 1,
+        inserted: 0,
+        updated: 0,
+        deduped: 0,
+      },
+    );
+
+    // updatedTime 真实前进 → updated 计为 1
+    assert.deepEqual(
+      upsertHistoryRows(db, [{ ...item, updatedTime: NOW }]),
+      {
+        received: 1,
+        inserted: 0,
+        updated: 1,
+        deduped: 0,
+      },
+    );
+  } finally {
+    db.close();
+  }
+});

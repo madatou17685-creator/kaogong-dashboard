@@ -435,7 +435,7 @@
     {
       "id": "xingshi-c7-p5-pdf-01",
       "type": "pdf-page",
-      "src": "assets/dbb3ed47b71045c4c9ebf90915560b8defad30c7a7c37f3b7400bd835bb9e50d.jpg",
+      "src": "assets/dbb3ed47b71045c4c9ebf90915560b8defad30c7a7c37f3b7400bd835bb9e50d.webp",
       "alt": "原稿 p.72：2025 广东、2025 江苏",
       "pageNumber": 72,
       "sourceLabel": "原稿 PDF p.72（本册页脚 29）",
@@ -446,7 +446,7 @@
     {
       "id": "xingshi-c7-p5-pdf-02",
       "type": "pdf-page",
-      "src": "assets/ff422bb234e718aa915a4884458139d5bdde76ab6b7ad070606d80efc886c1d5.jpg",
+      "src": "assets/ff422bb234e718aa915a4884458139d5bdde76ab6b7ad070606d80efc886c1d5.webp",
       "alt": "原稿 p.73：2022 江苏两问（含图示题）",
       "pageNumber": 73,
       "sourceLabel": "原稿 PDF p.73（本册页脚 30）",

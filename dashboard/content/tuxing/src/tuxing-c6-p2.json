@@ -221,7 +221,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/e27f8a0525ccf8a7920b8d1061922c0991ac493d60b92c9340e7ab3a5002e90e.png",
+        "src": "assets/e27f8a0525ccf8a7920b8d1061922c0991ac493d60b92c9340e7ab3a5002e90e.webp",
         "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -229,7 +229,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/6449b6f395246a86f1b4ab53d468c4006b04f306eb07979ce5e78524b8492690.png",
+            "src": "assets/6449b6f395246a86f1b4ab53d468c4006b04f306eb07979ce5e78524b8492690.webp",
             "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -237,7 +237,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/5b00a3016ae268a9e44161c2333b05d911ddde33fad85790dceda6b3ec5cb291.png",
+            "src": "assets/5b00a3016ae268a9e44161c2333b05d911ddde33fad85790dceda6b3ec5cb291.webp",
             "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -245,7 +245,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/20bb5027d1dd20fbbda94b30e51550c9a96bd30d358676956662a0d759519b8f.png",
+            "src": "assets/20bb5027d1dd20fbbda94b30e51550c9a96bd30d358676956662a0d759519b8f.webp",
             "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -253,7 +253,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/a0ec685fe1d012c1f828cd8f415a80a1ec78223c5a6de4716d9598cf284e4eb3.png",
+            "src": "assets/a0ec685fe1d012c1f828cd8f415a80a1ec78223c5a6de4716d9598cf284e4eb3.webp",
             "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -395,7 +395,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/57e8dc2a296c3232647fed4bd71b4d4c095df907f473bf445d9807cd79fe1e8a.png",
+        "src": "assets/57e8dc2a296c3232647fed4bd71b4d4c095df907f473bf445d9807cd79fe1e8a.webp",
         "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -403,7 +403,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/2c51e6f2ecb4664ed882c48ca4566540aed0ba0817e9dec0d6a37f4185e19720.png",
+            "src": "assets/2c51e6f2ecb4664ed882c48ca4566540aed0ba0817e9dec0d6a37f4185e19720.webp",
             "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -411,7 +411,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/13606d1186e9aaf24b125828e00f46476fa07c9593f9088f01b195876f7dcc42.png",
+            "src": "assets/13606d1186e9aaf24b125828e00f46476fa07c9593f9088f01b195876f7dcc42.webp",
             "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -419,7 +419,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/46921e0e6aa273537c0719449c2a0bc89fe7580d0c9512c2a279ab05721451e9.png",
+            "src": "assets/46921e0e6aa273537c0719449c2a0bc89fe7580d0c9512c2a279ab05721451e9.webp",
             "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -427,7 +427,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/56884009117ba61f47011a9ba24c5db56a5e875899501729f2e367faf38da31c.png",
+            "src": "assets/56884009117ba61f47011a9ba24c5db56a5e875899501729f2e367faf38da31c.webp",
             "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -569,7 +569,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/cb0e0728312344e66808a51b8c11bbaaa373ba4c727694537f97b22baee4a702.png",
+        "src": "assets/cb0e0728312344e66808a51b8c11bbaaa373ba4c727694537f97b22baee4a702.webp",
         "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -577,7 +577,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/887f1c6109c44430b0c39ec8f4c4a7630b24814c7fbfa808f36b9c1283c79e5e.png",
+            "src": "assets/887f1c6109c44430b0c39ec8f4c4a7630b24814c7fbfa808f36b9c1283c79e5e.webp",
             "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -585,7 +585,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/64c864f9d5b7248bb7410487d2f55157d5a8b14d81179705e709120744d9c8c9.png",
+            "src": "assets/64c864f9d5b7248bb7410487d2f55157d5a8b14d81179705e709120744d9c8c9.webp",
             "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -593,7 +593,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/7dc67b4de1994a1513f094872d01d09489dae0fc5d273e7d17174431576fc00d.png",
+            "src": "assets/7dc67b4de1994a1513f094872d01d09489dae0fc5d273e7d17174431576fc00d.webp",
             "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -601,7 +601,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/92401feb49d590d8c4029eaf43ebd0dc04fed0f3cbcca5b3b44a7f38b2230ae5.png",
+            "src": "assets/92401feb49d590d8c4029eaf43ebd0dc04fed0f3cbcca5b3b44a7f38b2230ae5.webp",
             "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -743,7 +743,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/fc01deb8da62986bbbf9489db4ae56be3a899dc97577440ba083a8c6ae98199f.png",
+        "src": "assets/fc01deb8da62986bbbf9489db4ae56be3a899dc97577440ba083a8c6ae98199f.webp",
         "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -751,7 +751,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/4475f5bb3398fad85a570c6c3ceaf34fed1c269f988b898d7a9552cc2ae25ff6.png",
+            "src": "assets/4475f5bb3398fad85a570c6c3ceaf34fed1c269f988b898d7a9552cc2ae25ff6.webp",
             "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -759,7 +759,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/19949c771a06992b944ade79bd98d0d8b91937f0c6c02405b96fc7a5c1f1806b.png",
+            "src": "assets/19949c771a06992b944ade79bd98d0d8b91937f0c6c02405b96fc7a5c1f1806b.webp",
             "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -767,7 +767,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/a859af2b0ed167c1ac8dff70fb8e8d582981ccb81420cf40244e8070f2c00fe7.png",
+            "src": "assets/a859af2b0ed167c1ac8dff70fb8e8d582981ccb81420cf40244e8070f2c00fe7.webp",
             "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -775,7 +775,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/1cd230f30b3b1a080ae9aaaf025928f5263cb19af6004a36bf9bc987c3e68ba4.png",
+            "src": "assets/1cd230f30b3b1a080ae9aaaf025928f5263cb19af6004a36bf9bc987c3e68ba4.webp",
             "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -917,7 +917,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/6631f5878e58ceb04d0cfddec7167720a1f2893517028d8d131662f982167974.png",
+        "src": "assets/6631f5878e58ceb04d0cfddec7167720a1f2893517028d8d131662f982167974.webp",
         "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -925,7 +925,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/192cf0385ed59c0181d9d7ae61f3dff3f262b11d846449e66305361d7ed9668f.png",
+            "src": "assets/192cf0385ed59c0181d9d7ae61f3dff3f262b11d846449e66305361d7ed9668f.webp",
             "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -933,7 +933,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/adc249ad96116a801cb15a73d803872a23de95317c785bd90a60517cb1a6edcf.png",
+            "src": "assets/adc249ad96116a801cb15a73d803872a23de95317c785bd90a60517cb1a6edcf.webp",
             "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -941,7 +941,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/055011398e6078008ae17e201bb6d0d55e618a2078c0febc386c71a85e4366c5.png",
+            "src": "assets/055011398e6078008ae17e201bb6d0d55e618a2078c0febc386c71a85e4366c5.webp",
             "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -949,7 +949,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/cba8c48854a60572d65ec38aa577b1a3dbca22eb9f60206459ca0f53c3157c32.png",
+            "src": "assets/cba8c48854a60572d65ec38aa577b1a3dbca22eb9f60206459ca0f53c3157c32.webp",
             "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1091,7 +1091,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/719df0fcf5a2f108e8635f49989947047d8e40dbb1f0f2123223a5e18f33bee8.png",
+        "src": "assets/719df0fcf5a2f108e8635f49989947047d8e40dbb1f0f2123223a5e18f33bee8.webp",
         "alt": "例11 公共点 · 讲义印83/笔记P70 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1099,7 +1099,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/56c1042f67dc69d4f15a8cfbbda1d0ce80d48da97b4f8dda169559285237ba11.png",
+            "src": "assets/56c1042f67dc69d4f15a8cfbbda1d0ce80d48da97b4f8dda169559285237ba11.webp",
             "alt": "例11 公共点 · 讲义印83/笔记P70 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1107,7 +1107,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/c33e534fd51a6897aeb4514a6be1e443ea35722aff65278d89f3e000e46c61a6.png",
+            "src": "assets/c33e534fd51a6897aeb4514a6be1e443ea35722aff65278d89f3e000e46c61a6.webp",
             "alt": "例11 公共点 · 讲义印83/笔记P70 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1115,7 +1115,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/d91d7499de63e534f6b9d7548200db308a421243195d44fdcfac0de274771607.png",
+            "src": "assets/d91d7499de63e534f6b9d7548200db308a421243195d44fdcfac0de274771607.webp",
             "alt": "例11 公共点 · 讲义印83/笔记P70 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1123,7 +1123,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/d5e95e02ed62c7bbc15ba6d83297cb3088f6fedd61363a9a35456cc7807b010b.png",
+            "src": "assets/d5e95e02ed62c7bbc15ba6d83297cb3088f6fedd61363a9a35456cc7807b010b.webp",
             "alt": "例11 公共点 · 讲义印83/笔记P70 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1238,7 +1238,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/4fc9bdc561b1a19969ddbebf85a5c762ebad8832fd865edd055355a017ba7a35.png",
+        "src": "assets/4fc9bdc561b1a19969ddbebf85a5c762ebad8832fd865edd055355a017ba7a35.webp",
         "alt": "例12 高频模型：两个六面体 · 讲义印83/笔记P70 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1415,7 +1415,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/7d9a94f2e6281269b5bd718519fd989e5e3a44a884216d51c99907f25817630b.png",
+            "src": "assets/7d9a94f2e6281269b5bd718519fd989e5e3a44a884216d51c99907f25817630b.webp",
             "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1423,7 +1423,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/0b02d03557f36e78620708565beb3f74c686d50a9a30123eea32bec74d743fd6.png",
+            "src": "assets/0b02d03557f36e78620708565beb3f74c686d50a9a30123eea32bec74d743fd6.webp",
             "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1431,7 +1431,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/18b6fc86ccdc5789dc84d4f0e4b287af64846522ec76f87f43c90b01ff7164ad.png",
+            "src": "assets/18b6fc86ccdc5789dc84d4f0e4b287af64846522ec76f87f43c90b01ff7164ad.webp",
             "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1439,7 +1439,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/4c2cee1cf7cac01500f392611cd9285746f806591fa68d5219cbb886b97f5dd1.png",
+            "src": "assets/4c2cee1cf7cac01500f392611cd9285746f806591fa68d5219cbb886b97f5dd1.webp",
             "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1581,7 +1581,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/e6b13158f6e7cb80304e346b3c255b30f1f1a3d60c4ffd1b0f0996cbdec92850.png",
+        "src": "assets/e6b13158f6e7cb80304e346b3c255b30f1f1a3d60c4ffd1b0f0996cbdec92850.webp",
         "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1589,7 +1589,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/e0e9d05d3a7ddb09218cde4511224bb7f7adfd9024e23214ec98bc272ea20641.png",
+            "src": "assets/e0e9d05d3a7ddb09218cde4511224bb7f7adfd9024e23214ec98bc272ea20641.webp",
             "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1597,7 +1597,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/7541a3c6121d53f06ad90ab9582a2cdea3c4f6888ca0694a5a453920fa0286b4.png",
+            "src": "assets/7541a3c6121d53f06ad90ab9582a2cdea3c4f6888ca0694a5a453920fa0286b4.webp",
             "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1605,7 +1605,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/8686bd41abd54be0f39b6ff192bad1cd0e6f813ba3beaea4139a0e670c9bdfe3.png",
+            "src": "assets/8686bd41abd54be0f39b6ff192bad1cd0e6f813ba3beaea4139a0e670c9bdfe3.webp",
             "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1613,7 +1613,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/78a30282a76611b1081950b91334468a86157fce522d120da7e644744d8e5631.png",
+            "src": "assets/78a30282a76611b1081950b91334468a86157fce522d120da7e644744d8e5631.webp",
             "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1755,7 +1755,7 @@
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
-        "src": "assets/42704dfff77886eb2093d13731ea86ffb1278d109a22a4d6775d94578bcc4a34.png",
+        "src": "assets/42704dfff77886eb2093d13731ea86ffb1278d109a22a4d6775d94578bcc4a34.webp",
         "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -1763,7 +1763,7 @@
         {
           "key": "A",
           "media": {
-            "src": "assets/5f45f2bca6108fa1046217aa973f81ad795025e3f33f9650c1e9903a4b339260.png",
+            "src": "assets/5f45f2bca6108fa1046217aa973f81ad795025e3f33f9650c1e9903a4b339260.webp",
             "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 A",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1771,7 +1771,7 @@
         {
           "key": "B",
           "media": {
-            "src": "assets/790d0efd2d553305243e8d38420f5a61aebc5fbed3e37f91e2742459787012b5.png",
+            "src": "assets/790d0efd2d553305243e8d38420f5a61aebc5fbed3e37f91e2742459787012b5.webp",
             "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 B",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1779,7 +1779,7 @@
         {
           "key": "C",
           "media": {
-            "src": "assets/79b60b4295cdfa9414f7911d225bdc8e3ac2d6e12fd192a002188b6fed51438e.png",
+            "src": "assets/79b60b4295cdfa9414f7911d225bdc8e3ac2d6e12fd192a002188b6fed51438e.webp",
             "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 C",
             "maxWidth": "min(10rem, 100%)"
           }
@@ -1787,7 +1787,7 @@
         {
           "key": "D",
           "media": {
-            "src": "assets/5dd079cc8f1d898676889bde78b358604e9475aa6e0462e4c45e3d7768f32bfa.png",
+            "src": "assets/5dd079cc8f1d898676889bde78b358604e9475aa6e0462e4c45e3d7768f32bfa.webp",
             "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 D",
             "maxWidth": "min(10rem, 100%)"
           }

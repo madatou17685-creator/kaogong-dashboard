@@ -152,7 +152,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/3feb3bf6cc60d3f37698eade9ad9941c90f5df715e5778a2f0df6e3cec517632.png",
+                        "src": "assets/3feb3bf6cc60d3f37698eade9ad9941c90f5df715e5778a2f0df6e3cec517632.webp",
                         "alt": "16宫格题型升级到25宫格",
                         "maxWidth": "34rem"
                       }
@@ -244,7 +244,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/817ccad692c83ac5a0a87b30b81de4de58959582bac5afef9c843e026c4f364f.png",
+                        "src": "assets/817ccad692c83ac5a0a87b30b81de4de58959582bac5afef9c843e026c4f364f.webp",
                         "alt": "25宫格和16宫格内外关系左右对照",
                         "maxWidth": "12.5rem"
                       }
@@ -280,7 +280,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/26c31f7d66716a664d11d34a94e918fd62fee08b5f0682e3038bcf31e73820a1.png",
+                        "src": "assets/26c31f7d66716a664d11d34a94e918fd62fee08b5f0682e3038bcf31e73820a1.webp",
                         "alt": "纵向移动左右对照",
                         "maxWidth": "12.5rem"
                       }
@@ -309,7 +309,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/6fce1a9b81104180f7ae3774325a6674a2ca0bf6ed57b76eae90c428ac8bd89f.png",
+                        "src": "assets/6fce1a9b81104180f7ae3774325a6674a2ca0bf6ed57b76eae90c428ac8bd89f.webp",
                         "alt": "横向移动左右对照",
                         "maxWidth": "12.5rem"
                       }
@@ -331,7 +331,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/94cf5e88bccbc7ed0cf983c2129e0a7ccf6462c73e579c22b9cb4b7d51f0ad04.png",
+                        "src": "assets/94cf5e88bccbc7ed0cf983c2129e0a7ccf6462c73e579c22b9cb4b7d51f0ad04.webp",
                         "alt": "斜线移动左右对照",
                         "maxWidth": "12.5rem"
                       }
@@ -515,7 +515,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/107f8e46a461eba9a2a2d9cc9299bde037901bc21d2d4c6c14117038174a5014.png",
+        "src": "assets/107f8e46a461eba9a2a2d9cc9299bde037901bc21d2d4c6c14117038174a5014.webp",
         "alt": "例8题图：25宫格内外分开",
         "maxWidth": "42rem"
       },
@@ -524,7 +524,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/9783849511665c5e1607a77adb031d685f43273155d5baabc475c2ac9303d21f.png",
+            "src": "assets/9783849511665c5e1607a77adb031d685f43273155d5baabc475c2ac9303d21f.webp",
             "alt": "例8选项A图形",
             "maxWidth": "6rem"
           }
@@ -533,7 +533,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/f7b67d34a107c23a7d02d08f64a6ff9fdbe6e75ebf5ae61207d33807e74ec346.png",
+            "src": "assets/f7b67d34a107c23a7d02d08f64a6ff9fdbe6e75ebf5ae61207d33807e74ec346.webp",
             "alt": "例8选项B图形",
             "maxWidth": "6rem"
           }
@@ -542,7 +542,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/40773e267f8b4b7d149bf27b166854b3ce36880a4a9cea8067fb6667692e6f18.png",
+            "src": "assets/40773e267f8b4b7d149bf27b166854b3ce36880a4a9cea8067fb6667692e6f18.webp",
             "alt": "例8选项C图形",
             "maxWidth": "6rem"
           }
@@ -551,7 +551,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/1082e2140b9e059415d375d8119858b5e3b7b4af72d16c30c8941097462499f2.png",
+            "src": "assets/1082e2140b9e059415d375d8119858b5e3b7b4af72d16c30c8941097462499f2.webp",
             "alt": "例8选项D图形",
             "maxWidth": "6rem"
           }
@@ -658,7 +658,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/ee3809fd3840c43f398bc56c74432e8496c05685591ff8960cb34f7ca93445a6.png",
+            "src": "assets/ee3809fd3840c43f398bc56c74432e8496c05685591ff8960cb34f7ca93445a6.webp",
             "alt": "例8只看题干内部范围",
             "maxWidth": "30rem"
           },
@@ -699,7 +699,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/692587cca26923a553540d018a87267b9c488ac6c618c7efe1294a19154bf579.png",
+            "src": "assets/692587cca26923a553540d018a87267b9c488ac6c618c7efe1294a19154bf579.webp",
             "alt": "例8用内部唯一连块排除选项",
             "maxWidth": "32rem"
           },
@@ -733,7 +733,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/1554f472031a99301c39709ca43134f286642320df44547f3ac342dea3e03d3a.png",
+            "src": "assets/1554f472031a99301c39709ca43134f286642320df44547f3ac342dea3e03d3a.webp",
             "alt": "例8用外部唯一连块确定答案",
             "maxWidth": "32rem"
           },
@@ -807,7 +807,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/c67bcf7829b6b8c5891371304b70770e49a6b9f951f349b7f3f8bd899f859194.png",
+                        "src": "assets/c67bcf7829b6b8c5891371304b70770e49a6b9f951f349b7f3f8bd899f859194.webp",
                         "alt": "宫格题面变化为蜂窝题面",
                         "maxWidth": "34rem"
                       }
@@ -854,7 +854,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/dad91fd5ec49ff822e87961a52abce19e7f1994745da06538f80ddc61711cc05.png",
+                        "src": "assets/dad91fd5ec49ff822e87961a52abce19e7f1994745da06538f80ddc61711cc05.webp",
                         "alt": "蜂窝和25宫格内外层级横向对照",
                         "maxWidth": "20rem"
                       }
@@ -946,7 +946,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/843cb9698e570ef62d0d098a5a0d5d8bb6eb3ce68203fed59887bda4b61af83a.png",
+                        "src": "assets/843cb9698e570ef62d0d098a5a0d5d8bb6eb3ce68203fed59887bda4b61af83a.webp",
                         "alt": "蜂窝右下、蜂窝左下和25宫格多条斜向路线",
                         "maxWidth": "25rem"
                       }
@@ -959,7 +959,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/d22b31a4dfa25b57717ff7e8447c95b2d2967377edb8ecc52a712086c19ef2b1.png",
+                        "src": "assets/d22b31a4dfa25b57717ff7e8447c95b2d2967377edb8ecc52a712086c19ef2b1.webp",
                         "alt": "蜂窝纵向、25宫格纵向和25宫格横向",
                         "maxWidth": "25rem"
                       }
@@ -1027,7 +1027,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/4ad3961ecae7d5d0dcd6cc2dedf2c0170ed0a9a6fc17368d70492d4a845185b3.png",
+        "src": "assets/4ad3961ecae7d5d0dcd6cc2dedf2c0170ed0a9a6fc17368d70492d4a845185b3.webp",
         "alt": "例9题图：蜂窝内外分开",
         "maxWidth": "34rem"
       },
@@ -1036,7 +1036,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/67f7a214fa00f987fd7e85c766d88125eb699d27f215b719e292a156d7428853.png",
+            "src": "assets/67f7a214fa00f987fd7e85c766d88125eb699d27f215b719e292a156d7428853.webp",
             "alt": "例9选项A图形",
             "maxWidth": "7rem"
           }
@@ -1045,7 +1045,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/e8e29fedda387818cb753e596f3def12a1a96ae232b68d380e6b20af7c574337.png",
+            "src": "assets/e8e29fedda387818cb753e596f3def12a1a96ae232b68d380e6b20af7c574337.webp",
             "alt": "例9选项B图形",
             "maxWidth": "7rem"
           }
@@ -1054,7 +1054,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/51f5ff3dcc075ef08ae128bd7d9bbe7860fa014084ff552f44c1a7d91e07ab2e.png",
+            "src": "assets/51f5ff3dcc075ef08ae128bd7d9bbe7860fa014084ff552f44c1a7d91e07ab2e.webp",
             "alt": "例9选项C图形",
             "maxWidth": "7rem"
           }
@@ -1063,7 +1063,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/58101580a9010b5616fee49e1c00e560502604a793b2e4fc665977d34a947942.png",
+            "src": "assets/58101580a9010b5616fee49e1c00e560502604a793b2e4fc665977d34a947942.webp",
             "alt": "例9选项D图形",
             "maxWidth": "7rem"
           }
@@ -1212,7 +1212,7 @@
           "id": "tuxing-c1-p5-q02-s1",
           "insertAfterLine": 3,
           "embeddedMedia": {
-            "src": "assets/5be14aa8bc2893d79f4874734ea95aa597069520a08b0c9dad86613719384f1a.png",
+            "src": "assets/5be14aa8bc2893d79f4874734ea95aa597069520a08b0c9dad86613719384f1a.webp",
             "alt": "例9蜂窝题内部黑三角逆时针移动到选项A的过程",
             "maxWidth": "34rem"
           }
@@ -1221,7 +1221,7 @@
           "id": "tuxing-c1-p5-q02-s2",
           "insertAfterLine": 5,
           "embeddedMedia": {
-            "src": "assets/3550085dc28e77ac20e3af0bec01a61bb4887c236c3dcc4def2c617f0d6fdaf5.png",
+            "src": "assets/3550085dc28e77ac20e3af0bec01a61bb4887c236c3dcc4def2c617f0d6fdaf5.webp",
             "alt": "例9蜂窝题用相连黑块中间白菱形辅助判断选项A",
             "maxWidth": "34rem"
           }
@@ -1245,7 +1245,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/215a55174c4420593ecb65d154cc7d4d7ef68b1f4e6d65b72411349dcb09b92c.png",
+        "src": "assets/215a55174c4420593ecb65d154cc7d4d7ef68b1f4e6d65b72411349dcb09b92c.webp",
         "alt": "例10题图：蜂窝斜着运动方向变化",
         "maxWidth": "18rem"
       },
@@ -1254,7 +1254,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/b9ab58fb0f3b78cb807edb3d44c04cc4707f52c0792d8042c070d2b73f8ca97b.png",
+            "src": "assets/b9ab58fb0f3b78cb807edb3d44c04cc4707f52c0792d8042c070d2b73f8ca97b.webp",
             "alt": "例4选项A图形",
             "maxWidth": "6rem"
           }
@@ -1263,7 +1263,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/9ebdc25d08174906bc7e889cd3a71915db8156bb6c928d07ca419708fa935457.png",
+            "src": "assets/9ebdc25d08174906bc7e889cd3a71915db8156bb6c928d07ca419708fa935457.webp",
             "alt": "例4选项B图形",
             "maxWidth": "6rem"
           }
@@ -1272,7 +1272,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/a11688fbdaca44738ce0d59e1119a38cbe1941dcdf9dacd71398b863f582fe5c.png",
+            "src": "assets/a11688fbdaca44738ce0d59e1119a38cbe1941dcdf9dacd71398b863f582fe5c.webp",
             "alt": "例4选项C图形",
             "maxWidth": "6rem"
           }
@@ -1281,7 +1281,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/32b96a636c5c761131c35f525e5aa0dff9f44d49a5d60ffa346cb92ec5d1175b.png",
+            "src": "assets/32b96a636c5c761131c35f525e5aa0dff9f44d49a5d60ffa346cb92ec5d1175b.webp",
             "alt": "例4选项D图形",
             "maxWidth": "6rem"
           }
@@ -1318,7 +1318,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/0e3dc0cedc20cc6e596c1a94841da8611916703fb01dd68dac32a3c04e4c2938.png",
+            "src": "assets/0e3dc0cedc20cc6e596c1a94841da8611916703fb01dd68dac32a3c04e4c2938.webp",
             "alt": "例10用第一排少量灰球判断第一段右上方向",
             "maxWidth": "16.5rem"
           },
@@ -1368,7 +1368,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/6a32a61e92607bfcd5763b73c73e0ab13878e8554ae503cc6ff158e4329fc171.png",
+            "src": "assets/6a32a61e92607bfcd5763b73c73e0ab13878e8554ae503cc6ff158e4329fc171.webp",
             "alt": "例10第二三幅图显示方向改成右下的讲解图",
             "maxWidth": "16.5rem"
           },
@@ -1418,7 +1418,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/3db0e1ed10b128e58fdb4e51bb5c3e5809b815e5bad5eb06ff28ecff91740414.png",
+            "src": "assets/3db0e1ed10b128e58fdb4e51bb5c3e5809b815e5bad5eb06ff28ecff91740414.webp",
             "alt": "例10用大区域辅助判断选项B",
             "maxWidth": "16.5rem"
           },
@@ -1493,7 +1493,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/3846c9d5da5f6654487f7038014cee9bf237aded6599f71dbc0d19a29e9b47b4.png",
+            "src": "assets/3846c9d5da5f6654487f7038014cee9bf237aded6599f71dbc0d19a29e9b47b4.webp",
             "alt": "例10删成两组图后用大区域判断答案B",
             "maxWidth": "22rem"
           },
@@ -1539,7 +1539,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/08964d0b417961ec9ec7bceb8227903a480028dd6bb1dd014d288c08c5943da7.png",
+                        "src": "assets/08964d0b417961ec9ec7bceb8227903a480028dd6bb1dd014d288c08c5943da7.webp",
                         "alt": "线条运动为什么隐藏外框",
                         "maxWidth": "23rem"
                       }
@@ -1597,7 +1597,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/7ac7bfee82f142e7d3ad96097158a5cc488303b708855d421f3ac05606226ab4.png",
+        "src": "assets/7ac7bfee82f142e7d3ad96097158a5cc488303b708855d421f3ac05606226ab4.webp",
         "alt": "例11题图：隐藏线条",
         "maxWidth": "34rem"
       },
@@ -1606,7 +1606,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/2823857916cacb6b5d42b936ebd2f5e5e1e44590ef927a487e1e969c762f3034.png",
+            "src": "assets/2823857916cacb6b5d42b936ebd2f5e5e1e44590ef927a487e1e969c762f3034.webp",
             "alt": "例11选项A",
             "maxWidth": "5.8rem"
           }
@@ -1615,7 +1615,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/3d7906d21617d2035a7c65ac24fe6b2ad1e9c8bda87dcdf6baf9529905f75a3c.png",
+            "src": "assets/3d7906d21617d2035a7c65ac24fe6b2ad1e9c8bda87dcdf6baf9529905f75a3c.webp",
             "alt": "例11选项B",
             "maxWidth": "5.8rem"
           }
@@ -1624,7 +1624,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/ade2a4bb6df05c26181a0f77f51957b17a3f4f497f2cc043c053cc910ef2ed49.png",
+            "src": "assets/ade2a4bb6df05c26181a0f77f51957b17a3f4f497f2cc043c053cc910ef2ed49.webp",
             "alt": "例11选项C",
             "maxWidth": "5.8rem"
           }
@@ -1633,7 +1633,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ed1eef5accc83a354ba1a1d96e62d0f35a2f22d6d6c6b0ebb1a132095d28506b.png",
+            "src": "assets/ed1eef5accc83a354ba1a1d96e62d0f35a2f22d6d6c6b0ebb1a132095d28506b.webp",
             "alt": "例11选项D",
             "maxWidth": "5.8rem"
           }
@@ -1733,7 +1733,7 @@
             }
           ],
           "embeddedMedia": {
-            "src": "assets/bf053d0bf869c4d4726ca5d944466a4467d3ab70671eec18f32da0945eefa891.png",
+            "src": "assets/bf053d0bf869c4d4726ca5d944466a4467d3ab70671eec18f32da0945eefa891.webp",
             "alt": "例11隐藏线条按尾巴判断的过程图",
             "maxWidth": "34rem"
           },
@@ -1791,7 +1791,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/7c18b7605f4dbcfe13f958063679f41a37c3f7af6b502f033afb6ab69f3259bb.png",
+                        "src": "assets/7c18b7605f4dbcfe13f958063679f41a37c3f7af6b502f033afb6ab69f3259bb.webp",
                         "alt": "特殊线条与隐藏模型",
                         "maxWidth": "23rem"
                       }
@@ -1831,7 +1831,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/a042a29dca5725655b7018024c61942264e4eb38556a76b95699beacb213f0bd.png",
+                        "src": "assets/a042a29dca5725655b7018024c61942264e4eb38556a76b95699beacb213f0bd.webp",
                         "alt": "少边数高频原型",
                         "maxWidth": "18rem"
                       }
@@ -1871,7 +1871,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/5d88cdd9af3ec314e7c1034fa106c9651320a6e2281c1519cb7f88e0355569c8.png",
+                        "src": "assets/5d88cdd9af3ec314e7c1034fa106c9651320a6e2281c1519cb7f88e0355569c8.webp",
                         "alt": "多边数给提示",
                         "maxWidth": "18rem"
                       }
@@ -1932,7 +1932,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/eb7218bd5923f666ec50e7b7d5685a60ef958225fdaa57e6eab9f562d98ac5ea.png",
+        "src": "assets/eb7218bd5923f666ec50e7b7d5685a60ef958225fdaa57e6eab9f562d98ac5ea.webp",
         "alt": "例12题图：隐藏外框特殊线条",
         "maxWidth": "34rem"
       },
@@ -1941,7 +1941,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/545b82f35922f00fb3cb3e3c5f5a6cf441d35e5703f558313d0160d7e093c6ad.png",
+            "src": "assets/545b82f35922f00fb3cb3e3c5f5a6cf441d35e5703f558313d0160d7e093c6ad.webp",
             "alt": "例12选项A",
             "maxWidth": "5.4rem"
           }
@@ -1950,7 +1950,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/0259290aa792bfc6bae4489a93af3f868a5a214258dab041f5a4431451b289f8.png",
+            "src": "assets/0259290aa792bfc6bae4489a93af3f868a5a214258dab041f5a4431451b289f8.webp",
             "alt": "例12选项B",
             "maxWidth": "5.4rem"
           }
@@ -1959,7 +1959,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/7885a0e169dd241577508445b8ca454d00c5f0571d4802fcf33155d3b45058b7.png",
+            "src": "assets/7885a0e169dd241577508445b8ca454d00c5f0571d4802fcf33155d3b45058b7.webp",
             "alt": "例12选项C",
             "maxWidth": "5.4rem"
           }
@@ -1968,7 +1968,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/e753459af90f8ebdfa9320dda4e09251b45ddc6532f03a32869dce6562a9c7a2.png",
+            "src": "assets/e753459af90f8ebdfa9320dda4e09251b45ddc6532f03a32869dce6562a9c7a2.webp",
             "alt": "例12选项D",
             "maxWidth": "5.4rem"
           }
@@ -2074,7 +2074,7 @@
             ]
           ],
           "embeddedMedia": {
-            "src": "assets/ce543da074f3d65160c12bc9bf2def8afb887e363d70e97dd32be1aa113b15c5.png",
+            "src": "assets/ce543da074f3d65160c12bc9bf2def8afb887e363d70e97dd32be1aa113b15c5.webp",
             "alt": "例12红色斜线按隐藏菱形移动",
             "maxWidth": "20rem"
           }
@@ -2103,7 +2103,7 @@
             ]
           ],
           "embeddedMedia": {
-            "src": "assets/16bd6a938c393875157ee300dded8bf6b92e8a1cc88ee0d352b7a12d2d790d0a.png",
+            "src": "assets/16bd6a938c393875157ee300dded8bf6b92e8a1cc88ee0d352b7a12d2d790d0a.webp",
             "alt": "例12多条线对比说明为什么优先找特殊线",
             "maxWidth": "20rem"
           }
@@ -2221,7 +2221,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/b6340c3c92954b5058332cf7e681492f2db217a4ada570f7554a5a46797e62d4.png",
+                        "src": "assets/b6340c3c92954b5058332cf7e681492f2db217a4ada570f7554a5a46797e62d4.webp",
                         "alt": "16宫格内部相等图例",
                         "maxWidth": "16rem"
                       }
@@ -2265,7 +2265,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/ea5ed5558a9dc29e2a95079826324a447950647e779f18a0bd304290dcf1ae8d.png",
+                        "src": "assets/ea5ed5558a9dc29e2a95079826324a447950647e779f18a0bd304290dcf1ae8d.webp",
                         "alt": "16宫格内部交点图例",
                         "maxWidth": "16rem"
                       }
@@ -2309,7 +2309,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/bc16bfc58e0647c42928f8e69719dafc200ea685ee6732e5dcee6bd136fa9cd2.png",
+                        "src": "assets/bc16bfc58e0647c42928f8e69719dafc200ea685ee6732e5dcee6bd136fa9cd2.webp",
                         "alt": "16宫格内部递增图例",
                         "maxWidth": "16rem"
                       }
@@ -2353,7 +2353,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/7de5941e34cc1de228d5486ec2f17b3d6d748b069a792377206c5ee6f41c9a8b.png",
+                        "src": "assets/7de5941e34cc1de228d5486ec2f17b3d6d748b069a792377206c5ee6f41c9a8b.webp",
                         "alt": "16宫格常规平移图例",
                         "maxWidth": "16rem"
                       }
@@ -2397,7 +2397,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/1e375a1115d5fc4f0ede8451cf151fafa85c368684036ca675e831c23e6559b8.jpg",
+                        "src": "assets/1e375a1115d5fc4f0ede8451cf151fafa85c368684036ca675e831c23e6559b8.webp",
                         "alt": "25宫格斜向运动例题",
                         "maxWidth": "18rem"
                       }
@@ -2441,7 +2441,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/215a55174c4420593ecb65d154cc7d4d7ef68b1f4e6d65b72411349dcb09b92c.png",
+                        "src": "assets/215a55174c4420593ecb65d154cc7d4d7ef68b1f4e6d65b72411349dcb09b92c.webp",
                         "alt": "蜂窝方向变化例题",
                         "maxWidth": "12rem"
                       }
@@ -2485,7 +2485,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/7ac7bfee82f142e7d3ad96097158a5cc488303b708855d421f3ac05606226ab4.png",
+                        "src": "assets/7ac7bfee82f142e7d3ad96097158a5cc488303b708855d421f3ac05606226ab4.webp",
                         "alt": "隐藏内外线条的非宫格题",
                         "maxWidth": "18rem"
                       }
@@ -2529,7 +2529,7 @@
                     {
                       "text": "",
                       "media": {
-                        "src": "assets/6f06fc2766b3697d69f9e729851b65dac9524801e29be97fdbefb267cb225d3d.png",
+                        "src": "assets/6f06fc2766b3697d69f9e729851b65dac9524801e29be97fdbefb267cb225d3d.webp",
                         "alt": "16宫格拆分两部分图例",
                         "maxWidth": "16rem"
                       }

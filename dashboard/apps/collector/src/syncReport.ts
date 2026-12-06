@@ -10,7 +10,7 @@ import type { DatabaseSync } from "node:sqlite";
 import {
   flattenReportTree,
   getLatestSnapshot,
-  insertSnapshot,
+  recordSnapshot,
   upsertKeypointCatalog,
   withTransaction,
 } from "@kg/db";
@@ -156,7 +156,7 @@ export async function syncReport(
 
   // 单事务：snapshot + stats + catalog 一起提交，失败整体回滚
   const written = withTransaction(db, () => {
-    const snap = insertSnapshot(db, metrics, flat);
+    const snap = recordSnapshot(db, metrics, flat);
     const cat = upsertKeypointCatalog(db, flat);
     return { snap, cat };
   });
@@ -164,7 +164,8 @@ export async function syncReport(
   const latest = getLatestSnapshot(db);
 
   if (options.verbose) {
-    console.log(`  快照 id=${written.snap.snapshotId} stats=${written.snap.rows} 行`);
+    const tag = written.snap.deduplicated ? "（同日同状态复用，刷新 captured_at）" : "";
+    console.log(`  快照 id=${written.snap.snapshotId} stats=${written.snap.rows} 行${tag}`);
     console.log(`  depth 分布: ${JSON.stringify(written.snap.depthHistogram)}`);
     console.log(
       `  catalog: 写入 ${written.cat.written} 行、清理 ${written.cat.deleted} 行`,

@@ -332,7 +332,7 @@
     {
       "id": "xingshi-c7-p1-pdf-01",
       "type": "pdf-page",
-      "src": "assets/0c4b3f9376cd0e11c8915b04ab2dadfb8179f6cd4a1f55ec57dcef9088b9708f.jpg",
+      "src": "assets/0c4b3f9376cd0e11c8915b04ab2dadfb8179f6cd4a1f55ec57dcef9088b9708f.webp",
       "alt": "原稿 p.64：第 7 章题干与三个考点",
       "pageNumber": 64,
       "sourceLabel": "原稿 PDF p.64（本册页脚 21）",
@@ -343,7 +343,7 @@
     {
       "id": "xingshi-c7-p1-pdf-02",
       "type": "pdf-page",
-      "src": "assets/ba4e1300194eb7807bdd4ffdb4eac38c3bdb42fd2782095faa8d4322e5b034c1.jpg",
+      "src": "assets/ba4e1300194eb7807bdd4ffdb4eac38c3bdb42fd2782095faa8d4322e5b034c1.webp",
       "alt": "原稿 p.65：位置练习与条件特征",
       "pageNumber": 65,
       "sourceLabel": "原稿 PDF p.65（本册页脚 22）",

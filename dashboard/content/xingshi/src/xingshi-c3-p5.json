@@ -566,7 +566,7 @@
     {
       "id": "xingshi-c3-p5-pdf-01",
       "type": "pdf-page",
-      "src": "assets/2bc2c4326c0300535eeff462ff30b359f0db22eb2baa9d11b25613d8b9ae0b3b.jpg",
+      "src": "assets/2bc2c4326c0300535eeff462ff30b359f0db22eb2baa9d11b25613d8b9ae0b3b.webp",
       "alt": "原稿 p.26：2023 国考、2022 国考、2020 国考",
       "pageNumber": 26,
       "sourceLabel": "原稿 PDF p.26（本册页脚 26）",
@@ -577,7 +577,7 @@
     {
       "id": "xingshi-c3-p5-pdf-02",
       "type": "pdf-page",
-      "src": "assets/3fcf1b57900767d1a2265708ec2abe6306413a2d6489f10314d3a12fcd678053.jpg",
+      "src": "assets/3fcf1b57900767d1a2265708ec2abe6306413a2d6489f10314d3a12fcd678053.webp",
       "alt": "原稿 p.27：2017 省联考、2024 山东",
       "pageNumber": 27,
       "sourceLabel": "原稿 PDF p.27（本册页脚 27）",
@@ -588,7 +588,7 @@
     {
       "id": "xingshi-c3-p5-pdf-03",
       "type": "pdf-page",
-      "src": "assets/ddad83c4dd61433951626e33abf6acb9f5573183f25255359dd0d828d017e6c9.jpg",
+      "src": "assets/ddad83c4dd61433951626e33abf6acb9f5573183f25255359dd0d828d017e6c9.webp",
       "alt": "原稿 p.28：2021 北京",
       "pageNumber": 28,
       "sourceLabel": "原稿 PDF p.28（本册页脚 28）",

@@ -62,7 +62,7 @@
       ],
       "leftTitle": "位置规律：都在动",
       "leftMedia": {
-        "src": "assets/0b5a0f0098be37493a1b4e2cdea87550375cf4b35276480c593db6f4032d1f28.png",
+        "src": "assets/0b5a0f0098be37493a1b4e2cdea87550375cf4b35276480c593db6f4032d1f28.webp",
         "alt": "位置规律：每个黑块都在动",
         "maxWidth": "16rem"
       },
@@ -87,7 +87,7 @@
       ],
       "rightTitle": "相邻比较：有不动",
       "rightMedia": {
-        "src": "assets/33d2ac8239080be88343f258308934e8daa832ebc39e2ca10b81808ada7c56b0.png",
+        "src": "assets/33d2ac8239080be88343f258308934e8daa832ebc39e2ca10b81808ada7c56b0.webp",
         "alt": "相邻比较：橙圈黑块保持不动",
         "maxWidth": "16rem"
       },
@@ -187,7 +187,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/602afc7d47c10e34078f298a6056015d8c2f20a42501287aeaa02e2e14fc13ba.png",
+        "src": "assets/602afc7d47c10e34078f298a6056015d8c2f20a42501287aeaa02e2e14fc13ba.webp",
         "alt": "例16题干：小球相邻比较拔高题",
         "maxWidth": "42rem"
       },
@@ -196,7 +196,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/5ed30ebab03b1efa0254c2d944c7574b5ece1e47bd2068cc042910829a4cf8a2.png",
+            "src": "assets/5ed30ebab03b1efa0254c2d944c7574b5ece1e47bd2068cc042910829a4cf8a2.webp",
             "alt": "例16选项A图形",
             "maxWidth": "8rem"
           }
@@ -205,7 +205,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/006beb945d6e34be67707f70835bd38736219cf1c17e8e3b65d0cba0b1f245b9.png",
+            "src": "assets/006beb945d6e34be67707f70835bd38736219cf1c17e8e3b65d0cba0b1f245b9.webp",
             "alt": "例16选项B图形",
             "maxWidth": "8rem"
           }
@@ -214,7 +214,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/2106ecdc67bdf6770751f98a0c5f3459e28301bd3d8907663f6d4f56a6e1d2d0.png",
+            "src": "assets/2106ecdc67bdf6770751f98a0c5f3459e28301bd3d8907663f6d4f56a6e1d2d0.webp",
             "alt": "例16选项C图形",
             "maxWidth": "8rem"
           }
@@ -223,7 +223,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/447d9a47ec2bbc3dc758d744520e27b29e9b4fb3bc38d5afcc847f59601d7a96.png",
+            "src": "assets/447d9a47ec2bbc3dc758d744520e27b29e9b4fb3bc38d5afcc847f59601d7a96.webp",
             "alt": "例16选项D图形",
             "maxWidth": "8rem"
           }
@@ -304,7 +304,7 @@
           "mediaVerticalAlign": "center",
           "mergeAnalysisLine": true,
           "embeddedMedia": {
-            "src": "assets/62a76c54f5250ac87d70fd383901b06bb4e69c4c297bb101333068cbd121b7b4.png",
+            "src": "assets/62a76c54f5250ac87d70fd383901b06bb4e69c4c297bb101333068cbd121b7b4.webp",
             "alt": "例16解析图：不动区域顺时针轮换",
             "maxWidth": "28rem"
           }
@@ -316,7 +316,7 @@
           "mediaVerticalAlign": "center",
           "mergeAnalysisLine": true,
           "embeddedMedia": {
-            "src": "assets/d26faedeb7e71c63968684be0b8fe7b6c0b06f0416f31f263805ea9466a10f76.png",
+            "src": "assets/d26faedeb7e71c63968684be0b8fe7b6c0b06f0416f31f263805ea9466a10f76.webp",
             "alt": "例16解析图：不动区域依次轮换并检验选项",
             "maxWidth": "28rem"
           }
@@ -337,7 +337,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/aee24485401c5bf73dc90a59d05f79e781802719f0189d55001bfd4b586418f2.png",
+            "src": "assets/aee24485401c5bf73dc90a59d05f79e781802719f0189d55001bfd4b586418f2.webp",
             "alt": "相邻比较加难示意：把十六宫格拆成四个区域",
             "maxWidth": "46rem"
           },
@@ -376,7 +376,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/45517d3c8c653e077f775d0b307098e819e36300fccd8723f25d512e7c24724b.png",
+            "src": "assets/45517d3c8c653e077f775d0b307098e819e36300fccd8723f25d512e7c24724b.webp",
             "alt": "相邻比较加难对比：小球题换成黑白块",
             "maxWidth": "38rem"
           },
@@ -428,7 +428,7 @@
         {
           "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/57481aef420e58453c575ce8f387aba5408061705ab62711234f291b06cd9fbc.png",
+            "src": "assets/57481aef420e58453c575ce8f387aba5408061705ab62711234f291b06cd9fbc.webp",
             "alt": "相邻比较颜色变化示意：同一排黑白互换",
             "maxWidth": "17rem"
           },
@@ -474,7 +474,7 @@
         }
       ],
       "stemMedia": {
-        "src": "assets/52ed9d939f675dd5bcb8a7b00902d496ff753b23ae74f745c24bd2c2fbe3d4df.png",
+        "src": "assets/52ed9d939f675dd5bcb8a7b00902d496ff753b23ae74f745c24bd2c2fbe3d4df.webp",
         "alt": "例17题干：黑白方格按行进行颜色互换",
         "maxWidth": "46rem"
       },
@@ -483,7 +483,7 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/5cc704798591504fb2c6391990d36068a3fca5c90395e83bbc410cbf132854d4.png",
+            "src": "assets/5cc704798591504fb2c6391990d36068a3fca5c90395e83bbc410cbf132854d4.webp",
             "alt": "例17选项A图形",
             "maxWidth": "7.5rem"
           }
@@ -492,7 +492,7 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/3613e5ba09ba78c7e6af4d5214c5d53277da66198fed0ca1d168b712190dc7f2.png",
+            "src": "assets/3613e5ba09ba78c7e6af4d5214c5d53277da66198fed0ca1d168b712190dc7f2.webp",
             "alt": "例17选项B图形",
             "maxWidth": "7.5rem"
           }
@@ -501,7 +501,7 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/2e94293e99ccc4c55681778a8a2d31a711c84a9d61c04ae4766fcab4f681c930.png",
+            "src": "assets/2e94293e99ccc4c55681778a8a2d31a711c84a9d61c04ae4766fcab4f681c930.webp",
             "alt": "例17选项C图形",
             "maxWidth": "7.5rem"
           }
@@ -510,7 +510,7 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/367f5f99d1e6402d9bb9045459002ae962c363c63ca005b414c49da8187370a5.png",
+            "src": "assets/367f5f99d1e6402d9bb9045459002ae962c363c63ca005b414c49da8187370a5.webp",
             "alt": "例17选项D图形",
             "maxWidth": "7.5rem"
           }
@@ -606,7 +606,7 @@
           "id": "tuxing-c1-p7-q02-s1",
           "insertAfterLine": 2,
           "embeddedMedia": {
-            "src": "assets/52ed9d939f675dd5bcb8a7b00902d496ff753b23ae74f745c24bd2c2fbe3d4df.png",
+            "src": "assets/52ed9d939f675dd5bcb8a7b00902d496ff753b23ae74f745c24bd2c2fbe3d4df.webp",
             "alt": "例17过程图：第一排黑白互换",
             "maxWidth": "18rem"
           }
@@ -615,7 +615,7 @@
           "id": "tuxing-c1-p7-q02-s2",
           "insertAfterLine": 2,
           "embeddedMedia": {
-            "src": "assets/d3ae131c2016ec41979c866caf87f229702d8b353d759dd1ae5cf07e72878bee.png",
+            "src": "assets/d3ae131c2016ec41979c866caf87f229702d8b353d759dd1ae5cf07e72878bee.webp",
             "alt": "例17过程图：第二排黑白互换",
             "maxWidth": "18rem"
           }
@@ -624,7 +624,7 @@
           "id": "tuxing-c1-p7-q02-s3",
           "insertAfterLine": 3,
           "embeddedMedia": {
-            "src": "assets/5e7d2a644b386de23044a37740e465d3dbecf2eaa684f64d7c8645240e76f629.png",
+            "src": "assets/5e7d2a644b386de23044a37740e465d3dbecf2eaa684f64d7c8645240e76f629.webp",
             "alt": "例17过程图：第三排黑白互换",
             "maxWidth": "18rem"
           }
@@ -633,7 +633,7 @@
           "id": "tuxing-c1-p7-q02-s4",
           "insertAfterLine": 3,
           "embeddedMedia": {
-            "src": "assets/7cb5537c30da3ac539fbb32308eb07863773cbd2e4f368ef364bb0895e6fefba.png",
+            "src": "assets/7cb5537c30da3ac539fbb32308eb07863773cbd2e4f368ef364bb0895e6fefba.webp",
             "alt": "例17过程图：第四排黑白互换",
             "maxWidth": "18rem"
           }
@@ -642,7 +642,7 @@
           "id": "tuxing-c1-p7-q02-s5",
           "insertAfterLine": 4,
           "embeddedMedia": {
-            "src": "assets/ccaa642f447418cd3b0049162879ab862d501ab9d52a2e2fd2807e1ff587b5de.png",
+            "src": "assets/ccaa642f447418cd3b0049162879ab862d501ab9d52a2e2fd2807e1ff587b5de.webp",
             "alt": "例17过程图：第五排黑白互换后选择A",
             "maxWidth": "27rem"
           }
@@ -703,7 +703,7 @@
                           ],
                           "media": [
                             {
-                              "src": "assets/a6998c4a50a4c8a3ddf619d5e46054bf7277f9dda0bceb0711e1ef39a22018d9.png",
+                              "src": "assets/a6998c4a50a4c8a3ddf619d5e46054bf7277f9dda0bceb0711e1ef39a22018d9.webp",
                               "alt": "串讲题图：16 宫格五角星与交叉内外分开题",
                               "maxWidth": "26rem"
                             }
@@ -720,7 +720,7 @@
                           ],
                           "media": [
                             {
-                              "src": "assets/fcbc165ed93aa34998a8e3b557b8af15a4847ca319e4ac096f830074acf6067a.png",
+                              "src": "assets/fcbc165ed93aa34998a8e3b557b8af15a4847ca319e4ac096f830074acf6067a.webp",
                               "alt": "串讲题图：16 宫格内外端点反向移动题",
                               "maxWidth": "26rem"
                             }
@@ -737,7 +737,7 @@
                           ],
                           "media": [
                             {
-                              "src": "assets/08ae5d9dada70ef7928a0c67bf0d4a89ce8ce6c4c5c2e0dbb3c674647b9948da.png",
+                              "src": "assets/08ae5d9dada70ef7928a0c67bf0d4a89ce8ce6c4c5c2e0dbb3c674647b9948da.webp",
                               "alt": "串讲题图：16 宫格三角形顶点移动题",
                               "maxWidth": "24rem"
                             }
@@ -756,7 +756,7 @@
                       ],
                       "media": [
                         {
-                          "src": "assets/e5da7fbd1fdd01aa173ed83d458f35e1017c5d2b5645c167daa669e6aa358749.png",
+                          "src": "assets/e5da7fbd1fdd01aa173ed83d458f35e1017c5d2b5645c167daa669e6aa358749.webp",
                           "alt": "串讲题图：25 宫格内外二连块移动题",
                           "maxWidth": "26rem"
                         }
@@ -773,7 +773,7 @@
                       ],
                       "media": [
                         {
-                          "src": "assets/8abccef45a791a9a3681115c4b68376fccd97ce57b27a5ff2d7008649a4eee3d.png",
+                          "src": "assets/8abccef45a791a9a3681115c4b68376fccd97ce57b27a5ff2d7008649a4eee3d.webp",
                           "alt": "串讲题图：蜂窝类内部三角形移动题",
                           "maxWidth": "20rem"
                         }
@@ -819,7 +819,7 @@
                           ],
                           "media": [
                             {
-                              "src": "assets/8463f99b759856e2d5e5dfea0a8005172b5d92cdafbc421cf209b67ab3ae3ffe.png",
+                              "src": "assets/8463f99b759856e2d5e5dfea0a8005172b5d92cdafbc421cf209b67ab3ae3ffe.webp",
                               "alt": "串讲题图：常规平移上下移动题",
                               "maxWidth": "25rem"
                             }
@@ -836,7 +836,7 @@
                           ],
                           "media": [
                             {
-                              "src": "assets/b00ad8f4bd566b094952d29546af29f18994a397e849638f7a3bdd165d38ff06.png",
+                              "src": "assets/b00ad8f4bd566b094952d29546af29f18994a397e849638f7a3bdd165d38ff06.webp",
                               "alt": "串讲题图：常规平移方向变化题",
                               "maxWidth": "11rem"
                             }
@@ -870,7 +870,7 @@
                           ],
                           "media": [
                             {
-                              "src": "assets/bc216cf654b33f45b4f12c4f26ddb01420ef70c8a1a47f261821b68948154a9a.png",
+                              "src": "assets/bc216cf654b33f45b4f12c4f26ddb01420ef70c8a1a47f261821b68948154a9a.webp",
                               "alt": "串讲题图：16 宫格上下两部分分别变化题",
                               "maxWidth": "11rem"
                             }
@@ -915,7 +915,7 @@
                   ],
                   "media": [
                     {
-                      "src": "assets/667fa4ad3299c44c3c53a7ba0ec8302df2bd404087d6af40ec35df4c312a51ad.png",
+                      "src": "assets/667fa4ad3299c44c3c53a7ba0ec8302df2bd404087d6af40ec35df4c312a51ad.webp",
                       "alt": "串讲题图：隐藏外框内外分别移动题",
                       "maxWidth": "24rem"
                     }
@@ -932,7 +932,7 @@
                   ],
                   "media": [
                     {
-                      "src": "assets/9a6ff9b89ea09672c45a3648350a25e55d67715130b50cd9318bd15b05209a08.png",
+                      "src": "assets/9a6ff9b89ea09672c45a3648350a25e55d67715130b50cd9318bd15b05209a08.webp",
                       "alt": "串讲题图：隐藏外框找特殊与就近判断题",
                       "maxWidth": "22rem"
                     }
@@ -977,7 +977,7 @@
                   ],
                   "media": [
                     {
-                      "src": "assets/1e9920825d762ed8bcd8d8073e0d40561190c3bd4ba3968897069e2bb81af823.png",
+                      "src": "assets/1e9920825d762ed8bcd8d8073e0d40561190c3bd4ba3968897069e2bb81af823.webp",
                       "alt": "串讲题图：内外反向旋转题",
                       "maxWidth": "13rem"
                     }
@@ -994,7 +994,7 @@
                   ],
                   "media": [
                     {
-                      "src": "assets/d7e925240f914788708cd6a95e48299358ebe6420151bac7768115ac19ab532e.png",
+                      "src": "assets/d7e925240f914788708cd6a95e48299358ebe6420151bac7768115ac19ab532e.webp",
                       "alt": "串讲题图：旋转加移动题",
                       "maxWidth": "25rem"
                     }
@@ -1013,7 +1013,7 @@
               ],
               "media": [
                 {
-                  "src": "assets/993cc042f3df741a9c0fe5c34e2ae1e8728357dd0e7732b98829122b2e5adc85.png",
+                  "src": "assets/993cc042f3df741a9c0fe5c34e2ae1e8728357dd0e7732b98829122b2e5adc85.webp",
                   "alt": "串讲题图：用箭头法区分旋转与翻转题",
                   "maxWidth": "24rem"
                 }
@@ -1052,7 +1052,7 @@
                   ],
                   "media": [
                     {
-                      "src": "assets/fd41548cdb3fef6bcaca33ce3300e2f906bc4bd859afff85318d9e51afd1fde5.png",
+                      "src": "assets/fd41548cdb3fef6bcaca33ce3300e2f906bc4bd859afff85318d9e51afd1fde5.webp",
                       "alt": "串讲题图：相邻比较位置移动题",
                       "maxWidth": "24rem"
                     }
@@ -1069,7 +1069,7 @@
                   ],
                   "media": [
                     {
-                      "src": "assets/1d6774b57cb54da66d11b85fbfe33cc1ead27e002559469673ab627f27c558b1.png",
+                      "src": "assets/1d6774b57cb54da66d11b85fbfe33cc1ead27e002559469673ab627f27c558b1.webp",
                       "alt": "串讲题图：相邻比较颜色互换题",
                       "maxWidth": "24rem"
                     }
