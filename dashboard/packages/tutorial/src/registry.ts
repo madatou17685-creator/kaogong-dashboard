@@ -43,6 +43,10 @@ import {
   KETUI_KEYPOINTS,
   resolveKetuiKeypointPaths,
 } from "./ketui-keypoints.ts";
+import {
+  SHUTUI_KEYPOINTS,
+  resolveShutuiKeypointPaths,
+} from "./shutui-keypoints.ts";
 
 /**
  * dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级。
@@ -201,6 +205,19 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     keypoints: KETUI_KEYPOINTS,
   },
   {
+    key: "shutui",
+    contentDirName: "shutui",
+    title: "数字推理 · 广东省考突破",
+    subtitle: "数量关系 · 4 章 14 讲 / 考情总表·九大母题·82 道真题",
+    moduleName: "数量关系",
+    basePath: "/tutorials/shutui",
+    sourceLabel:
+      "基于《广东数字推理专题研究（2015–2026 真题）》全面教研重构（对齐粉笔「数量关系 > 数字推理」全部 12 个叶子考点，仅个人本地学习使用）。",
+    sourceNote:
+      "全课共 82 道完整四选项真题（覆盖 2021–2026 广东统考/省考/县级/乡镇/选调及深圳等高匹配真题，含 2024–2026 最新考法与 12 张矢量图，全部去重并补全逐项诊断与数学验算）。校勘记录：① 原稿 p14 幂次法则误印为「6⁴=8²=4³=2⁶」，已核正为 64=8²=4³=2⁶；② 原稿 p22 例 10（5,15,45,135）答案标号误作 B，已按 135×3=405 核正为 D；③ 原稿 p31 例 27 公式误印减号「(aₙ₋₁)²−1」，已核正为 +1；④ 原稿 p50 例 63 解析误将分子与分母标签互换，已核正为分子 6,9,12,15→18、分母 1,4,7,10→13；⑤ 原稿 p07 例 5 前误留原卷题号「34、」、p07 例 7 误印「1428-2」已核正为「142-2」、p36 例 36 误印「168+11=79」已核正为「68+11=79」、p37 例 38 误留「整数部分 20,29…」及 p57 例 79 漏印「4」均已统一校勘。",
+    keypoints: SHUTUI_KEYPOINTS,
+  },
+  {
     key: "shenlun",
     contentDirName: "shenlun",
     title: "申论 · 2025 江苏 A 卷",
@@ -259,6 +276,7 @@ export function resolveTutorialKeypointPaths(
   if (tutorialKey === "yituowu") return resolveYituowuKeypointPaths(pageId);
   if (tutorialKey === "leibi") return resolveLeibiKeypointPaths(pageId);
   if (tutorialKey === "ketui") return resolveKetuiKeypointPaths(pageId);
+  if (tutorialKey === "shutui") return resolveShutuiKeypointPaths(pageId);
   return [];
 }
 

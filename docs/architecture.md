@@ -94,7 +94,7 @@ flowchart LR
 | `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、工作台、`/api/health`、`/api/sync`、`/api/learning`、`/api/shenlun` | `fenbi.db` 只读；`learning.db` 同源 API 读写 |
 
 脚本：`scripts/verify.ts`（动态分组，实时列表见 `npm run verify -- --help`）、`scripts/backup.ts` / `restore.ts`（双库快照与恢复）、
-`scripts/build-site-stage.ts`（`KG_READONLY_SITE=1` 只读站打包）、`screenshots.ts` / `a11y.ts` / 各类 `e2e-*.ts`、`perf.ts`、`explain.ts`。
+`scripts/build-site-stage.ts`（`KG_READONLY_SITE=1` 只读站打包；learning.db 指向 `$DATA_DIR` 并放行学习写入）、`scripts/pull-site-learning.ts`（部署前把线上学习数据拉回本机）、`screenshots.ts` / `a11y.ts` / 各类 `e2e-*.ts`、`perf.ts`、`explain.ts`。
 
 ## 4. 数据库与新鲜度
 
@@ -137,7 +137,7 @@ launchd
 ```
 
 - web 只监听 `127.0.0.1:3108`；开发用 3107，生产用 3108；远程访问通过 Tailscale Serve（不改 `0.0.0.0`、不用 Funnel）。
-- `KG_READONLY_SITE=1` 时，`api/sync`、`api/learning`、`api/shenlun` 与设置 Server Action 全部返回只读拒绝；静态/部署打包由 `scripts/build-site-stage.ts` 复制 `learning.db`、`method-models/`、`deepening/option-notes.json` 与 `content/.ir/`。
+- `KG_READONLY_SITE=1` 时，`api/sync` 与设置 Server Action 返回只读拒绝；若同时 `KG_ALLOW_LEARNING_WRITES=1`，`api/learning` 与 `api/shenlun` 仍可写，但 learning.db 指向平台 `$DATA_DIR`（临时目录，重启/重新部署清空）。静态/部署打包由 `scripts/build-site-stage.ts` 复制 `learning.db`、`fenbi.db.gz`（启动时解压到 `$DATA_DIR`，规避单文件 25MB 上限）、`method-models/`、`deepening/option-notes.json` 与 `content/.ir/`；部署前用 `npm run site:pull` 把线上进度拉回本机。
 - 日志：`logs/web.log`、`logs/web.err.log`、`logs/collector.log`、`logs/collector.err.log`。
 - 备份：`npm run backup`（`VACUUM INTO` 同时导出 `fenbi.db` 与 `learning.db`，各保留 14 份）；恢复：`npm run restore -- <file>`（支持 `--target learning`）。
 - 恢复前停 web/collector；恢复后需重启 web（清理进程内缓存）。

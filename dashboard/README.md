@@ -72,7 +72,15 @@ npm run sync -- --incremental  # 之后日常增量
 - 两个 SQLite 库分工明确：
   - `data/fenbi.db`：collector 唯一写库（设置转发给 collector writer）；`apps/web` 以 `readonly: true` 只读打开。
   - `data/learning.db`（Schema v7）：`apps/web` 通过 `/api/learning` 与 `/api/shenlun` 读写，持久化教程进度/刷题记录/笔记/手写批注/3-7-14 天遗忘队列、速算练习记录与跨端配置（`suansuan_runs` / `suansuan_state`），以及申论 2.0 全部作答/自评/批注/整卷/大小题工作坊状态；Mac 与 iPad 共用同一份服务端数据。
-- 若构建只读部署包（`npm run site:build`），设置 `KG_READONLY_SITE=1` 后 `/api/sync`、`/api/learning`、`/api/shenlun` 与设置 Server Action 会明确拒绝写入。
+- 若构建只读部署包（`npm run site:build`），`KG_READONLY_SITE=1` 会拒绝 `/api/sync` 与设置 Server Action；`KG_ALLOW_LEARNING_WRITES=1` 只放行 `/api/learning` 与 `/api/shenlun`，学习库指向平台 `$DATA_DIR`（实例临时目录，重启/重新部署会清空）。重建前先跑 `npm run site:pull` 把线上学习进度拉回本机 `learning.db`，否则新实例会从旧快照开始。
+- 更新线上站点的固定顺序：
+  ```bash
+  npm run site:pull
+  KG_STANDALONE=1 npm run build -w @kg/web
+  npm run site:build
+  zcode-site deploy .zcode-site/stage
+  ```
+  `site:pull` 会先 `npm run backup` 再合并线上导出；`site:build` 会把最新 `learning.db` 和新版 `fenbi.db.gz` 打包进 stage，新实例启动时把 `fenbi.db.gz` 解压到 `$DATA_DIR`、把 `learning.db` seed 到同一目录（单文件超过平台 25MB 上限，所以 fenbi.db 必须压缩）。
 - 不要把端口改成 `0.0.0.0`，也不要做公网端口映射。
 - 确认监听地址：
 

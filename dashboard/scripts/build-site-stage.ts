@@ -32,10 +32,12 @@ import {
   writeFileSync,
 } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { gzipSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { TUTORIAL_REGISTRY } from "@kg/tutorial";
+import { renderSiteStartSh } from "./lib/site-start-sh.ts";
 
 const DASHBOARD_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -385,37 +387,37 @@ function buildStage(): { entryRel: string } {
     stdio: "inherit",
   });
   const snapshot = latestBackup("fenbi");
-  copyFileSync(snapshot, path.join(STAGE, "data/fenbi.db"));
-  console.log(`  fenbi 数据库快照：${mb(statSync(snapshot).size)}`);
-
-  const learningSnapshot = latestOptionalBackup("learning");
-  if (learningSnapshot) {
-    copyFileSync(learningSnapshot, path.join(STAGE, "data/learning.db"));
-    console.log(`  learning 数据库快照：${mb(statSync(learningSnapshot).size)}`);
+  // 包内单文件上限 25MB，fenbi.db 会随采集持续增长；压缩后由 start.sh 解压到可写目录。
+  const fenbiBytes = readFileSync(snapshot);
+  const fenbiGz = gzipSync(fenbiBytes, { level: 9 });
+  const fenbiGzPath = path.join(STAGE, "data/fenbi.db.gz");
+  writeFileSync(fenbiGzPath, fenbiGz);
+  console.log(
+    `  fenbi 数据库快照：${mb(fenbiBytes.length)} → gzip ${mb(fenbiGz.length)}`,
+  );
+  if (fenbiGz.length > FILE_BYTES_LIMIT) {
+    fail(
+      `压缩后的 fenbi.db.gz ${mb(fenbiGz.length)} 仍超过单文件 ${mb(FILE_BYTES_LIMIT)}`,
+    );
   }
 
+  const learningSnapshot = latestOptionalBackup("learning");
+  if (!learningSnapshot) {
+    fail(
+      "没有找到 learning-*.db 备份。先确认 data/learning.db 存在并运行 npm run backup，" +
+        "否则线上学习进度会是空库。",
+    );
+  }
+  copyFileSync(learningSnapshot, path.join(STAGE, "data/learning.db"));
+  console.log(`  learning 数据库快照：${mb(statSync(learningSnapshot).size)}`);
+
   const entryRel = path.relative(STAGE, path.join(serverDir, "server.js"));
-  const startSh = `#!/usr/bin/env bash
-set -euo pipefail
-
-# ZCode Sites：stage 根目录在云端会挂到 /app
-cd "$(dirname "$0")"
-ROOT="$(pwd)"
-
-export NODE_ENV=production
-export TZ=Asia/Shanghai
-export HOSTNAME=0.0.0.0
-export PORT="\${PORT:-3000}"
-export DB_PATH="$ROOT/data/fenbi.db"
-export KG_LEARNING_DB_PATH="$ROOT/data/learning.db"
-export KG_DASHBOARD_ROOT="$ROOT"
-export KG_READONLY_SITE=1
-
-exec node ${entryRel}
-`;
-  writeFileSync(path.join(STAGE, "start.sh"), startSh, { mode: 0o755 });
+  writeFileSync(path.join(STAGE, "start.sh"), renderSiteStartSh(entryRel), {
+    mode: 0o755,
+  });
   return { entryRel };
 }
+
 
 function cleanupStage(): { removedMaps: number; removedBinaries: number } {
   let removedMaps = 0;
@@ -490,6 +492,22 @@ function verifyStage(stats: ModuleStats[]): void {
   }
   if (existsSync(path.join(CONTENT_ROOT, ".ir")) && !existsSync(path.join(STAGE, "content", ".ir"))) {
     fail("内容子目录未打包：content/.ir");
+  }
+
+  // 线上学习记录从包内快照 seed，缺库会让用户以为进度被清空
+  if (!existsSync(path.join(STAGE, "data/learning.db"))) {
+    fail("stage 缺少 data/learning.db（学习进度快照），拒绝生成空库部署包");
+  }
+  // fenbi.db 以 gzip 打包，避免单文件超过平台 25MB 上限
+  const fenbiGz = path.join(STAGE, "data/fenbi.db.gz");
+  if (!existsSync(fenbiGz)) {
+    fail("stage 缺少 data/fenbi.db.gz");
+  }
+  if (existsSync(path.join(STAGE, "data/fenbi.db"))) {
+    fail("stage 不应包含明文 data/fenbi.db（会触发单文件 25MB 上限）");
+  }
+  if (statSync(fenbiGz).size > FILE_BYTES_LIMIT) {
+    fail(`data/fenbi.db.gz 超过单文件 ${mb(FILE_BYTES_LIMIT)}`);
   }
 
   const files = walkFiles(STAGE);

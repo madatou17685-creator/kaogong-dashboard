@@ -70,6 +70,19 @@ test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {
     ["判断推理 > 科学推理 > 科学推理-生物 > 生态系统", "ketui", "ketui-c5-p2"],
     ["判断推理 > 科学推理 > 科学推理-地理 > 地形地貌", "ketui", "ketui-c6-p1"],
     ["判断推理 > 科学推理 > 科学推理-地理 > 气候与气象", "ketui", "ketui-c6-p2"],
+    ["数量关系 > 数字推理", "shutui", "shutui-c1-p1"],
+    ["数量关系 > 数字推理 > 基础数列", "shutui", "shutui-c1-p2"],
+    ["数量关系 > 数字推理 > 多级数列", "shutui", "shutui-c2-p1"],
+    ["数量关系 > 数字推理 > 作商数列", "shutui", "shutui-c2-p2"],
+    ["数量关系 > 数字推理 > 作和作积数列", "shutui", "shutui-c2-p2"],
+    ["数量关系 > 数字推理 > 递推数列", "shutui", "shutui-c2-p3"],
+    ["数量关系 > 数字推理 > 幂次数列", "shutui", "shutui-c2-p4"],
+    ["数量关系 > 数字推理 > 多重数列", "shutui", "shutui-c3-p1"],
+    ["数量关系 > 数字推理 > 分数数列", "shutui", "shutui-c3-p3"],
+    ["数量关系 > 数字推理 > 机械划分", "shutui", "shutui-c3-p5"],
+    ["数量关系 > 数字推理 > 图形数阵", "shutui", "shutui-c4-p1"],
+    ["数量关系 > 数字推理 > 因数分解数列", "shutui", "shutui-c4-p2"],
+    ["数量关系 > 数字推理 > 数字推理-其他", "shutui", "shutui-c4-p2"],
   ];
 
   const cache = new Map<string, Set<string>>();

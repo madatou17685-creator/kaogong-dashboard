@@ -112,6 +112,14 @@ const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
     externalDrillHref: "/tutorials/practice?mode=recognize&course=ketui",
     externalDrillLabel: "科推题型秒判专项",
   },
+  shutui: {
+    hasPdfSources: false,
+    hasVisualOptions: false,
+    supportsCalcEstimate: false,
+    hasFiveOptionExt: false,
+    externalDrillHref: "/tutorials/practice?mode=recognize&course=shutui",
+    externalDrillLabel: "数推题型秒判专项",
+  },
 };
 
 function collectTocLabels(

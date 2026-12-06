@@ -837,3 +837,11 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **答案覆盖 1 处**：`tuxing-c3-p2-q12` 本地旧 D → 上岸啦解析 A；见 `content/tuxing/import/shanganla-2027/answer-overrides.json`。若以后重导，导入器会合并历史覆盖，不会丢。
 - **增强层已停用**：source-compare / step-drill / 选项 note 不再上屏；`deepening/*.json` 仅作为重写素材保留。若以后想恢复分步推演，需要另建不跟随上岸啦的增强层。
 - **图片版权**：前四讲图片是上岸啦原图（带淡水印），只落 `dashboard/content/`；后三讲仍是本地讲义裁图。不要把 `content/` 或 `.zcode-site` 部署到公网。
+
+## 站点学习进度持久化后续（2026-11-27）
+
+- **实例重启会丢**：线上 learning.db 落在平台 `$DATA_DIR`，随实例临时存在；重新部署前可用 `npm run site:pull` 拉回本机再打包，但两次拉取之间若实例重启，仍会丢一段进度。
+- **浏览器自动备份/恢复**：可在工作台把每次写入的完整 backup 存 IndexedDB，实例换新时提示「恢复本机备份」并 POST `import-backup`；需要处理与新数据的合并优先级，暂未实现。
+- **写入口令**：站点现在对拿到链接的人开放 `/api/learning` 与 `/api/shenlun` 写入；若要防止误改，可加 `KG_WRITE_KEY` + 一次性输入/本地保存，或平台级登录。
+- **持久盘/外部同步**：ZCode Sites 目前没有持久盘；若要真正跨实例持久化，需要平台持久卷，或把 learning.db 定期同步到用户自己的对象存储/Git 仓库。
+- **自动化拉取**：目前靠部署前执行 `site:pull`；可加 launchd 定时拉取，把「实例重启丢失窗口」缩到几分钟。

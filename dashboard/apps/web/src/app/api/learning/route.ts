@@ -27,7 +27,7 @@ import {
   type LegacyStorageEntry,
   type LessonStatus,
 } from "@kg/db";
-import { isReadonlySite } from "@/lib/readonly-site";
+import { isLearningWriteBlocked } from "@/lib/readonly-site";
 import { isSameOrigin } from "@/lib/same-origin";
 import { withLearningReader, withLearningWriter } from "@/lib/learning-db";
 
@@ -202,7 +202,7 @@ export async function GET(request: Request): Promise<Response> {
  * 写入本地学习记录（仅允许同源请求，只写入 data/learning.db，绝不接触 data/fenbi.db）。
  */
 export async function POST(request: Request): Promise<Response> {
-  if (isReadonlySite()) {
+  if (isLearningWriteBlocked()) {
     return Response.json(
       { ok: false, error: "只读展示模式已禁用写入" },
       { status: 403, headers: NO_STORE },

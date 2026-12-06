@@ -7,6 +7,7 @@ import { YANYU_KEYPOINTS } from "./yanyu-keypoints.ts";
 import { YITUOWU_KEYPOINTS } from "./yituowu-keypoints.ts";
 import { LEIBI_KEYPOINTS } from "./leibi-keypoints.ts";
 import { KETUI_KEYPOINTS } from "./ketui-keypoints.ts";
+import { SHUTUI_KEYPOINTS } from "./shutui-keypoints.ts";
 import { ZILIAOFENXI_KEYPOINTS } from "./ziliaofenxi-keypoints.ts";
 
 export interface TutorialLinkTarget {
@@ -74,6 +75,11 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
     courseTitle: "科学推理",
     basePath: "/tutorials/ketui",
   },
+  shutui: {
+    courseKey: "shutui",
+    courseTitle: "数字推理",
+    basePath: "/tutorials/shutui",
+  },
 };
 
 /** 章节 key → 该章真实首页 pageId（避免生成不存在的 -p1 或无后缀路由） */
@@ -132,6 +138,8 @@ function buildReverseIndex(): {
     { courseKey: "xingshi", table: XINGSHI_KEYPOINTS },
     { courseKey: "lunzheng", table: LUNZHENG_KEYPOINTS },
     { courseKey: "tuxing", table: TUXING_KEYPOINTS },
+    // 数字推理专项课程优先命中「数量关系 > 数字推理 > *」，再回落到小P第18讲
+    { courseKey: "shutui", table: SHUTUI_KEYPOINTS },
     { courseKey: "shuliang", table: SHULIANG_KEYPOINTS },
     { courseKey: "dingyi", table: DINGYI_KEYPOINTS },
     { courseKey: "leibi", table: LEIBI_KEYPOINTS },
@@ -279,6 +287,9 @@ export function resolveKeypointTutorialLink(
   }
   if (normalized.startsWith("判断推理 > 逻辑判断")) {
     return toTarget("lunzheng", "lunzheng-c0-p1", "逻辑判断方法");
+  }
+  if (normalized.startsWith("数量关系 > 数字推理")) {
+    return toTarget("shutui", "shutui-c1-p1", "数字推理方法");
   }
 
   if (
