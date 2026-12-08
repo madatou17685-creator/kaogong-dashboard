@@ -295,7 +295,7 @@ export function ShenlunMethodLessonView({
                     </p>
                   </div>
                   {item.example && (
-                    <p className="rounded-[2px] bg-surface-2/60 px-2.5 py-1.5 text-[11px] leading-5 text-ink">
+                    <p className="rounded-[4px] bg-surface-2/60 px-2.5 py-1.5 text-[11px] leading-5 text-ink">
                       {item.example}
                     </p>
                   )}
@@ -321,7 +321,7 @@ export function ShenlunMethodLessonView({
             <ol className="space-y-2.5">
               {block.steps.map((step, i) => (
                 <li key={step.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[2px] border border-accent/40 bg-accent/10 font-mono text-2xs font-semibold text-accent">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-accent/40 bg-accent/10 font-mono text-2xs font-semibold text-accent">
                     {i + 1}
                   </span>
                   <div className="min-w-0 space-y-0.5 text-xs leading-5">
@@ -897,7 +897,7 @@ export function ShenlunMethodLessonView({
                 className="flex flex-col items-end gap-1 rounded-card border border-mark/40 bg-mark/10 p-3.5 text-right transition-colors hover:bg-mark/15"
               >
                 <span className="inline-flex items-center gap-1 text-2xs text-mark">
-                  全部 14 节完结
+                  全部 {SHENLUN_METHOD_LESSONS.length} 节完结
                   <ArrowRight className="size-3" />
                 </span>
                 <span className="text-xs font-semibold text-ink">

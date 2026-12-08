@@ -23,7 +23,10 @@ import type {
   LearningErrorTag,
   LearningQuestionState,
 } from "@kg/db";
-import { PageHeader } from "@/components/ui/page-header";
+import {
+  getExamPreset,
+  getModuleSpeedBudgetSec,
+} from "@kg/db/exam-presets";
 import {
   PracticeQuestionView,
   type PracticeQuestionSessionAdapter,
@@ -38,6 +41,8 @@ import type {
 } from "@/lib/practice-engine";
 import type { PracticeHomeData } from "@/lib/queries/tutorial-practice";
 import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
+
+import { PageHeader } from "@/components/ui/page-header";
 
 const MODE_OPTIONS: Array<{
   mode: PracticeMode;
@@ -157,7 +162,7 @@ function PracticeCountdownBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5",
+        "inline-flex items-center gap-1 rounded-control border px-2 py-0.5",
         countdownSec <= 60
           ? "border-negative/40 bg-negative-soft text-negative"
           : "border-line bg-surface-2 text-ink",
@@ -233,13 +238,28 @@ export function PracticeHub({
   );
 
   const sessionStartedAtRef = useRef<number>(Date.now());
+  const sessionRunMetaRef = useRef<{ courseKey: string; mode: PracticeMode }>({
+    courseKey: initialCourse,
+    mode: initialMode,
+  });
   const runRecordedRef = useRef<boolean>(false);
   const [countdownInitialSec, setCountdownInitialSec] = useState<number>(0);
   const [countdownResetKey, setCountdownResetKey] = useState<number>(0);
 
+  const activePreset = useMemo(
+    () => getExamPreset(homeData.activePresetId) ?? undefined,
+    [homeData.activePresetId],
+  );
+
   const courseTitleMap = useMemo(
     () =>
       Object.fromEntries(homeData.courses.map((c) => [c.courseKey, c.title])),
+    [homeData.courses],
+  );
+
+  const courseModuleMap = useMemo(
+    () =>
+      Object.fromEntries(homeData.courses.map((c) => [c.courseKey, c.moduleName])),
     [homeData.courses],
   );
 
@@ -285,9 +305,17 @@ export function PracticeHub({
     [availableExamTags, examTag],
   );
 
-  // 切换课程时清除不匹配章节，并校正专题标签
+  // 切换课程时清除不匹配章节
+  const prevCourseKeyRef = useRef<string>(courseKey);
   useEffect(() => {
-    setChapterTitle("");
+    if (prevCourseKeyRef.current !== courseKey) {
+      prevCourseKeyRef.current = courseKey;
+      setChapterTitle("");
+    }
+  }, [courseKey]);
+
+  // 校正可用真题专题标签（不清理用户选中的章节）
+  useEffect(() => {
     if (availableExamTags.length === 0) {
       setExamScope("all");
       setExamTag(null);
@@ -295,7 +323,7 @@ export function PracticeHub({
     } else if (!examTag || !availableExamTags.some((t) => t.tag === examTag)) {
       setExamTag(availableExamTags[0]!.tag);
     }
-  }, [availableExamTags, courseKey, examTag]);
+  }, [availableExamTags, examTag]);
 
   const postLearning = useCallback(
     async (
@@ -334,6 +362,7 @@ export function PracticeHub({
       examScope?: PracticeExamScope;
       examTag?: string | null;
       examYear?: number | null;
+      keypointPath?: string | null;
       size?: number;
       onlyIds?: string[];
       seed?: number;
@@ -348,6 +377,7 @@ export function PracticeHub({
           : (examTag ?? primaryExamTagMeta?.tag ?? null);
       const targetExamYear =
         override?.examYear !== undefined ? override.examYear : examYear;
+      const targetKeypointPath = override?.keypointPath ?? null;
       const targetSize = override?.size ?? size;
 
       setLoading(true);
@@ -371,6 +401,9 @@ export function PracticeHub({
         if (targetExamScope === "only" && targetExamYear !== null) {
           params.set("examYear", String(targetExamYear));
         }
+        if (targetKeypointPath) {
+          params.set("keypointPath", targetKeypointPath);
+        }
         params.set("seed", String(override?.seed ?? Date.now()));
 
         const res = await fetch(`/api/practice/queue?${params.toString()}`, {
@@ -385,6 +418,7 @@ export function PracticeHub({
         const data = (await res.json()) as {
           items: PracticeQueueItem[];
           poolTotal: number;
+          notes?: Record<string, string>;
         };
 
         let nextItems = data.items;
@@ -398,16 +432,31 @@ export function PracticeHub({
           initialStates[item.question.id] = createEmptyQuestionState(item);
         }
 
+        const budgetSec = nextItems.reduce(
+          (sum, item) =>
+            sum +
+            getModuleSpeedBudgetSec(
+              courseModuleMap[item.question.courseKey] ?? "",
+              activePreset,
+            ),
+          0,
+        );
+
+        sessionRunMetaRef.current = {
+          courseKey: targetCourse,
+          mode: targetMode,
+        };
         setQueue(nextItems);
         setPoolTotal(data.poolTotal);
         setQuestionStates(initialStates);
+        setQuestionNotes(data.notes ?? {});
         setScheduleNotes({});
         setRecogResults({});
         setCursor(0);
         setHasFetched(true);
         sessionStartedAtRef.current = Date.now();
         runRecordedRef.current = false;
-        setCountdownInitialSec(nextItems.length * 50);
+        setCountdownInitialSec(Math.max(60, Math.round(budgetSec)));
         setCountdownResetKey((k) => k + 1);
       } catch (err) {
         setLoadError(
@@ -418,8 +467,10 @@ export function PracticeHub({
       }
     },
     [
+      activePreset,
       chapterTitle,
       courseKey,
+      courseModuleMap,
       errorTag,
       examScope,
       examTag,
@@ -478,7 +529,7 @@ export function PracticeHub({
   const isCompleted =
     hasFetched && summary.total > 0 && summary.answered === summary.total;
 
-  // 全部做完自动记录一次 drill_run 到 learning.db
+  // 全部做完自动记录一次 drill_run 到 learning.db（使用开练时锁定的课程与模式，避免中途拨筛选条件污染记录）
   useEffect(() => {
     if (!isCompleted || runRecordedRef.current || summary.total === 0) return;
     runRecordedRef.current = true;
@@ -486,10 +537,11 @@ export function PracticeHub({
       1000,
       Date.now() - sessionStartedAtRef.current,
     );
+    const meta = sessionRunMetaRef.current;
     const run: LearningDrillRunRecord = {
       id: `pr-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      courseKey,
-      kind: `practice:${mode}`,
+      courseKey: meta.courseKey,
+      kind: `practice:${meta.mode}`,
       chapter: null,
       size: summary.total,
       correct: summary.correct,
@@ -498,7 +550,7 @@ export function PracticeHub({
     };
     setRecentRuns((prev) => [run, ...prev].slice(0, 15));
     void postLearning({ action: "drill-run", run });
-  }, [courseKey, isCompleted, mode, postLearning, summary.correct, summary.total]);
+  }, [isCompleted, postLearning, summary.correct, summary.total]);
 
   // 构造传入 PracticeQuestionView 的稳定跨课适配器
   const currentQuestionId = currentItem?.question.id ?? null;
@@ -667,6 +719,15 @@ export function PracticeHub({
     for (const item of wrong) {
       resetStates[item.question.id] = createEmptyQuestionState(item);
     }
+    const budgetSec = wrong.reduce(
+      (sum, item) =>
+        sum +
+        getModuleSpeedBudgetSec(
+          courseModuleMap[item.question.courseKey] ?? "",
+          activePreset,
+        ),
+      0,
+    );
     setQueue(wrong);
     setQuestionStates(resetStates);
     setScheduleNotes({});
@@ -674,7 +735,7 @@ export function PracticeHub({
     setCursor(0);
     sessionStartedAtRef.current = Date.now();
     runRecordedRef.current = false;
-    setCountdownInitialSec(wrong.length * 50);
+    setCountdownInitialSec(Math.max(60, Math.round(budgetSec)));
     setCountdownResetKey((k) => k + 1);
   };
 
@@ -744,10 +805,10 @@ export function PracticeHub({
                 setQueue([]);
               }}
               className={cn(
-                "flex flex-col items-start justify-between rounded-card border p-3.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "riso-card-sm flex flex-col items-start justify-between p-3.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 active
-                  ? "border-mark bg-mark-soft/40 text-ink"
-                  : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
+                  ? "bg-riso-butter/45 text-ink"
+                  : "bg-surface text-muted hover:bg-surface-2 hover:text-ink",
               )}
             >
               <div className="flex w-full items-center justify-between gap-2">
@@ -762,7 +823,7 @@ export function PracticeHub({
                   {opt.label}
                 </span>
                 {badge !== null ? (
-                  <span className="rounded-[2px] bg-mark px-1.5 py-0.5 font-mono text-2xs num text-mark-ink">
+                  <span className="rounded-[4px] bg-mark px-1.5 py-0.5 font-mono text-2xs num text-mark-ink">
                     {badge}
                   </span>
                 ) : null}
@@ -994,9 +1055,13 @@ export function PracticeHub({
                 type="button"
                 onClick={() => {
                   setCourseKey(t.courseKey);
-                  void startQueue({ mode: "weak", courseKey: t.courseKey });
+                  void startQueue({
+                    mode: "weak",
+                    courseKey: t.courseKey,
+                    keypointPath: t.keypointPath,
+                  });
                 }}
-                className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-surface-2 px-2 py-0.5 text-ink hover:border-accent/50 hover:text-accent"
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface-2 px-2 py-0.5 text-ink hover:border-accent/50 hover:text-accent"
               >
                 <span>{t.courseTitle} · {t.title}</span>
                 <span className="font-mono num text-negative">
@@ -1066,7 +1131,7 @@ export function PracticeHub({
                 const isRecog = mode === "recognize";
                 const done = isRecog
                   ? recogResults[item.question.id]
-                  : questionStates[item.question.id]?.currentChoice !== null
+                  : questionStates[item.question.id]?.currentChoice != null
                     ? {
                         correct: Boolean(
                           questionStates[item.question.id]?.currentCorrect,
@@ -1215,6 +1280,15 @@ export function PracticeHub({
                         durationMs,
                       },
                     }));
+                    void postLearning({
+                      action: "recognition-attempt",
+                      courseKey: currentItem.question.courseKey,
+                      questionId: currentItem.question.id,
+                      lessonId: currentItem.question.lessonId,
+                      choice: chosenKey,
+                      correct,
+                      durationMs,
+                    });
                   }}
                   onNext={() =>
                     setCursor((c) => Math.min(queue.length - 1, c + 1))
@@ -1258,13 +1332,15 @@ export function PracticeHub({
                   className="flex flex-wrap items-center justify-between gap-2 py-2"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted">
+                    <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted">
                       {run.courseKey === "all"
                         ? "全站"
                         : (courseTitleMap[run.courseKey] ?? run.courseKey)}
                     </span>
                     <span className="font-medium text-ink">
-                      {run.kind.replace("practice:", "")}
+                      {MODE_OPTIONS.find(
+                        (m) => m.mode === run.kind.replace("practice:", ""),
+                      )?.label ?? run.kind.replace("practice:", "")}
                     </span>
                   </div>
                   <div className="flex items-center gap-3 font-mono text-2xs num text-muted">

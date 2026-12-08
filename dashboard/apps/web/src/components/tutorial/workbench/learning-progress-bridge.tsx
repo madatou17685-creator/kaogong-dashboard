@@ -58,8 +58,22 @@ export function LearningSessionProgressBridge({
       if (lState.bookmarked) base.bookmarks.push(lid);
     }
 
+    for (const [blockId, bState] of Object.entries(
+      snapshot.interactiveBlocks ?? {},
+    )) {
+      base.answers[blockId] = {
+        choice: bState.choice,
+        correct: bState.correct,
+        at: bState.updatedAt,
+      };
+    }
+
     for (const [qid, qState] of Object.entries(snapshot.questions)) {
-      if (qState.currentChoice !== null && qState.currentCorrect !== null) {
+      if (
+        qState.currentChoice !== null &&
+        qState.currentCorrect !== null &&
+        !base.answers[qid]
+      ) {
         base.answers[qid] = {
           choice: qState.currentChoice,
           correct: qState.currentCorrect,
@@ -101,6 +115,7 @@ export function LearningSessionProgressBridge({
     return base;
   }, [
     bridgedAnnotations,
+    snapshot.interactiveBlocks,
     snapshot.lastLessonId,
     snapshot.lastVisitedAt,
     snapshot.lessons,
@@ -119,13 +134,11 @@ export function LearningSessionProgressBridge({
         blockId: string,
         answer: { choice: string; correct: boolean; durationMs?: number },
       ) =>
-        session.submitAnswer({
-          questionId: blockId,
+        session.saveInteractiveBlock({
+          blockId,
           lessonId,
-          source: "lesson",
           choice: answer.choice,
           correct: answer.correct,
-          durationMs: answer.durationMs ?? null,
         }),
       setDraft: (
         blockId: string,
@@ -138,8 +151,10 @@ export function LearningSessionProgressBridge({
           excludedKeys: draft.excludedKeys,
           payload: draft.payload ?? null,
         }),
-      clearAnswer: (blockId: string) => session.redoQuestions([blockId]),
-      clearAnswers: (blockIds: string[]) => session.redoQuestions(blockIds),
+      clearAnswer: (blockId: string) =>
+        session.clearInteractiveBlocks([blockId]),
+      clearAnswers: (blockIds: string[]) =>
+        session.clearInteractiveBlocks(blockIds),
       toggleBookmark: (pageId: string) => session.toggleBookmark(pageId),
       toggleFavorite: (blockId: string) => session.toggleFavorite(blockId, lessonId),
       setNote: (blockId: string, text: string) =>

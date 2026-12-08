@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ExternalLink, FileDown } from "lucide-react";
 import type {
   ShenlunAttemptRecord,
@@ -11,6 +11,8 @@ import type {
 import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import { runShenlunSmallChecks } from "@/lib/shenlun-small-checks";
 import { useShenlunWorkspace } from "@/components/shenlun/workspace/use-shenlun-workspace";
+import { ShenlunElapsedTimer } from "@/components/shenlun/shenlun-elapsed-timer";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import {
   WritingEditor,
   countNonSpaceChars,
@@ -28,6 +30,7 @@ export function XiaotiStepWrite({
   onConsumedAssembled,
   onConsumedInsert,
   onSubmitted,
+  onWorkspaceSync,
 }: {
   question: ShenlunUnifiedQuestionProjection;
   initialWorkspace: ShenlunQuestionWorkspaceData;
@@ -37,6 +40,7 @@ export function XiaotiStepWrite({
   onConsumedAssembled?: () => void;
   onConsumedInsert: () => void;
   onSubmitted?: (attempt: ShenlunAttemptRecord) => void;
+  onWorkspaceSync?: (workspace: ShenlunQuestionWorkspaceData) => void;
 }) {
   const effectiveScaffoldJson =
     bucketsScaffoldJson ?? initialWorkspace.draft?.scaffoldJson ?? null;
@@ -68,17 +72,41 @@ export function XiaotiStepWrite({
   const [inputMedium, setInputMedium] = useState<ShenlunInputMedium>(
     ws.draft?.inputMedium ?? "keyboard",
   );
-  const [elapsedSec, setElapsedSec] = useState<number>(
-    ws.draft?.elapsedSec ?? 0,
-  );
+  const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
+  const [timerResetToken, setTimerResetToken] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [showMaterials, setShowMaterials] = useState(false);
+  const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
+    null,
+  );
+
+  // 将子步骤最新的 draft / attempts / reviewsByAttempt 同步回 XiaotiStudio 缓存，避免切步重挂丢改动
+  useEffect(() => {
+    onWorkspaceSync?.({
+      ...initialWorkspace,
+      draft: ws.draft,
+      attempts: ws.attempts,
+      reviewsByAttempt: ws.reviewsByAttempt,
+      annotations: ws.annotations,
+      activePaperSession: ws.activePaperSession,
+    });
+  }, [
+    initialWorkspace,
+    onWorkspaceSync,
+    ws.activePaperSession,
+    ws.annotations,
+    ws.attempts,
+    ws.draft,
+    ws.reviewsByAttempt,
+  ]);
 
   useEffect(() => {
-    if (stage !== "write") return;
-    const id = window.setInterval(() => setElapsedSec((v) => v + 1), 1000);
-    return () => window.clearInterval(id);
-  }, [stage]);
+    if (!showMaterials || !focusedParagraphId) return;
+    const el = document.getElementById(`xiaoti-para-${focusedParagraphId}`);
+    if (el) {
+      scrollIntoViewSafe(el, { block: "center" });
+    }
+  }, [focusedParagraphId, showMaterials]);
 
   const wordLimitCapacity = question.wordLimit?.max ?? 500;
 
@@ -98,7 +126,7 @@ export function XiaotiStepWrite({
       answerText: assembledFromGroup,
       charCount: c,
       gridCells: g,
-      elapsedSec,
+      elapsedSec: elapsedSecRef.current,
       inputMedium,
       scaffoldJson: effectiveScaffoldJson,
     });
@@ -121,7 +149,7 @@ export function XiaotiStepWrite({
       answerText: next,
       charCount: c,
       gridCells: g,
-      elapsedSec,
+      elapsedSec: elapsedSecRef.current,
       inputMedium,
       scaffoldJson: effectiveScaffoldJson,
     });
@@ -178,7 +206,7 @@ export function XiaotiStepWrite({
         answerText,
         charCount,
         gridCells: cells,
-        elapsedSec,
+        elapsedSec: elapsedSecRef.current,
         inputMedium,
         mode: writeMode,
         scaffoldJson: effectiveScaffoldJson,
@@ -204,7 +232,7 @@ export function XiaotiStepWrite({
             className={cn(
               "rounded-control px-2.5 py-1 font-medium transition-colors",
               stage === "write"
-                ? "bg-accent text-white"
+                ? "bg-accent text-accent-ink"
                 : "bg-surface-2 text-muted hover:text-ink",
             )}
           >
@@ -217,7 +245,7 @@ export function XiaotiStepWrite({
             className={cn(
               "rounded-control px-2.5 py-1 font-medium transition-colors disabled:opacity-40",
               stage === "review"
-                ? "bg-accent text-white"
+                ? "bg-accent text-accent-ink"
                 : "bg-surface-2 text-muted hover:text-ink",
             )}
           >
@@ -234,10 +262,12 @@ export function XiaotiStepWrite({
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-2xs text-subtle">
-          <span className="tabular-nums">
-            用时 {Math.floor(elapsedSec / 60)}:
-            {String(elapsedSec % 60).padStart(2, "0")}
-          </span>
+          <ShenlunElapsedTimer
+            initialSec={ws.draft?.elapsedSec ?? 0}
+            running={stage === "write"}
+            resetToken={timerResetToken}
+            elapsedSecRef={elapsedSecRef}
+          />
           <span>
             {ws.saveState === "saving"
               ? "保存草稿中…"
@@ -279,9 +309,25 @@ export function XiaotiStepWrite({
                     </span>
                   )}
                 </div>
-                <p className="whitespace-pre-wrap leading-6 text-muted">
-                  {m.paragraphs.map((p) => p.text).join("\n")}
-                </p>
+                <div className="space-y-1.5">
+                  {m.paragraphs.map((p) => {
+                    const isFocused = focusedParagraphId === p.paragraphId;
+                    return (
+                      <p
+                        key={p.paragraphId}
+                        id={`xiaoti-para-${p.paragraphId}`}
+                        className={cn(
+                          "rounded px-1.5 py-0.5 leading-6 transition-colors",
+                          isFocused
+                            ? "bg-mark/15 text-ink ring-1 ring-mark/60"
+                            : "text-muted",
+                        )}
+                      >
+                        {p.text}
+                      </p>
+                    );
+                  })}
+                </div>
               </div>
             );
           })}
@@ -330,7 +376,7 @@ export function XiaotiStepWrite({
                   answerText: nextText,
                   charCount: chars,
                   gridCells: cells,
-                  elapsedSec,
+                  elapsedSec: elapsedSecRef.current,
                   inputMedium,
                   scaffoldJson: effectiveScaffoldJson,
                 });
@@ -346,7 +392,7 @@ export function XiaotiStepWrite({
                   answerText,
                   charCount: c,
                   gridCells: g,
-                  elapsedSec,
+                  elapsedSec: elapsedSecRef.current,
                   inputMedium: medium,
                   scaffoldJson: effectiveScaffoldJson,
                 });
@@ -357,29 +403,35 @@ export function XiaotiStepWrite({
         </div>
       ) : (
         <div className="rounded-card border border-line bg-surface p-4">
-          <DiagnosisPanel
-            question={question}
-            attempts={ws.attempts}
-            selectedAttempt={selectedAttempt}
-            reviews={
-              selectedAttempt
-                ? (ws.reviewsByAttempt[selectedAttempt.id] ?? [])
-                : []
-            }
-            onSelectAttempt={(id) => setSelectedAttemptId(id)}
-            onUpsertReview={ws.upsertReview}
-            onLocateParagraph={() => setShowMaterials(true)}
-            onStartRevision={(nextMode) => {
-              setAnswerText(
-                nextMode === "revision" && selectedAttempt
-                  ? selectedAttempt.answerText
-                  : "",
-              );
-              setWriteMode(nextMode);
-              setElapsedSec(0);
-              setStage("write");
-            }}
-          />
+          {selectedAttempt ? (
+            <DiagnosisPanel
+              question={question}
+              attempts={ws.attempts}
+              selectedAttempt={selectedAttempt}
+              reviews={ws.reviewsByAttempt[selectedAttempt.id] ?? []}
+              onSelectAttempt={(id) => setSelectedAttemptId(id)}
+              onUpsertReview={ws.upsertReview}
+              onLocateParagraph={(pid) => {
+                setFocusedParagraphId(pid);
+                setShowMaterials(true);
+              }}
+              onStartRevision={(nextMode) => {
+                setAnswerText(
+                  nextMode === "revision" && selectedAttempt
+                    ? selectedAttempt.answerText
+                    : "",
+                );
+                setWriteMode(nextMode);
+                elapsedSecRef.current = 0;
+                setTimerResetToken((t) => t + 1);
+                setStage("write");
+              }}
+            />
+          ) : (
+            <p className="py-6 text-center text-xs text-muted">
+              暂无已提交作答，请先完成并提交一版作答后再进行对照复盘。
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -75,7 +75,7 @@ function SourceBadge({ question }: { question: PracticeQuestionIR }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-2xs font-medium",
+        "inline-flex items-center rounded-[4px] border px-1.5 py-0.5 text-2xs font-medium",
         tone,
       )}
     >
@@ -408,17 +408,17 @@ export function PracticeQuestionView({
           {/* 顶部元信息行：题号 + 题源分级 + 原稿页跳转 + 计时/草稿/收藏 */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
+            <span className="rounded-[4px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
               {indexLabel}
             </span>
             {question.examTagLabel ? (
-              <span className="inline-flex items-center rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+              <span className="inline-flex items-center rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
                 {question.examTagLabel}
               </span>
             ) : null}
             <SourceBadge question={question} />
             {question.isFiveOption ? (
-              <span className="rounded-[2px] border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
+              <span className="rounded-[4px] border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
                 5 选项拓展
               </span>
             ) : null}
@@ -428,7 +428,7 @@ export function PracticeQuestionView({
                   key={pn}
                   type="button"
                   onClick={() => onOpenSourcePage(pn)}
-                  className="inline-flex items-center gap-1 rounded-[2px] border border-line px-1.5 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
                 >
                   <FileImage className="size-3" aria-hidden />
                   原稿 p.{pn}
@@ -446,7 +446,7 @@ export function PracticeQuestionView({
             ) : (
               <span
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 text-xs font-medium",
+                  "inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-xs font-medium",
                   isCorrect
                     ? "bg-positive-soft text-positive"
                     : "bg-negative-soft text-negative",
@@ -516,14 +516,14 @@ export function PracticeQuestionView({
                 </span>
               </div>
               {typeof question.materialGroup.stem === "string" ? (
-                <div className="whitespace-pre-wrap text-[14px] leading-[1.85] text-ink">
+                <div className="whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink">
                   {question.materialGroup.stem}
                 </div>
               ) : (
                 <HighlightedParagraph
                   tokens={question.materialGroup.stem}
                   tutorialKey={courseKey}
-                  className="text-[14px] leading-[1.85]"
+                  className="text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85]"
                 />
               )}
               {question.materialGroup.stemTable ? (
@@ -549,14 +549,14 @@ export function PracticeQuestionView({
           ) : null}
 
           {typeof question.stem === "string" ? (
-            <div className="whitespace-pre-wrap text-[15px] leading-[1.9] text-ink">
+            <div className="whitespace-pre-wrap text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9] text-ink">
               {question.stem}
             </div>
           ) : (
             <HighlightedParagraph
               tokens={question.stem}
               tutorialKey={courseKey}
-              className="text-[15px] leading-[1.9]"
+              className="text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9]"
             />
           )}
 
@@ -759,7 +759,7 @@ export function PracticeQuestionView({
                           {opt.text !== undefined ? (
                             <div
                               className={cn(
-                                "text-[14.5px] leading-[1.7] text-ink",
+                                "text-[length:calc(14.5px*var(--wb-scale,1))] leading-[1.7] text-ink",
                                 isExcluded && "line-through",
                               )}
                             >

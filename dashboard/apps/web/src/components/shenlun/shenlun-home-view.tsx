@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ArrowRight, Timer } from "lucide-react";
+import { getShenlunProvinceGuide } from "@kg/tutorial/shenlun-province-guide";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import type { ShenlunOverviewSnapshot } from "@kg/db";
 import {
@@ -221,15 +222,70 @@ export function ShenlunHomeView({
     (q) => overview.questions[q.questionKey]?.stage === "needs-revision",
   ).length;
 
+  const activeQuestionKeySet = useMemo(
+    () => new Set(questions.map((q) => q.questionKey)),
+    [questions],
+  );
+
   const topCauses = useMemo(() => {
+    const counts: Partial<Record<(typeof SHENLUN_UNIFIED_ERROR_CAUSES)[number], number>> =
+      {};
+    if (province === "all") {
+      for (const cause of SHENLUN_UNIFIED_ERROR_CAUSES) {
+        counts[cause] = overview.errorCauseCounts[cause] ?? 0;
+      }
+    } else {
+      for (const [qk, perQ] of Object.entries(
+        overview.errorCauseCountsByQuestion,
+      )) {
+        if (!activeQuestionKeySet.has(qk)) continue;
+        for (const cause of SHENLUN_UNIFIED_ERROR_CAUSES) {
+          counts[cause] = (counts[cause] ?? 0) + (perQ[cause] ?? 0);
+        }
+      }
+    }
     return SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => ({
       cause,
-      count: overview.errorCauseCounts[cause] ?? 0,
+      count: counts[cause] ?? 0,
     }))
       .filter((item) => item.count > 0)
       .sort((a, b) => b.count - a.count)
       .slice(0, 3);
-  }, [overview.errorCauseCounts]);
+  }, [
+    activeQuestionKeySet,
+    overview.errorCauseCounts,
+    overview.errorCauseCountsByQuestion,
+    province,
+  ]);
+
+  const starredCountForProvince = useMemo(() => {
+    if (province === "all") return overview.starredAnnotationsCount;
+    let total = 0;
+    for (const [qk, count] of Object.entries(
+      overview.starredAnnotationsByQuestion,
+    )) {
+      if (activeQuestionKeySet.has(qk)) {
+        total += count;
+      }
+    }
+    return total;
+  }, [
+    activeQuestionKeySet,
+    overview.starredAnnotationsByQuestion,
+    overview.starredAnnotationsCount,
+    province,
+  ]);
+
+  const provinceGuide = useMemo(() => {
+    if (province === "all") return null;
+    if (province.startsWith("guangdong")) {
+      return getShenlunProvinceGuide("guangdong");
+    }
+    if (province === "jiangsu-a" || province === "zhejiang-a") {
+      return getShenlunProvinceGuide(province);
+    }
+    return null;
+  }, [province]);
 
   const completedPaperIds = useMemo(
     () =>
@@ -280,7 +336,10 @@ export function ShenlunHomeView({
         </div>
       }
     >
-      <ShenlunLegacyMigrator migratedKeys={overview.migratedKeys} />
+      <ShenlunLegacyMigrator
+        migratedKeys={overview.migratedKeys}
+        onMigrated={() => router.refresh()}
+      />
 
       {/* 1. 今日练笔处方 */}
       <NextActionCard
@@ -354,9 +413,52 @@ export function ShenlunHomeView({
           label="方法手册"
           value={`${methodReadCount}`}
           unit={`/ ${methodTotalCount} 节`}
-          note={`材料积累星标 ${overview.starredAnnotationsCount} 条`}
+          note={`材料积累星标 ${starredCountForProvince} 条`}
         />
       </StatRibbon>
+
+      {provinceGuide ? (
+        <details className="riso-card-sm border-line bg-surface p-4 text-xs">
+          <summary className="cursor-pointer select-none font-semibold text-ink">
+            {provinceGuide.label}申论考情指导卡（{provinceGuide.papers} 卷 ·{" "}
+            {provinceGuide.questions} 题 · 满分 {provinceGuide.totalScore} 分）
+          </summary>
+          <div className="mt-3 space-y-2.5 border-t border-line pt-3 text-muted">
+            <div className="flex flex-wrap gap-2 text-2xs">
+              <span className="rounded-control border border-line bg-surface-2 px-2 py-0.5 text-ink">
+                分值结构：{provinceGuide.scoreSplit.join(" / ")} 分
+              </span>
+              <span className="rounded-control border border-line bg-surface-2 px-2 py-0.5 text-ink">
+                大作文：第 {provinceGuide.essay.ordinal} 题（
+                {provinceGuide.essay.score} 分 ·{" "}
+                {provinceGuide.essay.wordLimitLabel}）
+              </span>
+              <span className="rounded-control border border-line bg-surface-2 px-2 py-0.5 text-ink">
+                材料范围：{provinceGuide.materialRange.min}–
+                {provinceGuide.materialRange.max} 份
+              </span>
+            </div>
+            <p className="leading-5">{provinceGuide.missingYearNote}</p>
+            <ul className="list-disc space-y-1 pl-4 leading-5">
+              {provinceGuide.comparison.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+              <span className="font-medium text-ink">备考路径参考：</span>
+              {provinceGuide.reviewSteps.map((stepLabel) => (
+                <span
+                  key={stepLabel}
+                  className="rounded-control border border-accent/35 bg-accent/10 px-2 py-0.5 text-accent"
+                >
+                  {stepLabel}
+                </span>
+              ))}
+            </div>
+            <p className="text-[11px] text-subtle">{provinceGuide.dataNote}</p>
+          </div>
+        </details>
+      ) : null}
 
       {/* 3. 五题型能力矩阵 */}
       <Panel

@@ -35,12 +35,19 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
   const [importMessage, setImportMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // 严格只渲染行测 7 门课（申论独立归口 /shenlun，绝不混入行测工作台）
+  // 严格只渲染行测课程（申论独立归口 /shenlun，绝不混入行测工作台）
   const visibleCourses = data.courses.filter(
     (c) =>
       c.manifest.courseKey !== "shenlun" &&
       c.manifest.courseKey !== "shenlun-fangfa" &&
       Boolean(c.manifest.moduleName),
+  );
+  const nonExamSet = new Set(data.activePreset.nonExamCourseKeys);
+  const coreCourses = visibleCourses.filter(
+    (c) => !nonExamSet.has(c.manifest.courseKey),
+  );
+  const extendedCourses = visibleCourses.filter((c) =>
+    nonExamSet.has(c.manifest.courseKey),
   );
 
   const handleExport = async () => {
@@ -362,22 +369,30 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
         </div>
       </section>
 
-      {/* ── 第 2 层：7 门行测全景矩阵（双账本并列对照）─────────────────────── */}
+      {/* ── 第 2 层：行测课程全景（按当前考情蓝图分为本省核心课 + 跨省/国考拓展课）─────── */}
       <section aria-labelledby="courses-matrix-heading" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
-          <h2
-            id="courses-matrix-heading"
-            className="font-display text-[20px] font-bold text-ink"
-          >
-            行测课程全景（按考情缺口优先级排列）
-          </h2>
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <h2
+              id="courses-matrix-heading"
+              className="font-display text-[20px] font-bold text-ink"
+            >
+              {data.activePreset.shortLabel}核心考纲课程（{coreCourses.length} 门）
+            </h2>
+            <Link
+              href="/settings"
+              className="font-mono text-2xs text-accent hover:underline"
+            >
+              当前蓝图：{data.activePreset.name} · 去切换
+            </Link>
+          </div>
           <span className="font-mono text-2xs text-subtle">
             左栏：粉笔报告真实水平 · 右栏：本课练习与过关进度
           </span>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {visibleCourses.map((card) => {
+          {coreCourses.map((card) => {
             const { manifest, diagnostic, learning } = card;
             const firstAcc =
               learning.firstAttemptSamples > 0
@@ -522,6 +537,153 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
           })}
         </div>
       </section>
+
+      {extendedCourses.length > 0 ? (
+        <section aria-labelledby="extended-courses-heading" className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
+            <h2
+              id="extended-courses-heading"
+              className="font-display text-lg font-bold text-ink"
+            >
+              跨省 / 国考拓展课程（{extendedCourses.length} 门 · 非{data.activePreset.shortLabel}必考）
+            </h2>
+            <span className="font-mono text-2xs text-subtle">
+              保留完整入口供跨省联考或拔高选学，不隐藏
+            </span>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {extendedCourses.map((card) => {
+              const { manifest, diagnostic, learning } = card;
+              const firstAcc =
+                learning.firstAttemptSamples > 0
+                  ? (learning.firstAttemptCorrect /
+                      learning.firstAttemptSamples) *
+                    100
+                  : null;
+              const hasStarted =
+                learning.lastLessonId !== null ||
+                learning.answeredQuestions > 0 ||
+                learning.methodsReadLessons > 0;
+              const hasGap = (diagnostic?.gapPt ?? 0) > 0;
+
+              return (
+                <article
+                  key={manifest.courseKey}
+                  data-course-card={manifest.courseKey}
+                  className="riso-card flex flex-col justify-between p-5 opacity-95 transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full border-[1.5px] border-line-strong bg-surface-2 px-2.5 py-0.5 text-2xs font-semibold text-ink">
+                        {manifest.moduleName}
+                      </span>
+                      <span className="rounded-full border-[1.5px] border-line-strong bg-surface px-2.5 py-0.5 text-2xs font-medium text-muted">
+                        非{data.activePreset.shortLabel}考纲
+                      </span>
+                      {learning.dueReviews > 0 ? (
+                        <span className="rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
+                          待复习 {learning.dueReviews}
+                        </span>
+                      ) : null}
+                    </div>
+                    <h3 className="mt-2.5 font-display text-lg font-bold text-ink">
+                      <Link
+                        href={manifest.basePath}
+                        className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        {manifest.title}
+                      </Link>
+                    </h3>
+                    {manifest.subtitle ? (
+                      <p className="mt-0.5 text-xs text-muted">
+                        {manifest.subtitle}
+                      </p>
+                    ) : null}
+
+                    <div className="mt-4 grid grid-cols-2 gap-3 rounded-card border-2 border-line-strong bg-surface-2 p-3 text-xs">
+                      <div className="min-w-0 border-r border-line pr-2">
+                        <p className="truncate text-2xs font-medium text-subtle">
+                          {diagnostic?.label ?? "粉笔考情"}
+                        </p>
+                        {diagnostic &&
+                        diagnostic.n !== null &&
+                        diagnostic.n > 0 ? (
+                          <>
+                            <p className="mt-1 font-mono text-base font-bold num text-ink">
+                              {formatPct(diagnostic.accuracyPct)}
+                              <span className="ml-1 text-2xs font-normal text-subtle">
+                                / {formatPct(diagnostic.targetPct, 0)}
+                              </span>
+                            </p>
+                            <p className="mt-0.5 font-mono text-2xs num">
+                              {hasGap ? (
+                                <span className="font-semibold text-negative">
+                                  缺口 {diagnostic.gapPt?.toFixed(1)}pt
+                                </span>
+                              ) : (
+                                <span className="font-semibold text-positive">
+                                  已达目标
+                                </span>
+                              )}
+                              <span className="mx-1 text-subtle">·</span>
+                              <span className="text-muted">n {diagnostic.n}</span>
+                            </p>
+                          </>
+                        ) : (
+                          <p className="mt-1.5 text-2xs text-subtle">
+                            当前{data.activePreset.shortLabel}蓝图不考此题型
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="min-w-0 pl-1">
+                        <p className="truncate text-2xs font-medium text-subtle">
+                          本课掌握（learning.db）
+                        </p>
+                        <p className="mt-1 font-mono text-base font-bold num text-ink">
+                          {learning.masteredLessons}
+                          <span className="text-2xs font-normal text-subtle">
+                            /{manifest.totals.lessons} 节过关
+                          </span>
+                        </p>
+                        <p className="mt-0.5 font-mono text-2xs num text-muted">
+                          首答 {formatPct(firstAcc)}
+                          <span className="mx-1 text-subtle">·</span>
+                          {manifest.totals.practiceQuestions} 题
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3.5">
+                    <Link
+                      href={card.recommendedHref}
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {hasStarted ? "继续学习" : "开始第 1 讲"}
+                      <ArrowRight className="size-3.5" aria-hidden />
+                    </Link>
+                    <Link
+                      href={manifest.basePath}
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <BookOpen className="size-3" aria-hidden />
+                      目录
+                    </Link>
+                    <Link
+                      href={`/tutorials/practice?mode=weak&course=${manifest.courseKey}`}
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      专项练
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

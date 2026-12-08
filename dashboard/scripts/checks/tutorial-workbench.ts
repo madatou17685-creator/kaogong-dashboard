@@ -117,7 +117,6 @@ export const tutorialWorkbenchGroup: CheckGroup = {
         const mindMap = readRel("components/tutorial/blocks/mind-map.tsx");
         const richText = readRel("components/tutorial/rich-text.tsx");
         const pageRoute = readRel("app/(dashboard)/tutorials/[tutorialKey]/[pageId]/page.tsx");
-        const zlxRoute = readRel("app/(dashboard)/tutorials/ziliaofenxi/[pageId]/page.tsx");
 
         const mindMapOk =
           !mindMap.includes("border-laccent") &&
@@ -126,9 +125,7 @@ export const tutorialWorkbenchGroup: CheckGroup = {
         const richTextOk = richTextNormalized.includes(
           "courseKey ? toAssetUrl(token.media.src, courseKey)",
         );
-        const titleOk =
-          pageRoute.includes("${lesson.title} · ${manifest.title}") &&
-          zlxRoute.includes("${lesson.title} · ${manifest.title}");
+        const titleOk = pageRoute.includes("${lesson.title} · ${manifest.title}");
 
         return {
           ok: mindMapOk && richTextOk && titleOk,

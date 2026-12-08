@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./exam-presets": "./src/exam-presets-pure.ts"
+    "./exam-presets": "./src/exam-presets-pure.ts",
+    "./shenlun-constants": "./src/shenlun-constants.ts"
   }
 }

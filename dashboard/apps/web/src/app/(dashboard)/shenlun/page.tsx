@@ -4,10 +4,7 @@ import {
   emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
-  loadActiveBlueprint,
-  resolveExamPresetByName,
 } from "@kg/db";
-import { withReader } from "@/lib/db";
 import {
   SHENLUN_METHOD_COURSE_KEY,
   SHENLUN_METHOD_LESSONS,
@@ -17,8 +14,8 @@ import { EmptyState } from "@/components/states";
 import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
-import type { ShenlunTrackFilter } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "申论精练台",
@@ -75,16 +72,10 @@ export default async function ShenlunHomeRoute() {
     },
   );
 
-  let defaultProvince: ShenlunTrackFilter = "all";
-  try {
-    const bp = withReader(loadActiveBlueprint);
-    const preset = resolveExamPresetByName(bp.name);
-    if (preset.id === "zhejiang-a") defaultProvince = "zhejiang-a";
-    else if (preset.id === "jiangsu-a") defaultProvince = "jiangsu-a";
-    else if (preset.id === "guangdong") defaultProvince = "guangdong";
-  } catch {
-    defaultProvince = "all";
-  }
+  const defaultProvince = resolveDefaultShenlunProvince(
+    undefined,
+    overview.prefs.province,
+  );
 
   return (
     <ShenlunHomeView

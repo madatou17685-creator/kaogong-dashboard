@@ -6,6 +6,10 @@ import {
   getPracticeLedgerSnapshot,
   getTopRoi,
   getTutorialContext,
+  listUserNotesByCourse,
+  loadActiveBlueprint,
+  resolveExamPresetByName,
+  type ExamPresetId,
   type LearningDrillRunRecord,
   type PracticeLedgerSnapshot,
   type PracticeQuestionLedgerItem,
@@ -53,6 +57,7 @@ export interface PracticeCourseMeta {
 }
 
 export interface PracticeHomeData {
+  activePresetId: ExamPresetId;
   courses: PracticeCourseMeta[];
   totalQuestions: number;
   totalDue: number;
@@ -73,9 +78,12 @@ const EMPTY_LEDGER: PracticeLedgerSnapshot = {
 function readFenbiWeakTargets(): {
   hasFenbiDb: boolean;
   weakTargets: WeakRecommendation[];
+  activePresetId: ExamPresetId;
 } {
   try {
     return withReader((db) => {
+      const bp = loadActiveBlueprint(db);
+      const activePresetId = resolveExamPresetByName(bp.name).id;
       const topRoi = getTopRoi(db, 24);
       const seen = new Set<string>();
       const weakTargets: WeakRecommendation[] = [];
@@ -102,10 +110,14 @@ function readFenbiWeakTargets(): {
         });
         if (weakTargets.length >= 6) break;
       }
-      return { hasFenbiDb: true, weakTargets };
+      return { hasFenbiDb: true, weakTargets, activePresetId };
     });
   } catch {
-    return { hasFenbiDb: false, weakTargets: [] };
+    return {
+      hasFenbiDb: false,
+      weakTargets: [],
+      activePresetId: resolveExamPresetByName(null).id,
+    };
   }
 }
 
@@ -185,6 +197,7 @@ export function loadPracticeHomeData(): PracticeHomeData {
   const totalQuestions = courses.reduce((sum, c) => sum + c.questionCount, 0);
 
   return {
+    activePresetId: fenbi.activePresetId,
     courses,
     totalQuestions,
     totalDue,
@@ -249,6 +262,7 @@ export function buildPracticeQueue(
 ): {
   items: PracticeQueueItem[];
   poolTotal: number;
+  notes: Record<string, string>;
 } {
   const targetManifests: CourseManifestIR[] =
     filter.courseKey === "all"
@@ -259,7 +273,7 @@ export function buildPracticeQueue(
         })();
 
   if (targetManifests.length === 0) {
-    return { items: [], poolTotal: 0 };
+    return { items: [], poolTotal: 0, notes: {} };
   }
 
   const ledger = withLearningReader(
@@ -304,20 +318,25 @@ export function buildPracticeQueue(
       : new Map<string, number>();
 
   const candidates: PracticeCandidate[] = [];
+  const keypointMatches: PracticeCandidate[] = [];
   const examScope = filter.examScope ?? "all";
   const examTag = filter.examTag ?? null;
   const examYear =
     typeof filter.examYear === "number" && Number.isFinite(filter.examYear)
       ? filter.examYear
       : null;
+  const targetKeypoint = filter.keypointPath?.trim() || null;
 
   for (const manifest of targetManifests) {
-    if (
-      examScope === "only" &&
-      examTag &&
-      !manifest.examTagCounts?.[examTag]
-    ) {
-      continue;
+    if (examScope === "only") {
+      if (examTag) {
+        if (!manifest.examTagCounts?.[examTag]) continue;
+      } else if (
+        !manifest.examTagCounts ||
+        Object.keys(manifest.examTagCounts).length === 0
+      ) {
+        continue;
+      }
     }
     const courseSpec = COURSE_DIAGNOSTIC_MAP[manifest.courseKey];
     const courseFallbackGap = courseSpec
@@ -366,8 +385,12 @@ export function buildPracticeQueue(
 
       const signals = lesson.triggerCard?.signals ?? [];
       for (const q of lesson.practiceQuestions) {
-        if (examScope === "only" && examTag && q.examTag !== examTag) {
-          continue;
+        if (examScope === "only") {
+          if (examTag) {
+            if (q.examTag !== examTag) continue;
+          } else if (!q.examTag) {
+            continue;
+          }
         }
         if (examScope === "exclude" && examTag && q.examTag === examTag) {
           continue;
@@ -382,21 +405,51 @@ export function buildPracticeQueue(
             if (g !== undefined && g > qGap) qGap = g;
           }
         }
-        candidates.push({
+        const candidate: PracticeCandidate = {
           question: q,
           lessonTitle: lesson.title,
           chapterTitle: lesson.chapterTitle,
           maxGapPt: qGap,
           triggerSignals: signals,
           progress: progressMap.get(`${manifest.courseKey}::${q.id}`) ?? null,
-        });
+        };
+        candidates.push(candidate);
+        if (targetKeypoint) {
+          const kps = q.keypoints.length > 0 ? q.keypoints : lesson.keypoints;
+          const matched = kps.some(
+            (kp) =>
+              kp === targetKeypoint ||
+              kp.startsWith(`${targetKeypoint}/`) ||
+              targetKeypoint.startsWith(`${kp}/`),
+          );
+          if (matched) {
+            keypointMatches.push(candidate);
+          }
+        }
       }
     }
   }
 
-  const items = selectPracticeQueue(candidates, filter);
+  const effectivePool =
+    targetKeypoint && keypointMatches.length > 0 ? keypointMatches : candidates;
+  const items = selectPracticeQueue(effectivePool, filter);
+  const courseKeysInQueue = [...new Set(items.map((item) => item.question.courseKey))];
+  const notes: Record<string, string> = {};
+  if (courseKeysInQueue.length > 0) {
+    withLearningReader((db) => {
+      const queuedIds = new Set(items.map((item) => item.question.id));
+      for (const ck of courseKeysInQueue) {
+        for (const n of listUserNotesByCourse(db, ck)) {
+          if (queuedIds.has(n.targetId) && n.noteText.trim()) {
+            notes[n.targetId] = n.noteText;
+          }
+        }
+      }
+    }, undefined);
+  }
   return {
     items,
-    poolTotal: candidates.length,
+    poolTotal: effectivePool.length,
+    notes,
   };
 }

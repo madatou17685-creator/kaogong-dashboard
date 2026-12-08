@@ -191,7 +191,7 @@ export function XiaotiStepFind({
             )}
           </div>
 
-          <div className="h-[620px] overflow-hidden rounded-[2px] border border-line">
+          <div className="h-[620px] overflow-hidden rounded-control border border-line">
             <MaterialAnnotator
               materials={question.paperMaterials}
               questionMaterialIds={question.questionMaterialIds}
@@ -223,7 +223,7 @@ export function XiaotiStepFind({
             </div>
 
             {ws.annotations.length === 0 ? (
-              <div className="rounded-[2px] border border-dashed border-line bg-surface-2/40 p-4 text-center text-xs text-subtle">
+              <div className="rounded-control border border-dashed border-line bg-surface-2/40 p-4 text-center text-xs text-subtle">
                 还没有划选材料句。直接在左栏给定材料中拖选一段文字，选择要素标签即可加入这里。
               </div>
             ) : (
@@ -233,7 +233,7 @@ export function XiaotiStepFind({
                   return (
                     <div
                       key={ann.id}
-                      className="space-y-1.5 rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-xs"
+                      className="space-y-1.5 rounded-control border border-line bg-surface-2/40 p-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
@@ -319,7 +319,7 @@ export function XiaotiStepFind({
               </div>
 
               {!checked ? (
-                <p className="rounded-[2px] border border-line bg-surface-2/40 p-3 text-xs leading-5 text-muted">
+                <p className="rounded-control border border-line bg-surface-2/40 p-3 text-xs leading-5 text-muted">
                   先自己从左栏划出关键句再点击上方「核对找点（开句级透视镜）」，左栏将同步用绿线标出{" "}
                   <strong className="text-ink">{pointCandidates.length}</strong>{" "}
                   条参考采分依据、用红线划出{" "}
@@ -329,20 +329,20 @@ export function XiaotiStepFind({
               ) : (
                 <div className="space-y-3 text-xs">
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-[2px] border border-positive/40 bg-positive/10 p-2">
+                    <div className="rounded-control border border-positive/40 bg-positive/10 p-2">
                       <div className="text-2xs text-subtle">命中依据</div>
                       <div className="mt-0.5 text-sm font-medium tabular-nums text-positive">
                         {matchSummary.hitPoints.length} /{" "}
                         {pointCandidates.length}
                       </div>
                     </div>
-                    <div className="rounded-[2px] border border-warning/40 bg-warning/10 p-2">
+                    <div className="rounded-control border border-warning/40 bg-warning/10 p-2">
                       <div className="text-2xs text-subtle">暂未划到</div>
                       <div className="mt-0.5 text-sm font-medium tabular-nums text-warning">
                         {matchSummary.missedPoints.length}
                       </div>
                     </div>
-                    <div className="rounded-[2px] border border-negative/40 bg-negative/10 p-2">
+                    <div className="rounded-control border border-negative/40 bg-negative/10 p-2">
                       <div className="text-2xs text-subtle">误划陷阱</div>
                       <div className="mt-0.5 text-sm font-medium tabular-nums text-negative">
                         {matchSummary.steppedTraps.length} /{" "}
@@ -362,7 +362,7 @@ export function XiaotiStepFind({
                             key={c.candidateId}
                             type="button"
                             onClick={() => setFocusedParagraphId(c.paragraphId)}
-                            className="block w-full rounded-[2px] border border-line bg-surface-2/40 p-2 text-left hover:border-accent/50"
+                            className="block w-full rounded-control border border-line bg-surface-2/40 p-2 text-left hover:border-accent/50"
                           >
                             <div className="flex items-center justify-between gap-2 text-2xs text-subtle">
                               <span>
@@ -401,7 +401,7 @@ export function XiaotiStepFind({
                                 setFocusedParagraphId(t.paragraphId)
                               }
                               className={cn(
-                                "block w-full rounded-[2px] border p-2 text-left",
+                                "block w-full rounded-control border p-2 text-left",
                                 stepped
                                   ? "border-negative/50 bg-negative/10"
                                   : "border-line bg-surface-2/30 hover:border-line-strong",
@@ -460,7 +460,7 @@ export function XiaotiStepFind({
             <button
               type="button"
               onClick={onGoGroup}
-              className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-white hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
             >
               进入归并分组与压字
               <ArrowRight className="size-3.5" />

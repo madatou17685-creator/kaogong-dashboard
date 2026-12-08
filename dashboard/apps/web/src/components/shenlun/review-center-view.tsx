@@ -2,11 +2,21 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, BookMarked, Search, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  BookMarked,
+  ClipboardCheck,
+  Search,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import type {
+  LearningNoteRecord,
   ShenlunAnnotationRecord,
   ShenlunErrorArchiveItem,
+  ShenlunEssayAssetRecord,
+  ShenlunOverviewSnapshot,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
 import {
@@ -14,24 +24,30 @@ import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
   isShenlunShortReviewTitle,
+  matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
+  type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 import {
   SHENLUN_EXPRESSION_THEMES,
   SHENLUN_PHRASE_CONVERSIONS,
   type ShenlunExpressionTheme,
 } from "@kg/tutorial/shenlun-expressions";
-import { PRIMARY_LESSON_FOR_ERROR_CAUSE } from "@kg/tutorial/shenlun-method";
+import {
+  PRIMARY_LESSON_FOR_ERROR_CAUSE,
+  SHENLUN_METHOD_LESSONS,
+} from "@kg/tutorial/shenlun-method";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { cn } from "@/lib/cn";
 
-type ReviewTab = "errors" | "notebook";
+type ReviewTab = "pending" | "errors" | "notebook";
 type ErrorTypeFilter =
   | "all"
   | "归纳概括"
   | "综合分析"
+  | "提出对策"
   | "公文写作"
   | "浙江短评"
   | "综合写作";
@@ -41,15 +57,27 @@ export function ReviewCenterView({
   errorItems,
   pointLabelMap = {},
   starredAnnotations,
+  pendingReviewQuestionKeys = [],
+  microDrillsSummary,
+  essayAssets = [],
+  methodNotes = [],
+  initialProvince = "all",
   initialTab,
 }: {
   manifest: ShenlunBankManifest;
   errorItems: readonly ShenlunErrorArchiveItem[];
   pointLabelMap?: Readonly<Record<string, string>>;
   starredAnnotations: readonly ShenlunAnnotationRecord[];
+  pendingReviewQuestionKeys?: readonly string[];
+  microDrillsSummary?: ShenlunOverviewSnapshot["microDrillsSummary"];
+  essayAssets?: readonly ShenlunEssayAssetRecord[];
+  methodNotes?: readonly LearningNoteRecord[];
+  initialProvince?: ShenlunTrackFilter;
   initialTab: ReviewTab;
 }) {
   const [tab, setTab] = useState<ReviewTab>(initialTab);
+  const [provinceFilter, setProvinceFilter] =
+    useState<ShenlunTrackFilter>(initialProvince);
   const [causeFilter, setCauseFilter] = useState<
     "all" | ShenlunUnifiedErrorCause
   >("all");
@@ -64,6 +92,41 @@ export function ReviewCenterView({
     [manifest.questions],
   );
 
+  const methodLessonBySlug = useMemo(
+    () => new Map(SHENLUN_METHOD_LESSONS.map((ls) => [ls.slug, ls])),
+    [],
+  );
+
+  const handleProvinceChange = (next: ShenlunTrackFilter) => {
+    setProvinceFilter(next);
+    void fetch("/api/shenlun", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "setPref", key: "province", value: next }),
+    }).catch(() => {});
+  };
+
+  const pendingQuestions = useMemo(
+    () =>
+      pendingReviewQuestionKeys
+        .map((qk) => questionByKey.get(qk))
+        .filter(
+          (q): q is NonNullable<typeof q> =>
+            q !== undefined && matchesShenlunTrackFilter(q, provinceFilter),
+        ),
+    [pendingReviewQuestionKeys, provinceFilter, questionByKey],
+  );
+
+  const provinceErrorItems = useMemo(
+    () =>
+      errorItems.filter((item) => {
+        if (provinceFilter === "all") return true;
+        const q = questionByKey.get(item.questionKey);
+        return q ? matchesShenlunTrackFilter(q, provinceFilter) : false;
+      }),
+    [errorItems, provinceFilter, questionByKey],
+  );
+
   const causeCounts = useMemo(() => {
     const counts: Record<ShenlunUnifiedErrorCause, number> = {
       "audit-drift": 0,
@@ -73,16 +136,16 @@ export function ReviewCenterView({
       "word-overflow": 0,
       "format-defect": 0,
     };
-    for (const item of errorItems) {
+    for (const item of provinceErrorItems) {
       for (const c of item.errorCauses) {
         counts[c] += 1;
       }
     }
     return counts;
-  }, [errorItems]);
+  }, [provinceErrorItems]);
 
   const filteredErrors = useMemo(() => {
-    return errorItems.filter((item) => {
+    return provinceErrorItems.filter((item) => {
       if (causeFilter !== "all" && !item.errorCauses.includes(causeFilter)) {
         return false;
       }
@@ -97,7 +160,17 @@ export function ReviewCenterView({
       }
       return true;
     });
-  }, [causeFilter, errorItems, questionByKey, typeFilter]);
+  }, [causeFilter, provinceErrorItems, questionByKey, typeFilter]);
+
+  const filteredStarredAnnotations = useMemo(
+    () =>
+      starredAnnotations.filter((ann) => {
+        if (provinceFilter === "all") return true;
+        const q = questionByKey.get(ann.questionKey);
+        return q ? matchesShenlunTrackFilter(q, provinceFilter) : false;
+      }),
+    [provinceFilter, questionByKey, starredAnnotations],
+  );
 
   const filteredExpressions = useMemo(() => {
     return SHENLUN_PHRASE_CONVERSIONS.filter((item) => {
@@ -119,35 +192,48 @@ export function ReviewCenterView({
       active="review"
       eyebrow="学习 / 申论 / 复盘与积累"
       title="复盘与积累本"
-      description="面向全 43 道真题的统一 6 类错因诊断档案，与个人材料摘录 / 规范词转化本。"
+      description={`面向全 ${manifest.counts.questions} 道真题的待自批队列、统一 6 类错因诊断档案，与个人材料摘录 / 大作文资产 / 方法笔记沉淀。`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
+          <div className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-1 text-2xs shadow-control">
+            <button
+              type="button"
+              onClick={() => setTab("pending")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
+                tab === "pending"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-transparent font-medium text-muted hover:text-ink",
+              )}
+            >
+              <ClipboardCheck className="size-3" />
+              待自批 ({pendingQuestions.length})
+            </button>
             <button
               type="button"
               onClick={() => setTab("errors")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
+                "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
                 tab === "errors"
-                  ? "bg-surface text-mark"
-                  : "text-muted hover:text-ink",
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-transparent font-medium text-muted hover:text-ink",
               )}
             >
               <Wrench className="size-3" />
-              错因档案 ({errorItems.length})
+              错因档案 ({provinceErrorItems.length})
             </button>
             <button
               type="button"
               onClick={() => setTab("notebook")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
+                "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
                 tab === "notebook"
-                  ? "bg-surface text-mark"
-                  : "text-muted hover:text-ink",
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-transparent font-medium text-muted hover:text-ink",
               )}
             >
               <BookMarked className="size-3" />
-              摘录与规范词 ({starredAnnotations.length})
+              积累与沉淀 ({filteredStarredAnnotations.length + essayAssets.length + methodNotes.length})
             </button>
           </div>
           <Link
@@ -165,7 +251,91 @@ export function ReviewCenterView({
         </div>
       }
     >
-      {tab === "errors" ? (
+      {/* 统一省份范围筛选条 */}
+      <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+        <span className="text-subtle">省份</span>
+        {(
+          [
+            ["all", "全部"],
+            ["jiangsu-a", "江苏 A"],
+            ["zhejiang-a", "浙江 A"],
+            ["guangdong", "广东全部"],
+            ["guangdong-shishi", "广东·省市"],
+            ["guangdong-xianzhen", "广东·县镇"],
+          ] as const
+        ).map(([val, label]) => (
+          <button
+            key={val}
+            type="button"
+            onClick={() => handleProvinceChange(val)}
+            className={cn(
+              "rounded-control border px-2.5 py-1 font-medium transition-colors",
+              provinceFilter === val
+                ? "border-accent/50 bg-accent/10 text-accent"
+                : "border-line bg-surface text-muted hover:text-ink",
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "pending" ? (
+        <Panel
+          eyebrow="待闭环作答"
+          title={`待逐点自批与交卷复盘（${pendingQuestions.length} 题）`}
+          description="已提交作答但尚未逐点完成自批与错因标记的真题；完成自批后会自动归入「错因档案」或「已复盘」。"
+          bodyClassName="p-0"
+        >
+          {pendingQuestions.length === 0 ? (
+            <div className="p-6">
+              <EmptyState
+                compact
+                title="当前筛选下暂无待自批真题"
+                description="所有已提交作答均已完成逐点对照；去真题目录挑一题新练吧。"
+              />
+            </div>
+          ) : (
+            <ul className="divide-y divide-line">
+              {pendingQuestions.map((q) => {
+                const qid = q.questionKey.split("/")[1] ?? "q1";
+                return (
+                  <li
+                    key={q.questionKey}
+                    className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5"
+                  >
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
+                        <span className="font-mono">
+                          {q.year} {shenlunPaperProvinceDisplay(q.province, q.paperId)} Q{q.ordinal}
+                        </span>
+                        <span className="rounded-control border border-line bg-surface px-1.5 py-0.5 text-muted">
+                          {isShenlunShortReviewTitle(q.title)
+                            ? "浙江短评"
+                            : q.questionType === "综合写作"
+                              ? "大作文"
+                              : q.questionType}
+                        </span>
+                      </div>
+                      <p className="truncate text-sm font-medium text-ink">
+                        {q.title}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/shenlun/q/${q.paperId}/${qid}?stage=review&returnTo=${encodeURIComponent("/shenlun/review?tab=pending")}`}
+                      prefetch={false}
+                      className="inline-flex min-h-9 items-center gap-1 rounded-control border border-mark/50 bg-mark/15 px-3 text-xs font-medium text-mark hover:bg-mark/20"
+                    >
+                      去对照自批
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Panel>
+      ) : tab === "errors" ? (
         <div className="space-y-4">
           {/* 6 大错因统计过滤条 */}
           <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -181,10 +351,10 @@ export function ReviewCenterView({
                     setCauseFilter((prev) => (prev === cause ? "all" : cause))
                   }
                   className={cn(
-                    "flex flex-col items-start gap-1 rounded-card border p-3 text-left transition-colors",
+                    "riso-card-sm flex flex-col items-start gap-1 p-3 text-left transition-colors",
                     active
-                      ? "border-negative/50 bg-negative/10"
-                      : "border-line bg-surface hover:bg-surface-2/50",
+                      ? "bg-riso-coral/20"
+                      : "bg-surface hover:bg-surface-2/60",
                   )}
                 >
                   <div className="flex w-full items-baseline justify-between">
@@ -211,6 +381,7 @@ export function ReviewCenterView({
                 ["all", "全部题型"],
                 ["归纳概括", "归纳概括"],
                 ["综合分析", "综合分析"],
+                ["提出对策", "提出对策"],
                 ["公文写作", "公文写作"],
                 ["浙江短评", "浙江短评"],
                 ["综合写作", "大作文"],
@@ -266,7 +437,7 @@ export function ReviewCenterView({
                               : item.questionKey}
                           </span>
                           {q && (
-                            <span className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 text-muted">
+                            <span className="rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-muted">
                               {isShenlunShortReviewTitle(q.title)
                                 ? "浙江短评"
                                 : q.questionType === "综合写作"
@@ -274,7 +445,7 @@ export function ReviewCenterView({
                                   : q.questionType}
                             </span>
                           )}
-                          <span className="rounded-[2px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative">
+                          <span className="rounded-[4px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative">
                             {item.status === "missed"
                               ? "遗漏"
                               : item.status === "partial"
@@ -284,7 +455,7 @@ export function ReviewCenterView({
                           {item.errorCauses.map((c) => (
                             <span
                               key={c}
-                              className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
+                              className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
                             >
                               {SHENLUN_ERROR_CAUSE_META[c].shortLabel}
                             </span>
@@ -330,22 +501,69 @@ export function ReviewCenterView({
         </div>
       ) : (
         <div className="space-y-6">
+          {/* 3 分钟微练累计概览 */}
+          {microDrillsSummary ? (
+            <Panel
+              eyebrow="小题子技能沉淀"
+              title={`3 分钟子技能微练统计（累计 ${microDrillsSummary.totalRuns} 轮 · ${microDrillsSummary.totalCorrect}/${microDrillsSummary.totalItems} 题）`}
+              actions={
+                <Link
+                  href="/shenlun/xiaoti?mode=micro-drill"
+                  prefetch={false}
+                  className="inline-flex items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-2.5 py-1 text-2xs font-medium text-accent hover:bg-accent/15"
+                >
+                  <Sparkles className="size-3" />
+                  继续微练
+                </Link>
+              }
+            >
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+                {(
+                  [
+                    ["trap-hunt", "陷阱排雷"],
+                    ["compress", "规范词压缩"],
+                    ["grouping", "归并定类"],
+                    ["gongwen-format", "公文版式"],
+                  ] as const
+                ).map(([skill, label]) => {
+                  const stat = microDrillsSummary.bySkill[skill];
+                  const pct =
+                    stat.items > 0
+                      ? Math.round((stat.correct / stat.items) * 100)
+                      : 0;
+                  return (
+                    <div
+                      key={skill}
+                      className="rounded-card border border-line bg-surface-2/40 p-3"
+                    >
+                      <p className="font-medium text-ink">{label}</p>
+                      <p className="mt-1 font-mono text-2xs num text-muted">
+                        {stat.runs} 轮 · {stat.correct}/{stat.items}（{pct}%）
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </Panel>
+          ) : null}
+
           {/* 我的星标材料摘录 */}
           <Panel
             eyebrow="我的材料积累"
-            title={`标星摘录（${starredAnnotations.length} 条）`}
+            title={`标星摘录（${filteredStarredAnnotations.length} 条）`}
             description="在双栏工作台左栏划词后点击「收入积累本」，原句与你提炼的规范短语会自动汇集于此。"
           >
-            {starredAnnotations.length === 0 ? (
+            {filteredStarredAnnotations.length === 0 ? (
               <EmptyState
                 compact
-                title="还没有标星摘录"
+                title="当前筛选下还没有标星摘录"
                 description="读真题材料时划出好句并点星标，打造属于你自己的江浙粤申论素材本。"
               />
             ) : (
               <ul className="space-y-2.5">
-                {starredAnnotations.map((ann) => {
+                {filteredStarredAnnotations.map((ann) => {
                   const qid = ann.questionKey.split("/")[1] ?? "q1";
+                  const qMeta = questionByKey.get(ann.questionKey);
                   return (
                     <li
                       key={ann.id}
@@ -356,10 +574,12 @@ export function ReviewCenterView({
                           {SHENLUN_ANNOTATION_TAG_META[ann.tag].label}
                         </span>
                         <Link
-                          href={`/shenlun/q/${ann.paperId}/${qid}`}
+                          href={`/shenlun/q/${ann.paperId}/${qid}?returnTo=${encodeURIComponent("/shenlun/review?tab=notebook")}`}
                           className="font-mono text-accent hover:underline"
                         >
-                          {ann.questionKey}
+                          {qMeta
+                            ? `${qMeta.year} ${shenlunPaperProvinceDisplay(qMeta.province, qMeta.paperId)} Q${qMeta.ordinal}`
+                            : ann.questionKey}
                         </Link>
                       </div>
                       <p className="leading-6 text-muted">「{ann.quote}」</p>
@@ -368,6 +588,118 @@ export function ReviewCenterView({
                           提炼规范词：{ann.refinedPhrase}
                         </p>
                       )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </Panel>
+
+          {/* 大作文个人母版与自定义素材 */}
+          <Panel
+            eyebrow="大作文个人资产"
+            title={`速背母版与自定义素材（${essayAssets.length} 条）`}
+            description="来自大作文专项工坊沉淀的个人兜底母版与自定义论据素材。"
+            actions={
+              <Link
+                href="/shenlun/essay"
+                prefetch={false}
+                className="text-2xs text-accent hover:underline"
+              >
+                打开大作文工坊 →
+              </Link>
+            }
+          >
+            {essayAssets.length === 0 ? (
+              <EmptyState
+                compact
+                title="还没有保存个人母版或自定义素材"
+                description="在大作文工坊「存为速背母版」或「新增素材」后会自动汇入这里。"
+              />
+            ) : (
+              <ul className="grid gap-2.5 md:grid-cols-2 text-xs">
+                {essayAssets.map((asset) => {
+                  let detail = "";
+                  try {
+                    const parsed = JSON.parse(asset.payloadJson) as {
+                      text?: string;
+                      slots?: { thesis?: string; title?: string };
+                    };
+                    detail =
+                      parsed.text ??
+                      parsed.slots?.thesis ??
+                      parsed.slots?.title ??
+                      "";
+                  } catch {
+                    detail = "";
+                  }
+                  return (
+                    <li
+                      key={asset.id}
+                      className="space-y-1 rounded-card border border-line bg-surface-2/30 p-3"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-2xs">
+                        <span className="rounded-control border border-line bg-surface px-1.5 py-0.5 text-subtle">
+                          {asset.kind === "saved_template"
+                            ? "个人兜底母版"
+                            : "自定义素材"}
+                        </span>
+                        <span className="text-subtle">
+                          {asset.theme ?? "通用"}
+                        </span>
+                      </div>
+                      <p className="font-medium text-ink">{asset.title}</p>
+                      {detail ? (
+                        <p className="line-clamp-2 text-2xs leading-5 text-muted">
+                          {detail}
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </Panel>
+
+          {/* 申论方法手册实战笔记 */}
+          <Panel
+            eyebrow="方法手册笔记"
+            title={`课程随堂笔记（${methodNotes.length} 条）`}
+            description="你在方法手册各节记下的思考与实战要点。"
+          >
+            {methodNotes.length === 0 ? (
+              <EmptyState
+                compact
+                title="还没有记录方法手册笔记"
+                description="阅读方法手册任一小节并在底部保存笔记后会同步展示在这里。"
+              />
+            ) : (
+              <ul className="space-y-2.5 text-xs">
+                {methodNotes.map((note) => {
+                  const slug =
+                    note.lessonId ??
+                    note.targetId.replace(/^lesson:/, "");
+                  const ls = methodLessonBySlug.get(slug);
+                  return (
+                    <li
+                      key={`${note.targetId}-${note.updatedAt}`}
+                      className="space-y-1 rounded-card border border-line bg-surface-2/30 p-3"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-2xs">
+                        <span className="font-medium text-ink">
+                          {ls ? `${ls.code} · ${ls.title}` : slug}
+                        </span>
+                        <Link
+                          href={ls ? `/shenlun/method/${ls.slug}` : "/shenlun/method"}
+                          prefetch={false}
+                          className="text-accent hover:underline"
+                        >
+                          回看该节 →
+                        </Link>
+                      </div>
+                      <p className="whitespace-pre-wrap leading-5 text-muted">
+                        {note.noteText}
+                      </p>
                     </li>
                   );
                 })}
@@ -430,7 +762,7 @@ export function ReviewCenterView({
                   className="space-y-1.5 rounded-card border border-line bg-surface-2/30 p-3 text-xs"
                 >
                   <div className="flex items-center justify-between text-2xs">
-                    <span className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 text-subtle">
+                    <span className="rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-subtle">
                       {item.theme}
                     </span>
                     <span className="text-subtle">{item.usage}</span>

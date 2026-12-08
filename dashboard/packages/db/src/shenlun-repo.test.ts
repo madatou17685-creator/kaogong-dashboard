@@ -354,6 +354,43 @@ test("small studio v5 work, micro drills, and expectedItemCounts stage guard", (
       "jiangsu-a-2025/q2": "draft",
     });
 
+    // 模考 session 隔离：历史自由练记录不污染新模考答题卡
+    const examSession = startShenlunPaperSession(db, {
+      paperId: "jiangsu-a-2025",
+      province: "jiangsu-a",
+      examMode: true,
+    });
+    assert.deepEqual(
+      getShenlunPaperQuestionStages(db, "jiangsu-a-2025", {
+        paperSessionId: examSession.id,
+      }),
+      {},
+    );
+    submitShenlunAttempt(db, {
+      questionKey: "jiangsu-a-2025/q2",
+      paperId: "jiangsu-a-2025",
+      paperSessionId: examSession.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "模考作答",
+      charCount: 4,
+      gridCells: 4,
+      elapsedSec: 90,
+    });
+    assert.deepEqual(
+      getShenlunPaperQuestionStages(db, "jiangsu-a-2025", {
+        paperSessionId: examSession.id,
+      }),
+      {
+        "jiangsu-a-2025/q2": "submitted",
+      },
+    );
+
+    const ovFinal = getShenlunOverviewSnapshot(db);
+    assert.ok(ovFinal.pendingReviewQuestionKeys.includes("jiangsu-a-2025/q2"));
+    assert.equal(ovFinal.microDrillsSummary.totalRuns, 1);
+    assert.equal(ovFinal.microDrillsSummary.totalCorrect, 4);
+
     db.close();
   } finally {
     cleanup();

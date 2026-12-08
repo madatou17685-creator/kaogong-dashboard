@@ -6,6 +6,8 @@ import {
   getDueReviewQueue,
   getTopRoi,
   getTutorialContext,
+  loadActiveBlueprint,
+  resolveExamPresetByName,
   type CourseLearningSummary,
   type DueReviewItem,
 } from "@kg/db";
@@ -19,9 +21,11 @@ import {
 } from "@/lib/tutorial-ir";
 import {
   COURSE_DIAGNOSTIC_MAP,
+  XINGCE_NON_EXAM_COURSES_BY_PRESET,
   buildTodayPrescription,
   emptyCourseSnapshot,
   emptyCourseSummary,
+  type ActiveExamPresetSummary,
   type CourseCardWorkbenchModel,
   type CourseWorkbenchData,
   type FenbiDiagnosticMetric,
@@ -32,6 +36,7 @@ import {
 
 function readFenbiHomeFacts(): {
   hasFenbiDb: boolean;
+  activePreset: ActiveExamPresetSummary;
   metricsByPath: Record<string, FenbiDiagnosticMetric>;
   activeWrongByModule: Record<string, number>;
   weakCandidates: WeakRecommendation[];
@@ -39,10 +44,26 @@ function readFenbiHomeFacts(): {
   const specs = Object.values(COURSE_DIAGNOSTIC_MAP);
   const paths = [...new Set(specs.map((s) => s.primaryPath))];
   const modules = [...new Set(specs.map((s) => s.moduleName))];
+  const defaultPreset = resolveExamPresetByName(null);
+  const fallbackPreset: ActiveExamPresetSummary = {
+    id: defaultPreset.id,
+    name: defaultPreset.name,
+    shortLabel: defaultPreset.shortLabel,
+    nonExamCourseKeys: XINGCE_NON_EXAM_COURSES_BY_PRESET[defaultPreset.id],
+  };
 
   try {
     return withReader((db) => {
-      const ctx = getTutorialContext(db, paths, "资料分析");
+      const bp = loadActiveBlueprint(db);
+      const preset = resolveExamPresetByName(bp.name);
+      const activePreset: ActiveExamPresetSummary = {
+        id: preset.id,
+        name: preset.name,
+        shortLabel: preset.shortLabel,
+        nonExamCourseKeys: XINGCE_NON_EXAM_COURSES_BY_PRESET[preset.id],
+      };
+
+      const ctx = getTutorialContext(db, paths);
       const metricsByPath: Record<string, FenbiDiagnosticMetric> = {};
       for (const spec of specs) {
         const hit = ctx.byPath[spec.primaryPath];
@@ -95,6 +116,7 @@ function readFenbiHomeFacts(): {
 
       return {
         hasFenbiDb: true,
+        activePreset,
         metricsByPath,
         activeWrongByModule,
         weakCandidates,
@@ -103,6 +125,7 @@ function readFenbiHomeFacts(): {
   } catch {
     return {
       hasFenbiDb: false,
+      activePreset: fallbackPreset,
       metricsByPath: {},
       activeWrongByModule: {},
       weakCandidates: [],
@@ -113,14 +136,15 @@ function readFenbiHomeFacts(): {
 export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
   const manifests = getAllXingceCourseManifestsIR();
   const fenbi = readFenbiHomeFacts();
+  const excludeShenlun = ["shenlun-method", "shenlun-fangfa"];
 
   const { summaries, dueItems } = withLearningReader<{
     summaries: Record<string, CourseLearningSummary>;
     dueItems: DueReviewItem[];
   }>(
     (db) => ({
-      summaries: getAllCourseSummaries(db),
-      dueItems: getDueReviewQueue(db),
+      summaries: getAllCourseSummaries(db, { excludeCourseKeys: excludeShenlun }),
+      dueItems: getDueReviewQueue(db, { excludeCourseKeys: excludeShenlun }),
     }),
     { summaries: {}, dueItems: [] },
   );
@@ -164,8 +188,12 @@ export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
     };
   });
 
-  // 按报告缺口大小自然排序（缺口最大且最值得先学的在前面；无报告数据时保持注册顺序）
+  // 按当前蓝图核心/跨省分组后再按报告缺口大小自然排序
+  const nonExamSet = new Set(fenbi.activePreset.nonExamCourseKeys);
   const orderedCourses = [...courses].sort((a, b) => {
+    const nonA = nonExamSet.has(a.manifest.courseKey) ? 1 : 0;
+    const nonB = nonExamSet.has(b.manifest.courseKey) ? 1 : 0;
+    if (nonA !== nonB) return nonA - nonB;
     const gapA = a.diagnostic?.gapPt ?? -1;
     const gapB = b.diagnostic?.gapPt ?? -1;
     if (gapB !== gapA) return gapB - gapA;
@@ -194,6 +222,7 @@ export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
   return {
     courses: orderedCourses,
     prescription,
+    activePreset: fenbi.activePreset,
     hasFenbiDb: fenbi.hasFenbiDb,
     totalDueReviews: prescription.dueReviewCount,
     totalMasteredLessons,
@@ -265,6 +294,7 @@ export function loadCourseWorkbenchData(
     diagnosticsByPath,
     dueCount,
     hasFenbiDb,
+    renderedAt: Date.now(),
   };
 }
 

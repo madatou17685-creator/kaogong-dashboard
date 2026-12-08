@@ -237,11 +237,11 @@ export function XiaotiStepGroup({
             </div>
 
             {annotations.length === 0 ? (
-              <div className="rounded-[2px] border border-dashed border-line bg-surface-2/40 p-3 text-xs text-subtle">
+              <div className="rounded-control border border-dashed border-line bg-surface-2/40 p-3 text-xs text-subtle">
                 第二步还没有划选原句。你也可以直接在右侧手动创建分桶并提炼概括词。
               </div>
             ) : unassignedAnnotations.length === 0 ? (
-              <div className="rounded-[2px] border border-positive/30 bg-positive/10 p-3 text-xs text-positive">
+              <div className="rounded-control border border-positive/30 bg-positive/10 p-3 text-xs text-positive">
                 全部 {annotations.length} 条材料摘录已归并进右侧分桶。
               </div>
             ) : (
@@ -249,7 +249,7 @@ export function XiaotiStepGroup({
                 {unassignedAnnotations.map((ann) => (
                   <div
                     key={ann.id}
-                    className="space-y-1.5 rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-xs"
+                    className="space-y-1.5 rounded-control border border-line bg-surface-2/40 p-2.5 text-xs"
                   >
                     <p className="leading-5 text-ink">“{ann.quote}”</p>
                     {ann.refinedPhrase && (
@@ -305,7 +305,7 @@ export function XiaotiStepGroup({
                     .map((b) => (
                       <div
                         key={b.bucketId}
-                        className="rounded-[2px] border border-line bg-surface-2/40 p-2.5"
+                        className="rounded-control border border-line bg-surface-2/40 p-2.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium text-ink">
@@ -327,7 +327,7 @@ export function XiaotiStepGroup({
                   {model.shapes.map((s) => (
                     <div
                       key={`${s.version}-${s.label}`}
-                      className="rounded-[2px] border border-accent/30 bg-accent/5 p-2.5"
+                      className="rounded-control border border-accent/30 bg-accent/5 p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-accent">
@@ -387,7 +387,7 @@ export function XiaotiStepGroup({
                 return (
                   <div
                     key={group.id}
-                    className="space-y-2 rounded-[2px] border border-line bg-surface-2/30 p-3 text-xs"
+                    className="space-y-2 rounded-control border border-line bg-surface-2/30 p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-medium text-ink">
@@ -562,7 +562,7 @@ export function XiaotiStepGroup({
             />
 
             {previewDraft && (
-              <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-[2px] border border-line bg-surface-2/40 p-3 font-sans text-xs leading-6 text-ink">
+              <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-control border border-line bg-surface-2/40 p-3 font-sans text-xs leading-6 text-ink">
                 {previewDraft}
               </pre>
             )}
@@ -571,7 +571,7 @@ export function XiaotiStepGroup({
               <button
                 type="button"
                 onClick={() => onAssembleToWrite(previewDraft)}
-                className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-white hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
               >
                 {previewDraft
                   ? "带入拼装底稿去成文"

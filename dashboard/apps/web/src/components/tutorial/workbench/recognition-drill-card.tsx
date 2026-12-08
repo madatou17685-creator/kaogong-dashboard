@@ -138,10 +138,10 @@ export function RecognitionDrillCard({
         {/* 头部状态条 */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
+            <span className="rounded-[4px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
               {indexLabel}
             </span>
-            <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
+            <span className="rounded-[4px] border border-accent/30 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
               {answered ? `${courseTitle} · 题型秒判` : `${courseTitle} · 题型秒判（隐去原选项）`}
             </span>
             {answered ? (
@@ -163,7 +163,7 @@ export function RecognitionDrillCard({
           ) : (
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 text-xs font-medium",
+                "inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-xs font-medium",
                 answered.correct
                   ? "bg-positive-soft text-positive"
                   : "bg-negative-soft text-negative",
@@ -186,7 +186,7 @@ export function RecognitionDrillCard({
       </div>
 
       {/* 15 秒识别节拍条 */}
-      <div className="h-1 w-full overflow-hidden rounded-[2px] bg-surface-2">
+      <div className="h-1 w-full overflow-hidden rounded-[4px] bg-surface-2">
         <div
           className={cn(
             "h-full transition-all duration-300",
@@ -211,14 +211,14 @@ export function RecognitionDrillCard({
               {question.materialGroup.totalInGroup} 问）
             </p>
             {typeof question.materialGroup.stem === "string" ? (
-              <div className="whitespace-pre-wrap text-[14.5px] leading-[1.85] text-ink">
+              <div className="whitespace-pre-wrap text-[length:calc(14.5px*var(--wb-scale,1))] leading-[1.85] text-ink">
                 {question.materialGroup.stem}
               </div>
             ) : (
               <HighlightedParagraph
                 tokens={question.materialGroup.stem}
                 tutorialKey={question.courseKey}
-                className="text-[14.5px] leading-[1.85]"
+                className="text-[length:calc(14.5px*var(--wb-scale,1))] leading-[1.85]"
               />
             )}
             {question.materialGroup.stemTable ? (
@@ -244,14 +244,14 @@ export function RecognitionDrillCard({
         ) : null}
 
         {typeof question.stem === "string" ? (
-          <div className="whitespace-pre-wrap text-[15px] leading-[1.9] text-ink">
+          <div className="whitespace-pre-wrap text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9] text-ink">
             {question.stem}
           </div>
         ) : (
           <HighlightedParagraph
             tokens={question.stem}
             tutorialKey={question.courseKey}
-            className="text-[15px] leading-[1.9]"
+            className="text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9]"
           />
         )}
 
@@ -387,7 +387,7 @@ export function RecognitionDrillCard({
                     <BookOpen className="size-3.5 text-accent" aria-hidden />
                     原题答案与解题思路
                   </span>
-                  <span className="rounded-[2px] bg-positive-soft px-2 py-0.5 font-mono text-xs font-medium num text-positive">
+                  <span className="rounded-[4px] bg-positive-soft px-2 py-0.5 font-mono text-xs font-medium num text-positive">
                     {question.kind === "numeric-estimate" && question.estimateSpec
                       ? `参考答案：${question.estimateSpec.answerValue}${question.estimateSpec.unit ? ` ${question.estimateSpec.unit}` : ""}`
                       : `正确答案：${question.answer}`}
@@ -485,14 +485,14 @@ export function RecognitionDrillCard({
                                 <div className="min-w-0 flex-1 space-y-1.5">
                                   {isAnswer ? (
                                     <div>
-                                      <span className="inline-block rounded-[2px] bg-positive/15 px-1.5 py-0.5 text-2xs font-medium text-positive">
+                                      <span className="inline-block rounded-[4px] bg-positive/15 px-1.5 py-0.5 text-2xs font-medium text-positive">
                                         正确答案
                                       </span>
                                     </div>
                                   ) : null}
 
                                   {opt.text !== undefined ? (
-                                    <div className="text-[13.5px] leading-[1.7] text-ink">
+                                    <div className="text-[length:calc(13.5px*var(--wb-scale,1))] leading-[1.7] text-ink">
                                       {typeof opt.text === "string" ? (
                                         opt.text
                                       ) : (

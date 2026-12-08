@@ -217,30 +217,6 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
       "全课共 82 道完整四选项真题（覆盖 2021–2026 广东统考/省考/县级/乡镇/选调及深圳等高匹配真题，含 2024–2026 最新考法与 12 张矢量图，全部去重并补全逐项诊断与数学验算）。校勘记录：① 原稿 p14 幂次法则误印为「6⁴=8²=4³=2⁶」，已核正为 64=8²=4³=2⁶；② 原稿 p22 例 10（5,15,45,135）答案标号误作 B，已按 135×3=405 核正为 D；③ 原稿 p31 例 27 公式误印减号「(aₙ₋₁)²−1」，已核正为 +1；④ 原稿 p50 例 63 解析误将分子与分母标签互换，已核正为分子 6,9,12,15→18、分母 1,4,7,10→13；⑤ 原稿 p07 例 5 前误留原卷题号「34、」、p07 例 7 误印「1428-2」已核正为「142-2」、p36 例 36 误印「168+11=79」已核正为「68+11=79」、p37 例 38 误留「整数部分 20,29…」及 p57 例 79 漏印「4」均已统一校勘。",
     keypoints: SHUTUI_KEYPOINTS,
   },
-  {
-    key: "shenlun",
-    contentDirName: "shenlun",
-    title: "申论 · 2025 江苏 A 卷",
-    subtitle: "江苏省考 A 类 · 1 套卷 / 4 题",
-    // 申论没有行测报告树；null 让阅读页跳过报告 badge，不伪造考点。
-    moduleName: null,
-    basePath: "/tutorials/shenlun",
-    sourceLabel:
-      "2025 年江苏省考申论 A 卷（粉笔题库回忆版整理，仅个人本地学习，不公开、不分发）。",
-    keypoints: {},
-  },
-  {
-    key: "shenlun-fangfa",
-    contentDirName: "shenlun-fangfa",
-    title: "申论方法论 · 小题与大作文",
-    subtitle: "方法论 · 17 节 / 小题 + 大作文 + 训练闭环",
-    // 方法论教程同样没有行测报告树，也不映射考点。
-    moduleName: null,
-    basePath: "/shenlun/method",
-    sourceLabel:
-      "整理自本地申论训练方法笔记（小马哥／白鹭／袁东体系），仅个人学习使用，不替代真题答案。",
-    keypoints: {},
-  },
 ];
 
 const BY_KEY = new Map(

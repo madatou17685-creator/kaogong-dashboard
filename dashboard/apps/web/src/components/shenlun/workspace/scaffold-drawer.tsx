@@ -288,7 +288,7 @@ export function ScaffoldDrawer({
                       return (
                         <li
                           key={ann.id}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-line bg-surface px-2.5 py-1.5 text-2xs"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-2xs"
                         >
                           <div className="min-w-0 flex-1">
                             <span className="mr-1.5 text-subtle">
@@ -310,7 +310,7 @@ export function ScaffoldDrawer({
                                 onChange={(e) =>
                                   assignAnnotationToGroup(ann, e.target.value)
                                 }
-                                className="rounded-[2px] border border-line bg-surface-2 px-1 py-0.5 text-[11px] text-ink"
+                                className="rounded-[4px] border border-line bg-surface-2 px-1 py-0.5 text-[11px] text-ink"
                               >
                                 <option value="">未分组</option>
                                 {smallGroups.map((g, gIdx) => (
@@ -365,7 +365,7 @@ export function ScaffoldDrawer({
                     {smallGroups.map((group, idx) => (
                       <div
                         key={group.id}
-                        className="space-y-1.5 rounded-[2px] border border-line bg-surface p-2 text-2xs"
+                        className="space-y-1.5 rounded-[4px] border border-line bg-surface p-2 text-2xs"
                       >
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-subtle">
@@ -483,7 +483,7 @@ export function ScaffoldDrawer({
                     {showAuditRef ? "收起审题参考" : "先写完再点：对照审题要点与陷阱"}
                   </button>
                   {showAuditRef && (
-                    <div className="space-y-1 rounded-[2px] border border-line bg-surface p-2.5 text-2xs leading-5 text-muted">
+                    <div className="space-y-1 rounded-[4px] border border-line bg-surface p-2.5 text-2xs leading-5 text-muted">
                       <p>
                         <strong className="text-ink">作答对象：</strong>
                         {methodModel.model.audit.expected.object}
@@ -603,7 +603,7 @@ export function ScaffoldDrawer({
                 {filteredPhrases.slice(0, 12).map((item) => (
                   <li
                     key={item.id}
-                    className="flex items-start justify-between gap-2 rounded-[2px] border border-line bg-surface px-2.5 py-1.5 text-2xs"
+                    className="flex items-start justify-between gap-2 rounded-[4px] border border-line bg-surface px-2.5 py-1.5 text-2xs"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <p className="text-subtle line-through">

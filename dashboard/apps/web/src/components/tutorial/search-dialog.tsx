@@ -348,7 +348,7 @@ export function TutorialSearch({
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={
                       scope === "all" || !tutorialKey
-                        ? "搜索 7 个行测教程，例如「比重」"
+                        ? "搜索全部行测教程，例如「比重」"
                         : "搜索标题与正文，例如「比重」"
                     }
                     aria-label="搜索关键词"
@@ -489,7 +489,22 @@ export function TutorialSearch({
                                         </span>
                                         <span>{matchLabel(hit.match)}命中</span>
                                         {hit.blockType ? (
-                                          <span>{hit.blockType}</span>
+                                          <span>
+                                            {({
+                                              heading: "小节标题",
+                                              prose: "讲义正文",
+                                              "worked-example": "母题精讲",
+                                              callout: "要点提示",
+                                              formula: "公式定理",
+                                              table: "对照表格",
+                                              compare: "双栏对比",
+                                              diagram: "图示推导",
+                                              "interactive-drill": "互动练习",
+                                              "example-reveal": "随堂例题",
+                                              practice: "练习题",
+                                              "pdf-page": "讲义原稿",
+                                            } as Record<string, string>)[hit.blockType] ?? hit.blockType}
+                                          </span>
                                         ) : null}
                                       </p>
                                       <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
@@ -510,7 +525,7 @@ export function TutorialSearch({
                 <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-2xs text-subtle">
                   <span>
                     {scope === "all"
-                      ? "7 个行测教程 · 标题 > 正文 > 解析 > 原稿 · 最多 30 条"
+                      ? "全部行测教程 · 标题 > 正文 > 题干 > 原稿 · 最多 30 条"
                       : "当前教程 · 最多 20 条"}
                   </span>
                   <span>Esc 关闭</span>

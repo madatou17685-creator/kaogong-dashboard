@@ -61,12 +61,50 @@ const standaloneCache = new Map<
   string,
   Record<string, { strokesJson: string; aspect: number | null; updatedAt: number }>
 >();
+const standaloneFetchedAt = new Map<string, number>();
+const standaloneInflight = new Map<string, Promise<void>>();
 const standaloneListeners = new Set<() => void>();
+const STANDALONE_CACHE_TTL_MS = 10_000;
 
 function notifyStandaloneListeners(): void {
   for (const listener of standaloneListeners) {
     listener();
   }
+}
+
+async function fetchStandaloneCourseSnapshot(courseKey: string): Promise<void> {
+  const existing = standaloneInflight.get(courseKey);
+  if (existing) return existing;
+  const req = fetch(
+    `/api/learning?mode=snapshot&courseKey=${encodeURIComponent(courseKey)}`,
+    { cache: "no-store" },
+  )
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { snapshot?: CourseLearningSnapshot } | null) => {
+      if (!data?.snapshot) return;
+      const map: Record<
+        string,
+        { strokesJson: string; aspect: number | null; updatedAt: number }
+      > = {};
+      for (const [targetId, rec] of Object.entries(data.snapshot.annotations)) {
+        map[targetId] = {
+          strokesJson: rec.strokesJson,
+          aspect: rec.aspect,
+          updatedAt: rec.updatedAt,
+        };
+      }
+      standaloneCache.set(courseKey, map);
+      standaloneFetchedAt.set(courseKey, Date.now());
+      notifyStandaloneListeners();
+    })
+    .catch(() => {
+      // 读取失败时保留现有缓存，不阻断做题
+    })
+    .finally(() => {
+      standaloneInflight.delete(courseKey);
+    });
+  standaloneInflight.set(courseKey, req);
+  return req;
 }
 
 function useStandaloneCourseAnnotation(
@@ -75,6 +113,11 @@ function useStandaloneCourseAnnotation(
   questionId: string,
 ) {
   const [, setTick] = useState(0);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [lastPayload, setLastPayload] = useState<{
+    strokes: TutorialStroke[];
+    aspect?: number;
+  } | null>(null);
 
   useEffect(() => {
     const bump = () => setTick((n) => n + 1);
@@ -86,37 +129,63 @@ function useStandaloneCourseAnnotation(
 
   useEffect(() => {
     if (!enabled || !courseKey) return;
-    if (standaloneCache.has(courseKey)) return;
-    let cancelled = false;
-    void fetch(`/api/learning?mode=snapshot&courseKey=${encodeURIComponent(courseKey)}`, {
-      cache: "no-store",
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { snapshot?: CourseLearningSnapshot } | null) => {
-        if (cancelled || !data?.snapshot) return;
-        const map: Record<
-          string,
-          { strokesJson: string; aspect: number | null; updatedAt: number }
-        > = {};
-        for (const [targetId, rec] of Object.entries(data.snapshot.annotations)) {
-          map[targetId] = {
-            strokesJson: rec.strokesJson,
-            aspect: rec.aspect,
-            updatedAt: rec.updatedAt,
-          };
-        }
-        standaloneCache.set(courseKey, map);
-        notifyStandaloneListeners();
-      })
-      .catch(() => {
-        // 离线或读取失败时保持空草稿，不影响正常做题
-      });
+    const fetchedAt = standaloneFetchedAt.get(courseKey) ?? 0;
+    if (
+      !standaloneCache.has(courseKey) ||
+      Date.now() - fetchedAt > STANDALONE_CACHE_TTL_MS
+    ) {
+      void fetchStandaloneCourseSnapshot(courseKey);
+    }
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void fetchStandaloneCourseSnapshot(courseKey);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
     return () => {
-      cancelled = true;
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [courseKey, enabled]);
 
   const record = courseKey ? standaloneCache.get(courseKey)?.[questionId] : undefined;
+
+  const persist = useCallback(
+    (strokes: TutorialStroke[], aspect?: number) => {
+      if (!courseKey) return;
+      const strokesJson = JSON.stringify(strokes);
+      const updatedAt = Date.now();
+      setSaveError(null);
+      setLastPayload({ strokes, aspect });
+
+      void fetch("/api/learning", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "annotation",
+          courseKey,
+          targetId: questionId,
+          strokesJson,
+          aspect: aspect ?? null,
+          at: updatedAt,
+        }),
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const err = (await res.json().catch(() => null)) as {
+              error?: string;
+            } | null;
+            throw new Error(err?.error ?? `HTTP ${res.status}`);
+          }
+          standaloneFetchedAt.set(courseKey, Date.now());
+        })
+        .catch((err) => {
+          setSaveError(
+            `草稿保存失败（${err instanceof Error ? err.message : "网络错误"}）`,
+          );
+        });
+    },
+    [courseKey, questionId],
+  );
 
   const onSave = useCallback(
     (strokes: TutorialStroke[], aspect?: number) => {
@@ -135,26 +204,18 @@ function useStandaloneCourseAnnotation(
       }
       standaloneCache.set(courseKey, map);
       notifyStandaloneListeners();
-
-      void fetch("/api/learning", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "annotation",
-          courseKey,
-          targetId: questionId,
-          strokesJson,
-          aspect: aspect ?? null,
-          at: updatedAt,
-        }),
-      }).catch(() => {
-        // 后台同步失败不阻断书写体验
-      });
+      persist(strokes, aspect);
     },
-    [courseKey, questionId],
+    [courseKey, persist, questionId],
   );
 
-  return { record, onSave };
+  const retrySave = useCallback(() => {
+    if (lastPayload) {
+      persist(lastPayload.strokes, lastPayload.aspect);
+    }
+  }, [lastPayload, persist]);
+
+  return { record, onSave, saveError, retrySave };
 }
 
 /**
@@ -278,12 +339,29 @@ export function LazyQuestionScratchpad({
   const open = editing || hasStrokes(activeRecord?.strokesJson);
 
   return open ? (
-    <DynamicAnnotationCanvas
-      blockId={questionId}
-      editing={editing}
-      onExit={onExit}
-      showRuledLines={false}
-      externalStorage={externalStorage}
-    />
+    <>
+      <DynamicAnnotationCanvas
+        blockId={questionId}
+        editing={editing}
+        onExit={onExit}
+        showRuledLines={false}
+        externalStorage={externalStorage}
+      />
+      {!session && standalone.saveError ? (
+        <div
+          role="alert"
+          className="pointer-events-auto absolute bottom-2 right-2 z-30 flex items-center gap-2 rounded-control border border-negative/40 bg-canvas px-2.5 py-1 text-2xs text-negative"
+        >
+          <span>{standalone.saveError}</span>
+          <button
+            type="button"
+            onClick={standalone.retrySave}
+            className="underline hover:opacity-80"
+          >
+            重试
+          </button>
+        </div>
+      ) : null}
+    </>
   ) : null;
 }

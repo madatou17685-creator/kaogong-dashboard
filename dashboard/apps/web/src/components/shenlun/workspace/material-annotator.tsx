@@ -168,6 +168,24 @@ function renderParagraphWithHighlights(input: {
     nodes.push(
       <mark
         key={`${start}-${end}`}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (topXRay && !topAnn) {
+              onSelectCandidate(topXRay);
+              return;
+            }
+            if (topAnn) {
+              onSelectAnnotation(topAnn);
+            }
+            if (topXRay) {
+              onSelectCandidate(topXRay);
+            }
+          }
+        }}
         onClick={(e) => {
           e.stopPropagation();
           if (topXRay && !topAnn) {
@@ -183,7 +201,7 @@ function renderParagraphWithHighlights(input: {
         }}
         title={titleParts.join(" ｜ ")}
         className={cn(
-          "cursor-pointer rounded-[2px] px-0.5 text-ink transition-colors hover:brightness-95",
+          "cursor-pointer rounded-control px-0.5 text-ink transition-colors hover:brightness-95",
           annStyle ? cn(annStyle.bg, "border-b", annStyle.border) : "",
           topXRay ? xrayClass : "",
           xraySelected && "ring-1 ring-mark",
@@ -667,7 +685,7 @@ export function MaterialAnnotator({
           <div className="flex items-center justify-between gap-2">
             <span
               className={cn(
-                "rounded-[2px] border px-1.5 py-0.5 text-2xs font-medium",
+                "rounded-[4px] border px-1.5 py-0.5 text-2xs font-medium",
                 TAG_STYLE[activeAnn.tag].bg,
                 TAG_STYLE[activeAnn.tag].border,
                 TAG_STYLE[activeAnn.tag].text,
@@ -806,7 +824,7 @@ export function MaterialAnnotator({
                       )
                     }
                     className={cn(
-                      "rounded-[2px] border-l-2 py-1 pl-3 pr-1 transition-colors",
+                      "rounded-control border-l-2 py-1 pl-3 pr-1 transition-colors",
                       isFocused
                         ? "border-l-mark bg-mark/10"
                         : isEvidence
@@ -855,7 +873,7 @@ export function MaterialAnnotator({
                             type="button"
                             onClick={() => setSelectedCandidate(sp.candidate)}
                             className={cn(
-                              "rounded-[2px] border px-1.5 py-0.5 text-[11px] transition-colors",
+                              "rounded-[4px] border px-1.5 py-0.5 text-[11px] transition-colors",
                               selectedCandidate?.candidateId ===
                                 sp.candidate.candidateId
                                 ? "border-mark bg-mark/15 text-mark"

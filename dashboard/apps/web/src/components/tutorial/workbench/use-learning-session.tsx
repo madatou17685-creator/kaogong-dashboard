@@ -127,6 +127,14 @@ export interface LearningSessionContextValue {
     strokesJson: string,
     aspect?: number | null,
   ) => void;
+  saveInteractiveBlock: (input: {
+    blockId: string;
+    lessonId: string;
+    choice: string;
+    correct: boolean;
+    payloadJson?: string | null;
+  }) => void;
+  clearInteractiveBlocks: (blockIds: string[]) => void;
 }
 
 const LearningSessionContext =
@@ -528,6 +536,63 @@ export function LearningSessionProvider({
     [courseKey, postLearning],
   );
 
+  const saveInteractiveBlock = useCallback(
+    (input: {
+      blockId: string;
+      lessonId: string;
+      choice: string;
+      correct: boolean;
+      payloadJson?: string | null;
+    }) => {
+      const at = Date.now();
+      setSnapshot((prev) => ({
+        ...prev,
+        interactiveBlocks: {
+          ...prev.interactiveBlocks,
+          [input.blockId]: {
+            courseKey,
+            blockId: input.blockId,
+            lessonId: input.lessonId,
+            choice: input.choice,
+            correct: input.correct,
+            payloadJson: input.payloadJson ?? null,
+            updatedAt: at,
+          },
+        },
+      }));
+      void postLearning({
+        action: "interactive-block",
+        mode: "save",
+        courseKey,
+        blockId: input.blockId,
+        lessonId: input.lessonId,
+        choice: input.choice,
+        correct: input.correct,
+        payloadJson: input.payloadJson ?? null,
+        at,
+      });
+    },
+    [courseKey, postLearning],
+  );
+
+  const clearInteractiveBlocks = useCallback(
+    (blockIds: string[]) => {
+      if (blockIds.length === 0) return;
+      setSnapshot((prev) => {
+        const nextBlocks = { ...prev.interactiveBlocks };
+        for (const id of blockIds) delete nextBlocks[id];
+        return { ...prev, interactiveBlocks: nextBlocks };
+      });
+      void postLearning({
+        action: "interactive-block",
+        mode: "clear",
+        courseKey,
+        blockIds,
+      });
+    },
+    [courseKey, postLearning],
+  );
+
   const value = useMemo<LearningSessionContextValue>(
     () => ({
       snapshot,
@@ -543,6 +608,8 @@ export function LearningSessionProvider({
       toggleFavorite,
       saveNote,
       saveAnnotation,
+      saveInteractiveBlock,
+      clearInteractiveBlocks,
     }),
     [
       snapshot,
@@ -558,6 +625,8 @@ export function LearningSessionProvider({
       toggleFavorite,
       saveNote,
       saveAnnotation,
+      saveInteractiveBlock,
+      clearInteractiveBlocks,
     ],
   );
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -26,7 +26,10 @@ import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
 
 export type NotebookTab = "wrong" | "favorites" | "notes" | "cheatsheet";
 
-function formatDueBadge(q: NotebookQuestionEntry): {
+function formatDueBadge(
+  q: NotebookQuestionEntry,
+  nowMs: number,
+): {
   label: string;
   tone: string;
 } {
@@ -39,7 +42,7 @@ function formatDueBadge(q: NotebookQuestionEntry): {
   if (q.dueAt !== null) {
     const days = Math.max(
       1,
-      Math.ceil((q.dueAt - Date.now()) / (24 * 60 * 60 * 1000)),
+      Math.ceil((q.dueAt - nowMs) / (24 * 60 * 60 * 1000)),
     );
     return {
       label: `${days} 天后复习`,
@@ -78,6 +81,13 @@ export function NotebookWorkbench({
   );
   const [noteItems, setNoteItems] = useState<NotebookNoteEntry[]>(data.notes);
   const [bookmarkItems, setBookmarkItems] = useState(data.bookmarks);
+
+  useEffect(() => {
+    setWrongItems(data.wrongQuestions);
+    setFavoriteItems(data.favorites);
+    setNoteItems(data.notes);
+    setBookmarkItems(data.bookmarks);
+  }, [data]);
 
   const [editingNoteKey, setEditingNoteKey] = useState<string | null>(null);
   const [editingNoteText, setEditingNoteText] = useState<string>("");
@@ -382,7 +392,7 @@ export function NotebookWorkbench({
           ) : (
             <ul className="divide-y divide-line rounded-card border border-line bg-surface">
               {filteredWrong.map((item) => {
-                const badge = formatDueBadge(item);
+                const badge = formatDueBadge(item, data.renderedAt);
                 return (
                   <li
                     key={`${item.courseKey}/${item.questionId}`}
@@ -390,7 +400,7 @@ export function NotebookWorkbench({
                   >
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2 text-2xs">
-                        <span className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
+                        <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
                           {item.courseTitle}
                         </span>
                         {item.lessonTitle ? (
@@ -398,7 +408,7 @@ export function NotebookWorkbench({
                         ) : null}
                         <span
                           className={cn(
-                            "rounded-[2px] border px-1.5 py-0.5 font-mono",
+                            "rounded-[4px] border px-1.5 py-0.5 font-mono",
                             badge.tone,
                           )}
                         >
@@ -407,7 +417,7 @@ export function NotebookWorkbench({
                         {item.errorTags.map((t) => (
                           <span
                             key={t}
-                            className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-ink"
+                            className="rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-ink"
                           >
                             {t}
                           </span>
@@ -488,7 +498,7 @@ export function NotebookWorkbench({
                 >
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
-                      <span className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
+                      <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
                         {item.courseTitle}
                       </span>
                       {item.lessonTitle ? <span>{item.lessonTitle}</span> : null}
@@ -544,7 +554,7 @@ export function NotebookWorkbench({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
                         <div className="flex items-center gap-2">
-                          <span className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
+                          <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
                             {n.courseTitle}
                           </span>
                           {n.lessonTitle ? <span>{n.lessonTitle}</span> : null}

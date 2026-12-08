@@ -47,7 +47,7 @@ export function DraftCompressionDiff({
             </span>
             <span
               className={cn(
-                "rounded-[2px] px-1 py-0.5 font-semibold",
+                "rounded-[4px] px-1 py-0.5 font-semibold",
                 diff.charDelta <= 0
                   ? "bg-positive/15 text-positive"
                   : "bg-mark/15 text-mark",
@@ -104,7 +104,7 @@ export function DraftCompressionDiff({
                   return (
                     <del
                       key={idx}
-                      className="rounded-[2px] bg-negative/12 px-0.5 text-negative/90 line-through decoration-negative/70"
+                      className="rounded-control bg-negative/12 px-0.5 text-negative/90 line-through decoration-negative/70"
                     >
                       {seg.text}
                     </del>
@@ -113,7 +113,7 @@ export function DraftCompressionDiff({
                 return (
                   <ins
                     key={idx}
-                    className="rounded-[2px] bg-positive/15 px-0.5 font-medium text-positive no-underline"
+                    className="rounded-control bg-positive/15 px-0.5 font-medium text-positive no-underline"
                   >
                     {seg.text}
                   </ins>

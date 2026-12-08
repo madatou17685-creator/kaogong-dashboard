@@ -36,6 +36,8 @@ function DrawerShell({
 }) {
   const [mounted, setMounted] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -43,6 +45,10 @@ function DrawerShell({
 
   useEffect(() => {
     if (!open) return;
+    openerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.requestAnimationFrame(() => closeRef.current?.focus());
@@ -50,12 +56,44 @@ function DrawerShell({
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const root = dialogRef.current;
+      if (!root) return;
+      const focusables = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement,
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        closeRef.current?.focus();
+        return;
+      }
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      const current = document.activeElement;
+      if (!root.contains(current)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+      if (event.shiftKey && current === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      openerRef.current?.focus();
     };
   }, [open, onClose]);
 
@@ -69,6 +107,7 @@ function DrawerShell({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -107,6 +146,7 @@ export function LessonOutlineDrawer({
   currentLessonId: string;
 }) {
   const { snapshot } = useLearningSession();
+  const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
 
   const chapters = useMemo(() => {
     const grouped = new Map<string, typeof manifest.lessons>();
@@ -116,8 +156,20 @@ export function LessonOutlineDrawer({
       list.push(item);
       grouped.set(key, list);
     }
-    return [...grouped.entries()].map(([title, items]) => ({ title, items }));
-  }, [manifest.lessons]);
+    return [...grouped.entries()].map(([title, items]) => ({
+      title,
+      items,
+      hasCurrent: items.some((i) => i.lessonId === currentLessonId),
+    }));
+  }, [currentLessonId, manifest.lessons]);
+
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.requestAnimationFrame(() => {
+      activeLinkRef.current?.scrollIntoView({ block: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(timer);
+  }, [open, currentLessonId]);
 
   return (
     <DrawerShell
@@ -125,17 +177,27 @@ export function LessonOutlineDrawer({
       onClose={onClose}
       title={`${manifest.title} · 课程目录`}
     >
-      <div className="space-y-4">
+      <div className="space-y-3">
         {chapters.map((chapter) => (
-          <div key={chapter.title} className="space-y-1.5">
-            <p className="text-xs font-semibold text-subtle">{chapter.title}</p>
-            <ul className="divide-y divide-line rounded-control border border-line bg-surface-2/30">
+          <details
+            key={chapter.title}
+            open={chapter.hasCurrent || chapters.length <= 4}
+            className="group rounded-control border border-line bg-surface-2/30"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-ink hover:bg-surface-2">
+              <span className="truncate">{chapter.title}</span>
+              <span className="shrink-0 font-mono text-2xs font-normal num text-subtle">
+                {chapter.items.length} 讲
+              </span>
+            </summary>
+            <ul className="divide-y divide-line border-t border-line bg-surface">
               {chapter.items.map((item) => {
                 const status = snapshot.lessons[item.lessonId]?.status ?? "unstarted";
                 const active = item.lessonId === currentLessonId;
                 return (
                   <li key={item.lessonId}>
                     <Link
+                      ref={active ? activeLinkRef : undefined}
                       href={`${manifest.basePath}/${item.lessonId}`}
                       onClick={onClose}
                       className={cn(
@@ -170,7 +232,7 @@ export function LessonOutlineDrawer({
                 );
               })}
             </ul>
-          </div>
+          </details>
         ))}
       </div>
     </DrawerShell>

@@ -80,7 +80,11 @@ if (args.contentDir) {
   targets.push({ key: args.tutorial ?? "custom", contentDir: args.contentDir });
 } else {
   const requested = args.tutorial ?? "ziliaofenxi";
-  const registered = listTutorialDefinitions().map((definition) => definition.key);
+  const registered = listTutorialDefinitions()
+    .filter((definition) =>
+      requested === "all" ? Boolean(definition.moduleName) : true,
+    )
+    .map((definition) => definition.key);
   const keys =
     requested === "all"
       ? registered

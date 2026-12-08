@@ -64,7 +64,7 @@ export function createStrictGbProfile(): LayoutProfile {
     compressWideTokenAtLineEnd: false,
     pairArabicDigits: false,
     englishCharsPerCell: 1,
-    // 「不做任何方格纸压缩」——序号共格也是压缩的一种，关掉
+    // 严格国标关闭标点与数字/字母压缩，保留常规序号点与前字共格（如需关闭可经 withProfile 覆写）
     pairListMarker: true,
     autoIndentFirstLine: true,
   }

@@ -3,7 +3,7 @@
  *
  * 只放客户端需要的省 meta、manifest 类型、计数与切片：
  *  - 不 import `node:crypto` / `node:fs`；
- *  - 对 `shenlun-build.ts` 只允许 `import type`，运行时擦除。
+ *  - 对 `shenlun-quote.ts` 只允许 `import type`，运行时擦除。
  *
  * `shenlun-bank.ts` 从这里 re-export，老的
  * `@kg/tutorial/shenlun-bank` 公开 API 保持不变。
@@ -11,7 +11,7 @@
 import type {
   ShenlunPaperCategory,
   ShenlunPaperExamType,
-} from "./shenlun-build.ts";
+} from "./shenlun-quote.ts";
 import {
   SHENLUN_QUESTION_TYPES,
   type ShenlunQuestionType,

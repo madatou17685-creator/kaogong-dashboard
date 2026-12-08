@@ -24,16 +24,15 @@ import {
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { buildShenlunMicroDrillPool } from "@/lib/shenlun-micro-drills";
+import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import {
   loadShenlunManifest,
   loadShenlunUnifiedQuestion,
 } from "@/lib/shenlun2-projection";
 import {
   isShenlunShortReviewTitle,
-  isShenlunTrackFilter,
   matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
-  type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
@@ -132,11 +131,7 @@ export default async function ShenlunXiaotiRoute({
 
   const requestedType =
     typeof params.type === "string" ? params.type : "all";
-  const initialProvinceFilter: ShenlunTrackFilter = isShenlunTrackFilter(
-    params.province,
-  )
-    ? params.province
-    : "all";
+  const initialProvinceFilter = resolveDefaultShenlunProvince(params.province);
 
   const requestedKey =
     typeof params.question === "string" &&

@@ -63,13 +63,14 @@ export default async function TutorialPracticePage({
       ? parsedExamYear
       : null;
 
-  // 只要 URL 明确带了 mode/course/errorTag/favorites/examScope/examYear 参数，首屏自动抽第一组题开练
+  // 只要 URL 明确带了 mode/course/errorTag/favorites/examScope/examTag/examYear 参数，首屏自动抽第一组题开练
   const autoStart = Boolean(
     rawMode ||
       rawCourse ||
       initialErrorTag ||
       initialFavoritesOnly ||
       rawScope ||
+      initialExamTag ||
       initialExamYear,
   );
 

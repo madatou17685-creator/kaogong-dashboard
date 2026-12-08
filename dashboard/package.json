@@ -72,8 +72,6 @@
     "tutorial:build:ketui": "node --experimental-strip-types scripts/build-ketui.ts",
     "tutorial:build:shutui": "node --experimental-strip-types scripts/build-shutui.ts",
     "tutorial:ir": "node --experimental-strip-types scripts/build-tutorial-ir.ts",
-    "tutorial:build:shenlun": "node --experimental-strip-types scripts/build-shenlun.ts",
-    "tutorial:build:shenlun-fangfa": "node --experimental-strip-types scripts/build-shenlun-fangfa.ts",
     "suansuan:build": "node --experimental-strip-types scripts/build-suansuan.ts",
     "shenlun:bank:build": "node --experimental-strip-types scripts/build-shenlun-bank.ts",
     "shenlun:method:build": "node --experimental-strip-types scripts/build-shenlun-method-models.ts",

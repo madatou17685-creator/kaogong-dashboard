@@ -1,5 +1,7 @@
 import {
   LEARNING_ERROR_TAGS,
+  clearInteractiveBlockStates,
+  emptyCourseLearningSnapshot,
   exportAllLearningData,
   getAllCourseSummaries,
   getCourseLearningSnapshot,
@@ -11,8 +13,10 @@ import {
   recordDrillRun,
   recordLessonVisit,
   recordQuestionAttempt,
+  recordRecognitionAttempt,
   recordSuansuanRun,
   redoQuestions,
+  saveInteractiveBlockState,
   saveQuestionDraft,
   saveSuansuanStateJson,
   saveUserAnnotation,
@@ -22,7 +26,6 @@ import {
   toggleLessonBookmark,
   toggleQuestionFavorite,
   type AttemptSource,
-  type CourseLearningSnapshot,
   type LearningErrorTag,
   type LegacyStorageEntry,
   type LessonStatus,
@@ -68,17 +71,8 @@ function asStringArray(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === "string");
 }
 
-function emptySnapshot(courseKey: string): CourseLearningSnapshot {
-  return {
-    courseKey,
-    lastLessonId: null,
-    lastVisitedAt: null,
-    lessons: {},
-    questions: {},
-    notes: {},
-    annotations: {},
-    drillRuns: [],
-  };
+function emptySnapshot(courseKey: string) {
+  return emptyCourseLearningSnapshot(courseKey);
 }
 
 /**
@@ -174,6 +168,7 @@ export async function GET(request: Request): Promise<Response> {
           shenlunEssayAssets: [],
           shenlunSmallWork: [],
           shenlunMicroDrills: [],
+          interactiveBlockStates: [],
         },
       );
       return Response.json(payload, { headers: NO_STORE });
@@ -355,6 +350,79 @@ export async function POST(request: Request): Promise<Response> {
           }),
         );
         return Response.json({ ok: true, ...result }, { headers: NO_STORE });
+      }
+
+      case "recognition-attempt": {
+        const courseKey = asNonEmptyString(body.courseKey);
+        const questionId = asNonEmptyString(body.questionId);
+        const choice = asNonEmptyString(body.choice);
+        const correct =
+          typeof body.correct === "boolean" ? body.correct : null;
+        if (!courseKey || !questionId || !choice || correct === null) {
+          return Response.json(
+            { ok: false, error: "recognition-attempt 缺少必要字段" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        const result = withLearningWriter((db) =>
+          recordRecognitionAttempt(db, {
+            courseKey,
+            questionId,
+            lessonId: asOptionalString(body.lessonId),
+            choice,
+            correct,
+            durationMs: asOptionalNumber(body.durationMs) ?? null,
+            at: asOptionalNumber(body.at),
+          }),
+        );
+        return Response.json({ ok: true, ...result }, { headers: NO_STORE });
+      }
+
+      case "interactive-block": {
+        const courseKey = asNonEmptyString(body.courseKey);
+        const mode = asOptionalString(body.mode) ?? "save";
+        if (!courseKey) {
+          return Response.json(
+            { ok: false, error: "interactive-block 缺少 courseKey" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        if (mode === "clear") {
+          const blockIds = asStringArray(body.blockIds);
+          if (blockIds.length === 0) {
+            return Response.json(
+              { ok: false, error: "interactive-block clear 缺少 blockIds" },
+              { status: 400, headers: NO_STORE },
+            );
+          }
+          withLearningWriter((db) =>
+            clearInteractiveBlockStates(db, { courseKey, blockIds }),
+          );
+          return Response.json({ ok: true }, { headers: NO_STORE });
+        }
+        const blockId = asNonEmptyString(body.blockId);
+        const choice = asNonEmptyString(body.choice);
+        const correct =
+          typeof body.correct === "boolean" ? body.correct : null;
+        if (!blockId || !choice || correct === null) {
+          return Response.json(
+            { ok: false, error: "interactive-block 缺少必要字段" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        const saved = withLearningWriter((db) =>
+          saveInteractiveBlockState(db, {
+            courseKey,
+            blockId,
+            lessonId: asOptionalString(body.lessonId),
+            choice,
+            correct,
+            payloadJson:
+              typeof body.payloadJson === "string" ? body.payloadJson : null,
+            at: asOptionalNumber(body.at),
+          }),
+        );
+        return Response.json({ ok: true, block: saved }, { headers: NO_STORE });
       }
 
       case "draft": {

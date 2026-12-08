@@ -100,6 +100,16 @@ export interface LearningAnnotationRecord {
   updatedAt: number;
 }
 
+export interface InteractiveBlockState {
+  courseKey: string;
+  blockId: string;
+  lessonId: string | null;
+  choice: string;
+  correct: boolean;
+  payloadJson: string | null;
+  updatedAt: number;
+}
+
 export interface LearningDrillRunRecord {
   id: string;
   courseKey: string;
@@ -137,6 +147,23 @@ export interface CourseLearningSnapshot {
   notes: Record<string, LearningNoteRecord>;
   annotations: Record<string, LearningAnnotationRecord>;
   drillRuns: LearningDrillRunRecord[];
+  interactiveBlocks: Record<string, InteractiveBlockState>;
+}
+
+export function emptyCourseLearningSnapshot(
+  courseKey: string,
+): CourseLearningSnapshot {
+  return {
+    courseKey,
+    lastLessonId: null,
+    lastVisitedAt: null,
+    lessons: {},
+    questions: {},
+    notes: {},
+    annotations: {},
+    drillRuns: [],
+    interactiveBlocks: {},
+  };
 }
 
 export interface DueReviewItem {
@@ -395,6 +422,173 @@ export function recordQuestionAttempt(
   });
 
   return schedule;
+}
+
+/**
+ * 题型秒判答题记录：写入 question_attempts(source='drill')，
+ * 判错时加入复习队列（due_at = +24h, streak = 0），但不覆盖普通做题盲测态 current_choice。
+ */
+export function recordRecognitionAttempt(
+  db: DatabaseSync,
+  input: {
+    courseKey: string;
+    questionId: string;
+    lessonId?: string | null;
+    choice: string;
+    correct: boolean;
+    durationMs?: number | null;
+    at?: number;
+  },
+): { streak: number; dueAt: number | null } {
+  const at = input.at ?? Date.now();
+  const durationMs = clampDurationMs(input.durationMs);
+  let schedule: { streak: number; dueAt: number | null } = {
+    streak: 0,
+    dueAt: null,
+  };
+
+  withTransaction(db, () => {
+    const existing = db
+      .prepare(
+        `SELECT streak, due_at, lesson_id FROM question_states WHERE course_key = ? AND question_id = ?`,
+      )
+      .get(input.courseKey, input.questionId) as
+      | { streak: number; due_at: number | null; lesson_id: string | null }
+      | undefined;
+
+    schedule = computeNextReviewSchedule(
+      existing?.streak ?? 0,
+      existing?.due_at ?? null,
+      input.correct,
+      at,
+    );
+
+    db.prepare(
+      `INSERT INTO question_attempts (
+         course_key, question_id, lesson_id, source, choice, correct, duration_ms, at
+       ) VALUES (?, ?, ?, 'drill', ?, ?, ?, ?)`,
+    ).run(
+      input.courseKey,
+      input.questionId,
+      input.lessonId ?? existing?.lesson_id ?? null,
+      input.choice,
+      input.correct ? 1 : 0,
+      durationMs,
+      at,
+    );
+
+    if (!input.correct || existing?.due_at !== null || (existing?.streak ?? 0) > 0) {
+      db.prepare(
+        `INSERT INTO question_states (
+           course_key, question_id, lesson_id, due_at, streak
+         ) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(course_key, question_id) DO UPDATE SET
+           lesson_id = COALESCE(excluded.lesson_id, question_states.lesson_id),
+           due_at = excluded.due_at,
+           streak = excluded.streak`,
+      ).run(
+        input.courseKey,
+        input.questionId,
+        input.lessonId ?? null,
+        schedule.dueAt,
+        schedule.streak,
+      );
+    }
+  });
+
+  return schedule;
+}
+
+export function saveInteractiveBlockState(
+  db: DatabaseSync,
+  input: {
+    courseKey: string;
+    blockId: string;
+    lessonId?: string | null;
+    choice: string;
+    correct: boolean;
+    payloadJson?: string | null;
+    at?: number;
+  },
+): InteractiveBlockState {
+  const at = input.at ?? Date.now();
+  const payloadJson =
+    typeof input.payloadJson === "string" && input.payloadJson.length > 0
+      ? input.payloadJson
+      : null;
+  withTransaction(db, () => {
+    db.prepare(
+      `INSERT INTO interactive_block_states (
+         course_key, block_id, lesson_id, choice, correct, payload_json, updated_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(course_key, block_id) DO UPDATE SET
+         lesson_id = COALESCE(excluded.lesson_id, interactive_block_states.lesson_id),
+         choice = excluded.choice,
+         correct = excluded.correct,
+         payload_json = excluded.payload_json,
+         updated_at = excluded.updated_at`,
+    ).run(
+      input.courseKey,
+      input.blockId,
+      input.lessonId ?? null,
+      input.choice,
+      input.correct ? 1 : 0,
+      payloadJson,
+      at,
+    );
+  });
+  return {
+    courseKey: input.courseKey,
+    blockId: input.blockId,
+    lessonId: input.lessonId ?? null,
+    choice: input.choice,
+    correct: input.correct,
+    payloadJson,
+    updatedAt: at,
+  };
+}
+
+export function clearInteractiveBlockStates(
+  db: DatabaseSync,
+  input: { courseKey: string; blockIds: readonly string[] },
+): void {
+  if (input.blockIds.length === 0) return;
+  if (!hasTable(db, "interactive_block_states")) return;
+  withTransaction(db, () => {
+    const stmt = db.prepare(
+      `DELETE FROM interactive_block_states WHERE course_key = ? AND block_id = ?`,
+    );
+    for (const blockId of input.blockIds) {
+      stmt.run(input.courseKey, blockId);
+    }
+  });
+}
+
+export function listUserNotesByCourse(
+  db: DatabaseSync,
+  courseKey: string,
+): LearningNoteRecord[] {
+  const rows = db
+    .prepare(
+      `SELECT course_key, target_id, lesson_id, note_text, updated_at
+       FROM user_notes
+       WHERE course_key = ?
+       ORDER BY updated_at DESC`,
+    )
+    .all(courseKey) as Array<{
+    course_key: string;
+    target_id: string;
+    lesson_id: string | null;
+    note_text: string;
+    updated_at: number;
+  }>;
+  return rows.map((row) => ({
+    courseKey: row.course_key,
+    targetId: row.target_id,
+    lessonId: row.lesson_id,
+    noteText: row.note_text,
+    updatedAt: row.updated_at,
+  }));
 }
 
 export function saveQuestionDraft(
@@ -815,6 +1009,35 @@ export function getCourseLearningSnapshot(
     at: number;
   }>;
 
+  const interactiveBlocks: Record<string, InteractiveBlockState> = {};
+  if (hasTable(db, "interactive_block_states")) {
+    const blockRows = db
+      .prepare(
+        `SELECT course_key, block_id, lesson_id, choice, correct, payload_json, updated_at
+         FROM interactive_block_states WHERE course_key = ?`,
+      )
+      .all(courseKey) as Array<{
+      course_key: string;
+      block_id: string;
+      lesson_id: string | null;
+      choice: string;
+      correct: number;
+      payload_json: string | null;
+      updated_at: number;
+    }>;
+    for (const row of blockRows) {
+      interactiveBlocks[row.block_id] = {
+        courseKey: row.course_key,
+        blockId: row.block_id,
+        lessonId: row.lesson_id,
+        choice: row.choice,
+        correct: row.correct === 1,
+        payloadJson: row.payload_json,
+        updatedAt: row.updated_at,
+      };
+    }
+  }
+
   return {
     courseKey,
     lastLessonId: meta?.last_lesson_id ?? null,
@@ -833,13 +1056,36 @@ export function getCourseLearningSnapshot(
       durationMs: row.duration_ms,
       at: row.at,
     })),
+    interactiveBlocks,
   };
+}
+
+export interface CourseQueryFilterOptions {
+  now?: number;
+  excludeCourseKeys?: readonly string[];
+  validQuestionIdsByCourse?: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
+function isAllowedQuestion(
+  courseKey: string,
+  questionId: string,
+  validByCourse?: ReadonlyMap<string, ReadonlySet<string>>,
+): boolean {
+  if (!validByCourse) return true;
+  const set = validByCourse.get(courseKey);
+  return set ? set.has(questionId) : false;
 }
 
 export function getAllCourseSummaries(
   db: DatabaseSync,
-  now: number = Date.now(),
+  nowOrOptions: number | CourseQueryFilterOptions = Date.now(),
 ): Record<string, CourseLearningSummary> {
+  const opts =
+    typeof nowOrOptions === "number" ? { now: nowOrOptions } : nowOrOptions;
+  const now = opts.now ?? Date.now();
+  const excluded = new Set(opts.excludeCourseKeys ?? []);
+  const validByCourse = opts.validQuestionIdsByCourse;
+
   const summaries = new Map<string, CourseLearningSummary>();
   const ensure = (courseKey: string): CourseLearningSummary => {
     let entry = summaries.get(courseKey);
@@ -873,6 +1119,7 @@ export function getAllCourseSummaries(
     last_visited_at: number | null;
   }>;
   for (const row of metaRows) {
+    if (excluded.has(row.course_key)) continue;
     const s = ensure(row.course_key);
     s.lastLessonId = row.last_lesson_id;
     s.lastVisitedAt = row.last_visited_at;
@@ -886,6 +1133,7 @@ export function getAllCourseSummaries(
     bookmarked: number;
   }>;
   for (const row of lessonRows) {
+    if (excluded.has(row.course_key)) continue;
     const s = ensure(row.course_key);
     if (row.status === "methods_read") s.methodsReadLessons += 1;
     if (row.status === "mastered") {
@@ -909,6 +1157,10 @@ export function getAllCourseSummaries(
   }>;
   const untraceable = new Set<string>();
   for (const row of stateRows) {
+    if (excluded.has(row.course_key)) continue;
+    if (!isAllowedQuestion(row.course_key, row.question_id, validByCourse)) {
+      continue;
+    }
     const s = ensure(row.course_key);
     if (row.favorite === 1) s.favoritesCount += 1;
     if (row.due_at !== null) {
@@ -931,6 +1183,10 @@ export function getAllCourseSummaries(
     { courseKey: string; first: number; latest: number }
   >();
   for (const row of attemptRows) {
+    if (excluded.has(row.course_key)) continue;
+    if (!isAllowedQuestion(row.course_key, row.question_id, validByCourse)) {
+      continue;
+    }
     const k = `${row.course_key}::${row.question_id}`;
     const existing = perQuestion.get(k);
     if (!existing) {
@@ -957,6 +1213,7 @@ export function getAllCourseSummaries(
     .prepare(`SELECT course_key, COUNT(*) as cnt FROM user_notes GROUP BY course_key`)
     .all() as Array<{ course_key: string; cnt: number }>;
   for (const row of noteRows) {
+    if (excluded.has(row.course_key)) continue;
     ensure(row.course_key).notesCount = row.cnt;
   }
 
@@ -965,9 +1222,16 @@ export function getAllCourseSummaries(
 
 export function getDueReviewQueue(
   db: DatabaseSync,
-  options: { courseKey?: string; now?: number; includeScheduled?: boolean } = {},
+  options: {
+    courseKey?: string;
+    now?: number;
+    includeScheduled?: boolean;
+    excludeCourseKeys?: readonly string[];
+    validQuestionIdsByCourse?: ReadonlyMap<string, ReadonlySet<string>>;
+  } = {},
 ): DueReviewItem[] {
   const now = options.now ?? Date.now();
+  const excluded = new Set(options.excludeCourseKeys ?? []);
   const whereCourse = options.courseKey ? "AND qs.course_key = ?" : "";
   const whereDue = options.includeScheduled ? "qs.due_at IS NOT NULL" : "qs.due_at <= ?";
   const params: Array<string | number> = [];
@@ -994,17 +1258,27 @@ export function getDueReviewQueue(
     latest_at: number | null;
   }>;
 
-  return rows.map((row) => ({
-    courseKey: row.course_key,
-    questionId: row.question_id,
-    lessonId: row.lesson_id,
-    dueAt: row.due_at,
-    streak: row.streak,
-    errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
-    attemptCount: row.attempt_count,
-    latestAttemptAt: row.latest_at,
-    isDue: row.due_at <= now,
-  }));
+  return rows
+    .filter(
+      (row) =>
+        !excluded.has(row.course_key) &&
+        isAllowedQuestion(
+          row.course_key,
+          row.question_id,
+          options.validQuestionIdsByCourse,
+        ),
+    )
+    .map((row) => ({
+      courseKey: row.course_key,
+      questionId: row.question_id,
+      lessonId: row.lesson_id,
+      dueAt: row.due_at,
+      streak: row.streak,
+      errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
+      attemptCount: row.attempt_count,
+      latestAttemptAt: row.latest_at,
+      isDue: row.due_at <= now,
+    }));
 }
 
 function loadAllQuestionLedgerItems(

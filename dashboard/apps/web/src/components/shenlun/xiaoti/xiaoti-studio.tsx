@@ -49,6 +49,7 @@ import {
 } from "@/components/shenlun/xiaoti/xiaoti-step-group";
 import { XiaotiStepWrite } from "@/components/shenlun/xiaoti/xiaoti-step-write";
 import { XiaotiMicroDrillPanel } from "@/components/shenlun/xiaoti/xiaoti-micro-drill-panel";
+import { parseScaffold } from "@/components/shenlun/workspace/use-shenlun-workspace";
 import { cn } from "@/lib/cn";
 
 export type XiaotiStudioStep = "audit" | "find" | "group" | "write";
@@ -392,9 +393,60 @@ export function XiaotiStudio({
   };
 
   const scaffoldBucketsJson = useMemo(() => {
+    const existing = parseScaffold(
+      activeItem.workspace.draft?.scaffoldJson ?? null,
+    );
     const groups: ShenlunSmallGroupDraft[] = groupState.groups;
-    return JSON.stringify({ smallGroups: groups });
-  }, [groupState.groups]);
+    return JSON.stringify({ ...existing, smallGroups: groups });
+  }, [activeItem.workspace.draft?.scaffoldJson, groupState.groups]);
+
+  const handleProvinceChange = (next: ShenlunTrackFilter) => {
+    setProvinceFilter(next);
+    void fetch("/api/shenlun", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "setPref", key: "province", value: next }),
+    }).catch(() => {});
+    if (!matchesShenlunTrackFilter(currentQuestion, next)) {
+      const nextMatch = summaries.find((s) => {
+        if (!matchesShenlunTrackFilter(s, next)) return false;
+        if (typeFilter === "浙江短评") return s.isShortReview;
+        if (typeFilter !== "all") return s.questionType === typeFilter;
+        return true;
+      });
+      const fallbackMatch =
+        nextMatch ?? summaries.find((s) => matchesShenlunTrackFilter(s, next));
+      if (fallbackMatch) {
+        void selectQuestion(fallbackMatch.questionKey);
+      }
+    }
+  };
+
+  const handleWorkspaceSync = useCallback(
+    (qk: string, nextWorkspace: ShenlunQuestionWorkspaceData) => {
+      setItemCache((prev) => {
+        const existing = prev[qk];
+        if (!existing) return prev;
+        const cur = existing.workspace;
+        if (
+          cur.draft === nextWorkspace.draft &&
+          cur.attempts === nextWorkspace.attempts &&
+          cur.reviewsByAttempt === nextWorkspace.reviewsByAttempt &&
+          cur.annotations === nextWorkspace.annotations
+        ) {
+          return prev;
+        }
+        return {
+          ...prev,
+          [qk]: {
+            ...existing,
+            workspace: nextWorkspace,
+          },
+        };
+      });
+    },
+    [],
+  );
 
   return (
     <ShenlunPage
@@ -409,7 +461,7 @@ export function XiaotiStudio({
             className={cn(
               "rounded-control border px-3 py-1.5 text-xs font-medium transition-colors",
               mode === "four-step"
-                ? "border-accent bg-accent text-white"
+                ? "border-accent bg-accent text-accent-ink"
                 : "border-line bg-surface text-muted hover:text-ink",
             )}
           >
@@ -421,7 +473,7 @@ export function XiaotiStudio({
             className={cn(
               "rounded-control border px-3 py-1.5 text-xs font-medium transition-colors",
               mode === "micro-drill"
-                ? "border-accent bg-accent text-white"
+                ? "border-accent bg-accent text-accent-ink"
                 : "border-line bg-surface text-muted hover:text-ink",
             )}
           >
@@ -447,7 +499,7 @@ export function XiaotiStudio({
       }
     >
       {/* 顶层进度条 */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-2.5 text-xs">
+      <div className="riso-card-sm flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-4 tabular-nums">
           <span>
             小题总量 <strong className="text-ink">{progressStats.total}</strong>{" "}
@@ -478,6 +530,7 @@ export function XiaotiStudio({
           pool={microDrillPool}
           history={microDrills}
           initialSkill={initialSkill}
+          provinceFilter={provinceFilter}
           onRecorded={(rec) =>
             setMicroDrills((prev) => [rec, ...prev.slice(0, 59)])
           }
@@ -485,7 +538,7 @@ export function XiaotiStudio({
       ) : (
         <div className="space-y-4">
           {/* 筛选 + 题号选择条 */}
-          <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
+          <section className="riso-card-sm space-y-2.5 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-1.5">
                 {(
@@ -501,7 +554,7 @@ export function XiaotiStudio({
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => setProvinceFilter(p.id)}
+                    onClick={() => handleProvinceChange(p.id)}
                     className={cn(
                       "rounded-control border px-2 py-1 text-2xs transition-colors",
                       provinceFilter === p.id
@@ -741,6 +794,9 @@ export function XiaotiStudio({
               externalInsertText={externalInsert}
               onConsumedAssembled={() => setAssembledDraft(null)}
               onConsumedInsert={() => setExternalInsert(null)}
+              onWorkspaceSync={(wsData) =>
+                handleWorkspaceSync(currentQuestion.questionKey, wsData)
+              }
               onSubmitted={(attempt) => {
                 const qk = currentQuestion.questionKey;
                 setSubmittedKeys((prev) => {
@@ -837,7 +893,7 @@ export function XiaotiStudio({
 
             <div className="flex-1 space-y-2.5 overflow-y-auto p-4 text-xs">
               {initialSnapshot.starredAnnotations.length > 0 && (
-                <div className="space-y-1.5 rounded-[2px] border border-mark/40 bg-mark/10 p-3">
+                <div className="space-y-1.5 rounded-control border border-mark/40 bg-mark/10 p-3">
                   <div className="flex items-center gap-1 text-2xs font-medium text-mark">
                     <Star className="size-3" fill="currentColor" />
                     我的星标提炼（来自历次做题）
@@ -871,7 +927,7 @@ export function XiaotiStudio({
               {visiblePhrases.map((p) => (
                 <div
                   key={p.id}
-                  className="space-y-1 rounded-[2px] border border-line bg-surface-2/40 p-2.5"
+                  className="space-y-1 rounded-control border border-line bg-surface-2/40 p-2.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-2xs text-subtle">
                     <span>{p.theme}</span>

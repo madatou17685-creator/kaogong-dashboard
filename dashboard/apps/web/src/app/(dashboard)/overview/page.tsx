@@ -265,7 +265,7 @@ async function OverviewContent() {
           <Link
             href={
               learningSummary.shenlun.pendingDiagnosis > 0
-                ? "/shenlun/review"
+                ? "/shenlun/review?tab=pending"
                 : "/shenlun"
             }
             className="riso-card-sm paper-card-interactive group p-5"

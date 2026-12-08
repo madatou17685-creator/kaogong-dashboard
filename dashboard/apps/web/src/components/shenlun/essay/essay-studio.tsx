@@ -39,8 +39,10 @@ import {
 import {
   EssayStepTemplate,
   emptyEssaySlots,
+  resolveEssayPointCount,
   type EssayTemplateSlots,
 } from "@/components/shenlun/essay/essay-step-template";
+import { parseScaffold } from "@/components/shenlun/workspace/use-shenlun-workspace";
 import { EssayStepWrite } from "@/components/shenlun/essay/essay-step-write";
 import type { MaterialDrawerTab } from "@/components/shenlun/essay/essay-material-drawer";
 import {
@@ -253,16 +255,76 @@ export function EssayStudio({
     [loadedItems],
   );
 
-  const selectQuestion = (qk: string) => {
-    flushWork(questionKey);
-    setQuestionKey(qk);
-    setAssembledDraft(null);
-    void ensureQuestionLoaded(qk);
-  };
+  const selectQuestion = useCallback(
+    (qk: string) => {
+      flushWork(questionKey);
+      setQuestionKey(qk);
+      setAssembledDraft(null);
+      void ensureQuestionLoaded(qk);
+    },
+    [ensureQuestionLoaded, flushWork, questionKey],
+  );
+
+  // URL 轻量同步，刷新或分享链接可回到当前真题与步骤
+  useEffect(() => {
+    const sp = new URLSearchParams();
+    sp.set("question", questionKey);
+    if (step !== "drill") sp.set("step", step);
+    if (provinceFilter !== "all") sp.set("province", provinceFilter);
+    const qs = sp.toString();
+    window.history.replaceState(
+      null,
+      "",
+      qs ? `/shenlun/essay?${qs}` : "/shenlun/essay",
+    );
+  }, [provinceFilter, questionKey, step]);
 
   const visibleSummaries = useMemo(
     () => summaries.filter((s) => matchesShenlunTrackFilter(s, provinceFilter)),
     [provinceFilter, summaries],
+  );
+
+  const handleProvinceChange = (next: ShenlunTrackFilter) => {
+    setProvinceFilter(next);
+    void fetch("/api/shenlun", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "setPref", key: "province", value: next }),
+    }).catch(() => {});
+    const currentSum = summaries.find((s) => s.questionKey === questionKey);
+    if (currentSum && !matchesShenlunTrackFilter(currentSum, next)) {
+      const firstMatch = summaries.find((s) =>
+        matchesShenlunTrackFilter(s, next),
+      );
+      if (firstMatch) {
+        selectQuestion(firstMatch.questionKey);
+      }
+    }
+  };
+
+  const handleWorkspaceSync = useCallback(
+    (qk: string, nextWorkspace: ShenlunQuestionWorkspaceData) => {
+      setLoadedItems((prev) => {
+        const cur = prev[qk];
+        if (!cur) return prev;
+        if (
+          cur.workspace.draft === nextWorkspace.draft &&
+          cur.workspace.attempts === nextWorkspace.attempts &&
+          cur.workspace.reviewsByAttempt === nextWorkspace.reviewsByAttempt &&
+          cur.workspace.annotations === nextWorkspace.annotations
+        ) {
+          return prev;
+        }
+        return {
+          ...prev,
+          [qk]: {
+            ...cur,
+            workspace: nextWorkspace,
+          },
+        };
+      });
+    },
+    [],
   );
 
   const activeSummary =
@@ -523,10 +585,13 @@ export function EssayStudio({
                     <button
                       type="button"
                       onClick={() => {
-                        void navigator.clipboard.writeText(copyText).then(() => {
-                          setCopiedCheatId(sheet.id);
-                          window.setTimeout(() => setCopiedCheatId(null), 1800);
-                        });
+                        void navigator.clipboard
+                          .writeText(copyText)
+                          .then(() => {
+                            setCopiedCheatId(sheet.id);
+                            window.setTimeout(() => setCopiedCheatId(null), 1800);
+                          })
+                          .catch(() => {});
                       }}
                       className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-muted hover:text-ink"
                     >
@@ -617,7 +682,7 @@ export function EssayStudio({
       )}
 
       {/* 江浙粤大作文真题切换带 */}
-      <section className="space-y-2 rounded-card border border-line bg-surface p-3.5">
+      <section className="riso-card-sm space-y-2 p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-subtle">选择真题</span>
@@ -649,7 +714,7 @@ export function EssayStudio({
               <button
                 key={val}
                 type="button"
-                onClick={() => setProvinceFilter(val)}
+                onClick={() => handleProvinceChange(val)}
                 className={cn(
                   "rounded-control border px-2 py-0.5 font-medium",
                   provinceFilter === val
@@ -856,20 +921,34 @@ export function EssayStudio({
                   question={activeItem.question}
                   initialWorkspace={activeItem.workspace}
                   assembledFromTemplate={assembledDraft}
-                  outlineScaffoldJson={JSON.stringify({
-                    essayOutline: {
-                      themeType: activeItem.drill.themeType,
-                      title: slots.title,
-                      thesis: slots.thesis,
-                      points: [slots.point1, slots.point2, slots.point3].filter(
-                        (p) => p.trim().length > 0,
-                      ),
-                      materialBasis: slots.opening,
-                    },
-                  })}
+                  outlineScaffoldJson={(() => {
+                    const existing = parseScaffold(
+                      activeItem.workspace.draft?.scaffoldJson ?? null,
+                    );
+                    const pCount = resolveEssayPointCount(slots);
+                    const rawPoints = [
+                      slots.point1,
+                      slots.point2,
+                      slots.point3,
+                      ...(pCount === 4 ? [slots.point4 ?? ""] : []),
+                    ];
+                    return JSON.stringify({
+                      ...existing,
+                      essayOutline: {
+                        themeType: activeItem.drill.themeType,
+                        title: slots.title,
+                        thesis: slots.thesis,
+                        points: rawPoints.filter((p) => p.trim().length > 0),
+                        materialBasis: slots.opening,
+                      },
+                    });
+                  })()}
                   externalInsertText={writeInsert}
                   onConsumedAssembled={() => setAssembledDraft(null)}
                   onConsumedInsert={() => setWriteInsert(null)}
+                  onWorkspaceSync={(wsData) =>
+                    handleWorkspaceSync(activeItem.question.questionKey, wsData)
+                  }
                   onSubmitted={(createdAttempt: ShenlunAttemptRecord) => {
                     const qk = activeItem.question.questionKey;
                     setSubmittedKeys((prev) => new Set(prev).add(qk));

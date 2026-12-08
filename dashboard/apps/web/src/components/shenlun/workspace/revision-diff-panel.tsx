@@ -46,7 +46,7 @@ export function RevisionDiffPanel({
         </div>
       </div>
 
-      <p className="whitespace-pre-wrap rounded-[2px] border border-line bg-surface-2/40 p-3 text-[13.5px] leading-7 text-ink">
+      <p className="whitespace-pre-wrap rounded-control border border-line bg-surface-2/40 p-3 text-[13.5px] leading-7 text-ink">
         {diff.segments.map((seg, idx) => {
           if (seg.kind === "equal") {
             return <span key={idx}>{seg.text}</span>;
@@ -56,7 +56,7 @@ export function RevisionDiffPanel({
               <ins
                 key={idx}
                 className={cn(
-                  "rounded-[2px] bg-positive/20 px-0.5 text-positive no-underline",
+                  "rounded-control bg-positive/20 px-0.5 text-positive no-underline",
                 )}
               >
                 {seg.text}
@@ -66,7 +66,7 @@ export function RevisionDiffPanel({
           return (
             <del
               key={idx}
-              className="rounded-[2px] bg-negative/15 px-0.5 text-negative/85 line-through"
+              className="rounded-control bg-negative/15 px-0.5 text-negative/85 line-through"
             >
               {seg.text}
             </del>

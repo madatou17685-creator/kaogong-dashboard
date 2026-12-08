@@ -34,8 +34,35 @@ export interface EssayTemplateSlots {
   point1: string;
   point2: string;
   point3: string;
+  point4?: string;
+  pointCount?: 3 | 4;
   ending: string;
-  capsules: [EssayBodyCapsule, EssayBodyCapsule, EssayBodyCapsule];
+  capsules: EssayBodyCapsule[];
+}
+
+const EMPTY_CAPSULE: EssayBodyCapsule = { explain: "", evidence: "", echo: "" };
+
+function normalizeCapsules(
+  raw: readonly EssayBodyCapsule[] | undefined,
+  count: 3 | 4,
+): EssayBodyCapsule[] {
+  const result: EssayBodyCapsule[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const c = raw?.[i];
+    result.push({
+      explain: c?.explain ?? "",
+      evidence: c?.evidence ?? "",
+      echo: c?.echo ?? "",
+    });
+  }
+  return result;
+}
+
+export function resolveEssayPointCount(slots: EssayTemplateSlots): 3 | 4 {
+  if (slots.pointCount === 4 || (slots.point4 && slots.point4.trim().length > 0)) {
+    return 4;
+  }
+  return 3;
 }
 
 export function emptyEssaySlots(): EssayTemplateSlots {
@@ -46,11 +73,14 @@ export function emptyEssaySlots(): EssayTemplateSlots {
     point1: "",
     point2: "",
     point3: "",
+    point4: "",
+    pointCount: 3,
     ending: "",
     capsules: [
-      { explain: "", evidence: "", echo: "" },
-      { explain: "", evidence: "", echo: "" },
-      { explain: "", evidence: "", echo: "" },
+      { ...EMPTY_CAPSULE },
+      { ...EMPTY_CAPSULE },
+      { ...EMPTY_CAPSULE },
+      { ...EMPTY_CAPSULE },
     ],
   };
 }
@@ -68,7 +98,9 @@ export function assembleEssayDraft(slots: EssayTemplateSlots): string {
     parts.push(withThesis);
   }
 
-  const points = [slots.point1, slots.point2, slots.point3] as const;
+  const pointCount = resolveEssayPointCount(slots);
+  const rawPoints = [slots.point1, slots.point2, slots.point3, slots.point4 ?? ""];
+  const points = rawPoints.slice(0, pointCount);
   points.forEach((pt, idx) => {
     const cap = slots.capsules[idx];
     const segs = [
@@ -116,14 +148,21 @@ export function EssayStepTemplate({
   onAssembleAndWrite: (assembledText: string) => void;
   onSaveMasterTemplate: (name: string) => Promise<void>;
 }) {
-  const [openCapsules, setOpenCapsules] = useState<[boolean, boolean, boolean]>([
+  const [openCapsules, setOpenCapsules] = useState<[boolean, boolean, boolean, boolean]>([
     true,
+    false,
     false,
     false,
   ]);
   const [saveName, setSaveName] = useState("");
   const [savingTpl, setSavingTpl] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+
+  const pointCount = resolveEssayPointCount(slots);
+  const normalizedCapsules = useMemo(
+    () => normalizeCapsules(slots.capsules, pointCount),
+    [pointCount, slots.capsules],
+  );
 
   const recommendedId = shenlunTemplateIdForThemeType(drill.themeType);
   const template =
@@ -169,11 +208,12 @@ export function EssayStepTemplate({
 
     const hasKwTitle = requiredGroups.length > 0 && missingInTitle.length === 0;
     const hasKwThesis = requiredGroups.length > 0 && missingInThesis.length === 0;
-    const allThreePoints =
-      slots.point1.trim().length >= 6 &&
-      slots.point2.trim().length >= 6 &&
-      slots.point3.trim().length >= 6;
-    const hasEvidence = slots.capsules.some(
+    const pointValues =
+      pointCount === 4
+        ? [slots.point1, slots.point2, slots.point3, slots.point4 ?? ""]
+        : [slots.point1, slots.point2, slots.point3];
+    const allPointsReady = pointValues.every((p) => p.trim().length >= 6);
+    const hasEvidence = normalizedCapsules.some(
       (c) => c.evidence.trim().length >= 15,
     );
     const endingEcho =
@@ -194,7 +234,7 @@ export function EssayStepTemplate({
             : `总论点扣紧「${kwJoin}」`,
         ok: hasKwThesis,
       },
-      { label: "三条分论点已填齐", ok: allThreePoints },
+      { label: `${pointCount} 条分论点已填齐`, ok: allPointsReady },
       { label: "主体段已嵌入案例/论据", ok: hasEvidence },
       {
         label:
@@ -211,15 +251,21 @@ export function EssayStepTemplate({
     drill.keywords.b,
     drill.keywords.c,
     drill.themeType,
+    normalizedCapsules,
+    pointCount,
     slots,
   ]);
 
   const applyPatterns = () => {
+    const fourthFallback = `围绕「${drill.keywords.a}」，强化制度政策与监督保障落地。`;
     onChangeSlots({
       ...slots,
       point1: slots.point1.trim() ? slots.point1 : patterns[0],
       point2: slots.point2.trim() ? slots.point2 : patterns[1],
       point3: slots.point3.trim() ? slots.point3 : patterns[2],
+      ...(pointCount === 4 && !(slots.point4 ?? "").trim()
+        ? { point4: fourthFallback }
+        : {}),
     });
   };
 
@@ -238,16 +284,12 @@ export function EssayStepTemplate({
   };
 
   const updateCapsule = (
-    idx: 0 | 1 | 2,
+    idx: number,
     key: keyof EssayBodyCapsule,
     value: string,
   ) => {
-    const nextCapsules: [EssayBodyCapsule, EssayBodyCapsule, EssayBodyCapsule] = [
-      { ...slots.capsules[0] },
-      { ...slots.capsules[1] },
-      { ...slots.capsules[2] },
-    ];
-    nextCapsules[idx][key] = value;
+    const nextCapsules = normalizeCapsules(slots.capsules, 4);
+    nextCapsules[idx]![key] = value;
     onChangeSlots({ ...slots, capsules: nextCapsules });
   };
 
@@ -280,7 +322,7 @@ export function EssayStepTemplate({
             })}
           </div>
 
-          <div className="flex items-center gap-1 text-2xs">
+          <div className="flex flex-wrap items-center gap-2 text-2xs">
             <span className="text-subtle">文体</span>
             {SHENLUN_TEMPLATE_GENRES.map((g) => (
               <button
@@ -295,6 +337,29 @@ export function EssayStepTemplate({
                 )}
               >
                 {g}
+              </button>
+            ))}
+            <span className="mx-0.5 text-line">|</span>
+            <span className="text-subtle">结构</span>
+            {([3, 4] as const).map((cnt) => (
+              <button
+                key={cnt}
+                type="button"
+                onClick={() =>
+                  onChangeSlots({
+                    ...slots,
+                    pointCount: cnt,
+                    capsules: normalizeCapsules(slots.capsules, 4),
+                  })
+                }
+                className={cn(
+                  "rounded-control border px-2 py-1 font-medium",
+                  pointCount === cnt
+                    ? "border-mark/50 bg-mark/15 text-mark"
+                    : "border-line text-muted hover:text-ink",
+                )}
+              >
+                {cnt} 个分论点
               </button>
             ))}
           </div>
@@ -316,7 +381,7 @@ export function EssayStepTemplate({
           </button>
         </div>
         {question.province === "guangdong" && (
-          <p className="rounded-[2px] border border-line bg-surface-2/50 px-2.5 py-1.5 text-2xs text-muted">
+          <p className="rounded-[4px] border border-line bg-surface-2/50 px-2.5 py-1.5 text-2xs text-muted">
             {question.paperId.includes("xianzhen")
               ? "广东县镇卷提示：严控 800–1000 字（920–980 字最稳）；立足县镇村基层实践与「百千万工程」富民实效，政论定调+务实策论忌空洞口号。"
               : "广东省市卷提示：篇幅 1000 字左右；紧扣高质量发展、制造业当家、科技创新或绿色转型，政论高度+广东产业实策兼顾，若按袁东四分论点展开可将第 4 维并入第 3 段或精炼四段主体。"}
@@ -331,7 +396,7 @@ export function EssayStepTemplate({
           <span
             key={c.label}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5",
+              "inline-flex items-center gap-1 rounded-control border px-2 py-0.5",
               c.ok
                 ? "border-positive/40 bg-positive/10 text-positive"
                 : "border-line bg-surface text-subtle",
@@ -437,11 +502,17 @@ export function EssayStepTemplate({
           </div>
         </section>
 
-        {/* 三大分论点 + 主体段论证胶囊 */}
-        {([0, 1, 2] as const).map((idx) => {
-          const fieldKey = `point${idx + 1}` as "point1" | "point2" | "point3";
-          const cap = slots.capsules[idx];
-          const isOpen = openCapsules[idx];
+        {/* 3 / 4 大分论点 + 主体段论证胶囊 */}
+        {Array.from({ length: pointCount }, (_, idx) => idx).map((idx) => {
+          const fieldKey = `point${idx + 1}` as
+            | "point1"
+            | "point2"
+            | "point3"
+            | "point4";
+          const patternHint =
+            patterns[idx] ?? `补充维度（机制/法治/监督保障，扣紧「${drill.keywords.a}」）`;
+          const cap = normalizedCapsules[idx] ?? EMPTY_CAPSULE;
+          const isOpen = openCapsules[idx] ?? false;
           return (
             <section
               key={fieldKey}
@@ -451,13 +522,15 @@ export function EssayStepTemplate({
                 <label className="font-semibold text-ink">
                   分论点 {idx + 1}
                   <span className="ml-2 font-normal text-2xs text-subtle">
-                    骨架：{patterns[idx]}
+                    骨架：{patternHint}
                   </span>
                 </label>
                 <button
                   type="button"
                   onClick={() => {
-                    const next: [boolean, boolean, boolean] = [...openCapsules];
+                    const next: [boolean, boolean, boolean, boolean] = [
+                      ...openCapsules,
+                    ];
                     next[idx] = !next[idx];
                     setOpenCapsules(next);
                   }}
@@ -473,12 +546,12 @@ export function EssayStepTemplate({
               </div>
               <input
                 type="text"
-                value={slots[fieldKey]}
+                value={slots[fieldKey] ?? ""}
                 onFocus={() => onFocusField(fieldKey, `分论点 ${idx + 1}`)}
                 onChange={(e) =>
                   onChangeSlots({ ...slots, [fieldKey]: e.target.value })
                 }
-                placeholder={`请围绕本卷材料凝练第 ${idx + 1} 条分论点（参考骨架：${patterns[idx]}）`}
+                placeholder={`请围绕本卷材料凝练第 ${idx + 1} 条分论点（参考骨架：${patternHint}）`}
                 className={cn(
                   "w-full rounded-control border bg-surface px-3 py-2 text-xs text-ink",
                   activeField === fieldKey ? "border-mark" : "border-line",
@@ -486,7 +559,7 @@ export function EssayStepTemplate({
               />
 
               {isOpen && (
-                <div className="space-y-2 rounded-[2px] border border-line/80 bg-surface-2/40 p-3 text-xs">
+                <div className="space-y-2 rounded-control border border-line/80 bg-surface-2/40 p-3 text-xs">
                   <input
                     type="text"
                     value={cap.explain}

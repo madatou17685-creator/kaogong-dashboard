@@ -19,7 +19,7 @@ export * from "./keypoint-links.ts";
 export * from "./stats.ts";
 export * from "./latex-theme.ts";
 export * from "./verify.ts";
-export * from "./shenlun-build.ts";
+export * from "./shenlun-quote.ts";
 export * from "./shenlun-bank.ts";
 export * from "./shenlun-essay-drills.ts";
 export * from "./shenlun-province-guide.ts";

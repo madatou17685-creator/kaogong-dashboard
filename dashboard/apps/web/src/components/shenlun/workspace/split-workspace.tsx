@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import {
   ArrowLeft,
@@ -123,6 +124,7 @@ export function SplitWorkspace({
   backHref?: string;
   paperQuestionStages?: Readonly<Record<string, "submitted" | "draft" | "none">>;
 }) {
+  const router = useRouter();
   const ws = useShenlunWorkspace({
     questionKey: question.questionKey,
     paperId: question.paperId,
@@ -170,7 +172,12 @@ export function SplitWorkspace({
   const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
   const [timerResetToken, setTimerResetToken] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
   const [finishingExam, setFinishingExam] = useState(false);
+  const finishingExamRef = useRef(false);
+  const lastSubmittedTextRef = useRef<string | null>(
+    ws.attempts[0]?.answerText ?? null,
+  );
   const [confirmAbandonExam, setConfirmAbandonExam] = useState(false);
   const [examSavedFeedback, setExamSavedFeedback] = useState(false);
   const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
@@ -241,12 +248,25 @@ export function SplitWorkspace({
   ) => {
     setAnswerText(nextText);
     setCurrentGridCells(gridCells);
+    if (examSavedFeedback) setExamSavedFeedback(false);
     ws.scheduleDraftSave({
       answerText: nextText,
       charCount,
       gridCells,
       elapsedSec: elapsedSecRef.current,
       inputMedium,
+      scaffoldJson: JSON.stringify(scaffold),
+    });
+  };
+
+  const handleChangeMedium = (nextMedium: ShenlunInputMedium) => {
+    setInputMedium(nextMedium);
+    ws.scheduleDraftSave({
+      answerText,
+      charCount: countNonSpaceChars(answerText),
+      gridCells: currentGridCells,
+      elapsedSec: elapsedSecRef.current,
+      inputMedium: nextMedium,
       scaffoldJson: JSON.stringify(scaffold),
     });
   };
@@ -305,42 +325,64 @@ export function SplitWorkspace({
   };
 
   const handleSubmit = async (paperEstimatedChars?: number) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setSubmitting(true);
-    const charCount =
-      inputMedium === "paper"
-        ? (paperEstimatedChars ?? countNonSpaceChars(answerText))
-        : countNonSpaceChars(answerText);
-    const gridCells =
-      inputMedium === "paper"
-        ? answerText.trim().length > 0
-          ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
-          : charCount
-        : layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
-    const created = await ws.submitAttempt({
-      mode: writeMode,
-      inputMedium,
-      answerText,
-      charCount,
-      gridCells,
-      elapsedSec: elapsedSecRef.current,
-      scaffoldJson: JSON.stringify(scaffold),
-    });
-    setSubmitting(false);
-    if (created) {
-      setSelectedAttemptId(created.id);
-      if (inExamMode) {
-        setExamSavedFeedback(true);
-      } else {
-        setStage("review");
+    try {
+      const charCount =
+        inputMedium === "paper"
+          ? (paperEstimatedChars ?? countNonSpaceChars(answerText))
+          : countNonSpaceChars(answerText);
+      const gridCells =
+        inputMedium === "paper"
+          ? answerText.trim().length > 0
+            ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
+            : charCount
+          : layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
+      const created = await ws.submitAttempt({
+        mode: writeMode,
+        inputMedium,
+        answerText,
+        charCount,
+        gridCells,
+        elapsedSec: elapsedSecRef.current,
+        scaffoldJson: JSON.stringify(scaffold),
+      });
+      if (created) {
+        lastSubmittedTextRef.current = created.answerText;
+        setSelectedAttemptId(created.id);
+        if (inExamMode) {
+          setExamSavedFeedback(true);
+        } else {
+          setStage("review");
+        }
       }
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
   };
 
   const handleFinishPaperExam = async () => {
+    if (finishingExamRef.current) return;
+    finishingExamRef.current = true;
     setFinishingExam(true);
     try {
       let submittedNow = false;
-      if (answerText.trim().length > 0 && stage === "write") {
+      const sessionId = ws.activePaperSession?.id ?? null;
+      const alreadySavedSameText =
+        examSavedFeedback ||
+        lastSubmittedTextRef.current === answerText ||
+        ws.attempts.some(
+          (a) =>
+            (sessionId === null || a.paperSessionId === sessionId) &&
+            a.answerText === answerText,
+        );
+      if (
+        answerText.trim().length > 0 &&
+        stage === "write" &&
+        !alreadySavedSameText
+      ) {
         const charCount = countNonSpaceChars(answerText);
         const gridCells = layoutShenlunText(
           answerText,
@@ -356,6 +398,7 @@ export function SplitWorkspace({
           scaffoldJson: JSON.stringify(scaffold),
         });
         if (created) {
+          lastSubmittedTextRef.current = created.answerText;
           setSelectedAttemptId(created.id);
           submittedNow = true;
         }
@@ -365,6 +408,7 @@ export function SplitWorkspace({
         setStage("review");
       }
     } finally {
+      finishingExamRef.current = false;
       setFinishingExam(false);
     }
   };
@@ -383,13 +427,20 @@ export function SplitWorkspace({
   };
 
   const allowReveal = stage === "review" && !inExamMode && selectedAttempt !== null;
+  const returnToQuery =
+    backHref && backHref !== "/shenlun/practice"
+      ? `?returnTo=${encodeURIComponent(backHref)}`
+      : "";
 
   return (
     <div
       data-shenlun-workspace={question.questionKey}
       className="flex -my-7 h-[calc(100dvh-60px)] min-h-[480px] flex-col overflow-hidden lg:-my-9"
     >
-      <ShenlunLegacyMigrator migratedKeys={migratedKeys} />
+      <ShenlunLegacyMigrator
+        migratedKeys={migratedKeys}
+        onMigrated={() => router.refresh()}
+      />
 
       {/* 极简顶栏 */}
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
@@ -433,7 +484,7 @@ export function SplitWorkspace({
                       await ws.finishPaperSession("abandon");
                       setConfirmAbandonExam(false);
                     }}
-                    className="rounded-[2px] bg-negative px-1.5 py-0.5 text-white"
+                    className="rounded-[4px] bg-negative px-1.5 py-0.5 text-accent-ink"
                   >
                     确认放弃
                   </button>
@@ -495,7 +546,7 @@ export function SplitWorkspace({
           <div className="inline-flex items-center gap-1">
             {question.neighbors.previousQuestionId ? (
               <Link
-                href={`/shenlun/q/${question.paperId}/${question.neighbors.previousQuestionId}`}
+                href={`/shenlun/q/${question.paperId}/${question.neighbors.previousQuestionId}${returnToQuery}`}
                 className="inline-flex items-center rounded-control border border-line px-1.5 py-1 text-muted hover:text-ink"
                 title="上一题"
               >
@@ -507,7 +558,7 @@ export function SplitWorkspace({
             </span>
             {question.neighbors.nextQuestionId ? (
               <Link
-                href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}`}
+                href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}${returnToQuery}`}
                 className="inline-flex items-center rounded-control border border-line px-1.5 py-1 text-muted hover:text-ink"
                 title="下一题"
               >
@@ -537,7 +588,7 @@ export function SplitWorkspace({
               return (
                 <Link
                   key={pq.questionId}
-                  href={`/shenlun/q/${question.paperId}/${pq.questionId}`}
+                  href={`/shenlun/q/${question.paperId}/${pq.questionId}${returnToQuery}`}
                   className={cn(
                     "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 font-mono transition-colors",
                     isCurrent
@@ -638,10 +689,30 @@ export function SplitWorkspace({
           />
         </div>
 
-        {/* 桌面可拖拽分隔柄 */}
+        {/* 桌面可拖拽分隔柄（支持键盘左右方向键微调） */}
         <div
           role="separator"
+          tabIndex={0}
           aria-orientation="vertical"
+          aria-label="调整左右栏宽度比例"
+          aria-valuenow={splitPct}
+          aria-valuemin={32}
+          aria-valuemax={68}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              setSplitPct((p) => Math.max(32, p - 2));
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              setSplitPct((p) => Math.min(68, p + 2));
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              setSplitPct(32);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              setSplitPct(68);
+            }
+          }}
           onPointerDown={(e) => {
             draggingRef.current = true;
             try {
@@ -677,7 +748,7 @@ export function SplitWorkspace({
               // ignore
             }
           }}
-          className="hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2/60 hover:bg-accent/20 lg:flex"
+          className="hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2/60 hover:bg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent lg:flex"
         >
           <GripVertical className="size-3 text-subtle" />
         </div>
@@ -722,7 +793,7 @@ export function SplitWorkspace({
               <span>已保存本题答卷（模考锁定期间暂不揭示参考解析）</span>
               {question.neighbors.nextQuestionId ? (
                 <Link
-                  href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}`}
+                  href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}${returnToQuery}`}
                   className="inline-flex items-center gap-1 rounded-control bg-accent px-2.5 py-1 text-2xs font-medium text-accent-ink hover:bg-accent-strong"
                 >
                   前往下一题
@@ -793,7 +864,7 @@ export function SplitWorkspace({
                 submitting={submitting}
                 liveChecks={liveChecks}
                 onChangeText={handleChangeText}
-                onChangeMedium={setInputMedium}
+                onChangeMedium={handleChangeMedium}
                 onSubmit={(chars) => void handleSubmit(chars)}
               />
             </div>

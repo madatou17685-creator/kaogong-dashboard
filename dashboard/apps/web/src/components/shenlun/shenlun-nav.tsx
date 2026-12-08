@@ -31,7 +31,7 @@ export function ShenlunNav({ active }: { active: ShenlunNavKey }) {
   return (
     <nav
       aria-label="申论模块"
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line shadow-card sm:grid-cols-3 lg:grid-cols-6"
+      className="riso-card grid grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-3 lg:grid-cols-6"
     >
       {NAV_ITEMS.map((item) => {
         const current = item.key === active;
@@ -43,10 +43,10 @@ export function ShenlunNav({ active }: { active: ShenlunNavKey }) {
             aria-current={current ? "page" : undefined}
             data-shenlun-nav={item.key}
             className={cn(
-              "tap-control relative flex min-h-11 items-center justify-center bg-surface px-3 text-xs transition-[background-color,color] duration-[160ms]",
+              "tap-control relative flex min-h-11 items-center justify-center px-3 text-xs transition-[background-color,color] duration-[160ms]",
               current
-                ? "bg-mark-soft/75 font-medium text-mark-strong dark:text-mark"
-                : "text-muted hover:bg-surface-2/80 hover:text-ink",
+                ? "bg-riso-butter font-bold text-riso-ink"
+                : "bg-surface text-muted hover:bg-surface-2/80 hover:text-ink",
             )}
           >
             {item.label}

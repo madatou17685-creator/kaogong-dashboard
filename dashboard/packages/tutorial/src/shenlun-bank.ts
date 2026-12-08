@@ -20,7 +20,7 @@ import {
   type ShenlunMaterial,
   type ShenlunPaperCategory,
   type ShenlunQuestion,
-} from "./shenlun-build.ts";
+} from "./shenlun-quote.ts";
 import {
   SHENLUN_BANK_ANSWER_ORIGINS,
   SHENLUN_BANK_PROVINCES,

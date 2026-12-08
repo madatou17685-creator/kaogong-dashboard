@@ -41,7 +41,7 @@ export function EssayAnatomyViewer({
               {block.title}
             </h3>
           </div>
-          <span className="rounded-[2px] border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted">
+          <span className="rounded-[4px] border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted">
             {block.themeTypeLabel}
           </span>
         </div>
@@ -103,7 +103,7 @@ export function EssayAnatomyViewer({
                         key={idx}
                         type="button"
                         onClick={() => setActiveNote(s.note ?? null)}
-                        className="inline cursor-pointer rounded-[2px] bg-mark/20 px-0.5 text-left font-medium text-ink underline decoration-mark/70 decoration-2 underline-offset-4 hover:bg-mark/30"
+                        className="inline cursor-pointer rounded-control bg-mark/20 px-0.5 text-left font-medium text-ink underline decoration-mark/70 decoration-2 underline-offset-4 hover:bg-mark/30"
                       >
                         {s.text}
                       </button>

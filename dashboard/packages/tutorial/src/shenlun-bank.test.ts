@@ -21,7 +21,7 @@ import {
   computeShenlunQuestionHash,
   parseShenlunPaper,
   type ShenlunQuestion,
-} from "./shenlun-build.ts";
+} from "./shenlun-quote.ts";
 
 const PAPER_JSON = new URL("./shenlun-bank/source/paper.json", import.meta.url);
 

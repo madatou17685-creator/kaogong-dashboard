@@ -77,7 +77,9 @@ export default async function ShenlunQuestionRoute({
       );
       const stages: Record<string, "submitted" | "draft" | "none"> = {};
       if (data.activePaperSession && question.paperQuestions) {
-        const paperStages = getShenlunPaperQuestionStages(db, question.paperId);
+        const paperStages = getShenlunPaperQuestionStages(db, question.paperId, {
+          paperSessionId: data.activePaperSession.id,
+        });
         for (const pq of question.paperQuestions) {
           stages[pq.questionKey] = paperStages[pq.questionKey] ?? "none";
         }

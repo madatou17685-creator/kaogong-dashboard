@@ -29,6 +29,7 @@ export interface PracticeQueueFilter {
   examScope?: PracticeExamScope;
   examTag?: string | null;
   examYear?: number | null;
+  keypointPath?: string | null;
   size: number;
   seed?: number;
 }
@@ -647,8 +648,12 @@ export function selectPracticeQueue(
       const tags = item.progress?.errorTags ?? [];
       if (!tags.includes(filter.errorTag)) return false;
     }
-    if (examScope === "only" && examTag) {
-      if (item.question.examTag !== examTag) return false;
+    if (examScope === "only") {
+      if (examTag) {
+        if (item.question.examTag !== examTag) return false;
+      } else if (!item.question.examTag) {
+        return false;
+      }
     } else if (examScope === "exclude" && examTag) {
       if (item.question.examTag === examTag) return false;
     }

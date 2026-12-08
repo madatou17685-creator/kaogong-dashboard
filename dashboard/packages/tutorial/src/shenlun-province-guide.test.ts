@@ -4,14 +4,57 @@ import { getShenlunProvinceGuide } from "./shenlun-province-guide.ts";
 import { readShenlunBankManifest } from "./shenlun-bank-io.ts";
 
 const manifest = readShenlunBankManifest();
+const jiangsu = getShenlunProvinceGuide("jiangsu-a");
 const zhejiang = getShenlunProvinceGuide("zhejiang-a");
 const guangdong = getShenlunProvinceGuide("guangdong");
 
-test("浙江与广东考情卡存在，江苏不渲染考情卡", () => {
+test("江苏、浙江与广东考情卡均已存在", () => {
   assert.ok(manifest.data, manifest.error ?? "题库 manifest 未构建");
+  assert.ok(jiangsu, "江苏考情卡未定义");
   assert.ok(zhejiang, "浙江考情卡未定义");
   assert.ok(guangdong, "广东考情卡未定义");
-  assert.equal(getShenlunProvinceGuide("jiangsu-a"), null);
+});
+
+test("江苏考情卡：2017–2026 十卷 28 题与 manifest 完全一致", () => {
+  assert.ok(manifest.data && jiangsu);
+  const papers = manifest.data.papers.filter(
+    (paper) => paper.province === "jiangsu-a",
+  );
+  const questions = manifest.data.questions.filter(
+    (question) => question.province === "jiangsu-a",
+  );
+  assert.deepEqual(
+    [...new Set(papers.map((paper) => paper.year))].sort((a, b) => a - b),
+    [...jiangsu.years].sort((a, b) => a - b),
+  );
+  assert.equal(jiangsu.papers, papers.length);
+  assert.equal(jiangsu.questions, questions.length);
+  assert.equal(jiangsu.questionsPerPaper, 4);
+  for (const paper of papers.filter((item) => item.complete)) {
+    const scores = paper.questionKeys.map((key) => {
+      const question = manifest.data?.questions.find(
+        (item) => item.questionKey === key,
+      );
+      return question?.maxScore ?? 0;
+    });
+    assert.deepEqual(scores, [...jiangsu.scoreSplit]);
+    assert.equal(
+      scores.reduce((sum, score) => sum + score, 0),
+      jiangsu.totalScore,
+    );
+  }
+  const counts = manifest.data.counts.byProvince["jiangsu-a"].byQuestionType;
+  const actual = jiangsu.questionTypes.map((item) => ({
+    type: item.type,
+    count: counts[item.type] ?? 0,
+  }));
+  assert.deepEqual(actual, [...jiangsu.questionTypes]);
+  const matCounts = papers.map((p) => p.materialCount);
+  assert.equal(Math.min(...matCounts), jiangsu.materialRange.min);
+  assert.equal(Math.max(...matCounts), jiangsu.materialRange.max);
+  assert.ok(jiangsu.dataNote.includes("n=28"));
+  assert.equal(jiangsu.essay.questionId, "q4");
+  assert.equal(jiangsu.essay.score, 40);
 });
 
 test("年份 / 卷数 / 题量 / 每卷题数与真实 manifest 一致", () => {

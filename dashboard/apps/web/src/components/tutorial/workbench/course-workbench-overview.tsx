@@ -25,7 +25,7 @@ type CourseExamScope = "all" | "only" | "exclude";
 function StatusBadge({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[2px] border border-positive/30 bg-positive-soft px-1.5 py-0.5 text-2xs font-medium text-positive">
+      <span className="inline-flex items-center gap-1 rounded-[4px] border border-positive/30 bg-positive-soft px-1.5 py-0.5 text-2xs font-medium text-positive">
         <CheckCircle2 className="size-3" aria-hidden />
         已过关
       </span>
@@ -33,14 +33,14 @@ function StatusBadge({ status }: { status: LessonStatus }) {
   }
   if (status === "methods_read") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[2px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs font-medium text-accent">
+      <span className="inline-flex items-center gap-1 rounded-[4px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs font-medium text-accent">
         <CircleDot className="size-3" aria-hidden />
         已学方法
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-subtle">
+    <span className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-subtle">
       <Circle className="size-3" aria-hidden />
       未开始
     </span>
@@ -52,7 +52,7 @@ export function CourseWorkbenchOverview({
 }: {
   data: CourseWorkbenchData;
 }) {
-  const { manifest, snapshot, diagnosticOverall, diagnosticsByPath, dueCount } =
+  const { manifest, snapshot, diagnosticOverall, diagnosticsByPath, dueCount, renderedAt } =
     data;
   const [view, setView] = useState<ViewFilter>("chapters");
   const [examScope, setExamScope] = useState<CourseExamScope>("all");
@@ -65,8 +65,6 @@ export function CourseWorkbenchOverview({
     return { tag, ...info };
   }, [manifest.examTagCounts]);
 
-  const now = Date.now();
-
   const lessonRows = useMemo(() => {
     const dueByLesson = new Map<string, number>();
     const answeredByLesson = new Map<
@@ -76,7 +74,7 @@ export function CourseWorkbenchOverview({
 
     for (const qState of Object.values(snapshot.questions)) {
       if (!qState.lessonId) continue;
-      if (qState.dueAt !== null && qState.dueAt <= now) {
+      if (qState.dueAt !== null && qState.dueAt <= renderedAt) {
         dueByLesson.set(
           qState.lessonId,
           (dueByLesson.get(qState.lessonId) ?? 0) + 1,
@@ -130,7 +128,7 @@ export function CourseWorkbenchOverview({
         href: `${manifest.basePath}/${lesson.lessonId}`,
       };
     });
-  }, [diagnosticsByPath, manifest.basePath, manifest.lessons, now, snapshot]);
+  }, [diagnosticsByPath, manifest.basePath, manifest.lessons, renderedAt, snapshot]);
 
   const stats = useMemo(() => {
     const mastered = lessonRows.filter((l) => l.status === "mastered").length;
@@ -278,7 +276,7 @@ export function CourseWorkbenchOverview({
 
       {/* ── 双账本课程摘要 ─────────────────────────────────────────── */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-card border border-line bg-surface p-4">
+        <div className="riso-card-sm p-4">
           <p className="text-2xs text-subtle">
             {diagnosticOverall?.label ?? "粉笔考情（报告口径）"}
           </p>
@@ -306,7 +304,7 @@ export function CourseWorkbenchOverview({
           )}
         </div>
 
-        <div className="rounded-card border border-line bg-surface p-4">
+        <div className="riso-card-sm p-4">
           <p className="text-2xs text-subtle">课节掌握（learning.db）</p>
           <p className="mt-1 font-mono text-2xl font-medium num text-ink">
             {view === "exam" && primaryExamEntry ? stats.examMastered : stats.mastered}
@@ -329,7 +327,7 @@ export function CourseWorkbenchOverview({
           </p>
         </div>
 
-        <div className="rounded-card border border-line bg-surface p-4">
+        <div className="riso-card-sm p-4">
           <p className="text-2xs text-subtle">
             {view === "exam" && primaryExamEntry
               ? `${primaryExamEntry.label}正确率`
@@ -359,7 +357,7 @@ export function CourseWorkbenchOverview({
           ) : null}
         </div>
 
-        <div className="rounded-card border border-line bg-surface p-4">
+        <div className="riso-card-sm p-4">
           <p className="text-2xs text-subtle">待清错题与复习</p>
           <p
             className={cn(
@@ -433,7 +431,12 @@ export function CourseWorkbenchOverview({
                 [
                   ["all", "全部"],
                   ["only", `仅${primaryExamEntry.label}`],
-                  ["exclude", "仅小P原课"],
+                  [
+                    "exclude",
+                    manifest.courseKey === "shuliang"
+                      ? "仅小P原课"
+                      : `不含${primaryExamEntry.label}`,
+                  ],
                 ] as const
               ).map(([scopeId, label]) => (
                 <button
@@ -533,7 +536,7 @@ export function CourseWorkbenchOverview({
                   <span className="flex flex-wrap items-center gap-2">
                     <span>{chapter.title}</span>
                     {chapter.examTagLabel ? (
-                      <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                      <span className="rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
                         {chapter.examTagLabel}
                       </span>
                     ) : null}
@@ -553,7 +556,7 @@ export function CourseWorkbenchOverview({
                           <div className="flex flex-wrap items-center gap-2">
                             <StatusBadge status={row.status} />
                             {row.examTagLabel ? (
-                              <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                              <span className="rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
                                 {row.examTagLabel}
                               </span>
                             ) : null}
@@ -567,7 +570,7 @@ export function CourseWorkbenchOverview({
                               />
                             ) : null}
                             {row.due > 0 ? (
-                              <span className="rounded-[2px] bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
+                              <span className="rounded-[4px] bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
                                 待复习 {row.due}
                               </span>
                             ) : null}
@@ -616,7 +619,7 @@ export function CourseWorkbenchOverview({
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={row.status} />
                     {row.examTagLabel ? (
-                      <span className="rounded-[2px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                      <span className="rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
                         {row.examTagLabel}
                       </span>
                     ) : null}
@@ -624,7 +627,7 @@ export function CourseWorkbenchOverview({
                       {row.title}
                     </span>
                     {row.due > 0 ? (
-                      <span className="rounded-[2px] bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
+                      <span className="rounded-[4px] bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
                         待复习 {row.due}
                       </span>
                     ) : null}

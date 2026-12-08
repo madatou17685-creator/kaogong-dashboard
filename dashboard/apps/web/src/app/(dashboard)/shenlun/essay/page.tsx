@@ -17,12 +17,9 @@ import {
 } from "@/components/shenlun/essay/essay-studio";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
-import {
-  isShenlunTrackFilter,
-  matchesShenlunTrackFilter,
-  type ShenlunTrackFilter,
-} from "@/lib/shenlun2-types";
+import { matchesShenlunTrackFilter } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "大作文专项 · 申论",
@@ -58,11 +55,7 @@ export default async function ShenlunEssayRoute({
     })
     .filter((entry): entry is EssayStudioSummary => entry !== null);
 
-  const initialProvinceFilter: ShenlunTrackFilter = isShenlunTrackFilter(
-    params.province,
-  )
-    ? params.province
-    : "all";
+  const initialProvinceFilter = resolveDefaultShenlunProvince(params.province);
 
   const requestedKey =
     typeof params.question === "string" &&

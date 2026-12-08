@@ -105,8 +105,15 @@ export function readOverviewLearningSummary(
   nowMs: number = Date.now(),
 ): OverviewLearningSummary {
   return withLearningReader((db) => {
-    const courseSummaries = getAllCourseSummaries(db);
-    const dueQueue = getDueReviewQueue(db);
+    const excludeShenlun = ["shenlun-method", "shenlun-fangfa"];
+    const courseSummaries = getAllCourseSummaries(db, {
+      now: nowMs,
+      excludeCourseKeys: excludeShenlun,
+    });
+    const dueQueue = getDueReviewQueue(db, {
+      now: nowMs,
+      excludeCourseKeys: excludeShenlun,
+    });
 
     let masteredLessons = 0;
     let startedLessons = 0;

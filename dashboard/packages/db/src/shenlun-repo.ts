@@ -134,11 +134,31 @@ export interface ShenlunErrorArchiveItem {
   updatedAt: number;
 }
 
+export interface ShenlunMicroDrillSkillSummary {
+  runs: number;
+  items: number;
+  correct: number;
+}
+
+export interface ShenlunMicroDrillsSummary {
+  totalRuns: number;
+  totalItems: number;
+  totalCorrect: number;
+  bySkill: Record<ShenlunMicroDrillSkillKind, ShenlunMicroDrillSkillSummary>;
+}
+
 export interface ShenlunOverviewSnapshot {
   questions: Record<string, ShenlunQuestionProgressSummary>;
   sessions: ShenlunPaperSessionRecord[];
   errorCauseCounts: Record<ShenlunUnifiedErrorCause, number>;
+  errorCauseCountsByQuestion: Record<
+    string,
+    Record<ShenlunUnifiedErrorCause, number>
+  >;
   starredAnnotationsCount: number;
+  starredAnnotationsByQuestion: Record<string, number>;
+  pendingReviewQuestionKeys: string[];
+  microDrillsSummary: ShenlunMicroDrillsSummary;
   prefs: Record<string, unknown>;
   migratedKeys: string[];
 }
@@ -294,12 +314,30 @@ export function emptyShenlunErrorCauseCounts(): Record<
   };
 }
 
+export function emptyShenlunMicroDrillsSummary(): ShenlunMicroDrillsSummary {
+  return {
+    totalRuns: 0,
+    totalItems: 0,
+    totalCorrect: 0,
+    bySkill: {
+      "trap-hunt": { runs: 0, items: 0, correct: 0 },
+      compress: { runs: 0, items: 0, correct: 0 },
+      grouping: { runs: 0, items: 0, correct: 0 },
+      "gongwen-format": { runs: 0, items: 0, correct: 0 },
+    },
+  };
+}
+
 export function emptyShenlunOverviewSnapshot(): ShenlunOverviewSnapshot {
   return {
     questions: {},
     sessions: [],
     errorCauseCounts: emptyShenlunErrorCauseCounts(),
+    errorCauseCountsByQuestion: {},
     starredAnnotationsCount: 0,
+    starredAnnotationsByQuestion: {},
+    pendingReviewQuestionKeys: [],
+    microDrillsSummary: emptyShenlunMicroDrillsSummary(),
     prefs: {},
     migratedKeys: [],
   };
@@ -318,13 +356,23 @@ export function listShenlunSubmittedQuestionKeys(db: DatabaseSync): string[] {
 export function getShenlunPaperQuestionStages(
   db: DatabaseSync,
   paperId: string,
+  options?: { paperSessionId?: string | null },
 ): Record<string, "submitted" | "draft"> {
   if (!hasShenlunTables(db)) return {};
-  const rows = db
-    .prepare(
-      `SELECT question_key, mode FROM shenlun_attempts WHERE paper_id = ?`,
-    )
-    .all(paperId) as Array<{ question_key: string; mode: string }>;
+  const sessionId = options?.paperSessionId ?? null;
+  const rows = (
+    sessionId
+      ? db
+          .prepare(
+            `SELECT question_key, mode FROM shenlun_attempts WHERE paper_id = ? AND paper_session_id = ?`,
+          )
+          .all(paperId, sessionId)
+      : db
+          .prepare(
+            `SELECT question_key, mode FROM shenlun_attempts WHERE paper_id = ?`,
+          )
+          .all(paperId)
+  ) as Array<{ question_key: string; mode: string }>;
   const stages: Record<string, "submitted" | "draft"> = {};
   for (const row of rows) {
     if (row.mode !== "draft") {
@@ -403,6 +451,11 @@ export function getShenlunOverviewSnapshot(
 
   const questions: Record<string, ShenlunQuestionProgressSummary> = {};
   const errorCauseCounts = emptyShenlunErrorCauseCounts();
+  const errorCauseCountsByQuestion: Record<
+    string,
+    Record<ShenlunUnifiedErrorCause, number>
+  > = {};
+  const pendingReviewQuestionKeys: string[] = [];
 
   for (const [questionKey, list] of byQuestion.entries()) {
     const draft = list.find((item) => item.mode === "draft") ?? null;
@@ -419,11 +472,18 @@ export function getShenlunOverviewSnapshot(
       isWeakReviewStatus(r.status),
     );
     const questionCauseSet = new Set<ShenlunUnifiedErrorCause>();
+    const questionCauseCounts = emptyShenlunErrorCauseCounts();
+    let hasQuestionCause = false;
     for (const review of weakReviews) {
       for (const cause of review.errorCauses) {
         questionCauseSet.add(cause);
         errorCauseCounts[cause] += 1;
+        questionCauseCounts[cause] += 1;
+        hasQuestionCause = true;
       }
+    }
+    if (hasQuestionCause) {
+      errorCauseCountsByQuestion[questionKey] = questionCauseCounts;
     }
 
     const expectedCount = options?.expectedItemCounts?.[questionKey];
@@ -444,6 +504,10 @@ export function getShenlunOverviewSnapshot(
       stage = "revised";
     } else {
       stage = "reviewed";
+    }
+
+    if (stage === "reviewing") {
+      pendingReviewQuestionKeys.push(questionKey);
     }
 
     const latestAny = list[0]!;
@@ -480,11 +544,49 @@ export function getShenlunOverviewSnapshot(
     .all() as Record<string, unknown>[];
   const sessions = sessionRows.map(mapSessionRow);
 
-  const starredRow = db
+  const starredRows = db
     .prepare(
-      `SELECT COUNT(*) AS cnt FROM shenlun_annotations WHERE starred = 1`,
+      `SELECT question_key, COUNT(*) AS cnt
+       FROM shenlun_annotations
+       WHERE starred = 1
+       GROUP BY question_key`,
     )
-    .get() as { cnt?: number } | undefined;
+    .all() as Array<{ question_key: string; cnt: number }>;
+  const starredAnnotationsByQuestion: Record<string, number> = {};
+  let starredAnnotationsCount = 0;
+  for (const row of starredRows) {
+    const cnt = Number(row.cnt ?? 0);
+    starredAnnotationsByQuestion[row.question_key] = cnt;
+    starredAnnotationsCount += cnt;
+  }
+
+  const microDrillsSummary = emptyShenlunMicroDrillsSummary();
+  if (hasShenlunSmallWorkTables(db)) {
+    const mdRows = db
+      .prepare(
+        `SELECT skill_kind, COUNT(*) AS runs, COALESCE(SUM(total_count), 0) AS items, COALESCE(SUM(correct_count), 0) AS correct
+         FROM shenlun_micro_drills
+         GROUP BY skill_kind`,
+      )
+      .all() as Array<{
+      skill_kind: string;
+      runs: number;
+      items: number;
+      correct: number;
+    }>;
+    for (const row of mdRows) {
+      const skill: ShenlunMicroDrillSkillKind = MICRO_SKILL_SET.has(row.skill_kind)
+        ? (row.skill_kind as ShenlunMicroDrillSkillKind)
+        : "trap-hunt";
+      const runs = Number(row.runs ?? 0);
+      const items = Number(row.items ?? 0);
+      const correct = Number(row.correct ?? 0);
+      microDrillsSummary.totalRuns += runs;
+      microDrillsSummary.totalItems += items;
+      microDrillsSummary.totalCorrect += correct;
+      microDrillsSummary.bySkill[skill] = { runs, items, correct };
+    }
+  }
 
   const prefRows = db
     .prepare(`SELECT key, value_json FROM shenlun_prefs`)
@@ -506,7 +608,11 @@ export function getShenlunOverviewSnapshot(
     questions,
     sessions,
     errorCauseCounts,
-    starredAnnotationsCount: Number(starredRow?.cnt ?? 0),
+    errorCauseCountsByQuestion,
+    starredAnnotationsCount,
+    starredAnnotationsByQuestion,
+    pendingReviewQuestionKeys,
+    microDrillsSummary,
     prefs,
     migratedKeys: migratedRows.map((row) => row.storage_key),
   };
@@ -991,6 +1097,21 @@ export function finishShenlunPaperSession(
   });
 }
 
+export function getShenlunPref(
+  db: DatabaseSync,
+  key: string,
+): unknown {
+  const row = db
+    .prepare(`SELECT value_json FROM shenlun_prefs WHERE key = ?`)
+    .get(key) as { value_json: string } | undefined;
+  if (!row) return undefined;
+  try {
+    return JSON.parse(row.value_json);
+  } catch {
+    return row.value_json;
+  }
+}
+
 export function setShenlunPref(
   db: DatabaseSync,
   key: string,
@@ -1076,6 +1197,16 @@ export function emptyShenlunEssayStudioSnapshot(): ShenlunEssayStudioSnapshot {
     assets: [],
     starredAnnotations: [],
   };
+}
+
+export function listAllShenlunEssayAssets(
+  db: DatabaseSync,
+): ShenlunEssayAssetRecord[] {
+  if (!hasShenlunEssayTables(db)) return [];
+  const assetRows = db
+    .prepare(`SELECT * FROM shenlun_essay_assets ORDER BY updated_at DESC`)
+    .all() as Record<string, unknown>[];
+  return assetRows.map(mapEssayAssetRow);
 }
 
 export function getShenlunEssayStudioSnapshot(

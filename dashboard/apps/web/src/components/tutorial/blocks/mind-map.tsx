@@ -78,7 +78,7 @@ function Node({
         {node.badge ? (
           <span
             className={cn(
-              "inline-flex shrink-0 items-center rounded-[2px] border px-1 py-px text-2xs font-medium leading-4",
+              "inline-flex shrink-0 items-center rounded-[4px] border px-1 py-px text-2xs font-medium leading-4",
               toneBadge(node.tone),
             )}
           >
@@ -198,7 +198,7 @@ export function MindMapBlock({ block }: { block: RawMindMapBlock }) {
                 <li key={step.id ?? `${step.title}-${index}`} className="flex items-center gap-1.5">
                   <span
                     className={cn(
-                      "inline-flex items-center rounded-[2px] border px-2 py-1 text-xs leading-4",
+                      "inline-flex items-center rounded-control border px-2 py-1 text-xs leading-4",
                       toneBadge(step.tone),
                     )}
                   >

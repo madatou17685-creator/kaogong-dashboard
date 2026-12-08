@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 7;
+export const LEARNING_SCHEMA_VERSION = 8;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -279,5 +279,20 @@ CREATE TABLE IF NOT EXISTS suansuan_state (
   key TEXT PRIMARY KEY,
   value_json TEXT NOT NULL,
   updated_at INTEGER NOT NULL
+);
+
+-- ============================================================
+-- 行测正文互动块状态表（Schema v8，与题库 question_states 物理隔离）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS interactive_block_states (
+  course_key TEXT NOT NULL,
+  block_id TEXT NOT NULL,
+  lesson_id TEXT,
+  choice TEXT NOT NULL,
+  correct INTEGER NOT NULL CHECK(correct IN (0, 1)),
+  payload_json TEXT,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (course_key, block_id)
 );
 `;

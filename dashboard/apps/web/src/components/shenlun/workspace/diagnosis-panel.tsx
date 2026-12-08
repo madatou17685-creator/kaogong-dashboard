@@ -317,10 +317,15 @@ export function DiagnosisPanel({
       style,
       outlineSummary,
     });
-    void navigator.clipboard.writeText(text).then(() => {
-      setCopiedStyle(style);
-      window.setTimeout(() => setCopiedStyle(null), 2000);
-    });
+    void navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopiedStyle(style);
+        window.setTimeout(() => setCopiedStyle(null), 2000);
+      })
+      .catch(() => {
+        // 剪贴板权限受限时忽略静默失败，避免未捕获 Promise rejection
+      });
   };
 
   const toggleCause = (
@@ -545,7 +550,7 @@ export function DiagnosisPanel({
               {question.references.map((ref, idx) => (
                 <div
                   key={ref.referenceId}
-                  className="space-y-1 rounded-[2px] border border-line bg-surface-2/40 p-2.5"
+                  className="space-y-1 rounded-control border border-line bg-surface-2/40 p-2.5"
                 >
                   <p className="text-2xs font-semibold text-ink">
                     {refTabLabels[idx] ?? `参考 ${idx + 1}`}
@@ -578,7 +583,7 @@ export function DiagnosisPanel({
             )}
           </h3>
           {question.essayDrill && (
-            <div className="space-y-1.5 rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-xs leading-6">
+            <div className="space-y-1.5 rounded-control border border-line bg-surface-2/40 p-2.5 text-xs leading-6">
               <p>
                 <strong className="text-ink">参考标题：</strong>
                 <span className="text-muted">
@@ -647,7 +652,7 @@ export function DiagnosisPanel({
             {showSmallNote && (
               <div className="space-y-3">
                 {question.answerNote && (
-                  <div className="whitespace-pre-wrap rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-xs leading-6 text-muted">
+                  <div className="whitespace-pre-wrap rounded-control border border-line bg-surface-2/40 p-2.5 text-xs leading-6 text-muted">
                     {question.answerNote}
                   </div>
                 )}
@@ -662,7 +667,7 @@ export function DiagnosisPanel({
                     {smallShapes.map((shape) => (
                       <div
                         key={shape.version}
-                        className="space-y-1.5 rounded-[2px] border border-line bg-surface-2/30 p-2.5 text-2xs leading-5"
+                        className="space-y-1.5 rounded-[4px] border border-line bg-surface-2/30 p-2.5 text-2xs leading-5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-ink">
@@ -673,7 +678,7 @@ export function DiagnosisPanel({
                           </span>
                         </div>
                         <p className="text-ink/90">{shape.structure}</p>
-                        <p className="rounded-[2px] bg-surface px-2 py-1 text-muted">
+                        <p className="rounded-control bg-surface px-2 py-1 text-muted">
                           句式：{shape.sentencePattern}
                         </p>
                         <p className="text-positive">适用：{shape.bestFor}</p>
@@ -684,7 +689,7 @@ export function DiagnosisPanel({
                 )}
 
                 {smallTraps.length > 0 && (
-                  <div className="rounded-[2px] border border-negative/25 bg-negative/5 p-2.5 text-2xs">
+                  <div className="rounded-[4px] border border-negative/25 bg-negative/5 p-2.5 text-2xs">
                     <p className="font-semibold text-negative">本题高频失分陷阱：</p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted">
                       {smallTraps.map((trap) => (
@@ -710,7 +715,7 @@ export function DiagnosisPanel({
             <span
               data-shenlun-review-progress
               className={cn(
-                "rounded-[2px] border px-1.5 py-0.5 text-[11px] num",
+                "rounded-[4px] border px-1.5 py-0.5 text-[11px] num",
                 reviewProgress.done >= reviewProgress.total && reviewProgress.total > 0
                   ? "border-positive/40 bg-positive/10 text-positive"
                   : "border-mark/40 bg-mark/10 text-mark",
@@ -742,7 +747,7 @@ export function DiagnosisPanel({
                   <div
                     key={point.pointId}
                     data-shenlun-point-row={point.pointId}
-                    className="space-y-2 rounded-[2px] border border-line bg-surface-2/30 p-3"
+                    className="space-y-2 rounded-control border border-line bg-surface-2/30 p-3"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 flex-1 space-y-1.5">
@@ -757,7 +762,7 @@ export function DiagnosisPanel({
                             <span
                               title="基于二字词根的本地线索，仅作辅助判断，请结合语义自评"
                               className={cn(
-                                "rounded-[2px] border px-1.5 py-0.5 text-[11px]",
+                                "rounded-[4px] border px-1.5 py-0.5 text-[11px]",
                                 CLUE_BADGE[clue].cls,
                               )}
                             >
@@ -809,7 +814,7 @@ export function DiagnosisPanel({
                               参考答案落实句对照（{pointAnchors.length} 版）
                             </button>
                             {anchorsOpen && (
-                              <div className="mt-1 space-y-1 rounded-[2px] border border-line/70 bg-surface p-2 text-[11px] leading-5">
+                              <div className="mt-1 space-y-1 rounded-[4px] border border-line/70 bg-surface p-2 text-[11px] leading-5">
                                 {pointAnchors.map((anc, aIdx) => (
                                   <p key={`${anc.referenceId}-${aIdx}`} className="text-muted">
                                     <strong className="text-ink">
@@ -936,7 +941,7 @@ export function DiagnosisPanel({
                 return (
                   <div
                     key={criterion.criterionId}
-                    className="space-y-2 rounded-[2px] border border-line bg-surface-2/30 p-3"
+                    className="space-y-2 rounded-control border border-line bg-surface-2/30 p-3"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 flex-1 space-y-1">

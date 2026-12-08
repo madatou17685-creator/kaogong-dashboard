@@ -23,7 +23,25 @@ import {
   type ShenlunMicroDrillPool,
   type TrapHuntMicroItem,
 } from "@/lib/shenlun-micro-drills";
+import {
+  matchesShenlunTrackFilter,
+  type ShenlunTrackFilter,
+} from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
+
+function matchesMicroQuestionProvince(
+  questionKey: string,
+  filter: ShenlunTrackFilter,
+): boolean {
+  if (filter === "all") return true;
+  const paperId = questionKey.split("/")[0] ?? "";
+  const province = paperId.startsWith("jiangsu")
+    ? "jiangsu-a"
+    : paperId.startsWith("zhejiang")
+      ? "zhejiang-a"
+      : "guangdong";
+  return matchesShenlunTrackFilter({ province, paperId }, filter);
+}
 
 const SKILL_ORDER: readonly ShenlunMicroDrillSkillKind[] = [
   "trap-hunt",
@@ -42,11 +60,13 @@ export function XiaotiMicroDrillPanel({
   pool,
   history,
   initialSkill = "trap-hunt",
+  provinceFilter = "all",
   onRecorded,
 }: {
   pool: ShenlunMicroDrillPool;
   history: readonly ShenlunMicroDrillRecord[];
   initialSkill?: ShenlunMicroDrillSkillKind;
+  provinceFilter?: ShenlunTrackFilter;
   onRecorded: (record: ShenlunMicroDrillRecord) => void;
 }) {
   const [activeSkill, setActiveSkill] =
@@ -70,16 +90,37 @@ export function XiaotiMicroDrillPanel({
 
   const batch = useMemo(() => {
     if (activeSkill === "trap-hunt") {
-      return pickMicroDrillBatch(pool.trapHunt, roundSeed, 5);
+      const scoped = pool.trapHunt.filter((i) =>
+        matchesMicroQuestionProvince(i.questionKey, provinceFilter),
+      );
+      return pickMicroDrillBatch(
+        scoped.length > 0 ? scoped : pool.trapHunt,
+        roundSeed,
+        5,
+      );
     }
     if (activeSkill === "compress") {
       return pickMicroDrillBatch(pool.compress, roundSeed, 5);
     }
     if (activeSkill === "grouping") {
-      return pickMicroDrillBatch(pool.grouping, roundSeed, 5);
+      const scoped = pool.grouping.filter((i) =>
+        matchesMicroQuestionProvince(i.questionKey, provinceFilter),
+      );
+      return pickMicroDrillBatch(
+        scoped.length > 0 ? scoped : pool.grouping,
+        roundSeed,
+        5,
+      );
     }
-    return pickMicroDrillBatch(pool.gongwenFormat, roundSeed, 5);
-  }, [activeSkill, pool, roundSeed]);
+    const scoped = pool.gongwenFormat.filter((i) =>
+      matchesMicroQuestionProvince(i.questionKey, provinceFilter),
+    );
+    return pickMicroDrillBatch(
+      scoped.length > 0 ? scoped : pool.gongwenFormat,
+      roundSeed,
+      5,
+    );
+  }, [activeSkill, pool, provinceFilter, roundSeed]);
 
   const currentItem = batch[currentIdx] ?? null;
   const isFinished = batch.length > 0 && currentIdx >= batch.length;
@@ -242,7 +283,7 @@ export function XiaotiMicroDrillPanel({
               <button
                 type="button"
                 onClick={startNextRound}
-                className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-white hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
               >
                 <RotateCcw className="size-3.5" />
                 再来一轮（换 5 题）
@@ -253,7 +294,7 @@ export function XiaotiMicroDrillPanel({
               {results.map((r, i) => (
                 <div
                   key={r.itemId}
-                  className="flex items-center justify-between gap-2 rounded-[2px] border border-line bg-surface-2/40 px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs"
                 >
                   <span className="truncate text-ink">
                     {i + 1}. {r.summary}
@@ -391,7 +432,7 @@ export function XiaotiMicroDrillPanel({
                 <button
                   type="button"
                   onClick={() => void advanceOrFinish()}
-                  className="rounded-control bg-accent px-4 py-1.5 text-xs font-medium text-white hover:opacity-90"
+                  className="rounded-control bg-accent px-4 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
                 >
                   {currentIdx + 1 >= batch.length ? "查看本轮小结" : "下一题 →"}
                 </button>
@@ -441,7 +482,7 @@ function TrapHuntCard({
       <div className="text-2xs text-subtle">
         题干情境：{item.questionContext}（{item.questionKey}）
       </div>
-      <blockquote className="rounded-[2px] border border-line bg-surface-2/50 p-3.5 text-sm leading-7 text-ink">
+      <blockquote className="rounded-control border border-line bg-surface-2/50 p-3.5 text-sm leading-7 text-ink">
         “{item.quote}”
       </blockquote>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -481,7 +522,7 @@ function TrapHuntCard({
       {revealed && (
         <div
           className={cn(
-            "rounded-[2px] border p-3 text-xs",
+            "rounded-control border p-3 text-xs",
             item.isPoint
               ? "border-positive/40 bg-positive/10 text-ink"
               : "border-warning/40 bg-warning/10 text-ink",
@@ -528,7 +569,7 @@ function CompressCard({
         <span>主题：{item.theme}</span>
         <span>先把大白话口译一遍，再选最精炼的规范词</span>
       </div>
-      <div className="rounded-[2px] border border-line bg-surface-2/50 p-3.5 text-sm leading-6 text-ink">
+      <div className="rounded-control border border-line bg-surface-2/50 p-3.5 text-sm leading-6 text-ink">
         材料原话：<span className="font-medium">“{item.colloquial}”</span>
       </div>
       <input
@@ -563,12 +604,18 @@ function CompressCard({
         })}
       </div>
       {revealed && (
-        <div className="rounded-[2px] border border-accent/30 bg-accent/5 p-3 text-xs">
+        <div className="space-y-2 rounded-control border border-accent/30 bg-accent/5 p-3 text-xs">
+          {userText.trim().length > 0 && (
+            <div className="rounded-control border border-line bg-surface px-2.5 py-1.5 text-muted">
+              <span className="font-medium text-ink">你的转写（{userText.trim().length} 字）：</span>
+              {userText.trim()}
+            </div>
+          )}
           <div className="flex items-center gap-1.5 font-medium text-accent">
             <Sparkles className="size-3.5" />
-            高分转写：{item.formal}
+            高分转写（{item.formal.length} 字）：{item.formal}
           </div>
-          <p className="mt-1 text-muted">适用场景：{item.usage}</p>
+          <p className="text-muted">适用场景：{item.usage}</p>
         </div>
       )}
     </div>
@@ -591,7 +638,7 @@ function GroupingCard({
       <div className="text-2xs text-subtle">
         题型：{item.questionType} · {item.questionKey}（为下列同组材料句选前置概括词）
       </div>
-      <div className="space-y-1.5 rounded-[2px] border border-line bg-surface-2/50 p-3 text-xs leading-6 text-ink">
+      <div className="space-y-1.5 rounded-control border border-line bg-surface-2/50 p-3 text-xs leading-6 text-ink">
         {item.sampleQuotes.map((q, idx) => (
           <div key={`${q}-${idx}`}>· “{q}”</div>
         ))}
@@ -621,7 +668,7 @@ function GroupingCard({
         })}
       </div>
       {revealed && (
-        <div className="rounded-[2px] border border-positive/40 bg-positive/10 p-3 text-xs">
+        <div className="rounded-control border border-positive/40 bg-positive/10 p-3 text-xs">
           <div className="font-medium text-positive">
             参考上位词：{item.correctLabel}
           </div>
@@ -660,7 +707,7 @@ function GongwenFormatCard({
       <div className="text-2xs text-subtle">
         文种：{item.genreName}（{item.questionKey}）
       </div>
-      <div className="rounded-[2px] border border-line bg-surface-2/50 p-3.5 text-sm leading-6 text-ink">
+      <div className="rounded-control border border-line bg-surface-2/50 p-3.5 text-sm leading-6 text-ink">
         {item.promptSnippet}
       </div>
 
@@ -739,14 +786,14 @@ function GongwenFormatCard({
           type="button"
           disabled={forbidBulletsChoice === null}
           onClick={onVerify}
-          className="rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-white disabled:opacity-40"
+          className="rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink disabled:opacity-40"
         >
           提交判断
         </button>
       )}
 
       {revealed && (
-        <div className="rounded-[2px] border border-line bg-surface-2/40 p-3 text-xs">
+        <div className="rounded-control border border-line bg-surface-2/40 p-3 text-xs">
           <div className="flex items-center gap-1.5 font-medium text-ink">
             {item.requiredElements.length > 0 ? (
               <CheckCircle2 className="size-3.5 text-positive" />

@@ -260,7 +260,12 @@ export function HighlightedParagraph({
   tutorialKey?: string;
 }) {
   return (
-    <p className={cn("text-[13.5px] leading-[1.8] text-ink", className)}>
+    <p
+      className={cn(
+        "text-[length:calc(13.5px*var(--wb-scale,1))] leading-[1.8] text-ink",
+        className,
+      )}
+    >
       <HighlightedRichText
         tokens={tokens}
         marker={marker}

@@ -1,8 +1,9 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { getExamPreset, isValidExamDate } from "@kg/db";
+import { getExamPreset, isValidExamDate, setShenlunPref } from "@kg/db";
 import type { BlueprintEditError } from "@kg/db";
+import { withLearningWriter } from "@/lib/learning-db";
 import { isReadonlySite } from "@/lib/readonly-site";
 import { runSettingsWriter } from "@/lib/settings-writer";
 import type { SettingsActionState } from "@/lib/settings-action-state";
@@ -17,7 +18,8 @@ function revalidateBlueprintPages(): void {
   revalidatePath("/plan");
   revalidatePath("/speed");
   revalidatePath("/sessions");
-  revalidatePath("/shenlun");
+  revalidatePath("/shenlun", "layout");
+  revalidatePath("/tutorials", "layout");
 }
 
 function errorState(
@@ -151,6 +153,11 @@ export async function applyExamPresetAction(
     });
     if (!result.ok) {
       return errorState(result.message, result.errors);
+    }
+    try {
+      withLearningWriter((db) => setShenlunPref(db, "province", preset.id));
+    } catch {
+      // learning.db 偏好同步失败不阻断考情预设切换
     }
     revalidateBlueprintPages();
     return {

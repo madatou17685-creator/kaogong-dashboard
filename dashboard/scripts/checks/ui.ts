@@ -136,7 +136,6 @@ export const uiGroup: CheckGroup = {
         ) as RouteBundleStat[];
         const routes = [
           "/tutorials/[tutorialKey]/[pageId]",
-          "/tutorials/ziliaofenxi/[pageId]",
           "/shenlun/method/[pageId]",
         ];
         const rows = routes.map((route) => {

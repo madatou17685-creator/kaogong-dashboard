@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import {
+  emptyCourseLearningSnapshot,
   emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
-  type CourseLearningSnapshot,
   type ShenlunQuestionStage,
 } from "@kg/db";
 import {
@@ -18,17 +18,8 @@ import { ShenlunMethodLessonView } from "@/components/shenlun/method/method-less
 
 export const instant = false;
 
-function emptyLearningSnapshot(): CourseLearningSnapshot {
-  return {
-    courseKey: SHENLUN_METHOD_COURSE_KEY,
-    lastLessonId: null,
-    lastVisitedAt: null,
-    lessons: {},
-    questions: {},
-    notes: {},
-    annotations: {},
-    drillRuns: [],
-  };
+function emptyLearningSnapshot() {
+  return emptyCourseLearningSnapshot(SHENLUN_METHOD_COURSE_KEY);
 }
 
 export async function generateMetadata({

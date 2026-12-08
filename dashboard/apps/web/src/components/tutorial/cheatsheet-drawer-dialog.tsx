@@ -14,8 +14,13 @@ export function CheatsheetDrawerDialog({
 }) {
   const sections = getTutorialCheatsheet(tutorialKey);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    openerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.requestAnimationFrame(() => closeRef.current?.focus());
@@ -34,6 +39,7 @@ export function CheatsheetDrawerDialog({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      openerRef.current?.focus();
     };
   }, [onClose]);
 

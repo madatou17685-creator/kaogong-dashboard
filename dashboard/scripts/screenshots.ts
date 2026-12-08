@@ -20,7 +20,11 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
-import { buildShenlunPages, isBlockOfType, parseShenlunPaper } from "@kg/tutorial";
+import {
+  computeShenlunQuestionHash,
+  parseShenlunPaper,
+  type ShenlunQuestion,
+} from "@kg/tutorial";
 import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
 
 interface ShenlunPointReview {
@@ -798,9 +802,6 @@ function buildShenlunSeed(): string | null {
   const parsed = parseShenlunPaper(JSON.parse(readFileSync(paperPath, "utf8")));
   if (!parsed.ok || !parsed.paper) return null;
   const paper = parsed.paper;
-  const blocks = buildShenlunPages(paper)
-    .flatMap((page) => page.blocks)
-    .filter((block) => isBlockOfType(block, "shenlun-practice"));
   const profile = createDefaultProfile();
   const progress: ShenlunProgressV1 = {
     schemaVersion: 1,
@@ -810,21 +811,21 @@ function buildShenlunSeed(): string | null {
   const submittedAt = Date.now() - 90 * 60 * 1000;
 
   const add = (
-    block: (typeof blocks)[number],
+    question: ShenlunQuestion,
     answerText: string,
     statuses: ShenlunPointReview["status"][],
   ): void => {
-    const capacity = block.wordLimit?.max ?? 0;
+    const capacity = question.wordLimit?.max ?? 0;
     const layout = layoutBlock(
       {
-        blockId: block.id,
-        blockTitle: block.title,
+        blockId: `seed-${question.questionId}`,
+        blockTitle: question.title,
         text: answerText,
         capacity,
       },
       profile,
     );
-    const pointIds = block.rubric.points.map((point) => point.pointId);
+    const pointIds = question.rubric.points.map((point) => point.pointId);
     const reviews: Record<string, ShenlunPointReview> = {};
     statuses.forEach((status, index) => {
       const pointId = pointIds[index];
@@ -837,10 +838,10 @@ function buildShenlunSeed(): string | null {
       };
     });
     const attempt: ShenlunAttempt = {
-      attemptId: `${block.questionId}-seed-1`,
-      questionKey: shenlunQuestionKey(paper.paperId, block.questionId),
-      questionHash: block.questionHash,
-      rubricVersion: block.rubric.rubricVersion,
+      attemptId: `${question.questionId}-seed-1`,
+      questionKey: shenlunQuestionKey(paper.paperId, question.questionId),
+      questionHash: computeShenlunQuestionHash(question),
+      rubricVersion: question.rubric.rubricVersion,
       answerText,
       logicalCharacterCount: layout.logicalCharCount,
       usedCellCount: layout.occupiedCellCount,
@@ -853,8 +854,8 @@ function buildShenlunSeed(): string | null {
     progress.attempts[attempt.questionKey] = [attempt];
   };
 
-  const q1 = blocks.find((block) => block.ordinal === 1);
-  const q4 = blocks.find((block) => block.ordinal === 4);
+  const q1 = paper.questions.find((q) => q.ordinal === 1);
+  const q4 = paper.questions.find((q) => q.ordinal === 4);
   if (q1) {
     add(
       q1,

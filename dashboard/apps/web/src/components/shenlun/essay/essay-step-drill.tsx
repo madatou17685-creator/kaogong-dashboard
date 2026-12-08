@@ -87,7 +87,7 @@ export function EssayStepDrill({
           {question.prompt}
         </p>
         {showMaterials && (
-          <div className="max-h-60 space-y-2 overflow-y-auto rounded-[2px] border border-line bg-surface-2/40 p-3 text-xs">
+          <div className="max-h-60 space-y-2 overflow-y-auto rounded-control border border-line bg-surface-2/40 p-3 text-xs">
             {question.paperMaterials.map((m) => (
               <div key={m.materialId} className="space-y-0.5">
                 <p className="font-semibold text-ink">
@@ -180,7 +180,7 @@ export function EssayStepDrill({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 rounded-[2px] border border-line bg-surface-2/30 p-3 text-sm leading-7">
+        <div className="flex flex-wrap gap-1.5 rounded-control border border-line bg-surface-2/30 p-3 text-sm leading-7">
           {drill.chunks.map((chunk, idx) => {
             const picked = chunkRoles[idx] ?? null;
             return (
@@ -230,14 +230,14 @@ export function EssayStepDrill({
         </div>
 
         {state.chunksChecked && (
-          <div className="flex flex-wrap gap-1.5 rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-2xs">
+          <div className="flex flex-wrap gap-1.5 rounded-[4px] border border-line bg-surface-2/40 p-2.5 text-2xs">
             {drill.chunks
               .filter((c) => c.role !== null)
               .map((c, idx) => (
                 <span
                   key={idx}
                   className={cn(
-                    "rounded-[2px] border px-1.5 py-0.5",
+                    "rounded-[4px] border px-1.5 py-0.5",
                     ROLE_TONE[c.role!],
                   )}
                 >
@@ -309,7 +309,7 @@ export function EssayStepDrill({
               : "先独立审题拆词；也可随时进入第 2 步填模板"}
           </p>
           {showReferenceThesis ? (
-            <div className="space-y-1.5 rounded-[2px] border border-line bg-surface p-2.5 text-2xs text-muted">
+            <div className="space-y-1.5 rounded-[4px] border border-line bg-surface p-2.5 text-2xs text-muted">
               <p className="font-medium text-ink">
                 参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
               </p>

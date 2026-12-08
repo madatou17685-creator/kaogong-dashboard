@@ -397,11 +397,11 @@ export function WorkedExampleBlock({
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3.5">
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-accent/35 bg-accent-soft px-1.5 py-0.5 text-2xs font-medium text-accent">
+            <span className="inline-flex items-center gap-1 rounded-[4px] border border-accent/35 bg-accent-soft px-1.5 py-0.5 text-2xs font-medium text-accent">
               <Layers className="size-3" strokeWidth={1.5} aria-hidden />
               母题精讲
             </span>
-            <span className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted">
+            <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted">
               {question.sourceLabel}
             </span>
           </div>
@@ -588,7 +588,7 @@ export function WorkedExampleBlock({
                   {step.title}
                 </span>
                 {step.ruleTag ? (
-                  <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs text-accent">
+                  <span className="rounded-[4px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs text-accent">
                     {step.ruleTag}
                   </span>
                 ) : null}
@@ -673,7 +673,7 @@ export function WorkedExampleBlock({
                   {currentStep.title}
                 </span>
                 {currentStep.ruleTag ? (
-                  <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs text-accent">
+                  <span className="rounded-[4px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs text-accent">
                     {currentStep.ruleTag}
                   </span>
                 ) : null}
@@ -715,7 +715,7 @@ export function WorkedExampleBlock({
           <span className="text-xs font-medium text-ink">
             答案锁定与选项排雷
           </span>
-          <span className="rounded-[2px] border border-positive/40 bg-positive-soft px-2 py-0.5 font-mono text-2xs font-medium text-positive">
+          <span className="rounded-[4px] border border-positive/40 bg-positive-soft px-2 py-0.5 font-mono text-2xs font-medium text-positive">
             正确答案 {question.answer}
           </span>
         </div>

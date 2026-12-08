@@ -20,6 +20,7 @@ const TUTORIAL_BASE_PATHS: Record<string, string> = {
   yituowu: "/tutorials/yituowu",
   leibi: "/tutorials/leibi",
   ketui: "/tutorials/ketui",
+  shutui: "/tutorials/shutui",
   shenlun: "/tutorials/shenlun",
   "shenlun-fangfa": "/shenlun/method",
 };

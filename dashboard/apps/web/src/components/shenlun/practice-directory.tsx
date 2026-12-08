@@ -182,14 +182,16 @@ export function PracticeDirectory({
       title="真题与整卷"
       description={`按整卷开启 150 分钟考场限时模考，或按题型逐题精练（江苏 A ${manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0} 题 · 浙江 A ${manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0} 题 · 广东 ${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）。`}
       actions={
-        <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
+        <div className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-1 text-2xs shadow-control">
           <button
             type="button"
             data-shenlun-dir-view="papers"
             onClick={() => setView("papers")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
-              view === "papers" ? "bg-surface text-mark" : "text-muted hover:text-ink",
+              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
+              view === "papers"
+                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                : "border-transparent font-medium text-muted hover:text-ink",
             )}
           >
             <Clock3 className="size-3" />
@@ -200,8 +202,10 @@ export function PracticeDirectory({
             data-shenlun-dir-view="questions"
             onClick={() => setView("questions")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium",
-              view === "questions" ? "bg-surface text-mark" : "text-muted hover:text-ink",
+              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
+              view === "questions"
+                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                : "border-transparent font-medium text-muted hover:text-ink",
             )}
           >
             <Layers className="size-3" />
@@ -210,7 +214,10 @@ export function PracticeDirectory({
         </div>
       }
     >
-      <ShenlunLegacyMigrator migratedKeys={overview.migratedKeys} />
+      <ShenlunLegacyMigrator
+        migratedKeys={overview.migratedKeys}
+        onMigrated={() => router.refresh()}
+      />
 
       {/* 省份筛选条 */}
       <div className="flex flex-wrap items-center gap-2 text-2xs">
@@ -228,7 +235,18 @@ export function PracticeDirectory({
           <button
             key={val}
             type="button"
-            onClick={() => setProvince(val)}
+            onClick={() => {
+              setProvince(val);
+              void fetch("/api/shenlun", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "setPref",
+                  key: "province",
+                  value: val,
+                }),
+              }).catch(() => {});
+            }}
             className={cn(
               "rounded-control border px-2.5 py-1 font-medium transition-colors",
               province === val
@@ -347,7 +365,7 @@ export function PracticeDirectory({
                     return (
                       <Link
                         key={q.questionKey}
-                        href={questionPath(q.paperId, q.questionKey)}
+                        href={`${questionPath(q.paperId, q.questionKey)}?returnTo=${encodeURIComponent(currentListPath)}`}
                         prefetch={false}
                         className="flex flex-col justify-between gap-2 rounded-card border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/40"
                       >
@@ -360,7 +378,7 @@ export function PracticeDirectory({
                           </span>
                           <span
                             className={cn(
-                              "rounded-[2px] border px-1.5 py-0.5 text-2xs",
+                              "rounded-[4px] border px-1.5 py-0.5 text-2xs",
                               badge.tone,
                             )}
                           >
@@ -406,13 +424,13 @@ export function PracticeDirectory({
                           {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·
                           Q{q.ordinal}
                         </span>
-                        <span className="rounded-[2px] border border-line px-1.5 py-0.5 text-muted">
+                        <span className="rounded-[4px] border border-line px-1.5 py-0.5 text-muted">
                           {isShenlunShortReviewTitle(q.title)
                             ? "浙江短评"
                             : q.questionType}
                         </span>
                         {hasXRay && (
-                          <span className="rounded-[2px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-accent">
+                          <span className="rounded-[4px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-accent">
                             含透视镜
                           </span>
                         )}
@@ -427,7 +445,7 @@ export function PracticeDirectory({
                       </span>
                       <span
                         className={cn(
-                          "rounded-[2px] border px-2 py-0.5 font-medium",
+                          "rounded-control border px-2 py-0.5 font-medium",
                           badge.tone,
                         )}
                       >

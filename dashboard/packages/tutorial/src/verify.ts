@@ -516,6 +516,7 @@ export function verifyTutorial(
       : formulaProblems.join("；"),
   );
 
+  const SAFE_ASSET_NAME = /^[a-f0-9]{64}\.(png|jpe?g|gif|svg|webp|avif)$/;
   const assetProblems: string[] = [];
   const httpProblems: string[] = [];
   const uniqueAssets = new Set<string>();
@@ -529,6 +530,9 @@ export function verifyTutorial(
         continue;
       }
       const fileName = src.slice("assets/".length);
+      if (!SAFE_ASSET_NAME.test(fileName)) {
+        assetProblems.push(`${page.id} 非 64 位 SHA256 文件名（将被路由拦截）：${src}`);
+      }
       uniqueAssets.add(fileName);
       if (!existsSync(path.join(contentDir, "assets", fileName))) {
         assetProblems.push(`${page.id} 资源缺失：${src}`);
@@ -692,7 +696,8 @@ export function verifyTutorial(
           .join("；")}`,
   );
 
-  // TUT-19：题干/选项/解析/表格单元格不得出现占位符
+  // TUT-19：题干/选项/解析/表格单元格不得出现占位符，且正文块不得泄漏未渲染 **...** Markdown
+  const MARKDOWN_BOLD_LEAK = /\*\*[^*\n]+\*\*/u;
   const placeholderProblems: string[] = [];
   const softPlaceholderUnits: string[] = [];
   for (const page of pages) {
@@ -702,11 +707,24 @@ export function verifyTutorial(
         units.push(...tableUnits(block, `${page.id}#${block.id}`));
       } else if (isBlockOfType(block, "example-reveal")) {
         units.push(...questionUnits(page, block));
+      } else if (block.type !== "formula") {
+        const blockText = textOf(
+          isRecord(block) && "paragraphs" in block
+            ? block.paragraphs
+            : isRecord(block) && "content" in block
+              ? block.content
+              : undefined,
+        );
+        if (MARKDOWN_BOLD_LEAK.test(blockText)) {
+          placeholderProblems.push(`${page.id}#${block.id}(Markdown **)`);
+        }
       }
     }
     for (const unit of units) {
       if (PLACEHOLDER_HARD.test(unit.text)) {
         placeholderProblems.push(unit.label);
+      } else if (MARKDOWN_BOLD_LEAK.test(unit.text)) {
+        placeholderProblems.push(`${unit.label}(Markdown **)`);
       } else if (PLACEHOLDER_SOFT.test(unit.text)) {
         softPlaceholderUnits.push(unit.label);
       }

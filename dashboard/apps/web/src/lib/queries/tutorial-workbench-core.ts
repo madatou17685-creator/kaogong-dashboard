@@ -3,7 +3,24 @@ import type {
   CourseLearningSummary,
   DueReviewItem,
 } from "@kg/db";
+import type { ExamPresetId } from "@kg/db/exam-presets";
 import type { CourseManifestIR, LessonIR } from "@kg/tutorial/ir-types";
+
+export const XINGCE_NON_EXAM_COURSES_BY_PRESET: Record<
+  ExamPresetId,
+  readonly string[]
+> = {
+  guangdong: ["dingyi", "leibi", "yituowu"],
+  "jiangsu-a": ["ketui", "yituowu"],
+  "zhejiang-a": ["ketui", "shutui", "yituowu"],
+};
+
+export interface ActiveExamPresetSummary {
+  id: ExamPresetId;
+  name: string;
+  shortLabel: string;
+  nonExamCourseKeys: readonly string[];
+}
 
 export interface CourseDiagnosticSpec {
   moduleName: string;
@@ -121,6 +138,7 @@ export interface TodayPrescription {
 export interface WorkbenchHomeData {
   courses: CourseCardWorkbenchModel[];
   prescription: TodayPrescription;
+  activePreset: ActiveExamPresetSummary;
   hasFenbiDb: boolean;
   totalDueReviews: number;
   totalMasteredLessons: number;
@@ -135,6 +153,7 @@ export interface CourseWorkbenchData {
   diagnosticsByPath: Record<string, FenbiDiagnosticMetric>;
   dueCount: number;
   hasFenbiDb: boolean;
+  renderedAt: number;
 }
 
 export interface LessonWorkbenchData {
@@ -176,6 +195,7 @@ export function emptyCourseSnapshot(courseKey: string): CourseLearningSnapshot {
     notes: {},
     annotations: {},
     drillRuns: [],
+    interactiveBlocks: {},
   };
 }
 

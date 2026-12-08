@@ -161,14 +161,14 @@ export function MaterialSetRunner({
             {/* 共同题干正文 */}
             <div className="space-y-3" data-testid="shared-material-stem">
               {typeof materialGroup.stem === "string" ? (
-                <div className="whitespace-pre-wrap text-[14px] leading-[1.85] text-ink">
+                <div className="whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink">
                   {materialGroup.stem}
                 </div>
               ) : (
                 <HighlightedParagraph
                   tokens={materialGroup.stem}
                   tutorialKey={courseKey}
-                  className="text-[14px] leading-[1.85]"
+                  className="text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85]"
                 />
               )}
 

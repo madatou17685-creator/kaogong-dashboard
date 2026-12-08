@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { openLearningReadonly, openLearningWriter } from "./learning-db.ts";
 import {
+  clearInteractiveBlockStates,
   exportAllLearningData,
   getAllCourseSummaries,
   getCourseLearningSnapshot,
@@ -19,8 +20,10 @@ import {
   recordDrillRun,
   recordLessonVisit,
   recordQuestionAttempt,
+  recordRecognitionAttempt,
   recordSuansuanRun,
   redoQuestions,
+  saveInteractiveBlockState,
   saveQuestionDraft,
   saveSuansuanStateJson,
   saveUserAnnotation,
@@ -661,6 +664,59 @@ test("learning-repo: getCourseLearningSnapshot 支持按 annotationTargetIds 过
 
     const all = getCourseLearningSnapshot(db, "shuliang");
     assert.deepEqual(Object.keys(all.annotations).sort(), ["q1", "q2"]);
+    db.close();
+  });
+});
+
+test("learning-repo: interactive_block_states 隔离存储且不污染 question_states 与复习队列", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    saveInteractiveBlockState(db, {
+      courseKey: "xingshi",
+      blockId: "xingshi-c2-p2-sort01",
+      lessonId: "xingshi-c2-p2",
+      choice: '[["i1","forward"]]',
+      correct: false,
+      at: 1000,
+    });
+
+    const snap = getCourseLearningSnapshot(db, "xingshi");
+    assert.equal(snap.interactiveBlocks["xingshi-c2-p2-sort01"]?.correct, false);
+    assert.deepEqual(snap.questions, {});
+    assert.deepEqual(getDueReviewQueue(db, { now: 1000 + 86_400_000 }), []);
+
+    const summary = getAllCourseSummaries(db, {
+      now: 1000 + 86_400_000,
+      excludeCourseKeys: ["shenlun-method", "shenlun-fangfa"],
+    });
+    assert.equal(summary.xingshi?.dueReviews ?? 0, 0);
+    assert.equal(summary.xingshi?.answeredQuestions ?? 0, 0);
+
+    clearInteractiveBlockStates(db, {
+      courseKey: "xingshi",
+      blockIds: ["xingshi-c2-p2-sort01"],
+    });
+    const snapAfter = getCourseLearningSnapshot(db, "xingshi");
+    assert.deepEqual(snapAfter.interactiveBlocks, {});
+
+    // 题型秒判：判错入复习队列但不污染 current_choice
+    const t0 = 1_700_000_000_000;
+    const rec = recordRecognitionAttempt(db, {
+      courseKey: "shuliang",
+      questionId: "shuliang-c1-p1-q01",
+      lessonId: "shuliang-c1-p1",
+      choice: "sl-eq",
+      correct: false,
+      durationMs: 4200,
+      at: t0,
+    });
+    assert.equal(rec.streak, 0);
+    assert.equal(rec.dueAt, t0 + 86_400_000);
+    const snapShuliang = getCourseLearningSnapshot(db, "shuliang");
+    assert.equal(snapShuliang.questions["shuliang-c1-p1-q01"]?.currentChoice, null);
+    assert.equal(snapShuliang.questions["shuliang-c1-p1-q01"]?.dueAt, t0 + 86_400_000);
+    assert.equal(snapShuliang.questions["shuliang-c1-p1-q01"]?.attemptCount, 1);
+
     db.close();
   });
 });

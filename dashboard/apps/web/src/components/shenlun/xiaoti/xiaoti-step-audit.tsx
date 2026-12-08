@@ -165,7 +165,7 @@ export function XiaotiStepAudit({
         )}
 
         {showMaterialsPreview && (
-          <div className="max-h-56 space-y-2 overflow-y-auto rounded-[2px] border border-line bg-surface-2/40 p-3 text-xs">
+          <div className="max-h-56 space-y-2 overflow-y-auto rounded-control border border-line bg-surface-2/40 p-3 text-xs">
             {question.paperMaterials.map((m) => {
               const inScope = question.questionMaterialIds.includes(
                 m.materialId,
@@ -244,7 +244,7 @@ export function XiaotiStepAudit({
             })}
           </div>
 
-          <div className="flex flex-wrap gap-1.5 rounded-[2px] border border-line bg-surface-2/40 p-3 leading-7">
+          <div className="flex flex-wrap gap-1.5 rounded-control border border-line bg-surface-2/40 p-3 leading-7">
             {model.audit.chunks.map((chunk, idx) => {
               const picked = chunkRoles[idx] ?? null;
               const pickedMeta = picked ? AUDIT_ROLE_META[picked] : null;
@@ -256,7 +256,7 @@ export function XiaotiStepAudit({
                   type="button"
                   onClick={() => toggleChunk(idx)}
                   className={cn(
-                    "inline-flex flex-wrap items-center gap-1 rounded-[2px] border px-2 py-0.5 text-left text-xs transition-colors",
+                    "inline-flex flex-wrap items-center gap-1 rounded-control border px-2 py-0.5 text-left text-xs transition-colors",
                     pickedMeta
                       ? pickedMeta.tone
                       : "border-line bg-surface text-ink hover:border-line-strong",
@@ -303,25 +303,25 @@ export function XiaotiStepAudit({
             <div className="space-y-3 border-t border-line pt-3">
               {/* 预期 4 要素卡 */}
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-[2px] border border-line bg-surface-2/40 p-2.5">
+                <div className="rounded-control border border-line bg-surface-2/40 p-2.5">
                   <div className="text-2xs text-subtle">核心作答对象</div>
                   <div className="mt-0.5 text-xs font-medium text-ink">
                     {model.audit.expected.object}
                   </div>
                 </div>
-                <div className="rounded-[2px] border border-line bg-surface-2/40 p-2.5">
+                <div className="rounded-control border border-line bg-surface-2/40 p-2.5">
                   <div className="text-2xs text-subtle">锁定材料范围</div>
                   <div className="mt-0.5 text-xs font-medium text-ink">
                     {model.audit.expected.scopeMaterialIds.join("、") || "全卷"}
                   </div>
                 </div>
-                <div className="rounded-[2px] border border-line bg-surface-2/40 p-2.5">
+                <div className="rounded-control border border-line bg-surface-2/40 p-2.5">
                   <div className="text-2xs text-subtle">预期作答形态</div>
                   <div className="mt-0.5 text-xs font-medium text-ink">
                     {ANSWER_FORM_LABEL[model.audit.expected.answerForm]}
                   </div>
                 </div>
-                <div className="rounded-[2px] border border-line bg-surface-2/40 p-2.5">
+                <div className="rounded-control border border-line bg-surface-2/40 p-2.5">
                   <div className="text-2xs text-subtle">参考粒度区间</div>
                   <div className="mt-0.5 text-xs font-medium tabular-nums text-ink">
                     {model.audit.expected.pointCountRange[0]}–
@@ -341,7 +341,7 @@ export function XiaotiStepAudit({
                   {model.audit.chunks.map((c, idx) => (
                     <div
                       key={`${c.text}-note-${idx}`}
-                      className="rounded-[2px] border border-line/70 bg-surface-2/30 px-2.5 py-2 text-xs"
+                      className="rounded-control border border-line/70 bg-surface-2/30 px-2.5 py-2 text-xs"
                     >
                       <div className="flex items-center gap-1.5">
                         <span
@@ -364,7 +364,7 @@ export function XiaotiStepAudit({
 
               {/* 审题陷阱 */}
               {model.audit.traps.length > 0 && (
-                <div className="rounded-[2px] border border-warning/40 bg-warning/10 p-3 text-xs">
+                <div className="rounded-control border border-warning/40 bg-warning/10 p-3 text-xs">
                   <div className="flex items-center gap-1.5 font-medium text-warning">
                     <AlertTriangle className="size-3.5" />
                     本题常见审题踩坑（读材料前先拉警戒线）
@@ -478,14 +478,14 @@ export function XiaotiStepAudit({
           />
           <span>
             {checked
-              ? "已完成审题切块与 traps 检查，可带着作答对象进材料找点。"
+              ? "已完成审题切块与易错陷阱检查，可带着作答对象进材料找点。"
               : "随时可跳过核对，直接去第二步划材料抓要点。"}
           </span>
         </div>
         <button
           type="button"
           onClick={onGoFind}
-          className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-white hover:opacity-90"
+          className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
         >
           带着题干去找点
           <ArrowRight className="size-3.5" />

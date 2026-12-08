@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
+import { io } from "next/cache";
 import { notFound, permanentRedirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { EmptyState } from "@/components/states";
@@ -15,6 +15,12 @@ export async function generateMetadata({
   params: Promise<{ tutorialKey: string }>;
 }): Promise<Metadata> {
   const { tutorialKey } = await params;
+  if (tutorialKey === "shenlun-fangfa") {
+    return { title: "方法手册 · 申论" };
+  }
+  if (tutorialKey === "shenlun") {
+    return { title: "申论精练台" };
+  }
   const definition = getTutorialDefinition(tutorialKey);
   return {
     title: definition ? `${definition.title} · 教程` : "教程",
@@ -24,17 +30,23 @@ export async function generateMetadata({
 
 /**
  * /tutorials/[tutorialKey]：
- * - 7 门行测课程走诊断化课程工作台（IR + fenbi.db + learning.db）
- * - 申论（shenlun / shenlun-fangfa）保留原课程组件，领域彻底解耦
+ * - 11 门行测课程走诊断化课程工作台（IR + fenbi.db + learning.db）
+ * - 申论旧路由保留 308 永久重定向至 /shenlun*
  */
 export default async function TutorialCoursePage({
   params,
 }: {
   params: Promise<{ tutorialKey: string }>;
 }) {
-  await connection();
-
   const { tutorialKey } = await params;
+  if (tutorialKey === "shenlun-fangfa") {
+    permanentRedirect("/shenlun/method");
+  }
+  if (tutorialKey === "shenlun") {
+    permanentRedirect("/shenlun");
+  }
+
+  await io();
   const definition = getTutorialDefinition(tutorialKey);
   if (!definition) notFound();
 
@@ -60,8 +72,5 @@ export default async function TutorialCoursePage({
     return <CourseWorkbenchOverview data={data} />;
   }
 
-  if (tutorialKey === "shenlun-fangfa") {
-    permanentRedirect("/shenlun/method");
-  }
-  permanentRedirect("/shenlun");
+  notFound();
 }

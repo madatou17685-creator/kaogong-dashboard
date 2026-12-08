@@ -61,8 +61,9 @@ export async function GET(request: Request): Promise<Response> {
     const rawSeed = url.searchParams.get("seed");
     const parsedSeed = rawSeed ? Number(rawSeed) : NaN;
     const seed = Number.isFinite(parsedSeed) ? parsedSeed : Date.now();
+    const keypointPath = url.searchParams.get("keypointPath")?.trim() || null;
 
-    const { items, poolTotal } = buildPracticeQueue({
+    const { items, poolTotal, notes } = buildPracticeQueue({
       mode,
       courseKey: rawCourse,
       chapterTitle,
@@ -73,6 +74,7 @@ export async function GET(request: Request): Promise<Response> {
       examScope,
       examTag,
       examYear,
+      keypointPath,
       size,
       seed,
     });
@@ -83,6 +85,7 @@ export async function GET(request: Request): Promise<Response> {
         courseKey: rawCourse,
         poolTotal,
         items,
+        notes,
         generatedAt: Date.now(),
       },
       { headers: NO_STORE },

@@ -276,6 +276,12 @@ export interface LessonCleaningStats {
   splitPracticeGroups: number;
 }
 
+export interface LessonSectionNavItemIR {
+  id: string;
+  label: string;
+  targetBlockId: string;
+}
+
 export interface LessonIR {
   irVersion: number;
   courseKey: string;
@@ -288,6 +294,7 @@ export interface LessonIR {
   keypoints: string[];
   intro: RawRichParagraph | null;
   triggerCard: TriggerCardIR | null;
+  sectionNav?: LessonSectionNavItemIR[];
   teachBlocks: TeachBlockIR[];
   practiceQuestions: PracticeQuestionIR[];
   practiceGroups: PracticeGroupIR[];

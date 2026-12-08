@@ -60,7 +60,7 @@ export function MicroPracticeCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-2xs font-medium text-accent">
+          <span className="rounded-[4px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-2xs font-medium text-accent">
             微判别 · {block.badge}
           </span>
           <span className="text-2xs text-subtle">
@@ -136,7 +136,7 @@ export function MicroPracticeCard({
                 <div className="flex items-start gap-2">
                   <span
                     className={cn(
-                      "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[2px] border font-mono text-2xs font-semibold",
+                      "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border font-mono text-2xs font-semibold",
                       picked
                         ? "border-mark/60 bg-mark/20 text-mark"
                         : "border-line bg-surface-2 text-subtle",

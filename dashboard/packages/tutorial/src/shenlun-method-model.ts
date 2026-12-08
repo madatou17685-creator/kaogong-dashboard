@@ -13,7 +13,7 @@ import type {
   ShenlunBankPaper,
   ShenlunBankQuestion,
 } from "./shenlun-bank.ts";
-import { findShenlunQuoteMatches } from "./shenlun-build.ts";
+import { findShenlunQuoteMatches } from "./shenlun-quote.ts";
 
 export const SHENLUN_METHOD_MODEL_SCHEMA_VERSION = 1;
 export const SHENLUN_METHOD_MODEL_VERSION = "2026-11-19.1";

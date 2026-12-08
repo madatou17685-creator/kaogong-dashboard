@@ -38,7 +38,7 @@ function TriggerCard({ card }: { card: TriggerCardIR }) {
         <Compass className="mt-0.5 size-4 shrink-0 text-mark" aria-hidden />
         <div className="min-w-0 flex-1 space-y-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[2px] bg-mark px-1.5 py-0.5 font-mono text-2xs tracking-wide text-mark-ink">
+            <span className="rounded-[4px] bg-mark px-1.5 py-0.5 font-mono text-2xs tracking-wide text-mark-ink">
               30 秒识别卡
             </span>
           </div>
@@ -88,7 +88,7 @@ function TeachBlockItem({
   courseKey: string;
   hasPracticeQuestions: boolean;
 }) {
-  const zoomable = courseKey === "tuxing";
+  const zoomable = true;
 
   switch (block.type) {
     case "heading":
@@ -343,8 +343,28 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
       )
     : lesson.teachBlocks;
 
+  const sectionNav = lesson.sectionNav ?? [];
+
   return (
     <div className="space-y-6">
+      {sectionNav.length >= 2 ? (
+        <nav
+          aria-label="本节小节目录"
+          className="flex flex-wrap items-center gap-1.5 rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs"
+        >
+          <span className="mr-1 font-mono text-2xs text-subtle">本节导航：</span>
+          {sectionNav.map((item) => (
+            <a
+              key={item.id}
+              href={`#ir-block-${item.targetBlockId}`}
+              className="rounded-control border border-line bg-surface-2/70 px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      ) : null}
+
       {lesson.triggerCard ? (
         <TriggerCard card={lesson.triggerCard} />
       ) : lesson.intro ? (

@@ -110,14 +110,14 @@ export function MaterialAnatomyCard({
                 ? ""
                 : mode === "signals"
                   ? isSignal
-                    ? "rounded-[2px] bg-mark/20 px-1 py-0.5 font-medium text-ink underline decoration-mark decoration-2 underline-offset-4"
+                    ? "rounded-[4px] bg-mark/20 px-1 py-0.5 font-medium text-ink underline decoration-mark decoration-2 underline-offset-4"
                     : ""
                   : isPoint
-                    ? "rounded-[2px] bg-positive/15 px-1 py-0.5 text-ink underline decoration-positive/70 decoration-2 underline-offset-4"
+                    ? "rounded-[4px] bg-positive/15 px-1 py-0.5 text-ink underline decoration-positive/70 decoration-2 underline-offset-4"
                     : isTrap
-                      ? "rounded-[2px] bg-negative/10 px-1 py-0.5 text-muted line-through decoration-negative/60"
+                      ? "rounded-[4px] bg-negative/10 px-1 py-0.5 text-muted line-through decoration-negative/60"
                       : isSignal
-                        ? "rounded-[2px] bg-mark/15 px-1 py-0.5 font-medium text-ink"
+                        ? "rounded-[4px] bg-mark/15 px-1 py-0.5 font-medium text-ink"
                         : "";
 
             if (!clickable) {
@@ -178,7 +178,7 @@ export function MaterialAnatomyCard({
             {selectedSegment.tag && (
               <span
                 className={cn(
-                  "mr-2 inline-block rounded-[2px] px-1.5 py-0.5 text-2xs font-semibold",
+                  "mr-2 inline-block rounded-[4px] px-1.5 py-0.5 text-2xs font-semibold",
                   selectedSegment.role === "point"
                     ? "bg-positive/15 text-positive"
                     : selectedSegment.role === "trap"

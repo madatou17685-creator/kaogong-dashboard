@@ -26,6 +26,7 @@ import {
 import { auditShenlunMethodModel } from "../../packages/tutorial/src/shenlun-method-model-audit.ts";
 import {
   SHENLUN_METHOD_LESSONS,
+  SHENLUN_METHOD_PARTS,
   getMicroPracticeBlocks,
 } from "../../packages/tutorial/src/shenlun-method/index.ts";
 import {
@@ -102,39 +103,29 @@ function checkSL202(): CheckResult {
 }
 
 function checkSL203(): CheckResult {
-  const outlineFile = rel("content/shenlun-fangfa/outline.json");
-  if (!fs.existsSync(outlineFile)) {
-    return fail("SL2-03", "方法手册 outline.json 缺失", outlineFile);
+  const retiredDir = rel("content/shenlun-fangfa");
+  if (fs.existsSync(retiredDir)) {
+    return fail("SL2-03", "旧版 content/shenlun-fangfa 仍残留，应清理", retiredDir);
   }
-  const outline = JSON.parse(fs.readFileSync(outlineFile, "utf8")) as {
-    pages: Array<{ id: string; title: string }>;
-  };
-  const retired = new Set([
-    "shenlun-guided",
-    "shenlun-workbench",
-    "shenlun-error-checklist",
-    "shenlun-plan-checklist",
-  ]);
-  const bad: string[] = [];
-  for (const page of outline.pages) {
-    const pf = rel(`content/shenlun-fangfa/pages/${page.id}.json`);
-    const pj = JSON.parse(fs.readFileSync(pf, "utf8")) as {
-      blocks: Array<{ type: string }>;
-    };
-    for (const b of pj.blocks) {
-      if (retired.has(b.type)) bad.push(`${page.id}:${b.type}`);
-    }
-  }
-  const p16 = outline.pages.find((p) => p.id === "slm-16")?.title ?? "";
-  const p17 = outline.pages.find((p) => p.id === "slm-17")?.title ?? "";
-  if (bad.length > 0 || !p16.includes("短评") || !p17.includes("一段话")) {
+  const hasShortReview = SHENLUN_METHOD_LESSONS.some((l) =>
+    l.title.includes("短评"),
+  );
+  const hasGuangdongQ2 = SHENLUN_METHOD_LESSONS.some(
+    (l) => l.title.includes("对策") || l.title.includes("一步"),
+  );
+  if (
+    SHENLUN_METHOD_PARTS.length !== 4 ||
+    SHENLUN_METHOD_LESSONS.length !== 15 ||
+    !hasShortReview ||
+    !hasGuangdongQ2
+  ) {
     return fail(
       "SL2-03",
-      "方法手册未完成 2.0 清洗",
-      `badBlocks=${bad.join(",")}; slm-16=${p16}; slm-17=${p17}`,
+      "申论方法手册 2.0 结构不符合 4 篇 15 节基线",
+      `parts=${SHENLUN_METHOD_PARTS.length}; lessons=${SHENLUN_METHOD_LESSONS.length}; hasShortReview=${hasShortReview}`,
     );
   }
-  return pass("方法手册 17 节零旧交互块，已接入浙江短评与一段话专题");
+  return pass("申论方法手册 2.0 稳定（4 篇 15 节 · 含浙江短评与江浙粤专题 · 旧版已退场）");
 }
 
 function checkSL204(): CheckResult {

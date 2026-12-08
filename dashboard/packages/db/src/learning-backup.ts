@@ -29,6 +29,7 @@ export function exportAllLearningData(db: DatabaseSync): Record<string, unknown>
     shenlunEssayAssets: exportTableIfPresent(db, "shenlun_essay_assets"),
     shenlunSmallWork: exportTableIfPresent(db, "shenlun_small_work"),
     shenlunMicroDrills: exportTableIfPresent(db, "shenlun_micro_drills"),
+    interactiveBlockStates: exportTableIfPresent(db, "interactive_block_states"),
   };
 }
 
@@ -76,6 +77,7 @@ export interface LearningBackupImportResult {
     shenlunEssayAssets: number;
     shenlunSmallWork: number;
     shenlunMicroDrills: number;
+    interactiveBlockStates: number;
   };
 }
 
@@ -144,6 +146,7 @@ export function importAllLearningData(
     shenlunEssayAssets: 0,
     shenlunSmallWork: 0,
     shenlunMicroDrills: 0,
+    interactiveBlockStates: 0,
   };
 
   withTransaction(db, () => {
@@ -819,6 +822,41 @@ export function importAllLearningData(
           asBackupInt(row.created_at, Date.now()),
         );
         imported.shenlunMicroDrills += 1;
+      }
+    }
+
+    if (
+      Array.isArray(payload.interactiveBlockStates) &&
+      hasTable(db, "interactive_block_states")
+    ) {
+      const stmt = db.prepare(
+        `INSERT INTO interactive_block_states (
+           course_key, block_id, lesson_id, choice, correct, payload_json, updated_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(course_key, block_id) DO UPDATE SET
+           lesson_id = COALESCE(excluded.lesson_id, interactive_block_states.lesson_id),
+           choice = excluded.choice,
+           correct = excluded.correct,
+           payload_json = excluded.payload_json,
+           updated_at = excluded.updated_at`,
+      );
+      for (const raw of payload.interactiveBlockStates) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        const blockId = asBackupString(row.block_id);
+        const choice = typeof row.choice === "string" ? row.choice : null;
+        if (!courseKey || !blockId || choice === null) continue;
+        stmt.run(
+          courseKey,
+          blockId,
+          asBackupNullableString(row.lesson_id),
+          choice,
+          asBackupInt(row.correct, 0) ? 1 : 0,
+          asBackupNullableString(row.payload_json),
+          asBackupInt(row.updated_at, Date.now()),
+        );
+        imported.interactiveBlockStates += 1;
       }
     }
   });

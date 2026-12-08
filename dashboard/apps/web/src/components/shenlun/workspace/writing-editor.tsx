@@ -1,13 +1,16 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Grid3X3, Info, Keyboard, PenTool, Send } from "lucide-react";
-import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
+import { createDefaultProfile, layoutBlock, withProfile } from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
 import type { SmallCheckItem } from "@/lib/shenlun-small-checks";
 import { cn } from "@/lib/cn";
 
-const GRID_PROFILE = createDefaultProfile();
+const GRID_COLUMNS = 25;
+const GRID_PROFILE = withProfile(createDefaultProfile(), {
+  columns: GRID_COLUMNS,
+});
 
 export function layoutShenlunText(text: string, capacity: number) {
   return layoutBlock(
@@ -50,6 +53,9 @@ export function WritingEditor({
     wordLimitMax ? String(Math.round(wordLimitMax * 0.9)) : "",
   );
   const [activeCheckId, setActiveCheckId] = useState<string | null>(null);
+  const paperCharsInputId = useId();
+  const paperOcrTextareaId = useId();
+  const keyboardTextareaId = useId();
 
   const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
   const capacity = wordLimitMax ?? 1200;
@@ -210,7 +216,7 @@ export function WritingEditor({
                     setActiveCheckId(expanded ? null : item.id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 transition-colors",
+                    "inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 transition-colors",
                     item.level === "warn"
                       ? "border-warning/50 bg-warning/15 text-warning"
                       : item.level === "ok"
@@ -252,10 +258,14 @@ export function WritingEditor({
               AI 精批 Prompt 配合照片批改。
             </p>
             <div className="pt-2">
-              <label className="block text-2xs text-subtle">
+              <label
+                htmlFor={paperCharsInputId}
+                className="block text-2xs text-subtle"
+              >
                 估算手写字数（可选）
               </label>
               <input
+                id={paperCharsInputId}
                 type="number"
                 min={0}
                 value={paperChars}
@@ -265,10 +275,15 @@ export function WritingEditor({
               />
             </div>
             <div className="pt-1">
-              <label className="block text-2xs text-subtle">
+              <label
+                htmlFor={paperOcrTextareaId}
+                className="block text-2xs text-subtle"
+              >
                 可选：粘贴 OCR 识别文本（用于二稿 Diff 或 AI 精批）
               </label>
               <textarea
+                id={paperOcrTextareaId}
+                aria-label="粘贴纸笔手写 OCR 识别文本"
                 value={answerText}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -302,17 +317,24 @@ export function WritingEditor({
             data-shenlun-grid-view
             className="max-h-[460px] flex-1 overflow-auto rounded-card border border-line bg-surface-2/60 p-2"
           >
+            <p className="mb-1.5 text-[11px] text-subtle sm:hidden">
+              提示：左右滑动查看完整 {GRID_COLUMNS} 格方格纸
+            </p>
             <div className="min-w-[560px] space-y-0.5">
               {visibleRows.map((row) => {
-                const endCell = (row.index + 1) * 25;
+                const endCell = (row.index + 1) * GRID_COLUMNS;
                 const isRuler = endCell % 100 === 0;
                 const isLimitRow =
-                  limit > 0 && row.index * 25 < limit && endCell >= limit;
+                  limit > 0 &&
+                  row.index * GRID_COLUMNS < limit &&
+                  endCell >= limit;
                 return (
                   <div key={row.index} className="space-y-0.5">
                     <div
                       className="grid gap-px"
-                      style={{ gridTemplateColumns: "repeat(25, minmax(0, 1fr))" }}
+                      style={{
+                        gridTemplateColumns: `repeat(${GRID_COLUMNS}, minmax(0, 1fr))`,
+                      }}
                     >
                       {row.cells.map((cell) => (
                         <span
@@ -343,7 +365,7 @@ export function WritingEditor({
             </div>
           </div>
           <div className="flex items-center justify-between text-2xs text-subtle">
-            <span>25 格/行 · 标点挤格按常规申论答题纸排布</span>
+            <span>{GRID_COLUMNS} 格/行 · 标点挤格按常规申论答题纸排布</span>
             <button
               type="button"
               disabled={submitting || answerText.trim().length === 0}
@@ -358,7 +380,12 @@ export function WritingEditor({
         </div>
       ) : (
         <div className="flex flex-1 flex-col gap-2">
+          <label htmlFor={keyboardTextareaId} className="sr-only">
+            申论作答编辑框
+          </label>
           <textarea
+            id={keyboardTextareaId}
+            aria-label="申论作答编辑框"
             data-shenlun-textarea
             value={answerText}
             onChange={(e) => {

@@ -1,7 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,7 +54,7 @@ const SCALE_STEPS = [0.95, 1, 1.1, 1.2] as const;
 function StatusPill({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[2px] border border-positive/35 bg-positive-soft px-2 py-0.5 text-2xs font-medium text-positive">
+      <span className="inline-flex items-center gap-1 rounded-[4px] border border-positive/35 bg-positive-soft px-2 py-0.5 text-2xs font-medium text-positive">
         <CheckCircle2 className="size-3" aria-hidden />
         已过关
       </span>
@@ -53,18 +62,45 @@ function StatusPill({ status }: { status: LessonStatus }) {
   }
   if (status === "methods_read") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[2px] border border-accent/35 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
+      <span className="inline-flex items-center gap-1 rounded-[4px] border border-accent/35 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
         <CircleDot className="size-3" aria-hidden />
         已学方法
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
+    <span className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
       <Circle className="size-3" aria-hidden />
       未开始
     </span>
   );
+}
+
+function SearchParamsBridge({
+  onParams,
+}: {
+  onParams: (params: {
+    tab: WorkbenchMode | null;
+    q: string | null;
+    sourcePage: number | null;
+  }) => void;
+}) {
+  const sp = useSearchParams();
+  const tabRaw = sp.get("tab");
+  const qRaw = sp.get("q");
+  const spRaw = sp.get("sourcePage");
+
+  useEffect(() => {
+    const tab: WorkbenchMode | null =
+      tabRaw === "practice" ? "practice" : tabRaw === "study" ? "study" : null;
+    const q = qRaw && qRaw.trim().length > 0 ? qRaw.trim() : null;
+    const parsedPage = spRaw ? Number(spRaw) : NaN;
+    const sourcePage =
+      Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : null;
+    onParams({ tab, q, sourcePage });
+  }, [onParams, qRaw, spRaw, tabRaw]);
+
+  return null;
 }
 
 function WorkbenchBody({
@@ -74,6 +110,9 @@ function WorkbenchBody({
   nextLesson,
   lessonDiagnostics,
   courseDiagnostic,
+  initialTab = "study",
+  initialQuestionId = null,
+  initialSourcePage = null,
   teachSlot,
 }: {
   manifest: CourseManifestIR;
@@ -82,6 +121,9 @@ function WorkbenchBody({
   nextLesson: { lessonId: string; title: string } | null;
   lessonDiagnostics: FenbiDiagnosticMetric[];
   courseDiagnostic: FenbiDiagnosticMetric | null;
+  initialTab?: WorkbenchMode;
+  initialQuestionId?: string | null;
+  initialSourcePage?: number | null;
   teachSlot: ReactNode;
 }) {
   const {
@@ -93,34 +135,119 @@ function WorkbenchBody({
     toggleBookmark,
   } = useLearningSession();
 
-  const [mode, setMode] = useState<WorkbenchMode>("study");
-  const [targetQuestionId, setTargetQuestionId] = useState<string | null>(null);
-  const [drawer, setDrawer] = useState<WorkbenchDrawerTab>(null);
-  const [sourceTargetPage, setSourceTargetPage] = useState<number | null>(null);
+  const [mode, setMode] = useState<WorkbenchMode>(initialTab);
+  const [targetQuestionId, setTargetQuestionId] = useState<string | null>(
+    initialQuestionId,
+  );
+  const [drawer, setDrawer] = useState<WorkbenchDrawerTab>(
+    initialSourcePage !== null && lesson.sourcePages.length > 0
+      ? "source"
+      : null,
+  );
+  const [sourceTargetPage, setSourceTargetPage] = useState<number | null>(
+    initialSourcePage,
+  );
   const [scaleIdx, setScaleIdx] = useState<number>(1);
+  const studyBottomSentinelRef = useRef<HTMLDivElement | null>(null);
 
   const lessonState = snapshot.lessons[lesson.lessonId];
   const status: LessonStatus = lessonState?.status ?? "unstarted";
   const bookmarked = lessonState?.bookmarked ?? false;
+
+  const lessonNotesCount = useMemo(() => {
+    let count =
+      (snapshot.notes[`lesson:${lesson.lessonId}`]?.noteText?.trim().length ?? 0) > 0
+        ? 1
+        : 0;
+    for (const q of lesson.practiceQuestions) {
+      if ((snapshot.notes[q.id]?.noteText?.trim().length ?? 0) > 0) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [lesson.lessonId, lesson.practiceQuestions, snapshot.notes]);
 
   useEffect(() => {
     setScaleIdx(readWorkbenchScaleIdx(SCALE_STEPS.length, 1));
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requestedTab = params.get("tab");
-    const requestedQ = params.get("q");
-    setMode(requestedTab === "practice" ? "practice" : "study");
-    setTargetQuestionId(requestedQ);
-    setDrawer(null);
-    setSourceTargetPage(null);
+    setDrawer(
+      initialSourcePage !== null && lesson.sourcePages.length > 0
+        ? "source"
+        : null,
+    );
+    setSourceTargetPage(initialSourcePage);
+    setTargetQuestionId(initialQuestionId);
+    setMode(initialTab);
     recordVisit(lesson.lessonId);
-  }, [lesson.lessonId, recordVisit]);
+  }, [
+    initialQuestionId,
+    initialSourcePage,
+    initialTab,
+    lesson.lessonId,
+    lesson.sourcePages.length,
+    recordVisit,
+  ]);
+
+  const handleUrlParams = useCallback(
+    (next: {
+      tab: WorkbenchMode | null;
+      q: string | null;
+      sourcePage: number | null;
+    }) => {
+      if (next.tab) setMode(next.tab);
+      if (next.q) {
+        setTargetQuestionId(next.q);
+        setMode("practice");
+      }
+      if (next.sourcePage !== null && lesson.sourcePages.length > 0) {
+        setSourceTargetPage(next.sourcePage);
+        setDrawer("source");
+      }
+    },
+    [lesson.sourcePages.length],
+  );
+
+  // 滚到方法区底部自动标记「已学方法」
+  useEffect(() => {
+    if (mode !== "study" || status !== "unstarted") return;
+    const node = studyBottomSentinelRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setLessonStatus(lesson.lessonId, "methods_read", 100);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [lesson.lessonId, mode, setLessonStatus, status]);
+
+  const syncModeUrl = useCallback((nextMode: WorkbenchMode) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (nextMode === "practice") {
+      url.searchParams.set("tab", "practice");
+    } else {
+      url.searchParams.delete("tab");
+      url.searchParams.delete("q");
+    }
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }, []);
+
+  const openStudyTab = () => {
+    setMode("study");
+    syncModeUrl("study");
+  };
 
   const openPracticeTab = () => {
     setLessonStatus(lesson.lessonId, "methods_read", 100);
     setMode("practice");
+    syncModeUrl("practice");
     window.scrollTo({ top: 0 });
   };
 
@@ -148,6 +275,9 @@ function WorkbenchBody({
       className="tutorial-workbench space-y-6"
       style={{ ["--wb-scale" as string]: String(scale) }}
     >
+      <Suspense fallback={null}>
+        <SearchParamsBridge onParams={handleUrlParams} />
+      </Suspense>
       {/* ── 极简单行粘性工作台顶栏 ─────────────────────────────────── */}
       <header className="sticky top-[60px] z-20 -mx-5 border-b border-line bg-canvas/95 px-5 py-2.5 lg:-mx-10 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -160,7 +290,24 @@ function WorkbenchBody({
               <ArrowLeft className="size-3.5" aria-hidden />
               <span className="hidden sm:inline">{manifest.title}</span>
             </Link>
-            <StatusPill status={status} />
+            <span
+              title={lesson.title}
+              className="hidden max-w-[200px] truncate text-xs font-medium text-ink md:inline xl:max-w-[280px]"
+            >
+              {lesson.title}
+            </span>
+            {status === "unstarted" ? (
+              <button
+                type="button"
+                onClick={() => setLessonStatus(lesson.lessonId, "methods_read", 100)}
+                title="点击标记本节为「已学方法」"
+                className="rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <StatusPill status={status} />
+              </button>
+            ) : (
+              <StatusPill status={status} />
+            )}
           </div>
 
           {/* 中：学方法 ↔ 盲测练 双模开关 */}
@@ -173,7 +320,7 @@ function WorkbenchBody({
               type="button"
               role="tab"
               aria-selected={mode === "study"}
-              onClick={() => setMode("study")}
+              onClick={openStudyTab}
               className={cn(
                 "rounded-[4px] px-3 py-1 transition-colors",
                 mode === "study"
@@ -240,6 +387,11 @@ function WorkbenchBody({
             >
               <StickyNote className="size-3.5" aria-hidden />
               <span className="hidden xl:inline">笔记</span>
+              {lessonNotesCount > 0 ? (
+                <span className="rounded-full bg-accent/15 px-1.5 py-px font-mono text-2xs font-semibold num text-accent">
+                  {lessonNotesCount}
+                </span>
+              ) : null}
             </button>
 
             <TutorialSearch
@@ -334,6 +486,7 @@ function WorkbenchBody({
       {mode === "study" ? (
         <div className="mx-auto max-w-[760px] space-y-8">
           <div className="workbench-prose">{teachSlot}</div>
+          <div ref={studyBottomSentinelRef} className="h-px w-full" aria-hidden />
 
           {/* 学完方法收口引导 */}
           <section className="rounded-card border border-accent/35 bg-surface p-5">
@@ -476,6 +629,9 @@ export function LessonWorkbench({
   initialSnapshot,
   lessonDiagnostics,
   courseDiagnostic,
+  initialTab = "study",
+  initialQuestionId = null,
+  initialSourcePage = null,
   teachSlot,
 }: {
   manifest: CourseManifestIR;
@@ -485,6 +641,9 @@ export function LessonWorkbench({
   initialSnapshot: CourseLearningSnapshot;
   lessonDiagnostics: FenbiDiagnosticMetric[];
   courseDiagnostic: FenbiDiagnosticMetric | null;
+  initialTab?: WorkbenchMode;
+  initialQuestionId?: string | null;
+  initialSourcePage?: number | null;
   teachSlot: ReactNode;
 }) {
   return (
@@ -497,6 +656,9 @@ export function LessonWorkbench({
           nextLesson={nextLesson}
           lessonDiagnostics={lessonDiagnostics}
           courseDiagnostic={courseDiagnostic}
+          initialTab={initialTab}
+          initialQuestionId={initialQuestionId}
+          initialSourcePage={initialSourcePage}
           teachSlot={teachSlot}
         />
       </LearningSessionProgressBridge>

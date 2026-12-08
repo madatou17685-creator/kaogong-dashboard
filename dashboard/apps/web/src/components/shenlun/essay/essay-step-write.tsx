@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, ExternalLink, FileDown } from "lucide-react";
 import type {
   ShenlunAttemptRecord,
@@ -10,6 +10,8 @@ import type {
 } from "@kg/db";
 import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import { useShenlunWorkspace } from "@/components/shenlun/workspace/use-shenlun-workspace";
+import { ShenlunElapsedTimer } from "@/components/shenlun/shenlun-elapsed-timer";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import {
   WritingEditor,
   countNonSpaceChars,
@@ -27,6 +29,7 @@ export function EssayStepWrite({
   onConsumedAssembled,
   onConsumedInsert,
   onSubmitted,
+  onWorkspaceSync,
 }: {
   question: ShenlunUnifiedQuestionProjection;
   initialWorkspace: ShenlunQuestionWorkspaceData;
@@ -36,6 +39,7 @@ export function EssayStepWrite({
   onConsumedAssembled?: () => void;
   onConsumedInsert: () => void;
   onSubmitted?: (attempt: ShenlunAttemptRecord) => void;
+  onWorkspaceSync?: (workspace: ShenlunQuestionWorkspaceData) => void;
 }) {
   const effectiveScaffoldJson =
     outlineScaffoldJson ?? initialWorkspace.draft?.scaffoldJson ?? null;
@@ -67,17 +71,41 @@ export function EssayStepWrite({
   const [inputMedium, setInputMedium] = useState<ShenlunInputMedium>(
     ws.draft?.inputMedium ?? "keyboard",
   );
-  const [elapsedSec, setElapsedSec] = useState<number>(
-    ws.draft?.elapsedSec ?? 0,
-  );
+  const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
+  const [timerResetToken, setTimerResetToken] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [showMaterials, setShowMaterials] = useState(false);
+  const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
+    null,
+  );
+
+  // 将最新草稿与批改态同步回 EssayStudio 缓存，避免切步时丢编辑内容
+  useEffect(() => {
+    onWorkspaceSync?.({
+      ...initialWorkspace,
+      draft: ws.draft,
+      attempts: ws.attempts,
+      reviewsByAttempt: ws.reviewsByAttempt,
+      annotations: ws.annotations,
+      activePaperSession: ws.activePaperSession,
+    });
+  }, [
+    initialWorkspace,
+    onWorkspaceSync,
+    ws.activePaperSession,
+    ws.annotations,
+    ws.attempts,
+    ws.draft,
+    ws.reviewsByAttempt,
+  ]);
 
   useEffect(() => {
-    if (stage !== "write") return;
-    const id = window.setInterval(() => setElapsedSec((v) => v + 1), 1000);
-    return () => window.clearInterval(id);
-  }, [stage]);
+    if (!showMaterials || !focusedParagraphId) return;
+    const el = document.getElementById(`essay-para-${focusedParagraphId}`);
+    if (el) {
+      scrollIntoViewSafe(el, { block: "center" });
+    }
+  }, [focusedParagraphId, showMaterials]);
 
   const wordLimitCapacity = question.wordLimit?.max ?? 1200;
 
@@ -97,7 +125,7 @@ export function EssayStepWrite({
       answerText: assembledFromTemplate,
       charCount: c,
       gridCells: g,
-      elapsedSec,
+      elapsedSec: elapsedSecRef.current,
       inputMedium,
       scaffoldJson: effectiveScaffoldJson,
     });
@@ -117,7 +145,7 @@ export function EssayStepWrite({
         answerText: next,
         charCount: c,
         gridCells: g,
-        elapsedSec,
+        elapsedSec: elapsedSecRef.current,
         inputMedium,
         scaffoldJson: effectiveScaffoldJson,
       });
@@ -150,7 +178,7 @@ export function EssayStepWrite({
       answerText,
       charCount: chars,
       gridCells,
-      elapsedSec,
+      elapsedSec: elapsedSecRef.current,
       scaffoldJson: effectiveScaffoldJson,
     });
     setSubmitting(false);
@@ -196,6 +224,13 @@ export function EssayStepWrite({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <ShenlunElapsedTimer
+            initialSec={ws.draft?.elapsedSec ?? 0}
+            running={stage === "write"}
+            resetToken={timerResetToken}
+            elapsedSecRef={elapsedSecRef}
+            className="text-subtle"
+          />
           <button
             type="button"
             onClick={() => setShowMaterials((v) => !v)}
@@ -205,7 +240,7 @@ export function EssayStepWrite({
             {showMaterials ? "收起材料" : "查看本卷材料"}
           </button>
           <Link
-            href={`/shenlun/q/${question.paperId}/${question.questionId}`}
+            href={`/shenlun/q/${question.paperId}/${question.questionId}?returnTo=${encodeURIComponent(`/shenlun/essay?question=${question.questionKey}`)}`}
             className="inline-flex items-center gap-1 rounded-control border border-line bg-surface-2 px-2 py-1 text-accent hover:underline"
           >
             <ExternalLink className="size-3" />
@@ -222,11 +257,23 @@ export function EssayStepWrite({
                 {m.label}
                 {m.title ? ` · ${m.title}` : ""}
               </p>
-              {m.paragraphs.map((p) => (
-                <p key={p.paragraphId} className="leading-6 text-muted">
-                  {p.text}
-                </p>
-              ))}
+              {m.paragraphs.map((p) => {
+                const isFocused = focusedParagraphId === p.paragraphId;
+                return (
+                  <p
+                    key={p.paragraphId}
+                    id={`essay-para-${p.paragraphId}`}
+                    className={cn(
+                      "rounded px-1.5 py-0.5 leading-6 transition-colors",
+                      isFocused
+                        ? "bg-mark/15 text-ink ring-1 ring-mark/60"
+                        : "text-muted",
+                    )}
+                  >
+                    {p.text}
+                  </p>
+                );
+              })}
             </div>
           ))}
         </div>
@@ -262,12 +309,27 @@ export function EssayStepWrite({
                 answerText: text,
                 charCount,
                 gridCells,
-                elapsedSec,
+                elapsedSec: elapsedSecRef.current,
                 inputMedium,
                 scaffoldJson: effectiveScaffoldJson,
               });
             }}
-            onChangeMedium={setInputMedium}
+            onChangeMedium={(medium) => {
+              setInputMedium(medium);
+              const chars = countNonSpaceChars(answerText);
+              const g = layoutShenlunText(
+                answerText,
+                wordLimitCapacity,
+              ).occupiedCellCount;
+              ws.scheduleDraftSave({
+                answerText,
+                charCount: chars,
+                gridCells: g,
+                elapsedSec: elapsedSecRef.current,
+                inputMedium: medium,
+                scaffoldJson: effectiveScaffoldJson,
+              });
+            }}
             onSubmit={(chars) => void handleSubmit(chars)}
           />
         </div>
@@ -280,13 +342,17 @@ export function EssayStepWrite({
             reviews={ws.reviewsByAttempt[selectedAttempt.id] ?? []}
             onSelectAttempt={setSelectedAttemptId}
             onUpsertReview={ws.upsertReview}
-            onLocateParagraph={() => setShowMaterials(true)}
+            onLocateParagraph={(pid) => {
+              setFocusedParagraphId(pid);
+              setShowMaterials(true);
+            }}
             onStartRevision={(mode) => {
               setWriteMode(mode);
               setAnswerText(
                 mode === "revision" ? selectedAttempt.answerText : "",
               );
-              setElapsedSec(0);
+              elapsedSecRef.current = 0;
+              setTimerResetToken((t) => t + 1);
               setStage("write");
             }}
           />

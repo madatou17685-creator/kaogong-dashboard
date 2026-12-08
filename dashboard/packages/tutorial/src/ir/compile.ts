@@ -993,6 +993,25 @@ export function compileLessonIR(
 
   sourcePages.sort((a, b) => a.pageNumber - b.pageNumber);
 
+  const teachIds = new Set(trimmedTeachBlocks.map((b) => b.id));
+  const navFromPage = (page.sectionNav?.items ?? [])
+    .filter((item) => teachIds.has(item.targetBlockId))
+    .map((item) => ({
+      id: item.id,
+      label: item.label,
+      targetBlockId: item.targetBlockId,
+    }));
+  const sectionNav =
+    navFromPage.length >= 2
+      ? navFromPage
+      : trimmedTeachBlocks
+          .filter((b) => b.type === "heading")
+          .map((b) => ({
+            id: `nav-${b.id}`,
+            label: b.title,
+            targetBlockId: b.id,
+          }));
+
   stats.teachBlockCount = trimmedTeachBlocks.length;
   stats.practiceQuestionCount = practiceQuestions.length;
   stats.splitPracticeGroups = splitCount;
@@ -1009,6 +1028,7 @@ export function compileLessonIR(
     keypoints,
     intro: page.intro ?? null,
     triggerCard: deriveTriggerCard(page, trimmedTeachBlocks),
+    ...(sectionNav.length >= 2 ? { sectionNav } : {}),
     teachBlocks: trimmedTeachBlocks,
     practiceQuestions,
     practiceGroups,

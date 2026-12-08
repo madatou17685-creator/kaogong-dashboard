@@ -499,6 +499,37 @@ export const irGroup: CheckGroup = {
         };
       },
     },
+    {
+      id: "IR-13",
+      name: "全部 11 门行测课（含 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
+      run: async () => {
+        const keys = listXingceCourseKeys();
+        const failed: string[] = [];
+        for (const key of keys) {
+          const def = getTutorialDefinition(key);
+          if (!def) {
+            failed.push(`${key}: 未注册`);
+            continue;
+          }
+          const dir = tutorialContentDir(def);
+          const res = verifyTutorial({ contentDir: dir });
+          if (!res.ok) {
+            const badChecks = res.checks
+              .filter((c) => !c.ok)
+              .map((c) => `${c.id}:${c.detail}`)
+              .join(" / ");
+            failed.push(`${key}: ${badChecks}`);
+          }
+        }
+        return {
+          ok: failed.length === 0,
+          detail:
+            failed.length === 0
+              ? `${keys.length}/${keys.length} 门行测课程内容与 SHA256 资产全检通过`
+              : failed.slice(0, 3).join("；"),
+        };
+      },
+    },
   ],
 };
 

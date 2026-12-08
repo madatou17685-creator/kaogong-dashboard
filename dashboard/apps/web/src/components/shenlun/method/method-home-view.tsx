@@ -133,7 +133,7 @@ export function ShenlunMethodHomeView({
               {topErrorCauses.map((item) => (
                 <span
                   key={item.cause}
-                  className="rounded-[2px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative num"
+                  className="rounded-[4px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative num"
                 >
                   {SHENLUN_ERROR_CAUSE_META[item.cause].shortLabel} ×{" "}
                   {item.count}

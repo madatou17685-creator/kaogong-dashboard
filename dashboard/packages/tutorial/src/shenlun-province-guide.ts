@@ -37,8 +37,8 @@ export interface ShenlunProvinceGuide {
     note: string;
   };
   essay: {
-    questionId: "q3";
-    ordinal: 3;
+    questionId: "q3" | "q4";
+    ordinal: 3 | 4;
     score: number;
     wordLimitLabel: string;
     wordLimitNote: string;
@@ -147,12 +147,63 @@ const GUANGDONG_GUIDE: ShenlunProvinceGuide = {
     "卷数 / 题量 / 分值 / 题型分布来自本机题库 manifest；题型为逐题标注，样本 n=18。",
 };
 
+const JIANGSU_GUIDE: ShenlunProvinceGuide = {
+  province: "jiangsu-a",
+  label: "江苏 A",
+  years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+  missingYears: [],
+  missingYearNote:
+    "2022–2026 年江苏 A 卷共 5 套完整收录；2017–2021 年按粉笔真题收录部分单题，保持缺题不补造。",
+  papers: 10,
+  questions: 28,
+  questionsPerPaper: 4,
+  totalScore: 100,
+  scoreSplit: [20, 20, 20, 40],
+  materialRange: {
+    min: 1,
+    max: 8,
+    note: "材料份数随卷变化；完整卷为 7–8 份，早年部分收录单题卷为 1–7 份，不写死固定值。",
+  },
+  questionTypes: [
+    { type: "归纳概括", count: 5 },
+    { type: "综合分析", count: 8 },
+    { type: "公文写作", count: 9 },
+    { type: "综合写作", count: 6 },
+  ],
+  shortReview: {
+    count: 0,
+    sampleSize: 28,
+    note: "按标题含「短评 / 微评论」逐题统计，n=28；江苏 A 重综合分析、公文写作与归纳概括。",
+  },
+  essay: {
+    questionId: "q4",
+    ordinal: 4,
+    score: 40,
+    wordLimitLabel: "1000字左右",
+    wordLimitNote: "2021–2026 年 Q4 大作文均稳定为 40 分、1000字左右。",
+  },
+  comparison: [
+    "江苏 A 完整卷每卷 4 题（20 / 20 / 20 / 40 分）；浙江 A 与广东每卷均 3 题（20 / 30 / 50 分）。",
+    "江苏 A 前三题单题 20 分节奏紧凑，常考归纳概括、词句/现象综合分析及多类应用公文。",
+    "江苏大作文为 Q4、40 分，分值低于浙粤（50 分），需把前 3 道小题合计 60 分的踩点率守牢。",
+  ],
+  reviewSteps: [
+    "Q1–Q3 小题均分时间（每题控制在 25 分钟内）",
+    "高频公文格式与角色口径专项打磨",
+    "综合分析表层释义→深层原因/对策层次梳理",
+    "150 分钟完整套卷模考 + 错因档案复盘",
+  ],
+  dataNote:
+    "卷数 / 题量 / 分值 / 题型分布来自本机题库 manifest；题型为逐题标注，样本 n=28。",
+};
+
 const GUIDES: Partial<Record<ShenlunBankProvince, ShenlunProvinceGuide>> = {
+  "jiangsu-a": JIANGSU_GUIDE,
   "zhejiang-a": ZHEJIANG_GUIDE,
   guangdong: GUANGDONG_GUIDE,
 };
 
-/** 江苏暂无独立考情卡；返回 null 时页面不渲染。 */
+/** 读取江苏 A / 浙江 A / 广东考情指导卡。 */
 export function getShenlunProvinceGuide(
   province: ShenlunBankProvince,
 ): ShenlunProvinceGuide | null {

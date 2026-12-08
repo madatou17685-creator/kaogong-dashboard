@@ -126,7 +126,12 @@ export function RichParagraph({
   courseKey?: string;
 }) {
   return (
-    <p className={cn("text-[15px] leading-[1.9] text-ink", className)}>
+    <p
+      className={cn(
+        "text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9] text-ink",
+        className,
+      )}
+    >
       <RichText tokens={tokens} courseKey={courseKey} />
     </p>
   );
@@ -150,7 +155,11 @@ export function RichParagraphs({
           key={index}
           tokens={paragraph}
           courseKey={courseKey}
-          className={compact ? "text-[13.5px] leading-[1.8]" : undefined}
+          className={
+            compact
+              ? "text-[length:calc(13.5px*var(--wb-scale,1))] leading-[1.8]"
+              : undefined
+          }
         />
       ))}
     </div>

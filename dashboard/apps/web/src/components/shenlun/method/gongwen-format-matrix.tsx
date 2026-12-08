@@ -109,7 +109,7 @@ export function GongwenFormatMatrix({
                   <span
                     key={label}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 font-medium",
+                      "inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 font-medium",
                       b.cls,
                     )}
                   >
@@ -125,7 +125,7 @@ export function GongwenFormatMatrix({
           <div className="space-y-2 rounded-card border border-dashed border-line bg-canvas/60 p-3.5 text-xs">
             <div
               className={cn(
-                "rounded-[2px] border px-3 py-1.5 text-center font-medium",
+                "rounded-control border px-3 py-1.5 text-center font-medium",
                 active.format.title === "required"
                   ? "border-positive/40 bg-positive/10 text-ink"
                   : "border-line bg-surface-2/50 text-subtle line-through",
@@ -135,12 +135,12 @@ export function GongwenFormatMatrix({
             </div>
 
             {active.format.salutation !== "none" && (
-              <div className="w-fit rounded-[2px] border border-positive/40 bg-positive/10 px-2.5 py-1 text-ink">
+              <div className="w-fit rounded-control border border-positive/40 bg-positive/10 px-2.5 py-1 text-ink">
                 顶格称谓：各位…… / XX部门：
               </div>
             )}
 
-            <ol className="space-y-1.5 rounded-[2px] border border-line bg-surface px-3 py-2.5 text-xs leading-5 text-ink">
+            <ol className="space-y-1.5 rounded-control border border-line bg-surface px-3 py-2.5 text-xs leading-5 text-ink">
               {active.structure.map((line, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="font-mono text-2xs text-accent">
@@ -153,7 +153,7 @@ export function GongwenFormatMatrix({
 
             {(active.format.signature !== "none" ||
               active.format.date !== "none") && (
-              <div className="ml-auto w-fit rounded-[2px] border border-positive/40 bg-positive/10 px-3 py-1 text-right text-ink">
+              <div className="ml-auto w-fit rounded-control border border-positive/40 bg-positive/10 px-3 py-1 text-right text-ink">
                 <div>右下角发文单位（落款）</div>
                 <div className="text-2xs text-muted">XXXX年XX月XX日</div>
               </div>

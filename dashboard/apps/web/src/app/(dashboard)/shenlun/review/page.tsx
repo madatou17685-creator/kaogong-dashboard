@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import { listShenlunAnnotations, listShenlunErrorArchive } from "@kg/db";
+import {
+  emptyShenlunOverviewSnapshot,
+  getShenlunOverviewSnapshot,
+  listAllShenlunEssayAssets,
+  listShenlunAnnotations,
+  listShenlunErrorArchive,
+  listUserNotesByCourse,
+} from "@kg/db";
+import { SHENLUN_METHOD_COURSE_KEY } from "@kg/tutorial/shenlun-method";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ReviewCenterView } from "@/components/shenlun/review-center-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 
 export const metadata: Metadata = {
@@ -47,12 +56,35 @@ export default async function ShenlunReviewRoute({
     );
   }
 
-  const { errorItems, starredAnnotations } = withLearningReader(
+  const expectedItemCounts: Record<string, number> = {};
+  for (const q of manifest.questions) {
+    expectedItemCounts[q.questionKey] =
+      q.questionType === "综合写作"
+        ? Math.max(5, q.criterionIds.length)
+        : q.pointIds.length;
+  }
+
+  const {
+    overview,
+    errorItems,
+    starredAnnotations,
+    essayAssets,
+    methodNotes,
+  } = withLearningReader(
     (db) => ({
+      overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
       errorItems: listShenlunErrorArchive(db),
       starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
+      essayAssets: listAllShenlunEssayAssets(db),
+      methodNotes: listUserNotesByCourse(db, SHENLUN_METHOD_COURSE_KEY),
     }),
-    { errorItems: [], starredAnnotations: [] },
+    {
+      overview: emptyShenlunOverviewSnapshot(),
+      errorItems: [],
+      starredAnnotations: [],
+      essayAssets: [],
+      methodNotes: [],
+    },
   );
 
   // 为错因条目解析具体评分点 / 大作文评分维度名称（pointId/criterionId -> label）
@@ -74,7 +106,16 @@ export default async function ShenlunReviewRoute({
     }),
   );
 
-  const initialTab = params.tab === "notebook" ? "notebook" : "errors";
+  const initialTab =
+    params.tab === "notebook"
+      ? "notebook"
+      : params.tab === "pending"
+        ? "pending"
+        : "errors";
+  const initialProvince = resolveDefaultShenlunProvince(
+    params.province,
+    overview.prefs.province,
+  );
 
   return (
     <ReviewCenterView
@@ -82,6 +123,11 @@ export default async function ShenlunReviewRoute({
       errorItems={errorItems}
       pointLabelMap={pointLabelMap}
       starredAnnotations={starredAnnotations}
+      pendingReviewQuestionKeys={overview.pendingReviewQuestionKeys}
+      microDrillsSummary={overview.microDrillsSummary}
+      essayAssets={essayAssets}
+      methodNotes={methodNotes}
+      initialProvince={initialProvince}
       initialTab={initialTab}
     />
   );

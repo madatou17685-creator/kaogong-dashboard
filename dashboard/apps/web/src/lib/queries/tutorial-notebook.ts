@@ -70,6 +70,7 @@ export interface NotebookCheatsheetCourse {
 }
 
 export interface TutorialNotebookData {
+  renderedAt: number;
   courses: Array<{ courseKey: string; title: string }>;
   wrongQuestions: NotebookQuestionEntry[];
   favorites: NotebookQuestionEntry[];
@@ -257,6 +258,7 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
   }));
 
   return {
+    renderedAt: Date.now(),
     courses: manifests.map((m) => ({
       courseKey: m.courseKey,
       title: m.title,

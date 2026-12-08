@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -114,7 +114,15 @@ export function PracticeRunner({
     }
   }, [cursor, visibleQuestions.length]);
 
-  // 统计本节全量作答进度（用于自动判定过关）
+  // 统计本节作答进度（开启「仅刷 4 选项公考题」时按公考子集判定过关）
+  const evaluationPool = useMemo(() => {
+    if (!fourOptionOnly) return questions;
+    const filtered = questions.filter(
+      (q) => q.sourceTier !== "gmat-ext" && !q.isFiveOption,
+    );
+    return filtered.length > 0 ? filtered : questions;
+  }, [fourOptionOnly, questions]);
+
   const lessonSummary = useMemo(() => {
     let answered = 0;
     let latestCorrect = 0;
@@ -124,7 +132,7 @@ export function PracticeRunner({
     const wrongIds: string[] = [];
     const now = Date.now();
 
-    for (const q of questions) {
+    for (const q of evaluationPool) {
       const s = snapshot.questions[q.id];
       if (!s) continue;
       if (s.currentChoice !== null) {
@@ -139,7 +147,7 @@ export function PracticeRunner({
       if (s.dueAt !== null && s.dueAt <= now) dueCount += 1;
     }
 
-    const total = questions.length;
+    const total = evaluationPool.length;
     const allAnswered = total > 0 && answered === total;
     const latestPct = total > 0 ? (latestCorrect / total) * 100 : 0;
     const firstPct =
@@ -155,13 +163,33 @@ export function PracticeRunner({
       dueCount,
       wrongIds,
     };
-  }, [questions, snapshot.questions]);
+  }, [evaluationPool, snapshot.questions]);
 
+  const currentLessonStatus = snapshot.lessons[lessonId]?.status ?? "unstarted";
+  const lastReportedRef = useRef<string | null>(null);
   useEffect(() => {
-    if (lessonSummary.allAnswered) {
-      onCompletionEvaluated?.(lessonSummary.latestPct);
+    if (!lessonSummary.allAnswered) {
+      lastReportedRef.current = null;
+      return;
     }
-  }, [lessonSummary.allAnswered, lessonSummary.latestPct, onCompletionEvaluated]);
+    const desired = lessonSummary.latestPct >= 80 ? "mastered" : "methods_read";
+    if (
+      currentLessonStatus === "mastered" ||
+      currentLessonStatus === desired
+    ) {
+      return;
+    }
+    const key = `${lessonId}:${desired}:${Math.round(lessonSummary.latestPct)}`;
+    if (lastReportedRef.current === key) return;
+    lastReportedRef.current = key;
+    onCompletionEvaluated?.(lessonSummary.latestPct);
+  }, [
+    currentLessonStatus,
+    lessonId,
+    lessonSummary.allAnswered,
+    lessonSummary.latestPct,
+    onCompletionEvaluated,
+  ]);
 
   // 键盘切题（仅逐题模式且焦点不在输入框时）
   useEffect(() => {

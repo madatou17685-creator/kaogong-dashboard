@@ -48,16 +48,25 @@ export interface QuestionSpec {
   analysis: string | string[];
 }
 
+function extractYear(source: string): number | undefined {
+  const m = /(\d{4})/u.exec(source);
+  return m ? Number(m[1]) : undefined;
+}
+
 export function q(spec: QuestionSpec): RawExampleRevealBlock {
   const analysisLines = Array.isArray(spec.analysis)
     ? spec.analysis
     : spec.analysis.split(/\n+/).filter((line) => line.trim().length > 0);
+  const examYear = extractYear(spec.source);
   return {
     id: spec.id,
     type: "example-reveal",
     title: spec.title,
     source: spec.source,
     isRealQuestion: spec.isRealQuestion ?? true,
+    examTag: "guangdong",
+    examTagLabel: "广东真题",
+    ...(examYear !== undefined ? { examYear } : {}),
     stem: spec.stem,
     ...(spec.stemMedia ? { stemMedia: spec.stemMedia } : {}),
     ...(spec.recognitionCategoryKey

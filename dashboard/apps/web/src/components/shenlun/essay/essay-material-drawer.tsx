@@ -106,6 +106,32 @@ export function EssayMaterialDrawer({
     [category, q],
   );
 
+  const filteredCustomMaterials = useMemo(
+    () =>
+      customMaterials.filter((item) => {
+        if (!q) return true;
+        return (
+          item.title.includes(q) ||
+          (item.theme ?? "").includes(q) ||
+          item.payloadJson.includes(q)
+        );
+      }),
+    [customMaterials, q],
+  );
+
+  const filteredStarredAnnotations = useMemo(
+    () =>
+      starredAnnotations.filter((ann) => {
+        if (!q) return true;
+        return (
+          ann.quote.includes(q) ||
+          (ann.refinedPhrase ?? "").includes(q) ||
+          ann.questionKey.includes(q)
+        );
+      }),
+    [q, starredAnnotations],
+  );
+
   if (!open) return null;
 
   const handleSaveCustom = async () => {
@@ -259,12 +285,12 @@ export function EssayMaterialDrawer({
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="font-semibold text-ink">{c.title}</p>
-                <span className="shrink-0 rounded-[2px] border border-line bg-surface px-1.5 py-0.5 text-2xs text-subtle">
+                <span className="shrink-0 rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-2xs text-subtle">
                   {c.theme}
                 </span>
               </div>
               <p className="text-2xs text-muted">{c.summary}</p>
-              <p className="rounded-[2px] border border-line/70 bg-surface p-2 text-2xs leading-5 text-ink/90">
+              <p className="rounded-[4px] border border-line/70 bg-surface p-2 text-2xs leading-5 text-ink/90">
                 {c.argumentDemo}
               </p>
               <div className="flex items-center justify-between gap-2 pt-0.5 text-2xs">
@@ -392,7 +418,14 @@ export function EssayMaterialDrawer({
               </div>
             )}
 
-            {customMaterials.map((item) => {
+            {filteredCustomMaterials.length === 0 &&
+            filteredStarredAnnotations.length === 0 ? (
+              <p className="py-4 text-center text-2xs text-subtle">
+                {q ? "当前搜索词下暂无匹配的个人素材或标星摘录。" : "还没有自定义素材或标星摘录。"}
+              </p>
+            ) : null}
+
+            {filteredCustomMaterials.map((item) => {
               let text = "";
               try {
                 const parsed = JSON.parse(item.payloadJson) as { text?: string };
@@ -430,12 +463,12 @@ export function EssayMaterialDrawer({
               );
             })}
 
-            {starredAnnotations.length > 0 && (
+            {filteredStarredAnnotations.length > 0 && (
               <div className="space-y-2 border-t border-line pt-2">
                 <p className="text-2xs font-medium text-subtle">
-                  从真题材料标星的摘录（{starredAnnotations.length} 条）
+                  从真题材料标星的摘录（{filteredStarredAnnotations.length} 条）
                 </p>
-                {starredAnnotations.map((ann) => {
+                {filteredStarredAnnotations.map((ann) => {
                   const content = ann.refinedPhrase?.trim() || ann.quote;
                   return (
                     <div

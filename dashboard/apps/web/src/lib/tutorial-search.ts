@@ -258,24 +258,7 @@ function irSearchDocs(
         );
       }
 
-      const analysisParts: string[] = [];
-      collectText(q.analysis, analysisParts);
-      collectText(q.analysisSupplements, analysisParts);
-      const analysisStr = analysisParts.join(" ").replace(/\s+/g, " ").trim();
-      if (analysisStr.length > 0) {
-        docs.push(
-          makeSearchDoc({
-            pageId: lesson.lessonId,
-            pageTitle: lesson.title,
-            blockId: q.id,
-            blockType: "example-reveal",
-            text: analysisStr,
-            source: "note",
-            match: "analysis",
-            href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
-          }),
-        );
-      }
+      // 不将解析文本暴露在搜索摘要中，避免检索阶段剧透答案
     }
 
     for (const page of lesson.sourcePages) {
@@ -289,7 +272,7 @@ function irSearchDocs(
             text: page.ocrText,
             source: "scan",
             match: "scan",
-            href: `${basePath}/${lesson.lessonId}`,
+            href: `${basePath}/${lesson.lessonId}?sourcePage=${page.pageNumber}`,
           }),
         );
       }
