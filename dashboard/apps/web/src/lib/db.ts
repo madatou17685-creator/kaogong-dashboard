@@ -1,6 +1,6 @@
 import "server-only";
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { openReader } from "@kg/db";
@@ -15,7 +15,7 @@ export class DbUnavailableError extends Error {
 }
 
 const g = globalThis as unknown as {
-  __kgReader?: { path: string; db: DatabaseSync };
+  __kgReader?: { path: string; ino: number; db: DatabaseSync };
   __kgResolvedPath?: string;
   __kgDashboardRoot?: string;
 };
@@ -81,7 +81,24 @@ export function resolveDbPath(): string {
 export function getReader(): DatabaseSync {
   const dbPath = resolveDbPath();
 
-  if (g.__kgReader && g.__kgReader.path !== dbPath) {
+  if (!existsSync(dbPath)) {
+    if (g.__kgReader) {
+      try {
+        g.__kgReader.db.close();
+      } catch {
+        // 旧连接关闭失败不影响报错
+      }
+      delete g.__kgReader;
+    }
+    throw new DbUnavailableError(`数据库不存在：${dbPath}`);
+  }
+
+  const currentIno = statSync(dbPath).ino;
+
+  if (
+    g.__kgReader &&
+    (g.__kgReader.path !== dbPath || g.__kgReader.ino !== currentIno)
+  ) {
     try {
       g.__kgReader.db.close();
     } catch {
@@ -91,10 +108,6 @@ export function getReader(): DatabaseSync {
   }
 
   if (g.__kgReader) return g.__kgReader.db;
-
-  if (!existsSync(dbPath)) {
-    throw new DbUnavailableError(`数据库不存在：${dbPath}`);
-  }
 
   let db: DatabaseSync;
   try {
@@ -109,7 +122,7 @@ export function getReader(): DatabaseSync {
     // openReader 已以 readonly 打开；query_only 是额外保险
   }
 
-  g.__kgReader = { path: dbPath, db };
+  g.__kgReader = { path: dbPath, ino: currentIno, db };
   return db;
 }
 

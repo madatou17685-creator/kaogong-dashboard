@@ -11,7 +11,7 @@ import type { OverviewData } from "@/lib/queries/overview";
 import { readOverview } from "@/lib/queries/overview";
 
 export type OverviewResult =
-  | { ok: true; data: OverviewData }
+  | { ok: true; data: OverviewData; loadedAt: number }
   | LoadFailure;
 
 /**
@@ -26,7 +26,7 @@ export function loadOverview(asOf?: string): OverviewResult {
       return readOverview(db, asOf);
     });
     if (data === null) return blueprintMissingFailure();
-    return { ok: true, data };
+    return { ok: true, data, loadedAt: Date.now() };
   } catch (error) {
     return toLoadFailure(error);
   }

@@ -20,6 +20,7 @@ import {
 import type {
   CoverageTotals,
   DailyPoint,
+  ExamPresetId,
   HabitSummary,
   KeypointPriorityRow,
   ProjectionResult,
@@ -64,6 +65,10 @@ export interface OverviewData {
     accuracy: number | null;
   } | null;
   topRoi: KeypointPriorityRow[];
+  /** 今日建议候选池（含更多条以便按考情预设过滤非本考区考点） */
+  actionTopRoi: KeypointPriorityRow[];
+  /** 当前蓝图匹配的考情预设 ID */
+  activePresetId: ExamPresetId | null;
   /** Top1 缺失时总览「今天先做」的回退场次 */
   latestIncomplete: RecentSessionRow | null;
   recentSessions: RecentSessionRow[];
@@ -128,8 +133,10 @@ export function readOverview(
   }
 
   let dataAnalysisPaceRatio: number | null = null;
+  let activePresetId: ExamPresetId | null = null;
   try {
     const preset = resolveExamPresetByName(presetName);
+    activePresetId = preset.id;
     const speed = getSpeedSummary(db, "last60");
     const da = speed.modules.find((m) => m.module === "资料分析");
     const budget = getModuleSpeedBudgetSec("资料分析", preset);
@@ -182,6 +189,8 @@ export function readOverview(
             accuracy: window.summary.accuracy,
           },
     topRoi: getTopRoi(db, 5),
+    actionTopRoi: getTopRoi(db, 15),
+    activePresetId,
     latestIncomplete: readLatestIncompleteSession(db),
     recentSessions: getRecentSessions(db, 5),
     reportSnapshotAt: meta.reportSnapshotAt,

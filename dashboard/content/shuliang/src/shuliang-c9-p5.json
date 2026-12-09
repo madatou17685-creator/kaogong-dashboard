@@ -1,0 +1,1236 @@
+{
+  "id": "shuliang-c9-p5",
+  "nodeId": "shuliang-shuliang-c9-p5",
+  "title": "课后作业：排列组合（一）综合练习（15 题）",
+  "subtitle": "第 9 讲 · 课后作业（15 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习九——排列组合（一）》全部 15 道课后强化题，覆盖分类分步、捆绑（不在边上）、平均分组消序、几何选点去共线、双约束反面容斥及圆桌插空排列。"
+      }
+    ],
+    [
+      {
+        "text": "第 9 题 9 点射线几何三角形已配套生成无剧透矢量图；第 11 题已将原稿错别字「已」校正为「己」。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c9-p5-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c9-p5-b2"
+      },
+      {
+        "id": "shuliang-c9-p5-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c9-p5-q01"
+      },
+      {
+        "id": "shuliang-c9-p5-nav-q9",
+        "label": "第 9 题",
+        "targetBlockId": "shuliang-c9-p5-q09"
+      },
+      {
+        "id": "shuliang-c9-p5-nav-q15",
+        "label": "第 15 题",
+        "targetBlockId": "shuliang-c9-p5-q15"
+      },
+      {
+        "id": "shuliang-c9-p5-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c9-p5-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c9-p5-b1",
+      "type": "section-heading",
+      "title": "一、第 9 讲课后作业概览（共 15 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c9-p5-b2",
+      "type": "key-point",
+      "title": "第 9 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "捆绑与反面并重",
+          "content": [
+            {
+              "text": "「两人在一起且不在边上」：捆成 1 个大元素后，先排位置（或总排−在边上），千万别漏乘内部 A(2,2)。"
+            }
+          ]
+        },
+        {
+          "label": "平均分组要除 A(k,k)",
+          "content": [
+            {
+              "text": "仅单纯分堆且各堆人数相等时（如 10 人均分两队对抗赛 C(10,5)/2），不带定向标号就要除以组数阶乘。"
+            }
+          ]
+        },
+        {
+          "label": "反面容斥求双约束",
+          "content": [
+            {
+              "text": "若「满足条件 A」和「满足条件 B」的正面分类很乱，直接用 全情况 − 违A − 违B + (违A且违B) 一步出数。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c9-p5-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–15 题）",
+      "subtitle": "全部 15 道选择题源自《第 9 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c9-p5-q01",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 1 题",
+      "title": "中国队员领滑位置排法：分类/反面/概率三解",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "reviewOf": "shuliang-c12-p4-q01",
+      "stem": "冬奥会短道速滑比赛，有 3 个国家 4 名运动员参加比赛，其中 2 名中国运动员，已知中国运动员始终处于领滑位置，则运动员的排序共有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12 种"
+            }
+          ],
+          "note": "第一位（领滑）从 2 名中国队员中挑 1 个（2 种），余 3 个位全排列 A(3,3)=6 → 2×6=12 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "16 种"
+            }
+          ],
+          "note": "计数错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "18 种"
+            }
+          ],
+          "note": "算成 3×6。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20 种"
+            }
+          ],
+          "note": "计数错误。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：领滑位置唯一（第 1 位）必须是 2 名中国运动员之一，其余 3 人随便排（或用概率思想：总排 24 种，中国人领滑占 2/4=1/2 即 12 种）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(2,1) × A(3,3) = 2 × 6 = 12 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：总人数共 4 人，别受「3 个国家」影响乱算成 3 人。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q02",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 2 题",
+      "title": "同类书籍捆绑：3 类捆绑内部各全排",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "现有 2 本艺术类、3 本教育类和 4 本医药类书籍需要并排放到同一层书架上，要求同类书籍必须放在一起。问共有多少种可能的放置方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "只算了 4!=24。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "288"
+            }
+          ],
+          "note": "漏算了一类的内部排序（比如 6×2×24=288）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1728"
+            }
+          ],
+          "note": "分 3 大捆先排 A(3,3)=6，乘以三捆内部全排 A(2,2)×A(3,3)×A(4,4)=2×6×24 → 6×288=1728 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6912"
+            }
+          ],
+          "note": "乘成了 24×288。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同类别的所有书都互不相同，捆绑后既有「大捆之间 A(3,3)」，又有「每捆各自内部排序」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A(3,3) × A(2,2) × A(3,3) × A(4,4) = 6 × 2 × 6 × 24 = 1728 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：2 本、3 本、4 本的内部排列都要乘上，别漏掉其中一个 A(3,3)。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q03",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 3 题",
+      "title": "师生站排：2 师捆绑且不在两端",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "3 名学生和 2 名老师站成一排照相，2 名老师必须站在一起且不在边上的不同排法共有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12 种"
+            }
+          ],
+          "note": "忘了 2 名老师之间的内部排序 A(2,2)。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "24 种"
+            }
+          ],
+          "note": "捆 2 师成 1 个大元素，共 4 个对象排一列：大元素不能在首尾，有中间 2 个位置选 × 3 学生全排 6 = 12 种，再乘老师内部 A(2,2)=2 → 24 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "36 种"
+            }
+          ],
+          "note": "错按插空 3×12 算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "48 种"
+            }
+          ],
+          "note": "没有排除老师在边上的情况（A(4,4)×A(2,2)=48）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先捆绑 2 名老师为 1 块，总计 4 个位置，但老师块不能坐两端（只能坐第 2 或第 3 位，共 2 种），最后乘内部顺序。"
+          }
+        ],
+        [
+          {
+            "text": "列式：2（老师块中间两选位）× A(3,3)（3 生全排）× A(2,2)（2 师互换） = 2×6×2 = 24 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A 选项 12 是漏乘师内 A(2,2)，D 选项 48 是忘了剔除两端站位。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q04",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 4 题",
+      "title": "先选基站地点再分包三个施工队：C·A 分步乘",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "A、B、C 三个社区需要建设若干个 5G 基站，三个社区可供选择的建设基站地点分别有 2 个、4 个、5 个，现从 A、B、C 三个社区分别选取 1、2、3 个地点随机分配给甲、乙、丙三个施工队进行建设，要求每个施工队只能承接一个社区，则承建方式有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "720 种"
+            }
+          ],
+          "note": "选址：C(2,1)×C(4,2)×C(5,3)=2×6×10=120；再把 A、B、C 三个社区的包随机配给甲乙丙 3 队：A(3,3)=6 → 120×6=720 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "480 种"
+            }
+          ],
+          "note": "选址算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "360 种"
+            }
+          ],
+          "note": "只乘了 3 而不是 A(3,3)=6。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "120 种"
+            }
+          ],
+          "note": "仅算了选址组合 120 种，忘了分配给 3 个不同施工队。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：分两步走：① 先各自选好建设点（不涉及队名，用 C）；② 再把 3 个社区整体分包给甲、乙、丙（用 A(3,3)）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(2,1) × C(4,2) × C(5,3) × A(3,3) = 2 × 6 × 10 × 6 = 720 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 120 忘记最后分配给三个工程队的 A(3,3)=6。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q05",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 5 题",
+      "title": "6 人分两不同会场（每场 ≥2 人）：4+2 与 3+3 分类",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小王等 6 名学生参与了某展览会志愿者活动。他们被安排到两个不同的会场服务。如果要求每个会场都至少有 2 名志愿者，则对小王等人共有（ ）种不同的安排方式。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "仅算了 3+3 分法。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "仅算了 4+2 分法。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "4+2 型：哪 1 个场分 4 人（C(2,1)=2）× 选 4 人 C(6,4)=15 → 30 种；3+3 型：直接挑去甲场 3 人 C(6,3)=20（其余自动去乙场，不用×2 也不用÷2）→ 共 30+20=50 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "360"
+            }
+          ],
+          "note": "重复或错按排列算。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：6 拆成均不小于 2 的两数只有「4+2」和「3+3」，由于两个会场是不同的（「定向分配」），3+3 时直接 C(6,3) 即可！"
+          }
+        ],
+        [
+          {
+            "text": "列式：4+2 型 = C(2,1)×C(6,4) = 2×15 = 30；3+3 型 = C(6,3) = 20 → 合计 30+20=50 种（也可反面算 2⁶ − 2×1 − 2×6 = 64−14=50）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：3+3 去两「不同会场」不是无标号分堆，千万别再 ÷2（否则变成 10）；反面算 2⁶−2−12=50 极快且不容易错！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q06",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 6 题",
+      "title": "三科室抽 2 人不同科室：正面分类或反面",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "单位 3 个科室分别有 7 名、9 名和 6 名职工。现抽调 2 名来自不同科室的职工参加调研活动，问有多少种不同的挑选方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "146"
+            }
+          ],
+          "note": "计算出错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "159"
+            }
+          ],
+          "note": "7×9 + 7×6 + 9×6 = 63 + 42 + 54 = 159 种（或反面 C(22,2)−C(7,2)−C(9,2)−C(6,2)=231−21−36−15=159）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "179"
+            }
+          ],
+          "note": "加法错加 20。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "286"
+            }
+          ],
+          "note": "按 C(22,2) 多算（实为 231）或乱数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：选出不同两科室的 2 人，正面只有三类组合：AB、AC、BC。"
+          }
+        ],
+        [
+          {
+            "text": "列式：7×9 + 7×6 + 9×6 = 63 + 42 + 54 = 159 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：两类选 1 个即直接乘，不用再除 2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q07",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 7 题",
+      "title": "选 3 人培训：业务人数 ≥ 非业务人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某单位有职工 15 人，其中业务人员 9 人。现要从整个单位选出 3 人参加培训，要求其中业务人员的人数不少于非业务人员的人数。问有多少种不同的选人方法：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "156"
+            }
+          ],
+          "note": "仅算了一种情况或少算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "216"
+            }
+          ],
+          "note": "216 仅是「2 业务+1 非业务」一种情形（C(9,2)C(6,1)=216），漏了「3 业务」。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "240"
+            }
+          ],
+          "note": "计算误差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "300"
+            }
+          ],
+          "note": "非业务共 6 人，满足「业务≥非业务」有 3 业+0 非（C(9,3)=84）和 2 业+1 非（C(9,2)×C(6,1)=36×6=216）→ 84+216=300 种。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：选 3 人中「业务 ≥ 非业务」等同于业务人员数为「3 名」或「2 名」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(9,3) + C(9,2)×C(6,1) = 84 + 36×6 = 84 + 216 = 300 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：B 选项 216 漏了全选 3 名业务人员的情形（84）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q08",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 8 题",
+      "title": "国内外媒体交叉提问：中间固定插两头",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "世界非物质文化遗产高峰论坛召开记者会，共有 10 家国内媒体和 4 家国外媒体参加。组委会从中选出 3 家媒体回答他们的问题，要求这 3 家媒体中既有国内媒体又有国外媒体，且国内外媒体交叉提问，则不同的提问方式有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "240 种"
+            }
+          ],
+          "note": "漏乘两端同性质 2 家的前后顺序 A(2,2)。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "360 种"
+            }
+          ],
+          "note": "组合数算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "480 种"
+            }
+          ],
+          "note": "3 家含两类即 2+1 组合：单独那类只能放中间交叉（外-内-外 或 内-外-内），选出人数为 C(10,2)C(4,1)+C(10,1)C(4,2)=180+60=240，再给两端的 2 家排序 ×A(2,2) → 480 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1440 种"
+            }
+          ],
+          "note": "误乘了 A(3,3)=6 而不是 A(2,2)=2（导致非交叉情况如 内-内-外 也被算进去了）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：3 家既有内又有外，必为「2+1」；且要「交叉提问」，那么孤立的那 1 家必须钉在正中间（例如 内-外-内），只有两端那 2 家可互换顺序！"
+          }
+        ],
+        [
+          {
+            "text": "列式：(C(10,2)×C(4,1) + C(10,1)×C(4,2)) × A(2,2) = (45×4 + 10×6) × 2 = 240 × 2 = 480 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 1440 是乘成了全排列 A(3,3)=6，忽略了「交叉提问」对中间位置的约束。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q09",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 9 题",
+      "title": "9 个点选 3 点组成三角形：去共线三点",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "以图中 9 个点中的 3 个为顶点，可画出多少个不同的三角形？（ ）",
+      "stemMedia": [
+        {
+          "src": "assets/48020f2d49fc83ec59f2838cdbf208e27a7bc102bb5257695fdf82f0a0f5860c.svg",
+          "alt": "同一顶点引出两条射线，每条射线上各有 4 个其余点，合计 9 个点",
+          "width": 260,
+          "height": 165
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "84"
+            }
+          ],
+          "note": "未剔除共线的三点（C(9,3)=84）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "80"
+            }
+          ],
+          "note": "剔除了不够多的共线情况。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "64"
+            }
+          ],
+          "note": "两射线每条各含 5 个共线点，去共线：C(9,3) − 2×C(5,3) = 84 − 2×10 = 64 个。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "错按 C(5,3) 之外多减了。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：任意不共线 3 点必成三角形；图上两条射线各自有「顶点+其余 4 点 = 5 点共线」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总选法 C(9,3)=84，减去两条 5 点线上的无效 3 点组 2×C(5,3)=20 → 84−20=64 个三角形。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：顶角那个公共点同时在两条射线上（共占两条），但两条线并无共同的 3 点组，直接减去两个 C(5,3) 即可，不会减重。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q10",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 10 题",
+      "title": "5 天值班两受限：反面容斥 A55 − 2×A44 + A33",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某单位有老陶和小刘等 5 名工作人员，需安排在星期一至星期五的中午值班，每人一次，若老陶星期一外出开会不能排，小刘有其他的事不能排在星期五，则不同的排法共有多少种：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "排法算少。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "48"
+            }
+          ],
+          "note": "只减了单边且错了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "78"
+            }
+          ],
+          "note": "反面容斥：全排 A(5,5)=120 − 老陶在周一 A(4,4)=24 − 小刘在周五 A(4,4)=24 + 两事同时发生 A(3,3)=6 = 78 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "96"
+            }
+          ],
+          "note": "忘了加回 A(3,3)（120−48=72）或只算单限制 A(5,5)−A(4,4)=96。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两项独立「不能去」限制，正面要讨论小刘去不去周一很啰嗦，直接「全排 − 违甲 − 违乙 + 两违同发」！"
+          }
+        ],
+        [
+          {
+            "text": "列式：120 − 24 − 24 + 6 = 78 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 96 只扣了一个人的限制；记得同时违规被多扣了一次须 +A(3,3)=6。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q11",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 11 题",
+      "title": "6 名专家均分 2 组且三技能全覆盖：反面去 2 种",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某县通过发展旅游业来实现乡村振兴引进了甲、乙、丙、丁、戊和己 6 名专家。其中甲、乙、丙是环境保护专家，丁、戊、己是旅游行业专家，甲、丁、戊熟悉社交媒体宣传。现要将 6 名专家平均分成 2 个小组，每个小组都要有环境保护专家、旅游行业专家和熟悉社交媒体宣传的人，问有多少种不同的分组方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "计数错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "忘了均分除 2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "容斥重减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "6 人平均分 2 组无组号=C(6,3)/2=10 种；违规即 3 同类抱一团：环保抱团(甲乙丙|丁戊己)、旅游抱团(同一分法！重合 1 次)、社媒抱团(甲丁戊|乙丙己)，反面仅 2 种 → 10−2=8 种。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：6 人无区别平均分两组一共才 C(6,3)÷2=10 种分法！且每种专家都刚好 3 人，唯一可能出错的只有「同类 3 人刚好分到同一组」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总均分=10 种；反面违规：环保全一团（即 {甲乙丙}{丁戊己}）、旅游全一团（恰同是 {丁戊己}{甲乙丙}）、社媒全一团（{甲丁戊}{乙丙己}），去重后反面共 2 种 → 10 − 2 = 8 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：环保三人抱团自动造成旅游三人抱团，这 1 种分组不能扣两次（若扣成 10−3=7 甚至算错无答案）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q12",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 12 题",
+      "title": "选 2 男 2 女去 4 乡+两限制：反面容斥",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某农科院准备挑选 2 男 2 女 4 名科技人员分别去市郊的甲乙丙丁 4 个乡参加科技支农工作，在报名的人员中有 3 男 4 女符合要求，在 4 名女性中有 1 位是农科院的副院长，考虑到工作的具体需要，这名副院长不去甲乡，且去丁乡的是女性。符合条件的选法有（ ）种。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "198"
+            }
+          ],
+          "note": "全情况 C(3,2)C(4,2)A(4,4)=432；减去「副院长去甲」C(3,2)C(3,1)A(3,3)=54，减去「男去丁」C(3,2)C(4,2)C(2,1)A(3,3)=216，加回「副院长去甲且男去丁」C(3,2)C(3,1)C(2,1)A(2,2)=36 → 432−54−216+36=198 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "216"
+            }
+          ],
+          "note": "216 仅是半成品反面数（或只减了一半）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "378"
+            }
+          ],
+          "note": "漏减「男去丁」只减了 54（432−54=378）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "432"
+            }
+          ],
+          "note": "432 仅是毫无限制的总选排数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两项限制各自牵扯「是否选了副院长」和「丁乡性别」，正面拆太多层，反面容斥四个数字均极规整。"
+          }
+        ],
+        [
+          {
+            "text": "列式：① 无限制：C(3,2)C(4,2)A(4,4)=3×6×24=432；② 副院长入选且去甲：男 C(3,2) 另女 C(3,1) 余 3 乡排 A(3,3) = 54；③ 男去丁乡：C(3,2)C(4,2)×C(2,1)A(3,3)=216（正面按去丁女=1/2 即同得 216）；④ 副院长去甲且男去丁：3×3×2×2=36。合计 432−54−216+36=198 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：正面直接先让丁选女、再分类看是否选入副院长（选女 216 再减副院长去甲？算：总去丁女 216，其中副院长入选且去甲时，若副院长在 4 人内但丁去另一女=C(3,2)×[1×C(3,1)×1×A(2,2)]? 来验：3×3×1×2=18！216−18=198！正面也一秒算通！）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q13",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 13 题",
+      "title": "10 人平均分两组对抗：C(10,5)/2 = 126",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "将 10 名运动员平均分成两组进行对抗赛，问有多少种不同的分法：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "120"
+            }
+          ],
+          "note": "算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "126"
+            }
+          ],
+          "note": "两组人数同为 5 且无队名区别（均分消重），分法=C(10,5) ÷ A(2,2) = 252 ÷ 2 = 126 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "240"
+            }
+          ],
+          "note": "错算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "252"
+            }
+          ],
+          "note": "252 未除以 A(2,2)=2（直接选 C(10,5) 把甲乙分组对称算重了一倍）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：均分 2 组且两组没有任何区分名称（只做对抗赛），必然存在对称重复（{A组}{B组} 与 {B组}{A组} 是同一种分法），须除以 A(2,2)=2！"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(10,5) ÷ 2 = 252 ÷ 2 = 126 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 252 就是平均分堆忘记除组数阶乘的最常见失分点。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q14",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 14 题",
+      "title": "8 人报告顺序：先排受限的王、张李、赵",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "有 8 人要在某学术报告会上作报告，其中张和李希望被安排在前三个作报告，王希望最后一个作报告，赵不希望在前三个作报告，其余 4 人没有要求。如果安排作报告顺序时要满足所有人的要求，则共有多少种可能的报告序列？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "441"
+            }
+          ],
+          "note": "21²（没理）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "484"
+            }
+          ],
+          "note": "22²。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "529"
+            }
+          ],
+          "note": "23²。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "576"
+            }
+          ],
+          "note": "先安有条件的：王固定第 8 位（1 种）；张、李挑前 3 位中的 2 位排 A(3,2)=6 种；赵只能在 4–7 位挑 1 位 C(4,1)=4 种；其余 4 人全排 4 位 A(4,4)=24 → 1×6×4×24=576 种。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：条件全是正面直接限定位置互不打架，按限制从强到弱顺次填位即可！"
+          }
+        ],
+        [
+          {
+            "text": "列式：王在末位（1）× 张李在前三（A(3,2)=6）× 赵在 4–7 位（C(4,1)=4）× 其余 4 人（A(4,4)=24）= 576 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：王已经占掉第 8 位，所以赵「不在前三位」只剩第 4–7 位共 4 个空可选（不是 5 个空）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-q15",
+      "type": "example-reveal",
+      "source": "第 9 讲课后作业 · 第 15 题",
+      "title": "6 座圆桌 2 大人 4 小孩：2 大人不相邻",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "两个大人带四个孩子去坐只有六个位置的圆型旋转木马，那么两个大人不相邻的情况数为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "算少了大人与小孩排序。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "按同物处理小孩。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "72"
+            }
+          ],
+          "note": "先定 1 位大人为起点消去旋转（6 人圆排共 5!=120），另 1 大人不能邻即不能在首尾，有中间 3 个位置可选（3 种），其余 4 孩全排 24 → 3×24=72 种（或 120−A(4,4)A(2,2)=120−48=72）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "108"
+            }
+          ],
+          "note": "算错捆绑扣减。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：圆桌环形排列（除 n 倍即 n 个固定 1 人消旋转），先让 1 号大人入座剪开圆圈成 5 座直排，另 1 大人避开最左最右两邻位即可。"
+          }
+        ],
+        [
+          {
+            "text": "列式：方法一（拉直法）：2 号大人挑中间 3 位（C(3,1)=3）× 4 孩子全排（A(4,4)=24）= 72 种。方法二（反面捆绑）：A(5,5)−A(4,4)×A(2,2)=120−48=72 种。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：环形排列 6 人全部不同时总排数是 (6−1)!=120，千万别算成 720 或忘记 4 个孩子本身各不相同要全排 A(4,4)。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p5-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "第 5 题 6 人分两个不同会场（4+2 与 3+3）：4+2 不对等还需选哪 4 人去哪场（×2），而 3+3 人数相等直接 C(6,3) 就是全部（不再×2 也不是÷2，因为两场本来就是不同的会场！）。"
+          }
+        ],
+        [
+          {
+            "text": "第 15 题两个大人坐在 6 人圆桌不相邻，按「1 大人固定拉直」或「A(5,5) − 捆绑 A(4,4)A(2,2)」皆得 72 种。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c9-p5-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 9 讲课后强化（共 15 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第十讲：排列组合（二）",
+          "targetPageId": "shuliang-c10-p1"
+        }
+      ]
+    }
+  ]
+}

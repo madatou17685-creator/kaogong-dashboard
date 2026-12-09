@@ -54,6 +54,7 @@ export function useShenlunWorkspace(input: {
     useState<ShenlunPaperSessionRecord | null>(initial.activePaperSession);
   const [saveState, setSaveState] = useState<SaveIndicator>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
+  const activePaperSessionId = activePaperSession?.id ?? null;
 
   const pendingDraftRef = useRef<{
     answerText: string;
@@ -81,7 +82,7 @@ export function useShenlunWorkspace(input: {
         action: "saveDraft",
         questionKey,
         paperId,
-        paperSessionId: activePaperSession?.id ?? null,
+        paperSessionId: activePaperSessionId,
         questionHash,
         rubricVersion,
         ...payload,
@@ -100,7 +101,7 @@ export function useShenlunWorkspace(input: {
       setSaveState("error");
       setSaveError(err instanceof Error ? err.message : "草稿保存失败");
     }
-  }, [activePaperSession?.id, paperId, questionHash, questionKey, rubricVersion]);
+  }, [activePaperSessionId, paperId, questionHash, questionKey, rubricVersion]);
 
   useEffect(() => {
     flushDraftRef.current = flushDraft;
@@ -174,7 +175,7 @@ export function useShenlunWorkspace(input: {
             action: "submitAttempt",
             questionKey,
             paperId,
-            paperSessionId: activePaperSession?.id ?? null,
+            paperSessionId: activePaperSessionId,
             questionHash,
             rubricVersion,
             ...payload,
@@ -198,7 +199,7 @@ export function useShenlunWorkspace(input: {
         return null;
       }
     },
-    [activePaperSession?.id, paperId, questionHash, questionKey, rubricVersion],
+    [activePaperSessionId, paperId, questionHash, questionKey, rubricVersion],
   );
 
   const upsertReview = useCallback(

@@ -1,0 +1,1027 @@
+{
+  "id": "shuliang-c19-p6",
+  "nodeId": "shuliang-shuliang-c19-p6",
+  "title": "广东真题 · 排列组合与概率（10 题）",
+  "subtitle": "第 19 章 · 广东高频模型 6（2022–2026 共 10 题）",
+  "examTag": "guangdong",
+  "examTagLabel": "广东真题",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录近 5 年广东省考排列组合与概率真题共 10 题，覆盖插空法、多面手分类、限额组合、古典概率、全概率与逆向 1−P。"
+      }
+    ],
+    [
+      {
+        "text": "广东排组概率既有 15 秒秒杀的基础组合，也有多步构造的概率难题（如 2025-45），适合用来训练考场分类与取舍手感。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c19-p6-nav-kp",
+        "label": "广东考情抓手",
+        "targetBlockId": "shuliang-c19-p6-b2"
+      },
+      {
+        "id": "shuliang-c19-p6-nav-cta",
+        "label": "回看小P方法",
+        "targetBlockId": "shuliang-c19-p6-b3"
+      },
+      {
+        "id": "shuliang-c19-p6-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c19-p6-b4"
+      },
+      {
+        "id": "shuliang-c19-p6-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c19-p6-q01"
+      },
+      {
+        "id": "shuliang-c19-p6-nav-qn",
+        "label": "第 10 题",
+        "targetBlockId": "shuliang-c19-p6-q10"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c19-p6-b1",
+      "type": "section-heading",
+      "title": "一、广东近 5 年考情规律与对应小P方法",
+      "subtitle": "先定识别模型与切入抓手，再进入「2 · 盲测练」逐题实测（本区不剧透真题答案）"
+    },
+    {
+      "id": "shuliang-c19-p6-b2",
+      "type": "key-point",
+      "title": "本模型广东高频解题抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "不相邻插空",
+          "content": [
+            {
+              "text": "「至少间隔 1 天」直接等价为不相邻，先排其余元素再插空 C(n+1, k)。"
+            }
+          ]
+        },
+        {
+          "label": "多面手按全能分类",
+          "content": [
+            {
+              "text": "同时具备软硬件能力的多面手人数最少，按多面手的分配方式分类讨论，绝不重漏。"
+            }
+          ]
+        },
+        {
+          "label": "正难则反 1−P",
+          "content": [
+            {
+              "text": "出现「至少」「既有……又有……」先看反面情况有几种，往往反面只有 1 种直接秒杀。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c19-p6-b3",
+      "type": "cta-panel",
+      "title": "前置方法生疏？随时点击回炉对应小P正课",
+      "content": [
+        [
+          {
+            "text": "下面链接直达小P 18 讲中对应的方法页；掌握方法后请点击顶部「2 · 盲测练」开始做本节广东真题。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "回顾小P第 9 讲：排列组合基础",
+          "targetPageId": "shuliang-c9-p1"
+        },
+        {
+          "label": "回顾小P第 10 讲：插空法",
+          "targetPageId": "shuliang-c10-p1"
+        },
+        {
+          "label": "回顾小P第 12 讲：古典与逆向概率",
+          "targetPageId": "shuliang-c12-p1"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c19-p6-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "广东考场易错点提醒",
+      "content": [
+        [
+          {
+            "text": "写组合数乘法时注意区分「不同主体分堆（需分配/排列）」与「同主体选人（只用 C）」；遇到复杂概率算超 1 分钟果断先估区间或跳过。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c19-p6-b5",
+      "type": "section-heading",
+      "title": "二、广东真题盲测练（共 10 题）",
+      "subtitle": "已剥离原稿答案剧透，全部 4 选项并附逐题复算解析与小P方法回链"
+    },
+    {
+      "id": "shuliang-c19-p6-q01",
+      "type": "example-reveal",
+      "source": "2026 广东省考 · 第 40 题",
+      "title": "全概率计算雨季拥堵平均概率",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2026,
+      "examPaper": "2026",
+      "recognitionCategoryKey": "sl-prob",
+      "relatedLessonId": "shuliang-c12-p3",
+      "relatedMethodLabel": "第十二讲 · 条件概率与分步相加",
+      "stem": "雨季期间，某市单日的暴雨发生率为 30%，暴雨出现时当地市区主干道拥堵的概率为 70%，其余时间拥堵的概率为 20%，则雨季期间当地市区主干道拥堵的平均概率为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "25%"
+            }
+          ],
+          "note": "混淆了权重或少算了非暴雨时段。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "35%"
+            }
+          ],
+          "note": "下暴雨时拥堵 + 不下暴雨时拥堵 = 30%×70% + (1−30%)×20% = 21% + 14% = 35%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "45%"
+            }
+          ],
+          "note": "直接算术平均 (70%+20%)÷2 = 45%，忽略了 30% 与 70% 的权重。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "55%"
+            }
+          ],
+          "note": "加错权重。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：把单日分为互斥完备的两种情况：「下暴雨(30%)」与「不下暴雨(70%)」，分类相加。"
+          }
+        ],
+        [
+          {
+            "text": "列式：30% × 70% + (1 − 30%) × 20% = 21% + 14% = 35%。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q01-fupan",
+          "title": "广东真题复盘索引（2026 广东省考 · 第 40 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十二讲 · 条件概率与分步相加。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q02",
+      "type": "example-reveal",
+      "source": "2026 广东省考 · 第 42 题",
+      "title": "7 天选 3 天不相邻（插空法秒杀）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2026,
+      "examPaper": "2026",
+      "recognitionCategoryKey": "sl-perm",
+      "relatedLessonId": "shuliang-c10-p1",
+      "relatedMethodLabel": "第十讲 · 插空法",
+      "stem": "某街道计划在本周的周一至周日中选取 3 天开展社区活动。如果要求每次活动之间至少间隔 1 天，则可行的活动时间安排有（ ）种。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "漏枚举情况。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "未用插空法枚举遗漏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "至少间隔 1 天即 3 个活动日互不相邻：先把其余 4 天排好形成 5 个空位，插入 3 天即 C(5,3)=10 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "15"
+            }
+          ],
+          "note": "算成了 C(6,2) 或多计了相邻情况。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「至少间隔 1 天」=「活动日不能相邻」，标准不相邻模型直接插空法。"
+          }
+        ],
+        [
+          {
+            "text": "列式：7 天中去掉 3 天活动，剩 4 个休息日形成 4 + 1 = 5 个空位，选 3 个空插入活动日，共 C(5,3) = 10 种。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q02-fupan",
+          "title": "广东真题复盘索引（2026 广东省考 · 第 42 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十讲 · 插空法。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q03",
+      "type": "example-reveal",
+      "source": "2025 广东省考 · 第 42 题",
+      "title": "多面手分配两支技术团队（分类讨论）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2025,
+      "examPaper": "2025",
+      "recognitionCategoryKey": "sl-perm",
+      "relatedLessonId": "shuliang-c11-p1",
+      "relatedMethodLabel": "第十一讲 · 多面手问题",
+      "stem": "某企业技术部门有 7 名员工，其中，有 3 人只能提供软件支持，有 2 人只能提供硬件支持，另外 2 人能同时提供软、硬件支持。现该部门向甲、乙两个客户派驻技术团队，要求每个团队中正好有 2 人能提供软件支持、2 人能提供硬件支持。则不同的派驻方式共有（ ）种。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "分两类（按 2 名多面手如何分配）：①每队各分 1 名多面手，甲队 C(2,1)×C(3,1)×C(2,1)=12，乙队 C(2,1)=2，共 24 种；②2 名多面手同去一队(去甲或乙 2 种)，另一队需纯 2 软+纯 2 硬即 C(3,2)×C(2,2)=3 种，共 6 种。合计 24+6=30 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "42"
+            }
+          ],
+          "note": "第二类重复排列了全能人员内部顺序。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "70"
+            }
+          ],
+          "note": "忽略了「正好 2 人软、2 人硬」的精确限制。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "144"
+            }
+          ],
+          "note": "把不同队员与队名全排列导致大量重复。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：多面手问题固定切入点——按多面手（全能 2 人）如何分配分类！"
+          }
+        ],
+        [
+          {
+            "text": "分类计算：① 甲乙各去 1 名全能：甲队从 2 全能选 1、3 软选 1、2 硬选 1（2×3×2=12 种），乙队剩 1 全能 1 硬确定，只需从剩 2 软选 1（2 种），共 12×2 = 24 种。"
+          }
+        ],
+        [
+          {
+            "text": "② 2 名全能同去一队：去甲或乙有 2 种选法，该队已凑齐 2 软 2 硬；另一队需纯 2 软+纯 2 硬，共 C(3,2)×C(2,2) = 3 种，共 2×3 = 6 种。合计 24 + 6 = 30 种。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q03-fupan",
+          "title": "广东真题复盘索引（2025 广东省考 · 第 42 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十一讲 · 多面手问题。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q04",
+      "type": "example-reveal",
+      "source": "2025 广东省考 · 第 45 题",
+      "title": "3 人抽题有且仅有 1 题无人抽到（古典概率）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2025,
+      "examPaper": "2025",
+      "recognitionCategoryKey": "sl-prob",
+      "relatedLessonId": "shuliang-c12-p4",
+      "relatedMethodLabel": "第十二讲 · 概率与排列组合",
+      "stem": "3 名求职者参加某企业的面试，每人在 6 道面试题中随机抽取 2 道题作答，则有且仅有 1 道题没有被任何人抽到的概率（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "不到 20%"
+            }
+          ],
+          "note": "误漏了 C(5,1) 或把 2 人抽同一题当成有序。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "在 20% 到 25% 之间"
+            }
+          ],
+          "note": "重复题排序漏乘 A(4,2)。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "在 25% 到 30% 之间"
+            }
+          ],
+          "note": "估算分子分母失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "超过 30%"
+            }
+          ],
+          "note": "总情况=C(6,2)³=15³=3375；满足条件即选 1 题没人抽 C(6,1)=6，余 5 题被 6 次抽取全覆盖（恰 1 题被抽 2 次，余 4 题各 1 次）：C(5,1)×C(3,2)×A(4,2)=5×3×12=180，分子=6×180=1080，概率 1080/3375=32% > 30%。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：3 人各抽 2 题（每人 C(6,2)=15 种），总样本空间 = 15³ = 3375。"
+          }
+        ],
+        [
+          {
+            "text": "分子精准构造：「有且仅有 1 题无人抽到」=「选 1 题轮空（C(6,1)=6），余下 5 题被 6 次抽取全覆盖」——即恰有 1 题被 2 人抽到，其余 4 题各被 1 人抽到："
+          }
+        ],
+        [
+          {
+            "text": "① 选出被抽 2 次的题 C(5,1)=5；② 选出抽到此题的 2 人 C(3,2)=3；③ 该 2 人各还缺 1 题，从余 4 题选 2 题排列 A(4,2)=12，第 3 人取最后 2 题。分子 = 6×5×3×12 = 1080，概率 = 1080÷3375 = 32%（超过 30%）。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q04-fupan",
+          "title": "广东真题复盘索引（2025 广东省考 · 第 45 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十二讲 · 概率与排列组合。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q05",
+      "type": "example-reveal",
+      "source": "2024 广东省考 · 第 41 题",
+      "title": "选派支教女生不少于 2 名（分类组合）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2024,
+      "examPaper": "2024",
+      "recognitionCategoryKey": "sl-perm",
+      "relatedLessonId": "shuliang-c9-p1",
+      "relatedMethodLabel": "第九讲 · 基础组合计数",
+      "stem": "某高校中文系计划从 3 名男生和 3 名女生中选派 4 名学生参加暑期支教活动。如果选派的女生不少于 2 名，则选派方案共有（ ）种。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "错将组合数当成 1+3=4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "漏算了 3 女 1 男或 2 女 2 男的乘积。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "女生不少于 2 名分两类：2女2男 C(3,2)×C(3,2)=9 种；3女1男 C(3,3)×C(3,1)=3 种。合计 9+3=12 种（或总 C(6,4)−3男1女=15−3=12）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "16"
+            }
+          ],
+          "note": "总选法 C(6,4)=15 种，16 已超全部组合数！",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总选法才 C(6,4)=15 种，直接反面排除「1女3男」C(3,1)×C(3,3)=3 种最省事！"
+          }
+        ],
+        [
+          {
+            "text": "秒杀：15 − 3 = 12 种（正面分类：9 + 3 = 12 种）。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q05-fupan",
+          "title": "广东真题复盘索引（2024 广东省考 · 第 41 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第九讲 · 基础组合计数。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q06",
+      "type": "example-reveal",
+      "source": "2023 广东省考（乡镇卷） · 第 44 题",
+      "title": "4 荤 3 素选 2 荤 2 素盒饭组合",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2023,
+      "examPaper": "2023 乡镇卷",
+      "recognitionCategoryKey": "sl-perm",
+      "relatedLessonId": "shuliang-c9-p1",
+      "relatedMethodLabel": "第九讲 · 乘法原理与组合",
+      "stem": "某公司向餐馆订购盒饭，要求每份盒饭包含 2 种荤菜、2 种素菜。如果餐馆共准备了 4 种荤菜和 3 种素菜，则最多有（ ）种盒饭。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "只算了 C(4,2)=6，忘记乘素菜 C(3,2)。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "误算 C(4,2)=4 或相加。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "分步相乘：C(4,2) × C(3,2) = 6 × 3 = 18 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "误用了排列数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：分步完成，荤菜选 2 种 × 素菜选 2 种。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(4,2) × C(3,2) = 6 × 3 = 18 种。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q06-fupan",
+          "title": "广东真题复盘索引（2023 广东省考（乡镇卷） · 第 44 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第九讲 · 乘法原理与组合。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q07",
+      "type": "example-reveal",
+      "source": "2023 广东省考（县级卷） · 第 39 题",
+      "title": "6 荤 4 素选 2 荤 2 素盒饭组合",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2023,
+      "examPaper": "2023 县级卷",
+      "recognitionCategoryKey": "sl-perm",
+      "relatedLessonId": "shuliang-c9-p1",
+      "relatedMethodLabel": "第九讲 · 乘法原理与组合",
+      "stem": "某公司向餐馆订购盒饭，要求每份盒饭包含 2 种荤菜、2 种素菜。如果餐馆共准备了 6 种荤菜和 4 种素菜，则最多有（ ）种盒饭。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "42"
+            }
+          ],
+          "note": "组合数计算错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "误把 C(4,2) 算成 4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "72"
+            }
+          ],
+          "note": "误把 C(6,2) 算成 12。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "90"
+            }
+          ],
+          "note": "分步相乘：C(6,2) × C(4,2) = 15 × 6 = 90 种。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：2023 乡镇卷同母题不同数字版，分步相乘即可。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(6,2) × C(4,2) = 15 × 6 = 90 种。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q07-fupan",
+          "title": "广东真题复盘索引（2023 广东省考（县级卷） · 第 39 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第九讲 · 乘法原理与组合。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q08",
+      "type": "example-reveal",
+      "source": "2022 广东省考（乡镇卷） · 第 36 题",
+      "title": "5 选 2 全来自人事部（古典概率）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2022,
+      "examPaper": "2022 乡镇卷",
+      "recognitionCategoryKey": "sl-prob",
+      "relatedLessonId": "shuliang-c12-p1",
+      "relatedMethodLabel": "第十二讲 · 古典概率",
+      "stem": "某单位计划从行政部的 2 名员工和人事部的 3 名员工中，随机选择 2 人去参加在职培训，则选出的 2 人都来自人事部的概率是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ],
+          "note": "误算 C(3,2)=1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20%"
+            }
+          ],
+          "note": "误用 2÷10。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "30%"
+            }
+          ],
+          "note": "满足数 C(3,2)=3，总情况 C(5,2)=10，概率=3/10=30%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "40%"
+            }
+          ],
+          "note": "误算 C(3,2)=4。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：古典概率 = 满足情况数 ÷ 总情况数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(3,2) ÷ C(5,2) = 3 ÷ 10 = 30%。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q08-fupan",
+          "title": "广东真题复盘索引（2022 广东省考（乡镇卷） · 第 36 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十二讲 · 古典概率。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q09",
+      "type": "example-reveal",
+      "source": "2022 广东省考（乡镇卷） · 第 42 题",
+      "title": "3 单位共订 12 份报刊（限额枚举分配）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2022,
+      "examPaper": "2022 乡镇卷",
+      "recognitionCategoryKey": "sl-perm",
+      "relatedLessonId": "shuliang-c10-p2",
+      "relatedMethodLabel": "第十讲 · 枚举与同素分堆",
+      "stem": "甲、乙、丙 3 个单位订阅同一款报刊，已知 3 个单位共订了 12 份，其中，每个单位订阅数量不少于 3 份，但不超过 5 份，则这 3 个单位的报刊订阅数量可能有（ ）种组合。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "只算出了无序数字组合 (3,4,5) 和 (4,4,4)，未对不同单位分配排序。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "漏掉了 (4,4,4) 这 1 种情况。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "先列数字拆分：只有 {3,4,5} 与 {4,4,4}。因甲乙丙是不同单位，{3,4,5} 有 A(3,3)=6 种分配，{4,4,4} 有 1 种，共 6+1=7 种。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "多算了非法分配。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：上下限都很窄（3~5 份），直接枚举三数之和为 12 的组合再分配给甲乙丙最稳妥！"
+          }
+        ],
+        [
+          {
+            "text": "枚举：① 数字组 {3, 4, 5}：分配给甲、乙、丙三个不同单位有 A(3,3) = 6 种；② 数字组 {4, 4, 4}：1 种。共 6 + 1 = 7 种。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q09-fupan",
+          "title": "广东真题复盘索引（2022 广东省考（乡镇卷） · 第 42 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十讲 · 枚举与同素分堆。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p6-q10",
+      "type": "example-reveal",
+      "source": "2022 广东省考（县级卷） · 第 35 题",
+      "title": "6 社区抽 3 个既有通过又有不通过（逆向概率）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2022,
+      "examPaper": "2022 县级卷",
+      "recognitionCategoryKey": "sl-prob",
+      "relatedLessonId": "shuliang-c12-p1",
+      "relatedMethodLabel": "第十二讲 · 反面思想求概率",
+      "stem": "某街道对辖内 6 个社区的垃圾分类情况进行考核评估，结果显示，有 2 个社区的垃圾分类考核不通过。如果从 6 个社区中随机抽取 3 个进行现场检查，则抽取的社区中，既有考核通过的又有考核不通过的社区的概率为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1/5"
+            }
+          ],
+          "note": "这是 3 个全通过的反面概率 C(4,3)/C(6,3)=4/20=1/5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1/2"
+            }
+          ],
+          "note": "概率估算失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2/3"
+            }
+          ],
+          "note": "忽略了一正两负的情况。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4/5"
+            }
+          ],
+          "note": "反面只有「3 个全通过」C(4,3)=4 种（因不通过仅 2 个，不可能 3 个全不通过），总 C(6,3)=20 种，所求=1−4/20=4/5。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「既有通过又有不通过」的对立面本来是「全通过」和「全不通过」；因为不通过只有 2 个，不可能抽到 3 个全不通过！所以反面只有「3 个全通过」一种情况。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1 − C(4,3)/C(6,3) = 1 − 4/20 = 4/5（正面验算：(C(4,2)×C(2,1) + C(4,1)×C(2,2)) / C(6,3) = (12+4)/20 = 4/5）。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p6-q10-fupan",
+          "title": "广东真题复盘索引（2022 广东省考（县级卷） · 第 35 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十二讲 · 反面思想求概率。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    }
+  ]
+}

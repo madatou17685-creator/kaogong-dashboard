@@ -47,7 +47,10 @@ export function KeypointDrawerProvider({
   const [openId, setOpenId] = useState<number | null>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const openIdRef = useRef<number | null>(null);
-  openIdRef.current = openId;
+
+  useEffect(() => {
+    openIdRef.current = openId;
+  }, [openId]);
 
   const byId = useMemo(
     () => new Map(items.map((item) => [item.keypointId, item])),
@@ -61,7 +64,8 @@ export function KeypointDrawerProvider({
     if (!raw) return;
     const parsedId = Number(raw);
     if (Number.isInteger(parsedId) && byId.has(parsedId)) {
-      setOpenId(parsedId);
+      const frame = window.requestAnimationFrame(() => setOpenId(parsedId));
+      return () => window.cancelAnimationFrame(frame);
     }
   }, [byId]);
 
@@ -237,7 +241,7 @@ function KeypointDrawerPanel({
         aria-hidden
         onClick={() => ctx?.close()}
         className={cn(
-          "fixed inset-0 z-40 bg-ink/35 transition-opacity duration-200 dark:bg-black/65",
+          "fixed inset-0 z-40 bg-scrim transition-opacity duration-200",
           isOpen
             ? "opacity-100"
             : "pointer-events-none opacity-0",

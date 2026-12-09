@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -14,27 +14,16 @@ import {
   XCircle,
 } from "lucide-react";
 import {
-  SUANSUAN_RUBRIC,
-  SUANSUAN_SECTION_LABELS,
-  SUANSUAN_TYPES,
   SUANSUAN_TYPE_LABELS,
   gradeSuansuanAnswer,
-  suansuanAssignmentLabel,
   suansuanConfigLabel,
   suansuanDrillHref,
   suansuanRubricFor,
-  type SuansuanConfig,
   type SuansuanDraft,
-  type SuansuanGradeResult,
-  type SuansuanQuestion,
-  type SuansuanSection,
   type SuansuanSession,
-  type SuansuanSessionItemStats,
-  type SuansuanType,
 } from "@kg/suansuan";
 import { QuestionCard } from "@/components/suansuan/question-card";
 import { type ScratchStroke } from "@/components/suansuan/scratch-pad";
-import { formatSuansuanDuration } from "@/components/suansuan/duration";
 import {
   SuansuanSummary,
   type SuansuanItemResult,
@@ -44,109 +33,21 @@ import {
   SuansuanStorageErrorBanner,
 } from "@/components/suansuan/storage-status";
 import { useSuansuanStorage } from "@/components/suansuan/use-suansuan-storage";
+import {
+  buildSession,
+  createDraft,
+  createSeed,
+  questionSourceText,
+  type FeedbackState,
+  type Phase,
+  type SuansuanDrillProps,
+} from "@/components/suansuan/suansuan-drill-helpers";
+import {
+  SuansuanElapsedClock,
+  SuansuanRubricTable,
+} from "@/components/suansuan/suansuan-drill-chrome";
 
-/**
- * 速算练习 drill（M20 SS3）
- *
- * phase：gate → answering →（practice: feedback）→ … → finished；
- * 暂停是 answering 的遮罩态。计时用 performance.now()，暂停/切后台冻结。
- * 练习模式即时反馈；计时模式只在汇总显示对错。跳过不计作答。
- * attempt 立即写；session 只在完成时写一次。review 不写 lastConfig。
- */
-
-type Phase = "gate" | "answering" | "feedback" | "paused" | "finished";
-
-const SECTION_ORDER: readonly SuansuanSection[] = [
-  "basic",
-  "divide",
-  "compare",
-  "assume",
-];
-
-interface FeedbackState {
-  grade: SuansuanGradeResult;
-  skipped: boolean;
-}
-
-export interface SuansuanDrillProps {
-  config: SuansuanConfig;
-  questions: readonly SuansuanQuestion[];
-  droppedUnknown: number;
-}
-
-function createSeed(): string {
-  return `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function createDraft(question: SuansuanQuestion): SuansuanDraft {
-  if (question.type === "compare") return { kind: "compare", value: null };
-  if (question.type === "assume") return { kind: "pair", a: "", x: "" };
-  return { kind: "number", value: "" };
-}
-
-function emptyItemStats(): SuansuanSessionItemStats {
-  return { count: 0, answered: 0, correct: 0, activeMs: 0 };
-}
-
-function buildSession(
-  config: SuansuanConfig,
-  questions: readonly SuansuanQuestion[],
-  results: readonly SuansuanItemResult[],
-  activeMs: number,
-  id: string,
-): SuansuanSession {
-  const perType = {} as Record<SuansuanType, SuansuanSessionItemStats>;
-  for (const type of SUANSUAN_TYPES) perType[type] = emptyItemStats();
-  const perSection = {} as Record<SuansuanSection, SuansuanSessionItemStats>;
-  for (const section of SECTION_ORDER) perSection[section] = emptyItemStats();
-
-  const byId = new Map(results.map((item) => [item.questionId, item]));
-  let answered = 0;
-  let correct = 0;
-  let skipped = 0;
-
-  for (const question of questions) {
-    const result = byId.get(question.id);
-    const elapsed = result?.elapsedMs ?? 0;
-    perType[question.type].count += 1;
-    perType[question.type].activeMs += elapsed;
-    perSection[question.section].count += 1;
-    perSection[question.section].activeMs += elapsed;
-    if (result === undefined || result.status === "skipped") {
-      skipped += 1;
-      continue;
-    }
-    answered += 1;
-    perType[question.type].answered += 1;
-    perSection[question.section].answered += 1;
-    if (result.status === "correct") {
-      correct += 1;
-      perType[question.type].correct += 1;
-      perSection[question.section].correct += 1;
-    }
-  }
-
-  return {
-    id,
-    at: Date.now(),
-    mode: config.mode,
-    practiceMode: config.practiceMode,
-    cohort: config.cohort,
-    assignment: config.assignment,
-    type: config.type,
-    itemCount: questions.length,
-    answeredCount: answered,
-    correctCount: correct,
-    skippedCount: skipped,
-    activeMs,
-    perType,
-    perSection,
-  };
-}
-
-function questionSourceText(question: SuansuanQuestion): string {
-  return `${question.cohort}期${suansuanAssignmentLabel(question.assignment)} · 印刷 p${question.source.workbookPrintedPage}`;
-}
+export type { SuansuanDrillProps };
 
 function ScratchToggle({
   open,
@@ -170,44 +71,12 @@ function ScratchToggle({
   );
 }
 
-function SuansuanElapsedClock({
-  running,
-  totalActiveRef,
-  resumeAtRef,
-  syncToken,
-}: {
-  running: boolean;
-  totalActiveRef: RefObject<number>;
-  resumeAtRef: RefObject<number>;
-  syncToken: string;
-}) {
-  const [, setTick] = useState(0);
-
-  useEffect(() => {
-    setTick((value) => value + 1);
-  }, [syncToken, running]);
-
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setInterval(() => setTick((value) => value + 1), 250);
-    return () => window.clearInterval(timer);
-  }, [running]);
-
-  const elapsedDisplay =
-    totalActiveRef.current +
-    (running ? performance.now() - resumeAtRef.current : 0);
-
-  return (
-    <span
-      aria-live="off"
-      className="inline-flex min-w-16 justify-end rounded-control border border-line bg-surface-2 px-2 py-1 text-sm num text-ink"
-      title="有效用时：暂停与切后台不计"
-    >
-      {formatSuansuanDuration(elapsedDisplay)}
-    </span>
-  );
-}
-
+/**
+ * 速算练习 drill（M20 SS3）
+ *
+ * phase：gate → answering →（practice: feedback）→ … → finished；
+ * 暂停是 answering 的遮罩态。计时用 performance.now()，暂停/切后台冻结。
+ */
 export function SuansuanDrill({
   config,
   questions,
@@ -234,6 +103,7 @@ export function SuansuanDrill({
   const [exitConfirm, setExitConfirm] = useState(false);
   const [scratchOpen, setScratchOpen] = useState(false);
   const [scratchStrokes, setScratchStrokes] = useState<ScratchStroke[]>([]);
+  const [activeMsSnapshot, setActiveMsSnapshot] = useState(0);
 
   const resultsRef = useRef<SuansuanItemResult[]>([]);
   const sessionIdRef = useRef("");
@@ -262,6 +132,7 @@ export function SuansuanDrill({
     if (delta > 0) {
       totalActiveRef.current += delta;
       questionActiveRef.current += delta;
+      setActiveMsSnapshot(totalActiveRef.current);
     }
     resumeAtRef.current = now;
     return questionActiveRef.current;
@@ -271,6 +142,7 @@ export function SuansuanDrill({
     if (finishedRef.current) return;
     finishedRef.current = true;
     runningRef.current = false;
+    setActiveMsSnapshot(totalActiveRef.current);
     const id =
       sessionIdRef.current.length > 0
         ? sessionIdRef.current
@@ -317,7 +189,9 @@ export function SuansuanDrill({
     }
     const next = questions[index + 1];
     setIndex(index + 1);
-    setDraft(next === undefined ? { kind: "number", value: "" } : createDraft(next));
+    setDraft(
+      next === undefined ? { kind: "number", value: "" } : createDraft(next),
+    );
     setFeedback(null);
     setInputError(null);
     setScratchStrokes([]);
@@ -359,6 +233,7 @@ export function SuansuanDrill({
     questionActiveRef.current = 0;
     resumeAtRef.current = performance.now();
     runningRef.current = true;
+    setActiveMsSnapshot(0);
     setResults([]);
     setIndex(0);
     setDraft(createDraft(first));
@@ -459,7 +334,6 @@ export function SuansuanDrill({
     advance();
   }, [advance, phase]);
 
-  // 暂停弹窗：原生 dialog 负责 inert / 焦点包含 / Esc；这里只做 showModal 与初始焦点。
   useEffect(() => {
     if (phase !== "paused") return;
     const dialog = pauseDialogRef.current;
@@ -471,7 +345,6 @@ export function SuansuanDrill({
     };
   }, [phase]);
 
-  // 每题自动聚焦
   useEffect(() => {
     if (phase !== "answering" || question === undefined) return;
     const target =
@@ -484,7 +357,6 @@ export function SuansuanDrill({
     return () => cancelAnimationFrame(frame);
   }, [phase, index, question]);
 
-  // 切后台自动暂停（回来保持暂停）
   useEffect(() => {
     const onVisibility = (): void => {
       if (document.visibilityState !== "hidden") return;
@@ -494,13 +366,10 @@ export function SuansuanDrill({
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [pause, phase]);
 
-  // 键盘：Esc 暂停/恢复；Enter 提交或下一题；比较题 < > / ← →
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.isComposing || event.keyCode === 229) return;
-      // 输入框自己的 Enter 处理已经 preventDefault：避免同一次按键被
-      // 反馈态的新闭包再处理一遍（否则会直接跳过反馈）。
       if (event.defaultPrevented) return;
 
       if (exitConfirm) {
@@ -702,79 +571,7 @@ export function SuansuanDrill({
             </div>
           </dl>
 
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full border-collapse text-xs">
-              <caption className="text-left text-xs leading-5 text-muted">
-                网页作答 = 材料建议时间（作业 PDF 第 2 页）+ 每题输入补偿（基础/除法
-                5s、比较 1s、假设分配 10s）；小字为材料原值与补偿。只有题量与分节一致时才评级。
-              </caption>
-              <thead>
-                <tr className="border-b border-line text-left text-xs text-muted">
-                  <th scope="col" className="py-2 pr-2 font-medium">
-                    分节
-                  </th>
-                  <th scope="col" className="py-2 pr-2 text-right font-medium">
-                    题量
-                  </th>
-                  <th scope="col" className="py-2 pr-2 text-right font-medium">
-                    优秀（网页）
-                  </th>
-                  <th scope="col" className="py-2 text-right font-medium">
-                    及格（网页）
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {SUANSUAN_RUBRIC.map((row) => {
-                  const highlighted =
-                    rubricSection !== null &&
-                    rubricSection === row.section &&
-                    total === row.questionCount;
-                  return (
-                    <tr
-                      key={row.section}
-                      className={`border-b border-line/60 ${highlighted ? "text-ink" : "text-muted"}`}
-                    >
-                      <th
-                        scope="row"
-                        className="py-2 pr-2 text-left font-normal"
-                      >
-                        {SUANSUAN_SECTION_LABELS[row.section]}
-                        {highlighted ? (
-                          <span className="ml-1 text-2xs text-accent">
-                            本组
-                          </span>
-                        ) : null}
-                      </th>
-                      <td className="py-2 pr-2 text-right num">
-                        {row.questionCount}
-                      </td>
-                      <td className="py-2 pr-2 text-right num">
-                        {formatSuansuanDuration(row.web.excellent.seconds * 1000)}
-                        <span className="block text-2xs text-subtle">
-                          材料 {formatSuansuanDuration(row.material.excellent.seconds * 1000)} +
-                          {formatSuansuanDuration((row.web.excellent.seconds - row.material.excellent.seconds) * 1000)}
-                        </span>
-                        <span className="block text-2xs text-subtle">
-                          错≤{row.web.excellent.maxWrong}
-                        </span>
-                      </td>
-                      <td className="py-2 text-right num">
-                        {formatSuansuanDuration(row.web.pass.seconds * 1000)}
-                        <span className="block text-2xs text-subtle">
-                          材料 {formatSuansuanDuration(row.material.pass.seconds * 1000)} +
-                          {formatSuansuanDuration((row.web.pass.seconds - row.material.pass.seconds) * 1000)}
-                        </span>
-                        <span className="block text-2xs text-subtle">
-                          错≤{row.web.pass.maxWrong}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <SuansuanRubricTable rubricSection={rubricSection} total={total} />
 
           {config.mode === "type" && rubricSection !== null ? (
             <p className="mt-2 text-xs leading-5 text-subtle">
@@ -848,8 +645,7 @@ export function SuansuanDrill({
             <div className="flex items-center gap-2">
               <SuansuanElapsedClock
                 running={phase === "answering"}
-                totalActiveRef={totalActiveRef}
-                resumeAtRef={resumeAtRef}
+                baseActiveMs={activeMsSnapshot}
                 syncToken={`${phase}-${index}`}
               />
               <button
@@ -942,7 +738,7 @@ export function SuansuanDrill({
               <p className="text-xs text-subtle">
                 Enter 提交
                 {question?.type === "assume" ? "；A 输入后 Enter 跳到 X" : ""}
-                {question?.type === "compare" ? "；也可直接按 &lt; / &gt;" : ""}
+                {question?.type === "compare" ? "；也可直接按 < / >" : ""}
               </p>
             </div>
           ) : null}
@@ -1117,7 +913,7 @@ export function SuansuanDrill({
             questions={questions}
             results={results}
             session={session}
-            activeMs={totalActiveRef.current}
+            activeMs={activeMsSnapshot}
             onPracticeWrong={practiceWrongAgain}
             onPracticeAgain={practiceAgain}
           />

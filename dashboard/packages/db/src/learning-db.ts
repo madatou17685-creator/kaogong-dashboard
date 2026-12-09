@@ -84,5 +84,6 @@ export function openLearningReadonly(
     timeout: 5000,
   });
   db.exec("PRAGMA busy_timeout = 5000");
+  db.exec("PRAGMA query_only = ON");
   return db;
 }

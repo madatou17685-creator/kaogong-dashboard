@@ -29,7 +29,7 @@ export function MethodSheet({
             何时用：{card.whenToUse}
           </p>
           <ol className="mt-2 space-y-1 pl-4 text-xs leading-5 text-ink">
-            {card.steps.map((step, index) => (
+            {card.steps.map((step) => (
               <li key={step} className="list-decimal">
                 {step}
               </li>

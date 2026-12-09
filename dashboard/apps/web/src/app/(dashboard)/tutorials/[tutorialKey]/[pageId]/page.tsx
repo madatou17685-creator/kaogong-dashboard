@@ -54,7 +54,7 @@ export default async function TutorialPage({
     searchParams,
   ]);
   if (tutorialKey === "shenlun-fangfa") {
-    permanentRedirect("/shenlun/method");
+    permanentRedirect(`/shenlun/method/${pageId}`);
   }
   if (tutorialKey === "shenlun") {
     permanentRedirect("/shenlun");
@@ -94,8 +94,5 @@ export default async function TutorialPage({
     );
   }
 
-  if (tutorialKey === "shenlun-fangfa") {
-    permanentRedirect(`/shenlun/method/${pageId}`);
-  }
   permanentRedirect("/shenlun");
 }

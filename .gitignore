@@ -1,22 +1,33 @@
 # 依赖与产物
 node_modules/
 .next/
-.next-standalone/
 out/
 dist/
 build/
 *.tsbuildinfo
 
-# ZCode 站点部署暂存（含 node_modules）与本地预览
-.zcode-site/
-.zcode-site*.json
 dashboard/apps/web/.impeccable/
 
 # 数据与凭据（绝不入库）
 .secrets/
 cookie.txt
 data/
-dashboard/content/
+dashboard/content/*
+!dashboard/content/lunzheng/
+dashboard/content/lunzheng/*
+!dashboard/content/lunzheng/src/
+!dashboard/content/shuliang/
+dashboard/content/shuliang/*
+!dashboard/content/shuliang/src/
+!dashboard/content/tuxing/
+dashboard/content/tuxing/*
+!dashboard/content/tuxing/src/
+!dashboard/content/xingshi/
+dashboard/content/xingshi/*
+!dashboard/content/xingshi/src/
+!dashboard/content/yanyu/
+dashboard/content/yanyu/*
+!dashboard/content/yanyu/src/
 *.db
 *.db-journal
 *.db-wal

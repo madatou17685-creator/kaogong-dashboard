@@ -110,13 +110,41 @@ export function XiaotiStepWrite({
 
   const wordLimitCapacity = question.wordLimit?.max ?? 500;
 
+  const [prevAssembled, setPrevAssembled] = useState<string | null | undefined>(
+    assembledFromGroup,
+  );
+  if (
+    assembledFromGroup !== prevAssembled &&
+    assembledFromGroup &&
+    assembledFromGroup.trim().length > 0
+  ) {
+    setPrevAssembled(assembledFromGroup);
+    setAnswerText(assembledFromGroup);
+    setStage("write");
+  } else if (assembledFromGroup !== prevAssembled) {
+    setPrevAssembled(assembledFromGroup);
+  }
+
+  const [prevInsertSeq, setPrevInsertSeq] = useState<number | undefined>(
+    externalInsertText?.seq,
+  );
+  if (externalInsertText && externalInsertText.seq !== prevInsertSeq) {
+    setPrevInsertSeq(externalInsertText.seq);
+    const next =
+      answerText.trim().length > 0
+        ? `${answerText.replace(/\s+$/u, "")}${externalInsertText.text}`
+        : externalInsertText.text;
+    setAnswerText(next);
+    setStage("write");
+  } else if (!externalInsertText && prevInsertSeq !== undefined) {
+    setPrevInsertSeq(undefined);
+  }
+
   // 承接从第 3 步拼装过来的底稿（仅消费一次，防切换步骤覆盖后续手改稿）
   useEffect(() => {
     if (!assembledFromGroup || assembledFromGroup.trim().length === 0) {
       return;
     }
-    setAnswerText(assembledFromGroup);
-    setStage("write");
     const c = countNonSpaceChars(assembledFromGroup);
     const g = layoutShenlunText(
       assembledFromGroup,
@@ -137,16 +165,10 @@ export function XiaotiStepWrite({
   // 承接右侧规范词库「插入光标/末尾」动作
   useEffect(() => {
     if (!externalInsertText) return;
-    const next =
-      answerText.trim().length > 0
-        ? `${answerText.replace(/\s+$/u, "")}${externalInsertText.text}`
-        : externalInsertText.text;
-    setAnswerText(next);
-    setStage("write");
-    const c = countNonSpaceChars(next);
-    const g = layoutShenlunText(next, wordLimitCapacity).occupiedCellCount;
+    const c = countNonSpaceChars(answerText);
+    const g = layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
     ws.scheduleDraftSave({
-      answerText: next,
+      answerText,
       charCount: c,
       gridCells: g,
       elapsedSec: elapsedSecRef.current,
@@ -155,7 +177,7 @@ export function XiaotiStepWrite({
     });
     onConsumedInsert();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [externalInsertText]);
+  }, [externalInsertText?.seq]);
 
   const gridCells = useMemo(
     () => layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount,

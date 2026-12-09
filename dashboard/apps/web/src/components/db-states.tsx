@@ -62,7 +62,7 @@ export function BlueprintMissingState() {
       <EmptyState
         icon={<Database className="size-5" aria-hidden />}
         title="蓝图未初始化"
-        description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
+        description="blueprints 没有 active 行；先运行迁移或前往设置选择目标考情预设。"
         action={
           <code className="rounded-full border-2 border-line-strong bg-surface-2 px-3.5 py-1.5 font-mono text-2xs font-medium text-ink shadow-control">
             npm run db:migrate

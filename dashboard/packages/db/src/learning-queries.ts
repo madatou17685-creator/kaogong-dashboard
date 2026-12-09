@@ -1,0 +1,670 @@
+import type { DatabaseSync } from "node:sqlite";
+import {
+  hasTable,
+  normalizeErrorTags,
+  type LessonStatus,
+} from "./learning-common.ts";
+import {
+  parseJsonStringArray,
+  type CourseLearningSnapshot,
+  type CourseLearningSummary,
+  type CourseQueryFilterOptions,
+  type DueReviewItem,
+  type InteractiveBlockState,
+  type LearningAnnotationRecord,
+  type LearningLessonState,
+  type LearningNoteRecord,
+  type LearningQuestionState,
+  type NotebookSnapshot,
+  type PracticeLedgerSnapshot,
+  type PracticeQuestionLedgerItem,
+} from "./learning-types.ts";
+
+function isAllowedQuestion(
+  courseKey: string,
+  questionId: string,
+  validByCourse?: ReadonlyMap<string, ReadonlySet<string>>,
+): boolean {
+  if (!validByCourse) return true;
+  const set = validByCourse.get(courseKey);
+  return set ? set.has(questionId) : false;
+}
+
+export function getCourseLearningSnapshot(
+  db: DatabaseSync,
+  courseKey: string,
+  options?: { annotationTargetIds?: readonly string[] },
+): CourseLearningSnapshot {
+  const meta = db
+    .prepare(
+      `SELECT last_lesson_id, last_visited_at FROM course_meta WHERE course_key = ?`,
+    )
+    .get(courseKey) as
+    | { last_lesson_id: string | null; last_visited_at: number | null }
+    | undefined;
+
+  const lessons: Record<string, LearningLessonState> = {};
+  const lessonRows = db
+    .prepare(
+      `SELECT course_key, lesson_id, status, read_percent, bookmarked, last_visited_at, methods_read_at, mastered_at
+       FROM lesson_progress WHERE course_key = ?`,
+    )
+    .all(courseKey) as Array<{
+    course_key: string;
+    lesson_id: string;
+    status: LessonStatus;
+    read_percent: number;
+    bookmarked: number;
+    last_visited_at: number | null;
+    methods_read_at: number | null;
+    mastered_at: number | null;
+  }>;
+  for (const row of lessonRows) {
+    lessons[row.lesson_id] = {
+      courseKey: row.course_key,
+      lessonId: row.lesson_id,
+      status: row.status,
+      readPercent: row.read_percent,
+      bookmarked: row.bookmarked === 1,
+      lastVisitedAt: row.last_visited_at,
+      methodsReadAt: row.methods_read_at,
+      masteredAt: row.mastered_at,
+    };
+  }
+
+  const attemptStats = new Map<
+    string,
+    {
+      count: number;
+      firstCorrect: boolean | null;
+      latestCorrect: boolean | null;
+      latestAt: number | null;
+    }
+  >();
+  const attemptRows = db
+    .prepare(
+      `SELECT question_id, correct, at
+       FROM question_attempts
+       WHERE course_key = ?
+       ORDER BY at ASC, id ASC`,
+    )
+    .all(courseKey) as Array<{
+    question_id: string;
+    correct: number;
+    at: number;
+  }>;
+  for (const row of attemptRows) {
+    const existing = attemptStats.get(row.question_id);
+    if (!existing) {
+      attemptStats.set(row.question_id, {
+        count: 1,
+        firstCorrect: row.correct === 1,
+        latestCorrect: row.correct === 1,
+        latestAt: row.at,
+      });
+    } else {
+      existing.count += 1;
+      existing.latestCorrect = row.correct === 1;
+      existing.latestAt = row.at;
+    }
+  }
+
+  const questions: Record<string, LearningQuestionState> = {};
+  const qRows = db
+    .prepare(`SELECT * FROM question_states WHERE course_key = ?`)
+    .all(courseKey) as Array<{
+    course_key: string;
+    question_id: string;
+    lesson_id: string | null;
+    current_choice: string | null;
+    current_correct: number | null;
+    current_at: number | null;
+    draft_choice: string | null;
+    draft_excluded_json: string | null;
+    draft_payload: string | null;
+    favorite: number;
+    error_tags_json: string | null;
+    due_at: number | null;
+    streak: number;
+    first_attempt_untraceable: number;
+  }>;
+  for (const row of qRows) {
+    const stats = attemptStats.get(row.question_id);
+    questions[row.question_id] = {
+      courseKey: row.course_key,
+      questionId: row.question_id,
+      lessonId: row.lesson_id,
+      currentChoice: row.current_choice,
+      currentCorrect:
+        row.current_correct === null ? null : row.current_correct === 1,
+      currentAt: row.current_at,
+      draftChoice: row.draft_choice,
+      draftExcludedKeys: parseJsonStringArray(row.draft_excluded_json),
+      draftPayload: row.draft_payload,
+      favorite: row.favorite === 1,
+      errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
+      dueAt: row.due_at,
+      streak: row.streak,
+      firstAttemptUntraceable: row.first_attempt_untraceable === 1,
+      attemptCount: stats?.count ?? 0,
+      firstAttemptCorrect:
+        row.first_attempt_untraceable === 1
+          ? null
+          : (stats?.firstCorrect ?? null),
+      latestAttemptCorrect: stats?.latestCorrect ?? null,
+      latestAttemptAt: stats?.latestAt ?? null,
+    };
+  }
+
+  const notes: Record<string, LearningNoteRecord> = {};
+  const noteRows = db
+    .prepare(`SELECT * FROM user_notes WHERE course_key = ?`)
+    .all(courseKey) as Array<{
+    course_key: string;
+    target_id: string;
+    lesson_id: string | null;
+    note_text: string;
+    updated_at: number;
+  }>;
+  for (const row of noteRows) {
+    notes[row.target_id] = {
+      courseKey: row.course_key,
+      targetId: row.target_id,
+      lessonId: row.lesson_id,
+      noteText: row.note_text,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  const annotations: Record<string, LearningAnnotationRecord> = {};
+  const targetFilter = options?.annotationTargetIds
+    ? [...new Set(options.annotationTargetIds.filter((id) => id.length > 0))]
+    : null;
+  if (targetFilter === null || targetFilter.length > 0) {
+    const annSql =
+      targetFilter === null
+        ? `SELECT course_key, target_id, strokes_json, aspect, updated_at
+           FROM user_annotations WHERE course_key = ?`
+        : `SELECT course_key, target_id, strokes_json, aspect, updated_at
+           FROM user_annotations WHERE course_key = ? AND target_id IN (${targetFilter.map(() => "?").join(", ")})`;
+    const annRows = (
+      targetFilter === null
+        ? db.prepare(annSql).all(courseKey)
+        : db.prepare(annSql).all(courseKey, ...targetFilter)
+    ) as Array<{
+      course_key: string;
+      target_id: string;
+      strokes_json: string;
+      aspect: number | null;
+      updated_at: number;
+    }>;
+    for (const row of annRows) {
+      annotations[row.target_id] = {
+        courseKey: row.course_key,
+        targetId: row.target_id,
+        strokesJson: row.strokes_json,
+        aspect: row.aspect,
+        updatedAt: row.updated_at,
+      };
+    }
+  }
+
+  const drillRows = db
+    .prepare(
+      `SELECT id, course_key, kind, chapter, size, correct, duration_ms, at
+       FROM drill_runs WHERE course_key = ? ORDER BY at DESC LIMIT 50`,
+    )
+    .all(courseKey) as Array<{
+    id: string;
+    course_key: string;
+    kind: string;
+    chapter: number | null;
+    size: number;
+    correct: number;
+    duration_ms: number;
+    at: number;
+  }>;
+
+  const interactiveBlocks: Record<string, InteractiveBlockState> = {};
+  if (hasTable(db, "interactive_block_states")) {
+    const blockRows = db
+      .prepare(
+        `SELECT course_key, block_id, lesson_id, choice, correct, payload_json, updated_at
+         FROM interactive_block_states WHERE course_key = ?`,
+      )
+      .all(courseKey) as Array<{
+      course_key: string;
+      block_id: string;
+      lesson_id: string | null;
+      choice: string;
+      correct: number;
+      payload_json: string | null;
+      updated_at: number;
+    }>;
+    for (const row of blockRows) {
+      interactiveBlocks[row.block_id] = {
+        courseKey: row.course_key,
+        blockId: row.block_id,
+        lessonId: row.lesson_id,
+        choice: row.choice,
+        correct: row.correct === 1,
+        payloadJson: row.payload_json,
+        updatedAt: row.updated_at,
+      };
+    }
+  }
+
+  return {
+    courseKey,
+    lastLessonId: meta?.last_lesson_id ?? null,
+    lastVisitedAt: meta?.last_visited_at ?? null,
+    lessons,
+    questions,
+    notes,
+    annotations,
+    drillRuns: drillRows.map((row) => ({
+      id: row.id,
+      courseKey: row.course_key,
+      kind: row.kind,
+      chapter: row.chapter,
+      size: row.size,
+      correct: row.correct,
+      durationMs: row.duration_ms,
+      at: row.at,
+    })),
+    interactiveBlocks,
+  };
+}
+
+export function getAllCourseSummaries(
+  db: DatabaseSync,
+  nowOrOptions: number | CourseQueryFilterOptions = Date.now(),
+): Record<string, CourseLearningSummary> {
+  const opts =
+    typeof nowOrOptions === "number" ? { now: nowOrOptions } : nowOrOptions;
+  const now = opts.now ?? Date.now();
+  const excluded = new Set(opts.excludeCourseKeys ?? []);
+  const validByCourse = opts.validQuestionIdsByCourse;
+
+  const summaries = new Map<string, CourseLearningSummary>();
+  const ensure = (courseKey: string): CourseLearningSummary => {
+    let entry = summaries.get(courseKey);
+    if (!entry) {
+      entry = {
+        courseKey,
+        lastLessonId: null,
+        lastVisitedAt: null,
+        methodsReadLessons: 0,
+        masteredLessons: 0,
+        answeredQuestions: 0,
+        firstAttemptSamples: 0,
+        firstAttemptCorrect: 0,
+        latestCorrect: 0,
+        dueReviews: 0,
+        scheduledReviews: 0,
+        favoritesCount: 0,
+        notesCount: 0,
+        bookmarksCount: 0,
+      };
+      summaries.set(courseKey, entry);
+    }
+    return entry;
+  };
+
+  const metaRows = db
+    .prepare(`SELECT course_key, last_lesson_id, last_visited_at FROM course_meta`)
+    .all() as Array<{
+    course_key: string;
+    last_lesson_id: string | null;
+    last_visited_at: number | null;
+  }>;
+  for (const row of metaRows) {
+    if (excluded.has(row.course_key)) continue;
+    const s = ensure(row.course_key);
+    s.lastLessonId = row.last_lesson_id;
+    s.lastVisitedAt = row.last_visited_at;
+  }
+
+  const lessonRows = db
+    .prepare(`SELECT course_key, status, bookmarked FROM lesson_progress`)
+    .all() as Array<{
+    course_key: string;
+    status: LessonStatus;
+    bookmarked: number;
+  }>;
+  for (const row of lessonRows) {
+    if (excluded.has(row.course_key)) continue;
+    const s = ensure(row.course_key);
+    if (row.status === "methods_read") s.methodsReadLessons += 1;
+    if (row.status === "mastered") {
+      s.methodsReadLessons += 1;
+      s.masteredLessons += 1;
+    }
+    if (row.bookmarked === 1) s.bookmarksCount += 1;
+  }
+
+  const stateRows = db
+    .prepare(
+      `SELECT course_key, question_id, favorite, due_at, first_attempt_untraceable
+       FROM question_states`,
+    )
+    .all() as Array<{
+    course_key: string;
+    question_id: string;
+    favorite: number;
+    due_at: number | null;
+    first_attempt_untraceable: number;
+  }>;
+  const untraceable = new Set<string>();
+  for (const row of stateRows) {
+    if (excluded.has(row.course_key)) continue;
+    if (!isAllowedQuestion(row.course_key, row.question_id, validByCourse)) {
+      continue;
+    }
+    const s = ensure(row.course_key);
+    if (row.favorite === 1) s.favoritesCount += 1;
+    if (row.due_at !== null) {
+      if (row.due_at <= now) s.dueReviews += 1;
+      else s.scheduledReviews += 1;
+    }
+    if (row.first_attempt_untraceable === 1) {
+      untraceable.add(`${row.course_key}::${row.question_id}`);
+    }
+  }
+
+  const attemptRows = db
+    .prepare(
+      `SELECT course_key, question_id, correct
+       FROM question_attempts ORDER BY at ASC, id ASC`,
+    )
+    .all() as Array<{ course_key: string; question_id: string; correct: number }>;
+  const perQuestion = new Map<
+    string,
+    { courseKey: string; first: number; latest: number }
+  >();
+  for (const row of attemptRows) {
+    if (excluded.has(row.course_key)) continue;
+    if (!isAllowedQuestion(row.course_key, row.question_id, validByCourse)) {
+      continue;
+    }
+    const k = `${row.course_key}::${row.question_id}`;
+    const existing = perQuestion.get(k);
+    if (!existing) {
+      perQuestion.set(k, {
+        courseKey: row.course_key,
+        first: row.correct,
+        latest: row.correct,
+      });
+    } else {
+      existing.latest = row.correct;
+    }
+  }
+  for (const [k, stats] of perQuestion) {
+    const s = ensure(stats.courseKey);
+    s.answeredQuestions += 1;
+    if (stats.latest === 1) s.latestCorrect += 1;
+    if (!untraceable.has(k)) {
+      s.firstAttemptSamples += 1;
+      if (stats.first === 1) s.firstAttemptCorrect += 1;
+    }
+  }
+
+  const noteRows = db
+    .prepare(`SELECT course_key, COUNT(*) as cnt FROM user_notes GROUP BY course_key`)
+    .all() as Array<{ course_key: string; cnt: number }>;
+  for (const row of noteRows) {
+    if (excluded.has(row.course_key)) continue;
+    ensure(row.course_key).notesCount = row.cnt;
+  }
+
+  return Object.fromEntries(summaries);
+}
+
+export function getDueReviewQueue(
+  db: DatabaseSync,
+  options: {
+    courseKey?: string;
+    now?: number;
+    includeScheduled?: boolean;
+    excludeCourseKeys?: readonly string[];
+    validQuestionIdsByCourse?: ReadonlyMap<string, ReadonlySet<string>>;
+  } = {},
+): DueReviewItem[] {
+  const now = options.now ?? Date.now();
+  const excluded = new Set(options.excludeCourseKeys ?? []);
+  const whereCourse = options.courseKey ? "AND qs.course_key = ?" : "";
+  const whereDue = options.includeScheduled ? "qs.due_at IS NOT NULL" : "qs.due_at <= ?";
+  const params: Array<string | number> = [];
+  if (!options.includeScheduled) params.push(now);
+  if (options.courseKey) params.push(options.courseKey);
+
+  const rows = db
+    .prepare(
+      `SELECT qs.course_key, qs.question_id, qs.lesson_id, qs.due_at, qs.streak, qs.error_tags_json,
+              (SELECT COUNT(*) FROM question_attempts qa WHERE qa.course_key = qs.course_key AND qa.question_id = qs.question_id) AS attempt_count,
+              (SELECT MAX(qa.at) FROM question_attempts qa WHERE qa.course_key = qs.course_key AND qa.question_id = qs.question_id) AS latest_at
+       FROM question_states qs
+       WHERE ${whereDue} ${whereCourse}
+       ORDER BY qs.due_at ASC, qs.course_key ASC, qs.question_id ASC`,
+    )
+    .all(...params) as Array<{
+    course_key: string;
+    question_id: string;
+    lesson_id: string | null;
+    due_at: number;
+    streak: number;
+    error_tags_json: string | null;
+    attempt_count: number;
+    latest_at: number | null;
+  }>;
+
+  return rows
+    .filter(
+      (row) =>
+        !excluded.has(row.course_key) &&
+        isAllowedQuestion(
+          row.course_key,
+          row.question_id,
+          options.validQuestionIdsByCourse,
+        ),
+    )
+    .map((row) => ({
+      courseKey: row.course_key,
+      questionId: row.question_id,
+      lessonId: row.lesson_id,
+      dueAt: row.due_at,
+      streak: row.streak,
+      errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
+      attemptCount: row.attempt_count,
+      latestAttemptAt: row.latest_at,
+      isDue: row.due_at <= now,
+    }));
+}
+
+function loadAllQuestionLedgerItems(
+  db: DatabaseSync,
+  now: number,
+): PracticeQuestionLedgerItem[] {
+  const attemptStats = new Map<
+    string,
+    {
+      count: number;
+      firstCorrect: boolean | null;
+      latestCorrect: boolean | null;
+      latestAt: number | null;
+    }
+  >();
+  const attemptRows = db
+    .prepare(
+      `SELECT course_key, question_id, correct, at
+       FROM question_attempts
+       ORDER BY at ASC, id ASC`,
+    )
+    .all() as Array<{
+    course_key: string;
+    question_id: string;
+    correct: number;
+    at: number;
+  }>;
+  for (const row of attemptRows) {
+    const key = `${row.course_key}::${row.question_id}`;
+    const existing = attemptStats.get(key);
+    if (!existing) {
+      attemptStats.set(key, {
+        count: 1,
+        firstCorrect: row.correct === 1,
+        latestCorrect: row.correct === 1,
+        latestAt: row.at,
+      });
+    } else {
+      existing.count += 1;
+      existing.latestCorrect = row.correct === 1;
+      existing.latestAt = row.at;
+    }
+  }
+
+  const stateRows = db
+    .prepare(
+      `SELECT course_key, question_id, lesson_id, favorite, error_tags_json,
+              due_at, streak, first_attempt_untraceable
+       FROM question_states`,
+    )
+    .all() as Array<{
+    course_key: string;
+    question_id: string;
+    lesson_id: string | null;
+    favorite: number;
+    error_tags_json: string | null;
+    due_at: number | null;
+    streak: number;
+    first_attempt_untraceable: number;
+  }>;
+
+  return stateRows.map((row) => {
+    const key = `${row.course_key}::${row.question_id}`;
+    const stats = attemptStats.get(key);
+    return {
+      courseKey: row.course_key,
+      questionId: row.question_id,
+      lessonId: row.lesson_id,
+      favorite: row.favorite === 1,
+      errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
+      dueAt: row.due_at,
+      isDue: row.due_at !== null && row.due_at <= now,
+      streak: row.streak,
+      attemptCount: stats?.count ?? 0,
+      firstAttemptCorrect:
+        row.first_attempt_untraceable === 1 ? null : (stats?.firstCorrect ?? null),
+      latestAttemptCorrect: stats?.latestCorrect ?? null,
+      latestAttemptAt: stats?.latestAt ?? null,
+    };
+  });
+}
+
+export function getPracticeLedgerSnapshot(
+  db: DatabaseSync,
+  now: number = Date.now(),
+): PracticeLedgerSnapshot {
+  const questions = loadAllQuestionLedgerItems(db, now);
+  const runRows = db
+    .prepare(
+      `SELECT id, course_key, kind, chapter, size, correct, duration_ms, at
+       FROM drill_runs
+       ORDER BY at DESC
+       LIMIT 50`,
+    )
+    .all() as Array<{
+    id: string;
+    course_key: string;
+    kind: string;
+    chapter: number | null;
+    size: number;
+    correct: number;
+    duration_ms: number;
+    at: number;
+  }>;
+
+  return {
+    questions,
+    recentRuns: runRows.map((row) => ({
+      id: row.id,
+      courseKey: row.course_key,
+      kind: row.kind,
+      chapter: row.chapter,
+      size: row.size,
+      correct: row.correct,
+      durationMs: row.duration_ms,
+      at: row.at,
+    })),
+  };
+}
+
+export function getNotebookSnapshot(
+  db: DatabaseSync,
+  now: number = Date.now(),
+): NotebookSnapshot {
+  const allQuestions = loadAllQuestionLedgerItems(db, now);
+  const wrongQuestions = allQuestions
+    .filter(
+      (q) =>
+        q.latestAttemptCorrect === false ||
+        q.firstAttemptCorrect === false ||
+        q.errorTags.length > 0 ||
+        (q.dueAt !== null && q.streak === 0 && q.latestAttemptCorrect !== true),
+    )
+    .sort((a, b) => {
+      // 优先展示当前到期 > 最近答错 > 有排期 > 时间新
+      if (a.isDue !== b.isDue) return a.isDue ? -1 : 1;
+      return (b.latestAttemptAt ?? 0) - (a.latestAttemptAt ?? 0);
+    });
+
+  const favorites = allQuestions
+    .filter((q) => q.favorite)
+    .sort((a, b) => (b.latestAttemptAt ?? 0) - (a.latestAttemptAt ?? 0));
+
+  const noteRows = db
+    .prepare(
+      `SELECT course_key, target_id, lesson_id, note_text, updated_at
+       FROM user_notes
+       ORDER BY updated_at DESC`,
+    )
+    .all() as Array<{
+    course_key: string;
+    target_id: string;
+    lesson_id: string | null;
+    note_text: string;
+    updated_at: number;
+  }>;
+
+  const bookmarkRows = db
+    .prepare(
+      `SELECT course_key, lesson_id, status, last_visited_at
+       FROM lesson_progress
+       WHERE bookmarked = 1
+       ORDER BY COALESCE(last_visited_at, 0) DESC, lesson_id ASC`,
+    )
+    .all() as Array<{
+    course_key: string;
+    lesson_id: string;
+    status: LessonStatus;
+    last_visited_at: number | null;
+  }>;
+
+  return {
+    wrongQuestions,
+    favorites,
+    notes: noteRows.map((row) => ({
+      courseKey: row.course_key,
+      targetId: row.target_id,
+      lessonId: row.lesson_id,
+      noteText: row.note_text,
+      updatedAt: row.updated_at,
+    })),
+    bookmarks: bookmarkRows.map((row) => ({
+      courseKey: row.course_key,
+      lessonId: row.lesson_id,
+      status: row.status,
+      lastVisitedAt: row.last_visited_at,
+    })),
+  };
+}

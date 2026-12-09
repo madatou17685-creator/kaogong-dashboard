@@ -92,3 +92,33 @@ test("today action: 冲刺期且有到期复习 ≥5 题时优先推复习清零
     ["due-reviews", "keypoint", "shenlun-diagnosis"],
   );
 });
+
+test("today action: 按考情预设过滤非本考区模块（如浙江/国考跳过科学推理）", () => {
+  const input = {
+    topRoi: [
+      {
+        ...TOP,
+        name: "力学与运动图像",
+        module: "判断推理",
+        keypointId: 501,
+        path: "判断推理 > 科学推理 > 科学推理-物理 > 运动图像",
+      },
+      {
+        ...TOP,
+        name: "混合增长率",
+        module: "资料分析",
+        keypointId: 502,
+        path: "资料分析 > 增长率 > 混合增长率",
+      },
+    ],
+    latestIncomplete: null,
+    nonExamCourseKeys: ["ketui", "shutui", "yituowu"],
+  };
+  const primary = pickTodayAction(input);
+  assert.equal(primary?.kind, "keypoint");
+  assert.match(primary?.title ?? "", /混合增长率/);
+
+  const list = pickTodayActions(input);
+  assert.equal(list.length, 1);
+  assert.match(list[0]?.title ?? "", /混合增长率/);
+});

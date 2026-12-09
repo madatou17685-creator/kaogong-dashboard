@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
 import {
   INK_SETTING_RANGES,
@@ -25,28 +25,60 @@ const BUTTON =
 
 const SETTING_KEYS: InkSettingKey[] = ["sizePx"];
 
-/** 读取失败/未授权（隐私模式）一律用默认值，不抛错 */
-function readInkSettings(): InkSettings {
-  if (typeof window === "undefined") return { ...INK_SETTINGS_DEFAULT };
+const inkSettingsListeners = new Set<() => void>();
+let cachedInkSettingsRaw: string | null | undefined;
+let cachedInkSettingsValue: InkSettings = INK_SETTINGS_DEFAULT;
+
+/** 读取失败/未授权（隐私模式）一律用默认值，不抛错，且保持快照引用稳定 */
+function readInkSettingsSnapshot(): InkSettings {
+  if (typeof window === "undefined") return INK_SETTINGS_DEFAULT;
   try {
     const raw = window.localStorage.getItem(INK_SETTINGS_STORAGE_KEY);
-    if (!raw) return { ...INK_SETTINGS_DEFAULT };
-    return sanitizeInkSettings(JSON.parse(raw) as unknown);
+    if (raw === cachedInkSettingsRaw) return cachedInkSettingsValue;
+    cachedInkSettingsRaw = raw;
+    cachedInkSettingsValue = raw
+      ? sanitizeInkSettings(JSON.parse(raw) as unknown)
+      : INK_SETTINGS_DEFAULT;
+    return cachedInkSettingsValue;
   } catch {
-    return { ...INK_SETTINGS_DEFAULT };
+    return INK_SETTINGS_DEFAULT;
   }
+}
+
+function getInkSettingsServerSnapshot(): InkSettings {
+  return INK_SETTINGS_DEFAULT;
+}
+
+function subscribeInkSettings(listener: () => void): () => void {
+  inkSettingsListeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      inkSettingsListeners.delete(listener);
+    };
+  }
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === INK_SETTINGS_STORAGE_KEY) {
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    inkSettingsListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
 }
 
 function writeInkSettings(settings: InkSettings): void {
   if (typeof window === "undefined") return;
+  const serialized = JSON.stringify(settings);
+  cachedInkSettingsRaw = serialized;
+  cachedInkSettingsValue = settings;
   try {
-    window.localStorage.setItem(
-      INK_SETTINGS_STORAGE_KEY,
-      JSON.stringify(settings),
-    );
+    window.localStorage.setItem(INK_SETTINGS_STORAGE_KEY, serialized);
   } catch {
     // 隐私模式/配额满：只影响下次默认值，不影响本次书写
   }
+  for (const listener of inkSettingsListeners) listener();
 }
 
 export interface UseInkSettings {
@@ -55,28 +87,21 @@ export interface UseInkSettings {
   reset: () => void;
 }
 
-/** 首帧用默认值，挂载后再读 localStorage，避免 SSR/CSR 不一致 */
+/** 首帧用默认值，客户端通过 useSyncExternalStore 订阅 localStorage，避免 SSR/CSR 不一致 */
 export function useInkSettings(): UseInkSettings {
-  const [settings, setSettings] = useState<InkSettings>({
-    ...INK_SETTINGS_DEFAULT,
-  });
-
-  useEffect(() => {
-    setSettings(readInkSettings());
-  }, []);
+  const settings = useSyncExternalStore(
+    subscribeInkSettings,
+    readInkSettingsSnapshot,
+    getInkSettingsServerSnapshot,
+  );
 
   const update = useCallback((patch: Partial<InkSettings>) => {
-    setSettings((previous) => {
-      const next = sanitizeInkSettings({ ...previous, ...patch });
-      writeInkSettings(next);
-      return next;
-    });
+    const next = sanitizeInkSettings({ ...readInkSettingsSnapshot(), ...patch });
+    writeInkSettings(next);
   }, []);
 
   const reset = useCallback(() => {
-    const next = { ...INK_SETTINGS_DEFAULT };
-    writeInkSettings(next);
-    setSettings(next);
+    writeInkSettings({ ...INK_SETTINGS_DEFAULT });
   }, []);
 
   return { settings, update, reset };

@@ -51,11 +51,11 @@ export async function getCachedBlueprint(): Promise<ActiveBlueprint> {
   const snapshot = await getCachedBlueprintSnapshot();
 
   const childrenByParent = new Map<string, BlueprintModuleRow[]>();
-  for (const module of snapshot.modules) {
-    if (module.parentModule === null) continue;
-    const list = childrenByParent.get(module.parentModule) ?? [];
-    list.push(module);
-    childrenByParent.set(module.parentModule, list);
+  for (const mod of snapshot.modules) {
+    if (mod.parentModule === null) continue;
+    const list = childrenByParent.get(mod.parentModule) ?? [];
+    list.push(mod);
+    childrenByParent.set(mod.parentModule, list);
   }
 
   const effectiveQ = new Map<string, number>();

@@ -8,8 +8,6 @@
  * 规则：
  *  - 只清理可随时重建的缓存与暂存目录：
  *      - apps/web/.next/cache
- *      - apps/web/.next-standalone
- *      - .zcode-site/stage
  *  - 绝不删除 apps/web/.next/server、apps/web/.next/static、data/、content/、backups/，
  *    以免影响正在运行的本机 Web / Collector 服务或丢失数据。
  *  - 对 logs/*.log 使用 truncate(0) 截断而非删除，避免影响 launchd 进程已打开的文件句柄。
@@ -47,8 +45,6 @@ function mb(bytes: number): string {
 
 const REMOVE_DIRS = [
   path.join(DASHBOARD_ROOT, "apps/web/.next/cache"),
-  path.join(DASHBOARD_ROOT, "apps/web/.next-standalone"),
-  path.join(DASHBOARD_ROOT, ".zcode-site/stage"),
 ];
 
 let totalFreed = 0;

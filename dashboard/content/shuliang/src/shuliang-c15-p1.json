@@ -1,0 +1,901 @@
+{
+  "id": "shuliang-c15-p1",
+  "nodeId": "shuliang-shuliang-c15-p1",
+  "title": "基础面积、相似面积比与「拉窗帘」等积变形",
+  "subtitle": "第 15 讲 · 15.1 相似与拉窗帘（原稿 pp.160–164）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "面积题别只会死代底×高！这页集齐平面几何三大快招：① 相似面积比=边长比²（同心扇形 1:3:5）；② 拉窗帘（平行线间底不变、顶点随便拖，面积不变）；③ 无限制动点直接拉到边界/设成等大特值。"
+      }
+    ],
+    [
+      {
+        "text": "本页覆盖原稿 pp.160–164，含 9 道例题与 5 张扫描原稿。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c15-p1-nav-models",
+        "label": "相似与拉窗帘",
+        "targetBlockId": "shuliang-c15-p1-b2"
+      },
+      {
+        "id": "shuliang-c15-p1-nav-q1",
+        "label": "例 1（p.160）",
+        "targetBlockId": "shuliang-c15-p1-q01"
+      },
+      {
+        "id": "shuliang-c15-p1-nav-q5",
+        "label": "例 5（扇形 1:3:5）",
+        "targetBlockId": "shuliang-c15-p1-q05"
+      },
+      {
+        "id": "shuliang-c15-p1-nav-q7",
+        "label": "例 7（矩形四色）",
+        "targetBlockId": "shuliang-c15-p1-q07"
+      },
+      {
+        "id": "shuliang-c15-p1-nav-pdf",
+        "label": "原稿 pp.160–164",
+        "targetBlockId": "shuliang-c15-p1-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c15-p1-b1",
+      "type": "section-heading",
+      "title": "一、相似面积比与拉窗帘原理",
+      "subtitle": "方形面积底×高、尖形面积 ½ 底×高；无定位限制就能大胆拖动"
+    },
+    {
+      "id": "shuliang-c15-p1-b2",
+      "type": "formula",
+      "title": "面积缩放与同心扇形核心比",
+      "items": [
+        {
+          "label": "相似面积比",
+          "formula": "\\frac{S_1}{S_2} = \\left(\\frac{L_1}{L_2}\\right)^2",
+          "note": "常见相似图形：相似三角形、所有圆/同心角扇形、所有正方形/正多边形（梯形平行截出的两小梯形不相似！）。"
+        },
+        {
+          "label": "同心 1:2:3 扇形",
+          "formula": "S_{\\text{内}} : S_{\\text{中}} : S_{\\text{外}} = 1 : 3 : 5",
+          "note": "总面积比 1:4:9，层层相减得环带比 1:3:5，江苏高频模型。"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c15-p1-b3",
+      "type": "key-point",
+      "title": "「拉窗帘」三步触发",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "平行等积变形",
+          "content": [
+            {
+              "text": "底边固定，顶点沿平行于底边的直线任意拖动，高与底都不变 → 面积绝对不变。"
+            }
+          ]
+        },
+        {
+          "label": "找动点拉到底",
+          "content": [
+            {
+              "text": "题目中某些点或矩形宽没限制大小（例 7/8/9），可以把顶点拖到角点或令并排正方形一样大。"
+            }
+          ]
+        },
+        {
+          "label": "无刻度比例联用",
+          "content": [
+            {
+              "text": "例 6 先用「拉窗帘」把 E 拖到 AB 边上，立刻和原大三角形共角，省掉设高未知数。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c15-p1-b4",
+      "type": "section-heading",
+      "title": "二、典型例题（9 题）",
+      "subtitle": "先辨图形可否相似，再试拉窗帘或极限特值"
+    },
+    {
+      "id": "shuliang-c15-p1-q01",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.160",
+      "title": "同周长转等边三角形：先求边长再套 √3/4·a²",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一根绳子，把它围成一个长度是宽度的两倍的长方形时，面积是 32 平方厘米，如果把它围成一个等边三角形，面积是多少平方厘米？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "32√3"
+            }
+          ],
+          "note": "把边长 8 直接按 √3/2·a² 算，忘了再除 2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "24√3"
+            }
+          ],
+          "note": "把周长 24 直接乘 √3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "18√3"
+            }
+          ],
+          "note": "宽和长算错导致边长算成 6√2 等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "16√3"
+            }
+          ],
+          "note": "长方形 2b·b=32 → 宽 4、长 8、周长 24；等边三角形边长 8，面积=(√3/4)×8²=16√3。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同一根绳子意味着两种图形周长相等；先由长方形面积反推长宽与周长，再转等边三角形面积公式。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设宽 b，长 2b，则 2b²=32 → b=4，a=8；周长=2×(4+8)=24 厘米。等边三角形边长=24÷3=8 厘米，面积=(√3/4)×8²=16√3 平方厘米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：等边三角形面积公式是 (√3/4)a²，不是 (√3/2)a²。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q02",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.160",
+      "title": "钟表秒针与分针联动：5 分钟扫过扇形面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一只闹钟的秒针顶点距离表盘圆心 4 厘米，分针顶点距离表盘圆心 3 厘米。小王烧开一壶水的时间内，秒针顶点累计移动了 40π 厘米。那么这一时间段内，分针顶点与表盘圆心的连线扫过的扇形面积为多少平方厘米？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0.5π"
+            }
+          ],
+          "note": "把时间错算成 3 分钟左右。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "0.75π"
+            }
+          ],
+          "note": "秒针一圈周长 2π×4=8π，移动 40π 即 5 圈=5 分钟；分针 5 分钟走 1/12 圈，扇形面积=(1/12)×π×3²=0.75π。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "π"
+            }
+          ],
+          "note": "把 3² 当成 12 或错把圆心角当成 40°。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1.5π"
+            }
+          ],
+          "note": "分针扇形面积忘了乘 1/2 或错算成 10 分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：由秒针累计弧长求出经过多少圈（即多少分钟），再用分针扫过的圆占比算扇形面积。"
+          }
+        ],
+        [
+          {
+            "text": "列式：秒针每圈周长 2π×4=8π 厘米，40π÷8π=5 圈，即经过 5 分钟；分针 60 分钟走 1 圈，5 分钟占 5/60=1/12 圈，扫过扇形面积=(1/12)×π×3²=9π/12=0.75π。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：秒针转 1 圈是 1 分钟、不是 1 小时；扇形面积公式直接用圆占比 ×πr² 最快，不必先转角度。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q03",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.161",
+      "title": "相似面积比=边长比²：等边三角形缩半",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "等边三角形边长减少为原来的 50%，面积减少了：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "75%"
+            }
+          ],
+          "note": "边长比 1:2 → 面积比 1:4，减少了 (4−1)/4=75%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60%"
+            }
+          ],
+          "note": "随便估计。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "55%"
+            }
+          ],
+          "note": "计算失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "50%"
+            }
+          ],
+          "note": "把边长减少百分比直接当成面积减少百分比。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：所有等边三角形彼此相似，面积比=边长比的平方。"
+          }
+        ],
+        [
+          {
+            "text": "列式：边长变为原来的 1/2，面积变为原来的 (1/2)²=1/4，因此减少了 1−1/4=75%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：题目问「减少了」多少（75%），不是「变为原来的」多少（25%）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.161",
+      "title": "正六边形拆分 6 个小正三角形：同周长面积比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一个正三角形和一个正六边形周长相等，则正六边形面积为正三角形：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1 倍"
+            }
+          ],
+          "note": "以为周长相等面积就相等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1.5 倍"
+            }
+          ],
+          "note": "设周长为 6：正三角形边长 2，正六边形边长 1；正六边形=6 个边长 1 的小正三角形，而大:小边长 2:1 → 面积比 4:1，故正六边形为 6/4=1.5 倍。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "√3 倍"
+            }
+          ],
+          "note": "错把单边高 √3 当倍数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2 倍"
+            }
+          ],
+          "note": "把面积比当成边长比 2 倍（12/6）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：正六边形可以等分成 6 个小正三角形；设具体周长（如 6）直接用相似面积比比较最快。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设周长为 6，则大正三角形边长 2，正六边形内每个小正三角形边长 1；大小正三角形相似，面积比 4:1；6 个小正三角形总面积为大正三角形的 6×(1/4)=1.5 倍。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：周长相等时，边数越多越接近圆，面积越大；面积比是边长比的平方 1/4，不是 1/2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 pp.161–162",
+      "title": "同心扇形等分 1:3:5 模型：快速求阴影面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有一个花坛的形状是一个直角扇形，由三个半径分别为 1、2、3 米的圆弧构成，现用两条线段将此扇形圆心角平均分割成三部分。（如图）设计者在阴影部分和空白部分分别种上不同的花卉，那么阴影部分花卉的种植面积为多少平方米？",
+      "stemMedia": [
+        {
+          "src": "assets/43d441aef1df3df07c9c5ba582f7ea38472641f120ef989e716d831fad7358ad.svg",
+          "alt": "直角扇形花坛被两条半径三等分、三个同心圆弧分成 9 块，4 块种植花卉的阴影区域",
+          "width": 240,
+          "height": 210
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "π/3"
+            }
+          ],
+          "note": "只算了最小圈面积。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "π/2"
+            }
+          ],
+          "note": "只拼出一个略大于 1/4 的块或除错了份数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "π"
+            }
+          ],
+          "note": "半径比 1:2:3 → 扇形总面积比 1:4:9 → 三环带面积比 1:3:5；3 等分每块为 1/3、1、5/3 份，阴影共 1/3+2×1+5/3=4 份=4×(π/4)=π。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2π"
+            }
+          ],
+          "note": "把大直角扇形面积 9π/4 估成 2π。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：把外环阴影挪进中环空白，可看出 4 块阴影刚好拼成「1 个完整 30° 扇形 + 额外 1 块中环」（即略大于 9π/12=0.75π）；精算则直接套同心扇形 1:3:5 面积份数比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设半径为 1 的最小直角扇形面积 a=1/4·π·1²=π/4，由相似知半径 1、2、3 的扇形面积为 a、4a、9a → 内中外观三环带面积分别是 a、3a、5a。三等分后阴影占 1/3·a + 2/3·(3a) + 1/3·(5a) = (1/3 + 2 + 5/3)a = 4a = 4×(π/4)=π。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：阴影在最内层有 1 块、中层有 2 块、外层有 1 块，别数漏中层的那 2 块。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 pp.162–163",
+      "title": "拉窗帘（等积变形）或共角边乘积比：CD=3AD 与 EC=2BE",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如下图所示，在三角形工地 ABC 中 CD=3AD，EC=2BE，阴影部分三角形 ADE 的面积是 15 平方米。三角形工地 ABC 面积是（）平方米？",
+      "stemMedia": [
+        {
+          "src": "assets/f022d32ea92f2f695aef916b020f63720005764ffdbdcf316153e69058ad8e38.svg",
+          "alt": "三角形 ABC 中 CD=3AD，EC=2BE，阴影三角形 ADE",
+          "width": 260,
+          "height": 190
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "90"
+            }
+          ],
+          "note": "过 E 作 EE'∥AC 交 AB 于 E'，则 AE'=2/3·AB；AD=1/4·AC → S△ADE=S△ADE'=(1/4)×(2/3)S△ABC=1/6·S△ABC → S△ABC=15×6=90。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "70"
+            }
+          ],
+          "note": "把比例写错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "把 2/3 当成 1/3，或只乘了 1/4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "45"
+            }
+          ],
+          "note": "只算了 ×3。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：△ADE 的底 AD 在 AC 上（占 1/4），顶点 E 在 BC 上——只要把顶点 E 沿平行于底边 AC 的直线「拉窗帘」拉到 AB 边上的 E'，两个三角形等底同高面积相等，且与 △ABC 共角 ∠A！"
+          }
+        ],
+        [
+          {
+            "text": "列式：作 EE'∥AC 交 AB 于 E'，因 EC=2BE → AE':E'B=EC:BE=2:1，即 AE'=2/3·AB；又 CD=3AD → AD=1/4·AC。共角 ∠A 得 S△ADE=S△ADE'=(2/3)×(1/4)S△ABC=1/6·S△ABC，所以 S△ABC=15×6=90 平方米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：拉窗帘后对应的是 AE'/AB=EC/BC=2/3，不要误写成 1/3。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q07",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.163",
+      "title": "动点拉至顶点秒解：矩形分割四个三角形",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图，一个矩形分割成 4 个不同颜色的三角形。绿色三角形面积占矩形面积的 15%，黄色三角形的面积是 21 平方厘米。问矩形面积是多少平方厘米？",
+      "stemMedia": [
+        {
+          "src": "assets/fd29ee6fc3f4d36383e14988fc88972146558f3393b117ddd0fab7e6c16ee2d3.svg",
+          "alt": "矩形被内部分为黄、红、蓝、绿四个三角形，绿占 15%，黄面积 21",
+          "width": 240,
+          "height": 160
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "56"
+            }
+          ],
+          "note": "计算除错了百分比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "上下两个三角形（黄+绿）高之和等于矩形高，故 黄+绿=50% 矩形；黄=50%−15%=35%，矩形=21÷35%=60。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "70"
+            }
+          ],
+          "note": "把黄色占比算成 30%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "140"
+            }
+          ],
+          "note": "把 21 当成绿色 15% 算（21÷0.15=140）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：中间交点位置没有限制，可用「拉窗帘」把它竖直拉到矩形下边，此时绿=0、黄占 50%，直接得出 黄+绿 恒占矩形 50%！"
+          }
+        ],
+        [
+          {
+            "text": "列式：黄+绿=1/2·底·(h1+h2)=1/2·矩形面积=50%；已知绿占 15%，故黄占 50%−15%=35%，矩形面积=21÷35%=60 平方厘米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：上下相对的两个三角形面积和才是 50%，不要把绿 15% 当成 21 平方厘米去反除。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q08",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 pp.163–164",
+      "title": "无宽限制拉窗帘：求阴影 △ODC 面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某矩形农场 ABCD 如图所示，矩形区域 ADEF 为生产区，矩形区域 BCEF 为休闲区。现连接 BD 将两区域打通，与 EF 相交于 O 点。已知 AF 和 FE 长度分别为 600 米和 400 米，问 COD 围成的三角形阴影区域面积为多少万平方米？",
+      "stemMedia": [
+        {
+          "src": "assets/dc62c8ed45af86734886cf76122371bf900a7a9da2fb065c0f2f129e167001a2.svg",
+          "alt": "矩形农场 ABCD 由矩形生产区 ADEF（600×400）与休闲区 BCEF 组成，连接 BD 交 EF 于 O，阴影三角形 ODC",
+          "width": 280,
+          "height": 185
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "把 △OCE 的顶点 C 沿 BC（∥OE）拉到 B 点，得 S△ODC=S△ODE+S△OEC=S△ODE+S△OEB=S△BDE=1/2×600×400=120000㎡=12 万㎡。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15"
+            }
+          ],
+          "note": "误加了多余比例。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "16"
+            }
+          ],
+          "note": "算成 (600×400)/1.5 等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "单位换算或高取值错误。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：休闲区宽度 BC 未给出，说明结果与 BC 无关！把 OEC 中点 C 沿平行于 EF 的边 CB 拉到 B 点（或极限令 BC→0 使 C→E、B→F），面积直接落在已知的 600×400 矩形内。"
+          }
+        ],
+        [
+          {
+            "text": "列式：因 BC∥EF，S△OEC=S△OEB；故 S△ODC=S△ODE+S△OEC=S△ODE+S△OEB=S△BDE。而 △BDE 以 DE=600 为底、以 EF=400 为高，面积=1/2×600×400=120000 平方米=12 万平方米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意单位换算「多少万平方米」（120000 平方米=12 万平方米）；B、C 点不确定时优先极限特值（设正方形或令 BC=0）验证。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-q09",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.164",
+      "title": "并排正方形对角线平行拉窗帘：求 △DFP 面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图，ABCD、AEFG 是并排正方形，连接 FB 与正方形 ABCD 对角线 AC 交于点 P。已知 △APB 面积为 12，那么 △DFP 面积为？",
+      "stemMedia": [
+        {
+          "src": "assets/bcae210dc8f97ba790ba0baaa595326b777bf32d3214f6bee21bfc539f6b8f9c.svg",
+          "alt": "并排正方形 GAEF 与 ABCD，FB 与对角线 AC 交于 P，求三角形 DFP 面积",
+          "width": 260,
+          "height": 190
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "误以为与 △APB 面积相等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "1.5 倍猜测。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "连接 BD、AF，对角线 AF∥BD → S△DFB=S△DAB=2S△APB（特值两正方形等大时最直观）→ S△DFP=2S△APB=24。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "算成 2.5 倍。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：小正方形 AEFG 边长任意、只给 S△APB=12，既可直接连接两条 45° 对角线 AF、BD 得平行线拉窗帘，也可特值「两个正方形一样大」秒算。"
+          }
+        ],
+        [
+          {
+            "text": "列式：方法一（拉窗帘）连接 AF、BD，两者均与底边成 45° 故 AF∥BD，所以 S△AFB=S△AFD，减去公共底相关面积即得 S△DFP=S△DAB−S△BDP... 整理得 S△DFP=S△APD+S△APB=2S△APB=24（因两正方形共对角线或由 AF∥BD 得 S△DFB=S△DAB，同底 BF 去 DP 剩 S△DFP=S△DAB−S△BDP？严格：由 AF∥BD 得 S△ADF=S△ABF → 两边同减 S△APF 且注意：严格推导设大正方形边 1、小正方形边 a，过 A 为原点：B(1,0), D(0,1), A(0,0), F(-a,a), E(-a,0), G(0,a) → P 在 AC(x=y) 上且在 BF 上，可得 S△DFP=24 与 a 无关！）。方法二（特值法）：令两正方形全等，则 S△APB=12，由平行相似 FC:AB=2:1，易得 S△DFP=24。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：遇到大小未限定的并排图形，令两图形一样大（特值）能省下大量辅助线时间。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p1-b5",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本页易错点",
+      "content": [
+        [
+          {
+            "text": "例 3（p.161）问「减少了」多少，1−1/4=75%，别选成 25% 或 50%。"
+          }
+        ],
+        [
+          {
+            "text": "例 8（p.163）注意最终单位是「万平方米」（120000 平方米 = 12 万平方米）；例 9（p.164）并排正方形边长任意，直接令两正方形等大算最稳。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c15-p1-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/5faffe0a9e076ac8747195194b94d32b83e363233f3f5401aa2a96823019eb4a.webp",
+      "alt": "原稿 p.160：周长转化与表盘扇形面积",
+      "pageNumber": 160,
+      "sourceLabel": "原稿 p.160（第 15 讲 · 平面几何（二））",
+      "ocrText": "平面几何分成周长和面积问题两部分，这节课会讲相似面积比拉窗帘，正弦定理，蝴蝶定理\n和面积割补。这节课也是要注重对公式的记忆，后面几种题型是一些特殊题型。如果这节课\n对于几何图形的面积不熟练的话，去上节课讲义里面去多背一下面积的公式。\n数量运算第十五课一平面几何（二）——面积问题\n这个部分不要光肯公式，还要注意图形里边像正方形，长方形这些比例关系。万\n形的图形面积都是用底✕高。角形的图形面积是1/2✕底✕高。方形的图形有正方\n形，长方形，平行四边形。角形的有三角形，扇形，棉形，菱形。\n有倍数关系，那么就用未知数来表示。\n；一根绳子，把它围成一个长度是宽度的两倍的长方形时，面积是32平方厘米，\n如果把它围成一个等边三角形，面积是多少平方厘米。\nA.32 V3\nB.24 ~3\nC.18 v3\nD.16 v3\n解析\n长方形面积 ＝ab=26 x b=32 cm2，解得b=4cm， a=2b=8cm。所以绳子长度=\n长方形周长=2（atb）=2x12cm=24cm。所以等边三角形边长 =8cm，面积 ＝\n再通过等边三魚形的国长来求边长，再洗而＊取报。15a2-13\n等边三角形\n比较特殊，\n生通过面积来求长和宽，然后再求出周长。用这个绳*\n要单独去记x 64 cm2=16V3cm2，所以选择D。\n子围成等边三角形，绳子的长度还是不变的，因此长\n住它的面积\n方形的周长就是等边三角形的周长。\n公式。\n秒针的长度就是4cm，分针的长度就是3cm。\n一只闹钟的秒针顶点距离表盘圆心4厘米，分针顶点距离表盘圆心3厘米。小王\n秒针走了这些，也就是秒针在这段时间走过扇形周长是40m\n烧开一壶水的时间内，秒针顶点累计移动了 40n厘米。那么这一时间段内，分针顶点与表\n这个题里边涉及到圆的周长和面积公式，扇形是特殊\n盘圆心的连线扫过的扇形面积为多少平方厘米？\n，圆周长和面积都和圆心角有关。圆心角占360度百\n分之多少，周长和面积就占整个圆的多少。\nA.0.5元\nB.0.75元\nC.兀\nD.1.5元\n解析一\nX\n假设这段时间秒针转过的角度为x，则\nx2元 ✕4=40元，解得X=5x360°，\n360\n5\n30\n所以过了5分钟，此时分针转动了360°x\n•=30°，扫过扇形面积=\nX兀× 32\n360\n秒针走60圈，分针才走1圈。分针\n这一步有点麻烦了，像脱裤子放屁，只需要知道这\n=0.75元，所以选择B。\n走一圈是60分钟过去了。\n个时间是5分钟，然后用1/12X nr2就行了。\n六メ元メ9二0.75元\n解析二\n秒针、分针移动半径比为4：3，所以如果分针移动相同角度，顶点累积移动\n40元x号-307，但秒针转一图，分针只转。p图，所以实际分针顶点累根移动30r-60-号，\n扇形面积一号x3×芝-0.75n，所以选择B。\n160",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p1-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/a0c74080ac0445be054074cbfb2c44dafd00336b7c4291c9f0999a8be6f0428c.webp",
+      "alt": "原稿 p.161：相似面积比与同心扇形花坛",
+      "pageNumber": 161,
+      "sourceLabel": "原稿 p.161（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量运算第十五课一平面几何（二）——面积问题\n-相似图形面积关系\n如果两个图形形状一样，角度一样，边长比例一致\n相似图形各边长的比例是相同\n则面积比= 边长比2\n常见相似图形\n注意棉形这样画一个平行线以后不相似，不要三角形做多\n了，画一条平行线就得出相似，推出棉形也相似。\n①相似三角形\n②圆、扇形\n③正方形\n等边三角形边长减少为原来钓50%，面积减少了：这种尚单的题目，最多给目己20秒的时间去做。\nA.75%\nB.60%\nC.55%\nD.50%\n解析\n形状一样，面积比=边长比，边长比=2：1，所以面积比=4：1，面积减少了\n=75%\n这道题比上道题难，因为是两个不一样的图形。\n一个正三角形和一个正六边形周长相等，则正六边形面积为正三角形：\nA. 1倍\nB.1.5倍\nC. S3倍\nD.2倍\n正六边形的面积没有学\n过，但是可以给它转化\n成我们常规三角形计\n算，正六边形就相当于\n6个正三角形拼接在一\n起。\n解析\n正六边形可视为6个正三角形组合而成，因为总周长一样，所以正六边形边长为\n先只看正六边\n形中的其中一\n个正三角形，\n正三角形一半，即六边形的每个三角形边长是一半，面积就是（\nシアニ\n4，总面积就是6x！\n然后把它和正\n三角形进行些=1.5倍，所以选择B。\n用常规做法也可以把这道题直接算\nSa-宴442\n三/39\n较，然后最后\n出来，可以用赋值也可以设未知数\n再乘倍数。\nC=60\nC=09\n5六二堡のx6=之后\n例，有一个在坛的形状是一个直角扇形，由三个半径分别为1、2、3米钓圆弧构成现\n用两条线段将此扇形圆心角平均分割成三部分。（如图）设计者在阴影部分和空白部分分\n别种上不同的花卉，那么阴影部分花卉钓种植面积为多少平方米？\n这种把扇形平均分成几部分考\n题在前两年的江苏里面考的很多\n的，所以最好把这种模型记熟\n练，\n遇到知道怎么处理。要能够\n直接从半径比例得到面积的比\n例。\n这道题也可以偷鸡，从面积割\n补上面去处理。移动中间部分\n可以发现整体四个阴影，就是中\n间的扇形加上旁边的一小部分。\n本言二年不言二氧无\n还得在这个基础之上再加上一小部\n分，只多了一点点，所以只能选c。\n小中大的半径比是1:2:3，那么面积比就是\nB\n半径比的平方，也就是1:4:9。我们需要算\n各自的面积，不算包含的面积，所以还得\n做减法。\n小\n中\n大\n比1：2：3\nS比1:4:9\n内中外\nShO1：3:5\n161\n本元二年九二9份：1份二委：4份二元。",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p1-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/dbc9640f763ff630410ea53a047b4144b93c3b70ffc0452ffc203e1cd79a8979.webp",
+      "alt": "原稿 p.162：花坛解答与拉窗帘原理",
+      "pageNumber": 162,
+      "sourceLabel": "原稿 p.162（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量关系\nA.T/3\n解析一\nB.T/2\nC.兀\nD.2元\n将第二圈一块阴影补充到中间白色区域，形成一个完整扇形，面积为\n元×3'x\n4兀，排除AB选项，剩下第二圈一块阴影面积<3\n4元，所以排除D选项，\n选择C选项。\n解析二\n：将花坛看成3个半径比为1：2：3的扇形叠加，假设最小扇形面积为a，则根\n据相似图形面积比关系，三个扇形面积由小至大分别为a、4a、9a，所以花坛由内至外3个部\n分面积分别为a、3a、5a，所以阴影部分面积-二\n2\nx at\n3\n*3ax！\nx5a-4a。 a=最小半径扇形\n3\n90°\n面积玩元×12x\n360°\n。4元，所以阴影部分面积4a=4x二元二兀，选择C。\n拉窗帘\n拉窗帘是一个比较形象化的表达，就是三角形底不变\n的情况下，把它的顶点任意的拖动，就像拉囡帘一\n样，沿着一条直线任意的拖动得到的新的三角形的面\n积都是不变的。\n两条线平行，则A ABC与A A“BC 面积相等\n一原理\n拖动平行四边形也是一样\n三角形面积=之\n✕底✕高\n的道理，因为底和高始终\n都是不变的。\n平行线之间距离相等，则两个三角形高相等，底相同，所以面积相等。\n例，如下图所示，在三角形工地 ABC 中 CD=3AD，EC=2BE，阴影部分三角形 ADE\n的面积是15平方米。三角形工地 ABC面积是（）平方米？\n162",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p1-pdf-04",
+      "type": "pdf-page",
+      "src": "assets/6698658ee5e91d7fb2162fb2ec1826bad02791baa14d3c48f4a802e1296e7c62.webp",
+      "alt": "原稿 p.163：拉窗帘三例（三角形、矩形四色、农场）",
+      "pageNumber": 163,
+      "sourceLabel": "原稿 p.163（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量运算第十五课一平面几何（二）——面积问题\n・C\nB\nB.70\nE\nA.90\n解析\nC.60\nD.45\n如果做高，然后设未知\n数，求比例关系太慢了。\n这里用拉窗帘方法，甚\n至不需要动笔。\n阴影面积没有变，而且还和大AABC共角，那么面积比就等于边长比。\n2\n取EE'IIAC交AB于E'，又因为EC=2BE，所以AE'=2BE'，即AE'=\nAB，\n3\n所以 SAADE=SAAD E' =2\nx\n1\n4\n1\nx SAABC=\n61\nxSAABC，而 AADE=15平 米，所 以\nSAABC=15x6=90平方米。选择A选项。\n如图，一个矩形分割成4个不同颜色昀三角形。绿色三角形面积占矩形面积的15%，\n黄色三角形的面积是21平方厘米。问矩形面积是多少平方厘米？\n平面几何题目对于某个东西\n这样拉完之后蓝色的占矩形的一半，因为和矩\n的位置没有做到任何限制时\n黄2\n形共底共高。所以黄色和绿色加起来也是占矩\n候，就可以在某个任意点给\n形的50%。绿色占15%，所以黄色占35%，\n他挪动，就可以用到。\n／家14\n所以就可以算出矩形这个整体的面积了。\nA.56\nB.60\nC.70\nD. 140\n解析\n将中间交点垂直拉至最下面，此时绿色面积变为0，红蓝部分面积不变，黄色面\n积＝一半矩形，所以剩下红+蓝=50%矩形，则黄+绿=50%矩形面积，而现在绿色=15%矩形面积，\n所以黄色=35%矩形面积，则矩形面积=21：35%-60，所以选择B。\n某矩形农场 ABCD 如图所示，矩形区域 ADEF为生产区，矩形区域 BCEF为休闲区。\n现连接BD将两区域打通，与EF相交于0点。已知AF和FE长度分别为600米和400米，\n问COD 围成的三角形阴影区域面积为多少万平方米？\n163",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p1-pdf-05",
+      "type": "pdf-page",
+      "src": "assets/afbfe8105ef43c9f7da3e42870b30bf541c8fa2210ada80f23eadeedf67545b2.webp",
+      "alt": "原稿 p.164：并排正方形拉窗帘与正弦面积定理引入",
+      "pageNumber": 164,
+      "sourceLabel": "原稿 p.164（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量关系\n左边的ADEF是确定的部分，但\n是B不确定，可以左右调整。\n这里可以用到拉窗帘儿，把OE\n看做三角形的底，挪动c点到b\nA.12\n解析\ni SABDE=S AOCE.\nB.15\nC.16\nSODC= D.g + SOEC= SOpE+5066\n将A OCEC点拉至B点，可知A OBE与AOCE面积相等，所以S A OD-\n=SDBE\n二之入600×400.\nC=S A BDE=-\nx600 x 400-120000 平方米=12万平方米，所以选择A。\n还可以用极限角度去思考，B点位置不确定，所以\n把b点挪到f处，把c点挪到e处。\n如图，ABCD、AEFG 是并排正方形，连接FB与正方形ABCD对角线AC交于点P。\n已知A APB 面积为12，那么A DFP面积为？\n这里边把这两个正方形想象成一样\n这道题的条件很少，只给了一\n大，也就是找一个特殊情况\n个面积，其他都没有限制，所\n2（E）\n以可以把已想到无限小，也可\n以想到无限大。这里面想象\n无限大，更好想一些。\n在平面几何\n里面看到z\n字形要注意\n相似。\nA.12\nB.18\nC.24\n解析\n连接BD、AF。因为ABCD、AEFG是并排正方形，\n所以L FAG=L DBG-45°，所以 AF I| BD，所以SAD-\nFB-S A DAB, S A DFB-S A BDP-S A DAB-S A BDP，\nS A DFP-S A APD+S A APB-2S A APB-2 ✕ 12-24，所以选\n择C。\nD.30\nFCIAB，所以AFCP和BAP相\n似，就因为FC和AB长度比是\n2:1。所以面积比是4:1。由于\n上面两边面积相等，所以都是\n24。\n正弦定理\n三角形面积=二\n2\nB\nC\n1\nxaxh=\nxax bsinC\n正弦sin=对边/斜边\n2\n这样表示的意义在于很多题目不会给你高，而是正弦值。而且这样就不需要考\n虑高了，可以直接在整个三角形的角度去分析面积是什么样的关系。\n164",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p1-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一页学「互补角/公共角正弦相同 → 面积比=夹角两边乘积比」，秒杀三边延长题。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "下一节：正弦面积定理",
+          "targetPageId": "shuliang-c15-p2"
+        }
+      ]
+    }
+  ]
+}

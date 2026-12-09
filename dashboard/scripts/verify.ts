@@ -15,8 +15,7 @@
  *
  * 原则：live 断言只锁结构/一致性/范围；精确公式与口径由 frozen fixture 锁。
  *
- * 分组：
- *   FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 33 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 / SITE 2 / ZLX 7 = 451
+ * 分组请用 `npm run verify -- --help` 查看实时汇总。
  */
 import { readFileSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -40,7 +39,6 @@ import { webGroup } from "./checks/web.ts";
 import { uiGroup } from "./checks/ui.ts";
 import { shenlun2Group } from "./checks/shenlun2.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
-import { siteGroup } from "./checks/site.ts";
 import {
   dingyiGroup,
   irGroup,
@@ -95,7 +93,6 @@ const ALL_GROUPS: readonly CheckGroup[] = [
   shenlun2Group,
   m15Group,
   suansuanGroup,
-  siteGroup,
   ziliaofenxiEnhancementGroup,
 ];
 
@@ -120,7 +117,6 @@ function formatVerifyHelp(): string {
     "  --only=COL           只跑采集载荷完整性闸门组",
     "  --only=UI            只跑前端不变量组",
     "  --only=SS            只跑速算练习题库组",
-    "  --only=SITE          只跑线上学习写入边界组",
     "  --allow-skip=TUT,YAN 显式放行内容组的 skipped；默认 skipped 不算通过",
     "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
     "",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -85,21 +85,25 @@ function SourceBadge({ question }: { question: PracticeQuestionIR }) {
 }
 
 function QuestionElapsedClock({
-  startedAtRef,
   resetKey,
 }: {
-  startedAtRef: RefObject<number>;
   resetKey: string;
 }) {
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+
+  if (prevResetKey !== resetKey) {
+    setPrevResetKey(resetKey);
+    setElapsedSec(0);
+  }
 
   useEffect(() => {
-    setElapsedSec(0);
+    const startedAt = Date.now();
     const timer = window.setInterval(() => {
-      setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
+      setElapsedSec(Math.floor((Date.now() - startedAt) / 1000));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [resetKey, startedAtRef]);
+  }, [resetKey]);
 
   return (
     <span className="inline-flex items-center gap-1 font-mono text-xs num text-subtle">
@@ -199,28 +203,32 @@ export function PracticeQuestionView({
   );
   const [noteDraft, setNoteDraft] = useState<string>(adapterNoteText ?? "");
   const [noteSaved, setNoteSaved] = useState(false);
-  const startedAtRef = useRef<number>(Date.now());
-  const draftChoiceRef = useRef(qState?.draftChoice ?? null);
-  const draftPayloadRef = useRef(qState?.draftPayload ?? "");
-  draftChoiceRef.current = qState?.draftChoice ?? null;
-  draftPayloadRef.current = qState?.draftPayload ?? "";
+  const startedAtRef = useRef<number>(0);
 
-  useEffect(() => {
+  const [prevQuestionId, setPrevQuestionId] = useState(question.id);
+  const [prevAdapterNote, setPrevAdapterNote] = useState(adapterNoteText);
+  if (prevQuestionId !== question.id || prevAdapterNote !== adapterNoteText) {
+    if (prevQuestionId !== question.id) {
+      setPrevQuestionId(question.id);
+      setScratchpadEditing(false);
+    }
+    setPrevAdapterNote(adapterNoteText);
     setNoteDraft(adapterNoteText ?? "");
     setNoteOpen(Boolean(adapterNoteText && adapterNoteText.trim().length > 0));
     setNoteSaved(false);
-  }, [question.id, adapterNoteText]);
+  }
 
-  // 切题时复位手写编辑态
-  useEffect(() => {
-    setScratchpadEditing(false);
-  }, [question.id]);
-
-  // 仅在切题或提交态切换（如重做）时复位计时与草稿输入；点选/输入草稿绝不清零计时器
-  useEffect(() => {
-    setPendingChoice(draftChoiceRef.current);
-    setEstimateInput(draftPayloadRef.current);
+  const syncKey = `${question.id}:${submitted ? "1" : "0"}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  if (prevSyncKey !== syncKey) {
+    setPrevSyncKey(syncKey);
+    setPendingChoice(qState?.draftChoice ?? null);
+    setEstimateInput(qState?.draftPayload ?? "");
     setShowEstimateHint(false);
+  }
+
+  // 仅在切题或提交态切换（如重做）时复位计时；点选/输入草稿绝不清零计时器
+  useEffect(() => {
     if (!submitted) {
       startedAtRef.current = Date.now();
     }
@@ -400,7 +408,7 @@ export function PracticeQuestionView({
           handleShortcutKey(e.key, e.target, () => e.preventDefault());
         }}
         className={cn(
-          "relative rounded-card border bg-surface p-5 transition-colors outline-none",
+          "relative rounded-card border bg-surface p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           scratchpadEditing ? "border-accent/60" : "border-line",
         )}
       >
@@ -439,10 +447,7 @@ export function PracticeQuestionView({
 
           <div className="flex items-center gap-2">
             {!submitted ? (
-              <QuestionElapsedClock
-                startedAtRef={startedAtRef}
-                resetKey={question.id}
-              />
+              <QuestionElapsedClock resetKey={question.id} />
             ) : (
               <span
                 className={cn(

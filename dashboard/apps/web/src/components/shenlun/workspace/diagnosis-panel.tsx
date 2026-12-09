@@ -4,13 +4,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ChevronDown,
   ChevronRight,
   Copy,
   FileDiff,
-  MapPin,
   PenLine,
   RotateCcw,
   Sparkles,
@@ -22,12 +20,7 @@ import type {
   ShenlunReviewStatus,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
-import { PRIMARY_LESSON_FOR_ERROR_CAUSE } from "@kg/tutorial/shenlun-method";
-import {
-  SHENLUN_ERROR_CAUSE_META,
-  SHENLUN_UNIFIED_ERROR_CAUSES,
-  type ShenlunUnifiedQuestionProjection,
-} from "@/lib/shenlun2-types";
+import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import {
   buildShenlunAiGradingPrompt,
   type ShenlunAiPromptStyle,
@@ -37,95 +30,10 @@ import {
   type SmallPointClue,
 } from "@/lib/shenlun-small-checks";
 import { RevisionDiffPanel } from "@/components/shenlun/workspace/revision-diff-panel";
+import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
+import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
+import { DiagnosisChecklistCard } from "@/components/shenlun/workspace/diagnosis-checklist-card";
 import { cn } from "@/lib/cn";
-
-const POINT_STATUSES: ReadonlyArray<{
-  value: "covered" | "partial" | "missed";
-  label: string;
-  activeClass: string;
-}> = [
-  {
-    value: "covered",
-    label: "已覆盖",
-    activeClass: "border-positive/50 bg-positive/15 text-positive",
-  },
-  {
-    value: "partial",
-    label: "部分",
-    activeClass: "border-warning/50 bg-warning/15 text-warning",
-  },
-  {
-    value: "missed",
-    label: "遗漏",
-    activeClass: "border-negative/50 bg-negative/15 text-negative",
-  },
-];
-
-const ESSAY_STATUSES: ReadonlyArray<{
-  value: "strong" | "adequate" | "needs-work";
-  label: string;
-  activeClass: string;
-}> = [
-  {
-    value: "strong",
-    label: "表现较好",
-    activeClass: "border-positive/50 bg-positive/15 text-positive",
-  },
-  {
-    value: "adequate",
-    label: "基本达成",
-    activeClass: "border-accent/50 bg-accent/15 text-accent",
-  },
-  {
-    value: "needs-work",
-    label: "待改进",
-    activeClass: "border-negative/50 bg-negative/15 text-negative",
-  },
-];
-
-const CLUE_BADGE: Record<
-  Exclude<SmallPointClue, "unknown">,
-  { label: string; cls: string }
-> = {
-  "likely-covered": {
-    label: "线索：疑似写到",
-    cls: "border-positive/35 bg-positive/10 text-positive",
-  },
-  "likely-partial": {
-    label: "线索：部分沾边",
-    cls: "border-warning/35 bg-warning/10 text-warning",
-  },
-  "likely-missed": {
-    label: "线索：可能遗漏",
-    cls: "border-negative/35 bg-negative/10 text-negative",
-  },
-};
-
-function resolveBaseRefLabel(org: string, index: number): string {
-  if (/小马哥/u.test(org)) return "小马哥版";
-  if (/白鹭/u.test(org)) return "白鹭版";
-  if (/袁东/u.test(org)) return "袁东范文";
-  if (/粉笔/u.test(org)) return "粉笔参考";
-  return org || `参考 ${index + 1}`;
-}
-
-function buildReferenceTabLabels(
-  refs: ReadonlyArray<{ organization: string }>,
-): string[] {
-  const baseLabels = refs.map((r, idx) => resolveBaseRefLabel(r.organization, idx));
-  const totals = new Map<string, number>();
-  for (const label of baseLabels) {
-    totals.set(label, (totals.get(label) ?? 0) + 1);
-  }
-  const seen = new Map<string, number>();
-  return baseLabels.map((label) => {
-    const count = totals.get(label) ?? 0;
-    if (count <= 1) return label;
-    const seq = (seen.get(label) ?? 0) + 1;
-    seen.set(label, seq);
-    return `${label} ${seq}`;
-  });
-}
 
 export function DiagnosisPanel({
   question,
@@ -153,14 +61,11 @@ export function DiagnosisPanel({
   onLocateParagraph: (paragraphId: string) => void;
   onStartRevision: (mode: "revision" | "retest") => void;
 }) {
-  const [activeRefIndex, setActiveRefIndex] = useState(0);
-  const [compareSideBySide, setCompareSideBySide] = useState(false);
   const [copiedStyle, setCopiedStyle] = useState<ShenlunAiPromptStyle | null>(
     null,
   );
   const [showDiff, setShowDiff] = useState(false);
   const [showSmallNote, setShowSmallNote] = useState(true);
-  const [openAnchorPoints, setOpenAnchorPoints] = useState<Record<string, boolean>>({});
 
   const reviewMap = useMemo(() => {
     const map = new Map<string, ShenlunReviewRecord>();
@@ -219,7 +124,12 @@ export function DiagnosisPanel({
       );
     }
     return map;
-  }, [anchorsByPoint, question.isEssay, question.points, selectedAttempt.answerText]);
+  }, [
+    anchorsByPoint,
+    question.isEssay,
+    question.points,
+    selectedAttempt.answerText,
+  ]);
 
   const reviewProgress = useMemo(() => {
     const total = question.isEssay
@@ -253,7 +163,6 @@ export function DiagnosisPanel({
     return { total, done, covered, partial, missed };
   }, [question.essayCriteria, question.isEssay, question.points, reviewMap]);
 
-  // 上一稿用于 Diff（按时间找到当前稿的前一稿）
   const previousAttempt = useMemo(() => {
     const idx = attempts.findIndex((a) => a.id === selectedAttempt.id);
     if (idx < 0 || idx >= attempts.length - 1) return null;
@@ -307,7 +216,6 @@ export function DiagnosisPanel({
       }
     }
 
-    // 不传 materials 覆盖，让 selectPromptMaterials 按小题关联材料精准过滤（防 12,000 字截断丢题）
     const text = buildShenlunAiGradingPrompt({
       question,
       answerText: selectedAttempt.answerText,
@@ -324,51 +232,10 @@ export function DiagnosisPanel({
         window.setTimeout(() => setCopiedStyle(null), 2000);
       })
       .catch(() => {
-        // 剪贴板权限受限时忽略静默失败，避免未捕获 Promise rejection
+        // 剪贴板权限受限时忽略静默失败
       });
   };
 
-  const toggleCause = (
-    itemKind: ShenlunReviewItemKind,
-    itemId: string,
-    currentStatus: ShenlunReviewStatus,
-    currentCauses: readonly ShenlunUnifiedErrorCause[],
-    cause: ShenlunUnifiedErrorCause,
-    currentNote: string | null,
-  ) => {
-    const exists = currentCauses.includes(cause);
-    const next = exists
-      ? currentCauses.filter((c) => c !== cause)
-      : [...currentCauses, cause];
-    void onUpsertReview({
-      attemptId: selectedAttempt.id,
-      itemKind,
-      itemId,
-      status: currentStatus,
-      errorCauses: next,
-      note: currentNote,
-    });
-  };
-
-  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
-  const savePointNote = (
-    itemKind: ShenlunReviewItemKind,
-    itemId: string,
-    currentStatus: ShenlunReviewStatus,
-    currentCauses: readonly ShenlunUnifiedErrorCause[],
-    noteText: string,
-  ) => {
-    void onUpsertReview({
-      attemptId: selectedAttempt.id,
-      itemKind,
-      itemId,
-      status: currentStatus,
-      errorCauses: [...currentCauses],
-      note: noteText.trim() || null,
-    });
-  };
-
-  const primaryRef = question.references[activeRefIndex] ?? question.references[0];
   const smallShapes = !question.isEssay
     ? (question.methodModel?.model.shapes ?? [])
     : [];
@@ -381,7 +248,6 @@ export function DiagnosisPanel({
 
   return (
     <div data-shenlun-diagnosis className="space-y-4 pb-6">
-      {/* 顶栏：稿件切换 + 二稿精修 + 外部 AI 精批 */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2/50 p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {attempts.map((a, idx) => {
@@ -449,7 +315,6 @@ export function DiagnosisPanel({
         </div>
       </div>
 
-      {/* 一稿 vs 二稿 Diff 视图 */}
       {showDiff && previousAttempt && (
         <RevisionDiffPanel
           beforeText={previousAttempt.answerText}
@@ -459,7 +324,6 @@ export function DiagnosisPanel({
         />
       )}
 
-      {/* 我的作答 + 外部 AI 精批一键复制 */}
       <section className="space-y-2 rounded-card border border-line bg-surface p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-semibold text-ink">
@@ -510,68 +374,11 @@ export function DiagnosisPanel({
         )}
       </section>
 
-      {/* 多版本名师参考答案对照 */}
-      {question.references.length > 0 && (
-        <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1">
-              {question.references.map((ref, idx) => (
-                <button
-                  key={ref.referenceId}
-                  type="button"
-                  onClick={() => {
-                    setCompareSideBySide(false);
-                    setActiveRefIndex(idx);
-                  }}
-                  className={cn(
-                    "rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
-                    !compareSideBySide && activeRefIndex === idx
-                      ? "border-accent/50 bg-accent/10 text-accent"
-                      : "border-line text-muted hover:text-ink",
-                  )}
-                >
-                  {refTabLabels[idx] ?? `参考 ${idx + 1}`}
-                </button>
-              ))}
-            </div>
-            {question.references.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setCompareSideBySide((v) => !v)}
-                className="text-2xs text-accent hover:underline"
-              >
-                {compareSideBySide ? "单版查看" : "多版并排对照"}
-              </button>
-            )}
-          </div>
+      <DiagnosisReferenceViewer
+        references={question.references}
+        refTabLabels={refTabLabels}
+      />
 
-          {compareSideBySide ? (
-            <div className="grid gap-3 md:grid-cols-2">
-              {question.references.map((ref, idx) => (
-                <div
-                  key={ref.referenceId}
-                  className="space-y-1 rounded-control border border-line bg-surface-2/40 p-2.5"
-                >
-                  <p className="text-2xs font-semibold text-ink">
-                    {refTabLabels[idx] ?? `参考 ${idx + 1}`}
-                  </p>
-                  <p className="whitespace-pre-wrap text-xs leading-6 text-muted">
-                    {ref.answerText}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            primaryRef && (
-              <p className="whitespace-pre-wrap text-[13.5px] leading-7 text-ink/90">
-                {primaryRef.answerText}
-              </p>
-            )
-          )}
-        </section>
-      )}
-
-      {/* 大作文范文结构解剖 + 逐段结构点评 */}
       {question.isEssay && (question.essayDrill || question.answerNote) && (
         <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
           <h3 className="text-xs font-semibold text-ink">
@@ -619,9 +426,10 @@ export function DiagnosisPanel({
         </section>
       )}
 
-      {/* 小题答案思路、名师结构对比（小马哥 vs 白鹭）与常见陷阱 */}
       {!question.isEssay &&
-        (question.answerNote || smallShapes.length > 0 || smallTraps.length > 0) && (
+        (question.answerNote ||
+          smallShapes.length > 0 ||
+          smallTraps.length > 0) && (
           <section
             data-shenlun-small-answernote
             className="space-y-2.5 rounded-card border border-line bg-surface p-3.5"
@@ -690,7 +498,9 @@ export function DiagnosisPanel({
 
                 {smallTraps.length > 0 && (
                   <div className="rounded-[4px] border border-negative/25 bg-negative/5 p-2.5 text-2xs">
-                    <p className="font-semibold text-negative">本题高频失分陷阱：</p>
+                    <p className="font-semibold text-negative">
+                      本题高频失分陷阱：
+                    </p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted">
                       {smallTraps.map((trap) => (
                         <li key={trap}>{trap}</li>
@@ -703,357 +513,17 @@ export function DiagnosisPanel({
           </section>
         )}
 
-      {/* 逐点三态自评（小题）或 5 维盲评（大作文）+ 统一 6 类错因 */}
-      <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-xs font-semibold text-ink">
-              {question.isEssay
-                ? "大作文 5 维盲评与错因归档"
-                : `逐点自评与错因归档（共 ${question.points.length} 条要点）`}
-            </h3>
-            <span
-              data-shenlun-review-progress
-              className={cn(
-                "rounded-[4px] border px-1.5 py-0.5 text-[11px] num",
-                reviewProgress.done >= reviewProgress.total && reviewProgress.total > 0
-                  ? "border-positive/40 bg-positive/10 text-positive"
-                  : "border-mark/40 bg-mark/10 text-mark",
-              )}
-            >
-              已自评 {reviewProgress.done}/{reviewProgress.total}
-              {reviewProgress.done > 0 && !question.isEssay
-                ? `（覆盖 ${reviewProgress.covered} · 部分 ${reviewProgress.partial} · 遗漏 ${reviewProgress.missed}）`
-                : ""}
-            </span>
-          </div>
-          <span className="text-2xs text-subtle">
-            标为未达标后勾选错因，自动同步全库复盘档案
-          </span>
-        </div>
+      <DiagnosisChecklistCard
+        question={question}
+        attemptId={selectedAttempt.id}
+        reviewMap={reviewMap}
+        reviewProgress={reviewProgress}
+        anchorsByPoint={anchorsByPoint}
+        cluesByPointId={cluesByPointId}
+        onUpsertReview={onUpsertReview}
+        onLocateParagraph={onLocateParagraph}
+      />
 
-        <div className="space-y-2.5">
-          {!question.isEssay
-            ? question.points.map((point, idx) => {
-                const rec = reviewMap.get(`point:${point.pointId}`);
-                const status = rec?.status ?? null;
-                const causes = rec?.errorCauses ?? [];
-                const isWeak = status === "partial" || status === "missed";
-                const pointAnchors = anchorsByPoint.get(point.pointId) ?? [];
-                const anchorsOpen = Boolean(openAnchorPoints[point.pointId]);
-                const clue = cluesByPointId.get(point.pointId) ?? "unknown";
-
-                return (
-                  <div
-                    key={point.pointId}
-                    data-shenlun-point-row={point.pointId}
-                    className="space-y-2 rounded-control border border-line bg-surface-2/30 p-3"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1 space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-xs font-medium text-ink">
-                            <span className="mr-1.5 font-mono text-2xs text-subtle">
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                            {point.label}
-                          </p>
-                          {!status && clue !== "unknown" && (
-                            <span
-                              title="基于二字词根的本地线索，仅作辅助判断，请结合语义自评"
-                              className={cn(
-                                "rounded-[4px] border px-1.5 py-0.5 text-[11px]",
-                                CLUE_BADGE[clue].cls,
-                              )}
-                            >
-                              {CLUE_BADGE[clue].label}
-                            </span>
-                          )}
-                        </div>
-
-                        {point.materialEvidence.length > 0 && (
-                          <div className="space-y-1 text-2xs text-subtle">
-                            {point.materialEvidence.map((ev, evIdx) => (
-                              <div
-                                key={`${ev.paragraphId}-${evIdx}`}
-                                className="flex flex-wrap items-baseline gap-2"
-                              >
-                                <span className="leading-5">
-                                  {evIdx === 0 ? "依据" : `补充${evIdx + 1}`}：「{ev.quote}」
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => onLocateParagraph(ev.paragraphId)}
-                                  className="inline-flex shrink-0 items-center gap-0.5 text-accent hover:underline"
-                                >
-                                  <MapPin className="size-3" />
-                                  定位原文
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                        {pointAnchors.length > 0 && (
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setOpenAnchorPoints((prev) => ({
-                                  ...prev,
-                                  [point.pointId]: !anchorsOpen,
-                                }))
-                              }
-                              className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
-                            >
-                              {anchorsOpen ? (
-                                <ChevronDown className="size-3" />
-                              ) : (
-                                <ChevronRight className="size-3" />
-                              )}
-                              参考答案落实句对照（{pointAnchors.length} 版）
-                            </button>
-                            {anchorsOpen && (
-                              <div className="mt-1 space-y-1 rounded-[4px] border border-line/70 bg-surface p-2 text-[11px] leading-5">
-                                {pointAnchors.map((anc, aIdx) => (
-                                  <p key={`${anc.referenceId}-${aIdx}`} className="text-muted">
-                                    <strong className="text-ink">
-                                      {anc.orgLabel}：
-                                    </strong>
-                                    {anc.quote}
-                                  </p>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1">
-                        {POINT_STATUSES.map((opt) => (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            data-shenlun-point-status={opt.value}
-                            onClick={() =>
-                              void onUpsertReview({
-                                attemptId: selectedAttempt.id,
-                                itemKind: "point",
-                                itemId: point.pointId,
-                                status: opt.value,
-                                errorCauses:
-                                  opt.value === "covered" ? [] : causes,
-                                note: rec?.note ?? null,
-                              })
-                            }
-                            className={cn(
-                              "rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
-                              status === opt.value
-                                ? opt.activeClass
-                                : "border-line bg-surface text-muted hover:text-ink",
-                            )}
-                          >
-                            {opt.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {isWeak && (
-                      <div className="space-y-2 border-t border-line/70 pt-2">
-                        <div className="flex flex-wrap items-center gap-1">
-                          <span className="mr-1 text-2xs text-subtle">错因：</span>
-                          {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
-                            const selected = causes.includes(cause);
-                            return (
-                              <button
-                                key={cause}
-                                type="button"
-                                onClick={() =>
-                                  toggleCause(
-                                    "point",
-                                    point.pointId,
-                                    status,
-                                    causes,
-                                    cause,
-                                    rec?.note ?? null,
-                                  )
-                                }
-                                className={cn(
-                                  "rounded-control border px-2 py-0.5 text-2xs transition-colors",
-                                  selected
-                                    ? "border-negative/50 bg-negative/15 text-negative"
-                                    : "border-line bg-surface text-subtle hover:text-ink",
-                                )}
-                              >
-                                {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
-                              </button>
-                            );
-                          })}
-                          {causes[0] && (
-                            <Link
-                              href={`/shenlun/method/${PRIMARY_LESSON_FOR_ERROR_CAUSE[causes[0]]}`}
-                              prefetch={false}
-                              className="ml-auto inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
-                            >
-                              <BookOpen className="size-3" />
-                              回看对应方法课
-                            </Link>
-                          )}
-                        </div>
-                        <input
-                          type="text"
-                          value={
-                            noteDrafts[`${selectedAttempt.id}:point:${point.pointId}`] ??
-                            rec?.note ??
-                            ""
-                          }
-                          onChange={(e) => {
-                            const key = `${selectedAttempt.id}:point:${point.pointId}`;
-                            setNoteDrafts((prev) => ({
-                              ...prev,
-                              [key]: e.target.value,
-                            }));
-                          }}
-                          onBlur={(e) =>
-                            savePointNote(
-                              "point",
-                              point.pointId,
-                              status,
-                              causes,
-                              e.target.value,
-                            )
-                          }
-                          placeholder="记录漏点/提炼失误原因（失焦自动保存至复盘档案）…"
-                          className="w-full rounded-control border border-line bg-canvas/60 px-2.5 py-1 text-2xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
-                        />
-                      </div>
-                    )}
-                  </div>
-                );
-              })
-            : question.essayCriteria.map((criterion, idx) => {
-                const rec = reviewMap.get(
-                  `essay_criterion:${criterion.criterionId}`,
-                );
-                const status = rec?.status ?? null;
-                const causes = rec?.errorCauses ?? [];
-                const isWeak = status === "needs-work";
-                return (
-                  <div
-                    key={criterion.criterionId}
-                    className="space-y-2 rounded-control border border-line bg-surface-2/30 p-3"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <p className="text-xs font-medium text-ink">
-                          <span className="mr-1.5 font-mono text-2xs text-subtle">
-                            0{idx + 1}
-                          </span>
-                          {criterion.label}
-                        </p>
-                        <ul className="space-y-0.5 text-2xs text-subtle">
-                          {criterion.prompts.map((cp) => (
-                            <li key={cp}>· {cp}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1">
-                        {ESSAY_STATUSES.map((opt) => (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            onClick={() =>
-                              void onUpsertReview({
-                                attemptId: selectedAttempt.id,
-                                itemKind: "essay_criterion",
-                                itemId: criterion.criterionId,
-                                status: opt.value,
-                                errorCauses:
-                                  opt.value === "needs-work" ? causes : [],
-                                note: rec?.note ?? null,
-                              })
-                            }
-                            className={cn(
-                              "rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
-                              status === opt.value
-                                ? opt.activeClass
-                                : "border-line bg-surface text-muted hover:text-ink",
-                            )}
-                          >
-                            {opt.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    {isWeak && (
-                      <div className="space-y-2 border-t border-line/70 pt-2">
-                        <div className="flex flex-wrap items-center gap-1">
-                          <span className="mr-1 text-2xs text-subtle">错因：</span>
-                          {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
-                            const selected = causes.includes(cause);
-                            return (
-                              <button
-                                key={cause}
-                                type="button"
-                                onClick={() =>
-                                  toggleCause(
-                                    "essay_criterion",
-                                    criterion.criterionId,
-                                    status,
-                                    causes,
-                                    cause,
-                                    rec?.note ?? null,
-                                  )
-                                }
-                                className={cn(
-                                  "rounded-control border px-2 py-0.5 text-2xs transition-colors",
-                                  selected
-                                    ? "border-negative/50 bg-negative/15 text-negative"
-                                    : "border-line bg-surface text-subtle hover:text-ink",
-                                )}
-                              >
-                                {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        <input
-                          type="text"
-                          value={
-                            noteDrafts[
-                              `${selectedAttempt.id}:essay:${criterion.criterionId}`
-                            ] ??
-                            rec?.note ??
-                            ""
-                          }
-                          onChange={(e) => {
-                            const key = `${selectedAttempt.id}:essay:${criterion.criterionId}`;
-                            setNoteDrafts((prev) => ({
-                              ...prev,
-                              [key]: e.target.value,
-                            }));
-                          }}
-                          onBlur={(e) =>
-                            savePointNote(
-                              "essay_criterion",
-                              criterion.criterionId,
-                              status,
-                              causes,
-                              e.target.value,
-                            )
-                          }
-                          placeholder="记录该评分维度失分原因（失焦自动保存）…"
-                          className="w-full rounded-control border border-line bg-canvas/60 px-2.5 py-1 text-2xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
-                        />
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-        </div>
-      </section>
-
-      {/* 同题型趁热迁移 */}
       {nextQuestions.length > 0 && (
         <section className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2/40 px-3.5 py-2.5 text-2xs">
           <span className="font-medium text-ink">同题型趁热迁移练：</span>

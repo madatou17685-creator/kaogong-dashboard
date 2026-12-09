@@ -7,7 +7,7 @@
  *   node --experimental-strip-types scripts/audit-ziliaofenxi-source.ts --emit-patches
  *   node --experimental-strip-types scripts/audit-ziliaofenxi-source.ts --verify
  *   node --experimental-strip-types scripts/audit-ziliaofenxi-source.ts \
- *     --from-stage .zcode-site/stage/content/ziliaofenxi
+ *     --from-stage content/ziliaofenxi
  *
  * 默认：输出 297 行来源审计 CSV 到 docs/evidence/m33/
  * --emit-patches：按同一套分类生成 content-patches/ziliaofenxi/*.json + manifest，不写 CSV
@@ -1151,7 +1151,7 @@ const stageIndex = args.indexOf("--from-stage");
 if (stageIndex >= 0) {
   const stageDir = args[stageIndex + 1];
   if (!stageDir) {
-    throw new Error("--from-stage 需要一个 M33 前内容目录（如 .zcode-site/stage/content/ziliaofenxi）");
+    throw new Error("--from-stage 需要一个 M33 前内容目录（如 content/ziliaofenxi）");
   }
   writeRecoveryCsv(path.resolve(DASHBOARD_ROOT, stageDir));
 } else if (args.includes("--verify")) {

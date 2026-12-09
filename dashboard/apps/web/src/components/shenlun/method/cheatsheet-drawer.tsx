@@ -20,10 +20,13 @@ export function ShenlunCheatsheetDrawer({
 }) {
   const [activeTab, setActiveTab] =
     useState<ShenlunCheatsheetTab["id"]>(initialTab);
+  const syncKey = `${initialTab}:${open ? "1" : "0"}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
 
-  useEffect(() => {
+  if (prevSyncKey !== syncKey) {
+    setPrevSyncKey(syncKey);
     setActiveTab(initialTab);
-  }, [initialTab, open]);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -50,7 +53,7 @@ export function ShenlunCheatsheetDrawer({
       <div
         aria-hidden
         onClick={onClose}
-        className="absolute inset-0 bg-black/50"
+        className="absolute inset-0 bg-scrim"
       />
       <div className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-line bg-canvas">
         <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">

@@ -1,8 +1,6 @@
 # 笔迹内核（ink engine）
 
-> M20.8 起，速算草稿与教程/题卡批注共用同一套笔迹口径。
-> 参数对齐 `learn.shanganla.vip` 的 `hc-canvas`（逆向记录见
-> `docs/evidence/m20-8/README.md`）。
+> M20.8 起，速算草稿与教程/题卡批注共用同一套笔迹口径，参数对齐 `learn.shanganla.vip` 的 `hc-canvas`。
 
 ## 1. 文件
 

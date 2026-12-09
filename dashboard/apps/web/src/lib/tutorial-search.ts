@@ -2,15 +2,8 @@ import "server-only";
 
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import {
-  getTutorialDefinition,
-  loadTutorialIndex,
-  loadTutorialPage,
-  readManifest,
-  tutorialContentDir,
-} from "@kg/tutorial";
+import { getTutorialDefinition } from "@kg/tutorial";
 import { loadCourseManifestIR, loadLessonIR } from "@kg/tutorial/ir";
-import type { RawBlock, RawPage } from "@kg/tutorial";
 import { getDashboardRoot } from "@/lib/db";
 import { buildSearchSignature } from "@/lib/search-signature";
 import {
@@ -83,8 +76,6 @@ const EXCLUDED_KEYS = new Set([
   "referenceIds",
 ]);
 
-const ANALYSIS_KEYS = new Set(["analysis", "analysisSupplements"]);
-
 /** 互动块的答案/解析不进入全文索引，避免搜索旁路提前看到答案 */
 const INTERACTIVE_SKIP_KEYS = new Set([
   "answer",
@@ -114,57 +105,23 @@ function collectText(
   }
 }
 
-function collectBlockText(
-  block: RawBlock,
-  skip?: ReadonlySet<string>,
-): string {
-  const parts: string[] = [];
-  collectText(block, parts, undefined, skip);
-  return parts.join(" ").replace(/\s+/g, " ").trim();
-}
-
-function analysisText(block: RawBlock): string {
-  if (block.type !== "example-reveal") return "";
-  const parts: string[] = [];
-  collectText(block.analysis, parts);
-  collectText(block.analysisSupplements, parts);
-  return parts.join(" ").replace(/\s+/g, " ").trim();
-}
-
-function pageText(page: RawPage): string {
-  return [
-    page.title,
-    page.subtitle ?? "",
-    ...(page.intro ? [page.intro.map((token) => token.text).join("")] : []),
-  ]
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function contentSignature(contentDir: string): string {
+function irSignature(root: string, tutorialKey: string): string {
   try {
-    const outline = statSync(path.join(contentDir, "outline.json")).mtimeMs;
-    const pagesDir = path.join(contentDir, "pages");
-    const pagesMtime = statSync(pagesDir).mtimeMs;
-    const fileCount = readdirSync(pagesDir).filter((name) =>
+    const irDir = path.join(root, "content", ".ir", tutorialKey);
+    const manifestPath = path.join(irDir, "manifest.json");
+    const lessonsDir = path.join(irDir, "lessons");
+    const manifestMtimeMs = statSync(manifestPath).mtimeMs;
+    const lessonsDirMtimeMs = statSync(lessonsDir).mtimeMs;
+    const fileCount = readdirSync(lessonsDir).filter((name) =>
       name.endsWith(".json"),
     ).length;
-    const ocrDir = path.join(contentDir, "ocr");
-    let ocrMtime = 0;
-    try {
-      ocrMtime = statSync(ocrDir).mtimeMs;
-    } catch {
-      // 没有 ocr/ 的教程（资料分析）按 0 处理
-    }
-    const manifest = readManifest(contentDir);
-
+    const manifest = loadCourseManifestIR(tutorialKey, root);
     return buildSearchSignature({
-      manifestFetchedAt: manifest?.fetchedAt ?? null,
-      pageCount: manifest?.counts.pages ?? 0,
+      manifestFetchedAt: manifest?.generatedAt ?? null,
+      pageCount: manifest?.lessons.length ?? 0,
       fileCount,
-      outlineMtimeMs: outline,
-      pagesDirMtimeMs: pagesMtime + ocrMtime,
+      outlineMtimeMs: manifestMtimeMs,
+      pagesDirMtimeMs: lessonsDirMtimeMs,
     });
   } catch {
     return "missing";
@@ -282,116 +239,18 @@ function irSearchDocs(
   return docs;
 }
 
-export function getSearchIndex(contentDir: string): SearchDoc[] {
-  const signature = contentSignature(contentDir);
-  const cached = caches.get(contentDir);
-  if (cached?.signature === signature) return cached.docs;
-
-  const index = loadTutorialIndex(contentDir);
-  if (!index) {
-    caches.set(contentDir, { signature, docs: [] });
-    return [];
-  }
-
-  const docs: SearchDoc[] = [];
-
-  for (const pageMeta of index.pages) {
-    const page = loadTutorialPage(pageMeta.id, contentDir);
-    if (!page) continue;
-
-    docs.push(
-      makeSearchDoc({
-        pageId: page.id,
-        pageTitle: page.title,
-        blockId: page.blocks[0]?.id ?? "",
-        blockType: null,
-        text: pageText(page),
-        source: "note",
-        match: "title",
-      }),
-    );
-
-    for (const block of page.blocks) {
-      // 全卷复盘块的 questions[].points 是评分点标签；提交前不进入搜索索引。
-      if (block.type === "shenlun-review") continue;
-      if (block.type === "pdf-page") {
-        const ocrText =
-          typeof (block as { ocrText?: unknown }).ocrText === "string"
-            ? String((block as { ocrText?: string }).ocrText)
-            : "";
-        if (ocrText.trim().length > 0) {
-          docs.push(
-            makeSearchDoc({
-              pageId: page.id,
-              pageTitle: page.title,
-              blockId: block.id,
-              blockType: block.type,
-              text: ocrText,
-              source: "scan",
-              match: "scan",
-            }),
-          );
-        }
-        continue;
-      }
-
-      // 题干/选项与解析分开建 doc：题目命中优先于“解析里碰巧出现关键词”。
-      const skipKeys =
-        block.type === "step-drill" || block.type === "calc-input"
-          ? INTERACTIVE_SKIP_KEYS
-          : ANALYSIS_KEYS;
-      const text = collectBlockText(block, skipKeys);
-      if (text.length > 0) {
-        docs.push(
-          makeSearchDoc({
-            pageId: page.id,
-            pageTitle: page.title,
-            blockId: block.id,
-            blockType: block.type,
-            text,
-            source: "note",
-            match: "stem",
-          }),
-        );
-      }
-      const analysis = analysisText(block);
-      if (analysis.length > 0) {
-        docs.push(
-          makeSearchDoc({
-            pageId: page.id,
-            pageTitle: page.title,
-            blockId: block.id,
-            blockType: block.type,
-            text: analysis,
-            source: "note",
-            match: "analysis",
-          }),
-        );
-      }
-    }
-  }
-
-  caches.set(contentDir, { signature, docs });
-  return docs;
-}
-
 function getDocsForTutorial(
   tutorialKey: string,
   basePath: string,
-  contentDir: string,
 ): SearchDoc[] {
-  const irKey = `ir:${tutorialKey}`;
-  const signature = contentSignature(contentDir);
-  const cached = caches.get(irKey);
+  const root = getDashboardRoot();
+  const signature = irSignature(root, tutorialKey);
+  const cached = caches.get(tutorialKey);
   if (cached?.signature === signature) return cached.docs;
 
-  const irDocs = irSearchDocs(tutorialKey, basePath);
-  if (irDocs && irDocs.length > 0) {
-    caches.set(irKey, { signature, docs: irDocs });
-    return irDocs;
-  }
-
-  return getSearchIndex(contentDir);
+  const docs = irSearchDocs(tutorialKey, basePath) ?? [];
+  caches.set(tutorialKey, { signature, docs });
+  return docs;
 }
 
 function makeSnippet(text: string, index: number, queryLength: number): string {
@@ -416,7 +275,6 @@ export function searchTutorial({
 
   const definition = getTutorialDefinition(tutorialKey);
   if (!definition) return [];
-  const contentDir = tutorialContentDir(definition);
 
   const results: TutorialSearchResult[] = [];
   const seen = new Set<string>();
@@ -424,7 +282,6 @@ export function searchTutorial({
   for (const doc of getDocsForTutorial(
     definition.key,
     definition.basePath,
-    contentDir,
   )) {
     const index = doc.textLower.indexOf(needle);
     if (index === -1) continue;

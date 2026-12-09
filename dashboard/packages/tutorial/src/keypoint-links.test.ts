@@ -119,3 +119,10 @@ test("组合排列考点优先跳转到一拖五（薛睿）课程页", () => {
   assert.ok(target);
   assert.equal(target.courseKey, "yituowu");
 });
+
+test("定义判断未命中叶子表时兜底跳转到定义判断首讲", () => {
+  const target = resolveKeypointTutorialLink("判断推理 > 定义判断 > 未知新子类");
+  assert.ok(target);
+  assert.equal(target.courseKey, "dingyi");
+  assert.equal(target.pageId, "dingyi-c1-p1");
+});

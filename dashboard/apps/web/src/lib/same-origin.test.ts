@@ -25,20 +25,21 @@ test("localhost 与非默认端口匹配应放行", () => {
   assert.equal(isSameOrigin(req), true);
 });
 
-test("X-Forwarded-Host（含省略或显式默认端口）应放行", () => {
-  const reqImplicit = makeRequest("http://127.0.0.1/api/learning", {
+test("不再信任 X-Forwarded-Host（无反向代理）", () => {
+  const req = makeRequest("http://127.0.0.1/api/learning", {
     host: "127.0.0.1:3108",
-    "x-forwarded-host": "mac.tailnet.ts.net",
-    origin: "https://mac.tailnet.ts.net",
+    "x-forwarded-host": "evil.example",
+    origin: "https://evil.example",
   });
-  assert.equal(isSameOrigin(reqImplicit), true);
+  assert.equal(isSameOrigin(req), false);
+});
 
-  const reqExplicit = makeRequest("http://127.0.0.1/api/learning", {
-    host: "127.0.0.1:3108",
-    "x-forwarded-host": "mac.tailnet.ts.net:443",
-    origin: "https://mac.tailnet.ts.net",
+test("非 loopback Host 即使与 Origin 匹配也应拒绝（防 DNS Rebinding）", () => {
+  const req = makeRequest("http://127.0.0.1/api/learning", {
+    host: "evil.example:3108",
+    origin: "http://evil.example:3108",
   });
-  assert.equal(isSameOrigin(reqExplicit), true);
+  assert.equal(isSameOrigin(req), false);
 });
 
 test("跨站 Origin 应拒绝", () => {
@@ -86,7 +87,7 @@ test("无 Origin 且无 Referer（curl/本地脚本）且非 cross-site 应放�
   assert.equal(isSameOrigin(req), true);
 });
 
-test("缺少 Host 头时回退到 request.url 的 host", () => {
+test("缺少 Host 头时回退到 request.url 的 loopback host", () => {
   const matchReq = makeRequest("http://127.0.0.1:3108/api/learning", {
     origin: "http://127.0.0.1:3108",
   });

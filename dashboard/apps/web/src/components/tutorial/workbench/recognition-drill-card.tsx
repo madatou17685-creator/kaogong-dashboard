@@ -51,13 +51,18 @@ export function RecognitionDrillCard({
   onNext: () => void;
 }) {
   const { question, recognition } = item;
-  const startedAtRef = useRef<number>(Date.now());
+  const startedAtRef = useRef<number>(0);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [showSolution, setShowSolution] = useState(true);
 
+  const [prevQuestionId, setPrevQuestionId] = useState(question.id);
+  if (prevQuestionId !== question.id) {
+    setPrevQuestionId(question.id);
+    setElapsedSec(0);
+  }
+
   useEffect(() => {
     startedAtRef.current = Date.now();
-    setElapsedSec(0);
   }, [question.id]);
 
   useEffect(() => {

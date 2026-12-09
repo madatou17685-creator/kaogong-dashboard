@@ -51,7 +51,7 @@ export function LearningSessionProgressBridge({
     for (const [lid, lState] of Object.entries(snapshot.lessons)) {
       if (lState.methodsReadAt || lState.lastVisitedAt) {
         base.pages[lid] = {
-          readAt: lState.methodsReadAt ?? lState.lastVisitedAt ?? Date.now(),
+          readAt: lState.methodsReadAt ?? lState.lastVisitedAt ?? 0,
           percent: lState.readPercent,
         };
       }
@@ -77,14 +77,14 @@ export function LearningSessionProgressBridge({
         base.answers[qid] = {
           choice: qState.currentChoice,
           correct: qState.currentCorrect,
-          at: qState.currentAt ?? qState.latestAttemptAt ?? Date.now(),
+          at: qState.currentAt ?? qState.latestAttemptAt ?? 0,
         };
       }
       if (qState.favorite) base.favorites.push(qid);
       if (qState.errorTags.length > 0) {
         base.errorTags[qid] = {
           tags: qState.errorTags,
-          updatedAt: qState.latestAttemptAt ?? Date.now(),
+          updatedAt: qState.latestAttemptAt ?? 0,
         };
       }
       if (
@@ -95,7 +95,7 @@ export function LearningSessionProgressBridge({
         base.drafts[qid] = {
           choice: qState.draftChoice,
           excludedKeys: qState.draftExcludedKeys,
-          updatedAt: qState.latestAttemptAt ?? qState.currentAt ?? Date.now(),
+          updatedAt: qState.latestAttemptAt ?? qState.currentAt ?? 0,
           ...(qState.draftPayload !== null
             ? { payload: qState.draftPayload }
             : {}),

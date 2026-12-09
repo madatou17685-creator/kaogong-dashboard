@@ -1,0 +1,704 @@
+{
+  "id": "shuliang-c19-p2",
+  "nodeId": "shuliang-shuliang-c19-p2",
+  "title": "广东真题 · 经济利润与统筹优化（6 题）",
+  "subtitle": "第 19 章 · 广东高频模型 2（2022–2026 共 6 题）",
+  "examTag": "guangdong",
+  "examTagLabel": "广东真题",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录近 5 年广东省考「经济利润折扣补贴」与「统筹规划/排队极值」真题共 6 题，含 2026 年最新碳配额利润最大化与仓储费最小化真题。"
+      }
+    ],
+    [
+      {
+        "text": "做题前先明确「折扣基数」与「统筹排序原则」，随后切入盲测练。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c19-p2-nav-kp",
+        "label": "广东考情抓手",
+        "targetBlockId": "shuliang-c19-p2-b2"
+      },
+      {
+        "id": "shuliang-c19-p2-nav-cta",
+        "label": "回看小P方法",
+        "targetBlockId": "shuliang-c19-p2-b3"
+      },
+      {
+        "id": "shuliang-c19-p2-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c19-p2-b4"
+      },
+      {
+        "id": "shuliang-c19-p2-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c19-p2-q01"
+      },
+      {
+        "id": "shuliang-c19-p2-nav-qn",
+        "label": "第 6 题",
+        "targetBlockId": "shuliang-c19-p2-q06"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c19-p2-b1",
+      "type": "section-heading",
+      "title": "一、广东近 5 年考情规律与对应小P方法",
+      "subtitle": "先定识别模型与切入抓手，再进入「2 · 盲测练」逐题实测（本区不剧透真题答案）"
+    },
+    {
+      "id": "shuliang-c19-p2-b2",
+      "type": "key-point",
+      "title": "本模型广东高频解题抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "折扣与补贴基数",
+          "content": [
+            {
+              "text": "「低于市场价 20%」是以市场价为基数，「标价×折扣×补贴率」比较大小时可同去末位零心算。"
+            }
+          ]
+        },
+        {
+          "label": "资源配平极值",
+          "content": [
+            {
+              "text": "碳配额不低于零求最大利润，本质是找出刚好耗尽配额的边界配比（1∶4）。"
+            }
+          ]
+        },
+        {
+          "label": "排队等待费最小",
+          "content": [
+            {
+              "text": "单批每小时仓储费相同时，优先加工用时最短的批次（短作业优先），总等待小时最少。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c19-p2-b3",
+      "type": "cta-panel",
+      "title": "前置方法生疏？随时点击回炉对应小P正课",
+      "content": [
+        [
+          {
+            "text": "下面链接直达小P 18 讲中对应的方法页；掌握方法后请点击顶部「2 · 盲测练」开始做本节广东真题。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "回顾小P第 3 讲：份数思想与折扣利润",
+          "targetPageId": "shuliang-c3-p1"
+        },
+        {
+          "label": "回顾小P第 3 讲：统筹规划与最值",
+          "targetPageId": "shuliang-c3-p3"
+        },
+        {
+          "label": "回顾小P第 17 讲：排队与货物集中",
+          "targetPageId": "shuliang-c17-p2"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c19-p2-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "广东考场易错点提醒",
+      "content": [
+        [
+          {
+            "text": "遇到「优惠了多少元」「原价一共多少」切勿直接拿实付金额乘折扣率，先还原基数再作差。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c19-p2-b5",
+      "type": "section-heading",
+      "title": "二、广东真题盲测练（共 6 题）",
+      "subtitle": "已剥离原稿答案剧透，全部 4 选项并附逐题复算解析与小P方法回链"
+    },
+    {
+      "id": "shuliang-c19-p2-q01",
+      "type": "example-reveal",
+      "source": "2026 广东省考 · 第 39 题",
+      "title": "碳配额约束下的最大利润（性价比统筹）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2026,
+      "examPaper": "2026",
+      "recognitionCategoryKey": "sl-profit",
+      "relatedLessonId": "shuliang-c3-p3",
+      "relatedMethodLabel": "第三讲 · 统筹规划与最值",
+      "stem": "某企业每生产一台能耗高的服务器，能获得 5 万元的利润，但要扣除 4 单位碳配额；每生产一台能耗低的终端，能获得 2 万元的利润，并增加 1 单位碳配额。若该企业每月最多生产服务器和终端共 2000 台，且每月的碳配额总量不低于零，则该企业每月最大利润为（ ）万元。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4800"
+            }
+          ],
+          "note": "配额仍有富余，未达到最大利润边界。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "5000"
+            }
+          ],
+          "note": "仅用均值估算偏小。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5200"
+            }
+          ],
+          "note": "1 台服务器(−4配额)需配 4 台终端(+4配额)刚好配平配额（比 1∶4），2000 台拆为 400 台服务器+1600 台终端，利润=400×5+1600×2=5200 万元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6000"
+            }
+          ],
+          "note": "超过了碳配额不低于零的约束边界。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：高能耗单台利润(5万)高于低能耗(2万)，想总利润最大就要在配额≥0前提下尽量多生产服务器，直到碳配额刚好为 0。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1 台服务器 + 4 台终端刚好配平碳配额，共 2000 台分成 400 组 → 400 台服务器 + 1600 台终端，最大利润 = 400×5 + 1600×2 = 5200 万元。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p2-q01-fupan",
+          "title": "广东真题复盘索引（2026 广东省考 · 第 39 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第三讲 · 统筹规划与最值。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p2-q02",
+      "type": "example-reveal",
+      "source": "2026 广东省考 · 第 44 题",
+      "title": "排队加工最小仓储费（短作业优先统筹）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2026,
+      "examPaper": "2026",
+      "recognitionCategoryKey": "sl-profit",
+      "relatedLessonId": "shuliang-c17-p2",
+      "relatedMethodLabel": "第十七讲 · 货物集中与排队统筹",
+      "stem": "有 4 批原材料存放在同一个仓库，工厂每次会从仓库中运出一整批原材料进行加工，加工完成后才能从仓库提取下一批原材料。已知一批原材料在仓库内每存放满 1 小时需要支付 100 元的费用，且工厂加工这 4 批原材料需要的时间分别为 4、6、7、8 小时，则工厂为这些原材料支付的仓库存放费用至少为（ ）元。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2800"
+            }
+          ],
+          "note": "漏计了部分批次的等待小时数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3100"
+            }
+          ],
+          "note": "按加工时间由短到长 4→6→7→8 顺序提取，4 批在库时间依次为 0、4、10、17 小时，总费用=(0+4+10+17)×100=3100 元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3300"
+            }
+          ],
+          "note": "未按最短耗时优先排序导致总等待小时偏多。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "3500"
+            }
+          ],
+          "note": "错按倒序或错把最后一批的加工时间计入存放。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每批每小时仓储费相同，要让总等待时间最短，必须把耗时短的优先拿出来加工（短作业优先）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：顺序为 4、6、7、8 小时。第 1 批直接取出存 0h；第 2 批等 4h；第 3 批等 4+6=10h；第 4 批等 4+6+7=17h。总费用 = (0+4+10+17)×100 = 3100 元。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p2-q02-fupan",
+          "title": "广东真题复盘索引（2026 广东省考 · 第 44 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第十七讲 · 货物集中与排队统筹。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p2-q03",
+      "type": "example-reveal",
+      "source": "2025 广东省考 · 第 41 题",
+      "title": "家电标价折扣与能效补贴对比（结构化表格）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2025,
+      "examPaper": "2025",
+      "recognitionCategoryKey": "sl-profit",
+      "relatedLessonId": "shuliang-c3-p1",
+      "relatedMethodLabel": "第三讲 · 份数与折扣利润",
+      "stem": "某商场在售的四款家电产品能效、标价及折扣等信息如下表所示。根据补贴规则，二级能效的家电产品可获得最终销售价格 15% 的补贴，一级能效的家电产品可获得最终销售价格 20% 的补贴，如果家电产品的最终销售价格 = 标价 × 折扣，则购买以下家电中的（ ）获得的补贴金额最多。",
+      "stemTable": {
+        "columns": [
+          "家电",
+          "能效",
+          "标价（元）",
+          "折扣"
+        ],
+        "centerColumns": [
+          1,
+          2,
+          3
+        ],
+        "rows": [
+          [
+            "甲冰箱",
+            "二级",
+            "2000",
+            "七折"
+          ],
+          [
+            "乙油烟机",
+            "一级",
+            "1500",
+            "九折"
+          ],
+          [
+            "丙电视",
+            "二级",
+            "3000",
+            "六折"
+          ],
+          [
+            "丁空调",
+            "一级",
+            "1800",
+            "八折"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲冰箱"
+            }
+          ],
+          "note": "2000×0.7×0.15 = 210 元。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "乙油烟机"
+            }
+          ],
+          "note": "1500×0.9×0.20 = 270 元。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "丙电视"
+            }
+          ],
+          "note": "3000×0.6×0.15 = 270 元（仅等于乙，低于丁的 288 元）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "丁空调"
+            }
+          ],
+          "note": "1800×0.8×0.20 = 288 元，四款中补贴金额最高。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：补贴金额 = 标价 × 折扣 × 补贴比例，四项均去掉末尾两个零方便心算比较。"
+          }
+        ],
+        [
+          {
+            "text": "列式比较：甲 20×0.7×0.15 = 2.1（210元）；乙 15×0.9×0.2 = 2.7（270元）；丙 30×0.6×0.15 = 2.7（270元）；丁 18×0.8×0.2 = 2.88（288元）。丁空调最高。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p2-q03-fupan",
+          "title": "广东真题复盘索引（2025 广东省考 · 第 41 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第三讲 · 份数与折扣利润。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p2-q04",
+      "type": "example-reveal",
+      "source": "2024 广东省考 · 第 37 题",
+      "title": "低于市场价 20% 实付反推优惠额",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2024,
+      "examPaper": "2024",
+      "recognitionCategoryKey": "sl-profit",
+      "relatedLessonId": "shuliang-c3-p1",
+      "relatedMethodLabel": "第三讲 · 折扣与份数思想",
+      "stem": "某家政公司承诺以低于市场价 20% 的价格为小区业主提供服务。如果有业主向该公司支付了服务费 4000 元，则与市场价相比优惠了（ ）元。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "400"
+            }
+          ],
+          "note": "比例估算错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "600"
+            }
+          ],
+          "note": "比例估算错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "800"
+            }
+          ],
+          "note": "误直接按 4000×20%=800 计算，混淆了实付价与市场价基数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1000"
+            }
+          ],
+          "note": "实付 4000 占市场价 1−20%=80%，故市场价=4000÷0.8=5000 元，优惠=5000−4000=1000 元。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：以「市场价」为基准，实付占 80%，优惠占 20%（优惠 = 实付 × 20/80 = 实付 ÷ 4）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：市场价 = 4000 ÷ (1 − 20%) = 5000 元，优惠金额 = 5000 − 4000 = 1000 元。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p2-q04-fupan",
+          "title": "广东真题复盘索引（2024 广东省考 · 第 37 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第三讲 · 折扣与份数思想。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p2-q05",
+      "type": "example-reveal",
+      "source": "2023 广东省考（乡镇卷） · 第 39 题",
+      "title": "两台无人机给 4 片果园施肥最短时间",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2023,
+      "examPaper": "2023 乡镇卷",
+      "recognitionCategoryKey": "sl-profit",
+      "relatedLessonId": "shuliang-c4-p2",
+      "relatedMethodLabel": "第四讲 · 统筹分工与极值",
+      "stem": "某地有 4 片果园需要施肥。使用 1 台无人机为 4 片果园施肥分别需要 1.2、1.3、2、2.5 小时。如果使用 2 台无人机，则完成所有施肥任务至少需要（ ）小时。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2.5"
+            }
+          ],
+          "note": "总作业量 7 小时，2 台均分下限也是 3.5 小时，不可能 2.5 小时完成。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3.5"
+            }
+          ],
+          "note": "总作业量 1.2+1.3+2+2.5=7 小时，两台无人机可并行接力覆盖不同果园，理论最短时间 7÷2=3.5 小时（如甲做 2.5+1.0，乙做 1.2+1.3+1.0）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3.8"
+            }
+          ],
+          "note": "按单果园不可拆分拼凑得 3.7 小时，题目未限制协同作业。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4.8"
+            }
+          ],
+          "note": "未合理分配任务。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总工作量为 1.2 + 1.3 + 2 + 2.5 = 7 台时，两台无人机同时作业且可协同分担同一片果园，无空闲最短即 7 ÷ 2 = 3.5 小时。"
+          }
+        ],
+        [
+          {
+            "text": "构造验证：无人机 A 负责 2.5h 果园 + 2h 果园中的 1h（共 3.5h）；无人机 B 负责 1.2h + 1.3h + 2h 果园剩余的 1h（共 3.5h），3.5 小时刚好全部完工。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p2-q05-fupan",
+          "title": "广东真题复盘索引（2023 广东省考（乡镇卷） · 第 39 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第四讲 · 统筹分工与极值。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p2-q06",
+      "type": "example-reveal",
+      "source": "2022 广东省考（县级卷） · 第 38 题",
+      "title": "7 折叠加每本 5 元补贴求原价",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2022,
+      "examPaper": "2022 县级卷",
+      "recognitionCategoryKey": "sl-profit",
+      "relatedLessonId": "shuliang-c3-p1",
+      "relatedMethodLabel": "第三讲 · 经济利润列方程",
+      "stem": "为鼓励员工阅读，某单位与购书中心合作，员工购书时，享受原价的 7 折优惠，且打折后每本书还可叠加使用单位提供的 5 元补贴券。员工小陈买了 5 本书，且每本书折后价均超过 5 元，扣除补贴后自己只花了 48.5 元，则这些书的原价一共为（ ）元。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "75"
+            }
+          ],
+          "note": "75×0.7−25 = 27.5 ≠ 48.5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "85"
+            }
+          ],
+          "note": "85×0.7−25 = 34.5 ≠ 48.5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "95"
+            }
+          ],
+          "note": "95×0.7−25 = 41.5 ≠ 48.5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "105"
+            }
+          ],
+          "note": "设总原价 x 元：0.7x − 5×5 = 48.5 → 0.7x = 73.5 → x = 105 元。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每本书折后均超过 5 元，意味着 5 张 5 元补贴券全额抵扣 25 元。"
+          }
+        ],
+        [
+          {
+            "text": "列式：0.7x − 5×5 = 48.5 → 0.7x = 73.5 → x = 105 元。（注：复盘手写图误把 48.5 笔误抄成 48，计算 73.5÷0.7=105 无误。）"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p2-q06-fupan",
+          "title": "广东真题复盘索引（2022 广东省考（县级卷） · 第 38 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第三讲 · 经济利润列方程。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    }
+  ]
+}

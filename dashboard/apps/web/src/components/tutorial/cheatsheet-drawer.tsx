@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { BookOpen } from "lucide-react";
 
 const CHEATSHEET_COURSE_KEYS = new Set([
@@ -26,19 +26,21 @@ const DynamicCheatsheetDrawerDialog = dynamic(
   { ssr: false },
 );
 
+const EMPTY_SUBSCRIBE = () => () => {};
+
 /**
  * 知识速查抽屉（M41）
  *
  * 只读静态速查表；仅在点击展开后按需加载弹窗与词表内容。
  */
 export function CheatsheetDrawer({ tutorialKey }: { tutorialKey: string }) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    () => true,
+    () => false,
+  );
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const close = useCallback(() => {
     setOpen(false);

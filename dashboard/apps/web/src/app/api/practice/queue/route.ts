@@ -1,3 +1,4 @@
+import { safeErrorMessage } from "@/lib/api-body";
 import {
   clampPracticeSize,
   type PracticeExamScope,
@@ -92,7 +93,7 @@ export async function GET(request: Request): Promise<Response> {
     );
   } catch (error) {
     return Response.json(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: safeErrorMessage(error, "组卷失败，请稍后重试") },
       { status: 500, headers: NO_STORE },
     );
   }

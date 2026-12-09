@@ -1,0 +1,1227 @@
+{
+  "id": "shuliang-c4-p5",
+  "nodeId": "shuliang-shuliang-c4-p5",
+  "title": "课后作业：工程问题与统筹合作（15 题）",
+  "subtitle": "第 4 讲 · 课后作业（15 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习四——工程效率》全部 15 道课后强化题，覆盖人数加倍方案、效率百分比变化、牛吃草、水池注水、费用最小化及绝对/相对效率分工统筹。"
+      }
+    ],
+    [
+      {
+        "text": "第 15 题已修复 OCR 遗漏的未知数符号 t 表达；第 8、9 题均为「相对优势分工+剩余时间自产自配」典型真题。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c4-p5-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c4-p5-b2"
+      },
+      {
+        "id": "shuliang-c4-p5-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c4-p5-q01"
+      },
+      {
+        "id": "shuliang-c4-p5-nav-q9",
+        "label": "第 9 题",
+        "targetBlockId": "shuliang-c4-p5-q09"
+      },
+      {
+        "id": "shuliang-c4-p5-nav-q15",
+        "label": "第 15 题",
+        "targetBlockId": "shuliang-c4-p5-q15"
+      },
+      {
+        "id": "shuliang-c4-p5-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c4-p5-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c4-p5-b1",
+      "type": "section-heading",
+      "title": "一、第 4 讲课后作业概览（共 15 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c4-p5-b2",
+      "type": "key-point",
+      "title": "第 4 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "相对优势分工",
+          "content": [
+            {
+              "text": "比较两人（或两车间）甲/乙效率比，按各自最擅长工种排班；尾数剩几天再按 1:1 匹配消耗量。"
+            }
+          ]
+        },
+        {
+          "label": "费用最省统筹",
+          "content": [
+            {
+              "text": "先算单位工作量（总工程费用）谁更低，在工期上限内把低费队排满，再让高费队补足。"
+            }
+          ]
+        },
+        {
+          "label": "交换/轮流施工",
+          "content": [
+            {
+              "text": "抓准全程不变量（三队一直在干、或两零件轮流均等分担 A/B 磨损），转化成整体合作求总时长。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c4-p5-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–15 题）",
+      "subtitle": "全部 15 道选择题源自《第 4 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c4-p5-q01",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 1 题",
+      "title": "中途加倍人数方案：总工作量等于乙 10 人全程",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某工厂需要在规定时间内完成一批订单的生产，有两种方案可供选择，甲方案：前期由若干工人进行生产，在工作了 1/3 的规定时间后，将工人人数加倍，可按时完成任务。乙方案：10 名工人同时开始生产，可按时完成任务。则甲方案前期安排的工人人数为（ ）人。（工人效率相同）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "设前期 a 人、规定时间 3 份：a×1 + 2a×2 = 5a = 10×3 = 30 → a=6 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "错算成了 1/2 规定时间。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "比例算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "估算错。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两方案均按时完成且工人效率相同，直接赋规定时间为 3 份，用人均工日等式解前期人数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：a×1 + 2a×2 = 5a = 10×3 → 5a=30 → a=6 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：加倍后的工人要干剩余的 2/3 时间（不是 1/3）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q02",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 2 题",
+      "title": "完成一半后效率变比例：求剩余未加工占 10%",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人同时加工一批零件，速度比为 3:2，当两人共同完成总任务的一半后，甲生产速度降低 20%，乙生产速度提高 20%，当甲完成总任务的一半时，还剩 100 个零件未加工，问这批零件总数在以下哪个范围内？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "不到 500"
+            }
+          ],
+          "note": "比例理解反了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "500–800"
+            }
+          ],
+          "note": "把剩余量错算成 15% 等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "801–1200"
+            }
+          ],
+          "note": "前半：甲做 30%、乙做 20%；变效率后甲=3×0.8=2.4、乙=2×1.2=2.4（1:1）；甲完成到 50% 又做了 20%，同步乙也做 20% 到 40% → 合计 90%，剩 10%=100 → 总 1000 个。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "超过 1200"
+            }
+          ],
+          "note": "算成了 5%=100（2000 个）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：前半段总任务 50% 按效率 3:2 拆成甲 30%、乙 20%；后半段调速后两人新效率变成 2.4 与 2.4，恰好 1:1！"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲还需做 50%−30%=20% 才能凑够自身一半，因两人速度 1:1，这段时间乙同样做 20%（累计 20%+20%=40%），总完成 50%+40%=90%，余 10%=100 个 → 总数 1000 个。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：分清「共同完成总任务的一半（50%）」与「甲个人完成总任务的一半（50%）」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q03",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 3 题",
+      "title": "施工转合作节省 9 天：效率比推单干总天数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两个工程队被安排实施某个工程。甲工程队先施工，用了 15 天完成了一半，剩下部分甲、乙合作，比前一半的用时短了 9 天。则乙工程队独立完成整个工程需要多少天？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "10 天是乙完成「一半」的时间，不是整个工程。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15"
+            }
+          ],
+          "note": "把甲 15 天当参考错猜。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "16"
+            }
+          ],
+          "note": "算错了时间差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "甲干一半需 15 天，后一半甲乙合作仅 15−9=6 天 → 15甲=6甲+6乙 → 9甲=6乙（甲:乙=2:3）→ 乙单干=30×2/3=20 天。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：前后两半工程量完全相同！后一半用时 15−9=6 天，等价关系「15 天甲 = 6 天(甲+乙)」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：9 甲 = 6 乙 → 效率比 甲:乙 = 2:3；甲独做全工程需 15×2=30 天，故乙独做全工程需 30×(2/3)=20 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A 选项 10 是只完成「一半」工程的天数，别漏乘 2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q04",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 4 题",
+      "title": "增派 C 生产线：比较剩余工作量用时比",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某医疗器械公司为完成一批口罩订单生产任务，先期投产了 A 和 B 两条生产线，A 和 B 的工作效率之比为 2:3，计划 8 天可完成订单生产任务，两天后公司又对这批订单投产了生产线 C，A 和 C 的工作效率之比为 2:1，问该批口罩订单任务将提前几天完成？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1"
+            }
+          ],
+          "note": "赋效率 A=2, B=3, C=1；2 天后剩 6 天（按 A+B=5 算），加 C 后效率变 6 → 效率比 5:6，剩余时间比 6:5，故 6 天压缩成 5 天，提前 1 天。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "未扣除前两天已做部分或算错比例。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "计算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "计算错。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：不需算总工程量 40 再减，只看投产 C 之后的「剩余 6 天 A+B 工作量」！"
+          }
+        ],
+        [
+          {
+            "text": "列式：效率 A=2、B=3、C=1；投产前 (A+B)=5，投产后 (A+B+C)=6；同一剩余量效率比 5:6 → 时间比 6:5，原本还要 6 天，现在只需 5 天，提前 1 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：剩余天数恰巧是 8−2=6 天，直接和效率比 5:6 完美对齐。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q05",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 5 题",
+      "title": "牛羊同吃草（5 羊=1 牛）：标准牛吃草三步秒杀",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "有一片草场，草每天的生长速度相同。若 15 头牛 40 天可将草吃完，100 只羊 15 天也可将草吃完（5 只羊一天的吃草量相当于 1 头牛一天的吃草量），则 10 头牛和 130 只羊将草吃完需（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 天"
+            }
+          ],
+          "note": "全换牛：15 牛 40 天、20 牛 15 天；时间比 8:3 → 净效率比 3:8，差 5 份=5 头牛 → 1 份=1 头牛（草速 12 牛）；目标=10+26=36 牛，净效率 36−12=24 份，时间=40×3/24=5 天。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7 天"
+            }
+          ],
+          "note": "草速算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "11 天"
+            }
+          ],
+          "note": "换算羊牛失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "15 天"
+            }
+          ],
+          "note": "未减草生长直接用总牛数反比。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先把所有羊按 5:1 折算成牛（100 羊=20 牛，130 羊=26 牛），再用时间反比求草长速度。"
+          }
+        ],
+        [
+          {
+            "text": "列式：15 牛(40 天) vs 20 牛(15 天) → 净效率比 3:8，差 5 头牛=5 份 → 草长速度=15−3=12 头牛（初始草量=3×40=120 份）。现 10+26=36 牛 → 净消耗 36−12=24 份 → 120÷24=5 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：记住「5 只羊=1 头牛」，130 只羊=26 头牛。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q06",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 6 题",
+      "title": "原有部分水注满水池：差值比例定总池容量",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "池中原有一定量的水，如果用一台抽水机向池内灌水，6 小时可灌至半满；如用 3 台抽水机灌水，8 小时可灌满。如将池中水排空，用 4 台抽水机灌水几小时能灌满？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "把原有水量当成 0。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "比例错位。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "除以 4 时算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "两次抽水机注入量分别为 1×6=6 份、3×8=24 份，相差 18 份=另一半池水（50%）→ 全满=36 份，4 台从空灌满需 36÷4=9 小时。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：池中「原有水量固定」，1 台 6 小时灌到半满（1/2），3 台 8 小时灌到全满（1），注水差额 24−6=18 份恰好对应从半满到全满的 1/2 池容量！"
+          }
+        ],
+        [
+          {
+            "text": "列式：半池=18 份 → 整池=36 份；4 台从排空状态注满整池需 36÷4=9 小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：这里「原有一定量水」是固定静态水，不是动态漏水/进水（题目未提进出速率）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q07",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 7 题",
+      "title": "限期 30 天费用最省：低价甲队干满 30 天+乙补齐",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "为发展乡村旅游，某地需建设一条游览线路，甲工程队施工，工期为 60 天，费用为 144 万元；若由乙工程队施工，工期为 40 天，费用为 158 万元。为在旅游旺季到来前完工，工期不能超过 30 天，为此需要甲、乙两工程队合作施工，则完成此项工程的费用最少是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "156 万元"
+            }
+          ],
+          "note": "甲只干了少部分。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "154 万元"
+            }
+          ],
+          "note": "按两队直接合干到底算（1/(1/60+1/40)=24 天：24×(2.4+3.95)=152.4 错或偏大）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "151 万元"
+            }
+          ],
+          "note": "做完整工程甲 144 万 < 乙 158 万，故尽量全用甲干满 30 天（完成一半，费用 72 万），剩下一半由乙用 20 天同步干完（费用 158/2=79 万），总 72+79=151 万元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "149 万元"
+            }
+          ],
+          "note": "费用算少。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先比较单干全工程的总造价（甲 144 万 vs 乙 158 万），甲单价更低！30 天工期内甲最多干满 30 天，不足的工程量全部由乙补齐（总共用 30 天卡死上线，不浪费一点甲的低价额度）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲 30 天完成 30/60=1/2 工程，付费 144×1/2=72 万元；余 1/2 工程由乙完成，付费 158×1/2=79 万元 → 总最少费用=72+79=151 万元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不需要甲乙共同停在 24 天同时收工！让甲干足 30 天、乙干 20 天，仍满足工期 ≤30 天且更省钱。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q08",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 8 题",
+      "title": "相对优势分工+自配收尾：10 天最多工艺品件数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小王和小刘手工制作一种工艺品，每件工艺品由一个甲部件和一个乙部件组成，小王每天可以制作 150 个甲部件，或者制作 75 个乙部件；小刘每天可以制作 60 个甲部件，或者制作 24 个乙部件。现两人一起制作工艺品，10 天时间最多可以制作该工艺品（ ）件。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "660"
+            }
+          ],
+          "note": "计算出错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "675"
+            }
+          ],
+          "note": "按各自独立 1:1 做（每人每天各 50 和 120/7？总算不到 700）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "700"
+            }
+          ],
+          "note": "甲/乙效率比：小刘 60/24=2.5 > 小王 150/75=2 → 小刘全做甲（10 天 600 个），小王 8 天做 600 乙配套，剩 2 天小王自产甲乙 1:1（每天 50 套）共 100 套 → 600+100=700 件。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "900"
+            }
+          ],
+          "note": "未配对或突破产能上限。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：小刘擅长做甲（甲乙比 2.5 vs 2），让效率低但优势在甲的小刘 10 天全做甲，小王专做乙配套后再自行消化剩余天数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：小刘 10 天做 60×10=600 个甲部件；小王做 600 个乙需 600÷75=8 天。剩余 2 天小王自己 1:1 配对：做 1 个甲需 1/150 天、1 个乙需 1/75 天，合做 1 套需 3/150=1/50 天 → 每天做 50 套，2 天做 100 套。合计=600+100=700 件。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不能仅看小王两个数都比小刘大就让小王去做甲——要比「相对优势比」（60/24 vs 150/75）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q09",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 9 题",
+      "title": "相对优势分工：10 天羽毛球套装最多套数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某体育用品制造厂推出羽毛球套装产品，每份产品由一副羽毛球球拍和一组羽毛球组成。甲、乙两个车间承接了这项任务。已知，甲车间每天可以生产 200 副球拍或 100 组球，乙车间每天可以生产 80 副球拍或 32 组球。最终甲乙车间决定合作生产，并进行合理分工。则工作 10 天后，他们最多能生产该产品的套数为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "800"
+            }
+          ],
+          "note": "仅算了乙配对的 800 套，漏了甲最后 2 天自产。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "900"
+            }
+          ],
+          "note": "估偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "933"
+            }
+          ],
+          "note": "拍/球比：乙 80/32=2.5 > 甲 200/100=2 → 乙全做拍（10 天 800 副），甲 8 天做 800 组球配齐，余 2 天甲自产（每天 200/(1+2)=66.67 套）共 400/3≈133 套 → 共 933 套。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1000"
+            }
+          ],
+          "note": "未配对拍。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：完全同上题模型！比较球拍与球效率比：乙（80:32=2.5）高于甲（200:100=2），故乙 10 天全做球拍，甲先做球配平后再自行 1:1 生产。"
+          }
+        ],
+        [
+          {
+            "text": "列式：乙 10 天做 800 副球拍，甲花 800÷100=8 天做出 800 组球；甲剩余 2 天做 1 套耗时 (1/200+1/100)=3/200 天 → 2÷(3/200)=400/3≈133 套。总计 800+133=933 套。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：133.33 套必须向下取整成整数套数 133 套。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q10",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 10 题",
+      "title": "全程三队效率不变：整体总工程量先求总天数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "A、B、C 三支施工队在王庄和李庄修路，王庄要修路 900 米，李庄要修路 1250 米。已知 A、B、C 队每天分别能修 24 米、30 米、32 米，A、C 队分别在王庄和李庄修路，B 队先在王庄，施工若干天后转到李庄，两地工程同时开始同时结束。问 B 队在王庄工作了几天：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "计算偏差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "三队始终都在修路，总效率=24+30+32=86 米/天，总路程=900+1250=2150 米 → 总工期=2150÷86=25 天；A 在王庄修 25×24=600 米 → 余 300 米由 B 修 300÷30=10 天。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "11 天。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "12 天。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：B 只是转场不休息，三队合起来效率全程保持 86 米/天！直接算两庄总长除以合效率出总天数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总天数 = (900+1250) ÷ (24+30+32) = 2150 ÷ 86 = 25 天；王庄中 A 修满 25 天做了 24×25=600 米，剩余 900−600=300 米全是 B 修的，故 B 在王庄工作 300÷30=10 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：别一上来就设 x 天和 y 天列复杂二元方程，用「整体法」两步秒出。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q11",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 11 题",
+      "title": "双零件互换同时报废：调和平均两倍合作时长",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某工厂一机器需要同类零件分别安装在 A 和 B 处。已知零件安装在 A 处可工作 600 小时报废，安装在 B 处可工作 900 小时报废。两零件分别安装在 A、B 两处工作一段时间后，交换零件位置继续工作。这时零件恰好同时报废，忽略安装和更换零件的时间，请问这两个零件使机器工作了多少小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "640"
+            }
+          ],
+          "note": "算错了加权。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "720"
+            }
+          ],
+          "note": "设零件总寿命为 1800 份，则 A 处损耗率 3/h、B 处 2/h；两零件总寿命 3600 份，同时耗尽每小时合计损耗 3+2=5 份 → 工作时间=3600÷5=720 小时。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "800"
+            }
+          ],
+          "note": "算错了总寿命。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "840"
+            }
+          ],
+          "note": "估算错。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两零件总耐用度是 2 份「完整寿命」，机器运转时每小时必然有 1 个装在 A、1 个装在 B（合计消耗速率固定），恰好等价于两份工量合并匀速损耗！"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋单个零件总寿命 1800，A 磨损 3/h、B 磨损 2/h；总寿命 2×1800=3600，同时报废时间=3600÷(3+2)=720 小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：本题是 2 个零件总寿命，千万别漏乘 2 而算成 1800÷5=360 小时。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q12",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 12 题",
+      "title": "晴雨挖井同工期：每天效率差互抵定天数比",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "夏天干旱，甲、乙两家请人来挖井，阴天时，甲家挖井需要 8 天，乙家需要 10 天；晴天时，甲家工作效率下降 40%，乙家工作效率下降 20%，两家同时开工并同时挖好井，问甲家挖了几个晴天：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "2 是阴天天数，问的是晴天天数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "算成了甲总天数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "赋总量为 40：阴天效率 甲 5、乙 4（甲每天多 1）；晴天效率 甲 3、乙 3.2（甲每天少 0.2）；同时同量完工则阴天:晴天=0.2:1=1:5 → 5a+3×5a=20a=40 → 阴天 2、晴天 10。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "算错总工期。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两家「同时开工、同时挖好」，且工程总量相同 → 阴天甲对乙的超额必须恰被晴天甲对乙的落后完全抵消！"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋单井总量 40，阴天效率 甲=5、乙=4（日差 +1），晴天效率 甲=3、乙=3.2（日差 −0.2）→ 阴天:晴天 = 1:5；设阴 a 天、晴 5a 天：5a+3(5a)=40 → 20a=40 → a=2，故晴天=5×2=10 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A 选项 2 是阴天天数，看清问的是「几个晴天」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q13",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 13 题",
+      "title": "先多 50 后反超 50：效率提高 100% 求一小箱",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某种商品有小箱和大箱两种包装，一大箱这种商品有 400 件，张和王同时开始制造这种商品，制造一小箱和一大箱这种商品后，张比王多做 50 件。如果王此时的效率提高 100%，并与张再共同制造一大箱这种商品，则王制造的总件数比张多 50 件。问一小箱这种商品有多少件？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "没推对初始效率比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "100"
+            }
+          ],
+          "note": "算成了王与张差值。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "150"
+            }
+          ],
+          "note": "再造 1 大箱（400 件）使王反超 100 件 → 这 400 件中王做 250、张做 150；提速 100% 翻倍，故原效率比 王:张 = 125:150 = 5:6；初期总差 50 件(1 份) → 初期总量=11×50=550 → 一小箱=550−400=150 件。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "200"
+            }
+          ],
+          "note": "400 的一半瞎猜。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：从「领先 50 件」变成「落后 50 件」，说明在后面那 1 大箱（400 件）中王净追了 100 件，直接算出提速后两人的产量比并倒推初始效率比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：后一大箱和 400、差 100 → 王=250、张=150；将王的效率退回原来一半即 125，故原效率比 王:张 = 125:150 = 5:6。前一小一大两箱总计张比王多 50 件（即 1 份），故前面总件数=(5+6)×50=550 件，扣除一大箱 400 件得一小箱=150 件。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不是「王累计做 250」，250 仅是后一大箱中王的产量，用它除以 2 才得原来相同时间内王的产量。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q14",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 14 题",
+      "title": "双工程三队合作：赋值+向上取整",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙三个工程队接到 A、B 两个工程的施工任务，若由甲单独完成 B 工程需要 30 天，若甲乙两队合作施工，则完成 A 工程需要 30 天，完成 B 工程需要 20 天；乙丙合作完成 A 工程则需要 24 天。现在三个工程队合作完成 A、B 两个工程，多少天可以完工？（不足 1 天按 1 天计算）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "计算错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "25"
+            }
+          ],
+          "note": "把 A 或 B 算少了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "26"
+            }
+          ],
+          "note": "26.09 天忘了「不足 1 天按 1 天计算」而向下取整成 26。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "27"
+            }
+          ],
+          "note": "由 B 工程甲 30 天、甲乙 20 天 → 赋 甲=2, 乙=1（B=60）；则 A=30×3=90；乙+丙=90/24=3.75 → 丙=2.75；合干 (90+60)/(2+1+2.75)=150/5.75≈26.09 → 向上取整 27 天。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两个工程用同组队伍，先用同一工程（B）定出甲与乙效率比，再依次推出 A 总量与丙效率。"
+          }
+        ],
+        [
+          {
+            "text": "列式：B 工程甲 30 天、甲+乙 20 天 → 设 甲=2, 乙=1，故 B=60、A=30×(2+1)=90；乙+丙=90÷24=3.75 → 丙=2.75；三队合干总效率=5.75，总工程=150 → 150÷5.75=600÷23≈26.09 天 → 向上取整为 27 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：26.09 天必须进 1 成 27 天（C 选项 26 天不够完成最后 0.09 天的尾量）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-q15",
+      "type": "example-reveal",
+      "source": "第 4 讲课后作业 · 第 15 题",
+      "title": "方程设 t 与选项奇偶常识验证：甲单干时间",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一件工作由甲、乙、丙三人完成，若甲、乙合作先干 10 小时，丙再单干 1 小时可以完成。已知乙单干用的时间比甲多 4 小时，丙单干用的时间是甲的 1/2 还多 2 小时，问甲单干需多少小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "设甲 2t、乙 2t+4、丙 t+2：10/(2t)+10/(2t+4)+1/(t+2)=1 → 5/t + 6/(t+2) = 1 → t²−9t−10=0 → t=10，甲 2t=20 小时（且加 4 后仅 A=24 为常规工程时间数）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "25"
+            }
+          ],
+          "note": "代入检验不等于 1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "代入检验不等于 1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "35"
+            }
+          ],
+          "note": "代入检验不等于 1。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：既可设甲=2t 化整丙=t+2 并化简分数，也可直接把选项代入「10/甲 + 10/乙 + 1/丙 = 1」验算（A: 10/20 + 10/24 + 1/12 = 1/2 + 5/12 + 1/12 = 1！）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设甲 2t 小时，则乙 2t+4、丙 t+2：10/(2t) + 10/(2t+4) + 1/(t+2) = 5/t + 6/(t+2) = 1 → t=10 → 甲=20 小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：遇到带 1/丙 分式的方程题，代入最整的选项（A: 20,24,12）口算 5 秒即可确认。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p5-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "水池注水题第 6 题「池中原有一定量水」无进出漏水干扰，可直接按 1 台 6 小时与 3 台 8 小时比例定出每份水量占池子几分之几。"
+          }
+        ],
+        [
+          {
+            "text": "工程队合力天数（第 14 题）问「不足 1 天按 1 天计算」时 26.09 天必须向上取整成 27 天。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c4-p5-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 4 讲课后强化（共 15 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第五讲：行程问题（一）",
+          "targetPageId": "shuliang-c5-p1"
+        }
+      ]
+    }
+  ]
+}

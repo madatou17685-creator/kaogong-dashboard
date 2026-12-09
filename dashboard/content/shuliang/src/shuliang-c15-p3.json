@@ -1,0 +1,498 @@
+{
+  "id": "shuliang-c15-p3",
+  "nodeId": "shuliang-shuliang-c15-p3",
+  "title": "蝴蝶定理：对角乘积相等与梯形平方比",
+  "subtitle": "第 15 讲 · 15.3 蝴蝶定理（原稿 pp.167–169）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "只要图形里出现「四边形对角线交叉」或「梯形内两条相交斜线（翅膀）」，且题目问面积或面积占比，立刻想蝴蝶定理：两翅膀面积相等且对角面积乘积相等；若上下底平行且比为 a:b，四块比直接等于 a² : ab : ab : b²。"
+      }
+    ],
+    [
+      {
+        "text": "本页覆盖原稿 pp.167–169，含 4 道例题与 3 张扫描原稿。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c15-p3-nav-ratios",
+        "label": "蝴蝶高频比例",
+        "targetBlockId": "shuliang-c15-p3-b2"
+      },
+      {
+        "id": "shuliang-c15-p3-nav-q1",
+        "label": "例 1（矩形花圃）",
+        "targetBlockId": "shuliang-c15-p3-q01"
+      },
+      {
+        "id": "shuliang-c15-p3-nav-q3",
+        "label": "例 3（中位线翅膀）",
+        "targetBlockId": "shuliang-c15-p3-q03"
+      },
+      {
+        "id": "shuliang-c15-p3-nav-q4",
+        "label": "例 4（中点放缩）",
+        "targetBlockId": "shuliang-c15-p3-q04"
+      },
+      {
+        "id": "shuliang-c15-p3-nav-pdf",
+        "label": "原稿 pp.167–169",
+        "targetBlockId": "shuliang-c15-p3-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c15-p3-b1",
+      "type": "section-heading",
+      "title": "一、任意四边形蝴蝶与梯形三组口诀比",
+      "subtitle": "看到半只翅膀（或只有 2 条交线）先连辅助线补成封闭梯形"
+    },
+    {
+      "id": "shuliang-c15-p3-b2",
+      "type": "formula",
+      "title": "蝴蝶定理核心比例关系",
+      "items": [
+        {
+          "label": "通用对角积",
+          "formula": "S_1 \\times S_3 = S_2 \\times S_4",
+          "note": "任意凸四边形对角线分成四块，上下乘积恒等于左右乘积。"
+        },
+        {
+          "label": "梯形翅膀等积",
+          "formula": "S_2 = S_4 = \\sqrt{S_1 \\times S_3},\\quad S_1:S_2:S_4:S_3 = a^2 : ab : ab : b^2",
+          "note": "上下底比 1:2 → 1:2:2:4；底比 1:3 → 1:3:3:9；底比 2:3 → 4:6:6:9，考场不用推直接写份数。"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c15-p3-b3",
+      "type": "key-point",
+      "title": "补齐蝴蝶两步法",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "连边封口",
+          "content": [
+            {
+              "text": "只画出对角交叉两线段没给上下底连线时（例 2、例 3），先把两个平行端点连成梯形。"
+            }
+          ]
+        },
+        {
+          "label": "中点配中位线",
+          "content": [
+            {
+              "text": "三角形内出现中点或三等分点（例 4），连平行中位线即可用「比大小」一秒定选项。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c15-p3-b4",
+      "type": "section-heading",
+      "title": "二、典型例题（4 题）",
+      "subtitle": "赋 1:2:2:4 或 4:6:6:9 份数快速破题"
+    },
+    {
+      "id": "shuliang-c15-p3-q01",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 pp.167–168",
+      "title": "蝴蝶定理 1:2:2:4：矩形内梯形分白花占比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一块种植花卉的矩形工地如图所示，AD 边长是 AB 的 2 倍，E 是 CD 的中点，甲、乙、丙、丁、戊区域分别种植白花、红花、黄花、紫花、白花。则种植白花面积占矩形土地面积：",
+      "stemMedia": [
+        {
+          "src": "assets/307d5f0c5cc763fc64aa9c57477928a53028a0581e607e72cbf16755f40e4128.svg",
+          "alt": "矩形土地 ABCD 中 AD=2AB，E 为 CD 中点，划分成甲乙丙丁戊五个区域",
+          "width": 190,
+          "height": 230
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1/2"
+            }
+          ],
+          "note": "把戊漏算或把比例均分了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2/3"
+            }
+          ],
+          "note": "按份数误约成 8/12。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7/12"
+            }
+          ],
+          "note": "E 为中点 → ED:AB=1:2，蝴蝶定理得 丙:乙:丁:甲=1:2:2:4，戊=丙+丁=3；白花（甲+戊）=(4+3)/12=7/12。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5/12"
+            }
+          ],
+          "note": "算成红黄紫花总占比（2+2+1）/12=5/12。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：AB 与 ED 平行且长度比 2:1，连线构成典型梯形蝴蝶；右侧剩余三角形戊与梯形下两块（丙+丁）高和底完全可比（S△BEC=S△BDE=丙+丁）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：梯形 ABDE 中 DE:AB=1:2 → 丙=1、乙=2、丁=2、甲=4，梯形总面积=9；又 △BDE=1+2=3，而 △BEC 与之同高等底（DE=EC）→ 戊=3。整个矩形=9+3=12 份，白花（甲+戊）=4+3=7 份，占比 7/12。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「AD 是 AB 的 2 倍」在此是干扰冗余比例，只需 DE:AB=1:2 就能定死全部份数；问的是白花（甲+戊）之和。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p3-q02",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.168",
+      "title": "构造完整蝴蝶：三等分点+中点求五边形面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图所示，在长方形 ABCD 中，E、F 为 AB 的三等分点，G 为 CD 的中点，连接 EC、FG 相交于 O 点。已知四边形 FOCB 的面积为 16 平方米，则五边形 ADGOE 的面积为多少平方米？",
+      "stemMedia": [
+        {
+          "src": "assets/67a19dd2d02c587379a573259555f0a71609975f9a2393d8b26ec706cdf303d0.svg",
+          "alt": "长方形 ABCD 中 E、F 为 AB 三等分点，G 为 CD 中点，EC 与 FG 交于 O",
+          "width": 270,
+          "height": 190
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "少减了一块或错把 16 当总矩形一半。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "29"
+            }
+          ],
+          "note": "错算 S△OCG。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "31"
+            }
+          ],
+          "note": "连 EG、FC 得梯形 EFCG：EF:CG=(1/3):(1/2)=2:3，蝴蝶份数 4:6:6:9；S△FBC=S△EFC=4+6=10 → 四边形 FOCB=6+10=16 份=16 → 矩形=6×10=60，五边形=60−10−10−9=31。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "60 是整块长方形的面积，不是五边形。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：看到对顶三角形 △EFO 与 △OCG 且问面积，立刻连 EG、FC 构造完整梯形蝴蝶，再用底长比 2:3 写出四块份数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：令长方形底 6 份，则 EF=2、CG=3 → 蝴蝶 △EFO:△EOG:△FOC:△OCG = 4:6:6:9；S△EFC=4+6=10，而 FB=EF 且共高 BC → S△FBC=10，且长方形共 6×10=60 份（因 EF 占底 1/3，S△EFC=1/6 矩形）。由四边形 FOCB=S△FOC+S△FBC=6+10=16 份=16 m² → 1 份=1 m²，故五边形 ADGOE=60−10(△EFC)−10(△FBC)−9(△OCG)=31 m²。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：矩形总面积不是 10+10+9+6，注意 △EFC 只占「1/3 底×高÷2=1/6 矩形」，因此矩形总份数是 60 不是 30。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p3-q03",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 pp.168–169",
+      "title": "中位线配蝴蝶 1:2:2:4：求两翼阴影占比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图三角形中，A、B 分别为两条边的中点，则图中阴影部分面积为三角形总面积的（ ）。",
+      "stemMedia": [
+        {
+          "src": "assets/f9f5c06f6d4e3eb51a349c037c0a62aca4afba130cff3cd137a253dce1d89697.svg",
+          "alt": "三角形中 A、B 分别为两条边中点，阴影蝴蝶翅膀部分",
+          "width": 230,
+          "height": 170
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1/3"
+            }
+          ],
+          "note": "连接 AB 成中位线（底比 1:2），蝴蝶 1:2:2:4 共 9 份，上方小三角形相似比 1:2 → 面积比 1:4 占 3 份，总 12 份，阴影 2+2=4 份=1/3。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1/4"
+            }
+          ],
+          "note": "把中位线直接算成阴影占全图 1/4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2/7"
+            }
+          ],
+          "note": "上方小三角形错赋成 5 份（总 14 份）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "3/8"
+            }
+          ],
+          "note": "份数算成 3/8。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：看见梯形对角「两只蝴蝶翅膀」，连接中点 AB 补全梯形；利用中位线 1:2 比例与相似面积比 1:4 补全上方三角形。"
+          }
+        ],
+        [
+          {
+            "text": "列式：连接 AB 得中位线（上下底 1:2），故梯形四块面积 1:2:2:4（共 9 份）；上方小三角形与原大三角形相似比 1:2 → 面积比 1:4 → 梯形占 3 份而上方小三角形占 1 份=9÷3=3。总面积=9+3=12 份，阴影翅膀=2+2=4 份，占比 4/12=1/3。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：梯形内部底边比是 1:2，所以最下块 4 对上面小三角形 3（不是 1），因为整体相似比是 1:2→1:4（整体 12 对上方 3）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p3-q04",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.169",
+      "title": "中点+三等分点：比较 △DEF 与部分三角形面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图，在 △ABC 中，点 D 是 AC 的中点，点 E 是 BC 的三等分点，连接 AE 和 BD 交于点 F，连接 DE，若 △ABC 面积为 36，则下列说法正确的是（ ）。",
+      "stemMedia": [
+        {
+          "src": "assets/2d26e925c6157c9b839432878725b0c93d951bba134615e8a47f1c60c02026ab.svg",
+          "alt": "三角形 ABC 中 D 为 AC 中点，E 为 BC 三等分点，AE 与 BD 交于 F，连接 DE",
+          "width": 240,
+          "height": 195
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "△DEF 面积小于 3"
+            }
+          ],
+          "note": "作 D 平行线 DG∥CB 为 △AEC 中位线 → S△ADG=3；实际上由梅涅劳斯知 BF:FD=4:1 → S△DEF=12/5=2.4 < 3，正确。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "△CDE 面积大于 6"
+            }
+          ],
+          "note": "由正弦/底高比例知 S△CDE=(1/2)×(1/3)×36=6，恰好等于 6 不大于 6。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "△BAF 面积等于 △BDE 面积"
+            }
+          ],
+          "note": "S△BDE=12，而 △BAF 只是 △BAE（24）的一部分（实为 24×4/5=19.2 ≠ 12）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "△ABF 面积等于 △ACE 的面积"
+            }
+          ],
+          "note": "S△ACE=12 ≠ S△ABF（19.2）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：D 为 AC 中点、E 为靠近 C 的三等分点（CE=1/3·CB），用底高关系或作中位线即可快速排除 B、C、D 并锁定 A。"
+          }
+        ],
+        [
+          {
+            "text": "列式：因 D 中点、CE=1/3·CB，S△CDE=(1/2)×(1/3)×36=6（排除 B）；S△BDE=2S△CDE=12，S△ACE=12。过 D 作 DG∥CB 交 AE 于 G（中位线）→ S△ADG=1/4·S△ACE=3，而 △DEF 实为 △ADE(=6) 的 2/5（由 BF:FD=4:1 得 S△DEF=12/5=2.4<3，且明显 S△DFE<S△ADG=3），故 A 正确。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：CE=1/3·CB 时先确认图中 E 更靠 C 还是更靠 B；△CDE 恰好等于 6 不大于 6。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p3-b5",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本页易错点",
+      "content": [
+        [
+          {
+            "text": "例 2（p.168）总长方形面积是 6×S△FBC = 60 份，不要只把梯形 EFCG 与 △FBC 相加就当作全长方形！"
+          }
+        ],
+        [
+          {
+            "text": "例 3（p.168）连接中位线后，顶部小三角形占整个大三角形的 1/4（即梯形 9 份对应顶部 3 份，总 12 份），别当成 1 份。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c15-p3-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/6bc2c2d0705191a77602e85c8cfd6dcc5c96b5884333315e722cf29ee5f5a273.webp",
+      "alt": "原稿 p.167：蝴蝶定理公式与花卉矩形例题",
+      "pageNumber": 167,
+      "sourceLabel": "原稿 p.167（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量运算第十五课一平面几何（二）——面积问题\n任意四边形对角线连接形成四个部分，对角部分面积乘积相等。\nSix Ss=Sz x S4\n如果四边形是样形或者平行四边形，存在平行线。\nS2\nS4\nS3\n则S,xS=S2 xS，且S=S VSXS\n常用蝴蝶比例关系\n上下底边长度比1：2，四部分面积比为：1：2：2:4\n上下底边长度比 1：3，四部分面积比为：1：3：3：9\n上下底边长度比2：3，四部分面积比为：4:6:6:9\n这个结论可以由正弦\n定理和互补角得到。\n例\n一块种植化卉的矩形工地如图所示，AD边长是AB时2倍，E是CD时中点，甲、\n乙、丙、丁、戊区域分别种植白花、红花、黄花、紫花、白花。则种植白花面积占矩形\n土地面积：\n甲\n看到AE和BD香蕉就要想到蝴\n蝶定理，因为形成了四边形的\n对角线，而且讨论的是面积问\n2\n戊\n甲和丙底面的长度比是2:1，所以面\n积比是4:1。也就是甲的面积是四\n份，丙是一份，所以乙和丁就是备两\n份。戊的面积是丙加丁，因为共底而\n且高一样。\n丙\n3\n7A\n2\nB.3\n解析\n根据蝴蝶定理，丙乙丁甲面积比为1：2：2：4。\n又：A BDE与A BEC底DE=EC，共高\n•戊=丙+丁\n丙乙丁甲戊面积比为 1：2：2：4:3\nD.2\n167",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p3-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/c5190440058ce5d31b8219f9692a2f4203b21fda5552fa8a31456c55481ab373.webp",
+      "alt": "原稿 p.168：三等分点五边形与中位线蝴蝶例题",
+      "pageNumber": 168,
+      "sourceLabel": "原稿 p.168（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量关系\n4+3\n•白花区域甲+戊占比为\n1+2+2+4+3\n7\n小选择C。\n例 如图所示，在长方形ABCD中，E、F为AB的三等分点，G为CD 的中点，连\n接EC、FG 相交于O点。已知四边形 FOCB的面积为16平万米，则五边形ADGOE昀面\n积为多少平方米？\n通过蝴蝶定理可以轻松地写出\n这四个三角形的比例关系。\n6份分+10份分二16\n3\n11分=1\n棉形AEGD和棉形EFCG\n共高，而且上下底相等，\nA.20\nB.29\nC.31\nD.60\n所以面积相等。\n解析\n存在A EFO与AOCG对顶三角形，且讨论面积问题，考虑蝴蝶定理。\n因为只有连接起来这两\n连接EG、FC 形成四边形EFCG。条边才能够形成蝴蝶定\n•EF：CG=2:3\n理的形状。\n••A EFO、A EOG、A COF、A OCG 面积比 =4：6：6：9\n接下来就找平行线比例关\n系，从边的关系来求出面积\n：EF=FB，A EFC与A FBC 共高BC\n的关系。\n•• SAFBC = SAEFC\n又：SFOCB =16m2，而SAcoF: SAFBC =6:10\n•• SAECF =S&FBC =10 m2\n•S.occ =9 m2, SABCD =6✕ SAFBC =60 m2\n••SAEOGD =60-10-10-9=31 m2\n所以选择C。\n例\n如图三角形中，A、B分别为两条边的中点，则图中影部分面积为三角形总面积\n\\B\n168",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p3-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/c2df3fbc33e1ea06b07bf09535e5ca32b69cd5b94eaa713131b89cb56dc06b7a.webp",
+      "alt": "原稿 p.169：中位线解答接续与中点三等分点例题",
+      "pageNumber": 169,
+      "sourceLabel": "原稿 p.169（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量运算第十五课一平面几何\n（二）\n一面积问题\nA.1/3\nB.1/4\nC.2/7\nD.3/8\n解析\n出现“蝴蝶翅膀”且讨论面积问题，考虑蝴蝶定理。\n连接 AB形成四边形。\n：A、B是中点，AB 是中位线，所以连接 AB后形成样形上下底比为1：2\n•梯形四个部分面积比为1：2：2：4\n•棉形部分面积赋值为 1+2+2+4=9\n品缺顶点的部分和下面的部分，这\n：AB是中位线\n里面就运用了三角形相似。\n•剩余三角形与大三角形总面积比为1：4\n：剩余三角形部分面积=\nx 様形面积 =3\n•三角形总面积=9+3=12\n而：阴影部分面积＝2+2=4\n4\n：占比为12\n1\n3\n所以选择A。\n例\n如图，在A ABC中，点D是AC的中点，点E是BC的三等分点，连接AE和\nBD交于点F，连接DE，若A ABC 面积为36，则下列说法正确的是（ ）。\n这道题没有那么难，\n不用蝴蝶定理也可以\n把E做出\n看到中点就要想\n到画中位线。所\n以DEF明显小于\n3。\nD）\nLC这里是共角，所以\n可以直接用正弦定理，\nACDE=1/6AABC=6\nAADE=6, ABDE=12\nE（号）.\nA. A DEF面积小于3\nC. A BAF面积等于A BDE面积\nB. A CDE面积大于6 等于6\nD. A ABF面积等于A ACE的面积\nA BDE和ACE\n都是12，所以\nCD肯定不\n解析\nCE-号CB, C1-2 AC， 共LC， 所以SACFI-言SA ABC-6， 排涂B选项，僅这是个\n1\n1\n过D点作CB平行线交 AE与G,DG是A AEC中位线，所以S A ADG=\n4\nS A AEC-4\nXTSA ABC-3. SA DFE <SA DE-S A ABC-S A ADG-S A CDE-12-36-3， 新以速择A.\n169",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p3-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "最后一节收束平面几何面积：圆弧叶子容斥、割补拼凑与 π 项「种族隔离」秒选。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "下一节：面积割补与 π 隔离",
+          "targetPageId": "shuliang-c15-p4"
+        }
+      ]
+    }
+  ]
+}

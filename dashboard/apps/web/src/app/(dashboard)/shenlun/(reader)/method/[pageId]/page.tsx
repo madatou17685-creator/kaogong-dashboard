@@ -3,7 +3,6 @@ import { io } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import {
   emptyCourseLearningSnapshot,
-  emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
   type ShenlunQuestionStage,

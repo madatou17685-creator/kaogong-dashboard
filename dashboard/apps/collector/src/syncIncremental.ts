@@ -51,6 +51,38 @@ const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const ERRORS_ON_NEW_DATA_MIN_INTERVAL_MS = 60 * 60 * 1000;
 /** 保留最近 N 条 incremental sync_runs，防止表无限膨胀 */
 const KEEP_INCREMENTAL_RUNS = 500;
+/** 保留最近 N 条 report_snapshot sync_runs */
+const KEEP_SNAPSHOT_RUNS = 200;
+
+function maintainSyncRunsAndWal(db: DatabaseSync): void {
+  try {
+    db.prepare(
+      `DELETE FROM sync_runs
+        WHERE mode = 'incremental'
+          AND status != 'running'
+          AND id NOT IN (
+            SELECT id FROM sync_runs
+             WHERE mode = 'incremental'
+             ORDER BY id DESC
+             LIMIT ?
+          )`,
+    ).run(KEEP_INCREMENTAL_RUNS);
+    db.prepare(
+      `DELETE FROM sync_runs
+        WHERE mode = 'report_snapshot'
+          AND status != 'running'
+          AND id NOT IN (
+            SELECT id FROM sync_runs
+             WHERE mode = 'report_snapshot'
+             ORDER BY id DESC
+             LIMIT ?
+          )`,
+    ).run(KEEP_SNAPSHOT_RUNS);
+    db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  } catch {
+    // 维护步骤失败不影响主同步结果
+  }
+}
 
 export interface SyncIncrementalOptions {
   /** 每类（report / detail）最多处理几场，默认 40 */
@@ -190,6 +222,7 @@ export async function syncIncremental(
     return result;
   }
 
+  try {
   // ── 1. history：翻到旧数据区即停 ────────────────────────────────────
   const newestInDb = (
     db.prepare("SELECT MAX(updated_time) AS t FROM sessions").get() as unknown as {
@@ -422,27 +455,11 @@ export async function syncIncremental(
     result.error = parts.join("，");
   }
 
-  // ── 7. 清理过期 incremental 日志并做 WAL 被动检查点 ────────────────
-  // 注意：只清理 mode='incremental' 且非 running 的超额历史行，
-  // 绝不删除 wrong_questions 等其它 mode 的观测记录。
-  try {
-    db.prepare(
-      `DELETE FROM sync_runs
-        WHERE mode = 'incremental'
-          AND status != 'running'
-          AND id NOT IN (
-            SELECT id FROM sync_runs
-             WHERE mode = 'incremental'
-             ORDER BY id DESC
-             LIMIT ?
-          )`,
-    ).run(KEEP_INCREMENTAL_RUNS);
-    db.exec("PRAGMA wal_checkpoint(PASSIVE)");
-  } catch {
-    // 维护步骤失败不影响主同步结果
-  }
-
   return result;
+  } finally {
+    // ── 7. 清理过期日志并做 WAL 截断检查点（即使 history/auth 失败也执行）─
+    maintainSyncRunsAndWal(db);
+  }
 }
 
 /** 便于 CLI 打印：一次性把结果格式化好 */

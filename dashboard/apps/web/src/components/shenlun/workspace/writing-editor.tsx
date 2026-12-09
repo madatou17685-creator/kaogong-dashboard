@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, Grid3X3, Info, Keyboard, PenTool, Send } from "lucide-react";
 import { createDefaultProfile, layoutBlock, withProfile } from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
@@ -59,34 +59,15 @@ export function WritingEditor({
 
   const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
   const capacity = wordLimitMax ?? 1200;
-  const lastCellCalcRef = useRef<{
-    text: string;
-    capacity: number;
-    cells: number;
-  }>({ text: "", capacity: 0, cells: 0 });
 
   const gridLayout = useMemo(() => {
     if (viewMode !== "grid") return null;
-    const layout = layoutShenlunText(answerText, capacity);
-    lastCellCalcRef.current = {
-      text: answerText,
-      capacity,
-      cells: layout.occupiedCellCount,
-    };
-    return layout;
+    return layoutShenlunText(answerText, capacity);
   }, [answerText, capacity, viewMode]);
 
   const gridCells = useMemo(() => {
     if (gridLayout) return gridLayout.occupiedCellCount;
-    if (
-      lastCellCalcRef.current.text === answerText &&
-      lastCellCalcRef.current.capacity === capacity
-    ) {
-      return lastCellCalcRef.current.cells;
-    }
-    const cells = layoutShenlunText(answerText, capacity).occupiedCellCount;
-    lastCellCalcRef.current = { text: answerText, capacity, cells };
-    return cells;
+    return layoutShenlunText(answerText, capacity).occupiedCellCount;
   }, [answerText, capacity, gridLayout]);
 
   const limit = wordLimitMax ?? 0;
@@ -289,12 +270,11 @@ export function WritingEditor({
                   const val = e.target.value;
                   const c = countNonSpaceChars(val);
                   const g = layoutShenlunText(val, capacity).occupiedCellCount;
-                  lastCellCalcRef.current = { text: val, capacity, cells: g };
                   onChangeText(val, c, g);
                 }}
                 rows={4}
                 placeholder="留空也可以直接交卷进入复盘…"
-                className="mt-1 w-full rounded-control border border-line bg-surface p-2.5 text-xs leading-6 text-ink focus:border-accent"
+                className="mt-1 w-full rounded-control border-2 border-line-strong bg-surface p-2.5 text-xs leading-6 text-ink focus:border-accent"
               />
             </div>
           </div>
@@ -304,7 +284,7 @@ export function WritingEditor({
               disabled={submitting}
               data-shenlun-submit
               onClick={() => onSubmit(Number(paperChars) || charCount)}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+              className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent/90 disabled:opacity-40"
             >
               <Send className="size-3.5" />
               {submitting ? "提交中…" : submitLabel}
@@ -315,7 +295,7 @@ export function WritingEditor({
         <div className="flex flex-1 flex-col justify-between gap-2">
           <div
             data-shenlun-grid-view
-            className="max-h-[460px] flex-1 overflow-auto rounded-card border border-line bg-surface-2/60 p-2"
+            className="max-h-[460px] flex-1 overflow-auto rounded-card border-2 border-line-strong bg-surface-2/60 p-2 shadow-card-sm"
           >
             <p className="mb-1.5 text-[11px] text-subtle sm:hidden">
               提示：左右滑动查看完整 {GRID_COLUMNS} 格方格纸
@@ -371,7 +351,7 @@ export function WritingEditor({
               disabled={submitting || answerText.trim().length === 0}
               data-shenlun-submit
               onClick={() => onSubmit()}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink disabled:opacity-40"
+              className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent/90 disabled:opacity-40"
             >
               <Send className="size-3.5" />
               {submitting ? "提交中…" : submitLabel}
@@ -392,11 +372,10 @@ export function WritingEditor({
               const val = e.target.value;
               const c = countNonSpaceChars(val);
               const g = layoutShenlunText(val, capacity).occupiedCellCount;
-              lastCellCalcRef.current = { text: val, capacity, cells: g };
               onChangeText(val, c, g);
             }}
             placeholder={placeholder}
-            className="min-h-[280px] flex-1 resize-none rounded-card border border-line bg-surface p-3.5 text-[14.5px] leading-[1.85] text-ink focus:border-accent"
+            className="min-h-[280px] flex-1 resize-none rounded-card border-2 border-line-strong bg-surface p-3.5 text-[14.5px] leading-[1.85] text-ink shadow-card-sm focus:border-accent"
           />
           <div className="flex items-center justify-between gap-2">
             <span className="text-2xs text-subtle">
@@ -411,7 +390,7 @@ export function WritingEditor({
               disabled={submitting || answerText.trim().length === 0}
               data-shenlun-submit
               onClick={() => onSubmit()}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+              className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent/90 disabled:opacity-40"
             >
               <Send className="size-3.5" />
               {submitting ? "提交中…" : submitLabel}

@@ -28,11 +28,19 @@ export function ImageLightbox({
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
   const [rendered, setRendered] = useState<{
     width: number;
     height: number;
   } | null>(null);
+  const resetKey = `${open ? "1" : "0"}:${media.src}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+  if (prevResetKey !== resetKey) {
+    setPrevResetKey(resetKey);
+    setRendered(null);
+  }
 
   const updateRenderedSize = () => {
     const image = imageRef.current;
@@ -59,15 +67,14 @@ export function ImageLightbox({
   };
 
   useEffect(() => {
-    if (!open) {
-      setRendered(null);
-      return;
-    }
-    setRendered(null);
-    updateRenderedSize();
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => updateRenderedSize());
     const onResize = () => updateRenderedSize();
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+    };
   }, [open, media.src]);
 
   useEffect(() => {
@@ -120,11 +127,12 @@ export function ImageLightbox({
       }
     };
 
+    const triggerEl = triggerRef?.current ?? null;
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
-      const target = triggerRef?.current ?? previousFocus;
+      const target = triggerEl ?? previousFocus;
       target?.focus();
     };
   }, [open, triggerRef]);

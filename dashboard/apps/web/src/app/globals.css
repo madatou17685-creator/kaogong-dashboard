@@ -68,6 +68,7 @@
   --shadow-control: 2px 2px 0 #1e1b3a;
   --skeleton-base: #ede3cf;
   --skeleton-sheen: rgb(255 253 247 / 75%);
+  --scrim: rgb(25 22 48 / 45%);
 
   /* 教程内容介质与语义 token（M35.3）
    * media-paper 是线稿/PDF/图片底，两主题同值；table-stripe 深色单独覆盖。 */
@@ -134,6 +135,7 @@
   --shadow-control: 2px 2px 0 #090716;
   --skeleton-base: #2a264d;
   --skeleton-sheen: rgb(250 244 232 / 9%);
+  --scrim: rgb(11 9 23 / 72%);
 
   /* media-paper 两主题同值，不覆盖。 */
   --table-stripe: rgb(250 244 232 / 4%);
@@ -204,6 +206,7 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-media-paper: var(--media-paper);
+  --color-scrim: var(--scrim);
   --color-table-stripe: var(--table-stripe);
   --color-annotation-ink: var(--annotation-ink);
   --color-formula-positive: var(--formula-positive);

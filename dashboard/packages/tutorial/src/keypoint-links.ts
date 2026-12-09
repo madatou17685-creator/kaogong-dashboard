@@ -273,6 +273,9 @@ export function resolveKeypointTutorialLink(
   }
 
   // 4. 分支兜底
+  if (normalized.startsWith("判断推理 > 定义判断")) {
+    return toTarget("dingyi", "dingyi-c1-p1", "定义判断方法");
+  }
   if (normalized.startsWith("判断推理 > 类比推理")) {
     return toTarget("leibi", "leibi-c1-p1", "类比推理方法");
   }

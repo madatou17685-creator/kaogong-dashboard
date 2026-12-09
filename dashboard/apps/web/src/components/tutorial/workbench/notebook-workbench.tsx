@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -82,12 +82,14 @@ export function NotebookWorkbench({
   const [noteItems, setNoteItems] = useState<NotebookNoteEntry[]>(data.notes);
   const [bookmarkItems, setBookmarkItems] = useState(data.bookmarks);
 
-  useEffect(() => {
+  const [prevData, setPrevData] = useState(data);
+  if (prevData !== data) {
+    setPrevData(data);
     setWrongItems(data.wrongQuestions);
     setFavoriteItems(data.favorites);
     setNoteItems(data.notes);
     setBookmarkItems(data.bookmarks);
-  }, [data]);
+  }
 
   const [editingNoteKey, setEditingNoteKey] = useState<string | null>(null);
   const [editingNoteText, setEditingNoteText] = useState<string>("");
@@ -181,8 +183,9 @@ export function NotebookWorkbench({
     }
   };
 
-  const handleSaveNote = async (item: NotebookNoteEntry) => {
+  const handleSaveNote = useCallback(async (item: NotebookNoteEntry) => {
     setSaving(true);
+    const savedAt = Date.now();
     try {
       const res = await fetch("/api/learning", {
         method: "POST",
@@ -193,7 +196,7 @@ export function NotebookWorkbench({
           targetId: item.targetId,
           lessonId: item.lessonId,
           text: editingNoteText,
-          at: Date.now(),
+          at: savedAt,
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -208,7 +211,7 @@ export function NotebookWorkbench({
         setNoteItems((prev) =>
           prev.map((n) =>
             n.courseKey === item.courseKey && n.targetId === item.targetId
-              ? { ...n, noteText: editingNoteText, updatedAt: Date.now() }
+              ? { ...n, noteText: editingNoteText, updatedAt: savedAt }
               : n,
           ),
         );
@@ -220,7 +223,7 @@ export function NotebookWorkbench({
     } finally {
       setSaving(false);
     }
-  };
+  }, [editingNoteText]);
 
   const handleRemoveBookmark = async (courseKey: string, lessonId: string) => {
     try {

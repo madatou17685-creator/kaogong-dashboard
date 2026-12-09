@@ -38,7 +38,9 @@ test("exam-presets: 每个预设一级模块题量之和等于 totalQuestions �
 test("exam-presets: resolveExamPresetByName 与 applyExamPreset 单事务切换并复核", () => {
   assert.equal(resolveExamPresetByName("广东省考").id, "guangdong");
   assert.equal(resolveExamPresetByName("浙江省考（A类）").id, "zhejiang-a");
+  assert.equal(resolveExamPresetByName("2026国家公务员录用考试").id, "guokao");
   assert.equal(resolveExamPresetByName(undefined).id, "jiangsu-a");
+  assert.equal(getExamPreset("guokao")?.totalQuestions, 130);
   assert.equal(getExamPreset("guokao-zhifa"), null);
   assert.equal(getExamPreset("unknown"), null);
 

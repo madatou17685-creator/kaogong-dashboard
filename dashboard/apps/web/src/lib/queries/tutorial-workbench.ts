@@ -91,12 +91,13 @@ function readFenbiHomeFacts(): {
       }
 
       const topRoi = getTopRoi(db, 20);
+      const nonExamSet = new Set(activePreset.nonExamCourseKeys);
       const seenLessons = new Set<string>();
       const weakCandidates: WeakRecommendation[] = [];
       for (const row of topRoi) {
         if (row.gap <= 0) continue;
         const target = resolveKeypointTutorialLink(row.path);
-        if (!target || !target.pageId) continue;
+        if (!target || !target.pageId || nonExamSet.has(target.courseKey)) continue;
         const dedupeKey = `${target.courseKey}/${target.pageId}`;
         if (seenLessons.has(dedupeKey)) continue;
         seenLessons.add(dedupeKey);

@@ -17,7 +17,7 @@ import type { InkPixel } from "./ink-canvas.ts";
 /** 参考宽度：压感点、线宽等“像素量”在归一化空间的换算基准 */
 export const INK_REFERENCE_WIDTH = 1000;
 
-export const INK_DEFAULT_COLOR = "#b54825";
+export const INK_DEFAULT_COLOR = "#bd3c2f";
 
 export function normalizeInkColor(value: string): string | null {
   const trimmed = value.trim();

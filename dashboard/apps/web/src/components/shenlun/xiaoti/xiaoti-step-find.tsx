@@ -82,7 +82,9 @@ export function XiaotiStepFind({
   });
 
   const onAnnotationsChangeRef = useRef(onAnnotationsChange);
-  onAnnotationsChangeRef.current = onAnnotationsChange;
+  useEffect(() => {
+    onAnnotationsChangeRef.current = onAnnotationsChange;
+  }, [onAnnotationsChange]);
   const prevAnnotationsRef = useRef(ws.annotations);
   useEffect(() => {
     if (prevAnnotationsRef.current !== ws.annotations) {

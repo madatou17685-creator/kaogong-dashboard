@@ -16,7 +16,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { BRAND_NAME, BrandMark } from "@/components/brand-mark";
 import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -68,6 +74,48 @@ const NAV_GROUPS: readonly NavGroupDef[] = [
 ];
 
 const SIDEBAR_STORAGE_KEY = "kg:shell:v1:sidebar";
+const sidebarListeners = new Set<() => void>();
+
+function readSidebarCollapsed(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "collapsed";
+  } catch {
+    return false;
+  }
+}
+
+function subscribeSidebarCollapsed(listener: () => void): () => void {
+  sidebarListeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      sidebarListeners.delete(listener);
+    };
+  }
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === SIDEBAR_STORAGE_KEY) {
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    sidebarListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function toggleStoredSidebarCollapsed(): void {
+  const next = !readSidebarCollapsed();
+  try {
+    window.localStorage.setItem(
+      SIDEBAR_STORAGE_KEY,
+      next ? "collapsed" : "expanded",
+    );
+  } catch {
+    // localStorage 不可用时忽略
+  }
+  for (const listener of sidebarListeners) listener();
+}
 
 function isActive(pathname: string, item: NavItemDef): boolean {
   const prefixes = item.matchPrefixes ?? [item.href];
@@ -268,39 +316,20 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [sidebarReady, setSidebarReady] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
+  const sidebarCollapsed = useSyncExternalStore(
+    subscribeSidebarCollapsed,
+    readSidebarCollapsed,
+    () => false,
+  );
   const menuRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "collapsed") {
-        setSidebarCollapsed(true);
-      }
-    } catch {
-      // localStorage 不可用时保持展开
-    }
-    setSidebarReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!sidebarReady) return;
-    try {
-      window.localStorage.setItem(
-        SIDEBAR_STORAGE_KEY,
-        sidebarCollapsed ? "collapsed" : "expanded",
-      );
-    } catch {
-      // 忽略写入失败
-    }
-  }, [sidebarCollapsed, sidebarReady]);
 
   // `[` 收起/展开桌面侧栏；输入框、弹窗和禅模式下不抢键。
   useEffect(() => {
@@ -326,7 +355,7 @@ export function AppShell({
         return;
       }
       event.preventDefault();
-      setSidebarCollapsed((value) => !value);
+      toggleStoredSidebarCollapsed();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -423,14 +452,14 @@ export function AppShell({
         <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
         <SidebarFooter
           collapsed={sidebarCollapsed}
-          onToggle={() => setSidebarCollapsed((value) => !value)}
+          onToggle={toggleStoredSidebarCollapsed}
         />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-shell-chrome
-          className="sticky top-0 z-30 flex h-[60px] items-center gap-2.5 border-b-2 border-line-strong bg-canvas/95 px-4 backdrop-blur-sm lg:px-10"
+          className="sticky top-0 z-30 flex h-[60px] items-center gap-2.5 border-b-2 border-line-strong bg-canvas px-4 lg:px-10"
         >
           <button
             ref={menuRef}
@@ -466,7 +495,7 @@ export function AppShell({
           <div
             aria-hidden
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/35 dark:bg-black/65"
+            className="absolute inset-0 bg-scrim"
           />
 
           <aside

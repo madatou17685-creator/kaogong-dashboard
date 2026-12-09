@@ -1,0 +1,1235 @@
+{
+  "id": "shuliang-c3-p4",
+  "nodeId": "shuliang-shuliang-c3-p4",
+  "title": "课后作业：经济利润与统筹极值（15 题）",
+  "subtitle": "第 3 讲 · 课后作业（15 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习三——经济利润》全部 15 道课后强化题，覆盖运费会员优惠、二次函数利润最值、原料裁切与调拨最省运费、股份估值变化等。"
+      }
+    ],
+    [
+      {
+        "text": "第 9 题调拨运费表已重构清晰矢量表；原解析页眉印刷将 11–15 误印为「11–12 BCBBD」，实际 5 题（11B、12C、13B、14B、15D）完整正确。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c3-p4-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c3-p4-b2"
+      },
+      {
+        "id": "shuliang-c3-p4-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c3-p4-q01"
+      },
+      {
+        "id": "shuliang-c3-p4-nav-q9",
+        "label": "第 9 题",
+        "targetBlockId": "shuliang-c3-p4-q09"
+      },
+      {
+        "id": "shuliang-c3-p4-nav-q15",
+        "label": "第 15 题",
+        "targetBlockId": "shuliang-c3-p4-q15"
+      },
+      {
+        "id": "shuliang-c3-p4-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c3-p4-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c3-p4-b1",
+      "type": "section-heading",
+      "title": "一、第 3 讲课后作业概览（共 15 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c3-p4-b2",
+      "type": "key-point",
+      "title": "第 3 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "单价×销量极值",
+          "content": [
+            {
+              "text": "列出 (a−kx)(b+mx) 后先提系数，直接令两个括号相等解出唯一极值点。"
+            }
+          ]
+        },
+        {
+          "label": "运费/原料统筹",
+          "content": [
+            {
+              "text": "比单位成本或用「先全由 A 发出，再看 B 替换每台能省多少」做边际替换。"
+            }
+          ]
+        },
+        {
+          "label": "估值与涨价模型",
+          "content": [
+            {
+              "text": "出现利润率先后变化或估值增长几倍，紧扣「现售价−原售价 = k×(现成本−原成本)」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c3-p4-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–15 题）",
+      "subtitle": "全部 15 道选择题源自《第 3 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c3-p4-q01",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 1 题",
+      "title": "电商会员省钱账：折扣+免运费减年费",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某电商平台开通会员费用为 99 元/年，全年最多可免 240 元运费，且会员在购买服饰类、非服饰类商品时可分别享受 9 折和 95 折优惠。小王去年在该平台上未开通会员，全年购买服饰类、食品类、家电类和其他类商品分别花费 1480 元、3200 元、3600 元和 1500 元，运费花费 235 元。如他去年开通会员，则在该平台支付总金额可减少：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "不到 500 元"
+            }
+          ],
+          "note": "算少了非服饰类折扣。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "500–750 元之间"
+            }
+          ],
+          "note": "省：服饰 1480×10%=148 + 非服饰 (3200+3600+1500)×5%=415 + 运费 235 = 798 元，再减会费 99 → 净省 699 元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "750–1000 元之间"
+            }
+          ],
+          "note": "忘了扣除 99 元会员年费（798 元会错选 C）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1000 元以上"
+            }
+          ],
+          "note": "非服饰折扣错算成 9 折。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：分三块加「节省额」（服饰 10%、非服饰 5%、运费 ≤240 全免），最后必须减去开卡费 99 元。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1480×10% + (3200+3600+1500)×5% + 235 − 99 = 148 + 415 + 235 − 99 = 699 元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：选项 C 对应未扣 99 元年费的 798 元；注意食品、家电、其他都属「非服饰类」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q02",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 2 题",
+      "title": "两方案差值拆解：总费用=路程运费+装箱费",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某蔬菜生产基地欲将一批西红柿运往 A 市销售，有火车和汽车两种运输方式可选。火车运费 15 元/公里；汽车运费 20 元/公里。火车的装箱费用比汽车高 1500 元，选择汽车将比选择火车的总费用高 600 元，问蔬菜生产基地距 A 市多少公里？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "360"
+            }
+          ],
+          "note": "1500−600=900 ÷ 5 = 180×2 算乱。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "420"
+            }
+          ],
+          "note": "汽车虽少花 1500 装箱费，总费用反超 600 → 纯路程运费汽车比火车多 1500+600=2100 元，除以差价 5 元/km=420 公里。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "480"
+            }
+          ],
+          "note": "计算误差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "540"
+            }
+          ],
+          "note": "估算错。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：汽车装箱省 1500 元，总价却贵 600 元，说明汽车单靠公里差（5 元/公里）把那 1500 元坑填平还倒超 600 元。"
+          }
+        ],
+        [
+          {
+            "text": "列式：公里费差 = 1500 + 600 = 2100 元 → 距离 = 2100 ÷ (20−15) = 420 公里。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不要用 1500−600=900，两个差值方向相反应相加。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q03",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 3 题",
+      "title": "总利润反比秒算或方程：求商品定价",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "商店销售某种商品，打八折销售时卖 2 件的利润与按定价销售时卖 1 件的利润相同，相当于降价 120 元/件销售时卖 3 件的利润。问该商品的定价为多少元/件？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "360"
+            }
+          ],
+          "note": "算成了降价与折后混淆。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "450"
+            }
+          ],
+          "note": "由 2(0.8a−b) = a−b = 3(a−b−120)：先得 a−b=3(a−b)−360 → 单利 a−b=180；再 0.8a−b=90 → 0.2a=90 → a=450。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "540"
+            }
+          ],
+          "note": "计算失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "720"
+            }
+          ],
+          "note": "把单件利润 180 错当成八折差 0.25a。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先用后两项直接求原价单件利润（a−b），再与八折差 0.2a 对应定出定价。"
+          }
+        ],
+        [
+          {
+            "text": "列式：a−b=3(a−b−120) → 2(a−b)=360 → 原单利 180；打八折卖 2 件等于原卖 1 件 → 折后单利 90，少了 180−90=90 元恰好等于 20% 定价 → 定价=90÷0.2=450 元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：降价 120 元后利润减少 120 元，直接用总利润相同消出原利润最快。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q04",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 4 题",
+      "title": "和定积最：报刊调价求最大销售收入",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某报刊以每本 2 元价格发行，可发行 10 万份，若该报刊单价每提高 0.2 元，发行量将减少 5000 份，则该报刊可能的最大销售收入为多少万元：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "估高（未配平）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "23.5"
+            }
+          ],
+          "note": "算偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "23"
+            }
+          ],
+          "note": "取整失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "22.5"
+            }
+          ],
+          "note": "设提 x 次：(2+0.2x)(10−0.5x) = 0.1(10+x)(20−x)；令 10+x=20−x → x=5，最大收入 0.1×15×15=22.5 万元。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：单价每次 +0.2 元、发行量每次 −0.5 万份，把小数提取公因子化为 (10+x)(20−x)，直接令两括号相等。"
+          }
+        ],
+        [
+          {
+            "text": "列式：收入 = 0.2(10+x) × 0.5(20−x) = 0.1(10+x)(20−x)，当 10+x=20−x 即 x=5 时最大 = 0.1×15×15=22.5 万元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：5000 份要换算成「0.5 万份」以匹配选项单位「万元」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q05",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 5 题",
+      "title": "总成本=进价+其他成本：求八折 1 万元最多买",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一种设备打九折出售，销售 12 件与原价出售销售 10 件时获利相同。已知这种设备的进价为 50 元/件，其他成本为 10 元/件。问如打八折出售，1 万元最多可以买多少件？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "80"
+            }
+          ],
+          "note": "把总成本 60 错算成只含 50。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "83"
+            }
+          ],
+          "note": "总成本=50+10=60 元；12(0.9P−60)=10(P−60) → 0.8P=120 → 原价 P=150 元；打八折 120 元 → 10000÷120=83 件余 40 元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "86"
+            }
+          ],
+          "note": "算错了总成本。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "90"
+            }
+          ],
+          "note": "除法算错或用了错折扣。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：单件总成本包含「进价 50 + 其他成本 10 = 60 元」；再按「获利相同，销量比 6:5 → 单件利润比 5:6」一秒定原价。"
+          }
+        ],
+        [
+          {
+            "text": "列式：单件利润差 10% 原价 = 1 份，故原价单利占 60% 原价、成本 60 元占 40% 原价 → 原价=60÷0.4=150 元；八折=120 元 → 10000÷120=83 件（余 40 元不够再买 1 件）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：最多买几件要向下取整（83.33→83）；不要漏掉「其他成本为 10 元/件」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q06",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 6 题",
+      "title": "降价增订极值：求最大利润时的销量套数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某汽车座垫加工厂生产一种汽车座垫，每套成本是 144 元，售价是 200 元。一个经销商订购了 120 套这种汽车座垫，并提出：如果每套座垫的售价每降低 2 元，就多订购 6 套。按经销商的要求，该加工厂获得最大利润需售出的套数是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "144"
+            }
+          ],
+          "note": "降价 x 次：利润=(56−2x)(120+6x)=12(28−x)(20+x)；令 28−x=20+x → x=4，此时售出 120+6×4=144 套。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "136"
+            }
+          ],
+          "note": "x 计算偏差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "128"
+            }
+          ],
+          "note": "只降 1 次或加错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "142"
+            }
+          ],
+          "note": "近似猜值。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：初始单利 200−144=56 元，降 x 次后利润为 (56−2x)(120+6x)，提系数令两因式相等。"
+          }
+        ],
+        [
+          {
+            "text": "列式：12(28−x)(20+x) 取最大时 28−x=20+x → x=4；注意问的是「需售出的套数」=120+6×4=144 套。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：题设括号里用的是「单件利润=售价−成本」，千万别拿 200−2x 去配对。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q07",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 7 题",
+      "title": "满减折扣+邮费差：单本教材开销",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某图书网店规定，一次性购买图书定价之和超过 100 元、500 元、1000 元，分别优惠总额的 2%、5%、10%，优惠不叠加，且每笔订单客户需额外支付邮费 6 元。已知一次性购买 10 本某种教材的开销比分 10 次购买单本这种教材低 174 元。问：单次购买 1 本这种教材的开销是多少元？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "123.6"
+            }
+          ],
+          "note": "对应定价 120 左右算不平 174。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "153"
+            }
+          ],
+          "note": "邮费省 9×6=54 元，书价折扣省 174−54=120 元；由选项知单本定价>100(打98折)、10 本>1000(打9折) → 差 8% 总定价=120 → 总定价 1500、单本定价 150 → 单买开销=150×0.98+6=153 元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "183.6"
+            }
+          ],
+          "note": "算成定价 180。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "202"
+            }
+          ],
+          "note": "定价未扣 2% 优惠。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：174 元由「9 次邮费差 54 元」和「图书阶梯优惠差 120 元」两部分组成。"
+          }
+        ],
+        [
+          {
+            "text": "列式：10 本总折扣差=174−9×6=120 元；看选项单价均过 100 元（单买享 2% 优惠、10 本超 1000 享 10% 优惠），故 10P×(10%−2%)=120 → 单本定价 P=150 元。单买开销=150×(1−2%)+6=147+6=153 元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：问的是「单次购买 1 本这种教材的开销」，必须把 2% 优惠扣掉后再加 6 元邮费！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q08",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 8 题",
+      "title": "横幅截断无拼接最优组合：25m 卷+10m 卷",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某单位举办活动，需要制作 8 米长的横幅 20 条。用来制作横幅的原料有两种，一种每卷 10 米，售价 10 元；另一种每卷 25 米，售价 23 元。如果每卷原料截断后无法拼接，则该单位购买横幅原料最少需要花费多少元：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "146"
+            }
+          ],
+          "note": "误以为 25 米可拼接成 25/8 算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "158"
+            }
+          ],
+          "note": "10m 卷只能截 1 条（单价 10 元/条），25m 卷只能截 3 条（单价 23/3≈7.67 元/条）；买 6 卷 25m 做 18 条（138 元），剩 2 条买 2 卷 10m（20 元）比再买 1 卷 25m（23 元）省 → 共 158 元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "161"
+            }
+          ],
+          "note": "全买 7 卷 25m（7×23=161 元），尾数多余浪费 3 元。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "200"
+            }
+          ],
+          "note": "全买 10m 卷（200 元）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：不能拼接时只看「每卷能出几条 8m 横幅」及单条成本：25m 卷出 3 条（余 1m 废料，23/3 元/条），10m 卷出 1 条（10 元/条）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：尽量多用 25m 卷：20=6×3+2，前 18 条用 6 卷 25m（6×23=138 元），最后 2 条若用 1 卷 25m 需 23 元，改用 2 卷 10m 只需 20 元 → 最少 138+20=158 元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：尾巴剩下 2 条时不要无脑全选大卷（C 选项 161 元就是大卷收尾陷阱）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q09",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 9 题",
+      "title": "双产地双销地最低运费：边际替省最大化",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "上海、天津分别有 11 台和 5 台完全相同机器，准备给杭州 7 台，西安 9 台，每台机器的运费如下表所示，则完成机器调拨最少需要运费（ ）。",
+      "stemMedia": [
+        {
+          "src": "assets/e9b01ea7b1923e7484edabaf37b5ad2462c77de8fee91dfba5bac7f4ddf7928a.svg",
+          "alt": "上海、天津发往杭州、西安的每台机器运费表：上海-杭州800、上海-西安1000、天津-杭州700、天津-西安600",
+          "width": 320,
+          "height": 130
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11500 元"
+            }
+          ],
+          "note": "算错了运费基数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11700 元"
+            }
+          ],
+          "note": "替换方向算反。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12600 元"
+            }
+          ],
+          "note": "先全由上海发出：7×800+9×1000=14600；用天津 5 台替换：发杭州省 100/台、发西安省 400/台，全发西安省 2000 → 14600−2000=12600 元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12800 元"
+            }
+          ],
+          "note": "算成了 14600 少减。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总需求=11+5=16 台，先假设全从上海出发算基准总价，再用天津有限的 5 台去替代节省最明显的路线。"
+          }
+        ],
+        [
+          {
+            "text": "列式：全上海基准=7×800+9×1000=14600 元；天津发杭州每台省 800−700=100 元，发西安每台省 1000−600=400 元，故天津 5 台全部发往西安（西安共需 9 台够放）共省 5×400=2000 元 → 最少 14600−2000=12600 元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：调拨问题看的是两地发往同一目的地的「单台运费差」（400 vs 100），不是绝对价格 700 和 600。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q10",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 10 题",
+      "title": "检验时间压缩费用增量：尽量多用低费甲实验室",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲和乙两个实验室共同承接 10000 份样本的检验工作。甲实验室每小时可检验 200 份样本，每检验一份样本的费用为 100 元；乙实验室每小时可检验 500 份样本，每检验一份样本的费用为 200 元。问如要求 15 小时内检验完毕，最低总检验费用比要求 18 小时内检验完毕时高多少万元？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "时间差算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "估偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "单份差价算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "甲更便宜，费用差仅来自 18 小时比 15 小时多出来的 3 小时里甲可多接 200×3=600 份（替代乙），省 600×(200−100)=6 万元。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两档限制下的总费用差，直接看甲（便宜方）多出来的 3 小时能抢回多少份样本替代高价的乙。"
+          }
+        ],
+        [
+          {
+            "text": "列式：18 小时比 15 小时多 3 小时 → 甲多验 3×200=600 份，每份比乙省 200−100=100 元，故 15 小时方案比 18 小时高出 600×100=60000 元=6 万元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：别忘确认 15 小时内乙满负荷能否验完剩下 7000 份（7000÷500=14h≤15h，完全可行）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q11",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 11 题",
+      "title": "物资调配运费极值比：最高 vs 最低",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两地受灾，政府从丙、丁两地分别调集 100 吨和 60 吨救灾物资。已知甲、乙两地各需救灾物资 80 吨，丙地到甲地、丙地到乙地、丁地到甲地、丁地到乙地的每吨运价之比为 7:4:6:5。问总运输成本可能的最高值比最低值高：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "不到 10%"
+            }
+          ],
+          "note": "估低。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10%–15%之间"
+            }
+          ],
+          "note": "基准全丙发 80×7+80×4=880；丁替甲省 1/吨，替乙贵 1/吨：最低 880−60=820，最高 880+60=940 → 高 (940−820)/820=120/820≈14.6%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15%–20%之间"
+            }
+          ],
+          "note": "分母误用了最高值 940 或 880 错估（120/940=12.8% 也在此列？若错算成 15%+ 则入 C）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20%以上"
+            }
+          ],
+          "note": "估算错误。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：用上题同样的「基准替代法」秒求最低与最高成本：先让甲、乙全由丙调拨，看丁 60 吨去哪里最省/最贵。"
+          }
+        ],
+        [
+          {
+            "text": "列式：全丙基准=80×7+80×4=880；丁运甲比丙省 7−6=1/吨，运乙比丙贵 5−4=1/吨 → 最低=880−60×1=820，最高=880+60×1=940；高出比例=(940−820)÷820=120÷820≈14.6%，在 10%–15% 之间。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「最高值比最低值高百分之几」的分母是最低值 820（60 和 60 易忘）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q12",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 12 题",
+      "title": "预算上限约束利润最大：成本替换 3000÷0.4",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某文具厂计划每周生产 A、B 两款文件夹共 9000 个，其中 A 款文件夹每个生产成本为 1.6 元，售价为 2.3 元，B 款文件夹每个生产成本为 2 元，售价为 3 元。假设该厂每周在两款文件夹上投入的生产成本不高于 15000 元，则要使利润最大化，该厂每周应生产 A 款文件夹（ ）个。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0"
+            }
+          ],
+          "note": "全做 B 成本 18000 > 15000，超预算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6000"
+            }
+          ],
+          "note": "6000×1.6+3000×2=15600 > 15000。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7500"
+            }
+          ],
+          "note": "B 单利 1 元 > A 单利 0.7 元，应尽量多做 B；预算缺口 18000−15000=3000 元，每个 B 换 A 省成本 0.4 元 → 需 A=3000÷0.4=7500 个。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "9000"
+            }
+          ],
+          "note": "利润未最大化（全 A 成本更低但 B 更赚钱）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总数固定 9000，B（利 1 元）比 A（利 0.7 元）更赚但贵 0.4 元 → 先全造 B，成本超限多少就用最小幅度替换成 A。"
+          }
+        ],
+        [
+          {
+            "text": "列式：全 B 成本=9000×2=18000 元，超 15000 线 3000 元；每将 1 个 B 换成 A 节省成本 2−1.6=0.4 元 → 需 A=3000÷0.4=7500 个。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意看清问题求的是「A 款文件夹」个数（7500），不是 B 款（1500）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q13",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 13 题",
+      "title": "单价=总额÷数量：总额 1.5 倍、数量 3/4",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "A 商人用比去年同期高出一半的金额购买某种商品，却只购买到了去年数量的 3/4，请问今年该商品的价格是去年的（ ）倍。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2.8"
+            }
+          ],
+          "note": "算混百分比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "今年单价/去年单价 = 1.5 ÷ (3/4) = 1.5 × 4/3 = 2 倍。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2.4"
+            }
+          ],
+          "note": "乘错了分母。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1.8"
+            }
+          ],
+          "note": "乘法加减混了。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：单价=总金额÷数量，今年总金额=1.5 倍，数量=3/4 倍。"
+          }
+        ],
+        [
+          {
+            "text": "列式：单价倍数 = 1.5 ÷ (3/4) = 2 倍。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「高出一半」即 1+0.5=1.5 倍，不是 0.5 倍。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q14",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 14 题",
+      "title": "估值增长 2 倍（×3）股份利润差",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲和乙同时对某初创企业投资 10 万元和 20 万元，分别获得该企业 x 股和 2x 股股份。一段时间后乙售出其所持有的股份，之后企业估值又增长了 2 倍，此时甲出售其所持有的股份，获利比乙高 50 万元。问乙在本次投资中获取的利润为多少万元？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "40"
+            }
+          ],
+          "note": "按增长 2 倍错算成 ×2 得出不同解。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "乙卖时甲获利 a（持有 10+a）、乙获利 2a；估值再增 2 倍（变 3 倍），甲持有 3(10+a)=30+3a，甲获利 20+3a；由 20+3a−2a=50 → a=30，乙利 2a=60 万元。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "80"
+            }
+          ],
+          "note": "算错了甲本金。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "120"
+            }
+          ],
+          "note": "算成甲后期总卖出值。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：乙售出时点，甲乙本金、持股、获利均严格保持 1:2；后续估值「增长了 2 倍」= 变为原来估值的「3 倍」（连带甲的 10 万本金和已赚利润 a 一起变 3 倍）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设乙卖时甲获利 a、乙获利 2a，则当时甲股份价值 10+a；估值再翻至 3 倍时甲价值=3(10+a)=30+3a，净获利=30+3a−10=20+3a。故 20+3a−2a=50 → a=30 万元，乙获利=2a=60 万元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：一定看清「估值增长了 2 倍」是 ×(1+2)=×3；且利润要减去 10 万原始投资。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-q15",
+      "type": "example-reveal",
+      "source": "第 3 讲课后作业 · 第 15 题",
+      "title": "两期利润率与提价 1.8 倍反推单件利润",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某种商品由于原材料及关税等影响，其成本上涨了一定幅度。该商品代理商将其零售价格同样上调，甚至上调额度是其成本上涨额度的 1.8 倍，这样消费者花 15600 元所能购买到的这种商品数量比之前减少了 30 件，而利润率则从原先的 20% 上升到了 30%。那么目前该商品每件的利润为（ ）元。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "把 1.8a 中的 a 当成了单价 20（而非 36）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "求出比例单位 a=20 就直接选了 20。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "错猜整数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "原 5a→6a，现 10b→13b；13b−6a=1.8(10b−5a) → 3a=5b → 现成本 6a、利润 1.8a、售价 7.8a；15600/(6a)−15600/(7.8a)=30 → 600/a=30 → a=20 → 现利润 1.8×20=36 元。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先用两次利润率设比例（原 5a→6a、现 10b→13b），通过「售价涨额=1.8×成本涨额」瞬间把 a 与 b 统一成一个字母。"
+          }
+        ],
+        [
+          {
+            "text": "列式：13b−6a = 1.8(10b−5a) = 18b−9a → 5b=3a → 现成本=10b=6a、现售价=13b=7.8a、现单利=1.8a。由 15600/(6a) − 15600/(7.8a) = 2600/a − 2000/a = 600/a = 30 → a=20，目前单件利润=1.8×20=36 元。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：求出比例因子 a=20 后别忘题目问的是「目前每件的利润」（1.8a=36），不是 a 本身。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p4-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "分段减价/增订极值题（第 4、6 题），看清楚最后问的是「最大利润/收入」还是「此时的售出套数」。"
+          }
+        ],
+        [
+          {
+            "text": "增长「了」2 倍 = 变成原来的 3 倍（第 14 题），千万别误算成 ×2。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c3-p4-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 3 讲课后强化（共 15 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第四讲：工程问题",
+          "targetPageId": "shuliang-c4-p1"
+        }
+      ]
+    }
+  ]
+}

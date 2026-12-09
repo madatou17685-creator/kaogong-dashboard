@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Clock, Search, X } from "lucide-react";
 import {
@@ -34,17 +34,57 @@ function recentKey(tutorialKey: string | null, scope: SearchScope): string {
     : `${RECENT_KEY_BASE}:${tutorialKey}`;
 }
 
-function readRecent(storageKey: string): string[] {
+const recentListeners = new Set<() => void>();
+const EMPTY_RECENT: string[] = [];
+let cachedRecentKey: string | undefined;
+let cachedRecentRaw: string | null | undefined;
+let cachedRecentList: string[] = EMPTY_RECENT;
+
+function readRecentSnapshot(storageKey: string): string[] {
+  if (typeof window === "undefined") return EMPTY_RECENT;
   try {
-    const parsed: unknown = JSON.parse(
-      window.localStorage.getItem(storageKey) ?? "[]",
-    );
-    return Array.isArray(parsed)
+    const raw = window.localStorage.getItem(storageKey);
+    if (storageKey === cachedRecentKey && raw === cachedRecentRaw) {
+      return cachedRecentList;
+    }
+    const parsed: unknown = JSON.parse(raw ?? "[]");
+    cachedRecentKey = storageKey;
+    cachedRecentRaw = raw;
+    cachedRecentList = Array.isArray(parsed)
       ? parsed.filter((item): item is string => typeof item === "string").slice(0, 5)
-      : [];
+      : EMPTY_RECENT;
+    return cachedRecentList;
   } catch {
-    return [];
+    return EMPTY_RECENT;
   }
+}
+
+function subscribeRecent(listener: () => void): () => void {
+  recentListeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      recentListeners.delete(listener);
+    };
+  }
+  const onStorage = () => listener();
+  window.addEventListener("storage", onStorage);
+  return () => {
+    recentListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function writeRecent(storageKey: string, next: string[]): void {
+  const serialized = JSON.stringify(next);
+  cachedRecentKey = storageKey;
+  cachedRecentRaw = serialized;
+  cachedRecentList = next;
+  try {
+    window.localStorage.setItem(storageKey, serialized);
+  } catch {
+    // 忽略 localStorage 不可用
+  }
+  for (const listener of recentListeners) listener();
 }
 
 function Highlighted({
@@ -67,7 +107,7 @@ function Highlighted({
     parts.push(
       <mark
         key={`mark-${key}`}
-        className="rounded-sm bg-accent/20 px-0.5 text-ink"
+        className="rounded-control bg-accent/20 px-0.5 text-ink"
       >
         {text.slice(index, index + needle.length)}
       </mark>,
@@ -106,7 +146,12 @@ export function TutorialSearch({
   const [results, setResults] = useState<TutorialSearchHit[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [recent, setRecent] = useState<string[]>([]);
+  const activeRecentKey = recentKey(tutorialKey, scope);
+  const recent = useSyncExternalStore(
+    subscribeRecent,
+    () => readRecentSnapshot(activeRecentKey),
+    () => EMPTY_RECENT,
+  );
   const inputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -127,7 +172,6 @@ export function TutorialSearch({
 
   useEffect(() => {
     if (!open) return;
-    setRecent(readRecent(recentKey(tutorialKey, scope)));
     const activeElement = document.activeElement;
     const previous =
       activeElement instanceof HTMLElement && activeElement !== document.body
@@ -185,21 +229,16 @@ export function TutorialSearch({
     };
   }, [open, tutorialKey, scope]);
 
+  const trimmedQuery = query.trim();
+
   useEffect(() => {
-    if (!open) return;
-    const value = query.trim();
-    if (value.length === 0) {
-      setResults([]);
-      setError(null);
-      setLoading(false);
-      return;
-    }
+    if (!open || trimmedQuery.length === 0) return;
 
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     const timer = setTimeout(() => {
-      const params = new URLSearchParams({ q: value });
+      setLoading(true);
+      setError(null);
+      const params = new URLSearchParams({ q: trimmedQuery });
       if (scope === "all" || !tutorialKey) params.set("scope", "all");
       else params.set("key", tutorialKey);
       fetch(`/api/tutorials/search?${params.toString()}`, {
@@ -231,40 +270,39 @@ export function TutorialSearch({
       controller.abort();
       clearTimeout(timer);
     };
-  }, [query, open, tutorialKey, scope]);
+  }, [trimmedQuery, open, tutorialKey, scope]);
+
+  const activeResults = useMemo(
+    () => (trimmedQuery.length === 0 ? [] : results),
+    [results, trimmedQuery],
+  );
+  const activeError = trimmedQuery.length === 0 ? null : error;
+  const activeLoading = trimmedQuery.length === 0 ? false : loading;
 
   const remember = (value: string) => {
     const next = [value, ...recent.filter((item) => item !== value)].slice(0, 5);
-    setRecent(next);
-    try {
-      window.localStorage.setItem(
-        recentKey(tutorialKey, scope),
-        JSON.stringify(next),
-      );
-    } catch {
-      // 忽略 localStorage 不可用
-    }
+    writeRecent(activeRecentKey, next);
   };
 
   const counts = useMemo(() => {
     const base: Record<ResultFilter, number> = {
-      all: results.length,
+      all: activeResults.length,
       note: 0,
       question: 0,
       scan: 0,
     };
-    for (const result of results) {
+    for (const result of activeResults) {
       base[classifySearchHit(result)] += 1;
     }
     return base;
-  }, [results]);
+  }, [activeResults]);
 
   const filtered = useMemo(
     () =>
-      results.filter(
+      activeResults.filter(
         (result) => filter === "all" || classifySearchHit(result) === filter,
       ),
-    [filter, results],
+    [activeResults, filter],
   );
 
   const groups = useMemo(() => {
@@ -331,14 +369,14 @@ export function TutorialSearch({
               <div
                 aria-hidden
                 onClick={() => setOpen(false)}
-                className="absolute inset-0 bg-black/70"
+                className="absolute inset-0 bg-scrim"
               />
               <div
                 ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label="搜索教程"
-                className="relative w-full max-w-xl overflow-hidden rounded-card border border-line bg-canvas"
+                className="relative w-full max-w-xl overflow-hidden rounded-card border-2 border-line-strong bg-canvas shadow-card"
               >
                 <div className="flex items-center gap-2 border-b border-line px-3 py-2">
                   <Search className="size-4 text-subtle" aria-hidden />
@@ -429,19 +467,19 @@ export function TutorialSearch({
                         输入关键词开始搜索；支持 Ctrl/Cmd + K
                       </p>
                     )
-                  ) : loading ? (
+                  ) : activeLoading ? (
                     <p className="px-2 py-6 text-center text-xs text-subtle">
                       搜索中…
                     </p>
-                  ) : error ? (
+                  ) : activeError ? (
                     <div
                       data-search-error
                       className="px-2 py-6 text-center text-xs text-negative"
                       role="status"
                     >
-                      {error}；请检查本地服务后重试。
+                      {activeError}；请检查本地服务后重试。
                     </div>
-                  ) : results.length === 0 ? (
+                  ) : activeResults.length === 0 ? (
                     <p className="px-2 py-6 text-center text-xs text-subtle">
                       没有找到「{query.trim()}」
                     </p>

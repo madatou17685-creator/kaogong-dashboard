@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
+import { safeErrorMessage } from "@/lib/api-body";
 import { DbUnavailableError } from "@/lib/db";
 import { runManualSync } from "@/lib/manual-sync";
-import { isReadonlySite } from "@/lib/readonly-site";
 import { isSameOrigin } from "@/lib/same-origin";
 import { syncResultToHttp } from "@/lib/sync-http";
 
@@ -24,13 +24,6 @@ function json(
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  if (isReadonlySite()) {
-    return json(
-      { ok: false, reason: "readonly_site", error: "只读展示模式已禁用手动同步" },
-      403,
-    );
-  }
-
   if (!isSameOrigin(request)) {
     return json({ ok: false, reason: "forbidden" }, 403);
   }
@@ -48,7 +41,11 @@ export async function POST(request: Request): Promise<NextResponse> {
   } catch (error) {
     if (error instanceof DbUnavailableError) {
       return json(
-        { ok: false, reason: "db_unavailable", error: error.message },
+        {
+          ok: false,
+          reason: "db_unavailable",
+          error: safeErrorMessage(error, "数据库不可用"),
+        },
         503,
       );
     }
@@ -57,7 +54,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       {
         ok: false,
         reason: "collector_failed",
-        error: error instanceof Error ? error.message : String(error),
+        error: safeErrorMessage(error, "同步执行失败，请查看服务端日志"),
       },
       500,
     );

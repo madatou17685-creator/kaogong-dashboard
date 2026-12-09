@@ -7,9 +7,11 @@
 
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/zsh</string>
-    <string>-lc</string>
-    <string>cd "__DASHBOARD_ROOT__" &amp;&amp; exec __NPM__ run sync -- --watch</string>
+    <string>__NPM__</string>
+    <string>run</string>
+    <string>sync</string>
+    <string>--</string>
+    <string>--watch</string>
   </array>
 
   <key>WorkingDirectory</key>

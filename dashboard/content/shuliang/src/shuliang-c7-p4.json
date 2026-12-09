@@ -1,0 +1,1228 @@
+{
+  "id": "shuliang-c7-p4",
+  "nodeId": "shuliang-shuliang-c7-p4",
+  "title": "课后作业：溶液混合与反复操作（15 题）",
+  "subtitle": "第 7 讲 · 课后作业（15 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习七——溶液问题》全部 15 道课后强化题，涵盖蒸发加盐基本定义、加纯溶剂反比、多次稀释倒推、十字交叉/线段法混合及「换部分补不同浓度溶液」平移转化。"
+      }
+    ],
+    [
+      {
+        "text": "第 13 题反复加非清水（20% 溶液）先统一扣减 20% 再用稀释公式极速解出。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c7-p4-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c7-p4-b2"
+      },
+      {
+        "id": "shuliang-c7-p4-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c7-p4-q01"
+      },
+      {
+        "id": "shuliang-c7-p4-nav-q9",
+        "label": "第 9 题",
+        "targetBlockId": "shuliang-c7-p4-q09"
+      },
+      {
+        "id": "shuliang-c7-p4-nav-q15",
+        "label": "第 15 题",
+        "targetBlockId": "shuliang-c7-p4-q15"
+      },
+      {
+        "id": "shuliang-c7-p4-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c7-p4-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c7-p4-b1",
+      "type": "section-heading",
+      "title": "一、第 7 讲课后作业概览（共 15 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c7-p4-b2",
+      "type": "key-point",
+      "title": "第 7 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "只加水溶质不变",
+          "content": [
+            {
+              "text": "「溶质不变时，浓度与溶液质量成反比」，每次等量加水直接用溶液份数推下次浓度（第 3、4 题）。"
+            }
+          ]
+        },
+        {
+          "label": "反复操作补液",
+          "content": [
+            {
+              "text": "补清水按「剩比例的次方」连乘；补非清水浓度 c0（第 13 题）先统一减去 c0 后再用补清水公式算差值。"
+            }
+          ]
+        },
+        {
+          "label": "整瓶拆分两批混",
+          "content": [
+            {
+              "text": "两批质量若互补（第 11 题），全混总均值恰好是两小批混合浓度的加权中心。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c7-p4-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–15 题）",
+      "subtitle": "全部 15 道选择题源自《第 7 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c7-p4-q01",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 1 题",
+      "title": "加盐又蒸发水：溶质与溶液分别加减",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "现有浓度为 4% 的食盐水 250 克，若向该食盐水添加 10 克食盐，再蒸发掉 160 克水，则新获得的食盐水的浓度为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ],
+          "note": "忘了加进 10 克溶质（10/100=10%）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15%"
+            }
+          ],
+          "note": "分母忘了加 10 克盐（或减错了蒸发）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "20%"
+            }
+          ],
+          "note": "原盐 250×4%=10g → 现盐 20g；现溶液 250+10−160=100g → 浓度=20/100=20%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "25%"
+            }
+          ],
+          "note": "计算错位。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：溶质=原盐+新加盐，溶液=原溶液+新加盐−蒸发水。"
+          }
+        ],
+        [
+          {
+            "text": "列式：新溶质=250×4%+10=20g；新溶液=250+10−160=100g → 新浓度=20÷100=20%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：添加食盐同时增加「溶质」和「溶液总质量」，而蒸发水只减少溶液质量。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q02",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 2 题",
+      "title": "加盐+盐水入水：由最终浓度反推原有水重",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "将 10 克盐和 200 克浓度为 5% 的盐水一起加入一杯水中，可得浓度为 2.5% 的盐水，则原来杯中水的克数是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "570"
+            }
+          ],
+          "note": "溶液减错了盐水克数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "580"
+            }
+          ],
+          "note": "多扣了 10g 盐或少减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "590"
+            }
+          ],
+          "note": "总溶质=10+200×5%=20g → 末总溶液=20÷2.5%=800g → 原杯水=800−10−200=590g。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "600"
+            }
+          ],
+          "note": "600 是忘了减去新加的那 10g 盐。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先算最终总溶质（20g），除以 2.5% 反推最终总质量（800g），再扣除加入的盐与盐水。"
+          }
+        ],
+        [
+          {
+            "text": "列式：20÷2.5%=800g → 原水=800−200−10=590 克。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 600g 漏减了最初投入的 10 克盐。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q03",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 3 题",
+      "title": "三次等量加纯溶剂（铁）：溶液份数比 3→4→5",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "千禧锻造厂要制造一批一定比例的锡铁金属合金，第一次加入适量的金属铁后，此时金属锡的含量占总重量的 4%，第二次加入同样多的金属铁后，金属锡的含量占总重量的 3%。如果第三次再加入同样多的金属铁后，此时金属锡的含量占总重量的百分比是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2.5%"
+            }
+          ],
+          "note": "算成了 2.5%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2.4%"
+            }
+          ],
+          "note": "锡（溶质）不变，溶液与浓度反比：首次 4%→二次 3% 溶液比 3:4（每次加 1 份铁）→ 三次为 5 份，浓度=3%×4/5=2.4%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2.7%"
+            }
+          ],
+          "note": "计算误差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2.8%"
+            }
+          ],
+          "note": "计算误差。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：只加铁意味着锡质量恒定，合金总重呈等差递增（3 份→4 份→5 份）！"
+          }
+        ],
+        [
+          {
+            "text": "列式：浓度 4%→3%，反推总质量比 3:4；再加同量铁变为 5 份 → 浓度=3%×4/5=2.4%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：每次浓度下降幅度逐渐变小（4%−3%=1%，下次小于 1% 变为 3%−2.4%=0.6%），不能直接减 1%！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q04",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 4 题",
+      "title": "两次等量加水倒推：浓度比 5:4 → 溶液 4:5:6",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一杯浓度为 50% 的糖水，加入一定量的水后浓度变为 40%，再加入与上一次等量的水后，糖水变为 60 克，问糖水中的糖有多少克？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "份数算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "50%→40% 溶质不变，溶液从 4 份增到 5 份；再加等量水变 6 份=60g（1 份=10g）→ 原糖水 40g，糖=40×50%=20g。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "60×40%=24（错把终浓度当成 40%）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "60×50%=30（把初始浓度直接乘到最后重量）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：和上题完全相同的溶液等差模型：50%:40%=5:4 → 溶液量 4 份→5 份→6 份！"
+          }
+        ],
+        [
+          {
+            "text": "列式：末态 6 份=60g → 每份 10g → 初始糖水 4 份=40g，含糖=40×50%=20 克。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：60 克是「两次加水后」的溶液重，不可直接乘 40% 或 50%。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q05",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 5 题",
+      "title": "加 80g 纯盐浓度增 6.67%：线段混合或方程",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "在 1000 克盐水中。加入 80 克盐，浓度比原来提高了约 6.67%，则原来盐水的浓度（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3.33%"
+            }
+          ],
+          "note": "估错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ],
+          "note": "80g 纯盐视为 100% 溶液，质量比 1000:80=25:2 → 浓度距离比 2:25；2 份=6.67%（即 20/3%）→ 1 份=3.33% → 原浓度距 100% 为 27 份=90% → 原浓度=10%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "16.67%"
+            }
+          ],
+          "note": "算错了总份数差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20%"
+            }
+          ],
+          "note": "算成了 20%。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：加纯盐就是混合「100% 浓度的 80g 盐」，与 1000g 原盐水线段混合，记住 6.67%≈20/3% 极速出比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：质量比 1000:80=25:2 → 浓度距离比 2:25。原盐水偏离混合后浓度 2 份=6.67% → 1 份=3.333%；原盐水与 100% 纯盐总距 2+25=27 份=27×3.333%=90%，故原浓度=100%−90%=10%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：6.67% 其实是 20%/3（即 1/15），不要硬按 6.67 小数算死。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q06",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 6 题",
+      "title": "三试管顺次稀释：由末浓度 0.5% 倒推原浓度",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "A、B、C 三个试管中各盛有 10 克，20 克、30 克水，把某种浓度的盐水 10 克倒入 A 中，充分混合后从 A 中取出 10 克倒入 B 中，再充分混合后从 B 中取出 10 克倒入 C 中，最后得到 C 中盐水的浓度为 0.5%。则开始倒入试管 A 中的盐水浓度是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0.2"
+            }
+          ],
+          "note": "稀释倍数少算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "0.15"
+            }
+          ],
+          "note": "算成了 ×3×3 等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "0.18"
+            }
+          ],
+          "note": "算成 0.5%×36。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "0.12"
+            }
+          ],
+          "note": "10g 倒 10g 水变成 20g（稀释 2 倍），10g 倒 20g 水变 30g（稀释 3 倍），10g 倒 30g 水变 40g（稀释 4 倍）→ 共稀释 2×3×4=24 倍 → 原浓度=0.5%×24=12%=0.12。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每步都是「10g 盐水倒入冷水」且取走 10g 时浓度不变！直接算出 3 次各自的稀释倍数连乘即可。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A 稀释 (10+10)/10=2 倍，B 稀释 (10+20)/10=3 倍，C 稀释 (10+30)/10=4 倍 → 总稀释 2×3×4=24 倍 → 初始浓度=0.5%×24=12%=0.12。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：C 选项 0.18 是忘了 10g 与 30g 相加变成 40g，错按 2×3×6 等算偏。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q07",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 7 题",
+      "title": "蒸发换盐度限制：3 天从 3.5% 到 5% 求最少日补水",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某模拟海洋养殖场有一批海鱼，其池塘具有一定的盐度，且不大于该品种鱼的最适盐度 3.5%。已知每天太阳蒸发掉相同的水量，若不采取任何措施则在第三天结束时，池塘盐度将首次达到该品种鱼可承受的最大盐度限值 5%。为了维持初始盐度不变，每天补充等体积的淡水，问每天可能补充的水量体积最少是原水量体积的（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5%"
+            }
+          ],
+          "note": "算错了分母。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ],
+          "note": "欲使 3 天净蒸发占比最少，须起点盐度尽量高（取上限 3.5%）、终点 5%；盐度比 7:10 → 溶液量比 10:7 → 3 天共蒸发 3/10，平均每天蒸发且需补回 10%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15%"
+            }
+          ],
+          "note": "比例算成 15%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20%"
+            }
+          ],
+          "note": "估算过大。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：溶质（盐）不变时浓度从 c0 升到 5%，总水量减少比例=1 − c0/5%；要让减少比例（即每日最少补水量）最小，起始盐度 c0 应尽量高，取允许最大最适值 3.5%。"
+          }
+        ],
+        [
+          {
+            "text": "列式：浓度比 3.5%:5% = 7:10 → 水量由 10 份蒸发到 7 份（3 天共蒸发 3 份，每日蒸发 1 份），故每日需补回 1/10 = 10%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：高中学过一点点物理别把「水量比 10:7」和「盐水量比」混开（低盐海水中盐水总重≈水量，行测默认水体积比即溶液比）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q08",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 8 题",
+      "title": "浓度 5 倍与 50:250 混合成 15%：线段或方程",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "化学实验中，需要使用现有不同浓度的 A、B 两种氯化钠溶液配置新的浓度为 15% 的氯化钠溶液。已知 A 溶液的浓度是 B 溶液的 5 倍，且若将 50 克 A 溶液与 250 克 B 溶液混合即能完成配置，那么 A 溶液的浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "45%"
+            }
+          ],
+          "note": "设 B 浓度 a、A 浓度 5a：(50×5a+250a)/300=15% → 500a=4500% → a=9%，A=5a=45%（或线段距离 5:1，15%+5d=5(15%−d)→d=6%）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "40%"
+            }
+          ],
+          "note": "错算成了 40%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "35%"
+            }
+          ],
+          "note": "估错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "30%"
+            }
+          ],
+          "note": "15%×2=30%（忘了质量比是 1:5）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：质量比 A:B = 50:250 = 1:5，既可用溶质守恒方程，也可直接用线段距离比 5:1 列式。"
+          }
+        ],
+        [
+          {
+            "text": "列式：(1×5a + 5×a) ÷ (1+5) = 15% → 10a = 90% → a=9%，故 A 浓度=5×9%=45%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：别忘了求的是 A（5a），不是 B（a=9%）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q09",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 9 题",
+      "title": "加等量水同浓度：600g 16% 与 240g 25%",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "有甲、乙两瓶盐水，其浓度分别为 16% 和 25%；质量分别为 600 克和 240 克，若向这两瓶溶液中加入等量的水，使他们的浓度相同，则需要向这两瓶盐水中分别加入的水量为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "320 克"
+            }
+          ],
+          "note": "算错了比例。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "360 克"
+            }
+          ],
+          "note": "甲含盐 600×16%=96g，乙含盐 240×25%=60g；加等量水后浓度相同，故溶液质量比必等于含盐量比 96:60=8:5；差 3 份=600−240=360g → 1 份=120g → 末态乙=5×120=600 → 加水=600−240=360 克。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "370 克"
+            }
+          ],
+          "note": "算错了溶质。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "377 克"
+            }
+          ],
+          "note": "估计误差。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：加入等量水后两溶液「质量差不变」（600−240=360 克），且浓度相同意味「现溶液质量比 = 溶质质量比」！"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲盐 96g、乙盐 60g（比例 8:5，差 3 份）；由 3 份=360g 得 1 份=120g → 乙现总重 5×120=600g，故每瓶加水 600−240=360 克。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：列方程 96/(600+x) = 60/(240+x) 同样直接解得 x=360。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q10",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 10 题",
+      "title": "三溶液依次混合：位置关系排除法+均值秒杀",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙 3 杯浓度不同的同种溶液，取 150 克甲溶液与 50 克乙溶液，混合后浓度与丙溶液相同，取 100 克乙溶液与 200 克丙溶液，混合后浓度是甲溶液浓度的 1.5 倍，问甲、乙、丙三种溶液的浓度之比是多少？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4:8:5"
+            }
+          ],
+          "note": "丙由 150 甲+50 乙（3:1）混合 → 丙在甲乙之间且更靠近甲（距甲仅 1/4 总距）；仅 A 选项 5 在 4 和 8 之间且更靠 4（且代 100×8+200×5=1800÷300=6=1.5×4 验通）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4:5:8"
+            }
+          ],
+          "note": "8 在外部不在甲乙之间。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5:10:8"
+            }
+          ],
+          "note": "8 更靠近乙 10，不符合甲比乙多 3:1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5:8:10"
+            }
+          ],
+          "note": "10 在外部不在之间。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「丙=3 份甲 + 1 份乙」，说明丙的浓度严格夹在甲、乙之间且更靠近甲！仅这一条就排掉 B、C、D！"
+          }
+        ],
+        [
+          {
+            "text": "列式：将第二句话的 200g 丙拆成「150g 甲 + 50g 乙」，于是 100g 乙+200g 丙 = 150g 甲+150g 乙（1:1 等量混），混合浓=(甲+乙)/2 = 1.5 甲 → 乙=2 甲 → 甲:乙=4:8 → 丙=(3×4+1×8)/4=5 → 4:8:5。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：先判居中靠大（或靠多量）可秒排三个选项，几乎不用动笔。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q11",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 11 题",
+      "title": "取部分混成 1kg（50%），余下再混求浓度",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "reviewOf": "shuliang-c7-p1-q09",
+      "stem": "有两瓶质量为 1 千克的酒精溶液，浓度分别为 70% 和 45%，先从两瓶中各取部分混合成 1 千克的酒精溶液，测得浓度恰好为 50%，再将这两瓶中剩下的溶液混合，则所得酒精浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50%"
+            }
+          ],
+          "note": "算成相等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "55%"
+            }
+          ],
+          "note": "估偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60%"
+            }
+          ],
+          "note": "60% 也不是 57.5% 的对称点。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "65%"
+            }
+          ],
+          "note": "两整瓶等质量全混合的浓度=(70%+45%)/2=57.5%；这等价于把「取出的 1kg（50%）」与「剩下的 1kg（x）」等量混合，故 (50%+x)/2=57.5% → x=65%。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两瓶原本各 1kg，无论怎么拆成两份 1kg 去混，把两份再合一起必定等于最初两整瓶全混的结果 57.5%！"
+          }
+        ],
+        [
+          {
+            "text": "列式：2 份各自 1kg 混合后均值为 (70%+45%)/2=57.5%，则另一半 1kg 浓度 = 57.5%×2 − 50% = 65%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不需要先算第一批到底从 70% 和 45% 里分别抽了 0.2kg 和 0.8kg，用总量守恒一步直出。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q12",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 12 题",
+      "title": "反复三次倒出 40g 补水：75% × (3/5)³",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "现有一容器，装有 100 克浓度为 75% 的盐水，从中倒出 40 克盐水后，再加入 40 克纯净水，如此反复三次。问此时盐水的浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "16.20%"
+            }
+          ],
+          "note": "每次剩 60/100=3/5 的溶质并补水回 100g → 浓度×3/5，三次为 75%×(3/5)³=75%×27/125=16.20%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "9%"
+            }
+          ],
+          "note": "只乘了 1 次或误算成 75%×(1−3×0.4？)。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1.62%"
+            }
+          ],
+          "note": "小数点错左移一位。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "0.90%"
+            }
+          ],
+          "note": "算错次数和小数点。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：反复置换标准公式：终浓度 = 初浓度 × ((M−倒出)/M)^n。"
+          }
+        ],
+        [
+          {
+            "text": "列式：75% × ((100−40)/100)³ = 75% × 27/125 = 0.6 × 27% = 16.20%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意看清小数点位置（不是 1.62%），以及重复次数是 3 次方。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q13",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 13 题",
+      "title": "反复用 20% 溶液置换 1/4：基准平移 20%",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "浓度为 50% 同一溶液，倒出 1/4，用浓度 20% 的同一溶液补满，重复 3 次后得到的溶液浓度约为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "32.7%"
+            }
+          ],
+          "note": "扣除底色 20%，相当于 30%（50%−20%）用 0% 清水置换 1/4 三次：30%×(3/4)³≈12.66%，加回底色 20% → 32.7%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "30.3%"
+            }
+          ],
+          "note": "算成 1−3/4 搞混。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "27.0%"
+            }
+          ],
+          "note": "按线型近似算（每次减 7.5% 等）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "29.4%"
+            }
+          ],
+          "note": "三次算成四次（30%×(3/4)⁴≈9.49%+20%=29.49%）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：不是用清水补满、而是用 20% 溶液补满时，把全系统同时减去基准 20%（变为「30% 溶液每次倒 1/4 补 0% 清水」），算完加回 20%！"
+          }
+        ],
+        [
+          {
+            "text": "列式：20% + (50%−20%) × (3/4)³ = 20% + 30% × 27/64 ≈ 20% + 12.66% ≈ 32.7%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：选项 D（29.4%）对应 4 次置换的干扰结果，注意题目是「重复 3 次」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q14",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 14 题",
+      "title": "三溶液分两步十字交叉：求 72% 溶液质量",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "浓度分别为 68%、72%、78% 的三种酒精溶液的总质量为 240 克。若将它们全部混合，则可得浓度为 74% 的酒精溶液；若只将浓度为 72% 和 78% 的酒精溶液混合，则可得浓度为 76% 的酒精溶液。这三种酒精溶液中，浓度为 72% 的酒精溶液质量为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "30 克"
+            }
+          ],
+          "note": "比例乘错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "40 克"
+            }
+          ],
+          "note": "除以 6 而非除以 4×3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "48 克"
+            }
+          ],
+          "note": "按 240/5 分配。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "60 克"
+            }
+          ],
+          "note": "72% 与 78% 混得 76% → 质量比 2:4=1:2；把 76% 打包与 68% 混得 74% → (76%组):68% = 6:2 = 3:1，故 76% 组占 240×3/4=180g，其中 72% 占 180×1/3=60g。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先用 72% 和 78% 合成 76%，再把合成物整体和 68% 做第二次线段混合求总量占比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：① 72% 与 78% 混出 76%，距比 4%:2%=2:1 → 质量比 1:2；② 76%（整体）与 68% 混出 74%，距比 2%:6%=1:3 → 质量比 3:1，即 (72%+78%) 共占 240×3/4=180 克；因此 72% 溶液质量=180×1/(1+2)=60 克。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：两次十字交叉都是「距离比反过来等于质量比」，千万别取反。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-q15",
+      "type": "example-reveal",
+      "source": "第 7 讲课后作业 · 第 15 题",
+      "title": "双瓶等价置换倒推初始质量：加水+纯酒精恢复",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两瓶质量和浓度均相同的酒精溶液，在甲瓶中加入 20 克水、乙瓶中加入 50 克浓度为 30% 的酒精溶液后，浓度仍然相等。若继续在甲瓶中加入 30 克纯酒精，溶液又恢复到最初浓度，则乙瓶酒精溶液最初的质量是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "100 克"
+            }
+          ],
+          "note": "甲先加 20g 水再加 30g 酒精恢复初浓 → 初浓=30/(20+30)=60%；乙加 50g 30%(15g 酒精+35g 水) 可看作「先加 20g 水使同甲」后再加「30g 50% 溶液」仍保平等浓度 → 加水后浓度=50%；60%:50%=6:5 → 溶液比 5:6，差 1 份=20g 水 → 原质量=5×20=100g。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "110 克"
+            }
+          ],
+          "note": "减错差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "120 克"
+            }
+          ],
+          "note": "把 6 份当成了原质量（120g 是加水后的重量）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "150 克"
+            }
+          ],
+          "note": "把 30g 酒精比成 50%。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：从「甲瓶加 20g 水+30g 纯酒精后恢复原浓度」立刻推出：所加混合物 50g 的浓度（30/50=60%）就是原浓度！再拆分乙加入的 50g 30% 溶液对标甲「加 20g 水」状态。"
+          }
+        ],
+        [
+          {
+            "text": "列式：① 原浓度 = 30÷(20+30) = 60%；② 乙加的 50g(含 15g 酒精、35g 水)拆为「20g 水（抵消掉甲加的 20g 水，令两瓶进入同浓态 c1）」+「剩余 30g（含 15g 酒精、15g 水，即浓度 50%）」，加上这 50% 依然与甲平等，说明加水后同浓度 c1=50%。③ 仅加水溶质不变，60%:50% → 溶液比 5:6，差 1 份=20g 水 → 原质量=5×20=100 克。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：C 选项 120 克是加 20g 水后的重量，题问的是「最初的质量」（100g）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p4-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "十字交叉记住「距离比=溶液总质量反比」；第 10 题先把 150g 甲+50g 乙替成丙，立刻看出丙位置。"
+          }
+        ],
+        [
+          {
+            "text": "第 7 题「最少每天补多少淡水」要求浓度跨度最小，因此初始取最适上限 3.5%，末态取限值 5%。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c7-p4-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 7 讲课后强化（共 15 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第八讲：最值问题",
+          "targetPageId": "shuliang-c8-p1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { TUTORIAL_REGISTRY } from "@kg/tutorial";
+import { safeErrorMessage } from "@/lib/api-body";
 import { searchTutorial, searchTutorials } from "@/lib/tutorial-search";
 import { selectGlobalTutorialKeys } from "@/lib/tutorial-search-core";
 
@@ -45,7 +46,7 @@ export async function GET(request: Request): Promise<Response> {
     return Response.json(
       {
         results: [],
-        error: error instanceof Error ? error.message : String(error),
+        error: safeErrorMessage(error, "搜索教程失败，请稍后重试"),
       },
       { status: 500, headers: { "Cache-Control": "no-store" } },
     );

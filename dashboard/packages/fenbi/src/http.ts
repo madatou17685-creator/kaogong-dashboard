@@ -19,15 +19,22 @@ export class FenbiApiError extends Error {
 // 注意：重试发生在**同一个队列槽位内部**。队列语义不变——任意两个逻辑请求
 // 之间仍至少间隔 GAP_MS，全程严格串行；退避（1s/2s/4s）远大于 GAP_MS。
 // ---------------------------------------------------------------------------
-const GAP_MS = 150;
+const MIN_GAP_MS = 150;
+const MAX_RETRY_AFTER_MS = 60_000;
 
-export function createSerialRateLimiter(gapMs: number = GAP_MS) {
+function resolveGapMs(): number {
+  const raw = Number(process.env.FENBI_REQUEST_GAP_MS);
+  return Number.isFinite(raw) && raw >= MIN_GAP_MS ? raw : MIN_GAP_MS;
+}
+
+export function createSerialRateLimiter(gapMs?: number) {
   let lastRequestAt = 0;
   let chain: Promise<unknown> = Promise.resolve();
 
   return function enqueue<T>(fn: () => Promise<T>): Promise<T> {
+    const effectiveGap = gapMs ?? resolveGapMs();
     const run = chain.then(async () => {
-      const wait = lastRequestAt + gapMs - Date.now();
+      const wait = lastRequestAt + effectiveGap - Date.now();
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       try {
         return await fn();
@@ -43,7 +50,7 @@ export function createSerialRateLimiter(gapMs: number = GAP_MS) {
   };
 }
 
-const enqueue = createSerialRateLimiter(GAP_MS);
+const enqueue = createSerialRateLimiter();
 
 // ---------------------------------------------------------------------------
 // 重试策略（T1.2）
@@ -77,6 +84,18 @@ export function retryDelayMs(retryIndex: number): number {
 
 function isRetryableStatus(status: number): boolean {
   return status === 429 || (status >= 500 && status <= 599);
+}
+
+function parseRetryAfterMs(header: string | null): number | undefined {
+  if (!header) return undefined;
+  const trimmed = header.trim();
+  if (/^\d+$/.test(trimmed)) {
+    const sec = Number(trimmed);
+    if (Number.isFinite(sec) && sec > 0) {
+      return Math.min(sec * 1000, MAX_RETRY_AFTER_MS);
+    }
+  }
+  return undefined;
 }
 
 /**
@@ -175,7 +194,7 @@ interface GetOptions {
 interface AttemptResult {
   outcome:
     | { kind: "ok"; payload: unknown }
-    | { kind: "retryable"; error: FenbiApiError; status?: number }
+    | { kind: "retryable"; error: FenbiApiError; status?: number; retryAfterMs?: number }
     | { kind: "fatal"; error: Error; status?: number };
   status?: number;
   durationMs: number;
@@ -308,11 +327,16 @@ async function attemptOnce(url: URL, cookie: string): Promise<AttemptResult> {
     const code = typeof obj?.code === "number" ? obj.code : undefined;
 
     if (isRetryableStatus(res.status)) {
+      const retryAfterMs =
+        res.status === 429
+          ? parseRetryAfterMs(res.headers.get("retry-after"))
+          : undefined;
       return {
         outcome: {
           kind: "retryable",
           error: new FenbiApiError(msg, code, res.status),
           status: res.status,
+          retryAfterMs,
         },
         status: res.status,
         durationMs,
@@ -448,7 +472,11 @@ export function fenbiGet<T = unknown>(url: string, options: GetOptions = {}): Pr
         );
       }
 
-      await new Promise((r) => setTimeout(r, retryDelayMs(attempt)));
+      const waitMs =
+        outcome.retryAfterMs !== undefined
+          ? Math.max(outcome.retryAfterMs, retryDelayMs(attempt))
+          : retryDelayMs(attempt);
+      await new Promise((r) => setTimeout(r, waitMs));
     }
   });
 }

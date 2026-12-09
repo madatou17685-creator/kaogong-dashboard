@@ -35,6 +35,7 @@ import { loadOverview } from "@/lib/queries/overview-loader";
 import { readOverviewLearningSummary } from "@/lib/queries/overview-learning";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import { pickTodayAction, pickTodayActions } from "@/lib/today-action";
+import { XINGCE_NON_EXAM_COURSES_BY_PRESET } from "@/lib/queries/tutorial-workbench-core";
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import { cn } from "@/lib/cn";
 
@@ -115,7 +116,7 @@ async function OverviewContent() {
   const syncBanner = resolveSyncBanner({
     lastRun: data.lastRun,
     dataAsOf: data.dataAsOf,
-    now: Date.now(),
+    now: result.loadedAt,
   });
 
   if (data.snapshot === null && data.coverage === null) {
@@ -150,14 +151,18 @@ async function OverviewContent() {
       ? "蓝图缺失，无法折算"
       : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`;
   const learningSummary = readOverviewLearningSummary();
+  const nonExamCourseKeys = data.activePresetId
+    ? XINGCE_NON_EXAM_COURSES_BY_PRESET[data.activePresetId]
+    : undefined;
   const actionInput = {
-    topRoi,
+    topRoi: data.actionTopRoi,
     latestIncomplete,
     daysLeft: data.daysLeft,
     dueReviewCount: learningSummary.tutorial.dueReviews,
     pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
     activeWrong: debt.active,
     dataAnalysisPaceRatio: data.dataAnalysisPaceRatio,
+    nonExamCourseKeys,
   };
   const todayAction = pickTodayAction(actionInput);
   const secondaryActions = pickTodayActions(actionInput).filter(

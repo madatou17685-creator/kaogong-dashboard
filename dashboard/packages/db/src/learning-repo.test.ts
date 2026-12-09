@@ -635,7 +635,7 @@ test("learning-repo: getCourseLearningSnapshot 支持按 annotationTargetIds 过
   withTempDb((file) => {
     const db = openLearningWriter(file);
     const nonEmptyStrokes = JSON.stringify([
-      { points: [[0.1, 0.1], [0.2, 0.2]], color: "#b54825", width: 0.004 },
+      { points: [[0.1, 0.1], [0.2, 0.2]], color: "#bd3c2f", width: 0.004 },
     ]);
     saveUserAnnotation(db, {
       courseKey: "shuliang",
@@ -717,6 +717,70 @@ test("learning-repo: interactive_block_states 隔离存储且不污染 question_
     assert.equal(snapShuliang.questions["shuliang-c1-p1-q01"]?.dueAt, t0 + 86_400_000);
     assert.equal(snapShuliang.questions["shuliang-c1-p1-q01"]?.attemptCount, 1);
 
+    db.close();
+  });
+});
+
+test("learning-repo: importAllLearningData 不得把 mastered 课程状态降级为 methods_read 或 unstarted", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    setLessonStatus(db, {
+      courseKey: "yanyu",
+      lessonId: "yanyu-c1-p1",
+      status: "mastered",
+      readPercent: 100,
+      at: 2000,
+    });
+    importAllLearningData(db, {
+      schemaVersion: 3,
+      courseMeta: [],
+      lessonProgress: [
+        {
+          course_key: "yanyu",
+          lesson_id: "yanyu-c1-p1",
+          status: "unstarted",
+          read_percent: 20,
+          bookmarked: 0,
+          last_visited_at: 1000,
+          methods_read_at: null,
+          mastered_at: null,
+        },
+      ],
+      questionStates: [],
+      questionAttempts: [],
+      userNotes: [],
+      userAnnotations: [],
+      drillRuns: [],
+      suansuanRuns: [],
+    });
+    const snap = getCourseLearningSnapshot(db, "yanyu");
+    assert.equal(snap.lessons["yanyu-c1-p1"]?.status, "mastered");
+    assert.equal(snap.lessons["yanyu-c1-p1"]?.readPercent, 100);
+    db.close();
+  });
+});
+
+test("learning-repo: saveUserAnnotation 拒绝非法 JSON 或非数组 strokesJson", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    assert.throws(
+      () =>
+        saveUserAnnotation(db, {
+          courseKey: "shuliang",
+          targetId: "q-bad-json",
+          strokesJson: "{not-json",
+        }),
+      /strokesJson/,
+    );
+    assert.throws(
+      () =>
+        saveUserAnnotation(db, {
+          courseKey: "shuliang",
+          targetId: "q-not-array",
+          strokesJson: '{"a":1}',
+        }),
+      /strokesJson/,
+    );
     db.close();
   });
 });

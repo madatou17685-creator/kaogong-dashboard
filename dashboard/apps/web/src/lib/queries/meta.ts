@@ -51,6 +51,8 @@ export interface TopbarMeta {
    * 失败不应被描述成「数据同步失败」。
    */
   lastRun: SyncRunSummary | null;
+  /** 本次读库时刻（毫秒时间戳，避免 RSC 渲染体直接调用 Date.now） */
+  readAt: number;
 }
 
 export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
@@ -135,6 +137,7 @@ export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
           error: lastRunRow.error,
         }
       : null,
+    readAt: Date.now(),
   };
 }
 

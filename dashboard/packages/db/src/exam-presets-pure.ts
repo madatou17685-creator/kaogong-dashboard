@@ -1,4 +1,4 @@
-export type ExamPresetId = "jiangsu-a" | "zhejiang-a" | "guangdong";
+export type ExamPresetId = "jiangsu-a" | "zhejiang-a" | "guangdong" | "guokao";
 
 export interface ExamPresetModule {
   module: string;
@@ -279,6 +279,81 @@ export const EXAM_PRESETS: readonly ExamPreset[] = [
         questionCount: 20,
         targetAccuracy: 88,
         estimatedPointWeight: 1.3,
+        sortOrder: 60,
+        note: null,
+      },
+    ],
+  },
+  {
+    id: "guokao",
+    name: "国家公务员（地市/执法）",
+    shortLabel: "国考",
+    description:
+      "130 题 / 120 分钟 · 政治 20 / 常识 15 / 言语 30 / 数量 10 / 判断 35 / 资料 20",
+    totalQuestions: 130,
+    examMinutes: 120,
+    defaultShenlunProvince: "国考",
+    sessionMatchKeywords: ["国考", "国家公务员"],
+    moduleSpeedBudgetsSec: {
+      政治理论: 30,
+      常识判断: 30,
+      言语理解与表达: 52,
+      判断推理: 55,
+      资料分析: 80,
+      数量关系: 90,
+    },
+    modules: [
+      {
+        module: "政治理论",
+        parentModule: null,
+        questionCount: 20,
+        targetAccuracy: 70,
+        estimatedPointWeight: 0.7,
+        sortOrder: 10,
+        note: null,
+      },
+      {
+        module: "常识判断",
+        parentModule: null,
+        questionCount: 15,
+        targetAccuracy: 65,
+        estimatedPointWeight: 0.6,
+        sortOrder: 20,
+        note: null,
+      },
+      {
+        module: "言语理解与表达",
+        parentModule: null,
+        questionCount: 30,
+        targetAccuracy: 82,
+        estimatedPointWeight: 0.8,
+        sortOrder: 30,
+        note: null,
+      },
+      {
+        module: "数量关系",
+        parentModule: null,
+        questionCount: 10,
+        targetAccuracy: 70,
+        estimatedPointWeight: 0.8,
+        sortOrder: 40,
+        note: null,
+      },
+      {
+        module: "判断推理",
+        parentModule: null,
+        questionCount: 35,
+        targetAccuracy: 78,
+        estimatedPointWeight: 0.8,
+        sortOrder: 50,
+        note: null,
+      },
+      {
+        module: "资料分析",
+        parentModule: null,
+        questionCount: 20,
+        targetAccuracy: 88,
+        estimatedPointWeight: 0.85,
         sortOrder: 60,
         note: null,
       },

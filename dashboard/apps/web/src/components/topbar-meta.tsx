@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { withReader } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
 import { resolveFreshness } from "@/lib/freshness";
-import { readTopbarMeta } from "@/lib/queries/meta";
+import { readTopbarMeta, type TopbarMeta as TopbarMetaData } from "@/lib/queries/meta";
 import type { SyncRunSummary } from "@/lib/sync-types";
 
 /** 「上次 incremental ok · 10-20 05:14 · 12 请求 / 0 失败」 */
@@ -46,122 +46,128 @@ export function TopbarMetaError() {
 export async function TopbarMeta() {
   await io();
 
+  let meta: TopbarMetaData | null = null;
   try {
-    const meta = withReader(readTopbarMeta);
-    const now = Date.now();
-    const tone = resolveFreshness(meta.dataAsOf, now);
-    const runNote = lastRunNote(meta.lastRun);
-    const errorNote =
-      meta.lastRun?.error
-        ? `；错误：${meta.lastRun.error.slice(0, 80)}`
-        : "";
-    const sourceNote =
-      meta.dataAsOfSource === "report_snapshots"
-        ? "（无成功采集记录，回退报告快照时间）"
-        : "";
+    meta = withReader(readTopbarMeta);
+  } catch {
+    meta = null;
+  }
 
-    if (meta.dataAsOf === null) {
-      const pillTone =
-        tone.level === "stale"
-          ? "bg-riso-coral/14 text-ink"
-          : "bg-riso-butter/22 text-ink";
+  if (meta === null) {
+    return <TopbarMetaError />;
+  }
 
-      return (
-        <span
-          className={cn(
-            "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-2 border-line-strong px-3 text-2xs leading-none shadow-control",
-            pillTone,
-          )}
-          title={`数据截至 —，${tone.statusLong}；${runNote}${errorNote}`}
-          aria-label={`数据截至 —，${tone.statusLong}；${runNote}`}
-        >
-          <span
-            className={cn(
-              "size-2.5 shrink-0 rounded-full border border-line-strong",
-              tone.level === "stale" ? "bg-riso-coral" : "bg-riso-butter",
-            )}
-            title={tone.statusLong}
-            aria-hidden
-          />
-          <span className="truncate text-muted">
-            <span className="hidden sm:inline">数据截至 </span>
-            <span className="font-mono font-medium num text-ink">—</span>
-            {tone.statusText ? (
-              <span className={cn("ml-1.5 font-semibold", tone.toneClass)}>
-                · {tone.statusText}
-              </span>
-            ) : null}
-          </span>
-        </span>
-      );
-    }
+  const now = meta.readAt;
+  const tone = resolveFreshness(meta.dataAsOf, now);
+  const runNote = lastRunNote(meta.lastRun);
+  const errorNote =
+    meta.lastRun?.error
+      ? `；错误：${meta.lastRun.error.slice(0, 80)}`
+      : "";
+  const sourceNote =
+    meta.dataAsOfSource === "report_snapshots"
+      ? "（无成功采集记录，回退报告快照时间）"
+      : "";
 
-    const stamp = formatDateTime(meta.dataAsOf);
-    const label = `数据截至 ${stamp}${sourceNote}`;
-    const snapshotStale =
-      meta.reportSnapshotAt === null ||
-      now - meta.reportSnapshotAt > 24 * 60 * 60 * 1000;
-    const snapshotNote =
-      meta.reportSnapshotAt === null
-        ? "；报告快照：尚未采集"
-        : `；报告快照：${formatDateTime(meta.reportSnapshotAt)}${snapshotStale ? "（已超 24h，建议点右侧同步）" : ""}`;
-    const wrongNote =
-      meta.wrongSyncAt === null
-        ? "；错题本：尚未同步"
-        : `；错题本：${formatDateTime(meta.wrongSyncAt)}`;
-
-    const isWarningState =
-      tone.level === "warning" ||
-      tone.level === "unknown" ||
-      (tone.level === "fresh" && snapshotStale);
-
-    const pillClass =
+  if (meta.dataAsOf === null) {
+    const pillTone =
       tone.level === "stale"
         ? "bg-riso-coral/14 text-ink"
-        : isWarningState
-          ? "bg-riso-butter/22 text-ink"
-          : "bg-surface text-muted";
-
-    const dotFillClass =
-      tone.level === "stale"
-        ? "bg-riso-coral"
-        : isWarningState
-          ? "bg-riso-butter"
-          : "bg-riso-mint";
+        : "bg-riso-butter/22 text-ink";
 
     return (
       <span
         className={cn(
           "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-2 border-line-strong px-3 text-2xs leading-none shadow-control",
-          pillClass,
+          pillTone,
         )}
-        title={`${label}，${tone.statusLong}；${runNote}${snapshotNote}${wrongNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
-        aria-label={`${label}，${tone.statusLong}；${runNote}`}
+        title={`数据截至 —，${tone.statusLong}；${runNote}${errorNote}`}
+        aria-label={`数据截至 —，${tone.statusLong}；${runNote}`}
       >
         <span
           className={cn(
             "size-2.5 shrink-0 rounded-full border border-line-strong",
-            dotFillClass,
+            tone.level === "stale" ? "bg-riso-coral" : "bg-riso-butter",
           )}
           title={tone.statusLong}
           aria-hidden
         />
         <span className="truncate text-muted">
           <span className="hidden sm:inline">数据截至 </span>
-          <span className="font-mono font-medium num text-ink">{stamp}</span>
+          <span className="font-mono font-medium num text-ink">—</span>
           {tone.statusText ? (
             <span className={cn("ml-1.5 font-semibold", tone.toneClass)}>
               · {tone.statusText}
-            </span>
-          ) : snapshotStale ? (
-            <span className="ml-1.5 font-semibold text-warning">
-              · 快照待更新
             </span>
           ) : null}
         </span>
       </span>
     );
-  } catch {
-    return <TopbarMetaError />;
   }
+
+  const stamp = formatDateTime(meta.dataAsOf);
+  const label = `数据截至 ${stamp}${sourceNote}`;
+  const snapshotStale =
+    meta.reportSnapshotAt === null ||
+    now - meta.reportSnapshotAt > 24 * 60 * 60 * 1000;
+  const snapshotNote =
+    meta.reportSnapshotAt === null
+      ? "；报告快照：尚未采集"
+      : `；报告快照：${formatDateTime(meta.reportSnapshotAt)}${snapshotStale ? "（已超 24h，建议点右侧同步）" : ""}`;
+  const wrongNote =
+    meta.wrongSyncAt === null
+      ? "；错题本：尚未同步"
+      : `；错题本：${formatDateTime(meta.wrongSyncAt)}`;
+
+  const isWarningState =
+    tone.level === "warning" ||
+    tone.level === "unknown" ||
+    (tone.level === "fresh" && snapshotStale);
+
+  const pillClass =
+    tone.level === "stale"
+      ? "bg-riso-coral/14 text-ink"
+      : isWarningState
+        ? "bg-riso-butter/22 text-ink"
+        : "bg-surface text-muted";
+
+  const dotFillClass =
+    tone.level === "stale"
+      ? "bg-riso-coral"
+      : isWarningState
+        ? "bg-riso-butter"
+        : "bg-riso-mint";
+
+  return (
+    <span
+      className={cn(
+        "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-2 border-line-strong px-3 text-2xs leading-none shadow-control",
+        pillClass,
+      )}
+      title={`${label}，${tone.statusLong}；${runNote}${snapshotNote}${wrongNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
+      aria-label={`${label}，${tone.statusLong}；${runNote}`}
+    >
+      <span
+        className={cn(
+          "size-2.5 shrink-0 rounded-full border border-line-strong",
+          dotFillClass,
+        )}
+        title={tone.statusLong}
+        aria-hidden
+      />
+      <span className="truncate text-muted">
+        <span className="hidden sm:inline">数据截至 </span>
+        <span className="font-mono font-medium num text-ink">{stamp}</span>
+        {tone.statusText ? (
+          <span className={cn("ml-1.5 font-semibold", tone.toneClass)}>
+            · {tone.statusText}
+          </span>
+        ) : snapshotStale ? (
+          <span className="ml-1.5 font-semibold text-warning">
+            · 快照待更新
+          </span>
+        ) : null}
+      </span>
+    </span>
+  );
 }

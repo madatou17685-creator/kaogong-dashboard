@@ -281,11 +281,13 @@ export function MaterialAnnotator({
     return map;
   }, [materials]);
 
-  useEffect(() => {
+  const [prevForceXRay, setPrevForceXRay] = useState(forceXRay);
+  if (prevForceXRay !== forceXRay) {
+    setPrevForceXRay(forceXRay);
     if (forceXRay !== undefined) {
       setXrayOn(forceXRay);
     }
-  }, [forceXRay]);
+  }
 
   const effectiveXRay = allowXRay && xrayOn;
 

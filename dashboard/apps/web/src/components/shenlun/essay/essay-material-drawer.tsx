@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Plus, Search, Trash2, X } from "lucide-react";
 import type {
   ShenlunAnnotationRecord,
@@ -55,11 +55,14 @@ export function EssayMaterialDrawer({
   const [category, setCategory] = useState<"全部" | ShenlunSentenceCategory>(
     defaultCategory ?? "全部",
   );
-  useEffect(() => {
+  const syncKey = `${defaultCategory ?? ""}:${open ? "1" : "0"}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  if (prevSyncKey !== syncKey) {
+    setPrevSyncKey(syncKey);
     if (defaultCategory) {
       setCategory(defaultCategory);
     }
-  }, [defaultCategory, open]);
+  }
   const [adding, setAdding] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newTheme, setNewTheme] = useState<EssayMaterialTheme>("基层治理");

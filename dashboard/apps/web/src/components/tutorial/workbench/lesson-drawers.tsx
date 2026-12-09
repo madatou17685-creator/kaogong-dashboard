@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   CheckCircle2,
@@ -23,6 +23,8 @@ import { cn } from "@/lib/cn";
 
 export type WorkbenchDrawerTab = "outline" | "source" | "notes" | null;
 
+const EMPTY_SUBSCRIBE = () => () => {};
+
 function DrawerShell({
   open,
   title,
@@ -34,14 +36,14 @@ function DrawerShell({
   onClose: () => void;
   children: React.ReactNode;
 }) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    () => true,
+    () => false,
+  );
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -148,9 +150,10 @@ export function LessonOutlineDrawer({
   const { snapshot } = useLearningSession();
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
 
+  const { lessons } = manifest;
   const chapters = useMemo(() => {
-    const grouped = new Map<string, typeof manifest.lessons>();
-    for (const item of manifest.lessons) {
+    const grouped = new Map<string, typeof lessons>();
+    for (const item of lessons) {
       const key = item.chapterTitle ?? "全部课节";
       const list = grouped.get(key) ?? [];
       list.push(item);
@@ -161,7 +164,7 @@ export function LessonOutlineDrawer({
       items,
       hasCurrent: items.some((i) => i.lessonId === currentLessonId),
     }));
-  }, [currentLessonId, manifest.lessons]);
+  }, [currentLessonId, lessons]);
 
   useEffect(() => {
     if (!open) return;
@@ -254,16 +257,19 @@ export function SourcePagesDrawer({
 }) {
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState<"fit" | "150">("fit");
+  const [prevTargetPage, setPrevTargetPage] = useState(targetPageNumber);
+  const [prevSourcePages, setPrevSourcePages] = useState(sourcePages);
 
-  useEffect(() => {
-    if (sourcePages.length === 0) return;
-    if (targetPageNumber !== null) {
+  if (prevTargetPage !== targetPageNumber || prevSourcePages !== sourcePages) {
+    setPrevTargetPage(targetPageNumber);
+    setPrevSourcePages(sourcePages);
+    if (sourcePages.length > 0 && targetPageNumber !== null) {
       const hitIdx = sourcePages.findIndex(
         (p) => p.pageNumber === targetPageNumber,
       );
       if (hitIdx >= 0) setIndex(hitIdx);
     }
-  }, [targetPageNumber, sourcePages]);
+  }
 
   const current = sourcePages[index] ?? sourcePages[0] ?? null;
 
@@ -353,10 +359,14 @@ export function LessonNotesDrawer({
   const savedLessonText = snapshot.notes[lessonNoteTarget]?.noteText ?? "";
   const [draft, setDraft] = useState(savedLessonText);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [prevSavedText, setPrevSavedText] = useState(savedLessonText);
+  const [prevLessonId, setPrevLessonId] = useState(lesson.lessonId);
 
-  useEffect(() => {
+  if (prevSavedText !== savedLessonText || prevLessonId !== lesson.lessonId) {
+    setPrevSavedText(savedLessonText);
+    setPrevLessonId(lesson.lessonId);
     setDraft(savedLessonText);
-  }, [savedLessonText, lesson.lessonId]);
+  }
 
   const handleSave = () => {
     saveNote(lessonNoteTarget, draft, lesson.lessonId);

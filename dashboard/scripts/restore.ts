@@ -15,9 +15,12 @@
  */
 import {
   accessSync,
+  closeSync,
   constants,
   copyFileSync,
   existsSync,
+  fsyncSync,
+  openSync,
   realpathSync,
   renameSync,
   statSync,
@@ -157,7 +160,12 @@ function main(): void {
       const metaRow = sourceDb
         .prepare("SELECT value FROM schema_meta WHERE key = 'schema_version'")
         .get() as { value?: string } | undefined;
-      learningSchemaVersion = metaRow?.value ?? "(unknown)";
+      learningSchemaVersion = metaRow?.value ?? "";
+      if (!/^[1-9]\d*$/.test(learningSchemaVersion)) {
+        throw new Error(
+          `learning 备份 schema_version 非法：${learningSchemaVersion || "(missing)"}`,
+        );
+      }
     } else {
       if (!tableExists(sourceDb, "schema_migrations")) {
         throw new Error("备份缺少 schema_migrations 表");
@@ -167,8 +175,8 @@ function main(): void {
         .prepare("SELECT COUNT(*) AS n FROM schema_migrations")
         .get() as { n: number } | undefined;
       migrationCount = Number(countRow?.n ?? 0);
-      if (migrationCount < 5) {
-        throw new Error(`schema_migrations 只有 ${migrationCount} 条，少于 5 条`);
+      if (migrationCount < 8) {
+        throw new Error(`schema_migrations 只有 ${migrationCount} 条，少于 8 条`);
       }
 
       const latest = sourceDb
@@ -207,8 +215,14 @@ function main(): void {
 
   try {
     copyFileSync(source, temp);
-    renameSync(temp, target);
+    const fd = openSync(temp, "r+");
+    try {
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
     removeSidecars(target, force);
+    renameSync(temp, target);
   } catch (error) {
     if (existsSync(temp)) {
       try {

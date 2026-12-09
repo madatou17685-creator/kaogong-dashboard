@@ -54,24 +54,27 @@ export function PracticeRunner({
   const [layout, setLayout] = useState<RunnerLayout>("focus");
   const [cursor, setCursor] = useState(0);
 
-  useEffect(() => {
+  const syncKey = `${lessonId}:${targetQuestionId ?? ""}:${groups.map((g) => g.id).join(",")}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  if (prevSyncKey !== syncKey) {
+    setPrevSyncKey(syncKey);
     if (!targetQuestionId) {
       setActiveGroupId(groups[0]?.id ?? "core");
       setCursor(0);
-      return;
+    } else {
+      const matchedGroup =
+        groups.find((g) => g.questionIds.includes(targetQuestionId)) ?? groups[0];
+      const qObj = questions.find((q) => q.id === targetQuestionId);
+      if (qObj && (qObj.sourceTier === "gmat-ext" || qObj.isFiveOption)) {
+        setFourOptionOnly(false);
+      }
+      if (matchedGroup) {
+        setActiveGroupId(matchedGroup.id);
+        const idx = matchedGroup.questionIds.indexOf(targetQuestionId);
+        setCursor(idx >= 0 ? idx : 0);
+      }
     }
-    const matchedGroup =
-      groups.find((g) => g.questionIds.includes(targetQuestionId)) ?? groups[0];
-    const qObj = questions.find((q) => q.id === targetQuestionId);
-    if (qObj && (qObj.sourceTier === "gmat-ext" || qObj.isFiveOption)) {
-      setFourOptionOnly(false);
-    }
-    if (matchedGroup) {
-      setActiveGroupId(matchedGroup.id);
-      const idx = matchedGroup.questionIds.indexOf(targetQuestionId);
-      setCursor(idx >= 0 ? idx : 0);
-    }
-  }, [lessonId, groups, questions, targetQuestionId]);
+  }
 
   const questionMap = useMemo(
     () => new Map(questions.map((q) => [q.id, q])),
@@ -108,11 +111,7 @@ export function PracticeRunner({
       ? visibleQuestions[0].materialGroup
       : null;
 
-  useEffect(() => {
-    if (cursor >= visibleQuestions.length) {
-      setCursor(Math.max(0, visibleQuestions.length - 1));
-    }
-  }, [cursor, visibleQuestions.length]);
+  const safeCursor = Math.min(cursor, Math.max(0, visibleQuestions.length - 1));
 
   // 统计本节作答进度（开启「仅刷 4 选项公考题」时按公考子集判定过关）
   const evaluationPool = useMemo(() => {
@@ -128,9 +127,7 @@ export function PracticeRunner({
     let latestCorrect = 0;
     let firstSamples = 0;
     let firstCorrect = 0;
-    let dueCount = 0;
     const wrongIds: string[] = [];
-    const now = Date.now();
 
     for (const q of evaluationPool) {
       const s = snapshot.questions[q.id];
@@ -144,7 +141,6 @@ export function PracticeRunner({
         firstSamples += 1;
         if (s.firstAttemptCorrect) firstCorrect += 1;
       }
-      if (s.dueAt !== null && s.dueAt <= now) dueCount += 1;
     }
 
     const total = evaluationPool.length;
@@ -160,7 +156,6 @@ export function PracticeRunner({
       allAnswered,
       latestPct,
       firstPct,
-      dueCount,
       wrongIds,
     };
   }, [evaluationPool, snapshot.questions]);
@@ -222,7 +217,7 @@ export function PracticeRunner({
     );
   }
 
-  const currentQuestion = visibleQuestions[cursor] ?? null;
+  const currentQuestion = visibleQuestions[safeCursor] ?? null;
 
   return (
     <div className="space-y-4">
@@ -350,7 +345,7 @@ export function PracticeRunner({
           materialGroup={activeMaterialGroup}
           questions={visibleQuestions}
           courseKey={courseKey}
-          cursor={cursor}
+          cursor={safeCursor}
           onCursorChange={setCursor}
           onOpenSourcePage={onOpenSourcePage}
         />
@@ -361,7 +356,7 @@ export function PracticeRunner({
             <div className="flex flex-wrap gap-1.5">
               {visibleQuestions.map((vq, idx) => {
                 const st = snapshot.questions[vq.id];
-                const isCur = idx === cursor;
+                const isCur = idx === safeCursor;
                 const done = st?.currentChoice !== null && st?.currentChoice !== undefined;
                 const ok = st?.currentCorrect === true;
 
@@ -390,7 +385,7 @@ export function PracticeRunner({
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                disabled={cursor <= 0}
+                disabled={safeCursor <= 0}
                 onClick={() => setCursor((c) => Math.max(0, c - 1))}
                 className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
               >
@@ -399,7 +394,7 @@ export function PracticeRunner({
               </button>
               <button
                 type="button"
-                disabled={cursor >= visibleQuestions.length - 1}
+                disabled={safeCursor >= visibleQuestions.length - 1}
                 onClick={() =>
                   setCursor((c) => Math.min(visibleQuestions.length - 1, c + 1))
                 }
@@ -414,7 +409,7 @@ export function PracticeRunner({
           <PracticeQuestionView
             key={currentQuestion.id}
             question={currentQuestion}
-            indexLabel={`第 ${cursor + 1} / ${visibleQuestions.length} 题`}
+            indexLabel={`第 ${safeCursor + 1} / ${visibleQuestions.length} 题`}
             courseKey={courseKey}
             onOpenSourcePage={onOpenSourcePage}
           />

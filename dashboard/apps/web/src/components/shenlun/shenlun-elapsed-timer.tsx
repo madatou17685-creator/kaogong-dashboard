@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MutableRefObject } from "react";
+import { useEffect, useState, type MutableRefObject } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -22,19 +22,26 @@ export function ShenlunElapsedTimer({
   className?: string;
 }) {
   const [displaySec, setDisplaySec] = useState<number>(initialSec);
-  const prevResetRef = useRef<number>(resetToken);
+  const [prevInitial, setPrevInitial] = useState<number>(initialSec);
+  const [prevResetToken, setPrevResetToken] = useState<number>(resetToken);
+
+  if (prevInitial !== initialSec) {
+    setPrevInitial(initialSec);
+    setDisplaySec(initialSec);
+  }
+
+  if (prevResetToken !== resetToken) {
+    setPrevResetToken(resetToken);
+    setDisplaySec(0);
+  }
 
   useEffect(() => {
     elapsedSecRef.current = initialSec;
-    setDisplaySec(initialSec);
   }, [elapsedSecRef, initialSec]);
 
   useEffect(() => {
-    if (prevResetRef.current !== resetToken) {
-      prevResetRef.current = resetToken;
-      elapsedSecRef.current = 0;
-      setDisplaySec(0);
-    }
+    if (resetToken === 0) return;
+    elapsedSecRef.current = 0;
   }, [elapsedSecRef, resetToken]);
 
   useEffect(() => {

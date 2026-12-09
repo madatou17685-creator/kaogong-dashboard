@@ -20,10 +20,7 @@ import { cn } from "@/lib/cn";
 import { formatDate, formatInt, formatPercent, pathTail } from "@/lib/format";
 import { moduleHref, resolveModuleName } from "@/lib/module-routes";
 import type { ModuleUnseenRow } from "@/lib/queries/module-detail";
-import {
-  loadModuleDetail,
-  type ModuleDetailPageData,
-} from "@/lib/queries/module-detail";
+import { loadModuleDetail } from "@/lib/queries/module-detail";
 import { KEYPOINT_PAGE_SIZE } from "@kg/db";
 import type { ModuleBranchRow } from "@kg/db";
 import { resolveModuleTutorialLink } from "@kg/tutorial";

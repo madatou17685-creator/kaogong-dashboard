@@ -7,6 +7,8 @@ import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "@fontsource/jetbrains-mono/700.css";
 import { BRAND_NAME } from "@/components/brand-mark";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     default: BRAND_NAME,
     template: `%s · ${BRAND_NAME}`,
   },
-  description: "江苏 A 备考台账：报告口径与单场口径分列的本机学习仪表盘",
+  description: "公考备考台账：报告口径与单场口径分列的多省考 / 国考本机学习仪表盘",
 };
 
 export const viewport: Viewport = {

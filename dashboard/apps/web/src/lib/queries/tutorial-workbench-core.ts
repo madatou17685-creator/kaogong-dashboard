@@ -13,6 +13,7 @@ export const XINGCE_NON_EXAM_COURSES_BY_PRESET: Record<
   guangdong: ["dingyi", "leibi", "yituowu"],
   "jiangsu-a": ["ketui", "yituowu"],
   "zhejiang-a": ["ketui", "shutui", "yituowu"],
+  guokao: ["ketui", "shutui"],
 };
 
 export interface ActiveExamPresetSummary {

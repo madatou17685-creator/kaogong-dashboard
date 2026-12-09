@@ -7,6 +7,7 @@ import { openLearningReadonly, openLearningWriter } from "@kg/db";
 import { getDashboardRoot } from "@/lib/db";
 
 const g = globalThis as unknown as {
+  __kgLearningReader?: { path: string; ino: number; db: DatabaseSync };
   __kgLearningWriter?: { path: string; ino: number; db: DatabaseSync };
 };
 
@@ -19,19 +20,57 @@ export function resolveLearningDbPath(): string {
   return path.isAbsolute(raw) ? raw : path.join(getDashboardRoot(), raw);
 }
 
+function closeCachedReader(): void {
+  if (!g.__kgLearningReader) return;
+  try {
+    g.__kgLearningReader.db.close();
+  } catch {
+    // 旧连接关闭失败不影响重建只读连接
+  }
+  delete g.__kgLearningReader;
+}
+
+function getLearningReader(file: string): DatabaseSync | null {
+  const resolved = path.resolve(file);
+  if (!existsSync(resolved)) {
+    closeCachedReader();
+    return null;
+  }
+
+  const currentIno = statSync(resolved).ino;
+  if (
+    g.__kgLearningReader &&
+    g.__kgLearningReader.path === resolved &&
+    g.__kgLearningReader.ino === currentIno
+  ) {
+    return g.__kgLearningReader.db;
+  }
+
+  closeCachedReader();
+  const db = openLearningReadonly(resolved);
+  if (!db) return null;
+  g.__kgLearningReader = { path: resolved, ino: currentIno, db };
+  return db;
+}
+
 /**
  * 只读访问 learning.db；库文件尚未创建时直接返回 fallback，不触发自动建库。
+ * 复用带 inode 校验的只读单例，避免每次请求开关连接并能感知备份恢复换盘。
  */
 export function withLearningReader<T>(
   fn: (db: DatabaseSync) => T,
   fallback: T,
 ): T {
-  const db = openLearningReadonly(resolveLearningDbPath());
+  const db = getLearningReader(resolveLearningDbPath());
   if (!db) return fallback;
   try {
     return fn(db);
-  } finally {
-    db.close();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/not open|closed|corrupt|disk i\/o/i.test(message)) {
+      closeCachedReader();
+    }
+    throw error;
   }
 }
 

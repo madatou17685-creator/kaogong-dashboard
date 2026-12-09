@@ -139,6 +139,9 @@ CREATE TABLE IF NOT EXISTS shenlun_attempts (
 CREATE INDEX IF NOT EXISTS idx_sl_attempts_q
   ON shenlun_attempts (question_key, updated_at DESC);
 
+CREATE INDEX IF NOT EXISTS idx_sl_attempts_paper
+  ON shenlun_attempts (paper_id);
+
 CREATE INDEX IF NOT EXISTS idx_sl_attempts_session
   ON shenlun_attempts (paper_session_id)
   WHERE paper_session_id IS NOT NULL;

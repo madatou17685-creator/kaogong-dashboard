@@ -31,23 +31,24 @@ export function ExamPresetPicker({
 
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {EXAM_PRESETS.map((preset) => {
+          const presetId: ExamPresetId = preset.id;
           const active =
             currentBlueprintName === preset.name &&
             currentTotalQuestions === preset.totalQuestions;
           return (
             <form key={preset.id} action={formAction} className="min-w-0">
-              <input type="hidden" name="presetId" value={preset.id satisfies ExamPresetId} />
+              <input type="hidden" name="presetId" value={presetId} />
               <button
                 type="submit"
                 disabled={pending || active}
                 aria-pressed={active}
                 className={cn(
-                  "flex h-full w-full flex-col justify-between rounded-control border p-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  "riso-card-sm flex h-full w-full flex-col justify-between p-3.5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   active
-                    ? "border-accent/60 bg-accent-soft/60 text-ink"
-                    : "border-line bg-surface-2/40 text-ink hover:border-line-strong hover:bg-surface-2/80 disabled:opacity-60",
+                    ? "bg-riso-butter/35 text-ink"
+                    : "bg-surface text-ink hover:bg-surface-2/80 disabled:opacity-60",
                 )}
               >
                 <div>
@@ -57,7 +58,7 @@ export function ExamPresetPicker({
                       {preset.name}
                     </span>
                     {active ? (
-                      <span className="rounded bg-accent px-1.5 py-0.5 text-2xs font-medium text-accent-ink">
+                      <span className="rounded-full border border-line-strong bg-accent px-2 py-0.5 text-2xs font-semibold text-accent-ink">
                         当前
                       </span>
                     ) : null}

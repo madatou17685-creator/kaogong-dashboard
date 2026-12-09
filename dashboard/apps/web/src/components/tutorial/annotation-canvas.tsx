@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
@@ -115,6 +116,46 @@ const INK_GESTURE_STALE_MS = 1200;
 /** 可能同时有多张题卡处于编辑态；全部退出后才恢复底栏。 */
 const activeAnnotationEditors = new Set<string>();
 
+const inkColorListeners = new Set<() => void>();
+
+function readStoredInkColor(): InkColorId {
+  if (typeof window === "undefined") return INK_DEFAULT_COLOR_ID;
+  try {
+    const saved = window.localStorage.getItem(INK_COLOR_STORAGE_KEY);
+    return saved ? sanitizeInkColorId(saved) : INK_DEFAULT_COLOR_ID;
+  } catch {
+    return INK_DEFAULT_COLOR_ID;
+  }
+}
+
+function subscribeInkColor(listener: () => void): () => void {
+  inkColorListeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      inkColorListeners.delete(listener);
+    };
+  }
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === INK_COLOR_STORAGE_KEY) {
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    inkColorListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function writeStoredInkColor(next: InkColorId): void {
+  try {
+    window.localStorage.setItem(INK_COLOR_STORAGE_KEY, next);
+  } catch {
+    // 隐私模式写失败只影响下次默认值
+  }
+  for (const listener of inkColorListeners) listener();
+}
+
 function aspectFromRect(rect: DOMRect): number | undefined {
   if (rect.width > 0 && rect.height > 0) return rect.height / rect.width;
   return undefined;
@@ -183,21 +224,16 @@ export function AnnotationCanvas({
   const [strokes, setStrokes] = useState<TutorialStroke[]>([]);
   const [history, setHistory] = useState<InkHistory>(() => createHistory([]));
   const [tool, setTool] = useState<AnnotationTool>("brush");
-  const [colorId, setColorId] = useState<InkColorId>(INK_DEFAULT_COLOR_ID);
+  const colorId = useSyncExternalStore(
+    subscribeInkColor,
+    readStoredInkColor,
+    () => INK_DEFAULT_COLOR_ID,
+  );
   const {
     settings: inkSettings,
     update: updateInkSettings,
     reset: resetInkSettings,
   } = useInkSettings();
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(INK_COLOR_STORAGE_KEY);
-      if (saved) setColorId(sanitizeInkColorId(saved));
-    } catch {
-      // 隐私模式读失败时保持默认主墨色
-    }
-  }, []);
 
   // 批注编辑时隐藏移动底栏与题卡 sticky 操作行（M35.4）。
   useEffect(() => {
@@ -386,17 +422,41 @@ export function AnnotationCanvas({
     replay(strokesRef.current);
   }, [canvasHeight, replay, size.width]);
 
-  // 非编辑态：从 provider 的已保存数据渲染。
-  // 依赖用 updatedAt + aspect；strokes 用引用比较，不做 JSON.stringify。
+  const [prevSync, setPrevSync] = useState<{
+    editing: boolean;
+    savedStrokes: readonly TutorialStroke[] | undefined;
+    savedUpdatedAt?: number;
+    migrationAspect: number;
+  }>({
+    editing,
+    savedStrokes,
+    savedUpdatedAt,
+    migrationAspect,
+  });
+
+  if (
+    prevSync.editing !== editing ||
+    prevSync.savedStrokes !== savedStrokes ||
+    prevSync.savedUpdatedAt !== savedUpdatedAt ||
+    prevSync.migrationAspect !== migrationAspect
+  ) {
+    const enteringEdit = !prevSync.editing && editing;
+    setPrevSync({ editing, savedStrokes, savedUpdatedAt, migrationAspect });
+    if (!editing || enteringEdit) {
+      const next = prepareStrokes(savedStrokes, migrationAspect);
+      setStrokes(next);
+      setHistory(createHistory(next));
+    }
+  }
+
+  // 非编辑态：同步 ref 并重绘已保存数据。
   useEffect(() => {
     if (editing) return;
     const next = prepareStrokes(savedStrokes, migrationAspect);
-    applyStrokes(next);
-    applyHistory(createHistory(next));
+    strokesRef.current = next;
+    historyRef.current = createHistory(next);
     replay(next);
   }, [
-    applyHistory,
-    applyStrokes,
     editing,
     migrationAspect,
     replay,
@@ -413,12 +473,10 @@ export function AnnotationCanvas({
     if (wasEditingRef.current) return;
     wasEditingRef.current = true;
     const next = prepareStrokes(savedStrokes, migrationAspect);
-    applyStrokes(next);
-    applyHistory(createHistory(next));
+    strokesRef.current = next;
+    historyRef.current = createHistory(next);
     replay(next);
   }, [
-    applyHistory,
-    applyStrokes,
     editing,
     migrationAspect,
     replay,
@@ -803,12 +861,7 @@ export function AnnotationCanvas({
   };
   const chooseColor = (next: InkColorId) => {
     finishRef.current();
-    setColorId(next);
-    try {
-      window.localStorage.setItem(INK_COLOR_STORAGE_KEY, next);
-    } catch {
-      // 隐私模式写失败只影响下次默认值
-    }
+    writeStoredInkColor(next);
     if (tool !== "brush") {
       setTool("brush");
     }

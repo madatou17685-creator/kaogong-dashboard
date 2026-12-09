@@ -3,8 +3,8 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { getExamPreset, isValidExamDate, setShenlunPref } from "@kg/db";
 import type { BlueprintEditError } from "@kg/db";
+import { safeErrorMessage } from "@/lib/api-body";
 import { withLearningWriter } from "@/lib/learning-db";
-import { isReadonlySite } from "@/lib/readonly-site";
 import { runSettingsWriter } from "@/lib/settings-writer";
 import type { SettingsActionState } from "@/lib/settings-action-state";
 
@@ -37,9 +37,6 @@ export async function saveBlueprintAction(
   _prev: SettingsActionState,
   formData: FormData,
 ): Promise<SettingsActionState> {
-  if (isReadonlySite()) {
-    return errorState("当前为只读展示部署，已禁用设置修改。");
-  }
   const rows = new Map<
     string,
     { questionCount?: string; targetAccuracy?: string }
@@ -48,15 +45,15 @@ export async function saveBlueprintAction(
   for (const [key, value] of formData.entries()) {
     if (typeof value !== "string") continue;
     if (key.startsWith("questionCount:")) {
-      const module = key.slice("questionCount:".length);
-      const row = rows.get(module) ?? {};
+      const moduleName = key.slice("questionCount:".length);
+      const row = rows.get(moduleName) ?? {};
       row.questionCount = value;
-      rows.set(module, row);
+      rows.set(moduleName, row);
     } else if (key.startsWith("targetAccuracy:")) {
-      const module = key.slice("targetAccuracy:".length);
-      const row = rows.get(module) ?? {};
+      const moduleName = key.slice("targetAccuracy:".length);
+      const row = rows.get(moduleName) ?? {};
       row.targetAccuracy = value;
-      rows.set(module, row);
+      rows.set(moduleName, row);
     }
   }
 
@@ -85,7 +82,7 @@ export async function saveBlueprintAction(
     };
   } catch (error) {
     return errorState(
-      error instanceof Error ? error.message : String(error),
+      safeErrorMessage(error, "保存蓝图失败，请查看服务端日志"),
     );
   }
 }
@@ -95,9 +92,6 @@ export async function saveExamDateAction(
   _prev: SettingsActionState,
   formData: FormData,
 ): Promise<SettingsActionState> {
-  if (isReadonlySite()) {
-    return errorState("当前为只读展示部署，已禁用设置修改。");
-  }
   const raw = formData.get("examDate");
   const examDate = typeof raw === "string" ? raw.trim() : "";
 
@@ -126,7 +120,7 @@ export async function saveExamDateAction(
     };
   } catch (error) {
     return errorState(
-      error instanceof Error ? error.message : String(error),
+      safeErrorMessage(error, "保存考期失败，请查看服务端日志"),
     );
   }
 }
@@ -136,9 +130,6 @@ export async function applyExamPresetAction(
   _prev: SettingsActionState,
   formData: FormData,
 ): Promise<SettingsActionState> {
-  if (isReadonlySite()) {
-    return errorState("当前为只读展示部署，已禁用设置修改。");
-  }
   const raw = formData.get("presetId");
   const presetId = typeof raw === "string" ? raw.trim() : "";
   const preset = getExamPreset(presetId);
@@ -155,7 +146,9 @@ export async function applyExamPresetAction(
       return errorState(result.message, result.errors);
     }
     try {
-      withLearningWriter((db) => setShenlunPref(db, "province", preset.id));
+      withLearningWriter((db) =>
+        setShenlunPref(db, "province", preset.id === "guokao" ? "all" : preset.id),
+      );
     } catch {
       // learning.db 偏好同步失败不阻断考情预设切换
     }
@@ -166,7 +159,7 @@ export async function applyExamPresetAction(
     };
   } catch (error) {
     return errorState(
-      error instanceof Error ? error.message : String(error),
+      safeErrorMessage(error, "切换考情预设失败，请查看服务端日志"),
     );
   }
 }

@@ -23,7 +23,7 @@ import {
   withTransaction,
 } from "@kg/db";
 import type { FlatWrongQuestion, FlatWrongTag, WrongTreeNode } from "@kg/db";
-import { getCollectNoteErrorCounts, getWrongTree } from "@kg/fenbi";
+import { AuthError, getCollectNoteErrorCounts, getWrongTree } from "@kg/fenbi";
 import { guardWrongTree } from "./payload-guards.ts";
 
 export interface SyncErrorsOptions {
@@ -104,6 +104,7 @@ export async function syncErrors(
     apiCount = errEntry?.allCount ?? null;
     if (apiCount === null) countError = "计数接口未返回 type=1 的 allCount";
   } catch (e) {
+    if (e instanceof AuthError) throw e;
     countError = e instanceof Error ? e.message : String(e);
   }
 

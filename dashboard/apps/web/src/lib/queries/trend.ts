@@ -14,7 +14,6 @@ import {
 } from "@kg/db";
 import type {
   CumulativePoint,
-  DailyPoint,
   DailyWindow,
   HabitSummary,
   HeatmapDayValue,

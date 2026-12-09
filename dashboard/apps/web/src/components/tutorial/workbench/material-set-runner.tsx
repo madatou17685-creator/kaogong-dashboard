@@ -57,11 +57,13 @@ export function MaterialSetRunner({
     (questions.length >= 5 ? 420 : questions.length * 90);
 
   // 切换不同题组时重置整套计时与手写编辑态
-  useEffect(() => {
+  const [prevGroupId, setPrevGroupId] = useState(materialGroup.id);
+  if (prevGroupId !== materialGroup.id) {
+    setPrevGroupId(materialGroup.id);
     setElapsedSeconds(0);
     setTimerPaused(false);
     setScratchpadEditing(false);
-  }, [materialGroup.id]);
+  }
 
   // 全部子问均已有作答记录后自动停止继续累时
   const allAnswered =

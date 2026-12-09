@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type {
   RawArgumentSortBlock,
   RawRichParagraph,
@@ -46,10 +46,13 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
   const saved = progress.answers[block.id];
   const submitted = Boolean(saved);
   const [pending, setPending] = useState<Record<string, string>>({});
+  const resetKey = `${block.id}:${submitted ? "1" : "0"}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
 
-  useEffect(() => {
-    if (!saved) setPending({});
-  }, [block.id, saved]);
+  if (prevResetKey !== resetKey) {
+    setPrevResetKey(resetKey);
+    if (!submitted) setPending({});
+  }
 
   const decoded = submitted ? decodeAssignments(saved?.choice) : [];
   const chosen = submitted

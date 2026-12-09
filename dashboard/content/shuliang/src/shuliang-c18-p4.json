@@ -1,0 +1,923 @@
+{
+  "id": "shuliang-c18-p4",
+  "nodeId": "shuliang-shuliang-c18-p4",
+  "title": "递推数列、数推十条思路总结与「奇怪」数推",
+  "subtitle": "第 18 讲 · 18.4 递推与特殊拓展（原稿 pp.216–219）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "作差/作和/作商算出一阶数列后，不要只看新数列自己，务必「回头对比新数列与原数列前项的关系」，三项递推往往就藏在 3a、½a 或差值平方里。末页汇总数推考场十步速判清单及时间/余数/阶乘/对数特殊题。"
+      }
+    ],
+    [
+      {
+        "text": "本页覆盖原稿 pp.216–219，含 10 道例题与 4 张扫描原稿。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c18-p4-nav-summary",
+        "label": "数推十步总结",
+        "targetBlockId": "shuliang-c18-p4-b2"
+      },
+      {
+        "id": "shuliang-c18-p4-nav-q1",
+        "label": "例 1–6（递推模型）",
+        "targetBlockId": "shuliang-c18-p4-q01"
+      },
+      {
+        "id": "shuliang-c18-p4-nav-q7",
+        "label": "例 7–10（时间/阶乘/对数）",
+        "targetBlockId": "shuliang-c18-p4-q07"
+      },
+      {
+        "id": "shuliang-c18-p4-nav-pdf",
+        "label": "原稿 pp.216–219",
+        "targetBlockId": "shuliang-c18-p4-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c18-p4-b1",
+      "type": "section-heading",
+      "title": "一、递推典型公式、考场十步清单与补充知识",
+      "subtitle": "选项带 .5 / 分母 2 试 ½ 倍；看见 120/720/lg2/lg5 条件反射替换"
+    },
+    {
+      "id": "shuliang-c18-p4-b2",
+      "type": "key-point",
+      "title": "考场数推 10 条思路总清单",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "1–3 乘除与作差",
+          "content": [
+            {
+              "text": "① 前后整倍直接作商；② 近似倍数试等比加减修正；③ 无倍数波动小先作差（一次不行二次、三次）。"
+            }
+          ]
+        },
+        {
+          "label": "4–6 特征分拆",
+          "content": [
+            {
+              "text": "④ 小数/根号/分式考虑分组或自身比大小；⑤ 幂次邻居走幂次修正；⑥ 位数多看机械划分、项数多看奇偶分组。"
+            }
+          ]
+        },
+        {
+          "label": "7–10 递推与信号",
+          "content": [
+            {
+              "text": "⑦ 上下波动求和或交叉差并回头比对原数列；⑧ 全是合数看因式分解；⑨ 含 0 先差和、选项带 .5 或 /2 试 1/2 递推；⑩ 遇事不决先减为敬。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c18-p4-b3",
+      "type": "formula",
+      "title": "阶乘、余 3/9 与对数 lg2+lg5=1 恒等式",
+      "items": [
+        {
+          "label": "常用阶乘 1!–7!",
+          "formula": "1!=1,\\;2!=2,\\;3!=6,\\;4!=24,\\;5!=120,\\;6!=720,\\;7!=5040",
+          "note": "看见 130 与 732 等接近 120、720 的陡跳数，立刻写成 n!±kn。"
+        },
+        {
+          "label": "各位和与 3/9 余数",
+          "formula": "N \\equiv \\text{各位数字之和} \\pmod{3\\text{ 或 }9}",
+          "note": "例 8 选项前三位全为 888（3 的倍数），余数直接看最后一位数即可定答案。"
+        },
+        {
+          "label": "常用对数换元",
+          "formula": "\\lg 2 + \\lg 5 = 1,\\quad \\log_a 1 = 0,\\; \\log_a a = 1",
+          "note": "数推中同时出现 lg2 和 lg5 时，利用 lg2=1−lg5 全换成单一对数底座。"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c18-p4-b4",
+      "type": "section-heading",
+      "title": "二、典型例题（10 题）",
+      "subtitle": "递推 6 题 + 时钟/模 3/阶乘/对数奇怪数推 4 题"
+    },
+    {
+      "id": "shuliang-c18-p4-q01",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.216",
+      "title": "三项和递推：an+1 + an+2 = 3an",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "4，5，7，8，13，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "错误加减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "相邻作和得 9、12、15、21（后三项 12,15,21 恰好是 4,5,7 的 3 倍），故 an+2=3an−an+1 → 3×8−13=11。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "只看奇偶猜 +4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "13"
+            }
+          ],
+          "note": "差值乱填。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：单调缓增（4,5,7,8,13）但作差（1,2,1,5）忽大忽小不成规律 → 尝试两两求和，再把新数列和原数列对比！"
+          }
+        ],
+        [
+          {
+            "text": "列式：相邻两项之和=9、12、15、21，发现 12=4×3、15=5×3、21=7×3，即 an+1 + an+2 = 3an → 下一项 13 + ( ) = 3×8 = 24 → 11。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：记住「作差作和之后回头看原数列」，三项递推规律往往就藏在这里。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q02",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.216",
+      "title": "选项现 .5/分母 2 → 联想 1/2 递推：an+2 = an − 1/2·an+1",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "80，56，52，30，37，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "21/2"
+            }
+          ],
+          "note": "减错了数字。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "乱选整数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "23/2"
+            }
+          ],
+          "note": "选项出现分母 2，考虑 ×1/2 三项递推：52=80−56/2、30=56−52/2、37=52−30/2 → 30−37/2=(60−37)/2=23/2。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "计算错误。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：选项中惊现分母 2（21/2、23/2），而原数列全是整数且忽大忽小 → 99% 是带 1/2 系数的三项递推！"
+          }
+        ],
+        [
+          {
+            "text": "列式：看 80、56 如何出 52：80−56÷2=52！验证 56−52÷2=30、52−30÷2=37 全对！下一项=30−37/2=23/2。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：数列或选项出现「.5」或分母「2」时，立即在三项之间试 1/2 倍。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q03",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.216",
+      "title": "作商回头看原数列：an+2 = 1/2 · an · an+1",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "3，4，6，12，36，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "72"
+            }
+          ],
+          "note": "36×2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "108"
+            }
+          ],
+          "note": "36×3（未按前一项一半放大）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "216"
+            }
+          ],
+          "note": "相邻作商得 4/3, 3/2, 2, 3（后三商 3/2, 2, 3 正是原数列 3,4,6 的一半），即 an+2=1/2·an·an+1 → 1/2×12×36=216。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "288"
+            }
+          ],
+          "note": "36×8。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：倍数明显（6→12→36）但直接作商（4/3, 3/2, 2, 3）既不是等差也不直接等比 → 回头对照原数列 3,4,6，刚好是其一半！"
+          }
+        ],
+        [
+          {
+            "text": "列式：规律为 an+2 = (1/2)an·an+1（3×4/2=6、4×6/2=12、6×12/2=36），下一项=1/2×12×36=6×36=216。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：乘积递推常带 1/2 或 ±常数，看相邻倍数正好约等于前项的一半就对了。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q04",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.216",
+      "title": "平方差递推：an+2 = (an+1 − an)²",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "0，−1，1，4，9，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "乱选平方数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "16"
+            }
+          ],
+          "note": "把连续平方当成了 1², 2², 3², 4²=16（错，1 后是 4=2²，若真是连续平方那 1,4,9,16 前面的 −1 无法解释）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "25"
+            }
+          ],
+          "note": "作差得 −1, 2, 3, 5，其平方正好等于后项 1, 4, 9：an+2=(an+1−an)² → (9−4)²=25。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "32"
+            }
+          ],
+          "note": "算错。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：作差得 −1、2、3、5 不规整，但原数列后三项 1、4、9 正好是前三差值 (−1)²、2²、3²！"
+          }
+        ],
+        [
+          {
+            "text": "列式：1=(−1−0)²、4=(1−(−1))²、9=(4−1)²，故下一项=(9−4)²=5²=25。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：遇到 0、负数为起头的幂次数（B 选项 16 是没管前两项 0、−1 的纯猜陷阱），一定要把前两项也算进去验证。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q05",
+      "type": "example-reveal",
+      "source": "例 5 · 原稿 p.217",
+      "title": "变倍交替修正：×1+1, ×2−2, ×3+3, ×4−4, ×5+5",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "2，3，4，15，56，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "285"
+            }
+          ],
+          "note": "倍数递增带对应修正：2×1+1=3、3×2−2=4、4×3+3=15、15×4−4=56 → 56×5+5=280+5=285。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "235"
+            }
+          ],
+          "note": "235。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "245"
+            }
+          ],
+          "note": "错算成了 +5 时倍数没进位到 5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "225"
+            }
+          ],
+          "note": "算成 56×4+1 等。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：从 4→15→56 看倍数大概是 ×3 与 ×4（15×4−4=56，4×3+3=15），向前反推 3×2−2=4、2×1+1=3，规律整齐！"
+          }
+        ],
+        [
+          {
+            "text": "列式：×1+1、×2−2、×3+3、×4−4，下一项=56×5+5=285。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意符号交替是「+1、−2、+3、−4」，所以 56 后是「×5+5」不是 ×5−5。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q06",
+      "type": "example-reveal",
+      "source": "例 6 · 原稿 p.217",
+      "title": "分数前后递推：分子=前分子+分母，分母=前分子×分母",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "1/4，5/4，9/20，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11/20"
+            }
+          ],
+          "note": "11/20 错按分子找 13 附近减歪。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "29/180"
+            }
+          ],
+          "note": "后项分母=前项分子×分母（4=1×4、20=5×4 → 9×20=180），后项分子=前项分子+分母（5=1+4、9=5+4 → 9+20=29），得 29/180。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "37/38"
+            }
+          ],
+          "note": "随机猜。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "51/291"
+            }
+          ],
+          "note": "分母未乘对。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：仅给 3 个分数（项少不能常规通分或作差）→ 重点看「后项由前项分子与分母运算生成」！"
+          }
+        ],
+        [
+          {
+            "text": "列式：后项分母=1×4=4、5×4=20 → 下项分母 9×20=180；后项分子=1+4=5、5+4=9 → 下项分子 9+20=29，得 29/180。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：看到分子 1,5,9 别立刻想成 +4→13（选项里没有 13/180），发现 1+4=5、5+4=9 才是真规律。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q07",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.218",
+      "title": "钟表时刻数列：换算分钟作差二阶等差",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "23:30，23:35，23:50，0:20，1:10，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3:20"
+            }
+          ],
+          "note": "加错了小时或分钟。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2:25"
+            }
+          ],
+          "note": "相邻时间差分别为 5分、15分、30分、50分；再作差为 10分、15分、20分（公差 5分）→ 下加 25分得 75分 → 1:10+75分=2:25。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1:45"
+            }
+          ],
+          "note": "只加了 35 分钟。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1:20"
+            }
+          ],
+          "note": "只加了 10 分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：23:50→0:20 跨午夜归零，显然不是小时分钟机械分组，而是实际经过时间间隔递增！"
+          }
+        ],
+        [
+          {
+            "text": "列式：一次时间差=5、15、30、50（分钟）；二次差=10、15、20（公差 5），下步二次差=25 → 下一时间差=50+25=75 分钟（1 小时 15 分）→ 1:10+1h15m=2:25。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：23:50 到 0:20 是 30 分钟，别受「23→0」数字跳变迷惑。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q08",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.218",
+      "title": "四位数数位求和 mod 3：余 1, 余 2 循环",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "9997，7964，3463，8447，5632，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8884"
+            }
+          ],
+          "note": "各位和=28（mod 3 余 1，错）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8886"
+            }
+          ],
+          "note": "各位和=30（mod 3 余 0，错）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8887"
+            }
+          ],
+          "note": "各位和=31（mod 3 余 1，错）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8888"
+            }
+          ],
+          "note": "各位和：34(余1)、26(余2)、16(余1)、23(余2)、16(余1) → 下一位各位和应 mod 3 余 2：8+8+8+8=32（32 mod 3=2）。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：四位数忽大忽小（9997→7964→3463→8447→5632），先算各位数字之和得 34, 26, 16, 23, 16，再看选项全都是「888X」（前三位 888 是 3 的倍数！），提示用除 3 余数！"
+          }
+        ],
+        [
+          {
+            "text": "列式：各位和模 3 依次余 1、2、1、2、1，下项模 3 应余 2；选项 888+4/6/7/8 的余数分别为 1、0、1、2，仅 D（8888，数字和 32≡2 mod 3）符合。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：选项全部长得极相似（8884/8886/8887/8888）时，反推选项差异点往往比死盯着题干更快。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q09",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.218",
+      "title": "阶乘+2n 修正：130 与 732 联想 120 与 720",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "3，6，12，（ ），130，732",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "32"
+            }
+          ],
+          "note": "130=120+10=5!+2×5，732=720+12=6!+2×6；回验前项 1!+2=3, 2!+4=6, 3!+6=12 → 第 4 项=4!+2×4=24+8=32。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "48"
+            }
+          ],
+          "note": "错按前 3 项等比 ×2→24×2=48。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "72"
+            }
+          ],
+          "note": "错配乘积。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "100"
+            }
+          ],
+          "note": "错估算。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：前 3 项 3, 6, 12 若乘 2 得 24（选项没有！），说明前面是巧合；后两项 130 与 732 紧挨阶乘 120(5!) 与 720(6!)，拆分立刻通透。"
+          }
+        ],
+        [
+          {
+            "text": "列式：an = n! + 2n（1!+2=3、2!+4=6、3!+6=12、5!+10=130、6!+12=732），故第 4 项=4!+2×4=24+8=32。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：熟记常见阶乘（1, 2, 6, 24, 120, 720, 5040）；不要只看前三项 3,6,12 就武断乘 2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-q10",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.219",
+      "title": "对数等差转化（lg2 + lg5 = 1）：统一换元为 lg5",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "1，2−lg2，1+2lg5，1+3lg5，5−4lg2，（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1+5lg5"
+            }
+          ],
+          "note": "利用 lg2=1−lg5 统一代换：2−lg2=1+lg5、5−4lg2=1+4lg5，原数列即 1, 1+lg5, 1+2lg5, 1+3lg5, 1+4lg5（公差 lg5）→ 1+5lg5。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2−3lg5"
+            }
+          ],
+          "note": "对数转换符号正负号搞反。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2+4lg2"
+            }
+          ],
+          "note": "未统一代换成 lg5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "lg35250"
+            }
+          ],
+          "note": "底数与真数运算瞎凑。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：数列混杂 lg2 与 lg5，因为 2×5=10，恒有 lg2 + lg5 = lg10 = 1！全部把 lg2 换成 1−lg5（或把 lg5 换成 1−lg2）即可统一格式。"
+          }
+        ],
+        [
+          {
+            "text": "列式：2−lg2 = 2−(1−lg5) = 1+lg5；5−4lg2 = 5−4(1−lg5) = 1+4lg5。原数列化为 1、1+lg5、1+2lg5、1+3lg5、1+4lg5（公差 lg5），下一项=1+5lg5。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：牢记高频对数恒等式 lg2+lg5=1，且 lg10=1、lg1=0。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c18-p4-b5",
+      "type": "tip",
+      "variant": "warning",
+      "title": "全课收官提示",
+      "content": [
+        [
+          {
+            "text": "例 9（p.218）3, 6, 12, (), 130, 732 千万别只扫前 3 项就按等比 ×2 选 24——后面 130 和 732 才是 5!+10、6!+12 的真命门。"
+          }
+        ],
+        [
+          {
+            "text": "恭喜完结《数量关系（小P）》全 18 讲与 8 套课后作业！考前可打开顶部「公式速查 / 题型秒判」，把 10 类考场识别信号再过一遍。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c18-p4-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/49c63172d59205e56f38c1a12c2054a6da8fabfba44fb91ded5cbe2f6f6dd4e7.webp",
+      "alt": "原稿 p.216：三项和/½倍/积/差平方递推四例",
+      "pageNumber": 216,
+      "sourceLabel": "原稿 p.216（第 18 讲 · 数字推理）",
+      "ocrText": "数量关系\nan+2=3✕（an+l-a.）：3，7，12，15，9，-18...\n递推主要思路：作差／求和后，注意观察新数列与原数列的关系。\n例\n54，5，\n.7，、\n8,13，（）\nA.10\nC.12\n解析\n单调还增，炸羞得到新級场：1，还大迎小，无明显关系。整体变化不大，考虑求\n和，得到新数列：9，12，15，21，发现都是3倍数，观察原数列，发现 12，15， 21 正好是\n在做差3.3.6没有规律，所以要回头看\n4，5，7 3倍，所以原数列关系为3x a，=an+1 +an+2，即an+2=3x a，-an+l，所以下一\n项=3x8-13=11，所以选择B。\n-28\n1,5\n例\n80,56，\n52，\n30,37，\n37\n21\nA.\n2\nC.2\n还是忽大忽小，说明不应该减，求和或者交替看\n解析\n整体变小趋势，作差得到新数列：-24，-4，-22，7，无明显规律。再观察发现\n选项中存在号，考起号选推关系。3项一组进行分析、发现品.：“8。一号*品ul，所以下一\n项=30-\n2\n*37-23\n之，所以选择c。\n例\nA.72\n3,4,6, 12, 36，\n秀そ23\n（\n=216\nB.108\n）\nC.216\nD.288\n解析\n近干锁列信教英系被为明显。商局作商得到新教列：学”之，2.3。发测量，\n2，了，正好是摩数列3，4，6的一半，所以发與原教列规体为d.2-号X8nxa.1，浙以下一项\nx12 x36=216，所以选择C。\n2\n例50，：1,71，74,7\nA.女差：→\n（2）\nB.16\nC.25\nD.32\n有点像抛物线，所以做差\n整体变大趋势，作差得到新数列：-1，2，3，5，无明显规律，而后发现原数列\n存在连续3个幂次数：1，4，9，正好分别是刚刚作差数列-1，2，3的平方。所以原数列\n规律为an+2=（an+1-a，），所以下一项=（9-4）=25，所以选择C。\n216\n（@更多资料+V:1ing1350）",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c18-p4-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/9cd7aa386500545bb80b47711426b66588f0366354e9f3c756a1e43ff09b90dc.webp",
+      "alt": "原稿 p.217：变倍修正、分数分子分母递推与十条思路总结",
+      "pageNumber": 217,
+      "sourceLabel": "原稿 p.217（第 18 讲 · 数字推理）",
+      "ocrText": "数量关系第十八课—数字推理\n前后不是整数倍，但是接近倍数，所以要修正\n例2,3,4, 15.56， ×545\nX+， X2-2,X3+3,X4-1B.235\nA.285\nC.245\nD.225\n解析\n题干数列整体变大幅度较大，观察倍数关系，56=15x4-4，而倍数关系有越来越\n大的趋势，所以前面 15与4的倍数关系按3倍考虑，15=4x3+3，以此类推，4=3x2-2，可\n以发现规律an+2=（n-1）xam+1土（n-1），所以下一项=5x56+5=285，所以选择A.\n例\n4，\n20，（之）\n29\n20\nB.180\n37\nC.38\n51\nD.291\n解析\n原数列分母倍数关系比较明显，发现后项分母=前项分母x 前项分子，所以下\n一项分母＝20x9=180。而分子1，5，9，可能是等差数列下一项13，但没有答案。1，5，9都\n是相差4正好是第一项第二项分母，所以规律是后项分子=前项分子+前项分母，所以下\n一项分子=9+20=29，所以原数列下一项是\n180，选择B。\n—数推思路总结\n①前后存在倍数关系，直接一\n②前后存在大概倍数关系，考虑倍数＋ 修正\n③没有倍数关系，波动不大，单调递增/递减，作差\n④存在小数点、根号、分式，考虑分组数列，分组时也要注意自身内部是否存\n在关系\n⑤存在幂次数或者幂次数邻居，考虑幂次/修正\n⑥位数多注意机械划分、项数多注意分组\n⑦上下波动优先求和或者交叉作差，作差作和后检查下与原数列关系\n⑧数列都是合数，注意因式分解\n⑨数列存在•时优先作差求和，数列／选项存在“5”时优先考虑与1/的关系。\n四0遇事不决“先减为敬”，一次不行来两次，两次不行来三次\n一—“奇怪”数推\n217\n（@更多资料+V:1inq1350）",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c18-p4-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/13ec3fb36321522de223d0c1009ee68df9ae22de7f0cc3dd78b8c2789d346d49.webp",
+      "alt": "原稿 p.218：钟表时刻、各位和 mod 3、阶乘修正与补充",
+      "pageNumber": 218,
+      "sourceLabel": "原稿 p.218（第 18 讲 · 数字推理）",
+      "ocrText": "数量关系\n还有一些其他的形式，也是数字之间的关系。\n23:35，\n23:50, 0:20，\n1： 10，\n） 这是时间的变化\nA.3:20\nB.2:5-25\nD.1:20\n解析\n题干数列从第三项到第四项23→0归零，表明此数列表达含义是时间关系，\n作差得到：5分钟，15分钟，30分钟，50分钟，再次作差得到：10分钟，15分钟，20分钟，\n公差为5分钟的等差数列，所以下一项为25分钟，原作差数列下一项为50+25=75分钟，所\n以原数列下一项为1：10+75分钟=2：25，所以选择B。\n难题\n9997,7964, 3463,8447, 5632，（）\n这道题比较难，提示性信息\n就是三个3都是3倍数，因\n此往这上去想。\nA.8884\nB.8886\nC.8887\nD.8888\n解析\n题干数列每项位数较多，考虑机械划分求和，9+9+9+7=34，以此类推得到新数列：\n34，26，16，23，16，可以发现新数列除3后分别余1、余2循环，所以下一项应当是除3余2\n数，选项中只有D选项各位数字之和32满足此条件，所以选择D。\n选项的提示性也比较明显，每个数的前三位数都\n是三的倍数，因此余数是几，直接看最后一位数\n—数推补充知识\n就可以了。\n3与9的余数\n①各位数字相加=3n，则可以被3整除；\n②各位数字相加 =9n，则可以被9整除；\n③各位数字相加=3n+a，则被3除后余a；\n④各位数字相加＝9n+a，则被9除后余a。\n个位数的和和这个数除以\n三和除以九的余数是一样\n的。\n例3，6，12，\n（），130，732 要能看出来这些数是从哪些数变过来的。\n3+22+4 6+6 241B.48 20110 /20+12\n，C.72\n11+28/21+282 31+243\nD.100\nn/+2×1\n解析\n观察发现各项变化幅度较大，考虑倍数关系，130与732接近6倍关系，而各自\n缩小后的120与720才是常用的6倍关系，所以考虑倍数修正，发现每项=n！+2n，所以括\n号处=4！+8=24+8=32，所以选择A。\n■ —数推补充知识\n阶乘\nn！=1X2x3x...Xn=nx （n-1）！\n218\n（@更多资料+V：1ing1350）\n常见阶乘\n11=1\n21=2\n3！=6\n4！=24\n5！=120\n6！=720\n7！=5040",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c18-p4-pdf-04",
+      "type": "pdf-page",
+      "src": "assets/410d110170d2d2cd4d344bf28a962419b87e6a623431ec7b3d0a81cbac839cc4.webp",
+      "alt": "原稿 p.219：lg2/lg5 对数数列例题与对数/虚数公式表",
+      "pageNumber": 219,
+      "sourceLabel": "原稿 p.219（第 18 讲 · 数字推理）",
+      "ocrText": "数量关系第十八课—数字推理\n本质上还是分组\n495\n对数\n例$1,2-1g2，1+21g5，1+31g5，\n、5-4lg2，\n你心谁\n不好分组太单调了，因此观察大小关系，\nA.1 +51g5\n2195\nB.2-31g5\n2195\nC.2+4Lg2\nD.1g35250\n解析\n观察发现数列中存在大量1g2与1g5，而1g2+1g5=1，所以我们把所有白1g2 换成\n1g5得到新数列：1，1+1g5， 1+21g5， 1+31g5， 1+4lg5，是公差为 1g5的等差数列，所以下一项\n=1+5lg5，选择 A。\nV 一数推补充知识\n对数\n如果で=N，那么x= 10g如：2=8\n-特殊对数表达形式\n3=10g28.\n10g18 =1g\"； 1og°=InY 右边是省略形式\n- 特殊对数值\n10g。 =0, 10g.=1, 182+ 185=1\n-对数运算公式\n1ogIxN = 10g.” +10g.2”\n10g.M-N = 10g.-10g.2\nlog.r =n✕ 1og.an\n10g.M=1 ✕ 1og%\n虚数\ni=-1\n（atbi）+ （c+di）= （atc）+ （btd） i\n（a+bi）x（c+di）= （ac-bd）+ （ad+bc）i\n219\n（@更多资料+V:1ing1350）",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c18-p4-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "全 18 讲正课与 8 套课后作业全部完结。可去课程首页按粉笔薄弱缺口或「题型秒判」训练场继续巩固。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "回到导学：总览 18 讲与复习",
+          "targetPageId": "shuliang-c1-p0"
+        }
+      ]
+    }
+  ]
+}

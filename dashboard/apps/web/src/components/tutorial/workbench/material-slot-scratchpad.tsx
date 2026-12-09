@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { ChevronDown, ChevronRight, Copy, Eraser, Table2 } from "lucide-react";
 import type { MaterialGroupIR } from "@kg/tutorial/ir-types";
 import { cn } from "@/lib/cn";
@@ -72,6 +72,57 @@ function loadStoredState(storageKey: string): StoredScratchpadState {
   return { common: {}, perQuestion: {} };
 }
 
+const EMPTY_SCRATCHPAD_STATE: StoredScratchpadState = {
+  common: {},
+  perQuestion: {},
+};
+const slotScratchpadListeners = new Set<() => void>();
+const slotScratchpadCache = new Map<
+  string,
+  { raw: string | null; value: StoredScratchpadState }
+>();
+
+function readSlotScratchpadSnapshot(storageKey: string): StoredScratchpadState {
+  if (typeof window === "undefined") return EMPTY_SCRATCHPAD_STATE;
+  try {
+    const raw = window.sessionStorage.getItem(storageKey);
+    const cached = slotScratchpadCache.get(storageKey);
+    if (cached && cached.raw === raw) return cached.value;
+    const value = loadStoredState(storageKey);
+    slotScratchpadCache.set(storageKey, { raw, value });
+    return value;
+  } catch {
+    return EMPTY_SCRATCHPAD_STATE;
+  }
+}
+
+function getSlotScratchpadServerSnapshot(): StoredScratchpadState {
+  return EMPTY_SCRATCHPAD_STATE;
+}
+
+function subscribeSlotScratchpad(listener: () => void): () => void {
+  slotScratchpadListeners.add(listener);
+  return () => {
+    slotScratchpadListeners.delete(listener);
+  };
+}
+
+function writeSlotScratchpadState(
+  storageKey: string,
+  next: StoredScratchpadState,
+): void {
+  const serialized = JSON.stringify(next);
+  slotScratchpadCache.set(storageKey, { raw: serialized, value: next });
+  if (typeof window !== "undefined") {
+    try {
+      window.sessionStorage.setItem(storageKey, serialized);
+    } catch {
+      // sessionStorage 满或禁用时静默跳过
+    }
+  }
+  for (const listener of slotScratchpadListeners) listener();
+}
+
 /**
  * 一拖五双层结构化草稿槽（会话内持久化在 sessionStorage）：
  * - 第一层「公共草稿」：全套题 1~5 问共享（记录无附加条件的必然位置/分组骨架）；
@@ -91,40 +142,28 @@ export function MaterialSlotScratchpad({
     (materialGroup.slots !== undefined && materialGroup.slots > 0);
 
   const [expanded, setExpanded] = useState(false);
-  const [state, setState] = useState<StoredScratchpadState>({
-    common: {},
-    perQuestion: {},
-  });
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setState(loadStoredState(storageKey));
-    setHydrated(true);
-  }, [storageKey]);
-
-  useEffect(() => {
-    if (!hydrated || typeof window === "undefined") return;
-    try {
-      window.sessionStorage.setItem(storageKey, JSON.stringify(state));
-    } catch {
-      // sessionStorage 满或禁用时静默跳过
-    }
-  }, [hydrated, state, storageKey]);
+  const state = useSyncExternalStore(
+    subscribeSlotScratchpad,
+    () => readSlotScratchpadSnapshot(storageKey),
+    getSlotScratchpadServerSnapshot,
+  );
 
   const currentQuestionValues = state.perQuestion[activeQuestionId] ?? {};
 
   const updateCommon = (slotKey: string, value: string) => {
-    setState((prev) => ({
+    const prev = readSlotScratchpadSnapshot(storageKey);
+    writeSlotScratchpadState(storageKey, {
       ...prev,
       common: {
         ...prev.common,
         [slotKey]: value,
       },
-    }));
+    });
   };
 
   const updateCurrentQuestion = (slotKey: string, value: string) => {
-    setState((prev) => ({
+    const prev = readSlotScratchpadSnapshot(storageKey);
+    writeSlotScratchpadState(storageKey, {
       ...prev,
       perQuestion: {
         ...prev.perQuestion,
@@ -133,34 +172,35 @@ export function MaterialSlotScratchpad({
           [slotKey]: value,
         },
       },
-    }));
+    });
   };
 
   const clearCommon = () => {
-    setState((prev) => ({
+    const prev = readSlotScratchpadSnapshot(storageKey);
+    writeSlotScratchpadState(storageKey, {
       ...prev,
       common: {},
-    }));
+    });
   };
 
   const copyCommonToCurrent = () => {
-    setState((prev) => ({
+    const prev = readSlotScratchpadSnapshot(storageKey);
+    writeSlotScratchpadState(storageKey, {
       ...prev,
       perQuestion: {
         ...prev.perQuestion,
         [activeQuestionId]: { ...prev.common },
       },
-    }));
+    });
   };
 
   const clearCurrent = () => {
-    setState((prev) => {
-      const nextPerQ = { ...prev.perQuestion };
-      delete nextPerQ[activeQuestionId];
-      return {
-        ...prev,
-        perQuestion: nextPerQ,
-      };
+    const prev = readSlotScratchpadSnapshot(storageKey);
+    const nextPerQ = { ...prev.perQuestion };
+    delete nextPerQ[activeQuestionId];
+    writeSlotScratchpadState(storageKey, {
+      ...prev,
+      perQuestion: nextPerQ,
     });
   };
 

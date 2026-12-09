@@ -152,6 +152,7 @@ export function EssayStudio({
   const pendingPatchesRef = useRef<Map<string, WorkPatch>>(new Map());
   const timersRef = useRef<Map<string, number>>(new Map());
   const activeFetchKeyRef = useRef<string | null>(null);
+  const writeSeqRef = useRef<number>(0);
 
   const sendWorkPatch = useCallback(async (qk: string, patch: WorkPatch) => {
     try {
@@ -401,7 +402,8 @@ export function EssayStudio({
 
   const handleInsertFromDrawer = (text: string) => {
     if (step === "write") {
-      setWriteInsert({ seq: Date.now(), text });
+      writeSeqRef.current += 1;
+      setWriteInsert({ seq: writeSeqRef.current, text });
       return;
     }
     if (step !== "template") {

@@ -391,6 +391,41 @@ test("small studio v5 work, micro drills, and expectedItemCounts stage guard", (
     assert.equal(ovFinal.microDrillsSummary.totalRuns, 1);
     assert.equal(ovFinal.microDrillsSummary.totalCorrect, 4);
 
+    assert.throws(
+      () =>
+        upsertShenlunReview(db, {
+          attemptId: att.id,
+          questionKey: "jiangsu-a-2025/q1",
+          itemKind: "point",
+          itemId: "q1-p1",
+          status: "invalid-status" as never,
+        }),
+      /无效的自评状态/,
+    );
+    assert.throws(
+      () =>
+        upsertShenlunAnnotation(db, {
+          questionKey: "jiangsu-a-2025/q1",
+          paperId: "jiangsu-a-2025",
+          materialId: "m1",
+          paragraphId: "p1",
+          startOffset: 0,
+          endOffset: 2,
+          quote: "摘录",
+          tag: "invalid-tag" as never,
+        }),
+      /不支持的批注标签/,
+    );
+    assert.throws(
+      () =>
+        recordShenlunMicroDrill(db, {
+          skillKind: "invalid-skill" as never,
+          totalCount: 3,
+          correctCount: 2,
+        }),
+      /无效的微练技能类型/,
+    );
+
     db.close();
   } finally {
     cleanup();

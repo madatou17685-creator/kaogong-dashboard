@@ -4,7 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -149,12 +148,14 @@ export function LearningSessionProvider({
 }) {
   const [snapshot, setSnapshot] =
     useState<CourseLearningSnapshot>(initialSnapshot);
+  const [prevInitialSnapshot, setPrevInitialSnapshot] =
+    useState<CourseLearningSnapshot>(initialSnapshot);
+  if (prevInitialSnapshot !== initialSnapshot) {
+    setPrevInitialSnapshot(initialSnapshot);
+    setSnapshot(initialSnapshot);
+  }
   const [syncError, setSyncError] = useState<string | null>(null);
   const annotationChainsRef = useRef<Map<string, Promise<void>>>(new Map());
-
-  useEffect(() => {
-    setSnapshot(initialSnapshot);
-  }, [initialSnapshot]);
 
   const courseKey = snapshot.courseKey;
 

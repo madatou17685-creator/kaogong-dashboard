@@ -82,6 +82,8 @@ export interface TodayActionInput {
   activeWrong?: number;
   /** 资料分析实测速度 / 预算速度 */
   dataAnalysisPaceRatio?: number | null;
+  /** 当前考情预设不考查的教程 key（避免今日主推推非考区模块） */
+  nonExamCourseKeys?: readonly string[];
 }
 
 function keypointHref(top: TodayActionKeypoint): string {
@@ -122,11 +124,28 @@ function buildIncompleteAction(
   };
 }
 
+function filterExamRelevantTopRoi(
+  topRoi: readonly TodayActionKeypoint[],
+  nonExamCourseKeys?: readonly string[],
+): readonly TodayActionKeypoint[] {
+  if (!nonExamCourseKeys || nonExamCourseKeys.length === 0) return topRoi;
+  const excluded = new Set(nonExamCourseKeys);
+  return topRoi.filter((row) => {
+    if (!row.path) return true;
+    const link = resolveKeypointTutorialLink(row.path);
+    return !link || !excluded.has(link.courseKey);
+  });
+}
+
 /**
  * 生成多信号行动列表（最多 3 条），供总览今日建议卡片主推 + 备选入口。
  */
 export function pickTodayActions(input: TodayActionInput): TodayAction[] {
   const actions: TodayAction[] = [];
+  const eligibleTopRoi = filterExamRelevantTopRoi(
+    input.topRoi,
+    input.nonExamCourseKeys,
+  );
   const sprintMode =
     input.daysLeft !== undefined &&
     input.daysLeft !== null &&
@@ -147,7 +166,7 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
     });
   }
 
-  const top = input.topRoi[0];
+  const top = eligibleTopRoi[0];
   if (top) {
     actions.push(buildKeypointAction(top));
   }
@@ -201,6 +220,10 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
  * 总览「今天先做」的主推荐选择函数（保持单条调用与旧基线兼容）。
  */
 export function pickTodayAction(input: TodayActionInput): TodayAction | null {
+  const eligibleTopRoi = filterExamRelevantTopRoi(
+    input.topRoi,
+    input.nonExamCourseKeys,
+  );
   const sprintMode =
     input.daysLeft !== undefined &&
     input.daysLeft !== null &&
@@ -212,7 +235,7 @@ export function pickTodayAction(input: TodayActionInput): TodayAction | null {
     return pickTodayActions(input)[0] ?? null;
   }
 
-  const top = input.topRoi[0];
+  const top = eligibleTopRoi[0];
   if (top) {
     return buildKeypointAction(top);
   }

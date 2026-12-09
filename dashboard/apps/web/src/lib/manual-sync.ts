@@ -117,17 +117,22 @@ function spawnCollector(): Promise<ManualSyncResult> {
     let settled = false;
     let timedOut = false;
     let timer: NodeJS.Timeout | null = null;
+    let killTimer: NodeJS.Timeout | null = null;
 
     const finish = (result: ManualSyncResult): void => {
       if (settled) return;
       settled = true;
       if (timer !== null) clearTimeout(timer);
+      if (killTimer !== null) clearTimeout(killTimer);
       resolve(result);
     };
 
     timer = setTimeout(() => {
       timedOut = true;
-      child.kill("SIGKILL");
+      child.kill("SIGTERM");
+      killTimer = setTimeout(() => {
+        child.kill("SIGKILL");
+      }, 2_000);
     }, TIMEOUT_MS);
 
     child.stdout.on("data", (chunk: Buffer | string) => {

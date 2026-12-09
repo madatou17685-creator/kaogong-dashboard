@@ -1,0 +1,494 @@
+{
+  "id": "shuliang-c19-p3",
+  "nodeId": "shuliang-shuliang-c19-p3",
+  "title": "广东真题 · 工程问题与牛吃草（4 题）",
+  "subtitle": "第 19 章 · 广东高频模型 3（2022–2026 共 4 题）",
+  "examTag": "guangdong",
+  "examTagLabel": "广东真题",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录近 5 年广东省考工程问题与牛吃草真题共 4 题，涵盖「蓄电池赋效率 1」「多队中途抽调」「牛羊转化秒杀」「人工机器效率反比」。"
+      }
+    ],
+    [
+      {
+        "text": "广东工程题不考复杂赋值周期，重在快速建立比例关系。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c19-p3-nav-kp",
+        "label": "广东考情抓手",
+        "targetBlockId": "shuliang-c19-p3-b2"
+      },
+      {
+        "id": "shuliang-c19-p3-nav-cta",
+        "label": "回看小P方法",
+        "targetBlockId": "shuliang-c19-p3-b3"
+      },
+      {
+        "id": "shuliang-c19-p3-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c19-p3-b4"
+      },
+      {
+        "id": "shuliang-c19-p3-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c19-p3-q01"
+      },
+      {
+        "id": "shuliang-c19-p3-nav-qn",
+        "label": "第 4 题",
+        "targetBlockId": "shuliang-c19-p3-q04"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c19-p3-b1",
+      "type": "section-heading",
+      "title": "一、广东近 5 年考情规律与对应小P方法",
+      "subtitle": "先定识别模型与切入抓手，再进入「2 · 盲测练」逐题实测（本区不剧透真题答案）"
+    },
+    {
+      "id": "shuliang-c19-p3-b2",
+      "type": "key-point",
+      "title": "本模型广东高频解题抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "每台/每人赋效率 1",
+          "content": [
+            {
+              "text": "蓄电池供多台设备运行问题等价于多人工程，赋单台每天耗电 1 即可秒列总量。"
+            }
+          ]
+        },
+        {
+          "label": "局部效率时间反比",
+          "content": [
+            {
+              "text": "机器故障后剩 300 份改用人工，只需盯这 300 份的效率比 5∶1 → 时间比 1∶5。"
+            }
+          ]
+        },
+        {
+          "label": "牛羊等量代换",
+          "content": [
+            {
+              "text": "牛吃草出现牛羊混合时，先按「1 牛 = k 羊」全部折算成同一种动物，常能直接看出等价组。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c19-p3-b3",
+      "type": "cta-panel",
+      "title": "前置方法生疏？随时点击回炉对应小P正课",
+      "content": [
+        [
+          {
+            "text": "下面链接直达小P 18 讲中对应的方法页；掌握方法后请点击顶部「2 · 盲测练」开始做本节广东真题。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "回顾小P第 4 讲：牛吃草问题",
+          "targetPageId": "shuliang-c4-p1"
+        },
+        {
+          "label": "回顾小P第 4 讲：消除变化与整体思维",
+          "targetPageId": "shuliang-c4-p3"
+        },
+        {
+          "label": "回顾小P第 4 讲：效率增减与比例",
+          "targetPageId": "shuliang-c4-p4"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c19-p3-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "广东考场易错点提醒",
+      "content": [
+        [
+          {
+            "text": "审题注意「工作 5 天后……又过了 15 天完成一半」的累计天数，以及「12 小时 = 0.5 天」的单位换算。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c19-p3-b5",
+      "type": "section-heading",
+      "title": "二、广东真题盲测练（共 4 题）",
+      "subtitle": "已剥离原稿答案剧透，全部 4 选项并附逐题复算解析与小P方法回链"
+    },
+    {
+      "id": "shuliang-c19-p3-q01",
+      "type": "example-reveal",
+      "source": "2026 广东省考 · 第 38 题",
+      "title": "蓄电池供电天数中途加设备（赋效率 1）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2026,
+      "examPaper": "2026",
+      "recognitionCategoryKey": "sl-work",
+      "relatedLessonId": "shuliang-c4-p4",
+      "relatedMethodLabel": "第四讲 · 效率增减赋特值",
+      "stem": "某蓄电池可以同时供 20 台设备运行 5 天，在供 20 台设备运行 12 小时后，又新增了 5 台设备。如果所有设备每天的耗电量相等，则该蓄电池还可以供这些设备运行（ ）天。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3.5"
+            }
+          ],
+          "note": "未精确把 12 小时换算为 0.5 天，或把新增 5 台算成 24 台。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3.6"
+            }
+          ],
+          "note": "设每台每天耗电 1：总电量=20×1×5=100；运行 0.5 天耗电 20×0.5=10，余电 90；现有 25 台，可运行 90÷25=3.6 天。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3.8"
+            }
+          ],
+          "note": "错按剩余 95÷25 计算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4.0"
+            }
+          ],
+          "note": "错按 20×4.5÷22.5 或直接忽略新增设备计算。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：把「1 台设备 1 天耗电量」赋为 1（类似工程设每人每天效率为 1），注意 12 小时 = 0.5 天。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总电量 = 20 × 5 = 100；前 12 小时（0.5 天）耗电 20 × 0.5 = 10，剩余电量 = 100 − 10 = 90。新增 5 台后共 25 台，还可运行 90 ÷ 25 = 3.6 天。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p3-q01-fupan",
+          "title": "广东真题复盘索引（2026 广东省考 · 第 38 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第四讲 · 效率增减赋特值。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p3-q02",
+      "type": "example-reveal",
+      "source": "2025 广东省考 · 第 39 题",
+      "title": "甲抽调丙加入提前 2 天完工求效率比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2025,
+      "examPaper": "2025",
+      "recognitionCategoryKey": "sl-work",
+      "relatedLessonId": "shuliang-c4-p3",
+      "relatedMethodLabel": "第四讲 · 消除变化与整体思维",
+      "stem": "甲、乙两个工程队合作实施某项工程，原计划 30 天完成，但工作 5 天后甲被抽调到其他工程，又过了 15 天该工程正好完成一半，此时丙工程队加入，3 天后甲工程队返回，最终该工程比原计划提前 2 天完成，则丙工程队的效率是甲工程队的（ ）倍。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1.5"
+            }
+          ],
+          "note": "未正确得出前半程甲∶乙=1∶2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "混淆了丙∶甲与乙∶甲的比例。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2.5"
+            }
+          ],
+          "note": "算错总工期 28 天或后半程天数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "由 30(甲+乙)=2[5(甲+乙)+15乙] 得 甲∶乙=1∶2；设甲=1、乙=2、总量=90。后半程共 28−20=8 天，3(2+丙)+5(1+2+丙)=45 → 8丙=24 → 丙=3，故丙÷甲=3。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先用「前 20 天完成一半」求出甲、乙效率比，再特值总量后代入「提前 2 天（共 28 天）」求丙。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总工作量 = 30(甲+乙) = 2×[5(甲+乙)+15乙] → 15(甲+乙) = 5甲+20乙 → 10甲 = 5乙 → 甲∶乙 = 1∶2。赋值甲=1、乙=2，总量=90。"
+          }
+        ],
+        [
+          {
+            "text": "后半程（45 份）历时 28−(5+15) = 8 天：乙丙合作 3 天 + 甲乙丙合作 5 天，即 3(2+丙) + 5(3+丙) = 45 → 21 + 8丙 = 45 → 丙 = 3。故 丙/甲 = 3 倍。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p3-q02-fupan",
+          "title": "广东真题复盘索引（2025 广东省考 · 第 39 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第四讲 · 消除变化与整体思维。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p3-q03",
+      "type": "example-reveal",
+      "source": "2023 广东省考（乡镇卷） · 第 42 题",
+      "title": "牛羊混合牛吃草（1 牛 = 2 羊转化）",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2023,
+      "examPaper": "2023 乡镇卷",
+      "recognitionCategoryKey": "sl-work",
+      "relatedLessonId": "shuliang-c4-p1",
+      "relatedMethodLabel": "第四讲 · 牛吃草问题",
+      "stem": "某牧场的草，匀速生长。如果 20 头牛来吃，20 天可将草吃光；如果 10 头牛和 10 只羊来吃，30 天可以恰好吃光。已知一头牛每天的吃草量是一只羊的 2 倍，则 30 只羊吃该牧场的草，多少天可以吃光？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "误以为羊比牛吃得快。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "10 头牛+10 只羊换算成牛应为 15 头牛而非 20 头。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "1 牛=2 羊，故 10 头牛+10 只羊 = 10×2+10 = 30 只羊，题干已直接给出 30 只羊等价组 30 天吃光，无需套公式直接秒 30 天！",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "40"
+            }
+          ],
+          "note": "套用牛吃草公式时算错草速。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先别急着列牛吃草方程！把「10 头牛 + 10 只羊」按「1 牛 = 2 羊」换算成纯羊数，直接发现就是 30 只羊！"
+          }
+        ],
+        [
+          {
+            "text": "秒杀：10×2 + 10 = 30 只羊，已知 30 只羊 30 天吃光，答案直接选 C（30 天）。（常规验算：400−20x = 450−30x → x=5, y=300 → 300÷(15−5)=30 天。）"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p3-q03-fupan",
+          "title": "广东真题复盘索引（2023 广东省考（乡镇卷） · 第 42 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第四讲 · 牛吃草问题。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c19-p3-q04",
+      "type": "example-reveal",
+      "source": "2023 广东省考（县级卷） · 第 37 题",
+      "title": "机器故障人工补救时间反比求总量",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "examTag": "guangdong",
+      "examTagLabel": "广东真题",
+      "examYear": 2023,
+      "examPaper": "2023 县级卷",
+      "recognitionCategoryKey": "sl-work",
+      "relatedLessonId": "shuliang-c4-p4",
+      "relatedMethodLabel": "第四讲 · 效率与时间比例",
+      "stem": "某印刷厂原计划用全自动装订机花费 4 小时装订一批文件，但在还剩 300 份文件时装订机出现故障，无法装订。印刷厂立即安排了部分员工进行人工装订，由于人工装订的总效率仅为机器的 20%，最终比原计划推迟 1 小时完成装订。则这批文件共有（ ）份。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2400"
+            }
+          ],
+          "note": "把 1 小时当成机器装订 300 份的时间，倍数计算错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3600"
+            }
+          ],
+          "note": "误用 12 份对应 4 小时。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "4800"
+            }
+          ],
+          "note": "对剩余 300 份：人工效率∶机器效率=1∶5，故时间比 5∶1（差 4 份=推迟 1 小时=60 分钟 → 机器用 15 分钟）。机器 4 小时（240 分钟）可装订 300×(240÷15)=4800 份。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6000"
+            }
+          ],
+          "note": "错把推迟 1 小时当成人工总耗时 1 小时。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：只盯最后这「300 份」的工程量，机器和人工完成这 300 份的效率比是 5∶1，时间比是 1∶5。"
+          }
+        ],
+        [
+          {
+            "text": "列式：时间差 5−1 = 4 份对应推迟的 60 分钟 → 1 份 = 15 分钟，即机器装订 300 份需 15 分钟。机器原计划 4 小时（240 分钟）完成整批，故总量 = 300 × (240 ÷ 15) = 4800 份。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "shuliang-c19-p3-q04-fupan",
+          "title": "广东真题复盘索引（2023 广东省考（县级卷） · 第 37 题）",
+          "lines": [
+            [
+              {
+                "text": "对应小P方法：第四讲 · 效率与时间比例。提交后可结合上方模型抓手与逐项解析复算考场最快解法。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    }
+  ]
+}

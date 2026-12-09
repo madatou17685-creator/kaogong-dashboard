@@ -1,0 +1,1227 @@
+{
+  "id": "shuliang-c6-p5",
+  "nodeId": "shuliang-shuliang-c6-p5",
+  "title": "课后作业：行程（二）时钟、平均速度与发车（15 题）",
+  "subtitle": "第 6 讲 · 课后作业（15 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习六——行程问题（二）》全部 15 道课后强化题，涵盖火车过桥比值法、匀变速最大间距、等距离/等时间平均速度、时钟夹角 5.5°/分、缆车/长途车发车间隔与往返折返。"
+      }
+    ],
+    [
+      {
+        "text": "第 7 题均值不等式、第 12 题缆车发车、第 14 题两次相遇均已清理格式细节并核验。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c6-p5-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c6-p5-b2"
+      },
+      {
+        "id": "shuliang-c6-p5-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c6-p5-q01"
+      },
+      {
+        "id": "shuliang-c6-p5-nav-q9",
+        "label": "第 9 题",
+        "targetBlockId": "shuliang-c6-p5-q09"
+      },
+      {
+        "id": "shuliang-c6-p5-nav-q15",
+        "label": "第 15 题",
+        "targetBlockId": "shuliang-c6-p5-q15"
+      },
+      {
+        "id": "shuliang-c6-p5-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c6-p5-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c6-p5-b1",
+      "type": "section-heading",
+      "title": "一、第 6 讲课后作业概览（共 15 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c6-p5-b2",
+      "type": "key-point",
+      "title": "第 6 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "火车过桥比",
+          "content": [
+            {
+              "text": "过桥（L+车）与完全在桥上（L−车）所用时间比直接对应总路程比，两式相加/相减秒消车长。"
+            }
+          ]
+        },
+        {
+          "label": "等距离与等时间",
+          "content": [
+            {
+              "text": "往返上下坡必用「等距离 2v1v2/(v1+v2)」；等时间直接取「(v1+v2)/2」且恒大于等距离均值。"
+            }
+          ]
+        },
+        {
+          "label": "发车与缆车间隔",
+          "content": [
+            {
+              "text": "相向遇见间隔=车距/(v车+v人)，同向追及间隔=车距/(v人−v车)；对向缆车等速时遇间隔=发车间隔÷2。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c6-p5-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–15 题）",
+      "subtitle": "全部 15 道选择题源自《第 6 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c6-p5-q01",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 1 题",
+      "title": "火车过桥 vs 完全在桥上：时间比定车长",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某铁路桥长 1000 米，一列火车从桥上通过，测得火车从开始上桥到完全下桥共用 120 秒，整列火车完全在桥上的时间为 80 秒，问火车速度为多少？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10 米/秒"
+            }
+          ],
+          "note": "时间比 120:80=3:2 → 路程比 3:2，差 1 份=2×车长 → 车长 200 米 → 速度=(1000+200)/120=10 米/秒（且 1000×2/(120+80)=10）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10.7 米/秒"
+            }
+          ],
+          "note": "错算成了 1200÷112。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12.5 米/秒"
+            }
+          ],
+          "note": "只用了 1000÷80=12.5（忽略车身减半）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "500 米/分"
+            }
+          ],
+          "note": "算成 1000÷120=8.33×60=500（忘了车身加进去）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：上桥到下桥=桥+车（120s），完全在桥上=桥−车（80s）→ 两式相加恰好消掉车长：2 桥长 = (120+80)v！"
+          }
+        ],
+        [
+          {
+            "text": "列式：2×1000 = 200v → v = 10 米/秒（也可由时间比 3:2 解得车长 200m）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不要拿 1000÷80 或 1000÷120 直接算速度。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q02",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 2 题",
+      "title": "双列火车相对追及：车头超车尾 80m 到完全超过",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "有两辆火车同向平行出发，两车均匀速行驶，一辆是高铁，车长 200 米，时速 300 千米，另一辆是普快，车长 280 米，时速 100 千米，普快比高铁先从站点出发，若干时间后，高铁车头已超出普快车尾 80 米，则至少还需要多少秒，高铁能完全超过普快？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8.2"
+            }
+          ],
+          "note": "错算追及距离。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "错按车长 500 算（400+80=480）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7.2"
+            }
+          ],
+          "note": "完全超过需高铁车尾超普快车头：目前车头尚距普快车头 280−80=200m，再让高铁车尾出车头需再多走 200m → 相对路程 400m；速度差 200km/h=200/3.6 m/s → 400×3.6/200=7.2 秒。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8.6"
+            }
+          ],
+          "note": "计算误差。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：追及距离只看「高铁车尾到普快车头」的相对间隔：两车共长 480m，已经重合超出 80m，剩余追及量 480−80=400 米。"
+          }
+        ],
+        [
+          {
+            "text": "列式：400 ÷ ((300−100)÷3.6) = 400×3.6÷200 = 7.2 秒。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：km/h 换算 m/s 除以 3.6；完全超过要减掉已超出的 80 米。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q03",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 3 题",
+      "title": "出租车往返顺路载人：画图看半程时刻",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "出租车以固定速度从乙地出发到甲地再回到乙地，往返需要 1 小时 40 分。这一天，小明早上 8 点从甲地出发步行去乙地，出租车在上午 9 点从乙地出发，小明中途遇到这辆出租车便坐车去乙地，并于早上 10 点 20 到达。问出租车的速度是小明步行速度的多少倍？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "把 9 点发车看错成 8 点。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "减错分钟数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "同前卷题目错记成了 8 倍。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "车从 9:00 发、10:20 回乙（往返用了 80 分钟），说明单程到遇见点只开 40 分钟（9:40 相遇）；原车单程 50 分，小明 8:00→9:40 走 100 分钟恰好走了车剩的 50−40=10 分钟车程 → 100÷10=10 倍。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：出租车 9:00 从乙地出发、10:20 载着小明回到乙地，折返共 80 分钟 → 说明 9:40 在路上接到小明掉头！"
+          }
+        ],
+        [
+          {
+            "text": "列式：车从乙到甲原需 100÷2=50 分钟，这次在距乙 40 分钟处接到小明（距甲还有 50−40=10 分钟车程）；而小明从 8:00 走到 9:40 花了 100 分钟 → 车速:人速 = 100:10 = 10 倍。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：出租车单程是 50 分钟、这次去程只开了 40 分钟，剩下 10 分钟车程才是小明走过的距离。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q04",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 4 题",
+      "title": "匀变速两车追及最大距离：速度相等时取极值",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "上午 8 点，甲、乙两车同时从 A 站出发开往 1000 公里外的 B 站。甲车初始速度为 40 公里/小时，且在行驶过程中均匀加速，1 小时后速度为 42 公里/小时；乙车初始速度为 50 公里/小时，且在行驶过程中均匀减速，1 小时后速度为 48 公里/小时。问中午 12 点前，两车最大距离为多少公里？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "算了 1 小时的差距（8km）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12.5"
+            }
+          ],
+          "note": "甲 +2km/h²、乙 −2km/h²，速度相等在中间值 45km/h（2.5 小时后即 10:30<12:00）；均匀变速用均速算：乙均速 47.5、甲均速 42.5 → 距离=(47.5−42.5)×2.5=12.5 公里。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "16"
+            }
+          ],
+          "note": "忘了乘 1/2（算成 10×2.5/2？或 5×3.2）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "25"
+            }
+          ],
+          "note": "忘了匀变速均速折半（算成 10×2.5=25）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：乙慢下来、甲快起来，速度相等那一刻两车距离达到最大；匀变速运动位移=平均速度×时间。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲 40(+2t)、乙 50(−2t)，相等时 40+2t=50−2t → t=2.5 小时（10:30 在 12 点前且两车均距 B 站很远）。这段时间内甲均速=(40+45)/2=42.5，乙均速=(50+45)/2=47.5 → 最大间距=(47.5−42.5)×2.5=12.5 公里。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 25 是没算均速的直线差陷阱。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q05",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 5 题",
+      "title": "环形坡道等距离平均速度：齐头并进追及一圈",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一条环形赛道前半段为上坡，后段为下坡，上坡和下坡的长度相等，两辆车同时从赛道起点出发同向行驶，其中 A 车上、下坡时速相等，而 B 车上坡时速比 A 车慢 20%，下坡时速比 A 车快 20%，问 A 车跑到第几圈时两车再次齐头并进：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "23"
+            }
+          ],
+          "note": "错减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "22"
+            }
+          ],
+          "note": "估偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "24 是较慢的 B 车跑的圈数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "25"
+            }
+          ],
+          "note": "设 A 车速 5 → B 上坡 4、下坡 6，等距离均速=2×4×6/(4+6)=4.8；A:B 速度比 5:4.8=25:24，再次齐头并进即 A 超 B 1 圈 → A 跑 25 圈（B 跑 24 圈）。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：前后半程上坡与下坡长度相同 → B 车整圈平均速度必须用等距离公式 2v1v2/(v1+v2)（且小于 A 车速）！"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋 A 速=5，B 上 4、下 6 → B 均速=48/10=4.8 → A 与 B 圈数比=5:4.8=25:24。路程差正好满 1 圈时，A 跑 25 圈、B 跑 24 圈，刚好同时过终点齐头并进！"
+          }
+        ],
+        [
+          {
+            "text": "易错点：C 选项 24 是「B 车」圈数，问的是「A 车跑到第几圈」（25）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q06",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 6 题",
+      "title": "往返上下坡总用时：等距离平均速度反推下坡速度",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "A、B 两山村之间的路不是上坡就是下坡，相距 60 千米。邮递员骑车从 A 村到 B 村，用了 3.5 小时；再沿原路返回，用了 4.5 小时。已知上坡时邮递员车速是 12 千米/小时，则下坡时邮递员的车速是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10 千米/小时"
+            }
+          ],
+          "note": "下坡不可能比上坡 12 还慢。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12 千米/小时"
+            }
+          ],
+          "note": "若下坡也是 12 则去返用时应相同。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "14 千米/小时"
+            }
+          ],
+          "note": "算错了加减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20 千米/小时"
+            }
+          ],
+          "note": "往返一次累计上坡 60km、下坡 60km（等距离！），往返总均速=120÷(3.5+4.5)=15 → 2×12×v/(12+v)=15 → 24v=15v+180 → v=20 km/h。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：去程的上坡在回程全变成下坡，合起来「总上坡路程=总下坡路程=60km」，直接套等距离平均速度公式！"
+          }
+        ],
+        [
+          {
+            "text": "列式：全程均速=120÷(3.5+4.5)=15km/h；代入 2×12×v/(12+v)=15 → 24v=15v+180 → v=20 千米/小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不需拆出 A→B 有多少上坡多少下坡，把去+回拼起来看总距离立刻消元。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q07",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 7 题",
+      "title": "等时间均速 vs 等距离均速比较：谁先到",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "张红和李健同时从班级出发沿同一条路线去食堂，若张红用一半的时间以速度 x 行走，另一半时间以速度 y 行走；李健在前一半路程以速度 x 行走，后一半路程以速度 y 行走（x≠y），则下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "张红先到达食堂"
+            }
+          ],
+          "note": "张红是等时间平均速度 (x+y)/2，李健是等距离平均速度 2xy/(x+y)；因 x≠y → (x−y)²>0 → (x+y)²>4xy → (x+y)/2 > 2xy/(x+y)，张红更快先到。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "李健先到达食堂"
+            }
+          ],
+          "note": "反了不等号方向。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "张红和李健同时到达食堂"
+            }
+          ],
+          "note": "只有 x=y 时才同时到达。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "两人谁先到达食堂不能确定"
+            }
+          ],
+          "note": "可明确推导出绝对大小。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：记住结论或特值验证（令 S=6, x=2, y=6：李健用 6/2÷2 + 3/6 = 1.5+0.5=2s → 均速 3；张红均速=(2+6)/2=4 > 3），等时间均速永远严格大于等距离均速（x≠y）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：(x+y)/2 − 2xy/(x+y) = (x−y)² / [2(x+y)] > 0，故张红平均速度更大，先到达。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：特值代入「x=2, y=6」3 秒即得 4 vs 3，完全不用展开不等式。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q08",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 8 题",
+      "title": "骑行两圈前一半时间 6、后一半 10：求第一圈用时",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "自行车运动员在 400 米长的环形跑道上骑行了两圈，他前一半时间的平均速度是 6 米/秒，后一半时间的平均速度是 10 米/秒，问他第一圈用时为多少秒：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "50 秒仅仅是「前一半总时间」，此时只骑了 300 米，还没完成第 1 圈 400 米。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "等时间平均速度=(6+10)/2=8m/s → 两圈 800m 总用时=800÷8=100 秒；前 50 秒速度 6 骑了 300 米，还差 100 米按 10m/s 骑需 10 秒 → 第一圈共 50+10=60 秒。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "70"
+            }
+          ],
+          "note": "错把每圈分两半算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "80"
+            }
+          ],
+          "note": "算成了第二圈或按 400÷5。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「前一半时间」「后一半时间」对应全程两圈（800 米），用等时间均速求出总时间 100 秒后，拆开看前 50 秒走了多少米！"
+          }
+        ],
+        [
+          {
+            "text": "列式：均速=(6+10)/2=8m/s → 总时间=800÷8=100 秒。前 50 秒按 6m/s 走 300 米，距第 1 圈终点还剩 100 米需以 10m/s 再骑 100÷10=10 秒 → 第 1 圈共 50+10=60 秒。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A 选项 50 秒只走到了 300 米位置，还差 100 米！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q09",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 9 题",
+      "title": "时针分针再次夹角 60°：120°÷5.5",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某时刻时针与分针的夹角为 60 度，问至少经过多长时间，时针和分针又一次形成 60 度夹角？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "21.2 分钟"
+            }
+          ],
+          "note": "除法算错（120÷5.5=240/11≈21.818）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "21.4 分钟"
+            }
+          ],
+          "note": "除法近似出错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "21.6 分钟"
+            }
+          ],
+          "note": "除法取错小数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "21.8 分钟"
+            }
+          ],
+          "note": "分针追赶时针相对角速度 6−0.5=5.5°/分；当前落后 60° 时到反超 60° 只需相对多走 120°，用时=120÷5.5=240/11≈21.8 分钟。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：问「至少」经过多长时间再次成 60°，说明当前分针刚好落后时针 60°，追上重合再拉开至领先 60°，总追及角度=60+60=120°。"
+          }
+        ],
+        [
+          {
+            "text": "列式：相对速度=6−0.5=5.5°/分 → 最少用时=120÷5.5=240/11≈21.82 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：240÷11 尾小数是 .818… 四舍五入为 21.8（不要按估算 21.6 选）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q10",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 10 题",
+      "title": "走 50 分钟休 10 分钟：整小时+尾段步行",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小王 8 点整出门，步行到 12 千米远的同学家，他步行速度是每小时 3 千米，但他每走 50 分钟就要休息 10 分钟。则他几点到达：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12:30"
+            }
+          ],
+          "note": "12:30 时走了 4×50+30=230 分=11.5km，还没到。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12:35"
+            }
+          ],
+          "note": "时间算偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12:20"
+            }
+          ],
+          "note": "算错了总净步行分钟数（240 分 ≠ 全程+休 4 次）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12:40"
+            }
+          ],
+          "note": "净步行共需 12÷3=4 小时=240 分钟；每小时走 50 分，走满 4 个 50 分（12:00 到 200 分=10km），余 40 分直接在下一周期走完，12:40 到达。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：净步行总时间 12÷3=4 小时=240 分钟；每整小时内恰好步行 50 分钟（4 小时整可走 4×50=200 分钟，余 40 分钟无需再休直接走完！）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：8:00→12:00 经历 4 个周期共步行 4×50=200 分钟；最后 40 分钟（12:00→12:40 < 50 分钟）不再休息直接抵达 → 12:40。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：4×50+40=240 分钟，第 5 次休息（12:50）根本不会触发。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q11",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 11 题",
+      "title": "两次相距 100km：2 小时合走 200km 定合速度",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲乙两车分别从 A、B 地两地出发相向而行，某时甲乙两车相距 100 千米，继续行驶 2 小时后，两车再次相距 100 千米，甲车继续行驶 2 小时后到达 B 地，此时乙车距离 A 地 150 千米，问 A、B 两地相距多少千米？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "550"
+            }
+          ],
+          "note": "多加了 100。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "500"
+            }
+          ],
+          "note": "计算失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "450"
+            }
+          ],
+          "note": "相遇前相距 100 到相遇后又相距 100（2 小时合开 200km）→ 合速度=100km/h；两车相遇 1 小时后达该态，再开 2 小时到乙停即相遇后共开 3 小时=300km，加未走完的 150km → 全程 450km。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "400"
+            }
+          ],
+          "note": "错把相遇后总时间算成 2.5 小时。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：相遇前相距 100→相遇→相遇后背对相距 100，这 2 小时内两车合走了 100+100=200km，瞬间定出速度和=100km/h，且中间相遇发生在 1 小时节点！"
+          }
+        ],
+        [
+          {
+            "text": "列式：两车合速度=100km/h；两车在相遇后先开 1 小时达到「再次相距 100km」，随后又开 2 小时（共相遇后开了 3 小时），共离开相遇点 3×100=300km（即甲正好到 B、乙距 A 还差 150）→ AB 全程=300+150=450 千米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：看清相遇后的 2 小时总路程要加上「从相遇点到再次相距 100km」的那 1 小时（合 3 小时）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q12",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 12 题",
+      "title": "上下山等速缆车相遇：发车间隔=2×相遇间隔",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某人乘坐缆车下山，发现每隔半分钟就能看到一架对面上山的缆车。如果所有的缆车速度相同，那么每隔几分钟发一架缆车：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0.25"
+            }
+          ],
+          "note": "除以 2 而非乘 2（把相对速度 2v 当成 v/2）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "0.5"
+            }
+          ],
+          "note": "误以为发车间隔就等于看见对面缆车间隔。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1"
+            }
+          ],
+          "note": "设同向缆车间距 L、车速 v：迎面相遇周期=L/(v+v)=L/(2v)=0.5 分 → 发车周期=L/v=0.5×2=1 分钟。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "乘成了 4 倍。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：我坐下山缆车速度也是 v，与对面 v 相向而行 → 相对速度 2v！"
+          }
+        ],
+        [
+          {
+            "text": "列式：L/(2v)=0.5 分钟 → L/v=1 分钟（即每 1 分钟发一架）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：相对速度翻倍使观察周期缩短一半，故真实发车间隔是观察周期的 2 倍。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q13",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 13 题",
+      "title": "妻子早走步迎开车接回：少开 20 分单程省 10 分",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲下午 5 点整要从家里开车去单位接妻子回家，往返需 1 小时。甲的妻子在下午 4 点整就从单位出发步行向家里走来，途中遇到来接自己的甲，便坐上车回家，于下午 5 点 40 分回到家里。那么汽车的速度是甲的妻子步行速度的（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 倍"
+            }
+          ],
+          "note": "时间计算偏差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6 倍"
+            }
+          ],
+          "note": "把 5 点 20 算成 5 点 30。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 倍"
+            }
+          ],
+          "note": "时间按 70 分钟算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 倍"
+            }
+          ],
+          "note": "原计划 6:00 回家，现 5:40 回到 → 汽车往返少开 20 分钟（即单程少 10 分，5:20 接到妻子）；妻子 4:00→5:20 走了 80 分钟恰等于汽车 10 分钟路程 → 80÷10=8 倍。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：看「本来什么时候回家 vs 这次什么时候回家」：早到 20 分钟=汽车单向少开了 10 分钟=相遇时刻提前了 10 分钟（5:30→5:20）！"
+          }
+        ],
+        [
+          {
+            "text": "列式：妻子从 4:00 步行至 5:20 共 80 分钟，所走路程恰等于汽车最后省下的单向 10 分钟路程 → 车速:步速 = 80:10 = 8 倍。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：早回到家的 20 分钟是「去+回」双程各省 10 分钟，别当成单程省 20 分钟。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q14",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 14 题",
+      "title": "二次相遇时刻：相遇时间²=超出用时乘积",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲车从 A 地开往 B 地，乙车从 B 地开往 A 地。上午八点整，两车同时出发，相向而行，相遇后继续向前。甲车又行驶了 2 小时到达 B 地，乙车又行驶了 4.5 小时到达 A 地。甲乙两车到达目的地后都立即返回，则在返程途中两车再次相遇时，时间为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "15 点整"
+            }
+          ],
+          "note": "算错了总路程或第二次倍比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "16 点整"
+            }
+          ],
+          "note": "算成 8 小时。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "17 点整"
+            }
+          ],
+          "note": "由「首次相遇时间 t0²=2×4.5=9 → t0=3 小时」；两岸二次相遇累计用时=3t0=9 小时 → 8:00+9 小时=17 点整。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "17 点半"
+            }
+          ],
+          "note": "计算多加 0.5。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：合作超时/交叉比例核心结论：首次相遇用时 t0 = √(t1×t2) = √(2×4.5)=3 小时；两岸迎面第 n 次相遇总用时为 (2n−1)t0！"
+          }
+        ],
+        [
+          {
+            "text": "列式：t0=√9=3 小时；第二次在返程相遇总计 (2×2−1)×3=9 小时 → 8:00+9h = 17 点整。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第二次迎面相遇合走 3 个全程，时间是 3×t0=9 小时（不是 2×t0=6 小时）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-q15",
+      "type": "example-reveal",
+      "source": "第 6 讲课后作业 · 第 15 题",
+      "title": "追 3 辆车求最多迎面遇几辆：发车极限压线 36 辆",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "往返 A 市和 B 市的长途汽车以同样的发车间隔从两个城市分别发车，以每小时 40 公里的速度前往目标城市。上午 9 点多，李先生以每小时 50 公里的速度开车从 A 市长途汽车站前往 B 市长途汽车站，路途中总共追上了 3 辆从 A 市开往 B 市的长途汽车。问他在路途中最多能迎面遇到多少辆从 B 市开往 A 市的长途汽车：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "27"
+            }
+          ],
+          "note": "只按追 3 辆不取开第 4 间隔算 12h。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "25"
+            }
+          ],
+          "note": "估小。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "赋发车间隔 1h（车距 40km）：追一辆需 40/(50−40)=4h；追上 3 辆且差点追上第 4 辆，全程耗时极限 < 4×4=16h；迎面遇一辆耗时 40/(40+50)=4/9h → 16÷(4/9)=36 辆（时间＜16h 恰停在第 36 辆与第 37 辆之间）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "34"
+            }
+          ],
+          "note": "未取开出发/到达边界辆。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「总共追上 3 辆」意味着驾驶总时长最长可压线接近 4 个追车周期（起点发出一辆刚过即出发追后 3 辆，在追第 4 辆前 1 秒抵达 B 站）！"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋发车间隔 1h，间距 40km：每追 1 辆花 40÷(50−40)=4h，极限耗时接近 4×4=16h（AB 距离<800km）；对向车从发出到全程交汇需时 800/40 + 16 = 36h（或每次迎面耗时 4/9h，16÷(4/9)=36，因严格 <16h 故刚好遇 36 辆不够第 37 辆）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「最多遇到」不含起终点压线未算或算重：严格小于 16 小时时，35 个完整 4/9h 间隔加第 1 辆共 36 辆。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p5-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "时钟夹角再现题（第 9 题）记住分针相对时针每秒多转 5.5°/分，两个方向有 120° 和 240° 两种可能，问「至少」选小的 120°÷5.5。"
+          }
+        ],
+        [
+          {
+            "text": "第 15 题追上 3 辆车求「最多迎面遇到多少辆」，取压线极值时发车时间＜16 小时（只有 35 个整间隔+起点 1 辆=36 辆，不能 +1 成 37）。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c6-p5-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 6 讲课后强化（共 15 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第七讲：溶液问题",
+          "targetPageId": "shuliang-c7-p1"
+        }
+      ]
+    }
+  ]
+}

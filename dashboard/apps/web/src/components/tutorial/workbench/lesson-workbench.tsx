@@ -9,6 +9,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -50,6 +51,32 @@ import type { FenbiDiagnosticMetric } from "@/lib/queries/tutorial-workbench-cor
 export type WorkbenchMode = "study" | "practice";
 
 const SCALE_STEPS = [0.95, 1, 1.1, 1.2] as const;
+const scaleListeners = new Set<() => void>();
+
+function readScaleIdxSnapshot(): number {
+  if (typeof window === "undefined") return 1;
+  return readWorkbenchScaleIdx(SCALE_STEPS.length, 1);
+}
+
+function subscribeScaleIdx(listener: () => void): () => void {
+  scaleListeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      scaleListeners.delete(listener);
+    };
+  }
+  const onStorage = () => listener();
+  window.addEventListener("storage", onStorage);
+  return () => {
+    scaleListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function updateStoredScaleIdx(next: number): void {
+  writeWorkbenchScaleIdx(next);
+  for (const listener of scaleListeners) listener();
+}
 
 function StatusPill({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
@@ -147,7 +174,11 @@ function WorkbenchBody({
   const [sourceTargetPage, setSourceTargetPage] = useState<number | null>(
     initialSourcePage,
   );
-  const [scaleIdx, setScaleIdx] = useState<number>(1);
+  const scaleIdx = useSyncExternalStore(
+    subscribeScaleIdx,
+    readScaleIdxSnapshot,
+    () => 1,
+  );
   const studyBottomSentinelRef = useRef<HTMLDivElement | null>(null);
 
   const lessonState = snapshot.lessons[lesson.lessonId];
@@ -167,11 +198,10 @@ function WorkbenchBody({
     return count;
   }, [lesson.lessonId, lesson.practiceQuestions, snapshot.notes]);
 
-  useEffect(() => {
-    setScaleIdx(readWorkbenchScaleIdx(SCALE_STEPS.length, 1));
-  }, []);
-
-  useEffect(() => {
+  const lessonSyncKey = `${lesson.lessonId}:${initialSourcePage ?? ""}:${initialQuestionId ?? ""}:${initialTab}`;
+  const [prevLessonSyncKey, setPrevLessonSyncKey] = useState(lessonSyncKey);
+  if (prevLessonSyncKey !== lessonSyncKey) {
+    setPrevLessonSyncKey(lessonSyncKey);
     setDrawer(
       initialSourcePage !== null && lesson.sourcePages.length > 0
         ? "source"
@@ -180,15 +210,11 @@ function WorkbenchBody({
     setSourceTargetPage(initialSourcePage);
     setTargetQuestionId(initialQuestionId);
     setMode(initialTab);
+  }
+
+  useEffect(() => {
     recordVisit(lesson.lessonId);
-  }, [
-    initialQuestionId,
-    initialSourcePage,
-    initialTab,
-    lesson.lessonId,
-    lesson.sourcePages.length,
-    recordVisit,
-  ]);
+  }, [lesson.lessonId, recordVisit]);
 
   const handleUrlParams = useCallback(
     (next: {
@@ -419,13 +445,10 @@ function WorkbenchBody({
 
             <button
               type="button"
-              onClick={() =>
-                setScaleIdx((idx) => {
-                  const next = (idx + 1) % SCALE_STEPS.length;
-                  writeWorkbenchScaleIdx(next);
-                  return next;
-                })
-              }
+              onClick={() => {
+                const next = (scaleIdx + 1) % SCALE_STEPS.length;
+                updateStoredScaleIdx(next);
+              }}
               title="切换正文阅读字号"
               className="hidden rounded-control border border-line bg-surface px-2 py-1 font-mono text-2xs text-muted hover:text-ink sm:inline-flex"
             >

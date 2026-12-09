@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
-import Link from "next/link";
 import { BookOpen, Database, RefreshCw } from "lucide-react";
 import { BlueprintForm } from "@/components/blueprint-form";
 import {
@@ -239,7 +238,7 @@ async function SettingsContent() {
           <EmptyState
             icon={<Database className="size-5" aria-hidden />}
             title="蓝图未初始化"
-            description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
+            description="blueprints 没有 active 行；先运行迁移或在下方选择目标考情预设。"
             action={
               <code className="rounded-control bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
                 npm run db:migrate

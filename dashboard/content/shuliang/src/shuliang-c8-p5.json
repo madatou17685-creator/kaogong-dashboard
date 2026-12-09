@@ -1,0 +1,1592 @@
+{
+  "id": "shuliang-c8-p5",
+  "nodeId": "shuliang-shuliang-c8-p5",
+  "title": "课后作业：最值与容斥综合强化（20 题）",
+  "subtitle": "第 8 讲 · 课后作业（20 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习八——最值问题》全部 20 道课后强化题，前 11 题涵盖最不利构造+1、构造数列与抽屉均分，后 9 题覆盖两集合/三集合容斥、只参加一种及反向最值构造。"
+      }
+    ],
+    [
+      {
+        "text": "第 1、5、11 题为抽屉识别重难点，第 20 题用集合包含关系逐层定出各区域人数。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c8-p5-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c8-p5-b2"
+      },
+      {
+        "id": "shuliang-c8-p5-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c8-p5-q01"
+      },
+      {
+        "id": "shuliang-c8-p5-nav-q11",
+        "label": "第 11 题",
+        "targetBlockId": "shuliang-c8-p5-q11"
+      },
+      {
+        "id": "shuliang-c8-p5-nav-q20",
+        "label": "第 20 题",
+        "targetBlockId": "shuliang-c8-p5-q20"
+      },
+      {
+        "id": "shuliang-c8-p5-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c8-p5-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c8-p5-b1",
+      "type": "section-heading",
+      "title": "一、第 8 讲课后作业概览（共 20 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c8-p5-b2",
+      "type": "key-point",
+      "title": "第 8 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "最不利+1 四步",
+          "content": [
+            {
+              "text": "遇「至少…才能保证」，列出所有差 1 个触发的上限并把不够上限的全额拿走，最后整体 +1。"
+            }
+          ]
+        },
+        {
+          "label": "构造数列分情况",
+          "content": [
+            {
+              "text": "看清「各不相同」「最多两个相同」「任意两数和不相等」（第 10 题需避开 x+(x−3)=(x−1)+(x−2)）。"
+            }
+          ]
+        },
+        {
+          "label": "三集合非标/容斥",
+          "content": [
+            {
+              "text": "分清「两种都」与「只参加两种」字眼区别；知总人次求最少/最多用抽屉平铺。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c8-p5-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–20 题）",
+      "subtitle": "全部 20 道选择题源自《第 8 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c8-p5-q01",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 1 题",
+      "title": "台历抽 30 或 31 号：非闰年 365 天最不利+1",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小明和姐姐用 2013 年的台历做游戏，他们将 12 个月每一天的日历一一揭下，背面粘上放在一个盒子里，姐姐让小明一次性帮她抽出一张任意月份的 30 号或者 31 号。问小明一次至少应抽出多少张日历，才能保证满足姐姐的要求？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "346"
+            }
+          ],
+          "note": "少算了部分日子或错当闰年少算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "347"
+            }
+          ],
+          "note": "347 是「最不利极限数」，忘了最后再 +1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "348"
+            }
+          ],
+          "note": "2013 年共 365 天：7 个大月各不含 30/31 有 2 张（14 张），4 个小月各 1 张（4 张），共 18 张为 30/31 号；其余 365−18=347 张全抽光，+1 = 348 张。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "349"
+            }
+          ],
+          "note": "按 366 天闰年算（2013 年是平年）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总数固定 365 张（2013 非闰年），把不想要的「1–29 号」全部抽出就是最不利情况。"
+          }
+        ],
+        [
+          {
+            "text": "列式：30 号有 11 个月（除 2 月），31 号有 7 个大月，共 11+7=18 张目标卡；其余卡 365−18=347 张 → 至少抽 347+1=348 张。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：B 选项 347 没加 1，D 选项把 2013 当成了闰年 366 天。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q02",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 2 题",
+      "title": "反向抽屉求最多水果店：201 箱至少 1 店 ≥8 箱",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某草莓经销商有 201 箱的草莓要分配给若干个水果店，要求无论选用怎样的分配方式，都要有水果店至少分到 8 箱，则水果店至多有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "20 个"
+            }
+          ],
+          "note": "估小。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "21 个"
+            }
+          ],
+          "note": "算偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "28 个"
+            }
+          ],
+          "note": "保证存在 ≥8 箱，只须给每店放 7 箱再留 ≥1 箱触发：7n+1 ≤ 201 → n ≤ 28.57 → 至多 28 个水果店。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "29 个"
+            }
+          ],
+          "note": "错用 201÷7=28.7 向上取整（若 29 店可每店 7 箱差 2 箱，201 箱无法全达到 7 箱：有店甚至可全 ≤7）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：保证「至少一店分 8 箱」的临界条件是「就算尽量每店只分 7 箱，201 箱也摆不下（7n < 201）」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：7n + 1 ≤ 201 → 7n ≤ 200 → n ≤ 28.57，水果店至多 28 个。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：29 个水果店时完全可以分出「27 家 7 箱 + 2 家 6 箱 = 201 箱」，不保证有 8 箱，不能进位。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q03",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 3 题",
+      "title": "取两双同色袜子：单只混取最不利+1",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "黑色布袋中装有红、黄、蓝三种颜色的袜子各三只，如果闭上眼睛从布袋中拿这些袜子，为保证拿到两双（每双颜色要相同）袜子，至少要拿多少只：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "5 只是最不利数（差 1 只），忘了加 1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "最不利为凑出 1 双后再也不成第 2 双：先拿齐某色 1 双+另一色 1 只(3 只凑足 1 双不够的杂色)=2+1+1+1=5 只（如红3黄1蓝1，已有 1 双红+红黄蓝各 1 单只），再拿 1 只必凑出第 2 双 → 5+1=6 只。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "错算成 3 种各拿 2 只+1（注意各拿 2 只时已经有 3 双了）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "估算过大。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「拿到第 2 双」的最不利极限是：已经拿到 1 整双，且剩下所有颜色手里最多只捏着 1 只单袜（再加刚才拿双那色多余的 1 只单袜=最多 3+1+1=5 只）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：极限反例：红拿 3 只（1 双余 1 单）+ 黄拿 1 只 + 蓝拿 1 只 = 5 只（只有 1 双红）；再摸第 6 只无论是什么色都能配出第 2 双 → 至少 6 只。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第 1 双凑完后，同色第 3 只（奇数只）依然算成单个，故最不利不是 4 而是 5。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q04",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 4 题",
+      "title": "不够上限全拿走：四专业求职保证 30 人同专业",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "有软件设计专业学生 90 人，市场营销专业学生 80 人，财务管理专业学生 20 人及人力资源管理专业学生 16 人参加求职招聘会，问至少有多少人找到工作就一定保证有 30 名找到工作的人专业相同？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "59"
+            }
+          ],
+          "note": "只拿了两个 29+1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "75"
+            }
+          ],
+          "note": "忘了不够 30 的财务与人力。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "79"
+            }
+          ],
+          "note": "错加了人力 16。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "95"
+            }
+          ],
+          "note": "软件 29、市场 29、财务全取 20（不够 30）、人力全取 16（不够 30），共 29+29+20+16=94 人；再 +1 = 95 人。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：不足 30 人的专业无论怎么拿都凑不满 30，必须全额列入最不利！"
+          }
+        ],
+        [
+          {
+            "text": "列式：29 + 29 + 20 + 16 + 1 = 95 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：别遗漏仅 20 人和 16 人的两个小专业，他们全拿光仍不触发条件。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q05",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 5 题",
+      "title": "未填手机号 122 份先抽光：后三位相同最不利+1",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "董鹏通过问卷调查的方法来研究近期人们的焦虑状态，在本次研究中共收回了 1220 份调查问卷，其中 90% 的调查问卷上填写了被调查者的手机号码。那么董鹏至少需要从这些调查问卷中随机抽出多少份，才能保证一定能找到两个手机号码后三位相同的被调查者？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "561"
+            }
+          ],
+          "note": "乱除。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "562"
+            }
+          ],
+          "note": "错按其他数估算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1122"
+            }
+          ],
+          "note": "1122 只是最不利总和，忘了再 +1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1123"
+            }
+          ],
+          "note": "后三位数字 000–999 共 1000 种；另 10% 未填手机号的问卷（122 份）全抽也不触发 → 最不利 1000+122=1122 份，再抽 1 份必中 → 1123 份。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：除了 1000 种合法后三位号码，还有 1220×10%=122 份「根本没填手机号」的空白问卷！最不利情况必须把这 122 份也抽完。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1000 + 122 + 1 = 1123 份。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：看到「其中 90%」就条件反射算出 122 份干扰项，否则就会误选或算错。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q06",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 6 题",
+      "title": "平均 88.5 分互不相同：第三名至少多少分",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某单位 6 名同志年终考核的平均成绩是 88.5 分，成绩为互不相同的整数，最高分为 94 分，最低分 74 分，那么按分数从高到低居第三位的同志的分数至少是多少？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "86"
+            }
+          ],
+          "note": "错算高名次分数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "90"
+            }
+          ],
+          "note": "90 时总分最高仅 94+93+90+89+88+74=528 < 531。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "91"
+            }
+          ],
+          "note": "总分 88.5×6=531；令第三名为 x 且其余人尽量高：94, 93, x, x−1, x−2, 74 → 3x+258=531 → 3x=273 → x=91。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "92"
+            }
+          ],
+          "note": "可更小至 91。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总分 531 固定，想让第 3 名尽低，第 1, 2 名取最大（94, 93），第 4, 5 名取仅次于第 3 名的最大整数（x−1, x−2），第 6 名固定 74。"
+          }
+        ],
+        [
+          {
+            "text": "列式：94 + 93 + x + (x−1) + (x−2) + 74 = 531 → 3x + 258 = 531 → 3x = 273 → x = 91 分。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第 4、5 名只能低于 x，不能高于 x 或与 74 并列，最大就取 x−1、x−2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q07",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 7 题",
+      "title": "13 人分 109 个梨各不相同：第 6 与第 12 最大差",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "保洁站收到市民捐赠的 109 个梨，将梨随机分配给正在路面工作的 13 位保洁员。已知每位保洁员分得的数量都不同，按数量多少降序排列，排名第 6 的比排名第 12 的最多能多分几个梨？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "第 6 名少分或第 13 名没取 1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "欲第 6 与第 12 差距最大：第 13 名取 1、第 12 名取 2…第 7 名取 7（7~13 名之和 28）；1~6 名由第 6 名 x 往上尽量小（x+5…x，和 6x+15）→ 6x+43=109 → x=11 → 差 11−2=9 个。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "10 个时总数超 109（6×12+43=115>109）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "11 是第 6 名的绝对个数，忘了减第 12 名的 2 个！",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「各不相同」且默认每人至少拿 1 个，第 6 名要高、第 12 名要低 → 其余所有人全都压到最低极限（13→7 名取 1..7，1→5 名贴着第 6 名取 x+5..x+1）！"
+          }
+        ],
+        [
+          {
+            "text": "列式：后 7 人=1+2+3+4+5+6+7=28；前 6 人=x+(x+1)+…+(x+5)=6x+15 → 6x+43=109 → 6x=66 → x=11，故最多相差 11−2=9 个。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 11 是第 6 名拿到的梨数，题目问的是「比第 12 名最多能多分几个」（11−2=9）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q08",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 8 题",
+      "title": "乙部门 6 人均龄与互异最大龄至少几岁",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两部门分别有 4 名和 6 名工作人员，所有人员的平均年龄为 40 岁。甲部门人员的平均年龄为 45 岁，乙部门每人的年龄各不相同，那么乙部门年龄最大的人员至少多少岁？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "38"
+            }
+          ],
+          "note": "6 人从 38 往下降最大和仅 213 < 220。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "39"
+            }
+          ],
+          "note": "39 时最大和仅 219 < 220。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "40"
+            }
+          ],
+          "note": "总岁 400−甲 180 = 乙 220 岁；设最高 x → x+(x−1)+…+(x−5)≥220 → 6x−15≥220 → x≥39.17 → 向上取整至少 40 岁。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "41"
+            }
+          ],
+          "note": "40 已够取（40,39,38,37,34,32 和 220）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先求乙部门年龄和=400−180=220；最大龄尽量小则其余 5 人紧挨着尽量大（x−1..x−5），算得小数向上取整。"
+          }
+        ],
+        [
+          {
+            "text": "列式：6x − 15 ≥ 220 → 6x ≥ 235 → x ≥ 39.17 → 至少 40 岁（构造：40, 39, 38, 37, 36, 30，和恰好 220 互不相同）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：求「至少」得小数 39.17 必须向上取整成 40。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q09",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 9 题",
+      "title": "最多两人同数+最大是最小 2 倍：40 支钢笔求最少",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一年级的王老师准备了 40 支钢笔发给 5 个小朋友，已知得到钢笔数量最多的小朋友是最少的 2 倍，且最多有两个人的钢笔数量相同。则得到钢笔数量最少的小朋友最少有多少支？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "「最多两人相同」允许前两名同为 2x！从多到少尽量大：2x, 2x, 2x−1, 2x−1, x → 和 9x−2=40？等等若倒数第 2 不与最多同时重复也可验：9x−2=40 时 x=4.67→至少 5（验证：10, 10, 8, 7, 5，和=40！）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "5 支已有可行构造（10, 10, 8, 7, 5），故最少可到 5 支。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "偏大。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "偏大。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「最多有两个人相同」说明可以有两对相同的！为了压低最少值 x，其余 4 人应贴着 2x 取尽量大，同时避免出现 3 人相同。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设最少为 x（唯一最小），前 4 人上界可取 2x, 2x, 2x−1, 2x−1 → 和=9x−2 ≥ 40 → 9x ≥ 42 → x ≥ 4.67，至少取 5（实取 10, 10, 8, 7, 5 和为 40，仅前两人同且最大 10=2×5，合法！）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：2x 可出现两次（「最多两人相同」不是全互异），第 3、4 人最大可取 2x−1，别忘验证 x=5 能真实加出 40。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q10",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 10 题",
+      "title": "任意两数和都不相同：41 只气球最大至少几只",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "现将 41 只气球分给 5 个小朋友，已知任意两个小朋友分得的气球数量之和都不相同。则分得气球数量最多的小朋友至少分得了多少个？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "x=10 时至多取 10,9,8,6(7 不行?), 10+9+8+6+4=37 < 41。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "若取连续 x, x−1, x−2, x−3 则会有 (x)+(x−3)=(x−1)+(x−2)，故第 4 人最多取 x−4，第 5 人 ≤ x−5 或更小：检验 x=11 可取 11, 10, 9, 7, 4（和 41，两两和分别为 21,20,18,15,19,17,14,16,13,11 全互异！）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "11 已有解。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "13"
+            }
+          ],
+          "note": "偏大。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「任意两人和都不同」等价于任意两人差也不同，即从多到少不能出现 a−b = c−d！所以 x, x−1, x−2, x−4…（步长依次不能重 1、1、2 等！）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：要最大 x 尽量小，前四人最优步长差取 1, 1(2), 2… 即 x, x−1, x−2, x−4（避开 1+2=3 的等差 4 项重和），最小取 x−7（因前面已有差 1,2,3,4,5,6? 注意 10,9,7,4 两两和需全部检验！11,10,9,7,4 检验：11+10=21, 11+9=20, 11+7=18, 11+4=15, 10+9=19, 10+7=17, 10+4=14, 9+7=16, 9+4=13, 7+4=11，10 个和 11,13,14,15,16,17,18,19,20,21 全部互异！且总数=41）。而 x=10 时最大只够凑 10+9+8+6+3=36 < 41。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：千万记住如果前 4 个是连续整数（x, x−1, x−2, x−3），必然出现 首+尾=中1+中2！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q11",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 11 题",
+      "title": "20×20 田字格求和抽屉：361 个和占 33 个抽屉",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "由 400 个一样的小方格组成一个 20×20 大正方形，从 1–9 这 9 个数字中任意选出一个数字填入每个小方格。把其中任意一个田字格图形中的 4 个数相加，均能得到一个和数。请问所能得到的和数中，至少有（ ）个是相同的。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "田字格总数=19×19=361 个；4 格数字和范围 4（全 1）至 36（全 9），共 33 种和（抽屉）；361÷33=10 余 31 → 至少 10+1=11 个相同。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "错算田字格总数或和的种数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "33"
+            }
+          ],
+          "note": "33 仅是和的可能种类数（抽屉数）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "36 只是最大单格和。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：分别数清「物品数（20×20 网格里共有多少个 2×2 田字格）」与「抽屉数（4 个 1–9 的和有多少种可能值）」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：相邻两行每行有 19 个位置，共 19×19=361 个田字格；和最小 4、最大 36，共 36−4+1=33 个取值。由抽屉原理 361=33×10+31 → 至少有 10+1=11 个和数相同。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：20×20 网格里 2×2 田字格的数量是 (20−1)×(20−1)=361，不是 10×10=100（田字格可以重叠平移！）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q12",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 12 题",
+      "title": "两集合标准容斥：都答错人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某班有 40 名学生，一次数学测验共有两道题，答对第一题的有 27 人，答对第二题的有 23 人，两题都答对的有 15 人，则两题都答错的人数是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "算错加减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "至少对一题=27+23−15=35 人 → 都错=40−35=5 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "算成 40−34。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "计算误差。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两集合容斥基准公式 A+B−A∩B + 都不 = 总数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：40 − (27+23−15) = 40 − 35 = 5 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不要减反（27+23+15）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q13",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 13 题",
+      "title": "100 人特值化两集合比例：发表论文与项目",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某学校 2015 年有 64% 的教师发表了核心期刊论文；有 40% 的教师承担了科研项目，这些教师中有 90% 公开发表了论文，这些论文均发表在核心期刊上。则发表了核心期刊论文但没有承担科研项目的教师是承担了科研项目但没有发表论文的多少倍？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "减错了交集 36。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7"
+            }
+          ],
+          "note": "赋总教师 100 人：发表 64、承担 40，其中双达标=40×90%=36；仅发论文=64−36=28，仅承项目=40−36=4 → 28÷4=7 倍。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "36÷4=9（直接拿双达标除以 4）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "40÷4=10。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：全是百分比且求倍数，赋总数 100 名教师瞬间落地成整数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：双交集=40×90%=36 人 → 只发表不承项目=64−36=28 人，只承项目不发表=40−36=4 人 → 28÷4=7 倍。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：看清「这些教师」指「承担了科研项目的 40% 教师」，交集=40%×90%=36%。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q14",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 14 题",
+      "title": "两集合+都会是都不会 5 倍：取都不会至少 1 人",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某班在筹备联欢会时发现很多同学都会唱歌和乐器演奏，但有部分同学这 2 种才艺都不会。具体有 4 种情况：只会唱歌、只会乐器演奏、唱歌和乐器演奏都会、唱歌和乐器演奏都不会。现知会唱歌的有 22 人，会乐器演奏的有 15 人，两种都会的人数是两种都不会的 5 倍。这个班至多有（ ）人。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "27"
+            }
+          ],
+          "note": "a 取 2 或 3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "30"
+            }
+          ],
+          "note": "算偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "33"
+            }
+          ],
+          "note": "设都不会为 a，则都会=5a → 总人数=22+15−5a+a=37−4a；「有部分同学不会」即 a≥1，欲至多则 a 取最小 1 → 37−4=33 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "忘了减去都会交集只保留 +a 等。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：由两集合公式 总人数 = 22 + 15 − 5a + a = 37 − 4a，因「有部分同学两种都不会」，故 a 至少取正整数 1。"
+          }
+        ],
+        [
+          {
+            "text": "列式：a=1 时总人数最大 = 37 − 4×1 = 33 人（此时都会 5 人 ≤ 15 合法）。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意「有部分同学都不会」限定了 a≥1（否则取 a=0 变成 37 无对应选项）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q15",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 15 题",
+      "title": "三集合标准公式求参与总人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一社区居委会为丰富居民的业余生活，专门设立了多个俱乐部邀请居民自愿参加。统计结果如下：22 人参加了棋类俱乐部、27 人参加了音乐俱乐部、50 人参加了戏剧俱乐部、10 人参加了棋类和音乐俱乐部、14 人参加了音乐和戏剧俱乐部、10 人参加了戏剧和棋类俱乐部、8 人参加了这三个俱乐部。那么参与活动的居民人数是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "57"
+            }
+          ],
+          "note": "忘了最后加回 8（算成 −8）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "68"
+            }
+          ],
+          "note": "减错了两两交集。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "73"
+            }
+          ],
+          "note": "标准容斥：22+27+50−(10+14+10)+8 = 99−34+8 = 73 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "84"
+            }
+          ],
+          "note": "三项交集加了两次。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：给出两两交集（含三交集）的「标准三集合」，套 A+B+C−(AB+BC+CA)+ABC。"
+          }
+        ],
+        [
+          {
+            "text": "列式：22+27+50 − (10+14+10) + 8 = 99 − 34 + 8 = 73 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：标准型要 +ABC（8），非标准（只参加两种）才 −2×ABC。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q16",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 16 题",
+      "title": "去重人次求只参加一种特长班人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "五年级一班共有 55 个学生，在暑假期间都参加了特长培训班，35 人参加书法班，28 人参加美术班，31 人参加舞蹈班，其中以上三种特长培训班都参加的有 6 人，则有多少人只参加了一种特长培训班：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "45"
+            }
+          ],
+          "note": "算错总数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "33"
+            }
+          ],
+          "note": "33=6+27 是「三种和仅两种的总计」或未扣掉 27。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "29"
+            }
+          ],
+          "note": "只算了 55−26。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "22"
+            }
+          ],
+          "note": "总人次 35+28+31=94，多出人数 94−55=39 人次；3 种都参加多占 6×2=12 人次 → 仅参加两种=39−12=27 人 → 只参加一种=55−6−27=22 人。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：全员都参训（无人 0 项），直接用「总人次−总人数 = 只参 2 项人数 + 2×参 3 项人数」一秒解出仅 2 项人数！"
+          }
+        ],
+        [
+          {
+            "text": "列式：多余人次=(35+28+31)−55=39；仅 2 项=39−2×6=27 人；故只参加 1 种=55−27−6=22 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意看清 27 是「仅参加两种」，加上 3 种（6 人）总共 33 人参加了多于一种，还剩 55−33=22 人只参加一种。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q17",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 17 题",
+      "title": "每人最多报 2 项：最多未报名参赛人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "一个班级组织跑步比赛，共设 100 米、200 米、400 米三个项目。班级有 50 人，报名参加 100 米比赛的有 27 人，参加 200 米比赛的有 25 人，参加 400 米比赛的有 21 人。如果每人最多只能报名参加 2 项比赛，那么该班最多有多少人未报名参赛？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "算成了 50−39。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "总人次算错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "13"
+            }
+          ],
+          "note": "总人次=27+25+21=73；欲未参赛最多即参赛人数最少，让参赛者尽量都报满 2 项 → 最少参赛 ⌈73/2⌉=37 人 → 最多未参赛=50−37=13 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "14"
+            }
+          ],
+          "note": "73÷2 错向下取整成 36（36×2=72 无法放进 73 人次）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「最多未参赛」=「最少参赛」；当每人限报最多 2 项且固定总人次 73 时，尽量每人都报 2 项使人数压到最低！"
+          }
+        ],
+        [
+          {
+            "text": "列式：73÷2=36.5 → 至少需 37 人参赛（36 人报 2 项+1 人报 1 项，也可 27/25/21 合法构造分配），故最多 50−37=13 人未参赛。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：36.5 人必须向上取整成 37（若 36 人最多容纳 72 人次，放不下第 73 人次）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q18",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 18 题",
+      "title": "三集合求只吃一样东西人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "联欢会上，有 24 人吃冰激凌、30 人吃蛋糕、38 人吃水果，其中既吃冰激凌又吃蛋糕的有 12 人，既吃冰激凌又吃水果的有 16 人，既吃蛋糕又吃水果的有 18 人，三样都吃的则有 6 人。假设所有人都吃了东西，那么只吃一样东西的人数是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "算成只吃两种或减错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "总人数=24+30+38−12−16−18+6=52 人；吃 2 样及以上人数=(12+16+18)−2×6=34 人 → 只吃 1 样=52−34=18 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "只吃两种是 34−6=28，混淆了数字。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "32"
+            }
+          ],
+          "note": "总人数减错了双吃与三吃的关系。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先用标准三集合算出总人数 52，再算「吃 2 样及以上」=（两两交集之和−2×三交集）=34，两者相减就是只吃 1 样！"
+          }
+        ],
+        [
+          {
+            "text": "列式：总人数=92−46+6=52；吃 ≥2 样=46−12=34 → 只吃 1 样=52−34=18 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：已知的「既吃 A 又吃 B」包含了三样都吃的 6 人，算「吃两样及以上」时 6 人被加了 3 次所以要减 2×6=12（算「只吃两样」才减 3×6=18）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q19",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 19 题",
+      "title": "部分有三种证书 a≥1：最少不能参加面试人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "有 135 人参加某单位的招聘，31 人有英语证书和普通话证书，37 人有英语证书和计算机证书，16 人有普通话证书和计算机证书，其中一部分人有三种证书，而一部分人则只有一种证书。该单位要求必须至少有两种上述证书的应聘者才有资格参加面试。问至少有多少人不能参加面试？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "估小。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "51"
+            }
+          ],
+          "note": "若令有 3 种证书的人为 0，则至多 84 人能面试，至少 135−84=51 人不能，但题说「其中一部分人有三种证书」故 a≥1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "52"
+            }
+          ],
+          "note": "算成 84−1=83。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "53"
+            }
+          ],
+          "note": "有至少 2 种证书人数=31+37+16−2a=84−2a；欲不能面试人数最少须能面试尽量多，因「一部分人有三种」故 a≥1 取 a=1 → 能面试至多 82 → 至少 135−82=53 人不能参加。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：想「不能面试最少」就是让「有 ≥2 种证书的人尽量多」；由容斥 ≥2 种人数 = (31+37+16) − 2×(三种人数 a)，故需 a 尽量小！"
+          }
+        ],
+        [
+          {
+            "text": "列式：题干明确给出「其中一部分人有三种证书」，故 a≥1（不能取 0），当 a=1 时能参加至多 84−2×1=82 人 → 不能参加至少 135−82=53 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：B 选项 51 是忘记 a≥1 限制而令 a=0 的经典坑，C 选项 52 是少乘 2（84−a）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-q20",
+      "type": "example-reveal",
+      "source": "第 8 讲课后作业 · 第 20 题",
+      "title": "语言包含文氏图：求会法语总人数",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某高校外国语学院中，会俄语的学生都会英语，其中一半还会法语；会英语的学生中有一半会法语；这三种语言都会的学生有 50 人，只会其中两种语言的有 100 人，只会其中一种语言的有 150 人。问会法语的学生有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "100"
+            }
+          ],
+          "note": "仅算了只会法语的 100 人。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "200"
+            }
+          ],
+          "note": "俄语⊂英语，三会=50=半数俄语 → 俄语仅会俄+英（不法）=50；只会两种=100 → 只会英+法=100−50=50；又会英一半会法（50+50=100 人）→ 会英但不会法=100（其中含俄+英 50、仅英 50）；只会一种=150 → 仅法=150−50=100；全法语=50+50+100=200 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "只看三会人数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "150"
+            }
+          ],
+          "note": "减漏了只英或英法重叠。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「会俄语都会英语」说明俄语圈完全落在英语圈内，不可能存在「只会俄语」或「只会俄法」的人！画三圈嵌套逐块标数秒破。"
+          }
+        ],
+        [
+          {
+            "text": "列式：① 三会（俄英法）=50，是会俄语的一半 → 只会俄+英=50；② 只会两种=100，因无俄+法，故只会英+法=100−50=50；③ 会英语中一半会法语，会英且会法=50+50=100，故会英不会法也=100 → 只会英=100−50=50；④ 只会一种=150（无只俄）→ 只会法=150−50=100。因此会法语总计=50+50+100=200 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：先排除「只俄」「俄+法」这两个空区域，剩下全部是一次加减。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p5-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "第 5 题收了 1220 份问卷「其中 90% 填了手机号」→ 抽屉构造时必须先把那「没填手机号的 122 份」全部当作不利项抽走！"
+          }
+        ],
+        [
+          {
+            "text": "第 14、19 题出现「部分人不会/拥有三种」表示该未知项 ≥ 1（不可取 0）。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c8-p5-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 8 讲课后强化（共 20 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第九讲：排列组合（一）",
+          "targetPageId": "shuliang-c9-p1"
+        }
+      ]
+    }
+  ]
+}

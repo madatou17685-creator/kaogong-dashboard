@@ -116,15 +116,31 @@ function vacuumBackup(source: string, target: string): { size: number; integrity
   }
 
   const size = statSync(target).size;
-  const targetDb = openReader(target);
+  let targetDb: DatabaseSync | null = null;
+  let verified = false;
   try {
+    targetDb = openReader(target);
     const integrity = integrityCheck(targetDb);
     if (integrity !== "ok") {
       throw new Error(`备份 integrity_check 失败：${integrity}`);
     }
+    verified = true;
     return { size, integrity };
   } finally {
-    targetDb.close();
+    if (targetDb) {
+      try {
+        targetDb.close();
+      } catch {
+        // 忽略关闭失败
+      }
+    }
+    if (!verified && existsSync(target)) {
+      try {
+        unlinkSync(target);
+      } catch {
+        // 清理坏文件失败不掩盖原始错误
+      }
+    }
   }
 }
 

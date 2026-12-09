@@ -38,13 +38,6 @@ function cellContent(cell: RawTableCell | undefined): string | RawRichToken[] | 
   return cell;
 }
 
-function cellText(cell: RawTableCell | undefined): string {
-  const content = cellContent(cell);
-  if (content === undefined) return "";
-  if (typeof content === "string") return content;
-  return content.map((token) => token.text).join("");
-}
-
 function isNumericText(value: string): boolean {
   const text = value.trim();
   if (text === "" || text === "—" || text === "-") return false;

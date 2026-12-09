@@ -1,0 +1,1228 @@
+{
+  "id": "shuliang-c5-p5",
+  "nodeId": "shuliang-shuliang-c5-p5",
+  "title": "课后作业：行程（一）相遇追及与流水行船（15 题）",
+  "subtitle": "第 5 讲 · 课后作业（15 题）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本节收录《练习五——行程问题（一）》全部 15 道课后强化题，涵盖比例反比定出发时刻、多次两端往返相遇、相对运动固定参照物、流水漂流、猎犬野兔步幅步频换算及多人环形反复追及。"
+      }
+    ],
+    [
+      {
+        "text": "第 14 题已清洗原 PDF 缺失的变量符号，第 15 题保留了固定乙参照系的两种简明推导。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c5-p5-nav-kp",
+        "label": "题型抓手",
+        "targetBlockId": "shuliang-c5-p5-b2"
+      },
+      {
+        "id": "shuliang-c5-p5-nav-q1",
+        "label": "第 1 题",
+        "targetBlockId": "shuliang-c5-p5-q01"
+      },
+      {
+        "id": "shuliang-c5-p5-nav-q9",
+        "label": "第 9 题",
+        "targetBlockId": "shuliang-c5-p5-q09"
+      },
+      {
+        "id": "shuliang-c5-p5-nav-q15",
+        "label": "第 15 题",
+        "targetBlockId": "shuliang-c5-p5-q15"
+      },
+      {
+        "id": "shuliang-c5-p5-nav-tip",
+        "label": "易错提醒",
+        "targetBlockId": "shuliang-c5-p5-b4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c5-p5-b1",
+      "type": "section-heading",
+      "title": "一、第 5 讲课后作业概览（共 15 题）",
+      "subtitle": "配合正课讲义独立练手，全部题目已附参考答案与逐题解析"
+    },
+    {
+      "id": "shuliang-c5-p5-b2",
+      "type": "key-point",
+      "title": "第 5 讲作业核心抓手",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "同路程反比法",
+          "content": [
+            {
+              "text": "提速/对比速度优先画速度比与时间比，用「时间差份数」秒推出发时刻或原时间。"
+            }
+          ]
+        },
+        {
+          "label": "两端往返相遇",
+          "content": [
+            {
+              "text": "第 1 次用时 t0=S/(v1+v2)，此后每次迎面相遇固定增加「2t0」总时间。"
+            }
+          ]
+        },
+        {
+          "label": "多人同向追及",
+          "content": [
+            {
+              "text": "把被追对象当作静止参照物（速度置 0），所有追及路程立刻变成各人相对速度×时间。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c5-p5-b3",
+      "type": "section-heading",
+      "title": "二、逐题演练（第 1–15 题）",
+      "subtitle": "全部 15 道选择题源自《第 5 讲课后作业》与配套参考答案解析"
+    },
+    {
+      "id": "shuliang-c5-p5-q01",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 1 题",
+      "title": "时间反比推原定出发时刻：10 vs 15 km/h",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "某人以每小时 10 公里的速度从甲地骑车前往乙地，中午 12:30 到达。若以每小时 15 公里的速度行驶，上午 11:00 到达，则他出发的时间是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "上午 7:15"
+            }
+          ],
+          "note": "时间差算成 1.25 小时等。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "上午 7:30"
+            }
+          ],
+          "note": "错按时间差减了更多小时。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "上午 7:45"
+            }
+          ],
+          "note": "算错了分钟差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "上午 8:00"
+            }
+          ],
+          "note": "速度比 10:15=2:3 → 时间比 3:2；差 1 份=1.5 小时 → 快车用 2×1.5=3 小时 → 11:00−3h = 上午 8:00。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同一路段用时与速度成反比；到达时间差 12:30−11:00=1.5 小时即时间比 3:2 中的 1 份。"
+          }
+        ],
+        [
+          {
+            "text": "列式：速度比 2:3 → 时间比 3:2（差 1 份=1.5 小时），故 15km/h 用时 3 小时 → 出发=11:00−3:00=上午 8:00。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：出发时刻用「快车到达 11:00 减 3 小时」，或「慢车到达 12:30 减 4.5 小时」，别减反对应车次。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q02",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 2 题",
+      "title": "提速 25% 提前几分钟：速度比例换算",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小王平时骑摩托车上班，如果他提速 20%，那么他到公司的时间比平时要提早 10 分钟。假如他提速 25%，则他到公司的时间比平时早多长时间？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "16 分钟"
+            }
+          ],
+          "note": "算错了分数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15 分钟"
+            }
+          ],
+          "note": "把 60 除以 4 直接当作提前量。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "13 分钟"
+            }
+          ],
+          "note": "估错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12 分钟"
+            }
+          ],
+          "note": "提速 20% → 速度比 5:6、时间比 6:5 → 1 份 10 分 → 原时间 60 分；提速 25% → 速度比 4:5、时间比 5:4 → 早 1/5=12 分钟。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两段提速都对应固定上班距离，先由提速 20% 求出平时固定用时 60 分钟，再套提速 25%。"
+          }
+        ],
+        [
+          {
+            "text": "列式：提速 20% 速度比 5:6 → 时间比 6:5（提前 1/6=10 分）→ 原用时 60 分钟；提速 25% 速度比 4:5 → 时间比 5:4（提前 1/5）→ 60×1/5=12 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：提速 25% 提前的是「原用时」的 1/5（不是新用时的 1/4），基准是 60 分钟。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q03",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 3 题",
+      "title": "环形相向+同增 10m/min：合速度比求甲原速",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "环形跑道上，甲乙两人从同一起点向相反方向匀速行走，两人在 5 分钟后相遇，如果甲乙两人都比原来每分钟多走 10 米，那么他们会在 4 分钟后相遇，且甲的速度比乙快 10 米/分钟，那么甲原来的速度为（ ）米/分钟。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "35"
+            }
+          ],
+          "note": "求成了乙原来的速度 35。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "45"
+            }
+          ],
+          "note": "相遇一圈路程不变，时间比 5:4 → 合速度比 4:5；两人都快 10 则合速度增 20 → 4 份=80，原速度和 80、速度差 10 → 甲=(80+10)/2=45。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "55"
+            }
+          ],
+          "note": "错把 45+10 当甲，或加成了加快后的速度。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "65"
+            }
+          ],
+          "note": "错加太多。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两次都是反向相遇整 1 圈，合速度比与时间比成反比（4:5）；两人各自加速 10，意味着「速度和增加 20」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：合速度比 4:5（差 1 份=10+10=20），原合速度=4×20=80m/min；又 v甲−v乙=10 → 甲=(80+10)÷2=45m/min。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A 选项 35 是乙的速度，注意问的是「甲原来的速度」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q04",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 4 题",
+      "title": "距中点 18km 相遇：路程差=36km 求全长",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "为加快推进县域交通基础设施内畅外联、互联互通，A、B 两地新修建了一条高速公路。甲、乙两辆汽车在这条高速公路上同时从 A、B 两地相向开出，甲车每小时行驶 74 千米，乙车每小时行驶 65 千米，两车在距中点 18 千米处相遇。这条连通 A、B 两地的高速公路全长是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "139 千米"
+            }
+          ],
+          "note": "139 仅是两车速度和 74+65。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "256 千米"
+            }
+          ],
+          "note": "计算差错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "278 千米"
+            }
+          ],
+          "note": "只把路程差当成 18（距中点 18 实际多走 2×18=36km）。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "556 千米"
+            }
+          ],
+          "note": "时间相同路程比 74:65（差 9 份），快车过中点 18 实比慢车多走 36km → 1 份=4km → 全长=(74+65)×4=139×4=556 千米。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「距中点 18 千米相遇」意味着快车比慢车一共多行驶了「2×18=36 千米」（常见陷阱 C 278 就是按只多 18 算的）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：相遇时间 = 36 ÷ (74−65) = 4 小时 → 全长 = (74+65)×4 = 139×4 = 556 千米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：过中点 d 千米，快车=半程+d、慢车=半程−d，路程差一定是 2d！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q05",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 5 题",
+      "title": "泳池两端往返多次相遇：1 分 50 秒相遇几次",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人在长 30 米的泳池内游泳，甲每分钟游 37.5 米，乙每分钟游 52.5 米，两人同时分别从泳池的两端出发，触壁后原路返回，如是往返。如果不计转向的时间，则从出发开始计算的 1 分 50 秒内两人共相遇了多少次？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2"
+            }
+          ],
+          "note": "少算一次或按 2n 算成只遇 2 次。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "合速度=37.5+52.5=90 米/分=1.5 米/秒；第 1 次相遇 30÷1.5=20 秒，以后每次多 40 秒（第 1 次 20s、第 2 次 60s、第 3 次 100s，第 4 次 140s>110s），故 110 秒内遇 3 次。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "110÷20 误除成 5 或多计迎面追及。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "把追及（同向超越）也当成了「相遇」。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两岸多次迎面相遇时间呈「1, 3, 5, 7…」奇倍递增（首次 t0，此后每 2t0 遇一次）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：合速度=90 米/分=1.5 米/秒 → 首次相遇 t0=30÷1.5=20 秒，周期 2t0=40 秒；第 1,2,3,4 次分别在 20s, 60s, 100s, 140s；1 分 50 秒=110 秒，恰满 3 次。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：行测默认「相遇」指相向迎面相遇（公式 (2n−1)t0）；若把同向追及也混入算共面（一般题干不写追及就不算）结果完全不同。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q06",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 6 题",
+      "title": "环形同点同向出发再合体：追及整一圈",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人同时从 a 点出发沿 400 米环形跑道行走，甲每分钟走 80 米，乙每分钟走 120 米，两人至少经过多少分钟才能甲乙两人又同处一点？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4 分钟"
+            }
+          ],
+          "note": "算成了反方向相遇。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8 分钟"
+            }
+          ],
+          "note": "错算追及时间。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "9 分钟"
+            }
+          ],
+          "note": "算错差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "10 分钟"
+            }
+          ],
+          "note": "「又同处一点」即快者乙追上甲整整一圈（400 米），追及时间=400÷(120−80)=10 分钟。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同点同向出发后再次处于同一点（不限于起点 a），只要两人路程差恰好等于 1 圈跑道（400 米）即可。"
+          }
+        ],
+        [
+          {
+            "text": "列式：追及时间 = 400 ÷ (120−80) = 10 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不要与「再次同在起点 a 相遇」（求各自整圈公倍数 5 和 10/3 分的最小公倍即 10 分，巧合也同为 10 分）混淆概念。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q07",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 7 题",
+      "title": "多人两地先后相遇：合速度反比定距离",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小周、小刘、小华三人的行走速度分别为 40 米/分钟，50 米/分钟，60 米/分钟。小周、小刘两人从 A 地，小华从 B 地同时相向出发，小华遇到小刘后 5 分钟再遇到小周，则 A、B 两地相距（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5000 米"
+            }
+          ],
+          "note": "算错合速度比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "5500 米"
+            }
+          ],
+          "note": "小华先后与小刘、小周走完同一个 AB 全程：合速度比 110:100=11:10 → 相遇时间比 10:11，差 1 份=5 分 → 与小刘相遇用 50 分 → AB=110×50=5500 米。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "6000 米"
+            }
+          ],
+          "note": "时间乘错 60。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6500 米"
+            }
+          ],
+          "note": "估算偏大。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：小华与小刘、小华与小周都是在走同一段 AB 距离！合速度之比反过来就是相遇用时之比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：合速度 v华+刘=110、v华+周=100 → 比例 11:10 → 相遇用时比 10:11，差 1 份=5 分钟 → 华刘相遇用 50 分钟 → AB=110×50=5500 米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：小周速度 40 不是 50，两对合速度分别为 110 和 100。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q08",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 8 题",
+      "title": "三人同向等距追及：置爷爷速度为 0 相对运动",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "清晨，爷爷、爸爸和小磊在同一条笔直跑道上朝同一方向匀速晨跑，某一时刻，爷爷在前，爸爸在中，小磊在后，且三人之间的间距正好相等。跑了 12 分钟后小磊追上了爸爸，又跑了 6 分钟后小磊追上了爷爷，则再过（ ）分钟，爸爸可追上爷爷。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "少加时间或看混。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15"
+            }
+          ],
+          "note": "估偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "以爷爷为参照物（v爷=0）：小磊 12 分追爸爸（距离 1）、18 分追爷爷（距离 2）→ 磊对爷与磊对爸速度比 4:3 → 赋 v磊=4, v爸=1 → 间距 3×12=36 → 爸爸追爷爷总需 36÷1=36 分，还需再过 36−18=18 分钟。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "36 是从最初时刻起算的总分钟，不是「再过」多少分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：三人均未给具体速度且都是相对间距问题，把最前面的爷爷速度设为 0（静止不动），立刻暴露速度比！"
+          }
+        ],
+        [
+          {
+            "text": "列式：追爷爷距离是追爸爸的 2 倍，耗时分别为 18 分与 12 分（1.5 倍），故相对速度比 (v磊−v爷):(v磊−v爸) = 2:1.5 = 4:3。取 v爷=0、v磊=4、v爸=1，初始邻距=(4−1)×12=36 → 爸爸从起点追爷爷总共需 36÷1=36 分钟 → 已经跑了 12+6=18 分钟，还要再跑 36−18=18 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 选项 36 是从开始算起的总时间，审清「又跑了 6 分钟…则再过（）分钟」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q09",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 9 题",
+      "title": "顺逆流求水速+漂流瓶时间",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "长江上游的 A 港与下游 S 港相距 270 千米，一轮船以恒定速度从 A 港到 S 港需 6.75 小时，返回需 9 小时。如果一只漂流瓶从 A 港顺水漂流到 S 港，则需要的时间是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "84 小时"
+            }
+          ],
+          "note": "计算错误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "50 小时"
+            }
+          ],
+          "note": "水速算成 5.4km/h。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "54 小时"
+            }
+          ],
+          "note": "顺流 270÷6.75=40，逆流 270÷9=30 → 水速=(40−30)/2=5km/h → 漂流时间=270÷5=54 小时。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "81 小时"
+            }
+          ],
+          "note": "水速算成 (40−30)/3 等。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：漂流瓶自身没动力，全程速度就是水速；而 v水 = (v顺−v逆)/2。"
+          }
+        ],
+        [
+          {
+            "text": "列式：v顺=270÷6.75=40km/h，v逆=270÷9=30km/h → 水速=(40−30)÷2=5km/h → 漂流时间=270÷5=54 小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：水速等于「顺逆流速度差的一半」，别忘了除以 2（不除 2 得 27 小时）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q10",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 10 题",
+      "title": "猎犬追野兔：步幅×步频求真实速度比",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "猎犬发现在离它 10 米远的前方有一只奔跑着的野兔，马上紧追上去，猎犬的步子大，它跑 5 步的路程，兔子要跑 9 步，但是兔子的动作快，猎犬跑 2 步的时间，兔子却能跑 3 步，问猎犬至少跑多少米才能追上兔子？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "40"
+            }
+          ],
+          "note": "比例凑偏。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "50 只是兔子跑的米数，问的是猎犬跑了多少米。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "设犬 2 步时间=兔 3 步时间=t：犬跑 5 步需 2.5t，兔跑等距 9 步需 3t → 速度比=时间反比 3:2.5=6:5；追及差 1 份=10 米 → 犬跑 6×10=60 米。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "70"
+            }
+          ],
+          "note": "计算多加。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：跑「相同一段距离」（犬 5 步=兔 9 步）比较两者所需时间，速度比即时间反比！"
+          }
+        ],
+        [
+          {
+            "text": "列式：犬 2 步与兔 3 步用时同为 t，则这段同距离中犬用 5/2·t=2.5t，兔用 9/3·t=3t → 速度比 v犬:v兔 = 3:2.5 = 6:5。同时间路程比 6:5，多追 1 份=10 米 → 猎犬需跑 6×10=60 米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：B 选项 50 是兔子跑的路程，题目问的是「猎犬」跑了多少米。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q11",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 11 题",
+      "title": "折返取文件再提速追上：时间差定总时间",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "小王和小李从甲地去往相距 15km 的乙地调研。两人同时出发且速度相同。15 分钟后，小王发现遗漏了重要文件遂立即原路原速返回，小李则继续前行；小王取到文件后提速 20% 追赶小李，在小李到达乙地时刚好追上，假设小王取文件的时间忽略不计，则小李的速度为（ ）km/h。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "少算折返或分钟换小时出错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4.5"
+            }
+          ],
+          "note": "计算失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "小王返甲用时 15+15=30 分钟，随后同跑全程 15km；王:李速度比 6:5 → 时间比 5:6，差 1 份=30 分钟 → 小李全程用 6×0.5h=3h → 速度=15÷3=5km/h。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "6km/h 是小王后半程提速后的速度。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：把小王「走 15 分再折回甲 15 分」共 30 分钟当成迟发：之后两人走的是同一段 15km 全程！"
+          }
+        ],
+        [
+          {
+            "text": "列式：王提速 20% 后速度比 6:5 → 全程用时比 5:6，王少用 30 分钟（0.5 小时），故小李用时=6×0.5=3 小时 → 小李速度=15÷3=5km/h。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：折返一次来回共耽误 15+15=30 分钟（别只按 15 分钟算）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q12",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 12 题",
+      "title": "高铁与动车同端折返相遇：注意问从北京返程算起",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "从广州到北京，坐高铁要 8 个小时，坐动车要 12 个小时，如果高铁和动车同时从广州开往北京，高铁到达北京后立即返回，则与动车相遇需经（ ）小时。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1"
+            }
+          ],
+          "note": "时间算成整体比例。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1.2"
+            }
+          ],
+          "note": "错按从头差值减半。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1.5"
+            }
+          ],
+          "note": "估错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1.6"
+            }
+          ],
+          "note": "赋全程 24：v高=3、v动=2；同端出发初次相遇总耗时=2×24÷(3+2)=9.6 小时；从高铁到北京返回算起 9.6−8=1.6 小时。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同时同端出发，高铁跑到底折返迎面遇上动车，两人合计路程恰好=2 个单程！"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋路程 24，v高=3、v动=2；从出发到相遇共耗时 2×24÷(3+2)=9.6 小时；题问高铁「到达北京后立即返回，与动车相遇需经」=9.6−8=1.6 小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：看选项全在 1–2 小时之间，立刻明白是问从北京返程起算（9.6−8=1.6h），而非出发起算。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q13",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 13 题",
+      "title": "折返开车接力骑行：剔除共停 20 分钟算时间比",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人以相同速度一起骑车从 A 地前往 B 地。同行 1 小时后，两人休息 20 分钟，然后甲继续原速出发，此时乙发现有重要物品未带，原速返回 A 地去取，到达 A 地后立即开车前往 B 地。最终乙比甲提前 12 分钟到达 B 地。已知开车速度是骑行速度的 5 倍，那么甲全程用了多少分钟？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "165"
+            }
+          ],
+          "note": "165 是甲纯粹骑行分钟数，忘了加上途中「休息 20 分钟」。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "175"
+            }
+          ],
+          "note": "把提前 12 分钟减反方向。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "185"
+            }
+          ],
+          "note": "休息 20 分钟共同暂停不管；分歧点起同赴 B：乙往返 A 耽误 120 分却又早到 12 分，即车走全程比骑车全程少用 132 分；车:骑=5:1 → 4 份=132 → 1 份=33 → 甲全程骑 5×33=165 分，加上休息 20 分共 185 分钟。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "195"
+            }
+          ],
+          "note": "多加了 10 分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：把两人一起停下来休息的 20 分钟先剔除，最后再加回；只比「甲骑完整 AB」和「乙开车跑完整 AB」的速度比与用时差。"
+          }
+        ],
+        [
+          {
+            "text": "列式：分歧点是出发骑行 1 小时处，乙回 A 再回此耗时 1+1=2 小时（120 分），之后仍比甲早 12 分钟抵 B，故乙开车跑全程 AB 比甲骑行全程 AB 少用 120+12=132 分钟。速度比 5:1 → 用时比 1:5，4 份=132 → 1 份=33 → 甲骑行 33×5=165 分钟，加上共同休息 20 分钟 = 185 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A 选项 165 是没加休息 20 分钟的最大陷阱！"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q14",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 14 题",
+      "title": "提速 8 与提前 2 小时仍中点相遇：时间压缩 6→4",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人分别从 A、B 两地同时出发，6 小时后在 A、B 两地中点相遇，如果甲每小时多走 8 公里，乙提前 2 小时出发，则甲、乙两人仍在中点相遇，那么 A、B 两地相距多少公里？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "168"
+            }
+          ],
+          "note": "计算偏差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "192"
+            }
+          ],
+          "note": "同出发中点相遇 → 原来 v甲=v乙；乙到中点恒需 6 小时，提前 2 小时发则甲只需 6−2=4 小时到中点；同半程时间比 6:4=3:2 → 速度比 2:3（差 1 份=8）→ 原速 16km/h → AB=2×6×16=192。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "256"
+            }
+          ],
+          "note": "时间按 3 小时算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "304"
+            }
+          ],
+          "note": "算错倍数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：因为乙速度始终不变、走同一半程，乙总用时恒定 6 小时！乙提前 2 小时发，意味甲从出发到中点仅剩 6−2=4 小时。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲跑同一半程从 6 小时缩到 4 小时（时间比 3:2 → 速度比 2:3），提速 8km/h 正好是 1 份 → 甲原速=2×8=16km/h → AB 全长=2×(16×6)=192 公里。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：最后求的是「A、B 两地相距」，别算出半程 96 忘了乘 2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-q15",
+      "type": "example-reveal",
+      "source": "第 5 讲课后作业 · 第 15 题",
+      "title": "三人 360m 环形追及：乙设静止求相对速度差",
+      "isRealQuestion": false,
+      "wrongNotebookEligible": false,
+      "reviewOf": "shuliang-c5-p3-q03",
+      "stem": "甲、乙、丙从长 360 米的圆形跑道上的不同点同时出发，沿顺时针方向匀速跑步。3 分钟后甲追上乙，又过 1 分 30 秒后丙也追上乙，又过 3 分 30 秒后丙追上甲，又过 5 分 30 秒后丙第二次追上乙。问出发时甲在乙身后多少米？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "48"
+            }
+          ],
+          "note": "算错了初始间距。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "84"
+            }
+          ],
+          "note": "以乙为静止点：丙从第 1 次追乙（4.5 分）到第 2 次追乙（13.5 分）耗时 9 分 → v丙乙=360/9=40m/min；第 3 分钟甲=乙，随后丙在 4.5 分追乙、8 分追甲（从 3 分起耗时 1.5 与 5 分=3:10 → v丙乙:v丙甲=10:3 → v丙甲=12）→ v甲乙=40−12=28 → 3×28=84 米。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "108"
+            }
+          ],
+          "note": "追及时间加减错位。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "144"
+            }
+          ],
+          "note": "估大。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：所有过程全绕乙展开，把乙固定设为速度 0！丙连续两次追上乙的时间间隔就是相对绕一圈（360 米）的时间。"
+          }
+        ],
+        [
+          {
+            "text": "列式：第 1 次丙追乙在 t=4.5 分，第 2 次在 3+1.5+3.5+5.5=13.5 分，间隔 9 分 → v丙−v乙=360÷9=40m/min。第 3 分钟时甲恰与乙重合（甲、乙与丙同距！），从第 3 分起：丙再经 1.5 分追上乙、再经 1.5+3.5=5 分追上甲，时间比 1.5:5=3:10 → 速度比 (v丙−v乙):(v丙−v甲)=10:3 → v丙−v甲=12 → v甲−v乙=40−12=28m/min → 初始甲在乙后 28×3=84 米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「又过……」全是增量时间！追甲累计耗时是 1.5+3.5=5 分钟（不是 3.5 分钟）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p5-b4",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本讲作业易错提醒",
+      "content": [
+        [
+          {
+            "text": "步幅×步频题（第 10 题）千万别把 5:9 直接当速度比——先对齐相同时间（或用一步长度比×单位时间步数比）算真实速度比。"
+          }
+        ],
+        [
+          {
+            "text": "顺水漂流瓶的速度「就是水速 v水」，不是船速+水速（第 9 题）。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c5-p5-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第 5 讲课后强化（共 15 题）已完成；接下来继续推进下一讲正课。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第六讲：行程问题（二）",
+          "targetPageId": "shuliang-c6-p1"
+        }
+      ]
+    }
+  ]
+}

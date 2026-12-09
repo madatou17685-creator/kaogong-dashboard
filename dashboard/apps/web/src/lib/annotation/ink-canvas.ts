@@ -54,7 +54,7 @@ export function clientToPixel(
 /** `#rrggbb` → 渲染用 RGB。解析失败回落到强调色，不抛错 */
 export function parseInkColor(hex: string): InkRgb {
   const match = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!match || !match[1]) return { red: 181, green: 72, blue: 37 };
+  if (!match || !match[1]) return { red: 189, green: 60, blue: 47 };
   const value = Number.parseInt(match[1], 16);
   return {
     red: (value >> 16) & 0xff,
@@ -63,8 +63,8 @@ export function parseInkColor(hex: string): InkRgb {
   };
 }
 
-/** 默认墨色 #b54825 */
-export const INK_DEFAULT_RGB: InkRgb = parseInkColor("#b54825");
+/** 默认墨色 #bd3c2f */
+export const INK_DEFAULT_RGB: InkRgb = parseInkColor("#bd3c2f");
 
 /**
  * 只声明用到的 Canvas2D 成员，方便单测注入录制用假 ctx。

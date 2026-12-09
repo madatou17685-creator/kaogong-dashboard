@@ -109,13 +109,39 @@ export function EssayStepWrite({
 
   const wordLimitCapacity = question.wordLimit?.max ?? 1200;
 
-  // 承接从第 2 步一键拼装过来的底稿
+  const [prevAssembled, setPrevAssembled] = useState<string | null | undefined>(
+    assembledFromTemplate,
+  );
+  if (
+    assembledFromTemplate !== prevAssembled &&
+    assembledFromTemplate &&
+    assembledFromTemplate.trim().length > 0
+  ) {
+    setPrevAssembled(assembledFromTemplate);
+    setAnswerText(assembledFromTemplate);
+    setStage("write");
+  } else if (assembledFromTemplate !== prevAssembled) {
+    setPrevAssembled(assembledFromTemplate);
+  }
+
+  const [prevInsertSeq, setPrevInsertSeq] = useState<number | undefined>(
+    externalInsertText?.seq,
+  );
+  if (externalInsertText && externalInsertText.seq !== prevInsertSeq) {
+    setPrevInsertSeq(externalInsertText.seq);
+    const sep = answerText.trim().length > 0 ? "\n" : "";
+    const next = `${answerText}${sep}${externalInsertText.text}`;
+    setAnswerText(next);
+    setStage("write");
+  } else if (!externalInsertText && prevInsertSeq !== undefined) {
+    setPrevInsertSeq(undefined);
+  }
+
+  // 承接从第 2 步一键拼装过来的底稿（仅触发保存与消费回调）
   useEffect(() => {
     if (!assembledFromTemplate || assembledFromTemplate.trim().length === 0) {
       return;
     }
-    setAnswerText(assembledFromTemplate);
-    setStage("write");
     const c = countNonSpaceChars(assembledFromTemplate);
     const g = layoutShenlunText(
       assembledFromTemplate,
@@ -133,23 +159,18 @@ export function EssayStepWrite({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assembledFromTemplate]);
 
-  // 承接右侧素材库抽屉一键插入
+  // 承接右侧素材库抽屉一键插入（仅触发保存与消费回调）
   useEffect(() => {
     if (!externalInsertText) return;
-    setAnswerText((prev) => {
-      const sep = prev.trim().length > 0 ? "\n" : "";
-      const next = `${prev}${sep}${externalInsertText.text}`;
-      const c = countNonSpaceChars(next);
-      const g = layoutShenlunText(next, wordLimitCapacity).occupiedCellCount;
-      ws.scheduleDraftSave({
-        answerText: next,
-        charCount: c,
-        gridCells: g,
-        elapsedSec: elapsedSecRef.current,
-        inputMedium,
-        scaffoldJson: effectiveScaffoldJson,
-      });
-      return next;
+    const c = countNonSpaceChars(answerText);
+    const g = layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
+    ws.scheduleDraftSave({
+      answerText,
+      charCount: c,
+      gridCells: g,
+      elapsedSec: elapsedSecRef.current,
+      inputMedium,
+      scaffoldJson: effectiveScaffoldJson,
     });
     onConsumedInsert();
     // eslint-disable-next-line react-hooks/exhaustive-deps

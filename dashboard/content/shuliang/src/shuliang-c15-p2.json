@@ -1,0 +1,401 @@
+{
+  "id": "shuliang-c15-p2",
+  "nodeId": "shuliang-shuliang-c15-p2",
+  "title": "正弦面积定理：共角与互补角面积比",
+  "subtitle": "第 15 讲 · 15.2 正弦比面积（原稿 pp.165–166）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "很多题目不给高、只给边上的比例和共同/互补夹角。套用正弦面积公式 S=½ab·sinC，只要两角相等或相加 180°，正弦值完全抵消，面积比直接等于「夹角两边长度的乘积比」！"
+      }
+    ],
+    [
+      {
+        "text": "本页覆盖原稿 pp.165–166，含 3 道例题与 2 张扫描原稿。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c15-p2-nav-formula",
+        "label": "正弦面积结论",
+        "targetBlockId": "shuliang-c15-p2-b2"
+      },
+      {
+        "id": "shuliang-c15-p2-nav-q1",
+        "label": "例 1（四边形）",
+        "targetBlockId": "shuliang-c15-p2-q01"
+      },
+      {
+        "id": "shuliang-c15-p2-nav-q2",
+        "label": "例 2（梯形中点）",
+        "targetBlockId": "shuliang-c15-p2-q02"
+      },
+      {
+        "id": "shuliang-c15-p2-nav-q3",
+        "label": "例 3（三边延长）",
+        "targetBlockId": "shuliang-c15-p2-q03"
+      },
+      {
+        "id": "shuliang-c15-p2-nav-pdf",
+        "label": "原稿 pp.165–166",
+        "targetBlockId": "shuliang-c15-p2-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c15-p2-b1",
+      "type": "section-heading",
+      "title": "一、同角或互补角面积乘积比",
+      "subtitle": "不画高、不设未知数，抓准公共角与邻补角"
+    },
+    {
+      "id": "shuliang-c15-p2-b2",
+      "type": "formula",
+      "title": "正弦面积比核心公式",
+      "items": [
+        {
+          "label": "面积通式",
+          "formula": "S_{\\triangle ABC} = \\frac{1}{2} ab\\sin C",
+          "note": "sin(180°−C) = sinC，故相等角或互补角对应的正弦因子可直接约去。"
+        },
+        {
+          "label": "乘积比结论",
+          "formula": "\\angle_1 + \\angle_2 = 180^\\circ \\text{ 或 } \\angle_1 = \\angle_2 \\implies \\frac{S_1}{S_2} = \\frac{a_1 b_1}{a_2 b_2}",
+          "note": "延长三边 k 倍求总面积（例 3）的唯一秒杀通道，记得加上内部原三角形的 1。"
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c15-p2-b3",
+      "type": "key-point",
+      "title": "拆不规则图形的桥接动作",
+      "revealVariant": "list",
+      "points": [
+        {
+          "label": "连线切开",
+          "content": [
+            {
+              "text": "遇到不规则四边形甲和三角形乙（例 2），连一条对角线 AC 把甲拆成两个三角形，立刻用中点等积渡桥。"
+            }
+          ]
+        },
+        {
+          "label": "延长倍数陷阱",
+          "content": [
+            {
+              "text": "「延长 1 倍」= 新延段为原长 1 倍、合原边共 2 倍长！写两边乘积比前先把每段长度标成几倍。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c15-p2-b4",
+      "type": "section-heading",
+      "title": "二、典型例题（3 题）",
+      "subtitle": "例 1–例 3 全覆盖原稿经典考法"
+    },
+    {
+      "id": "shuliang-c15-p2-q01",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.165",
+      "title": "正弦互补/共高比例：四边形按对角线分段比分面积",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如下图，某植物园四边形花圃 ABCD 的面积为 90，EC:AE=5:4，则三角形花圃 BCD 的面积是多少？",
+      "stemMedia": [
+        {
+          "src": "assets/6148b2202ec19eb2cf135e6db1515ba4e8e0c886033076a1d70c41a4f48c2eaf.svg",
+          "alt": "四边形花圃 ABCD，对角线 AC 与 BD 交于 E",
+          "width": 240,
+          "height": 170
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "40"
+            }
+          ],
+          "note": "求成了 △ABD 的面积。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "△BEC 与 △BEA 同高、底比 5:4，△DEC 与 △DEA 同高、底比 5:4，故 S△BCD:S△ABD=5:4，S△BCD=90×5/9=50。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "错按 2:1 分。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "65"
+            }
+          ],
+          "note": "比例加错份数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：对角线交点 E 把 AC 分成 5:4，上下两个三角形分别与 AC 同高，或直接利用互补/相等交角正弦值相等（面积比=两边乘积比）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：S△BCD/S△ABD = (S△BEC+S△DEC)/(S△BEA+S△DEA) = CE/AE = 5/4；总面积 90 占 9 份，△BCD 占 5 份=90×(5/9)=50。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：看清问的是 △BCD（占 5 份），不是 △ABD（占 4 份）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p2-q02",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 pp.165–166",
+      "title": "梯形腰中点分面积 15:7：赋值连接对角线求底比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图 ABCD 是一个梯形，E 是 AD 的中点，直线 CE 把梯形分成甲、乙两部分，其面积之比是 15:7。问上底 AB 与下底 CD 的长度之比是：",
+      "stemMedia": [
+        {
+          "src": "assets/0f73858d3488289bdc30b6ea68c9d3ccf587855b5a7549ab9a3949275a658d81.svg",
+          "alt": "梯形 ABCD 中 E 是 AD 中点，直线 CE 把梯形分成甲、乙两部分",
+          "width": 230,
+          "height": 180
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5:7"
+            }
+          ],
+          "note": "把 15:7 直接减或错分 △AEC。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6:7"
+            }
+          ],
+          "note": "估算失误。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "4:7"
+            }
+          ],
+          "note": "设 S△EDC=7，连 AC 得 S△AEC=7、S△ABC=15−7=8，梯形两三角形共高 → AB:CD=S△ABC:S△ACD=8:(7+7)=4:7。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "3:7"
+            }
+          ],
+          "note": "忘了乘 2（拿 8:14 算成 3:7）。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：不规则四边形 ABCE 没法直接比，连 AC 把甲拆成 △ABC 与 △AEC，利用「E 为 AD 中点 → S△AEC=S△EDC」搭桥。"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋 S乙=S△EDC=7 → S甲=15。因 E 是 AD 中点，等底同高得 S△AEC=S△EDC=7 → S△ABC=15−7=8，而 S△ACD=7+7=14。因为 AB∥CD，△ABC 与 △ACD 等高 → AB:CD=8:14=4:7。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：下底 CD 对应整个 △ACD 面积（7+7=14），不是只有一半 7。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p2-q03",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.166",
+      "title": "正弦互补角秒杀：三角形三边分别延长 1、2、3 倍",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如下图，把三角形 ABC 的三边分别延长 1、2、3 倍，得到一个新的三角形，则新三角形的面积是原三角形 ABC 面积的几倍？",
+      "stemMedia": [
+        {
+          "src": "assets/34f90d877219b4f7f44ec4def44b730220580e5cabf6949e209a52238b0e6657.svg",
+          "alt": "三角形 ABC 三边分别延长 1 倍、2 倍、3 倍形成的新三角形",
+          "width": 230,
+          "height": 210
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "15"
+            }
+          ],
+          "note": "少加了某个补角三角形的倍数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "16"
+            }
+          ],
+          "note": "把其中一边的「延长 k 倍」当成总长 k 倍而非 k+1 倍。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "17"
+            }
+          ],
+          "note": "忘记加上中间原 △ABC 本身的 1 倍。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "「延长 1、2、3 倍」使总边长为原 2、3、4 倍；外围三三角形与原互补角，面积比=夹角两边乘积比：1×3=3、2×4=8、3×2=6，加上本身共 1+3+8+6=18 倍。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：外围扩出 3 个三角形都与原 △ABC 内角互补（sin θ 相等），直接用正弦推论「互补角三角形面积比=夹角两边乘积比」一次秒出。"
+          }
+        ],
+        [
+          {
+            "text": "列式：延长 1、2、3 倍后新边段长分别占原边的 1、2、3 倍，而包含原边在内总长占原边的 2、3、4 倍。三个外围三角形面积分别为原三角形的 1×(2+1)=3 倍、2×(3+1)=8 倍、3×(1+1)=6 倍；合原 △ABC 本身共 1+3+8+6=18 倍。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：注意「延长到 k 倍」与「延长 k 倍」区别（延长 1 倍后总长是 2 倍），且最后别漏加原 △ABC 的「1」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c15-p2-b5",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本页易错点",
+      "content": [
+        [
+          {
+            "text": "例 3（p.166）三边延长 1、2、3 倍分别产出原面积的 3、8、6 倍外围角，千万不要漏加原 △ABC 本身的 1 倍（3+8+6+1=18）！"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c15-p2-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/7fcd58ceb7c0b4ce1ad08b02dead0ddc32ea2ceb5b2e122acae2b4021606fa6f.webp",
+      "alt": "原稿 p.165：正弦互补推论与四边形、梯形例题",
+      "pageNumber": 165,
+      "sourceLabel": "原稿 p.165（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量运算第十五课一平面几何（二\n一面积问题\n结\n乘积比\n论\n2个三角形如果有相同角或者互补角，夹角正弦值相同，则面积比=夹角两边\n例、如下图，某植物园四边形花圃 ABCD的面积为90，EC：AE=5：4，则三角形\n花圃BCD 的面积是多少？\n这道题比较简单，有很多种做法。\nB\nD\nC\n从正弦\n角度上去\n思考。\nA.40\nB.50\nC. 60\nD.65\n解析一\nA BEC与A BEA，以 AC为底，B点为高，则两三角形同高，则面积比=底长\n比=CE： EA=5:4。同理，A DEC与A DEA面积比=5：4，所以A CBD与A ABD 面积比为5：\n知道二者比例和和就能求出二者分别是什么\n从三角形底乘高的角度去思\n4，总面积为90，则两者分别为50和40，所以选择B。考是比较常规的方法。\n解析二\n过C、A分别作BD高，根据三角形相似，可知高比=CE：AE=5：4，\nA BCD 与A ABD共底BD，所以面积比=高比=5：4，总面积为90，则两者分别为50和\n40，所以选择B。\n方法一和方法二，其实本质上都是一种方法，只不过\n角度不一样，选取的同底不一样。\n解析三\nLAEB、L AED、LDEC、LBEC都是相等角或者互补角，所以其sin值相\n互补的三角形正弦值是相等的。\n等，\n所以面积比=夹角两边乘积比，所以A DEC与A DEA面积比=CE： EA-5:4，A DEC 与\nA DEA 面积比=CE：EA=5：4，所以A CBD 与A ABD面积比为5：4，总面积为 90，则两者\n互补角就是两个角的度数加和等于180度。只需要看角\n分别为50和40，所以选择B。\n度和不要求两个角挨在一起，分开相邻都可以。相邻\n互补的两个角拼起来是一条直线，也叫做邻补角。\n如图 ABCD是一个样形，E是 AD 的中点，直线 CE 把棉形分成甲、乙两部分，\n其面积之比是 15：7。问上底 AB与下底 CD 的长度之比是：\n上半部分的图形是不规则\n的，遇到这样的不规则，需\n要把已转化成规则图形，比\n如正方形，矩形，或者三角\n形。\n甲\n乙S=l\n165",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p2-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/508c53a0530798e631275ed7061874554fc4b63c8775b1a299c32eb373619c4f.webp",
+      "alt": "原稿 p.166：三边延长 1/2/3 倍例题与蝴蝶定理引入",
+      "pageNumber": 166,
+      "sourceLabel": "原稿 p.166（第 15 讲 · 平面几何（二））",
+      "ocrText": "数量关系\nA.5:7\nB.6:7\nC.4:7\nD.3:7\n解析\n赋值 SAEDC_7，连接AC，因为E是AD中点，所以S\nAAEC=S\nAEDC=7，所以\n因为是互补角，共用一条边邻边相等，面积就相等。底和高都是相等的，面积相等。\nSAAEC=15-7=8。因为 AB I| CD，所以L BAC=L ACD，且AABC与AACD共边AC，所以\n也可以看成是共高的，条条大路\nSAAEC： SAACD=AB: CD=8：（7+7）=4：7，所以选择C。\n通罗马这种题目比较灵活，用很\n多种角度都可以做出来。\n例\n如下图，把三角形 ABC的三边分别延长 1、2、3倍，得到一个新的三角形，则\n新三角形的面积是原三角形 ABC 面积昀几倍？\n这道题很经典，很容易被多次抄过来考\n存在很多互补角，然后\n延伸出去的点。所以知道\n边长比，就知道面积比。\nA.15\nB. 16\nC.17\n解析\n假设CA、AB、BC 延长线连接点分别为D、E、F。\n首先比较ADAE DAE与AABC面积关系。\n：L DAE+LBAC=180°，两角互补\n•• sin L DAE=sin L BAC\n•• SADAE:S\nAABC=\nCAXAB - NA ✕ AE\n=1x3=3倍。\nCAxAB\nD. 18\n通过互补角可以直接得到三对面积关\n系，然后再把这三个三角形加起来，算\n出和AABC面积关系\n同理，SABEF：SAABC•\nABxBC\nBEXB -NE✕EC-2x4-8信： S.cm: S.Aae \".\nCFxCD\nCB×CA\nCD\nCEXCA\n=3x2=6倍。\nCB\n：新三角形DEF 面积是原三角形 ABC面积1+3+8+6=18倍，选择D。\n蝴蝶定理\n这个技巧非常好用，很多时\n候可以帮助快速找到一个题\n目的破题点。\nS3\n166",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c15-p2-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一页是省考几何面积压轴利器「梯形蝴蝶 1:2:2:4」：对角一连，四块比例秒出。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "下一节：蝴蝶定理",
+          "targetPageId": "shuliang-c15-p3"
+        }
+      ]
+    }
+  ]
+}

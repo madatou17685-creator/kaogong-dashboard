@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RotateCcw, Search, X } from "lucide-react";
@@ -83,10 +83,12 @@ export function KeypointFilterBar({
 }) {
   const router = useRouter();
   const [keyword, setKeyword] = useState(filters.q);
+  const [prevFilterQ, setPrevFilterQ] = useState(filters.q);
 
-  useEffect(() => {
+  if (prevFilterQ !== filters.q) {
+    setPrevFilterQ(filters.q);
     setKeyword(filters.q);
-  }, [filters.q]);
+  }
 
   const base = {
     sort,

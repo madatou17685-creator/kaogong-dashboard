@@ -36,7 +36,7 @@ export function NextActionCard({
     <section
       data-learning-next-action
       className={cn(
-        "group relative overflow-hidden rounded-card border-2 border-line-strong bg-today-surface p-6 shadow-[6px_6px_0_var(--riso-coral)] transition-[box-shadow,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        "riso-card-active group relative overflow-hidden p-6 transition-[box-shadow,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         className,
       )}
     >

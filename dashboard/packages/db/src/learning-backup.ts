@@ -184,7 +184,11 @@ export function importAllLearningData(
            last_visited_at, methods_read_at, mastered_at
          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(course_key, lesson_id) DO UPDATE SET
-           status = excluded.status,
+           status = CASE
+             WHEN lesson_progress.status = 'mastered' OR excluded.status = 'mastered' THEN 'mastered'
+             WHEN lesson_progress.status = 'methods_read' OR excluded.status = 'methods_read' THEN 'methods_read'
+             ELSE 'unstarted'
+           END,
            read_percent = MAX(lesson_progress.read_percent, excluded.read_percent),
            bookmarked = MAX(lesson_progress.bookmarked, excluded.bookmarked),
            last_visited_at = COALESCE(excluded.last_visited_at, lesson_progress.last_visited_at),
