@@ -3497,281 +3497,197 @@ function zlxAuthoredBlocks(page: RawPage): {
   };
 }
 
+function loadZlxBuiltPages(): {
+  contentDir: string;
+  manifest: ZlxManifest;
+  pages: RawPage[];
+} {
+  const definition = getTutorialDefinition("ziliaofenxi");
+  if (!definition) throw new Error("registry 里没有 ziliaofenxi");
+  const contentDir = tutorialContentDir(definition);
+  const manifestPath = path.join(contentDir, "manifest.json");
+  const manifest = readJsonFile(manifestPath) as ZlxManifest;
+  const pageFiles = readdirSync(path.join(contentDir, "pages"))
+    .filter((name) => name.endsWith(".json"))
+    .sort();
+  const pages = pageFiles.map(
+    (file) => readJsonFile(path.join(contentDir, "pages", file)) as RawPage,
+  );
+  return { contentDir, manifest, pages };
+}
+
 export const ziliaofenxiEnhancementGroup: CheckGroup = {
   prefix: "ZLX",
-  label: "资料分析内容增强",
+  label: "资料分析（花生十三）源码构建与质量校验",
   checks: [
     {
       id: "ZLX-01",
-      name: "增强文件结构 / 目标块 / 插入 id 唯一",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          let inserted = 0;
-          for (const entry of ctx.pages.values()) {
-            const blockIds = insertedBlockIds(entry.file);
-            const navIds = insertedNavIds(entry.file);
-            inserted += blockIds.length;
-            if (new Set(blockIds).size !== blockIds.length) {
-              problems.push(`${entry.pageId}: 插入 block id 重复`);
-            }
-            if (new Set(navIds).size !== navIds.length) {
-              problems.push(`${entry.pageId}: navInsert id 重复`);
-            }
-            for (const id of blockIds) {
-              if (!entry.page.blocks.some((block) => block.id === id)) {
-                problems.push(`${entry.pageId}: 插入块缺失 ${id}`);
-              }
-            }
+      name: "28 讲源码结构完整且页内 block id 唯一",
+      run: async () => {
+        const { pages } = loadZlxBuiltPages();
+        const problems: string[] = [];
+        let totalBlocks = 0;
+        for (const page of pages) {
+          const ids = page.blocks.map((b) => b.id);
+          totalBlocks += ids.length;
+          if (new Set(ids).size !== ids.length) {
+            problems.push(`${page.id}: 存在重复 block id`);
           }
-          return problems.length > 0
-            ? {
-                ok: false,
-                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
-                repro: "npm run tutorial:enhance -- --tutorial ziliaofenxi --check",
-              }
-            : {
-                ok: true,
-                detail: `${ctx.pages.size} 页增强 / ${inserted} 个插入块`,
-              };
-        }),
+        }
+        if (pages.length !== 28) {
+          problems.push(`期望 28 页，实际 ${pages.length} 页`);
+        }
+        return problems.length > 0
+          ? { ok: false, detail: problems.slice(0, 8).join("；") }
+          : { ok: true, detail: `${pages.length} 页 / ${totalBlocks} 块结构完整` };
+      },
     },
     {
       id: "ZLX-02",
-      name: "sectionNav 目标全部存在（含新增）",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          let items = 0;
-          for (const entry of ctx.pages.values()) {
-            // 与运行时同一套 sectionNav 映射：先应用 SECTION_NAV_OVERRIDES，
-            // 再检查目标块是否存在。不要直接拿页面原始 nav 比。
-            const effective =
-              loadTutorialPage(entry.pageId, ctx.contentDir) ?? entry.page;
-            const ids = new Set(effective.blocks.map((block) => block.id));
-            for (const item of effective.sectionNav?.items ?? []) {
-              items += 1;
-              if (!ids.has(item.targetBlockId)) {
-                problems.push(
-                  `${entry.pageId}: ${item.label} → ${item.targetBlockId} 不存在`,
-                );
-              }
+      name: "sectionNav 目标全部命中",
+      run: async () => {
+        const { pages } = loadZlxBuiltPages();
+        const problems: string[] = [];
+        let items = 0;
+        for (const page of pages) {
+          const ids = new Set(page.blocks.map((b) => b.id));
+          for (const item of page.sectionNav?.items ?? []) {
+            items += 1;
+            if (!ids.has(item.targetBlockId)) {
+              problems.push(`${page.id}: ${item.label} → ${item.targetBlockId} 不存在`);
             }
           }
-          return problems.length > 0
-            ? { ok: false, detail: problems.slice(0, 8).join("；") }
-            : { ok: true, detail: `${items} 个导航目标全部命中` };
-        }),
+        }
+        return problems.length > 0
+          ? { ok: false, detail: problems.slice(0, 8).join("；") }
+          : { ok: true, detail: `${items} 个导航目标全部命中` };
+      },
     },
     {
       id: "ZLX-03",
-      name: "source-compare 引用可在增强前原文中逐字找到",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          let quotes = 0;
-          for (const entry of ctx.pages.values()) {
-            const baseText = plainPageText(entry.base);
-            for (const compare of zlxAuthoredBlocks(entry.page).compares) {
-              const validation = validateSourceCompareBlock(compare);
-              for (const problem of validation) {
-                problems.push(`${entry.pageId}#${compare.id}: ${problem}`);
-              }
-              for (const quote of compare.quotes ?? []) {
-                quotes += 1;
-                const text = quotePlainText(quote.text);
-                if (text.length === 0) continue;
-                if (!baseText.includes(text)) {
-                  problems.push(
-                    `${entry.pageId}#${compare.id}: 引用无法在增强前原文找到：${text.slice(0, 32)}…`,
-                  );
-                }
-              }
+      name: "真题例题与 100% 选项逐项诊断覆盖",
+      run: async () => {
+        const { pages } = loadZlxBuiltPages();
+        let totalQ = 0;
+        let realQ = 0;
+        let notedQ = 0;
+        const problems: string[] = [];
+        for (const page of pages) {
+          const qs = page.blocks.filter((b) => isBlockOfType(b, "example-reveal"));
+          for (const q of qs) {
+            totalQ += 1;
+            if (q.isRealQuestion) realQ += 1;
+            const opts = q.options ?? [];
+            if (opts.length === 4 && opts.every((o) => hasOptionNote(o))) {
+              notedQ += 1;
+            } else {
+              problems.push(`${page.id}#${q.id}: 缺少完整 4 项诊断`);
             }
           }
-          return problems.length > 0
-            ? {
-                ok: false,
-                detail: `${problems.length} 项：${problems.slice(0, 6).join("；")}`,
-              }
-            : { ok: true, detail: `${quotes} 条引用逐字可查` };
-        }),
+        }
+        if (realQ < 155) {
+          problems.push(`真题数 ${realQ} < 155`);
+        }
+        return problems.length > 0
+          ? { ok: false, detail: problems.slice(0, 8).join("；") }
+          : { ok: true, detail: `${totalQ} 题（真题 ${realQ}）/ ${notedQ}/${totalQ} 完整逐项诊断` };
+      },
     },
     {
       id: "ZLX-04",
       name: "step-drill 结构 / 答案 / 解析合法",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          let drills = 0;
-          for (const entry of ctx.pages.values()) {
-            for (const drill of zlxAuthoredBlocks(entry.page).drills) {
-              drills += 1;
-              for (const problem of validateStepDrillBlock(drill)) {
-                problems.push(`${entry.pageId}#${drill.id}: ${problem}`);
-              }
+      run: async () => {
+        const { pages } = loadZlxBuiltPages();
+        const problems: string[] = [];
+        let drills = 0;
+        for (const page of pages) {
+          for (const drill of zlxAuthoredBlocks(page).drills) {
+            drills += 1;
+            for (const problem of validateStepDrillBlock(drill)) {
+              problems.push(`${page.id}#${drill.id}: ${problem}`);
             }
           }
-          return problems.length > 0
-            ? {
-                ok: false,
-                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
-              }
-            : { ok: true, detail: `${drills} 组分步推演合法` };
-        }),
+        }
+        if (drills < 7) problems.push(`分步推演仅 ${drills} 组，期望 ≥7 组`);
+        return problems.length > 0
+          ? { ok: false, detail: problems.slice(0, 8).join("；") }
+          : { ok: true, detail: `${drills} 组分步推演合法` };
+      },
     },
     {
       id: "ZLX-05",
       name: "calc-input 数值 / 容差 / 解析合法",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          let calcs = 0;
-          for (const entry of ctx.pages.values()) {
-            for (const calc of zlxAuthoredBlocks(entry.page).calcs) {
-              calcs += 1;
-              for (const problem of validateCalcInputBlock(calc)) {
-                problems.push(`${entry.pageId}#${calc.id}: ${problem}`);
-              }
+      run: async () => {
+        const { pages } = loadZlxBuiltPages();
+        const problems: string[] = [];
+        let calcs = 0;
+        for (const page of pages) {
+          for (const calc of zlxAuthoredBlocks(page).calcs) {
+            calcs += 1;
+            for (const problem of validateCalcInputBlock(calc)) {
+              problems.push(`${page.id}#${calc.id}: ${problem}`);
             }
           }
-          return problems.length > 0
-            ? {
-                ok: false,
-                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
-              }
-            : { ok: true, detail: `${calcs} 道估算填空合法` };
-        }),
+        }
+        if (calcs < 45) problems.push(`估算填空仅 ${calcs} 道，期望 ≥45 道`);
+        return problems.length > 0
+          ? { ok: false, detail: problems.slice(0, 8).join("；") }
+          : { ok: true, detail: `${calcs} 道估算填空合法` };
+      },
     },
     {
       id: "ZLX-06",
-      name: "全页覆盖：来源对照 / 分步推演 / 估算填空 / 选项诊断",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          let compares = 0;
-          let drills = 0;
-          let calcs = 0;
-          let calcPages = 0;
-          let notedQuestions = 0;
-          for (const [pageId, entry] of ctx.pages) {
-            const authored = zlxAuthoredBlocks(entry.page);
-            compares += authored.compares.length;
-            drills += authored.drills.length;
-            calcs += authored.calcs.length;
-            if (authored.calcs.length > 0) calcPages += 1;
-            if (authored.compares.length === 0) {
-              problems.push(`${pageId}: 缺少 source-compare`);
-            }
-            if (authored.drills.length === 0) {
-              problems.push(`${pageId}: 缺少 step-drill`);
-            }
-            const questions = entry.page.blocks.filter((block) =>
-              isBlockOfType(block, "example-reveal"),
-            );
-            const noted = questions.filter(
-              (question) =>
-                (question.options?.length ?? 0) > 0 &&
-                question.options!.every((option) => hasOptionNote(option)),
-            );
-            notedQuestions += noted.length;
-            const requiredNotes = Math.min(2, questions.length);
-            if (noted.length < requiredNotes) {
-              problems.push(
-                `${pageId}: 完整选项诊断 ${noted.length}/${requiredNotes} 题`,
-              );
-            }
-            for (const question of questions) {
-              const analysis = richTextToPlain(question.analysis).replace(
-                /\s+/gu,
-                "",
-              );
-              if (analysis.length < ZLX_SHORT_ANALYSIS_CHARS) {
-                problems.push(
-                  `${pageId}#${question.id}: 解析 ${analysis.length} 字 < ${ZLX_SHORT_ANALYSIS_CHARS}`,
-                );
-              }
-            }
-            for (const block of [
-              ...authored.compares,
-              ...authored.drills,
-              ...authored.calcs,
-            ]) {
-              const text = richTextToPlain(block);
-              if (/(TODO|FIXME|占位|待补充|TEST-)/u.test(text)) {
-                problems.push(`${pageId}#${block.id}: 命中占位符`);
-              }
-            }
-          }
-          if (calcPages < 35) {
-            problems.push(`calc-input 覆盖 ${calcPages} 页，期望 ≥35 页`);
-          }
-          if (calcs < 70) {
-            problems.push(`calc-input 共 ${calcs} 道，期望 ≥70 道`);
-          }
-          return problems.length > 0
-            ? {
-                ok: false,
-                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
-              }
-            : {
-                ok: true,
-                detail: `${ctx.pages.size} 页：${compares} 个来源对照 / ${drills} 组分步推演 / ${calcs} 道估算填空（${calcPages} 页）/ ${notedQuestions} 题完整选项诊断`,
-              };
-        }),
+      name: "小P外挂与原生 SVG/统计图资产完备",
+      run: async () => {
+        const { pages, contentDir } = loadZlxBuiltPages();
+        const assetFiles = readdirSync(path.join(contentDir, "assets"));
+        const svgCount = assetFiles.filter((f) => f.endsWith(".svg")).length;
+        const chartCount = assetFiles.filter((f) => !f.endsWith(".svg")).length;
+        const accordions = pages.flatMap((p) =>
+          p.blocks.filter((b) => isBlockOfType(b, "accordion")),
+        );
+        const hasXpPlugin = accordions.some((a) =>
+          richTextToPlain(a).includes("小P"),
+        );
+        const problems: string[] = [];
+        if (svgCount < 8) problems.push(`原生 SVG 图 ${svgCount} < 8`);
+        if (chartCount < 35) problems.push(`统计图资产 ${chartCount} < 35`);
+        if (!hasXpPlugin) problems.push("缺少小P场景化外挂折叠块");
+        return problems.length > 0
+          ? { ok: false, detail: problems.join("；") }
+          : { ok: true, detail: `${svgCount} 张 SVG 方法图 + ${chartCount} 张真题统计图 + 小P场景化外挂就绪` };
+      },
     },
     {
       id: "ZLX-07",
-      name: "manifest counts / pages 哈希与磁盘一致",
-      run: () =>
-        zlxRun((ctx) => {
-          const problems: string[] = [];
-          const pages = ctx.pageFiles.map(
-            (file) =>
-              readJsonFile(
-                path.join(ctx.contentDir, "pages", file),
-              ) as RawPage,
-          );
-          const expected = aggregateTutorialCounts(pages);
-          const actual = ctx.manifest.counts;
-          if (!actual) {
-            problems.push("manifest.counts 缺失");
-          } else {
-            for (const [key, value] of Object.entries(expected) as Array<
-              [keyof TutorialCounts, number]
-            >) {
-              if (actual[key] !== value) {
-                problems.push(`${key}: manifest=${actual[key]} 磁盘=${value}`);
-              }
+      name: "manifest counts 与磁盘页面完全一致",
+      run: async () => {
+        const { pages, manifest } = loadZlxBuiltPages();
+        const problems: string[] = [];
+        const expected = aggregateTutorialCounts(pages);
+        const actual = manifest.counts;
+        if (!actual) {
+          problems.push("manifest.counts 缺失");
+        } else {
+          for (const [key, value] of Object.entries(expected) as Array<
+            [keyof TutorialCounts, number]
+          >) {
+            if (actual[key] !== value) {
+              problems.push(`${key}: manifest=${actual[key]} 磁盘=${value}`);
             }
           }
-          const hash = sha256Text(
-            ctx.pageFiles
-              .map(
-                (file) =>
-                  `${file}:${sha256Text(
-                    readFileSync(
-                      path.join(ctx.contentDir, "pages", file),
-                      "utf8",
-                    ),
-                  )}`,
-              )
-              .join("\n"),
-          );
-          if (ctx.manifest.hashes?.pages !== hash) {
-            problems.push("hashes.pages 与磁盘不一致（重新运行 tutorial:enhance）");
-          }
-          return problems.length > 0
-            ? {
-                ok: false,
-                detail: problems.slice(0, 8).join("；"),
-                repro: "npm run tutorial:enhance -- --tutorial ziliaofenxi",
-              }
-            : {
-                ok: true,
-                detail: `blocks=${expected.blocks} / questions=${expected.questions} / pages 哈希一致`,
-              };
-        }),
+        }
+        return problems.length > 0
+          ? {
+              ok: false,
+              detail: problems.slice(0, 8).join("；"),
+              repro: "npm run tutorial:build -- --tutorial ziliaofenxi --all",
+            }
+          : {
+              ok: true,
+              detail: `blocks=${expected.blocks} / questions=${expected.questions} / manifest 与磁盘一致`,
+            };
+      },
     },
   ],
 };

@@ -82,28 +82,7 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
   },
 };
 
-/** 章节 key → 该章真实首页 pageId（避免生成不存在的 -p1 或无后缀路由） */
-const ZILIAOFENXI_CHAPTER_PAGE: Record<string, string> = {
-  "ziliaofenxi-c2": "ziliaofenxi-c2",
-  "ziliaofenxi-c3": "ziliaofenxi-c3-p1",
-  "ziliaofenxi-c4": "ziliaofenxi-c4-p1",
-  "ziliaofenxi-c5": "ziliaofenxi-c5-p1",
-  "ziliaofenxi-c6": "ziliaofenxi-c6",
-  "ziliaofenxi-c7": "ziliaofenxi-c7-p1",
-  "ziliaofenxi-c9": "ziliaofenxi-c9",
-  "ziliaofenxi-c11": "ziliaofenxi-c11-p1",
-  "ziliaofenxi-c14": "ziliaofenxi-c14",
-  "ziliaofenxi-c15": "ziliaofenxi-c15-p1",
-  "ziliaofenxi-c16": "ziliaofenxi-c16-p1",
-  "ziliaofenxi-c17": "ziliaofenxi-c17",
-  "ziliaofenxi-c18": "ziliaofenxi-c18",
-  "ziliaofenxi-c19": "ziliaofenxi-c19-p1",
-};
-
 function normalizePageId(courseKey: string, rawKey: string): string {
-  if (courseKey === "ziliaofenxi") {
-    return ZILIAOFENXI_CHAPTER_PAGE[rawKey] ?? rawKey;
-  }
   if (
     (courseKey === "xingshi" || courseKey === "lunzheng") &&
     !/-p\d+$/u.test(rawKey)

@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const BUILDERS: Record<string, string> = {
+  ziliaofenxi: "build-ziliaofenxi.ts",
   yanyu: "build-yanyu.ts",
   xingshi: "build-xingshi.ts",
   lunzheng: "build-lunzheng.ts",
@@ -34,6 +35,7 @@ function printUsage(): void {
     [
       "用法：npm run tutorial:build -- --tutorial <key> [--all | --page <id>] [--dry-run]",
       "",
+      "  ziliaofenxi     资料分析（花生十三）（28 讲）",
       "  yanyu           张弓言语十二箭（29 页）",
       "  xingshi         形式逻辑（薛睿）（34 页）",
       "  lunzheng        论证逻辑（薛睿）（78 页）",

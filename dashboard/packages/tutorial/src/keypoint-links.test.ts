@@ -30,7 +30,16 @@ test("resolveModuleTutorialLink 覆盖全部主要模块且不误标", () => {
 
 test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {
   const cases: Array<[string, string, string]> = [
-    ["资料分析 > 增长率 > 混合增长率", "ziliaofenxi", "ziliaofenxi-c16-p1"],
+    ["资料分析 > 增长率 > 混合增长率", "ziliaofenxi", "zlx-c5-p1"],
+    ["资料分析 > 基期与现期 > 基期和差", "ziliaofenxi", "zlx-c3-p1"],
+    ["资料分析 > 基期与现期 > 间隔基期", "ziliaofenxi", "zlx-c3-p1"],
+    ["资料分析 > 增长量 > 年均增长量", "ziliaofenxi", "zlx-c7-p3"],
+    ["资料分析 > 增长率 > 年均增长率", "ziliaofenxi", "zlx-c7-p4"],
+    ["资料分析 > 比重问题 > 基期比重", "ziliaofenxi", "zlx-c4-p2"],
+    ["资料分析 > 比重问题 > 两期比重", "ziliaofenxi", "zlx-c4-p3"],
+    ["资料分析 > 平均数问题 > 现期平均数", "ziliaofenxi", "zlx-c7-p1"],
+    ["资料分析 > 倍数与比值相关 > 基期倍数", "ziliaofenxi", "zlx-c7-p2"],
+    ["资料分析 > 综合分析", "ziliaofenxi", "zlx-c8-p1"],
     ["言语理解与表达 > 片段阅读 > 中心理解题 > 关联词-转折", "yanyu", "yanyu-c4-p1"],
     ["判断推理 > 图形推理 > 位置规律 > 位置规律-旋转", "tuxing", "tuxing-c1-p6"],
     ["判断推理 > 逻辑判断 > 翻译推理", "xingshi", "xingshi-c2-p1"],

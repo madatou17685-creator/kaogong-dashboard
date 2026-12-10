@@ -86,14 +86,14 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
   readonly RecognitionCategory[]
 > = {
   ziliaofenxi: [
-    { key: "zlx-basic", label: "基本概念与基期/现期", hint: "基期、现期、增长量、增长率定义与直接读取" },
-    { key: "zlx-reading", label: "数据分析与材料定位", hint: "表格/折线/柱图速找主体与同比环比陷阱" },
-    { key: "zlx-scale", label: "放缩运算与误差控制", hint: "凑整放缩、乘除保留有效位与误差方向判定" },
-    { key: "zlx-fast", label: "快速估算（截位/百化分）", hint: "直除截位、百化分、化除为乘（|r|≤5%）" },
-    { key: "zlx-growth-split", label: "增速累积与间隔/年均", hint: "间隔增长率、跨期合成与年均增速拆分" },
-    { key: "zlx-level", label: "拉平增长率与混合增速", hint: "部分增速合成整体增速、居中偏大原则" },
-    { key: "zlx-mix-ratio", label: "混合定量与两期比重/平均", hint: "两期比重差值/升降、平均数增长率与倍数" },
-    { key: "zlx-compare", label: "分式比较大小", hint: "量级对齐、差分法/化同法比较两分式大小" },
+    { key: "zlx-speedcalc", label: "速算策略与误差控制", hint: "尾数/高位叠加、小分互换、拆分放缩、化除为乘、假设分配与 415 份数法" },
+    { key: "zlx-ab", label: "AB 类：基期与现期/后期", hint: "一般基期、间隔基期、基期和差、假设增量/增速/实际增速求后期" },
+    { key: "zlx-x", label: "X 类：增长量与增量比较", hint: "一般增长量、两期增量比、总增量求和、大大则大与追及问题" },
+    { key: "zlx-r", label: "R 类：一般·间隔·比值·乘积增长率", hint: "一般 R、间隔 R 正逆运用、比值增长率与乘积增长率" },
+    { key: "zlx-prop", label: "比重类：单期·基期·隔级·两期比重", hint: "现期比重、饼状图、基期/隔级比重、比重趋势与比重差/比值差" },
+    { key: "zlx-salt", label: "盐水类：混合增长率与混合思维", hint: "三排序、已知三 R 求量之比、已知二 R 与量之比求第三 R" },
+    { key: "zlx-compare", label: "比较类：比值与替代比较", hint: "趋势法/双线法/王者荣耀/差分/基准线，以及五大高频替代比较" },
+    { key: "zlx-avg-cagr", label: "平均·倍数与年均类", hint: "现期/基期平均数与倍数、基期环比、年均增量前推与年均增速格尺法" },
   ],
   yanyu: [
     { key: "yy-center", label: "中心理解（找重点与脉络）", hint: "总分/分总结构、主体词与主旨句同义替换" },
@@ -230,23 +230,23 @@ export function resolveRecognitionCategory(input: {
 
   switch (courseKey) {
     case "ziliaofenxi": {
-      if (ch.includes("第一课") || ch.includes("基本概念"))
-        return findCategory(courseKey, "zlx-basic");
-      if (ch.includes("第二课") || ch.includes("数据分析"))
-        return findCategory(courseKey, "zlx-reading");
-      if (ch.includes("第三课") || ch.includes("放缩"))
-        return findCategory(courseKey, "zlx-scale");
-      if (ch.includes("第四课") || ch.includes("快速估算"))
-        return findCategory(courseKey, "zlx-fast");
-      if (ch.includes("第五课") || ch.includes("累积与拆分"))
-        return findCategory(courseKey, "zlx-growth-split");
-      if (ch.includes("第六课") || ch.includes("拉平") || ch.includes("拉长"))
-        return findCategory(courseKey, "zlx-level");
-      if (ch.includes("第七课") || ch.includes("混合定量"))
-        return findCategory(courseKey, "zlx-mix-ratio");
-      if (ch.includes("第八课") || ch.includes("分式比较"))
+      if (lessonId.startsWith("zlx-c2-") || ch.includes("速算"))
+        return findCategory(courseKey, "zlx-speedcalc");
+      if (lessonId === "zlx-c3-p3" || lessonId === "zlx-c6-p2")
+        return findCategory(courseKey, "zlx-x");
+      if (lessonId === "zlx-c3-p4" || lessonId === "zlx-c3-p5")
+        return findCategory(courseKey, "zlx-r");
+      if (lessonId.startsWith("zlx-c3-") || ch.includes("ABRX"))
+        return findCategory(courseKey, "zlx-ab");
+      if (lessonId.startsWith("zlx-c4-") || ch.includes("比重"))
+        return findCategory(courseKey, "zlx-prop");
+      if (lessonId.startsWith("zlx-c5-") || ch.includes("盐水"))
+        return findCategory(courseKey, "zlx-salt");
+      if (lessonId.startsWith("zlx-c6-") || ch.includes("比较"))
         return findCategory(courseKey, "zlx-compare");
-      return findCategory(courseKey, "zlx-basic");
+      if (lessonId.startsWith("zlx-c7-") || ch.includes("平均倍数"))
+        return findCategory(courseKey, "zlx-avg-cagr");
+      return findCategory(courseKey, "zlx-ab");
     }
 
     case "yanyu": {

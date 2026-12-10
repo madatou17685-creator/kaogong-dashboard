@@ -993,22 +993,22 @@ export function SuansuanHome({
           资料分析教程
         </Link>
         <Link
-          href="/tutorials/ziliaofenxi/ziliaofenxi-c7-p1"
+          href="/tutorials/ziliaofenxi/zlx-c2-p4"
           className="tap-control inline-flex items-center hover:text-ink"
         >
-          4.1 化除为乘
+          2.4 化除为乘·假设分配·415
         </Link>
         <Link
-          href="/tutorials/ziliaofenxi/ziliaofenxi-c7-p3"
+          href="/tutorials/ziliaofenxi/zlx-c2-p2"
           className="tap-control inline-flex items-center hover:text-ink"
         >
-          4.3 百化分
+          2.2 小分互换·乘法拆分
         </Link>
         <Link
-          href="/tutorials/ziliaofenxi/ziliaofenxi-c3-p2"
+          href="/tutorials/ziliaofenxi/zlx-c2-p3"
           className="tap-control inline-flex items-center hover:text-ink"
         >
-          2.2 截位调整
+          2.3 除法拆分·放缩与误差
         </Link>
         <Link href="/tutorials" className="tap-control inline-flex items-center hover:text-ink">
           返回教程列表

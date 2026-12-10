@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -21,8 +22,11 @@ const DASHBOARD_ROOT = path.resolve(
 );
 const SCRIPT = path.join(DASHBOARD_ROOT, "scripts", "audit-ziliaofenxi-source.ts");
 const REAL_CONTENT = path.join(DASHBOARD_ROOT, "content", "ziliaofenxi");
+const HAS_LEGACY_XIAOP = existsSync(
+  path.join(REAL_CONTENT, "pages", "ziliaofenxi-c7-p3.json"),
+);
 
-test("--emit-patches 不覆盖审计 CSV（内容与 mtime 不变）", () => {
+test("--emit-patches 不覆盖审计 CSV（内容与 mtime 不变）", { skip: !HAS_LEGACY_XIAOP }, () => {
   const root = mkdtempSync(path.join(tmpdir(), "kg-audit-emit-"));
   try {
     const contentRoot = path.join(root, "content");
