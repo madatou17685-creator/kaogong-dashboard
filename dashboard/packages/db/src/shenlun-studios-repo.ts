@@ -133,6 +133,7 @@ export function upsertShenlunEssayAsset(
          id, kind, title, theme, payload_json, created_at, updated_at
        ) VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET
+         kind = excluded.kind,
          title = excluded.title,
          theme = excluded.theme,
          payload_json = excluded.payload_json,

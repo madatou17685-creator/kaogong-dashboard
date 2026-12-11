@@ -41,7 +41,7 @@ export function EssayAnatomyViewer({
               {block.title}
             </h3>
           </div>
-          <span className="rounded-[4px] border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted">
+          <span className="rounded-control border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted">
             {block.themeTypeLabel}
           </span>
         </div>
@@ -78,7 +78,7 @@ export function EssayAnatomyViewer({
       </div>
 
       <div className="space-y-3 px-4 py-4">
-        <div className="rounded-card border border-line bg-canvas/60 px-4 py-4">
+        <div className="rounded-card border border-line bg-surface-2 px-4 py-4">
           <h4 className="mb-3 text-center font-display text-base font-semibold text-ink">
             {block.essayTitle}
           </h4>

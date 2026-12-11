@@ -22,6 +22,7 @@ export function exportAllLearningData(db: DatabaseSync): Record<string, unknown>
     suansuanState: exportTableIfPresent(db, "suansuan_state"),
     shenlunAttempts: exportTableIfPresent(db, "shenlun_attempts"),
     shenlunReviews: exportTableIfPresent(db, "shenlun_reviews"),
+    shenlunAiFeedback: exportTableIfPresent(db, "shenlun_ai_feedback"),
     shenlunAnnotations: exportTableIfPresent(db, "shenlun_annotations"),
     shenlunPaperSessions: exportTableIfPresent(db, "shenlun_paper_sessions"),
     shenlunPrefs: exportTableIfPresent(db, "shenlun_prefs"),
@@ -70,6 +71,7 @@ export interface LearningBackupImportResult {
     suansuanState: number;
     shenlunAttempts: number;
     shenlunReviews: number;
+    shenlunAiFeedback: number;
     shenlunAnnotations: number;
     shenlunPaperSessions: number;
     shenlunPrefs: number;
@@ -139,6 +141,7 @@ export function importAllLearningData(
     suansuanState: 0,
     shenlunAttempts: 0,
     shenlunReviews: 0,
+    shenlunAiFeedback: 0,
     shenlunAnnotations: 0,
     shenlunPaperSessions: 0,
     shenlunPrefs: 0,
@@ -563,6 +566,54 @@ export function importAllLearningData(
           asBackupInt(row.updated_at, Date.now()),
         );
         imported.shenlunReviews += 1;
+      }
+    }
+
+    if (
+      Array.isArray(payload.shenlunAiFeedback) &&
+      hasTable(db, "shenlun_ai_feedback")
+    ) {
+      const hasAttemptStmt = db.prepare(
+        `SELECT 1 AS hit FROM shenlun_attempts WHERE id = ? LIMIT 1`,
+      );
+      const stmt = db.prepare(
+        `INSERT INTO shenlun_ai_feedback (
+           attempt_id, question_key, style, raw_text, estimated_score,
+           tier, summary, top_actions_json, parsed_json, updated_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(attempt_id) DO UPDATE SET
+           question_key = excluded.question_key,
+           style = excluded.style,
+           raw_text = excluded.raw_text,
+           estimated_score = excluded.estimated_score,
+           tier = excluded.tier,
+           summary = excluded.summary,
+           top_actions_json = excluded.top_actions_json,
+           parsed_json = excluded.parsed_json,
+           updated_at = excluded.updated_at`,
+      );
+      for (const raw of payload.shenlunAiFeedback) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const attemptId = asBackupString(row.attempt_id);
+        const questionKey = asBackupString(row.question_key);
+        const rawText = typeof row.raw_text === "string" ? row.raw_text : null;
+        if (!attemptId || !questionKey || rawText === null) continue;
+        if (!hasAttemptStmt.get(attemptId)) continue;
+        const style = row.style === "upgrade" ? "upgrade" : "standard";
+        stmt.run(
+          attemptId,
+          questionKey,
+          style,
+          rawText,
+          asBackupNullableNumber(row.estimated_score),
+          asBackupNullableString(row.tier),
+          asBackupNullableString(row.summary),
+          asBackupNullableString(row.top_actions_json),
+          asBackupNullableString(row.parsed_json),
+          asBackupInt(row.updated_at, Date.now()),
+        );
+        imported.shenlunAiFeedback += 1;
       }
     }
 

@@ -116,11 +116,11 @@ const BUILTIN_GONGWEN_CASES: readonly GongwenFormatMicroItem[] = [
     questionKey: "zhejiang-a-2026/q1",
     genreName: "政务简报",
     promptSnippet:
-      "结合给定资料，围绕“浙江电力发展蝶变”，写一份工作简报。（20分，不超过400字）",
+      "以“‘缺电大省’不再缺电 电力结构面貌一新”为题，写一份简报，梳理浙江电力蝶变轨迹，介绍电力结构概况。（20分，不超过350字）",
     requiredElements: ["title"],
     forbidBullets: false,
     explanation:
-      "简报与新闻简讯一样只写标题+正文分块，不加「各位领导：」称谓与右下角落款日期。",
+      "题干已明确给出标题，简报只需写「标题 + 正文（概况/亮点）」，不加「各位领导：」称谓与右下角落款日期。",
   },
   {
     id: "gw-case-3",
@@ -176,7 +176,7 @@ const BUILTIN_GONGWEN_CASES: readonly GongwenFormatMicroItem[] = [
     questionKey: "jiangsu-a-2018/q3",
     genreName: "正式感谢信",
     promptSnippet:
-      "请代社区居民委员会向W市第一人民医院写一封感谢信，致谢义诊帮扶。（25分，400字左右）",
+      "请以“给定资料5”中李阿姨女儿的名义，给刘医生所在的W市第一人民医院写一封感谢信。（25分，400字左右）",
     requiredElements: ["title", "salutation", "signature", "date"],
     forbidBullets: false,
     explanation:
@@ -188,7 +188,7 @@ const BUILTIN_GONGWEN_CASES: readonly GongwenFormatMicroItem[] = [
     questionKey: "jiangsu-a-2023/q3",
     genreName: "征集启事",
     promptSnippet:
-      "拟写一份“清风廉韵”微视频征集启事。（20分，350字左右）",
+      "假如你是Y市文明办的一名工作人员，请你为即将举办的“微视频大赛”拟写一则微视频作品征集启事。（20分，350字左右）",
     requiredElements: ["title", "signature", "date"],
     forbidBullets: false,
     explanation:
@@ -278,6 +278,102 @@ const BUILTIN_GONGWEN_CASES: readonly GongwenFormatMicroItem[] = [
     explanation:
       "虽带“座谈会组织人员”角色限定，但任务是直接“梳理问题并提出对策建议”，不属于正式公文，不需要标题、称谓和落款，可分条对应书写。",
   },
+  {
+    id: "gw-case-16",
+    skillKind: "gongwen-format",
+    questionKey: "zhejiang-a-2025/q1",
+    genreName: "晚报专题约稿",
+    promptSnippet:
+      "《J县晚报》拟编辑一期《以旧换新，我来献策》专版，社区干部小赵参与调研后被约稿，请你完成这篇约稿。（20分，不超过350字）",
+    requiredElements: ["title"],
+    forbidBullets: false,
+    explanation:
+      "报刊专题约稿属于媒体实用文，只需拟出简洁贴切的标题并分条/分层写实调研问题与对策建议，不需要公文称谓和落款日期。",
+  },
+  {
+    id: "gw-case-17",
+    skillKind: "gongwen-format",
+    questionKey: "zhejiang-a-2025/q2",
+    genreName: "服务型制造短评",
+    promptSnippet:
+      "根据资料4、5，聚焦“服务型制造的浙江实践”话题，写一则短评。（30分，不超过600字）",
+    requiredElements: ["title"],
+    forbidBullets: true,
+    explanation:
+      "浙江 30 分短评仅保留标题（无称谓、无落款），且严禁使用「1. 2. 3.」清单体，必须先亮观点再以浙江材料事实夹叙夹议。",
+  },
+  {
+    id: "gw-case-18",
+    skillKind: "gongwen-format",
+    questionKey: "zhejiang-a-2024/q2",
+    genreName: "公众号推介文章",
+    promptSnippet:
+      "宣传部门想在公众号推介数字乡村引领建设成果展，请你以“一起来见证Z省数字与乡村的精彩蝶变”为题，写一篇文章。（30分，不超过600字）",
+    requiredElements: ["title"],
+    forbidBullets: false,
+    explanation:
+      "给定题目的公众号推介文章只需按题干标题居中起首，用网感导语 + 分块亮点的结构展示成果，不需要公文称谓与正式落款。",
+  },
+  {
+    id: "gw-case-19",
+    skillKind: "gongwen-format",
+    questionKey: "zhejiang-a-2023/q2",
+    genreName: "报刊同步配发短评",
+    promptSnippet:
+      "“资料7”是《N市日报》拟刊发的一篇新闻报道，请你围绕这篇报道写一则短评，与该报道一同刊发。（30分，不超过600字）",
+    requiredElements: ["title"],
+    forbidBullets: true,
+    explanation:
+      "随新闻报道配发的报刊短评仅需标题，不需要称谓和落款，忌写成「一、二、三、」机械提纲，要体现评论锐度与材料立足点。",
+  },
+  {
+    id: "gw-case-20",
+    skillKind: "gongwen-format",
+    questionKey: "jiangsu-a-2024/q3",
+    genreName: "评委点评主要内容",
+    promptSnippet:
+      "假如你是J省文旅厅评比活动的一名评委，将对紫金图书馆党支部“最美阅读案例”进行点评，请草拟点评的主要内容。（20分，350字左右）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "题干明确限定草拟点评的「主要内容」，无需强行套用完整发言稿称谓与落款，直接分条评析特色亮点与可推广启示即可。",
+  },
+  {
+    id: "gw-case-21",
+    skillKind: "gongwen-format",
+    questionKey: "guangdong-shishi-2025/q2",
+    genreName: "科研转化问题+对策（广东省市）",
+    promptSnippet:
+      "如果你是G市科技局工作人员，请根据材料5中与会者发言摘录，梳理G市科研成果转化中存在的问题，并提出对策建议。（30分，不超过300字）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "广东“问题+对策”Q2 虽交代了G市科技局工作人员身份，但未要求写成文种公文，不要加称谓落款挤占 300 格，直接逐条对应问题与对策。",
+  },
+  {
+    id: "gw-case-22",
+    skillKind: "gongwen-format",
+    questionKey: "guangdong-shishi-2026/q2",
+    genreName: "零碳园区问题+对策（广东省市）",
+    promptSnippet:
+      "假如你是S市发展和改革局工作人员，请根据材料5，梳理S市零碳园区建设遇到的问题，并就进一步推进零碳园区建设提出对策建议。（30分，不超过300字）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "广东问题+对策题以要点对齐为核心，不需要写公文标题、主送单位或日期落款，应把全部 300 字用于精准定性与落地对策。",
+  },
+  {
+    id: "gw-case-23",
+    skillKind: "gongwen-format",
+    questionKey: "guangdong-xianzhen-2026/q2",
+    genreName: "古树保护问题+对策（广东县镇）",
+    promptSnippet:
+      "假如你是S市调研组成员，请根据材料7，梳理S市古树名木保护遇到的问题，并就做好全市古树名木保护工作提出对策建议。（30分，不超过300字）",
+    requiredElements: [],
+    forbidBullets: false,
+    explanation:
+      "虽以调研组成员视角梳理问题并提出建议，但非正式公文，免标题称谓落款，用「小标题：问题…对策…」压缩至 300 字以内最稳。",
+  },
 ];
 
 /**
@@ -330,13 +426,44 @@ export function buildShenlunMicroDrillPool(
     }
   }
 
-  // 2. 大白话压字转化
-  const allFormals = SHENLUN_PHRASE_CONVERSIONS.map((c) => c.formal);
+  // 2. 大白话压字转化（优先同主题或近义转化作为高区分度干扰项，过滤不相关公文套话）
+  const phrasesByTheme = new Map<string, string[]>();
+  for (const c of SHENLUN_PHRASE_CONVERSIONS) {
+    const list = phrasesByTheme.get(c.theme) ?? [];
+    list.push(c.formal);
+    phrasesByTheme.set(c.theme, list);
+  }
+  const compressablePool = SHENLUN_PHRASE_CONVERSIONS.filter(
+    (c) => c.theme !== "公文与短评衔接",
+  ).map((c) => c.formal);
+  const WATERY_FALLBACK_DISTRACTORS = [
+    "不断加大力度高度重视相关工作落实",
+    "持续推进各项工作深入开展取得实效",
+    "进一步提升整体工作水平与群众满意度",
+    "积极主动抓紧抓实各个环节具体任务",
+  ];
   const compress: CompressMicroItem[] = SHENLUN_PHRASE_CONVERSIONS.map(
     (item, idx) => {
       const distractors: string[] = [];
-      for (let offset = 1; offset <= 3; offset += 1) {
-        const pick = allFormals[(idx + offset * 7) % allFormals.length]!;
+      const sameTheme = (phrasesByTheme.get(item.theme) ?? []).filter(
+        (f) => f !== item.formal,
+      );
+      for (let i = 0; i < sameTheme.length && distractors.length < 2; i += 1) {
+        const pick = sameTheme[(idx + i) % sameTheme.length]!;
+        if (!distractors.includes(pick)) distractors.push(pick);
+      }
+      // Inject 1 plausible watery/colloquial distractor so students distinguish crisp norm vs filler
+      const watery =
+        WATERY_FALLBACK_DISTRACTORS[idx % WATERY_FALLBACK_DISTRACTORS.length]!;
+      if (watery !== item.formal && !distractors.includes(watery)) {
+        distractors.push(watery);
+      }
+      for (
+        let step = 1;
+        step < compressablePool.length && distractors.length < 3;
+        step += 1
+      ) {
+        const pick = compressablePool[(idx + step * 3) % compressablePool.length]!;
         if (pick !== item.formal && !distractors.includes(pick)) {
           distractors.push(pick);
         }
@@ -348,18 +475,31 @@ export function buildShenlunMicroDrillPool(
         colloquial: item.colloquial,
         formal: item.formal,
         usage: item.usage,
-        distractors,
+        distractors: distractors.slice(0, 3),
       };
     },
   );
 
-  // 3. 归并上位词定类
+  // 3. 归并上位词定类（同主题/同题干内的低质上位词陷阱，而非跨题随机拉词）
   const grouping: GroupingMicroItem[] = [];
-  const allBucketLabels = models.flatMap((m) =>
-    m.buckets
-      .filter((b) => !/格式|标题|开头|结尾/u.test(b.label))
-      .map((b) => b.label),
-  );
+  const HOLLOW_CAP_TRAPS = [
+    "相关工作稳步推进",
+    "总体情况良好态势",
+    "全面加强高度重视",
+    "多项举措同步开展",
+  ];
+  const PROCESS_TRAPS = [
+    "召开会议筹备推进",
+    "具体流程与步骤明细",
+    "调研摸底情况汇总",
+    "资金投入与场地布置",
+  ];
+  const SLOGAN_TRAPS = [
+    "实现全面跨越式跃升",
+    "绘就高质量发展新画卷",
+    "全面提升整体综合实力",
+    "筑牢新时代发展总根基",
+  ];
   for (const m of models) {
     const contentBuckets = m.buckets.filter(
       (b) =>
@@ -373,23 +513,23 @@ export function buildShenlunMicroDrillPool(
         .slice(0, 2);
       if (quotes.length === 0) continue;
 
-      const distractors: string[] = [];
-      const totalLabels = allBucketLabels.length;
-      if (totalLabels > 0) {
-        const start = (grouping.length * 5) % totalLabels;
-        for (let step = 0; step < totalLabels && distractors.length < 3; step += 1) {
-          const candidateLabel = allBucketLabels[(start + step * 7) % totalLabels]!;
-          if (
-            candidateLabel !== b.label &&
-            !distractors.includes(candidateLabel)
-          ) {
-            distractors.push(candidateLabel);
-          }
-        }
+      const idxSeed = grouping.length;
+      const candidateDistractors = [
+        HOLLOW_CAP_TRAPS[idxSeed % HOLLOW_CAP_TRAPS.length]!,
+        PROCESS_TRAPS[(idxSeed + 1) % PROCESS_TRAPS.length]!,
+        SLOGAN_TRAPS[(idxSeed + 2) % SLOGAN_TRAPS.length]!,
+      ];
+      // Add one sibling bucket from the SAME question if available and distinct, replacing slogan trap
+      const sibling = contentBuckets.find((other) => other.bucketId !== b.bucketId);
+      if (sibling && sibling.label !== b.label && idxSeed % 2 === 0) {
+        candidateDistractors[2] = `${sibling.label}（偏离本组原句）`;
       }
+      const distractors = [...new Set(candidateDistractors)].filter(
+        (d) => d !== b.label,
+      );
       if (distractors.length < 3) continue;
 
-      const options = [b.label, ...distractors];
+      const options = [b.label, ...distractors.slice(0, 3)];
       // 确定性旋转位置避免全选 A
       const shift = grouping.length % options.length;
       const rotated = [

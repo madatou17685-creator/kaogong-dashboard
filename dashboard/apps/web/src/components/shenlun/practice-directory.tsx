@@ -10,8 +10,12 @@ import type {
   ShenlunQuestionStage,
 } from "@kg/db";
 import { Panel } from "@/components/panel";
+import { EmptyState } from "@/components/states";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
-import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
+import {
+  ShenlunProvinceFilter,
+  persistShenlunProvinceFilter,
+} from "@/components/shenlun/shenlun-province-filter";
 import {
   isShenlunShortReviewTitle,
   isShenlunTrackFilter,
@@ -19,6 +23,7 @@ import {
   shenlunPaperProvinceDisplay,
   type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 type DirectoryView = "papers" | "questions";
@@ -30,7 +35,7 @@ type TypeFilter =
   | "公文写作"
   | "浙江短评"
   | "综合写作";
-type StageFilter = "all" | "not-started" | "needs-revision" | "done";
+type StageFilter = "all" | "not-started" | "drafting" | "needs-revision" | "done";
 
 const STAGE_LABEL: Record<ShenlunQuestionStage, { text: string; tone: string }> = {
   "not-started": { text: "未练", tone: "border-line text-subtle" },
@@ -41,7 +46,7 @@ const STAGE_LABEL: Record<ShenlunQuestionStage, { text: string; tone: string }> 
     tone: "border-negative/40 bg-negative/10 text-negative",
   },
   reviewed: { text: "已复盘", tone: "border-positive/40 bg-positive/10 text-positive" },
-  revised: { text: "已精修", tone: "border-mark/50 bg-mark/15 text-mark" },
+  revised: { text: "已精修", tone: "border-line-strong bg-riso-butter text-riso-ink font-semibold" },
 };
 
 function questionPath(paperId: string, questionKey: string): string {
@@ -57,6 +62,8 @@ export function PracticeDirectory({
   initialType,
   initialStage = "all",
   initialProvince,
+  initialHighlightPaper,
+  isGuokaoBlueprint = false,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
@@ -65,6 +72,8 @@ export function PracticeDirectory({
   initialType: TypeFilter;
   initialStage?: StageFilter;
   initialProvince?: ShenlunTrackFilter;
+  initialHighlightPaper?: string;
+  isGuokaoBlueprint?: boolean;
 }) {
   const router = useRouter();
   const prefProv = overview.prefs.province;
@@ -75,6 +84,15 @@ export function PracticeDirectory({
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!initialHighlightPaper) return;
+    const el = document.getElementById(`sl2-paper-${initialHighlightPaper}`);
+    if (el) {
+      scrollIntoViewSafe(el, { block: "center" });
+    }
+  }, [initialHighlightPaper]);
 
   useEffect(() => {
     const sp = new URLSearchParams();
@@ -98,6 +116,22 @@ export function PracticeDirectory({
   }, [province, stageFilter, typeFilter, view]);
 
   const modelKeySet = useMemo(() => new Set(methodModelKeys), [methodModelKeys]);
+
+  const provinceCounts = useMemo(
+    () => ({
+      all: manifest.counts.questions,
+      "jiangsu-a": manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0,
+      "zhejiang-a": manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0,
+      guangdong: manifest.counts.byProvince.guangdong?.questions ?? 0,
+      "guangdong-shishi": manifest.questions.filter((q) =>
+        matchesShenlunTrackFilter(q, "guangdong-shishi"),
+      ).length,
+      "guangdong-xianzhen": manifest.questions.filter((q) =>
+        matchesShenlunTrackFilter(q, "guangdong-xianzhen"),
+      ).length,
+    }),
+    [manifest.counts, manifest.questions],
+  );
 
   const activeSessionByPaper = useMemo(() => {
     const map = new Map<string, string>();
@@ -138,6 +172,7 @@ export function PracticeDirectory({
         }
         const stage = overview.questions[q.questionKey]?.stage ?? "not-started";
         if (stageFilter === "not-started" && stage !== "not-started") return false;
+        if (stageFilter === "drafting" && stage !== "drafting") return false;
         if (stageFilter === "needs-revision" && stage !== "needs-revision" && stage !== "reviewing") {
           return false;
         }
@@ -155,6 +190,7 @@ export function PracticeDirectory({
     firstQuestionKey: string,
   ) => {
     setStartingPaperId(paperId);
+    setSessionError(null);
     try {
       const res = await fetch("/api/shenlun", {
         method: "POST",
@@ -167,10 +203,17 @@ export function PracticeDirectory({
           durationLimitSec: 9000,
         }),
       });
-      if (res.ok) {
-        router.push(questionPath(paperId, firstQuestionKey));
+      if (!res.ok) {
+        const json = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(json?.error ?? `HTTP ${res.status}`);
       }
-    } finally {
+      router.push(
+        `${questionPath(paperId, firstQuestionKey)}?mode=exam&returnTo=${encodeURIComponent(currentListPath)}`,
+      );
+    } catch (err) {
+      setSessionError(
+        `开启整卷模考失败：${err instanceof Error ? err.message : "网络错误"}`,
+      );
       setStartingPaperId(null);
     }
   };
@@ -188,7 +231,7 @@ export function PracticeDirectory({
             data-shenlun-dir-view="papers"
             onClick={() => setView("papers")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
+              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors motion-reduce:transition-none",
               view === "papers"
                 ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                 : "border-transparent font-medium text-muted hover:text-ink",
@@ -202,7 +245,7 @@ export function PracticeDirectory({
             data-shenlun-dir-view="questions"
             onClick={() => setView("questions")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors",
+              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors motion-reduce:transition-none",
               view === "questions"
                 ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                 : "border-transparent font-medium text-muted hover:text-ink",
@@ -214,53 +257,22 @@ export function PracticeDirectory({
         </div>
       }
     >
-      <ShenlunLegacyMigrator
-        migratedKeys={overview.migratedKeys}
-        onMigrated={() => router.refresh()}
-      />
-
-      {/* 省份筛选条 */}
-      <div className="flex flex-wrap items-center gap-2 text-2xs">
-        <span className="text-subtle">省份</span>
-        {(
-          [
-            ["all", "全部"],
-            ["jiangsu-a", "江苏 A"],
-            ["zhejiang-a", "浙江 A"],
-            ["guangdong", "广东全部"],
-            ["guangdong-shishi", "广东·省市"],
-            ["guangdong-xianzhen", "广东·县镇"],
-          ] as const
-        ).map(([val, label]) => (
-          <button
-            key={val}
-            type="button"
-            onClick={() => {
-              setProvince(val);
-              void fetch("/api/shenlun", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  action: "setPref",
-                  key: "province",
-                  value: val,
-                }),
-              }).catch(() => {});
-            }}
-            className={cn(
-              "rounded-control border px-2.5 py-1 font-medium transition-colors",
-              province === val
-                ? "border-accent/50 bg-accent/10 text-accent"
-                : "border-line bg-surface text-muted hover:text-ink",
-            )}
-          >
-            {label}
-          </button>
-        ))}
+      {/* 省份、题型与作答状态筛选条 */}
+      <div className="space-y-2.5">
+        <ShenlunProvinceFilter
+          value={province}
+          onChange={(next) => {
+            setProvince(next);
+            persistShenlunProvinceFilter(next);
+          }}
+          counts={provinceCounts}
+          showGuokaoHint={isGuokaoBlueprint}
+          className="sm:items-start"
+        />
 
         {view === "questions" && (
-          <>
-            <span className="ml-2 text-subtle">题型</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+            <span className="text-subtle">题型</span>
             {(
               [
                 ["all", "全部"],
@@ -275,11 +287,12 @@ export function PracticeDirectory({
               <button
                 key={val}
                 type="button"
+                aria-pressed={typeFilter === val}
                 onClick={() => setTypeFilter(val)}
                 className={cn(
-                  "rounded-control border px-2.5 py-1 font-medium transition-colors",
+                  "rounded-control border px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
                   typeFilter === val
-                    ? "border-mark/50 bg-mark/10 text-mark"
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
@@ -292,6 +305,7 @@ export function PracticeDirectory({
               [
                 ["all", "全部"],
                 ["not-started", "未练"],
+                ["drafting", "草稿中"],
                 ["needs-revision", "待自评/精修"],
                 ["done", "已复盘"],
               ] as const
@@ -299,165 +313,206 @@ export function PracticeDirectory({
               <button
                 key={val}
                 type="button"
+                aria-pressed={stageFilter === val}
                 onClick={() => setStageFilter(val)}
                 className={cn(
-                  "rounded-control border px-2.5 py-1 transition-colors",
+                  "rounded-control border px-2.5 py-1 transition-colors motion-reduce:transition-none",
                   stageFilter === val
-                    ? "border-accent/50 bg-accent/10 text-accent"
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
                 {label}
               </button>
             ))}
-          </>
+          </div>
         )}
       </div>
 
+      {sessionError && (
+        <p className="rounded-card border-2 border-line-strong bg-riso-coral/22 px-3 py-2 text-xs font-medium text-ink">
+          {sessionError}
+        </p>
+      )}
+
       {view === "papers" ? (
-        <div className="space-y-3">
-          {papers.map((paper) => {
-            const pQs = manifest.questions
-              .filter((q) => q.paperId === paper.paperId)
-              .sort((a, b) => a.ordinal - b.ordinal);
-            const firstQ = pQs[0];
-            const activeSid = activeSessionByPaper.get(paper.paperId);
-            const completed = completedPaperSet.has(paper.paperId);
-            return (
-              <Panel
-                key={paper.paperId}
-                eyebrow={`${paper.year} · ${shenlunPaperProvinceDisplay(paper.province, paper.paperId)} · ${paper.complete ? "完整真卷" : "部分收录"}`}
-                title={paper.title}
-                actions={
-                  paper.complete && firstQ ? (
-                    activeSid ? (
-                      <Link
-                        href={questionPath(paper.paperId, firstQ.questionKey)}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-control border border-mark/50 bg-mark/15 px-3 text-xs font-medium text-mark hover:bg-mark/20"
-                      >
-                        继续考场模考
-                        <ArrowRight className="size-3.5" />
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled={startingPaperId === paper.paperId}
-                        onClick={() =>
-                          void startExamSession(
-                            paper.paperId,
-                            paper.province,
-                            firstQ.questionKey,
-                          )
-                        }
-                        className="inline-flex min-h-9 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15 disabled:opacity-40"
-                      >
-                        <Play className="size-3" />
-                        {completed ? "再刷 150 分钟模考" : "开启 150 分钟考场模式"}
-                      </button>
-                    )
-                  ) : null
-                }
-              >
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                  {pQs.map((q) => {
-                    const st = overview.questions[q.questionKey]?.stage ?? "not-started";
-                    const badge = STAGE_LABEL[st];
-                    return (
-                      <Link
-                        key={q.questionKey}
-                        href={`${questionPath(q.paperId, q.questionKey)}?returnTo=${encodeURIComponent(currentListPath)}`}
-                        prefetch={false}
-                        className="flex flex-col justify-between gap-2 rounded-card border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/40"
-                      >
-                        <div className="flex items-center justify-between gap-1 text-2xs">
-                          <span className="font-mono text-subtle">
-                            第 {q.ordinal} 题 ·{" "}
-                            {isShenlunShortReviewTitle(q.title)
-                              ? "浙江短评"
-                              : q.questionType}
-                          </span>
-                          <span
-                            className={cn(
-                              "rounded-[4px] border px-1.5 py-0.5 text-2xs",
-                              badge.tone,
-                            )}
+        papers.length === 0 ? (
+          <Panel title="完整套卷目录">
+            <EmptyState
+              compact
+              title="当前省份筛选下暂无套卷"
+              description="请切换到其他考区或选择「全部」查看全部 16 套完整真题卷。"
+            />
+          </Panel>
+        ) : (
+          <div className="space-y-3">
+            {papers.map((paper) => {
+              const pQs = manifest.questions
+                .filter((q) => q.paperId === paper.paperId)
+                .sort((a, b) => a.ordinal - b.ordinal);
+              const firstQ = pQs[0];
+              const nextUnansweredQ =
+                pQs.find(
+                  (q) =>
+                    (overview.questions[q.questionKey]?.submittedCount ?? 0) ===
+                    0,
+                ) ?? firstQ;
+              const activeSid = activeSessionByPaper.get(paper.paperId);
+              const completed = completedPaperSet.has(paper.paperId);
+              const highlighted = initialHighlightPaper === paper.paperId;
+              return (
+                <div
+                  key={paper.paperId}
+                  id={`sl2-paper-${paper.paperId}`}
+                  className={cn(
+                    highlighted && "rounded-card ring-2 ring-riso-ink ring-offset-2",
+                  )}
+                >
+                  <Panel
+                    eyebrow={`${paper.year} · ${shenlunPaperProvinceDisplay(paper.province, paper.paperId)} · ${paper.complete ? "完整真卷" : "部分收录"}`}
+                    title={paper.title}
+                    actions={
+                      paper.complete && firstQ ? (
+                        activeSid && nextUnansweredQ ? (
+                          <Link
+                            href={`${questionPath(paper.paperId, nextUnansweredQ.questionKey)}?mode=exam&returnTo=${encodeURIComponent(currentListPath)}`}
+                            className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral"
                           >
-                            {badge.text}
-                          </span>
-                        </div>
-                        <p className="line-clamp-2 text-xs font-medium text-ink">
-                          {q.title}
-                        </p>
-                        <p className="text-2xs text-subtle num">
-                          {q.maxScore ?? "?"} 分 · {q.wordLimitLabel ?? "见题干"}
-                        </p>
-                      </Link>
-                    );
-                  })}
+                            继续考场模考
+                            <ArrowRight className="size-3.5" />
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={startingPaperId === paper.paperId}
+                            onClick={() =>
+                              void startExamSession(
+                                paper.paperId,
+                                paper.province,
+                                firstQ.questionKey,
+                              )
+                            }
+                            className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
+                          >
+                            <Play className="size-3" />
+                            {completed ? "再刷 150 分钟模考" : "开启 150 分钟考场模式"}
+                          </button>
+                        )
+                      ) : null
+                    }
+                  >
+                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                      {pQs.map((q) => {
+                        const st = overview.questions[q.questionKey]?.stage ?? "not-started";
+                        const badge = STAGE_LABEL[st];
+                        return (
+                          <Link
+                            key={q.questionKey}
+                            href={`${questionPath(q.paperId, q.questionKey)}?returnTo=${encodeURIComponent(currentListPath)}`}
+                            prefetch={false}
+                            className="flex flex-col justify-between gap-2 rounded-card border border-line bg-surface-2 p-3 transition-colors hover:border-line-strong motion-reduce:transition-none"
+                          >
+                            <div className="flex items-center justify-between gap-1 text-2xs">
+                              <span className="font-mono text-subtle">
+                                第 {q.ordinal} 题 ·{" "}
+                                {isShenlunShortReviewTitle(q.title)
+                                  ? "浙江短评"
+                                  : q.questionType}
+                              </span>
+                              <span
+                                className={cn(
+                                  "rounded-control border px-1.5 py-0.5 text-2xs",
+                                  badge.tone,
+                                )}
+                              >
+                                {badge.text}
+                              </span>
+                            </div>
+                            <p className="line-clamp-2 text-xs font-medium text-ink">
+                              {q.title}
+                            </p>
+                            <p className="text-2xs text-subtle num">
+                              {q.maxScore ?? "?"} 分 · {q.wordLimitLabel ?? "见题干"}
+                            </p>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </Panel>
                 </div>
-              </Panel>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )
       ) : (
         <Panel
           title={`真题列表（${filteredQuestions.length} 题）`}
           bodyClassName="p-0"
         >
-          <ul className="divide-y divide-line">
-            {filteredQuestions.map((q) => {
-              const summary = overview.questions[q.questionKey];
-              const stage = summary?.stage ?? "not-started";
-              const badge = STAGE_LABEL[stage];
-              const hasXRay = modelKeySet.has(q.questionKey);
-              return (
-                <li key={q.questionKey}>
-                  <Link
-                    href={`${questionPath(q.paperId, q.questionKey)}?returnTo=${encodeURIComponent(currentListPath)}`}
-                    prefetch={false}
-                    className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-surface-2/40"
-                  >
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
-                        <span className="font-mono">
-                          {q.year} ·{" "}
-                          {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·
-                          Q{q.ordinal}
-                        </span>
-                        <span className="rounded-[4px] border border-line px-1.5 py-0.5 text-muted">
-                          {isShenlunShortReviewTitle(q.title)
-                            ? "浙江短评"
-                            : q.questionType}
-                        </span>
-                        {hasXRay && (
-                          <span className="rounded-[4px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-accent">
-                            含透视镜
+          {filteredQuestions.length === 0 ? (
+            <div className="p-6">
+              <EmptyState
+                compact
+                title="当前筛选条件下暂无匹配真题"
+                description="试着放宽省份、题型或作答状态筛选。"
+              />
+            </div>
+          ) : (
+            <ul className="divide-y divide-line">
+              {filteredQuestions.map((q) => {
+                const summary = overview.questions[q.questionKey];
+                const stage = summary?.stage ?? "not-started";
+                const badge = STAGE_LABEL[stage];
+                const hasXRay = modelKeySet.has(q.questionKey);
+                return (
+                  <li key={q.questionKey}>
+                    <Link
+                      href={`${questionPath(q.paperId, q.questionKey)}?returnTo=${encodeURIComponent(currentListPath)}`}
+                      prefetch={false}
+                      className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-surface-2 motion-reduce:transition-none"
+                    >
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
+                          <span className="font-mono">
+                            {q.year} ·{" "}
+                            {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·
+                            Q{q.ordinal}
                           </span>
-                        )}
+                          <span className="rounded-control border border-line px-1.5 py-0.5 text-muted">
+                            {isShenlunShortReviewTitle(q.title)
+                              ? "浙江短评"
+                              : q.questionType}
+                          </span>
+                          {hasXRay && (
+                            <span className="rounded-control border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-accent">
+                              含透视镜
+                            </span>
+                          )}
+                        </div>
+                        <p className="truncate text-sm font-medium text-ink">
+                          {q.title}
+                        </p>
                       </div>
-                      <p className="truncate text-sm font-medium text-ink">
-                        {q.title}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-3 text-2xs">
-                      <span className="text-subtle num">
-                        {q.maxScore ?? "?"} 分 · {q.wordLimitLabel ?? "—"}
-                      </span>
-                      <span
-                        className={cn(
-                          "rounded-control border px-2 py-0.5 font-medium",
-                          badge.tone,
-                        )}
-                      >
-                        {badge.text}
-                      </span>
-                      <ArrowRight className="size-3.5 text-subtle" />
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                      <div className="flex shrink-0 items-center gap-3 text-2xs">
+                        <span className="text-subtle num">
+                          {q.maxScore ?? "?"} 分 · {q.wordLimitLabel ?? "—"}
+                        </span>
+                        <span
+                          className={cn(
+                            "rounded-control border px-2 py-0.5 font-medium",
+                            badge.tone,
+                          )}
+                        >
+                          {badge.text}
+                        </span>
+                        <ArrowRight className="size-3.5 text-subtle" />
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </Panel>
       )}
     </ShenlunPage>

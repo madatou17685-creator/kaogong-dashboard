@@ -47,3 +47,12 @@ export function resolveDefaultShenlunProvince(
   }
   return "all";
 }
+
+export function isActiveBlueprintGuokao(): boolean {
+  try {
+    const bp = withReader(loadActiveBlueprint);
+    return resolveExamPresetByName(bp.name).id === "guokao";
+  } catch {
+    return false;
+  }
+}

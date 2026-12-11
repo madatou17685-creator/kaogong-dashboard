@@ -24,8 +24,24 @@ export function MaterialAnatomyCard({
     return firstInteresting >= 0 ? firstInteresting : null;
   });
 
-  const selectedSegment: MaterialAnatomySegment | null =
-    selectedIdx !== null ? (block.segments[selectedIdx] ?? null) : null;
+  const selectedSegment: MaterialAnatomySegment | null = (() => {
+    if (mode === "raw") return null;
+    if (selectedIdx === null) return null;
+    const seg = block.segments[selectedIdx] ?? null;
+    if (!seg) return null;
+    if (mode === "signals" && seg.role !== "signal") return null;
+    return seg;
+  })();
+
+  const handleSetMode = (nextMode: ViewMode) => {
+    setMode(nextMode);
+    if (nextMode === "raw") {
+      setSelectedIdx(null);
+    } else if (nextMode === "signals") {
+      const firstSig = block.segments.findIndex((s) => s.role === "signal");
+      setSelectedIdx(firstSig >= 0 ? firstSig : null);
+    }
+  };
 
   return (
     <section
@@ -52,11 +68,11 @@ export function MaterialAnatomyCard({
         >
           <button
             type="button"
-            onClick={() => setMode("raw")}
+            onClick={() => handleSetMode("raw")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium transition-colors",
+              "inline-flex items-center gap-1 rounded-control px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
               mode === "raw"
-                ? "bg-surface text-mark"
+                ? "bg-riso-butter font-bold text-riso-ink"
                 : "text-muted hover:text-ink",
             )}
           >
@@ -65,11 +81,11 @@ export function MaterialAnatomyCard({
           </button>
           <button
             type="button"
-            onClick={() => setMode("signals")}
+            onClick={() => handleSetMode("signals")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium transition-colors",
+              "inline-flex items-center gap-1 rounded-control px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
               mode === "signals"
-                ? "bg-surface text-mark"
+                ? "bg-riso-butter font-bold text-riso-ink"
                 : "text-muted hover:text-ink",
             )}
           >
@@ -78,11 +94,11 @@ export function MaterialAnatomyCard({
           </button>
           <button
             type="button"
-            onClick={() => setMode("points")}
+            onClick={() => handleSetMode("points")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium transition-colors",
+              "inline-flex items-center gap-1 rounded-control px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
               mode === "points"
-                ? "bg-surface text-mark"
+                ? "bg-riso-butter font-bold text-riso-ink"
                 : "text-muted hover:text-ink",
             )}
           >
@@ -94,7 +110,7 @@ export function MaterialAnatomyCard({
 
       {/* 原文区 */}
       <div className="space-y-3 px-4 py-4">
-        <div className="rounded-card border border-line bg-canvas/60 px-4 py-3.5 text-[14px] leading-7 text-ink">
+        <div className="rounded-card border border-line bg-surface-2 px-4 py-3.5 text-[14px] leading-7 text-ink">
           {block.segments.map((seg, idx) => {
             const isSignal = seg.role === "signal";
             const isPoint = seg.role === "point";
@@ -110,14 +126,14 @@ export function MaterialAnatomyCard({
                 ? ""
                 : mode === "signals"
                   ? isSignal
-                    ? "rounded-[4px] bg-mark/20 px-1 py-0.5 font-medium text-ink underline decoration-mark decoration-2 underline-offset-4"
+                    ? "rounded-control bg-mark/20 px-1 py-0.5 font-medium text-ink underline decoration-mark decoration-2 underline-offset-4"
                     : ""
                   : isPoint
-                    ? "rounded-[4px] bg-positive/15 px-1 py-0.5 text-ink underline decoration-positive/70 decoration-2 underline-offset-4"
+                    ? "rounded-control bg-positive/15 px-1 py-0.5 text-ink underline decoration-positive/70 decoration-2 underline-offset-4"
                     : isTrap
-                      ? "rounded-[4px] bg-negative/10 px-1 py-0.5 text-muted line-through decoration-negative/60"
+                      ? "rounded-control bg-negative/10 px-1 py-0.5 text-muted line-through decoration-negative/60"
                       : isSignal
-                        ? "rounded-[4px] bg-mark/15 px-1 py-0.5 font-medium text-ink"
+                        ? "rounded-control bg-mark/15 px-1 py-0.5 font-medium text-ink"
                         : "";
 
             if (!clickable) {
@@ -149,14 +165,18 @@ export function MaterialAnatomyCard({
         {/* 图例 + 点击点评区 */}
         {mode !== "raw" && (
           <div className="flex flex-wrap items-center gap-3 text-2xs text-subtle">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block size-2 rounded-[1px] bg-positive/60" />
-              绿底：有效采分点
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block size-2 rounded-[1px] bg-negative/50" />
-              红删线：流程/背景陷阱
-            </span>
+            {mode === "points" && (
+              <>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block size-2 rounded-[1px] bg-positive/60" />
+                  绿底：有效采分点
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block size-2 rounded-[1px] bg-negative/50" />
+                  红删线：流程/背景陷阱
+                </span>
+              </>
+            )}
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block size-2 rounded-[1px] bg-mark/60" />
               黄底：结构信号词（点击高亮句看点评）
@@ -178,7 +198,7 @@ export function MaterialAnatomyCard({
             {selectedSegment.tag && (
               <span
                 className={cn(
-                  "mr-2 inline-block rounded-[4px] px-1.5 py-0.5 text-2xs font-semibold",
+                  "mr-2 inline-block rounded-control px-1.5 py-0.5 text-2xs font-semibold",
                   selectedSegment.role === "point"
                     ? "bg-positive/15 text-positive"
                     : selectedSegment.role === "trap"

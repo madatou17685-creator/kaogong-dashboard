@@ -14,11 +14,15 @@ import { EmptyState } from "@/components/states";
 import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
+import {
+  isActiveBlueprintGuokao,
+  resolveDefaultShenlunProvince,
+} from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
+import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "申论精练台",
+  title: "申论工坊",
   description: "江苏 A / 浙江 A / 广东申论真题精练、整卷模考、统一错因诊断与二稿精修。",
 };
 
@@ -49,13 +53,7 @@ export default async function ShenlunHomeRoute() {
     );
   }
 
-  const expectedItemCounts: Record<string, number> = {};
-  for (const q of manifest.questions) {
-    expectedItemCounts[q.questionKey] =
-      q.questionType === "综合写作"
-        ? Math.max(5, q.criterionIds.length)
-        : q.pointIds.length;
-  }
+  const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
   const { overview, methodReadCount } = withLearningReader(
     (db) => {
@@ -76,6 +74,7 @@ export default async function ShenlunHomeRoute() {
     undefined,
     overview.prefs.province,
   );
+  const isGuokaoBlueprint = isActiveBlueprintGuokao();
 
   return (
     <ShenlunHomeView
@@ -84,6 +83,7 @@ export default async function ShenlunHomeRoute() {
       methodReadCount={methodReadCount}
       methodTotalCount={SHENLUN_METHOD_LESSONS.length}
       defaultProvince={defaultProvince}
+      isGuokaoBlueprint={isGuokaoBlueprint}
     />
   );
 }

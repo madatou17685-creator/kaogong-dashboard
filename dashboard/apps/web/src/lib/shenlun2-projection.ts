@@ -101,6 +101,20 @@ export async function loadShenlunUnifiedQuestion(
               isShortReview: isShenlunShortReviewTitle(mq.title),
             }))
         : undefined,
+      nextQuestionTitles: (() => {
+        const keys = methodModelResult.data?.model.nextQuestions ?? [];
+        if (!manifestResult.data || keys.length === 0) return undefined;
+        const map: Record<string, string> = {};
+        for (const k of keys) {
+          const found = manifestResult.data.questions.find(
+            (mq) => mq.questionKey === k,
+          );
+          if (found) {
+            map[k] = `${found.year} ${shenlunPaperProvinceDisplay(found.province, found.paperId)} · ${found.title}`;
+          }
+        }
+        return map;
+      })(),
     },
     error: null,
   };

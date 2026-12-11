@@ -1,13 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   BookMarked,
+  Check,
   ClipboardCheck,
+  Copy,
   Search,
   Sparkles,
+  StarOff,
+  Trash2,
   Wrench,
 } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
@@ -40,6 +44,10 @@ import {
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
+import {
+  ShenlunProvinceFilter,
+  persistShenlunProvinceFilter,
+} from "@/components/shenlun/shenlun-province-filter";
 import { cn } from "@/lib/cn";
 
 type ReviewTab = "pending" | "errors" | "notebook";
@@ -63,6 +71,7 @@ export function ReviewCenterView({
   methodNotes = [],
   initialProvince = "all",
   initialTab,
+  isGuokaoBlueprint = false,
 }: {
   manifest: ShenlunBankManifest;
   errorItems: readonly ShenlunErrorArchiveItem[];
@@ -74,6 +83,7 @@ export function ReviewCenterView({
   methodNotes?: readonly LearningNoteRecord[];
   initialProvince?: ShenlunTrackFilter;
   initialTab: ReviewTab;
+  isGuokaoBlueprint?: boolean;
 }) {
   const [tab, setTab] = useState<ReviewTab>(initialTab);
   const [provinceFilter, setProvinceFilter] =
@@ -86,6 +96,26 @@ export function ReviewCenterView({
     "全部",
   );
   const [exprQuery, setExprQuery] = useState("");
+  const [starredList, setStarredList] = useState<ShenlunAnnotationRecord[]>(() => [
+    ...starredAnnotations,
+  ]);
+  const [assetsList, setAssetsList] = useState<ShenlunEssayAssetRecord[]>(() => [
+    ...essayAssets,
+  ]);
+  const [copiedExprId, setCopiedExprId] = useState<string | null>(null);
+  const [manageError, setManageError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sp = new URLSearchParams();
+    sp.set("tab", tab);
+    if (provinceFilter !== "all") sp.set("province", provinceFilter);
+    const qs = sp.toString();
+    window.history.replaceState(
+      null,
+      "",
+      qs ? `/shenlun/review?${qs}` : "/shenlun/review",
+    );
+  }, [provinceFilter, tab]);
 
   const questionByKey = useMemo(
     () => new Map(manifest.questions.map((q) => [q.questionKey, q])),
@@ -99,11 +129,68 @@ export function ReviewCenterView({
 
   const handleProvinceChange = (next: ShenlunTrackFilter) => {
     setProvinceFilter(next);
-    void fetch("/api/shenlun", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "setPref", key: "province", value: next }),
-    }).catch(() => {});
+    persistShenlunProvinceFilter(next);
+  };
+
+  const handleUnstarAnnotation = async (ann: ShenlunAnnotationRecord) => {
+    setManageError(null);
+    try {
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "upsertAnnotation",
+          id: ann.id,
+          questionKey: ann.questionKey,
+          paperId: ann.paperId,
+          materialId: ann.materialId,
+          paragraphId: ann.paragraphId,
+          startOffset: ann.startOffset,
+          endOffset: ann.endOffset,
+          quote: ann.quote,
+          tag: ann.tag,
+          refinedPhrase: ann.refinedPhrase,
+          starred: false,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStarredList((prev) => prev.filter((item) => item.id !== ann.id));
+    } catch (err) {
+      setManageError(
+        `取消星标失败：${err instanceof Error ? err.message : "网络错误"}`,
+      );
+    }
+  };
+
+  const handleDeleteAsset = async (id: string) => {
+    setManageError(null);
+    try {
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "deleteEssayAsset", id }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAssetsList((prev) => prev.filter((a) => a.id !== id));
+    } catch (err) {
+      setManageError(
+        `删除素材失败：${err instanceof Error ? err.message : "网络错误"}`,
+      );
+    }
+  };
+
+  const handleCopyExpr = (id: string, formal: string) => {
+    if (!navigator.clipboard) return;
+    void navigator.clipboard
+      .writeText(formal)
+      .then(() => {
+        setCopiedExprId(id);
+        window.setTimeout(
+          () => setCopiedExprId((cur) => (cur === id ? null : cur)),
+          1600,
+        );
+      })
+      .catch(() => {});
   };
 
   const pendingQuestions = useMemo(
@@ -164,12 +251,12 @@ export function ReviewCenterView({
 
   const filteredStarredAnnotations = useMemo(
     () =>
-      starredAnnotations.filter((ann) => {
+      starredList.filter((ann) => {
         if (provinceFilter === "all") return true;
         const q = questionByKey.get(ann.questionKey);
         return q ? matchesShenlunTrackFilter(q, provinceFilter) : false;
       }),
-    [provinceFilter, questionByKey, starredAnnotations],
+    [provinceFilter, questionByKey, starredList],
   );
 
   const filteredExpressions = useMemo(() => {
@@ -233,7 +320,7 @@ export function ReviewCenterView({
               )}
             >
               <BookMarked className="size-3" />
-              积累与沉淀 ({filteredStarredAnnotations.length + essayAssets.length + methodNotes.length})
+              积累与沉淀 ({filteredStarredAnnotations.length + assetsList.length + methodNotes.length})
             </button>
           </div>
           <Link
@@ -252,33 +339,17 @@ export function ReviewCenterView({
       }
     >
       {/* 统一省份范围筛选条 */}
-      <div className="flex flex-wrap items-center gap-1.5 text-2xs">
-        <span className="text-subtle">省份</span>
-        {(
-          [
-            ["all", "全部"],
-            ["jiangsu-a", "江苏 A"],
-            ["zhejiang-a", "浙江 A"],
-            ["guangdong", "广东全部"],
-            ["guangdong-shishi", "广东·省市"],
-            ["guangdong-xianzhen", "广东·县镇"],
-          ] as const
-        ).map(([val, label]) => (
-          <button
-            key={val}
-            type="button"
-            onClick={() => handleProvinceChange(val)}
-            className={cn(
-              "rounded-control border px-2.5 py-1 font-medium transition-colors",
-              provinceFilter === val
-                ? "border-accent/50 bg-accent/10 text-accent"
-                : "border-line bg-surface text-muted hover:text-ink",
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <ShenlunProvinceFilter
+        value={provinceFilter}
+        onChange={handleProvinceChange}
+        showGuokaoHint={isGuokaoBlueprint}
+        className="sm:items-start"
+      />
+      {manageError && (
+        <p className="rounded-control border border-negative/40 bg-negative/10 px-3 py-1.5 text-2xs text-negative">
+          {manageError}
+        </p>
+      )}
 
       {tab === "pending" ? (
         <Panel
@@ -354,7 +425,7 @@ export function ReviewCenterView({
                     "riso-card-sm flex flex-col items-start gap-1 p-3 text-left transition-colors",
                     active
                       ? "bg-riso-coral/20"
-                      : "bg-surface hover:bg-surface-2/60",
+                      : "bg-surface hover:bg-surface-2",
                   )}
                 >
                   <div className="flex w-full items-baseline justify-between">
@@ -437,7 +508,7 @@ export function ReviewCenterView({
                               : item.questionKey}
                           </span>
                           {q && (
-                            <span className="rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-muted">
+                            <span className="rounded-control border border-line bg-surface px-1.5 py-0.5 text-muted">
                               {isShenlunShortReviewTitle(q.title)
                                 ? "浙江短评"
                                 : q.questionType === "综合写作"
@@ -445,7 +516,7 @@ export function ReviewCenterView({
                                   : q.questionType}
                             </span>
                           )}
-                          <span className="rounded-[4px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative">
+                          <span className="rounded-control border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative">
                             {item.status === "missed"
                               ? "遗漏"
                               : item.status === "partial"
@@ -455,7 +526,7 @@ export function ReviewCenterView({
                           {item.errorCauses.map((c) => (
                             <span
                               key={c}
-                              className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
+                              className="rounded-control border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
                             >
                               {SHENLUN_ERROR_CAUSE_META[c].shortLabel}
                             </span>
@@ -484,9 +555,9 @@ export function ReviewCenterView({
                           </Link>
                         )}
                         <Link
-                          href={`/shenlun/q/${item.paperId}/${qid}?stage=revise`}
+                          href={`/shenlun/q/${item.paperId}/${qid}?stage=revise&returnTo=${encodeURIComponent("/shenlun/review?tab=errors")}`}
                           prefetch={false}
-                          className="inline-flex min-h-9 items-center gap-1 rounded-control border border-mark/50 bg-mark/15 px-3 text-xs font-medium text-mark hover:bg-mark/20"
+                          className="riso-pill inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral"
                         >
                           去二稿精修
                           <ArrowRight className="size-3.5" />
@@ -567,20 +638,31 @@ export function ReviewCenterView({
                   return (
                     <li
                       key={ann.id}
-                      className="space-y-1.5 rounded-card border border-line bg-surface-2/40 p-3 text-xs"
+                      className="space-y-1.5 rounded-card border border-line bg-surface-2 p-3 text-xs"
                     >
-                      <div className="flex items-center justify-between gap-2 text-2xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
                         <span className="font-medium text-mark">
                           {SHENLUN_ANNOTATION_TAG_META[ann.tag].label}
                         </span>
-                        <Link
-                          href={`/shenlun/q/${ann.paperId}/${qid}?returnTo=${encodeURIComponent("/shenlun/review?tab=notebook")}`}
-                          className="font-mono text-accent hover:underline"
-                        >
-                          {qMeta
-                            ? `${qMeta.year} ${shenlunPaperProvinceDisplay(qMeta.province, qMeta.paperId)} Q${qMeta.ordinal}`
-                            : ann.questionKey}
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/shenlun/q/${ann.paperId}/${qid}?returnTo=${encodeURIComponent("/shenlun/review?tab=notebook")}`}
+                            className="font-mono text-accent hover:underline"
+                          >
+                            {qMeta
+                              ? `${qMeta.year} ${shenlunPaperProvinceDisplay(qMeta.province, qMeta.paperId)} Q${qMeta.ordinal}`
+                              : ann.questionKey}
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => void handleUnstarAnnotation(ann)}
+                            aria-label="取消星标"
+                            className="inline-flex items-center gap-0.5 rounded-control border border-line bg-surface px-1.5 py-0.5 text-[11px] text-subtle hover:text-negative"
+                          >
+                            <StarOff className="size-3" />
+                            移出
+                          </button>
+                        </div>
                       </div>
                       <p className="leading-6 text-muted">「{ann.quote}」</p>
                       {ann.refinedPhrase && (
@@ -598,7 +680,7 @@ export function ReviewCenterView({
           {/* 大作文个人母版与自定义素材 */}
           <Panel
             eyebrow="大作文个人资产"
-            title={`速背母版与自定义素材（${essayAssets.length} 条）`}
+            title={`速背母版与自定义素材（${assetsList.length} 条）`}
             description="来自大作文专项工坊沉淀的个人兜底母版与自定义论据素材。"
             actions={
               <Link
@@ -610,7 +692,7 @@ export function ReviewCenterView({
               </Link>
             }
           >
-            {essayAssets.length === 0 ? (
+            {assetsList.length === 0 ? (
               <EmptyState
                 compact
                 title="还没有保存个人母版或自定义素材"
@@ -618,7 +700,7 @@ export function ReviewCenterView({
               />
             ) : (
               <ul className="grid gap-2.5 md:grid-cols-2 text-xs">
-                {essayAssets.map((asset) => {
+                {assetsList.map((asset) => {
                   let detail = "";
                   try {
                     const parsed = JSON.parse(asset.payloadJson) as {
@@ -636,7 +718,7 @@ export function ReviewCenterView({
                   return (
                     <li
                       key={asset.id}
-                      className="space-y-1 rounded-card border border-line bg-surface-2/30 p-3"
+                      className="space-y-1 rounded-card border border-line bg-surface-2 p-3"
                     >
                       <div className="flex items-center justify-between gap-2 text-2xs">
                         <span className="rounded-control border border-line bg-surface px-1.5 py-0.5 text-subtle">
@@ -644,9 +726,19 @@ export function ReviewCenterView({
                             ? "个人兜底母版"
                             : "自定义素材"}
                         </span>
-                        <span className="text-subtle">
-                          {asset.theme ?? "通用"}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-subtle">
+                            {asset.theme ?? "通用"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteAsset(asset.id)}
+                            aria-label={`删除 ${asset.title}`}
+                            className="p-0.5 text-subtle hover:text-negative"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </button>
+                        </div>
                       </div>
                       <p className="font-medium text-ink">{asset.title}</p>
                       {detail ? (
@@ -755,27 +847,52 @@ export function ReviewCenterView({
               </div>
             </div>
 
-            <div className="grid gap-2.5 md:grid-cols-2">
-              {filteredExpressions.map((item) => (
-                <div
-                  key={item.id}
-                  className="space-y-1.5 rounded-card border border-line bg-surface-2/30 p-3 text-xs"
-                >
-                  <div className="flex items-center justify-between text-2xs">
-                    <span className="rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-subtle">
-                      {item.theme}
-                    </span>
-                    <span className="text-subtle">{item.usage}</span>
+            {filteredExpressions.length === 0 ? (
+              <EmptyState
+                compact
+                title="没有匹配的规范词转化条目"
+                description="试试更换搜索关键词或切换到「全部」主题。"
+              />
+            ) : (
+              <div className="grid gap-2.5 md:grid-cols-2">
+                {filteredExpressions.map((item) => (
+                  <div
+                    key={item.id}
+                    className="space-y-1.5 rounded-card border border-line bg-surface-2 p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-2xs">
+                      <span className="rounded-control border border-line bg-surface px-1.5 py-0.5 text-subtle">
+                        {item.theme}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyExpr(item.id, item.formal)}
+                        className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-muted hover:text-ink"
+                      >
+                        {copiedExprId === item.id ? (
+                          <>
+                            <Check className="size-3 text-positive" />
+                            已复制
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="size-3" />
+                            复制
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <p className="text-muted line-through decoration-line-strong">
+                      {item.colloquial}
+                    </p>
+                    <p className="font-medium leading-5 text-ink">
+                      → {item.formal}
+                    </p>
+                    <p className="text-[11px] text-subtle">{item.usage}</p>
                   </div>
-                  <p className="text-muted line-through decoration-line-strong">
-                    {item.colloquial}
-                  </p>
-                  <p className="font-medium leading-5 text-ink">
-                    → {item.formal}
-                  </p>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </Panel>
         </div>
       )}

@@ -1,9 +1,14 @@
 import type { ShenlunMaterial } from "@kg/tutorial";
-import type { ShenlunUnifiedQuestionProjection } from "./shenlun2-types.ts";
+import {
+  SHENLUN_ERROR_CAUSE_META,
+  SHENLUN_UNIFIED_ERROR_CAUSES,
+  type ShenlunUnifiedQuestionProjection,
+} from "./shenlun2-types.ts";
 
 export type ShenlunAiPromptStyle = "standard" | "upgrade";
 
 const MAX_MATERIAL_CHARS = 12_000;
+const MAX_REFERENCE_TOTAL_CHARS = 6_500;
 
 function selectPromptMaterials(
   question: ShenlunUnifiedQuestionProjection,
@@ -66,8 +71,14 @@ export function buildShenlunAiGradingPrompt(input: {
       ? "广东省考县镇卷真实阅卷标准（紧扣“百千万工程”、乡村产业振兴、绿美广东与基层治理实务，重问题与对策落地、局部公文免头尾、实干策论）"
       : isGuangdong
         ? "广东省考真实阅卷标准（重材料要点全覆盖、问题与对策一一对应、规范表达、紧扣广东实践）"
-        : "江浙 A 类真实阅卷标准（重材料转化、重逻辑精准、反空洞套话）";
-  const tierScopeLabel = isGuangdong ? "广东省考" : "江浙";
+        : question.province === "zhejiang-a"
+          ? "浙江省考 A 卷真实阅卷标准（重Q2短评叙议结合与600字密度、Q3 50分大作文立意高度与材料转化，反空洞套话）"
+          : "江苏省考 A 卷真实阅卷标准（重Q1-Q3 20分小题“一段话/规范公文”精准压字、Q4 40分大作文扣材说理，反空洞套话）";
+  const tierScopeLabel = isGuangdong
+    ? "广东省考"
+    : question.province === "zhejiang-a"
+      ? "浙江省考"
+      : "江苏省考";
   const subType = question.isShortReview
     ? "公文写作（新闻短评 / 微评论）"
     : question.isEssay
@@ -124,6 +135,11 @@ export function buildShenlunAiGradingPrompt(input: {
     lines.push(
       `（本题为纸笔手写作答，约 ${charCount} 字；请在下方粘贴我的手写照片或 OCR 文本后再批改）`,
     );
+    if (input.outlineSummary) {
+      lines.push("");
+      lines.push("### 我的立意与提纲");
+      lines.push(input.outlineSummary);
+    }
   } else {
     lines.push(
       `（实际字数：${charCount} 字${gridCells > 0 ? ` / 约占 ${gridCells} 格` : ""}）`,
@@ -146,7 +162,16 @@ export function buildShenlunAiGradingPrompt(input: {
         .map((e) => `「${e.quote}」`)
         .join(" / ");
       lines.push(
-        `${idx + 1}. ${point.label}${evidenceQuotes ? ` —— 材料依据：${evidenceQuotes}` : ""}`,
+        `${idx + 1}. [${point.pointId}] ${point.label}${evidenceQuotes ? ` —— 材料依据：${evidenceQuotes}` : ""}`,
+      );
+    }
+  }
+  if (question.isEssay && question.essayCriteria.length > 0) {
+    lines.push("");
+    lines.push("### 大作文 5 维评分维度（供逐项诊断）");
+    for (const [idx, c] of question.essayCriteria.entries()) {
+      lines.push(
+        `${idx + 1}. [${c.criterionId}] ${c.label}：${c.description}`,
       );
     }
   }
@@ -158,10 +183,18 @@ export function buildShenlunAiGradingPrompt(input: {
     );
   }
   if (question.references.length > 0) {
-    const primaryRef = question.references[0]!;
-    lines.push("");
-    lines.push(`### 参考答案示例（${primaryRef.organization}）`);
-    lines.push(primaryRef.answerText);
+    let usedRefChars = 0;
+    for (const [idx, ref] of question.references.entries()) {
+      const body = ref.answerText.trim();
+      if (!body) continue;
+      if (usedRefChars > 0 && usedRefChars + body.length > MAX_REFERENCE_TOTAL_CHARS) {
+        break;
+      }
+      lines.push("");
+      lines.push(`### 参考答案 ${idx + 1}（${ref.organization}）`);
+      lines.push(body);
+      usedRefChars += body.length;
+    }
   }
 
   lines.push("");
@@ -184,8 +217,16 @@ export function buildShenlunAiGradingPrompt(input: {
       lines.push(
         "4. **广东县镇卷专项校验**：核查字数是否紧贴 800–1000 字要求，是否突出“百千万工程”/乡村产业振兴/绿美广东与民生福祉，警惕用宏观空话代替基层实干论证。",
       );
+    } else if (question.province === "zhejiang-a") {
+      lines.push(
+        "4. **浙江 A 50 分大作文专项校验**：核查是否写足 1000–1200 字区间，思辨厚度与材料深层结合是否撑得起 50 分半壁江山。",
+      );
+    } else {
+      lines.push(
+        "4. **江苏 A 40 分大作文专项校验**：核查是否贴合 1000 字左右要求，以及是否在有限篇幅内做到扣题精准、不空喊口号。",
+      );
     }
-    const lastIdx = isGdShishi || isGdXianzhen ? 5 : 4;
+    const lastIdx = 5;
     lines.push(
       style === "upgrade"
         ? `${lastIdx}. **升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至${tierScopeLabel}一类文表达。`
@@ -238,6 +279,54 @@ export function buildShenlunAiGradingPrompt(input: {
         : "4. **二稿修改清单**：给出 3 条最关键的改稿动作。",
     );
   }
+
+  // 五、结构化回填区块（供本地申论工坊自动解析入库）
+  const allowedStatuses = question.isEssay
+    ? `"strong" | "adequate" | "needs-work"`
+    : `"covered" | "partial" | "missed"`;
+  const allowedItemIds = question.isEssay
+    ? question.essayCriteria.map((c) => `${c.criterionId}(${c.label})`)
+    : question.points.map((p) => `${p.pointId}(${p.label})`);
+  const causeGuide = SHENLUN_UNIFIED_ERROR_CAUSES.map(
+    (c) => `${c}:${SHENLUN_ERROR_CAUSE_META[c].shortLabel}`,
+  ).join("、");
+
+  lines.push("");
+  lines.push("## 五、请在正文批改末尾附带如下结构化 JSON 代码块（便于本机一键入库）");
+  lines.push(
+    `说明：先完成上面清晰易读的中文批改，最后单列一个 \`\`\`shenlun-grading-json 代码块；status 仅限 ${allowedStatuses}；errorCauses 仅限 [${causeGuide}]。`,
+  );
+  if (allowedItemIds.length > 0) {
+    lines.push(`待评项 ID 列表：${allowedItemIds.join("；")}`);
+  }
+  lines.push("```shenlun-grading-json");
+  lines.push(
+    JSON.stringify(
+      {
+        estimatedScore: question.maxScore ? Math.round(question.maxScore * 0.72 * 10) / 10 : 15,
+        maxScore: question.maxScore ?? (question.isEssay ? 40 : 20),
+        tier: question.isEssay ? "二类上" : "良好",
+        summary: "一句话概括核心得分点与最大短板",
+        topActions: ["优先修改动作1", "优先修改动作2", "优先修改动作3"],
+        items: (question.isEssay
+          ? question.essayCriteria.slice(0, 1).map((c) => ({
+              itemId: c.criterionId,
+              status: "adequate",
+              errorCauses: [],
+              note: "简要点评",
+            }))
+          : question.points.slice(0, 1).map((p) => ({
+              itemId: p.pointId,
+              status: "covered",
+              errorCauses: [],
+              note: "简要点评",
+            }))),
+      },
+      null,
+      2,
+    ),
+  );
+  lines.push("```");
 
   return lines.join("\n");
 }

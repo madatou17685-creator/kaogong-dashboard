@@ -1,5 +1,7 @@
 import {
   SHENLUN_ANNOTATION_TAGS,
+  batchUpsertShenlunReviews,
+  deleteShenlunAiFeedback,
   deleteShenlunAnnotation,
   deleteShenlunEssayAsset,
   finishShenlunPaperSession,
@@ -11,9 +13,11 @@ import {
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
+  upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
   upsertShenlunEssayAsset,
   upsertShenlunReview,
+  type ShenlunAiFeedbackStyle,
   type ShenlunAnnotationTag,
   type ShenlunAttemptMode,
   type ShenlunEssayAssetKind,
@@ -30,16 +34,35 @@ import {
   isRecord,
 } from "@/lib/api-params";
 import { withLearningWriter } from "@/lib/learning-db";
+import { inferShenlunProvince } from "@/lib/shenlun2-types";
 
-const VALID_REVIEW_STATUSES = new Set<string>([
-  "covered",
-  "partial",
-  "missed",
+const POINT_REVIEW_STATUSES = new Set<string>(["covered", "partial", "missed"]);
+const ESSAY_REVIEW_STATUSES = new Set<string>([
   "strong",
   "adequate",
   "needs-work",
 ]);
 const VALID_ANNOTATION_TAGS = new Set<string>(SHENLUN_ANNOTATION_TAGS);
+const VALID_PREF_KEYS = new Set<string>(["province"]);
+
+function isValidStatusForKind(
+  kind: ShenlunReviewItemKind,
+  status: string,
+): status is ShenlunReviewStatus {
+  return kind === "essay_criterion"
+    ? ESSAY_REVIEW_STATUSES.has(status)
+    : POINT_REVIEW_STATUSES.has(status);
+}
+
+function isValidJsonString(raw: unknown): raw is string {
+  if (typeof raw !== "string") return false;
+  try {
+    JSON.parse(raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function badRequest(error: string): Response {
   return Response.json({ error }, { status: 400, headers: NO_STORE });
@@ -116,20 +139,26 @@ export function handleShenlunAction(
     const questionKey = str(body.questionKey);
     const itemId = str(body.itemId);
     const rawStatus = str(body.status);
+    const itemKind: ShenlunReviewItemKind =
+      body.itemKind === "essay_criterion" ? "essay_criterion" : "point";
     if (
       !attemptId ||
       !questionKey ||
       !itemId ||
       !rawStatus ||
-      !VALID_REVIEW_STATUSES.has(rawStatus)
+      !isValidStatusForKind(itemKind, rawStatus)
     ) {
       return badRequest("缺少或非法的自评必填字段");
     }
     const status = rawStatus as ShenlunReviewStatus;
-    const itemKind: ShenlunReviewItemKind =
-      body.itemKind === "essay_criterion" ? "essay_criterion" : "point";
-    const review = withLearningWriter((db) =>
-      upsertShenlunReview(db, {
+    const outcome = withLearningWriter((db) => {
+      const att = db
+        .prepare(`SELECT question_key FROM shenlun_attempts WHERE id = ?`)
+        .get(attemptId) as { question_key?: string } | undefined;
+      if (!att || att.question_key !== questionKey) {
+        return { error: "attemptId 与 questionKey 不匹配" as const };
+      }
+      const review = upsertShenlunReview(db, {
         attemptId,
         questionKey,
         itemKind,
@@ -139,9 +168,135 @@ export function handleShenlunAction(
         matchedQuote:
           typeof body.matchedQuote === "string" ? body.matchedQuote : null,
         note: typeof body.note === "string" ? body.note : null,
-      }),
+      });
+      return { review };
+    });
+    if ("error" in outcome && outcome.error) {
+      return badRequest(outcome.error);
+    }
+    return Response.json({ ok: true, review: outcome.review }, { headers: NO_STORE });
+  }
+
+  if (action === "batchUpsertReviews") {
+    const attemptId = str(body.attemptId);
+    const questionKey = str(body.questionKey);
+    if (!attemptId || !questionKey || !Array.isArray(body.items)) {
+      return badRequest("缺少批量自评必填字段");
+    }
+    const normalizedItems: Array<{
+      attemptId: string;
+      questionKey: string;
+      itemKind: ShenlunReviewItemKind;
+      itemId: string;
+      status: ShenlunReviewStatus;
+      errorCauses?: readonly string[];
+      matchedQuote?: string | null;
+      note?: string | null;
+    }> = [];
+    for (const rawItem of body.items) {
+      if (!isRecord(rawItem)) {
+        return badRequest("批量自评条目格式无效");
+      }
+      const itemId = str(rawItem.itemId);
+      const rawStatus = str(rawItem.status);
+      const itemKind: ShenlunReviewItemKind =
+        rawItem.itemKind === "essay_criterion" ? "essay_criterion" : "point";
+      if (
+        !itemId ||
+        !rawStatus ||
+        !isValidStatusForKind(itemKind, rawStatus)
+      ) {
+        return badRequest("批量自评包含非法字段或状态");
+      }
+      normalizedItems.push({
+        attemptId,
+        questionKey,
+        itemKind,
+        itemId,
+        status: rawStatus as ShenlunReviewStatus,
+        errorCauses: strArray(rawItem.errorCauses),
+        matchedQuote:
+          typeof rawItem.matchedQuote === "string"
+            ? rawItem.matchedQuote
+            : null,
+        note: typeof rawItem.note === "string" ? rawItem.note : null,
+      });
+    }
+    const outcome = withLearningWriter((db) => {
+      const att = db
+        .prepare(`SELECT question_key FROM shenlun_attempts WHERE id = ?`)
+        .get(attemptId) as { question_key?: string } | undefined;
+      if (!att || att.question_key !== questionKey) {
+        return { error: "attemptId 与 questionKey 不匹配" as const };
+      }
+      const reviews = batchUpsertShenlunReviews(db, normalizedItems);
+      return { reviews };
+    });
+    if ("error" in outcome && outcome.error) {
+      return badRequest(outcome.error);
+    }
+    return Response.json(
+      { ok: true, reviews: outcome.reviews },
+      { headers: NO_STORE },
     );
-    return Response.json({ ok: true, review }, { headers: NO_STORE });
+  }
+
+  if (action === "saveAiFeedback") {
+    const attemptId = str(body.attemptId);
+    const questionKey = str(body.questionKey);
+    const rawText = typeof body.rawText === "string" ? body.rawText : "";
+    if (!attemptId || !questionKey || rawText.trim().length === 0) {
+      return badRequest("缺少 AI 精批反馈必填字段");
+    }
+    if (body.parsedJson !== undefined && body.parsedJson !== null && !isValidJsonString(body.parsedJson)) {
+      return badRequest("parsedJson 必须为合法 JSON");
+    }
+    const style: ShenlunAiFeedbackStyle =
+      body.style === "upgrade" ? "upgrade" : "standard";
+    const estimatedScore =
+      typeof body.estimatedScore === "number" &&
+      Number.isFinite(body.estimatedScore)
+        ? body.estimatedScore
+        : null;
+    const outcome = withLearningWriter((db) => {
+      const att = db
+        .prepare(`SELECT question_key FROM shenlun_attempts WHERE id = ?`)
+        .get(attemptId) as { question_key?: string } | undefined;
+      if (!att || att.question_key !== questionKey) {
+        return { error: "attemptId 与 questionKey 不匹配" as const };
+      }
+      const feedback = upsertShenlunAiFeedback(db, {
+        attemptId,
+        questionKey,
+        style,
+        rawText,
+        estimatedScore,
+        tier: str(body.tier),
+        summary: str(body.summary),
+        topActions: strArray(body.topActions),
+        parsedJson:
+          typeof body.parsedJson === "string" ? body.parsedJson : null,
+      });
+      return { feedback };
+    });
+    if ("error" in outcome && outcome.error) {
+      return badRequest(outcome.error);
+    }
+    return Response.json(
+      { ok: true, feedback: outcome.feedback },
+      { headers: NO_STORE },
+    );
+  }
+
+  if (action === "deleteAiFeedback") {
+    const attemptId = str(body.attemptId);
+    if (!attemptId) {
+      return badRequest("缺少 attemptId");
+    }
+    const deleted = withLearningWriter((db) =>
+      deleteShenlunAiFeedback(db, attemptId),
+    );
+    return Response.json({ ok: true, deleted }, { headers: NO_STORE });
   }
 
   if (action === "upsertAnnotation") {
@@ -189,16 +344,10 @@ export function handleShenlunAction(
 
   if (action === "startPaperSession") {
     const paperId = str(body.paperId);
-    const province =
-      str(body.province) ??
-      (paperId?.startsWith("zhejiang")
-        ? "zhejiang-a"
-        : paperId?.startsWith("guangdong")
-          ? "guangdong"
-          : "jiangsu-a");
     if (!paperId) {
       return badRequest("缺少 paperId");
     }
+    const province = str(body.province) ?? inferShenlunProvince(paperId);
     const session = withLearningWriter((db) =>
       startShenlunPaperSession(db, {
         paperId,
@@ -224,8 +373,8 @@ export function handleShenlunAction(
 
   if (action === "setPref") {
     const key = str(body.key);
-    if (!key) {
-      return badRequest("缺少 pref key");
+    if (!key || !VALID_PREF_KEYS.has(key)) {
+      return badRequest("无效或未允许的 pref key");
     }
     withLearningWriter((db) => setShenlunPref(db, key, body.value));
     return Response.json({ ok: true }, { headers: NO_STORE });
@@ -235,6 +384,16 @@ export function handleShenlunAction(
     const questionKey = str(body.questionKey);
     if (!questionKey) {
       return badRequest("缺少 questionKey");
+    }
+    if (
+      (body.drillJson !== undefined &&
+        body.drillJson !== null &&
+        !isValidJsonString(body.drillJson)) ||
+      (body.slotsJson !== undefined &&
+        body.slotsJson !== null &&
+        !isValidJsonString(body.slotsJson))
+    ) {
+      return badRequest("大作文工坊 JSON 字段格式无效");
     }
     const work = withLearningWriter((db) =>
       saveShenlunEssayWork(db, {
@@ -268,6 +427,9 @@ export function handleShenlunAction(
     if (!title) {
       return badRequest("缺少素材或母版标题");
     }
+    if (!isValidJsonString(payloadJson)) {
+      return badRequest("payloadJson 必须为合法 JSON");
+    }
     const asset = withLearningWriter((db) =>
       upsertShenlunEssayAsset(db, {
         id: str(body.id) ?? undefined,
@@ -295,6 +457,19 @@ export function handleShenlunAction(
     const questionKey = str(body.questionKey);
     if (!questionKey) {
       return badRequest("缺少 questionKey");
+    }
+    if (
+      (body.auditJson !== undefined &&
+        body.auditJson !== null &&
+        !isValidJsonString(body.auditJson)) ||
+      (body.findJson !== undefined &&
+        body.findJson !== null &&
+        !isValidJsonString(body.findJson)) ||
+      (body.bucketsJson !== undefined &&
+        body.bucketsJson !== null &&
+        !isValidJsonString(body.bucketsJson))
+    ) {
+      return badRequest("小题工坊 JSON 字段格式无效");
     }
     const work = withLearningWriter((db) =>
       saveShenlunSmallWork(db, {
@@ -337,6 +512,13 @@ export function handleShenlunAction(
       0,
       Math.min(totalCount, Math.round(num(body.correctCount, 0))),
     );
+    if (
+      body.payloadJson !== undefined &&
+      body.payloadJson !== null &&
+      !isValidJsonString(body.payloadJson)
+    ) {
+      return badRequest("微练 payloadJson 必须为合法 JSON");
+    }
     const record = withLearningWriter((db) =>
       recordShenlunMicroDrill(db, {
         skillKind: skillKind as ShenlunMicroDrillSkillKind,

@@ -13,7 +13,7 @@ export const PART2_QUESTIONS_LESSONS: readonly ShenlunMethodLesson[] = [
     shortTitle: "归纳概括",
     summary: "攻克单要素与复合要素（做法+成效）归纳题，做到直奔采分点、零废话、满覆盖。",
     estimatedMinutes: 10,
-    provinceFocus: "jiangsu-a",
+    provinceFocus: "both",
     errorCauses: ["grouping-weak", "process-as-result", "word-overflow"],
     keyTakeaways: [
       "归纳概括「不写总括句、不写引入语」：直接列要点，把字数 100% 留给采分点。",

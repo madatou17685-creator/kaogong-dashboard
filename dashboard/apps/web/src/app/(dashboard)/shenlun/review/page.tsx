@@ -15,11 +15,15 @@ import { ReviewCenterView } from "@/components/shenlun/review-center-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
+import {
+  isActiveBlueprintGuokao,
+  resolveDefaultShenlunProvince,
+} from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
+import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "复盘与积累 · 申论",
+  title: "复盘与积累 · 申论工坊",
 };
 
 export const instant = false;
@@ -56,13 +60,7 @@ export default async function ShenlunReviewRoute({
     );
   }
 
-  const expectedItemCounts: Record<string, number> = {};
-  for (const q of manifest.questions) {
-    expectedItemCounts[q.questionKey] =
-      q.questionType === "综合写作"
-        ? Math.max(5, q.criterionIds.length)
-        : q.pointIds.length;
-  }
+  const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
   const {
     overview,
@@ -111,11 +109,16 @@ export default async function ShenlunReviewRoute({
       ? "notebook"
       : params.tab === "pending"
         ? "pending"
-        : "errors";
+        : params.tab === "errors"
+          ? "errors"
+          : overview.pendingReviewQuestionKeys.length > 0
+            ? "pending"
+            : "errors";
   const initialProvince = resolveDefaultShenlunProvince(
     params.province,
     overview.prefs.province,
   );
+  const isGuokaoBlueprint = isActiveBlueprintGuokao();
 
   return (
     <ReviewCenterView
@@ -129,6 +132,7 @@ export default async function ShenlunReviewRoute({
       methodNotes={methodNotes}
       initialProvince={initialProvince}
       initialTab={initialTab}
+      isGuokaoBlueprint={isGuokaoBlueprint}
     />
   );
 }

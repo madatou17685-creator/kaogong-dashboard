@@ -326,3 +326,63 @@ test("buildShenlunAiGradingPrompt specializes Guangdong Q1/Q2/partial-gongwen an
   assert.match(gdXianzhenEssay, /广东县镇卷专项校验/);
   assert.match(gdXianzhenEssay, /800–1000 字/);
 });
+
+test("buildShenlunAiGradingPrompt outputs multi-references, essayCriteria, paper outlineSummary, and json contract", () => {
+  const essayPrompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "jiangsu-a-2025/q4",
+      province: "jiangsu-a",
+      provinceLabel: "江苏 A",
+      questionType: "综合写作",
+      isEssay: true,
+      isShortReview: false,
+      maxScore: 40,
+      references: [
+        {
+          referenceId: "r1",
+          organization: "粉笔参考",
+          answerText: "范文一内容",
+          sourceName: "粉笔",
+          sourceUrl: null,
+          sourceKind: "institution",
+          independence: "same-source",
+          referenceGroup: "fenbi",
+          reviewed: true,
+          notes: null,
+        },
+        {
+          referenceId: "r2",
+          organization: "袁东体系",
+          answerText: "范文二内容",
+          sourceName: "袁东",
+          sourceUrl: null,
+          sourceKind: "teacher",
+          independence: "independent",
+          referenceGroup: null,
+          reviewed: true,
+          notes: null,
+        },
+      ],
+      essayCriteria: [
+        {
+          criterionId: "q4-e1",
+          label: "审题与立意",
+          description: "回应双主题核心词",
+          prompts: [],
+          referenceIds: ["r1", "r2"],
+        },
+      ],
+    }),
+    answerText: "",
+    inputMedium: "paper",
+    charCount: 1020,
+    gridCells: 1050,
+    style: "standard",
+    outlineSummary: "总论点：测试总论点",
+  });
+  assert.match(essayPrompt, /范文一内容/);
+  assert.match(essayPrompt, /范文二内容/);
+  assert.match(essayPrompt, /q4-e1/);
+  assert.match(essayPrompt, /测试总论点/);
+  assert.match(essayPrompt, /shenlun-grading-json/);
+});

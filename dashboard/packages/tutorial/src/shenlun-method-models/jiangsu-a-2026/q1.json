@@ -64,6 +64,16 @@
       "note": "总起句：材料把 D 品牌的做法概括为「多元叙事」，三个品牌都用不同叙事方式，这一条是总括。"
     },
     {
+      "candidateId": "c-sum-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "讲述有温度的中国品牌故事，收获全球市场认可",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总起句呼应：各品牌用有温度的叙事方式出海并收获全球市场认可。"
+    },
+    {
       "candidateId": "c-sum-t1",
       "materialId": "m1",
       "paragraphId": "m1-p1",
@@ -520,7 +530,7 @@
       "label": "多元叙事",
       "labelSource": "material",
       "rationale": "资料首段用「多元叙事方式讲好品牌故事」总起；这一桶只收总括性表述，不强行要求写总括句。",
-      "candidateIds": ["c-sum-1"],
+      "candidateIds": ["c-sum-1", "c-sum-2"],
       "order": 1,
       "pointId": "q1-p1"
     },
@@ -689,7 +699,7 @@
       "综上所述",
       "由此可见",
       "值得注意的是",
-      "在……过程中"
+      "的过程中"
     ]
   },
   "commonTraps": [

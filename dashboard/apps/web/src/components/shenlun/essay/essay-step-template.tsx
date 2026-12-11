@@ -179,22 +179,32 @@ export function EssayStepTemplate({
         .map((s) => s.trim())
         .filter((s) => s.length > 0);
 
-    const rawGroups: string[][] =
-      drill.themeType === "单主题" || drill.themeType === "单主题多维度"
-        ? [parseAltGroup(drill.keywords.a)]
-        : drill.themeType === "双主题 AB"
-          ? [parseAltGroup(drill.keywords.a), parseAltGroup(drill.keywords.b)]
-          : [
-              parseAltGroup(drill.keywords.a),
-              parseAltGroup(drill.keywords.b),
-              parseAltGroup(drill.keywords.c),
-            ];
+    const rawGroups: string[][] = [
+      parseAltGroup(drill.keywords.a),
+      parseAltGroup(drill.keywords.b),
+      parseAltGroup(drill.keywords.c),
+    ];
 
     const requiredGroups = rawGroups.filter((g) => g.length > 0);
     const groupLabel = (g: string[]) => g.join("/");
     const kwJoin = requiredGroups.map(groupLabel).join(" · ");
+    const matchesText = (text: string, candidate: string) => {
+      const cleanT = text.normalize("NFKC").replace(/\s+/gu, "");
+      const cleanC = candidate.normalize("NFKC").replace(/\s+/gu, "");
+      if (cleanC.length === 0) return false;
+      if (cleanT.includes(cleanC)) return true;
+      if (cleanC.length >= 4) {
+        const grams: string[] = [];
+        for (let i = 0; i <= cleanC.length - 2; i += 1) {
+          grams.push(cleanC.slice(i, i + 2));
+        }
+        const hits = grams.filter((g) => cleanT.includes(g)).length;
+        return hits / grams.length >= 0.65;
+      }
+      return false;
+    };
     const matchesGroup = (text: string, g: string[]) =>
-      g.some((alt) => text.includes(alt));
+      g.some((alt) => matchesText(text, alt));
 
     const missingInTitle = requiredGroups
       .filter((g) => !matchesGroup(slots.title, g))
@@ -250,7 +260,6 @@ export function EssayStepTemplate({
     drill.keywords.a,
     drill.keywords.b,
     drill.keywords.c,
-    drill.themeType,
     normalizedCapsules,
     pointCount,
     slots,
@@ -381,7 +390,7 @@ export function EssayStepTemplate({
           </button>
         </div>
         {question.province === "guangdong" && (
-          <p className="rounded-[4px] border border-line bg-surface-2/50 px-2.5 py-1.5 text-2xs text-muted">
+          <p className="rounded-control border border-line bg-surface-2 px-2.5 py-1.5 text-2xs text-muted">
             {question.paperId.includes("xianzhen")
               ? "广东县镇卷提示：严控 800–1000 字（920–980 字最稳）；立足县镇村基层实践与「百千万工程」富民实效，政论定调+务实策论忌空洞口号。"
               : "广东省市卷提示：篇幅 1000 字左右；紧扣高质量发展、制造业当家、科技创新或绿色转型，政论高度+广东产业实策兼顾，若按袁东四分论点展开可将第 4 维并入第 3 段或精炼四段主体。"}
@@ -688,9 +697,9 @@ export function EssayStepTemplate({
           type="button"
           data-shenlun-essay-assemble
           onClick={() => onAssembleAndWrite(assembledPreview)}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink hover:opacity-90"
+          className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral"
         >
-          一键拼装底稿（当前 {assembledChars} 字）去上手写
+          携带提纲底稿（{assembledChars} 字）去工坊成文
           <ArrowRight className="size-3.5" />
         </button>
       </div>

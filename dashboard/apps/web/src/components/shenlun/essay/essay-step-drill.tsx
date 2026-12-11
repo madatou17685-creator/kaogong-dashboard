@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
 import {
   SHENLUN_ESSAY_ROLE_KEYS,
@@ -8,6 +8,7 @@ import {
   SHENLUN_ESSAY_SKELETON_BY_THEME,
   SHENLUN_ESSAY_SKELETON_OPTIONS,
   SHENLUN_ESSAY_THEME_TYPES,
+  checkShenlunEssayStep2,
   type ShenlunEssayDrill,
   type ShenlunEssayRoleKey,
   type ShenlunEssayThemeType,
@@ -49,10 +50,24 @@ export function EssayStepDrill({
   const [showReferenceThesis, setShowReferenceThesis] = useState(false);
 
   const expectedSkeleton = SHENLUN_ESSAY_SKELETON_BY_THEME[drill.themeType];
-  const chunkRoles = state.chunkRoles ?? {};
+  const chunkRoles = useMemo(() => state.chunkRoles ?? {}, [state.chunkRoles]);
   const allStepsTouched =
-    state.themePassed === true && state.skeletonPassed === true;
+    state.themePassed === true &&
+    state.chunksChecked === true &&
+    state.skeletonPassed === true;
   const skeletonRevealed = state.selectedSkeleton !== undefined;
+
+  const step2Check = useMemo(() => {
+    if (!state.chunksChecked) return null;
+    const byRole: Partial<Record<ShenlunEssayRoleKey, number[]>> = {};
+    for (const [idxStr, role] of Object.entries(chunkRoles)) {
+      if (!role) continue;
+      const idx = Number(idxStr);
+      if (!Number.isFinite(idx)) continue;
+      (byRole[role] ??= []).push(idx);
+    }
+    return checkShenlunEssayStep2(drill, byRole);
+  }, [chunkRoles, drill, state.chunksChecked]);
 
   const toggleChunk = (idx: number) => {
     const current = chunkRoles[idx] ?? null;
@@ -87,7 +102,7 @@ export function EssayStepDrill({
           {question.prompt}
         </p>
         {showMaterials && (
-          <div className="max-h-60 space-y-2 overflow-y-auto rounded-control border border-line bg-surface-2/40 p-3 text-xs">
+          <div className="max-h-60 space-y-2 overflow-y-auto rounded-control border border-line bg-surface-2 p-3 text-xs">
             {question.paperMaterials.map((m) => (
               <div key={m.materialId} className="space-y-0.5">
                 <p className="font-semibold text-ink">
@@ -137,7 +152,7 @@ export function EssayStepDrill({
                     ? "border-positive/50 bg-positive/15 text-positive"
                     : selected && !correct
                       ? "border-negative/50 bg-negative/15 text-negative"
-                      : "border-line bg-surface-2/40 text-muted hover:text-ink",
+                      : "border-line bg-surface-2 text-muted hover:text-ink",
                 )}
               >
                 {t}
@@ -180,7 +195,7 @@ export function EssayStepDrill({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 rounded-control border border-line bg-surface-2/30 p-3 text-sm leading-7">
+        <div className="flex flex-wrap gap-1.5 rounded-control border border-line bg-surface-2 p-3 text-sm leading-7">
           {drill.chunks.map((chunk, idx) => {
             const picked = chunkRoles[idx] ?? null;
             return (
@@ -189,7 +204,7 @@ export function EssayStepDrill({
                 type="button"
                 onClick={() => toggleChunk(idx)}
                 className={cn(
-                  "rounded-[3px] border px-1.5 py-0.5 text-left transition-colors",
+                  "rounded-control border px-1.5 py-0.5 text-left transition-colors motion-reduce:transition-none",
                   picked
                     ? ROLE_TONE[picked]
                     : "border-dashed border-line text-ink hover:border-accent/50",
@@ -229,21 +244,40 @@ export function EssayStepDrill({
           </span>
         </div>
 
-        {state.chunksChecked && (
-          <div className="flex flex-wrap gap-1.5 rounded-[4px] border border-line bg-surface-2/40 p-2.5 text-2xs">
-            {drill.chunks
-              .filter((c) => c.role !== null)
-              .map((c, idx) => (
-                <span
-                  key={idx}
-                  className={cn(
-                    "rounded-[4px] border px-1.5 py-0.5",
-                    ROLE_TONE[c.role!],
-                  )}
-                >
-                  {SHENLUN_ESSAY_ROLE_LABELS[c.role!]}：{c.text}
-                </span>
-              ))}
+        {state.chunksChecked && step2Check && (
+          <div className="space-y-2 rounded-control border border-line bg-surface-2 p-2.5 text-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span
+                className={cn(
+                  "font-semibold",
+                  step2Check.correct ? "text-positive" : "text-warning",
+                )}
+              >
+                {step2Check.correct
+                  ? "圈词完全精准！四类角色全部对应到位。"
+                  : `核对结果：${step2Check.chunkResults.filter((c) => c.correct).length}/${step2Check.chunkResults.length} 词块匹配`}
+              </span>
+              <span className="text-subtle">
+                {step2Check.roleResults
+                  .map((r) => `${r.label}${r.correct ? "✓" : "△"}`)
+                  .join(" · ")}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {drill.chunks
+                .filter((c) => c.role !== null)
+                .map((c, idx) => (
+                  <span
+                    key={idx}
+                    className={cn(
+                      "rounded-control border px-1.5 py-0.5",
+                      ROLE_TONE[c.role!],
+                    )}
+                  >
+                    {SHENLUN_ESSAY_ROLE_LABELS[c.role!]}：{c.text}
+                  </span>
+                ))}
+            </div>
           </div>
         )}
       </section>
@@ -283,7 +317,7 @@ export function EssayStepDrill({
                     ? "border-positive/50 bg-positive/15 font-medium text-positive"
                     : selected && !correct
                       ? "border-negative/50 bg-negative/15 text-negative"
-                      : "border-line bg-surface-2/30 text-muted hover:text-ink",
+                      : "border-line bg-surface-2 text-muted hover:text-ink",
                 )}
               >
                 {opt}
@@ -301,15 +335,15 @@ export function EssayStepDrill({
       </section>
 
       {/* 完成提示 & 直通第 2 步 */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-mark/40 bg-mark/10 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-line-strong bg-riso-butter/40 p-3.5">
         <div className="min-w-0 flex-1 space-y-1 text-xs">
           <p className="font-semibold text-ink">
             {allStepsTouched
-              ? "快拆完成！可独立构思总论点，或展开参考立意对照"
-              : "先独立审题拆词；也可随时进入第 2 步填模板"}
+              ? "三项快拆全部完成！可独立构思总论点，或展开参考立意对照"
+              : "完成主题判别、圈词核对与骨架选定即可锁定思路（也可随时直入第 2 步填模板）"}
           </p>
           {showReferenceThesis ? (
-            <div className="space-y-1.5 rounded-[4px] border border-line bg-surface p-2.5 text-2xs text-muted">
+            <div className="space-y-1.5 rounded-control border border-line bg-surface p-2.5 text-2xs text-muted">
               <p className="font-medium text-ink">
                 参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
               </p>
@@ -339,7 +373,7 @@ export function EssayStepDrill({
         <button
           type="button"
           onClick={onGoTemplate}
-          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink hover:opacity-90"
+          className="riso-pill tap-control inline-flex min-h-9 shrink-0 items-center gap-1.5 bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral"
         >
           带入主题词，去填兜底模板
           <ArrowRight className="size-3.5" />

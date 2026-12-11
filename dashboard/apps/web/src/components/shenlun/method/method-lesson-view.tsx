@@ -236,8 +236,11 @@ export function ShenlunMethodLessonView({
         text: noteText,
       }),
     })
-      .then(() => setNoteSavedHint("已保存到本机"))
-      .catch(() => setNoteSavedHint("保存失败"));
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setNoteSavedHint("已保存到本机");
+      })
+      .catch(() => setNoteSavedHint("保存失败，请重试"));
   };
 
   const renderBlock = (block: ShenlunMethodBlock) => {
@@ -295,7 +298,7 @@ export function ShenlunMethodLessonView({
                     </p>
                   </div>
                   {item.example && (
-                    <p className="rounded-[4px] bg-surface-2/60 px-2.5 py-1.5 text-[11px] leading-5 text-ink">
+                    <p className="rounded-control bg-surface-2 px-2.5 py-1.5 text-[11px] leading-5 text-ink">
                       {item.example}
                     </p>
                   )}
@@ -321,7 +324,7 @@ export function ShenlunMethodLessonView({
             <ol className="space-y-2.5">
               {block.steps.map((step, i) => (
                 <li key={step.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-accent/40 bg-accent/10 font-mono text-2xs font-semibold text-accent">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-control border border-accent/40 bg-accent/10 font-mono text-2xs font-semibold text-accent">
                     {i + 1}
                   </span>
                   <div className="min-w-0 space-y-0.5 text-xs leading-5">
@@ -516,7 +519,7 @@ export function ShenlunMethodLessonView({
       {!focusMode && <ShenlunNav active="method" />}
 
       {/* 顶部黏性操作条 */}
-      <div className="sticky top-[60px] z-20 rounded-card border border-line bg-canvas/95 px-3 py-2">
+      <div className="sticky top-[60px] z-20 rounded-card border-2 border-line-strong bg-canvas px-3 py-2 shadow-card-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 text-xs">
             <Link
@@ -794,7 +797,7 @@ export function ShenlunMethodLessonView({
                 </p>
                 <p className="text-2xs text-subtle">
                   {microPracticeBlocks.length > 0
-                    ? `微判别进度 ${Object.keys(answeredMap).length}/${microPracticeBlocks.length} 题（全部答完自动标为「已掌握」，也可手动切换）。`
+                    ? `微判别进度 ${Object.keys(answeredMap).length}/${microPracticeBlocks.length} 题（全部答对自动标为「已掌握」，有错题可修正后重判或手动标记）。`
                     : "读完本节后可手动标记「已掌握」，进度同步至首页与目录。"}
                 </p>
               </div>
@@ -827,7 +830,16 @@ export function ShenlunMethodLessonView({
                   我的本节实战笔记（持久化至 learning.db）
                 </label>
                 {noteSavedHint && (
-                  <span className="text-2xs text-positive">{noteSavedHint}</span>
+                  <span
+                    className={cn(
+                      "text-2xs",
+                      noteSavedHint.includes("失败")
+                        ? "text-negative"
+                        : "text-positive",
+                    )}
+                  >
+                    {noteSavedHint}
+                  </span>
                 )}
               </div>
               <textarea
@@ -839,7 +851,7 @@ export function ShenlunMethodLessonView({
                   setNoteSavedHint("");
                 }}
                 placeholder="记下你最容易忘的一条口诀或常踩的坑…"
-                className="w-full rounded-control border border-line bg-canvas/60 px-3 py-2 text-xs leading-5 text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="w-full rounded-control border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-ink placeholder:text-subtle focus:border-accent"
               />
               <div className="flex justify-end">
                 <button

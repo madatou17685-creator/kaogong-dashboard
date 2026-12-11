@@ -12,6 +12,8 @@ import {
   getShenlunMethodLesson,
   resolveShenlunMethodSlug,
 } from "@kg/tutorial/shenlun-method";
+import { readShenlunBankManifest } from "@kg/tutorial/shenlun-bank-io";
+import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 import { withLearningReader } from "@/lib/learning-db";
 import { ShenlunMethodLessonView } from "@/components/shenlun/method/method-lesson-view";
 
@@ -54,10 +56,15 @@ export default async function ShenlunMethodPage({
   const lesson = getShenlunMethodLesson(resolvedSlug);
   if (!lesson) notFound();
 
+  const manifest = readShenlunBankManifest().data;
+  const expectedItemCounts = manifest
+    ? buildShenlunExpectedItemCounts(manifest)
+    : undefined;
+
   const { learningSnapshot, questionStages } = withLearningReader(
     (db) => {
       const snap = getCourseLearningSnapshot(db, SHENLUN_METHOD_COURSE_KEY);
-      const ov = getShenlunOverviewSnapshot(db);
+      const ov = getShenlunOverviewSnapshot(db, { expectedItemCounts });
       const stages: Record<string, ShenlunQuestionStage> = {};
       for (const q of lesson.relatedQuestions) {
         const st = ov.questions[q.questionKey]?.stage;

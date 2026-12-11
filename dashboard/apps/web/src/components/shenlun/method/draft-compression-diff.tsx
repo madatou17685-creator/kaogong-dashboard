@@ -47,7 +47,7 @@ export function DraftCompressionDiff({
             </span>
             <span
               className={cn(
-                "rounded-[4px] px-1 py-0.5 font-semibold",
+                "rounded-control px-1 py-0.5 font-semibold",
                 diff.charDelta <= 0
                   ? "bg-positive/15 text-positive"
                   : "bg-mark/15 text-mark",
@@ -66,9 +66,9 @@ export function DraftCompressionDiff({
               type="button"
               onClick={() => setView("diff")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium transition-colors",
+                "inline-flex items-center gap-1 rounded-control px-2.5 py-1 font-medium transition-colors",
                 view === "diff"
-                  ? "bg-surface text-mark"
+                  ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
               )}
             >
@@ -79,9 +79,9 @@ export function DraftCompressionDiff({
               type="button"
               onClick={() => setView("split")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-medium transition-colors",
+                "inline-flex items-center gap-1 rounded-control px-2.5 py-1 font-medium transition-colors",
                 view === "split"
-                  ? "bg-surface text-mark"
+                  ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
               )}
             >
@@ -95,7 +95,7 @@ export function DraftCompressionDiff({
       <div className="space-y-4 px-4 py-4">
         {view === "diff" ? (
           <div className="space-y-2">
-            <div className="rounded-card border border-line bg-canvas/60 px-4 py-3.5 text-[14px] leading-7 text-ink">
+            <div className="rounded-card border border-line bg-surface-2 px-4 py-3.5 text-[14px] leading-7 text-ink">
               {diff.segments.map((seg, idx) => {
                 if (seg.kind === "equal") {
                   return <span key={idx}>{seg.text}</span>;

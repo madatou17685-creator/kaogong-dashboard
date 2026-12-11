@@ -484,7 +484,12 @@ export function AppShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-7 lg:px-10 lg:py-9"
+          className={cn(
+            "mx-auto w-full flex-1 px-5 py-7 lg:px-10 lg:py-9",
+            pathname.startsWith("/shenlun/q/")
+              ? "max-w-[1600px] xl:px-6"
+              : "max-w-[1280px]",
+          )}
         >
           {children}
         </main>

@@ -4,6 +4,7 @@ import {
   assembleSmallQuestionDraft,
   checkLeadingWordBasis,
   estimatePointCoverageClue,
+  runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "./shenlun-small-checks.ts";
 
@@ -146,4 +147,74 @@ test("runShenlunSmallChecks checks problem-countermeasure balance and Guangdong 
   assert.equal(ids.has("gongwen-partial-overhead"), true);
   assert.equal(ids.has("gongwen-generic-warn"), false);
   assert.equal(ids.has("problem-countermeasure-balance"), false);
+
+  // Regression: partial-content gongwen overhead must STILL warn even when method model checks.formatChecklist is populated
+  const withChecklist = runShenlunSmallChecks({
+    answerText:
+      "各位领导：\n一、存在问题：缺乏加工装备。\n二、对策建议：加大研发投入。\nG市调研组\n2025年3月",
+    gridCells: 45,
+    wordLimitMax: 300,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "拟写报告中“存在问题”和“对策建议”两部分的主要内容。",
+    requirements: ["不超过300字"],
+    checks: {
+      summarySentence: "optional",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 65,
+      formRequirement: "免头尾",
+      waterWords: ["进一步"],
+      formatChecklist: [
+        { label: "存在问题", keywords: ["问题", "缺乏"], required: true },
+        { label: "对策建议", keywords: ["对策", "建议"], required: true },
+      ],
+    },
+  });
+  assert.equal(
+    withChecklist.some((i) => i.id === "gongwen-partial-overhead"),
+    true,
+  );
+});
+
+test("runShenlunSmallChecks reports true longest sentence and merges default waterWords", () => {
+  const shortSentence = "随着时代变化，第一句稍长但是不算最长的一句话，这里刚好三十五个字左右吧。";
+  const longerSentence = "第二句明显更长更复杂且包含大量冗余修饰语与过程描写导致单句远远超出六十个字的长度限制。";
+  const items = runShenlunSmallChecks({
+    answerText: `${shortSentence}\n${longerSentence}`,
+    gridCells: 90,
+    wordLimitMax: 250,
+    questionType: "综合分析",
+    isShortReview: false,
+    prompt: "谈谈理解",
+    requirements: [],
+    checks: {
+      summarySentence: "optional",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 30,
+      formRequirement: "自由",
+      waterWords: ["自定义水词"],
+    },
+  });
+  const longItem = items.find((i) => i.id === "long-sentence");
+  assert.ok(longItem);
+  assert.match(longItem.detail, /第二句明显更长/);
+  assert.equal(items.some((i) => i.id === "water-words"), true);
+});
+
+test("runShenlunEssayChecks checks province word band, keywords, and cliches", () => {
+  const items = runShenlunEssayChecks({
+    answerText:
+      "以生态为笔，绘就高质量发展新画卷\n\n第一段只谈环境美化与种树护林的具体举措，全程展开生态建设意义，却始终没有回到题目要求的核心主题词与民生落点上，导致论证出现明显的偏题风险。\n\n第二段依然在重复生态建设的好处，没有扣紧材料事实进行深入论证分析，也没有对案例作出机理回扣。",
+    gridCells: 420,
+    province: "guangdong",
+    paperId: "guangdong-xianzhen-2026",
+    wordLimitMin: 800,
+    wordLimitMax: 1000,
+    keywords: { a: "绿美广东", b: "长远发展 / 民生福祉" },
+  });
+  const ids = new Set(items.map((i) => i.id));
+  assert.equal(ids.has("essay-word-short"), true);
+  assert.equal(ids.has("essay-para-few"), true);
+  assert.equal(ids.has("essay-keyword-miss"), true);
+  assert.equal(ids.has("essay-cliche-warn"), true);
 });

@@ -11,11 +11,14 @@ import {
   type ShenlunReviewStatus,
 } from "./shenlun-common.ts";
 import {
+  mapAiFeedbackRow,
   mapAnnotationRow,
   mapAttemptRow,
   mapReviewRow,
   mapSessionRow,
   normalizeErrorCauses,
+  type ShenlunAiFeedbackRecord,
+  type ShenlunAiFeedbackStyle,
   type ShenlunAnnotationRecord,
   type ShenlunAttemptRecord,
   type ShenlunPaperSessionRecord,
@@ -42,14 +45,25 @@ export function saveShenlunDraft(
   const now = input.now ?? Date.now();
   const medium: ShenlunInputMedium =
     input.inputMedium === "paper" ? "paper" : "keyboard";
+  const sessionId = input.paperSessionId ?? null;
   return withTransaction(db, () => {
-    const existing = db
-      .prepare(
-        `SELECT * FROM shenlun_attempts
-         WHERE question_key = ? AND mode = 'draft'
-         ORDER BY updated_at DESC LIMIT 1`,
-      )
-      .get(input.questionKey) as Record<string, unknown> | undefined;
+    const existing = (
+      sessionId
+        ? db
+            .prepare(
+              `SELECT * FROM shenlun_attempts
+               WHERE question_key = ? AND mode = 'draft' AND paper_session_id = ?
+               ORDER BY updated_at DESC LIMIT 1`,
+            )
+            .get(input.questionKey, sessionId)
+        : db
+            .prepare(
+              `SELECT * FROM shenlun_attempts
+               WHERE question_key = ? AND mode = 'draft' AND paper_session_id IS NULL
+               ORDER BY updated_at DESC LIMIT 1`,
+            )
+            .get(input.questionKey)
+    ) as Record<string, unknown> | undefined;
 
     if (existing) {
       const id = String(existing.id);
@@ -157,10 +171,16 @@ export function submitShenlunAttempt(
       now,
     );
 
-    // 清除当前题草稿，避免提交后还残留旧草稿
-    db.prepare(
-      `DELETE FROM shenlun_attempts WHERE question_key = ? AND mode = 'draft'`,
-    ).run(input.questionKey);
+    // 清除当前作用域草稿，避免提交后还残留旧草稿，同时保留自由/模考另一侧草稿
+    if (input.paperSessionId) {
+      db.prepare(
+        `DELETE FROM shenlun_attempts WHERE question_key = ? AND mode = 'draft' AND paper_session_id = ?`,
+      ).run(input.questionKey, input.paperSessionId);
+    } else {
+      db.prepare(
+        `DELETE FROM shenlun_attempts WHERE question_key = ? AND mode = 'draft' AND paper_session_id IS NULL`,
+      ).run(input.questionKey);
+    }
 
     const row = db
       .prepare(`SELECT * FROM shenlun_attempts WHERE id = ?`)
@@ -348,6 +368,141 @@ export function finishShenlunPaperSession(
       .prepare(`SELECT * FROM shenlun_paper_sessions WHERE id = ?`)
       .get(sessionId) as Record<string, unknown> | undefined;
     return row ? mapSessionRow(row) : null;
+  });
+}
+
+export function batchUpsertShenlunReviews(
+  db: DatabaseSync,
+  items: ReadonlyArray<{
+    attemptId: string;
+    questionKey: string;
+    itemKind: ShenlunReviewItemKind;
+    itemId: string;
+    status: ShenlunReviewStatus;
+    errorCauses?: readonly string[];
+    matchedQuote?: string | null;
+    note?: string | null;
+  }>,
+  now: number = Date.now(),
+): ShenlunReviewRecord[] {
+  if (items.length === 0) return [];
+  for (const item of items) {
+    if (!REVIEW_STATUS_SET.has(item.status)) {
+      throw new Error(`无效的自评状态：${String(item.status)}`);
+    }
+  }
+  return withTransaction(db, () => {
+    const stmt = db.prepare(
+      `INSERT INTO shenlun_reviews (
+         attempt_id, question_key, item_kind, item_id, status,
+         error_causes_json, matched_quote, note, updated_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id, item_kind, item_id) DO UPDATE SET
+         status = excluded.status,
+         error_causes_json = excluded.error_causes_json,
+         matched_quote = excluded.matched_quote,
+         note = excluded.note,
+         updated_at = excluded.updated_at`,
+    );
+    const selectStmt = db.prepare(
+      `SELECT * FROM shenlun_reviews
+       WHERE attempt_id = ? AND item_kind = ? AND item_id = ?`,
+    );
+    const results: ShenlunReviewRecord[] = [];
+    for (const item of items) {
+      const causes = normalizeErrorCauses(item.errorCauses);
+      stmt.run(
+        item.attemptId,
+        item.questionKey,
+        item.itemKind,
+        item.itemId,
+        item.status,
+        causes.length > 0 ? JSON.stringify(causes) : null,
+        item.matchedQuote ?? null,
+        item.note ?? null,
+        now,
+      );
+      const row = selectStmt.get(
+        item.attemptId,
+        item.itemKind,
+        item.itemId,
+      ) as Record<string, unknown>;
+      results.push(mapReviewRow(row));
+    }
+    return results;
+  });
+}
+
+export function upsertShenlunAiFeedback(
+  db: DatabaseSync,
+  input: {
+    attemptId: string;
+    questionKey: string;
+    style?: ShenlunAiFeedbackStyle;
+    rawText: string;
+    estimatedScore?: number | null;
+    tier?: string | null;
+    summary?: string | null;
+    topActions?: readonly string[];
+    parsedJson?: string | null;
+    now?: number;
+  },
+): ShenlunAiFeedbackRecord {
+  const now = input.now ?? Date.now();
+  const style: ShenlunAiFeedbackStyle =
+    input.style === "upgrade" ? "upgrade" : "standard";
+  const topActions = (input.topActions ?? [])
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+  const score =
+    typeof input.estimatedScore === "number" &&
+    Number.isFinite(input.estimatedScore)
+      ? input.estimatedScore
+      : null;
+  return withTransaction(db, () => {
+    db.prepare(
+      `INSERT INTO shenlun_ai_feedback (
+         attempt_id, question_key, style, raw_text, estimated_score,
+         tier, summary, top_actions_json, parsed_json, updated_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id) DO UPDATE SET
+         question_key = excluded.question_key,
+         style = excluded.style,
+         raw_text = excluded.raw_text,
+         estimated_score = excluded.estimated_score,
+         tier = excluded.tier,
+         summary = excluded.summary,
+         top_actions_json = excluded.top_actions_json,
+         parsed_json = excluded.parsed_json,
+         updated_at = excluded.updated_at`,
+    ).run(
+      input.attemptId,
+      input.questionKey,
+      style,
+      input.rawText,
+      score,
+      input.tier ?? null,
+      input.summary ?? null,
+      topActions.length > 0 ? JSON.stringify(topActions) : null,
+      input.parsedJson ?? null,
+      now,
+    );
+    const row = db
+      .prepare(`SELECT * FROM shenlun_ai_feedback WHERE attempt_id = ?`)
+      .get(input.attemptId) as Record<string, unknown>;
+    return mapAiFeedbackRow(row);
+  });
+}
+
+export function deleteShenlunAiFeedback(
+  db: DatabaseSync,
+  attemptId: string,
+): boolean {
+  return withTransaction(db, () => {
+    const res = db
+      .prepare(`DELETE FROM shenlun_ai_feedback WHERE attempt_id = ?`)
+      .run(attemptId);
+    return Number(res.changes ?? 0) > 0;
   });
 }
 

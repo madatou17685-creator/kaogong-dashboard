@@ -8,6 +8,7 @@ import {
 } from "@kg/db";
 import { readShenlunBankManifest } from "@kg/tutorial/shenlun-bank-io";
 import { withLearningReader } from "@/lib/learning-db";
+import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export interface OverviewLearningSummary {
   hasData: boolean;
@@ -137,16 +138,11 @@ export function readOverviewLearningSummary(
       }
     }
 
-    const expectedItemCounts: Record<string, number> = {};
+    let expectedItemCounts: Record<string, number> = {};
     try {
       const manifest = readShenlunBankManifest().data;
       if (manifest) {
-        for (const q of manifest.questions) {
-          expectedItemCounts[q.questionKey] =
-            q.questionType === "综合写作"
-              ? Math.max(5, q.criterionIds.length)
-              : q.pointIds.length;
-        }
+        expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
       }
     } catch {
       // 题库未构建时回退空映射

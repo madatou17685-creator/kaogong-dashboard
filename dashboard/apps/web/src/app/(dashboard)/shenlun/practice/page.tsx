@@ -10,11 +10,15 @@ import { EmptyState } from "@/components/states";
 import { PracticeDirectory } from "@/components/shenlun/practice-directory";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
+import {
+  isActiveBlueprintGuokao,
+  resolveDefaultShenlunProvince,
+} from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
+import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "真题与整卷 · 申论",
+  title: "题库与整卷 · 申论工坊",
 };
 
 export const instant = false;
@@ -51,13 +55,7 @@ export default async function ShenlunPracticeRoute({
     );
   }
 
-  const expectedItemCounts: Record<string, number> = {};
-  for (const q of manifest.questions) {
-    expectedItemCounts[q.questionKey] =
-      q.questionType === "综合写作"
-        ? Math.max(5, q.criterionIds.length)
-        : q.pointIds.length;
-  }
+  const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
   const overview = withLearningReader(
     (db) => getShenlunOverviewSnapshot(db, { expectedItemCounts }),
@@ -90,15 +88,19 @@ export default async function ShenlunPracticeRoute({
   const rawStage = typeof params.stage === "string" ? params.stage : "all";
   const initialStage = (
     rawStage === "not-started" ||
+    rawStage === "drafting" ||
     rawStage === "needs-revision" ||
     rawStage === "done"
       ? rawStage
       : "all"
-  ) as "all" | "not-started" | "needs-revision" | "done";
+  ) as "all" | "not-started" | "drafting" | "needs-revision" | "done";
   const initialProvince = resolveDefaultShenlunProvince(
     params.province,
     overview.prefs.province,
   );
+  const initialHighlightPaper =
+    typeof params.paper === "string" ? params.paper : undefined;
+  const isGuokaoBlueprint = isActiveBlueprintGuokao();
 
   return (
     <PracticeDirectory
@@ -109,6 +111,8 @@ export default async function ShenlunPracticeRoute({
       initialType={initialType}
       initialStage={initialStage}
       initialProvince={initialProvince}
+      initialHighlightPaper={initialHighlightPaper}
+      isGuokaoBlueprint={isGuokaoBlueprint}
     />
   );
 }

@@ -1,7 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Eye, Plus, Star, Trash2, X } from "lucide-react";
+import {
+  BookMarked,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Eye,
+  ListChecks,
+  Plus,
+  Search,
+  Star,
+  Trash2,
+  X,
+} from "lucide-react";
 import type { ShenlunMaterial } from "@kg/tutorial";
 import type {
   ShenlunMethodCandidate,
@@ -92,10 +105,30 @@ function findQuoteSpanInParagraph(
   return { start, end };
 }
 
+function findSearchSpans(
+  text: string,
+  query: string,
+): Array<{ start: number; end: number }> {
+  const q = query.trim();
+  if (!q) return [];
+  const lower = text.toLowerCase();
+  const needle = q.toLowerCase();
+  const spans: Array<{ start: number; end: number }> = [];
+  let from = 0;
+  while (from < lower.length) {
+    const idx = lower.indexOf(needle, from);
+    if (idx < 0) break;
+    spans.push({ start: idx, end: idx + needle.length });
+    from = idx + Math.max(1, needle.length);
+  }
+  return spans;
+}
+
 function renderParagraphWithHighlights(input: {
   text: string;
   annotations: readonly ShenlunAnnotationRecord[];
   xraySpans: readonly XRaySpan[];
+  searchSpans: readonly Array<{ start: number; end: number }>[number][];
   selectedCandidateId: string | null;
   onSelectAnnotation: (ann: ShenlunAnnotationRecord) => void;
   onSelectCandidate: (cand: ShenlunMethodCandidate) => void;
@@ -104,14 +137,16 @@ function renderParagraphWithHighlights(input: {
     text,
     annotations,
     xraySpans,
+    searchSpans,
     selectedCandidateId,
     onSelectAnnotation,
     onSelectCandidate,
   } = input;
 
-  if (annotations.length === 0 && xraySpans.length === 0) return text;
+  if (annotations.length === 0 && xraySpans.length === 0 && searchSpans.length === 0) {
+    return text;
+  }
 
-  // 收集全部切分边界，不丢失重叠划词或透视跨度
   const boundaries = new Set<number>([0, text.length]);
   for (const ann of annotations) {
     boundaries.add(Math.max(0, Math.min(ann.startOffset, text.length)));
@@ -120,6 +155,10 @@ function renderParagraphWithHighlights(input: {
   for (const sp of xraySpans) {
     boundaries.add(Math.max(0, Math.min(sp.start, text.length)));
     boundaries.add(Math.max(0, Math.min(sp.end, text.length)));
+  }
+  for (const ms of searchSpans) {
+    boundaries.add(Math.max(0, Math.min(ms.start, text.length)));
+    boundaries.add(Math.max(0, Math.min(ms.end, text.length)));
   }
   const pts = [...boundaries].sort((a, b) => a - b);
 
@@ -136,9 +175,23 @@ function renderParagraphWithHighlights(input: {
     const matchingXRay = xraySpans.filter(
       (x) => x.start <= start && x.end >= end,
     );
+    const isSearchHit = searchSpans.some(
+      (ms) => ms.start <= start && ms.end >= end,
+    );
 
     if (matchingAnns.length === 0 && matchingXRay.length === 0) {
-      nodes.push(slice);
+      if (isSearchHit) {
+        nodes.push(
+          <mark
+            key={`search-${start}-${end}`}
+            className="rounded-control bg-riso-butter px-0.5 font-semibold text-riso-ink"
+          >
+            {slice}
+          </mark>,
+        );
+      } else {
+        nodes.push(slice);
+      }
       continue;
     }
 
@@ -204,6 +257,7 @@ function renderParagraphWithHighlights(input: {
           "cursor-pointer rounded-control px-0.5 text-ink transition-colors hover:brightness-95",
           annStyle ? cn(annStyle.bg, "border-b", annStyle.border) : "",
           topXRay ? xrayClass : "",
+          isSearchHit && "ring-2 ring-riso-ink/60",
           xraySelected && "ring-1 ring-mark",
         )}
       >
@@ -220,8 +274,11 @@ export function MaterialAnnotator({
   questionMaterialIds,
   isEssay,
   annotations,
+  paperAnnotations = [],
+  currentQuestionKey,
   allowXRay,
   focusedParagraphId,
+  focusedParagraphSeq = 0,
   evidenceParagraphIds,
   methodModel,
   forceXRay,
@@ -234,9 +291,12 @@ export function MaterialAnnotator({
   questionMaterialIds: readonly string[];
   isEssay: boolean;
   annotations: readonly ShenlunAnnotationRecord[];
+  paperAnnotations?: readonly ShenlunAnnotationRecord[];
+  currentQuestionKey?: string;
   /** 仅复盘或核对找点后为 true，严防写作期剧透 */
   allowXRay: boolean;
   focusedParagraphId: string | null;
+  focusedParagraphSeq?: number;
   evidenceParagraphIds: readonly string[];
   methodModel: ShenlunMethodModelArtifact | null;
   /** 可选外部受控开启句级透视镜（如小题专项第 2 步核对找点后） */
@@ -248,6 +308,8 @@ export function MaterialAnnotator({
     endOffset: number;
     quote: string;
     tag: ShenlunAnnotationTag;
+    refinedPhrase?: string | null;
+    starred?: boolean;
   }) => Promise<ShenlunAnnotationRecord | null>;
   onUpdateAnnotation: (
     ann: ShenlunAnnotationRecord,
@@ -268,8 +330,17 @@ export function MaterialAnnotator({
   const [phraseSavedTick, setPhraseSavedTick] = useState(false);
   const [selectedCandidate, setSelectedCandidate] =
     useState<ShenlunMethodCandidate | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchCursor, setSearchCursor] = useState(0);
+  const [showMyNotesList, setShowMyNotesList] = useState(false);
+  const [notesTagFilter, setNotesTagFilter] = useState<"all" | ShenlunAnnotationTag>("all");
+  const [showPaperNotesList, setShowPaperNotesList] = useState(false);
+  const [copiedPaperNoteId, setCopiedPaperNoteId] = useState<string | null>(null);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const paragraphMetaById = useMemo(() => {
     const map = new Map<string, { materialId: string; text: string }>();
@@ -358,13 +429,94 @@ export function MaterialAnnotator({
     [activeAnnId, annotations],
   );
 
-  useEffect(() => {
-    if (!focusedParagraphId) return;
-    const el = document.getElementById(`sl2-para-${focusedParagraphId}`);
+  const otherPaperAnnotations = useMemo(() => {
+    const ownIds = new Set(annotations.map((a) => a.id));
+    return paperAnnotations.filter(
+      (a) =>
+        !ownIds.has(a.id) &&
+        (!currentQuestionKey || a.questionKey !== currentQuestionKey),
+    );
+  }, [annotations, currentQuestionKey, paperAnnotations]);
+
+  // 搜索命中的段落与跨度
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim();
+    const byPara = new Map<string, Array<{ start: number; end: number }>>();
+    const hitParagraphIds: string[] = [];
+    if (!q) return { byPara, hitParagraphIds, totalHits: 0 };
+
+    let totalHits = 0;
+    for (const m of [...materials].sort((a, b) => a.ordinal - b.ordinal)) {
+      for (const p of m.paragraphs) {
+        const spans = findSearchSpans(p.text, q);
+        if (spans.length > 0) {
+          byPara.set(p.paragraphId, spans);
+          hitParagraphIds.push(p.paragraphId);
+          totalHits += spans.length;
+        }
+      }
+    }
+    return { byPara, hitParagraphIds, totalHits };
+  }, [materials, searchQuery]);
+
+  const focusKey = `${focusedParagraphId ?? ""}:${focusedParagraphSeq}`;
+  const [prevFocusKey, setPrevFocusKey] = useState(focusKey);
+  if (prevFocusKey !== focusKey) {
+    setPrevFocusKey(focusKey);
+    if (focusedParagraphId) {
+      const meta = paragraphMetaById.get(focusedParagraphId);
+      if (
+        meta &&
+        !showOtherMaterials &&
+        secondaryMaterials.some((m) => m.materialId === meta.materialId)
+      ) {
+        setShowOtherMaterials(true);
+      }
+    }
+  }
+
+  const jumpToParagraph = useCallback((paragraphId: string) => {
+    const el = document.getElementById(`sl2-para-${paragraphId}`);
     if (el) {
       scrollIntoViewSafe(el, { block: "center" });
     }
-  }, [focusedParagraphId]);
+  }, []);
+
+  const expandAndJumpToParagraph = useCallback(
+    (paragraphId: string) => {
+      const meta = paragraphMetaById.get(paragraphId);
+      if (
+        meta &&
+        !showOtherMaterials &&
+        secondaryMaterials.some((m) => m.materialId === meta.materialId)
+      ) {
+        setShowOtherMaterials(true);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => jumpToParagraph(paragraphId));
+        });
+        return;
+      }
+      jumpToParagraph(paragraphId);
+    },
+    [jumpToParagraph, paragraphMetaById, secondaryMaterials, showOtherMaterials],
+  );
+
+  useEffect(() => {
+    if (!focusedParagraphId) return;
+    const raf = window.requestAnimationFrame(() => {
+      jumpToParagraph(focusedParagraphId);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [focusedParagraphId, focusedParagraphSeq, jumpToParagraph]);
+
+  useEffect(() => {
+    if (searchResults.hitParagraphIds.length === 0) return;
+    const firstPid = searchResults.hitParagraphIds[0]!;
+    const raf = window.requestAnimationFrame(() => {
+      jumpToParagraph(firstPid);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [searchResults.hitParagraphIds, jumpToParagraph]);
 
   // 键盘快捷键 1-5 快速标色（排除正在输入文本框的场景）
   useEffect(() => {
@@ -516,6 +668,22 @@ export function MaterialAnnotator({
     window.setTimeout(() => setPhraseSavedTick(false), 1400);
   };
 
+  const filteredMyAnnotations = useMemo(
+    () =>
+      notesTagFilter === "all"
+        ? annotations
+        : annotations.filter((a) => a.tag === notesTagFilter),
+    [annotations, notesTagFilter],
+  );
+
+  const cycleSearchHit = (delta: number) => {
+    const list = searchResults.hitParagraphIds;
+    if (list.length === 0) return;
+    const nextIdx = (searchCursor + delta + list.length) % list.length;
+    setSearchCursor(nextIdx);
+    expandAndJumpToParagraph(list[nextIdx]!);
+  };
+
   return (
     <div
       ref={containerRef}
@@ -523,14 +691,14 @@ export function MaterialAnnotator({
       className="flex h-full flex-col overflow-hidden bg-surface"
     >
       {/* 顶部材料索引条 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/50 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-3 py-2">
         <div className="flex flex-wrap items-center gap-1">
           {visibleMaterials.map((m) => (
             <button
               key={m.materialId}
               type="button"
               onClick={() => scrollToMaterial(m.materialId)}
-              className="rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted transition-colors hover:border-accent/40 hover:text-ink"
+              className="rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink motion-reduce:transition-none"
             >
               资料 {m.ordinal}
             </button>
@@ -547,10 +715,71 @@ export function MaterialAnnotator({
             </button>
           )}
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-2xs text-subtle">
-            划词标要素 <span className="num">({annotations.length})</span>
-          </span>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            aria-pressed={searchOpen}
+            onClick={() => {
+              setSearchOpen((v) => {
+                const next = !v;
+                if (next) {
+                  window.setTimeout(() => searchInputRef.current?.focus(), 20);
+                } else {
+                  setSearchQuery("");
+                }
+                return next;
+              });
+            }}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+              searchOpen || searchQuery.trim().length > 0
+                ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
+                : "border-line bg-surface text-muted hover:text-ink",
+            )}
+          >
+            <Search className="size-3" />
+            找词
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={showMyNotesList}
+            onClick={() => {
+              setShowMyNotesList((v) => !v);
+              setShowPaperNotesList(false);
+            }}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+              showMyNotesList
+                ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
+                : "border-line bg-surface text-muted hover:text-ink",
+            )}
+          >
+            <ListChecks className="size-3" />
+            我的批注 <span className="num">({annotations.length})</span>
+          </button>
+
+          {otherPaperAnnotations.length > 0 && (
+            <button
+              type="button"
+              aria-pressed={showPaperNotesList}
+              onClick={() => {
+                setShowPaperNotesList((v) => !v);
+                setShowMyNotesList(false);
+              }}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+                showPaperNotesList
+                  ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              <BookMarked className="size-3" />
+              本卷已标 <span className="num">({otherPaperAnnotations.length})</span>
+            </button>
+          )}
+
           {allowXRay && methodModel && (
             <button
               type="button"
@@ -560,10 +789,10 @@ export function MaterialAnnotator({
                 setSelectedCandidate(null);
               }}
               className={cn(
-                "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors",
+                "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
                 effectiveXRay
-                  ? "border-mark/50 bg-mark/15 text-mark"
-                  : "border-line text-muted hover:text-ink",
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-line bg-surface text-muted hover:text-ink",
               )}
             >
               <Eye className="size-3" />
@@ -573,11 +802,324 @@ export function MaterialAnnotator({
         </div>
       </div>
 
+      {/* 固定高度划词快捷栏（消除划词时的正文跳动） */}
+      <div
+        data-shenlun-tag-bar
+        className={cn(
+          "flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-b px-3 py-1.5 text-xs transition-colors motion-reduce:transition-none",
+          pending
+            ? "border-mark/45 bg-mark/12"
+            : "border-line bg-surface-2/60",
+        )}
+      >
+        {pending ? (
+          <>
+            <span className="min-w-0 truncate text-ink">
+              已选：「{pending.quote.slice(0, 24)}
+              {pending.quote.length > 24 ? "…" : ""}」
+            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              {SHENLUN_ANNOTATION_TAGS.map((tag) => {
+                const meta = SHENLUN_ANNOTATION_TAG_META[tag];
+                const style = TAG_STYLE[tag];
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    data-shenlun-tag-btn={tag}
+                    onClick={() => {
+                      void onCreateAnnotation({ ...pending, tag }).then(
+                        (created) => {
+                          setPending(null);
+                          window.getSelection()?.removeAllRanges();
+                          if (created) {
+                            setActiveAnnId(created.id);
+                            setEditingPhrase(created.refinedPhrase ?? "");
+                          }
+                        },
+                      );
+                    }}
+                    className={cn(
+                      "rounded-control border px-2 py-1 text-2xs font-medium transition-colors motion-reduce:transition-none",
+                      style.bg,
+                      style.border,
+                      style.text,
+                    )}
+                  >
+                    <span className="mr-1 opacity-60 num">{meta.shortcut}</span>
+                    {meta.label}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setPending(null)}
+                aria-label="取消划词"
+                className="rounded-control p-1 text-subtle hover:text-ink"
+              >
+                <X className="size-3.5" />
+              </button>
+            </div>
+          </>
+        ) : (
+          <p className="text-[11px] text-subtle">
+            在下方材料拖动划词，点标签或按键盘{" "}
+            <kbd className="rounded-control border border-line bg-surface px-1 font-mono text-[11px]">
+              1
+            </kbd>
+            –
+            <kbd className="rounded-control border border-line bg-surface px-1 font-mono text-[11px]">
+              5
+            </kbd>{" "}
+            快速标色；点击已标色句可改标签、星标或提炼规范词。
+          </p>
+        )}
+      </div>
+
+      {/* 材料搜索条 */}
+      {searchOpen && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface-2 px-3 py-2 text-xs">
+          <div className="relative min-w-[180px] flex-1">
+            <Search className="pointer-events-none absolute left-2 top-2 size-3.5 text-subtle" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                const nextQuery = e.target.value;
+                setSearchQuery(nextQuery);
+                setSearchCursor(0);
+                const needle = nextQuery.trim();
+                if (needle && !showOtherMaterials) {
+                  const hitInSecondary = secondaryMaterials.some((m) =>
+                    m.paragraphs.some(
+                      (p) => findSearchSpans(p.text, needle).length > 0,
+                    ),
+                  );
+                  if (hitInSecondary) setShowOtherMaterials(true);
+                }
+              }}
+              placeholder="搜材料原文关键词（自动展开隐藏资料）…"
+              aria-label="搜索材料原文"
+              className="w-full rounded-control border border-line-strong bg-surface py-1 pl-7 pr-2 text-xs text-ink"
+            />
+          </div>
+          {searchQuery.trim().length > 0 && (
+            <div className="flex items-center gap-1 text-2xs text-muted">
+              <span className="font-mono num">
+                {searchResults.hitParagraphIds.length > 0
+                  ? `${searchCursor + 1}/${searchResults.hitParagraphIds.length} 段（共 ${searchResults.totalHits} 处）`
+                  : "0 处匹配"}
+              </span>
+              <button
+                type="button"
+                aria-label="上一处匹配"
+                disabled={searchResults.hitParagraphIds.length === 0}
+                onClick={() => cycleSearchHit(-1)}
+                className="rounded-control border border-line bg-surface p-1 hover:text-ink disabled:opacity-40"
+              >
+                <ChevronUp className="size-3" />
+              </button>
+              <button
+                type="button"
+                aria-label="下一处匹配"
+                disabled={searchResults.hitParagraphIds.length === 0}
+                onClick={() => cycleSearchHit(1)}
+                className="rounded-control border border-line bg-surface p-1 hover:text-ink disabled:opacity-40"
+              >
+                <ChevronDown className="size-3" />
+              </button>
+            </div>
+          )}
+          <button
+            type="button"
+            aria-label="关闭搜索"
+            onClick={() => {
+              setSearchOpen(false);
+              setSearchQuery("");
+            }}
+            className="rounded-control p-1 text-subtle hover:text-ink"
+          >
+            <X className="size-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* 我的批注索引列表（含考场模式可用，零剧透） */}
+      {showMyNotesList && (
+        <div className="space-y-2 border-b border-line bg-surface-2 p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setNotesTagFilter("all")}
+                className={cn(
+                  "rounded-control border px-2 py-0.5 text-[11px]",
+                  notesTagFilter === "all"
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : "border-line bg-surface text-muted",
+                )}
+              >
+                全部 ({annotations.length})
+              </button>
+              {SHENLUN_ANNOTATION_TAGS.map((tag) => {
+                const count = annotations.filter((a) => a.tag === tag).length;
+                if (count === 0) return null;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => setNotesTagFilter(tag)}
+                    className={cn(
+                      "rounded-control border px-2 py-0.5 text-[11px]",
+                      notesTagFilter === tag
+                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                        : "border-line bg-surface text-muted",
+                    )}
+                  >
+                    {SHENLUN_ANNOTATION_TAG_META[tag].label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              aria-label="收起批注列表"
+              onClick={() => setShowMyNotesList(false)}
+              className="p-0.5 text-subtle hover:text-ink"
+            >
+              <X className="size-3.5" />
+            </button>
+          </div>
+          {filteredMyAnnotations.length === 0 ? (
+            <p className="text-[11px] text-subtle">
+              暂无该标签的批注，在正文划词即可添加。
+            </p>
+          ) : (
+            <ul className="max-h-40 space-y-1 overflow-y-auto">
+              {filteredMyAnnotations.map((ann) => (
+                <li
+                  key={ann.id}
+                  className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-2xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      expandAndJumpToParagraph(ann.paragraphId);
+                      setActiveAnnId(ann.id);
+                      setEditingPhrase(ann.refinedPhrase ?? "");
+                    }}
+                    className="min-w-0 flex-1 text-left hover:text-accent"
+                  >
+                    <span className={cn("mr-1.5 font-semibold", TAG_STYLE[ann.tag].text)}>
+                      [{SHENLUN_ANNOTATION_TAG_META[ann.tag].label}]
+                    </span>
+                    <span className="text-ink">
+                      {ann.refinedPhrase?.trim() || ann.quote}
+                    </span>
+                  </button>
+                  {onInsertPhrase && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onInsertPhrase(ann.refinedPhrase?.trim() || ann.quote)
+                      }
+                      className="shrink-0 text-accent hover:underline"
+                    >
+                      插入
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* 本卷他题已有批注复看与一键复制 */}
+      {showPaperNotesList && otherPaperAnnotations.length > 0 && (
+        <div className="space-y-2 border-b border-line bg-surface-2 p-3 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-2xs font-semibold text-ink">
+              同卷其余小题已有批注（{otherPaperAnnotations.length} 条 · 可定位或复制到本题）
+            </span>
+            <button
+              type="button"
+              aria-label="收起同卷批注"
+              onClick={() => setShowPaperNotesList(false)}
+              className="p-0.5 text-subtle hover:text-ink"
+            >
+              <X className="size-3.5" />
+            </button>
+          </div>
+          <ul className="max-h-40 space-y-1.5 overflow-y-auto">
+            {otherPaperAnnotations.map((ann) => {
+              const fromQ = ann.questionKey.split("/")[1] ?? ann.questionKey;
+              return (
+                <li
+                  key={ann.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-2xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => expandAndJumpToParagraph(ann.paragraphId)}
+                    className="min-w-0 flex-1 text-left hover:text-accent"
+                  >
+                    <span className="mr-1.5 font-mono text-[11px] text-subtle">
+                      {fromQ.toUpperCase()}
+                    </span>
+                    <span className={cn("mr-1.5 font-semibold", TAG_STYLE[ann.tag].text)}>
+                      [{SHENLUN_ANNOTATION_TAG_META[ann.tag].label}]
+                    </span>
+                    <span className="text-ink">
+                      {ann.refinedPhrase?.trim() || ann.quote}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void onCreateAnnotation({
+                        materialId: ann.materialId,
+                        paragraphId: ann.paragraphId,
+                        startOffset: ann.startOffset,
+                        endOffset: ann.endOffset,
+                        quote: ann.quote,
+                        tag: ann.tag,
+                        refinedPhrase: ann.refinedPhrase,
+                        starred: ann.starred,
+                      }).then((created) => {
+                        if (created) {
+                          setCopiedPaperNoteId(ann.id);
+                          window.setTimeout(() => setCopiedPaperNoteId(null), 1500);
+                        }
+                      });
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-control border border-line bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink hover:border-line-strong"
+                  >
+                    {copiedPaperNoteId === ann.id ? (
+                      <>
+                        <Check className="size-3 text-positive" />
+                        已复制
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-3" />
+                        复制到本题
+                      </>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
       {/* 句级透视镜图例与点击批注浮条 */}
       {effectiveXRay && methodModel && (
         <div
           data-shenlun-xray-bar
-          className="space-y-1.5 border-b border-line bg-surface-2/70 px-3 py-2 text-2xs"
+          className="space-y-1.5 border-b border-line bg-surface-2 px-3 py-2 text-2xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-subtle">
             <div className="flex flex-wrap items-center gap-3">
@@ -626,75 +1168,36 @@ export function MaterialAnnotator({
         </div>
       )}
 
-      {/* 划词快速标色浮条 */}
-      {pending && (
-        <div
-          data-shenlun-tag-bar
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-mark/40 bg-mark/10 px-3 py-2 text-xs"
-        >
-          <span className="min-w-0 truncate text-ink">
-            已选：「{pending.quote.slice(0, 28)}
-            {pending.quote.length > 28 ? "…" : ""}」
-          </span>
-          <div className="flex flex-wrap items-center gap-1">
-            {SHENLUN_ANNOTATION_TAGS.map((tag) => {
-              const meta = SHENLUN_ANNOTATION_TAG_META[tag];
-              const style = TAG_STYLE[tag];
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  data-shenlun-tag-btn={tag}
-                  onClick={() => {
-                    void onCreateAnnotation({ ...pending, tag }).then(
-                      (created) => {
-                        setPending(null);
-                        window.getSelection()?.removeAllRanges();
-                        if (created) {
-                          setActiveAnnId(created.id);
-                          setEditingPhrase(created.refinedPhrase ?? "");
-                        }
-                      },
-                    );
-                  }}
-                  className={cn(
-                    "rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
-                    style.bg,
-                    style.border,
-                    style.text,
-                  )}
-                >
-                  <span className="mr-1 opacity-60 num">{meta.shortcut}</span>
-                  {meta.label}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setPending(null)}
-              aria-label="取消划词"
-              className="rounded-control p-1 text-subtle hover:text-ink"
-            >
-              <X className="size-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 选中批注的提炼与操作条 */}
+      {/* 选中批注的标签切换、提炼与操作条 */}
       {activeAnn && (
-        <div className="space-y-2 border-b border-accent/30 bg-surface-2/80 px-3 py-2.5 text-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className={cn(
-                "rounded-[4px] border px-1.5 py-0.5 text-2xs font-medium",
-                TAG_STYLE[activeAnn.tag].bg,
-                TAG_STYLE[activeAnn.tag].border,
-                TAG_STYLE[activeAnn.tag].text,
-              )}
-            >
-              {SHENLUN_ANNOTATION_TAG_META[activeAnn.tag].label}
-            </span>
+        <div className="space-y-2 border-b border-line-strong bg-surface-2 px-3 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1" role="group" aria-label="切换批注标签">
+              {SHENLUN_ANNOTATION_TAGS.map((tag) => {
+                const selected = activeAnn.tag === tag;
+                const style = TAG_STYLE[tag];
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      if (!selected) {
+                        void onUpdateAnnotation(activeAnn, { tag });
+                      }
+                    }}
+                    className={cn(
+                      "rounded-control border px-1.5 py-0.5 text-[11px] transition-colors motion-reduce:transition-none",
+                      selected
+                        ? cn(style.bg, style.border, style.text, "font-bold")
+                        : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {SHENLUN_ANNOTATION_TAG_META[tag].label}
+                  </button>
+                );
+              })}
+            </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -706,8 +1209,8 @@ export function MaterialAnnotator({
                 className={cn(
                   "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 text-2xs",
                   activeAnn.starred
-                    ? "border-mark/50 bg-mark/15 text-mark"
-                    : "border-line text-muted hover:text-ink",
+                    ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
+                    : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
                 <Star className="size-3" />
@@ -720,7 +1223,7 @@ export function MaterialAnnotator({
                     await commitActivePhrase(activeAnn);
                     onInsertPhrase(editingPhrase.trim() || activeAnn.quote);
                   }}
-                  className="inline-flex items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-2 py-0.5 text-2xs text-accent hover:bg-accent/15"
+                  className="inline-flex items-center gap-1 rounded-control border border-line-strong bg-surface px-2 py-0.5 text-2xs font-medium text-ink hover:bg-riso-butter"
                 >
                   <Plus className="size-3" />
                   插入正文
@@ -740,7 +1243,7 @@ export function MaterialAnnotator({
               <button
                 type="button"
                 onClick={() => setActiveAnnId(null)}
-                aria-label="关闭"
+                aria-label="关闭批注编辑"
                 className="rounded-control p-1 text-subtle hover:text-ink"
               >
                 <X className="size-3.5" />
@@ -786,7 +1289,7 @@ export function MaterialAnnotator({
           >
             <header className="sticky top-0 z-10 -mx-5 border-y border-line bg-surface px-5 py-2">
               <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-serif text-sm font-semibold text-ink">
+                <h3 className="font-display text-sm font-bold text-ink">
                   {material.label}
                   {material.title ? ` · ${material.title}` : ""}
                 </h3>
@@ -803,6 +1306,8 @@ export function MaterialAnnotator({
                 const pAnns = annsByParagraph.get(paragraph.paragraphId) ?? [];
                 const xraySpans =
                   xrayByParagraph.get(paragraph.paragraphId) ?? [];
+                const sSpans =
+                  searchResults.byPara.get(paragraph.paragraphId) ?? [];
                 return (
                   <div
                     key={paragraph.paragraphId}
@@ -843,6 +1348,7 @@ export function MaterialAnnotator({
                           text: paragraph.text,
                           annotations: pAnns,
                           xraySpans,
+                          searchSpans: sSpans,
                           selectedCandidateId:
                             selectedCandidate?.candidateId ?? null,
                           onSelectAnnotation: (ann) => {
@@ -875,7 +1381,7 @@ export function MaterialAnnotator({
                             type="button"
                             onClick={() => setSelectedCandidate(sp.candidate)}
                             className={cn(
-                              "rounded-[4px] border px-1.5 py-0.5 text-[11px] transition-colors",
+                              "rounded-control border px-1.5 py-0.5 text-[11px] transition-colors",
                               selectedCandidate?.candidateId ===
                                 sp.candidate.candidateId
                                 ? "border-mark bg-mark/15 text-mark"

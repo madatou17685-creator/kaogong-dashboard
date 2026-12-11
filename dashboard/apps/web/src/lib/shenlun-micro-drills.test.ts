@@ -32,9 +32,19 @@ test("buildShenlunMicroDrillPool generates 4 skills from real 44 method models",
   const gdGongwen = pool.gongwenFormat.filter((x) =>
     x.questionKey.startsWith("guangdong-"),
   );
+  const zjGongwen = pool.gongwenFormat.filter((x) =>
+    x.questionKey.startsWith("zhejiang-"),
+  );
+  const jsGongwen = pool.gongwenFormat.filter((x) =>
+    x.questionKey.startsWith("jiangsu-"),
+  );
   assert.ok(gdTrap.length >= 16);
   assert.ok(gdGrouping.length >= 12);
-  assert.ok(gdGongwen.length >= 3);
+  assert.ok(gdGongwen.length >= 6);
+  assert.ok(zjGongwen.length >= 5);
+  assert.ok(jsGongwen.length >= 8);
+  const zj2026Q1 = zjGongwen.find((x) => x.questionKey === "zhejiang-a-2026/q1");
+  assert.ok(zj2026Q1 && zj2026Q1.promptSnippet.includes("350字"));
   for (const item of gdGrouping) {
     assert.ok(
       item.correctLabel.length <= 12,

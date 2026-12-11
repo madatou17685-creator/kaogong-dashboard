@@ -61,12 +61,14 @@ export function XiaotiMicroDrillPanel({
   history,
   initialSkill = "trap-hunt",
   provinceFilter = "all",
+  onSkillChange,
   onRecorded,
 }: {
   pool: ShenlunMicroDrillPool;
   history: readonly ShenlunMicroDrillRecord[];
   initialSkill?: ShenlunMicroDrillSkillKind;
   provinceFilter?: ShenlunTrackFilter;
+  onSkillChange?: (skill: ShenlunMicroDrillSkillKind) => void;
   onRecorded: (record: ShenlunMicroDrillRecord) => void;
 }) {
   const [activeSkill, setActiveSkill] =
@@ -135,6 +137,7 @@ export function XiaotiMicroDrillPanel({
 
   const switchSkill = (skill: ShenlunMicroDrillSkillKind) => {
     setActiveSkill(skill);
+    onSkillChange?.(skill);
     setRoundSeed((s) => s + 1);
     setCurrentIdx(0);
     setResults([]);
@@ -192,9 +195,11 @@ export function XiaotiMicroDrillPanel({
             onRecorded(json.record);
             setSavedNotice("本轮练习记录已写入 learning.db");
           }
+        } else {
+          setSavedNotice(`保存失败（HTTP ${res.status}），可重新开始下一轮`);
         }
       } catch {
-        // ignore network blip
+        setSavedNotice("网络异常，本轮微练未能保存");
       } finally {
         setSaving(false);
       }

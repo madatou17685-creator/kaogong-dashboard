@@ -498,7 +498,7 @@ export const PART1_FOUNDATION_LESSONS: readonly ShenlunMethodLesson[] = [
     shortTitle: "归并与压缩",
     summary: "掌握材料骨架法 vs 逻辑维度法两种归并策略，并用「四刀压字法」把 350 字初稿压进 250 字红线。",
     estimatedMinutes: 10,
-    provinceFocus: "jiangsu-a",
+    provinceFocus: "both",
     errorCauses: ["grouping-weak", "word-overflow"],
     keyTakeaways: [
       "归并优先跟「材料骨架」（按地区/主体/时间自然分条）；只有材料杂乱无章时，才按逻辑维度提炼归类。",

@@ -16,10 +16,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { tutorialKey, pageId } = await params;
   if (tutorialKey === "shenlun-fangfa") {
-    return { title: "方法手册 · 申论" };
+    return { title: "方法手册 · 申论工坊" };
   }
   if (tutorialKey === "shenlun") {
-    return { title: "申论精练台" };
+    return { title: "申论工坊" };
   }
   const definition = getTutorialDefinition(tutorialKey);
   if (!definition) return { title: "教程" };

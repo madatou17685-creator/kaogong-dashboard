@@ -20,9 +20,12 @@ export {
   emptyShenlunMicroDrillsSummary,
   emptyShenlunOverviewSnapshot,
   emptyShenlunSmallStudioSnapshot,
+  hasShenlunAiFeedbackTable,
   hasShenlunEssayTables,
   hasShenlunSmallWorkTables,
   hasShenlunTables,
+  type ShenlunAiFeedbackRecord,
+  type ShenlunAiFeedbackStyle,
   type ShenlunAnnotationRecord,
   type ShenlunAttemptRecord,
   type ShenlunErrorArchiveItem,
@@ -53,12 +56,15 @@ export {
   listShenlunSubmittedQuestionKeys,
 } from "./shenlun-queries.ts";
 export {
+  batchUpsertShenlunReviews,
+  deleteShenlunAiFeedback,
   deleteShenlunAnnotation,
   finishShenlunPaperSession,
   saveShenlunDraft,
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
+  upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
   upsertShenlunReview,
 } from "./shenlun-writes.ts";

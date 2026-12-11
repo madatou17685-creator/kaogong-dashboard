@@ -2,6 +2,7 @@ import type {
   RawShenlunEssayCriterion,
   RawShenlunReference,
   RawShenlunRubricPoint,
+  ShenlunBankManifest,
   ShenlunBankProvince,
   ShenlunMaterial,
   ShenlunWordLimit,
@@ -30,7 +31,7 @@ export interface ShenlunEssayOutlineScaffold {
   themeType: string;
   title: string;
   thesis: string;
-  points: [string, string, string];
+  points: [string, string, string] | [string, string, string, string];
   materialBasis: string;
 }
 
@@ -133,9 +134,9 @@ export interface ShenlunUnifiedQuestionProjection {
   answerNote: string | null;
   sourceLabel: string;
   isRecollection: boolean;
-  /** 可选：来自 32 份 method-models 的审题与陷阱句透视资产 */
+  /** 可选：来自 44 份 method-models 的审题与陷阱句透视资产 */
   methodModel: ShenlunMethodModelArtifact | null;
-  /** 可选：来自 11 份大作文拆题的范文结构解剖 */
+  /** 可选：来自 17 份大作文拆题的范文结构解剖 */
   essayDrill: ShenlunEssayDrill | null;
   /** 同卷前后题导航 */
   neighbors: {
@@ -152,6 +153,8 @@ export interface ShenlunUnifiedQuestionProjection {
     questionType: string;
     isShortReview: boolean;
   }>;
+  /** 迁移推荐题标题映射（用于DiagnosisPanel可读标题显示） */
+  nextQuestionTitles?: Readonly<Record<string, string>>;
 }
 
 export {
@@ -234,4 +237,23 @@ export function shenlunPaperProvinceDisplay(
     return "广东";
   }
   return "江苏 A";
+}
+
+export function inferShenlunProvince(paperId: string): ShenlunBankProvince {
+  if (paperId.startsWith("zhejiang")) return "zhejiang-a";
+  if (paperId.startsWith("guangdong")) return "guangdong";
+  return "jiangsu-a";
+}
+
+export function buildShenlunExpectedItemCounts(
+  manifest: Pick<ShenlunBankManifest, "questions">,
+): Record<string, number> {
+  const expectedItemCounts: Record<string, number> = {};
+  for (const q of manifest.questions) {
+    expectedItemCounts[q.questionKey] =
+      q.questionType === "综合写作"
+        ? Math.max(5, q.criterionIds.length)
+        : q.pointIds.length;
+  }
+  return expectedItemCounts;
 }

@@ -93,9 +93,16 @@ export function XiaotiStepFind({
     }
   }, [ws.annotations]);
 
-  const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
-    state.lastFocusedParagraphId ?? null,
+  const [focusedPara, setFocusedPara] = useState<{
+    id: string;
+    seq: number;
+  } | null>(
+    state.lastFocusedParagraphId
+      ? { id: state.lastFocusedParagraphId, seq: 1 }
+      : null,
   );
+  const [phraseDrafts, setPhraseDrafts] = useState<Record<string, string>>({});
+  const phraseDraftsRef = useRef<Record<string, string>>({});
 
   const model = question.methodModel?.model ?? null;
   const checked = state.checked === true;
@@ -199,9 +206,12 @@ export function XiaotiStepFind({
               questionMaterialIds={question.questionMaterialIds}
               isEssay={false}
               annotations={ws.annotations}
+              paperAnnotations={initialWorkspace.paperAnnotations}
+              currentQuestionKey={question.questionKey}
               allowXRay={checked && Boolean(model)}
               forceXRay={checked && Boolean(model)}
-              focusedParagraphId={focusedParagraphId}
+              focusedParagraphId={focusedPara?.id ?? null}
+              focusedParagraphSeq={focusedPara?.seq ?? 0}
               evidenceParagraphIds={evidenceParagraphIds}
               methodModel={question.methodModel}
               onCreateAnnotation={async (input) => ws.upsertAnnotation(input)}
@@ -245,7 +255,10 @@ export function XiaotiStepFind({
                           <button
                             type="button"
                             onClick={() => {
-                              setFocusedParagraphId(ann.paragraphId);
+                              setFocusedPara((prev) => ({
+                                id: ann.paragraphId,
+                                seq: (prev?.seq ?? 0) + 1,
+                              }));
                               onChangeState({
                                 ...state,
                                 lastFocusedParagraphId: ann.paragraphId,
@@ -288,7 +301,12 @@ export function XiaotiStepFind({
                       <p className="leading-5 text-ink">“{ann.quote}”</p>
                       <input
                         type="text"
-                        defaultValue={ann.refinedPhrase ?? ""}
+                        value={phraseDrafts[ann.id] ?? ann.refinedPhrase ?? ""}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          phraseDraftsRef.current[ann.id] = val;
+                          setPhraseDrafts((prev) => ({ ...prev, [ann.id]: val }));
+                        }}
                         onBlur={(e) => {
                           const nextVal = e.target.value.trim();
                           if ((ann.refinedPhrase ?? "") !== nextVal) {
@@ -363,7 +381,12 @@ export function XiaotiStepFind({
                           <button
                             key={c.candidateId}
                             type="button"
-                            onClick={() => setFocusedParagraphId(c.paragraphId)}
+                            onClick={() =>
+                              setFocusedPara((prev) => ({
+                                id: c.paragraphId,
+                                seq: (prev?.seq ?? 0) + 1,
+                              }))
+                            }
                             className="block w-full rounded-control border border-line bg-surface-2/40 p-2 text-left hover:border-accent/50"
                           >
                             <div className="flex items-center justify-between gap-2 text-2xs text-subtle">
@@ -400,7 +423,10 @@ export function XiaotiStepFind({
                               key={t.candidateId}
                               type="button"
                               onClick={() =>
-                                setFocusedParagraphId(t.paragraphId)
+                                setFocusedPara((prev) => ({
+                                  id: t.paragraphId,
+                                  seq: (prev?.seq ?? 0) + 1,
+                                }))
                               }
                               className={cn(
                                 "block w-full rounded-control border p-2 text-left",
@@ -459,12 +485,28 @@ export function XiaotiStepFind({
                 已收拢 {ws.annotations.length} 句原文到摘录篮
               </span>
             </div>
+            {ws.saveError && (
+              <span className="text-2xs text-negative">{ws.saveError}</span>
+            )}
             <button
               type="button"
-              onClick={onGoGroup}
-              className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
+              onClick={() => {
+                for (const ann of ws.annotations) {
+                  const localVal = phraseDraftsRef.current[ann.id];
+                  if (
+                    localVal !== undefined &&
+                    localVal.trim() !== (ann.refinedPhrase ?? "")
+                  ) {
+                    void handleUpdateAnnotation(ann, {
+                      refinedPhrase: localVal.trim() || null,
+                    });
+                  }
+                }
+                onGoGroup();
+              }}
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
             >
-              进入归并分组与压字
+              进入归并分组与拼装
               <ArrowRight className="size-3.5" />
             </button>
           </div>

@@ -59,6 +59,16 @@
       "note": "表态的根：孝亲敬老仍是天经地义，这是当代内涵的前提。"
     },
     {
+      "candidateId": "c-st-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "“父母在，不远游，游必有方。”",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "点明题干原句本身，是展开当代内涵阐释的起点。"
+    },
+    {
       "candidateId": "c-st-t1",
       "materialId": "m5",
       "paragraphId": "m5-p1",
@@ -355,7 +365,7 @@
       "label": "孝顺父母",
       "labelSource": "material",
       "rationale": "开篇先表态：孝亲敬老是天经地义；但「当代」二字要求尽孝方式随时代变化。",
-      "candidateIds": ["c-st-1"],
+      "candidateIds": ["c-st-1", "c-st-2"],
       "order": 1,
       "pointId": "q2-p1"
     },
@@ -421,6 +431,11 @@
   "referenceAnchors": [
     {
       "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "这句话强调孝顺父母长辈，天经地义。但在这个时代，尽孝的方式不止一种，要结合实际情况选择"
+    },
+    {
+      "pointId": "q2-p1",
       "referenceId": "q2-r2",
       "quote": "这句话强调孝亲敬老，但尽孝方式应随时代而变"
     },
@@ -428,6 +443,11 @@
       "pointId": "q2-p1",
       "referenceId": "q2-r3",
       "quote": "这句话在当代应读作三层"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "陪伴父母长辈应当是我们的优先考量。如小万在爷爷晚年时，选择辞职回家陪伴，帮助其完成愿望，快乐度过余生，值得我们点赞和鼓励"
     },
     {
       "pointId": "q2-p2",
@@ -441,6 +461,11 @@
     },
     {
       "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "当国家有需求时，对国家尽忠就是对父母尽孝。如黄旭华弃医学造船，工作后隐姓埋名，保守国家机密，舍小家为大家，值得我们由衷钦佩"
+    },
+    {
+      "pointId": "q2-p3",
       "referenceId": "q2-r2",
       "quote": "二、尽忠也是尽孝。黄旭华弃医学造船、隐姓埋名三十年，以对国家尽忠回报父母，母亲终能理解，令人钦佩"
     },
@@ -451,6 +476,11 @@
     },
     {
       "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "但更多情况下，忠孝可以两全。如周先生毕业后选择回家乡工作，不但为国、为家乡尽忠，也为老人尽孝，也是人生智慧的体现"
+    },
+    {
+      "pointId": "q2-p4",
       "referenceId": "q2-r2",
       "quote": "三、忠孝可以两全。周先生毕业后回乡任教，既为家乡尽忠，又陪母亲至九十三岁，事业家庭兼顾"
     },
@@ -458,6 +488,11 @@
       "pointId": "q2-p4",
       "referenceId": "q2-r3",
       "quote": "周先生回乡任教、陪母至九十三岁，忠孝两全"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "总之，当代年轻人在尽孝时，也应当考量事业发展、国家需要，做好平衡与取舍，让人生不留、少留遗憾"
     },
     {
       "pointId": "q2-p5",

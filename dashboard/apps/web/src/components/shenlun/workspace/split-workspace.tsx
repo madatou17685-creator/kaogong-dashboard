@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
@@ -28,10 +28,13 @@ import {
   WritingEditor,
   countNonSpaceChars,
   layoutShenlunText,
+  type WritingEditorHandle,
 } from "@/components/shenlun/workspace/writing-editor";
-import { runShenlunSmallChecks } from "@/lib/shenlun-small-checks";
+import {
+  runShenlunEssayChecks,
+  runShenlunSmallChecks,
+} from "@/lib/shenlun-small-checks";
 import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
-import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
 import { cn } from "@/lib/cn";
 
 function formatClock(sec: number): string {
@@ -45,6 +48,84 @@ function formatClock(sec: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function hydrateInitialScaffold(
+  draftScaffoldJson: string | null,
+  initialData: ShenlunQuestionWorkspaceData,
+): ShenlunScaffoldData {
+  const base = parseScaffold(draftScaffoldJson);
+  if (
+    !base.audit &&
+    initialData.smallWork?.auditJson
+  ) {
+    try {
+      const parsed = JSON.parse(initialData.smallWork.auditJson) as {
+        general?: { verb?: string; object?: string; scope?: string; form?: string };
+      };
+      if (parsed.general) {
+        base.audit = {
+          scope: parsed.general.scope ?? "",
+          object: parsed.general.object ?? "",
+          questionType: parsed.general.verb ?? "",
+          form: parsed.general.form ?? "",
+        };
+      }
+    } catch {
+      // ignore invalid studio json
+    }
+  }
+  if (
+    (!base.smallGroups || base.smallGroups.length === 0) &&
+    initialData.smallWork?.bucketsJson
+  ) {
+    try {
+      const parsed = JSON.parse(initialData.smallWork.bucketsJson) as {
+        groups?: ShenlunScaffoldData["smallGroups"];
+      };
+      if (Array.isArray(parsed.groups) && parsed.groups.length > 0) {
+        base.smallGroups = parsed.groups;
+      }
+    } catch {
+      // ignore
+    }
+  }
+  if (!base.essayOutline && initialData.essayWork?.slotsJson) {
+    try {
+      const parsed = JSON.parse(initialData.essayWork.slotsJson) as {
+        title?: string;
+        thesis?: string;
+        point1?: string;
+        point2?: string;
+        point3?: string;
+        point4?: string;
+        pointCount?: number;
+      };
+      const pts: string[] = [
+        parsed.point1 ?? "",
+        parsed.point2 ?? "",
+        parsed.point3 ?? "",
+      ];
+      if (parsed.pointCount === 4 || parsed.point4) {
+        pts.push(parsed.point4 ?? "");
+      }
+      if (parsed.title || parsed.thesis || pts.some(Boolean)) {
+        base.essayOutline = {
+          themeType: "",
+          title: parsed.title ?? "",
+          thesis: parsed.thesis ?? "",
+          points:
+            pts.length >= 4
+              ? [pts[0] ?? "", pts[1] ?? "", pts[2] ?? "", pts[3] ?? ""]
+              : [pts[0] ?? "", pts[1] ?? "", pts[2] ?? ""],
+          materialBasis: "",
+        };
+      }
+    } catch {
+      // ignore
+    }
+  }
+  return base;
+}
+
 /** 隔离 1 秒计时状态，避免每秒触发整棵材料与编辑器重渲染 */
 function WorkspaceTimer({
   initialElapsedSec,
@@ -53,6 +134,8 @@ function WorkspaceTimer({
   inExamMode,
   activePaperSession,
   elapsedSecRef,
+  onWarn15Min,
+  onExpired,
 }: {
   initialElapsedSec: number;
   running: boolean;
@@ -60,10 +143,13 @@ function WorkspaceTimer({
   inExamMode: boolean;
   activePaperSession: { startedAt: number; durationLimitSec: number } | null;
   elapsedSecRef: MutableRefObject<number>;
+  onWarn15Min?: (nearExpiry: boolean) => void;
+  onExpired?: () => void;
 }) {
   const [displaySec, setDisplaySec] = useState<number>(initialElapsedSec);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const prevResetRef = useRef(resetToken);
+  const expiredNotifiedRef = useRef(false);
 
   useEffect(() => {
     if (prevResetRef.current !== resetToken) {
@@ -92,12 +178,23 @@ function WorkspaceTimer({
       )
     : null;
 
+  useEffect(() => {
+    if (!inExamMode || examRemainingSec === null) return;
+    onWarn15Min?.(examRemainingSec > 0 && examRemainingSec <= 900);
+    if (examRemainingSec === 0 && !expiredNotifiedRef.current) {
+      expiredNotifiedRef.current = true;
+      onExpired?.();
+    }
+  }, [examRemainingSec, inExamMode, onExpired, onWarn15Min]);
+
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
         inExamMode
-          ? "border-mark/50 bg-mark/15 font-medium text-mark"
+          ? examRemainingSec !== null && examRemainingSec <= 900
+            ? "border-line-strong bg-riso-coral font-bold text-ink"
+            : "border-line-strong bg-riso-butter font-bold text-riso-ink"
           : "border-line bg-surface-2 text-muted",
       )}
     >
@@ -112,19 +209,17 @@ function WorkspaceTimer({
 export function SplitWorkspace({
   question,
   initialData,
-  migratedKeys,
   initialStage,
   backHref = "/shenlun/practice",
   paperQuestionStages = {},
 }: {
   question: ShenlunUnifiedQuestionProjection;
   initialData: ShenlunQuestionWorkspaceData;
-  migratedKeys: readonly string[];
+  migratedKeys?: readonly string[];
   initialStage?: "write" | "review" | "revise";
   backHref?: string;
   paperQuestionStages?: Readonly<Record<string, "submitted" | "draft" | "none">>;
 }) {
-  const router = useRouter();
   const ws = useShenlunWorkspace({
     questionKey: question.questionKey,
     paperId: question.paperId,
@@ -167,7 +262,7 @@ export function SplitWorkspace({
     ws.draft?.inputMedium ?? "keyboard",
   );
   const [scaffold, setScaffold] = useState<ShenlunScaffoldData>(() =>
-    parseScaffold(ws.draft?.scaffoldJson ?? null),
+    hydrateInitialScaffold(ws.draft?.scaffoldJson ?? null, initialData),
   );
   const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
   const [timerResetToken, setTimerResetToken] = useState(0);
@@ -180,13 +275,34 @@ export function SplitWorkspace({
   );
   const [confirmAbandonExam, setConfirmAbandonExam] = useState(false);
   const [examSavedFeedback, setExamSavedFeedback] = useState(false);
-  const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
-    null,
+  const [examNearExpiry, setExamNearExpiry] = useState(false);
+  const [examExpiredDialogOpen, setExamExpiredDialogOpen] = useState(false);
+  const [autoOpenDiff, setAutoOpenDiff] = useState(false);
+  const [localStageOverrides, setLocalStageOverrides] = useState<
+    Record<string, "submitted" | "draft" | "none">
+  >({});
+  const livePaperStages = useMemo(
+    () => ({ ...paperQuestionStages, ...localStageOverrides }),
+    [localStageOverrides, paperQuestionStages],
   );
+  const [focusedParagraphState, setFocusedParagraphState] = useState<{
+    id: string;
+    seq: number;
+  } | null>(null);
   const [mobilePane, setMobilePane] = useState<"material" | "work">("work");
-  const [splitPct, setSplitPct] = useState<number>(52);
+  const [splitPct, setSplitPct] = useState<number>(50);
   const draggingRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const editorRef = useRef<WritingEditorHandle | null>(null);
+  const studioSyncTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (studioSyncTimerRef.current !== null) {
+        window.clearTimeout(studioSyncTimerRef.current);
+      }
+    };
+  }, []);
 
   const selectedAttempt = useMemo(() => {
     if (selectedAttemptId) {
@@ -199,6 +315,9 @@ export function SplitWorkspace({
   const currentReviews = selectedAttempt
     ? (ws.reviewsByAttempt[selectedAttempt.id] ?? [])
     : [];
+  const currentAiFeedback = selectedAttempt
+    ? (ws.aiFeedbackByAttempt[selectedAttempt.id] ?? null)
+    : null;
 
   // 二稿精修时，钉住上一稿标为遗漏/部分/待改进的要点
   const pinnedWeakLabels = useMemo(() => {
@@ -249,6 +368,13 @@ export function SplitWorkspace({
     setAnswerText(nextText);
     setCurrentGridCells(gridCells);
     if (examSavedFeedback) setExamSavedFeedback(false);
+    if (inExamMode && nextText.trim().length > 0) {
+      setLocalStageOverrides((prev) =>
+        livePaperStages[question.questionKey] === "submitted"
+          ? prev
+          : { ...prev, [question.questionKey]: "draft" },
+      );
+    }
     ws.scheduleDraftSave({
       answerText: nextText,
       charCount,
@@ -272,7 +398,18 @@ export function SplitWorkspace({
   };
 
   const liveChecks = useMemo(() => {
-    if (question.isEssay || inExamMode) return undefined;
+    if (inExamMode) return undefined;
+    if (question.isEssay) {
+      return runShenlunEssayChecks({
+        answerText,
+        gridCells: currentGridCells,
+        province: question.province,
+        paperId: question.paperId,
+        wordLimitMin: question.wordLimit?.min ?? null,
+        wordLimitMax: question.wordLimit?.max ?? null,
+        keywords: question.essayDrill?.keywords ?? null,
+      });
+    }
     return runShenlunSmallChecks({
       answerText,
       gridCells: currentGridCells,
@@ -287,20 +424,33 @@ export function SplitWorkspace({
     answerText,
     currentGridCells,
     inExamMode,
+    question.essayDrill,
     question.isEssay,
     question.isShortReview,
     question.methodModel,
+    question.paperId,
     question.prompt,
+    question.province,
     question.questionType,
     question.requirements,
     question.wordLimit?.max,
+    question.wordLimit?.min,
   ]);
 
-  const handleInsertText = (snippet: string) => {
+  const handleInsertText = (
+    snippet: string,
+    mode: "cursor" | "append" | "replace" = "cursor",
+  ) => {
+    if (editorRef.current) {
+      editorRef.current.insertAtCursor(snippet, mode);
+      return;
+    }
     const trimmed = snippet.trim();
     if (!trimmed) return;
-    const sep = answerText.trim().length > 0 ? "；" : "";
-    const next = `${answerText}${sep}${trimmed}`;
+    const next =
+      mode === "replace"
+        ? trimmed
+        : `${answerText}${answerText.trim().length > 0 ? "；" : ""}${trimmed}`;
     const gridCells = layoutShenlunText(
       next,
       wordLimitCapacity,
@@ -322,6 +472,76 @@ export function SplitWorkspace({
       inputMedium,
       scaffoldJson: JSON.stringify(next),
     });
+
+    if (studioSyncTimerRef.current !== null) {
+      window.clearTimeout(studioSyncTimerRef.current);
+    }
+    studioSyncTimerRef.current = window.setTimeout(() => {
+      if (question.isEssay && next.essayOutline) {
+        let prevSlots: Record<string, unknown> = {};
+        if (initialData.essayWork?.slotsJson) {
+          try {
+            prevSlots = JSON.parse(initialData.essayWork.slotsJson) as Record<string, unknown>;
+          } catch {
+            // ignore
+          }
+        }
+        const eo = next.essayOutline;
+        const merged = {
+          ...prevSlots,
+          title: eo.title,
+          thesis: eo.thesis,
+          point1: eo.points[0] ?? "",
+          point2: eo.points[1] ?? "",
+          point3: eo.points[2] ?? "",
+          point4: eo.points[3] ?? "",
+          pointCount: eo.points.length >= 4 ? 4 : 3,
+        };
+        void ws.syncEssayWork({ slotsJson: JSON.stringify(merged) });
+      } else if (!question.isEssay) {
+        let prevAudit: Record<string, unknown> = {};
+        if (initialData.smallWork?.auditJson) {
+          try {
+            prevAudit = JSON.parse(initialData.smallWork.auditJson) as Record<string, unknown>;
+          } catch {
+            // ignore
+          }
+        }
+        let prevBuckets: Record<string, unknown> = {};
+        if (initialData.smallWork?.bucketsJson) {
+          try {
+            prevBuckets = JSON.parse(initialData.smallWork.bucketsJson) as Record<string, unknown>;
+          } catch {
+            // ignore
+          }
+        }
+        const auditJson = next.audit
+          ? JSON.stringify({
+              ...prevAudit,
+              general: {
+                verb: next.audit.questionType,
+                object: next.audit.object,
+                scope: next.audit.scope,
+                form: next.audit.form,
+              },
+            })
+          : undefined;
+        const bucketsJson = next.smallGroups
+          ? JSON.stringify({
+              format: question.isShortReview
+                ? "short-review"
+                : question.questionType === "公文写作"
+                  ? "official-doc"
+                  : "bullets",
+              ...prevBuckets,
+              groups: next.smallGroups,
+            })
+          : undefined;
+        if (auditJson !== undefined || bucketsJson !== undefined) {
+          void ws.syncSmallWork({ auditJson, bucketsJson });
+        }
+      }
+    }, 900);
   };
 
   const handleSubmit = async (paperEstimatedChars?: number) => {
@@ -351,9 +571,14 @@ export function SplitWorkspace({
       if (created) {
         lastSubmittedTextRef.current = created.answerText;
         setSelectedAttemptId(created.id);
+        setLocalStageOverrides((prev) => ({
+          ...prev,
+          [question.questionKey]: "submitted",
+        }));
         if (inExamMode) {
           setExamSavedFeedback(true);
         } else {
+          setAutoOpenDiff(created.mode === "revision");
           setStage("review");
         }
       }
@@ -367,40 +592,48 @@ export function SplitWorkspace({
     if (finishingExamRef.current) return;
     finishingExamRef.current = true;
     setFinishingExam(true);
+    setExamExpiredDialogOpen(false);
     try {
       let submittedNow = false;
       const sessionId = ws.activePaperSession?.id ?? null;
       const alreadySavedSameText =
         examSavedFeedback ||
-        lastSubmittedTextRef.current === answerText ||
+        (lastSubmittedTextRef.current !== null &&
+          lastSubmittedTextRef.current === answerText) ||
         ws.attempts.some(
           (a) =>
             (sessionId === null || a.paperSessionId === sessionId) &&
-            a.answerText === answerText,
+            a.answerText === answerText &&
+            answerText.trim().length > 0,
         );
       if (
-        answerText.trim().length > 0 &&
         stage === "write" &&
-        !alreadySavedSameText
+        !alreadySavedSameText &&
+        (answerText.trim().length > 0 || inputMedium === "paper")
       ) {
-        const charCount = countNonSpaceChars(answerText);
-        const gridCells = layoutShenlunText(
-          answerText,
-          wordLimitCapacity,
-        ).occupiedCellCount;
-        const created = await ws.submitAttempt({
-          mode: writeMode,
-          inputMedium,
-          answerText,
-          charCount,
-          gridCells,
-          elapsedSec: elapsedSecRef.current,
-          scaffoldJson: JSON.stringify(scaffold),
-        });
-        if (created) {
-          lastSubmittedTextRef.current = created.answerText;
-          setSelectedAttemptId(created.id);
-          submittedNow = true;
+        const charCount =
+          inputMedium === "paper" && answerText.trim().length === 0
+            ? (ws.draft?.charCount ?? 0)
+            : countNonSpaceChars(answerText);
+        if (charCount > 0 || answerText.trim().length > 0) {
+          const gridCells =
+            answerText.trim().length > 0
+              ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
+              : charCount;
+          const created = await ws.submitAttempt({
+            mode: writeMode,
+            inputMedium,
+            answerText,
+            charCount,
+            gridCells,
+            elapsedSec: elapsedSecRef.current,
+            scaffoldJson: JSON.stringify(scaffold),
+          });
+          if (created) {
+            lastSubmittedTextRef.current = created.answerText;
+            setSelectedAttemptId(created.id);
+            submittedNow = true;
+          }
         }
       }
       await ws.finishPaperSession("complete");
@@ -431,30 +664,35 @@ export function SplitWorkspace({
     backHref && backHref !== "/shenlun/practice"
       ? `?returnTo=${encodeURIComponent(backHref)}`
       : "";
+  const backLabel =
+    backHref === "/shenlun"
+      ? "今日台"
+      : backHref.startsWith("/shenlun/review")
+        ? "复盘中心"
+        : backHref.startsWith("/shenlun/xiaoti")
+          ? "小题专项"
+          : backHref.startsWith("/shenlun/essay")
+            ? "大作文专项"
+            : "题库";
 
   return (
     <div
       data-shenlun-workspace={question.questionKey}
       className="flex -my-7 h-[calc(100dvh-60px)] min-h-[480px] flex-col overflow-hidden lg:-my-9"
     >
-      <ShenlunLegacyMigrator
-        migratedKeys={migratedKeys}
-        onMigrated={() => router.refresh()}
-      />
-
       {/* 极简顶栏 */}
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line-strong bg-surface px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href={backHref}
             className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
           >
             <ArrowLeft className="size-3.5" />
-            题库
+            {backLabel}
           </Link>
           <span className="text-line">/</span>
           <div className="min-w-0">
-            <h1 className="truncate font-serif text-sm font-semibold text-ink">
+            <h1 className="truncate font-display text-sm font-bold text-ink">
               {question.year} {question.provinceLabel} · 第 {question.ordinal} 题
               · {question.isShortReview ? "浙江短评" : question.questionType}
             </h1>
@@ -470,6 +708,8 @@ export function SplitWorkspace({
             inExamMode={inExamMode}
             activePaperSession={ws.activePaperSession}
             elapsedSecRef={elapsedSecRef}
+            onWarn15Min={setExamNearExpiry}
+            onExpired={() => setExamExpiredDialogOpen(true)}
           />
 
           {/* 整卷考场模式下的一键交卷与放弃入口 */}
@@ -484,7 +724,7 @@ export function SplitWorkspace({
                       await ws.finishPaperSession("abandon");
                       setConfirmAbandonExam(false);
                     }}
-                    className="rounded-[4px] bg-negative px-1.5 py-0.5 text-accent-ink"
+                    className="rounded-control bg-negative px-1.5 py-0.5 text-accent-ink"
                   >
                     确认放弃
                   </button>
@@ -509,7 +749,7 @@ export function SplitWorkspace({
                 type="button"
                 disabled={finishingExam}
                 onClick={() => void handleFinishPaperExam()}
-                className="rounded-control border border-accent/50 bg-accent/15 px-2.5 py-1 font-medium text-accent hover:bg-accent/20 disabled:opacity-50"
+                className="riso-pill inline-flex items-center bg-riso-butter px-2.5 py-1 font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
               >
                 {finishingExam ? "交卷保存中…" : "交卷并解锁全部复盘"}
               </button>
@@ -523,8 +763,10 @@ export function SplitWorkspace({
                 type="button"
                 onClick={() => setStage("write")}
                 className={cn(
-                  "rounded-[4px] px-2 py-0.5 font-medium",
-                  stage === "write" ? "bg-surface text-ink" : "text-muted",
+                  "rounded-control px-2 py-0.5 font-medium",
+                  stage === "write"
+                    ? "bg-riso-butter font-bold text-riso-ink"
+                    : "text-muted",
                 )}
               >
                 写作
@@ -533,8 +775,10 @@ export function SplitWorkspace({
                 type="button"
                 onClick={() => setStage("review")}
                 className={cn(
-                  "rounded-[4px] px-2 py-0.5 font-medium",
-                  stage === "review" ? "bg-surface text-ink" : "text-muted",
+                  "rounded-control px-2 py-0.5 font-medium",
+                  stage === "review"
+                    ? "bg-riso-butter font-bold text-riso-ink"
+                    : "text-muted",
                 )}
               >
                 对照复盘 ({ws.attempts.length})
@@ -569,11 +813,28 @@ export function SplitWorkspace({
         </div>
       </header>
 
+      {inExamMode && examNearExpiry && (
+        <div className="flex items-center justify-between gap-2 border-b border-line-strong bg-riso-butter px-4 py-1.5 text-xs font-semibold text-riso-ink">
+          <span className="inline-flex items-center gap-1.5">
+            <AlertTriangle className="size-3.5" />
+            距 150 分钟考场限时已不足 15 分钟，请注意统筹收尾！
+          </span>
+          <button
+            type="button"
+            disabled={finishingExam}
+            onClick={() => void handleFinishPaperExam()}
+            className="riso-pill bg-surface px-2.5 py-0.5 text-2xs font-bold text-ink"
+          >
+            提前交卷
+          </button>
+        </div>
+      )}
+
       {/* 考场整卷答题卡条 */}
       {inExamMode && question.paperQuestions && question.paperQuestions.length > 0 && (
         <div
           data-shenlun-exam-card
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/60 px-4 py-1.5 text-2xs"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-4 py-1.5 text-2xs"
         >
           <span className="font-medium text-muted">
             整卷模考答题卡（交卷前锁定答案与透视）：
@@ -581,18 +842,15 @@ export function SplitWorkspace({
           <div className="flex flex-wrap items-center gap-1.5">
             {question.paperQuestions.map((pq) => {
               const isCurrent = pq.questionId === question.questionId;
-              const status =
-                isCurrent && examSavedFeedback
-                  ? "submitted"
-                  : (paperQuestionStages[pq.questionKey] ?? "none");
+              const status = livePaperStages[pq.questionKey] ?? "none";
               return (
                 <Link
                   key={pq.questionId}
                   href={`/shenlun/q/${question.paperId}/${pq.questionId}${returnToQuery}`}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 font-mono transition-colors",
+                    "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 font-mono transition-colors motion-reduce:transition-none",
                     isCurrent
-                      ? "border-mark/60 bg-mark/15 font-semibold text-mark"
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                       : status === "submitted"
                         ? "border-positive/40 bg-positive/10 text-positive"
                         : status === "draft"
@@ -662,8 +920,11 @@ export function SplitWorkspace({
             questionMaterialIds={question.questionMaterialIds}
             isEssay={question.isEssay}
             annotations={ws.annotations}
+            paperAnnotations={initialData.paperAnnotations}
+            currentQuestionKey={question.questionKey}
             allowXRay={allowReveal}
-            focusedParagraphId={focusedParagraphId}
+            focusedParagraphId={focusedParagraphState?.id ?? null}
+            focusedParagraphSeq={focusedParagraphState?.seq ?? 0}
             evidenceParagraphIds={allEvidenceParagraphIds}
             methodModel={question.methodModel}
             onCreateAnnotation={(payload) => ws.upsertAnnotation(payload)}
@@ -685,7 +946,11 @@ export function SplitWorkspace({
               });
             }}
             onDeleteAnnotation={(id) => ws.removeAnnotation(id)}
-            onInsertPhrase={stage === "write" ? handleInsertText : undefined}
+            onInsertPhrase={
+              stage === "write"
+                ? (phrase) => handleInsertText(phrase, "cursor")
+                : undefined
+            }
           />
         </div>
 
@@ -718,7 +983,7 @@ export function SplitWorkspace({
             try {
               e.currentTarget.setPointerCapture(e.pointerId);
             } catch {
-              // 非触摸/不支持捕获环境忽略
+              // ignore
             }
           }}
           onPointerMove={(e) => {
@@ -748,7 +1013,7 @@ export function SplitWorkspace({
               // ignore
             }
           }}
-          className="hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2/60 hover:bg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent lg:flex"
+          className="hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2 hover:bg-riso-butter lg:flex"
         >
           <GripVertical className="size-3 text-subtle" />
         </div>
@@ -757,7 +1022,7 @@ export function SplitWorkspace({
         <div
           style={{ width: `${100 - splitPct}%` }}
           className={cn(
-            "flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas/40 px-5 py-4 max-lg:!w-full",
+            "flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-5 py-4 max-lg:!w-full",
             mobilePane === "work" ? "flex" : "hidden lg:flex",
           )}
         >
@@ -816,11 +1081,11 @@ export function SplitWorkspace({
             <div className="flex flex-1 flex-col space-y-3">
               {/* 二稿精修置顶漏点提醒条 */}
               {pinnedWeakLabels.length > 0 && (
-                <div className="rounded-card border border-mark/40 bg-mark/10 px-3 py-2 text-2xs">
-                  <p className="font-semibold text-mark">
+                <div className="rounded-card border border-line-strong bg-riso-butter/40 px-3 py-2 text-2xs">
+                  <p className="font-bold text-riso-ink">
                     二稿精修目标（优先补齐上一稿未达标项）：
                   </p>
-                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink/90">
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink">
                     {pinnedWeakLabels.map((label) => (
                       <li key={label}>{label}</li>
                     ))}
@@ -835,6 +1100,7 @@ export function SplitWorkspace({
                   questionType={question.questionType}
                   isShortReview={question.isShortReview}
                   promptText={question.prompt}
+                  hasExistingAnswerText={answerText.trim().length > 0}
                   scaffold={scaffold}
                   annotations={ws.annotations}
                   methodModel={question.methodModel}
@@ -845,6 +1111,7 @@ export function SplitWorkspace({
 
               {/* 主编辑器 */}
               <WritingEditor
+                editorRef={editorRef}
                 answerText={answerText}
                 inputMedium={inputMedium}
                 wordLimitMax={question.wordLimit?.max ?? null}
@@ -862,6 +1129,8 @@ export function SplitWorkspace({
                       : "提交并进入对照复盘"
                 }
                 submitting={submitting}
+                saveState={ws.saveState}
+                saveError={ws.saveError}
                 liveChecks={liveChecks}
                 onChangeText={handleChangeText}
                 onChangeMedium={handleChangeMedium}
@@ -875,10 +1144,18 @@ export function SplitWorkspace({
                 attempts={ws.attempts}
                 selectedAttempt={selectedAttempt}
                 reviews={currentReviews}
+                aiFeedback={currentAiFeedback}
+                initialShowDiff={autoOpenDiff}
                 onSelectAttempt={setSelectedAttemptId}
                 onUpsertReview={ws.upsertReview}
+                onBatchUpsertReviews={ws.batchUpsertReviews}
+                onSaveAiFeedback={ws.saveAiFeedback}
+                onDeleteAiFeedback={ws.deleteAiFeedback}
                 onLocateParagraph={(pid) => {
-                  setFocusedParagraphId(pid);
+                  setFocusedParagraphState((prev) => ({
+                    id: pid,
+                    seq: (prev?.seq ?? 0) + 1,
+                  }));
                   setMobilePane("material");
                 }}
                 onStartRevision={handleStartRevision}
@@ -887,6 +1164,43 @@ export function SplitWorkspace({
           )}
         </div>
       </div>
+
+      {/* 150 分钟模考到期确认提示弹窗 */}
+      {examExpiredDialogOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div aria-hidden className="absolute inset-0 bg-scrim" />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="150 分钟整卷模考已到时"
+            className="riso-card relative z-10 w-full max-w-md space-y-3 bg-surface p-5"
+          >
+            <h2 className="font-display text-base font-bold text-ink">
+              150 分钟整卷模考时间已到
+            </h2>
+            <p className="text-xs leading-6 text-muted">
+              当前考场倒计时已归零。你可以立即交卷保存所有已作答题目并解锁全部复盘解析，或先暂留本页再补最后几句后手动点击交卷。
+            </p>
+            <div className="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setExamExpiredDialogOpen(false)}
+                className="riso-pill tap-control bg-surface px-3.5 py-1.5 text-xs text-ink"
+              >
+                先留在考场收尾
+              </button>
+              <button
+                type="button"
+                disabled={finishingExam}
+                onClick={() => void handleFinishPaperExam()}
+                className="riso-pill tap-control bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+              >
+                {finishingExam ? "交卷中…" : "立即统一交卷解锁复盘"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

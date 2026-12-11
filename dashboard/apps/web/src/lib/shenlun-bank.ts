@@ -1,14 +1,10 @@
 import "server-only";
 
 import { cache } from "react";
-import {
-  computeShenlunBankQuestionHash,
-  type RawShenlunPracticeBlock,
-  type RawShenlunReference,
-  type RawShenlunRubricPoint,
-  type ShenlunBankManifest,
-  type ShenlunBankPaper,
-  type ShenlunBankQuestion,
+import type {
+  ShenlunBankManifest,
+  ShenlunBankPaper,
+  ShenlunBankQuestion,
 } from "@kg/tutorial";
 import {
   readShenlunBankManifest,
@@ -50,83 +46,6 @@ export const getShenlunBankPaperQuestions = cache(
   async (paperId: string): Promise<ShenlunBankReadResult<ShenlunBankQuestion[]>> =>
     readShenlunBankPaperQuestions(paperId),
 );
-
-/** 合成作答卡需要的播放结构；pageId 为空，由外层材料栏负责锚点 */
-export function buildShenlunBankPracticeBlock(
-  entry: ShenlunBankQuestion,
-  paper: ShenlunBankPaper,
-): RawShenlunPracticeBlock {
-  const question = entry.question;
-  return {
-    id: `shenlun-bank-${entry.paperId}-${question.questionId}`,
-    type: "shenlun-practice",
-    paperId: entry.paperId,
-    paperTitle: paper.title,
-    questionId: question.questionId,
-    ordinal: question.ordinal,
-    questionType: question.questionType,
-    sourceQuestionType: question.sourceQuestionType,
-    title: question.title,
-    prompt: question.prompt,
-    requirements: question.requirements,
-    wordLimit: question.wordLimit,
-    maxScore: question.maxScore,
-    questionHash: computeShenlunBankQuestionHash(entry),
-    materials: entry.materials.map((material) => ({
-      materialId: material.materialId,
-      ordinal: material.ordinal,
-      label: material.label,
-      title: material.title,
-      pageId: "",
-      paragraphs: material.paragraphs,
-    })),
-    materialIndex: paper.materials.map((material) => ({
-      materialId: material.materialId,
-      ordinal: material.ordinal,
-      label: material.label,
-      pageId: "",
-    })),
-    references: question.references.map(
-      (reference): RawShenlunReference => ({
-        referenceId: reference.referenceId,
-        organization: reference.organization,
-        answerText: reference.answerText,
-        sourceName: reference.sourceName,
-        sourceUrl: reference.sourceUrl,
-        sourceKind: reference.sourceKind,
-        independence: reference.independence,
-        referenceGroup: reference.referenceGroup,
-        reviewed: reference.reviewed,
-        notes: reference.notes,
-      }),
-    ),
-    rubric: {
-      rubricVersion: question.rubric.rubricVersion,
-      reviewMode: question.rubric.reviewMode,
-      points: question.rubric.points.map(
-        (point): RawShenlunRubricPoint => ({
-          pointId: point.pointId,
-          label: point.label,
-          materialEvidence: point.materialEvidence.map((evidence) => ({
-            materialId: evidence.materialId,
-            paragraphId: evidence.paragraphId,
-            quote: evidence.quote,
-            occurrence: evidence.occurrence,
-          })),
-          referenceIds: point.referenceIds,
-          note: point.note,
-        }),
-      ),
-      essayCriteria: question.rubric.essayCriteria.map((criterion) => ({
-        criterionId: criterion.criterionId,
-        label: criterion.label,
-        description: criterion.description,
-        prompts: criterion.prompts,
-        referenceIds: criterion.referenceIds,
-      })),
-    },
-  };
-}
 
 export interface ShenlunBankNeighbors {
   previousQuestionId: string | null;

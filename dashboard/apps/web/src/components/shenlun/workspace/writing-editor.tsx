@@ -1,10 +1,30 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Grid3X3, Info, Keyboard, PenTool, Send } from "lucide-react";
-import { createDefaultProfile, layoutBlock, withProfile } from "@kg/tutorial/shenlun-layout";
+import {
+  useId,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Grid3X3,
+  Info,
+  Keyboard,
+  PenTool,
+  Send,
+} from "lucide-react";
+import {
+  createDefaultProfile,
+  layoutBlock,
+  withProfile,
+} from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
 import type { SmallCheckItem } from "@/lib/shenlun-small-checks";
+import type { SaveIndicator } from "@/components/shenlun/workspace/use-shenlun-workspace";
 import { cn } from "@/lib/cn";
 
 const GRID_COLUMNS = 25;
@@ -23,6 +43,13 @@ export function countNonSpaceChars(text: string): number {
   return text.replace(/\s+/g, "").length;
 }
 
+export interface WritingEditorHandle {
+  insertAtCursor: (
+    snippet: string,
+    mode?: "cursor" | "append" | "replace",
+  ) => void;
+}
+
 export function WritingEditor({
   answerText,
   inputMedium,
@@ -31,7 +58,10 @@ export function WritingEditor({
   placeholder,
   submitLabel,
   submitting,
+  saveState = "idle",
+  saveError = null,
   liveChecks,
+  editorRef,
   onChangeText,
   onChangeMedium,
   onSubmit,
@@ -43,32 +73,83 @@ export function WritingEditor({
   placeholder: string;
   submitLabel: string;
   submitting: boolean;
+  saveState?: SaveIndicator;
+  saveError?: string | null;
   liveChecks?: readonly SmallCheckItem[];
+  editorRef?: Ref<WritingEditorHandle>;
   onChangeText: (text: string, charCount: number, gridCells: number) => void;
   onChangeMedium: (medium: ShenlunInputMedium) => void;
   onSubmit: (paperEstimatedChars?: number) => void;
 }) {
   const [viewMode, setViewMode] = useState<"text" | "grid">("text");
-  const [paperChars, setPaperChars] = useState(
-    wordLimitMax ? String(Math.round(wordLimitMax * 0.9)) : "",
-  );
+  const [paperChars, setPaperChars] = useState("");
   const [activeCheckId, setActiveCheckId] = useState<string | null>(null);
   const paperCharsInputId = useId();
   const paperOcrTextareaId = useId();
   const keyboardTextareaId = useId();
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
   const capacity = wordLimitMax ?? 1200;
 
-  const gridLayout = useMemo(() => {
-    if (viewMode !== "grid") return null;
-    return layoutShenlunText(answerText, capacity);
-  }, [answerText, capacity, viewMode]);
+  // 单次计算布局结果同时供给占格统计与 25 格答题纸渲染
+  const gridLayout = useMemo(
+    () => layoutShenlunText(answerText, capacity),
+    [answerText, capacity],
+  );
+  const gridCells = gridLayout.occupiedCellCount;
 
-  const gridCells = useMemo(() => {
-    if (gridLayout) return gridLayout.occupiedCellCount;
-    return layoutShenlunText(answerText, capacity).occupiedCellCount;
-  }, [answerText, capacity, gridLayout]);
+  useImperativeHandle(
+    editorRef,
+    () => ({
+      insertAtCursor(snippet, mode = "cursor") {
+        const trimmed = snippet.trim();
+        if (!trimmed) return;
+        let next = answerText;
+        let nextCaretPos: number | null = null;
+
+        if (mode === "replace") {
+          next = trimmed;
+          nextCaretPos = trimmed.length;
+        } else if (
+          mode === "cursor" &&
+          inputMedium === "keyboard" &&
+          viewMode === "text" &&
+          textareaRef.current
+        ) {
+          const el = textareaRef.current;
+          const start = el.selectionStart ?? answerText.length;
+          const end = el.selectionEnd ?? answerText.length;
+          const before = answerText.slice(0, start);
+          const after = answerText.slice(end);
+          const needSep =
+            before.trim().length > 0 &&
+            !/[，。；：、\n\s（(“「]$/u.test(before) &&
+            !/^[，。；：、\n\s）)”」]/u.test(trimmed);
+          const insertion = `${needSep ? "；" : ""}${trimmed}`;
+          next = `${before}${insertion}${after}`;
+          nextCaretPos = before.length + insertion.length;
+        } else {
+          const sep = answerText.trim().length > 0 ? "\n" : "";
+          next = `${answerText}${sep}${trimmed}`;
+          nextCaretPos = next.length;
+        }
+
+        const c = countNonSpaceChars(next);
+        const g = layoutShenlunText(next, capacity).occupiedCellCount;
+        onChangeText(next, c, g);
+        if (nextCaretPos !== null) {
+          window.requestAnimationFrame(() => {
+            if (textareaRef.current) {
+              textareaRef.current.focus();
+              textareaRef.current.setSelectionRange(nextCaretPos, nextCaretPos);
+            }
+          });
+        }
+      },
+    }),
+    [answerText, capacity, inputMedium, onChangeText, viewMode],
+  );
 
   const limit = wordLimitMax ?? 0;
   const ratio = limit > 0 ? gridCells / limit : 0;
@@ -77,7 +158,6 @@ export function WritingEditor({
 
   // 仅渲染已占行 + 2 行缓冲（大作文 1200 字也保持流畅）
   const visibleRows = useMemo(() => {
-    if (!gridLayout) return [];
     const lastNonEmpty = gridLayout.rows.reduce(
       (last, row, idx) =>
         row.cells.some((c) => !c.empty) ? idx : last,
@@ -86,6 +166,21 @@ export function WritingEditor({
     const count = Math.max(8, Math.min(gridLayout.rows.length, lastNonEmpty + 3));
     return gridLayout.rows.slice(0, count);
   }, [gridLayout]);
+
+  const saveStatusText =
+    saveState === "saving"
+      ? "草稿保存中…"
+      : saveState === "error"
+        ? `保存失败：${saveError ?? "请重试"}`
+        : saveState === "saved"
+          ? "已自动保存至本机"
+          : "自动保存草稿至本机 learning.db";
+
+  const parsedPaperChars = Number(paperChars);
+  const paperSubmitDisabled =
+    submitting ||
+    (charCount === 0 &&
+      (!Number.isFinite(parsedPaperChars) || parsedPaperChars <= 0));
 
   return (
     <div data-shenlun-editor className="flex flex-1 flex-col space-y-2.5">
@@ -96,9 +191,9 @@ export function WritingEditor({
             type="button"
             onClick={() => onChangeMedium("keyboard")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2 py-1 font-medium transition-colors",
+              "inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
               inputMedium === "keyboard"
-                ? "bg-surface text-ink"
+                ? "bg-riso-butter font-bold text-riso-ink"
                 : "text-muted hover:text-ink",
             )}
           >
@@ -110,9 +205,9 @@ export function WritingEditor({
             data-shenlun-paper-medium-btn
             onClick={() => onChangeMedium("paper")}
             className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] px-2 py-1 font-medium transition-colors",
+              "inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
               inputMedium === "paper"
-                ? "bg-surface text-ink"
+                ? "bg-riso-butter font-bold text-riso-ink"
                 : "text-muted hover:text-ink",
             )}
           >
@@ -129,10 +224,10 @@ export function WritingEditor({
                 setViewMode((v) => (v === "text" ? "grid" : "text"))
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-control border px-2 py-1 transition-colors",
+                "inline-flex items-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
                 viewMode === "grid"
-                  ? "border-mark/50 bg-mark/15 text-mark"
-                  : "border-line text-muted hover:text-ink",
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-line bg-surface text-muted hover:text-ink",
               )}
             >
               <Grid3X3 className="size-3" />
@@ -161,7 +256,7 @@ export function WritingEditor({
         <div className="h-1 w-full overflow-hidden rounded-full bg-surface-2">
           <div
             className={cn(
-              "h-full transition-[width]",
+              "h-full transition-[width] motion-reduce:transition-none",
               isOverflow
                 ? "bg-negative"
                 : isSweetSpot
@@ -173,11 +268,11 @@ export function WritingEditor({
         </div>
       )}
 
-      {/* 小题实时体检条（确定性规则，仅提醒不判分） */}
+      {/* 实时体检条（小题 & 大作文确定性规则，仅提醒不判分） */}
       {inputMedium === "keyboard" && liveChecks && liveChecks.length > 0 && (
         <div
           data-shenlun-live-checks
-          className="space-y-1.5 rounded-card border border-line bg-surface-2/40 px-2.5 py-2"
+          className="space-y-1.5 rounded-card border border-line bg-surface-2 px-2.5 py-2"
         >
           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
             <span className="font-medium text-subtle">实时体检</span>
@@ -197,7 +292,7 @@ export function WritingEditor({
                     setActiveCheckId(expanded ? null : item.id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 transition-colors",
+                    "inline-flex items-center gap-1 rounded-control border px-1.5 py-0.5 transition-colors motion-reduce:transition-none",
                     item.level === "warn"
                       ? "border-warning/50 bg-warning/15 text-warning"
                       : item.level === "ok"
@@ -216,7 +311,7 @@ export function WritingEditor({
             const activeItem = liveChecks.find((c) => c.id === activeCheckId);
             if (!activeItem) return null;
             return (
-              <p className="border-t border-line/60 pt-1.5 text-[11px] leading-5 text-muted">
+              <p className="border-t border-line pt-1.5 text-[11px] leading-5 text-muted">
                 {activeItem.detail}
               </p>
             );
@@ -228,31 +323,32 @@ export function WritingEditor({
       {inputMedium === "paper" ? (
         <div
           data-shenlun-paper-panel
-          className="flex flex-1 flex-col justify-between gap-4 rounded-card border border-dashed border-line bg-surface-2/40 p-5"
+          className="flex flex-1 flex-col justify-between gap-4 rounded-card border-2 border-dashed border-line-strong bg-surface-2 p-5"
         >
           <div className="space-y-2">
             <p className="text-sm font-medium text-ink">
               纸笔手写模式（在纸质方格纸上独立作答）
             </p>
             <p className="text-xs leading-6 text-muted">
-              左侧材料与顶部计时器正常运转。写完后无需重新敲字，直接点击下方「交卷并进入复盘」，即可逐点对照参考答案、标记统一错因，或复制外部
-              AI 精批 Prompt 配合照片批改。
+              左侧材料与顶部计时器正常运转。写完后填一下手写估算字数或粘贴拍照 OCR 文本，点下方交卷即可逐点对照参考答案、标记错因与导入外部 AI 精批。
             </p>
             <div className="pt-2">
               <label
                 htmlFor={paperCharsInputId}
                 className="block text-2xs text-subtle"
               >
-                估算手写字数（可选）
+                手写估算字数（请据实填写，未填 OCR 文本时必填）
               </label>
               <input
                 id={paperCharsInputId}
                 type="number"
-                min={0}
+                min={1}
                 value={paperChars}
                 onChange={(e) => setPaperChars(e.target.value)}
-                placeholder="例如 240"
-                className="mt-1 w-36 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink num"
+                placeholder={
+                  wordLimitMax ? `例如 ${Math.round(wordLimitMax * 0.9)}` : "例如 240"
+                }
+                className="mt-1 w-40 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink num"
               />
             </div>
             <div className="pt-1">
@@ -273,18 +369,27 @@ export function WritingEditor({
                   onChangeText(val, c, g);
                 }}
                 rows={4}
-                placeholder="留空也可以直接交卷进入复盘…"
+                placeholder="如无电子稿可留空，填写上方字数后交卷…"
                 className="mt-1 w-full rounded-control border-2 border-line-strong bg-surface p-2.5 text-xs leading-6 text-ink focus:border-accent"
               />
             </div>
           </div>
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className={cn("text-2xs", saveState === "error" ? "text-negative" : "text-subtle")}>
+              {saveStatusText}
+            </span>
             <button
               type="button"
-              disabled={submitting}
+              disabled={paperSubmitDisabled}
               data-shenlun-submit
-              onClick={() => onSubmit(Number(paperChars) || charCount)}
-              className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent/90 disabled:opacity-40"
+              onClick={() =>
+                onSubmit(
+                  Number.isFinite(parsedPaperChars) && parsedPaperChars > 0
+                    ? parsedPaperChars
+                    : charCount,
+                )
+              }
+              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
             >
               <Send className="size-3.5" />
               {submitting ? "提交中…" : submitLabel}
@@ -295,12 +400,12 @@ export function WritingEditor({
         <div className="flex flex-1 flex-col justify-between gap-2">
           <div
             data-shenlun-grid-view
-            className="max-h-[460px] flex-1 overflow-auto rounded-card border-2 border-line-strong bg-surface-2/60 p-2 shadow-card-sm"
+            className="max-h-[460px] flex-1 overflow-auto rounded-card border-2 border-line-strong bg-surface-2 p-2 shadow-card-sm"
           >
             <p className="mb-1.5 text-[11px] text-subtle sm:hidden">
               提示：左右滑动查看完整 {GRID_COLUMNS} 格方格纸
             </p>
-            <div className="min-w-[560px] space-y-0.5">
+            <div className="min-w-[520px] space-y-0.5">
               {visibleRows.map((row) => {
                 const endCell = (row.index + 1) * GRID_COLUMNS;
                 const isRuler = endCell % 100 === 0;
@@ -322,9 +427,9 @@ export function WritingEditor({
                           className={cn(
                             "flex aspect-square items-center justify-center border text-[11px] leading-none",
                             cell.empty
-                              ? "border-line/50 text-transparent"
+                              ? "border-line text-transparent"
                               : cell.overflow
-                                ? "border-negative/50 bg-negative/15 text-negative"
+                                ? "border-negative bg-negative/15 text-negative"
                                 : "border-line bg-surface text-ink",
                           )}
                         >
@@ -344,14 +449,14 @@ export function WritingEditor({
               })}
             </div>
           </div>
-          <div className="flex items-center justify-between text-2xs text-subtle">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
             <span>{GRID_COLUMNS} 格/行 · 标点挤格按常规申论答题纸排布</span>
             <button
               type="button"
               disabled={submitting || answerText.trim().length === 0}
               data-shenlun-submit
               onClick={() => onSubmit()}
-              className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent/90 disabled:opacity-40"
+              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
             >
               <Send className="size-3.5" />
               {submitting ? "提交中…" : submitLabel}
@@ -364,6 +469,7 @@ export function WritingEditor({
             申论作答编辑框
           </label>
           <textarea
+            ref={textareaRef}
             id={keyboardTextareaId}
             aria-label="申论作答编辑框"
             data-shenlun-textarea
@@ -377,20 +483,33 @@ export function WritingEditor({
             placeholder={placeholder}
             className="min-h-[280px] flex-1 resize-none rounded-card border-2 border-line-strong bg-surface p-3.5 text-[14.5px] leading-[1.85] text-ink shadow-card-sm focus:border-accent"
           />
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-2xs text-subtle">
-              {isOverflow
-                ? `占格已超红线 ${gridCells - limit} 格（${charCount} 字 / ${gridCells} 格），建议精简`
-                : isSweetSpot
-                  ? `占格已进入理想区（${gridCells} / ${limit} 格）`
-                  : "自动保存草稿至本机 learning.db"}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-2xs">
+              <span
+                className={cn(
+                  saveState === "error"
+                    ? "font-medium text-negative"
+                    : "text-subtle",
+                )}
+              >
+                {saveStatusText}
+              </span>
+              {isOverflow ? (
+                <span className="font-medium text-negative">
+                  · 占格已超红线 {gridCells - limit} 格
+                </span>
+              ) : isSweetSpot ? (
+                <span className="text-positive">
+                  · 已进入理想字数带 ({gridCells}/{limit})
+                </span>
+              ) : null}
+            </div>
             <button
               type="button"
               disabled={submitting || answerText.trim().length === 0}
               data-shenlun-submit
               onClick={() => onSubmit()}
-              className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent/90 disabled:opacity-40"
+              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
             >
               <Send className="size-3.5" />
               {submitting ? "提交中…" : submitLabel}

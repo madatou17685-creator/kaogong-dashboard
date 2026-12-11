@@ -11,22 +11,30 @@ import {
   emptyShenlunErrorCauseCounts,
   emptyShenlunMicroDrillsSummary,
   emptyShenlunOverviewSnapshot,
+  hasShenlunAiFeedbackTable,
+  hasShenlunEssayTables,
   hasShenlunSmallWorkTables,
   hasShenlunTables,
   isWeakReviewStatus,
+  mapAiFeedbackRow,
   mapAnnotationRow,
   mapAttemptRow,
+  mapEssayWorkRow,
   mapReviewRow,
   mapSessionRow,
+  mapSmallWorkRow,
   parseErrorCauses,
+  type ShenlunAiFeedbackRecord,
   type ShenlunAnnotationRecord,
   type ShenlunErrorArchiveItem,
+  type ShenlunEssayWorkRecord,
   type ShenlunMicroDrillSkillKind,
   type ShenlunOverviewSnapshot,
   type ShenlunQuestionProgressSummary,
   type ShenlunQuestionStage,
   type ShenlunQuestionWorkspaceData,
   type ShenlunReviewRecord,
+  type ShenlunSmallWorkRecord,
 } from "./shenlun-types.ts";
 
 export function listShenlunSubmittedQuestionKeys(db: DatabaseSync): string[] {
@@ -83,7 +91,7 @@ export function getShenlunOverviewSnapshot(
       `SELECT id, question_key, paper_id, mode, input_medium, char_count,
               elapsed_sec, created_at, updated_at, submitted_at
        FROM shenlun_attempts
-       ORDER BY updated_at DESC, created_at DESC`,
+       ORDER BY COALESCE(submitted_at, updated_at) DESC, updated_at DESC`,
     )
     .all() as Array<{
     id: string;
@@ -147,6 +155,10 @@ export function getShenlunOverviewSnapshot(
     const draft = list.find((item) => item.mode === "draft") ?? null;
     const submitted = list.filter((item) => item.mode !== "draft");
     const latestSubmitted = submitted[0] ?? null;
+    const latestReviewedSubmitted =
+      submitted.find(
+        (item) => (reviewsByAttempt.get(item.id)?.length ?? 0) > 0,
+      ) ?? latestSubmitted;
     const revisionCount = submitted.filter(
       (item) => item.mode === "revision" || item.mode === "retest",
     ).length;
@@ -154,13 +166,19 @@ export function getShenlunOverviewSnapshot(
     const latestReviews = latestSubmitted
       ? (reviewsByAttempt.get(latestSubmitted.id) ?? [])
       : [];
+    const errorSourceReviews = latestReviewedSubmitted
+      ? (reviewsByAttempt.get(latestReviewedSubmitted.id) ?? [])
+      : [];
     const weakReviews = latestReviews.filter((r) =>
+      isWeakReviewStatus(r.status),
+    );
+    const errorWeakReviews = errorSourceReviews.filter((r) =>
       isWeakReviewStatus(r.status),
     );
     const questionCauseSet = new Set<ShenlunUnifiedErrorCause>();
     const questionCauseCounts = emptyShenlunErrorCauseCounts();
     let hasQuestionCause = false;
-    for (const review of weakReviews) {
+    for (const review of errorWeakReviews) {
       for (const cause of review.errorCauses) {
         questionCauseSet.add(cause);
         errorCauseCounts[cause] += 1;
@@ -178,14 +196,14 @@ export function getShenlunOverviewSnapshot(
       stage = draft ? "drafting" : "not-started";
     } else if (latestReviews.length === 0) {
       stage = "reviewing";
-    } else if (weakReviews.length > 0) {
-      stage = "needs-revision";
     } else if (
       typeof expectedCount === "number" &&
       expectedCount > 0 &&
       latestReviews.length < expectedCount
     ) {
       stage = "reviewing";
+    } else if (weakReviews.length > 0) {
+      stage = "needs-revision";
     } else if (revisionCount > 0) {
       stage = "revised";
     } else {
@@ -220,7 +238,7 @@ export function getShenlunOverviewSnapshot(
         latestSubmitted?.char_count ?? draft?.char_count ?? 0,
       ),
       reviewedItemCount: latestReviews.length,
-      weakItemCount: weakReviews.length,
+      weakItemCount: errorWeakReviews.length,
       errorCauses: [...questionCauseSet],
     };
   }
@@ -292,6 +310,25 @@ export function getShenlunOverviewSnapshot(
     .prepare(`SELECT storage_key FROM migration_log`)
     .all() as Array<{ storage_key: string }>;
 
+  const studioSmallKeys: string[] = [];
+  if (hasShenlunSmallWorkTables(db)) {
+    const swRows = db
+      .prepare(`SELECT question_key FROM shenlun_small_work`)
+      .all() as Array<{ question_key: string }>;
+    for (const row of swRows) {
+      studioSmallKeys.push(row.question_key);
+    }
+  }
+  const studioEssayKeys: string[] = [];
+  if (hasShenlunEssayTables(db)) {
+    const ewRows = db
+      .prepare(`SELECT question_key FROM shenlun_essay_work`)
+      .all() as Array<{ question_key: string }>;
+    for (const row of ewRows) {
+      studioEssayKeys.push(row.question_key);
+    }
+  }
+
   return {
     questions,
     sessions,
@@ -301,6 +338,10 @@ export function getShenlunOverviewSnapshot(
     starredAnnotationsByQuestion,
     pendingReviewQuestionKeys,
     microDrillsSummary,
+    studioWorkKeys: {
+      small: studioSmallKeys,
+      essay: studioEssayKeys,
+    },
     prefs,
     migratedKeys: migratedRows.map((row) => row.storage_key),
   };
@@ -317,7 +358,11 @@ export function getShenlunQuestionWorkspaceData(
       draft: null,
       attempts: [],
       reviewsByAttempt: {},
+      aiFeedbackByAttempt: {},
       annotations: [],
+      paperAnnotations: [],
+      smallWork: null,
+      essayWork: null,
       activePaperSession: null,
     };
   }
@@ -326,11 +371,31 @@ export function getShenlunQuestionWorkspaceData(
     .prepare(
       `SELECT * FROM shenlun_attempts
        WHERE question_key = ?
-       ORDER BY updated_at DESC, created_at DESC`,
+       ORDER BY COALESCE(submitted_at, updated_at) DESC, updated_at DESC`,
     )
     .all(questionKey) as Record<string, unknown>[];
   const allAttempts = attemptRows.map(mapAttemptRow);
-  const draft = allAttempts.find((item) => item.mode === "draft") ?? null;
+  const activeSessionRow = db
+    .prepare(
+      `SELECT * FROM shenlun_paper_sessions
+       WHERE paper_id = ? AND completed_at IS NULL AND abandoned_at IS NULL
+       ORDER BY started_at DESC LIMIT 1`,
+    )
+    .get(paperId) as Record<string, unknown> | undefined;
+  const activePaperSession = activeSessionRow
+    ? mapSessionRow(activeSessionRow)
+    : null;
+  const activeExamSessionId = activePaperSession?.examMode
+    ? activePaperSession.id
+    : null;
+
+  const drafts = allAttempts.filter((item) => item.mode === "draft");
+  const draft = activeExamSessionId
+    ? (drafts.find((item) => item.paperSessionId === activeExamSessionId) ??
+      null)
+    : (drafts.find((item) => item.paperSessionId === null) ??
+      drafts[0] ??
+      null);
   const attempts = allAttempts.filter((item) => item.mode !== "draft");
 
   const reviewRows = db
@@ -348,32 +413,60 @@ export function getShenlunQuestionWorkspaceData(
     reviewsByAttempt[record.attemptId] = list;
   }
 
-  const annRows = db
+  const aiFeedbackByAttempt: Record<string, ShenlunAiFeedbackRecord> = {};
+  if (hasShenlunAiFeedbackTable(db)) {
+    const aiRows = db
+      .prepare(
+        `SELECT * FROM shenlun_ai_feedback
+         WHERE question_key = ?
+         ORDER BY updated_at DESC`,
+      )
+      .all(questionKey) as Record<string, unknown>[];
+    for (const row of aiRows) {
+      const rec = mapAiFeedbackRow(row);
+      aiFeedbackByAttempt[rec.attemptId] = rec;
+    }
+  }
+
+  const paperAnnRows = db
     .prepare(
       `SELECT * FROM shenlun_annotations
-       WHERE question_key = ?
+       WHERE paper_id = ?
        ORDER BY created_at ASC`,
     )
-    .all(questionKey) as Record<string, unknown>[];
-  const annotations = annRows.map(mapAnnotationRow);
+    .all(paperId) as Record<string, unknown>[];
+  const paperAnnotations = paperAnnRows.map(mapAnnotationRow);
+  const annotations = paperAnnotations.filter(
+    (ann) => ann.questionKey === questionKey,
+  );
 
-  const activeSessionRow = db
-    .prepare(
-      `SELECT * FROM shenlun_paper_sessions
-       WHERE paper_id = ? AND completed_at IS NULL AND abandoned_at IS NULL
-       ORDER BY started_at DESC LIMIT 1`,
-    )
-    .get(paperId) as Record<string, unknown> | undefined;
+  let smallWork: ShenlunSmallWorkRecord | null = null;
+  if (hasShenlunSmallWorkTables(db)) {
+    const swRow = db
+      .prepare(`SELECT * FROM shenlun_small_work WHERE question_key = ?`)
+      .get(questionKey) as Record<string, unknown> | undefined;
+    if (swRow) smallWork = mapSmallWorkRow(swRow);
+  }
+
+  let essayWork: ShenlunEssayWorkRecord | null = null;
+  if (hasShenlunEssayTables(db)) {
+    const ewRow = db
+      .prepare(`SELECT * FROM shenlun_essay_work WHERE question_key = ?`)
+      .get(questionKey) as Record<string, unknown> | undefined;
+    if (ewRow) essayWork = mapEssayWorkRow(ewRow);
+  }
 
   return {
     questionKey,
     draft,
     attempts,
     reviewsByAttempt,
+    aiFeedbackByAttempt,
     annotations,
-    activePaperSession: activeSessionRow
-      ? mapSessionRow(activeSessionRow)
-      : null,
+    paperAnnotations,
+    smallWork,
+    essayWork,
+    activePaperSession,
   };
 }
 
@@ -409,7 +502,7 @@ export function listShenlunErrorArchive(
       `SELECT id, question_key, paper_id, updated_at
        FROM shenlun_attempts
        WHERE mode != 'draft'
-       ORDER BY submitted_at DESC, updated_at DESC`,
+       ORDER BY COALESCE(submitted_at, updated_at) DESC, updated_at DESC`,
     )
     .all() as Array<{
     id: string;
@@ -418,8 +511,18 @@ export function listShenlunErrorArchive(
     updated_at: number;
   }>;
 
+  const reviewedAttemptIds = new Set(
+    (
+      db
+        .prepare(`SELECT DISTINCT attempt_id FROM shenlun_reviews`)
+        .all() as Array<{ attempt_id: string }>
+    ).map((r) => r.attempt_id),
+  );
+
+  // 优先定位每题最新一份「已存在自评记录」的提交稿，避免二稿刚提交尚未自评时清空旧错因档案
   const latestByQuestion = new Map<string, { id: string; paperId: string }>();
   for (const row of attemptRows) {
+    if (!reviewedAttemptIds.has(row.id)) continue;
     if (!latestByQuestion.has(row.question_key)) {
       latestByQuestion.set(row.question_key, {
         id: row.id,
@@ -459,6 +562,7 @@ export function listShenlunErrorArchive(
 }
 
 export function getShenlunPref(db: DatabaseSync, key: string): unknown {
+  if (!hasShenlunTables(db)) return undefined;
   const row = db
     .prepare(`SELECT value_json FROM shenlun_prefs WHERE key = ?`)
     .get(key) as { value_json: string } | undefined;

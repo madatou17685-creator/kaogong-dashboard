@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
+  ShenlunAiFeedbackRecord,
+  ShenlunAiFeedbackStyle,
   ShenlunAnnotationRecord,
   ShenlunAnnotationTag,
   ShenlunAttemptMode,
@@ -47,6 +49,9 @@ export function useShenlunWorkspace(input: {
   const [reviewsByAttempt, setReviewsByAttempt] = useState<
     Record<string, ShenlunReviewRecord[]>
   >(initial.reviewsByAttempt);
+  const [aiFeedbackByAttempt, setAiFeedbackByAttempt] = useState<
+    Record<string, ShenlunAiFeedbackRecord>
+  >(initial.aiFeedbackByAttempt);
   const [annotations, setAnnotations] = useState<ShenlunAnnotationRecord[]>(
     initial.annotations,
   );
@@ -247,6 +252,159 @@ export function useShenlunWorkspace(input: {
     [questionKey],
   );
 
+  const batchUpsertReviews = useCallback(
+    async (
+      attemptId: string,
+      items: ReadonlyArray<{
+        itemKind: ShenlunReviewItemKind;
+        itemId: string;
+        status: ShenlunReviewStatus;
+        errorCauses?: readonly ShenlunUnifiedErrorCause[];
+        matchedQuote?: string | null;
+        note?: string | null;
+      }>,
+    ): Promise<boolean> => {
+      if (items.length === 0) return true;
+      try {
+        const res = await fetch("/api/shenlun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "batchUpsertReviews",
+            attemptId,
+            questionKey,
+            items,
+          }),
+        });
+        if (!res.ok) {
+          throw new Error(`批量自评保存失败（HTTP ${res.status}）`);
+        }
+        const json = (await res.json()) as { reviews?: ShenlunReviewRecord[] };
+        if (!json.reviews) {
+          throw new Error("批量自评响应缺失 reviews");
+        }
+        setReviewsByAttempt((prev) => {
+          const existing = prev[attemptId] ?? [];
+          const byKey = new Map<string, ShenlunReviewRecord>();
+          for (const r of existing) byKey.set(`${r.itemKind}:${r.itemId}`, r);
+          for (const r of json.reviews!) byKey.set(`${r.itemKind}:${r.itemId}`, r);
+          return { ...prev, [attemptId]: [...byKey.values()] };
+        });
+        setSaveState("saved");
+        setSaveError(null);
+        return true;
+      } catch (err) {
+        setSaveState("error");
+        setSaveError(err instanceof Error ? err.message : "批量自评保存失败");
+        return false;
+      }
+    },
+    [questionKey],
+  );
+
+  const saveAiFeedback = useCallback(
+    async (payload: {
+      attemptId: string;
+      style: ShenlunAiFeedbackStyle;
+      rawText: string;
+      estimatedScore: number | null;
+      tier: string | null;
+      summary: string | null;
+      topActions: string[];
+      parsedJson: string | null;
+    }): Promise<ShenlunAiFeedbackRecord | null> => {
+      try {
+        const res = await fetch("/api/shenlun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "saveAiFeedback",
+            questionKey,
+            ...payload,
+          }),
+        });
+        if (!res.ok) {
+          const errJson = (await res.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(errJson?.error ?? `HTTP ${res.status}`);
+        }
+        const json = (await res.json()) as { feedback?: ShenlunAiFeedbackRecord };
+        if (!json.feedback) throw new Error("AI 批改响应缺失");
+        const saved = json.feedback;
+        setAiFeedbackByAttempt((prev) => ({
+          ...prev,
+          [saved.attemptId]: saved,
+        }));
+        setSaveState("saved");
+        setSaveError(null);
+        return saved;
+      } catch (err) {
+        setSaveState("error");
+        setSaveError(err instanceof Error ? err.message : "AI 精批保存失败");
+        return null;
+      }
+    },
+    [questionKey],
+  );
+
+  const deleteAiFeedback = useCallback(async (attemptId: string) => {
+    try {
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "deleteAiFeedback", attemptId }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAiFeedbackByAttempt((prev) => {
+        const next = { ...prev };
+        delete next[attemptId];
+        return next;
+      });
+    } catch (err) {
+      setSaveState("error");
+      setSaveError(err instanceof Error ? err.message : "删除 AI 批改失败");
+    }
+  }, []);
+
+  const syncSmallWork = useCallback(
+    async (patch: { auditJson?: string | null; bucketsJson?: string | null }) => {
+      try {
+        await fetch("/api/shenlun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "saveSmallWork",
+            questionKey,
+            ...patch,
+          }),
+        });
+      } catch {
+        // non-blocking sync
+      }
+    },
+    [questionKey],
+  );
+
+  const syncEssayWork = useCallback(
+    async (patch: { slotsJson?: string | null }) => {
+      try {
+        await fetch("/api/shenlun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "saveEssayWork",
+            questionKey,
+            ...patch,
+          }),
+        });
+      } catch {
+        // non-blocking sync
+      }
+    },
+    [questionKey],
+  );
+
   const upsertAnnotation = useCallback(
     async (payload: {
       id?: string;
@@ -297,11 +455,11 @@ export function useShenlunWorkspace(input: {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "deleteAnnotation", id }),
       });
-      if (res.ok) {
-        setAnnotations((prev) => prev.filter((item) => item.id !== id));
-      }
-    } catch {
-      // ignore
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAnnotations((prev) => prev.filter((item) => item.id !== id));
+    } catch (err) {
+      setSaveState("error");
+      setSaveError(err instanceof Error ? err.message : "删除批注失败");
     }
   }, []);
 
@@ -318,9 +476,11 @@ export function useShenlunWorkspace(input: {
             outcome,
           }),
         });
-        if (res.ok) setActivePaperSession(null);
-      } catch {
-        // ignore
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setActivePaperSession(null);
+      } catch (err) {
+        setSaveState("error");
+        setSaveError(err instanceof Error ? err.message : "结束模考状态保存失败");
       }
     },
     [activePaperSession],
@@ -330,6 +490,7 @@ export function useShenlunWorkspace(input: {
     draft,
     attempts,
     reviewsByAttempt,
+    aiFeedbackByAttempt,
     annotations,
     activePaperSession,
     saveState,
@@ -338,6 +499,11 @@ export function useShenlunWorkspace(input: {
     flushDraft,
     submitAttempt,
     upsertReview,
+    batchUpsertReviews,
+    saveAiFeedback,
+    deleteAiFeedback,
+    syncSmallWork,
+    syncEssayWork,
     upsertAnnotation,
     removeAnnotation,
     finishPaperSession,

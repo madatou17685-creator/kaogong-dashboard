@@ -3,9 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import {
+  batchUpsertShenlunReviews,
   deleteShenlunEssayAsset,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
+  getShenlunQuestionWorkspaceData,
   getShenlunSmallStudioSnapshot,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
@@ -15,6 +17,7 @@ import {
   saveShenlunEssayWork,
   saveShenlunSmallWork,
   submitShenlunAttempt,
+  upsertShenlunAiFeedback,
   upsertShenlunEssayAsset,
   upsertShenlunReview,
 } from "../../packages/db/src/index.ts";
@@ -41,6 +44,7 @@ import {
 } from "../../packages/tutorial/src/shenlun-essay-materials.ts";
 import { SHENLUN_ESSAY_DRILLS } from "../../packages/tutorial/src/shenlun-essay-drills.ts";
 import { diffShenlunDrafts } from "../../apps/web/src/lib/shenlun2-diff.ts";
+import { parseShenlunAiFeedback } from "../../apps/web/src/lib/shenlun2-ai-parser.ts";
 import { buildShenlunAiGradingPrompt } from "../../apps/web/src/lib/shenlun2-prompt.ts";
 import { runShenlunSmallChecks } from "../../apps/web/src/lib/shenlun-small-checks.ts";
 import type { ShenlunUnifiedQuestionProjection } from "../../apps/web/src/lib/shenlun2-types.ts";
@@ -96,10 +100,13 @@ function checkSL202(): CheckResult {
       if (len < 300) missing.push(`guangdong-${track}-${yr}/q3(${len}字)`);
     }
   }
+  const js26q4 = readShenlunBankQuestion("jiangsu-a-2026", "q4");
+  const js26q4Len = js26q4.data?.answerNote?.trim().length ?? 0;
+  if (js26q4Len < 300) missing.push(`jiangsu-a-2026/q4(${js26q4Len}字)`);
   if (missing.length > 0) {
-    return fail("SL2-02", "浙江或广东大作文结构点评缺失或过短", missing.join(", "));
+    return fail("SL2-02", "浙江、广东或 2026 江苏大作文结构点评缺失或过短", missing.join(", "));
   }
-  return pass("浙江 A（5 篇）与广东（6 篇）全部 50 分大作文结构点评齐全（均 ≥300 字）");
+  return pass("浙江 A（5 篇）、广东（6 篇）及 2026 江苏 A（4 篇参考结构解剖）点评齐全（均 ≥300 字）");
 }
 
 function checkSL203(): CheckResult {
@@ -451,18 +458,22 @@ function checkSL214(): CheckResult {
 }
 
 function checkSL215(): CheckResult {
-  const writeCode = fs.readFileSync(
-    rel("apps/web/src/components/shenlun/essay/essay-step-write.tsx"),
+  const retiredPath = rel("apps/web/src/components/shenlun/essay/essay-step-write.tsx");
+  if (fs.existsSync(retiredPath)) {
+    return fail("SL2-15", "重复的 essay-step-write.tsx 应移除，统一收敛至 /shenlun/q/...");
+  }
+  const studioCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/essay/essay-studio.tsx"),
     "utf8",
   );
   if (
-    !writeCode.includes("WritingEditor") ||
-    !writeCode.includes("DiagnosisPanel") ||
-    !writeCode.includes("useShenlunWorkspace")
+    !studioCode.includes("saveDraft") ||
+    !studioCode.includes("/shenlun/q/") ||
+    !studioCode.includes("flushWork")
   ) {
-    return fail("SL2-15", "大作文第 3 步未复用申论 2.0 统一作答与复盘引擎");
+    return fail("SL2-15", "大作文专项未正确携带提纲草稿直入 /shenlun/q/[paperId]/[questionId]");
   }
-  return pass("大作文工坊第 3 步复用 WritingEditor + DiagnosisPanel，成文直入 shenlun_attempts");
+  return pass("大作文工坊收敛为立意快拆 + 3/4 分论点模板，携带提纲草稿直入统一主战区");
 }
 
 function checkSL216(): CheckResult {
@@ -547,7 +558,6 @@ function checkSL218(): CheckResult {
     "apps/web/src/components/shenlun/xiaoti/xiaoti-step-audit.tsx",
     "apps/web/src/components/shenlun/xiaoti/xiaoti-step-find.tsx",
     "apps/web/src/components/shenlun/xiaoti/xiaoti-step-group.tsx",
-    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-write.tsx",
     "apps/web/src/components/shenlun/xiaoti/xiaoti-micro-drill-panel.tsx",
   ];
   for (const p of required) {
@@ -555,21 +565,24 @@ function checkSL218(): CheckResult {
       return fail("SL2-18", "小题专项工坊路由或组件缺失", p);
     }
   }
+  if (fs.existsSync(rel("apps/web/src/components/shenlun/xiaoti/xiaoti-step-write.tsx"))) {
+    return fail("SL2-18", "重复的 xiaoti-step-write.tsx 应移除，成文与复盘应收敛至 /shenlun/q/...");
+  }
   const navCode = fs.readFileSync(
     rel("apps/web/src/components/shenlun/shenlun-nav.tsx"),
     "utf8",
   );
-  const writeCode = fs.readFileSync(
-    rel("apps/web/src/components/shenlun/xiaoti/xiaoti-step-write.tsx"),
+  const studioCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/xiaoti/xiaoti-studio.tsx"),
     "utf8",
   );
   if (!navCode.includes('key: "xiaoti"') || !navCode.includes("/shenlun/xiaoti")) {
     return fail("SL2-18", "ShenlunNav 六格导航未接入小题专项");
   }
-  if (!writeCode.includes("WritingEditor") || !writeCode.includes("DiagnosisPanel")) {
-    return fail("SL2-18", "小题第 4 步未复用 WritingEditor + DiagnosisPanel");
+  if (!studioCode.includes("saveDraft") || !studioCode.includes("/shenlun/q/")) {
+    return fail("SL2-18", "小题专项未实现携带归并草稿直入申论工坊单战区");
   }
-  return pass("/shenlun/xiaoti 路由、六格顶栏导航及统一作答复盘组件复用就绪");
+  return pass("/shenlun/xiaoti 路由、六格顶栏导航及单战区草稿接力收敛就绪");
 }
 
 function checkSL219(): CheckResult {
@@ -627,9 +640,120 @@ function checkSL219(): CheckResult {
   );
 }
 
+function checkSL220(): CheckResult {
+  const parsed = parseShenlunAiFeedback({
+    rawText: [
+      "整体得分较好，二类上。",
+      "```shenlun-grading-json",
+      JSON.stringify({
+        estimatedScore: 16.5,
+        tier: "一类下",
+        summary: "要点较全但缺一条制度保障。",
+        topActions: ["补充平台保障机制"],
+        items: [
+          {
+            itemKind: "point",
+            itemId: "p1",
+            status: "covered",
+            errorCauses: [],
+            note: "已完整提炼",
+          },
+          {
+            itemKind: "point",
+            itemId: "p2",
+            status: "missed",
+            errorCauses: ["material-miss"],
+            note: "遗漏末段机制",
+          },
+        ],
+      }),
+      "```",
+    ].join("\n"),
+    question: {
+      isEssay: false,
+      maxScore: 20,
+      points: [
+        {
+          pointId: "p1",
+          label: "措施一",
+          referenceIds: [],
+          materialEvidence: [],
+          note: null,
+        },
+        {
+          pointId: "p2",
+          label: "措施二",
+          referenceIds: [],
+          materialEvidence: [],
+          note: null,
+        },
+      ],
+      essayCriteria: [],
+    },
+  });
+  if (
+    !parsed.hasStructured ||
+    parsed.estimatedScore !== 16.5 ||
+    parsed.items.length !== 2 ||
+    parsed.items[1]?.status !== "missed"
+  ) {
+    return fail("SL2-20", "外部 AI 精批 JSON 解析未按预期提取字段");
+  }
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-sl2-v9-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    const db = openLearningWriter(file);
+    const att = submitShenlunAttempt(db, {
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "测试提交",
+      charCount: 4,
+      gridCells: 4,
+      elapsedSec: 120,
+    });
+    upsertShenlunAiFeedback(db, {
+      attemptId: att.id,
+      questionKey: att.questionKey,
+      style: "standard",
+      rawText: parsed.rawText,
+      estimatedScore: parsed.estimatedScore,
+      tier: parsed.tier,
+      summary: parsed.summary,
+      topActions: parsed.topActions,
+      parsedJson: parsed.parsedJson,
+    });
+    batchUpsertShenlunReviews(
+      db,
+      parsed.items.map((it) => ({
+        attemptId: att.id,
+        questionKey: att.questionKey,
+        itemKind: it.itemKind,
+        itemId: it.itemId,
+        status: it.status,
+        errorCauses: it.errorCauses,
+        note: it.note,
+      })),
+    );
+    const ws = getShenlunQuestionWorkspaceData(db, att.questionKey, att.paperId);
+    db.close();
+    if (
+      !ws.aiFeedbackByAttempt[att.id] ||
+      (ws.reviewsByAttempt[att.id]?.length ?? 0) !== 2
+    ) {
+      return fail("SL2-20", "Schema v9 AI 批改存储与一键批量回填自评异常");
+    }
+    return pass("Schema v9 外部 AI 精批解析、存储与一键批量回填自评清单全通");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 export const shenlun2Group: CheckGroup = {
   prefix: "SL2",
-  label: "申论 2.0 精练工坊",
+  label: "申论工坊统一工作台",
   checks: [
     { id: "SL2-01", name: "61 题与 16 完整卷基线", run: async () => checkSL201() },
     { id: "SL2-02", name: "浙江 5 篇与广东 6 篇大作文结构点评", run: async () => checkSL202() },
@@ -650,5 +774,6 @@ export const shenlun2Group: CheckGroup = {
     { id: "SL2-17", name: "learning.db v5 小题工作流与微练持久化", run: async () => checkSL217() },
     { id: "SL2-18", name: "/shenlun/xiaoti 工坊与六格顶栏收敛", run: async () => checkSL218() },
     { id: "SL2-19", name: "44 道小题方法模型全覆盖与方法手册扩充", run: async () => checkSL219() },
+    { id: "SL2-20", name: "Schema v9 AI 批改解析与一键批量回填闭环", run: async () => checkSL220() },
   ],
 };

@@ -200,11 +200,17 @@ function inferGenericGongwenItems(
       { label: "导语概况", ok: true, hint: "开头 1–2 句交代活动/背景概况" },
     ];
   }
-  if (/倡议书|公开信|感谢信|通知|报告|意见|启事|方案/u.test(full)) {
+  if (/倡议书|公开信|感谢信|通知|报告|意见/u.test(full)) {
     return [
       { label: "标题", ok: true, hint: "规范公文标题" },
       { label: "主送/称谓", ok: true, hint: "顶格写清对象称谓" },
       { label: "落款与日期", ok: true, hint: "右下角写清发文主体与日期" },
+    ];
+  }
+  if (/启事|方案/u.test(full)) {
+    return [
+      { label: "标题", ok: true, hint: "规范公文标题" },
+      { label: "落款与日期", ok: true, hint: "文末署发文主体与日期，通常免称谓" },
     ];
   }
   return [];
@@ -327,6 +333,32 @@ export function runShenlunSmallChecks(input: {
 
   // 4. 公文格式清单检测
   if (questionType === "公文写作" && !isShortReview) {
+    const isPartialContent =
+      /主要内容|两部分(?:的)?(?:主要)?内容/u.test(fullPrompt);
+    const hasSalutation =
+      /(?:各位|尊敬的|亲爱的|同志们|朋友们|市民|读者|领导|局|部|委|医院|学校|社区|中心|公司|代表)[：:]/u.test(
+        trimmed,
+      ) ||
+      trimmed
+        .split("\n")
+        .slice(0, 3)
+        .some((ln) => /^[\u4e00-\u9fa5A-Za-z0-9·]{2,18}[：:]$/u.test(ln.trim()));
+    const hasDate =
+      /\d{4}年|\d{1,2}月\d{1,2}日|XXXX年|[×xX]{2,4}年(?:[×xX]{1,2}月)?/u.test(
+        trimmed,
+      );
+
+    if (isPartialContent && (hasSalutation || hasDate)) {
+      items.push({
+        id: "gongwen-partial-overhead",
+        category: "format",
+        level: "warn",
+        label: "局部公文建议删头尾",
+        detail:
+          "题干仅要求写「主要内容」，建议删去称谓或落款日期，把有限字格全留给存在问题与对策建议。",
+      });
+    }
+
     if (checks?.formatChecklist && checks.formatChecklist.length > 0) {
       const firstLine = trimmed.split("\n")[0]?.trim() ?? "";
       const missingRequired: string[] = [];
@@ -352,7 +384,7 @@ export function runShenlunSmallChecks(input: {
           label: `公文待补：${missingRequired.join("、")}`,
           detail: `当前已检出「${hitLabels.join("、") || "正文"}」；请对照核实「${missingRequired.join("、")}」是否完整（仅关键词线索）。`,
         });
-      } else if (hitLabels.length > 0) {
+      } else if (hitLabels.length > 0 && !isPartialContent) {
         items.push({
           id: "gongwen-checklist-ok",
           category: "format",
@@ -361,50 +393,31 @@ export function runShenlunSmallChecks(input: {
           detail: `已检测到：${hitLabels.join("、")}。`,
         });
       }
-    } else {
+    } else if (!isPartialContent) {
       const generic = inferGenericGongwenItems(prompt, requirements, false);
-      const isPartialContent =
-        /主要内容|两部分(?:的)?(?:主要)?内容/u.test(fullPrompt);
       const firstLine = trimmed.split("\n")[0]?.trim() ?? "";
       const hasTitleLine =
         firstLine.length >= 4 &&
         firstLine.length <= 34 &&
         !/[。；]$/u.test(firstLine);
-      const hasSalutation = /(?:各位|尊敬的|亲爱的|同志们|朋友们|市民|读者|领导|局|部|委)[：:]/u.test(
-        trimmed,
-      );
-      const hasDate = /\d{4}年|\d{1,2}月\d{1,2}日|XXXX年/u.test(trimmed);
-      if (isPartialContent) {
-        if (hasSalutation || hasDate) {
-          items.push({
-            id: "gongwen-partial-overhead",
-            category: "format",
-            level: "warn",
-            label: "局部公文建议删头尾",
-            detail:
-              "题干仅要求写「主要内容」，建议删去称谓或落款日期，把有限字格全留给存在问题与对策建议。",
-          });
-        }
-      } else {
-        const warns: string[] = [];
-        if (generic.some((g) => g.label.includes("标题")) && !hasTitleLine) {
-          warns.push("首行疑似缺独立标题");
-        }
-        if (generic.some((g) => g.label.includes("称谓")) && !hasSalutation) {
-          warns.push("未检出顶格称谓（如「各位……：」）");
-        }
-        if (generic.some((g) => g.label.includes("落款")) && !hasDate) {
-          warns.push("文末未检出日期/落款");
-        }
-        if (warns.length > 0) {
-          items.push({
-            id: "gongwen-generic-warn",
-            category: "format",
-            level: "warn",
-            label: "公文格式提示",
-            detail: warns.join("；") + "。",
-          });
-        }
+      const warns: string[] = [];
+      if (generic.some((g) => g.label.includes("标题")) && !hasTitleLine) {
+        warns.push("首行疑似缺独立标题");
+      }
+      if (generic.some((g) => g.label.includes("称谓")) && !hasSalutation) {
+        warns.push("未检出顶格称谓（如「各位……：」）");
+      }
+      if (generic.some((g) => g.label.includes("落款")) && !hasDate) {
+        warns.push("文末未检出日期/落款");
+      }
+      if (warns.length > 0) {
+        items.push({
+          id: "gongwen-generic-warn",
+          category: "format",
+          level: "warn",
+          label: "公文格式提示",
+          detail: warns.join("；") + "。",
+        });
       }
     }
   }
@@ -476,14 +489,12 @@ export function runShenlunSmallChecks(input: {
     }
   }
 
-  // 6. 水词扫描
-  const waterList =
-    checks?.waterWords && checks.waterWords.length > 0
-      ? checks.waterWords
-      : DEFAULT_WATER_WORDS;
-  const hitWater = waterList.filter(
-    (w) => !w.includes("…") && trimmed.includes(w),
-  );
+  // 6. 水词扫描（合并题库定制词与默认虚词）
+  const waterSet = new Set<string>(DEFAULT_WATER_WORDS);
+  for (const w of checks?.waterWords ?? []) {
+    if (w && !w.includes("…")) waterSet.add(w);
+  }
+  const hitWater = [...waterSet].filter((w) => trimmed.includes(w));
   if (hitWater.length > 0) {
     items.push({
       id: "water-words",
@@ -503,16 +514,152 @@ export function runShenlunSmallChecks(input: {
     .split(/[。！？；\n]+/u)
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
-  const longSentences = sentences.filter(
-    (s) => s.replace(/\s+/gu, "").length > maxSent,
-  );
+  const longSentences = sentences
+    .map((s) => ({
+      text: s,
+      len: s.replace(/\s+/gu, "").length,
+    }))
+    .filter((s) => s.len > maxSent)
+    .sort((a, b) => b.len - a.len);
   if (longSentences.length > 0) {
+    const longest = longSentences[0]!;
     items.push({
       id: "long-sentence",
       category: "density",
       level: "info",
       label: `${longSentences.length} 句偏长（>${maxSent}字）`,
-      detail: `最长句达 ${longSentences[0]!.length} 字（「${longSentences[0]!.slice(0, 22)}…」），建议检查是否夹杂流程细节或可拆为两条。`,
+      detail: `最长句达 ${longest.len} 字（「${longest.text.slice(0, 22)}…」），建议检查是否夹杂流程细节或可拆为两条。`,
+    });
+  }
+
+  return items;
+}
+
+const ESSAY_CLICHE_PATTERNS: ReadonlyArray<{ re: RegExp; label: string }> = [
+  { re: /以.{1,10}为笔.{0,8}绘就/u, label: "以…为笔绘就…" },
+  { re: /答好.{1,12}答卷/u, label: "答好…答卷" },
+  { re: /共创美好未来/u, label: "共创美好未来" },
+  { re: /谱写.{1,10}新篇/u, label: "谱写…新篇" },
+];
+
+/**
+ * 大作文写中确定性实时体检（分省字数带、分段均衡、标题/主题词回扣、反套壳检查）。
+ */
+export function runShenlunEssayChecks(input: {
+  answerText: string;
+  gridCells: number;
+  province: string;
+  paperId: string;
+  wordLimitMin: number | null;
+  wordLimitMax: number | null;
+  keywords?: { a: string; b?: string; c?: string } | null;
+}): SmallCheckItem[] {
+  const { answerText, gridCells, province, paperId, keywords } = input;
+  const trimmed = answerText.trim();
+  const items: SmallCheckItem[] = [];
+
+  const isXianzhen = province === "guangdong" && paperId.includes("xianzhen");
+  const isZhejiang = province === "zhejiang-a";
+  const minBand = input.wordLimitMin ?? (isXianzhen ? 800 : isZhejiang ? 1000 : 900);
+  const maxBand = input.wordLimitMax ?? (isXianzhen ? 1000 : isZhejiang ? 1200 : 1100);
+
+  if (gridCells > maxBand) {
+    items.push({
+      id: "essay-word-over",
+      category: "word-limit",
+      level: "warn",
+      label: `超推荐上限 +${gridCells - maxBand} 格`,
+      detail: `当前占 ${gridCells} 格（本省建议 ${minBand}–${maxBand} 格），注意控制结尾篇幅以免超纸张格线。`,
+    });
+  } else if (gridCells >= minBand) {
+    items.push({
+      id: "essay-word-ok",
+      category: "word-limit",
+      level: "ok",
+      label: `篇幅达标（${gridCells}/${minBand}–${maxBand} 格）`,
+      detail: "已进入本省大作文一类文稳妥字数带。",
+    });
+  } else if (trimmed.length > 0 && gridCells >= 200) {
+    items.push({
+      id: "essay-word-short",
+      category: "word-limit",
+      level: "info",
+      label: `距达标线还差 ${minBand - gridCells} 格`,
+      detail: `本省大作文推荐写足 ${minBand}–${maxBand} 格，主体段可补充“案例+机理回扣”。`,
+    });
+  }
+
+  if (trimmed.length === 0) return items;
+
+  const lines = trimmed
+    .split(/\n+/u)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+  const firstLine = lines[0] ?? "";
+  const hasTitle =
+    firstLine.length >= 4 &&
+    firstLine.length <= 36 &&
+    !/[。！？；，]$/u.test(firstLine);
+  if (!hasTitle && lines.length >= 2) {
+    items.push({
+      id: "essay-title-warn",
+      category: "format",
+      level: "warn",
+      label: "首行疑似缺独立标题",
+      detail: "大作文应单列首行标题；建议用「动词 + 核心对象 + 价值结果」拟题。",
+    });
+  }
+
+  const bodyParas = hasTitle ? lines.slice(1) : lines;
+  if ((trimmed.length >= 300 || gridCells >= 300) && bodyParas.length < 4) {
+    items.push({
+      id: "essay-para-few",
+      category: "structure",
+      level: "info",
+      label: `正文仅 ${bodyParas.length} 段（建议 5–6 段）`,
+      detail: "议论文/策论文宜按「开头 + 3–4 个分论点主体段 + 结尾」清晰分段，方便阅卷抓重点。",
+    });
+  }
+
+  const cleanText = normalizeText(trimmed);
+  if (keywords) {
+    const reqList = [keywords.a, keywords.b, keywords.c].filter(
+      (k): k is string => Boolean(k && k.trim().length > 0),
+    );
+    const missing = reqList.filter((rawKw) => {
+      const variants = rawKw
+        .split(/[/／、|]/u)
+        .map((v) => normalizeText(v))
+        .filter((v) => v.length >= 2);
+      return !variants.some((v) => {
+        if (cleanText.includes(v)) return true;
+        const grams = extractBigrams(v);
+        if (grams.length === 0) return false;
+        const hits = grams.filter((g) => cleanText.includes(g)).length;
+        return hits / grams.length >= 0.65;
+      });
+    });
+    if (missing.length > 0 && trimmed.length >= 120) {
+      items.push({
+        id: "essay-keyword-miss",
+        category: "structure",
+        level: "warn",
+        label: `待回扣关键词：${missing.join("、")}`,
+        detail: `全文尚未显式出现「${missing.join("」「")}」的紧密表达，谨防跑题或漏双主题另一端。`,
+      });
+    }
+  }
+
+  const hitCliches = ESSAY_CLICHE_PATTERNS.filter((p) =>
+    p.re.test(trimmed),
+  ).map((p) => p.label);
+  if (hitCliches.length > 0) {
+    items.push({
+      id: "essay-cliche-warn",
+      category: "density",
+      level: "info",
+      label: `检出套壳表达（${hitCliches.length}）`,
+      detail: `发现「${hitCliches.join("」「")}」，建议替换为具体动作与材料实词，提升一类文质感。`,
     });
   }
 

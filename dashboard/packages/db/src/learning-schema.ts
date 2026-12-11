@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 8;
+export const LEARNING_SCHEMA_VERSION = 9;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -298,4 +298,24 @@ CREATE TABLE IF NOT EXISTS interactive_block_states (
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (course_key, block_id)
 );
+
+-- ============================================================
+-- 申论外部 AI 精批反馈与结构化回填表（Schema v9）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS shenlun_ai_feedback (
+  attempt_id TEXT PRIMARY KEY REFERENCES shenlun_attempts(id) ON DELETE CASCADE,
+  question_key TEXT NOT NULL,
+  style TEXT NOT NULL DEFAULT 'standard' CHECK(style IN ('standard', 'upgrade')),
+  raw_text TEXT NOT NULL,
+  estimated_score REAL,
+  tier TEXT,
+  summary TEXT,
+  top_actions_json TEXT,
+  parsed_json TEXT,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_ai_feedback_q
+  ON shenlun_ai_feedback (question_key, updated_at DESC);
 `;

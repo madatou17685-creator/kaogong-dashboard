@@ -22,7 +22,10 @@ import { Progress } from "@/components/ui/progress";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { ButtonLink } from "@/components/ui/button";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
-import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
+import {
+  ShenlunProvinceFilter,
+  persistShenlunProvinceFilter,
+} from "@/components/shenlun/shenlun-province-filter";
 import { cn } from "@/lib/cn";
 
 const QUESTION_TYPES = [
@@ -33,9 +36,18 @@ const QUESTION_TYPES = [
   "综合写作",
 ] as const;
 
-function questionHref(paperId: string, questionKey: string, stage?: string): string {
+function questionHref(
+  paperId: string,
+  questionKey: string,
+  opts?: { stage?: string; mode?: "exam"; returnTo?: string },
+): string {
   const qid = questionKey.split("/")[1] ?? "q1";
-  return `/shenlun/q/${paperId}/${qid}${stage ? `?stage=${stage}` : ""}`;
+  const params = new URLSearchParams();
+  if (opts?.stage) params.set("stage", opts.stage);
+  if (opts?.mode) params.set("mode", opts.mode);
+  if (opts?.returnTo) params.set("returnTo", opts.returnTo);
+  const qs = params.toString();
+  return `/shenlun/q/${paperId}/${qid}${qs ? `?${qs}` : ""}`;
 }
 
 export function ShenlunHomeView({
@@ -44,44 +56,33 @@ export function ShenlunHomeView({
   methodReadCount,
   methodTotalCount,
   defaultProvince = "all",
+  isGuokaoBlueprint = false,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
   methodReadCount: number;
   methodTotalCount: number;
   defaultProvince?: ShenlunTrackFilter;
+  isGuokaoBlueprint?: boolean;
 }) {
   const router = useRouter();
   const initialPref = overview.prefs.province;
   const [province, setProvince] = useState<ShenlunTrackFilter>(
     isShenlunTrackFilter(initialPref) ? initialPref : defaultProvince,
   );
-  const provinceOptions = useMemo<
-    ReadonlyArray<{ value: ShenlunTrackFilter; label: string }>
-  >(
-    () => [
-      { value: "all", label: `全部（${manifest.counts.questions} 题）` },
-      {
-        value: "jiangsu-a",
-        label: `江苏 A（${manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0} 题）`,
-      },
-      {
-        value: "zhejiang-a",
-        label: `浙江 A（${manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0} 题）`,
-      },
-      {
-        value: "guangdong",
-        label: `广东全部（${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）`,
-      },
-      {
-        value: "guangdong-shishi",
-        label: `广东·省市（${manifest.questions.filter((q) => matchesShenlunTrackFilter(q, "guangdong-shishi")).length} 题）`,
-      },
-      {
-        value: "guangdong-xianzhen",
-        label: `广东·县镇（${manifest.questions.filter((q) => matchesShenlunTrackFilter(q, "guangdong-xianzhen")).length} 题）`,
-      },
-    ],
+  const provinceCounts = useMemo(
+    () => ({
+      all: manifest.counts.questions,
+      "jiangsu-a": manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0,
+      "zhejiang-a": manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0,
+      guangdong: manifest.counts.byProvince.guangdong?.questions ?? 0,
+      "guangdong-shishi": manifest.questions.filter((q) =>
+        matchesShenlunTrackFilter(q, "guangdong-shishi"),
+      ).length,
+      "guangdong-xianzhen": manifest.questions.filter((q) =>
+        matchesShenlunTrackFilter(q, "guangdong-xianzhen"),
+      ).length,
+    }),
     [manifest.counts, manifest.questions],
   );
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
@@ -121,11 +122,7 @@ export function ShenlunHomeView({
 
   const handleProvinceChange = (next: ShenlunTrackFilter) => {
     setProvince(next);
-    void fetch("/api/shenlun", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "setPref", key: "province", value: next }),
-    }).catch(() => {});
+    persistShenlunProvinceFilter(next);
   };
 
   const questions = useMemo(
@@ -141,17 +138,23 @@ export function ShenlunHomeView({
     [manifest.papers, province],
   );
 
-  // 今日处方：1. 未完草稿 → 2. 待二稿精修的弱题 → 3. 待自评的题 → 4. 最新年份未练真题
+  // 今日处方：1. 最新未完草稿 → 2. 待二稿精修的弱题 → 3. 最新待自评的题 → 4. 最新年份未练真题
   const prescription = useMemo(() => {
-    const drafting = questions.find(
-      (q) => overview.questions[q.questionKey]?.stage === "drafting",
-    );
+    const drafting = questions
+      .filter((q) => overview.questions[q.questionKey]?.stage === "drafting")
+      .sort(
+        (a, b) =>
+          (overview.questions[b.questionKey]?.latestUpdatedAt ?? 0) -
+          (overview.questions[a.questionKey]?.latestUpdatedAt ?? 0),
+      )[0];
     if (drafting) {
       return {
         eyebrow: "继续未完草稿",
         title: `${drafting.year} ${shenlunPaperProvinceDisplay(drafting.province, drafting.paperId)} · ${drafting.title}`,
         detail: "你上次在本题留有草稿，接着写完并进入对照复盘。",
-        href: questionHref(drafting.paperId, drafting.questionKey),
+        href: questionHref(drafting.paperId, drafting.questionKey, {
+          returnTo: "/shenlun",
+        }),
         cta: "继续作答",
       };
     }
@@ -171,20 +174,30 @@ export function ShenlunHomeView({
         eyebrow: "今日优先 · 红笔二稿精修",
         title: `${needsRev.year} ${shenlunPaperProvinceDisplay(needsRev.province, needsRev.paperId)} · ${needsRev.title}`,
         detail: `上一稿尚有 ${weak} 条未达标要点；写 10 道新题不如改透 1 道旧题，进二稿精修并看逐字 Diff。`,
-        href: questionHref(needsRev.paperId, needsRev.questionKey, "revise"),
+        href: questionHref(needsRev.paperId, needsRev.questionKey, {
+          stage: "revise",
+          returnTo: "/shenlun",
+        }),
         cta: "进入二稿精修",
       };
     }
 
-    const reviewing = questions.find(
-      (q) => overview.questions[q.questionKey]?.stage === "reviewing",
-    );
+    const reviewing = questions
+      .filter((q) => overview.questions[q.questionKey]?.stage === "reviewing")
+      .sort(
+        (a, b) =>
+          (overview.questions[b.questionKey]?.latestSubmittedAt ?? 0) -
+          (overview.questions[a.questionKey]?.latestSubmittedAt ?? 0),
+      )[0];
     if (reviewing) {
       return {
         eyebrow: "待完成自评",
         title: `${reviewing.year} ${shenlunPaperProvinceDisplay(reviewing.province, reviewing.paperId)} · ${reviewing.title}`,
         detail: "已交卷但尚未完成逐点自评与错因归档，趁记忆清晰完成复盘。",
-        href: questionHref(reviewing.paperId, reviewing.questionKey, "review"),
+        href: questionHref(reviewing.paperId, reviewing.questionKey, {
+          stage: "review",
+          returnTo: "/shenlun",
+        }),
         cta: "去对照复盘",
       };
     }
@@ -196,16 +209,18 @@ export function ShenlunHomeView({
       return {
         eyebrow: "今日推荐精练",
         title: `${fresh.year} ${shenlunPaperProvinceDisplay(fresh.province, fresh.paperId)} · ${fresh.title}`,
-        detail: "在双栏精练台先划词标要素、限时限格完成一稿，再多版对照诊断。",
-        href: questionHref(fresh.paperId, fresh.questionKey),
+        detail: "在双栏工坊先划词标要素、限时限格完成一稿，再多版对照诊断。",
+        href: questionHref(fresh.paperId, fresh.questionKey, {
+          returnTo: "/shenlun",
+        }),
         cta: "开始精练",
       };
     }
 
-    const fallback = questions[0]!;
+    const fallback = questions[0];
     return {
       eyebrow: "全库已覆盖",
-      title: `${fallback.year} ${fallback.title}`,
+      title: fallback ? `${fallback.year} ${fallback.title}` : "查看整卷模考",
       detail: "当前筛选下真题已全部练过，建议挑一套整卷做 150 分钟考场限时模考。",
       href: "/shenlun/practice?view=papers",
       cta: "去整卷模考",
@@ -217,6 +232,9 @@ export function ShenlunHomeView({
   ).length;
   const revisedCount = questions.filter(
     (q) => (overview.questions[q.questionKey]?.revisionCount ?? 0) > 0,
+  ).length;
+  const pendingReviewCount = questions.filter(
+    (q) => overview.questions[q.questionKey]?.stage === "reviewing",
   ).length;
   const weakQuestionCount = questions.filter(
     (q) => overview.questions[q.questionKey]?.stage === "needs-revision",
@@ -310,37 +328,17 @@ export function ShenlunHomeView({
     <ShenlunPage
       active="home"
       eyebrow="学习 / 申论"
-      title="申论精练台"
+      title="申论工坊"
       description="读材料划要素 → 限时限格成文 → 多版对照诊断 → 红笔二稿精修。"
       actions={
-        <div
-          role="group"
-          aria-label="省份范围"
-          className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-1 text-2xs shadow-control"
-        >
-          {provinceOptions.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => handleProvinceChange(opt.value)}
-              className={cn(
-                "rounded-full border-[1.5px] px-3 py-1 transition-[color,background-color,border-color] duration-[150ms]",
-                province === opt.value
-                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                  : "border-transparent font-medium text-muted hover:text-ink",
-              )}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <ShenlunProvinceFilter
+          value={province}
+          onChange={handleProvinceChange}
+          counts={provinceCounts}
+          showGuokaoHint={isGuokaoBlueprint}
+        />
       }
     >
-      <ShenlunLegacyMigrator
-        migratedKeys={overview.migratedKeys}
-        onMigrated={() => router.refresh()}
-      />
-
       {/* 1. 今日练笔处方 */}
       <NextActionCard
         index="01"
@@ -397,15 +395,22 @@ export function ShenlunHomeView({
         />
         <Stat
           className="h-full"
-          label="待补漏题"
-          value={`${weakQuestionCount}`}
+          label="待复盘 · 补漏"
+          value={`${pendingReviewCount + weakQuestionCount}`}
           unit="题"
           note={
-            topCauses.length > 0
-              ? `高频错因：${topCauses
-                  .map((c) => SHENLUN_ERROR_CAUSE_META[c.cause].shortLabel)
-                  .join(" · ")}`
-              : "暂无未解决错因"
+            <span>
+              待自批 {pendingReviewCount} · 待二稿 {weakQuestionCount}
+              {topCauses.length > 0
+                ? ` · ${topCauses
+                    .map((c) => SHENLUN_ERROR_CAUSE_META[c.cause].shortLabel)
+                    .join(" / ")}`
+                : ""}
+              {" · "}
+              <Link href="/shenlun/review" prefetch={false} className="underline hover:text-ink">
+                去复盘
+              </Link>
+            </span>
           }
         />
         <Stat
@@ -485,13 +490,9 @@ export function ShenlunHomeView({
             return (
               <Link
                 key={type}
-                href={
-                  type === "综合写作"
-                    ? "/shenlun/essay"
-                    : `/shenlun/xiaoti?type=${encodeURIComponent(type)}`
-                }
+                href={`/shenlun/practice?view=questions&type=${encodeURIComponent(type)}`}
                 prefetch={false}
-                className="group flex flex-col gap-2.5 bg-surface p-5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/80"
+                className="group flex flex-col gap-2.5 bg-surface p-5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2 motion-reduce:transition-none"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="catalog-no">
@@ -518,10 +519,10 @@ export function ShenlunHomeView({
         </div>
       </Panel>
 
-      {/* 4. 完整真卷速览条 */}
+      {/* 4. 完整真卷速览条（首页最多展示 4 张，进行中模考优先） */}
       <Panel
         eyebrow="整卷模考"
-        title={`${completePapers.length} 套完整真题卷`}
+        title={`完整真题卷速览（${completePapers.length} 套）`}
         description="支持 150 分钟考场限时锁定，全卷答完统一交卷解锁复盘。"
         actions={
           <ButtonLink
@@ -530,7 +531,7 @@ export function ShenlunHomeView({
             variant="secondary"
             size="sm"
           >
-            查看全部套卷
+            查看全部 {completePapers.length} 套真卷
             <ArrowRight className="size-3" />
           </ButtonLink>
         }
@@ -540,81 +541,110 @@ export function ShenlunHomeView({
             {sessionError}
           </p>
         ) : null}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
-          {completePapers.map((paper) => {
-            const pQs = manifest.questions
-              .filter((q) => q.paperId === paper.paperId)
-              .sort((a, b) => a.ordinal - b.ordinal);
-            const firstQ = pQs[0];
-            const firstHref = firstQ
-              ? questionHref(paper.paperId, firstQ.questionKey)
-              : "/shenlun/practice?view=papers";
-            const isDone = completedPaperIds.has(paper.paperId);
-            const isActive = activePaperIds.has(paper.paperId);
-            const answered = pQs.filter(
-              (q) => (overview.questions[q.questionKey]?.submittedCount ?? 0) > 0,
-            ).length;
-            const starting = startingPaperId === paper.paperId;
-            return (
-              <div
-                key={paper.paperId}
-                className="riso-card-sm paper-card-interactive flex flex-col justify-between gap-3 p-4"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-1 text-2xs">
-                    <span className="font-mono font-medium text-subtle">
-                      {paper.year} ·{" "}
-                      {shenlunPaperProvinceDisplay(paper.province, paper.paperId)}
-                    </span>
-                    <span
-                      className={cn(
-                        "rounded-full border-[1.5px] border-line-strong px-2 py-0.5 text-2xs font-semibold",
-                        isActive
-                          ? "bg-riso-butter text-riso-ink"
-                          : isDone
-                            ? "bg-riso-mint text-riso-ink"
-                            : "bg-surface-2 text-ink",
-                      )}
-                    >
-                      {isActive ? "模考进行中" : isDone ? "已模考" : "未模考"}
-                    </span>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[...completePapers]
+            .sort((a, b) => {
+              const aActive = activePaperIds.has(a.paperId) ? 1 : 0;
+              const bActive = activePaperIds.has(b.paperId) ? 1 : 0;
+              if (aActive !== bActive) return bActive - aActive;
+              return b.year - a.year;
+            })
+            .slice(0, 4)
+            .map((paper) => {
+              const pQs = manifest.questions
+                .filter((q) => q.paperId === paper.paperId)
+                .sort((a, b) => a.ordinal - b.ordinal);
+              const firstQ = pQs[0];
+              const nextUnansweredQ =
+                pQs.find(
+                  (q) =>
+                    (overview.questions[q.questionKey]?.submittedCount ?? 0) ===
+                    0,
+                ) ?? firstQ;
+              const firstHref = firstQ
+                ? questionHref(paper.paperId, firstQ.questionKey, {
+                    returnTo: "/shenlun",
+                  })
+                : "/shenlun/practice?view=papers";
+              const resumeExamHref = nextUnansweredQ
+                ? questionHref(paper.paperId, nextUnansweredQ.questionKey, {
+                    mode: "exam",
+                    returnTo: "/shenlun",
+                  })
+                : "/shenlun/practice?view=papers";
+              const isDone = completedPaperIds.has(paper.paperId);
+              const isActive = activePaperIds.has(paper.paperId);
+              const answered = pQs.filter(
+                (q) => (overview.questions[q.questionKey]?.submittedCount ?? 0) > 0,
+              ).length;
+              const starting = startingPaperId === paper.paperId;
+              return (
+                <div
+                  key={paper.paperId}
+                  className="riso-card-sm paper-card-interactive flex flex-col justify-between gap-3 p-4"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-1 text-2xs">
+                      <span className="font-mono font-medium text-subtle">
+                        {paper.year} ·{" "}
+                        {shenlunPaperProvinceDisplay(paper.province, paper.paperId)}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded-full border-[1.5px] border-line-strong px-2 py-0.5 text-2xs font-semibold",
+                          isActive
+                            ? "bg-riso-butter text-riso-ink"
+                            : isDone
+                              ? "bg-riso-mint text-riso-ink"
+                              : "bg-surface-2 text-ink",
+                        )}
+                      >
+                        {isActive ? "模考进行中" : isDone ? "已模考" : "未模考"}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-ink">
+                      已写 <span className="font-mono num">{answered}/{pQs.length}</span> 题
+                    </p>
                   </div>
-                  <p className="text-xs font-semibold text-ink">
-                    已写 <span className="font-mono num">{answered}/{pQs.length}</span> 题
-                  </p>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <Link
-                    href={firstHref}
-                    prefetch={false}
-                    className="riso-pill inline-flex flex-1 items-center justify-center bg-surface px-2 py-1.5 text-2xs font-semibold text-ink hover:bg-surface-2"
-                  >
-                    自由单题练
-                  </Link>
-                  <button
-                    type="button"
-                    disabled={starting || !firstQ}
-                    onClick={() =>
-                      void handleStartExam(
-                        paper.paperId,
-                        paper.province,
-                        firstHref,
-                      )
-                    }
-                    className="riso-pill inline-flex flex-1 items-center justify-center gap-1 bg-riso-butter px-2 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
-                  >
-                    <Timer className="size-3" aria-hidden />
-                    {isActive
-                      ? "继续模考"
-                      : starting
-                        ? "启动中…"
-                        : "150分钟模考"}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <Link
+                      href={firstHref}
+                      prefetch={false}
+                      className="riso-pill tap-control inline-flex flex-1 items-center justify-center bg-surface px-2 py-1.5 text-2xs font-semibold text-ink hover:bg-surface-2"
+                    >
+                      自由单题练
+                    </Link>
+                    {isActive ? (
+                      <Link
+                        href={resumeExamHref}
+                        prefetch={false}
+                        className="riso-pill tap-control inline-flex flex-1 items-center justify-center gap-1 bg-riso-butter px-2 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                      >
+                        <Timer className="size-3" aria-hidden />
+                        继续模考
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={starting || !firstQ}
+                        onClick={() =>
+                          void handleStartExam(
+                            paper.paperId,
+                            paper.province,
+                            resumeExamHref,
+                          )
+                        }
+                        className="riso-pill tap-control inline-flex flex-1 items-center justify-center gap-1 bg-riso-butter px-2 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
+                      >
+                        <Timer className="size-3" aria-hidden />
+                        {starting ? "启动中…" : "150分钟模考"}
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
         </div>
       </Panel>
     </ShenlunPage>

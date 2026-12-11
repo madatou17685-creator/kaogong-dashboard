@@ -27,6 +27,7 @@ export function ShenlunPage({
 }) {
   return (
     <div className={cn("space-y-6", className)}>
+      <ShenlunNav active={active} />
       <PageHeader
         eyebrow={eyebrow}
         title={title}
@@ -34,7 +35,6 @@ export function ShenlunPage({
         catalog={catalog}
         actions={actions}
       />
-      <ShenlunNav active={active} />
       <div className="space-y-6">{children}</div>
     </div>
   );

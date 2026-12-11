@@ -261,8 +261,8 @@ export const SHENLUN_TEMPLATES: readonly ShenlunTemplate[] = [
     bestFor: "2026 品牌 + 标准 → 中国式现代化；轻车 + 壮马 → 执法工作",
     fields: [
       TITLE_FIELD(
-        "以【A】筑基，以【B】扬帆，谱写【C】新篇",
-        "以标准筑基，以品牌扬帆，谱写中国式现代化新篇",
+        "抓实【A】与【B】双轮驱动，做强【C】发展支撑",
+        "以标准筑基，以品牌扬帆，推动中国式现代化行稳致远",
       ),
       THESIS_FIELD(
         "以【A】、以【B】，推动【C】",
@@ -322,7 +322,7 @@ export const SHENLUN_TEMPLATES: readonly ShenlunTemplate[] = [
     bestFor: "心路 / 辛路 / 新路；梦想 / 创新 / 实干",
     fields: [
       TITLE_FIELD(
-        "以【A】、【B】、【C】破题，绘就【D】新篇",
+        "贯通【A】、【B】、【C】协同链条，筑牢【D】发展支撑",
         "心路·辛路·新路",
       ),
       THESIS_FIELD(

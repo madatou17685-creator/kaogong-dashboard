@@ -141,24 +141,115 @@ export interface ShenlunMethodSearchHit {
   snippet: string;
 }
 
+function extractBlockSearchParts(block: ShenlunMethodLesson["blocks"][number]): string[] {
+  switch (block.type) {
+    case "prose":
+      return [block.title, block.lead ?? "", ...block.paragraphs];
+    case "table":
+      return [
+        block.title,
+        block.caption ?? "",
+        ...block.columns,
+        ...block.rows.flatMap((r) => [...r]),
+      ];
+    case "rule-cards":
+      return [
+        block.title,
+        block.subtitle ?? "",
+        ...block.items.flatMap((i) => [i.label, i.title, i.detail, i.example ?? ""]),
+      ];
+    case "steps":
+      return [
+        block.title,
+        block.subtitle ?? "",
+        ...block.steps.flatMap((s) => [s.title, s.action, s.tip ?? ""]),
+      ];
+    case "compare":
+      return [
+        block.title,
+        block.subtitle ?? "",
+        block.leftTitle,
+        block.rightTitle,
+        ...block.pairs.flatMap((p) => [p.label ?? "", p.left, p.right, p.why ?? ""]),
+      ];
+    case "callout":
+      return [block.title, ...block.points];
+    case "material-anatomy":
+      return [
+        block.title,
+        block.sourceLabel,
+        block.promptSummary,
+        block.takeaway,
+        ...block.segments.flatMap((s) => [s.text, s.tag ?? "", s.note ?? ""]),
+      ];
+    case "draft-diff":
+      return [
+        block.title,
+        block.subtitle ?? "",
+        block.wordLimitNote,
+        block.beforeText,
+        block.afterText,
+        ...block.cuts.flatMap((c) => [c.step, c.detail]),
+      ];
+    case "gongwen-matrix":
+      return [
+        block.title,
+        block.subtitle ?? "",
+        ...block.genres.flatMap((g) => [
+          g.name,
+          g.category,
+          g.frequencyNote,
+          g.tone,
+          g.pitfall,
+          g.exampleTitle,
+          ...g.structure,
+        ]),
+      ];
+    case "essay-anatomy":
+      return [
+        block.title,
+        block.essayTitle,
+        block.themeTypeLabel,
+        ...Object.values(block.dimensionSummaries),
+        ...block.paragraphs.flatMap((p) => [
+          p.roleLabel,
+          ...p.sentences.flatMap((s) => [s.text, s.note ?? ""]),
+        ]),
+      ];
+    case "micro-practice":
+      return [
+        block.badge,
+        block.title,
+        block.context ?? "",
+        block.stem,
+        block.takeaway,
+        ...block.options.flatMap((o) => [o.text, o.explanation]),
+      ];
+  }
+}
+
 export function searchShenlunMethod(query: string): ShenlunMethodSearchHit[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const hits: ShenlunMethodSearchHit[] = [];
   for (const lesson of SHENLUN_METHOD_LESSONS) {
-    const haystack = [
+    const parts = [
       lesson.title,
       lesson.shortTitle,
       lesson.summary,
       ...lesson.keyTakeaways,
-      ...lesson.blocks.map((b) => ("title" in b ? b.title : "")),
-    ].join(" ");
-    if (haystack.toLowerCase().includes(q)) {
+      ...lesson.blocks.flatMap((b) => extractBlockSearchParts(b)),
+    ].filter((s) => s.length > 0);
+    const matchedSegment = parts.find((p) => p.toLowerCase().includes(q));
+    if (matchedSegment) {
       hits.push({
         slug: lesson.slug,
         code: lesson.code,
         title: lesson.title,
-        snippet: lesson.summary,
+        snippet:
+          matchedSegment === lesson.title || matchedSegment === lesson.shortTitle
+            ? lesson.summary
+            : matchedSegment.slice(0, 96),
       });
     }
   }

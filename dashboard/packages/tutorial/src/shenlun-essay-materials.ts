@@ -21,9 +21,16 @@ export const ESSAY_MATERIAL_THEMES = [
 
 export type EssayMaterialTheme = (typeof ESSAY_MATERIAL_THEMES)[number];
 
+export type EssayMaterialProvinceTag =
+  | "common"
+  | "jiangsu-a"
+  | "zhejiang-a"
+  | "guangdong";
+
 export interface EssayQuoteCard {
   id: string;
   theme: EssayMaterialTheme;
+  provinceTag?: EssayMaterialProvinceTag;
   quote: string;
   source: string;
   position: "开头破题" | "论证升华" | "结尾收束";
@@ -34,6 +41,7 @@ export interface EssayQuoteCard {
 export interface EssayCaseCard {
   id: string;
   theme: EssayMaterialTheme;
+  provinceTag?: EssayMaterialProvinceTag;
   title: string;
   /** 40 字以内事件速记 */
   summary: string;
@@ -264,6 +272,7 @@ export const ESSAY_AUTHORITATIVE_QUOTES: readonly EssayQuoteCard[] = [
   {
     id: "eq-25",
     theme: "新质生产力与产业",
+    provinceTag: "guangdong",
     quote: "实现高水平科技自立自强，是中国式现代化建设的关键。",
     source: "2023 年考察广东重要讲话（2024 广东省考省市 Q3 题干）",
     position: "开头破题",
@@ -272,6 +281,7 @@ export const ESSAY_AUTHORITATIVE_QUOTES: readonly EssayQuoteCard[] = [
   {
     id: "eq-26",
     theme: "新质生产力与产业",
+    provinceTag: "guangdong",
     quote: "新质生产力的显著特点是创新，必须继续做好创新这篇大文章。",
     source: "2025 广东省考省市 Q3 题干原话",
     position: "开头破题",
@@ -280,6 +290,7 @@ export const ESSAY_AUTHORITATIVE_QUOTES: readonly EssayQuoteCard[] = [
   {
     id: "eq-27",
     theme: "乡村振兴",
+    provinceTag: "guangdong",
     quote: "城乡区域发展不平衡是广东高质量发展的最大短板。",
     source: "广东“百千万工程”高频研判原话",
     position: "开头破题",
@@ -288,6 +299,7 @@ export const ESSAY_AUTHORITATIVE_QUOTES: readonly EssayQuoteCard[] = [
   {
     id: "eq-28",
     theme: "生态绿色",
+    provinceTag: "guangdong",
     quote: "绿色发展是高质量发展的底色，新质生产力本身就是绿色生产力。",
     source: "2026 广东省考省市 Q3 主题原话",
     position: "论证升华",
@@ -296,6 +308,7 @@ export const ESSAY_AUTHORITATIVE_QUOTES: readonly EssayQuoteCard[] = [
   {
     id: "eq-29",
     theme: "生态绿色",
+    provinceTag: "guangdong",
     quote: "良好生态环境是最普惠的民生福祉。",
     source: "2026 广东省考县镇 Q3 题干原话",
     position: "结尾收束",
@@ -304,10 +317,11 @@ export const ESSAY_AUTHORITATIVE_QUOTES: readonly EssayQuoteCard[] = [
   {
     id: "eq-30",
     theme: "青年实干",
+    provinceTag: "guangdong",
     quote: "在推进中国式现代化建设中走在前列。",
     source: "广东考察重要寄语",
     position: "结尾收束",
-    usageDemo: "百舸争流，奋楫者先。锚定在推进中国式现代化建设中走在前列的总目标，把“百千万工程”与科技创新蓝图一锤锤干成实景，广东必能交出无愧时代的答卷。",
+    usageDemo: "百舸争流，奋楫者先。锚定在推进中国式现代化建设中走在前列的总目标，把“百千万工程”与科技创新蓝图一锤锤干成实景，广东必能实打实走在前列。",
   },
 ];
 
@@ -316,6 +330,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-ind-01",
     theme: "新质生产力与产业",
+    provinceTag: "zhejiang-a",
     title: "浙江“产业创新服务综合体”",
     summary: "集聚研发设计、检验检测、科技金融等全链条服务，破解中小企业单打独斗难题。",
     angle: "生产性服务业赋能制造业 / 创新生态构建",
@@ -324,6 +339,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-ind-02",
     theme: "新质生产力与产业",
+    provinceTag: "zhejiang-a",
     title: "杭州人工智能与机器人创新集群",
     summary: "依托算力底座、耐心资本与开放应用场景，孕育出一批具备全球竞争力的硬科技企业。",
     angle: "自主创新 / 耐心资本 / 产业竞争优势",
@@ -341,6 +357,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gov-01",
     theme: "基层治理",
+    provinceTag: "zhejiang-a",
     title: "浙江新时代“枫桥经验”",
     summary: "坚持党建引领与群众路线，把矛盾化解在基层、化解在萌芽状态。",
     angle: "多元共治 / 源头治理 / 群众路线",
@@ -357,6 +374,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gov-03",
     theme: "基层治理",
+    provinceTag: "jiangsu-a",
     title: "江苏基层“明责减负”清单制",
     summary: "清理冗余考核与“指尖上的形式主义”，让基层干部腾出精力下沉网格服务群众。",
     angle: "反对形式主义 / 实干兴邦 / 基层赋能",
@@ -366,6 +384,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-cul-01",
     theme: "文旅融合",
+    provinceTag: "jiangsu-a",
     title: "南京《大梦·红楼》与苏博文创破圈",
     summary: "以沉浸式演艺与创意文创活化馆藏文物，激发年轻人重读经典与消费热情。",
     angle: "文化创造性转化 / 沉浸体验 / 消费升级",
@@ -416,6 +435,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-biz-01",
     theme: "营商环境",
+    provinceTag: "zhejiang-a",
     title: "浙江“最多跑一次”与“浙里办”",
     summary: "以数据跑路代替群众跑腿，推动政务服务“一网通办”，成为全国营商环境标杆。",
     angle: "政务服务改革 / 数字政府 / 降本增效",
@@ -424,6 +444,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-biz-02",
     theme: "营商环境",
+    provinceTag: "jiangsu-a",
     title: "江苏“无事不扰、有求必应”涉企服务",
     summary: "推行综合查一次与包容审慎监管，既守牢安全底线，又避免多头检查干扰企业正常经营。",
     angle: "法治化营商环境 / 包容审慎监管 / 服务型政府",
@@ -441,6 +462,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-rur-01",
     theme: "乡村振兴",
+    provinceTag: "zhejiang-a",
     title: "浙江“千万工程”久久为功二十年",
     summary: "从整治人居环境起步，循序渐进迈向美丽经济与共同富裕，造就万千美丽乡村。",
     angle: "久久为功 / 生态宜居 / 共同富裕",
@@ -457,6 +479,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-rur-03",
     theme: "乡村振兴",
+    provinceTag: "jiangsu-a",
     title: "江苏宿迁电商赋能花木产业",
     summary: "完善县乡村三级物流与电商培训，让传统苗木借直播电商直连全国大市场。",
     angle: "产业振兴 / 数字赋能 / 产销对接",
@@ -516,6 +539,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gd-01",
     theme: "新质生产力与产业",
+    provinceTag: "guangdong",
     title: "深圳“四个 90%”与大湾区科学装置集群",
     summary: "企业占研发机构、人员、经费、专利九成左右，叠加散裂中子源、鹏城实验室攻坚。",
     angle: "企业创新主体地位 / 科技自立自强 / 产学研融合",
@@ -524,6 +548,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gd-02",
     theme: "新质生产力与产业",
+    provinceTag: "guangdong",
     title: "广东“制造业当家”与产业有序转移",
     summary: "珠三角与粤东西北共建产业转移合作园，推动传统制造技改升级与链主企业集群化发展。",
     angle: "制造业当家 / 产业集聚 / 区域协调",
@@ -532,6 +557,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gd-03",
     theme: "生态绿色",
+    provinceTag: "guangdong",
     title: "广东“绿色工厂”与万亿级新能源集群",
     summary: "车间光伏发电、纳米涂层可拆解回收、供应链环保数据追溯，绿电产业跃居支柱集群。",
     angle: "绿色转型 / 含绿量变含金量 / 高质量发展底色",
@@ -540,6 +566,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gd-04",
     theme: "生态绿色",
+    provinceTag: "guangdong",
     title: "绿美广东红树林修复与古树文旅富民",
     summary: "全省营造红树林 5648 公顷，保护古树名木与“森林氧吧”联动乡村生态旅游增收。",
     angle: "绿美广东 / 生态福祉 / 点绿成金",
@@ -548,6 +575,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gd-05",
     theme: "乡村振兴",
+    provinceTag: "guangdong",
     title: "广东“百千万工程”强县促镇带村实践",
     summary: "聚焦千亿县培育、乡镇商贸节点打造与和美乡村建设，破解珠三角与粤东西北差距。",
     angle: "百千万工程 / 城乡融合 / 公共服务下沉",
@@ -556,6 +584,7 @@ export const ESSAY_CLASSIC_CASES: readonly EssayCaseCard[] = [
   {
     id: "ec-gd-06",
     theme: "乡村振兴",
+    provinceTag: "guangdong",
     title: "广东茂名荔枝“土特产”科技延链增收",
     summary: "通过杂交改良去“大小年”、气调保鲜突破“最先一公里”、精深加工与“1+6”联农带农。",
     angle: "产业振兴 / 科技兴农 / 联农带农",

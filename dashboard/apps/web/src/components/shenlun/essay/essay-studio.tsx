@@ -1,12 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookMarked,
+  BookOpen,
   Check,
   Copy,
-  FileText,
   Layers3,
   Library,
   Sparkles,
@@ -14,17 +15,14 @@ import {
   X,
 } from "lucide-react";
 import type {
-  ShenlunAttemptRecord,
   ShenlunEssayAssetRecord,
   ShenlunEssayStudioSnapshot,
   ShenlunEssayWorkRecord,
   ShenlunQuestionWorkspaceData,
 } from "@kg/db";
-import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
+import type { ShenlunBankProvince } from "@kg/tutorial";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
-import {
-  ESSAY_MASTER_CHEAT_SHEETS,
-} from "@kg/tutorial/shenlun-essay-materials";
+import { ESSAY_MASTER_CHEAT_SHEETS } from "@kg/tutorial/shenlun-essay-materials";
 import {
   SHENLUN_TEMPLATES,
   shenlunTemplateIdForThemeType,
@@ -33,17 +31,26 @@ import {
 import type { ShenlunSentenceCategory } from "@kg/tutorial/shenlun-sentences";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import {
+  ShenlunProvinceFilter,
+  persistShenlunProvinceFilter,
+} from "@/components/shenlun/shenlun-province-filter";
+import { ShenlunCheatsheetDrawer } from "@/components/shenlun/method/cheatsheet-drawer";
+import {
   EssayStepDrill,
   type EssayDrillProgressState,
 } from "@/components/shenlun/essay/essay-step-drill";
 import {
   EssayStepTemplate,
+  assembleEssayDraft,
   emptyEssaySlots,
   resolveEssayPointCount,
   type EssayTemplateSlots,
 } from "@/components/shenlun/essay/essay-step-template";
 import { parseScaffold } from "@/components/shenlun/workspace/use-shenlun-workspace";
-import { EssayStepWrite } from "@/components/shenlun/essay/essay-step-write";
+import {
+  countNonSpaceChars,
+  layoutShenlunText,
+} from "@/components/shenlun/workspace/writing-editor";
 import type { MaterialDrawerTab } from "@/components/shenlun/essay/essay-material-drawer";
 import {
   matchesShenlunTrackFilter,
@@ -61,7 +68,7 @@ const DynamicEssayMaterialDrawer = dynamic(
   { ssr: false },
 );
 
-export type EssayStudioStep = "drill" | "template" | "write";
+export type EssayStudioStep = "drill" | "template";
 
 export interface EssayStudioSummary {
   questionKey: string;
@@ -96,6 +103,7 @@ export function EssayStudio({
   initialStep,
   initialOpenMaterials,
   initialProvinceFilter = "all",
+  isGuokaoBlueprint = false,
 }: {
   summaries: readonly EssayStudioSummary[];
   initialItem: EssayStudioItem;
@@ -104,7 +112,9 @@ export function EssayStudio({
   initialStep: EssayStudioStep;
   initialOpenMaterials: boolean;
   initialProvinceFilter?: ShenlunTrackFilter;
+  isGuokaoBlueprint?: boolean;
 }) {
+  const router = useRouter();
   const [loadedItems, setLoadedItems] = useState<
     Record<string, EssayStudioItem>
   >(() => ({
@@ -117,6 +127,7 @@ export function EssayStudio({
   );
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [navigating, setNavigating] = useState(false);
   const [step, setStep] = useState<EssayStudioStep>(initialStep);
   const [workByQ, setWorkByQ] = useState<
     Record<string, ShenlunEssayWorkRecord>
@@ -132,17 +143,14 @@ export function EssayStudio({
   const [activeField, setActiveField] = useState<{ id: string; label: string }>(
     { id: "title", label: "标题" },
   );
-  const [assembledDraft, setAssembledDraft] = useState<string | null>(null);
-  const [writeInsert, setWriteInsert] = useState<{
-    seq: number;
-    text: string;
-  } | null>(null);
   const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
+  const [quickGuideOpen, setQuickGuideOpen] = useState(false);
   const [copiedCheatId, setCopiedCheatId] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [submittedKeys, setSubmittedKeys] = useState<Set<string>>(
+  const [submittedKeys] = useState<Set<string>>(
     () => new Set(initialSubmittedKeys),
   );
+
   type WorkPatch = {
     drillJson?: string;
     templateId?: string;
@@ -151,8 +159,8 @@ export function EssayStudio({
   };
   const pendingPatchesRef = useRef<Map<string, WorkPatch>>(new Map());
   const timersRef = useRef<Map<string, number>>(new Map());
+  const versionByKeyRef = useRef<Record<string, number>>({});
   const activeFetchKeyRef = useRef<string | null>(null);
-  const writeSeqRef = useRef<number>(0);
 
   const sendWorkPatch = useCallback(async (qk: string, patch: WorkPatch) => {
     try {
@@ -179,7 +187,7 @@ export function EssayStudio({
   }, []);
 
   const flushWork = useCallback(
-    (targetKey?: string) => {
+    async (targetKey?: string) => {
       const keys = targetKey
         ? [targetKey]
         : [...pendingPatchesRef.current.keys()];
@@ -192,7 +200,7 @@ export function EssayStudio({
         const patch = pendingPatchesRef.current.get(qk);
         if (patch) {
           pendingPatchesRef.current.delete(qk);
-          void sendWorkPatch(qk, patch);
+          await sendWorkPatch(qk, patch);
         }
       }
     },
@@ -200,9 +208,9 @@ export function EssayStudio({
   );
 
   useEffect(() => {
-    const onUnload = () => flushWork();
+    const onUnload = () => void flushWork();
     const onHide = () => {
-      if (document.visibilityState === "hidden") flushWork();
+      if (document.visibilityState === "hidden") void flushWork();
     };
     window.addEventListener("beforeunload", onUnload);
     window.addEventListener("pagehide", onUnload);
@@ -211,7 +219,7 @@ export function EssayStudio({
       window.removeEventListener("beforeunload", onUnload);
       window.removeEventListener("pagehide", onUnload);
       document.removeEventListener("visibilitychange", onHide);
-      flushWork();
+      void flushWork();
     };
   }, [flushWork]);
 
@@ -238,9 +246,6 @@ export function EssayStudio({
           ...prev,
           [targetKey]: payload,
         }));
-        if (payload.workspace.attempts.length > 0) {
-          setSubmittedKeys((prev) => new Set(prev).add(targetKey));
-        }
       } catch (err) {
         if (activeFetchKeyRef.current === targetKey) {
           setLoadError(
@@ -258,15 +263,14 @@ export function EssayStudio({
 
   const selectQuestion = useCallback(
     (qk: string) => {
-      flushWork(questionKey);
+      void flushWork(questionKey);
       setQuestionKey(qk);
-      setAssembledDraft(null);
       void ensureQuestionLoaded(qk);
     },
     [ensureQuestionLoaded, flushWork, questionKey],
   );
 
-  // URL 轻量同步，刷新或分享链接可回到当前真题与步骤
+  // URL 轻量同步
   useEffect(() => {
     const sp = new URLSearchParams();
     sp.set("question", questionKey);
@@ -285,13 +289,25 @@ export function EssayStudio({
     [provinceFilter, summaries],
   );
 
+  const provinceCounts = useMemo(
+    () => ({
+      all: summaries.length,
+      "jiangsu-a": summaries.filter((s) => s.province === "jiangsu-a").length,
+      "zhejiang-a": summaries.filter((s) => s.province === "zhejiang-a").length,
+      guangdong: summaries.filter((s) => s.province === "guangdong").length,
+      "guangdong-shishi": summaries.filter((s) =>
+        matchesShenlunTrackFilter(s, "guangdong-shishi"),
+      ).length,
+      "guangdong-xianzhen": summaries.filter((s) =>
+        matchesShenlunTrackFilter(s, "guangdong-xianzhen"),
+      ).length,
+    }),
+    [summaries],
+  );
+
   const handleProvinceChange = (next: ShenlunTrackFilter) => {
     setProvinceFilter(next);
-    void fetch("/api/shenlun", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "setPref", key: "province", value: next }),
-    }).catch(() => {});
+    persistShenlunProvinceFilter(next);
     const currentSum = summaries.find((s) => s.questionKey === questionKey);
     if (currentSum && !matchesShenlunTrackFilter(currentSum, next)) {
       const firstMatch = summaries.find((s) =>
@@ -302,31 +318,6 @@ export function EssayStudio({
       }
     }
   };
-
-  const handleWorkspaceSync = useCallback(
-    (qk: string, nextWorkspace: ShenlunQuestionWorkspaceData) => {
-      setLoadedItems((prev) => {
-        const cur = prev[qk];
-        if (!cur) return prev;
-        if (
-          cur.workspace.draft === nextWorkspace.draft &&
-          cur.workspace.attempts === nextWorkspace.attempts &&
-          cur.workspace.reviewsByAttempt === nextWorkspace.reviewsByAttempt &&
-          cur.workspace.annotations === nextWorkspace.annotations
-        ) {
-          return prev;
-        }
-        return {
-          ...prev,
-          [qk]: {
-            ...cur,
-            workspace: nextWorkspace,
-          },
-        };
-      });
-    },
-    [],
-  );
 
   const activeSummary =
     summaries.find((s) => s.questionKey === questionKey) ?? summaries[0];
@@ -350,7 +341,7 @@ export function EssayStudio({
       <ShenlunPage
         active="essay"
         eyebrow="学习 / 申论 / 大作文专项"
-        title="大作文冲刺兜底工坊"
+        title="大作文冲刺与模板工坊"
       >
         <p className="text-sm text-muted">题库中暂无大作文题目。</p>
       </ShenlunPage>
@@ -369,6 +360,7 @@ export function EssayStudio({
 
   const persistWork = (patch: WorkPatch) => {
     const qk = activeSummary.questionKey;
+    versionByKeyRef.current[qk] = (versionByKeyRef.current[qk] ?? 0) + 1;
     setWorkByQ((prev) => {
       const base = prev[qk] ?? {
         questionKey: qk,
@@ -401,30 +393,26 @@ export function EssayStudio({
   };
 
   const handleInsertFromDrawer = (text: string) => {
-    if (step === "write") {
-      writeSeqRef.current += 1;
-      setWriteInsert({ seq: writeSeqRef.current, text });
-      return;
-    }
     if (step !== "template") {
       setStep("template");
     }
+    const nextCapsules = [0, 1, 2, 3].map((i) => ({
+      explain: slots.capsules[i]?.explain ?? "",
+      evidence: slots.capsules[i]?.evidence ?? "",
+      echo: slots.capsules[i]?.echo ?? "",
+    }));
     const nextSlots: EssayTemplateSlots = {
       ...slots,
-      capsules: [
-        { ...slots.capsules[0] },
-        { ...slots.capsules[1] },
-        { ...slots.capsules[2] },
-      ],
+      capsules: nextCapsules,
     };
     const append = (old: string) =>
       old.trim().length > 0 ? `${old}${old.endsWith("。") ? "" : " "}${text}` : text;
 
     if (activeField.id.startsWith("capsule-")) {
       const [, idxStr, part] = activeField.id.split("-");
-      const idx = Number(idxStr) as 0 | 1 | 2;
+      const idx = Math.max(0, Math.min(3, Number(idxStr) || 0));
       if (part === "explain" || part === "evidence" || part === "echo") {
-        nextSlots.capsules[idx][part] = append(nextSlots.capsules[idx][part]);
+        nextSlots.capsules[idx]![part] = append(nextSlots.capsules[idx]![part]);
       }
     } else if (
       activeField.id === "title" ||
@@ -436,6 +424,8 @@ export function EssayStudio({
       activeField.id === "ending"
     ) {
       nextSlots[activeField.id] = append(nextSlots[activeField.id]);
+    } else if (activeField.id === "point4") {
+      nextSlots.point4 = append(nextSlots.point4 ?? "");
     } else {
       nextSlots.opening = append(nextSlots.opening);
     }
@@ -498,12 +488,77 @@ export function EssayStudio({
     }
   };
 
+  const handleGoWorkspace = async (assembledText?: string) => {
+    if (navigating || !activeItem) return;
+    setNavigating(true);
+    try {
+      await flushWork(activeSummary.questionKey);
+      const qk = activeItem.question.questionKey;
+      const existingDraftText = activeItem.workspace.draft?.answerText ?? "";
+      const existingScaffold = parseScaffold(
+        activeItem.workspace.draft?.scaffoldJson ?? null,
+      );
+      const pCount = resolveEssayPointCount(slots);
+      const rawPoints = [
+        slots.point1,
+        slots.point2,
+        slots.point3,
+        ...(pCount === 4 ? [slots.point4 ?? ""] : []),
+      ];
+      const nextScaffold = {
+        ...existingScaffold,
+        essayOutline: {
+          themeType: activeItem.drill.themeType,
+          title: slots.title,
+          thesis: slots.thesis,
+          points: rawPoints.filter((p) => p.trim().length > 0),
+          materialBasis: slots.opening,
+        },
+      };
+      const textToCarry =
+        existingDraftText.trim().length > 0
+          ? existingDraftText
+          : (assembledText ?? assembleEssayDraft(slots)).trim();
+
+      const capacity = activeItem.question.wordLimit?.max ?? 1200;
+      const charCount = countNonSpaceChars(textToCarry);
+      const gridCells = layoutShenlunText(textToCarry, capacity).occupiedCellCount;
+
+      if (textToCarry.length > 0 || slots.title || slots.thesis) {
+        await fetch("/api/shenlun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "saveDraft",
+            questionKey: qk,
+            paperId: activeItem.question.paperId,
+            paperSessionId: null,
+            inputMedium: "keyboard",
+            answerText: textToCarry,
+            charCount,
+            gridCells,
+            elapsedSec: activeItem.workspace.draft?.elapsedSec ?? 0,
+            scaffoldJson: JSON.stringify(nextScaffold),
+            questionHash: activeItem.question.questionHash,
+            rubricVersion: activeItem.question.rubricVersion,
+          }),
+        }).catch(() => {});
+      }
+
+      router.push(
+        `/shenlun/q/${activeSummary.paperId}/${activeSummary.questionId}?returnTo=${encodeURIComponent("/shenlun/essay")}`,
+      );
+    } finally {
+      setNavigating(false);
+    }
+  };
+
   return (
     <ShenlunPage
       active="essay"
       eyebrow="学习 / 申论 / 大作文专项"
-      title="大作文冲刺兜底工坊"
-      description="3 分钟快拆防跑题 → 填兜底模板嵌经典案例 → 一键拼装上手写与 AI 精批（零硬门禁，全部存入本机 learning.db）。"
+      title="大作文立意与模板工坊"
+      description="3 分钟快拆防跑题 → 3/4 分论点提纲模板 + 素材抽屉；携带完整提纲直入申论工坊成文与 AI 精批。"
       actions={
         <div className="flex flex-wrap items-center gap-2 text-2xs">
           <button
@@ -511,10 +566,10 @@ export function EssayStudio({
             data-shenlun-cheatsheet-btn
             onClick={() => setCheatSheetOpen((v) => !v)}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1 rounded-control border px-3 font-medium transition-colors",
+              "riso-pill tap-control inline-flex min-h-9 items-center gap-1 px-3",
               cheatSheetOpen
-                ? "border-mark/50 bg-mark/15 text-mark"
-                : "border-line bg-surface text-muted hover:text-ink",
+                ? "bg-riso-butter font-bold text-riso-ink"
+                : "bg-surface text-ink",
             )}
           >
             <BookMarked className="size-3.5" />
@@ -525,14 +580,22 @@ export function EssayStudio({
             data-shenlun-materials-toggle
             onClick={() => setDrawerOpen((v) => !v)}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1 rounded-control border px-3 font-medium transition-colors",
+              "riso-pill tap-control inline-flex min-h-9 items-center gap-1 px-3",
               drawerOpen
-                ? "border-accent/50 bg-accent/15 text-accent"
-                : "border-line bg-surface text-muted hover:text-ink",
+                ? "bg-riso-butter font-bold text-riso-ink"
+                : "bg-surface text-ink",
             )}
           >
             <Library className="size-3.5" />
             {drawerOpen ? "收起素材库" : "展开冲刺素材库"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setQuickGuideOpen(true)}
+            className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-surface px-3 text-ink"
+          >
+            <BookOpen className="size-3.5" />
+            考场速查卡
           </button>
         </div>
       }
@@ -541,11 +604,11 @@ export function EssayStudio({
       {cheatSheetOpen && (
         <section
           data-shenlun-cheatsheet-panel
-          className="space-y-3 rounded-card border border-mark/40 bg-surface p-4"
+          className="riso-card-sm space-y-3 border-2 border-line-strong bg-surface p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-ink">
+              <h2 className="text-sm font-bold text-ink">
                 考前 3 天速背兜底母版（4 变体通用骨架）
               </h2>
               <p className="text-2xs text-subtle">
@@ -578,7 +641,7 @@ export function EssayStudio({
               return (
                 <div
                   key={sheet.id}
-                  className="space-y-1.5 rounded-card border border-line bg-surface-2/40 p-3 text-2xs leading-5"
+                  className="space-y-1.5 rounded-card border border-line bg-surface-2 p-3 text-2xs leading-5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-ink">
@@ -637,7 +700,7 @@ export function EssayStudio({
                   return (
                     <div
                       key={tpl.id}
-                      className="flex items-center justify-between gap-2 rounded-card border border-line bg-surface-2/40 px-3 py-2 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-card border border-line bg-surface-2 px-3 py-2 text-xs"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-medium text-ink">
@@ -661,7 +724,7 @@ export function EssayStudio({
                               setCheatSheetOpen(false);
                             }
                           }}
-                          className="rounded-control border border-accent/40 bg-accent/10 px-2 py-1 text-accent"
+                          className="rounded-control border border-line-strong bg-riso-butter px-2 py-1 font-bold text-riso-ink"
                         >
                           载入编辑
                         </button>
@@ -684,51 +747,15 @@ export function EssayStudio({
       )}
 
       {/* 江浙粤大作文真题切换带 */}
-      <section className="riso-card-sm space-y-2 p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-subtle">选择真题</span>
-            {(
-              [
-                ["all", `全部 (${summaries.length})`],
-                [
-                  "jiangsu-a",
-                  `江苏 A (${summaries.filter((s) => s.province === "jiangsu-a").length})`,
-                ],
-                [
-                  "zhejiang-a",
-                  `浙江 A (${summaries.filter((s) => s.province === "zhejiang-a").length})`,
-                ],
-                [
-                  "guangdong",
-                  `广东全部 (${summaries.filter((s) => s.province === "guangdong").length})`,
-                ],
-                [
-                  "guangdong-shishi",
-                  `广东·省市 (${summaries.filter((s) => matchesShenlunTrackFilter(s, "guangdong-shishi")).length})`,
-                ],
-                [
-                  "guangdong-xianzhen",
-                  `广东·县镇 (${summaries.filter((s) => matchesShenlunTrackFilter(s, "guangdong-xianzhen")).length})`,
-                ],
-              ] as const
-            ).map(([val, label]) => (
-              <button
-                key={val}
-                type="button"
-                onClick={() => handleProvinceChange(val)}
-                className={cn(
-                  "rounded-control border px-2 py-0.5 font-medium",
-                  provinceFilter === val
-                    ? "border-accent/50 bg-accent/10 text-accent"
-                    : "border-line text-muted hover:text-ink",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <span className="text-subtle">进度灯：拆（快拆）· 模（模板）· 写（成文）</span>
+      <section className="riso-card-sm space-y-3 p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-2xs">
+          <ShenlunProvinceFilter
+            value={provinceFilter}
+            onChange={handleProvinceChange}
+            counts={provinceCounts}
+            showGuokaoHint={isGuokaoBlueprint}
+          />
+          <span className="text-subtle">进度灯：拆（快拆）· 模（模板）· 写（工坊成文）</span>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -738,8 +765,12 @@ export function EssayStudio({
             const w = workByQ[qk];
             const d = parseJson<EssayDrillProgressState>(w?.drillJson, {});
             const s = parseJson<EssayTemplateSlots>(w?.slotsJson, emptyEssaySlots());
-            const hasDrill = d.themePassed === true || d.skeletonPassed === true;
-            const hasTemplate = s.title.trim().length > 0 && s.point1.trim().length > 0;
+            const hasDrill =
+              d.themePassed === true &&
+              d.chunksChecked === true &&
+              d.skeletonPassed === true;
+            const hasTemplate =
+              s.title.trim().length > 0 && s.point1.trim().length > 0;
             const hasWritten = submittedKeys.has(qk);
             return (
               <button
@@ -747,10 +778,10 @@ export function EssayStudio({
                 type="button"
                 onClick={() => selectQuestion(qk)}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-control border px-2.5 py-1.5 text-2xs transition-colors",
+                  "inline-flex items-center gap-2 rounded-control border px-2.5 py-1.5 text-2xs transition-colors motion-reduce:transition-none",
                   active
-                    ? "border-mark/60 bg-mark/15 font-medium text-ink"
-                    : "border-line bg-surface-2/40 text-muted hover:text-ink",
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : "border-line bg-surface-2 text-muted hover:text-ink",
                 )}
               >
                 <span className="font-mono">
@@ -794,13 +825,12 @@ export function EssayStudio({
         </div>
       )}
 
-      {/* 三步无门禁导航条 */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* 两步写前工坊 + 直达申论工坊单战区 */}
+      <div className="grid gap-2 sm:grid-cols-3">
         {(
           [
             ["drill", "1. 3 分钟拆题", "判主题 · 圈关键词 · 定骨架", Layers3],
-            ["template", "2. 填兜底模板", "7 槽位 + 主体段案例胶囊", Sparkles],
-            ["write", "3. 上手写与精批", "25格/纸笔 · 范文 · AI精批", FileText],
+            ["template", "2. 填兜底模板", "3/4 分论点 + 案例胶囊", Sparkles],
           ] as const
         ).map(([id, title, sub, Icon]) => {
           const active = step === id;
@@ -811,32 +841,36 @@ export function EssayStudio({
               data-shenlun-essay-tab={id}
               onClick={() => setStep(id)}
               className={cn(
-                "flex items-center gap-2.5 rounded-card border px-3.5 py-2.5 text-left transition-colors",
+                "flex items-center gap-2.5 rounded-card border-2 px-3.5 py-2.5 text-left transition-colors motion-reduce:transition-none",
                 active
-                  ? "border-mark/50 bg-mark/10"
-                  : "border-line bg-surface hover:bg-surface-2/40",
+                  ? "border-line-strong bg-riso-butter text-riso-ink"
+                  : "border-line bg-surface hover:border-line-strong",
               )}
             >
-              <Icon
-                className={cn(
-                  "size-4 shrink-0",
-                  active ? "text-mark" : "text-subtle",
-                )}
-              />
+              <Icon className="size-4 shrink-0" />
               <div className="min-w-0">
-                <p
-                  className={cn(
-                    "truncate text-xs font-semibold",
-                    active ? "text-mark" : "text-ink",
-                  )}
-                >
-                  {title}
-                </p>
-                <p className="truncate text-2xs text-subtle">{sub}</p>
+                <p className="truncate text-xs font-bold">{title}</p>
+                <p className="truncate text-2xs opacity-80">{sub}</p>
               </div>
             </button>
           );
         })}
+
+        <button
+          type="button"
+          disabled={navigating || !activeItem}
+          onClick={() => void handleGoWorkspace()}
+          className="flex items-center justify-between gap-2 rounded-card border-2 border-line-strong bg-surface px-3.5 py-2.5 text-left transition-colors hover:bg-riso-butter motion-reduce:transition-none"
+        >
+          <div className="min-w-0">
+            <p className="truncate text-xs font-bold text-ink">
+              {navigating ? "正在进入工坊…" : "直达申论工坊写完整大作文 →"}
+            </p>
+            <p className="truncate text-2xs text-muted">
+              同步提纲 · 25 格答题纸 / 纸笔 & AI 精批
+            </p>
+          </div>
+        </button>
       </div>
 
       {/* 主体工作区 + 可选右侧素材库抽屉 */}
@@ -855,7 +889,7 @@ export function EssayStudio({
                   <button
                     type="button"
                     onClick={() => void ensureQuestionLoaded(activeSummary.questionKey)}
-                    className="rounded-control border border-line bg-surface-2 px-3 py-1.5 font-medium text-ink hover:border-accent/50"
+                    className="rounded-control border border-line bg-surface-2 px-3 py-1.5 font-medium text-ink hover:border-line-strong"
                   >
                     重新加载该真题
                   </button>
@@ -909,72 +943,8 @@ export function EssayStudio({
                     setDrawerTab(tab);
                     if (category) setDrawerCategory(category);
                   }}
-                  onAssembleAndWrite={(text) => {
-                    setAssembledDraft(text);
-                    setStep("write");
-                  }}
+                  onAssembleAndWrite={(text) => void handleGoWorkspace(text)}
                   onSaveMasterTemplate={handleSaveMasterTemplate}
-                />
-              )}
-
-              {step === "write" && (
-                <EssayStepWrite
-                  key={activeItem.question.questionKey}
-                  question={activeItem.question}
-                  initialWorkspace={activeItem.workspace}
-                  assembledFromTemplate={assembledDraft}
-                  outlineScaffoldJson={(() => {
-                    const existing = parseScaffold(
-                      activeItem.workspace.draft?.scaffoldJson ?? null,
-                    );
-                    const pCount = resolveEssayPointCount(slots);
-                    const rawPoints = [
-                      slots.point1,
-                      slots.point2,
-                      slots.point3,
-                      ...(pCount === 4 ? [slots.point4 ?? ""] : []),
-                    ];
-                    return JSON.stringify({
-                      ...existing,
-                      essayOutline: {
-                        themeType: activeItem.drill.themeType,
-                        title: slots.title,
-                        thesis: slots.thesis,
-                        points: rawPoints.filter((p) => p.trim().length > 0),
-                        materialBasis: slots.opening,
-                      },
-                    });
-                  })()}
-                  externalInsertText={writeInsert}
-                  onConsumedAssembled={() => setAssembledDraft(null)}
-                  onConsumedInsert={() => setWriteInsert(null)}
-                  onWorkspaceSync={(wsData) =>
-                    handleWorkspaceSync(activeItem.question.questionKey, wsData)
-                  }
-                  onSubmitted={(createdAttempt: ShenlunAttemptRecord) => {
-                    const qk = activeItem.question.questionKey;
-                    setSubmittedKeys((prev) => new Set(prev).add(qk));
-                    setLoadedItems((prev) => {
-                      const cur = prev[qk];
-                      if (!cur) return prev;
-                      return {
-                        ...prev,
-                        [qk]: {
-                          ...cur,
-                          workspace: {
-                            ...cur.workspace,
-                            draft: null,
-                            attempts: [
-                              createdAttempt,
-                              ...cur.workspace.attempts.filter(
-                                (a) => a.id !== createdAttempt.id,
-                              ),
-                            ],
-                          },
-                        },
-                      };
-                    });
-                  }}
                 />
               )}
             </>
@@ -987,7 +957,7 @@ export function EssayStudio({
               open={drawerOpen}
               activeTab={drawerTab}
               defaultCategory={drawerCategory}
-              targetLabel={step === "write" ? "作文正文" : activeField.label}
+              targetLabel={activeField.label}
               starredAnnotations={initialSnapshot.starredAnnotations}
               customMaterials={customMaterials}
               onChangeTab={setDrawerTab}
@@ -999,6 +969,12 @@ export function EssayStudio({
           </div>
         )}
       </div>
+
+      <ShenlunCheatsheetDrawer
+        open={quickGuideOpen}
+        onClose={() => setQuickGuideOpen(false)}
+        initialTab="essay-skeleton"
+      />
     </ShenlunPage>
   );
 }

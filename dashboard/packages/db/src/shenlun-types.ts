@@ -121,6 +121,21 @@ export interface ShenlunMicroDrillsSummary {
   bySkill: Record<ShenlunMicroDrillSkillKind, ShenlunMicroDrillSkillSummary>;
 }
 
+export type ShenlunAiFeedbackStyle = "standard" | "upgrade";
+
+export interface ShenlunAiFeedbackRecord {
+  attemptId: string;
+  questionKey: string;
+  style: ShenlunAiFeedbackStyle;
+  rawText: string;
+  estimatedScore: number | null;
+  tier: string | null;
+  summary: string | null;
+  topActions: string[];
+  parsedJson: string | null;
+  updatedAt: number;
+}
+
 export interface ShenlunOverviewSnapshot {
   questions: Record<string, ShenlunQuestionProgressSummary>;
   sessions: ShenlunPaperSessionRecord[];
@@ -133,6 +148,10 @@ export interface ShenlunOverviewSnapshot {
   starredAnnotationsByQuestion: Record<string, number>;
   pendingReviewQuestionKeys: string[];
   microDrillsSummary: ShenlunMicroDrillsSummary;
+  studioWorkKeys: {
+    small: string[];
+    essay: string[];
+  };
   prefs: Record<string, unknown>;
   migratedKeys: string[];
 }
@@ -142,7 +161,11 @@ export interface ShenlunQuestionWorkspaceData {
   draft: ShenlunAttemptRecord | null;
   attempts: ShenlunAttemptRecord[];
   reviewsByAttempt: Record<string, ShenlunReviewRecord[]>;
+  aiFeedbackByAttempt: Record<string, ShenlunAiFeedbackRecord>;
   annotations: ShenlunAnnotationRecord[];
+  paperAnnotations: ShenlunAnnotationRecord[];
+  smallWork: ShenlunSmallWorkRecord | null;
+  essayWork: ShenlunEssayWorkRecord | null;
   activePaperSession: ShenlunPaperSessionRecord | null;
 }
 
@@ -226,6 +249,43 @@ export function hasShenlunEssayTables(db: DatabaseSync): boolean {
 
 export function hasShenlunSmallWorkTables(db: DatabaseSync): boolean {
   return tableExists(db, "shenlun_small_work");
+}
+
+export function hasShenlunAiFeedbackTable(db: DatabaseSync): boolean {
+  return tableExists(db, "shenlun_ai_feedback");
+}
+
+export function mapAiFeedbackRow(
+  row: Record<string, unknown>,
+): ShenlunAiFeedbackRecord {
+  let topActions: string[] = [];
+  if (typeof row.top_actions_json === "string") {
+    try {
+      const parsed: unknown = JSON.parse(row.top_actions_json);
+      if (Array.isArray(parsed)) {
+        topActions = parsed.filter(
+          (item): item is string => typeof item === "string" && item.trim().length > 0,
+        );
+      }
+    } catch {
+      topActions = [];
+    }
+  }
+  return {
+    attemptId: String(row.attempt_id),
+    questionKey: String(row.question_key),
+    style: row.style === "upgrade" ? "upgrade" : "standard",
+    rawText: typeof row.raw_text === "string" ? row.raw_text : "",
+    estimatedScore:
+      typeof row.estimated_score === "number" && Number.isFinite(row.estimated_score)
+        ? row.estimated_score
+        : null,
+    tier: typeof row.tier === "string" ? row.tier : null,
+    summary: typeof row.summary === "string" ? row.summary : null,
+    topActions,
+    parsedJson: typeof row.parsed_json === "string" ? row.parsed_json : null,
+    updatedAt: Number(row.updated_at ?? 0),
+  };
 }
 
 export function parseErrorCauses(
@@ -449,6 +509,7 @@ export function emptyShenlunOverviewSnapshot(): ShenlunOverviewSnapshot {
     starredAnnotationsByQuestion: {},
     pendingReviewQuestionKeys: [],
     microDrillsSummary: emptyShenlunMicroDrillsSummary(),
+    studioWorkKeys: { small: [], essay: [] },
     prefs: {},
     migratedKeys: [],
   };

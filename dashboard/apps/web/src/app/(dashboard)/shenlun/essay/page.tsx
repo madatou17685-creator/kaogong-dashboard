@@ -17,13 +17,16 @@ import {
 } from "@/components/shenlun/essay/essay-studio";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
+import {
+  isActiveBlueprintGuokao,
+  resolveDefaultShenlunProvince,
+} from "@/lib/shenlun-province-pref";
 import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
 import { matchesShenlunTrackFilter } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "大作文专项 · 申论",
-  description: "江浙粤 17 道大作文真题冲刺兜底工坊：快拆题、填兜底模板、四合一素材库与上手精批。",
+  title: "大作文专项 · 申论工坊",
+  description: "江浙粤 17 道大作文真题写前精拆工坊：3 分钟快拆防跑题、3/4 分论点提纲模板、冲刺素材库，一键直入申论工坊成文。",
 };
 
 export const instant = false;
@@ -118,7 +121,11 @@ export default async function ShenlunEssayRoute({
         draft: null,
         attempts: [],
         reviewsByAttempt: {},
+        aiFeedbackByAttempt: {},
         annotations: [],
+        paperAnnotations: [],
+        smallWork: null,
+        essayWork: null,
         activePaperSession: null,
       },
       submittedKeys: [],
@@ -133,8 +140,9 @@ export default async function ShenlunEssayRoute({
 
   const rawStep = typeof params.step === "string" ? params.step : "drill";
   const initialStep: EssayStudioStep =
-    rawStep === "template" || rawStep === "write" ? rawStep : "drill";
+    rawStep === "template" ? "template" : "drill";
   const initialOpenMaterials = params.materials === "1";
+  const isGuokaoBlueprint = isActiveBlueprintGuokao();
 
   return (
     <EssayStudio
@@ -145,6 +153,7 @@ export default async function ShenlunEssayRoute({
       initialStep={initialStep}
       initialOpenMaterials={initialOpenMaterials}
       initialProvinceFilter={initialProvinceFilter}
+      isGuokaoBlueprint={isGuokaoBlueprint}
     />
   );
 }

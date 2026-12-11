@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "申论学习中心",
+  title: "申论工坊",
 };
 
 /** 旧入口只保留 308 兼容；申论主入口已统一到 /shenlun（M64）。 */

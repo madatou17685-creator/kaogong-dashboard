@@ -4,16 +4,15 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
-  Check,
   ChevronDown,
   ChevronRight,
-  Copy,
   FileDiff,
   PenLine,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import type {
+  ShenlunAiFeedbackRecord,
+  ShenlunAiFeedbackStyle,
   ShenlunAttemptRecord,
   ShenlunReviewItemKind,
   ShenlunReviewRecord,
@@ -22,13 +21,10 @@ import type {
 } from "@kg/db";
 import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import {
-  buildShenlunAiGradingPrompt,
-  type ShenlunAiPromptStyle,
-} from "@/lib/shenlun2-prompt";
-import {
   estimatePointCoverageClue,
   type SmallPointClue,
 } from "@/lib/shenlun-small-checks";
+import { AiFeedbackCard } from "@/components/shenlun/workspace/ai-feedback-card";
 import { RevisionDiffPanel } from "@/components/shenlun/workspace/revision-diff-panel";
 import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
 import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
@@ -40,8 +36,13 @@ export function DiagnosisPanel({
   attempts,
   selectedAttempt,
   reviews,
+  aiFeedback,
+  initialShowDiff = false,
   onSelectAttempt,
   onUpsertReview,
+  onBatchUpsertReviews,
+  onSaveAiFeedback,
+  onDeleteAiFeedback,
   onLocateParagraph,
   onStartRevision,
 }: {
@@ -49,6 +50,8 @@ export function DiagnosisPanel({
   attempts: readonly ShenlunAttemptRecord[];
   selectedAttempt: ShenlunAttemptRecord;
   reviews: readonly ShenlunReviewRecord[];
+  aiFeedback: ShenlunAiFeedbackRecord | null;
+  initialShowDiff?: boolean;
   onSelectAttempt: (id: string) => void;
   onUpsertReview: (input: {
     attemptId: string;
@@ -58,13 +61,38 @@ export function DiagnosisPanel({
     errorCauses?: ShenlunUnifiedErrorCause[];
     note?: string | null;
   }) => Promise<void>;
+  onBatchUpsertReviews: (
+    attemptId: string,
+    items: ReadonlyArray<{
+      itemKind: ShenlunReviewItemKind;
+      itemId: string;
+      status: ShenlunReviewStatus;
+      errorCauses?: readonly ShenlunUnifiedErrorCause[];
+      note?: string | null;
+    }>,
+  ) => Promise<boolean>;
+  onSaveAiFeedback: (payload: {
+    attemptId: string;
+    style: ShenlunAiFeedbackStyle;
+    rawText: string;
+    estimatedScore: number | null;
+    tier: string | null;
+    summary: string | null;
+    topActions: string[];
+    parsedJson: string | null;
+  }) => Promise<ShenlunAiFeedbackRecord | null>;
+  onDeleteAiFeedback: (attemptId: string) => Promise<void>;
   onLocateParagraph: (paragraphId: string) => void;
   onStartRevision: (mode: "revision" | "retest") => void;
 }) {
-  const [copiedStyle, setCopiedStyle] = useState<ShenlunAiPromptStyle | null>(
-    null,
-  );
-  const [showDiff, setShowDiff] = useState(false);
+  const [showDiff, setShowDiff] = useState(initialShowDiff);
+  const [prevAutoOpen, setPrevAutoOpen] = useState(initialShowDiff);
+  if (prevAutoOpen !== initialShowDiff) {
+    setPrevAutoOpen(initialShowDiff);
+    if (initialShowDiff && attempts.length > 1) {
+      setShowDiff(true);
+    }
+  }
   const [showSmallNote, setShowSmallNote] = useState(true);
 
   const reviewMap = useMemo(() => {
@@ -169,73 +197,6 @@ export function DiagnosisPanel({
     return attempts[idx + 1] ?? null;
   }, [attempts, selectedAttempt.id]);
 
-  const handleCopyPrompt = (style: ShenlunAiPromptStyle) => {
-    let outlineSummary: string | null = null;
-    if (selectedAttempt.scaffoldJson) {
-      try {
-        const parsed = JSON.parse(selectedAttempt.scaffoldJson) as {
-          audit?: {
-            scope?: string;
-            object?: string;
-            questionType?: string;
-            form?: string;
-          };
-          essayOutline?: {
-            themeType?: string;
-            title?: string;
-            thesis?: string;
-            points?: string[];
-            materialBasis?: string;
-          };
-        };
-        const parts: string[] = [];
-        if (parsed.essayOutline) {
-          const eo = parsed.essayOutline;
-          if (eo.themeType) parts.push(`主题类型：${eo.themeType}`);
-          if (eo.title) parts.push(`拟定标题：${eo.title}`);
-          if (eo.thesis) parts.push(`总论点：${eo.thesis}`);
-          const pts = (eo.points ?? []).filter((p) => p && p.trim().length > 0);
-          if (pts.length > 0) parts.push(`分论点：${pts.join(" ｜ ")}`);
-          if (eo.materialBasis) parts.push(`材料依据：${eo.materialBasis}`);
-        }
-        if (parsed.audit) {
-          const au = parsed.audit;
-          const auditBits = [
-            au.scope && `范围=${au.scope}`,
-            au.object && `对象=${au.object}`,
-            au.questionType && `题型=${au.questionType}`,
-            au.form && `格式=${au.form}`,
-          ].filter(Boolean);
-          if (auditBits.length > 0) {
-            parts.push(`审题定位：${auditBits.join(" · ")}`);
-          }
-        }
-        if (parts.length > 0) outlineSummary = parts.join("\n");
-      } catch {
-        // ignore invalid scaffold json
-      }
-    }
-
-    const text = buildShenlunAiGradingPrompt({
-      question,
-      answerText: selectedAttempt.answerText,
-      inputMedium: selectedAttempt.inputMedium,
-      charCount: selectedAttempt.charCount,
-      gridCells: selectedAttempt.gridCells,
-      style,
-      outlineSummary,
-    });
-    void navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopiedStyle(style);
-        window.setTimeout(() => setCopiedStyle(null), 2000);
-      })
-      .catch(() => {
-        // 剪贴板权限受限时忽略静默失败
-      });
-  };
-
   const smallShapes = !question.isEssay
     ? (question.methodModel?.model.shapes ?? [])
     : [];
@@ -248,7 +209,8 @@ export function DiagnosisPanel({
 
   return (
     <div data-shenlun-diagnosis className="space-y-4 pb-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2/50 p-3">
+      {/* 稿次切换与 Diff / 二稿精修入口 */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2 p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {attempts.map((a, idx) => {
             const label =
@@ -265,21 +227,21 @@ export function DiagnosisPanel({
                 type="button"
                 onClick={() => onSelectAttempt(a.id)}
                 className={cn(
-                  "rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
+                  "rounded-control border px-2 py-1 text-2xs font-medium transition-colors motion-reduce:transition-none",
                   active
-                    ? "border-mark/50 bg-mark/15 text-mark"
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
                 第 {versionNo} 稿 · {label}
-                {a.inputMedium === "paper" ? "（纸笔）" : `（${a.charCount}字）`}
+                {a.inputMedium === "paper" ? `（纸笔 ${a.charCount}字）` : `（${a.charCount}字）`}
               </button>
             );
           })}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {previousAttempt && (
+          {attempts.length > 1 && (
             <button
               type="button"
               data-shenlun-diff-toggle
@@ -287,19 +249,19 @@ export function DiagnosisPanel({
               className={cn(
                 "inline-flex items-center gap-1 rounded-control border px-2.5 py-1 text-2xs font-medium",
                 showDiff
-                  ? "border-accent/50 bg-accent/15 text-accent"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "border-line bg-surface text-muted hover:text-ink",
               )}
             >
               <FileDiff className="size-3" />
-              {showDiff ? "收起 Diff" : "对比上一稿 Diff"}
+              {showDiff ? "收起 Diff" : "多稿对比 Diff"}
             </button>
           )}
           <button
             type="button"
             data-shenlun-start-revision
             onClick={() => onStartRevision("revision")}
-            className="inline-flex items-center gap-1 rounded-control border border-mark/50 bg-mark/15 px-2.5 py-1 text-2xs font-medium text-mark hover:bg-mark/20"
+            className="riso-pill inline-flex items-center gap-1 bg-riso-butter px-2.5 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
           >
             <PenLine className="size-3" />
             二稿精修
@@ -315,53 +277,55 @@ export function DiagnosisPanel({
         </div>
       </div>
 
-      {showDiff && previousAttempt && (
+      {showDiff && attempts.length > 1 && (
         <RevisionDiffPanel
-          beforeText={previousAttempt.answerText}
-          afterText={selectedAttempt.answerText}
-          beforeLabel="上一稿"
-          afterLabel="当前稿"
+          attempts={attempts}
+          initialBeforeId={previousAttempt?.id ?? attempts[1]!.id}
+          initialAfterId={selectedAttempt.id}
+          wordLimitMax={question.wordLimit?.max ?? null}
         />
       )}
 
+      {/* 1. 置顶外部 AI 零成本闭环精批卡 */}
+      <AiFeedbackCard
+        question={question}
+        selectedAttempt={selectedAttempt}
+        savedFeedback={aiFeedback}
+        onSaveAiFeedback={onSaveAiFeedback}
+        onDeleteAiFeedback={onDeleteAiFeedback}
+        onBatchBackfillReviews={onBatchUpsertReviews}
+      />
+
+      {/* 2. 置顶逐点自评与统一错因档案清单 */}
+      <DiagnosisChecklistCard
+        question={question}
+        attemptId={selectedAttempt.id}
+        reviewMap={reviewMap}
+        reviewProgress={reviewProgress}
+        anchorsByPoint={anchorsByPoint}
+        cluesByPointId={cluesByPointId}
+        onUpsertReview={onUpsertReview}
+        onBatchUpsertReviews={onBatchUpsertReviews}
+        onLocateParagraph={onLocateParagraph}
+      />
+
+      {/* 3. 多版参考答案对照 */}
+      <DiagnosisReferenceViewer
+        references={question.references}
+        refTabLabels={refTabLabels}
+      />
+
+      {/* 4. 我的当稿作答原文 */}
       <section className="space-y-2 rounded-card border border-line bg-surface p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-semibold text-ink">
             我的作答{" "}
             <span className="ml-1 font-normal text-subtle num">
               {selectedAttempt.inputMedium === "paper"
-                ? `纸笔作答 · 约 ${selectedAttempt.charCount} 字`
+                ? `纸笔作答 · ${selectedAttempt.charCount} 字`
                 : `${selectedAttempt.charCount} 字 / ${selectedAttempt.gridCells} 格`}
             </span>
           </h3>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              data-shenlun-ai-prompt="standard"
-              onClick={() => handleCopyPrompt("standard")}
-              className="inline-flex items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-2 py-1 text-2xs font-medium text-accent hover:bg-accent/15"
-            >
-              {copiedStyle === "standard" ? (
-                <Check className="size-3" />
-              ) : (
-                <Copy className="size-3" />
-              )}
-              {copiedStyle === "standard" ? "已复制精批 Prompt" : "复制 AI 精批"}
-            </button>
-            <button
-              type="button"
-              data-shenlun-ai-prompt="upgrade"
-              onClick={() => handleCopyPrompt("upgrade")}
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface-2 px-2 py-1 text-2xs text-muted hover:text-ink"
-            >
-              {copiedStyle === "upgrade" ? (
-                <Check className="size-3 text-positive" />
-              ) : (
-                <Sparkles className="size-3" />
-              )}
-              {copiedStyle === "upgrade" ? "已复制升格 Prompt" : "复制升格改写"}
-            </button>
-          </div>
         </div>
         {selectedAttempt.answerText.trim().length > 0 ? (
           <p className="whitespace-pre-wrap text-[13.5px] leading-7 text-ink/90">
@@ -369,15 +333,10 @@ export function DiagnosisPanel({
           </p>
         ) : (
           <p className="text-xs text-subtle">
-            （纸笔手写提交，未录入电子稿；可直接对照下方参考答案逐点自评）
+            （纸笔手写提交，未录入电子稿；可对照上方参考答案与自评清单逐点打标）
           </p>
         )}
       </section>
-
-      <DiagnosisReferenceViewer
-        references={question.references}
-        refTabLabels={refTabLabels}
-      />
 
       {question.isEssay && (question.essayDrill || question.answerNote) && (
         <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
@@ -390,7 +349,7 @@ export function DiagnosisPanel({
             )}
           </h3>
           {question.essayDrill && (
-            <div className="space-y-1.5 rounded-control border border-line bg-surface-2/40 p-2.5 text-xs leading-6">
+            <div className="space-y-1.5 rounded-control border border-line bg-surface-2 p-2.5 text-xs leading-6">
               <p>
                 <strong className="text-ink">参考标题：</strong>
                 <span className="text-muted">
@@ -460,7 +419,7 @@ export function DiagnosisPanel({
             {showSmallNote && (
               <div className="space-y-3">
                 {question.answerNote && (
-                  <div className="whitespace-pre-wrap rounded-control border border-line bg-surface-2/40 p-2.5 text-xs leading-6 text-muted">
+                  <div className="whitespace-pre-wrap rounded-control border border-line bg-surface-2 p-2.5 text-xs leading-6 text-muted">
                     {question.answerNote}
                   </div>
                 )}
@@ -475,7 +434,7 @@ export function DiagnosisPanel({
                     {smallShapes.map((shape) => (
                       <div
                         key={shape.version}
-                        className="space-y-1.5 rounded-[4px] border border-line bg-surface-2/30 p-2.5 text-2xs leading-5"
+                        className="space-y-1.5 rounded-control border border-line bg-surface-2 p-2.5 text-2xs leading-5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-ink">
@@ -497,7 +456,7 @@ export function DiagnosisPanel({
                 )}
 
                 {smallTraps.length > 0 && (
-                  <div className="rounded-[4px] border border-negative/25 bg-negative/5 p-2.5 text-2xs">
+                  <div className="rounded-control border border-negative/25 bg-negative/5 p-2.5 text-2xs">
                     <p className="font-semibold text-negative">
                       本题高频失分陷阱：
                     </p>
@@ -513,19 +472,8 @@ export function DiagnosisPanel({
           </section>
         )}
 
-      <DiagnosisChecklistCard
-        question={question}
-        attemptId={selectedAttempt.id}
-        reviewMap={reviewMap}
-        reviewProgress={reviewProgress}
-        anchorsByPoint={anchorsByPoint}
-        cluesByPointId={cluesByPointId}
-        onUpsertReview={onUpsertReview}
-        onLocateParagraph={onLocateParagraph}
-      />
-
       {nextQuestions.length > 0 && (
-        <section className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2/40 px-3.5 py-2.5 text-2xs">
+        <section className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface-2 px-3.5 py-2.5 text-2xs">
           <span className="font-medium text-ink">同题型趁热迁移练：</span>
           <div className="flex flex-wrap items-center gap-1.5">
             {nextQuestions.map((nq) => (
@@ -533,9 +481,9 @@ export function DiagnosisPanel({
                 key={nq}
                 href={`/shenlun/q/${nq}`}
                 prefetch={false}
-                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 font-mono text-ink hover:border-accent/50 hover:text-accent"
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-ink hover:border-line-strong hover:bg-riso-butter"
               >
-                {nq}
+                {question.nextQuestionTitles?.[nq] ?? nq}
                 <ArrowRight className="size-3" />
               </Link>
             ))}

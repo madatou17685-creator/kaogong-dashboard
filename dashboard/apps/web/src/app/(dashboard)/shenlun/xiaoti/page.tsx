@@ -24,7 +24,10 @@ import {
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { buildShenlunMicroDrillPool } from "@/lib/shenlun-micro-drills";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
+import {
+  isActiveBlueprintGuokao,
+  resolveDefaultShenlunProvince,
+} from "@/lib/shenlun-province-pref";
 import {
   loadShenlunManifest,
   loadShenlunUnifiedQuestion,
@@ -36,9 +39,9 @@ import {
 } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "小题专项 · 申论",
+  title: "小题专项 · 申论工坊",
   description:
-    "江浙粤 44 道小题精拆工坊：30 秒审题切块、句级透视镜排雷、归并定类压字与 3 分钟子技能快刷。",
+    "江浙粤 44 道小题写前精拆与 3 分钟微训：30 秒审题切块、句级透视镜排雷、归并定类拼装，一键带入工坊成文。",
 };
 
 export const instant = false;
@@ -194,7 +197,11 @@ export default async function ShenlunXiaotiRoute({
         draft: null,
         attempts: [],
         reviewsByAttempt: {},
+        aiFeedbackByAttempt: {},
         annotations: [],
+        paperAnnotations: [],
+        smallWork: null,
+        essayWork: null,
         activePaperSession: null,
       },
       submittedKeys: [],
@@ -208,9 +215,7 @@ export default async function ShenlunXiaotiRoute({
 
   const rawStep = typeof params.step === "string" ? params.step : "audit";
   const initialStep: XiaotiStudioStep =
-    rawStep === "find" || rawStep === "group" || rawStep === "write"
-      ? rawStep
-      : "audit";
+    rawStep === "find" || rawStep === "group" ? rawStep : "audit";
   const initialMode: XiaotiStudioMode =
     params.mode === "micro-drill" ? "micro-drill" : "four-step";
   const rawSkill = typeof params.skill === "string" ? params.skill : "";
@@ -221,6 +226,7 @@ export default async function ShenlunXiaotiRoute({
     rawSkill === "gongwen-format"
       ? rawSkill
       : undefined;
+  const isGuokaoBlueprint = isActiveBlueprintGuokao();
 
   return (
     <XiaotiStudio
@@ -234,6 +240,7 @@ export default async function ShenlunXiaotiRoute({
       initialSkill={initialSkill}
       initialTypeFilter={requestedType}
       initialProvinceFilter={initialProvinceFilter}
+      isGuokaoBlueprint={isGuokaoBlueprint}
     />
   );
 }

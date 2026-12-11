@@ -27,14 +27,25 @@ import {
 import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
+  type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
+import {
+  ShenlunProvinceFilter,
+  persistShenlunProvinceFilter,
+} from "@/components/shenlun/shenlun-province-filter";
 import { Panel } from "@/components/panel";
 import { Progress } from "@/components/ui/progress";
 import { ShenlunCheatsheetDrawer } from "@/components/shenlun/method/cheatsheet-drawer";
 import { cn } from "@/lib/cn";
 
-type TrackFilter = "all" | "jiangsu-a" | "zhejiang-a" | "guangdong";
+function resolveProvinceScope(
+  track: ShenlunTrackFilter,
+): "all" | "jiangsu-a" | "zhejiang-a" | "guangdong" {
+  if (track.startsWith("guangdong")) return "guangdong";
+  if (track === "jiangsu-a" || track === "zhejiang-a") return track;
+  return "all";
+}
 
 function provinceBadge(focus: ShenlunMethodProvinceFocus): string | null {
   if (focus === "jiangsu-a") return "江苏高频";
@@ -46,13 +57,19 @@ function provinceBadge(focus: ShenlunMethodProvinceFocus): string | null {
 export function ShenlunMethodHomeView({
   learningSnapshot,
   shenlunOverview,
+  initialProvince = "all",
+  isGuokaoBlueprint = false,
 }: {
   learningSnapshot: CourseLearningSnapshot;
   shenlunOverview: ShenlunOverviewSnapshot;
+  initialProvince?: ShenlunTrackFilter;
+  isGuokaoBlueprint?: boolean;
 }) {
-  const [track, setTrack] = useState<TrackFilter>("all");
+  const [track, setTrack] = useState<ShenlunTrackFilter>(initialProvince);
   const [query, setQuery] = useState("");
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false);
+
+  const provinceScope = resolveProvinceScope(track);
 
   const masteredCount = useMemo(
     () =>
@@ -83,9 +100,18 @@ export function ShenlunMethodHomeView({
   }, [shenlunOverview.errorCauseCounts]);
 
   const recommendedLesson = useMemo(() => {
-    if (topErrorCauses.length > 0) {
-      const slug = PRIMARY_LESSON_FOR_ERROR_CAUSE[topErrorCauses[0]!.cause];
-      return getShenlunMethodLesson(slug);
+    for (const item of topErrorCauses) {
+      const slug = PRIMARY_LESSON_FOR_ERROR_CAUSE[item.cause];
+      const primary = getShenlunMethodLesson(slug);
+      if (primary && learningSnapshot.lessons[primary.slug]?.status !== "mastered") {
+        return primary;
+      }
+      const alt = SHENLUN_METHOD_LESSONS.find(
+        (l) =>
+          l.errorCauses.includes(item.cause) &&
+          learningSnapshot.lessons[l.slug]?.status !== "mastered",
+      );
+      if (alt) return alt;
     }
     if (learningSnapshot.lastLessonId) {
       const last = getShenlunMethodLesson(learningSnapshot.lastLessonId);
@@ -107,14 +133,14 @@ export function ShenlunMethodHomeView({
   return (
     <ShenlunPage
       active="method"
-      eyebrow="学习 / 申论 / 方法手册 2.0"
+      eyebrow="学习 / 申论 / 方法手册"
       title="申论实战方法手册"
       description={`专攻江苏 A + 浙江 A + 广东 · 4 篇 ${SHENLUN_METHOD_LESSONS.length} 节实战课（已掌握 ${masteredCount}/${SHENLUN_METHOD_LESSONS.length} · 已读 ${readCount}）；含真实材料解剖、红笔压字 Diff、公文版式器与全真题直连。`}
       actions={
         <button
           type="button"
           onClick={() => setCheatsheetOpen(true)}
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-mark/50 bg-mark/15 px-3 text-xs font-medium text-mark transition-colors hover:bg-mark/20"
+          className="riso-pill tap-control inline-flex min-h-9 items-center gap-1.5 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral"
         >
           <BookOpenCheck className="size-3.5" />
           考场速查卡（5 栏）
@@ -133,7 +159,7 @@ export function ShenlunMethodHomeView({
               {topErrorCauses.map((item) => (
                 <span
                   key={item.cause}
-                  className="rounded-[4px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative num"
+                  className="rounded-control border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-negative num"
                 >
                   {SHENLUN_ERROR_CAUSE_META[item.cause].shortLabel} ×{" "}
                   {item.count}
@@ -155,14 +181,14 @@ export function ShenlunMethodHomeView({
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
             <p className="text-2xs text-subtle">
               {topErrorCauses.length > 0
-                ? "根据你在精练台归档的高频错因自动匹配补弱章节。"
+                ? "根据你在申论工坊归档的高频错因自动匹配未掌握补弱章节。"
                 : "读完并过掉本节真实材料微判别题，自动点亮「已掌握」。"}
             </p>
             {recommendedLesson && (
               <Link
                 href={`/shenlun/method/${recommendedLesson.slug}`}
                 prefetch={false}
-                className="inline-flex min-h-8 items-center gap-1 rounded-control border border-accent/50 bg-accent/15 px-3 text-xs font-medium text-accent transition-colors hover:bg-accent/25"
+                className="riso-pill inline-flex min-h-8 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral"
               >
                 进入本节
                 <ArrowRight className="size-3.5" />
@@ -215,35 +241,16 @@ export function ShenlunMethodHomeView({
       </div>
 
       {/* 2. 筛选 + 全文检索栏 */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          role="group"
-          aria-label="省份备考路线"
-          className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs"
-        >
-          {(
-            [
-              ["all", `全量通关（${SHENLUN_METHOD_LESSONS.length} 节）`],
-              ["jiangsu-a", "江苏 A 重点高亮"],
-              ["zhejiang-a", "浙江 A 重点高亮"],
-              ["guangdong", "广东重点高亮"],
-            ] as const
-          ).map(([val, label]) => (
-            <button
-              key={val}
-              type="button"
-              onClick={() => setTrack(val)}
-              className={cn(
-                "rounded-[4px] px-2.5 py-1 font-medium transition-colors",
-                track === val
-                  ? "bg-surface text-mark"
-                  : "text-muted hover:text-ink",
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <ShenlunProvinceFilter
+          value={track}
+          onChange={(next) => {
+            setTrack(next);
+            persistShenlunProvinceFilter(next);
+          }}
+          showGuokaoHint={isGuokaoBlueprint}
+          className="sm:items-start"
+        />
 
         <div className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-subtle" />
@@ -321,11 +328,12 @@ export function ShenlunMethodHomeView({
                     "unstarted";
                   const pBadge = provinceBadge(lesson.provinceFocus);
                   const dimmed =
-                    track !== "all" &&
+                    provinceScope !== "all" &&
                     lesson.provinceFocus !== "both" &&
-                    lesson.provinceFocus !== track;
+                    lesson.provinceFocus !== provinceScope;
                   const emphasized =
-                    track !== "all" && lesson.provinceFocus === track;
+                    provinceScope !== "all" &&
+                    lesson.provinceFocus === provinceScope;
 
                   const doneRealQs = lesson.relatedQuestions.filter(
                     (q) =>

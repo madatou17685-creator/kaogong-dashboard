@@ -109,7 +109,7 @@ export function GongwenFormatMatrix({
                   <span
                     key={label}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 font-medium",
+                      "inline-flex items-center gap-1 rounded-control border px-1.5 py-0.5 font-medium",
                       b.cls,
                     )}
                   >
@@ -122,21 +122,37 @@ export function GongwenFormatMatrix({
           </div>
 
           {/* 公文版式线框 */}
-          <div className="space-y-2 rounded-card border border-dashed border-line bg-canvas/60 p-3.5 text-xs">
+          <div className="space-y-2 rounded-card border border-dashed border-line bg-surface-2 p-3.5 text-xs">
             <div
               className={cn(
                 "rounded-control border px-3 py-1.5 text-center font-medium",
                 active.format.title === "required"
                   ? "border-positive/40 bg-positive/10 text-ink"
-                  : "border-line bg-surface-2/50 text-subtle line-through",
+                  : active.format.title === "optional"
+                    ? "border-dashed border-mark/50 bg-mark/10 text-ink"
+                    : "border-line bg-surface text-subtle line-through",
               )}
             >
-              居中标题（{active.format.title === "required" ? "必写" : "可省"}）
+              居中标题（
+              {active.format.title === "required"
+                ? "必写"
+                : active.format.title === "optional"
+                  ? "视题干免除格式而定，通常保留"
+                  : "不写"}
+              ）
             </div>
 
             {active.format.salutation !== "none" && (
-              <div className="w-fit rounded-control border border-positive/40 bg-positive/10 px-2.5 py-1 text-ink">
+              <div
+                className={cn(
+                  "w-fit rounded-control border px-2.5 py-1",
+                  active.format.salutation === "required"
+                    ? "border-positive/40 bg-positive/10 text-ink"
+                    : "border-dashed border-mark/50 bg-mark/10 text-muted",
+                )}
+              >
                 顶格称谓：各位…… / XX部门：
+                {active.format.salutation === "optional" ? "（视题干写明再加）" : ""}
               </div>
             )}
 
@@ -153,9 +169,27 @@ export function GongwenFormatMatrix({
 
             {(active.format.signature !== "none" ||
               active.format.date !== "none") && (
-              <div className="ml-auto w-fit rounded-control border border-positive/40 bg-positive/10 px-3 py-1 text-right text-ink">
-                <div>右下角发文单位（落款）</div>
-                <div className="text-2xs text-muted">XXXX年XX月XX日</div>
+              <div
+                className={cn(
+                  "ml-auto w-fit rounded-control border px-3 py-1 text-right",
+                  active.format.signature === "required" ||
+                    active.format.date === "required"
+                    ? "border-positive/40 bg-positive/10 text-ink"
+                    : "border-dashed border-mark/50 bg-mark/10 text-muted",
+                )}
+              >
+                {active.format.signature !== "none" && (
+                  <div>
+                    右下角发文单位（落款）
+                    {active.format.signature === "optional" ? "（可选）" : ""}
+                  </div>
+                )}
+                {active.format.date !== "none" && (
+                  <div className="text-2xs opacity-80">
+                    XXXX年XX月XX日
+                    {active.format.date === "optional" ? "（可选）" : ""}
+                  </div>
+                )}
               </div>
             )}
           </div>

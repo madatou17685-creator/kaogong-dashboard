@@ -1,8 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
+import {
+  countNonSpaceChars,
+  layoutShenlunText,
+} from "@/components/shenlun/workspace/writing-editor";
 
 export function DiagnosisReferenceViewer({
   references,
@@ -14,8 +18,18 @@ export function DiagnosisReferenceViewer({
   const [activeRefIndex, setActiveRefIndex] = useState(0);
   const [compareSideBySide, setCompareSideBySide] = useState(false);
 
+  const metrics = useMemo(
+    () =>
+      references.map((ref) => ({
+        chars: countNonSpaceChars(ref.answerText),
+        cells: layoutShenlunText(ref.answerText, 2400).occupiedCellCount,
+      })),
+    [references],
+  );
+
   if (references.length === 0) return null;
   const primaryRef = references[activeRefIndex] ?? references[0];
+  const primaryMetric = metrics[activeRefIndex] ?? metrics[0];
 
   return (
     <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
@@ -30,9 +44,9 @@ export function DiagnosisReferenceViewer({
                 setActiveRefIndex(idx);
               }}
               className={cn(
-                "rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
+                "rounded-control border px-2 py-1 text-2xs font-medium transition-colors motion-reduce:transition-none",
                 !compareSideBySide && activeRefIndex === idx
-                  ? "border-accent/50 bg-accent/10 text-accent"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "border-line text-muted hover:text-ink",
               )}
             >
@@ -40,15 +54,22 @@ export function DiagnosisReferenceViewer({
             </button>
           ))}
         </div>
-        {references.length > 1 && (
-          <button
-            type="button"
-            onClick={() => setCompareSideBySide((v) => !v)}
-            className="text-2xs text-accent hover:underline"
-          >
-            {compareSideBySide ? "单版查看" : "多版并排对照"}
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {!compareSideBySide && primaryMetric && (
+            <span className="font-mono text-[11px] text-subtle num">
+              {primaryMetric.chars} 字 / {primaryMetric.cells} 格
+            </span>
+          )}
+          {references.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setCompareSideBySide((v) => !v)}
+              className="text-2xs text-accent hover:underline"
+            >
+              {compareSideBySide ? "单版查看" : "多版并排对照"}
+            </button>
+          )}
+        </div>
       </div>
 
       {compareSideBySide ? (
@@ -56,11 +77,16 @@ export function DiagnosisReferenceViewer({
           {references.map((ref, idx) => (
             <div
               key={ref.referenceId}
-              className="space-y-1 rounded-control border border-line bg-surface-2/40 p-2.5"
+              className="space-y-1 rounded-control border border-line bg-surface-2 p-2.5"
             >
-              <p className="text-2xs font-semibold text-ink">
-                {refTabLabels[idx] ?? `参考 ${idx + 1}`}
-              </p>
+              <div className="flex items-center justify-between gap-2 text-2xs">
+                <p className="font-semibold text-ink">
+                  {refTabLabels[idx] ?? `参考 ${idx + 1}`}
+                </p>
+                <span className="font-mono text-[11px] text-subtle num">
+                  {metrics[idx]?.chars ?? 0} 字 / {metrics[idx]?.cells ?? 0} 格
+                </span>
+              </div>
               <p className="whitespace-pre-wrap text-xs leading-6 text-muted">
                 {ref.answerText}
               </p>

@@ -24,8 +24,8 @@ export async function generateMetadata({
   const result = await loadShenlunUnifiedQuestion(paperId, questionId);
   return {
     title: result.data
-      ? `${result.data.title} · 申论精练`
-      : "申论精练工作台",
+      ? `${result.data.title} · 申论工坊`
+      : "申论工坊",
   };
 }
 
@@ -96,8 +96,12 @@ export default async function ShenlunQuestionRoute({
         draft: null,
         attempts: [],
         reviewsByAttempt: {},
+        aiFeedbackByAttempt: {},
         annotations: [],
+        paperAnnotations: [],
         activePaperSession: null,
+        smallWork: null,
+        essayWork: null,
       },
       migratedKeys: [] as string[],
       paperQuestionStages: {} as Record<string, "submitted" | "draft" | "none">,
@@ -109,7 +113,8 @@ export default async function ShenlunQuestionRoute({
       ? query.stage
       : undefined;
   const backHref =
-    typeof query.returnTo === "string" && query.returnTo.startsWith("/shenlun/")
+    typeof query.returnTo === "string" &&
+    (query.returnTo === "/shenlun" || query.returnTo.startsWith("/shenlun/"))
       ? query.returnTo
       : "/shenlun/practice";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BookOpenCheck, X } from "lucide-react";
 import {
@@ -22,6 +22,8 @@ export function ShenlunCheatsheetDrawer({
     useState<ShenlunCheatsheetTab["id"]>(initialTab);
   const syncKey = `${initialTab}:${open ? "1" : "0"}`;
   const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   if (prevSyncKey !== syncKey) {
     setPrevSyncKey(syncKey);
@@ -30,11 +32,47 @@ export function ShenlunCheatsheetDrawer({
 
   useEffect(() => {
     if (!open) return;
+    const prevFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const timer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 10);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && panelRef.current) {
+        const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0]!;
+        const last = focusables[focusables.length - 1]!;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus();
+    };
   }, [open, onClose]);
 
   if (!open || typeof document === "undefined") return null;
@@ -55,35 +93,40 @@ export function ShenlunCheatsheetDrawer({
         onClick={onClose}
         className="absolute inset-0 bg-scrim"
       />
-      <div className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-line bg-canvas">
-        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+      <div
+        ref={panelRef}
+        className="relative z-10 flex h-full w-full max-w-xl flex-col border-l-2 border-line-strong bg-surface shadow-card"
+      >
+        <div className="flex items-center justify-between gap-2 border-b-2 border-line-strong bg-surface-2 px-4 py-3">
           <div className="flex items-center gap-2">
             <BookOpenCheck className="size-4 text-mark" />
-            <h2 className="text-sm font-semibold text-ink">
+            <h2 className="font-display text-sm font-bold text-ink">
               申论考场速查卡（江苏 A + 浙江 A + 广东）
             </h2>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="关闭速查卡"
-            className="inline-flex size-8 items-center justify-center rounded-control text-muted hover:bg-surface-2 hover:text-ink"
+            className="riso-pill tap-control inline-flex size-9 items-center justify-center bg-surface text-ink"
           >
             <X className="size-4" />
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-1 border-b border-line bg-surface px-4 py-2">
+        <div className="flex flex-wrap gap-1.5 border-b border-line bg-surface-2 px-4 py-2.5">
           {SHENLUN_CHEATSHEET_TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
+              aria-pressed={tab.id === activeTab}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "rounded-control px-2.5 py-1 text-xs font-medium transition-colors",
+                "tap-control rounded-full border px-2.5 py-1 text-xs font-medium transition-colors motion-reduce:transition-none",
                 tab.id === activeTab
-                  ? "bg-mark/15 text-mark"
-                  : "text-muted hover:bg-surface-2 hover:text-ink",
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-line bg-surface text-muted hover:text-ink",
               )}
             >
               {tab.shortLabel}
@@ -91,14 +134,14 @@ export function ShenlunCheatsheetDrawer({
           ))}
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+        <div className="flex-1 space-y-4 overflow-y-auto bg-canvas px-4 py-4">
           <p className="text-xs leading-5 text-muted">{current.description}</p>
           {current.sections.map((section) => (
             <div
               key={section.title}
-              className="overflow-hidden rounded-card border border-line bg-surface"
+              className="riso-card-sm overflow-hidden border-2 border-line-strong bg-surface"
             >
-              <div className="border-b border-line bg-surface-2/60 px-3 py-2 text-xs font-semibold text-ink">
+              <div className="border-b border-line bg-surface-2 px-3 py-2 text-xs font-bold text-ink">
                 {section.title}
               </div>
               <dl className="divide-y divide-line text-xs">

@@ -39,6 +39,8 @@ export interface ShenlunSentence {
   themes: readonly ShenlunSentenceTheme[];
   usage: string;
   source: string;
+  /** 是否允许直接一键插入作文正文；自检提示句设为 false */
+  insertable?: boolean;
 }
 
 const SOURCE = "袁东专项班笔记整理";
@@ -47,18 +49,18 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
   // 标题
   {
     id: "title-01",
-    text: "以 XX 破题，答好 XX 答卷",
+    text: "抓实 XX 关键举措，提升 XX 发展质效",
     category: "标题",
     themes: ["通用"],
-    usage: "想不出动词时的万能式；前半句放主题词，后半句放影响。",
+    usage: "「动作 + 核心对象 + 价值结果」克制标题公式；弃用“破题/答卷”套壳。",
     source: SOURCE,
   },
   {
     id: "title-02",
-    text: "以 XX 为笔，绘就 XX 新篇",
+    text: "深化 XX 协同赋能，筑牢 XX 实践根基",
     category: "标题",
     themes: ["通用", "文化"],
-    usage: "适合文化、治理、民生等需要形象表达的题目。",
+    usage: "适合文化、治理、民生等题目，直陈动作与结果，弃用“以……为笔绘新篇”套话。",
     source: SOURCE,
   },
   {
@@ -444,6 +446,7 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
     themes: ["通用"],
     usage: "自检句，不写进文章；用来判断有没有扣材料。",
     source: SOURCE,
+    insertable: false,
   },
   {
     id: "argue-10",
@@ -452,6 +455,7 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
     themes: ["通用"],
     usage: "自检句，不写进文章；提醒自己补「这说明」。",
     source: SOURCE,
+    insertable: false,
   },
 
   // 结尾
@@ -505,10 +509,10 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
   },
   {
     id: "end-07",
-    text: "让我们以……为笔，以……为墨，绘就……。",
+    text: "立足……实际，抓实……举措，让……真正落地见效。",
     category: "结尾",
     themes: ["文化", "通用"],
-    usage: "结尾排比；两个「为」要同层级，不要一个具体一个抽象。",
+    usage: "务实结尾句式；用具体主体动作替代空泛比喻排比。",
     source: SOURCE,
   },
   {
@@ -521,10 +525,10 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
   },
   {
     id: "end-09",
-    text: "交出……答卷。",
+    text: "把……办到群众心坎上，以实绩检验发展成色。",
     category: "结尾",
     themes: ["治理", "民生"],
-    usage: "结尾收束；「答卷」前要有限定词，不要空写「时代答卷」。",
+    usage: "结尾收束；落回可检验的民生或治理实效，避免空喊“交出答卷”。",
     source: SOURCE,
   },
   {
@@ -563,10 +567,10 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
   },
   {
     id: "effect-02",
-    text: "共创美好未来",
+    text: "增强长远发展后劲",
     category: "影响",
     themes: ["通用"],
-    usage: "万能影响；比「高质量发展」更虚，适合收尾。",
+    usage: "兜底影响短语；强调可持续性与制度支撑，替代空泛口号。",
     source: SOURCE,
   },
   {
@@ -579,10 +583,10 @@ export const SHENLUN_SENTENCES: readonly ShenlunSentence[] = [
   },
   {
     id: "effect-04",
-    text: "谱写发展新篇",
+    text: "拓展事业发展新空间",
     category: "影响",
     themes: ["通用"],
-    usage: "万能影响；标题/结尾都能用，一篇最多一次。",
+    usage: "通用影响短语；可用于产业、文旅、治理等拓展成效表述。",
     source: SOURCE,
   },
   {

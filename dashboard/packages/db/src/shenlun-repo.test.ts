@@ -6,12 +6,15 @@ import test from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { openLearningWriter } from "./learning-db.ts";
 import {
+  batchUpsertShenlunReviews,
+  deleteShenlunAiFeedback,
   deleteShenlunAnnotation,
   deleteShenlunEssayAsset,
   finishShenlunPaperSession,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   getShenlunPaperQuestionStages,
+  getShenlunPref,
   getShenlunQuestionWorkspaceData,
   getShenlunSmallStudioSnapshot,
   listShenlunAnnotations,
@@ -25,6 +28,7 @@ import {
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
+  upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
   upsertShenlunEssayAsset,
   upsertShenlunReview,
@@ -54,6 +58,7 @@ test("v1 readonly database without shenlun tables safely returns empty state", (
     assert.equal(ws.draft, null);
     assert.deepEqual(ws.attempts, []);
     assert.deepEqual(listShenlunErrorArchive(ro), []);
+    assert.equal(getShenlunPref(ro, "province"), undefined);
     ro.close();
   } finally {
     cleanup();
@@ -425,6 +430,176 @@ test("small studio v5 work, micro drills, and expectedItemCounts stage guard", (
         }),
       /无效的微练技能类型/,
     );
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
+test("schema v9 ai feedback, batch reviews, unreviewed revision preserves error archive, stage precedence, and draft isolation", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+    const qk = "zhejiang-a-2026/q1";
+    const paperId = "zhejiang-a-2026";
+
+    // Free-practice draft vs exam session draft isolation
+    const freeDraft = saveShenlunDraft(db, {
+      questionKey: qk,
+      paperId,
+      answerText: "自由练习草稿",
+      charCount: 6,
+      gridCells: 6,
+      elapsedSec: 30,
+      now: 1000,
+    });
+    const session = startShenlunPaperSession(db, {
+      paperId,
+      province: "zhejiang-a",
+      examMode: true,
+      now: 2000,
+    });
+    const examDraft = saveShenlunDraft(db, {
+      questionKey: qk,
+      paperId,
+      paperSessionId: session.id,
+      answerText: "考场模考草稿",
+      charCount: 6,
+      gridCells: 6,
+      elapsedSec: 45,
+      now: 3000,
+    });
+    assert.notEqual(freeDraft.id, examDraft.id);
+    assert.equal(getShenlunQuestionWorkspaceData(db, qk, paperId).draft?.id, examDraft.id);
+
+    // Submit exam attempt clears only exam draft
+    const first = submitShenlunAttempt(db, {
+      questionKey: qk,
+      paperId,
+      paperSessionId: session.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "一稿内容",
+      charCount: 4,
+      gridCells: 4,
+      elapsedSec: 120,
+      now: 4000,
+    });
+    finishShenlunPaperSession(db, session.id, "complete", 5000);
+    // Free-practice draft remains intact
+    assert.equal(getShenlunQuestionWorkspaceData(db, qk, paperId).draft?.id, freeDraft.id);
+
+    // Partial review (1 of 3 points marked missed) keeps stage = reviewing
+    upsertShenlunReview(db, {
+      attemptId: first.id,
+      questionKey: qk,
+      itemKind: "point",
+      itemId: "q1-p1",
+      status: "missed",
+      errorCauses: ["material-miss"],
+      note: "漏掉核心对策",
+      now: 6000,
+    });
+    const ovPartial = getShenlunOverviewSnapshot(db, {
+      expectedItemCounts: { [qk]: 3 },
+    });
+    assert.equal(ovPartial.questions[qk]?.stage, "reviewing");
+    assert.ok(ovPartial.pendingReviewQuestionKeys.includes(qk));
+
+    // Batch upsert remaining points completes review -> needs-revision
+    const batch = batchUpsertShenlunReviews(
+      db,
+      [
+        {
+          attemptId: first.id,
+          questionKey: qk,
+          itemKind: "point",
+          itemId: "q1-p2",
+          status: "covered",
+        },
+        {
+          attemptId: first.id,
+          questionKey: qk,
+          itemKind: "point",
+          itemId: "q1-p3",
+          status: "covered",
+        },
+      ],
+      7000,
+    );
+    assert.equal(batch.length, 2);
+
+    // Save AI feedback
+    const fb = upsertShenlunAiFeedback(db, {
+      attemptId: first.id,
+      questionKey: qk,
+      style: "standard",
+      rawText: "总评：要点漏掉第1条。",
+      estimatedScore: 14.5,
+      tier: "二类",
+      summary: "要点较准但漏第一点",
+      topActions: ["补齐第1点"],
+      parsedJson: JSON.stringify({ estimatedScore: 14.5 }),
+      now: 7500,
+    });
+    assert.equal(fb.estimatedScore, 14.5);
+    assert.equal(
+      getShenlunQuestionWorkspaceData(db, qk, paperId).aiFeedbackByAttempt[first.id]?.tier,
+      "二类",
+    );
+
+    // Submitting unreviewed revision preserves prior error archive & counts
+    const rev = submitShenlunAttempt(db, {
+      questionKey: qk,
+      paperId,
+      mode: "revision",
+      inputMedium: "keyboard",
+      answerText: "二稿修改内容",
+      charCount: 6,
+      gridCells: 6,
+      elapsedSec: 200,
+      now: 8000,
+    });
+    assert.equal(listShenlunErrorArchive(db).length, 1);
+    const ovDuringUnreviewedRev = getShenlunOverviewSnapshot(db, {
+      expectedItemCounts: { [qk]: 3 },
+    });
+    assert.equal(ovDuringUnreviewedRev.questions[qk]?.stage, "reviewing");
+    assert.equal(ovDuringUnreviewedRev.errorCauseCounts["material-miss"], 1);
+
+    // Reviewing revision as all covered clears error archive & flips stage to revised
+    batchUpsertShenlunReviews(
+      db,
+      [
+        { attemptId: rev.id, questionKey: qk, itemKind: "point", itemId: "q1-p1", status: "covered" },
+        { attemptId: rev.id, questionKey: qk, itemKind: "point", itemId: "q1-p2", status: "covered" },
+        { attemptId: rev.id, questionKey: qk, itemKind: "point", itemId: "q1-p3", status: "covered" },
+      ],
+      9000,
+    );
+    assert.equal(listShenlunErrorArchive(db).length, 0);
+    const ovFinal2 = getShenlunOverviewSnapshot(db, {
+      expectedItemCounts: { [qk]: 3 },
+    });
+    assert.equal(ovFinal2.questions[qk]?.stage, "revised");
+
+    // Cross-question paper annotations
+    upsertShenlunAnnotation(db, {
+      questionKey: `${paperId}/q2`,
+      paperId,
+      materialId: "m1",
+      paragraphId: "m1-p1",
+      startOffset: 0,
+      endOffset: 4,
+      quote: "共享划词",
+      tag: "measure",
+    });
+    const wsQ1 = getShenlunQuestionWorkspaceData(db, qk, paperId);
+    assert.equal(wsQ1.annotations.length, 0);
+    assert.equal(wsQ1.paperAnnotations.length, 1);
+
+    assert.equal(deleteShenlunAiFeedback(db, first.id), true);
 
     db.close();
   } finally {

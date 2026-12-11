@@ -9,6 +9,7 @@ import {
   listShenlunAnnotations,
   listShenlunErrorArchive,
 } from "@kg/db";
+import { readShenlunBankManifest } from "@kg/tutorial/shenlun-bank-io";
 import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import {
   DEFAULT_MAX_JSON_BYTES,
@@ -19,10 +20,26 @@ import { NO_STORE, asNonEmptyString as str, isRecord } from "@/lib/api-params";
 import { isSameOrigin } from "@/lib/same-origin";
 import { withLearningReader } from "@/lib/learning-db";
 import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
+import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 import { handleShenlunAction } from "./actions";
 
+function emptyWorkspaceFallback(questionKey: string) {
+  return {
+    questionKey,
+    draft: null,
+    attempts: [],
+    reviewsByAttempt: {},
+    aiFeedbackByAttempt: {},
+    annotations: [],
+    paperAnnotations: [],
+    smallWork: null,
+    essayWork: null,
+    activePaperSession: null,
+  };
+}
+
 /**
- * 申论 2.0 本地持久化接口（GET 严格只读不建库；POST 事务写入 learning.db）
+ * 申论工坊本地持久化接口（GET 严格只读不建库；POST 事务写入 learning.db）
  */
 export async function GET(request: Request): Promise<Response> {
   try {
@@ -30,8 +47,12 @@ export async function GET(request: Request): Promise<Response> {
     const mode = str(url.searchParams.get("mode")) ?? "overview";
 
     if (mode === "overview") {
+      const manifest = readShenlunBankManifest().data;
+      const expectedItemCounts = manifest
+        ? buildShenlunExpectedItemCounts(manifest)
+        : undefined;
       const data = withLearningReader(
-        (db) => getShenlunOverviewSnapshot(db),
+        (db) => getShenlunOverviewSnapshot(db, { expectedItemCounts }),
         emptyShenlunOverviewSnapshot(),
       );
       return Response.json(data, { headers: NO_STORE });
@@ -51,14 +72,7 @@ export async function GET(request: Request): Promise<Response> {
       }
       const data = withLearningReader(
         (db) => getShenlunQuestionWorkspaceData(db, questionKey, paperId),
-        {
-          questionKey,
-          draft: null,
-          attempts: [],
-          reviewsByAttempt: {},
-          annotations: [],
-          activePaperSession: null,
-        },
+        emptyWorkspaceFallback(questionKey),
       );
       return Response.json(data, { headers: NO_STORE });
     }
@@ -110,14 +124,7 @@ export async function GET(request: Request): Promise<Response> {
 
       const workspace = withLearningReader(
         (db) => getShenlunQuestionWorkspaceData(db, questionKey, paperId),
-        {
-          questionKey,
-          draft: null,
-          attempts: [],
-          reviewsByAttempt: {},
-          annotations: [],
-          activePaperSession: null,
-        },
+        emptyWorkspaceFallback(questionKey),
       );
 
       return Response.json(
@@ -156,14 +163,7 @@ export async function GET(request: Request): Promise<Response> {
       }
       const workspace = withLearningReader(
         (db) => getShenlunQuestionWorkspaceData(db, questionKey, paperId),
-        {
-          questionKey,
-          draft: null,
-          attempts: [],
-          reviewsByAttempt: {},
-          annotations: [],
-          activePaperSession: null,
-        },
+        emptyWorkspaceFallback(questionKey),
       );
       return Response.json(
         {

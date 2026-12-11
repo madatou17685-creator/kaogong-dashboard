@@ -571,11 +571,11 @@ export function XiaotiStepGroup({
               <button
                 type="button"
                 onClick={() => onAssembleToWrite(previewDraft)}
-                className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:opacity-90"
+                className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
               >
                 {previewDraft
-                  ? "带入拼装底稿去成文"
-                  : "直接进入第 4 步成文与复盘"}
+                  ? "携带归并底稿去工坊成文"
+                  : "前往申论工坊写完整答卷"}
                 <ArrowRight className="size-3.5" />
               </button>
             </div>
