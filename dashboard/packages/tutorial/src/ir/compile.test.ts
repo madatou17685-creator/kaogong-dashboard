@@ -572,3 +572,94 @@ test("compileLessonIR: 图形推理拆解【标签】步骤并透传 analysisSup
   assert.equal(we.question.options[0]?.media?.src, "assets/a.png");
   assert.equal(we.question.analysisSupplements?.length, 1);
 });
+
+test("compileLessonIR: preserveInTeach=true 的 step-drill 保留在 teachBlocks，且 calc-input 不跨题误杀并自动与选择题分流", () => {
+  const page: RawPage = {
+    id: "zlx-demo",
+    nodeId: "n1",
+    title: "混合练习",
+    sectionNav: {
+      title: "导航",
+      items: [
+        { id: "n-keep", label: "核心方法", targetBlockId: "h-keep" },
+        { id: "n-orphan", label: "空壳小节", targetBlockId: "h-orphan-mid" },
+      ],
+    },
+    blocks: [
+      { id: "h-keep", type: "section-heading", title: "一、核心方法" },
+      { id: "p1", type: "prose", paragraphs: [[{ text: "方法说明" }]] },
+      {
+        id: "sd-keep",
+        type: "step-drill",
+        preserveInTeach: true,
+        title: "随堂微练",
+        steps: [
+          {
+            id: "s1",
+            prompt: "同比与环比怎么区分？",
+            options: [
+              { key: "A", text: "同比看上年同期，环比看上期" },
+              { key: "B", text: "都看上年同期" },
+            ],
+            answer: "A",
+            explanation: [[{ text: "正确区分。" }]],
+          },
+        ],
+      },
+      { id: "h-orphan-mid", type: "section-heading", title: "二、空壳示例标题" },
+      { id: "h-orphan-end", type: "section-heading", title: "三、只有隐藏CTA" },
+      {
+        id: "cta-next",
+        type: "cta-panel",
+        title: "下一讲",
+        content: [[{ text: "去下一讲" }]],
+        actions: [{ label: "下一讲", targetPageId: "zlx-c1-p2" }],
+      },
+      makeChoice("q-a", "例1", "某市 2024 年产值为 14286 亿元。", "A", "2024 联考"),
+      makeChoice("q-b", "例2", "另一省 2024 年零售额为 21543 亿元。", "B", "2024 国考"),
+      {
+        id: "ci-cross",
+        type: "calc-input",
+        prompt: "计算精确和：14286 + 21543",
+        answerValue: 35829,
+        tolerance: 1,
+        explanation: [[{ text: "两数来自不同题干，不应被判重。" }]],
+      },
+    ],
+  };
+
+  const ir = compileLessonIR(
+    {
+      page,
+      order: 1,
+      chapterTitle: "第一章",
+      groupTitle: null,
+      keypoints: [],
+    },
+    {
+      courseKey: "ziliaofenxi",
+      allCourseStems: ["某市 2024 年产值为 14286 亿元。", "另一省 2024 年零售额为 21543 亿元。"],
+    },
+  );
+
+  // step-drill 保留进 teachBlocks
+  assert.equal(ir.cleaning.removedStepDrill, 0);
+  assert.equal(
+    ir.teachBlocks.some((b) => b.type === "interactive-drill" && b.drillKind === "step-drill" && b.id === "sd-keep"),
+    true,
+  );
+
+  // calc-input 不因跨题数字碰撞被误杀
+  assert.equal(ir.cleaning.removedDuplicateCalcInput, 0);
+  assert.equal(ir.cleaning.convertedCalcInput, 1);
+
+  // 空壳标题被剔除，且 sectionNav 同步去掉悬空锚点
+  assert.equal(ir.teachBlocks.some((b) => b.id === "h-orphan-mid"), false);
+  assert.equal(ir.teachBlocks.some((b) => b.id === "h-orphan-end"), false);
+  assert.equal(ir.sectionNav?.some((n) => n.targetBlockId === "h-orphan-mid"), false);
+
+  // choice 与 numeric-estimate 分组隔离
+  assert.equal(ir.practiceGroups.length, 2);
+  assert.deepEqual(ir.practiceGroups[0]?.questionIds, ["q-a", "q-b"]);
+  assert.deepEqual(ir.practiceGroups[1]?.questionIds, ["ci-cross"]);
+});

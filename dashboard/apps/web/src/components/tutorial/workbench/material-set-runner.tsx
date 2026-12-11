@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock, Pause, Play, RotateCcw } from "lucide-react";
 import type { MaterialGroupIR, PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { Figure } from "@/components/tutorial/figure";
 import {
   HintHighlightProvider,
   HighlightedParagraph,
@@ -82,6 +83,10 @@ export function MaterialSetRunner({
 
   const matQuestionId = `mat:${materialGroup.id}`;
   const overTarget = elapsedSeconds > targetSeconds;
+  const showSlotScratchpad =
+    Boolean(materialGroup.layoutHint) ||
+    (materialGroup.slots !== undefined && materialGroup.slots > 0) ||
+    Boolean(materialGroup.groupNames && materialGroup.groupNames.length > 0);
 
   return (
     <div
@@ -185,13 +190,23 @@ export function MaterialSetRunner({
                   )}
                 />
               ) : null}
+
+              {materialGroup.stemMedia ? (
+                <Figure
+                  media={materialGroup.stemMedia}
+                  tutorialKey={courseKey}
+                  zoomable
+                />
+              ) : null}
             </div>
 
-            {/* 双层结构化槽位草稿 */}
-            <MaterialSlotScratchpad
-              materialGroup={materialGroup}
-              activeQuestionId={currentQuestion.id}
-            />
+            {/* 双层结构化槽位草稿（仅一拖五/队列/分组类显示，避免资料分析串味） */}
+            {showSlotScratchpad ? (
+              <MaterialSlotScratchpad
+                materialGroup={materialGroup}
+                activeQuestionId={currentQuestion.id}
+              />
+            ) : null}
           </section>
         </HintHighlightProvider>
       </aside>

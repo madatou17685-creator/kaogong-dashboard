@@ -398,6 +398,15 @@ const LESSON_C4_P1: ZlxLessonPlan = {
               "中西部 ÷ 东北 = 1.84 ÷ 0.30 ≈ 6.2 倍（且东北占比仅约 3%，比 1/30 还小）。",
               "回看 A、B：B 中黑色明显超过斜线的三分之一（仅约 2 倍关系），A 中斜线约为黑色的 6 倍 → 秒选 A。",
             ],
+            visual: {
+              kind: "calc-steps",
+              caption: "饼图两步秒杀（75% 基准线 + 小扇区倍数）",
+              items: [
+                { label: "75% 定位", expr: "7.75 / 9.89 > 7.42 / 9.89 (3/4) ⇒ 翘过 9 点钟线（排 C/D）", tone: "accent" },
+                { label: "单位对齐", expr: "中西部 1.84 万亿 vs 东北 2975.4 亿 = 0.30 万亿", tone: "default" },
+                { label: "倍数定音", expr: "1.84 ÷ 0.30 ≈ 6.2 倍 ⇒ 斜线约黑色 6 倍（选 A）", tone: "positive" },
+              ],
+            },
           },
         ],
         takeaway: "做饼状图题绝不要算完所有百分比再瞎比：第一步用 50% / 25% / 75% 基准线秒杀两项，第二步看两个小扇区的倍数关系即可稳准收尾。",
@@ -493,15 +502,15 @@ const LESSON_C4_P2: ZlxLessonPlan = {
     sectionNav: {
       title: "本讲导航",
       items: [
-        { id: "nav-c4p2-base", label: "4.2 基期比重与真题", targetBlockId: "c4p2-h1" },
+        { id: "nav-c4p2-base", label: "4.2.1 基期比重与真题", targetBlockId: "c4p2-h1" },
         { id: "nav-c4p2-plugin", label: "小P外挂：拉平增长率", targetBlockId: "c4p2-xp-accordion" },
-        { id: "nav-c4p2-skip", label: "4.3 隔级比重与真题", targetBlockId: "c4p2-h2" },
+        { id: "nav-c4p2-skip", label: "4.2.2 隔级比重与真题", targetBlockId: "c4p2-h2" },
       ],
     },
     blocks: [
       headingBlock(
         "c4p2-h1",
-        "4.2 单期比重之基期比重（含基期倍数与平均数）",
+        "4.2.1 单期比重之基期比重（含基期倍数与平均数）",
         "先用「以坑治坑」锁定方向，再用「等比放缩」或「数转分数」一击命中",
       ),
       formulaBlock("c4p2-base-formula", "基期比重 / 基期比值核心公式", [
@@ -724,7 +733,7 @@ const LESSON_C4_P2: ZlxLessonPlan = {
 
       headingBlock(
         "c4p2-h2",
-        "4.3 单期比重之隔级比重（例题 11～例题 13）",
+        "4.2.2 单期比重之隔级比重（例题 11～例题 13）",
         "理清「大集合 → 中集合 → 小集合」三层包含关系：小比大用乘，小比中用除",
       ),
       formulaBlock("c4p2-skip-formula", "隔级比重核心公式", [
@@ -873,6 +882,15 @@ const LESSON_C4_P2: ZlxLessonPlan = {
               "39.9 极其接近 40，317 极其接近 320，所以 39.9 / 31.7 ≈ 40 / 320 = 1/8（且分母 317 偏小约 1%，故结果比 1/8 略大 1%）。",
               "262 ÷ 8 = 32.75，上浮约 0.7% 即 32.98 ≈ 33.0 万亿元 → 秒选 C。",
             ],
+            visual: {
+              kind: "calc-steps",
+              caption: "隔级搭桥合写 + 1/8 近似约分",
+              items: [
+                { label: "合写搭桥", expr: "制造业 = 39.9 × (26.2% ÷ 31.7%) = (39.9/31.7) × 26.2", tone: "default" },
+                { label: "凑整约分", expr: "39.9 / 31.7 ≈ 40 / 320 = 1/8（略大 1%）", tone: "accent" },
+                { label: "微调定音", expr: "262 ÷ 8 = 32.75 → 略上浮得 32.98 ≈ 33.0（C）", tone: "positive" },
+              ],
+            },
           },
         ],
         takeaway: "隔级比重反求具体值时，把「先除后乘」合写在一个分式里，往往能像 39.9/31.7 ≈ 1/8 一样直接约分，省去两步大数乘除。",
@@ -923,16 +941,16 @@ const LESSON_C4_P3: ZlxLessonPlan = {
     sectionNav: {
       title: "本讲导航",
       items: [
-        { id: "nav-c4p3-rule", label: "4.4.1 趋势规律与演练", targetBlockId: "c4p3-h1" },
-        { id: "nav-c4p3-basic", label: "4.4.2 一般比重趋势", targetBlockId: "c4p3-h2" },
-        { id: "nav-c4p3-plus", label: "4.4.3 比重趋势多一步", targetBlockId: "c4p3-h3" },
-        { id: "nav-c4p3-rev", label: "4.4.4 比重趋势逆运用", targetBlockId: "c4p3-h4" },
+        { id: "nav-c4p3-rule", label: "4.3.1 趋势规律与演练", targetBlockId: "c4p3-h1" },
+        { id: "nav-c4p3-basic", label: "4.3.2 一般比重趋势", targetBlockId: "c4p3-h2" },
+        { id: "nav-c4p3-plus", label: "4.3.3 比重趋势多一步", targetBlockId: "c4p3-h3" },
+        { id: "nav-c4p3-rev", label: "4.3.4 比重趋势逆运用", targetBlockId: "c4p3-h4" },
       ],
     },
     blocks: [
       headingBlock(
         "c4p3-h1",
-        "4.4.1 比重趋势核心规律与正逆推演",
+        "4.3.1 比重趋势核心规律与正逆推演",
         "只要表达式能写成 A / B，所有升降判断都等价于比对分子增速 a 与分母增速 b",
       ),
       formulaBlock("c4p3-formula", "比重（比值）趋势三向判定法则", [
@@ -1006,7 +1024,7 @@ const LESSON_C4_P3: ZlxLessonPlan = {
 
       headingBlock(
         "c4p3-h2",
-        "4.4.2 一般比重趋势真题示例（例题 14～例题 16）",
+        "4.3.2 一般比重趋势真题示例（例题 14～例题 16）",
         "涵盖纯比重趋势计数、月度均价表防「合计行」陷阱，以及隐藏分式（亩产 = 产值/价格）",
       ),
 
@@ -1146,7 +1164,7 @@ const LESSON_C4_P3: ZlxLessonPlan = {
 
       headingBlock(
         "c4p3-h3",
-        "4.4.3「比重趋势多一步」真题示例（例题 17～例题 18）",
+        "4.3.3「比重趋势多一步」真题示例（例题 17～例题 18）",
         "已知现期比重与增速，反推基期比重范围——牢记「比重升、基期小；比重降、基期大」",
       ),
 
@@ -1228,7 +1246,7 @@ const LESSON_C4_P3: ZlxLessonPlan = {
 
       headingBlock(
         "c4p3-h4",
-        "4.4.4「比重趋势逆运用」真题示例（例题 19～例题 21）",
+        "4.3.4「比重趋势逆运用」真题示例（例题 19～例题 21）",
         "看到「比重上升/下降/持平」的现成结论，立即反向推出部分增速与整体增速的大小关系",
       ),
 
@@ -1374,6 +1392,15 @@ const LESSON_C4_P3: ZlxLessonPlan = {
               "西部：8.6% → 8.4%（降）⇒ r(西) < r(全国)。",
               "无需任何计算，直接得出 r(东) > r(中) > r(西)，最快东部、最慢西部 → 选 B。",
             ],
+            visual: {
+              kind: "calc-steps",
+              caption: "比重趋势逆运用：以全国增速 r 为中轴排三地",
+              items: [
+                { label: "东部", expr: "80.3% → 80.5%（上升）⇒ r(东) > r(全国)", tone: "positive" },
+                { label: "中部", expr: "11.1% → 11.1%（持平）⇒ r(中) = r(全国)", tone: "default" },
+                { label: "西部", expr: "8.6% → 8.4%（下降）⇒ r(西) < r(全国) ⇒ 选 B", tone: "negative" },
+              ],
+            },
           },
         ],
         takeaway: "当题干只给两期占比而不给任何增速时，第一时间想到「比重趋势逆运用」：以整体增速为中轴，升者快、平者等、降者慢。",
@@ -1424,15 +1451,15 @@ const LESSON_C4_P4: ZlxLessonPlan = {
     sectionNav: {
       title: "本讲导航",
       items: [
-        { id: "nav-c4p4-formula", label: "4.5.1 比重差公式与秒杀", targetBlockId: "c4p4-h1" },
-        { id: "nav-c4p4-examples", label: "4.5.2 比重差真题", targetBlockId: "c4p4-h2" },
-        { id: "nav-c4p4-ratio", label: "4.5.3 扩展：比值差", targetBlockId: "c4p4-h3" },
+        { id: "nav-c4p4-formula", label: "4.4.1 比重差公式与秒杀", targetBlockId: "c4p4-h1" },
+        { id: "nav-c4p4-examples", label: "4.4.2 比重差真题", targetBlockId: "c4p4-h2" },
+        { id: "nav-c4p4-ratio", label: "4.4.3 扩展：比值差", targetBlockId: "c4p4-h3" },
       ],
     },
     blocks: [
       headingBlock(
         "c4p4-h1",
-        "4.5.1 比重差公式与三步解题法",
+        "4.4.1 比重差公式与三步解题法",
         "两种等价形式融会贯通：标准式看结构，花生式配假设分配/415 极速精算",
       ),
       formulaBlock("c4p4-formula", "两期比重差（同构比值差）核心公式", [
@@ -1469,7 +1496,7 @@ const LESSON_C4_P4: ZlxLessonPlan = {
 
       headingBlock(
         "c4p4-h2",
-        "4.5.2 比重差真题示例（例题 22～例题 25）",
+        "4.4.2 比重差真题示例（例题 22～例题 25）",
         "前两题演示「判方向 + < |a-b|」5 秒秒杀，后两题演示「无法秒杀时如何用 A₀/B 极速精算」",
       ),
 
@@ -1638,6 +1665,15 @@ const LESSON_C4_P4: ZlxLessonPlan = {
               "增速差 = 99.9% - 88.1% = 11.8 个百分点。",
               "比重差 = (4165 / 10190) × 11.8% > 0.4 × 11.8% = 4.72%（精算 4.82%），严格大于 4.5 且远小于 7.3 → 秒选 C。",
             ],
+            visual: {
+              kind: "calc-steps",
+              caption: "花生比重差口诀：今年整体分之去年部分 × 增速差",
+              items: [
+                { label: "基期分子 A₀", expr: "8326 ÷ (1 + 99.9%) ≈ 8326 ÷ 2 = 4163", tone: "default" },
+                { label: "增速差", expr: "a - b = 99.9% - 88.1% = +11.8 个百分点", tone: "accent" },
+                { label: "区间锁死", expr: "(4163 / 10190) × 11.8% > 0.4 × 11.8% = 4.72% ⇒ 选 C", tone: "positive" },
+              ],
+            },
           },
         ],
         takeaway: "高增速题（a > 30%）中 (1+a) 对结果影响极大。默念「今年整体分之去年部分 × 增速差」，强制自己先把分子退回基期，永远不会漏除 (1+a)！",
@@ -1645,7 +1681,7 @@ const LESSON_C4_P4: ZlxLessonPlan = {
 
       headingBlock(
         "c4p4-h3",
-        "4.5.3 知识点扩展——比值差（平均数差与倍数差，例题 26～例题 27）",
+        "4.4.3 知识点扩展——比值差（平均数差与倍数差，例题 26～例题 27）",
         "一表厘清「比重差 vs 比值增长率 vs 比值差」，牢记比值差公式同构但不可直接秒杀",
       ),
       tableBlock(

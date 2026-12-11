@@ -16,6 +16,10 @@ import {
   verifyTutorial,
 } from "@kg/tutorial";
 import {
+  loadCourseManifestIR,
+  loadLessonIR,
+} from "@kg/tutorial/ir";
+import {
   validateArgumentSortBlock,
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
@@ -3306,171 +3310,12 @@ export const m15Group: CheckGroup = {
 };
 
 // ---------------------------------------------------------------------------
-// ZLX：资料分析内容增强（M42）
+// ZLX：资料分析（花生十三）源码与 IR 质量门禁
 // ---------------------------------------------------------------------------
-
-const ZLX_SHORT_ANALYSIS_CHARS = 80;
-
-interface ZlxPageContext {
-  pageId: string;
-  file: EnhancementFile;
-  /** 应用增强后的页面 */
-  page: RawPage;
-  /** 移除增强插入块后的基线（原始页面 + 补丁） */
-  base: RawPage;
-}
 
 interface ZlxManifest {
   counts?: TutorialCounts;
   hashes?: { pages?: string };
-}
-
-interface ZlxContext {
-  contentDir: string;
-  enhancementDir: string;
-  manifestPath: string;
-  manifest: ZlxManifest;
-  pageFiles: string[];
-  pages: Map<string, ZlxPageContext>;
-}
-
-let zlxCache: ZlxContext | null | undefined;
-
-function sha256Text(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-function loadZlxContext(): ZlxContext | null {
-  if (zlxCache !== undefined) return zlxCache;
-  const definition = getTutorialDefinition("ziliaofenxi");
-  if (!definition) {
-    throw new Error("registry 里没有 ziliaofenxi");
-  }
-  const contentDir = tutorialContentDir(definition);
-  const manifestPath = path.join(contentDir, "manifest.json");
-  const enhancementDir = path.join(
-    DASHBOARD_ROOT,
-    "content-enhancements",
-    "ziliaofenxi",
-  );
-  if (
-    !existsSync(path.join(contentDir, "outline.json")) ||
-    !existsSync(manifestPath) ||
-    !existsSync(enhancementDir)
-  ) {
-    zlxCache = null;
-    return null;
-  }
-  const files = readEnhancementFiles(enhancementDir);
-  if (files.size === 0) {
-    zlxCache = null;
-    return null;
-  }
-  const pages = new Map<string, ZlxPageContext>();
-  for (const [pageId, file] of files) {
-    const pagePath = path.join(contentDir, "pages", `${pageId}.json`);
-    if (!existsSync(pagePath)) {
-      throw new Error(`${pageId}: 页面文件不存在（${pagePath}）`);
-    }
-    const current = readJsonFile(pagePath) as RawPage;
-    const base = stripEnhancementsFromPage(current, file);
-    const page = applyEnhancementsToPage(base, file);
-    pages.set(pageId, { pageId, file, page, base });
-  }
-  const pageFiles = readdirSync(path.join(contentDir, "pages"))
-    .filter((name) => name.endsWith(".json"))
-    .sort();
-  const manifest = readJsonFile(manifestPath) as ZlxManifest;
-  zlxCache = {
-    contentDir,
-    enhancementDir,
-    manifestPath,
-    manifest,
-    pageFiles,
-    pages,
-  };
-  return zlxCache;
-}
-
-function zlxRun(
-  fn: (ctx: ZlxContext) => CheckResult,
-): Promise<CheckResult> {
-  return Promise.resolve().then(() => {
-    try {
-      const ctx = loadZlxContext();
-      if (!ctx) {
-        return {
-          ok: true,
-          skipped: true,
-          detail:
-            "skip: 资料分析增强层不存在（先运行 npm run tutorial:enhance -- --tutorial ziliaofenxi）",
-        };
-      }
-      return fn(ctx);
-    } catch (error) {
-      return {
-        ok: false,
-        detail: `增强层读取失败：${error instanceof Error ? error.message : String(error)}`,
-        repro: "npm run tutorial:enhance -- --tutorial ziliaofenxi --check",
-      };
-    }
-  });
-}
-
-const PAGE_TEXT_KEYS = new Set([
-  "text",
-  "content",
-  "title",
-  "subtitle",
-  "stem",
-  "caption",
-  "label",
-  "description",
-  "prompt",
-  "summary",
-  "note",
-  "columns",
-  "rows",
-  "headerRows",
-]);
-
-const PAGE_TEXT_SKIP_KEYS = new Set([
-  "style",
-  "tone",
-  "type",
-  "variant",
-  "sourceKind",
-  "noteTone",
-]);
-
-function collectPageText(
-  value: unknown,
-  key: string | null,
-  out: string[],
-): void {
-  if (typeof value === "string") {
-    if (key === null || PAGE_TEXT_KEYS.has(key)) out.push(value);
-    return;
-  }
-  if (Array.isArray(value)) {
-    for (const item of value) collectPageText(item, key, out);
-    return;
-  }
-  if (typeof value !== "object" || value === null) return;
-  for (const [childKey, child] of Object.entries(value)) {
-    if (PAGE_TEXT_SKIP_KEYS.has(childKey)) continue;
-    collectPageText(child, childKey, out);
-  }
-}
-
-function plainPageText(page: RawPage): string {
-  const parts: string[] = [];
-  collectPageText(page, null, parts);
-  return parts.join("").replace(/\s+/gu, "");
-}
-
-function quotePlainText(value: unknown): string {
-  return richTextToPlain(value).replace(/\s+/gu, "");
 }
 
 function hasOptionNote(option: { note?: unknown }): boolean {
@@ -3480,14 +3325,10 @@ function hasOptionNote(option: { note?: unknown }): boolean {
 }
 
 function zlxAuthoredBlocks(page: RawPage): {
-  compares: RawSourceCompareBlock[];
   drills: RawStepDrillBlock[];
   calcs: RawCalcInputBlock[];
 } {
   return {
-    compares: page.blocks.filter(
-      (block) => block.type === "source-compare",
-    ) as RawSourceCompareBlock[],
     drills: page.blocks.filter(
       (block) => block.type === "step-drill",
     ) as RawStepDrillBlock[],
@@ -3522,7 +3363,7 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
   checks: [
     {
       id: "ZLX-01",
-      name: "28 讲源码结构完整且页内 block id 唯一",
+      name: "28 讲源码结构完整、block id 唯一且小节编号无错位",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
         const problems: string[] = [];
@@ -3533,20 +3374,32 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
           if (new Set(ids).size !== ids.length) {
             problems.push(`${page.id}: 存在重复 block id`);
           }
+          const secMatch = /^(\d+\.\d+)\s/u.exec(page.title);
+          const expectedSec = secMatch?.[1] ?? null;
+          if (expectedSec) {
+            for (const block of page.blocks) {
+              if (!isBlockOfType(block, "section-heading")) continue;
+              const hm = /(?:^|\s)(\d+\.\d+)(?:\.\d+)?/u.exec(block.title);
+              if (hm && hm[1] !== expectedSec && !block.title.includes("第")) {
+                problems.push(`${page.id}#${block.id}: 编号 ${hm[1]} ≠ ${expectedSec}`);
+              }
+            }
+          }
         }
         if (pages.length !== 28) {
           problems.push(`期望 28 页，实际 ${pages.length} 页`);
         }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${pages.length} 页 / ${totalBlocks} 块结构完整` };
+          : { ok: true, detail: `${pages.length} 页 / ${totalBlocks} 块结构完整且编号零错位` };
       },
     },
     {
       id: "ZLX-02",
-      name: "sectionNav 目标全部命中",
+      name: "sectionNav 目标全部命中且 IR 零孤立空壳标题",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
+        const irManifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
         const problems: string[] = [];
         let items = 0;
         for (const page of pages) {
@@ -3558,20 +3411,40 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
+        if (!irManifest) {
+          problems.push("缺少 ziliaofenxi IR manifest");
+        } else {
+          for (const summary of irManifest.lessons) {
+            const lessonIr = loadLessonIR("ziliaofenxi", summary.lessonId, DASHBOARD_ROOT);
+            if (!lessonIr) {
+              problems.push(`缺少 IR: ${summary.lessonId}`);
+              continue;
+            }
+            const tbs = lessonIr.teachBlocks;
+            for (let i = 0; i < tbs.length; i += 1) {
+              const cur = tbs[i]!;
+              const next = tbs[i + 1];
+              if (cur.type === "heading" && (!next || next.type === "heading")) {
+                problems.push(`${summary.lessonId}#${cur.id}: IR 存在孤立空壳标题`);
+              }
+            }
+          }
+        }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${items} 个导航目标全部命中` };
+          : { ok: true, detail: `${items} 个导航目标全部命中，28 讲 IR 零孤立标题` };
       },
     },
     {
       id: "ZLX-03",
-      name: "真题例题与 100% 选项逐项诊断覆盖",
+      name: "题量、逐项诊断、短板补强课节与成套 materialGroup 达标",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
         let totalQ = 0;
         let realQ = 0;
         let notedQ = 0;
         const problems: string[] = [];
+        const byPage = new Map<string, RawPage>(pages.map((p) => [p.id, p]));
         for (const page of pages) {
           const qs = page.blocks.filter((b) => isBlockOfType(b, "example-reveal"));
           for (const q of qs) {
@@ -3585,19 +3458,39 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
-        if (realQ < 155) {
-          problems.push(`真题数 ${realQ} < 155`);
+        if (realQ < 155) problems.push(`真题数 ${realQ} < 155`);
+        const countChoice = (id: string) =>
+          (byPage.get(id)?.blocks ?? []).filter((b) => isBlockOfType(b, "example-reveal")).length;
+        const countGroups = (id: string) =>
+          new Set(
+            (byPage.get(id)?.blocks ?? [])
+              .filter((b) => isBlockOfType(b, "example-reveal") && Boolean(b.materialGroup))
+              .map((b) => (isBlockOfType(b, "example-reveal") ? b.materialGroup?.id : "")),
+          ).size;
+
+        if (countChoice("zlx-c1-p1") < 5 || countGroups("zlx-c1-p1") < 1) {
+          problems.push("zlx-c1-p1 需包含 5 题且启用 materialGroup");
+        }
+        if (countChoice("zlx-c1-p2") < 5) {
+          problems.push(`zlx-c1-p2 仅 ${countChoice("zlx-c1-p2")} 题，期望 ≥5 题`);
+        }
+        if (countChoice("zlx-c7-p1") < 9) {
+          problems.push(`zlx-c7-p1 仅 ${countChoice("zlx-c7-p1")} 题，期望 ≥9 题`);
+        }
+        if (countChoice("zlx-c8-p1") < 10 || countGroups("zlx-c8-p1") < 2) {
+          problems.push("zlx-c8-p1 需包含 ≥10 题与 ≥2 套综合分析 materialGroup");
         }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${totalQ} 题（真题 ${realQ}）/ ${notedQ}/${totalQ} 完整逐项诊断` };
+          : { ok: true, detail: `${totalQ} 题（真题 ${realQ}）/ ${notedQ}/${totalQ} 完整诊断 / 短板与成套实战就绪` };
       },
     },
     {
       id: "ZLX-04",
-      name: "step-drill 结构 / 答案 / 解析合法",
+      name: "9 个 step-drill 合法且全部保留在 IR 正文",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
+        const irManifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
         const problems: string[] = [];
         let drills = 0;
         for (const page of pages) {
@@ -3608,17 +3501,32 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
-        if (drills < 7) problems.push(`分步推演仅 ${drills} 组，期望 ≥7 组`);
+        if (drills < 9) problems.push(`分步推演仅 ${drills} 组，期望 ≥9 组`);
+        if (!irManifest) {
+          problems.push("缺少 ziliaofenxi IR manifest");
+        } else {
+          if (irManifest.totals.removedStepDrill !== 0) {
+            problems.push(`IR 仍删掉了 ${irManifest.totals.removedStepDrill} 个 step-drill`);
+          }
+          const irDrills = irManifest.lessons.reduce((sum, l) => {
+            const ir = loadLessonIR("ziliaofenxi", l.lessonId, DASHBOARD_ROOT);
+            return sum + (ir?.teachBlocks.filter((b) => b.type === "interactive-drill" && b.drillKind === "step-drill").length ?? 0);
+          }, 0);
+          if (irDrills !== drills) {
+            problems.push(`IR teachBlocks 中 step-drill=${irDrills}，源码=${drills}`);
+          }
+        }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${drills} 组分步推演合法` };
+          : { ok: true, detail: `${drills} 组 step-drill 合法且 100% 保留进 IR` };
       },
     },
     {
       id: "ZLX-05",
-      name: "calc-input 数值 / 容差 / 解析合法",
+      name: "55 个 calc-input 合法且零误杀全部进入 IR 题池",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
+        const irManifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
         const problems: string[] = [];
         let calcs = 0;
         for (const page of pages) {
@@ -3629,33 +3537,73 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
-        if (calcs < 45) problems.push(`估算填空仅 ${calcs} 道，期望 ≥45 道`);
+        if (calcs < 55) problems.push(`估算填空仅 ${calcs} 道，期望 ≥55 道`);
+        if (!irManifest) {
+          problems.push("缺少 ziliaofenxi IR manifest");
+        } else {
+          if (irManifest.totals.removedDuplicateCalcInput !== 0) {
+            problems.push(`IR 误删 ${irManifest.totals.removedDuplicateCalcInput} 道 calc-input`);
+          }
+          if (irManifest.totals.convertedCalcInput < 55) {
+            problems.push(`IR convertedCalcInput=${irManifest.totals.convertedCalcInput} < 55`);
+          }
+        }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${calcs} 道估算填空合法` };
+          : { ok: true, detail: `${calcs} 道估算填空全部无误杀进入 IR` };
       },
     },
     {
       id: "ZLX-06",
-      name: "小P外挂与原生 SVG/统计图资产完备",
+      name: "全量 worked-example 带可视化图解 + 零冗余资产 + /suansuan 联动",
       run: async () => {
         const { pages, contentDir } = loadZlxBuiltPages();
         const assetFiles = readdirSync(path.join(contentDir, "assets"));
         const svgCount = assetFiles.filter((f) => f.endsWith(".svg")).length;
         const chartCount = assetFiles.filter((f) => !f.endsWith(".svg")).length;
+        const chartSrcDir = path.join(DASHBOARD_ROOT, "packages", "tutorial", "src", "ziliaofenxi", "chart-assets");
+        const chartSrcFiles = readdirSync(chartSrcDir);
         const accordions = pages.flatMap((p) =>
           p.blocks.filter((b) => isBlockOfType(b, "accordion")),
         );
         const hasXpPlugin = accordions.some((a) =>
           richTextToPlain(a).includes("小P"),
         );
+        const workedExamples = pages.flatMap((p) =>
+          p.blocks
+            .filter((b) => isBlockOfType(b, "worked-example"))
+            .map((b) => ({ pageId: p.id, block: b })),
+        );
+        const plainWe = workedExamples.filter(
+          (w) => isBlockOfType(w.block, "worked-example") && !w.block.steps.some((s) => Boolean(s.visual)),
+        );
+        const suansuanCtas = pages
+          .flatMap((p) => p.blocks)
+          .filter(
+            (b) =>
+              isBlockOfType(b, "cta-panel") &&
+              b.actions.some((a) => Boolean(a.href?.startsWith("/suansuan"))),
+          ).length;
+
         const problems: string[] = [];
-        if (svgCount < 8) problems.push(`原生 SVG 图 ${svgCount} < 8`);
+        if (svgCount < 11) problems.push(`原生 SVG 图 ${svgCount} < 11`);
         if (chartCount < 35) problems.push(`统计图资产 ${chartCount} < 35`);
+        if (chartSrcFiles.length !== chartCount) {
+          problems.push(`chart-assets 源文件数(${chartSrcFiles.length})与产物数(${chartCount})不一致，存在冗余未引用资产`);
+        }
         if (!hasXpPlugin) problems.push("缺少小P场景化外挂折叠块");
+        if (plainWe.length > 0) {
+          problems.push(`${plainWe.length} 个 worked-example 缺少 visual 图解`);
+        }
+        if (suansuanCtas < 8) {
+          problems.push(`/suansuan 直达联动 CTA 仅 ${suansuanCtas} 处，期望 ≥8 处`);
+        }
         return problems.length > 0
           ? { ok: false, detail: problems.join("；") }
-          : { ok: true, detail: `${svgCount} 张 SVG 方法图 + ${chartCount} 张真题统计图 + 小P场景化外挂就绪` };
+          : {
+              ok: true,
+              detail: `${workedExamples.length} 个精讲全带图解 · ${svgCount} SVG + ${chartCount} 统计图零冗余 · ${suansuanCtas} 处 /suansuan 联动`,
+            };
       },
     },
     {
@@ -3681,7 +3629,7 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
           ? {
               ok: false,
               detail: problems.slice(0, 8).join("；"),
-              repro: "npm run tutorial:build -- --tutorial ziliaofenxi --all",
+              repro: "npm run tutorial:build:ziliaofenxi",
             }
           : {
               ok: true,

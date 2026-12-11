@@ -307,7 +307,8 @@ export interface RawMediaBlock extends RawBlockBase, RawMedia {
 
 export interface RawCtaAction {
   label: string;
-  targetPageId: string;
+  targetPageId?: string;
+  href?: string;
 }
 
 export interface RawCtaPanelBlock extends RawBlockBase {
@@ -478,6 +479,7 @@ export interface RawMaterialGroup {
   title: string;
   stem: string | RawRichParagraph;
   stemTable?: RawTableData;
+  stemMedia?: RawMedia;
   questionIndex: number;
   totalInGroup: number;
   targetSeconds?: number;
@@ -656,6 +658,8 @@ export interface RawStepDrillStep {
 /** 分步推演：把原稿的多问链条拆成逐步小问，逐步解锁 */
 export interface RawStepDrillBlock extends RawBlockBase {
   type: "step-drill";
+  /** 设为 true 时保留在「学方法」正文作为交互微练，不被 IR 清洗剔除 */
+  preserveInTeach?: boolean;
   title?: string;
   intro?: RawRichParagraphs;
   steps: RawStepDrillStep[];

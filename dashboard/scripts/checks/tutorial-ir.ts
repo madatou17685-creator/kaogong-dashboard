@@ -225,10 +225,10 @@ export const irGroup: CheckGroup = {
           removedSc += manifest.totals.removedSourceCompare;
           removedSd += manifest.totals.removedStepDrill;
         }
-        const ok = removedSc === 208 && removedSd >= 160;
+        const ok = removedSc === 208 && removedSd >= 156;
         return {
           ok,
-          detail: `removedSourceCompare=${removedSc}（期望 208），removedStepDrill=${removedSd}（期望 ≥160）`,
+          detail: `removedSourceCompare=${removedSc}（期望 208），removedStepDrill=${removedSd}（期望 ≥156）`,
         };
       },
     },

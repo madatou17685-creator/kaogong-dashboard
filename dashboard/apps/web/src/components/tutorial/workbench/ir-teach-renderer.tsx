@@ -18,6 +18,7 @@ import { MediaBlock } from "@/components/tutorial/blocks/media";
 import { MindMapBlock } from "@/components/tutorial/blocks/mind-map";
 import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
+import { StepDrillBlock } from "@/components/tutorial/blocks/step-drill";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { WorkedExampleBlock } from "@/components/tutorial/blocks/worked-example";
 import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
@@ -312,10 +313,20 @@ function TeachBlockItem({
       if (p.type === "material-highlight") {
         return <MaterialHighlightBlock block={p} />;
       }
+      if (p.type === "step-drill") {
+        return <StepDrillBlock block={p} />;
+      }
       if (p.type === "cta-panel") {
-        // 本节已有盲测练时，底部已有主行动按钮引导进盲测，避免正文内「进入下一节」与之抢流
-        if (hasPracticeQuestions) return null;
-        return <CtaPanelBlock block={p} tutorialKey={courseKey} />;
+        // 本节已有盲测练时，隐藏「进入下一节」避免抢流，但保留站内跨模块联动（如 /suansuan）
+        const hasCrossModuleHref = p.actions.some((a) => Boolean(a.href));
+        if (hasPracticeQuestions && !hasCrossModuleHref) return null;
+        return (
+          <CtaPanelBlock
+            block={p}
+            tutorialKey={courseKey}
+            onlyHrefActions={hasPracticeQuestions}
+          />
+        );
       }
       return null;
     }
@@ -339,7 +350,13 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
   const hasPracticeQuestions = lesson.practiceQuestions.length > 0;
   const visibleBlocks = hasPracticeQuestions
     ? lesson.teachBlocks.filter(
-        (b) => !(b.type === "interactive-drill" && b.drillKind === "cta-panel"),
+        (b) =>
+          !(
+            b.type === "interactive-drill" &&
+            b.drillKind === "cta-panel" &&
+            b.payload.type === "cta-panel" &&
+            !b.payload.actions.some((a) => Boolean(a.href))
+          ),
       )
     : lesson.teachBlocks;
 

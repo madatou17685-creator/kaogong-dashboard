@@ -169,7 +169,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         ),
         headingBlock(
           "c5-p1-h3",
-          "5.2 三排序问题（翘翘板居中原则）",
+          "5.1.2 三排序问题（翘翘板居中原则）",
           "把未知量转化为已知两数比较，全程无需复杂计算",
         ),
         keyPointBlock("c5-p1-sort-rules", "三排序两大秒杀等价转化", [
@@ -192,7 +192,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         ]),
         headingBlock(
           "c5-p1-h4",
-          "5.2.2 典型真题精练（例题 1 ～ 例题 4）",
+          "5.1.3 典型真题精练（例题 1 ～ 例题 4）",
           "覆盖表格累计增速、折线图累计增速、单月与月均、基期单月与月均四类考法",
         ),
         q({
@@ -495,7 +495,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
       blocks: [
         headingBlock(
           "c5-p2-h1",
-          "5.3.1 十字交叉法与线段反比模型",
+          "5.2.1 十字交叉法与线段反比模型",
           "分母是什么，十字交叉求出来的就是什么之比",
         ),
         proseBlock("c5-p2-intro", [
@@ -635,7 +635,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         }),
         headingBlock(
           "c5-p2-h4",
-          "5.3.2 典型真题精练（例题 5 ～ 例题 8）",
+          "5.2.2 典型真题精练（例题 5 ～ 例题 8）",
           "四道真题依次覆盖：人数之比、群体占比、具体人数、基期倍数",
         ),
         q({
@@ -879,7 +879,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
       blocks: [
         headingBlock(
           "c5-p3-h1",
-          "5.4.1 常见考法与「先定性、后定量」思路",
+          "5.3.1 常见考法与「先定性、后定量」思路",
           "定性排除 + 线段反比 + 误差修正，三层递进通吃一切第三 R 真题",
         ),
         flowBlock("c5-p3-flow", "已知二 R 和量之比求第三 R 四步决策流", [
@@ -964,7 +964,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         }),
         headingBlock(
           "c5-p3-h3",
-          "5.4.2 定性分析真题精练（例题 9 ～ 例题 13）",
+          "5.3.2 定性分析真题精练（例题 9 ～ 例题 13）",
           "体验「居中偏大」如何在考场 10 秒内秒杀国省考真题，同时识破基期反转陷阱",
         ),
         q({
@@ -1213,7 +1213,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         }),
         headingBlock(
           "c5-p3-h4",
-          "5.4.3 定量计算真题精练（例题 14 ～ 例题 17）",
+          "5.3.3 定量计算真题精练（例题 14 ～ 例题 17）",
           "攻克顺差变式、季度拆月、极近选项误差修正以及二次盐水联用",
         ),
         q({

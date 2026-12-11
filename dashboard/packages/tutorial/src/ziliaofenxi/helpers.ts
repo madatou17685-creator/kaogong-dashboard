@@ -13,6 +13,7 @@ import type {
   RawFlowBlock,
   RawFormulaBlock,
   RawKeyPointBlock,
+  RawMaterialGroup,
   RawMedia,
   RawMediaBlock,
   RawMindMapBlock,
@@ -54,6 +55,7 @@ export interface QuestionSpec {
   stem: string;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;
+  materialGroup?: RawMaterialGroup;
   recognitionCategoryKey?: string;
   options: ZlxOptionSpec[];
   answer: "A" | "B" | "C" | "D";
@@ -80,6 +82,7 @@ export function q(spec: QuestionSpec): RawExampleRevealBlock {
     stem: spec.stem,
     ...(spec.stemTable ? { stemTable: spec.stemTable } : {}),
     ...(spec.stemMedia ? { stemMedia: spec.stemMedia } : {}),
+    ...(spec.materialGroup ? { materialGroup: spec.materialGroup } : {}),
     ...(spec.recognitionCategoryKey
       ? { recognitionCategoryKey: spec.recognitionCategoryKey }
       : {}),
@@ -413,6 +416,7 @@ export function stepDrillBlock(
   return {
     id,
     type: "step-drill",
+    preserveInTeach: true,
     title: spec.title,
     ...(spec.intro ? { intro: ps(...spec.intro) } : {}),
     steps: mappedSteps,
@@ -511,7 +515,7 @@ export function ctaNextLesson(
   id: string,
   title: string,
   description: string,
-  actions: ReadonlyArray<{ label: string; targetPageId: string }>,
+  actions: ReadonlyArray<{ label: string; targetPageId?: string; href?: string }>,
 ): RawCtaPanelBlock {
   return {
     id,
@@ -519,6 +523,51 @@ export function ctaNextLesson(
     title,
     content: [p(description)],
     actions: [...actions],
+  };
+}
+
+export type SuansuanDrillType =
+  | "sum"
+  | "subtract"
+  | "multiply"
+  | "divide"
+  | "compare"
+  | "assume";
+
+export function suansuanCtaBlock(
+  id: string,
+  title: string,
+  description: string,
+  drills: ReadonlyArray<{
+    label: string;
+    type?: SuansuanDrillType;
+    practiceMode?: "practice" | "timed";
+    count?: number;
+    href?: string;
+  }>,
+): RawCtaPanelBlock {
+  return {
+    id,
+    type: "cta-panel",
+    title,
+    content: [p(description)],
+    actions: drills.map((d) => {
+      if (d.href) {
+        return { label: d.label, href: d.href };
+      }
+      const params = new URLSearchParams({
+        mode: "type",
+        practice: d.practiceMode ?? "practice",
+        cohort: "mixed",
+        type: d.type ?? "assume",
+        count: String(d.count ?? 10),
+        seed: "zlx",
+      });
+      return {
+        label: d.label,
+        href: `/suansuan/drill?${params.toString()}`,
+      };
+    }),
   };
 }
 
@@ -608,4 +657,4 @@ export interface ZlxLessonPlan {
   page: RawPage;
 }
 
-export type { RawBlock, RawMedia, RawPage, RawTableData };
+export type { RawBlock, RawMaterialGroup, RawMedia, RawPage, RawTableData };

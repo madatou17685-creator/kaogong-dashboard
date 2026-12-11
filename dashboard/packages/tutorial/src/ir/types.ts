@@ -19,6 +19,7 @@ import type {
   RawQuestionHintTerms,
   RawRichParagraph,
   RawRichParagraphs,
+  RawStepDrillBlock,
   RawSudokuSpec,
   RawTableData,
   RawWorkedExampleStep,
@@ -126,6 +127,7 @@ export type TeachInteractivePayloadIR =
   | RawArgumentStructureBlock
   | RawArgumentSortBlock
   | RawMaterialHighlightBlock
+  | RawStepDrillBlock
   | RawCtaPanelBlock;
 
 export interface TeachInteractiveDrillBlockIR extends TeachBlockBaseIR {
@@ -134,6 +136,7 @@ export interface TeachInteractiveDrillBlockIR extends TeachBlockBaseIR {
     | "argument-structure"
     | "argument-sort"
     | "material-highlight"
+    | "step-drill"
     | "cta-panel";
   payload: TeachInteractivePayloadIR;
 }
@@ -144,6 +147,7 @@ export interface WorkedExampleQuestionSnapshotIR {
   materialTitle?: string;
   materialStem?: string | RawRichParagraph;
   materialStemTable?: RawTableData;
+  materialStemMedia?: RawMedia;
   stem: string | RawRichParagraph;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;

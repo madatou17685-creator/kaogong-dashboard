@@ -93,14 +93,18 @@ function isDuplicateCalcInput(
   if (nums.length === 0) return false;
 
   const minOverlap = Math.min(2, nums.length);
-  const countMatches = (stems: readonly string[]): number => {
-    const joined = stems.join("\n");
-    return nums.filter((token) => joined.includes(token)).length;
-  };
+  const matchesSingleStem = (
+    stems: readonly string[],
+    threshold: number,
+  ): boolean =>
+    stems.some(
+      (stem) => nums.filter((token) => stem.includes(token)).length >= threshold,
+    );
 
-  if (countMatches(samePageStems) >= minOverlap) return true;
-  // 跨页复用完全相同的数值题干也视为重复题（如 c9 / c1 相互挪用）
-  return nums.length >= 2 && countMatches(allCourseStems) >= minOverlap;
+  if (matchesSingleStem(samePageStems, minOverlap)) return true;
+  // 跨页复用同一道真题（同一题干至少命中 3 个以上相同数值）才视为重复题，避免整百分数跨章误撞
+  const crossThreshold = nums.length >= 3 ? 3 : 2;
+  return nums.length >= 2 && matchesSingleStem(allCourseStems, crossThreshold);
 }
 
 function hasSecondarySource(block: RawSourceCompareBlock): boolean {
@@ -335,12 +339,52 @@ function sanitizeTeachNode<T>(value: T, fieldKey?: string): T {
   return value;
 }
 
-function buildPracticeGroups(
+function chunkLinearQuestions(
   questions: readonly PracticeQuestionIR[],
-): { groups: PracticeGroupIR[]; splitCount: number } {
-  if (questions.length === 0) {
-    return { groups: [], splitCount: 0 };
+  singleTitle: string,
+  multiPrefix: string,
+  idPrefix: string,
+  firstKind: "core" | "extended",
+): PracticeGroupIR[] {
+  if (questions.length === 0) return [];
+  if (questions.length <= 8) {
+    return [
+      {
+        id: idPrefix === "core" ? "core" : idPrefix,
+        title: `${singleTitle}（${questions.length} 题）`,
+        kind: firstKind,
+        questionIds: questions.map((q) => q.id),
+      },
+    ];
   }
+
+  const targetSize = 6;
+  const chunks: PracticeQuestionIR[][] = [];
+  for (let i = 0; i < questions.length; i += targetSize) {
+    chunks.push(questions.slice(i, i + targetSize));
+  }
+  if (chunks.length >= 2) {
+    const last = chunks[chunks.length - 1]!;
+    const prev = chunks[chunks.length - 2]!;
+    if (last.length <= 2 && prev.length + last.length <= 8) {
+      prev.push(...last);
+      chunks.pop();
+    }
+  }
+
+  return chunks.map((chunk, idx) => ({
+    id: idx === 0 && idPrefix === "core" ? "core" : `${idPrefix}-${idx + 1}`,
+    title: `${multiPrefix} · 第 ${idx + 1} 组（${chunk.length} 题）`,
+    kind: idx === 0 ? firstKind : "extended",
+    questionIds: chunk.map((q) => q.id),
+  }));
+}
+
+function buildChoiceGroups(
+  questions: readonly PracticeQuestionIR[],
+  hasMixedWarmup: boolean,
+): PracticeGroupIR[] {
+  if (questions.length === 0) return [];
 
   const hasMaterialGroups = questions.some((q) => Boolean(q.materialGroup));
   if (hasMaterialGroups) {
@@ -359,16 +403,13 @@ function buildPracticeGroups(
       }
     }
 
-    // 全节均为材料题组时，严格按套题切分（1 套 1 组），绝不跨套撕裂
+    // 全为材料题组时，严格按套题切分（1 套 1 组），绝不跨套撕裂
     if (units.every((u) => u.materialGroup !== null)) {
-      const groups: PracticeGroupIR[] = units.map((unit, idx) => {
+      return units.map((unit, idx) => {
         const mg = unit.materialGroup!;
         return {
           id: idx === 0 ? "core" : `set-${idx + 1}`,
-          title:
-            units.length === 1
-              ? `${mg.title}（${unit.questions.length} 问）`
-              : `${mg.title}（${unit.questions.length} 问）`,
+          title: `${mg.title}（${unit.questions.length} 问）`,
           kind: idx === 0 ? "core" : "extended",
           questionIds: unit.questions.map((q) => q.id),
           materialGroupId: mg.id,
@@ -377,113 +418,144 @@ function buildPracticeGroups(
             : {}),
         };
       });
-      return { groups, splitCount: groups.length > 1 ? groups.length : 0 };
     }
 
-    // 单题与材料题混排：若总数 <=8 直接成 1 组，否则按原子单元装箱（<=8 题/组，绝不撕裂同材料题组）
-    if (questions.length <= 8) {
-      return {
-        groups: [
-          {
-            id: "core",
-            title: `本节盲测精练（${questions.length} 题）`,
-            kind: "core",
-            questionIds: questions.map((q) => q.id),
-          },
-        ],
-        splitCount: 0,
-      };
-    }
+    // 散题与材料题组混排：每个材料题组保持独立原子单元，绝不与散题混装丢失分屏体验
+    const groups: PracticeGroupIR[] = [];
+    let looseBuffer: PracticeQuestionIR[] = [];
+    const flushLoose = (): void => {
+      if (looseBuffer.length === 0) return;
+      const startIdx = groups.length;
+      const looseGroups = chunkLinearQuestions(
+        looseBuffer,
+        hasMixedWarmup ? "真题与精编实战" : "本节盲测精练",
+        hasMixedWarmup ? "真题与精编实战" : "核心精练",
+        startIdx === 0 ? "core" : `loose-${startIdx + 1}`,
+        startIdx === 0 ? "core" : "extended",
+      );
+      groups.push(...looseGroups);
+      looseBuffer = [];
+    };
 
-    const packed: AtomicUnit[][] = [];
-    let current: AtomicUnit[] = [];
-    let currentSize = 0;
     for (const unit of units) {
-      if (current.length > 0 && currentSize + unit.questions.length > 8) {
-        packed.push(current);
-        current = [];
-        currentSize = 0;
+      if (unit.materialGroup) {
+        flushLoose();
+        const mg = unit.materialGroup;
+        const idx = groups.length;
+        groups.push({
+          id: idx === 0 ? "core" : `set-${idx + 1}`,
+          title: `${mg.title}（${unit.questions.length} 问）`,
+          kind: idx === 0 ? "core" : "extended",
+          questionIds: unit.questions.map((q) => q.id),
+          materialGroupId: mg.id,
+          ...(mg.targetSeconds !== undefined
+            ? { targetSeconds: mg.targetSeconds }
+            : {}),
+        });
+      } else {
+        looseBuffer.push(...unit.questions);
       }
-      current.push(unit);
-      currentSize += unit.questions.length;
     }
-    if (current.length > 0) packed.push(current);
-
-    const groups: PracticeGroupIR[] = packed.map((chunkUnits, idx) => {
-      const flat = chunkUnits.flatMap((u) => u.questions);
-      const singleMg =
-        chunkUnits.length === 1 ? chunkUnits[0]!.materialGroup : null;
-      return {
-        id: idx === 0 ? "core" : `ext-${idx + 1}`,
-        title: singleMg
-          ? `${singleMg.title}（${flat.length} 问）`
-          : idx === 0
-            ? `核心精练 · 第 1 组（${flat.length} 题）`
-            : `进阶题组 ${idx + 1}（${flat.length} 题）`,
-        kind: idx === 0 ? "core" : "extended",
-        questionIds: flat.map((q) => q.id),
-        ...(singleMg
-          ? {
-              materialGroupId: singleMg.id,
-              ...(singleMg.targetSeconds !== undefined
-                ? { targetSeconds: singleMg.targetSeconds }
-                : {}),
-            }
-          : {}),
-      };
-    });
-    return { groups, splitCount: groups.length > 1 ? groups.length : 0 };
+    flushLoose();
+    return groups;
   }
 
-  // 每组严格控制在 <=8 题；超过 8 题按 6 题/组拆分（尾巴 <=2 合并进上一组）
-  if (questions.length <= 8) {
+  return chunkLinearQuestions(
+    questions,
+    hasMixedWarmup ? "真题与精编实战" : "本节盲测精练",
+    hasMixedWarmup ? "真题与精编实战" : "核心精练",
+    "core",
+    "core",
+  );
+}
+
+function buildPracticeGroups(
+  questions: readonly PracticeQuestionIR[],
+): { groups: PracticeGroupIR[]; splitCount: number } {
+  if (questions.length === 0) {
+    return { groups: [], splitCount: 0 };
+  }
+
+  const choiceQs = questions.filter((q) => q.kind === "choice");
+  const calcQs = questions.filter((q) => q.kind === "numeric-estimate");
+
+  if (choiceQs.length > 0 && calcQs.length > 0) {
+    const choiceGroups = buildChoiceGroups(choiceQs, true);
+    const calcGroups = chunkLinearQuestions(
+      calcQs,
+      "速算热身",
+      "速算热身",
+      "warmup",
+      "extended",
+    );
+    const groups = [...choiceGroups, ...calcGroups];
     return {
-      groups: [
-        {
-          id: "core",
-          title: `本节盲测精练（${questions.length} 题）`,
-          kind: "core",
-          questionIds: questions.map((q) => q.id),
-        },
-      ],
-      splitCount: 0,
+      groups,
+      splitCount: groups.length > 1 ? groups.length : 0,
     };
   }
 
-  const targetSize = 6;
-  const chunks: PracticeQuestionIR[][] = [];
-  for (let i = 0; i < questions.length; i += targetSize) {
-    chunks.push(questions.slice(i, i + targetSize));
-  }
-  // 尾巴只有 1–2 题时合并到上一组（最多 8 题），避免出现 1 题碎片组
-  if (chunks.length >= 2) {
-    const last = chunks[chunks.length - 1]!;
-    const prev = chunks[chunks.length - 2]!;
-    if (last.length <= 2 && prev.length + last.length <= 8) {
-      prev.push(...last);
-      chunks.pop();
-    }
+  if (calcQs.length > 0 && choiceQs.length === 0) {
+    const groups = chunkLinearQuestions(
+      calcQs,
+      "速算热身",
+      "速算热身",
+      "core",
+      "core",
+    );
+    return {
+      groups,
+      splitCount: groups.length > 1 ? groups.length : 0,
+    };
   }
 
-  const groups: PracticeGroupIR[] = chunks.map((chunk, idx) => ({
-    id: idx === 0 ? "core" : `ext-${idx + 1}`,
-    title:
-      idx === 0
-        ? `核心精练 · 第 1 组（${chunk.length} 题）`
-        : `进阶题组 ${idx + 1}（${chunk.length} 题）`,
-    kind: idx === 0 ? "core" : "extended",
-    questionIds: chunk.map((q) => q.id),
-  }));
-
-  return { groups, splitCount: groups.length };
+  const groups = buildChoiceGroups(choiceQs, false);
+  return {
+    groups,
+    splitCount: groups.length > 1 ? groups.length : 0,
+  };
 }
 
-function trimTrailingOrphanHeadings(blocks: TeachBlockIR[]): TeachBlockIR[] {
-  const result = [...blocks];
-  while (result.length > 0 && result[result.length - 1]!.type === "heading") {
-    result.pop();
+function isHiddenCtaBlock(
+  block: TeachBlockIR,
+  hasPracticeQuestions: boolean,
+): boolean {
+  if (!hasPracticeQuestions) return false;
+  if (block.type !== "interactive-drill" || block.drillKind !== "cta-panel") {
+    return false;
   }
-  return result;
+  const payload = block.payload;
+  if (payload.type !== "cta-panel") return false;
+  return !payload.actions.some((a) => Boolean(a.href));
+}
+
+function stripOrphanHeadings(
+  blocks: readonly TeachBlockIR[],
+  hasPracticeQuestions: boolean,
+): TeachBlockIR[] {
+  let current = [...blocks];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const next: TeachBlockIR[] = [];
+    for (let i = 0; i < current.length; i += 1) {
+      const b = current[i]!;
+      if (b.type === "heading") {
+        let j = i + 1;
+        while (j < current.length && isHiddenCtaBlock(current[j]!, hasPracticeQuestions)) {
+          j += 1;
+        }
+        const nextVisible = current[j];
+        if (!nextVisible || nextVisible.type === "heading") {
+          changed = true;
+          continue;
+        }
+      }
+      next.push(b);
+    }
+    current = next;
+  }
+  return current;
 }
 
 function convertRawBlockToTeachBlock(
@@ -658,6 +730,7 @@ function convertRawBlockToTeachBlock(
     isBlockOfType(block, "argument-structure") ||
     isBlockOfType(block, "argument-sort") ||
     isBlockOfType(block, "material-highlight") ||
+    isBlockOfType(block, "step-drill") ||
     isBlockOfType(block, "cta-panel")
   ) {
     return {
@@ -757,9 +830,14 @@ export function compileLessonIR(
       continue;
     }
 
-    // 3. 清除 step-drill（防止先剧透或题后重复刷 & qq01/q120 泄漏）
+    // 3. 清除未显式保留的 step-drill（防止旧课剧透或题后重复刷 & qq01/q120 泄漏）
     if (isBlockOfType(block, "step-drill")) {
-      stats.removedStepDrill += 1;
+      if (block.preserveInTeach === true) {
+        const converted = convertRawBlockToTeachBlock(block);
+        if (converted) teachBlocks.push(converted);
+      } else {
+        stats.removedStepDrill += 1;
+      }
       continue;
     }
 
@@ -976,16 +1054,19 @@ export function compileLessonIR(
     return labels.size === 1 ? [...labels][0] : undefined;
   })();
 
-  const trimmedBase = trimTrailingOrphanHeadings(teachBlocks);
   const withSynthesized = lessonExamTag
-    ? trimmedBase
+    ? teachBlocks
     : injectSynthesizedWorkedExamples(
         courseKey,
         page.id,
-        trimmedBase,
+        teachBlocks,
         practiceQuestions,
       );
-  const trimmedTeachBlocks = withSynthesized.map((b) =>
+  const cleanedTeachBlocks = stripOrphanHeadings(
+    withSynthesized,
+    practiceQuestions.length > 0,
+  );
+  const trimmedTeachBlocks = cleanedTeachBlocks.map((b) =>
     sanitizeTeachNode(b),
   );
   const { groups: practiceGroups, splitCount } =

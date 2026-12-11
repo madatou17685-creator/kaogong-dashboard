@@ -14,6 +14,7 @@ import {
   p,
   q,
   stepDrillBlock,
+  suansuanCtaBlock,
   tipBlock,
   workedExampleBlock,
   type ZlxLessonPlan,
@@ -406,6 +407,15 @@ const LESSON_C3_P1: ZlxLessonPlan = {
           "【速算】32.4 / 8.7% ≈ 372.4（略小于 400，记 4⁻）；28.1 / 6.2% ≈ 453.2（略小于 500，记 5⁻）。两者相除 ≈ 372 / 453 ≈ 0.82（口算 4⁻ ÷ 5⁻ ≈ 0.8），秒锁 B。",
         ],
       }),
+      suansuanCtaBlock(
+        "c3p1-suansuan",
+        "站内每日提速联动 · 基期假设分配专项练",
+        "基期 A 的速度取决于假设分配/化除为乘熟练度，点击一键进入速算训练营假设分配专项：",
+        [
+          { label: "去练假设分配求基期（10 题）", type: "assume", count: 10 },
+          { label: "计时冲刺 20 题假设分配", type: "assume", practiceMode: "timed", count: 20 },
+        ],
+      ),
       ctaNextLesson(
         "c3p1-cta-next",
         "下一讲：3.2 ABRX 类之“B”（现期与后期预测）",
@@ -992,6 +1002,14 @@ const LESSON_C3_P3: ZlxLessonPlan = {
           "即比上年减少约 325 件，减少不到 500 件，稳选 D！",
         ],
       }),
+      suansuanCtaBlock(
+        "c3p3-suansuan",
+        "站内每日提速联动 · 增长量 415/假设分配专项",
+        "一般增长量计算想压进 8 秒，靠 415 份数法与假设分配的瞬时切换。点击直接开练：",
+        [
+          { label: "去练 415 与假设分配（10 题）", type: "assume", count: 10 },
+        ],
+      ),
       ctaNextLesson(
         "c3p3-cta-next",
         "下一讲：3.4 ABRX 类之“R”（上）",
@@ -1426,10 +1444,10 @@ const LESSON_C3_P5: ZlxLessonPlan = {
     sectionNav: {
       title: "本讲导航",
       items: [
-        { id: "nav-c3p5-1", label: "3.4.4.1 一般比值增长率（例32–34）", targetBlockId: "c3p5-sec-ratio-gen" },
-        { id: "nav-c3p5-2", label: "3.4.4.2 特殊比值增长率（例35–37）", targetBlockId: "c3p5-sec-ratio-spec" },
-        { id: "nav-c3p5-3", label: "3.4.5.1 实际乘积增长率（例38–41）", targetBlockId: "c3p5-sec-prod-real" },
-        { id: "nav-c3p5-4", label: "3.4.5.2 部分乘积增长率（例42–44）", targetBlockId: "c3p5-sec-prod-part" },
+        { id: "nav-c3p5-1", label: "3.5.1 一般比值增长率（例32–34）", targetBlockId: "c3p5-sec-ratio-gen" },
+        { id: "nav-c3p5-2", label: "3.5.2 特殊比值增长率（例35–37）", targetBlockId: "c3p5-sec-ratio-spec" },
+        { id: "nav-c3p5-3", label: "3.5.3 实际乘积增长率（例38–41）", targetBlockId: "c3p5-sec-prod-real" },
+        { id: "nav-c3p5-4", label: "3.5.4 部分乘积增长率（例42–44）", targetBlockId: "c3p5-sec-prod-part" },
         { id: "nav-c3p5-5", label: "第三章 4343 考法全景复盘", targetBlockId: "c3p5-sec-summary" },
       ],
     },
@@ -1452,10 +1470,10 @@ const LESSON_C3_P5: ZlxLessonPlan = {
         },
       ]),
 
-      // 3.4.4.1 一般比值增长率
+      // 3.5.1 一般比值增长率
       headingBlock(
         "c3p5-sec-ratio-gen",
-        "3.4.4.1 一般比值增长率真题示例",
+        "3.5.1 一般比值增长率真题示例",
         "平均数增长率是比值增长率最常见形态：先分清分子 R₁、分母 R₂，再套 (R₁ − R₂)/(1 + R₂)",
       ),
       q({
@@ -1525,10 +1543,10 @@ const LESSON_C3_P5: ZlxLessonPlan = {
         ],
       }),
 
-      // 3.4.4.2 特殊比值增长率
+      // 3.5.2 特殊比值增长率
       headingBlock(
         "c3p5-sec-ratio-spec",
-        "3.4.4.2 特殊比值增长率真题示例",
+        "3.5.2 特殊比值增长率真题示例",
         "没有“平均”字样，但在材料里找不到该量 ⇒ 倒推表达式“整体 = 部分 ÷ 占比 / 率”，照样用比值增长率！",
       ),
       q({
@@ -1640,10 +1658,10 @@ const LESSON_C3_P5: ZlxLessonPlan = {
           "特殊比值增长率最常考三组倒推式：① 贷款总额 = 不良贷款/不良率；② 整体 = 部分/占比；③ 营收 = 研发经费/投入强度。切记把“百分点变化”除以基期值转成 R₂ 再代公式！",
       }),
 
-      // 3.4.5.1 实际乘积增长率
+      // 3.5.3 实际乘积增长率
       headingBlock(
         "c3p5-sec-prod-real",
-        "3.4.5.1 实际乘积增长率真题示例",
+        "3.5.3 实际乘积增长率真题示例",
         "总产量 = 单产 × 面积、销售收入 = 销量 × 单价、月/年产量 = 日均产量 × 天数（盯紧闰年与大小月！）",
       ),
       q({
@@ -1797,10 +1815,10 @@ const LESSON_C3_P5: ZlxLessonPlan = {
           "牢记花生高频口诀：有日均、问总量 ⇒ 想乘积（总量 = 日均 × 天数）。平闰年天数差 1/365 ≈ 0.27%；大小月天数差 1/30 ≈ +3.33% 或 −1/31 ≈ −3.23%。",
       }),
 
-      // 3.4.5.2 部分乘积增长率
+      // 3.5.4 部分乘积增长率
       headingBlock(
         "c3p5-sec-prod-part",
-        "3.4.5.2 部分乘积增长率真题示例",
+        "3.5.4 部分乘积增长率真题示例",
         "有占比，想乘积！部分 = 整体 × 占比 ⇒ 先算占比增长率，再套 R = R_整体 + R_占比 + R_整体×R_占比",
       ),
       q({

@@ -94,6 +94,7 @@ function validateLessons(pages: readonly RawPage[]): {
   let stepDrillCount = 0;
   const pageIds = new Set<string>();
   const chartAssets = listRegisteredChartAssets();
+  const usedAssetSrcs = new Set<string>();
   const assetSrcSet = new Set<string>([
     ...ZLX_SVG_ASSETS.map((a) => a.src),
     ...chartAssets.map((a) => a.src),
@@ -106,6 +107,9 @@ function validateLessons(pages: readonly RawPage[]): {
     pageIds.add(page.id);
 
     scanVisibleText(page, page.id);
+
+    const secMatch = /^(\d+\.\d+)\s/u.exec(page.title);
+    const expectedSec = secMatch?.[1] ?? null;
 
     const blockIds = new Set<string>();
     const questionIds = new Set<string>();
@@ -122,6 +126,15 @@ function validateLessons(pages: readonly RawPage[]): {
       }
       blockIds.add(block.id);
 
+      if (isBlockOfType(block, "section-heading") && expectedSec) {
+        const hm = /(?:^|\s)(\d+\.\d+)(?:\.\d+)?/u.exec(block.title);
+        if (hm && hm[1] !== expectedSec && !block.title.includes("第")) {
+          throw new Error(
+            `${page.id}#${block.id}: 小节标题编号 ${hm[1]} 与所属课节 ${expectedSec} 不一致（${block.title}）`,
+          );
+        }
+      }
+
       if (isBlockOfType(block, "worked-example")) {
         workedExamples.push(block);
       }
@@ -132,6 +145,7 @@ function validateLessons(pages: readonly RawPage[]): {
             `${page.id}#${block.id}: media.src=${block.src} 未在资产清单中声明`,
           );
         }
+        usedAssetSrcs.add(block.src);
       }
 
       if (isBlockOfType(block, "calc-input")) {
@@ -161,10 +175,21 @@ function validateLessons(pages: readonly RawPage[]): {
       if (isBlockOfType(block, "example-reveal")) {
         questionIds.add(block.id);
         questionCount += 1;
-        if (block.stemMedia && !assetSrcSet.has(block.stemMedia.src)) {
-          throw new Error(
-            `${page.id}#${block.id}: stemMedia.src=${block.stemMedia.src} 未在资产清单中声明`,
-          );
+        if (block.stemMedia) {
+          if (!assetSrcSet.has(block.stemMedia.src)) {
+            throw new Error(
+              `${page.id}#${block.id}: stemMedia.src=${block.stemMedia.src} 未在资产清单中声明`,
+            );
+          }
+          usedAssetSrcs.add(block.stemMedia.src);
+        }
+        if (block.materialGroup?.stemMedia) {
+          if (!assetSrcSet.has(block.materialGroup.stemMedia.src)) {
+            throw new Error(
+              `${page.id}#${block.id}: materialGroup.stemMedia.src=${block.materialGroup.stemMedia.src} 未在资产清单中声明`,
+            );
+          }
+          usedAssetSrcs.add(block.materialGroup.stemMedia.src);
         }
         const options = block.options ?? [];
         if (options.length !== 4) {
@@ -181,10 +206,13 @@ function validateLessons(pages: readonly RawPage[]): {
           throw new Error(`${page.id}#${block.id}: analysis 为空`);
         }
         for (const opt of options) {
-          if (opt.media && !assetSrcSet.has(opt.media.src)) {
-            throw new Error(
-              `${page.id}#${block.id}.${opt.key}: media.src=${opt.media.src} 未在资产清单中声明`,
-            );
+          if (opt.media) {
+            if (!assetSrcSet.has(opt.media.src)) {
+              throw new Error(
+                `${page.id}#${block.id}.${opt.key}: media.src=${opt.media.src} 未在资产清单中声明`,
+              );
+            }
+            usedAssetSrcs.add(opt.media.src);
           }
           const noteText =
             opt.note !== undefined ? richTextToPlain(opt.note) : "";
@@ -236,14 +264,22 @@ function validateLessons(pages: readonly RawPage[]): {
     }
   }
 
-  // Validate all cta-panel targetPageIds exist across the course
+  // Validate all cta-panel actions and ensure zero unused registered assets
   for (const page of pages) {
     for (const block of page.blocks) {
       if (isBlockOfType(block, "cta-panel")) {
         for (const action of block.actions) {
-          if (!pageIds.has(action.targetPageId)) {
+          if (action.href) {
+            if (!action.href.startsWith("/")) {
+              throw new Error(
+                `${page.id}#${block.id}: cta-panel href 必须以 / 开头：${action.href}`,
+              );
+            }
+            continue;
+          }
+          if (!action.targetPageId || !pageIds.has(action.targetPageId)) {
             throw new Error(
-              `${page.id}#${block.id}: cta-panel targetPageId 不存在：${action.targetPageId}`,
+              `${page.id}#${block.id}: cta-panel targetPageId 不存在：${String(action.targetPageId)}`,
             );
           }
         }
@@ -251,10 +287,19 @@ function validateLessons(pages: readonly RawPage[]): {
     }
   }
 
+  for (const asset of chartAssets) {
+    if (!usedAssetSrcs.has(asset.src)) {
+      throw new Error(`chart-assets 存在未引用资产：${asset.id}`);
+    }
+  }
+
   return { questionCount, optionNoteCount, calcInputCount, stepDrillCount };
 }
 
-function buildOutline(questionCount: number): RawOutline {
+function buildOutline(
+  questionCount: number,
+  calcInputCount: number,
+): RawOutline {
   const tocByChapter = new Map<string, RawTocNode>();
   const pages: RawOutline["pages"] = [];
 
@@ -293,7 +338,7 @@ function buildOutline(questionCount: number): RawOutline {
       id: 14,
       tutorialKey: "ziliaofenxi",
       title: "资料分析（花生十三）",
-      subtitle: `资料分析 · 8 章 ${ZLX_LESSONS.length} 讲 / ABRX·比重·盐水·比较·年均 & ${questionCount} 道真题`,
+      subtitle: `资料分析 · 8 章 ${ZLX_LESSONS.length} 讲 / 实战 ${questionCount} 题 + 速算微练 ${calcInputCount} 题`,
       description:
         "以花生十三 26下/27新版系统班资料理论讲义与完整复盘笔记为主干，融合误差控制、拉平增长率与差分/基准线场景化外挂，全面对齐粉笔「资料分析」全部 33 个细分考点，并与站内 /suansuan 速算训练营无缝联动。",
       categoryCode: "xingce-ziliaofenxi",
@@ -317,7 +362,7 @@ export function buildZiliaofenxiTutorial(options: {
     validateLessons(pages);
   const chartAssets = listRegisteredChartAssets();
 
-  const outline = buildOutline(questionCount);
+  const outline = buildOutline(questionCount, calcInputCount);
   const outlineJson = `${JSON.stringify(outline, null, 2)}\n`;
   const pagePayloads = pages.map((page) => ({
     id: page.id,

@@ -34,6 +34,9 @@ export function buildWorkedExampleQuestionSnapshot(
           ...(q.materialGroup.stemTable
             ? { materialStemTable: q.materialGroup.stemTable }
             : {}),
+          ...(q.materialGroup.stemMedia
+            ? { materialStemMedia: q.materialGroup.stemMedia }
+            : {}),
         }
       : {}),
     stem: q.stem,

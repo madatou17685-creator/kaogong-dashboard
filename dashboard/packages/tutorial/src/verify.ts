@@ -615,9 +615,17 @@ export function verifyTutorial(
     for (const block of page.blocks) {
       if (!isBlockOfType(block, "cta-panel")) continue;
       for (const action of block.actions) {
-        if (!outlineIds.has(action.targetPageId)) {
+        if (action.href) {
+          if (!action.href.startsWith("/")) {
+            ctaProblems.push(
+              `${page.id}#${block.id} → href 非站内路径：${action.href}`,
+            );
+          }
+          continue;
+        }
+        if (!action.targetPageId || !outlineIds.has(action.targetPageId)) {
           ctaProblems.push(
-            `${page.id}#${block.id} → ${action.targetPageId} 不在 outline`,
+            `${page.id}#${block.id} → ${String(action.targetPageId)} 不在 outline`,
           );
         }
       }

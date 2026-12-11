@@ -470,6 +470,13 @@ export function WorkedExampleBlock({
             {question.materialStemTable ? (
               <DataTable table={question.materialStemTable} />
             ) : null}
+            {question.materialStemMedia ? (
+              <Figure
+                media={question.materialStemMedia}
+                tutorialKey={courseKey}
+                zoomable={zoomable}
+              />
+            ) : null}
           </div>
         ) : null}
 
