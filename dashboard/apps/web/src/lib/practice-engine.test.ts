@@ -10,9 +10,9 @@ import {
   type PracticeCandidate,
 } from "./practice-engine.ts";
 
-test("practice-engine: 全 11 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
+test("practice-engine: 全 7 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
   const manifests = loadAllXingceCourseManifestsIR(DASHBOARD_ROOT);
-  assert.equal(manifests.length, 11);
+  assert.equal(manifests.length, 7);
 
   for (const manifest of manifests) {
     const categories = COURSE_RECOGNITION_CATEGORIES[manifest.courseKey] ?? [];
@@ -113,8 +113,8 @@ test("practice-engine: recognize 模式生成 4 选 1 互斥选项，其他模�
   const candidates: PracticeCandidate[] = [
     makeStubCandidate({
       id: "q1",
-      courseKey: "dingyi",
-      lessonId: "dingyi-c1-p1",
+      courseKey: "panduan",
+      lessonId: "panduan-c4-p1",
       dueAt: 500,
       isDue: true,
       errorTags: ["审题"],
@@ -122,9 +122,9 @@ test("practice-engine: recognize 模式生成 4 选 1 互斥选项，其他模�
     }),
     makeStubCandidate({
       id: "q2",
-      courseKey: "xingshi",
-      lessonId: "xingshi-c2-p1",
-      chapterTitle: "第 2 章 · 代入事实真进行推理",
+      courseKey: "panduan",
+      lessonId: "panduan-c1-p1",
+      chapterTitle: "第 1 篇｜必然性推理（形式逻辑与朴素逻辑）",
       isFiveOption: true,
       dueAt: 800,
       isDue: false,

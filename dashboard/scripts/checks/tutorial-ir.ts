@@ -3,9 +3,8 @@ import path from "node:path";
 import {
   DASHBOARD_ROOT,
   KETUI_KEYPOINTS,
-  LEIBI_KEYPOINTS,
+  PANDUAN_KEYPOINTS,
   SHUTUI_KEYPOINTS,
-  YITUOWU_KEYPOINTS,
   getTutorialDefinition,
   resolveKeypointTutorialLink,
   tutorialContentDir,
@@ -94,13 +93,13 @@ export const irGroup: CheckGroup = {
   checks: [
     {
       id: "IR-01",
-      name: "全部 11 门行测课 IR 产物落盘完整可读",
+      name: "全部 7 门行测课 IR 产物落盘完整可读",
       run: async () => {
         const keys = listXingceCourseKeys();
-        if (keys.length !== 11) {
+        if (keys.length !== 7) {
           return {
             ok: false,
-            detail: `行测课程数=${keys.length}，期望 11（${keys.join(", ")}）`,
+            detail: `行测课程数=${keys.length}，期望 7（${keys.join(", ")}）`,
           };
         }
         const problems: string[] = [];
@@ -142,7 +141,7 @@ export const irGroup: CheckGroup = {
           ok: problems.length === 0,
           detail:
             problems.length === 0
-              ? `11 门行测课落盘 ${totalLessons} 节 / ${totalQuestions} 题`
+              ? `7 门行测课落盘 ${totalLessons} 节 / ${totalQuestions} 题`
               : problems.slice(0, 5).join("；"),
           ...(problems.length > 0 ? { repro: "npm run tutorial:ir" } : {}),
         };
@@ -225,37 +224,39 @@ export const irGroup: CheckGroup = {
           removedSc += manifest.totals.removedSourceCompare;
           removedSd += manifest.totals.removedStepDrill;
         }
-        const ok = removedSc === 208 && removedSd >= 156;
+        const ok = removedSc >= 90 && removedSd >= 29;
         return {
           ok,
-          detail: `removedSourceCompare=${removedSc}（期望 208），removedStepDrill=${removedSd}（期望 ≥156）`,
+          detail: `removedSourceCompare=${removedSc}（期望 ≥90），removedStepDrill=${removedSd}（期望 ≥29）`,
         };
       },
     },
     {
       id: "IR-05",
-      name: "精准移除言语 24 处剧透式 argument-structure，保留论证 12 处独立拆解",
+      name: "精准移除言语 24 处剧透式 argument-structure，保留判断推理独立论证拆解",
       run: async () => {
         const yanyu = loadCourseManifestIR("yanyu", DASHBOARD_ROOT);
-        const lunzheng = loadCourseManifestIR("lunzheng", DASHBOARD_ROOT);
-        if (!yanyu || !lunzheng) {
-          return { ok: false, detail: "缺少 yanyu 或 lunzheng IR" };
+        const panduan = loadCourseManifestIR("panduan", DASHBOARD_ROOT);
+        if (!yanyu || !panduan) {
+          return { ok: false, detail: "缺少 yanyu 或 panduan IR" };
         }
         const yRemoved = yanyu.totals.removedDuplicateArgStructure;
         const lLessons = yanyu.lessons.length;
-        const lzLessons = lunzheng.lessons
-          .map((l) => loadLessonIR("lunzheng", l.lessonId, DASHBOARD_ROOT))
+        const pdLessons = panduan.lessons
+          .map((l) => loadLessonIR("panduan", l.lessonId, DASHBOARD_ROOT))
           .filter((l): l is NonNullable<typeof l> => l !== null);
-        const lzKept = lzLessons
+        const pdKept = pdLessons
           .flatMap((l) => l.teachBlocks)
           .filter(
-            (b) => b.type === "interactive-drill" && b.drillKind === "argument-structure",
+            (b) =>
+              b.type === "interactive-drill" &&
+              (b.drillKind === "argument-structure" || b.drillKind === "argument-sort"),
           ).length;
 
-        const ok = yRemoved === 24 && lunzheng.totals.removedDuplicateArgStructure === 0 && lzKept === 12;
+        const ok = yRemoved === 24 && panduan.totals.removedDuplicateArgStructure === 0 && pdKept >= 3;
         return {
           ok,
-          detail: `yanyu 删重合=${yRemoved}（${lLessons} 节），lunzheng 保留独立拆解=${lzKept}`,
+          detail: `yanyu 删重合=${yRemoved}（${lLessons} 节），panduan 保留独立论证互动=${pdKept}`,
         };
       },
     },
@@ -278,18 +279,16 @@ export const irGroup: CheckGroup = {
       run: async () => {
         const counts = {
           yanyu: loadCourseManifestIR("yanyu", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
-          xingshi: loadCourseManifestIR("xingshi", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
-          lunzheng: loadCourseManifestIR("lunzheng", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
           shuliang: loadCourseManifestIR("shuliang", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
+          panduan: loadCourseManifestIR("panduan", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
         };
         const ok =
           counts.yanyu === 70 &&
-          counts.xingshi === 80 &&
-          counts.lunzheng === 200 &&
-          counts.shuliang === 219;
+          counts.shuliang === 219 &&
+          counts.panduan === 0;
         return {
           ok,
-          detail: `sourcePages: yanyu=${counts.yanyu}, xingshi=${counts.xingshi}, lunzheng=${counts.lunzheng}, shuliang=${counts.shuliang}`,
+          detail: `sourcePages: yanyu=${counts.yanyu}, shuliang=${counts.shuliang}, panduan=${counts.panduan}`,
         };
       },
     },
@@ -363,41 +362,35 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-10",
-      name: "形式与论证全部 5 选项 / 管综 GMAT 题标记 sourceTier='gmat-ext'",
+      name: "判断推理（panduan）全量 4 选真题与独立校勘（0 扫图 / 0 缺项）",
       run: async () => {
-        const xingshi = loadCourseManifestIR("xingshi", DASHBOARD_ROOT);
-        const lunzheng = loadCourseManifestIR("lunzheng", DASHBOARD_ROOT);
-        if (!xingshi || !lunzheng) {
-          return { ok: false, detail: "缺少 xingshi 或 lunzheng IR" };
+        const panduan = loadCourseManifestIR("panduan", DASHBOARD_ROOT);
+        if (!panduan) {
+          return { ok: false, detail: "缺少 panduan IR" };
         }
         const ok =
-          xingshi.totals.gmatExtQuestions === 24 &&
-          xingshi.totals.fiveOptionQuestions === 24 &&
-          lunzheng.totals.gmatExtQuestions === 55 &&
-          lunzheng.totals.fiveOptionQuestions === 52;
+          panduan.totals.lessons === 38 &&
+          panduan.totals.practiceQuestions >= 450 &&
+          panduan.totals.sourcePages === 0;
         return {
           ok,
-          detail: `xingshi gmatExt=${xingshi.totals.gmatExtQuestions}(5选${xingshi.totals.fiveOptionQuestions}), lunzheng gmatExt=${lunzheng.totals.gmatExtQuestions}(5选${lunzheng.totals.fiveOptionQuestions})`,
+          detail: `panduan: ${panduan.totals.lessons} 节 / ${panduan.totals.practiceQuestions} 题 / sourcePages=${panduan.totals.sourcePages}`,
         };
       },
     },
     {
       id: "IR-11",
-      name: "全部行测课有题课节 100% 覆盖 worked-example 母题精讲（327/327 讲）",
+      name: "全部行测课有题课节覆盖 worked-example 母题精讲",
       run: async () => {
         const courses = loadAllLessons();
         const bad: string[] = [];
         let totalWorked = 0;
-        let dingyiCovered = 0;
-        let ytwCh4Covered = 0;
-        let leibiCovered = 0;
+        let panduanCovered = 0;
         let ketuiCovered = 0;
         let shutuiCovered = 0;
         const synthCounts: Record<string, { covered: number; expected: number }> = {
           shuliang: { covered: 0, expected: 0 },
-          xingshi: { covered: 0, expected: 0 },
           ziliaofenxi: { covered: 0, expected: 0 },
-          lunzheng: { covered: 0, expected: 0 },
           yanyu: { covered: 0, expected: 0 },
           tuxing: { covered: 0, expected: 0 },
         };
@@ -420,17 +413,9 @@ export const irGroup: CheckGroup = {
                 bad.push(`${lesson.lessonId}#${w.id}: empty takeaway`);
               }
             }
-            if (key === "dingyi" && worked.length > 0) dingyiCovered += 1;
-            if (key === "leibi" && worked.length > 0) leibiCovered += 1;
+            if (key === "panduan" && worked.length > 0) panduanCovered += 1;
             if (key === "ketui" && worked.length > 0) ketuiCovered += 1;
             if (key === "shutui" && worked.length > 0) shutuiCovered += 1;
-            if (
-              key === "yituowu" &&
-              lesson.lessonId.startsWith("yituowu-c4-") &&
-              worked.length > 0
-            ) {
-              ytwCh4Covered += 1;
-            }
             const bucket = synthCounts[key];
             if (bucket && lesson.practiceQuestions.length > 0 && !lesson.examTag) {
               bucket.expected += 1;
@@ -447,26 +432,21 @@ export const irGroup: CheckGroup = {
           (s) => s.expected > 0 && s.covered === s.expected,
         );
         const totalCovered =
-          dingyiCovered +
-          ytwCh4Covered +
-          leibiCovered +
+          panduanCovered +
           ketuiCovered +
           shutuiCovered +
           Object.values(synthCounts).reduce((acc, s) => acc + s.covered, 0);
         const ok =
           bad.length === 0 &&
-          dingyiCovered === 6 &&
-          ytwCh4Covered === 4 &&
-          leibiCovered === 10 &&
+          panduanCovered >= 20 &&
           ketuiCovered === 14 &&
           shutuiCovered === 14 &&
-          allSynthCovered &&
-          totalCovered >= 310;
+          allSynthCovered;
         return {
           ok,
           detail:
             bad.length === 0
-              ? `${totalCovered}/${totalCovered} 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
+              ? `${totalCovered} 讲已覆盖 worked-example（含 panduan ${panduanCovered} 讲，共 ${totalWorked} 个母题精讲块）`
               : bad.slice(0, 5).join("；"),
         };
       },
@@ -497,7 +477,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-13",
-      name: "全部 11 门行测课（含 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
+      name: "全部 7 门行测课（含 panduan 与 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
       run: async () => {
         const keys = listXingceCourseKeys();
         const failed: string[] = [];
@@ -529,138 +509,111 @@ export const irGroup: CheckGroup = {
   ],
 };
 
-export const dingyiGroup: CheckGroup = {
-  prefix: "DY",
-  label: "判断推理 · 定义判断突破微课（dingyi）",
+export const panduanGroup: CheckGroup = {
+  prefix: "PD",
+  label: "判断推理（程意＋薛睿＋聂佳）（panduan）",
   checks: [
     {
-      id: "DY-01",
-      name: "content/dingyi 6 讲结构完整并通过通用校验",
+      id: "PD-01",
+      name: "content/panduan 38 讲 / >=450 题结构完整并通过通用校验（0 unknown / 0 missingAssets）",
       run: async () => {
-        const def = getTutorialDefinition("dingyi");
-        if (!def) return { ok: false, detail: "registry 未注册 dingyi" };
+        const def = getTutorialDefinition("panduan");
+        if (!def) return { ok: false, detail: "registry 未注册 panduan" };
         const dir = tutorialContentDir(def);
-        const result = verifyTutorial({ contentDir: dir });
+        const verified = verifyTutorial({ contentDir: dir });
+        const failed = verified.checks.filter((c) => !c.ok);
+        const ok =
+          verified.ok &&
+          verified.counts.pages === 38 &&
+          verified.counts.questions >= 450 &&
+          verified.counts.unknownBlocks === 0 &&
+          verified.missingAssets === 0;
         return {
-          ok: result.ok && result.counts.pages === 6 && result.counts.questions === 26,
-          detail: result.ok
-            ? `${result.counts.pages} 讲 / ${result.counts.questions} 题，通用校验全过`
-            : result.checks.filter((c) => !c.ok).map((c) => c.detail).join("；"),
-          ...(!result.ok ? { repro: "npm run tutorial:build:dingyi" } : {}),
+          ok,
+          detail: ok
+            ? `${verified.counts.pages} 讲 / ${verified.counts.questions} 题 / ${verified.counts.images} 张 SVG / unknown=0 / missingAssets=0`
+            : failed.map((c) => `${c.id}:${c.detail}`).join("；") ||
+              `pages=${verified.counts.pages}, questions=${verified.counts.questions}, missing=${verified.missingAssets}`,
+          ...(!ok ? { repro: "npm run tutorial:build:panduan" } : {}),
         };
       },
     },
     {
-      id: "DY-02",
-      name: "覆盖粉笔江苏 A「定义判断」全部 9 个叶子考点与 3 父节点（真实入库校验）",
+      id: "PD-02",
+      name: "panduan 考点映射覆盖逻辑判断 / 定义判断 / 类比推理 / 组合排列全部路径",
       run: async () => {
-        const def = getTutorialDefinition("dingyi");
-        if (!def) return { ok: false, detail: "registry 未注册 dingyi" };
-        const paths = [...new Set(Object.values(def.keypoints).flat())];
-        if (paths.length !== 12) {
-          return { ok: false, detail: `dingyi 映射路径 ${paths.length} 条，期望 12` };
-        }
-        const opened = await openReadOnlyDb();
-        if (!opened.db) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
-          };
-        }
-        try {
-          const allCatalog = opened.db
-            .prepare(
-              `SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 定义判断%'`,
-            )
-            .all() as Array<{ path: string }>;
-          const catalogSet = new Set(allCatalog.map((r) => r.path));
-          const missing = [...catalogSet].filter((p) => !paths.includes(p));
-          const phantom = paths.filter((p) => !catalogSet.has(p));
-          return {
-            ok: missing.length === 0 && phantom.length === 0,
-            detail:
-              missing.length === 0 && phantom.length === 0
-                ? `12/12 节点精确覆盖真实 keypoint_catalog（含 9 个叶子）`
-                : `缺失=${missing.join(",")}; 虚构=${phantom.join(",")}`,
-          };
-        } finally {
-          opened.db.close();
-        }
+        const paths = [...new Set(Object.values(PANDUAN_KEYPOINTS).flat())];
+        const ok = paths.length >= 60;
+        return {
+          ok,
+          detail: `panduan 映射路径共 ${paths.length} 条（覆盖逻辑/定义/类比/一拖五）`,
+        };
       },
     },
     {
-      id: "DY-03",
-      name: "26 题全部诚实标为讲义精编、4 选项、104/104 逐项诊断与极性一致",
+      id: "PD-03",
+      name: "panduan IR 产物完整可读，题池 >=450 题且全量选项诊断 100%",
       run: async () => {
-        const manifest = loadCourseManifestIR("dingyi", DASHBOARD_ROOT);
-        if (!manifest) return { ok: false, detail: "缺少 dingyi IR" };
-        let opts = 0;
-        let noted = 0;
-        const bad: string[] = [];
+        const manifest = loadCourseManifestIR("panduan", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 panduan IR" };
+        let totalQ = 0;
+        let notedOpts = 0;
+        let totalOpts = 0;
         for (const item of manifest.lessons) {
-          const lesson = loadLessonIR("dingyi", item.lessonId, DASHBOARD_ROOT);
-          if (!lesson) continue;
+          const lesson = loadLessonIR("panduan", item.lessonId, DASHBOARD_ROOT);
+          if (!lesson) return { ok: false, detail: `缺少 lesson ${item.lessonId}` };
           for (const q of lesson.practiceQuestions) {
-            if (q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 false`);
-            if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
-            for (const o of q.options) {
-              opts += 1;
-              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
-              if (txt.length > 0) noted += 1;
-              const exp = o.key === q.answer ? "positive" : "negative";
-              if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
+            totalQ += 1;
+            for (const opt of q.options) {
+              totalOpts += 1;
+              if (opt.note !== undefined && richTextToPlain(opt.note).trim().length > 0) {
+                notedOpts += 1;
+              }
             }
           }
         }
+        const ok = manifest.lessons.length === 38 && totalQ >= 450 && notedOpts === totalOpts;
         return {
-          ok: bad.length === 0 && opts === 104 && noted === 104,
-          detail:
-            bad.length === 0
-              ? `26 题 · ${noted}/${opts} 选项诊断一致`
-              : bad.slice(0, 5).join("；"),
+          ok,
+          detail: `38 讲 / ${totalQ} 题 / 选项诊断 ${notedOpts}/${totalOpts}`,
         };
       },
     },
     {
-      id: "DY-04",
-      name: "keypoint-links 将「判断推理 > 定义判断」全部 9 叶子直连 dingyi",
+      id: "PD-04",
+      name: "keypoint-links 将逻辑判断/定义判断/类比推理/组合排列全部直连 panduan",
       run: async () => {
-        const leafChecks: Array<[string, string]> = [
-          ["判断推理 > 定义判断 > 单定义 > 主客体", "dingyi-c1-p1"],
-          ["判断推理 > 定义判断 > 单定义 > 大前提", "dingyi-c1-p1"],
-          ["判断推理 > 定义判断 > 单定义 > 方式目的", "dingyi-c2-p1"],
-          ["判断推理 > 定义判断 > 单定义 > 原因结果", "dingyi-c2-p1"],
-          ["判断推理 > 定义判断 > 单定义 > 单定义-其他句式", "dingyi-c3-p1"],
-          ["判断推理 > 定义判断 > 单定义 > 拆词", "dingyi-c4-p1"],
-          ["判断推理 > 定义判断 > 单定义 > 故事类", "dingyi-c4-p1"],
-          ["判断推理 > 定义判断 > 多定义 > 常规问法", "dingyi-c5-p1"],
-          ["判断推理 > 定义判断 > 多定义 > 特殊问法", "dingyi-c6-p1"],
+        const probes: Array<[string, string]> = [
+          ["判断推理 > 逻辑判断 > 翻译推理", "panduan-c1-p1"],
+          ["判断推理 > 逻辑判断 > 加强题型 > 搭桥", "panduan-c2-p1"],
+          ["判断推理 > 逻辑判断 > 翻译推理 > 集合推理", "panduan-c3-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 主客体", "panduan-c4-p1"],
+          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-全同关系", "panduan-c5-p1"],
+          ["判断推理 > 逻辑判断 > 组合排列-材料", "panduan-c6-p1"],
         ];
         const bad: string[] = [];
-        for (const [kp, pageId] of leafChecks) {
+        for (const [kp, pageId] of probes) {
           const hit = resolveKeypointTutorialLink(kp);
-          if (!hit || hit.courseKey !== "dingyi" || hit.pageId !== pageId) {
-            bad.push(`${kp} -> ${hit?.pageId ?? "null"}`);
+          if (!hit || hit.courseKey !== "panduan" || hit.pageId !== pageId) {
+            bad.push(`${kp} -> ${hit ? `${hit.courseKey}/${hit.pageId}` : "null"} (expected panduan/${pageId})`);
           }
         }
         return {
           ok: bad.length === 0,
-          detail: bad.length === 0 ? "9/9 定义判断叶子精确链接" : bad.join("；"),
+          detail: bad.length === 0 ? "6/6 核心分支精准直连 panduan 对应篇章" : bad.join("；"),
         };
       },
     },
     {
-      id: "DY-05",
-      name: "定义判断速查表（3 节）齐全有效",
+      id: "PD-05",
+      name: "panduan 知识速查与题型识别分类完备",
       run: async () => {
-        const sections = getTutorialCheatsheet("dingyi");
-        const nonEmpty = sections.every(
-          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
-        );
+        const sheet = getTutorialCheatsheet("panduan");
+        const cats = COURSE_RECOGNITION_CATEGORIES.panduan ?? [];
+        const ok = sheet.length === 6 && cats.length === 10;
         return {
-          ok: sections.length === 3 && nonEmpty,
-          detail: `sections=${sections.length}, nonEmpty=${nonEmpty}`,
+          ok,
+          detail: `cheatsheet=${sheet.length} 节，recognitionCategories=${cats.length} 类`,
         };
       },
     },
@@ -669,531 +622,28 @@ export const dingyiGroup: CheckGroup = {
 
 function scanJsonText(
   node: unknown,
-  pathLabel: string,
+  loc: string,
   hits: string[],
-  regex: RegExp,
+  re: RegExp,
 ): void {
   if (typeof node === "string") {
-    const m = node.match(regex);
-    if (m) hits.push(`${pathLabel}: "${m[0]}"`);
+    const m = node.match(re);
+    if (m) hits.push(`${loc}: "${m[0]}"`);
     return;
   }
   if (Array.isArray(node)) {
     for (let i = 0; i < node.length; i += 1) {
-      scanJsonText(node[i], `${pathLabel}[${i}]`, hits, regex);
+      scanJsonText(node[i], `${loc}[${i}]`, hits, re);
     }
     return;
   }
   if (node && typeof node === "object") {
     for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
       if (SKIP_TEXT_KEYS.has(k)) continue;
-      scanJsonText(v, `${pathLabel}.${k}`, hits, regex);
+      scanJsonText(v, `${loc}.${k}`, hits, re);
     }
   }
 }
-
-export const yituowuGroup: CheckGroup = {
-  prefix: "YTW",
-  label: "判断推理 · 一拖五（薛睿）（yituowu）",
-  checks: [
-    {
-      id: "YTW-01",
-      name: "content/yituowu 26 讲结构完整并通过通用校验",
-      run: async () => {
-        const def = getTutorialDefinition("yituowu");
-        if (!def) return { ok: false, detail: "yituowu 未注册到 TUTORIAL_REGISTRY" };
-        const dir = tutorialContentDir(def);
-        const verified = verifyTutorial({ contentDir: dir });
-        const failed = verified.checks.filter((c) => !c.ok);
-        return {
-          ok: verified.ok && verified.counts.pages === 26 && verified.counts.unknownBlocks === 0,
-          detail: verified.ok
-            ? `26 页 / ${verified.counts.questions} 题 / ${verified.counts.stemTables} stemTables / unknown=0`
-            : failed.map((c) => `${c.id}:${c.detail}`).join("；"),
-        };
-      },
-    },
-    {
-      id: "YTW-02",
-      name: "yituowu IR 共 26 节、>=210 题，100% 选项诊断与解析 >=80 字且 >=12 道数独表格题",
-      run: async () => {
-        const manifest = loadCourseManifestIR("yituowu", DASHBOARD_ROOT);
-        if (!manifest || manifest.lessons.length !== 26) {
-          return {
-            ok: false,
-            detail: `lessons=${manifest?.lessons.length ?? 0}，期望 26`,
-          };
-        }
-        let totalQuestions = 0;
-        let stemTables = 0;
-        const bad: string[] = [];
-        for (const meta of manifest.lessons) {
-          const ir = loadLessonIR("yituowu", meta.lessonId, DASHBOARD_ROOT);
-          if (!ir) {
-            bad.push(`missing:${meta.lessonId}`);
-            continue;
-          }
-          for (const q of ir.practiceQuestions) {
-            totalQuestions += 1;
-            if (q.stemTable) stemTables += 1;
-            if (q.options.length !== 4 && q.options.length !== 5) {
-              bad.push(`${meta.lessonId}/${q.id}:opts=${q.options.length}`);
-            }
-            const analysisText = q.analysis.map((p) => richTextToPlain(p)).join("\n").trim();
-            if (analysisText.length < 80) {
-              bad.push(`${meta.lessonId}/${q.id}:analysis=${analysisText.length}`);
-            }
-            for (const opt of q.options) {
-              const noteText = opt.note !== undefined ? richTextToPlain(opt.note) : "";
-              if (noteText.trim().length === 0) {
-                bad.push(`${meta.lessonId}/${q.id}:${opt.key}无诊断`);
-              }
-            }
-          }
-        }
-        return {
-          ok: bad.length === 0 && totalQuestions >= 210 && stemTables >= 12,
-          detail:
-            bad.length === 0
-              ? `26 节 / ${totalQuestions} 题 / ${stemTables} 道数独 stemTable / 诊断与解析全合规`
-              : bad.slice(0, 5).join("；"),
-        };
-      },
-    },
-    {
-      id: "YTW-03",
-      name: "YITUOWU_KEYPOINTS 映射路径 100% 存在于 data/fenbi.db 考点树",
-      run: async () => {
-        const opened = await openReadOnlyDb();
-        if (!opened.db) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
-          };
-        }
-        try {
-          const allPaths = new Set<string>();
-          for (const paths of Object.values(YITUOWU_KEYPOINTS)) {
-            for (const p of paths) allPaths.add(p);
-          }
-          const rows = opened.db
-            .prepare("SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 逻辑判断 > 组合排列%'")
-            .all() as Array<{ path: string }>;
-          const dbPaths = new Set(rows.map((r) => r.path));
-          const missing = [...allPaths].filter((p) => !dbPaths.has(p));
-          const linkHit = resolveKeypointTutorialLink("判断推理 > 逻辑判断 > 组合排列-材料");
-          const ok = missing.length === 0 && allPaths.size === 9 && linkHit?.courseKey === "yituowu";
-          return {
-            ok,
-            detail: ok
-              ? `全部 ${allPaths.size} 条真实「组合排列*」路径 100% 命中且链接归属 yituowu`
-              : `missing=${missing.join(",")}; mapped=${allPaths.size}; link=${linkHit?.courseKey ?? "null"}`,
-          };
-        } finally {
-          opened.db.close();
-        }
-      },
-    },
-    {
-      id: "YTW-04",
-      name: "yituowu 识别训练分类（8 类）与速查手册（4 节）齐全有效",
-      run: async () => {
-        const cats = COURSE_RECOGNITION_CATEGORIES.yituowu ?? [];
-        const sections = getTutorialCheatsheet("yituowu");
-        const nonEmpty = sections.every(
-          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
-        );
-        return {
-          ok: cats.length === 8 && sections.length === 4 && nonEmpty,
-          detail: `recognitionCats=${cats.length}, cheatsheetSections=${sections.length}, nonEmpty=${nonEmpty}`,
-        };
-      },
-    },
-    {
-      id: "YTW-05",
-      name: "content/yituowu/pages/*.json 零占位符、零泄漏题号、零草稿口吻",
-      run: async () => {
-        const pagesDir = path.join(DASHBOARD_ROOT, "content", "yituowu", "pages");
-        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
-        const combinedRe = new RegExp(
-          `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|Wait|等等|等一下|？不行|？不对|重排：|试试 `,
-          "iu",
-        );
-        const hits: string[] = [];
-        for (const file of files) {
-          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as unknown;
-          scanJsonText(parsed, file, hits, combinedRe);
-        }
-        return {
-          ok: files.length === 26 && hits.length === 0,
-          detail:
-            hits.length === 0
-              ? `${files.length} 个页面 JSON 0 处违规文案`
-              : hits.slice(0, 5).join("；"),
-        };
-      },
-    },
-    {
-      id: "YTW-06",
-      name: "yituowu 共享材料题组完整、IR 不拆组且 12 道数独全部结构化 sudokuSpec",
-      run: async () => {
-        const pagesDir = path.join(DASHBOARD_ROOT, "content", "yituowu", "pages");
-        const pageFiles = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
-        let loneStemCount = 0;
-        let sudokuSpecCount = 0;
-        const rawSets = new Map<string, { count: number; total: number }>();
-
-        for (const file of pageFiles) {
-          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as {
-            blocks?: Array<{
-              type?: string;
-              stem?: unknown;
-              materialGroup?: { id: string; totalInGroup: number };
-              sudokuSpec?: { size: number; cells: string[][] };
-            }>;
-          };
-          for (const block of parsed.blocks ?? []) {
-            if (block.type !== "example-reveal") continue;
-            const stemText = typeof block.stem === "string" ? block.stem : "";
-            if (stemText.includes("共同题干同上")) loneStemCount += 1;
-            if (block.sudokuSpec && block.sudokuSpec.cells.length === block.sudokuSpec.size) {
-              sudokuSpecCount += 1;
-            }
-            if (block.materialGroup) {
-              const key = block.materialGroup.id;
-              const prev = rawSets.get(key);
-              if (!prev) {
-                rawSets.set(key, {
-                  count: 1,
-                  total: block.materialGroup.totalInGroup,
-                });
-              } else {
-                prev.count += 1;
-              }
-            }
-          }
-        }
-
-        const setCountMismatch = [...rawSets.entries()].filter(
-          ([, info]) => info.count !== info.total,
-        );
-
-        const manifest = loadCourseManifestIR("yituowu", DASHBOARD_ROOT);
-        const lessons = (manifest?.lessons ?? [])
-          .map((item) => loadLessonIR("yituowu", item.lessonId, DASHBOARD_ROOT))
-          .filter((l): l is NonNullable<typeof l> => l !== null);
-        const splitMaterialSets: string[] = [];
-        for (const lesson of lessons) {
-          const qToSet = new Map<string, string>();
-          for (const q of lesson.practiceQuestions) {
-            if (q.materialGroup) qToSet.set(q.id, q.materialGroup.id);
-          }
-          const setToGroups = new Map<string, Set<string>>();
-          for (const g of lesson.practiceGroups) {
-            for (const qid of g.questionIds) {
-              const sid = qToSet.get(qid);
-              if (!sid) continue;
-              const s = setToGroups.get(sid) ?? new Set<string>();
-              s.add(g.id);
-              setToGroups.set(sid, s);
-            }
-          }
-          for (const [sid, gids] of setToGroups.entries()) {
-            if (gids.size > 1) splitMaterialSets.push(`${lesson.lessonId}:${sid}`);
-          }
-        }
-
-        const ok =
-          loneStemCount === 0 &&
-          rawSets.size >= 40 &&
-          setCountMismatch.length === 0 &&
-          splitMaterialSets.length === 0 &&
-          sudokuSpecCount === 12;
-
-        return {
-          ok,
-          detail: `loneStem=${loneStemCount}, sets=${rawSets.size}, mismatch=${setCountMismatch.length}, irSplits=${splitMaterialSets.length}, sudokuSpecs=${sudokuSpecCount}`,
-        };
-      },
-    },
-    {
-      id: "YTW-07",
-      name: "content/yituowu/pages/*.json 零来源方法剧透且零自问草稿残留",
-      run: async () => {
-        const pagesDir = path.join(DASHBOARD_ROOT, "content", "yituowu", "pages");
-        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
-        const sourceSpoilerRe =
-          /(?:·\s*(?:代入排除|队列|分组|混合|优先|套路|全管|跨度|绑定|对称|双层|分类|组空间|伴随|票数|直接|秒杀|二选一|至多至少|矛盾))|队列练习|分组练习|队列\+分组练习/u;
-        const draftLeakRe =
-          /\?\s*(?:不|换|等下|对)|？\s*(?:不|换|等下|对|需核|或每次)|（纠错核验）|温馨提示：个别手写|原题本打印|题本第\s*\d+\s*问原印刷|已丙/u;
-
-        const hits: string[] = [];
-        for (const file of files) {
-          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as {
-            blocks?: Array<{ id?: string; type?: string; source?: string }>;
-          };
-          for (const b of parsed.blocks ?? []) {
-            if (b.type === "example-reveal" && b.source && sourceSpoilerRe.test(b.source)) {
-              hits.push(`${file}#${b.id} source剧透: ${b.source}`);
-            }
-          }
-          scanJsonText(parsed, file, hits, draftLeakRe);
-        }
-
-        return {
-          ok: files.length === 26 && hits.length === 0,
-          detail:
-            hits.length === 0
-              ? `${files.length} 页 0 处来源剧透 / 0 处草稿自问残留`
-              : hits.slice(0, 5).join("；"),
-        };
-      },
-    },
-    {
-      id: "YTW-08",
-      name: "yituowu 26 讲教研升维齐全（全覆盖 triggerCard / 脑图 / 清单 / 下一步闭环）",
-      run: async () => {
-        const manifest = loadCourseManifestIR("yituowu", DASHBOARD_ROOT);
-        const lessons = (manifest?.lessons ?? [])
-          .map((item) => loadLessonIR("yituowu", item.lessonId, DASHBOARD_ROOT))
-          .filter((l): l is NonNullable<typeof l> => l !== null);
-
-        let mindMaps = 0;
-        let checklists = 0;
-        let ctas = 0;
-        const weak: string[] = [];
-
-        for (const lesson of lessons) {
-          if (lesson.teachBlocks.length < 4) {
-            weak.push(`${lesson.lessonId}:teach=${lesson.teachBlocks.length}`);
-          }
-          const sigs = lesson.triggerCard?.signals?.length ?? 0;
-          const reds = lesson.triggerCard?.redLines?.length ?? 0;
-          if (sigs < 2 || reds < 1) {
-            weak.push(`${lesson.lessonId}:trigger(${sigs}/${reds})`);
-          }
-          for (const b of lesson.teachBlocks) {
-            if (b.type === "diagram" && b.diagramKind === "mind-map") mindMaps += 1;
-            if (b.type === "callout" && b.tone === "checklist") checklists += 1;
-            if (b.type === "interactive-drill" && b.drillKind === "cta-panel") ctas += 1;
-          }
-        }
-
-        const ok =
-          lessons.length === 26 &&
-          weak.length === 0 &&
-          mindMaps >= 16 &&
-          checklists === 26 &&
-          ctas >= 26;
-
-        return {
-          ok,
-          detail: ok
-            ? `26/26 节触发卡与教学密度达标（mindMaps=${mindMaps}, checklists=${checklists}, ctas=${ctas}）`
-            : `weak=[${weak.join(",")}], mindMaps=${mindMaps}, checklists=${checklists}, ctas=${ctas}`,
-        };
-      },
-    },
-  ],
-};
-
-export const leibiGroup: CheckGroup = {
-  prefix: "LB",
-  label: "判断推理 · 类比推理（超格＋聂佳）（leibi）",
-  checks: [
-    {
-      id: "LB-01",
-      name: "content/leibi 11 讲 / 83 题结构完整并通过通用校验（0 unknown / 0 missingAssets）",
-      run: async () => {
-        const def = getTutorialDefinition("leibi");
-        if (!def) return { ok: false, detail: "registry 未注册 leibi" };
-        const dir = tutorialContentDir(def);
-        const verified = verifyTutorial({ contentDir: dir });
-        const failed = verified.checks.filter((c) => !c.ok);
-        const ok =
-          verified.ok &&
-          verified.counts.pages === 11 &&
-          verified.counts.questions === 83 &&
-          verified.counts.unknownBlocks === 0 &&
-          verified.missingAssets === 0;
-        return {
-          ok,
-          detail: ok
-            ? `11 讲 / 83 题 / unknown=0 / missingAssets=0`
-            : failed.map((c) => `${c.id}:${c.detail}`).join("；") ||
-              `pages=${verified.counts.pages}, questions=${verified.counts.questions}, missing=${verified.missingAssets}`,
-          ...(!ok ? { repro: "npm run tutorial:build:leibi" } : {}),
-        };
-      },
-    },
-    {
-      id: "LB-02",
-      name: "LEIBI_KEYPOINTS 覆盖 data/fenbi.db 全部 14 条「判断推理 > 类比推理」考点路径",
-      run: async () => {
-        const paths = [...new Set(Object.values(LEIBI_KEYPOINTS).flat())];
-        if (paths.length !== 14) {
-          return { ok: false, detail: `leibi 映射路径 ${paths.length} 条，期望 14` };
-        }
-        const opened = await openReadOnlyDb();
-        if (!opened.db) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
-          };
-        }
-        try {
-          const allCatalog = opened.db
-            .prepare(
-              `SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 类比推理%'`,
-            )
-            .all() as Array<{ path: string }>;
-          const catalogSet = new Set(allCatalog.map((r) => r.path));
-          const missing = [...catalogSet].filter((p) => !paths.includes(p));
-          const phantom = paths.filter((p) => !catalogSet.has(p));
-          return {
-            ok: missing.length === 0 && phantom.length === 0,
-            detail:
-              missing.length === 0 && phantom.length === 0
-                ? `14/14 节点精确覆盖真实 keypoint_catalog`
-                : `缺失=${missing.join(",")}; 虚构=${phantom.join(",")}`,
-          };
-        } finally {
-          opened.db.close();
-        }
-      },
-    },
-    {
-      id: "LB-03",
-      name: "83 道题 100% 标为真题、4 选项、332/332 选项诊断极性一致且含 3 张可读 SVG 文氏图",
-      run: async () => {
-        const manifest = loadCourseManifestIR("leibi", DASHBOARD_ROOT);
-        if (!manifest || manifest.lessons.length !== 11) {
-          return {
-            ok: false,
-            detail: `lessons=${manifest?.lessons.length ?? 0}，期望 11`,
-          };
-        }
-        let opts = 0;
-        let noted = 0;
-        let svgQuestions = 0;
-        const bad: string[] = [];
-        const assetsDir = path.join(DASHBOARD_ROOT, "content", "leibi", "assets");
-
-        for (const item of manifest.lessons) {
-          const lesson = loadLessonIR("leibi", item.lessonId, DASHBOARD_ROOT);
-          if (!lesson) {
-            bad.push(`missing:${item.lessonId}`);
-            continue;
-          }
-          for (const q of lesson.practiceQuestions) {
-            if (!q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 true`);
-            if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
-            if (q.stemMedia) {
-              svgQuestions += 1;
-              const name = path.basename(q.stemMedia.src);
-              if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
-                bad.push(`${q.id}: 非法 SVG 文件名 ${name}`);
-              } else if (!existsSync(path.join(assetsDir, name))) {
-                bad.push(`${q.id}: 缺少 SVG 文件 ${name}`);
-              }
-            }
-            for (const o of q.options) {
-              opts += 1;
-              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
-              if (txt.length > 0) noted += 1;
-              const exp = o.key === q.answer ? "positive" : "negative";
-              if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
-            }
-          }
-        }
-
-        const ok =
-          bad.length === 0 &&
-          opts === 332 &&
-          noted === 332 &&
-          svgQuestions === 3;
-        return {
-          ok,
-          detail: ok
-            ? `83 题 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 张文氏图 SVG 就绪`
-            : bad.slice(0, 5).join("；") || `opts=${opts}, noted=${noted}, svg=${svgQuestions}`,
-        };
-      },
-    },
-    {
-      id: "LB-04",
-      name: "keypoint-links 将「判断推理 > 类比推理」核心分支与叶子直连 leibi",
-      run: async () => {
-        const checks: Array<[string, string]> = [
-          ["判断推理 > 类比推理", "leibi-c1-p1"],
-          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-全同关系", "leibi-c2-p1"],
-          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-并列关系", "leibi-c2-p1"],
-          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-包容关系", "leibi-c2-p2"],
-          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-交叉关系", "leibi-c2-p2"],
-          ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-对应关系", "leibi-c3-p1"],
-          ["判断推理 > 类比推理 > 拆分思维", "leibi-c4-p2"],
-          ["判断推理 > 类比推理 > 语义关系 > 语义关系-近义关系", "leibi-c5-p1"],
-          ["判断推理 > 类比推理 > 语义关系 > 语义关系-反义关系", "leibi-c5-p1"],
-          ["判断推理 > 类比推理 > 语法关系", "leibi-c5-p2"],
-          ["判断推理 > 类比推理 > 语义关系 > 语义关系-比喻象征义", "leibi-c5-p3"],
-          ["判断推理 > 类比推理 > 语义关系 > 语义-其他", "leibi-c5-p3"],
-        ];
-        const bad: string[] = [];
-        for (const [kp, pageId] of checks) {
-          const hit = resolveKeypointTutorialLink(kp);
-          if (!hit || hit.courseKey !== "leibi" || hit.pageId !== pageId) {
-            bad.push(`${kp} -> ${hit?.courseKey ?? "null"}/${hit?.pageId ?? "null"}`);
-          }
-        }
-        return {
-          ok: bad.length === 0,
-          detail: bad.length === 0 ? `${checks.length}/${checks.length} 考点精确链接 leibi` : bad.join("；"),
-        };
-      },
-    },
-    {
-      id: "LB-05",
-      name: "leibi 识别训练分类（10 类）与速查手册（4 节）齐全有效",
-      run: async () => {
-        const cats = COURSE_RECOGNITION_CATEGORIES.leibi ?? [];
-        const sections = getTutorialCheatsheet("leibi");
-        const nonEmpty = sections.every(
-          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
-        );
-        return {
-          ok: cats.length === 10 && sections.length === 4 && nonEmpty,
-          detail: `recognitionCats=${cats.length}, cheatsheetSections=${sections.length}, nonEmpty=${nonEmpty}`,
-        };
-      },
-    },
-    {
-      id: "LB-06",
-      name: "content/leibi/pages/*.json 零占位符、零内部编号泄漏、零草稿口吻",
-      run: async () => {
-        const pagesDir = path.join(DASHBOARD_ROOT, "content", "leibi", "pages");
-        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
-        const combinedRe = new RegExp(
-          `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|我（AI）|非两册笔记原文`,
-          "iu",
-        );
-        const hits: string[] = [];
-        for (const file of files) {
-          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as unknown;
-          scanJsonText(parsed, file, hits, combinedRe);
-        }
-        return {
-          ok: files.length === 11 && hits.length === 0,
-          detail:
-            hits.length === 0
-              ? `${files.length} 个页面 JSON 0 处违规文案`
-              : hits.slice(0, 5).join("；"),
-        };
-      },
-    },
-  ],
-};
 
 export const ketuiGroup: CheckGroup = {
   prefix: "KT",

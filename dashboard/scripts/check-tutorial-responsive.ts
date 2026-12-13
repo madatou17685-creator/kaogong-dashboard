@@ -132,14 +132,15 @@ function parseArgs(argv: string[]): Args {
   return args;
 }
 
-/** M35.4：`--tutorial all` 只指 6 个行测教程；申论走 /shenlun 自己的检查。 */
+/** `--tutorial all` 覆盖全部 7 门行测教程；申论走 /shenlun 自己的检查。 */
 const ALL_TUTORIAL_KEYS = [
   "ziliaofenxi",
   "yanyu",
-  "xingshi",
-  "lunzheng",
+  "panduan",
   "tuxing",
   "shuliang",
+  "ketui",
+  "shutui",
 ] as const;
 
 function outlinePageIds(tutorial: string): string[] {

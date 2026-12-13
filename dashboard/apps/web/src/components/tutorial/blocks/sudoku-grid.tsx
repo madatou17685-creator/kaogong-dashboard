@@ -5,7 +5,7 @@ import { Eraser, Grid3X3 } from "lucide-react";
 import type { SudokuSpecIR } from "@kg/tutorial/ir-types";
 import { cn } from "@/lib/cn";
 
-const TARGET_MARKERS = new Set(["①", "②", "③", "④", "⑤"]);
+const TARGET_MARKERS = new Set(["①", "②", "③", "④", "⑤", "？", "?"]);
 
 function isTargetMarker(val: string): boolean {
   return TARGET_MARKERS.has(val.trim());

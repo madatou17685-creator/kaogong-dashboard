@@ -40,22 +40,18 @@ import { uiGroup } from "./checks/ui.ts";
 import { shenlun2Group } from "./checks/shenlun2.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
-  dingyiGroup,
   irGroup,
   ketuiGroup,
-  leibiGroup,
+  panduanGroup,
   shutuiGroup,
-  yituowuGroup,
 } from "./checks/tutorial-ir.ts";
 import { tutorialWorkbenchGroup } from "./checks/tutorial-workbench.ts";
 import { tutorialPracticeGroup } from "./checks/tutorial-practice.ts";
 import {
-  lunzhengGroup,
   m15Group,
   shuliangGroup,
   tutorialGroup,
   tuxingGroup,
-  xingshiGroup,
   yanyuGroup,
   ziliaofenxiEnhancementGroup,
 } from "./checks/tutorial.ts";
@@ -78,13 +74,9 @@ const ALL_GROUPS: readonly CheckGroup[] = [
   uiGroup,
   tutorialGroup,
   yanyuGroup,
-  xingshiGroup,
-  lunzhengGroup,
+  panduanGroup,
   tuxingGroup,
   shuliangGroup,
-  dingyiGroup,
-  yituowuGroup,
-  leibiGroup,
   ketuiGroup,
   shutuiGroup,
   irGroup,

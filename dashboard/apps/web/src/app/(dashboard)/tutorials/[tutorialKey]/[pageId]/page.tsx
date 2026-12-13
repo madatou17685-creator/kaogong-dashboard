@@ -9,6 +9,14 @@ import { loadLessonWorkbenchData } from "@/lib/queries/tutorial-workbench";
 
 export const instant = false;
 
+const LEGACY_PANDUAN_PAGE_REDIRECTS: Record<string, string> = {
+  xingshi: "/tutorials/panduan/panduan-c1-p1",
+  lunzheng: "/tutorials/panduan/panduan-c2-p1",
+  dingyi: "/tutorials/panduan/panduan-c4-p1",
+  leibi: "/tutorials/panduan/panduan-c5-p1",
+  yituowu: "/tutorials/panduan/panduan-c6-p1",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -20,6 +28,9 @@ export async function generateMetadata({
   }
   if (tutorialKey === "shenlun") {
     return { title: "申论工坊" };
+  }
+  if (tutorialKey in LEGACY_PANDUAN_PAGE_REDIRECTS) {
+    return { title: "判断推理（程意＋薛睿＋聂佳） · 教程" };
   }
   const definition = getTutorialDefinition(tutorialKey);
   if (!definition) return { title: "教程" };
@@ -58,6 +69,10 @@ export default async function TutorialPage({
   }
   if (tutorialKey === "shenlun") {
     permanentRedirect("/shenlun");
+  }
+  const legacyTarget = LEGACY_PANDUAN_PAGE_REDIRECTS[tutorialKey];
+  if (legacyTarget) {
+    permanentRedirect(legacyTarget);
   }
   const definition = getTutorialDefinition(tutorialKey);
   if (!definition) notFound();

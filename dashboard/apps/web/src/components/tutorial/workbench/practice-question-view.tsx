@@ -561,7 +561,7 @@ export function PracticeQuestionView({
             <HighlightedParagraph
               tokens={question.stem}
               tutorialKey={courseKey}
-              className="text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9]"
+              className="whitespace-pre-wrap text-[length:calc(15px*var(--wb-scale,1))] leading-[1.9]"
             />
           )}
 

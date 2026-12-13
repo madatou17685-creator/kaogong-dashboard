@@ -10,9 +10,9 @@ export const XINGCE_NON_EXAM_COURSES_BY_PRESET: Record<
   ExamPresetId,
   readonly string[]
 > = {
-  guangdong: ["dingyi", "leibi", "yituowu"],
-  "jiangsu-a": ["ketui", "yituowu"],
-  "zhejiang-a": ["ketui", "shutui", "yituowu"],
+  guangdong: [],
+  "jiangsu-a": ["ketui"],
+  "zhejiang-a": ["ketui", "shutui"],
   guokao: ["ketui", "shutui"],
 };
 
@@ -45,17 +45,7 @@ export const COURSE_DIAGNOSTIC_MAP: Record<string, CourseDiagnosticSpec> = {
     primaryPath: "言语理解与表达",
     pathLabel: "报告·言语理解",
   },
-  dingyi: {
-    moduleName: "判断推理",
-    primaryPath: "判断推理 > 定义判断",
-    pathLabel: "报告·定义判断",
-  },
-  lunzheng: {
-    moduleName: "判断推理",
-    primaryPath: "判断推理 > 逻辑判断",
-    pathLabel: "报告·逻辑判断",
-  },
-  xingshi: {
+  panduan: {
     moduleName: "判断推理",
     primaryPath: "判断推理 > 逻辑判断",
     pathLabel: "报告·逻辑判断",
@@ -64,16 +54,6 @@ export const COURSE_DIAGNOSTIC_MAP: Record<string, CourseDiagnosticSpec> = {
     moduleName: "判断推理",
     primaryPath: "判断推理 > 图形推理",
     pathLabel: "报告·图形推理",
-  },
-  yituowu: {
-    moduleName: "判断推理",
-    primaryPath: "判断推理 > 逻辑判断 > 组合排列-材料",
-    pathLabel: "报告·组合排列-材料",
-  },
-  leibi: {
-    moduleName: "判断推理",
-    primaryPath: "判断推理 > 类比推理",
-    pathLabel: "报告·类比推理",
   },
   ketui: {
     moduleName: "判断推理",

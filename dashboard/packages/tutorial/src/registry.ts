@@ -12,13 +12,9 @@ import {
 } from "./ziliaofenxi-keypoints.ts";
 import { YANYU_KEYPOINTS, resolveYanyuKeypointPaths } from "./yanyu-keypoints.ts";
 import {
-  XINGSHI_KEYPOINTS,
-  resolveXingshiKeypointPaths,
-} from "./xingshi-keypoints.ts";
-import {
-  LUNZHENG_KEYPOINTS,
-  resolveLunzhengKeypointPaths,
-} from "./lunzheng-keypoints.ts";
+  PANDUAN_KEYPOINTS,
+  resolvePanduanKeypointPaths,
+} from "./panduan-keypoints.ts";
 import {
   TUXING_KEYPOINTS,
   resolveTuxingKeypointPaths,
@@ -27,18 +23,6 @@ import {
   SHULIANG_KEYPOINTS,
   resolveShuliangKeypointPaths,
 } from "./shuliang-keypoints.ts";
-import {
-  DINGYI_KEYPOINTS,
-  resolveDingyiKeypointPaths,
-} from "./dingyi-keypoints.ts";
-import {
-  YITUOWU_KEYPOINTS,
-  resolveYituowuKeypointPaths,
-} from "./yituowu-keypoints.ts";
-import {
-  LEIBI_KEYPOINTS,
-  resolveLeibiKeypointPaths,
-} from "./leibi-keypoints.ts";
 import {
   KETUI_KEYPOINTS,
   resolveKetuiKeypointPaths,
@@ -110,26 +94,17 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     keypoints: YANYU_KEYPOINTS,
   },
   {
-    key: "xingshi",
-    contentDirName: "xingshi",
-    title: "形式逻辑（薛睿）",
-    subtitle: "判断推理 · 第 2–8 章",
+    key: "panduan",
+    contentDirName: "panduan",
+    title: "判断推理（程意＋薛睿＋聂佳）",
+    subtitle: "判断推理 · 6 篇 38 讲 / 必然性·论证·三段论·定义·类比·一拖五",
     moduleName: "判断推理",
-    basePath: "/tutorials/xingshi",
+    basePath: "/tutorials/panduan",
     sourceLabel:
-      "薛睿判断推理 － 形式逻辑合集版（本地 PDF，仅个人本地学习，不公开、不分发）。",
-    keypoints: XINGSHI_KEYPOINTS,
-  },
-  {
-    key: "lunzheng",
-    contentDirName: "lunzheng",
-    title: "论证逻辑（薛睿）",
-    subtitle: "判断推理 · 论证推理 10 章",
-    moduleName: "判断推理",
-    basePath: "/tutorials/lunzheng",
-    sourceLabel:
-      "薛睿判断推理 － 论证逻辑合集（本地 PDF，仅个人本地学习，不公开、不分发）。",
-    keypoints: LUNZHENG_KEYPOINTS,
+      "基于超格 2027 程意《判断推理【夸夸刷】》（题本、完整复盘笔记与 16 页知识点思维导图）为主骨架，深度融合薛睿形式/论证/一拖五与聂佳类比推理精华重构（对齐粉笔「逻辑判断·定义判断·类比推理·组合排列」全部细分考点，仅个人本地学习使用）。",
+    sourceNote:
+      "全课共 38 讲 467 道四选项真题（全量收录 27 程意专项刷题一～十二全部真题并去重精选历年经典母题与 2018–2025 国考一拖五全解），全量配齐 1,868 条逐项诊断、9 张矢量 SVG 示意图及互动微练。校勘记录：① 真假话第 14 题（2025 浙江）修正原复盘笔记末尾口误，严格推证甲冠军；② 论证专项六第 12 题补全 OCR 遗漏的 A 项，专项七第 11 题核正原文数据 173%；③ 类比专项九 2024 国考红酒发酵核正为 D、2023 事业单位三圆交叉核正为 D；④ 专项十二压轴 HR 审核 7 求职者（第 16–20 题）逐问独立推演并修正原笔记第 19/20 题局部瑕疵。",
+    keypoints: PANDUAN_KEYPOINTS,
   },
   {
     key: "tuxing",
@@ -154,43 +129,6 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     sourceLabel:
       "小P 数量关系理论课笔记 1–18 与课后作业（本地 PDF，仅个人本地学习，不公开、不分发）。",
     keypoints: SHULIANG_KEYPOINTS,
-  },
-  {
-    key: "dingyi",
-    contentDirName: "dingyi",
-    title: "定义判断 · 江苏 A 突破",
-    subtitle: "判断推理 · 6 讲 / 单定义 6 要素 & 多定义秒排",
-    moduleName: "判断推理",
-    basePath: "/tutorials/dingyi",
-    sourceLabel:
-      "本站教研自编微课（对齐粉笔江苏 A 报告树「定义判断」全部 9 个叶子考点，仅个人本地学习使用）。",
-    keypoints: DINGYI_KEYPOINTS,
-  },
-  {
-    key: "yituowu",
-    contentDirName: "yituowu",
-    title: "一拖五（薛睿）· 国考突破",
-    subtitle: "判断推理 · 8 章 26 讲 / 队列·分组·混合·数独 & 17 套精选演练",
-    moduleName: "判断推理",
-    basePath: "/tutorials/yituowu",
-    sourceLabel:
-      "基于薛睿 2027 国考一拖五系统理论课讲义、课堂笔记及精选 17 套练习题整理（对齐粉笔「组合排列」全部 9 个考点路径，仅个人本地学习使用）。",
-    sourceNote:
-      "全课共 216 题：98 道真题（国考/江苏/浙江/上海/山东/四川/广东/天津/省联考）+ 75 道《一拖五精选练习题》套练（含 13 套五问、1 套四问、3 套二问）+ 43 道管综/经综 5 选拓展。校勘记录：① 原题本部分印刷将字母 J 误印为 T、2019 管综 6×6 D 项误印重复及选项标号误作 B 处，均已按解析与求解器核正；② 2023 经综 5×5 方阵手写笔记误标处已按拉丁方阵唯一解核正为 B。",
-    keypoints: YITUOWU_KEYPOINTS,
-  },
-  {
-    key: "leibi",
-    contentDirName: "leibi",
-    title: "类比推理（超格＋聂佳）",
-    subtitle: "判断推理 · 6 章 11 讲 / 逻辑·常识·言语·造句 & 83 道真题",
-    moduleName: "判断推理",
-    basePath: "/tutorials/leibi",
-    sourceLabel:
-      "融合超格《判断推理·第二篇 类比推理》讲义（含课堂批注）与《聂佳·类比推理系统化复习笔记》（对齐粉笔「类比推理」全部 14 个考点路径，仅个人本地学习使用）。",
-    sourceNote:
-      "全课共 83 道完整四选项真题（超格讲义 72 道＋聂佳笔记 11 道，均保留原卷年份考区与逐项诊断；其余 4 则未印全四选项的笔记案例作正文精讲）。校勘记录：超格讲义第 12 题（2019 江苏事业单位文氏图）原手写紫勾误标 A，已按同册第 126 页印刷答案总表「11~15: CCCBC」与集合关系核正为 C；《笔记》个别传抄字形（屈驾/庐州/骨肉/反受其殃）已统一校勘。",
-    keypoints: LEIBI_KEYPOINTS,
   },
   {
     key: "ketui",
@@ -245,13 +183,9 @@ export function resolveTutorialKeypointPaths(
 ): string[] {
   if (tutorialKey === "ziliaofenxi") return resolveZiliaofenxiKeypointPaths(pageId);
   if (tutorialKey === "yanyu") return resolveYanyuKeypointPaths(pageId);
-  if (tutorialKey === "xingshi") return resolveXingshiKeypointPaths(pageId);
-  if (tutorialKey === "lunzheng") return resolveLunzhengKeypointPaths(pageId);
+  if (tutorialKey === "panduan") return resolvePanduanKeypointPaths(pageId);
   if (tutorialKey === "tuxing") return resolveTuxingKeypointPaths(pageId);
   if (tutorialKey === "shuliang") return resolveShuliangKeypointPaths(pageId);
-  if (tutorialKey === "dingyi") return resolveDingyiKeypointPaths(pageId);
-  if (tutorialKey === "yituowu") return resolveYituowuKeypointPaths(pageId);
-  if (tutorialKey === "leibi") return resolveLeibiKeypointPaths(pageId);
   if (tutorialKey === "ketui") return resolveKetuiKeypointPaths(pageId);
   if (tutorialKey === "shutui") return resolveShutuiKeypointPaths(pageId);
   return [];

@@ -23,7 +23,7 @@ test("resolveModuleTutorialLink 覆盖全部主要模块且不误标", () => {
   assert.equal(resolveModuleTutorialLink("资料分析")?.href, "/tutorials/ziliaofenxi");
   assert.equal(resolveModuleTutorialLink("言语理解与表达")?.href, "/tutorials/yanyu");
   assert.equal(resolveModuleTutorialLink("数量关系")?.href, "/tutorials/shuliang");
-  assert.equal(resolveModuleTutorialLink("判断推理")?.href, "/tutorials");
+  assert.equal(resolveModuleTutorialLink("判断推理")?.href, "/tutorials/panduan");
   assert.equal(resolveModuleTutorialLink("申论")?.href, "/shenlun");
   assert.equal(resolveModuleTutorialLink("常识判断"), null);
 });
@@ -42,29 +42,29 @@ test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {
     ["资料分析 > 综合分析", "ziliaofenxi", "zlx-c8-p1"],
     ["言语理解与表达 > 片段阅读 > 中心理解题 > 关联词-转折", "yanyu", "yanyu-c4-p1"],
     ["判断推理 > 图形推理 > 位置规律 > 位置规律-旋转", "tuxing", "tuxing-c1-p6"],
-    ["判断推理 > 逻辑判断 > 翻译推理", "xingshi", "xingshi-c2-p1"],
-    ["判断推理 > 逻辑判断 > 加强题型 > 搭桥", "lunzheng", "lunzheng-c2-p1"],
+    ["判断推理 > 逻辑判断 > 翻译推理", "panduan", "panduan-c1-p1"],
+    ["判断推理 > 逻辑判断 > 加强题型 > 搭桥", "panduan", "panduan-c2-p1"],
     ["数量关系 > 数学运算 > 工程问题", "shuliang", "shuliang-c4-p3"],
-    ["判断推理 > 定义判断 > 单定义 > 主客体", "dingyi", "dingyi-c1-p1"],
-    ["判断推理 > 定义判断 > 单定义 > 方式目的", "dingyi", "dingyi-c2-p1"],
-    ["判断推理 > 定义判断 > 单定义 > 原因结果", "dingyi", "dingyi-c2-p1"],
-    ["判断推理 > 定义判断 > 单定义 > 单定义-其他句式", "dingyi", "dingyi-c3-p1"],
-    ["判断推理 > 定义判断 > 单定义 > 拆词", "dingyi", "dingyi-c4-p1"],
-    ["判断推理 > 定义判断 > 单定义 > 故事类", "dingyi", "dingyi-c4-p1"],
-    ["判断推理 > 定义判断 > 多定义 > 常规问法", "dingyi", "dingyi-c5-p1"],
-    ["判断推理 > 定义判断 > 多定义 > 特殊问法", "dingyi", "dingyi-c6-p1"],
-    ["判断推理 > 类比推理", "leibi", "leibi-c1-p1"],
-    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-全同关系", "leibi", "leibi-c2-p1"],
-    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-并列关系", "leibi", "leibi-c2-p1"],
-    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-包容关系", "leibi", "leibi-c2-p2"],
-    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-交叉关系", "leibi", "leibi-c2-p2"],
-    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-对应关系", "leibi", "leibi-c3-p1"],
-    ["判断推理 > 类比推理 > 拆分思维", "leibi", "leibi-c4-p2"],
-    ["判断推理 > 类比推理 > 语义关系 > 语义关系-近义关系", "leibi", "leibi-c5-p1"],
-    ["判断推理 > 类比推理 > 语义关系 > 语义关系-反义关系", "leibi", "leibi-c5-p1"],
-    ["判断推理 > 类比推理 > 语法关系", "leibi", "leibi-c5-p2"],
-    ["判断推理 > 类比推理 > 语义关系 > 语义关系-比喻象征义", "leibi", "leibi-c5-p3"],
-    ["判断推理 > 类比推理 > 语义关系 > 语义-其他", "leibi", "leibi-c5-p3"],
+    ["判断推理 > 定义判断 > 单定义 > 主客体", "panduan", "panduan-c4-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 方式目的", "panduan", "panduan-c4-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 原因结果", "panduan", "panduan-c4-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 单定义-其他句式", "panduan", "panduan-c4-p2"],
+    ["判断推理 > 定义判断 > 单定义 > 拆词", "panduan", "panduan-c4-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 故事类", "panduan", "panduan-c4-p2"],
+    ["判断推理 > 定义判断 > 多定义 > 常规问法", "panduan", "panduan-c4-p3"],
+    ["判断推理 > 定义判断 > 多定义 > 特殊问法", "panduan", "panduan-c4-p3"],
+    ["判断推理 > 类比推理", "panduan", "panduan-c5-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-全同关系", "panduan", "panduan-c5-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-并列关系", "panduan", "panduan-c5-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-包容关系", "panduan", "panduan-c5-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-交叉关系", "panduan", "panduan-c5-p1"],
+    ["判断推理 > 类比推理 > 逻辑关系 > 逻辑关系-对应关系", "panduan", "panduan-c5-p2"],
+    ["判断推理 > 类比推理 > 拆分思维", "panduan", "panduan-c5-p3"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义关系-近义关系", "panduan", "panduan-c5-p5"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义关系-反义关系", "panduan", "panduan-c5-p5"],
+    ["判断推理 > 类比推理 > 语法关系", "panduan", "panduan-c5-p5"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义关系-比喻象征义", "panduan", "panduan-c5-p6"],
+    ["判断推理 > 类比推理 > 语义关系 > 语义-其他", "panduan", "panduan-c5-p6"],
     ["判断推理 > 科学推理", "ketui", "ketui-c1-p1"],
     ["判断推理 > 科学推理 > 科学推理-物理 > 运动图像", "ketui", "ketui-c2-p1"],
     ["判断推理 > 科学推理 > 科学推理-物理 > 受力分析", "ketui", "ketui-c2-p2"],
@@ -123,15 +123,16 @@ test("尚未上线专项教程的分支（常识）不误导去图形推理", ()
   assert.equal(resolveKeypointTutorialLink("常识判断 > 法律"), null);
 });
 
-test("组合排列考点优先跳转到一拖五（薛睿）课程页", () => {
+test("组合排列考点精准跳转到判断推理第 6 篇一拖五课程页", () => {
   const target = resolveKeypointTutorialLink("判断推理 > 逻辑判断 > 组合排列-材料");
   assert.ok(target);
-  assert.equal(target.courseKey, "yituowu");
+  assert.equal(target.courseKey, "panduan");
+  assert.equal(target.pageId, "panduan-c6-p1");
 });
 
-test("定义判断未命中叶子表时兜底跳转到定义判断首讲", () => {
+test("定义判断未命中叶子表时兜底跳转到判断推理第 4 篇首讲", () => {
   const target = resolveKeypointTutorialLink("判断推理 > 定义判断 > 未知新子类");
   assert.ok(target);
-  assert.equal(target.courseKey, "dingyi");
-  assert.equal(target.pageId, "dingyi-c1-p1");
+  assert.equal(target.courseKey, "panduan");
+  assert.equal(target.pageId, "panduan-c4-p1");
 });

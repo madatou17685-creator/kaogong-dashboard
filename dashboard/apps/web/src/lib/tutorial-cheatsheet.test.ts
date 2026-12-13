@@ -2,17 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getTutorialCheatsheet } from "./tutorial-cheatsheet.ts";
 
-test("11 门行测核心课程速查表全部存在且每节非空", () => {
+test("7 门行测核心课程速查表全部存在且每节非空", () => {
   const keys = [
-    "xingshi",
-    "lunzheng",
+    "panduan",
     "yanyu",
     "tuxing",
     "ziliaofenxi",
     "shuliang",
-    "dingyi",
-    "yituowu",
-    "leibi",
     "ketui",
     "shutui",
   ];
@@ -57,26 +53,24 @@ test("ziliaofenxi 教研公式回归锁：比重差 / 平均数增长率 / 化�
   assert.match(pctTrap.right, /两百分数做差用百分点/);
 });
 
-test("shuliang 与 dingyi 速查包含核心高频章节", () => {
+test("shuliang 与 panduan 速查包含核心高频章节", () => {
   const shuliang = getTutorialCheatsheet("shuliang");
   assert.ok(shuliang.length >= 3);
-  const dingyi = getTutorialCheatsheet("dingyi");
-  assert.ok(dingyi.length >= 3);
-  const dingyiText = dingyi
-    .flatMap((s) => s.rows)
-    .map((r) => `${r.left}:${r.right}`)
+  const panduan = getTutorialCheatsheet("panduan");
+  assert.equal(panduan.length, 6);
+  const panduanText = panduan
+    .flatMap((s) => [s.title, ...s.rows.map((r) => `${r.left}:${r.right}`)])
     .join("\n");
-  for (const leaf of ["主客体", "大前提", "方式目的", "原因结果", "拆词", "多定义"]) {
-    assert.ok(dingyiText.includes(leaf), `dingyi 速查缺少 ${leaf}`);
-  }
-  const leibi = getTutorialCheatsheet("leibi");
-  assert.equal(leibi.length, 4);
-  const leibiText = leibi
-    .flatMap((s) => s.rows)
-    .map((r) => `${r.left}:${r.right}`)
-    .join("\n");
-  for (const kw of ["先横后纵", "二级五维", "种属", "同字不同义", "比喻象征"]) {
-    assert.ok(leibiText.includes(kw), `leibi 速查缺少 ${kw}`);
+  for (const kw of [
+    "前推后",
+    "因果倒置",
+    "三段论",
+    "六要素",
+    "先横后纵",
+    "纵向对比",
+    "同构选项",
+  ]) {
+    assert.ok(panduanText.includes(kw), `panduan 速查缺少 ${kw}`);
   }
   const ketui = getTutorialCheatsheet("ketui");
   assert.equal(ketui.length, 4);

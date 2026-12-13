@@ -34,7 +34,7 @@ export const tutorialWorkbenchGroup: CheckGroup = {
           ) {
             offenders.push(`${file}: 含 shenlun 专有块引用`);
           }
-          if (/tutorialKey\s*===|courseKey\s*===\s*["'](?:ziliaofenxi|xingshi|lunzheng)["']/u.test(src)) {
+          if (/tutorialKey\s*===|courseKey\s*===\s*["'](?:ziliaofenxi|panduan)["']/u.test(src)) {
             offenders.push(`${file}: 含课程硬编码分叉`);
           }
         }

@@ -1,11 +1,7 @@
-import { DINGYI_KEYPOINTS } from "./dingyi-keypoints.ts";
-import { LUNZHENG_KEYPOINTS } from "./lunzheng-keypoints.ts";
+import { PANDUAN_KEYPOINTS } from "./panduan-keypoints.ts";
 import { SHULIANG_KEYPOINTS } from "./shuliang-keypoints.ts";
 import { TUXING_KEYPOINTS } from "./tuxing-keypoints.ts";
-import { XINGSHI_KEYPOINTS } from "./xingshi-keypoints.ts";
 import { YANYU_KEYPOINTS } from "./yanyu-keypoints.ts";
-import { YITUOWU_KEYPOINTS } from "./yituowu-keypoints.ts";
-import { LEIBI_KEYPOINTS } from "./leibi-keypoints.ts";
 import { KETUI_KEYPOINTS } from "./ketui-keypoints.ts";
 import { SHUTUI_KEYPOINTS } from "./shutui-keypoints.ts";
 import { ZILIAOFENXI_KEYPOINTS } from "./ziliaofenxi-keypoints.ts";
@@ -35,15 +31,10 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
     courseTitle: "言语十二箭",
     basePath: "/tutorials/yanyu",
   },
-  xingshi: {
-    courseKey: "xingshi",
-    courseTitle: "形式逻辑",
-    basePath: "/tutorials/xingshi",
-  },
-  lunzheng: {
-    courseKey: "lunzheng",
-    courseTitle: "论证逻辑",
-    basePath: "/tutorials/lunzheng",
+  panduan: {
+    courseKey: "panduan",
+    courseTitle: "判断推理",
+    basePath: "/tutorials/panduan",
   },
   tuxing: {
     courseKey: "tuxing",
@@ -54,21 +45,6 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
     courseKey: "shuliang",
     courseTitle: "数量关系",
     basePath: "/tutorials/shuliang",
-  },
-  dingyi: {
-    courseKey: "dingyi",
-    courseTitle: "定义判断",
-    basePath: "/tutorials/dingyi",
-  },
-  yituowu: {
-    courseKey: "yituowu",
-    courseTitle: "一拖五（薛睿）",
-    basePath: "/tutorials/yituowu",
-  },
-  leibi: {
-    courseKey: "leibi",
-    courseTitle: "类比推理",
-    basePath: "/tutorials/leibi",
   },
   ketui: {
     courseKey: "ketui",
@@ -82,13 +58,7 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
   },
 };
 
-function normalizePageId(courseKey: string, rawKey: string): string {
-  if (
-    (courseKey === "xingshi" || courseKey === "lunzheng") &&
-    !/-p\d+$/u.test(rawKey)
-  ) {
-    return `${rawKey}-p1`;
-  }
+function normalizePageId(_courseKey: string, rawKey: string): string {
   return rawKey;
 }
 
@@ -113,15 +83,11 @@ function buildReverseIndex(): {
   }> = [
     { courseKey: "ziliaofenxi", table: ZILIAOFENXI_KEYPOINTS },
     { courseKey: "yanyu", table: YANYU_KEYPOINTS },
-    { courseKey: "yituowu", table: YITUOWU_KEYPOINTS },
-    { courseKey: "xingshi", table: XINGSHI_KEYPOINTS },
-    { courseKey: "lunzheng", table: LUNZHENG_KEYPOINTS },
+    { courseKey: "panduan", table: PANDUAN_KEYPOINTS },
     { courseKey: "tuxing", table: TUXING_KEYPOINTS },
     // 数字推理专项课程优先命中「数量关系 > 数字推理 > *」，再回落到小P第18讲
     { courseKey: "shutui", table: SHUTUI_KEYPOINTS },
     { courseKey: "shuliang", table: SHULIANG_KEYPOINTS },
-    { courseKey: "dingyi", table: DINGYI_KEYPOINTS },
-    { courseKey: "leibi", table: LEIBI_KEYPOINTS },
     { courseKey: "ketui", table: KETUI_KEYPOINTS },
   ];
 
@@ -188,13 +154,7 @@ export function resolveModuleTutorialLink(
     case "数量关系":
       return toTarget("shuliang", null, "数量关系教程");
     case "判断推理":
-      return {
-        courseKey: "tuxing",
-        pageId: null,
-        href: "/tutorials",
-        label: "判断推理教程",
-        courseTitle: "判断推理",
-      };
+      return toTarget("panduan", null, "判断推理教程");
     case "申论":
       return {
         courseKey: "shenlun",
@@ -253,10 +213,10 @@ export function resolveKeypointTutorialLink(
 
   // 4. 分支兜底
   if (normalized.startsWith("判断推理 > 定义判断")) {
-    return toTarget("dingyi", "dingyi-c1-p1", "定义判断方法");
+    return toTarget("panduan", "panduan-c4-p1", "定义判断方法");
   }
   if (normalized.startsWith("判断推理 > 类比推理")) {
-    return toTarget("leibi", "leibi-c1-p1", "类比推理方法");
+    return toTarget("panduan", "panduan-c5-p1", "类比推理方法");
   }
   if (normalized.startsWith("判断推理 > 科学推理")) {
     return toTarget("ketui", "ketui-c1-p1", "科学推理方法");
@@ -265,10 +225,10 @@ export function resolveKeypointTutorialLink(
     return toTarget("tuxing", "tuxing-c1-p0", "图形推理方法");
   }
   if (normalized.startsWith("判断推理 > 逻辑判断 > 组合排列")) {
-    return toTarget("yituowu", "yituowu-c1-p1", "一拖五（薛睿）· 组合排列");
+    return toTarget("panduan", "panduan-c6-p1", "判断推理 · 一拖五与组合排列");
   }
   if (normalized.startsWith("判断推理 > 逻辑判断")) {
-    return toTarget("lunzheng", "lunzheng-c0-p1", "逻辑判断方法");
+    return toTarget("panduan", "panduan-c1-p1", "逻辑判断方法");
   }
   if (normalized.startsWith("数量关系 > 数字推理")) {
     return toTarget("shutui", "shutui-c1-p1", "数字推理方法");

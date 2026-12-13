@@ -26,6 +26,15 @@ export default async function TutorialDrillsPage({
 }) {
   await io();
   const { tutorialKey } = await params;
+  if (
+    tutorialKey === "xingshi" ||
+    tutorialKey === "lunzheng" ||
+    tutorialKey === "dingyi" ||
+    tutorialKey === "leibi" ||
+    tutorialKey === "yituowu"
+  ) {
+    redirect("/tutorials/practice?mode=recognize&course=panduan");
+  }
   const manifest = getCourseManifestIR(tutorialKey);
   if (!manifest) notFound();
 

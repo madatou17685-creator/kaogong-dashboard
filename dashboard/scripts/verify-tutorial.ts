@@ -4,7 +4,7 @@
  *
  *   npm run tutorial:verify                          # 资料分析（旧行为，17 条）
  *   npm run tutorial:verify -- --tutorial yanyu      # 言语
- *   npm run tutorial:verify -- --tutorial xingshi    # 形式逻辑
+ *   npm run tutorial:verify -- --tutorial panduan    # 判断推理（程意＋薛睿＋聂佳）
  *   npm run tutorial:verify -- --tutorial all        # 全部注册教程
  *   npm run tutorial:verify -- --json
  *   npm run tutorial:verify -- --content-dir /path/to/content
@@ -44,12 +44,12 @@ function parseArgs(argv: string[]): Args {
       i += 1;
     } else if (arg === "--tutorial") {
       const value = argv[i + 1];
-      if (!value) throw new Error("--tutorial 需要 ziliaofenxi | yanyu | xingshi | all");
+      if (!value) throw new Error("--tutorial 需要 ziliaofenxi | yanyu | panduan | tuxing | shuliang | ketui | shutui | all");
       args.tutorial = value;
       i += 1;
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run tutorial:verify [-- --tutorial ziliaofenxi|yanyu|xingshi|all] [--json] [--content-dir <path>]",
+        "用法：npm run tutorial:verify [-- --tutorial ziliaofenxi|yanyu|panduan|tuxing|shuliang|ketui|shutui|all] [--json] [--content-dir <path>]",
       );
       process.exit(0);
     } else {

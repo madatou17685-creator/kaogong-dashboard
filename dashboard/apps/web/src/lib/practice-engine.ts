@@ -107,26 +107,17 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "yy-cloze-multi", label: "逻辑填空 · 语义轻重与多空", hint: "多空相互制约、先易后难及程度轻重匹配" },
     { key: "yy-trap", label: "选项陷阱排查与辨析", hint: "无中生有、以偏概全、绝对化表述排他" },
   ],
-  xingshi: [
-    { key: "xs-fact", label: "代入事实真逆否推演", hint: "先翻译假言规则，再用已知事实触发肯前/否后" },
-    { key: "xs-truth", label: "判断逻辑真假与等效", hint: "A→B 等效 ¬A∨B，判定表述真假或矛盾转换" },
-    { key: "xs-contradict", label: "推矛盾找隐藏事实真", hint: "绕开不确定前提，利用两推矛盾锁定必然真假" },
-    { key: "xs-verify", label: "代入验证与假设排除", hint: "条件繁杂或不定项时直接代入选项试真" },
-    { key: "xs-liar", label: "真话假话（矛盾/反对）", hint: "找“一真一假”矛盾组，剩余真假立判" },
-    { key: "xs-match", label: "一一对应分析推理", hint: "最大信息切入、排除法与列表/连线配对" },
-    { key: "xs-venn", label: "文氏图集合范围推理", hint: "所有/有的画圈包含交集，严禁逆向“有的”推全部" },
-  ],
-  lunzheng: [
-    { key: "lz-intro", label: "论证结构拆解导论", hint: "剥离背景句，快速圈出论据与唯一中心结论" },
-    { key: "lz-two-sent", label: "二句式推理（搭桥/拆桥）", hint: "论据 A→B 与结论 A→C 出现不同词时精准补/拆桥" },
-    { key: "lz-causal", label: "由因推果与因果对比", hint: "控制变量、他因干扰与“有因无果”削弱" },
-    { key: "lz-reverse-causal", label: "由果推因（刑侦定位）", hint: "已有结果反推原因，找另一原因或因果倒置" },
-    { key: "lz-shortcut", label: "秒杀思路与高频错项特征", hint: "话题一致原则、排除诉诸权威/无关联想" },
-    { key: "lz-explain", label: "解释矛盾现象", hint: "找能同时兼容题干两个反差事实的中间条件" },
-    { key: "lz-except", label: "选非题（不能支持/削弱）", hint: "先标出“除哪项外”，排除三项同方向选项" },
-    { key: "lz-premise", label: "引入必要前提假设", hint: "没它论证必断链；常用否定代入检验必要性" },
-    { key: "lz-conclude", label: "日常结论归纳推出", hint: "谨守“可能优先、不推绝对、不篡改主体”" },
-    { key: "lz-eval", label: "论证评价题型", hint: "找能决定原论证成败的对称判断问题（是否/有无）" },
+  panduan: [
+    { key: "pd-if-then", label: "假言翻译与复合推演", hint: "前推后/后推前/逆否、且或摩根、给结论推前提与两难" },
+    { key: "pd-naive", label: "朴素逻辑与六大套路", hint: "确定/关联突破口、列表连线、数独/3+2/4(3+2+1)/最多最少" },
+    { key: "pd-liar", label: "真假话与万金油排除", hint: "一找二绕三回、反对口诀、AEIO、冠军/半对半错与代入排除" },
+    { key: "pd-strengthen", label: "论证加强（因果与搭桥）", hint: "有搭桥优选搭桥，因果加强：解释因果 > 有因有果/排他因" },
+    { key: "pd-weaken", label: "论证削弱与三大模型", hint: "因果倒置/另有他因/拆桥/否定论点；双观点、实践与数据比例" },
+    { key: "pd-arg-ext", label: "前提、解释、结论与评价", hint: "前提搭桥/反向验证、转折矛盾解释、结论从弱、结构与逻辑谬误" },
+    { key: "pd-syllogism", label: "三段论与集合文氏图", hint: "画图法(圈点可空放大)、所有逆否/有的换位、前提排除与搭桥秒杀" },
+    { key: "pd-definition", label: "定义判断（单定义与多定义）", hint: "主客体/方式目的/因果/条件六要素，拆词预设、总分与多定义对比" },
+    { key: "pd-analogy", label: "类比推理（五大关系与纵向对比）", hint: "先横后纵、外延/事理/常识/言语/造句法与 27 纵向对比" },
+    { key: "pd-yituowu", label: "一拖五（队列/分组/混合/数独）", hint: "有序画线、无序列表、先定空间规模、同构选项 100% 排除" },
   ],
   tuxing: [
     { key: "tx-pos", label: "位置规律与相邻比较", hint: "元素组成相同看平移/旋转/翻转，相邻比较找局部动" },
@@ -147,36 +138,6 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "sl-prob", label: "概率问题（古典/逆向）", hint: "满足数÷总数；复杂条件优先算 1−对立面概率" },
     { key: "sl-geo", label: "平面与立体几何", hint: "长度找勾股相似、面积用拉窗帘蝴蝶割补，立体展平面/切球构直角" },
     { key: "sl-special-series", label: "特殊题型与数字推理", hint: "染块换瓶博弈支点套结论；数推缓变作差、陡倍修正、特征拆分组" },
-  ],
-  dingyi: [
-    { key: "dy-subject", label: "主客体与大前提限定", hint: "圈定动作发出/承受主体身份与前置属概念" },
-    { key: "dy-split", label: "拆词法与故事类抽象", hint: "语素切分定义词核心，或从寓言实验提炼共性规则" },
-    { key: "dy-way", label: "方式目的与原因结果链", hint: "区分“通过…为了…”手段目的与“由于…导致…”因果" },
-    { key: "dy-clause", label: "特殊句式与并列选言", hint: "留意“除外/不包括”“或者/以及”全满足还是择一" },
-    { key: "dy-multi-std", label: "多定义常规锁定", hint: "直奔问法指明的目标定义，警惕平行定义项偷换" },
-    { key: "dy-multi-hard", label: "多定义硬特征排他", hint: "多例证匹配先挑主体最窄、条件最硬的定义破局" },
-  ],
-  yituowu: [
-    { key: "ytw-logic-base", label: "前置形式逻辑（一一对应/两难）", hint: "区分一定真（顺推）、一定假（代入找矛盾）、可能真（填满不冲突）与逆否/两难推理" },
-    { key: "ytw-queue-basic", label: "队列·确定/顺序/常规绑定", hint: "先填确定位→顺序压缩首尾→[绑定块]试放→隔离与条件触发" },
-    { key: "ytw-queue-span", label: "队列·大跨度相交/满额隔离/环形", hint: "两跨度占格和超队列长必相交；互斥满额各占 1 格且余者隔离；圆桌定左右" },
-    { key: "ytw-group-std", label: "分组·标准与两次分组找交集", hint: "2 组互斥各减 1 席、仅剩 2 空各占 1 边，或多维度分组卡唯一交集" },
-    { key: "ytw-group-size", label: "分组·不定量先定组空间规模", hint: "先枚举人数分布（如 1+2+4 / 1+3+3 / 2+2+3），再用后件占席爆仓逆否反推" },
-    { key: "ytw-group-class", label: "分组·分类/双层与伴随传递", hint: "同类别不共组、绑定块整移、A≠B 且 B=C 传递及双向伴随制约" },
-    { key: "ytw-hybrid", label: "队列+分组混合型", hint: "先贴 3~4 组时间队列上下界，再用组内席位上限与局部先后一锤定音" },
-    { key: "ytw-sudoku", label: "数独与异形宫格方阵", hint: "行列交叉缺一锁定、同行剩 2/3 排斥，对角线与异形拐角格优先破局" },
-  ],
-  leibi: [
-    { key: "lb-sentence", label: "造句法与综合排除", hint: "少加字、同句式、盯变化方向（提高/减小），先横后纵不乱联想" },
-    { key: "lb-same-disjoint", label: "全同与全异（矛盾/反对）", hint: "别名全同；全异先分有无第三者（矛盾 vs 反对），再查紧邻顺序/层级" },
-    { key: "lb-include-cross", label: "种属、交叉与集合文氏图", hint: "“是一种/一个”判种属（泛特/标级）；双维度判交叉；文氏图先看包含相离" },
-    { key: "lb-causal-cond", label: "顺承、因果、方式目的与条件", hint: "多动作查顺序主体同时；因果查天然好坏；目的查能否实现；必要写 B→A" },
-    { key: "lb-func-comp-mat", label: "功能、组成与加工原材料", hint: "功能主次耗材；组成核心内外（防混种属）；加工化学(生新) vs 物理" },
-    { key: "lb-naming-attr", label: "命名方式与特征属性对应", hint: "11 种命名角度拆词；属性查必然/或然并剔除功能词" },
-    { key: "lb-job-loc-rule", label: "职业、位置、依据与性能指标", hint: "工具≠耗材≠证件；场所专属唯一；规则标准法律→依据；主体∶关键参数" },
-    { key: "lb-syn-ant-logic", label: "近反义五维与成语逻辑", hint: "近义查色彩/程度修辞/对象/结构/词性；反义不比轻重；成语查因果/条件对策" },
-    { key: "lb-grammar-split", label: "语法结构与构词拆分思维", hint: "主谓/动宾/偏正/并列；比喻构词严分「本体+喻体」与「喻体+本体」" },
-    { key: "lb-metaphor-poem", label: "释义、指代象征与长诗句", hint: "重复字判本义vs引申义；指代物vs人；长诗句查因果/目的/主题/修辞" },
   ],
   ketui: [
     { key: "kt-motion-graph", label: "运动学与运动图像", hint: "区分路程/位移与瞬时/平均速率；s-t斜率=速度，v-t斜率=加速度、面积=位移；弯道防滑 μg≥v²/r" },
@@ -273,30 +234,28 @@ export function resolveRecognitionCategory(input: {
       return findCategory(courseKey, "yy-center");
     }
 
-    case "xingshi": {
-      if (ch.includes("第 2 章")) return findCategory(courseKey, "xs-fact");
-      if (ch.includes("第 3 章")) return findCategory(courseKey, "xs-truth");
-      if (ch.includes("第 4 章")) return findCategory(courseKey, "xs-contradict");
-      if (ch.includes("第 5 章")) return findCategory(courseKey, "xs-verify");
-      if (ch.includes("第 6 章")) return findCategory(courseKey, "xs-liar");
-      if (ch.includes("第 7 章")) return findCategory(courseKey, "xs-match");
-      if (ch.includes("第 8 章")) return findCategory(courseKey, "xs-venn");
-      return findCategory(courseKey, "xs-fact");
-    }
-
-    case "lunzheng": {
-      if (ch.includes("导学") || ch.includes("第 1 章"))
-        return findCategory(courseKey, "lz-intro");
-      if (ch.includes("第 2 章")) return findCategory(courseKey, "lz-two-sent");
-      if (ch.includes("第 3 章")) return findCategory(courseKey, "lz-causal");
-      if (ch.includes("第 4 章")) return findCategory(courseKey, "lz-reverse-causal");
-      if (ch.includes("第 5 章")) return findCategory(courseKey, "lz-shortcut");
-      if (ch.includes("第 6 章")) return findCategory(courseKey, "lz-explain");
-      if (ch.includes("第 7 章")) return findCategory(courseKey, "lz-except");
-      if (ch.includes("第 8 章")) return findCategory(courseKey, "lz-premise");
-      if (ch.includes("第 9 章")) return findCategory(courseKey, "lz-conclude");
-      if (ch.includes("第 10 章")) return findCategory(courseKey, "lz-eval");
-      return findCategory(courseKey, "lz-causal");
+    case "panduan": {
+      if (lessonId === "panduan-c1-p1" || lessonId === "panduan-c1-p2" || lessonId === "panduan-c1-p4" || lessonId === "panduan-c1-p5") {
+        return findCategory(courseKey, "pd-if-then");
+      }
+      if (lessonId === "panduan-c1-p3") return findCategory(courseKey, "pd-naive");
+      if (lessonId === "panduan-c1-p6" || lessonId === "panduan-c1-p7") {
+        return findCategory(courseKey, "pd-liar");
+      }
+      if (lessonId === "panduan-c2-p1" || lessonId === "panduan-c2-p2" || lessonId === "panduan-c2-p3") {
+        return findCategory(courseKey, "pd-strengthen");
+      }
+      if (lessonId === "panduan-c2-p4" || lessonId === "panduan-c2-p5" || lessonId === "panduan-c2-p6" || lessonId === "panduan-c2-p7") {
+        return findCategory(courseKey, "pd-weaken");
+      }
+      if (lessonId === "panduan-c2-p8" || lessonId === "panduan-c2-p9" || lessonId === "panduan-c2-p10") {
+        return findCategory(courseKey, "pd-arg-ext");
+      }
+      if (lessonId.startsWith("panduan-c3-")) return findCategory(courseKey, "pd-syllogism");
+      if (lessonId.startsWith("panduan-c4-")) return findCategory(courseKey, "pd-definition");
+      if (lessonId.startsWith("panduan-c5-")) return findCategory(courseKey, "pd-analogy");
+      if (lessonId.startsWith("panduan-c6-")) return findCategory(courseKey, "pd-yituowu");
+      return findCategory(courseKey, "pd-if-then");
     }
 
     case "tuxing": {
@@ -370,77 +329,6 @@ export function resolveRecognitionCategory(input: {
       }
       if (ch.includes("第十二讲")) return findCategory(courseKey, "sl-prob");
       return findCategory(courseKey, "sl-eq");
-    }
-
-    case "dingyi": {
-      if (lessonId === "dingyi-c1-p1") return findCategory(courseKey, "dy-subject");
-      if (lessonId === "dingyi-c2-p1") return findCategory(courseKey, "dy-way");
-      if (lessonId === "dingyi-c3-p1") return findCategory(courseKey, "dy-clause");
-      if (lessonId === "dingyi-c4-p1") return findCategory(courseKey, "dy-split");
-      if (lessonId === "dingyi-c5-p1") return findCategory(courseKey, "dy-multi-std");
-      if (lessonId === "dingyi-c6-p1") return findCategory(courseKey, "dy-multi-hard");
-      return findCategory(courseKey, "dy-subject");
-    }
-
-    case "yituowu": {
-      if (lessonId.startsWith("yituowu-c1")) return findCategory(courseKey, "ytw-logic-base");
-      if (
-        lessonId === "yituowu-c2-p1" ||
-        lessonId === "yituowu-c2-p2" ||
-        lessonId === "yituowu-c3-p1" ||
-        lessonId === "yituowu-c3-p2" ||
-        lessonId === "yituowu-c8-p1" ||
-        lessonId === "yituowu-c8-p2"
-      ) {
-        return findCategory(courseKey, "ytw-queue-basic");
-      }
-      if (
-        lessonId === "yituowu-c2-p3" ||
-        lessonId === "yituowu-c2-p4" ||
-        lessonId === "yituowu-c3-p3" ||
-        lessonId === "yituowu-c3-p4" ||
-        lessonId === "yituowu-c8-p3"
-      ) {
-        return findCategory(courseKey, "ytw-queue-span");
-      }
-      if (
-        lessonId === "yituowu-c4-p1" ||
-        lessonId === "yituowu-c4-p2" ||
-        lessonId === "yituowu-c5-p1"
-      ) {
-        return findCategory(courseKey, "ytw-group-std");
-      }
-      if (
-        lessonId === "yituowu-c4-p3" ||
-        lessonId === "yituowu-c5-p2" ||
-        lessonId === "yituowu-c5-p3"
-      ) {
-        return findCategory(courseKey, "ytw-group-size");
-      }
-      if (lessonId === "yituowu-c4-p4" || lessonId === "yituowu-c8-p4") {
-        return findCategory(courseKey, "ytw-group-class");
-      }
-      if (lessonId.startsWith("yituowu-c6") || lessonId === "yituowu-c8-p5") {
-        return findCategory(courseKey, "ytw-hybrid");
-      }
-      if (lessonId.startsWith("yituowu-c7")) {
-        return findCategory(courseKey, "ytw-sudoku");
-      }
-      return findCategory(courseKey, "ytw-logic-base");
-    }
-
-    case "leibi": {
-      if (lessonId === "leibi-c1-p1") return findCategory(courseKey, "lb-sentence");
-      if (lessonId === "leibi-c2-p1") return findCategory(courseKey, "lb-same-disjoint");
-      if (lessonId === "leibi-c2-p2") return findCategory(courseKey, "lb-include-cross");
-      if (lessonId === "leibi-c3-p1") return findCategory(courseKey, "lb-causal-cond");
-      if (lessonId === "leibi-c4-p1") return findCategory(courseKey, "lb-func-comp-mat");
-      if (lessonId === "leibi-c4-p2") return findCategory(courseKey, "lb-naming-attr");
-      if (lessonId === "leibi-c4-p3") return findCategory(courseKey, "lb-job-loc-rule");
-      if (lessonId === "leibi-c5-p1") return findCategory(courseKey, "lb-syn-ant-logic");
-      if (lessonId === "leibi-c5-p2") return findCategory(courseKey, "lb-grammar-split");
-      if (lessonId === "leibi-c5-p3") return findCategory(courseKey, "lb-metaphor-poem");
-      return findCategory(courseKey, "lb-sentence");
     }
 
     case "ketui": {

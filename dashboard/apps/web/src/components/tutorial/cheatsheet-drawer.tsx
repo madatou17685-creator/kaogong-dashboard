@@ -5,15 +5,11 @@ import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { BookOpen } from "lucide-react";
 
 const CHEATSHEET_COURSE_KEYS = new Set([
-  "xingshi",
-  "lunzheng",
+  "panduan",
   "yanyu",
   "tuxing",
   "ziliaofenxi",
   "shuliang",
-  "dingyi",
-  "yituowu",
-  "leibi",
   "ketui",
   "shutui",
 ]);
