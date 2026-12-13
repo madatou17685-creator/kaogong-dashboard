@@ -478,7 +478,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     {/* 本地学习账本 */}
                     <div className="min-w-0 pl-1">
                       <p className="truncate text-2xs font-medium text-subtle">
-                        本课掌握（learning.db）
+                        本课掌握（本机）
                       </p>
                       <p className="mt-1 font-mono text-base font-bold num text-ink">
                         {learning.masteredLessons}
@@ -639,7 +639,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
 
                       <div className="min-w-0 pl-1">
                         <p className="truncate text-2xs font-medium text-subtle">
-                          本课掌握（learning.db）
+                          本课掌握（本机）
                         </p>
                         <p className="mt-1 font-mono text-base font-bold num text-ink">
                           {learning.masteredLessons}

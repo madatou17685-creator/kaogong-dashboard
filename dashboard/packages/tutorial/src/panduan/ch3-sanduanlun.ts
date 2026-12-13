@@ -151,10 +151,10 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           footerFlow: {
             title: "考场读题顺序",
             steps: [
-              { title: "1. 句式转标准「所有/有些」", tone: "orange" },
-              { title: "2. 画圈点或「有些」开头串联", tone: "blue" },
-              { title: "3. 问能推出先看「有些/头尾」", tone: "green" },
-              { title: "4. 核查易错红线（圆环/换位）", tone: "amber" },
+              { title: "句式转标准「所有/有些」", tone: "orange" },
+              { title: "画圈点或「有些」开头串联", tone: "blue" },
+              { title: "问能推出先看「有些/头尾」", tone: "green" },
+              { title: "核查易错红线（圆环/换位）", tone: "amber" },
             ],
           },
         }),
@@ -289,6 +289,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "优秀员工与绩效奖金：双重否定转肯定",
           source: "2021 山西事业单位 · 三段论结论型",
           stem: "某公司中有些优秀员工具有良好的抗压能力，所有的优秀员工都在年末获得了奖金，而绩效不达标的员工没有获得奖金。\n由此可以推出：",
+          stemHints: ["没有","所有","有些"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -323,6 +325,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "企业三部门爱好：点在圈外秒杀",
           source: "2021 广东事业单位 · 三段论结论型",
           stem: "某企业所有营销部门人员都爱看电影，有些人事部门人员也爱看电影，有些财务部门人员爱运动，而该企业中爱运动的人都不爱看电影。\n据此，可以推出该企业这 3 个部门中：",
+          stemHints: ["所有","有些"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -357,6 +361,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "编程比赛与本科生：换位串联否定尾",
           source: "2025 天津事业单位 · 三段论结论型",
           stem: "有些参加编程比赛的学生获得过国际编程大赛奖。所有计算机科学与技术专业的二年级本科生都参加了编程比赛。所有计算机科学与技术专业的一年级本科生都没有参加编程比赛。\n如果以上陈述为真，可以推出：",
+          stemHints: ["没有","所有","有些"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -391,6 +397,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "揽件工与健康保险：没有一个＝所有非",
           source: "2022 四川事业单位 · 三段论结论型",
           stem: "现有如下假设：所有揽件工都是工会成员，部分查漏工是女工，部分揽件工是女工，且所有工会成员都投了健康保险，没有一个查漏工投了健康保险。\n下列说法必定为真的是：\n① 所有揽件工都投了健康保险\n② 女工投了健康保险\n③ 有些女工没有投健康保险\n④ 工会的部分成员没有投健康保险",
+          stemHints: ["没有","所有","有些"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -425,6 +433,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "田径运动会选非题：不确定项 vs 必然矛盾项",
           source: "2024 江苏 · 三段论结论型",
           stem: "某学校举办田径运动会，所有参加 800 米跑的运动员都参加了 100 米跑，所有参加 100 米跑的运动员都参加了跳高，有些参加跳远的运动员参加了投掷链球，所有参加跳远的运动员都没有参加跳高。\n根据以上陈述，不能推出以下哪项？",
+          stemHints: ["没有","所有","有些"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -459,6 +469,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "来津务工与暂住证：圆环可空与点可放大",
           source: "2019 天津事业单位 · 三段论结论型",
           stem: "所有山东来津打工人员办理了暂住证；所有办理了暂住证的人员，都获得了就业许可证；有些山东来津打工人员当上了门卫；有些业余武术学校的学员也当上了门卫；所有业余武术学校的学员都未获得就业许可证。\n如果以上断定都为真，则选项中哪种情况不可能符合题干所述？",
+          stemHints: ["所有","有些"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -493,6 +505,7 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "研发部 40 名博士：论域限定与分割谬误",
           source: "2023 事业单位联考 · 三段论结论型",
           stem: "集团研发部 40 人都吃苦耐劳，他们均具有博士学位；有些员工已经获得多项发明专利，还有些员工甚至获得了国家科技发明大奖。研发部已经成为集团发展的核心力量。\n根据上述信息，关于该集团研发部，可以得出以下哪项？",
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -527,6 +540,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "干部与博士：「并非所有」句式转换＋逆否",
           source: "2023 广东 · 集合推理",
           stem: "某部门有若干名干部和工勤人员。其中有多名干部是博士；并非所有的博士都是统计学专业毕业的；所有的男性都是统计学专业毕业的。\n由此可以推断该部门中：",
+          stemHints: ["并非","所有","有的"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -561,6 +576,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "五星级志愿者与于老师：警惕单称主体陷阱",
           source: "2023 北京 · 集合推理",
           stem: "所有的五星级志愿者都受到表彰，有的教师是五星级志愿者，于老师是教师。\n若以上陈述为真，则以下哪项也一定为真？",
+          stemHints: ["所有","有的"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -595,6 +612,7 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "30 岁以下员工与部门经理：「一致同意」转全称",
           source: "2018 国考 · 集合推理",
           stem: "某公司 30 岁以下的年轻员工中有一部分报名参加了公司在周末举办的外语培训班。该公司的部门经理一致同意在本周末开展野外拓展训练。所有报名参加外语培训班的员工都反对在本周末开展拓展训练。\n由此可以推出：",
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -629,6 +647,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "影像资料分类：冷门考法 A→B 且 A→C 推有些 B→C",
           source: "2023 上海 · 集合推理",
           stem: "某单位购买了一批影像资料，有科幻片、故事片、战争片等；有国内的、欧美的、印度的；有中文的，也有英文原版的。其中，所有的科幻片都不是英文原版的，所有的故事片都是英文原版的，所有的故事片都是印度的。战争片既有印度的，也有欧美的；既有中文的，也有英文原版的。\n根据以上陈述，关于这批影像资料可以得出以下哪项？",
+          stemHints: ["都不是","所有","有的"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -663,6 +683,7 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "本科毕业生就业：双「大多数」必相交原理",
           source: "2021 山东 · 集合推理",
           stem: "某国针对本国本科毕业生的调查数据显示，该国的大多数本科毕业生为工学类，也有一部分本科毕业生为人文社科类，在这些毕业生中，大多数在毕业时就已经就业，只有少部分未就业。\n由此一定可以推出的是：",
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -972,6 +993,7 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "紫砂壶与生命：单前提「有的＋有的」秒杀",
           source: "2021 吉林事业单位 · 三段论前提型",
           stem: "有些紫砂壶是有生命的，因此，有些有生命的东西有品质好坏之分。\n以下各项判断如果为真，则哪项最能加强上述论证？",
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1005,6 +1027,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "盆地居民与冬天：带否定词的「有的＋有的」",
           source: "2022 四川事业单位 · 三段论前提型",
           stem: "有些生活在盆地的人不喜欢冬天，因此有些喜欢运动的人不喜欢冬天。\n上述论断为真，需要以下哪项作为前提条件？",
+          stemHints: ["有些","前提"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1039,6 +1063,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "艺术家与大嗓门：方向辨析与量项防坑",
           source: "2019 广西事业单位 · 三段论前提型",
           stem: "有些艺术家留大胡子，因此，有些留大胡子的人是大嗓门。\n为使上述推理成立，必须补充以下哪项作为前提？",
+          stemHints: ["有些","前提"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1072,6 +1098,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "物质实体与精神世界：双前提合并后完整搭桥",
           source: "2019 天津事业单位 · 三段论前提型",
           stem: "所有物质实体都是可见的，而任何可见的东西都没有神秘感，因此精神世界不是物质实体。\n以下哪项最可能是上述论证所假设的？",
+          stemHints: ["没有","所有"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1107,6 +1135,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "电竞游戏与无规则竞技：逆否合并＋逆否找项",
           source: "2024 联考 · 三段论前提型",
           stem: "所有单纯依靠运气成分获胜的都不能成为电竞游戏，所有虚拟环境中的智力和体力的对抗都是电竞游戏。所以，所有虚拟环境中的智力和体力的对抗都不是无规则的竞技。\n上述论证的成立需要补充以下哪项作为前提？",
+          stemHints: ["都不是","所有","前提"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1141,6 +1171,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "领导干部与民生问题：双前提不能合并的典范",
           source: "2020 上海 · 三段论前提型",
           stem: "所有真正关心老百姓利益的领导干部，都会受到大家的尊敬；而真正关心老百姓利益的领导干部都特别重视如何解决住房、看病、教育和养老等民生问题。因此，那些不重视如何解决老百姓民生问题的领导干部，都不会受到大家的尊敬。\n为保证上述论证成立，必须增加下列哪项作为前提？",
+          stemHints: ["所有","前提"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1175,6 +1207,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "员工个人发展与管理得法：同构真题巩固",
           source: "2020 四川事业单位 · 三段论前提型",
           stem: "所有关心员工个人发展的领导，都被证明是管理得法的领导；而切实关心员工个人发展的领导，都首先把注意力放在员工的职业生涯发展上。因此，那些不首先把注意力放在关心员工职业生涯发展上的领导，都不是管理得法的领导。\n为使上述论证成立，以下哪一项必须为真？",
+          stemHints: ["都不是","所有"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1209,6 +1243,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "春季运动会：先推中间结论再搭桥",
           source: "2020 北京 · 集合推理前提型",
           stem: "某单位准备举办一年一度的春季运动会，甲科室的所有成员都参加了 50 米或者 100 米的短跑项目，该科室的一些年轻成员还参加了一万米的长跑项目。有人推论，该单位里一些参加短跑项目的成员是长期长跑锻炼者。\n以下哪项是上述推论正确的前提条件？",
+          stemHints: ["所有","前提"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",
@@ -1242,6 +1278,8 @@ export const CH3_LESSONS: PanduanLessonPlan[] = [
           title: "舞蹈教师资格证：「有的＋有的」3 秒收官练",
           source: "2021 北京 · 集合推理前提型",
           stem: "某培训机构的一些舞蹈教师拥有舞蹈师资格证，所以，该机构有些女教师拥有舞蹈师资格证。\n为使上述论证成立，需补充的前提是：",
+          stemHints: ["有些","前提"],
+          recognitionCategoryKey: "pd-syllogism",
           options: [
             {
               key: "A",

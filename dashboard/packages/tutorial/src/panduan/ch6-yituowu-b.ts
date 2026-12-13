@@ -209,6 +209,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q01",
               title: "2025 国考【问 1】：第 1 季度候选池直接排三项",
               stem: "下列哪 2 次会议可以安排在第一季度？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -242,6 +243,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q02",
               title: "2025 国考【问 2】：第二季度满额逼乙进第一季度",
               stem: "如果第二季度只安排 2 次会议，那么以下哪次会议一定安排在第一季度？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -275,6 +277,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q03",
               title: "2025 国考【问 3】：丙戊占第四季度，排除第三季度禁入项",
               stem: "如果丙、戊安排在第四季度，下列哪 2 次会议可以安排在第三季度？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -308,6 +311,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q04",
               title: "2025 国考【问 4】：末季仅 1 席把 [甲 戊] 挤进第三季度",
               stem: "如果每个季度至少安排 1 次会议，并且最后一个季度仅安排 1 次会议，下列哪 2 次会议一定安排在第三季度？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -343,6 +347,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q05",
               title: "2025 国考【问 5】：Q4＝0 时丙把所在季度瞬间填满",
               stem: "如果甲安排在第三季度，第四季度不安排会议，庚不可能和哪次会议安排在同一个季度？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -413,6 +418,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q06",
               title: "2018 国考【问 1】：第 3 天禁重开直接锁死艺术",
               stem: "以下哪门课程不能安排在第 4 天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -446,6 +452,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q07",
               title: "2018 国考【问 2】：完全未限定元素「宗教」四天全可达",
               stem: "以下哪门课程安排在任意一天都有可能？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -479,6 +486,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q08",
               title: "2018 国考【问 3】：逐项构造验证谁不能开设两次",
               stem: "以下哪门课程不能开设两次？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -514,6 +522,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q09",
               title: "2018 国考【问 4】：「逻辑＝第 2 天」挤满第 3 天逼死哲学",
               stem: "逻辑课程不能排在第几天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -547,6 +556,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p5-q10",
               title: "2018 国考【问 5】：宗教重开两次逼出全部 8 席",
               stem: "如果宗教课程开设两次，那么历史课程安排在哪一天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -604,6 +614,20 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
       intro: p(
         "数独与拉丁方阵近年在国考（2024）、江苏（2018、2023、2025）、山东（2017）与管综联考高频亮相，是名副其实的「快准送分题」。公考考场绝不从头填满全表——死守「围绕目标格先排选项，再攻缺一/剩 2/剩 3，变体数独盯中心格与拐角宫」，30 秒即可稳拿满分。",
       ),
+      triggerCard: {
+        summary: "矩阵每行每列（含对角线/粗线宫）元素不重不漏，绝不填满全盘，直攻目标格与高交集格。",
+        signals: [
+          "4×4 / 5×5 / 6×6 方阵给局部元素求 ①②③④ → 先用目标格同行同列排除选项",
+          "某行/列/宫仅缺 1 格或剩 2 格 → 用「缺一/剩 2」连锁秒填",
+          "对角线数独 → 优先锁两条对角线交汇的中心格（管辖 4 条线约束最强）",
+          "异形粗线宫 → 优先找「L 形拐角区」与单列占多格的强约束宫破口",
+        ],
+        redLines: [
+          "切忌在考场傻傻填完整张 5×5 或 6×6 盘面，只要选项唯一立即停笔",
+          "对角线数独易漏主/副两条斜线约束；异形宫易误按田字格套用",
+          "轮换方阵需区分「人×地」与「月×地」双维唯一，不可混列",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
@@ -1389,6 +1413,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q01",
               title: "【问 1】大跨度相交锁定丁的位置",
               stem: "【问 1】按照从左到右的顺序，下列哪项是不可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1424,6 +1449,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q02",
               title: "【问 2】附加「乙在丁前」，锁定第 5 房间",
               stem: "【问 2】如果乙排在丁之前，可能排在第 5 的人是：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1458,6 +1484,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q03",
               title: "【问 3】附加「甲＜辛＜戊」，确定主干构型",
               stem: "【问 3】如果辛排在甲之后，戊之前，可以确定的是：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1491,6 +1518,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q04",
               title: "【问 4】附加「己排第 5」，查找必然假项",
               stem: "【问 4】如果己排在第 5，一定为假的是：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1525,6 +1553,8 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q05",
               title: "【问 5】求极值距离：丁和戊之间最多与最少间隔",
               stem: "【问 5】丁和戊之间最多、最少分别可以隔几个人？",
+              stemHints: ["最多","最少"],
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1578,6 +1608,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q06",
               title: "真题 1（第 1 问·直接代入排除）",
               stem: "【问 1】以下哪项的工作安排符合上述条件？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1609,6 +1640,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q07",
               title: "真题 2（第 2 问·李明只做 1 项时逆推矛盾）",
               stem: "【问 2】如果李明只完成 5 项工作中的一项，那么包括该工作的所有可能性是以下哪项？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1645,6 +1677,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q08",
               title: "真题 3（第 3 问·李明不能“财、人双缺”）",
               stem: "【问 3】以下哪项中的任务不可能均由李明完成？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1677,6 +1710,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q09",
               title: "真题 4（第 4 问·优先代入“丁勇=人事”）",
               stem: "【问 4】以下哪项中的任务不可能均由丁勇完成？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1709,6 +1743,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q10",
               title: "真题 5（第 5 问·“管理=网络”逼出王莉必选财务）",
               stem: "【问 5】如果管理工作和网络工作是由同一个人完成的，则以下哪项是可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1763,6 +1798,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q11",
               title: "混合练习 1（第 1 问）",
               stem: "【问 1】以下哪两个人不能排在同一天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1797,6 +1833,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q12",
               title: "混合练习 1（第 2 问）",
               stem: "【问 2】以下哪个人必须排在第二天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1832,6 +1869,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q13",
               title: "混合练习 1（第 3 问）",
               stem: "【问 3】以下哪个人不能值两天班？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1864,6 +1902,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q14",
               title: "混合练习 1（第 4 问）",
               stem: "【问 4】如果 L 值两天班，以下哪一个人必须与 L 排在同一天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1897,6 +1936,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q15",
               title: "混合练习 1（第 5 问）",
               stem: "【问 5】以下哪个人可以排在任意一天？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1949,6 +1989,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q16",
               title: "第 16 题（全新实战）：选项全面直接排除",
               stem: "以下哪一项可能为 HR 分配的申请？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1981,6 +2022,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q17",
               title: "第 17 题（全新实战）：C＝甲 锁死丙＝E，反证排 A、D",
               stem: "如果 C 的申请由甲审核，下列哪一项可能为真？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2014,6 +2056,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q18",
               title: "第 18 题（全新实战）：E、G 双独享锁满甲丙，逼 [A F] 进乙",
               stem: "如果审核 G 申请的 HR 不审核其他人的申请，则下列哪一项一定为真？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2047,6 +2090,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p7-q19",
               title: "第 19 题（全新实战）：[A F D] 三人块放丁撑爆人数底线",
               stem: "若 A 的申请由审核 D 申请的 HR 审核，则以下各项都有可能为真，除了：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2091,6 +2135,7 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               ],
               title: "第 20 题（全新实战压轴）：A＝甲 锁死其余 5 位求职者",
               stem: "如果 A 的申请由甲审核，那么其余求职者，有几位可确定审核的 HR？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2150,6 +2195,20 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
       intro: p(
         "到这里，判断推理六大核心篇章（必然性推理、论证与日常结论、三段论与集合推理、定义判断、类比推理、一拖五与组合排列）已全部系统贯通。考前最后 48 小时，不再盲目刷新题海——把本页的总控导图、考场时间节奏、口诀总表与十大红线过一遍，再用 3 道高能综合检验题完成热身，把正确率稳稳锁在 85% 以上！",
       ),
+      triggerCard: {
+        summary: "判断推理 32～35 分钟考场总控：先速杀类比/定义，再稳吃论证/必然性，最后统筹一拖五。",
+        signals: [
+          "必然性看关联词与真假限定：肯前否后、一找二绕三回、两难与代入",
+          "论证先看设问再拆论点论据：搭桥/拆桥/因果倒置优先，警惕选非题",
+          "定义抓六要素硬边界（主体/客体/方式/目的），多定义问谁看谁",
+          "类比守「先横后纵、先整体后局部」，横向平局立刻切 27 纵向对比",
+        ],
+        redLines: [
+          "绝不倒推（肯后/否前均不确定），绝不看反「不能削弱/不属于」选非设问",
+          "单题卡壳超 75 秒果断标记跳过，严禁被一道难题拖垮整套判断节奏",
+          "一拖五第 1 问优先用全项排除法抢分，遇到同构选项 100% 同步排除",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
@@ -2402,6 +2461,41 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
           "做拉丁方阵与变体数独时坚持「不填满原则」，围绕目标格先排选项，再攻缺一/剩 2/中心格/拐角宫。",
           "已制定清晰的 32～35 分钟判断推理模块时间表，明确 45 秒/65 秒止损线，绝不恋战。",
         ]),
+        workedExampleBlock("pd-c6-p8-we1", {
+          title: "考前压轴示范：因果削弱终极对决「因果倒置 vs 另有他因」",
+          sourceQuestionId: "panduan-c6-p8-q02",
+          teachingFocus: "考前最后一遍固化论证力度金字塔：当选项同时出现「局部另有他因（C）」与「因果倒置（B）」时，绝不动摇首选因果倒置。",
+          entryPoint: "题干由「睡前读纸质书的人白天专注力更高」推出「睡前读纸质书 → 提升专注力」——典型相关推因果！",
+          steps: [
+            {
+              title: "第一步：剔除无关项（A）与反向加强项（D）",
+              ruleTag: "先排无关与反向",
+              lines: [
+                "A 项只谈多数人爱刷短视频，未触及「读纸质书与专注力」的因果链，无关。",
+                "D 项解释少蓝光不干扰褪黑素，是在帮原结论讲机理（反向加强），直接排除。",
+              ],
+              visual: {
+                kind: "argument-xray",
+                caption: "考前终极力度核对：因果倒置 压制 局部他因",
+                cards: [
+                  { role: "相关论据", text: "睡前读纸质书 >30 分钟者，白天工作专注力评分显著更高", tone: "default" },
+                  { role: "因果论点", text: "睡前读纸质书（因）→ 提升白天工作专注力（果）", tone: "accent" },
+                  { role: "局部他因（C）", text: "部分人同时慢跑（范围受限、未颠覆因果方向）", tone: "negative" },
+                  { role: "因果倒置（B）", text: "高专注力（果）→ 才能坚持每天睡前阅读（因），力度最强！", tone: "positive" },
+                ],
+              },
+            },
+            {
+              title: "第二步：B（因果倒置）与 C（局部另有他因）力度对决",
+              ruleTag: "力度金字塔决胜",
+              lines: [
+                "C 项用「部分人同时慢跑」提出另有他因，既受限于「部分」范围，又未颠覆因果方向。",
+                "B 项直接反推「只有原本高度自律、白天专注力极强的人，才能坚持每天睡前读纸质书」，把 A→B 彻底倒置为 B→A，削弱力度天花板，稳选 B！",
+              ],
+            },
+          ],
+          takeaway: "考场遇到因果削弱二选一时，背出三字诀：「倒置 > 他因 > 举反例」，1 秒定案不反复纠结。",
+        }),
         {
           id: "pd-c6-p8-h4",
           type: "section-heading",

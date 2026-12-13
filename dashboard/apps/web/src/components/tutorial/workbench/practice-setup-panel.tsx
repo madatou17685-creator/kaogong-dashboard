@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import type { PracticeExamScope, PracticeMode } from "@/lib/practice-engine";
 import type { PracticeHomeData } from "@/lib/queries/tutorial-practice";
-import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
+import { getErrorTagsForCourse } from "@/lib/tutorial-learning";
 import { MODE_OPTIONS } from "@/components/tutorial/workbench/practice-hub-helpers";
 
 export function PracticeModeTabs({
@@ -145,7 +145,7 @@ export function PracticeConfigConsole({
           <select
             value={courseKey}
             onChange={(e) => onChangeCourseKey(e.target.value)}
-            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 text-xs text-ink"
+            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-0 text-xs leading-none text-ink"
           >
             <option value="all">
               全部 {homeData.courses.length} 门行测 ({homeData.totalQuestions} 题)
@@ -165,7 +165,7 @@ export function PracticeConfigConsole({
             <select
               value={chapterTitle}
               onChange={(e) => onChangeChapterTitle(e.target.value)}
-              className="h-9 max-w-[240px] rounded-control border border-line bg-surface-2 px-2.5 text-xs text-ink"
+              className="h-9 max-w-[240px] rounded-control border border-line bg-surface-2 px-2.5 py-0 text-xs leading-none text-ink"
             >
               <option value="">全课程章节均衡抽题</option>
               {activeCourseMeta.chapters.map((ch) => (
@@ -183,12 +183,12 @@ export function PracticeConfigConsole({
             <select
               value={errorTag}
               onChange={(e) => onChangeErrorTag(e.target.value)}
-              className="h-9 rounded-control border border-line bg-surface-2 px-2.5 text-xs text-ink"
+              className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-0 text-xs leading-none text-ink"
             >
               <option value="">
                 全部错题与待清错因 ({homeData.totalWrongPool})
               </option>
-              {TUTORIAL_ERROR_TAGS.map((tag) => (
+              {getErrorTagsForCourse(courseKey).map((tag) => (
                 <option key={tag} value={tag}>
                   {tag} ({homeData.errorTagCounts[tag] ?? 0} 题)
                 </option>
@@ -202,7 +202,7 @@ export function PracticeConfigConsole({
           <select
             value={size}
             onChange={(e) => onChangeSize(Number(e.target.value))}
-            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 font-mono text-xs num text-ink"
+            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-0 font-mono text-xs leading-none num text-ink"
           >
             {[5, 10, 15, 20, 30].map((n) => (
               <option key={n} value={n}>
@@ -349,10 +349,21 @@ export function PracticeConfigConsole({
         </div>
       ) : null}
 
-      {mode === "weak" && homeData.weakTargets.length > 0 ? (
+      {mode === "weak" && homeData.weakTargets.length > 0 ? (() => {
+        const courseFiltered =
+          courseKey !== "all"
+            ? homeData.weakTargets.filter((t) => t.courseKey === courseKey)
+            : homeData.weakTargets;
+        const shownTargets =
+          courseFiltered.length > 0 ? courseFiltered : homeData.weakTargets;
+        return (
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-2xs">
-          <span className="text-subtle">粉笔高 ROI 缺口参考：</span>
-          {homeData.weakTargets.slice(0, 4).map((t) => (
+          <span className="text-subtle">
+            {courseKey !== "all" && courseFiltered.length > 0
+              ? "本课粉笔高 ROI 缺口："
+              : "粉笔高 ROI 缺口参考："}
+          </span>
+          {shownTargets.slice(0, 4).map((t) => (
             <button
               key={`${t.courseKey}/${t.lessonId}`}
               type="button"
@@ -375,7 +386,8 @@ export function PracticeConfigConsole({
             </button>
           ))}
         </div>
-      ) : null}
+        );
+      })() : null}
     </section>
   );
 }

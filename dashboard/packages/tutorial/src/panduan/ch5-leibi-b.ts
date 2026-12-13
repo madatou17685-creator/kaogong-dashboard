@@ -94,9 +94,9 @@ export const CH5B_LESSONS: PanduanLessonPlan[] = [
           footerFlow: {
             title: "常规言语三阶排查",
             steps: [
-              { title: "1. 查近反与五维", tone: "orange" },
-              { title: "2. 抓古文逻辑词", tone: "teal" },
-              { title: "3. 拆词句与语素", tone: "blue" },
+              { title: "查近反与五维", tone: "orange" },
+              { title: "抓古文逻辑词", tone: "teal" },
+              { title: "拆词句与语素", tone: "blue" },
             ],
           },
         }),
@@ -1170,6 +1170,42 @@ export const CH5B_LESSONS: PanduanLessonPlan[] = [
         warningBlock("pd-c5-p7-warn", "考场终极提醒", [
           "下面 6 道综合拔高真题横跨括号方向、双字横竖拆分、双维度三词交叉、种属组成复合链、三词命名对齐与古诗情感主题，全部独立于前 6 讲。建议限时 3 分钟一口气做完，检验 6 步排除顺序的真实落地速度！",
         ]),
+        workedExampleBlock("pd-c5-p7-we1", {
+          title: "母题示范：括号类比「先验方向、再核同层级并列」（2026 浙江）",
+          sourceQuestionId: "panduan-c5-p7-q01",
+          teachingFocus: "展示填空型（括号型）类比题如何用「左右对称代入＋位置方向核验」10 秒排除三大经典陷阱。",
+          entryPoint: "题干「（ ）对于 木雕 相当于 花雕酒 对于（ ）」左右空位不对称——第一时间防位置颠倒！",
+          steps: [
+            {
+              title: "第一步：逐项代入，用「方向一致」秒砍 A、B、D",
+              ruleTag: "括号方向硬校验",
+              lines: [
+                "代入 A：「黄杨木→木雕（原料→成品）」vs「花雕酒→糯米（成品→原料）」，方向完全颠倒，秒排！",
+                "代入 B：「装饰」是木雕功能，「陪嫁」与花雕酒对应牵强且词性/逻辑不对等，排。",
+                "代入 D：「雕塑艺术」包含「木雕」（大类→小类），「花雕酒」靠「发酵」工艺制成，关系异类，排。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "2026 浙江 · 括号类比四项快筛矩阵",
+                criteria: ["左右关系同构", "方向不颠倒", "同层级并列"],
+                rows: [
+                  { optionKey: "A", label: "黄杨木 / 糯米", checks: ["pass", "fail", "na"], verdict: "原料→成品 vs 成品→原料，方向反" },
+                  { optionKey: "B", label: "装饰 / 陪嫁", checks: ["fail", "fail", "na"], verdict: "右侧对应牵强" },
+                  { optionKey: "C", label: "石雕 / 莲子酒", checks: ["pass", "pass", "pass"], verdict: "双向同级并列全异，完全同构", isAnswer: true },
+                  { optionKey: "D", label: "雕塑艺术 / 发酵", checks: ["fail", "fail", "na"], verdict: "左种属右工艺，关系异类" },
+                ],
+              },
+            },
+            {
+              title: "第二步：确认 C 项双向对称，锁定答案",
+              ruleTag: "同层级并列验证",
+              lines: [
+                "代入 C：「石雕 : 木雕」同属按材质命名的雕刻品（并列全异），「花雕酒 : 莲子酒」同属酒类并列全异，对称无瑕疵，直接选 C！",
+              ],
+            },
+          ],
+          takeaway: "括号型类比切忌一眼扫题干就选——必须老实把每项代入「左对左、右对右」，方向颠倒永远是第一高频坑。",
+        }),
         {
           id: "pd-c5-p7-h4",
           type: "section-heading",

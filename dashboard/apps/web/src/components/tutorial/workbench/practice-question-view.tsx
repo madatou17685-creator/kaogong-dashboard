@@ -22,7 +22,7 @@ import type {
 } from "@kg/db";
 import { analyzeCalcInput } from "@kg/tutorial/interactive-blocks";
 import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
-import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
+import { getErrorTagsForCourse } from "@/lib/tutorial-learning";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { SudokuGrid } from "@/components/tutorial/blocks/sudoku-grid";
@@ -915,7 +915,7 @@ export function PracticeQuestionView({
                   <Bookmark className="mr-1 inline size-3" aria-hidden />
                   {isCorrect ? "复盘标签（可选）：" : "记录错因（自动排期复习）："}
                 </span>
-                {TUTORIAL_ERROR_TAGS.map((tag) => {
+                {getErrorTagsForCourse(courseKey).map((tag) => {
                   const active = errorTags.includes(tag);
                   return (
                     <button
@@ -958,7 +958,7 @@ export function PracticeQuestionView({
                     {noteOpen ? "收起本题笔记" : noteDraft.trim() ? "查看 / 编辑本题笔记" : "+ 添加本题笔记 / 错因复盘"}
                   </button>
                   {noteSaved ? (
-                    <span className="text-2xs text-positive">已保存至 learning.db</span>
+                    <span className="text-2xs text-positive">已自动保存</span>
                   ) : null}
                 </div>
                 {noteOpen ? (

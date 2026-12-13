@@ -18,10 +18,81 @@ export interface PanduanBuildSummary {
   pagesWritten: number;
   questionCount: number;
   optionNoteCount: number;
+  recognitionTaggedCount: number;
+  examYearCount: number;
+  guangdongExamCount: number;
   stepDrillCount: number;
   argBlockCount: number;
   assetCount: number;
   dryRun: boolean;
+}
+
+const MUNICIPALITY_PROVINCE_TYPO_RE =
+  /(?:北京|上海|天津|重庆|广州|深圳)省考/u;
+const FOOTER_FLOW_DUP_NUM_RE = /^\d+[\.、\s]/u;
+
+function validateSudokuSpec(
+  spec: {
+    size: number;
+    cells: string[][];
+    regions?: number[][];
+  },
+  loc: string,
+): void {
+  if (spec.cells.length !== spec.size) {
+    throw new Error(`${loc}: sudokuSpec 行数 ${spec.cells.length} ≠ size(${spec.size})`);
+  }
+  for (let r = 0; r < spec.size; r += 1) {
+    if (spec.cells[r]?.length !== spec.size) {
+      throw new Error(`${loc}: sudokuSpec 第 ${r + 1} 行列数 ≠ size(${spec.size})`);
+    }
+  }
+  if (!spec.regions) return;
+  if (spec.regions.length !== spec.size) {
+    throw new Error(`${loc}: sudokuSpec.regions 行数 ≠ size(${spec.size})`);
+  }
+  const byRegion = new Map<number, Array<[number, number]>>();
+  for (let r = 0; r < spec.size; r += 1) {
+    if (spec.regions[r]?.length !== spec.size) {
+      throw new Error(`${loc}: sudokuSpec.regions 第 ${r + 1} 行列数 ≠ size(${spec.size})`);
+    }
+    for (let c = 0; c < spec.size; c += 1) {
+      const rid = spec.regions[r]![c]!;
+      const list = byRegion.get(rid) ?? [];
+      list.push([r, c]);
+      byRegion.set(rid, list);
+    }
+  }
+  for (const [rid, coords] of byRegion.entries()) {
+    if (coords.length !== spec.size) {
+      throw new Error(
+        `${loc}: sudokuSpec 宫 ${rid} 含 ${coords.length} 格，应为 ${spec.size} 格`,
+      );
+    }
+    // 校验每宫四连通
+    const coordSet = new Set(coords.map(([r, c]) => `${r},${c}`));
+    const visited = new Set<string>();
+    const queue: Array<[number, number]> = [coords[0]!];
+    visited.add(`${coords[0]![0]},${coords[0]![1]}`);
+    while (queue.length > 0) {
+      const [cr, cc] = queue.shift()!;
+      for (const [dr, dc] of [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+      ] as const) {
+        const key = `${cr + dr},${cc + dc}`;
+        if (coordSet.has(key) && !visited.has(key)) {
+          visited.add(key);
+          queue.push([cr + dr, cc + dc]);
+        }
+      }
+    }
+    if (visited.size !== coords.length) {
+      throw new Error(`${loc}: sudokuSpec 宫 ${rid} 存在非连通区域`);
+    }
+  }
 }
 
 const PLACEHOLDER_RE =
@@ -109,15 +180,22 @@ function sha256Text(value: string): string {
 function validateLessons(pages: readonly RawPage[]): {
   questionCount: number;
   optionNoteCount: number;
+  recognitionTaggedCount: number;
+  examYearCount: number;
+  guangdongExamCount: number;
   stepDrillCount: number;
   argBlockCount: number;
 } {
   let questionCount = 0;
   let optionNoteCount = 0;
+  let recognitionTaggedCount = 0;
+  let examYearCount = 0;
+  let guangdongExamCount = 0;
   let stepDrillCount = 0;
   let argBlockCount = 0;
   const pageIds = new Set<string>();
   const assetSrcSet = new Set(PANDUAN_SVG_ASSETS.map((a) => a.src));
+  const stemFingerprints = new Map<string, { pageId: string; qid: string }>();
 
   for (const page of pages) {
     if (pageIds.has(page.id)) {
@@ -177,6 +255,16 @@ function validateLessons(pages: readonly RawPage[]): {
         });
       }
 
+      if (isBlockOfType(block, "mind-map") && block.footerFlow?.steps) {
+        for (const step of block.footerFlow.steps) {
+          if (FOOTER_FLOW_DUP_NUM_RE.test(step.title.trim())) {
+            throw new Error(
+              `${page.id}/${block.id}: mind-map footerFlow 步骤「${step.title}」不得含手工序号前缀（组件会自动编号）`,
+            );
+          }
+        }
+      }
+
       if (isBlockOfType(block, "example-reveal")) {
         questionCount += 1;
         questionIds.add(block.id);
@@ -187,17 +275,57 @@ function validateLessons(pages: readonly RawPage[]): {
           );
         }
 
-        if (
-          block.recognitionCategoryKey &&
-          !VALID_RECOGNITION_KEYS.has(block.recognitionCategoryKey)
-        ) {
+        if (block.sudokuSpec) {
+          validateSudokuSpec(block.sudokuSpec, `${page.id}/${block.id}`);
+        }
+
+        if (!block.recognitionCategoryKey) {
+          throw new Error(
+            `${page.id}/${block.id}: 缺少显式 recognitionCategoryKey（题型秒判必须逐题标注）`,
+          );
+        }
+        if (!VALID_RECOGNITION_KEYS.has(block.recognitionCategoryKey)) {
           throw new Error(
             `${page.id}/${block.id}: 未注册的 recognitionCategoryKey "${block.recognitionCategoryKey}"`,
           );
         }
+        recognitionTaggedCount += 1;
+
+        if (typeof block.examYear === "number") {
+          examYearCount += 1;
+        }
+        if (block.examTag === "guangdong") {
+          guangdongExamCount += 1;
+        }
 
         if (!block.source?.trim()) {
           throw new Error(`${page.id}/${block.id}: 缺少题目来源（source）`);
+        }
+        if (MUNICIPALITY_PROVINCE_TYPO_RE.test(block.source)) {
+          throw new Error(
+            `${page.id}/${block.id}: 考区写法有误 "${block.source}"（直辖市/市考不应写为省考）`,
+          );
+        }
+
+        const stemPlain =
+          typeof block.stem === "string"
+            ? block.stem
+            : richTextToPlain(block.stem);
+        const stemNorm = stemPlain.replace(
+          /[\s，。、“”""（）()：:；;？！?!]/gu,
+          "",
+        );
+        if (stemNorm.length >= 45) {
+          const fp = stemNorm.slice(10, 50);
+          const prev = stemFingerprints.get(fp);
+          if (prev && !block.reviewOf) {
+            throw new Error(
+              `${page.id}/${block.id}: 与 ${prev.pageId}/${prev.qid} 题干高度重复但未标注 reviewOf`,
+            );
+          }
+          if (!prev) {
+            stemFingerprints.set(fp, { pageId: page.id, qid: block.id });
+          }
         }
         const options = block.options ?? [];
         if (options.length !== 4) {
@@ -272,7 +400,15 @@ function validateLessons(pages: readonly RawPage[]): {
     }
   }
 
-  return { questionCount, optionNoteCount, stepDrillCount, argBlockCount };
+  return {
+    questionCount,
+    optionNoteCount,
+    recognitionTaggedCount,
+    examYearCount,
+    guangdongExamCount,
+    stepDrillCount,
+    argBlockCount,
+  };
 }
 
 function buildOutline(questionCount: number): RawOutline {
@@ -334,8 +470,15 @@ export function buildPanduanContent(options: {
 }): PanduanBuildSummary {
   const dryRun = options.dryRun === true;
   const pages = PANDUAN_LESSONS.map((l) => l.page);
-  const { questionCount, optionNoteCount, stepDrillCount, argBlockCount } =
-    validateLessons(pages);
+  const {
+    questionCount,
+    optionNoteCount,
+    recognitionTaggedCount,
+    examYearCount,
+    guangdongExamCount,
+    stepDrillCount,
+    argBlockCount,
+  } = validateLessons(pages);
 
   const pageIds = pages.map((p) => p.id);
   const outline = buildOutline(questionCount);
@@ -403,6 +546,9 @@ export function buildPanduanContent(options: {
     pagesWritten: pageIds.length,
     questionCount,
     optionNoteCount,
+    recognitionTaggedCount,
+    examYearCount,
+    guangdongExamCount,
     stepDrillCount,
     argBlockCount,
     assetCount: PANDUAN_SVG_ASSETS.length,

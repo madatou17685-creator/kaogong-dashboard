@@ -159,7 +159,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
               <div
                 role="group"
                 aria-label={`第 ${index + 1} 项归类`}
-                className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4"
+                className="mt-2 flex flex-wrap gap-1.5"
               >
                 {block.buckets.map((bucket) => (
                   <button
@@ -169,7 +169,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
                     disabled={submitted}
                     aria-pressed={picked === bucket.id}
                     className={cn(
-                      "rounded-control border px-2 py-1 text-xs transition-colors disabled:cursor-default",
+                      "rounded-control border px-2.5 py-1 text-xs whitespace-nowrap transition-colors disabled:cursor-default",
                       bucketClass(item.id, bucket.id),
                     )}
                   >

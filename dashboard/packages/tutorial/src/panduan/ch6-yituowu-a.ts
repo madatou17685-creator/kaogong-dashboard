@@ -507,6 +507,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
           source: "组合排列前置母题 · 作物匹配",
           isRealQuestion: false,
           stem: "某人拟在 1~5 号 5 个地块上种植玉米、高粱、红薯、大豆和花生 5 种作物，每个地块仅种植一种作物，每种作物仅种植在一个地块。已知：\n（1）如果 3 号地块种植大豆、高粱或花生，则 1 号地块种植玉米；\n（2）如果 4 号地块种植高粱或花生，则 2 号或 5 号地块种植红薯；\n（3）1 号地块种植红薯。\n根据以上信息，可以得出以下哪项？",
+          recognitionCategoryKey: "pd-if-then",
           options: [
             {
               key: "A",
@@ -543,6 +544,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
           source: "组合排列前置母题 · 职业年龄",
           isRealQuestion: false,
           stem: "有教师、公务员、银行职员三人：\n① 其中甲不是银行职员；\n② 乙不是教师，丙不是公务员；\n③ 教师比乙年龄大，丙在三人中年龄最小。\n根据上述条件，下列说法错误的是：",
+          recognitionCategoryKey: "pd-naive",
           options: [
             {
               key: "A",
@@ -579,6 +581,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
           source: "组合排列前置母题 · 挂职选派",
           isRealQuestion: false,
           stem: "某单位经过考察，从张、王、李、赵、陈 5 名工作人员中选派 3 人前往西部某地进行挂职锻炼。选派需要考虑如下情况：\n（1）张和王至多选派一人；\n（2）李和赵至少要选派一人；\n（3）如果不选派张，那么也不能选派赵；\n（4）如果选派李，那么也要选派王。\n根据以上信息，可以得出以下哪项？",
+          recognitionCategoryKey: "pd-if-then",
           options: [
             {
               key: "A",
@@ -616,6 +619,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
           source: "组合排列前置母题 · 年终考评",
           isRealQuestion: false,
           stem: "在年终考评中，黄某带领的团队 7 人中有 4 人被评为优秀，已知：\n（1）黄、丁、陈 3 人中有 2 人是优秀；\n（2）李、杨、肖、贾 4 人中有 2 人是优秀；\n（3）如果杨、贾两人中有人被评为优秀的，则陈也是优秀。\n根据以上陈述，可以得出以下哪项？",
+          recognitionCategoryKey: "pd-if-then",
           options: [
             {
               key: "A",
@@ -653,6 +657,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
           source: "组合排列前置母题 · 电吉他主唱",
           isRealQuestion: false,
           stem: "如果不学习电吉他，阿健就当不了乐队主唱；如果他想玩乐器，他会选择学习电吉他；如果他不玩乐器，他就当主唱。\n由此可以推出，阿健将：",
+          recognitionCategoryKey: "pd-if-then",
           options: [
             {
               key: "A",
@@ -853,6 +858,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q01",
               title: "2023 国考【问 1】：选项全面直接排除",
               stem: "关于 6 天中的人选，以下哪项安排符合上述条件？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -886,6 +892,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q02",
               title: "2023 国考【问 2】：一步推理锁定后勤可排天数",
               stem: "后勤部门的人可以安排在哪几天值班？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -919,6 +926,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q03",
               title: "2023 国考【问 3】：后勤两人全部出场的重叠排斥",
               stem: "如果安排后勤部门的两人值班，则以下哪项一定是错误的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -952,6 +960,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q04",
               title: "2023 国考【问 4】：财务满额＋首日三排秒杀",
               stem: "如果在第三天、第五天分别安排两个财务部门的人值班，则第一天、第六天可安排的值班人员可能分别来自：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -985,6 +994,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q05",
               title: "2023 国考【问 5】：否后必否前触发 6 人满额",
               stem: "如果没有安排财务和后勤部门的人值班，则以下哪项一定是正确的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1052,6 +1062,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q06",
               title: "2020 国考【问 1】：选项全面直接排除",
               stem: "下列各部门办公楼按照从前到后的顺序排列，哪项符合上述要求？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1085,6 +1096,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q07",
               title: "2020 国考【问 2】：研发在戊字楼（1 号位）锁死双条件",
               stem: "如果研发部在戊字楼，那么下列哪项可能为真？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1119,6 +1131,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q08",
               title: "2020 国考【问 3】：法务在壬字楼（5 号位）顺推销售",
               stem: "如果法务部在壬字楼，那么销售部在：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1152,6 +1165,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q09",
               title: "2020 国考【问 4】：销售在戊字楼（1 号位）锁死法研",
               stem: "如果销售部安排在戊字楼，则以下哪项安排是不可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1185,6 +1199,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p2-q10",
               title: "2020 国考【问 5】：双条件并发限制秒杀庚辛楼",
               stem: "下列哪两个部门不可能依次安排在庚字楼和辛字楼？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1357,6 +1372,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q01",
               title: "2022 国考【问 1】：前有 N 个不在前 N 秒杀",
               stem: "下列各项中，哪一类商品不可能排在第一排？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1389,6 +1405,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q02",
               title: "2022 国考【问 2】：选项全面直接排除",
               stem: "按照从前到后，下列哪项排列是可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1422,6 +1439,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q03",
               title: "2022 国考【问 3】：极值蒙猜招 3 优先验证最大数",
               stem: "零食类和文具类中间最多可能隔几排？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1455,6 +1473,8 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q04",
               title: "2022 国考【问 4】：相邻条件触发三连连锁绑定",
               stem: "如果零食类排在第 1 排，那么下列哪项中的两类商品不可能是相邻的两排？",
+              stemHints: ["不可能","相邻"],
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1488,6 +1508,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q05",
               title: "2022 国考【问 5】：饮料排第 1（压轴精细枚举）",
               stem: "如果饮料类排在第 1 排，则以下哪项是可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1550,6 +1571,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q06",
               title: "2019 国考【问 1】：最少任务后的剩余题型",
               stem: "「镇美」队每个选手完成自己最少的答题任务之后，剩下的题目依次是：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1583,6 +1605,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q07",
               title: "2019 国考【问 2】：答对总题数最小值",
               stem: "如果在该场比赛中，陈佳和赵义均答对了一半的题目，则该场比赛「镇美」队答对的总题数最少为：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1616,6 +1639,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q08",
               title: "2019 国考【问 3】：两选手答题数相同（3-3-1）",
               stem: "如果有两名选手答题总数相同，则可以得出：",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1649,6 +1673,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q09",
               title: "2019 国考【问 4】：历史全对地理全错的得分下限",
               stem: "如果在该场比赛中，所有的历史题都答对了，而所有的地理题都答错了，假定每题 1 分，则以下哪项中选手的得分情况是不可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1682,6 +1707,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p3-q10",
               title: "2019 国考【问 5】：连续不超 2 题唯一锁死全部编号",
               stem: "补充以下哪项，可以确定该场比赛中 3 名选手各自的答题编号？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1739,6 +1765,20 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
       intro: p(
         "分组型一拖五把元素放进 2～3 个组框里，组内不排序，核心抓手从「位置差」切换为「每组剩余空位数」。吃透标准分组、全管/二次交集、先定组空间数量、分类分组四大套路，配合 2024 与 2021 两套国考真题，就能一眼看穿组容积爆仓点与平行元素秒排点。",
       ),
+      triggerCard: {
+        summary: "元素落入 2～3 个无序组框，先锁每组名额/剩余空位，再攻二次交集与满额退化。",
+        signals: [
+          "题干把元素分进 2～3 个小组/分管框，组内不排序 → 画并列组框标名额上限",
+          "出现「每组至少 1 个 / 至多 k 个 / 恰有 m 个」→ 先穷举合法名额配比再填元素",
+          "两组或两类条件重叠指向同一元素 → 找二次交集或「不同组」捆绑拆框",
+          "某组名额一满 → 其余未定元素自动全部逼入另一组（满额退化秒杀）",
+        ],
+        redLines: [
+          "严禁把无序分组画成有序队列，误把左右顺序当成约束条件",
+          "切忌漏读「每人/每项都必须分入且仅分入一组」的全局完整性约束",
+          "注意「至多 2 个」包含 0 个与 1 个，不可默认至少 1 个",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
@@ -1881,6 +1921,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q01",
               title: "2024 国考【问 1】：选项全面直接排除",
               stem: "下列哪项是可能的先后依次结对的城市名单？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1914,6 +1955,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q02",
               title: "2024 国考【问 2】：己占 2023 挤走甲",
               stem: "如果己是 2023 年结对的，那么戊一定是和哪个城市结对的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1947,6 +1989,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q03",
               title: "2024 国考【问 3】：丁占 2022 触发乙与甲双锁 2023",
               stem: "如果丁是 2022 年结对的，那么下列各项中，哪两个城市可能结对？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -1981,6 +2024,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q04",
               title: "2024 国考【问 4】：两分支殊途同归锁死丁",
               stem: "如果甲和丙结对，下列哪一项一定为真？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2015,6 +2059,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q05",
               title: "2024 国考【问 5】：2022 中转站全员可达",
               stem: "有几个城市可能是在 2022 年与其他城市结对的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2085,6 +2130,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q06",
               title: "2021 国考【问 1】：选项全面直接排除",
               stem: "关于分管情况，下列哪项是可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2117,6 +2163,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q07",
               title: "2021 国考【问 2】：数量夹逼唯一锁定 4-2-1",
               stem: "如果王分管的部门多于丁，下列哪项可能为真？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2150,6 +2197,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q08",
               title: "2021 国考【问 3】：同构双排 ＋ 上限 5 撞墙",
               stem: "关于各部门的分管情况，下列哪项是不可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2183,6 +2231,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q09",
               title: "2021 国考【问 4】：平行元素秒排 ＋ 容积撞墙",
               stem: "财务和以下哪个部门不可能由同一人分管？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",
@@ -2216,6 +2265,7 @@ export const CH6A_LESSONS: PanduanLessonPlan[] = [
               id: "panduan-c6-p4-q10",
               title: "2021 国考【问 5】：3 部门大块定位 ＋ 未限定元素验证",
               stem: "如果科研和宣传由同一人分管，那么下列哪项是可能的？",
+              recognitionCategoryKey: "pd-yituowu",
               options: [
                 {
                   key: "A",

@@ -2,7 +2,7 @@
 
 import { useMemo, type ReactNode } from "react";
 import { sanitizeStrokes, type TutorialAnnotation, type TutorialStroke } from "@/lib/annotation/ink";
-import { emptyProgress, type TutorialProgress } from "@/lib/tutorial-learning";
+import { emptyProgress, type TutorialErrorTag, type TutorialProgress } from "@/lib/tutorial-learning";
 import { TutorialProgressContext } from "@/components/tutorial/use-tutorial-progress";
 import { useLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 
@@ -159,7 +159,7 @@ export function LearningSessionProgressBridge({
       toggleFavorite: (blockId: string) => session.toggleFavorite(blockId, lessonId),
       setNote: (blockId: string, text: string) =>
         session.saveNote(blockId, text, lessonId),
-      setErrorTags: (blockId: string, tags: readonly ("不会" | "方法不熟" | "审题" | "计算" | "粗心")[]) =>
+      setErrorTags: (blockId: string, tags: readonly TutorialErrorTag[]) =>
         session.setErrorTags(blockId, [...tags]),
       clearErrorTags: (blockId: string) => session.setErrorTags(blockId, []),
       setAnnotation: (

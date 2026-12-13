@@ -29,7 +29,13 @@ const EMPTY_SUBSCRIBE = () => () => {};
  *
  * 只读静态速查表；仅在点击展开后按需加载弹窗与词表内容。
  */
-export function CheatsheetDrawer({ tutorialKey }: { tutorialKey: string }) {
+export function CheatsheetDrawer({
+  tutorialKey,
+  alwaysShowLabel = false,
+}: {
+  tutorialKey: string;
+  alwaysShowLabel?: boolean;
+}) {
   const mounted = useSyncExternalStore(
     EMPTY_SUBSCRIBE,
     () => true,
@@ -54,11 +60,13 @@ export function CheatsheetDrawer({ tutorialKey }: { tutorialKey: string }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         data-cheatsheet-trigger
-        className="inline-flex items-center gap-1 rounded-control border border-line px-2 py-1 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+        className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
         title="知识速查"
       >
-        <BookOpen className="size-3" aria-hidden />
-        <span className="hidden xl:inline">速查</span>
+        <BookOpen className="size-3.5" aria-hidden />
+        <span className={alwaysShowLabel ? "inline" : "hidden xl:inline"}>
+          {alwaysShowLabel ? "知识速查" : "速查"}
+        </span>
       </button>
 
       {mounted && open ? (

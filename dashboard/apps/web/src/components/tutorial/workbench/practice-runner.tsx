@@ -6,6 +6,8 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Filter,
   LayoutList,
   Play,
@@ -15,6 +17,13 @@ import type {
   PracticeGroupIR,
   PracticeQuestionIR,
 } from "@kg/tutorial/ir-types";
+import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { Figure } from "@/components/tutorial/figure";
+import {
+  HintHighlightProvider,
+  HighlightedParagraph,
+  HighlightedRichText,
+} from "@/components/tutorial/hint-highlight-context";
 import { MaterialSetRunner } from "@/components/tutorial/workbench/material-set-runner";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
 import { useLearningSession } from "@/components/tutorial/workbench/use-learning-session";
@@ -52,6 +61,7 @@ export function PracticeRunner({
   );
   const [fourOptionOnly, setFourOptionOnly] = useState(false);
   const [layout, setLayout] = useState<RunnerLayout>("focus");
+  const [listMaterialOpen, setListMaterialOpen] = useState(true);
   const [cursor, setCursor] = useState(0);
 
   const syncKey = `${lessonId}:${targetQuestionId ?? ""}:${groups.map((g) => g.id).join(",")}`;
@@ -416,12 +426,80 @@ export function PracticeRunner({
         </div>
       ) : (
         <div className="space-y-4">
+          {activeMaterialGroup ? (
+            <section className="rounded-card border border-line bg-surface p-4">
+              <button
+                type="button"
+                onClick={() => setListMaterialOpen((v) => !v)}
+                aria-expanded={listMaterialOpen}
+                className="flex w-full items-center justify-between gap-2 text-left"
+              >
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-[4px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent">
+                    共享材料 · 共 {visibleQuestions.length} 问
+                  </span>
+                  <span className="text-xs font-medium text-ink">
+                    {activeMaterialGroup.title}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-2xs text-subtle">
+                  {listMaterialOpen ? "收起材料" : "展开材料"}
+                  {listMaterialOpen ? (
+                    <ChevronDown className="size-3.5" aria-hidden />
+                  ) : (
+                    <ChevronRight className="size-3.5" aria-hidden />
+                  )}
+                </span>
+              </button>
+              {listMaterialOpen ? (
+                <HintHighlightProvider>
+                  <div className="mt-3 space-y-3 border-t border-line pt-3">
+                    {typeof activeMaterialGroup.stem === "string" ? (
+                      <div className="whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink">
+                        {activeMaterialGroup.stem}
+                      </div>
+                    ) : (
+                      <HighlightedParagraph
+                        tokens={activeMaterialGroup.stem}
+                        tutorialKey={courseKey}
+                        className="text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85]"
+                      />
+                    )}
+                    {activeMaterialGroup.stemTable ? (
+                      <DataTable
+                        table={activeMaterialGroup.stemTable}
+                        renderText={(tokens) => (
+                          <HighlightedRichText
+                            tokens={tokens}
+                            tutorialKey={courseKey}
+                          />
+                        )}
+                      />
+                    ) : null}
+                    {activeMaterialGroup.stemMedia ? (
+                      <Figure
+                        media={activeMaterialGroup.stemMedia}
+                        tutorialKey={courseKey}
+                        zoomable
+                      />
+                    ) : null}
+                  </div>
+                </HintHighlightProvider>
+              ) : null}
+            </section>
+          ) : null}
+
           {visibleQuestions.map((vq, idx) => (
             <PracticeQuestionView
               key={vq.id}
               question={vq}
-              indexLabel={`第 ${idx + 1} / ${visibleQuestions.length} 题`}
+              indexLabel={
+                activeMaterialGroup
+                  ? `第 ${idx + 1} / ${visibleQuestions.length} 问`
+                  : `第 ${idx + 1} / ${visibleQuestions.length} 题`
+              }
               courseKey={courseKey}
+              hideSharedMaterial={Boolean(activeMaterialGroup)}
               onOpenSourcePage={onOpenSourcePage}
             />
           ))}

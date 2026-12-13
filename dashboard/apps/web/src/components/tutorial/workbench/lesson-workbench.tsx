@@ -271,7 +271,6 @@ function WorkbenchBody({
   };
 
   const openPracticeTab = () => {
-    setLessonStatus(lesson.lessonId, "methods_read", 100);
     setMode("practice");
     syncModeUrl("practice");
     window.scrollTo({ top: 0 });
@@ -521,7 +520,7 @@ function WorkbenchBody({
                     : "本讲为方法导学页，可直接标记过关并进入下一讲"}
                 </p>
                 <p className="mt-1 text-2xs text-muted">
-                  作答记录与 3/7/14 天遗忘调度自动保存至本机 learning.db
+                  作答记录与 3/7/14 天遗忘调度自动保存至本机
                 </p>
               </div>
 

@@ -229,12 +229,16 @@ export function MaterialSlotScratchpad({
           <span>结构化槽位草稿（公共骨架 + 当前问）</span>
         </span>
         <span className="font-mono text-2xs num text-subtle">
-          {hasCommonEntries || hasQuestionEntries ? "已填草稿" : "点击展开"}
+          {expanded
+            ? "收起草稿"
+            : hasCommonEntries || hasQuestionEntries
+              ? "已填草稿 · 展开"
+              : "点击展开"}
         </span>
       </button>
 
       {expanded ? (
-        <div className="space-y-3 border-t border-line px-3 py-2.5">
+        <div className="max-h-[260px] space-y-3 overflow-y-auto border-t border-line px-3 py-2.5 lg:max-h-none lg:overflow-visible">
           {/* Layer 1: 公共草稿（全套共享） */}
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">

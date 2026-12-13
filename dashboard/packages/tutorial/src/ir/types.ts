@@ -151,6 +151,7 @@ export interface WorkedExampleQuestionSnapshotIR {
   stem: string | RawRichParagraph;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;
+  sudokuSpec?: SudokuSpecIR;
   options: PracticeOptionIR[];
   answer: string;
   analysisSupplements?: RawAnalysisSupplement[];

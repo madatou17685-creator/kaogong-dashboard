@@ -97,17 +97,28 @@ export function analysisSupplement(
   };
 }
 
+function extractYear(source: string): number | undefined {
+  const m = /(?:19|20)\d{2}/u.exec(source);
+  return m ? Number(m[0]) : undefined;
+}
+
 export function q(spec: QuestionSpec): RawExampleRevealBlock {
   const analysisLines = Array.isArray(spec.analysis)
     ? spec.analysis
     : spec.analysis.split(/\n+/).filter((line) => line.trim().length > 0);
   const hints = spec.stemHints?.filter((h) => h.trim().length > 0) ?? [];
+  const examYear = extractYear(spec.source);
+  const isGuangdong = /广东|深圳|广州/u.test(spec.source);
   return {
     id: spec.id,
     type: "example-reveal",
     title: spec.title,
     source: spec.source,
     isRealQuestion: spec.isRealQuestion ?? true,
+    ...(isGuangdong
+      ? { examTag: "guangdong", examTagLabel: "广东真题" }
+      : {}),
+    ...(examYear !== undefined ? { examYear } : {}),
     stem: hints.length > 0 ? [{ text: spec.stem }] : spec.stem,
     ...(spec.stemMedia ? { stemMedia: spec.stemMedia } : {}),
     ...(spec.stemTable ? { stemTable: spec.stemTable } : {}),

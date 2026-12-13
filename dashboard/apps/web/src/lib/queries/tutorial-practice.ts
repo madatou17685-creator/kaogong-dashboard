@@ -419,6 +419,8 @@ export function buildPracticeQueue(
           const matched = kps.some(
             (kp) =>
               kp === targetKeypoint ||
+              kp.startsWith(`${targetKeypoint} > `) ||
+              targetKeypoint.startsWith(`${kp} > `) ||
               kp.startsWith(`${targetKeypoint}/`) ||
               targetKeypoint.startsWith(`${kp}/`),
           );

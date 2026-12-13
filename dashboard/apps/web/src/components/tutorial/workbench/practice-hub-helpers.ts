@@ -42,7 +42,7 @@ export const MODE_OPTIONS: Array<{
   {
     mode: "error-tag",
     label: "错因清零",
-    desc: "按「审题/计算/方法不熟/不会/粗心」定向回炉清零",
+    desc: "按「审题/推理方向/力度/计算/方法不熟」定向回炉清零",
     icon: Filter,
   },
 ];

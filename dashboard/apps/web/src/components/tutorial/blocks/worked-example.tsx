@@ -26,6 +26,7 @@ import { toAssetUrl } from "@kg/tutorial/asset-url";
 import type { TeachWorkedExampleBlockIR } from "@kg/tutorial/ir-types";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { SudokuGrid } from "@/components/tutorial/blocks/sudoku-grid";
 import { Figure } from "@/components/tutorial/figure";
 import { RichParagraph, RichText } from "@/components/tutorial/rich-text";
 import { cn } from "@/lib/cn";
@@ -493,7 +494,15 @@ export function WorkedExampleBlock({
             )}
           </div>
 
-          {question.stemTable ? <DataTable table={question.stemTable} /> : null}
+          {question.sudokuSpec ? (
+            <SudokuGrid
+              spec={question.sudokuSpec}
+              interactive={false}
+              submitted={true}
+            />
+          ) : question.stemTable ? (
+            <DataTable table={question.stemTable} />
+          ) : null}
           {question.stemMedia ? (
             <Figure
               media={question.stemMedia}

@@ -779,8 +779,15 @@ export function PracticeHub({
                 <span>
                   所属：
                   {courseTitleMap[currentItem.question.courseKey] ??
-                    currentItem.question.courseKey}{" "}
-                  · {currentItem.lessonTitle}
+                    currentItem.question.courseKey}
+                  {mode !== "recognize" ||
+                  Boolean(recogResults[currentItem.question.id]) ? (
+                    <> · {currentItem.lessonTitle}</>
+                  ) : (
+                    <span className="ml-1.5 text-subtle">
+                      · 课节已隐去（作答后揭晓）
+                    </span>
+                  )}
                   {currentItem.maxGapPt > 0 ? (
                     <span className="ml-2 font-mono text-negative num">
                       (粉笔缺口 -{currentItem.maxGapPt.toFixed(1)}pt)

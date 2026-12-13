@@ -42,6 +42,7 @@ export function buildWorkedExampleQuestionSnapshot(
     stem: q.stem,
     ...(q.stemTable ? { stemTable: q.stemTable } : {}),
     ...(q.stemMedia ? { stemMedia: q.stemMedia } : {}),
+    ...(q.sudokuSpec ? { sudokuSpec: q.sudokuSpec } : {}),
     options: q.options,
     answer: q.answer,
     ...(q.analysisSupplements && q.analysisSupplements.length > 0

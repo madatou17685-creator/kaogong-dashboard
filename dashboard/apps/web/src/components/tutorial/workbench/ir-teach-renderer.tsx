@@ -397,7 +397,7 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
       ) : (
         <div className="space-y-6">
           {visibleBlocks.map((block) => (
-            <div key={block.id} id={`ir-block-${block.id}`}>
+            <div key={block.id} id={`ir-block-${block.id}`} className="scroll-mt-32">
               <TeachBlockItem
                 block={block}
                 courseKey={lesson.courseKey}

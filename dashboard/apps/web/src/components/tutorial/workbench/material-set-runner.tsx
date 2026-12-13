@@ -275,6 +275,7 @@ export function MaterialSetRunner({
           question={currentQuestion}
           indexLabel={`第 ${safeCursor + 1} / ${questions.length} 问`}
           courseKey={courseKey}
+          showScratchpad={false}
           hideSharedMaterial={true}
           onOpenSourcePage={onOpenSourcePage}
         />

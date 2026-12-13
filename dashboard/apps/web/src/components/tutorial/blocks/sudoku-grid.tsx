@@ -7,6 +7,16 @@ import { cn } from "@/lib/cn";
 
 const TARGET_MARKERS = new Set(["①", "②", "③", "④", "⑤", "？", "?"]);
 
+/** 异形粗线宫柔和区分底色（全部使用语义 token，避免硬编码色值） */
+const REGION_TINT_CLASSES = [
+  "bg-surface",
+  "bg-accent-soft/28",
+  "bg-positive-soft/32",
+  "bg-mark-soft/32",
+  "bg-warning-soft/35",
+  "bg-surface-2/75",
+] as const;
+
 function isTargetMarker(val: string): boolean {
   return TARGET_MARKERS.has(val.trim());
 }
@@ -218,16 +228,18 @@ export function SudokuGrid({
                   borderTop: boldTop
                     ? "2.5px solid var(--ink)"
                     : "1px solid var(--line)",
-                  borderBottom: boldBottom
-                    ? "2.5px solid var(--ink)"
-                    : "1px solid var(--line)",
+                  borderBottom:
+                    r === size - 1 ? "2.5px solid var(--ink)" : "0px",
                   borderLeft: boldLeft
                     ? "2.5px solid var(--ink)"
                     : "1px solid var(--line)",
-                  borderRight: boldRight
-                    ? "2.5px solid var(--ink)"
-                    : "1px solid var(--line)",
+                  borderRight:
+                    c === size - 1 ? "2.5px solid var(--ink)" : "0px",
                 };
+                const regionTintClass =
+                  reg !== undefined
+                    ? REGION_TINT_CLASSES[Math.abs(reg) % REGION_TINT_CLASSES.length]
+                    : null;
 
                 const cellLabel = isGiven
                   ? `第 ${r + 1} 行第 ${c + 1} 列（已知：${trimmed}）`
@@ -255,14 +267,23 @@ export function SudokuGrid({
                     style={borderStyle}
                     className={cn(
                       "relative flex min-h-[3.1rem] flex-col items-center justify-center px-1.5 py-1 text-center text-xs transition-colors focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent",
-                      isGiven
-                        ? "cursor-default bg-surface-2/85 font-semibold text-ink"
-                        : canInteract
-                          ? "cursor-pointer bg-surface hover:bg-surface-2/60"
-                          : "cursor-default bg-surface",
+                      regionTintClass
+                        ? cn(
+                            regionTintClass,
+                            isGiven
+                              ? "cursor-default font-semibold text-ink"
+                              : canInteract
+                                ? "cursor-pointer hover:bg-surface-2/60"
+                                : "cursor-default",
+                          )
+                        : isGiven
+                          ? "cursor-default bg-surface-2/85 font-semibold text-ink"
+                          : canInteract
+                            ? "cursor-pointer bg-surface hover:bg-surface-2/60"
+                            : "cursor-default bg-surface",
                       isDiag && !isGiven && !hasConflict && "bg-accent-soft/35",
                       isDiag && isGiven && "bg-accent-soft/55",
-                      isTarget && !draftVal && "bg-accent-soft/45",
+                      isTarget && !draftVal && !regionTintClass && "bg-accent-soft/45",
                       hasConflict && "bg-negative-soft/70 text-negative",
                       isSelected && "ring-2 ring-inset ring-accent",
                     )}

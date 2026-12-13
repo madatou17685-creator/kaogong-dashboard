@@ -146,10 +146,10 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           footerFlow: {
             title: "单定义 4 步做题流",
             steps: [
-              { title: "1. 圈设问（属于/不属于）", tone: "orange" },
-              { title: "2. 拆词或提六要素", tone: "blue" },
-              { title: "3. 硬要件先排 2～3 项", tone: "green" },
-              { title: "4. 剩余选项对比择优", tone: "amber" },
+              { title: "圈设问（属于/不属于）", tone: "orange" },
+              { title: "拆词或提六要素", tone: "blue" },
+              { title: "硬要件先排 2～3 项", tone: "green" },
+              { title: "剩余选项对比择优", tone: "amber" },
             ],
           },
         }),
@@ -219,6 +219,34 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           type: "section-heading",
           title: "三、母题精讲：可拆词硬边界秒排 & 不可拆词主动预设",
         },
+        stepDrillBlock("pd-c4-p1-sd1", {
+          title: "靶向互动微练：单定义「主体/客体/方式」硬边界 10 秒秒排",
+          intro: "单定义判断最省时的动作不是逐字精读，而是先拿「主体」「客体」「方式/目的」三把硬尺子瞬间砍掉 2–3 个错项。",
+          steps: [
+            {
+              id: "pd-c4-p1-sd1-s1",
+              prompt: "第 1 步：某定义限定「行政机关通过书面告知方式，对违法相对人作出减免处罚的决定」。若选项 A 写「某行业协会书面通知会员免交会费」，应依据哪条要素直接秒排？",
+              options: [
+                { key: "A", text: "违背「主体」硬边界（行业协会 ≠ 行政机关）", note: "行业协会是社会组织而非行政机关，主体不符直接一票否决，连后半句都不用细看！" },
+                { key: "B", text: "违背「方式」硬边界（不是书面方式）", note: "选项明确写了“书面通知”，方式本身并不违背。" },
+                { key: "C", text: "符合定义，因为都有免除行为", note: "典型的只看字面相似、漏核主体的丢分陷阱。" },
+              ],
+              answer: "A",
+              explanation: "定义判断第一铁律：主体、客体、大前提属于「硬边界」，只要主体不符立刻排除，绝不纠结后文。",
+            },
+            {
+              id: "pd-c4-p1-sd1-s2",
+              prompt: "第 2 步：遇到完全无法从字面拆出意思的抽象定义（如「功能性自治」「锚定效应」），考场最稳的破题策略是？",
+              options: [
+                { key: "A", text: "凭日常语感猜词名含义直接选", note: "不可拆词最忌望文生义，往往被命题人反常识设坑。" },
+                { key: "B", text: "回到定义正文圈「被解释核心特征＋对比维度（如整体/局部、直接/间接）」，逐项核销", note: "不可拆词必须在正文里抓结构性关键词与限定条件，预设对比维度后去选项比对择优。" },
+              ],
+              answer: "B",
+              explanation: "可拆词抓「主体＋拆词核心」，不可拆词抓「正文限定＋对比择优」，两招通吃所有单定义。",
+            },
+          ],
+          summary: "单定义提速铁律：先圈设问（属于/不属于）→ 再扫主体/客体硬边界砍 2 项 → 剩 2 项精细比对方式与目的。",
+        }),
         workedExampleBlock("pd-c4-p1-we1", {
           title: "母题 1：可拆词＋主体硬边界 10 秒秒杀（2023 北京 · 儿童经济）",
           sourceQuestionId: "panduan-c4-p1-q01",
@@ -330,6 +358,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "儿童经济：主体与年龄区间硬边界",
           source: "2023 北京 · 单定义",
           stem: "儿童经济，常指以 3—14 岁孩子为需求主体，围绕包括儿童用品、儿童玩具、亲子娱乐、亲子服务、亲子教育、亲子医疗等在内的儿童整体消费需求的经济活动。\n根据上述定义，以下属于儿童经济的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -364,6 +393,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "在制品控制：直接控制客体 vs 间接管控人员",
           source: "2026 国考 · 单定义",
           stem: "在制品控制是企业生产控制的基础工作，是企业对生产运作过程中各工序的原材料、半成品等按照位置、数量、质量及车间之间物料转运等进行的控制。\n根据上述定义，下列没有直接体现在制品控制的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -397,6 +427,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "求同求异并用法：正反两面若干场合双条件",
           source: "2026 浙江 · 单定义",
           stem: "求同求异并用法是探求现象间因果联系的一种方法，是指在被研究现象出现的若干正面场合中，都有一个相同的先行情况出现，而在被研究现象不出现的若干反面场合中，该先行情况都不出现，则该先行情况就是被研究现象的原因。\n根据上述定义，下列体现求同求异并用法的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -430,6 +461,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "迭代学习：主体一致性与自我演进",
           source: "2024 江苏 · 单定义",
           stem: "迭代学习：指学习者通过不间断的目标训练，更好地理解学习内容，不断提升技能、完善自身能力的学习方式。\n下列不属于迭代学习的是：",
+          stemHints: ["不属于","通过","方式"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -463,6 +496,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "心理护理：评估发现 ≠ 干预调整",
           source: "2026 国考 · 单定义",
           stem: "心理护理是指在护理过程中，护士发现了影响患者治疗及康复的心理问题后，运用心理学理论作指导，通过自身语言、态度和行为等，或通过改善环境（包括人文环境及物理环境）去影响或调整患者的心理状态和行为，进而帮助患者康复的护理方法。\n根据上述定义，下列没有体现心理护理的是：",
+          stemHints: ["是指","通过"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -496,6 +531,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "除法报价策略：警惕隐藏「总数」的除法逻辑",
           source: "2024 四川 · 单定义",
           stem: "除法报价策略是一种价格分解术，以商品的数量或使用时间等概念为除数，以商品价格为被除数，得出一种数字很小的价格，使买主对本来不低的价格产生一种便宜、低廉的感觉。\n根据上述定义，下列不属于除法报价策略的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -529,6 +565,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "需求价格弹性：同种商品＋价格引起需求方向",
           source: "2024 联考 · 单定义",
           stem: "需求价格弹性是指某种商品的需求量对其价格变化所做出的反应程度，可以表示为需求量变动的百分比与其价格变动的百分比之比。\n根据上述定义，下列体现了需求价格弹性的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -562,6 +599,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "疼痛共情的偏好性：亲疏认同差异 vs 自我避险",
           source: "2020 联考 · 单定义",
           stem: "疼痛共情的偏好性，是指个体对他人疼痛的感知、判断和情绪反应，总是由于个体与他人之间的亲疏远近关系或情感认同程度不同而不同。\n根据上述定义，下列没有体现疼痛共情的偏好性的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -595,6 +633,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "代际责任：相邻两代＋主动提供对方所需支持",
           source: "2024 江苏 · 单定义",
           stem: "代际责任：指在不超出自身能力的前提下，相邻两代人的一方向另一方主动提供经济帮扶、生活照顾、健康保障、精神抚慰等各种支持的行为。\n下列不属于代际责任的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -628,6 +667,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "物理治疗：针对已有功能障碍治疗 vs 事前预防",
           source: "2024 事业单位联考 · 单定义",
           stem: "物理治疗指的是康复治疗的个体使用包括声、光、冷、热、电、力（运动和压力）等物理因子进行治疗，针对治疗个体局部或全身性的功能障碍或病变，采用非侵入性、非药物性的治疗来恢复其身体原有的生理功能。\n根据上述定义，下列不属于物理治疗的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -661,6 +701,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "分项累进淘汰法：相对重要性顺序＋逐级入选累进",
           source: "2026 国考 · 单定义",
           stem: "分项累进淘汰法是指在对植株进行选种时，根据性状的相对重要性顺序排列，先按第一重要性状进行选择，然后在入选株内按第二重要性状进行选择，依此顺次累进的一种选种方法。\n根据上述定义，下列对南瓜的选种方法属于分项累进淘汰法的是：",
+          stemHints: ["属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -694,6 +736,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "功能性自治：子目标达成诱发思维更高级发展",
           source: "2025 四川 · 单定义",
           stem: "功能性自治是指在解决问题的过程中，某些子目标的达成刺激当事人产生进一步发展的动力，不受最初设定问题的限制，诱发思维进入更高级发展阶段的过程。\n根据上述定义，下列属于功能性自治的是：",
+          stemHints: ["属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -727,6 +771,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "转口贸易：第三国转手买卖＋无实质加工",
           source: "2026 浙江 · 单定义",
           stem: "转口贸易是指商品生产国与消费国通过第三国（或地区）转手进行的贸易活动，生产国和消费国不直接进行买卖，货物在第三国不经过加工或仅进行简单分类、包装等非本质改变。\n根据上述定义，下列属于转口贸易的是：",
+          stemHints: ["属于","是指","通过"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -760,6 +806,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "生态谬误：高层次汇总结果错推低层次组内单位",
           source: "2024 联考 · 单定义",
           stem: "在统计学中，生态谬误是指用一种高层次的分析单位做调查，却用另一种低层次的分析单位做结论，即运用数据时错误地将整组汇总结果应用到组内的单位中。\n根据以上定义，下列属于生态谬误的是：",
+          stemHints: ["属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -793,6 +841,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "细胞化学：不破坏形态＋生化物理技术＋组分定量分析",
           source: "2025 国考 · 单定义",
           stem: "细胞化学是研究细胞的化学成分及其在细胞活动中的变化和定位的学科。具体来说，细胞化学是在不破坏细胞形态结构的状况下，用生化和物理的技术对细胞的各种组分做定量分析，研究其动态变化，了解细胞代谢过程中各种细胞组分的作用。\n根据上述定义，下列属于细胞化学研究范围的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1036,6 +1085,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "概念验证：上市前验证 vs 售后故障召回",
           source: "2025 山东事业单位 · 单定义",
           stem: "概念验证是指从技术、市场、产业等维度对科技成果进行验证，旨在验证技术可行性并判断商业价值，评估市场潜力，是吸引社会资本，推动科技成果形成产品、迈向市场化产业化应用阶段的重要环节。\n根据上述定义，下列不属于概念验证的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1069,6 +1119,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "构性关系：理工拆词紧盯「结构＋性能」两头",
           source: "2025 联考 · 单定义",
           stem: "构性关系是指物质结构与性质之间的本质关系。构性关系是材料科学研究的核心内容之一，它涉及材料的化学组成、晶体结构、微观组织等结构特征与其物理、化学、力学等性能之间的关系。\n根据上述定义，下列没有涉及构性关系的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1102,6 +1153,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "划界谬误：谬误即错推理＋同构选项秒杀",
           source: "2026 四川 · 单定义",
           stem: "划界谬误是一种非形式逻辑谬误，即在事实上并无必要精确划线的场合，坚持认为要在某个精确的点上划这样一条线，以此实现划界的目的。如果不能精确划线，就认为事物没有变化。\n根据上述定义，下列不属于划界谬误的是：",
+          stemHints: ["不属于","目的"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1134,6 +1187,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "执行性求助 vs 工具性求助：借助「其他人」自己解决",
           source: "2023 四川事业单位 · 二平行多定义",
           stem: "求助者有两种求助动机，即执行性求助和工具性求助。前者是自己不作任何尝试或努力，只想知道答案或让他人代自己完成任务；后者是借助其他人的力量以达到自己解决问题或实现目标的目的。\n根据上述定义，下列属于工具性求助的是：",
+          stemHints: ["属于","目的"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1167,6 +1222,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "表层扮演 vs 深层扮演：情绪内外一致性的分水岭",
           source: "2026 浙江 · 二平行多定义",
           stem: "表层扮演是情绪劳动的一种策略，指个体隐藏真实情绪，按照工作要求伪装出特定外在情绪表现的行为模式；深层扮演指个体通过调整内在真实情感以符合工作要求的情绪表达方式，它强调内在情绪体验与外在表现的一致性。\n根据上述定义，下列体现深层扮演的是：",
+          stemHints: ["符合","通过","方式"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1200,6 +1257,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "均变论 vs 灾变论：剥离修辞抓「渐变 vs 灾难性」",
           source: "2026 国考 · 二平行多定义",
           stem: "均变论认为，支配各种地质过程的法则在地质历史上没有发生过变化，现在起作用的各种自然营力在漫长的地质过程中具有普遍的均一性，即地质演变是一个渐变的过程，具有相同的方式和相同的强度；地球上生物的种与种之间有过渡关系，生物进化过程是极其漫长的。灾变论认为，在整个地质发展的过程中，地球经常发生各种突如其来、短暂的全球性灾难性变化，这些变化强烈地改变了地球的面貌；地球上生物的变化是反复多次灾变的结果。\n根据上述定义，下列说法最能体现灾变论观点的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1233,6 +1291,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "语音陌生化：声韵（押韵）vs 节律（对仗/复叠）",
           source: "2026 天津 · 总分多定义",
           stem: "广告语言的语音「陌生化」是指通过语音韵律和常规语言相异来求得广告语言的陌生化效果，其可分为两种方式：① 声韵「陌生化」，即借助语言的音韵来实现广告语言特殊的「声韵结构」，这里较常见的是语言的押韵，即通过语句句尾韵母相同或相近来获得与日常语言的相异效果。② 节律「陌生化」，即借助语音的节奏、格律（如复叠、对仗等）来区别于日常语言，从而赋予广告以语音上的「陌生化」。\n根据上述定义，下列广告语言只体现了节律「陌生化」的是：",
+          stemHints: ["是指","通过","方式"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1266,6 +1326,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "动作预期：总定义「比赛过程中」绝不能忽视",
           source: "2026 国考 · 总分多定义",
           stem: "动作预期是指运动员在比赛过程中，根据已有信息，对即将发生的动作结果进行预测的过程。在这一过程中，运动员主要依赖两类信息：运动学信息和情境先验信息。运动学信息包括对手的动作、器材的运动轨迹或队员之间的相对位置，情境先验信息则涉及比赛情境中事件发生的概率。\n根据上述定义，下列不涉及上述任何一种信息的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1299,6 +1360,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "植物病害：病原物传染 vs 非生物因素",
           source: "2023 国考 · 二平行多定义",
           stem: "植物病害分为侵染性病害和非侵染性病害。侵染性病害是由病原物引起的，可以在植物个体间互相传染的病害；非侵染性病害是由于环境不良、营养元素不足等非生物因素造成的病害，由于没有病原物的侵袭，所以不会在植物间相互传染。\n根据上述定义，下列属于非侵染性病害的是：\n① 需要微酸性生长环境的杜鹃花，种植在偏碱性土壤中，叶片会黄化\n② 植株浇水过多，盆土积水后，由于植株根系缺氧，会导致植株萎蔫\n③ 除草剂使用不当会引起西瓜苗嫩叶黄化，叶片枯焦，植株萎缩\n④ 灰葡萄孢真菌会引起番茄灰霉病，发病后造成番茄大量烂果",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1332,6 +1394,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "广告识记：有明确动机＋意志努力 vs 无意识记",
           source: "2024 黑龙江公安 · 总分多定义",
           stem: "广告识记是受众获得广告的印象并成为经验的过程，分为无意识记和有意识记。广告无意识记是指在预先无明确目的和自觉的动机，不借助任何有助识记的方法和特殊意志努力的前提下产生的一种识记。广告有意识记是指预先有明确动机，并运用一定的手段，经过一定的意志努力所产生的一种广告识记。\n根据上述定义，下列属于广告有意识记的是：",
+          stemHints: ["属于","是指","目的"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1365,6 +1429,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "联想三大律：相似律 / 对比律 / 接近律精准配对",
           source: "2026 国考 · 三平行多定义",
           stem: "联想的相似律是指两种在性质、特征上相似的事物或属性可形成联想；对比律是指具有相反特点的事物或属性可形成联想；接近律是指在空间与时间上接近的事物或属性可形成联想。\n根据上述定义，下列说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1398,6 +1463,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "安全标志四分类：警惕反向问法＋双重否定",
           source: "2022 河源事业单位 · 四平行多定义",
           stem: "安全标志是指由安全色、几何图形和图形符号构成、用以表达特定安全信息的标记。安全标志分为禁止标志、警告标志、指令标志和提示标志四类。禁止标志的含义是不准或制止人们的某些行动；警告标志的含义是警告人们注意危险地点；指令标志的含义是强制人们必须作出某种动作或采用某种防范措施；提示标志的含义是示意目标的方向。\n根据以上定义，以下说法不正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1431,6 +1497,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "统计数据分类：数字编号≠定量观测值",
           source: "2021 国考 · 层级多定义",
           stem: "统计数据分为定性数据与定量数据。定性数据包括分类数据和顺序数据。分类数据是指只能归于某一类别的非数字型数据，它是对事物进行分类的结果，用文字表述；顺序数据是指归于某一有序类别的非数字型数据。定量数据是指表现为具体数字观测值的数据。\n① 按城市规模可将城市分为特大城市、大城市、中等城市和小城市。\n② 婚姻状况：1-未婚，2-已婚，3-离异，4-丧偶。\n③ A 地到 B 地的距离为 200 千米，到 C 地为 320 千米，到 D 地为 100 千米。\n④ 某医院建筑面积 37.5 万平方米，开放床位 3182 个，临床医生 687 人。\n根据上述定义，关于以上 4 组数据的说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1464,6 +1531,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "法律证成：前提推决定（内部）vs 论证前提（外部）",
           source: "2024 山东 · 总分多定义",
           stem: "法律证成是给一个具体法律决定提供充足理由的活动或过程，可分为内部证成和外部证成。内部证成是指法律决定必须按照一定的推理规则从相关前提中逻辑地推导出来的活动或过程。外部证成是指对法律决定所依赖的前提进行寻找、判断与论证的活动或过程。\n根据上述定义，下列说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1497,6 +1565,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "一级预防：健康促进 vs 健康保护（明确病因/特异手段）",
           source: "2025 天津 · 总分多定义",
           stem: "一级预防是指在疾病尚未发生时针对病因（或危险因素）所采取的措施，即「防病于未然」。一级预防包括健康促进和健康保护两方面内容，其中，健康促进是促使人们维护和改善他们自身健康的过程；健康保护是对有明确病因（或危险因素）或具备特异预防手段的疾病所采取的措施。\n根据上述定义，下列说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1753,6 +1822,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "商品动销率/库销比/滞销率/损耗率：公式先算数字项",
           source: "2026 国考 · 公式类多定义",
           stem: "商品动销率是指在售的商品品种数与库存商品总品种数的比率。商品库销比是指商品库存量与销售额的比率。商品滞销率是指滞销的商品品种数占库存商品总品种数的比率。商品损耗率是指在一定的保管条件下，某商品在储存保管期间，其自然损耗量与商品在库总量的比例。\n根据上述定义，下列说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1786,6 +1856,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "查全率/查准率/检索时间：代入数据秒算",
           source: "2025 天津 · 公式类多定义",
           stem: "查全率是指检索出的相关文献量与检索系统中相关文献总量的百分比。查准率是指检索出的相关文献量与检索出的文献总量的百分比。检索时间是指根据特定条件搜索或查找特定信息或数据所需的时间，检索时间受到检索系统的性能、数据量的大小、搜索条件的复杂性等多种因素的影响。一般来说，搜索条件越多，检索时间越长。\n根据上述定义，下列说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1819,6 +1890,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "不当类比：谬误即错＋恰当司法类比排除",
           source: "2021 联考 · 逻辑类定义",
           stem: "不当类比是指使用不恰当的类比推论而得出不恰当的结论的一种谬误。类比时，必须是将不具有或缺少可比性的事物，简单地放在一起加以比较，并据此较为荒唐地进行推论，如简单随意抽取两类对象的某些属性进行类比，就会出现不当类比的谬误。\n根据上述定义，下列不属于不当类比的是：",
+          stemHints: ["不属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1852,6 +1925,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "逻辑等值：调用翻译推理与句式转换知识",
           source: "2026 天津事业单位 · 逻辑类定义",
           stem: "逻辑等值是指两个命题可以互推，即 A 可以推出 B，B 也可以推出 A，那么命题 A 和 B 在逻辑上就是相等的。\n根据上述定义，下列选项中前后两个命题逻辑等值的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1884,6 +1958,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "属种定义：种属关系＋找种差（区分下定义与举例子）",
           source: "2024 国考 · 逻辑类定义",
           stem: "甲类对象如果全部属于乙类对象，就把表达甲类对象的概念称为种概念，表达乙类对象的概念称为属概念。属种定义是一种明确概念的定义方法，其定义方法是首先找出与被定义概念相邻近的上位属概念，然后找出被定义概念与该邻近属概念下其他种概念之间的差别，以此来定义该概念。\n根据上述定义，下列属于属种定义的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1916,6 +1991,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "侔式推理：主项与谓项同时附加齐等词项",
           source: "2024 山东 · 逻辑类定义",
           stem: "侔式推理是指从一个命题通过「侔」的方法，即在这一命题的主项和谓项上附加齐等的词项可得出另一命题，从而使得两辞相比而俱行。也就是说，侔式推理就是附加齐等词项的直接推理。\n根据上述定义，下列属于侔式推理的是：",
+          stemHints: ["属于","是指","通过"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1949,6 +2026,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "失眠诗句题：区分「想睡持续睡不着」与客观晚睡/不想睡",
           source: "2025 联考 · 文学诗句类定义",
           stem: "失眠是最常见的睡眠障碍，但生活中并不是所有睡不着觉就叫做失眠，其必须包含三大要素，即持续睡眠困难（入睡困难，即入睡时间超过三十分钟；睡眠维持困难，即整夜觉醒次数不少于两次；早醒、睡眠质量下降以及总睡眠时间减少）、有充足的睡眠机会、出现相关的日间功能受损。可见，失眠不是因当前的客观条件让人无法睡觉，而是想睡却持续性睡不着，并且影响了日常的生活。\n根据上述定义，下列诗句最能体现失眠的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -1983,6 +2061,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "江苏 A 专项精编 · 平行多定义",
           isRealQuestion: false,
           stem: "（1）同化是指个体在遇到新事物时，不改变原有认知图式，直接将新经验纳入并套用进既有认知框架加以解释的过程。\n（2）顺应是指当原有认知图式无法解释新经验时，个体通过调整或重建原有认知框架，从而接纳新事物的过程。\n（3）平衡化是指个体在同化与顺应之间反复协调达到暂时认知稳定的动力机制。\n根据上述定义，下列属于【顺应】的是：",
+          stemHints: ["属于","是指","通过"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2017,6 +2097,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "江苏 A 专项精编 · 平行多定义",
           isRealQuestion: false,
           stem: "（1）行政许可是指行政机关根据公民、法人或其他组织的申请，经依法审查后准予其从事特定活动的行为，重点在于赋权。\n（2）行政确认是指行政机关对既有法律事实、法律关系或资格状态进行甄别核查并予以正式宣示认可的行为，重点在于对既有事实的证明。\n（3）行政备案是指相对人将已完成的相关事项材料依法报送行政机关留存备查，行政机关通常不作实质许可审批的行为。\n根据上述定义，下列属于【行政确认】的是：",
+          stemHints: ["属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2051,6 +2133,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "江苏 A 专项精编 · 例证对应",
           isRealQuestion: false,
           stem: "（1）近因效应是指在总体印象形成过程中，最后呈现的新近信息比早期信息对人的判断产生更大影响的现象。\n（2）首因效应是指最初接触到的第一印象在总体评价中占据主导地位且难以被后续一般信息扭转的现象。\n（3）刻板印象是指人们依据性别、地域、职业等群体标签，不加核实便直接套用到该群体具体成员身上的固定看法。\n现有三个例证：\n① HR 面试时对某位开场仪表端庄礼貌的求职者印象极好，即使后面专业问答稍有瑕疵仍给了高分；\n② 某游客只因为听说过某省人性格都直爽，初次与一位该省同事共事就认定对方一定大大咧咧不会算计；\n③ 一对原本一直和睦相处的老邻居，因为昨天一次倒垃圾琐事争吵，其中一方立刻在心里觉得对方「这人其实一向自私冷漠」。\n上述例证与定义（1）（2）（3）的依次对应关系正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2085,6 +2168,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "江苏 A 专项精编 · 例证对应",
           isRealQuestion: false,
           stem: "（1）正强化是指在行为发生后给予令人愉快的奖励刺激，从而提高该行为未来出现概率的过程。\n（2）负强化是指在行为发生后撤销或中止一个令人厌恶的不利刺激，从而提高该行为未来出现概率的过程。\n（3）惩罚是指在行为发生后施加厌恶刺激或撤回愉快刺激，从而降低该行为未来出现概率的过程。\n现有下列对应判断：\n① 员工连续三月超额达标后，公司免除其原本每月必须参加的繁琐周末加班轮值，此后该员工工作干劲更大——对应定义（2）负强化；\n② 司机系好安全带后，汽车刺耳的未系安全带警报声立即停止，从此司机一上车就主动系安全带——对应定义（3）惩罚；\n③ 孩子每次自己按时整理好书包，妈妈就奖励一枚小红花贴纸，之后孩子整理书包越来越积极——对应定义（1）正强化；\n④ 某商家因缺斤少两被监管部门公开通报并没收违法所得，之后再未出现短斤缺两行为——对应定义（2）负强化。\n上述判断中对应正确的有几项？",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2119,6 +2203,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "江苏 A 专项精编 · 例证对应",
           isRealQuestion: false,
           stem: "（1）协同过滤推荐是指根据与当前用户历史评分偏好相似的其他用户群体的选择，向当前用户推送其未接触过的内容。\n（2）基于内容推荐是指分析用户过去明确喜欢的项目自身的属性特征（如导演、体裁、标签），推荐具有相似属性特征的新内容。\n现考察以下三个例证与上述定义的关系：\n① 音乐平台根据小王常单曲循环某位民谣吉他手的纯音乐作品，为其推送曲风标签同样是「民谣吉他纯音乐」的新专辑；\n② 阅读软件首页固定弹出全体用户当周付费购买次数最多的全站畅销榜 Top10；\n③ 视频网站发现用户甲与乙都给 5 部冷门科幻片打了高分，于是把甲看过且高评分的第 6 部电影推给还没看过的乙。\n下列说法正确的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2153,6 +2238,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "江苏 A 专项精编 · 例证对应",
           isRealQuestion: false,
           stem: "（1）沉没成本谬误是指因为过去已经投入且无法收回的时间、金钱或精力，导致决策者在明知继续投入不利的情况下仍不愿止损的行为。\n（2）机会成本忽略是指个体在比较不同选项收益时，只计算直接货币支出而忽视放弃其他备选方案所能获得最高收益的认知偏差。\n（3）锚定偏差是指人们做估算或价格判断时，过度依赖最先接触到的某个参考数值且围绕该数值做不充分微调的心理倾向。\n现有下列行为：\n① 某投资人花 100 万元买了一处前景看衰的商铺，即便专家测算继续持有每年仍将亏损 15 万，他仍念叨「我已经投进去这么多钱了怎么能割肉」，坚持死扛不卖；\n② 一件外套先标原价 2999 元再划掉写上「现价 999 元」，顾客即便不清楚成本仍下意识觉得非常划算；\n③ 大学生租房只对比房租高低，完全没把远郊通勤每天多出的 2 小时本可用于兼职创收的价值折算进总居住成本。\n①②③分别对应的定义是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2361,6 +2447,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "串对：上下相承不可颠倒 vs 并列写景正对",
           source: "2026 天津事业单位 · 文学诗句类定义",
           stem: "串对是指在诗句或对联中，出句与对句在意义上和语法结构上不是相对，而是上下相承，两句不能互相脱离，更不能颠倒，在语言结构上有一定的前后顺序。\n根据上述定义，下列不属于串对的是：",
+          stemHints: ["不属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2394,7 +2482,9 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "组织结构图：看箭头「多头交叉指挥」锁定职能型",
           source: "2026 国考 · 图表实景多定义",
           stem: "组织结构可以划分为以下几种类型：（1）直线型组织结构，即每一个部门只对其直接的下属部门下达工作指令，不能越级指挥，每一个部门也只有一个直接上级部门；（2）职能型组织结构，即每一个部门都可对其下属部门下达工作指令，每一个下属部门可能得到不同上级部门下达的多个工作指令；（3）直线职能型组织结构，即在主管之下设置相应的职能部门，实行主管统一指挥与职能部门参谋指导相结合的管理方式，各部门既受上级的管理，又受同级职能管理部门的业务指导和监督；（4）事业部组织结构，即由相对独立的事业部组成的组织结构，通常按照地区或项目来划分事业部，每个事业部拥有较大的自主权。\n根据上述定义，下图代表的组织结构类型属于：",
+          stemHints: ["属于","方式"],
           stemMedia: PANDUAN_MEDIA.dingyi2026OrgChart,
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2429,6 +2519,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "2023 联考 · 图表实景定义",
           stem: "动机-效率定律是心理学家提出的反映动机水平与工作效率关系的定律。心理学家认为动机水平的强度和工作效率之间的关系不是一种正比例关系，而是形成一种倒 U 形曲线，如下图所示。\n根据上述定义及图示，下列说法错误的是：",
           stemMedia: PANDUAN_MEDIA.dingyi2023InvertedU,
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2463,6 +2554,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           source: "2023 国考 · 几何图表实景定义",
           stem: "分布区是指某生物的活动、生存范围。如下图所示，用黑色方块表示该生物已知、推断或预计出现的位点。分布区划定是环绕所有已知、推断或预计出现的位点的最短连续边界所包含的面积，经常用最小凸多边形来表示。该最小凸多边形的每个内角不能超过 180 度，并要包含所有出现的位点。\n根据上述定义，下列四图中对位点所划定的分布区正确的是：",
           stemMedia: PANDUAN_MEDIA.dingyi2023ConvexHull,
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2496,6 +2588,8 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "海洋地球物理调查：物理仪器方法＋海底地质构造对象",
           source: "2023 联考 · 理工类定义",
           stem: "海洋地球物理调查是指利用各种物理学方法和仪器，测量海底地球物理的性质及其变化特征，从而得出海底地质构造或矿产分布的调查方法。\n根据上述定义，下列属于海洋地球物理调查的是：",
+          stemHints: ["属于","是指"],
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2529,6 +2623,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "生态系统三类信息：物理过程 vs 化学物质 vs 动物行为",
           source: "2024 辽宁事业单位 · 理工多定义",
           stem: "生态系统中光、声、温度、湿度、磁力等，通过物理过程传递的信息，称为物理信息。生物在生命活动过程中，产生一些可以传递信息的化学物质，就是化学信息。动物的特殊行为，对于同种或异种生物能够传递某种信息，即生物的行为特征可以体现为行为信息。\n根据上述定义，下列生物行为主要依靠物理信息的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2561,6 +2656,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "拟剧理论：前台刻意表演角色 vs 后台真实自我",
           source: "2021 联考 · 原理效应类定义",
           stem: "拟剧理论指人与人在社会生活中的相互行为在某种程度上是一种表演。每一个人就像演员一样，在某种特定场景下，按照一定的角色要求在舞台上表演给观众看。在整个表演过程中，人总是尽量使自己的行为更为接近想要呈现给观众的那个角色，观众看到的是那个表现出来的角色而不是演员本身。当表演结束，演员回到后台以后，他的真实面目才展现出来，演员才又恢复其本来的自我。\n根据上述定义，下列选项不能印证拟剧理论的是：",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",
@@ -2594,6 +2690,7 @@ export const CH4_LESSONS: PanduanLessonPlan[] = [
           title: "波斯信使综合症：故事类抓「代指」概括句秒杀",
           source: "2020 事业单位联考 · 故事效应类定义",
           stem: "在古代，波斯人会烧死带回坏消息的信使，这被称为波斯信使综合症。现在人们通常用波斯信使综合症来代指不能解决根本问题，只处罚带来负面信息的传播人，以为借此就能解决问题的行为。\n根据上述定义，下列哪项中涉及波斯信使综合症？",
+          recognitionCategoryKey: "pd-definition",
           options: [
             {
               key: "A",

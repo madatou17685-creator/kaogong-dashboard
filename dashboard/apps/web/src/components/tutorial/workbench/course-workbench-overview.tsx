@@ -237,7 +237,7 @@ export function CourseWorkbenchOverview({
               tutorialKey={manifest.courseKey}
               defaultScope="current"
             />
-            <CheatsheetDrawer tutorialKey={manifest.courseKey} />
+            <CheatsheetDrawer tutorialKey={manifest.courseKey} alwaysShowLabel />
             <Link
               href={`/tutorials/practice?mode=recognize&course=${manifest.courseKey}`}
               className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
@@ -305,7 +305,7 @@ export function CourseWorkbenchOverview({
         </div>
 
         <div className="riso-card-sm p-4">
-          <p className="text-2xs text-subtle">课节掌握（learning.db）</p>
+          <p className="text-2xs text-subtle">课节掌握（本机进度）</p>
           <p className="mt-1 font-mono text-2xl font-medium num text-ink">
             {view === "exam" && primaryExamEntry ? stats.examMastered : stats.mastered}
             <span className="ml-1 text-sm font-normal text-subtle">

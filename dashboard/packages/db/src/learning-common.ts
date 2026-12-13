@@ -11,6 +11,8 @@ export const LEARNING_ERROR_TAGS = [
   "不会",
   "方法不熟",
   "审题",
+  "推理方向",
+  "力度/辨析",
   "计算",
   "粗心",
 ] as const;
