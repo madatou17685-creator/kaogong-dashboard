@@ -123,12 +123,20 @@ export interface TeachMediaBlockIR extends TeachBlockBaseIR {
   mediaType?: string;
 }
 
+export interface VisualLabPayloadIR {
+  id: string;
+  type: "visual-lab";
+  labKind: "cube-net" | "cross-section" | "decision-tree-3x3";
+  title?: string;
+}
+
 export type TeachInteractivePayloadIR =
   | RawArgumentStructureBlock
   | RawArgumentSortBlock
   | RawMaterialHighlightBlock
   | RawStepDrillBlock
-  | RawCtaPanelBlock;
+  | RawCtaPanelBlock
+  | VisualLabPayloadIR;
 
 export interface TeachInteractiveDrillBlockIR extends TeachBlockBaseIR {
   type: "interactive-drill";
@@ -137,7 +145,8 @@ export interface TeachInteractiveDrillBlockIR extends TeachBlockBaseIR {
     | "argument-sort"
     | "material-highlight"
     | "step-drill"
-    | "cta-panel";
+    | "cta-panel"
+    | "visual-lab";
   payload: TeachInteractivePayloadIR;
 }
 

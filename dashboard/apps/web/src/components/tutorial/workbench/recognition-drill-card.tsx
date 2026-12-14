@@ -496,7 +496,16 @@ export function RecognitionDrillCard({
                                     </div>
                                   ) : null}
 
-                                  {opt.text !== undefined ? (
+                                  {opt.text !== undefined &&
+                                  (typeof opt.text === "string"
+                                    ? opt.text.trim().length > 0
+                                    : opt.text.some(
+                                        (t) =>
+                                          (typeof t.text === "string" &&
+                                            t.text.trim().length > 0) ||
+                                          Boolean(t.fraction) ||
+                                          Boolean(t.media),
+                                      )) ? (
                                     <div className="text-[length:calc(13.5px*var(--wb-scale,1))] leading-[1.7] text-ink">
                                       {typeof opt.text === "string" ? (
                                         opt.text

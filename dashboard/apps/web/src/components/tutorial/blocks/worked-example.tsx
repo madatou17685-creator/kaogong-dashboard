@@ -556,7 +556,16 @@ export function WorkedExampleBlock({
                         />
                       </div>
                     ) : null}
-                    {opt.text ? (
+                    {opt.text &&
+                    (typeof opt.text === "string"
+                      ? opt.text.trim().length > 0
+                      : opt.text.some(
+                          (t) =>
+                            (typeof t.text === "string" &&
+                              t.text.trim().length > 0) ||
+                            Boolean(t.fraction) ||
+                            Boolean(t.media),
+                        )) ? (
                       <span className="min-w-0 flex-1">
                         {typeof opt.text === "string" ? (
                           opt.text

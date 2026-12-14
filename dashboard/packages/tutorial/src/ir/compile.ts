@@ -11,6 +11,12 @@ import type {
 } from "../raw-types.ts";
 import type { TuxingOptionNotesMap } from "./tuxing-option-notes.ts";
 import {
+  TUXING_IR_SUPPLEMENTS,
+  TUXING_TRIGGER_CARDS,
+  polishTuxingTeachString,
+} from "./tuxing-enrichments.ts";
+import { injectTuxingInteractiveBlocks } from "./tuxing-drills.ts";
+import {
   buildWorkedExampleQuestionSnapshot,
   injectSynthesizedWorkedExamples,
 } from "./worked-example-synth.ts";
@@ -226,7 +232,18 @@ function truncateCleanly(text: string, maxLen = 96): string {
 function deriveTriggerCard(
   page: RawPage,
   teachBlocks: readonly TeachBlockIR[],
+  courseKey?: string,
 ): TriggerCardIR | null {
+  if (courseKey === "tuxing") {
+    const bespoke = TUXING_TRIGGER_CARDS[page.id];
+    if (bespoke) {
+      return {
+        summary: sanitizeTeachString(bespoke.summary),
+        signals: bespoke.signals.map((s) => sanitizeTeachString(s)),
+        redLines: bespoke.redLines.map((r) => sanitizeTeachString(r)),
+      };
+    }
+  }
   if (page.triggerCard) {
     return {
       summary: sanitizeTeachString(page.triggerCard.summary),
@@ -258,6 +275,20 @@ function deriveTriggerCard(
           const label = pt.label ? `${pt.label}：` : "";
           const text = richTextToPlain(pt.content);
           if (text.length > 0) target.push(truncateCleanly(`${label}${text}`, 96));
+        }
+      } else if (block.sections && block.sections.length > 0) {
+        for (const sec of block.sections) {
+          if (target.length >= limit) break;
+          if (sec.points && sec.points.length > 0) {
+            for (const pt of sec.points) {
+              if (target.length >= limit) break;
+              const label = pt.label ? `${pt.label}：` : "";
+              const text = richTextToPlain(pt.content);
+              if (text.length > 0) {
+                target.push(truncateCleanly(`${label}${text}`, 96));
+              }
+            }
+          }
         }
       } else if (block.content && block.content.length > 0) {
         for (const para of block.content) {
@@ -321,22 +352,78 @@ const SKIP_SANITIZE_KEYS = new Set([
   "isAnswer",
 ]);
 
-function sanitizeTeachNode<T>(value: T, fieldKey?: string): T {
+function sanitizeTeachNode<T>(
+  value: T,
+  fieldKey?: string,
+  lessonId?: string,
+): T {
   if (fieldKey && SKIP_SANITIZE_KEYS.has(fieldKey)) return value;
   if (typeof value === "string") {
-    return sanitizeTeachString(value) as T;
+    const base = sanitizeTeachString(value);
+    return (lessonId ? polishTuxingTeachString(lessonId, base) : base) as T;
   }
   if (Array.isArray(value)) {
-    return value.map((item) => sanitizeTeachNode(item, fieldKey)) as T;
+    return value.map((item) => sanitizeTeachNode(item, fieldKey, lessonId)) as T;
   }
   if (typeof value === "object" && value !== null) {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value)) {
-      out[k] = sanitizeTeachNode(v, k);
+      out[k] = sanitizeTeachNode(v, k, lessonId);
     }
     return out as T;
   }
   return value;
+}
+
+function resolveTuxingRecognitionCategoryKey(lessonId: string): string {
+  if (lessonId.startsWith("tuxing-c1-")) return "tx-pos";
+  if (lessonId === "tuxing-c2-p5" || lessonId.startsWith("tuxing-c5-")) {
+    return "tx-rel-mark";
+  }
+  if (lessonId.startsWith("tuxing-c2-")) return "tx-style";
+  if (lessonId.startsWith("tuxing-c3-")) return "tx-attr";
+  if (
+    lessonId === "tuxing-c4-p2" ||
+    lessonId === "tuxing-c4-p3" ||
+    lessonId === "tuxing-c4-p4"
+  ) {
+    return "tx-count-face-stroke";
+  }
+  if (lessonId.startsWith("tuxing-c4-")) return "tx-count-dot-line-elem";
+  if (
+    lessonId === "tuxing-c6-p1" ||
+    lessonId === "tuxing-c6-p2" ||
+    lessonId === "tuxing-c6-p3"
+  ) {
+    return "tx-space-fold";
+  }
+  if (lessonId === "tuxing-c6-p4" || lessonId === "tuxing-c6-p5") {
+    return "tx-space-view-cut";
+  }
+  if (lessonId === "tuxing-c6-p6" || lessonId === "tuxing-c6-p7") {
+    return "tx-space-puzzle";
+  }
+  return "tx-count-face-stroke";
+}
+
+function extractTuxingExamMeta(sourceLabel: string): {
+  examYear?: number;
+  examPaper?: string;
+  examTag?: string;
+  examTagLabel?: string;
+} {
+  const cleaned = sourceLabel.replace(/[【】]/gu, "").trim();
+  const yearMatch = /(?:^|[^\d])(20[1-3]\d)(?:[^\d]|$)/u.exec(cleaned);
+  const examYear = yearMatch ? Number(yearMatch[1]) : undefined;
+  const examPaper = cleaned.length > 0 ? cleaned : undefined;
+  const isGuangdong = /(?:广东|深圳|广州)/u.test(cleaned);
+  return {
+    ...(examYear !== undefined ? { examYear } : {}),
+    ...(examPaper ? { examPaper } : {}),
+    ...(isGuangdong
+      ? { examTag: "guangdong", examTagLabel: "广东真题" }
+      : {}),
+  };
 }
 
 function chunkLinearQuestions(
@@ -953,6 +1040,28 @@ export function compileLessonIR(
       });
 
       const methodHintTitle = block.title?.trim() || null;
+      const tuxingDerived =
+        courseKey === "tuxing" ? extractTuxingExamMeta(srcMeta.sourceLabel) : {};
+      const resolvedRecognitionKey =
+        block.recognitionCategoryKey ??
+        (courseKey === "tuxing"
+          ? resolveTuxingRecognitionCategoryKey(page.id)
+          : undefined);
+      const resolvedExamTag = block.examTag ?? tuxingDerived.examTag;
+      const resolvedExamTagLabel =
+        block.examTagLabel ?? tuxingDerived.examTagLabel;
+      const resolvedExamYear =
+        typeof block.examYear === "number"
+          ? block.examYear
+          : tuxingDerived.examYear;
+      const resolvedExamPaper = block.examPaper ?? tuxingDerived.examPaper;
+
+      const resolvedSupplements =
+        block.analysisSupplements && block.analysisSupplements.length > 0
+          ? block.analysisSupplements
+          : courseKey === "tuxing"
+            ? TUXING_IR_SUPPLEMENTS[block.id]
+            : undefined;
 
       practiceQuestions.push({
         id: block.id,
@@ -975,8 +1084,8 @@ export function compileLessonIR(
         options,
         answer: block.answer,
         analysis: block.analysis,
-        ...(block.analysisSupplements
-          ? { analysisSupplements: block.analysisSupplements }
+        ...(resolvedSupplements
+          ? { analysisSupplements: resolvedSupplements }
           : {}),
         ...(block.hintTerms ? { hintTerms: block.hintTerms } : {}),
         ...(block.reviewOf ? { reviewOf: block.reviewOf } : {}),
@@ -988,15 +1097,15 @@ export function compileLessonIR(
           ? { materialGroup: sanitizeTeachNode(block.materialGroup) }
           : {}),
         ...(block.sudokuSpec ? { sudokuSpec: block.sudokuSpec } : {}),
-        ...(block.recognitionCategoryKey
-          ? { recognitionCategoryKey: block.recognitionCategoryKey }
+        ...(resolvedRecognitionKey
+          ? { recognitionCategoryKey: resolvedRecognitionKey }
           : {}),
-        ...(block.examTag ? { examTag: block.examTag } : {}),
-        ...(block.examTagLabel ? { examTagLabel: block.examTagLabel } : {}),
-        ...(typeof block.examYear === "number"
-          ? { examYear: block.examYear }
+        ...(resolvedExamTag ? { examTag: resolvedExamTag } : {}),
+        ...(resolvedExamTagLabel ? { examTagLabel: resolvedExamTagLabel } : {}),
+        ...(typeof resolvedExamYear === "number"
+          ? { examYear: resolvedExamYear }
           : {}),
-        ...(block.examPaper ? { examPaper: block.examPaper } : {}),
+        ...(resolvedExamPaper ? { examPaper: resolvedExamPaper } : {}),
         ...(block.relatedLessonId
           ? { relatedLessonId: block.relatedLessonId }
           : {}),
@@ -1054,7 +1163,13 @@ export function compileLessonIR(
     return labels.size === 1 ? [...labels][0] : undefined;
   })();
 
-  const withSynthesized = lessonExamTag
+  const isDedicatedExamLesson =
+    Boolean(page.examTag) ||
+    (practiceQuestions.length > 0 &&
+      practiceQuestions.every((q) => Boolean(q.examTag)) &&
+      new Set(practiceQuestions.map((q) => q.examTag)).size === 1);
+
+  const withSynthesized = isDedicatedExamLesson
     ? teachBlocks
     : injectSynthesizedWorkedExamples(
         courseKey,
@@ -1062,12 +1177,17 @@ export function compileLessonIR(
         teachBlocks,
         practiceQuestions,
       );
-  const cleanedTeachBlocks = stripOrphanHeadings(
+  const withInteractive = injectTuxingInteractiveBlocks(
+    courseKey,
+    page.id,
     withSynthesized,
+  );
+  const cleanedTeachBlocks = stripOrphanHeadings(
+    withInteractive,
     practiceQuestions.length > 0,
   );
   const trimmedTeachBlocks = cleanedTeachBlocks.map((b) =>
-    sanitizeTeachNode(b),
+    sanitizeTeachNode(b, undefined, courseKey === "tuxing" ? page.id : undefined),
   );
   const { groups: practiceGroups, splitCount } =
     buildPracticeGroups(practiceQuestions);
@@ -1079,7 +1199,10 @@ export function compileLessonIR(
     .filter((item) => teachIds.has(item.targetBlockId))
     .map((item) => ({
       id: item.id,
-      label: item.label,
+      label:
+        courseKey === "tuxing"
+          ? polishTuxingTeachString(page.id, item.label)
+          : item.label,
       targetBlockId: item.targetBlockId,
     }));
   const sectionNav =
@@ -1108,7 +1231,7 @@ export function compileLessonIR(
     order,
     keypoints,
     intro: page.intro ?? null,
-    triggerCard: deriveTriggerCard(page, trimmedTeachBlocks),
+    triggerCard: deriveTriggerCard(page, trimmedTeachBlocks, courseKey),
     ...(sectionNav.length >= 2 ? { sectionNav } : {}),
     teachBlocks: trimmedTeachBlocks,
     practiceQuestions,

@@ -20,6 +20,7 @@ import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
 import { StepDrillBlock } from "@/components/tutorial/blocks/step-drill";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
+import { VisualLabBlock } from "@/components/tutorial/blocks/visual-lab-block";
 import { WorkedExampleBlock } from "@/components/tutorial/blocks/worked-example";
 import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { ArgumentStructureBlock } from "@/components/tutorial/argument-structure";
@@ -315,6 +316,9 @@ function TeachBlockItem({
       }
       if (p.type === "step-drill") {
         return <StepDrillBlock block={p} />;
+      }
+      if (p.type === "visual-lab") {
+        return <VisualLabBlock labKind={p.labKind} />;
       }
       if (p.type === "cta-panel") {
         // 本节已有盲测练时，隐藏「进入下一节」避免抢流，但保留站内跨模块联动（如 /suansuan）

@@ -250,7 +250,11 @@ export function LazyQuestionScratchpadButton({
       type="button"
       onClick={onToggle}
       aria-pressed={editing}
-      title={editing ? "退出手写草稿（Esc）" : "在题目上直接手写草稿与标记"}
+      title={
+        editing
+          ? "退出手写草稿（Esc / P）"
+          : "在题目上直接手写草稿与标记（快捷键 P）"
+      }
       className={cn(
         "tap-control relative z-20 inline-flex items-center gap-1.5 rounded-control border px-2 py-1 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         editing

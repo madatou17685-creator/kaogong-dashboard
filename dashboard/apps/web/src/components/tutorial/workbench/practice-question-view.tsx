@@ -14,19 +14,23 @@ import {
   Star,
   X,
   XCircle,
+  ZoomIn,
 } from "lucide-react";
 import type {
   AttemptSource,
   LearningErrorTag,
   LearningQuestionState,
 } from "@kg/db";
+import type { RawMedia } from "@kg/tutorial";
+import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { analyzeCalcInput } from "@kg/tutorial/interactive-blocks";
-import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
+import type { PracticeOptionIR, PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { getErrorTagsForCourse } from "@/lib/tutorial-learning";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { SudokuGrid } from "@/components/tutorial/blocks/sudoku-grid";
 import { Figure } from "@/components/tutorial/figure";
+import { ImageLightbox } from "@/components/tutorial/image-lightbox";
 import {
   HintHighlightProvider,
   HighlightedParagraph,
@@ -81,6 +85,52 @@ function SourceBadge({ question }: { question: PracticeQuestionIR }) {
     >
       {question.sourceLabel}
     </span>
+  );
+}
+
+function hasVisibleOptionText(text: PracticeOptionIR["text"]): boolean {
+  if (text === undefined) return false;
+  if (typeof text === "string") return text.trim().length > 0;
+  return text.some(
+    (t) =>
+      (typeof t.text === "string" && t.text.trim().length > 0) ||
+      Boolean(t.fraction) ||
+      Boolean(t.media),
+  );
+}
+
+function OptionZoomButton({
+  media,
+  optionKey,
+  courseKey,
+}: {
+  media: RawMedia;
+  optionKey: string;
+  courseKey: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`放大查看选项 ${optionKey}`}
+        title={`放大查看选项 ${optionKey}`}
+        className="shrink-0 rounded-[4px] border border-transparent p-1 text-2xs text-subtle transition-colors hover:border-line hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <ZoomIn className="size-3.5" aria-hidden />
+      </button>
+      <ImageLightbox
+        open={open}
+        media={media}
+        tutorialKey={courseKey}
+        onClose={() => setOpen(false)}
+        triggerRef={triggerRef}
+      />
+    </>
   );
 }
 
@@ -298,13 +348,18 @@ export function PracticeQuestionView({
 
   const handleShortcutKey = useCallback(
     (key: string, target: EventTarget | null, preventDefault: () => void) => {
-      if (submitted || question.kind === "numeric-estimate") return;
       if (
         target instanceof HTMLElement &&
         target.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')
       ) {
         return;
       }
+      if (showScratchpad && key.toLowerCase() === "p") {
+        preventDefault();
+        setScratchpadEditing((v) => !v);
+        return;
+      }
+      if (submitted || question.kind === "numeric-estimate") return;
       if (key === "Enter") {
         if (pendingChoice) {
           preventDefault();
@@ -333,6 +388,7 @@ export function PracticeQuestionView({
       question.kind,
       question.options,
       selectChoice,
+      showScratchpad,
       submitted,
     ],
   );
@@ -396,6 +452,10 @@ export function PracticeQuestionView({
     zoomable ??
     (Boolean(question.stemMedia) ||
       question.options.some((opt) => Boolean(opt.media)));
+  const hasOptionMedia = question.options.some((opt) => Boolean(opt.media));
+  const isPureVisualOptions =
+    hasOptionMedia &&
+    question.options.every((opt) => !hasVisibleOptionText(opt.text));
   const revealHint = submitted || showHintBeforeSubmit;
 
   return (
@@ -693,13 +753,24 @@ export function PracticeQuestionView({
           </div>
         ) : (
           <div className="space-y-2.5">
-            <ul className="space-y-2">
+            <ul
+              className={
+                isPureVisualOptions
+                  ? submitted
+                    ? "grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                    : "grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                  : hasOptionMedia
+                    ? "grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                    : "space-y-2"
+              }
+            >
               {question.options.map((opt) => {
                 const isSelected = submitted
                   ? submittedChoice === opt.key
                   : pendingChoice === opt.key;
                 const isAnswer = opt.key === question.answer;
                 const isExcluded = !submitted && excludedSet.has(opt.key);
+                const showOptText = hasVisibleOptionText(opt.text);
                 const notePlain =
                   opt.note !== undefined
                     ? typeof opt.note === "string"
@@ -723,11 +794,123 @@ export function PracticeQuestionView({
                   rowStyle = "border-line bg-surface-2/40 opacity-50";
                 }
 
+                if (isPureVisualOptions) {
+                  return (
+                    <li key={opt.key} className="h-full">
+                      <div
+                        className={cn(
+                          "flex h-full flex-col rounded-control border p-2.5 transition-colors",
+                          rowStyle,
+                        )}
+                      >
+                        <div className="mb-2 flex items-center justify-between gap-1.5">
+                          <span
+                            className={cn(
+                              "grid size-6 shrink-0 place-items-center rounded-[4px] border font-mono text-xs font-medium",
+                              submitted && isAnswer
+                                ? "border-positive bg-positive text-accent-ink"
+                                : submitted && isSelected && !isAnswer
+                                  ? "border-negative bg-negative text-accent-ink"
+                                  : isSelected
+                                    ? "border-accent bg-accent text-accent-ink"
+                                    : "border-line bg-surface-2 text-ink",
+                            )}
+                          >
+                            {opt.key}
+                          </span>
+
+                          <div className="flex items-center gap-0.5">
+                            {opt.media && resolvedZoomable ? (
+                              <OptionZoomButton
+                                media={opt.media}
+                                optionKey={opt.key}
+                                courseKey={courseKey}
+                              />
+                            ) : null}
+                            {!submitted ? (
+                              <button
+                                type="button"
+                                onClick={() => toggleExclude(opt.key)}
+                                aria-pressed={isExcluded}
+                                title={isExcluded ? "取消排除" : "排除此项"}
+                                className={cn(
+                                  "shrink-0 rounded-[4px] border p-1 text-2xs transition-colors",
+                                  isExcluded
+                                    ? "border-warning/40 bg-warning-soft text-warning"
+                                    : "border-transparent text-subtle hover:border-line hover:text-ink",
+                                )}
+                              >
+                                <X className="size-3.5" aria-hidden />
+                              </button>
+                            ) : null}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={submitted}
+                          onClick={() => selectChoice(opt.key)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" && isSelected && !submitted) {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleSubmitChoice();
+                            }
+                          }}
+                          aria-pressed={isSelected}
+                          aria-label={`选择选项 ${opt.key}`}
+                          className="flex flex-1 flex-col items-center justify-center rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
+                          {opt.media ? (
+                            <div
+                              className={cn(
+                                "flex w-full items-center justify-center rounded-card border border-line bg-media-paper p-2",
+                                isExcluded && "opacity-60 grayscale",
+                              )}
+                            >
+                              <img
+                                src={toAssetUrl(opt.media.src, courseKey)}
+                                alt={opt.media.alt || `选项 ${opt.key}`}
+                                loading="lazy"
+                                decoding="async"
+                                className="mx-auto block max-h-36 w-auto max-w-full object-contain"
+                              />
+                            </div>
+                          ) : null}
+                        </button>
+
+                        {submitted && notePlain.length > 0 ? (
+                          <p
+                            data-option-note={opt.key}
+                            className={cn(
+                              "mt-2 rounded-[4px] px-2.5 py-1.5 text-xs leading-5",
+                              opt.noteTone === "positive"
+                                ? "bg-positive/10 text-positive"
+                                : opt.noteTone === "negative"
+                                  ? "bg-negative/10 text-negative"
+                                  : "bg-surface-2 text-muted",
+                            )}
+                          >
+                            {typeof opt.note === "string" ? (
+                              opt.note
+                            ) : (
+                              <RichText
+                                tokens={opt.note!}
+                                courseKey={courseKey}
+                              />
+                            )}
+                          </p>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                }
+
                 return (
                   <li key={opt.key}>
                     <div
                       className={cn(
-                        "flex items-start gap-2 rounded-control border p-3 transition-colors",
+                        "flex h-full items-start gap-2 rounded-control border p-3 transition-colors",
                         rowStyle,
                       )}
                     >
@@ -761,7 +944,7 @@ export function PracticeQuestionView({
                         </span>
 
                         <div className="min-w-0 flex-1 space-y-1.5">
-                          {opt.text !== undefined ? (
+                          {showOptText ? (
                             <div
                               className={cn(
                                 "text-[length:calc(14.5px*var(--wb-scale,1))] leading-[1.7] text-ink",
@@ -772,7 +955,7 @@ export function PracticeQuestionView({
                                 opt.text
                               ) : (
                                 <HighlightedRichText
-                                  tokens={opt.text}
+                                  tokens={opt.text!}
                                   tutorialKey={courseKey}
                                 />
                               )}
@@ -783,7 +966,7 @@ export function PracticeQuestionView({
                             <Figure
                               media={opt.media}
                               tutorialKey={courseKey}
-                              zoomable={resolvedZoomable}
+                              zoomable={false}
                             />
                           ) : null}
 
@@ -813,22 +996,31 @@ export function PracticeQuestionView({
                         </div>
                       </button>
 
-                      {!submitted ? (
-                        <button
-                          type="button"
-                          onClick={() => toggleExclude(opt.key)}
-                          aria-pressed={isExcluded}
-                          title={isExcluded ? "取消排除" : "排除此项"}
-                          className={cn(
-                            "mt-0.5 shrink-0 rounded-[4px] border p-1 text-2xs transition-colors",
-                            isExcluded
-                              ? "border-warning/40 bg-warning-soft text-warning"
-                              : "border-transparent text-subtle hover:border-line hover:text-ink",
-                          )}
-                        >
-                          <X className="size-3.5" aria-hidden />
-                        </button>
-                      ) : null}
+                      <div className="mt-0.5 flex shrink-0 items-center gap-0.5">
+                        {opt.media && resolvedZoomable ? (
+                          <OptionZoomButton
+                            media={opt.media}
+                            optionKey={opt.key}
+                            courseKey={courseKey}
+                          />
+                        ) : null}
+                        {!submitted ? (
+                          <button
+                            type="button"
+                            onClick={() => toggleExclude(opt.key)}
+                            aria-pressed={isExcluded}
+                            title={isExcluded ? "取消排除" : "排除此项"}
+                            className={cn(
+                              "shrink-0 rounded-[4px] border p-1 text-2xs transition-colors",
+                              isExcluded
+                                ? "border-warning/40 bg-warning-soft text-warning"
+                                : "border-transparent text-subtle hover:border-line hover:text-ink",
+                            )}
+                          >
+                            <X className="size-3.5" aria-hidden />
+                          </button>
+                        ) : null}
+                      </div>
                     </div>
                   </li>
                 );

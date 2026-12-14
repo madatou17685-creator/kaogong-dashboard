@@ -27,9 +27,13 @@ test("7 门行测核心课程速查表全部存在且每节非空", () => {
   }
 });
 
-test("tuxing 速查：保持 7 节结构", () => {
+test("tuxing 速查：包含 8 节结构（含黑白块与文字/字母/数字速通）", () => {
   const sections = getTutorialCheatsheet("tuxing");
-  assert.equal(sections.length, 7);
+  assert.equal(sections.length, 8);
+  assert.ok(
+    sections.some((s) => s.id === "special-topics"),
+    "tuxing 速查缺少黑白块与文字/字母/数字专题",
+  );
 });
 
 test("ziliaofenxi 教研公式回归锁：比重差 / 平均数增长率 / 化除为乘 / 百分点", () => {

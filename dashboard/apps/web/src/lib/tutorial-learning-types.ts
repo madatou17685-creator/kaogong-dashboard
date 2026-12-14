@@ -15,18 +15,25 @@ export const TUTORIAL_ERROR_TAGS = [
   "推理方向",
   "力度/辨析",
   "计算",
+  "大类定偏",
+  "细化漏看",
+  "数错/漏数",
+  "空间想象",
   "粗心",
 ] as const;
 export type TutorialErrorTag = (typeof TUTORIAL_ERROR_TAGS)[number];
 export const ERROR_TAG_SET: ReadonlySet<string> = new Set(TUTORIAL_ERROR_TAGS);
 
-const LOGIC_VERBAL_COURSES = new Set(["panduan", "yanyu", "tuxing"]);
+const LOGIC_VERBAL_COURSES = new Set(["panduan", "yanyu"]);
 
 /** 按课程返回最贴合考场错因的标签集合（全部值均在 TUTORIAL_ERROR_TAGS 白名单内） */
 export function getErrorTagsForCourse(
   courseKey: string | "all",
 ): readonly TutorialErrorTag[] {
   if (courseKey === "all") return TUTORIAL_ERROR_TAGS;
+  if (courseKey === "tuxing") {
+    return ["不会", "大类定偏", "细化漏看", "数错/漏数", "空间想象", "粗心"];
+  }
   if (LOGIC_VERBAL_COURSES.has(courseKey)) {
     return ["不会", "方法不熟", "审题", "推理方向", "力度/辨析", "粗心"];
   }

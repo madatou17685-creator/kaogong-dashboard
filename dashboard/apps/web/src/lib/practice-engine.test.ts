@@ -374,3 +374,44 @@ test("selectPracticeQueue examScope 三态过滤与 examYear 套卷原序排序"
     ["gd-2023-xz-40", "gd-2023-xj-31"],
   );
 });
+
+test("practice-engine: 图形推理秒判平面题不混入空间干扰项且功能元素归口 tx-rel-mark", () => {
+  const markCat = resolveRecognitionCategory({
+    courseKey: "tuxing",
+    lessonId: "tuxing-c2-p5",
+    chapterTitle: "第二讲 · 样式规律与标记",
+  });
+  assert.equal(markCat.key, "tx-rel-mark");
+
+  const planeCandidate = makeStubCandidate({
+    id: "tuxing-c3-p2-q01",
+    courseKey: "tuxing",
+    lessonId: "tuxing-c3-p2",
+    chapterTitle: "第三讲 · 属性规律",
+  });
+  planeCandidate.question.recognitionCategoryKey = "tx-attr";
+  const recogPlane = buildRecognitionOptionsForCandidate(planeCandidate, () => 0.25);
+  assert.equal(recogPlane.correctCategoryKey, "tx-attr");
+  assert.equal(recogPlane.options.length, 4);
+  for (const opt of recogPlane.options) {
+    assert.equal(
+      opt.categoryKey.startsWith("tx-space-"),
+      false,
+      `平面题秒判不应出现空间送分干扰项: ${opt.categoryKey}`,
+    );
+  }
+
+  const spaceCandidate = makeStubCandidate({
+    id: "tuxing-c6-p6-q01",
+    courseKey: "tuxing",
+    lessonId: "tuxing-c6-p6",
+    chapterTitle: "第六讲 · 空间类",
+  });
+  spaceCandidate.question.recognitionCategoryKey = "tx-space-puzzle";
+  const recogSpace = buildRecognitionOptionsForCandidate(spaceCandidate, () => 0.42);
+  assert.equal(recogSpace.correctCategoryKey, "tx-space-puzzle");
+  const spaceKeys = recogSpace.options
+    .map((o) => o.categoryKey)
+    .filter((k) => k.startsWith("tx-space-"));
+  assert.equal(spaceKeys.length, 3, "空间题应包含全部 3 个空间子类互当干扰项");
+});

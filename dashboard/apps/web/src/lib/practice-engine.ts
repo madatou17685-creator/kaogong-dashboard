@@ -16,6 +16,8 @@ export interface RecognitionCategory {
   key: string;
   label: string;
   hint: string;
+  /** 可选同域分组：秒判生成干扰项时优先从同域抽取，避免平面/空间互充送分干扰项 */
+  group?: string;
 }
 
 export interface PracticeQueueFilter {
@@ -120,12 +122,60 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "pd-yituowu", label: "一拖五（队列/分组/混合/数独）", hint: "有序画线、无序列表、先定空间规模、同构选项 100% 排除" },
   ],
   tuxing: [
-    { key: "tx-pos", label: "位置规律与相邻比较", hint: "元素组成相同看平移/旋转/翻转，相邻比较找局部动" },
-    { key: "tx-style", label: "样式规律与黑白标记", hint: "组成相似看加减同异/遍历，黑白块看对称或运算" },
-    { key: "tx-attr", label: "属性规律（对称/曲直/开闭）", hint: "元素凌乱但规整优先看轴/中心对称及细化" },
-    { key: "tx-count", label: "数量规律（点线面素角）", hint: "窟窿多看面、多端点看笔画、出头/切点看交点" },
-    { key: "tx-rel", label: "图形间关系与功能元素", hint: "相离/相交边点、黑白点/箭头指示位置属性" },
-    { key: "tx-space", label: "空间类（六面体/视图/截面）", hint: "六面体相对面与公共点矢量化，三视图/截面可行性" },
+    {
+      key: "tx-pos",
+      label: "位置规律（平移/旋转/翻转/相邻）",
+      hint: "元素组成相同，看宫格/线条平移、旋转翻转或相邻比较",
+      group: "plane",
+    },
+    {
+      key: "tx-style",
+      label: "样式规律（加减同异/黑白运算）",
+      hint: "元素组成相似，看相加相减求同求异或外轮廓相同黑白运算",
+      group: "plane",
+    },
+    {
+      key: "tx-rel-mark",
+      label: "功能标记与图形间关系",
+      hint: "都有黑点/箭头小元素做标记，或两图相离/包含/相交与共同图案",
+      group: "plane",
+    },
+    {
+      key: "tx-attr",
+      label: "属性规律（对称/曲直/开闭）",
+      hint: "无相同图案但规整美观，优先轴/中心对称细化，再看曲直与开闭",
+      group: "plane",
+    },
+    {
+      key: "tx-count-face-stroke",
+      label: "数量规律 · 面与笔画",
+      hint: "白色封闭窟窿明显看面及大小面细化；日/田/星/多端点先数笔画",
+      group: "plane",
+    },
+    {
+      key: "tx-count-dot-line-elem",
+      label: "数量规律 · 点/线/素/角",
+      hint: "有圆看切点框点、折线看直线/平行线、散乱小图看元素/部分/直角",
+      group: "plane",
+    },
+    {
+      key: "tx-space-fold",
+      label: "空间重构（六面体/四面体/多面体）",
+      hint: "外表面展开图折叠还原，用相对面、箭头法与公共边/公共点排除",
+      group: "space",
+    },
+    {
+      key: "tx-space-view-cut",
+      label: "三视图与截面图",
+      hint: "主/俯/左视角核对遮挡线条，或一刀切判断合法/非法截面",
+      group: "space",
+    },
+    {
+      key: "tx-space-puzzle",
+      label: "立体拼合与平面拼合",
+      hint: "最大/最抽象块定层数拼立体，或用特殊边/等长线平移拼平面",
+      group: "space",
+    },
   ],
   shuliang: [
     { key: "sl-eq", label: "方程与和差倍比", hint: "设中间未知数，结合整除、倍数特性与奇偶/赋零法求解" },
@@ -259,14 +309,44 @@ export function resolveRecognitionCategory(input: {
     }
 
     case "tuxing": {
+      if (lessonId.startsWith("tuxing-c1-")) return findCategory(courseKey, "tx-pos");
+      if (lessonId === "tuxing-c2-p5" || lessonId.startsWith("tuxing-c5-")) {
+        return findCategory(courseKey, "tx-rel-mark");
+      }
+      if (lessonId.startsWith("tuxing-c2-")) return findCategory(courseKey, "tx-style");
+      if (lessonId.startsWith("tuxing-c3-")) return findCategory(courseKey, "tx-attr");
+      if (
+        lessonId === "tuxing-c4-p2" ||
+        lessonId === "tuxing-c4-p3" ||
+        lessonId === "tuxing-c4-p4"
+      ) {
+        return findCategory(courseKey, "tx-count-face-stroke");
+      }
+      if (lessonId.startsWith("tuxing-c4-")) {
+        return findCategory(courseKey, "tx-count-dot-line-elem");
+      }
+      if (
+        lessonId === "tuxing-c6-p1" ||
+        lessonId === "tuxing-c6-p2" ||
+        lessonId === "tuxing-c6-p3"
+      ) {
+        return findCategory(courseKey, "tx-space-fold");
+      }
+      if (lessonId === "tuxing-c6-p4" || lessonId === "tuxing-c6-p5") {
+        return findCategory(courseKey, "tx-space-view-cut");
+      }
+      if (lessonId === "tuxing-c6-p6" || lessonId === "tuxing-c6-p7") {
+        return findCategory(courseKey, "tx-space-puzzle");
+      }
       if (ch.includes("第一讲")) return findCategory(courseKey, "tx-pos");
       if (ch.includes("第二讲")) return findCategory(courseKey, "tx-style");
       if (ch.includes("第三讲")) return findCategory(courseKey, "tx-attr");
-      if (ch.includes("第四讲")) return findCategory(courseKey, "tx-count");
-      if (ch.includes("第五讲")) return findCategory(courseKey, "tx-rel");
-      if (ch.includes("第六讲") || ch.includes("第七讲"))
-        return findCategory(courseKey, "tx-space");
-      return findCategory(courseKey, "tx-count");
+      if (ch.includes("第四讲")) return findCategory(courseKey, "tx-count-face-stroke");
+      if (ch.includes("第五讲")) return findCategory(courseKey, "tx-rel-mark");
+      if (ch.includes("第六讲") || ch.includes("第七讲")) {
+        return findCategory(courseKey, "tx-space-fold");
+      }
+      return findCategory(courseKey, "tx-count-face-stroke");
     }
 
     case "shuliang": {
@@ -407,7 +487,16 @@ export function buildRecognitionOptionsForCandidate(
       chapterTitle: candidate.chapterTitle,
     });
   const pool = list.filter((c) => c.key !== correctCat.key);
-  const distractors = shuffleWithRng(pool, rng).slice(0, 3);
+  const sameGroupPool = correctCat.group
+    ? pool.filter((c) => c.group === correctCat.group)
+    : [];
+  const otherPool = correctCat.group
+    ? pool.filter((c) => c.group !== correctCat.group)
+    : pool;
+  const distractors = [
+    ...shuffleWithRng(sameGroupPool, rng),
+    ...shuffleWithRng(otherPool, rng),
+  ].slice(0, 3);
   const combined = shuffleWithRng([correctCat, ...distractors], rng);
   return {
     correctCategoryKey: correctCat.key,

@@ -5,6 +5,19 @@ import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { Figure } from "@/components/tutorial/figure";
 import { RichParagraphs } from "@/components/tutorial/rich-text";
 
+function resolveActionHref(
+  basePath: string,
+  action: RawCtaPanelBlock["actions"][number],
+): string {
+  if (action.href) return action.href;
+  const pageHref = `${basePath}/${action.targetPageId ?? ""}`;
+  if (!action.targetBlockId) return pageHref;
+  if (/-q\d+$/u.test(action.targetBlockId)) {
+    return `${pageHref}?tab=practice&q=${encodeURIComponent(action.targetBlockId)}`;
+  }
+  return `${pageHref}#ir-block-${encodeURIComponent(action.targetBlockId)}`;
+}
+
 export function CtaPanelBlock({
   block,
   tutorialKey = "ziliaofenxi",
@@ -47,7 +60,7 @@ export function CtaPanelBlock({
       {actions.length > 0 ? (
         <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
           {actions.map((action) => {
-            const href = action.href ?? `${basePath}/${action.targetPageId ?? ""}`;
+            const href = resolveActionHref(basePath, action);
             const isExternalModule = Boolean(action.href);
             return (
               <Link

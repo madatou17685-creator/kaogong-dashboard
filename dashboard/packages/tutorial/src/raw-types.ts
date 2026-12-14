@@ -308,6 +308,7 @@ export interface RawMediaBlock extends RawBlockBase, RawMedia {
 export interface RawCtaAction {
   label: string;
   targetPageId?: string;
+  targetBlockId?: string;
   href?: string;
 }
 

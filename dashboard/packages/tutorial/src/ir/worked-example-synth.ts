@@ -563,15 +563,43 @@ function synthesizeYanyu(
   };
 }
 
+function buildTuxingCriteriaVisual(
+  q: PracticeQuestionIR,
+  hintTitle: string,
+): RawWorkedExampleVisual | undefined {
+  const noted = q.options.filter((o) => o.note !== undefined);
+  if (noted.length < 4) return undefined;
+  return {
+    kind: "criteria-matrix",
+    caption: `四项逐一核验（考点：${hintTitle}）`,
+    criteria: ["吻合规律"],
+    rows: q.options.map((opt) => {
+      const isAns = opt.key === q.answer;
+      const noteText = opt.note ? richTextToPlain(opt.note) : "";
+      const verdict =
+        noteText.length > 36 ? `${noteText.slice(0, 35).trim()}…` : noteText;
+      return {
+        optionKey: opt.key,
+        label: `选项 ${opt.key}`,
+        checks: [isAns ? "pass" : "fail"],
+        verdict: verdict || (isAns ? "唯一满足规律" : "与题干规律不符"),
+        isAnswer: isAns,
+      };
+    }),
+  };
+}
+
 function synthesizeTuxing(
   q: PracticeQuestionIR,
+  hintTitle: string,
 ): {
   entryPoint?: string;
+  teachingFocus: string;
   steps: RawWorkedExampleStep[];
   takeaway: string;
 } {
   let entryPoint: string | undefined;
-  let takeaway = `先根据图形宏观特征定大类方向，再逐格计数/定位核对，唯一匹配项为 ${q.answer}。`;
+  let takeaway: string | undefined;
 
   interface TaggedPara {
     tag: string;
@@ -589,16 +617,17 @@ function synthesizeTuxing(
     }
     const tagMatch = plain.match(/^【([^】]+)】\s*(.*)$/u);
     const tag = tagMatch?.[1]?.trim() ?? "特征观察";
+    const body = (tagMatch?.[2] || plain).trim();
     if (tag === "识别入口" || tag === "定位") {
-      entryPoint ??= (tagMatch?.[2] || plain).trim();
+      entryPoint ??= body;
     }
-    if (tag === "本题方法") {
-      takeaway = (tagMatch?.[2] || plain).trim();
+    if (tag === "本题方法" || tag === "方法总结" || tag === "易错" || tag === "总结") {
+      takeaway ??= body;
     }
     tagged.push({ tag, para });
   }
 
-  // 控制步数在 2–5 步之间，避免碎片过多
+  // 控制步数在 2–4 步之间，避免碎片过多
   const steps: RawWorkedExampleStep[] = [];
   for (const item of tagged) {
     if (steps.length >= 4) {
@@ -613,10 +642,26 @@ function synthesizeTuxing(
     });
   }
 
+  const finalSteps = ensureMinimumSteps(steps, q);
+  const criteriaVisual = buildTuxingCriteriaVisual(q, hintTitle);
+  if (criteriaVisual && finalSteps.length > 0) {
+    const lastStep = finalSteps[finalSteps.length - 1]!;
+    if (!lastStep.visual) {
+      lastStep.visual = criteriaVisual;
+    }
+  }
+
+  const resolvedTakeaway =
+    takeaway ||
+    (entryPoint
+      ? `遇到「${hintTitle}」特征题：${entryPoint.replace(/[。；]$/u, "")}，并结合四项差异快速锁定 ${q.answer}。`
+      : `掌握「${hintTitle}」的考场识别入口与选项对比顺序，核验后唯一锁定 ${q.answer}。`);
+
   return {
     ...(entryPoint ? { entryPoint } : {}),
-    steps: ensureMinimumSteps(steps, q),
-    takeaway,
+    teachingFocus: `以 ${q.sourceLabel} 为母题，演练「${hintTitle}」从宏观定类、规律推演到四项排除的完整考场动作。`,
+    steps: finalSteps,
+    takeaway: resolvedTakeaway,
   };
 }
 
@@ -634,6 +679,7 @@ export function synthesizeWorkedExampleBlock(
   q: PracticeQuestionIR,
   index: number,
 ): TeachWorkedExampleBlockIR {
+  const hintTitle = cleanMethodHintTitle(q.methodHintTitle, index + 1);
   const synth =
     courseKey === "shuliang"
       ? synthesizeShuliang(q)
@@ -645,15 +691,19 @@ export function synthesizeWorkedExampleBlock(
             ? synthesizeLunzheng(q)
             : courseKey === "yanyu"
               ? synthesizeYanyu(q)
-              : synthesizeTuxing(q);
+              : synthesizeTuxing(q, hintTitle);
 
-  const hintTitle = cleanMethodHintTitle(q.methodHintTitle, index + 1);
+  const teachingFocus =
+    "teachingFocus" in synth && typeof synth.teachingFocus === "string"
+      ? synth.teachingFocus
+      : `结合本节「${q.sourceLabel}」真/例题，把上方口诀一步步落到真实选项排除。`;
+
   return {
     id: `${lessonId}-synth-we-${index + 1}`,
     type: "worked-example",
     title: `母题 ${index + 1}：${hintTitle}`,
     sourceQuestionId: q.id,
-    teachingFocus: `结合本节「${q.sourceLabel}」真/例题，把上方口诀一步步落到真实选项排除。`,
+    teachingFocus,
     ...(synth.entryPoint ? { entryPoint: synth.entryPoint } : {}),
     steps: synth.steps,
     takeaway: synth.takeaway,
