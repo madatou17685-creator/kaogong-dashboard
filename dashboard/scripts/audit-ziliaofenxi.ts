@@ -238,14 +238,10 @@ if (recDist.has("MISSING") || missingRecog.length > 0) {
   pass(`10 类题型秒判全覆盖：${distLine}`);
 }
 
-const examTagEntries = Object.entries(irManifest.examTagCounts ?? {});
-if (irYearCount >= 160 && examTagEntries.length >= 4) {
-  const tagSummary = examTagEntries
-    .map(([, v]) => `${v.label}(${v.questions}题/${v.years.length}年)`)
-    .join(" · ");
-  pass(`考区与年份 IR 就绪：带年份 ${irYearCount} 题；${tagSummary}`);
+if (irYearCount >= 160) {
+  pass(`年份 IR 就绪：带年份 ${irYearCount} 题`);
 } else {
-  fail(`考区/年份元数据不足：irYearCount=${irYearCount}, examTags=${examTagEntries.length}`);
+  fail(`年份元数据不足：irYearCount=${irYearCount}`);
 }
 
 if (zeroSignalLessons.length === 0) {

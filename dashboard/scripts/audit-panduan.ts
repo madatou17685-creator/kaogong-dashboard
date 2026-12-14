@@ -64,7 +64,6 @@ if (irManifest.totals.lessons !== summary.pagesWritten) {
 
 const recDist = new Map<string, number>();
 let irYearCount = 0;
-let irGdCount = 0;
 let irHintCount = 0;
 let irSuppCount = 0;
 let irSudokuCount = 0;
@@ -92,7 +91,6 @@ for (const meta of irManifest.lessons) {
     const key = q.recognitionCategoryKey ?? "MISSING";
     recDist.set(key, (recDist.get(key) ?? 0) + 1);
     if (typeof q.examYear === "number") irYearCount += 1;
-    if (q.examTag === "guangdong") irGdCount += 1;
     if (q.hintTerms?.stem && q.hintTerms.stem.length > 0) irHintCount += 1;
     if (q.analysisSupplements && q.analysisSupplements.length > 0) irSuppCount += 1;
     if (q.sudokuSpec) irSudokuCount += 1;
@@ -118,13 +116,10 @@ if (recDist.has("MISSING")) {
   pass(`10 类题型秒判全覆盖：${distLine}`);
 }
 
-const gdMeta = irManifest.examTagCounts?.guangdong;
-if (irYearCount >= 400 && gdMeta && gdMeta.questions >= 35) {
-  pass(
-    `考区与年份 IR 就绪：带年份 ${irYearCount} 题；广东真题 ${gdMeta.questions} 题（年份：${gdMeta.years.join(", ")}）`,
-  );
+if (irYearCount >= 400) {
+  pass(`年份 IR 就绪：带年份 ${irYearCount} 题`);
 } else {
-  fail(`考区/年份元数据异常：irYearCount=${irYearCount}, irGdCount=${irGdCount}`);
+  fail(`年份元数据异常：irYearCount=${irYearCount}`);
 }
 
 if (zeroSignalLessons.length === 0) {

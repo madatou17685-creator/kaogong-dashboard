@@ -409,20 +409,14 @@ function resolveTuxingRecognitionCategoryKey(lessonId: string): string {
 function extractTuxingExamMeta(sourceLabel: string): {
   examYear?: number;
   examPaper?: string;
-  examTag?: string;
-  examTagLabel?: string;
 } {
   const cleaned = sourceLabel.replace(/[【】]/gu, "").trim();
   const yearMatch = /(?:^|[^\d])(20[1-3]\d)(?:[^\d]|$)/u.exec(cleaned);
   const examYear = yearMatch ? Number(yearMatch[1]) : undefined;
   const examPaper = cleaned.length > 0 ? cleaned : undefined;
-  const isGuangdong = /(?:广东|深圳|广州)/u.test(cleaned);
   return {
     ...(examYear !== undefined ? { examYear } : {}),
     ...(examPaper ? { examPaper } : {}),
-    ...(isGuangdong
-      ? { examTag: "guangdong", examTagLabel: "广东真题" }
-      : {}),
   };
 }
 
@@ -572,21 +566,14 @@ function buildShuliangSemanticGroups(
     ];
   }
 
-  const gdQs: PracticeQuestionIR[] = [];
-  const nonGdQs: PracticeQuestionIR[] = [];
-  for (const q of questions) {
-    if (q.examTag === "guangdong") gdQs.push(q);
-    else nonGdQs.push(q);
-  }
-
   const coreMatcher = /(?:母题|思维|基础|必会|经典|例题|模型|小P)/u;
-  let coreQs = nonGdQs.filter((q) => coreMatcher.test(q.methodHintTitle ?? ""));
-  let drillQs = nonGdQs.filter((q) => !coreMatcher.test(q.methodHintTitle ?? ""));
+  let coreQs = questions.filter((q) => coreMatcher.test(q.methodHintTitle ?? ""));
+  let drillQs = questions.filter((q) => !coreMatcher.test(q.methodHintTitle ?? ""));
 
   if (coreQs.length === 0 || drillQs.length === 0) {
-    const splitAt = Math.min(6, Math.max(4, Math.ceil(nonGdQs.length / 2)));
-    coreQs = nonGdQs.slice(0, splitAt);
-    drillQs = nonGdQs.slice(splitAt);
+    const splitAt = Math.min(6, Math.max(4, Math.ceil(questions.length / 2)));
+    coreQs = questions.slice(0, splitAt);
+    drillQs = questions.slice(splitAt);
   }
 
   const pushBucket = (
@@ -617,7 +604,6 @@ function buildShuliangSemanticGroups(
   const groups: PracticeGroupIR[] = [];
   pushBucket(coreQs, "母题与思维热身", "母题与思维", "core", "core", 60, groups);
   pushBucket(drillQs, "真题实战精刷", "真题实战", "drill", "extended", 75, groups);
-  pushBucket(gdQs, "广东真题冲刺", "广东真题", "gd", "extended", 75, groups);
   return groups;
 }
 
@@ -1136,9 +1122,6 @@ export function compileLessonIR(
         (courseKey === "tuxing"
           ? resolveTuxingRecognitionCategoryKey(page.id)
           : undefined);
-      const resolvedExamTag = block.examTag ?? tuxingDerived.examTag;
-      const resolvedExamTagLabel =
-        block.examTagLabel ?? tuxingDerived.examTagLabel;
       const resolvedExamYear =
         typeof block.examYear === "number"
           ? block.examYear
@@ -1189,8 +1172,6 @@ export function compileLessonIR(
         ...(resolvedRecognitionKey
           ? { recognitionCategoryKey: resolvedRecognitionKey }
           : {}),
-        ...(resolvedExamTag ? { examTag: resolvedExamTag } : {}),
-        ...(resolvedExamTagLabel ? { examTagLabel: resolvedExamTagLabel } : {}),
         ...(typeof resolvedExamYear === "number"
           ? { examYear: resolvedExamYear }
           : {}),
@@ -1237,35 +1218,12 @@ export function compileLessonIR(
     }
   }
 
-  const lessonExamTag = page.examTag ?? (() => {
-    const tags = new Set(
-      practiceQuestions.map((q) => q.examTag).filter((t): t is string => Boolean(t)),
-    );
-    return tags.size === 1 ? [...tags][0] : undefined;
-  })();
-  const lessonExamTagLabel = page.examTagLabel ?? (() => {
-    const labels = new Set(
-      practiceQuestions
-        .map((q) => q.examTagLabel)
-        .filter((t): t is string => Boolean(t)),
-    );
-    return labels.size === 1 ? [...labels][0] : undefined;
-  })();
-
-  const isDedicatedExamLesson =
-    Boolean(page.examTag) ||
-    (practiceQuestions.length > 0 &&
-      practiceQuestions.every((q) => Boolean(q.examTag)) &&
-      new Set(practiceQuestions.map((q) => q.examTag)).size === 1);
-
-  const withSynthesized = isDedicatedExamLesson
-    ? teachBlocks
-    : injectSynthesizedWorkedExamples(
-        courseKey,
-        page.id,
-        teachBlocks,
-        practiceQuestions,
-      );
+  const withSynthesized = injectSynthesizedWorkedExamples(
+    courseKey,
+    page.id,
+    teachBlocks,
+    practiceQuestions,
+  );
   const withInteractive = injectTuxingInteractiveBlocks(
     courseKey,
     page.id,
@@ -1328,8 +1286,6 @@ export function compileLessonIR(
     practiceQuestions,
     practiceGroups,
     sourcePages,
-    ...(lessonExamTag ? { examTag: lessonExamTag } : {}),
-    ...(lessonExamTagLabel ? { examTagLabel: lessonExamTagLabel } : {}),
     cleaning: stats,
   };
 }
@@ -1355,95 +1311,18 @@ export function compileCourseIR(context: CompileCourseContext): {
     }),
   );
 
-  const lessonSummaries: CourseLessonSummaryIR[] = lessons.map((lesson) => {
-    const tagCounts: Record<string, number> = {};
-    for (const q of lesson.practiceQuestions) {
-      if (!q.examTag) continue;
-      tagCounts[q.examTag] = (tagCounts[q.examTag] ?? 0) + 1;
-    }
-    return {
-      lessonId: lesson.lessonId,
-      title: lesson.title,
-      chapterTitle: lesson.chapterTitle,
-      groupTitle: lesson.groupTitle,
-      order: lesson.order,
-      keypoints: lesson.keypoints,
-      teachBlockCount: lesson.teachBlocks.length,
-      questionCount: lesson.practiceQuestions.length,
-      practiceGroupCount: lesson.practiceGroups.length,
-      sourcePageCount: lesson.sourcePages.length,
-      ...(lesson.examTag ? { examTag: lesson.examTag } : {}),
-      ...(lesson.examTagLabel ? { examTagLabel: lesson.examTagLabel } : {}),
-      ...(Object.keys(tagCounts).length > 0
-        ? { examTagQuestionCounts: tagCounts }
-        : {}),
-    };
-  });
-
-  const examTagBuckets = new Map<
-    string,
-    {
-      label: string;
-      lessonIds: Set<string>;
-      questions: number;
-      years: Set<number>;
-      yearCounts: Map<number, number>;
-    }
-  >();
-  for (const lesson of lessons) {
-    if (lesson.examTag) {
-      const entry = examTagBuckets.get(lesson.examTag) ?? {
-        label: lesson.examTagLabel ?? lesson.examTag,
-        lessonIds: new Set<string>(),
-        questions: 0,
-        years: new Set<number>(),
-        yearCounts: new Map<number, number>(),
-      };
-      entry.lessonIds.add(lesson.lessonId);
-      examTagBuckets.set(lesson.examTag, entry);
-    }
-    for (const q of lesson.practiceQuestions) {
-      if (!q.examTag) continue;
-      const entry = examTagBuckets.get(q.examTag) ?? {
-        label: q.examTagLabel ?? q.examTag,
-        lessonIds: new Set<string>(),
-        questions: 0,
-        years: new Set<number>(),
-        yearCounts: new Map<number, number>(),
-      };
-      entry.lessonIds.add(lesson.lessonId);
-      entry.questions += 1;
-      if (typeof q.examYear === "number") {
-        entry.years.add(q.examYear);
-        entry.yearCounts.set(
-          q.examYear,
-          (entry.yearCounts.get(q.examYear) ?? 0) + 1,
-        );
-      }
-      examTagBuckets.set(q.examTag, entry);
-    }
-  }
-  const examTagCounts: CourseManifestIR["examTagCounts"] =
-    examTagBuckets.size > 0
-      ? Object.fromEntries(
-          [...examTagBuckets.entries()].map(([tag, info]) => [
-            tag,
-            {
-              label: info.label,
-              lessons: info.lessonIds.size,
-              questions: info.questions,
-              years: [...info.years].sort((a, b) => b - a),
-              ...(info.yearCounts.size > 0
-                ? {
-                    yearCounts: Object.fromEntries(
-                      [...info.yearCounts.entries()].sort((a, b) => b[0] - a[0]),
-                    ),
-                  }
-                : {}),
-            },
-          ]),
-        )
-      : undefined;
+  const lessonSummaries: CourseLessonSummaryIR[] = lessons.map((lesson) => ({
+    lessonId: lesson.lessonId,
+    title: lesson.title,
+    chapterTitle: lesson.chapterTitle,
+    groupTitle: lesson.groupTitle,
+    order: lesson.order,
+    keypoints: lesson.keypoints,
+    teachBlockCount: lesson.teachBlocks.length,
+    questionCount: lesson.practiceQuestions.length,
+    practiceGroupCount: lesson.practiceGroups.length,
+    sourcePageCount: lesson.sourcePages.length,
+  }));
 
   const totals: CourseManifestIR["totals"] = {
     lessons: lessons.length,
@@ -1504,7 +1383,6 @@ export function compileCourseIR(context: CompileCourseContext): {
       hasFiveOptionExt: totals.fiveOptionQuestions > 0 || totals.gmatExtQuestions > 0,
     },
     lessons: lessonSummaries,
-    ...(examTagCounts ? { examTagCounts } : {}),
     totals,
   };
 

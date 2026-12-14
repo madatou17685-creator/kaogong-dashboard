@@ -417,7 +417,7 @@ export const irGroup: CheckGroup = {
             if (key === "ketui" && worked.length > 0) ketuiCovered += 1;
             if (key === "shutui" && worked.length > 0) shutuiCovered += 1;
             const bucket = synthCounts[key];
-            if (bucket && lesson.practiceQuestions.length > 0 && !lesson.examTag) {
+            if (bucket && lesson.practiceQuestions.length > 0) {
               bucket.expected += 1;
               if (worked.length > 0) {
                 bucket.covered += 1;

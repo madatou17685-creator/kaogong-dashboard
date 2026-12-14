@@ -10,7 +10,6 @@
 import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
 
 export type PracticeMode = "due" | "recognize" | "weak" | "timed" | "error-tag";
-export type PracticeExamScope = "all" | "only" | "exclude";
 
 export interface RecognitionCategory {
   key: string;
@@ -28,9 +27,6 @@ export interface PracticeQueueFilter {
   onlyFourOption: boolean;
   includeScheduled: boolean;
   favoritesOnly: boolean;
-  examScope?: PracticeExamScope;
-  examTag?: string | null;
-  examYear?: number | null;
   keypointPath?: string | null;
   size: number;
   seed?: number;
@@ -577,15 +573,6 @@ function weakGapBucket(c: PracticeCandidate): number {
   return Math.round(c.maxGapPt * 20);
 }
 
-function extractPaperOrder(candidate: PracticeCandidate): number {
-  const paper = candidate.question.examPaper ?? "";
-  // 先主卷/乡镇卷，再县级卷增补
-  const trackWeight = paper.includes("县级") ? 1000 : 0;
-  const match = /第\s*(\d+)\s*题/u.exec(candidate.question.sourceLabel);
-  const qNum = match ? Number(match[1]) : 999;
-  return trackWeight + qNum;
-}
-
 /**
  * 纯函数组卷入口：根据 5 种模式与过滤条件从候选全池组装本次练习题包。
  */
@@ -595,12 +582,6 @@ export function selectPracticeQueue(
 ): PracticeQueueItem[] {
   const size = Math.min(40, Math.max(1, Math.round(filter.size || 10)));
   const rng = createRng(filter.seed ?? Date.now());
-  const examScope = filter.examScope ?? "all";
-  const examTag = filter.examTag ?? null;
-  const examYear =
-    typeof filter.examYear === "number" && Number.isFinite(filter.examYear)
-      ? filter.examYear
-      : null;
 
   const baseFiltered = candidates.filter((item) => {
     if (
@@ -621,18 +602,6 @@ export function selectPracticeQueue(
     if (filter.errorTag) {
       const tags = item.progress?.errorTags ?? [];
       if (!tags.includes(filter.errorTag)) return false;
-    }
-    if (examScope === "only") {
-      if (examTag) {
-        if (item.question.examTag !== examTag) return false;
-      } else if (!item.question.examTag) {
-        return false;
-      }
-    } else if (examScope === "exclude" && examTag) {
-      if (item.question.examTag === examTag) return false;
-    }
-    if (examYear !== null && item.question.examYear !== examYear) {
-      return false;
     }
     return true;
   });
@@ -699,13 +668,7 @@ export function selectPracticeQueue(
     return picked.map((item) => toQueueItem(item));
   }
 
-  // timed（专项/限时小测）：若指定年份套卷，按原卷顺序组卷；否则跨章节均衡抽样
-  if (examYear !== null) {
-    const ordered = [...baseFiltered].sort(
-      (a, b) => extractPaperOrder(a) - extractPaperOrder(b),
-    );
-    return ordered.slice(0, size).map((item) => toQueueItem(item));
-  }
+  // timed（专项/限时小测）：跨章节均衡抽样
   const picked = sampleBalancedByCategory(baseFiltered, size, rng);
   return picked.map((item) => toQueueItem(item));
 }

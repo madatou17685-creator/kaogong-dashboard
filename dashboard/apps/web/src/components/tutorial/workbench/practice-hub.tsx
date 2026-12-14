@@ -28,11 +28,7 @@ import {
 import { PracticeSummaryPanel } from "@/components/tutorial/workbench/practice-summary-panel";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
-import type {
-  PracticeExamScope,
-  PracticeMode,
-  PracticeQueueItem,
-} from "@/lib/practice-engine";
+import type { PracticeMode, PracticeQueueItem } from "@/lib/practice-engine";
 import type { PracticeHomeData } from "@/lib/queries/tutorial-practice";
 
 export function PracticeHub({
@@ -41,9 +37,6 @@ export function PracticeHub({
   initialCourse,
   initialErrorTag,
   initialFavoritesOnly,
-  initialExamScope = "all",
-  initialExamTag = null,
-  initialExamYear = null,
   autoStart,
 }: {
   homeData: PracticeHomeData;
@@ -51,20 +44,13 @@ export function PracticeHub({
   initialCourse: string;
   initialErrorTag: string | null;
   initialFavoritesOnly: boolean;
-  initialExamScope?: PracticeExamScope;
-  initialExamTag?: string | null;
-  initialExamYear?: number | null;
   autoStart: boolean;
 }) {
   const [mode, setMode] = useState<PracticeMode>(initialMode);
   const [courseKey, setCourseKey] = useState<string>(initialCourse);
   const [chapterTitle, setChapterTitle] = useState<string>("");
   const [errorTag, setErrorTag] = useState<string>(initialErrorTag ?? "");
-  const [examScope, setExamScope] =
-    useState<PracticeExamScope>(initialExamScope);
-  const [examTag, setExamTag] = useState<string | null>(initialExamTag);
-  const [examYear, setExamYear] = useState<number | null>(initialExamYear);
-  const [size, setSize] = useState<number>(initialExamYear ? 20 : 10);
+  const [size, setSize] = useState<number>(10);
   const [onlyFourOption, setOnlyFourOption] = useState<boolean>(true);
   const [includeScheduled, setIncludeScheduled] = useState<boolean>(false);
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(
@@ -133,68 +119,10 @@ export function PracticeHub({
     [courseKey, homeData.courses],
   );
 
-  const availableExamTags = useMemo(() => {
-    if (activeCourseMeta) {
-      return activeCourseMeta.examTags ?? [];
-    }
-    const map = new Map<
-      string,
-      { tag: string; label: string; questionCount: number; years: Set<number> }
-    >();
-    for (const c of homeData.courses) {
-      for (const et of c.examTags ?? []) {
-        const cur = map.get(et.tag) ?? {
-          tag: et.tag,
-          label: et.label,
-          questionCount: 0,
-          years: new Set<number>(),
-        };
-        cur.questionCount += et.questionCount;
-        for (const y of et.years) cur.years.add(y);
-        map.set(et.tag, cur);
-      }
-    }
-    return [...map.values()].map((entry) => ({
-      tag: entry.tag,
-      label: entry.label,
-      questionCount: entry.questionCount,
-      years: [...entry.years].sort((a, b) => b - a),
-    }));
-  }, [activeCourseMeta, homeData.courses]);
-
-  const primaryExamTagMeta = useMemo(
-    () =>
-      (examTag ? availableExamTags.find((t) => t.tag === examTag) : null) ??
-      availableExamTags[0] ??
-      null,
-    [availableExamTags, examTag],
-  );
-
   const [prevCourseKey, setPrevCourseKey] = useState<string>(courseKey);
   if (prevCourseKey !== courseKey) {
     setPrevCourseKey(courseKey);
     setChapterTitle("");
-  }
-
-  const effectiveExamTag =
-    availableExamTags.length === 0
-      ? null
-      : examTag && availableExamTags.some((t) => t.tag === examTag)
-        ? examTag
-        : availableExamTags[0]!.tag;
-  const effectiveExamScope: PracticeExamScope =
-    availableExamTags.length === 0 ? "all" : examScope;
-  const effectiveExamYear: number | null =
-    availableExamTags.length === 0 ? null : examYear;
-
-  if (
-    effectiveExamTag !== examTag ||
-    effectiveExamScope !== examScope ||
-    effectiveExamYear !== examYear
-  ) {
-    setExamTag(effectiveExamTag);
-    setExamScope(effectiveExamScope);
-    setExamYear(effectiveExamYear);
   }
 
   const postLearning = useCallback(
@@ -231,9 +159,6 @@ export function PracticeHub({
       mode?: PracticeMode;
       courseKey?: string;
       errorTag?: string;
-      examScope?: PracticeExamScope;
-      examTag?: string | null;
-      examYear?: number | null;
       keypointPath?: string | null;
       size?: number;
       onlyIds?: string[];
@@ -242,13 +167,6 @@ export function PracticeHub({
       const targetMode = override?.mode ?? mode;
       const targetCourse = override?.courseKey ?? courseKey;
       const targetTag = override?.errorTag ?? errorTag;
-      const targetExamScope = override?.examScope ?? examScope;
-      const targetExamTag =
-        override?.examTag !== undefined
-          ? override.examTag
-          : (examTag ?? primaryExamTagMeta?.tag ?? null);
-      const targetExamYear =
-        override?.examYear !== undefined ? override.examYear : examYear;
       const targetKeypointPath = override?.keypointPath ?? null;
       const targetSize = override?.size ?? size;
 
@@ -266,13 +184,6 @@ export function PracticeHub({
         if (onlyFourOption) params.set("onlyFourOption", "1");
         if (includeScheduled) params.set("includeScheduled", "1");
         if (favoritesOnly) params.set("favoritesOnly", "1");
-        if (targetExamScope !== "all" && targetExamTag) {
-          params.set("examScope", targetExamScope);
-          params.set("examTag", targetExamTag);
-        }
-        if (targetExamScope === "only" && targetExamYear !== null) {
-          params.set("examYear", String(targetExamYear));
-        }
         if (targetKeypointPath) {
           params.set("keypointPath", targetKeypointPath);
         }
@@ -344,14 +255,10 @@ export function PracticeHub({
       courseKey,
       courseModuleMap,
       errorTag,
-      examScope,
-      examTag,
-      examYear,
       favoritesOnly,
       includeScheduled,
       mode,
       onlyFourOption,
-      primaryExamTagMeta?.tag,
       size,
     ],
   );
@@ -677,13 +584,6 @@ export function PracticeHub({
         onChangeFavoritesOnly={setFavoritesOnly}
         enableTimer={enableTimer}
         onChangeEnableTimer={setEnableTimer}
-        availableExamTags={availableExamTags}
-        primaryExamTagMeta={primaryExamTagMeta}
-        examScope={examScope}
-        onChangeExamScope={setExamScope}
-        examYear={examYear}
-        onChangeExamYear={setExamYear}
-        onChangeExamTag={setExamTag}
         loading={loading}
         hasFetched={hasFetched}
         onStartQueue={(override) => void startQueue(override)}

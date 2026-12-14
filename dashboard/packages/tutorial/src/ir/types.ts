@@ -245,8 +245,6 @@ export interface PracticeQuestionIR {
   materialGroup?: MaterialGroupIR;
   sudokuSpec?: SudokuSpecIR;
   recognitionCategoryKey?: string;
-  examTag?: string;
-  examTagLabel?: string;
   examYear?: number;
   examPaper?: string;
   relatedLessonId?: string;
@@ -314,8 +312,6 @@ export interface LessonIR {
   practiceQuestions: PracticeQuestionIR[];
   practiceGroups: PracticeGroupIR[];
   sourcePages: SourcePageRefIR[];
-  examTag?: string;
-  examTagLabel?: string;
   cleaning: LessonCleaningStats;
 }
 
@@ -330,10 +326,6 @@ export interface CourseLessonSummaryIR {
   questionCount: number;
   practiceGroupCount: number;
   sourcePageCount: number;
-  examTag?: string;
-  examTagLabel?: string;
-  /** 本课节按考区标签统计的真题题数（如 { guangdong: 7, liankao: 4 }） */
-  examTagQuestionCounts?: Record<string, number>;
 }
 
 export interface CourseCapabilitiesIR {
@@ -357,16 +349,6 @@ export interface CourseManifestIR {
   sourceNote?: string;
   capabilities: CourseCapabilitiesIR;
   lessons: CourseLessonSummaryIR[];
-  examTagCounts?: Record<
-    string,
-    {
-      label: string;
-      lessons: number;
-      questions: number;
-      years: number[];
-      yearCounts?: Record<number, number>;
-    }
-  >;
   totals: {
     lessons: number;
     teachBlocks: number;

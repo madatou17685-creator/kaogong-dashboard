@@ -35,13 +35,6 @@ import {
   getLessonIR,
 } from "@/lib/tutorial-ir";
 
-export interface PracticeExamTagMeta {
-  tag: string;
-  label: string;
-  questionCount: number;
-  years: number[];
-}
-
 export interface PracticeCourseMeta {
   courseKey: string;
   title: string;
@@ -53,7 +46,6 @@ export interface PracticeCourseMeta {
   scheduledCount: number;
   favoritesCount: number;
   chapters: Array<{ title: string; questionCount: number }>;
-  examTags?: PracticeExamTagMeta[];
 }
 
 export interface PracticeHomeData {
@@ -168,14 +160,6 @@ export function loadPracticeHomeData(): PracticeHomeData {
       chapMap.set(title, (chapMap.get(title) ?? 0) + ls.questionCount);
     }
     const s = summaries[m.courseKey];
-    const examTags: PracticeExamTagMeta[] = m.examTagCounts
-      ? Object.entries(m.examTagCounts).map(([tag, info]) => ({
-          tag,
-          label: info.label,
-          questionCount: info.questions,
-          years: info.years,
-        }))
-      : [];
     return {
       courseKey: m.courseKey,
       title: m.title,
@@ -190,7 +174,6 @@ export function loadPracticeHomeData(): PracticeHomeData {
         title,
         questionCount,
       })),
-      ...(examTags.length > 0 ? { examTags } : {}),
     };
   });
 
@@ -319,25 +302,9 @@ export function buildPracticeQueue(
 
   const candidates: PracticeCandidate[] = [];
   const keypointMatches: PracticeCandidate[] = [];
-  const examScope = filter.examScope ?? "all";
-  const examTag = filter.examTag ?? null;
-  const examYear =
-    typeof filter.examYear === "number" && Number.isFinite(filter.examYear)
-      ? filter.examYear
-      : null;
   const targetKeypoint = filter.keypointPath?.trim() || null;
 
   for (const manifest of targetManifests) {
-    if (examScope === "only") {
-      if (examTag) {
-        if (!manifest.examTagCounts?.[examTag]) continue;
-      } else if (
-        !manifest.examTagCounts ||
-        Object.keys(manifest.examTagCounts).length === 0
-      ) {
-        continue;
-      }
-    }
     const courseSpec = COURSE_DIAGNOSTIC_MAP[manifest.courseKey];
     const courseFallbackGap = courseSpec
       ? (gapByPath.get(courseSpec.primaryPath) ?? 0)
@@ -348,21 +315,6 @@ export function buildPracticeQueue(
     for (const lsMeta of manifest.lessons) {
       if (lsMeta.questionCount <= 0) continue;
       if (filter.chapterTitle && lsMeta.chapterTitle !== filter.chapterTitle) {
-        continue;
-      }
-      if (
-        filter.examScope === "only" &&
-        filter.examTag &&
-        lsMeta.examTag &&
-        lsMeta.examTag !== filter.examTag
-      ) {
-        continue;
-      }
-      if (
-        filter.examScope === "exclude" &&
-        filter.examTag &&
-        lsMeta.examTag === filter.examTag
-      ) {
         continue;
       }
       if (
@@ -385,19 +337,6 @@ export function buildPracticeQueue(
 
       const signals = lesson.triggerCard?.signals ?? [];
       for (const q of lesson.practiceQuestions) {
-        if (examScope === "only") {
-          if (examTag) {
-            if (q.examTag !== examTag) continue;
-          } else if (!q.examTag) {
-            continue;
-          }
-        }
-        if (examScope === "exclude" && examTag && q.examTag === examTag) {
-          continue;
-        }
-        if (examYear !== null && q.examYear !== examYear) {
-          continue;
-        }
         let qGap = lessonMaxGap;
         if (filter.mode === "weak") {
           for (const kp of q.keypoints) {

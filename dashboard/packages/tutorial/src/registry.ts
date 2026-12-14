@@ -123,7 +123,7 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     key: "shuliang",
     contentDirName: "shuliang",
     title: "数量关系（王炎＋小P）",
-    subtitle: "数学运算 · 7 篇 32 讲 / 底层思维·应用题·行程·排组概率·几何 & 广东近 5 年真题",
+    subtitle: "数学运算 · 7 篇 32 讲 / 底层思维·应用题·行程·排组概率·几何",
     moduleName: "数量关系",
     basePath: "/tutorials/shuliang",
     sourceLabel:

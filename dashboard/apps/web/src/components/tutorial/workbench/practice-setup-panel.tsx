@@ -4,7 +4,7 @@ import { ArrowRight, History, Play, Sparkles } from "lucide-react";
 import type { LearningDrillRunRecord } from "@kg/db";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
-import type { PracticeExamScope, PracticeMode } from "@/lib/practice-engine";
+import type { PracticeMode } from "@/lib/practice-engine";
 import type { PracticeHomeData } from "@/lib/queries/tutorial-practice";
 import { getErrorTagsForCourse } from "@/lib/tutorial-learning";
 import { MODE_OPTIONS } from "@/components/tutorial/workbench/practice-hub-helpers";
@@ -89,13 +89,6 @@ export function PracticeConfigConsole({
   onChangeFavoritesOnly,
   enableTimer,
   onChangeEnableTimer,
-  availableExamTags,
-  primaryExamTagMeta,
-  examScope,
-  onChangeExamScope,
-  examYear,
-  onChangeExamYear,
-  onChangeExamTag,
   loading,
   hasFetched,
   onStartQueue,
@@ -119,23 +112,6 @@ export function PracticeConfigConsole({
   onChangeFavoritesOnly: (next: boolean) => void;
   enableTimer: boolean;
   onChangeEnableTimer: (next: boolean) => void;
-  availableExamTags: ReadonlyArray<{
-    tag: string;
-    label: string;
-    questionCount: number;
-    years: number[];
-  }>;
-  primaryExamTagMeta: {
-    tag: string;
-    label: string;
-    questionCount: number;
-    years: number[];
-  } | null;
-  examScope: PracticeExamScope;
-  onChangeExamScope: (next: PracticeExamScope) => void;
-  examYear: number | null;
-  onChangeExamYear: (next: number | null) => void;
-  onChangeExamTag: (next: string | null) => void;
   loading: boolean;
   hasFetched: boolean;
   onStartQueue: (override?: {
@@ -280,113 +256,6 @@ export function PracticeConfigConsole({
               : "开始本组练习"}
         </button>
       </div>
-
-      {primaryExamTagMeta ? (
-        <div className="mt-3 space-y-2 border-t border-line pt-3 text-xs">
-          {availableExamTags.length > 1 ? (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-2xs text-subtle">真题考区：</span>
-              {availableExamTags.map((meta) => {
-                const active =
-                  examScope !== "all" && meta.tag === primaryExamTagMeta.tag;
-                return (
-                  <button
-                    key={meta.tag}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      onChangeExamTag(meta.tag);
-                      onChangeExamYear(null);
-                      if (examScope === "all") onChangeExamScope("only");
-                    }}
-                    className={cn(
-                      "rounded-control border px-2 py-0.5 text-2xs transition-colors",
-                      active
-                        ? "border-accent bg-accent-soft font-medium text-accent"
-                        : "border-line bg-surface-2 text-muted hover:text-ink",
-                    )}
-                  >
-                    {meta.label} ({meta.questionCount})
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
-
-          <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-2xs text-subtle">专题范围：</span>
-            {(
-              [
-                ["all", `全部（原课+${primaryExamTagMeta.label}）`],
-                [
-                  "only",
-                  `仅${primaryExamTagMeta.label} (${primaryExamTagMeta.questionCount}题)`,
-                ],
-                ["exclude", `仅原课（不含${primaryExamTagMeta.label}）`],
-              ] as const
-            ).map(([scopeId, label]) => (
-              <button
-                key={scopeId}
-                type="button"
-                aria-pressed={examScope === scopeId}
-                onClick={() => {
-                  onChangeExamScope(scopeId);
-                  onChangeExamTag(primaryExamTagMeta.tag);
-                  if (scopeId !== "only") onChangeExamYear(null);
-                }}
-                className={cn(
-                  "rounded-control border px-2.5 py-1 text-2xs transition-colors",
-                  examScope === scopeId
-                    ? "border-mark bg-mark-soft font-medium text-ink"
-                    : "border-line bg-surface-2 text-muted hover:text-ink",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {examScope === "only" && primaryExamTagMeta.years.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-2xs text-subtle">年份套卷：</span>
-              <button
-                type="button"
-                aria-pressed={examYear === null}
-                onClick={() => onChangeExamYear(null)}
-                className={cn(
-                  "rounded-control border px-2 py-0.5 text-2xs transition-colors",
-                  examYear === null
-                    ? "border-accent bg-accent-soft font-medium text-accent"
-                    : "border-line bg-surface-2 text-muted hover:text-ink",
-                )}
-              >
-                全部年份
-              </button>
-              {primaryExamTagMeta.years.map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  aria-pressed={examYear === yr}
-                  onClick={() => {
-                    onChangeExamYear(yr);
-                    if (size < 20) onChangeSize(20);
-                  }}
-                  className={cn(
-                    "rounded-control border px-2 py-0.5 font-mono text-2xs num transition-colors",
-                    examYear === yr
-                      ? "border-accent bg-accent-soft font-medium text-accent"
-                      : "border-line bg-surface-2 text-muted hover:text-ink",
-                  )}
-                >
-                  {yr}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          </div>
-        </div>
-      ) : null}
 
       {mode === "weak" && homeData.weakTargets.length > 0 ? (() => {
         const courseFiltered =

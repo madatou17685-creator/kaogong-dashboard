@@ -187,15 +187,10 @@ if (recDist.has("MISSING") || missingRecog.length > 0) {
   pass(`12 类题型秒判全覆盖：${distLine}`);
 }
 
-const examTagEntries = Object.entries(irManifest.examTagCounts ?? {});
-const gdCount = irManifest.examTagCounts?.guangdong?.questions ?? 0;
-if (irYearCount >= 320 && gdCount >= 60 && examTagEntries.length >= 3) {
-  const tagSummary = examTagEntries
-    .map(([, v]) => `${v.label}(${v.questions}题/${v.years.length}年)`)
-    .join(" · ");
-  pass(`考区与年份 IR 就绪：带年份 ${irYearCount} 题；${tagSummary}`);
+if (irYearCount >= 320) {
+  pass(`年份 IR 就绪：带年份 ${irYearCount} 题`);
 } else {
-  fail(`考区/年份元数据不足：irYearCount=${irYearCount}, gdCount=${gdCount}, examTags=${examTagEntries.length}`);
+  fail(`年份元数据不足：irYearCount=${irYearCount}`);
 }
 
 if (zeroSignalLessons.length === 0) {

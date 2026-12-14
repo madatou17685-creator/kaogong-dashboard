@@ -479,11 +479,6 @@ export function PracticeQuestionView({
             <span className="rounded-[4px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
               {indexLabel}
             </span>
-            {question.examTagLabel ? (
-              <span className="inline-flex items-center rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
-                {question.examTagLabel}
-              </span>
-            ) : null}
             <SourceBadge question={question} />
             {question.isFiveOption ? (
               <span className="rounded-[4px] border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
