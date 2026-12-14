@@ -30,7 +30,7 @@ function printUsage(): void {
     [
       "用法：npm run tutorial:build -- --tutorial <key> [--all | --page <id>] [--dry-run]",
       "",
-      "  ziliaofenxi     资料分析（花生十三）（28 讲）",
+      "  ziliaofenxi     资料分析（花生十三）（30 讲）",
       "  yanyu           张弓言语十二箭（29 页）",
       "  panduan         判断推理（程意＋薛睿＋聂佳）（38 讲）",
       "  tuxing          图形推理（刘义恒）（36 页）",

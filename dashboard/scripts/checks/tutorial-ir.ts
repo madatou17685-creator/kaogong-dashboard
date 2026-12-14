@@ -294,7 +294,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-08",
-      name: "图形推理恢复 644/644 选项逐项诊断，且 noteTone 与答案极性 100% 一致",
+      name: "图形推理恢复 644 条原题诊断且全量选项（含 M3 微测）逐项诊断与极性 100% 一致",
       run: async () => {
         const manifest = loadCourseManifestIR("tuxing", DASHBOARD_ROOT);
         if (!manifest) return { ok: false, detail: "缺少 tuxing IR" };
@@ -322,14 +322,14 @@ export const irGroup: CheckGroup = {
 
         const ok =
           manifest.totals.restoredOptionNotes === 644 &&
-          notedOpts === 644 &&
-          totalOpts === 644 &&
+          totalOpts >= 644 &&
+          notedOpts === totalOpts &&
           mismatch.length === 0;
         return {
           ok,
           detail:
             mismatch.length === 0
-              ? `恢复选项诊断 ${notedOpts}/${totalOpts}，极性 100% 一致（含 q10/q12 纠偏）`
+              ? `全量选项诊断 ${notedOpts}/${totalOpts}（原题恢复 ${manifest.totals.restoredOptionNotes}），极性 100% 一致`
               : mismatch.join("；"),
         };
       },
@@ -503,6 +503,73 @@ export const irGroup: CheckGroup = {
             failed.length === 0
               ? `${keys.length}/${keys.length} 门行测课程内容与 SHA256 资产全检通过`
               : failed.slice(0, 3).join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-14",
+      name: "7 门行测课标杆覆盖率基线防回退（脑图 / 步进 / 教具 / 秒判键 / hintTerms / 零题节）",
+      run: async () => {
+        const manifests = listXingceCourseKeys()
+          .map((key) => loadCourseManifestIR(key, DASHBOARD_ROOT))
+          .filter((m): m is NonNullable<typeof m> => m !== null);
+        let lessons = 0;
+        let questions = 0;
+        let mindMapLessons = 0;
+        let stepDrillLessons = 0;
+        let visualLabs = 0;
+        let explicitRecKeys = 0;
+        let hintTermQuestions = 0;
+        let zeroQuestionLessons = 0;
+
+        for (const m of manifests) {
+          for (const item of m.lessons) {
+            const lesson = loadLessonIR(m.courseKey, item.lessonId, DASHBOARD_ROOT);
+            if (!lesson) continue;
+            lessons += 1;
+            if (lesson.practiceQuestions.length === 0) zeroQuestionLessons += 1;
+            if (
+              lesson.teachBlocks.some(
+                (b) => b.type === "diagram" && b.diagramKind === "mind-map",
+              )
+            ) {
+              mindMapLessons += 1;
+            }
+            if (
+              lesson.teachBlocks.some(
+                (b) => b.type === "interactive-drill" && b.drillKind === "step-drill",
+              )
+            ) {
+              stepDrillLessons += 1;
+            }
+            visualLabs += lesson.teachBlocks.filter(
+              (b) => b.type === "interactive-drill" && b.drillKind === "visual-lab",
+            ).length;
+            for (const q of lesson.practiceQuestions) {
+              questions += 1;
+              if (q.recognitionCategoryKey) explicitRecKeys += 1;
+              if (q.hintTerms && Object.keys(q.hintTerms).length > 0) {
+                hintTermQuestions += 1;
+              }
+            }
+          }
+        }
+
+        // M4 终验门槛：全 7 课 193 讲 100% 标杆对齐（防退化硬门禁）
+        const ok =
+          manifests.length === 7 &&
+          lessons >= 193 &&
+          questions >= 1739 &&
+          mindMapLessons === lessons &&
+          stepDrillLessons === lessons &&
+          visualLabs >= 26 &&
+          explicitRecKeys === questions &&
+          hintTermQuestions >= 1675 &&
+          zeroQuestionLessons === 0;
+
+        return {
+          ok,
+          detail: `7 课 ${lessons} 节 / ${questions} 题 · 脑图 ${mindMapLessons}/${lessons} · 步进 ${stepDrillLessons}/${lessons} · 教具 ${visualLabs} · 秒判键 ${explicitRecKeys}/${questions} · hintTerms ${hintTermQuestions}/${questions} · 零题节 ${zeroQuestionLessons}`,
         };
       },
     },
@@ -912,7 +979,7 @@ export const shutuiGroup: CheckGroup = {
     },
     {
       id: "ST-03",
-      name: "82 道题 100% 标为真题、4 选项、328/328 选项诊断极性一致且含 12 张可读 SVG 示意图",
+      name: "82 道原始真题保真 + 讲义补充练诚实标注、全 4 选项诊断极性 100% 一致且含 12 张可读 SVG",
       run: async () => {
         const manifest = loadCourseManifestIR("shutui", DASHBOARD_ROOT);
         if (!manifest || manifest.lessons.length !== 14) {
@@ -921,6 +988,8 @@ export const shutuiGroup: CheckGroup = {
             detail: `lessons=${manifest?.lessons.length ?? 0}，期望 14`,
           };
         }
+        let realQuestions = 0;
+        let drillQuestions = 0;
         let opts = 0;
         let noted = 0;
         let svgQuestions = 0;
@@ -937,7 +1006,13 @@ export const shutuiGroup: CheckGroup = {
             continue;
           }
           for (const q of lesson.practiceQuestions) {
-            if (!q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 true`);
+            if (q.sourceTier === "handout-drill") {
+              drillQuestions += 1;
+              if (q.isRealQuestion) bad.push(`${q.id}: handout-drill 的 isRealQuestion 应为 false`);
+            } else {
+              realQuestions += 1;
+              if (!q.isRealQuestion) bad.push(`${q.id}: 原题 isRealQuestion 应为 true`);
+            }
             if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
             if (q.stemMedia) {
               svgQuestions += 1;
@@ -960,16 +1035,17 @@ export const shutuiGroup: CheckGroup = {
 
         const ok =
           bad.length === 0 &&
-          opts === 328 &&
-          noted === 328 &&
+          realQuestions === 82 &&
+          opts >= 328 &&
+          noted === opts &&
           svgQuestions === 10 &&
           assetFiles.length === 12;
         return {
           ok,
           detail: ok
-            ? `82 题 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 题配图 + ${assetFiles.length} 张 SVG 就绪`
+            ? `${realQuestions} 真题 + ${drillQuestions} 讲义练 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 题配图 + ${assetFiles.length} 张 SVG 就绪`
             : bad.slice(0, 5).join("；") ||
-              `opts=${opts}, noted=${noted}, svgQ=${svgQuestions}, assets=${assetFiles.length}`,
+              `real=${realQuestions}, opts=${opts}, noted=${noted}, svgQ=${svgQuestions}, assets=${assetFiles.length}`,
         };
       },
     },

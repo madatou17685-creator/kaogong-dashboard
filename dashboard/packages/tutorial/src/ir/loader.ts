@@ -45,8 +45,8 @@ const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
     hasVisualOptions: false,
     supportsCalcEstimate: false,
     hasFiveOptionExt: false,
-    externalDrillHref: null,
-    externalDrillLabel: null,
+    externalDrillHref: "/tutorials/practice?mode=recognize&course=yanyu",
+    externalDrillLabel: "言语题型秒判专项",
   },
   panduan: {
     hasPdfSources: false,

@@ -21,17 +21,17 @@ export function PracticeSummaryPanel({
   return (
     <section
       data-practice-summary
-      className="rounded-card border border-positive/40 bg-positive-soft/40 p-4"
+      className="riso-card-active p-4 text-today-ink"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <CheckCircle2 className="size-5 text-positive" aria-hidden />
           <div>
-            <p className="text-sm font-medium text-ink">
+            <p className="text-sm font-bold text-today-ink">
               本组 {total} 题已完成 · 命中 {correct}/{total}（
               {Math.round((correct / total) * 100)}%）
             </p>
-            <p className="text-2xs text-muted">
+            <p className="text-2xs text-today-muted">
               {mode === "recognize"
                 ? "识别训练记录已保存；点错模型建议回原课重读「30 秒识别卡」。"
                 : "作答与 3/7/14 天复习排期已实时写入 learning.db。"}
@@ -44,7 +44,7 @@ export function PracticeSummaryPanel({
             <button
               type="button"
               onClick={onRetryWrong}
-              className="tap-control inline-flex items-center gap-1 rounded-control border border-negative/40 bg-surface px-3 py-1.5 text-xs font-medium text-negative hover:bg-negative-soft"
+              className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-coral px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <RotateCcw className="size-3.5" aria-hidden />
               回炉重刷错题 ({wrongCount})
@@ -53,7 +53,7 @@ export function PracticeSummaryPanel({
           <button
             type="button"
             onClick={onStartNext}
-            className="tap-control inline-flex items-center gap-1 rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink hover:bg-accent-strong"
+            className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-mint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             再来一组新题 →
           </button>

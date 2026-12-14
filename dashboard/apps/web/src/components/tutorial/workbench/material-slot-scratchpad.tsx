@@ -270,7 +270,7 @@ export function MaterialSlotScratchpad({
                   key={`common-${slot.key}`}
                   className="flex flex-col gap-1 rounded-[4px] border border-line bg-surface p-1.5"
                 >
-                  <span className="truncate font-mono text-[10px] num text-subtle">
+                  <span className="truncate font-mono text-2xs num text-subtle">
                     {slot.label}
                   </span>
                   <input
@@ -328,7 +328,7 @@ export function MaterialSlotScratchpad({
                   key={`q-${activeQuestionId}-${slot.key}`}
                   className="flex flex-col gap-1 rounded-[4px] border border-accent/25 bg-accent-soft/40 p-1.5"
                 >
-                  <span className="truncate font-mono text-[10px] num text-subtle">
+                  <span className="truncate font-mono text-2xs num text-subtle">
                     {slot.label}
                   </span>
                   <input

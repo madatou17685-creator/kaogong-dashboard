@@ -267,19 +267,19 @@ export function NotebookWorkbench({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/errors"
-              className="tap-control inline-flex items-center rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+              className="riso-pill tap-control inline-flex items-center bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               粉笔错题
             </Link>
             <Link
               href="/shenlun/review"
-              className="tap-control inline-flex items-center rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+              className="riso-pill tap-control inline-flex items-center bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               申论错因
             </Link>
             <Link
               href="/tutorials/practice?mode=due"
-              className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Play className="size-3.5" aria-hidden />
               进入统一刷题引擎
@@ -295,11 +295,11 @@ export function NotebookWorkbench({
       ) : null}
 
       {/* ── 4 个顶层标签 + 课程筛选 ─────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
         <div
           role="tablist"
           aria-label="讲义夹栏目"
-          className="flex flex-wrap gap-1.5"
+          className="flex flex-wrap gap-2"
         >
           {(
             [
@@ -322,10 +322,10 @@ export function NotebookWorkbench({
                 aria-selected={active}
                 onClick={() => setTab(id)}
                 className={cn(
-                  "tap-control inline-flex items-center gap-1.5 rounded-control border px-3 py-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  "riso-pill tap-control inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   active
-                    ? "border-mark bg-mark-soft font-medium text-ink"
-                    : "border-line bg-surface text-muted hover:text-ink",
+                    ? "bg-riso-mint font-bold text-riso-ink"
+                    : "bg-surface font-medium text-ink hover:bg-surface-2",
                 )}
               >
                 <Icon className="size-3.5" aria-hidden />
@@ -341,7 +341,7 @@ export function NotebookWorkbench({
               aria-label="按课程筛选"
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
-              className="h-8 rounded-control border border-line bg-surface px-2.5 text-xs text-ink"
+              className="h-9 rounded-control border-[1.5px] border-line-strong bg-surface px-2.5 text-xs text-ink"
             >
               <option value="all">全部 {data.cheatsheetCourses.length} 门课程</option>
               {data.courses.map((c) => (
@@ -356,7 +356,7 @@ export function NotebookWorkbench({
                 aria-label="按错因标签筛选"
                 value={tagFilter}
                 onChange={(e) => setTagFilter(e.target.value)}
-                className="h-8 rounded-control border border-line bg-surface px-2.5 text-xs text-ink"
+                className="h-9 rounded-control border-[1.5px] border-line-strong bg-surface px-2.5 text-xs text-ink"
               >
                 <option value="">全部错因标签</option>
                 {TUTORIAL_ERROR_TAGS.map((tag) => (
@@ -389,11 +389,11 @@ export function NotebookWorkbench({
           ) : null}
 
           {filteredWrong.length === 0 ? (
-            <div className="rounded-card border border-line bg-surface p-8 text-center text-sm text-muted">
+            <div className="riso-card-sm p-8 text-center text-sm text-muted">
               当前筛选下暂无错题记录。
             </div>
           ) : (
-            <ul className="divide-y divide-line rounded-card border border-line bg-surface">
+            <ul className="riso-card-sm divide-y divide-line overflow-hidden">
               {filteredWrong.map((item) => {
                 const badge = formatDueBadge(item, data.renderedAt);
                 return (
@@ -489,11 +489,11 @@ export function NotebookWorkbench({
           ) : null}
 
           {filteredFavorites.length === 0 ? (
-            <div className="rounded-card border border-line bg-surface p-8 text-center text-sm text-muted">
+            <div className="riso-card-sm p-8 text-center text-sm text-muted">
               还没有收藏题目。在做题时点击题目右上角星标即可加入收藏。
             </div>
           ) : (
-            <ul className="divide-y divide-line rounded-card border border-line bg-surface">
+            <ul className="riso-card-sm divide-y divide-line overflow-hidden">
               {filteredFavorites.map((item) => (
                 <li
                   key={`${item.courseKey}/${item.questionId}`}
@@ -542,7 +542,7 @@ export function NotebookWorkbench({
               随堂与题目笔记 ({filteredNotes.length})
             </h2>
             {filteredNotes.length === 0 ? (
-              <div className="rounded-card border border-line bg-surface p-6 text-center text-xs text-muted">
+              <div className="riso-card-sm p-6 text-center text-xs text-muted">
                 暂无笔记。在单课右上角「本节笔记」抽屉记下解题心得后会集中展示在此。
               </div>
             ) : (
@@ -553,7 +553,7 @@ export function NotebookWorkbench({
                   return (
                     <li
                       key={key}
-                      className="rounded-card border border-line bg-surface p-4"
+                      className="riso-card-sm p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
                         <div className="flex items-center gap-2">
@@ -632,11 +632,11 @@ export function NotebookWorkbench({
               课节书签 ({filteredBookmarks.length})
             </h2>
             {filteredBookmarks.length === 0 ? (
-              <div className="rounded-card border border-line bg-surface p-6 text-center text-xs text-muted">
+              <div className="riso-card-sm p-6 text-center text-xs text-muted">
                 暂无课节书签。阅读任意课节时点右上角「书签」可固定重点讲义。
               </div>
             ) : (
-              <ul className="divide-y divide-line rounded-card border border-line bg-surface">
+              <ul className="riso-card-sm divide-y divide-line overflow-hidden">
                 {filteredBookmarks.map((b) => (
                   <li
                     key={`${b.courseKey}/${b.lessonId}`}
@@ -675,7 +675,7 @@ export function NotebookWorkbench({
       {/* ── Tab 4: 全行测 7 课总速查手册 ───────────────────────────────── */}
       {tab === "cheatsheet" ? (
         <section data-cheatsheet-handbook className="space-y-4">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {data.cheatsheetCourses.map((c) => {
               const active = c.courseKey === activeCheatsheet?.courseKey;
               return (
@@ -684,10 +684,10 @@ export function NotebookWorkbench({
                   type="button"
                   onClick={() => setCheatsheetCourse(c.courseKey)}
                   className={cn(
-                    "tap-control rounded-control border px-3 py-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    "riso-pill tap-control px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     active
-                      ? "border-accent bg-accent-soft font-medium text-accent"
-                      : "border-line bg-surface text-muted hover:text-ink",
+                      ? "bg-riso-butter font-bold text-riso-ink"
+                      : "bg-surface font-medium text-ink hover:bg-surface-2",
                   )}
                 >
                   {c.title}
@@ -701,9 +701,9 @@ export function NotebookWorkbench({
               {activeCheatsheet.sections.map((section) => (
                 <article
                   key={section.id}
-                  className="rounded-card border border-line bg-surface p-4"
+                  className="riso-card-sm p-4"
                 >
-                  <h3 className="font-display text-base text-ink">
+                  <h3 className="font-display text-base font-bold text-ink">
                     {section.title}
                   </h3>
                   <dl className="mt-3 divide-y divide-line text-xs">

@@ -121,14 +121,14 @@ export function PracticeConfigConsole({
   }) => void;
 }) {
   return (
-    <section className="rounded-card border border-line bg-surface p-4">
+    <section className="riso-card-sm p-4">
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs">
-          <span className="text-2xs text-subtle">课程范围</span>
+          <span className="text-2xs font-medium text-subtle">课程范围</span>
           <select
             value={courseKey}
             onChange={(e) => onChangeCourseKey(e.target.value)}
-            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-1.5 text-xs leading-5 text-ink"
+            className="h-9 rounded-control border-[1.5px] border-line-strong bg-surface-2 px-2.5 py-1.5 text-xs leading-5 text-ink"
           >
             <option value="all">
               全部 {homeData.courses.length} 门行测 ({homeData.totalQuestions} 题)
@@ -246,7 +246,7 @@ export function PracticeConfigConsole({
           type="button"
           disabled={loading}
           onClick={() => onStartQueue()}
-          className="tap-control ml-auto inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="riso-pill tap-control ml-auto inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Play className="size-3.5" aria-hidden />
           {loading
@@ -283,7 +283,7 @@ export function PracticeConfigConsole({
                   keypointPath: t.keypointPath,
                 });
               }}
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface-2 px-2 py-0.5 text-ink hover:border-accent/50 hover:text-accent"
+              className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-ink hover:bg-riso-butter hover:text-riso-ink"
             >
               <span>
                 {t.courseTitle} · {t.title}
@@ -308,19 +308,19 @@ export function PracticeReadyCard({
   onStart: () => void;
 }) {
   return (
-    <section className="rounded-card border border-line bg-surface p-6">
+    <section className="riso-card-active p-6 text-today-ink">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold text-accent">
             <Sparkles className="size-3.5" aria-hidden />
             按需组卷已就绪（{MODE_OPTIONS.find((m) => m.mode === mode)?.label}）
           </p>
-          <h2 className="font-display text-lg text-ink">
+          <h2 className="font-display text-lg font-bold text-today-ink">
             选好上方条件后点击「开始本组练习」
           </h2>
-          <p className="text-xs text-muted">
+          <p className="text-xs text-today-muted">
             每次仅拉取当前一组题包，保持首屏轻快；所有提交与错因直接落入本机{" "}
-            <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-2xs">
+            <code className="rounded border border-line bg-surface px-1 py-0.5 font-mono text-2xs text-ink">
               learning.db
             </code>
             。
@@ -329,7 +329,7 @@ export function PracticeReadyCard({
         <button
           type="button"
           onClick={onStart}
-          className="tap-control inline-flex items-center gap-1.5 rounded-control bg-mark px-4 py-2 text-xs font-medium text-mark-ink transition-opacity hover:opacity-90"
+          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           立即抽题开练
           <ArrowRight className="size-3.5" aria-hidden />
@@ -348,8 +348,8 @@ export function PracticeRecentRuns({
 }) {
   if (recentRuns.length === 0) return null;
   return (
-    <section className="rounded-card border border-line bg-surface p-4">
-      <h2 className="flex items-center gap-1.5 text-xs font-medium text-subtle">
+    <section className="riso-card-sm p-4">
+      <h2 className="flex items-center gap-1.5 text-xs font-semibold text-subtle">
         <History className="size-3.5" aria-hidden />
         最近刷题记录（learning.db）
       </h2>

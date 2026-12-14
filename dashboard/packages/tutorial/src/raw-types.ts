@@ -687,7 +687,18 @@ export type VisualLabKind =
   | "sl-geo-models"
   | "sl-indef-solver"
   | "sl-venn-builder"
-  | "sl-prob-simulator";
+  | "sl-prob-simulator"
+  | "yy-passage-xray"
+  | "yy-idiom-matrix"
+  | "pd-logic-chain"
+  | "pd-syllogism-venn"
+  | "pd-yituowu-board"
+  | "pd-argument-causal"
+  | "zlx-ratio-cagr-lab"
+  | "tx-stroke-grid-lab"
+  | "kt-physics-lab"
+  | "kt-circuit-contour"
+  | "st-sequence-lab";
 
 export interface RawVisualLabBlock extends RawBlockBase {
   type: "visual-lab";

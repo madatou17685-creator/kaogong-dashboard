@@ -881,7 +881,7 @@ function TravelSandboxLab() {
             : `tₙ = nC ÷ |v₁ − v₂| = n × ${dist} ÷ ${speedDiff}（每 ${fmtNum(tUnit, 2)} s 套圈 1 次）`,
       encounterCount: count,
     };
-  }, [mode, ringDir, dist, safeV1, safeV2, speedSum, speedDiff, t]);
+  }, [mode, ringDir, dist, v1, v2, safeV1, safeV2, speedSum, speedDiff, t]);
 
   // Clamp t if maxT shrinks
   const safeT = Math.min(t, maxT);
@@ -2097,7 +2097,7 @@ function PermModelsLab() {
                     {ballNum < divEffectiveN ? (
                       dividerPositions.has(ballNum) ? (
                         <span
-                          className="mx-0.5 inline-flex h-8 w-2 items-center justify-center rounded-sm bg-accent text-[10px] font-bold text-accent-ink"
+                          className="mx-0.5 inline-flex h-8 w-2 items-center justify-center rounded-sm bg-accent text-2xs font-bold text-accent-ink"
                           title="隔板"
                         >
                           |

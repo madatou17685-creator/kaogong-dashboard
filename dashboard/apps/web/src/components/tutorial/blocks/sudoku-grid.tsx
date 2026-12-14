@@ -293,7 +293,7 @@ export function SudokuGrid({
                         className={cn(
                           "font-mono num leading-none",
                           draftVal
-                            ? "absolute top-0.5 left-1 text-[10px] font-semibold text-accent"
+                            ? "absolute top-0.5 left-1 text-2xs font-semibold text-accent"
                             : "rounded-[4px] bg-accent-soft px-1.5 py-0.5 text-sm font-semibold text-accent",
                         )}
                       >

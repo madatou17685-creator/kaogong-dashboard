@@ -17,6 +17,39 @@ import {
 } from "./tuxing-enrichments.ts";
 import { injectTuxingInteractiveBlocks } from "./tuxing-drills.ts";
 import {
+  appendYanyuExtraQuestions,
+  deriveYanyuHintTerms,
+  extractYanyuExamYear,
+  injectYanyuTeachBlocks,
+  resolveYanyuRecognitionCategoryKey,
+} from "../yanyu/index.ts";
+import {
+  appendPanduanExtraQuestions,
+  derivePanduanHintTerms,
+  injectPanduanTeachBlocks,
+} from "./panduan-enrichments.ts";
+import {
+  appendZiliaofenxiExtraQuestions,
+  deriveZiliaofenxiHintTerms,
+  injectZiliaofenxiTeachBlocks,
+  resolveZiliaofenxiRecognitionCategoryKey,
+} from "./ziliaofenxi-enrichments.ts";
+import {
+  appendTuxingExtraQuestions,
+  deriveTuxingHintTerms,
+  injectTuxingM3TeachBlocks,
+} from "./tuxing-m3-enrichments.ts";
+import {
+  deriveKetuiHintTerms,
+  injectKetuiTeachBlocks,
+  resolveKetuiRecognitionCategoryKey,
+} from "./ketui-enrichments.ts";
+import {
+  appendShutuiExtraQuestions,
+  deriveShutuiHintTerms,
+  injectShutuiTeachBlocks,
+} from "./shutui-enrichments.ts";
+import {
   buildWorkedExampleQuestionSnapshot,
   injectSynthesizedWorkedExamples,
 } from "./worked-example-synth.ts";
@@ -1045,6 +1078,14 @@ export function compileLessonIR(
         rawSource.length === 0 || WAIT_CHECK_RE.test(rawSource)
           ? "讲义估算练"
           : rawSource;
+      const calcHintTerms =
+        courseKey === "ziliaofenxi"
+          ? deriveZiliaofenxiHintTerms(block.prompt)
+          : undefined;
+      const calcRecognitionKey =
+        courseKey === "ziliaofenxi"
+          ? resolveZiliaofenxiRecognitionCategoryKey(page.id)
+          : undefined;
       practiceQuestions.push({
         id: block.id,
         courseKey,
@@ -1067,6 +1108,10 @@ export function compileLessonIR(
           ...(block.hint ? { hint: block.hint } : {}),
         },
         analysis: block.explanation,
+        ...(calcHintTerms ? { hintTerms: calcHintTerms } : {}),
+        ...(calcRecognitionKey
+          ? { recognitionCategoryKey: calcRecognitionKey }
+          : {}),
       });
       continue;
     }
@@ -1121,12 +1166,39 @@ export function compileLessonIR(
         block.recognitionCategoryKey ??
         (courseKey === "tuxing"
           ? resolveTuxingRecognitionCategoryKey(page.id)
-          : undefined);
+          : courseKey === "yanyu"
+            ? resolveYanyuRecognitionCategoryKey(
+                page.id,
+                richTextToPlain(block.stem),
+              )
+            : courseKey === "ziliaofenxi"
+              ? resolveZiliaofenxiRecognitionCategoryKey(page.id)
+              : courseKey === "ketui"
+                ? resolveKetuiRecognitionCategoryKey(page.id)
+                : undefined);
       const resolvedExamYear =
         typeof block.examYear === "number"
           ? block.examYear
-          : tuxingDerived.examYear;
+          : courseKey === "tuxing"
+            ? tuxingDerived.examYear
+            : courseKey === "yanyu"
+              ? extractYanyuExamYear(srcMeta.sourceLabel)
+              : undefined;
       const resolvedExamPaper = block.examPaper ?? tuxingDerived.examPaper;
+      const resolvedHintTerms =
+        courseKey === "yanyu"
+          ? deriveYanyuHintTerms(block.stem, block.hintTerms)
+          : courseKey === "panduan"
+            ? derivePanduanHintTerms(block.stem, block.hintTerms)
+            : courseKey === "ziliaofenxi"
+              ? deriveZiliaofenxiHintTerms(block.stem, block.hintTerms)
+              : courseKey === "tuxing"
+                ? deriveTuxingHintTerms(block.stem, block.hintTerms)
+                : courseKey === "ketui"
+                  ? deriveKetuiHintTerms(block.stem, block.hintTerms)
+                  : courseKey === "shutui"
+                    ? deriveShutuiHintTerms(block.stem, block.hintTerms)
+                    : block.hintTerms;
 
       const resolvedSupplements =
         block.analysisSupplements && block.analysisSupplements.length > 0
@@ -1159,7 +1231,7 @@ export function compileLessonIR(
         ...(resolvedSupplements
           ? { analysisSupplements: resolvedSupplements }
           : {}),
-        ...(block.hintTerms ? { hintTerms: block.hintTerms } : {}),
+        ...(resolvedHintTerms ? { hintTerms: resolvedHintTerms } : {}),
         ...(block.reviewOf ? { reviewOf: block.reviewOf } : {}),
         ...(block.variantOf ? { variantOf: block.variantOf } : {}),
         ...(block.sharedMedia !== undefined
@@ -1218,26 +1290,53 @@ export function compileLessonIR(
     }
   }
 
+  const finalPracticeQuestions =
+    courseKey === "yanyu"
+      ? appendYanyuExtraQuestions(page.id, keypoints, practiceQuestions)
+      : courseKey === "panduan"
+        ? appendPanduanExtraQuestions(page.id, practiceQuestions)
+        : courseKey === "ziliaofenxi"
+          ? appendZiliaofenxiExtraQuestions(page.id, practiceQuestions)
+          : courseKey === "tuxing"
+            ? appendTuxingExtraQuestions(page.id, practiceQuestions)
+            : courseKey === "shutui"
+              ? appendShutuiExtraQuestions(page.id, practiceQuestions)
+              : practiceQuestions;
+
   const withSynthesized = injectSynthesizedWorkedExamples(
     courseKey,
     page.id,
     teachBlocks,
-    practiceQuestions,
+    finalPracticeQuestions,
   );
-  const withInteractive = injectTuxingInteractiveBlocks(
+  const withTuxingInteractive = injectTuxingInteractiveBlocks(
     courseKey,
     page.id,
     withSynthesized,
   );
+  const withInteractive =
+    courseKey === "yanyu"
+      ? injectYanyuTeachBlocks(page.id, withTuxingInteractive)
+      : courseKey === "panduan"
+        ? injectPanduanTeachBlocks(page.id, withTuxingInteractive)
+        : courseKey === "ziliaofenxi"
+          ? injectZiliaofenxiTeachBlocks(page.id, withTuxingInteractive)
+          : courseKey === "tuxing"
+            ? injectTuxingM3TeachBlocks(page.id, withTuxingInteractive)
+            : courseKey === "ketui"
+              ? injectKetuiTeachBlocks(page.id, withTuxingInteractive)
+              : courseKey === "shutui"
+                ? injectShutuiTeachBlocks(page.id, withTuxingInteractive)
+                : withTuxingInteractive;
   const cleanedTeachBlocks = stripOrphanHeadings(
     withInteractive,
-    practiceQuestions.length > 0,
+    finalPracticeQuestions.length > 0,
   );
   const trimmedTeachBlocks = cleanedTeachBlocks.map((b) =>
     sanitizeTeachNode(b, undefined, courseKey === "tuxing" ? page.id : undefined),
   );
   const { groups: practiceGroups, splitCount } = buildPracticeGroups(
-    practiceQuestions,
+    finalPracticeQuestions,
     courseKey,
   );
 
@@ -1266,7 +1365,7 @@ export function compileLessonIR(
           }));
 
   stats.teachBlockCount = trimmedTeachBlocks.length;
-  stats.practiceQuestionCount = practiceQuestions.length;
+  stats.practiceQuestionCount = finalPracticeQuestions.length;
   stats.splitPracticeGroups = splitCount;
 
   return {
@@ -1283,7 +1382,7 @@ export function compileLessonIR(
     triggerCard: deriveTriggerCard(page, trimmedTeachBlocks, courseKey),
     ...(sectionNav.length >= 2 ? { sectionNav } : {}),
     teachBlocks: trimmedTeachBlocks,
-    practiceQuestions,
+    practiceQuestions: finalPracticeQuestions,
     practiceGroups,
     sourcePages,
     cleaning: stats,

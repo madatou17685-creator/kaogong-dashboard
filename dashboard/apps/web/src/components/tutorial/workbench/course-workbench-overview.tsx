@@ -21,10 +21,20 @@ import type { CourseWorkbenchData } from "@/lib/queries/tutorial-workbench-core"
 
 type ViewFilter = "chapters" | "weak" | "due" | "unmastered";
 
+function formatChapterCapsuleLabel(title: string): string {
+  const strippedPrefix = title
+    .replace(/^第\s*[一二三四五六七八九十\d]+\s*[篇章讲箭章]\s*[｜·：:\s]*/u, "")
+    .replace(/^高频考点之\s*/u, "")
+    .replace(/（[^）]*）/gu, "")
+    .replace(/\([^)]*\)/gu, "")
+    .trim();
+  return strippedPrefix.length > 0 ? strippedPrefix : title;
+}
+
 function StatusBadge({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[4px] border border-positive/30 bg-positive-soft px-1.5 py-0.5 text-2xs font-medium text-positive">
+      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
         <CheckCircle2 className="size-3" aria-hidden />
         已过关
       </span>
@@ -32,14 +42,14 @@ function StatusBadge({ status }: { status: LessonStatus }) {
   }
   if (status === "methods_read") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[4px] border border-accent/30 bg-accent-soft px-1.5 py-0.5 text-2xs font-medium text-accent">
+      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
         <CircleDot className="size-3" aria-hidden />
         已学方法
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-subtle">
+    <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line bg-surface-2 px-2 py-0.5 text-2xs font-medium text-subtle">
       <Circle className="size-3" aria-hidden />
       未开始
     </span>
@@ -54,6 +64,7 @@ export function CourseWorkbenchOverview({
   const { manifest, snapshot, diagnosticOverall, diagnosticsByPath, dueCount, renderedAt } =
     data;
   const [view, setView] = useState<ViewFilter>("chapters");
+  const [selectedChapter, setSelectedChapter] = useState<string>("all");
   const [showSource, setShowSource] = useState(false);
 
   const lessonRows = useMemo(() => {
@@ -148,24 +159,46 @@ export function CourseWorkbenchOverview({
     }
     return [...map.entries()].map(([title, items]) => ({
       title,
+      shortLabel: formatChapterCapsuleLabel(title),
       items,
+      questionCount: items.reduce((sum, item) => sum + item.questionCount, 0),
     }));
   }, [lessonRows]);
 
+  const scopedLessonRows = useMemo(() => {
+    if (selectedChapter === "all") return lessonRows;
+    return lessonRows.filter(
+      (row) => (row.chapterTitle ?? "课程讲义") === selectedChapter,
+    );
+  }, [lessonRows, selectedChapter]);
+
+  const visibleChapters = useMemo(() => {
+    if (selectedChapter === "all") return chapters;
+    return chapters.filter((ch) => ch.title === selectedChapter);
+  }, [chapters, selectedChapter]);
+
+  const selectedChapterMeta = useMemo(
+    () =>
+      selectedChapter === "all"
+        ? null
+        : (chapters.find((ch) => ch.title === selectedChapter) ?? null),
+    [chapters, selectedChapter],
+  );
+
   const filteredList = useMemo(() => {
     if (view === "weak") {
-      return [...lessonRows].sort(
+      return [...scopedLessonRows].sort(
         (a, b) => b.maxGapPt - a.maxGapPt || a.order - b.order,
       );
     }
     if (view === "due") {
-      return lessonRows.filter((l) => l.due > 0);
+      return scopedLessonRows.filter((l) => l.due > 0);
     }
     if (view === "unmastered") {
-      return lessonRows.filter((l) => l.status !== "mastered");
+      return scopedLessonRows.filter((l) => l.status !== "mastered");
     }
-    return lessonRows;
-  }, [lessonRows, view]);
+    return scopedLessonRows;
+  }, [scopedLessonRows, view]);
 
   const activeLessonId =
     snapshot.lastLessonId &&
@@ -199,7 +232,7 @@ export function CourseWorkbenchOverview({
             <CheatsheetDrawer tutorialKey={manifest.courseKey} alwaysShowLabel />
             <Link
               href={`/tutorials/practice?mode=recognize&course=${manifest.courseKey}`}
-              className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               题型秒判
             </Link>
@@ -209,14 +242,14 @@ export function CourseWorkbenchOverview({
             ) ? (
               <Link
                 href={manifest.capabilities.externalDrillHref}
-                className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-accent transition-colors hover:border-accent/50 hover:bg-surface-2"
+                className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-accent hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {manifest.capabilities.externalDrillLabel ?? "专项练"} →
               </Link>
             ) : null}
             <Link
               href={continueHref}
-              className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {snapshot.lastLessonId ? "继续学习" : "开始第 1 讲"}
               <ArrowRight className="size-3.5" aria-hidden />
@@ -305,18 +338,87 @@ export function CourseWorkbenchOverview({
         </div>
       </section>
 
+      {/* ── 分篇 / 子题型快捷筛选胶囊 ────────────────────────────────── */}
+      {chapters.length >= 2 ? (
+        <section
+          data-chapter-filter-bar
+          aria-label="按分篇或子题型筛选"
+          className="riso-card-sm space-y-2.5 p-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-2xs font-semibold uppercase tracking-wide text-subtle">
+              分篇 / 子题型直达（{chapters.length} 篇）
+            </span>
+            {selectedChapterMeta ? (
+              <Link
+                href={`/tutorials/practice?mode=weak&course=${manifest.courseKey}&chapter=${encodeURIComponent(selectedChapterMeta.title)}`}
+                className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-coral px-3 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                只刷「{selectedChapterMeta.shortLabel}」专项（
+                {selectedChapterMeta.questionCount} 题）
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+            ) : null}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-pressed={selectedChapter === "all"}
+              onClick={() => setSelectedChapter("all")}
+              className={cn(
+                "riso-pill tap-control inline-flex items-center gap-1.5 px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                selectedChapter === "all"
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "bg-surface font-medium text-ink hover:bg-surface-2",
+              )}
+            >
+              <span>全部</span>
+              <span className="font-mono text-2xs num opacity-80">
+                {lessonRows.length}
+              </span>
+            </button>
+            {chapters.map((chapter) => {
+              const active = selectedChapter === chapter.title;
+              return (
+                <button
+                  key={chapter.title}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedChapter(chapter.title)}
+                  className={cn(
+                    "riso-pill tap-control inline-flex items-center gap-1.5 px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    active
+                      ? "bg-riso-butter font-bold text-riso-ink"
+                      : "bg-surface font-medium text-ink hover:bg-surface-2",
+                  )}
+                >
+                  <span>{chapter.shortLabel}</span>
+                  <span className="font-mono text-2xs num opacity-80">
+                    {chapter.items.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
       {/* ── 任务切入视图条 ─────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
         <div
           role="tablist"
           aria-label="课节排序与筛选"
-          className="flex flex-wrap gap-1.5"
+          className="flex flex-wrap gap-2"
         >
           {(
             [
               ["chapters", "按章节目录", Layers],
               ["weak", "按粉笔缺口排序", null],
-              ["due", `待复习课节 (${lessonRows.filter((l) => l.due > 0).length})`, Clock],
+              [
+                "due",
+                `待复习课节 (${scopedLessonRows.filter((l) => l.due > 0).length})`,
+                Clock,
+              ],
               ["unmastered", "未过关课节", null],
             ] as const
           ).map(([id, label]) => (
@@ -327,10 +429,10 @@ export function CourseWorkbenchOverview({
               aria-selected={view === id}
               onClick={() => setView(id)}
               className={cn(
-                "tap-control rounded-control border px-3 py-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "riso-pill tap-control px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 view === id
-                  ? "border-mark bg-mark-soft font-medium text-ink"
-                  : "border-line bg-surface text-muted hover:text-ink",
+                  ? "bg-riso-mint font-bold text-riso-ink"
+                  : "bg-surface font-medium text-ink hover:bg-surface-2",
               )}
             >
               {label}
@@ -341,14 +443,14 @@ export function CourseWorkbenchOverview({
         <button
           type="button"
           onClick={() => setShowSource((v) => !v)}
-          className="text-2xs text-subtle hover:text-ink"
+          className="text-2xs font-medium text-subtle hover:text-ink"
         >
           {showSource ? "收起内容说明" : "课程题源说明"}
         </button>
       </div>
 
       {showSource ? (
-        <div className="rounded-control border border-line bg-surface-2/60 p-3.5 text-xs leading-6 text-muted">
+        <div className="riso-card-sm bg-surface-2 p-4 text-xs leading-6 text-muted">
           <p>{manifest.sourceLabel}</p>
           {manifest.sourceNote ? <p className="mt-1">{manifest.sourceNote}</p> : null}
         </div>
@@ -356,8 +458,8 @@ export function CourseWorkbenchOverview({
 
       {/* ── 课节列表 ───────────────────────────────────────────────── */}
       {view === "chapters" ? (
-        <div className="space-y-3">
-          {chapters.map((chapter, idx) => {
+        <div className="space-y-4">
+          {visibleChapters.map((chapter, idx) => {
             const hasActive = chapter.items.some(
               (item) => item.lessonId === activeLessonId,
             );
@@ -367,26 +469,26 @@ export function CourseWorkbenchOverview({
             return (
               <details
                 key={chapter.title}
-                open={hasActive || idx === 0}
-                className="rounded-card border border-line bg-surface"
+                open={selectedChapter !== "all" || hasActive || idx === 0}
+                className="riso-card-sm overflow-hidden"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-ink hover:bg-surface-2/40">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-surface-2 px-4 py-3 text-sm font-bold text-ink hover:bg-riso-butter/35">
                   <span>{chapter.title}</span>
-                  <span className="font-mono text-2xs num text-subtle">
+                  <span className="rounded-full border-[1.5px] border-line-strong bg-surface px-2.5 py-0.5 font-mono text-2xs font-semibold num text-ink">
                     {masteredInChap}/{chapter.items.length} 节过关
                   </span>
                 </summary>
-                <ul className="divide-y divide-line border-t border-line">
+                <ul className="divide-y divide-line border-t-2 border-line-strong bg-surface">
                   {chapter.items.map((row) => (
                     <li key={row.lessonId}>
                       <Link
                         href={row.href}
-                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-surface-2/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-riso-butter/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <StatusBadge status={row.status} />
-                            <span className="truncate text-sm font-medium text-ink">
+                            <span className="truncate text-sm font-semibold text-ink">
                               {row.title}
                             </span>
                             {row.bookmarked ? (
@@ -396,7 +498,7 @@ export function CourseWorkbenchOverview({
                               />
                             ) : null}
                             {row.due > 0 ? (
-                              <span className="rounded-[4px] bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
+                              <span className="rounded-full border-[1.5px] border-line-strong bg-riso-coral px-2 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
                                 待复习 {row.due}
                               </span>
                             ) : null}
@@ -419,7 +521,7 @@ export function CourseWorkbenchOverview({
                           {row.sourcePageCount > 0 ? (
                             <span>原稿 {row.sourcePageCount}p</span>
                           ) : null}
-                          <ArrowRight className="size-3.5 text-muted" aria-hidden />
+                          <ArrowRight className="size-3.5 text-ink" aria-hidden />
                         </div>
                       </Link>
                     </li>
@@ -430,25 +532,25 @@ export function CourseWorkbenchOverview({
           })}
         </div>
       ) : filteredList.length === 0 ? (
-        <div className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+        <div className="riso-card-sm p-6 text-center text-sm text-muted">
           当前筛选下暂无课节。
         </div>
       ) : (
-        <ul className="divide-y divide-line rounded-card border border-line bg-surface">
+        <ul className="riso-card-sm divide-y divide-line overflow-hidden">
           {filteredList.map((row) => (
             <li key={row.lessonId}>
               <Link
                 href={row.href}
-                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-surface-2/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-riso-butter/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={row.status} />
-                    <span className="truncate text-sm font-medium text-ink">
+                    <span className="truncate text-sm font-semibold text-ink">
                       {row.title}
                     </span>
                     {row.due > 0 ? (
-                      <span className="rounded-[4px] bg-mark-soft px-1.5 py-0.5 font-mono text-2xs num text-mark">
+                      <span className="rounded-full border-[1.5px] border-line-strong bg-riso-coral px-2 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
                         待复习 {row.due}
                       </span>
                     ) : null}
@@ -456,13 +558,13 @@ export function CourseWorkbenchOverview({
                   <p className="mt-1 text-2xs text-subtle">
                     {row.chapterTitle ?? manifest.title}
                     {row.weakestName && row.maxGapPt > 0 ? (
-                      <span className="ml-2 text-negative num">
+                      <span className="ml-2 font-semibold text-negative num">
                         · {row.weakestName} 缺口 {row.maxGapPt.toFixed(1)}pt
                       </span>
                     ) : null}
                   </p>
                 </div>
-                <span className="font-mono text-2xs num text-accent">
+                <span className="font-mono text-2xs font-bold num text-accent">
                   {row.questionCount > 0
                     ? `去学习 (${row.answered}/${row.questionCount}) →`
                     : "考情地图 →"}

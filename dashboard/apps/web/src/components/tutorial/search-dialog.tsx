@@ -352,7 +352,7 @@ export function TutorialSearch({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+        className="riso-pill inline-flex items-center justify-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         aria-label="搜索教程"
         title="搜索教程（⌘K）"
       >

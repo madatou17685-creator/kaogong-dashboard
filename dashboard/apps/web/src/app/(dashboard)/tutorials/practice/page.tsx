@@ -47,12 +47,22 @@ export default async function TutorialPracticePage({
       ? rawCourse
       : "all";
 
+  const rawChapter = readString(params.chapter);
+  const validChapter =
+    rawChapter &&
+    validCourse !== "all" &&
+    homeData.courses
+      .find((c) => c.courseKey === validCourse)
+      ?.chapters.some((ch) => ch.title === rawChapter)
+      ? rawChapter
+      : null;
+
   const initialErrorTag = readString(params.errorTag);
   const initialFavoritesOnly = readString(params.favorites) === "1";
 
-  // 只要 URL 明确带了 mode/course/errorTag/favorites 参数，首屏自动抽第一组题开练
+  // 只要 URL 明确带了 mode/course/chapter/errorTag/favorites 参数，首屏自动抽第一组题开练
   const autoStart = Boolean(
-    rawMode || rawCourse || initialErrorTag || initialFavoritesOnly,
+    rawMode || rawCourse || validChapter || initialErrorTag || initialFavoritesOnly,
   );
 
   return (
@@ -60,6 +70,7 @@ export default async function TutorialPracticePage({
       homeData={homeData}
       initialMode={initialMode}
       initialCourse={validCourse}
+      initialChapter={validChapter}
       initialErrorTag={initialErrorTag}
       initialFavoritesOnly={initialFavoritesOnly}
       autoStart={autoStart}

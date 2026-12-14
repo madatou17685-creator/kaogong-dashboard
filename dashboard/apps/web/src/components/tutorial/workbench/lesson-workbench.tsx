@@ -81,7 +81,7 @@ function updateStoredScaleIdx(next: number): void {
 function StatusPill({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[4px] border border-positive/35 bg-positive-soft px-2 py-0.5 text-2xs font-medium text-positive">
+      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
         <CheckCircle2 className="size-3" aria-hidden />
         已过关
       </span>
@@ -89,14 +89,14 @@ function StatusPill({ status }: { status: LessonStatus }) {
   }
   if (status === "methods_read") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[4px] border border-accent/35 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
+      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
         <CircleDot className="size-3" aria-hidden />
         已学方法
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
+    <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line bg-surface-2 px-2.5 py-0.5 text-2xs font-medium text-subtle">
       <Circle className="size-3" aria-hidden />
       未开始
     </span>
@@ -303,21 +303,21 @@ function WorkbenchBody({
       <Suspense fallback={null}>
         <SearchParamsBridge onParams={handleUrlParams} />
       </Suspense>
-      {/* ── 极简单行粘性工作台顶栏 ─────────────────────────────────── */}
-      <header className="sticky top-[60px] z-20 -mx-5 border-b border-line bg-canvas/95 px-5 py-2.5 lg:-mx-10 lg:px-10">
+      {/* ── Risograph 单行粘性工作台顶栏（实心画布 + 强墨线） ─────────── */}
+      <header className="sticky top-[60px] z-20 -mx-5 border-b-2 border-line-strong bg-canvas px-5 py-2.5 lg:-mx-10 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* 左：返回课程 + 课节标题 + 状态 */}
           <div className="flex min-w-0 items-center gap-2">
             <Link
               href={manifest.basePath}
-              className="tap-control inline-flex shrink-0 items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:text-ink"
+              className="riso-pill tap-control inline-flex shrink-0 items-center gap-1 bg-surface px-3 py-1 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               <span className="hidden sm:inline">{manifest.title}</span>
             </Link>
             <span
               title={lesson.title}
-              className="hidden max-w-[200px] truncate text-xs font-medium text-ink md:inline xl:max-w-[280px]"
+              className="hidden max-w-[200px] truncate text-xs font-semibold text-ink md:inline xl:max-w-[280px]"
             >
               {lesson.title}
             </span>
@@ -326,7 +326,7 @@ function WorkbenchBody({
                 type="button"
                 onClick={() => setLessonStatus(lesson.lessonId, "methods_read", 100)}
                 title="点击标记本节为「已学方法」"
-                className="rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <StatusPill status={status} />
               </button>
@@ -339,7 +339,7 @@ function WorkbenchBody({
           <div
             role="tablist"
             aria-label="学习与练习模式切换"
-            className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-xs"
+            className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-0.5 text-xs shadow-control"
           >
             <button
               type="button"
@@ -347,10 +347,10 @@ function WorkbenchBody({
               aria-selected={mode === "study"}
               onClick={openStudyTab}
               className={cn(
-                "rounded-[4px] px-3 py-1 transition-colors",
+                "rounded-full px-3.5 py-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 mode === "study"
-                  ? "bg-surface font-medium text-ink"
-                  : "text-muted hover:text-ink",
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "font-medium text-muted hover:text-ink",
               )}
             >
               1 · 学方法
@@ -362,10 +362,10 @@ function WorkbenchBody({
                 aria-selected={mode === "practice"}
                 onClick={openPracticeTab}
                 className={cn(
-                  "rounded-[4px] px-3 py-1 transition-colors",
+                  "rounded-full px-3.5 py-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   mode === "practice"
-                    ? "bg-surface font-medium text-ink"
-                    : "text-muted hover:text-ink",
+                    ? "bg-riso-butter font-bold text-riso-ink"
+                    : "font-medium text-muted hover:text-ink",
                 )}
               >
                 2 · 盲测练（{lesson.practiceQuestions.length}）
@@ -378,7 +378,7 @@ function WorkbenchBody({
             <button
               type="button"
               onClick={() => setDrawer("outline")}
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-xs text-muted hover:text-ink"
+              className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               title="课程目录"
             >
               <ListTree className="size-3.5" aria-hidden />
@@ -394,7 +394,7 @@ function WorkbenchBody({
                   setSourceTargetPage(lesson.sourcePages[0]?.pageNumber ?? null);
                   setDrawer("source");
                 }}
-                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-xs text-muted hover:text-ink"
+                className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 title="查看讲义原稿"
               >
                 <FileImage className="size-3.5" aria-hidden />
@@ -407,13 +407,13 @@ function WorkbenchBody({
             <button
               type="button"
               onClick={() => setDrawer("notes")}
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-xs text-muted hover:text-ink"
+              className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               title="本节笔记"
             >
               <StickyNote className="size-3.5" aria-hidden />
               <span className="hidden xl:inline">笔记</span>
               {lessonNotesCount > 0 ? (
-                <span className="rounded-full bg-accent/15 px-1.5 py-px font-mono text-2xs font-semibold num text-accent">
+                <span className="rounded-full border border-line-strong bg-riso-butter px-1.5 py-px font-mono text-2xs font-bold num text-riso-ink">
                   {lessonNotesCount}
                 </span>
               ) : null}
@@ -430,14 +430,14 @@ function WorkbenchBody({
               aria-pressed={bookmarked}
               title={bookmarked ? "取消书签" : "收藏本节"}
               className={cn(
-                "rounded-control border px-2 py-1 text-xs",
+                "riso-pill px-2.5 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 bookmarked
-                  ? "border-mark/50 bg-mark-soft text-mark"
-                  : "border-line bg-surface text-muted hover:text-ink",
+                  ? "bg-riso-butter text-riso-ink"
+                  : "bg-surface text-muted hover:text-ink",
               )}
             >
               <Bookmark
-                className={cn("size-3.5", bookmarked && "fill-mark")}
+                className={cn("size-3.5", bookmarked && "fill-current")}
                 aria-hidden
               />
             </button>
@@ -449,7 +449,7 @@ function WorkbenchBody({
                 updateStoredScaleIdx(next);
               }}
               title="切换正文阅读字号"
-              className="hidden rounded-control border border-line bg-surface px-2 py-1 font-mono text-2xs text-muted hover:text-ink sm:inline-flex"
+              className="riso-pill hidden bg-surface px-2.5 py-1 font-mono text-2xs font-semibold text-ink hover:bg-surface-2 sm:inline-flex"
             >
               A {Math.round(scale * 100)}%
             </button>
@@ -511,15 +511,15 @@ function WorkbenchBody({
           <div ref={studyBottomSentinelRef} className="h-px w-full" aria-hidden />
 
           {/* 学完方法收口引导 */}
-          <section className="rounded-card border border-accent/35 bg-surface p-5">
+          <section className="riso-card-active p-5 text-today-ink">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-ink">
+                <p className="text-sm font-bold text-today-ink">
                   {lesson.practiceQuestions.length > 0
                     ? `方法看完后立刻检验（${lesson.practiceQuestions.length} 题盲测，提交前隐藏解法标签）`
                     : "本讲为方法导学页，可直接标记过关并进入下一讲"}
                 </p>
-                <p className="mt-1 text-2xs text-muted">
+                <p className="mt-1 text-2xs text-today-muted">
                   作答记录与 3/7/14 天遗忘调度自动保存至本机
                 </p>
               </div>
@@ -528,7 +528,7 @@ function WorkbenchBody({
                 {manifest.capabilities.externalDrillHref ? (
                   <Link
                     href={manifest.capabilities.externalDrillHref}
-                    className="rounded-control border border-line bg-surface-2/60 px-3 py-2 text-xs text-accent hover:border-accent/50"
+                    className="riso-pill tap-control bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {manifest.capabilities.externalDrillLabel ?? "专项练"} →
                   </Link>
@@ -538,7 +538,7 @@ function WorkbenchBody({
                   <button
                     type="button"
                     onClick={openPracticeTab}
-                    className="inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink hover:bg-accent-strong"
+                    className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <BookOpenCheck className="size-3.5" aria-hidden />
                     看懂了，进入盲测练（{lesson.practiceQuestions.length} 题）
@@ -550,7 +550,7 @@ function WorkbenchBody({
                     onClick={() =>
                       setLessonStatus(lesson.lessonId, "mastered", 100)
                     }
-                    className="inline-flex items-center gap-1.5 rounded-control bg-positive px-4 py-2 text-xs font-medium text-accent-ink hover:opacity-90"
+                    className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <CheckCircle2 className="size-3.5" aria-hidden />
                     {status === "mastered" ? "本讲已过关 ✓" : "标记本讲已过关"}
@@ -588,12 +588,12 @@ function WorkbenchBody({
       {/* ── 上一讲 / 下一讲底栏 ────────────────────────────────────── */}
       <nav
         aria-label="课节翻页导航"
-        className="mx-auto flex max-w-[840px] flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs"
+        className="mx-auto flex max-w-[840px] flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-4 text-xs"
       >
         {prevLesson ? (
           <Link
             href={`${manifest.basePath}/${prevLesson.lessonId}`}
-            className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-2 text-muted hover:text-ink"
+            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-2 font-medium text-ink hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             上一讲：{prevLesson.title}
@@ -605,7 +605,7 @@ function WorkbenchBody({
         {nextLesson ? (
           <Link
             href={`${manifest.basePath}/${nextLesson.lessonId}`}
-            className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-2 text-ink hover:border-accent/60 hover:text-accent"
+            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-2 font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             下一讲：{nextLesson.title}
             <ArrowRight className="size-3.5" aria-hidden />
@@ -613,7 +613,7 @@ function WorkbenchBody({
         ) : (
           <Link
             href={manifest.basePath}
-            className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-2 text-ink hover:text-accent"
+            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-mint px-3.5 py-2 font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             回到课程目录 →
           </Link>

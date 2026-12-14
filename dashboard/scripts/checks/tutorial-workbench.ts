@@ -160,5 +160,34 @@ export const tutorialWorkbenchGroup: CheckGroup = {
         };
       },
     },
+    {
+      id: "WB-07",
+      name: "全工作台统一 Risograph 纸墨样式 + 通用分篇筛选直达刷题（零 bg-canvas/95 残留）",
+      run: async () => {
+        const courseView = readRel("components/tutorial/workbench/course-workbench-overview.tsx");
+        const lessonView = readRel("components/tutorial/workbench/lesson-workbench.tsx");
+        const practiceHub = readRel("components/tutorial/workbench/practice-hub.tsx");
+        const practicePage = readRel("app/(dashboard)/tutorials/practice/page.tsx");
+        const notebook = readRel("components/tutorial/workbench/notebook-workbench.tsx");
+
+        const noTranslucentHeader = !lessonView.includes("bg-canvas/95");
+        const hasRisoAcrossPages =
+          courseView.includes("riso-pill") &&
+          lessonView.includes("riso-pill") &&
+          lessonView.includes("riso-card-active") &&
+          practiceHub.includes("riso-pill") &&
+          notebook.includes("riso-pill");
+        const hasChapterFilter =
+          courseView.includes("data-chapter-filter-bar") &&
+          courseView.includes("&chapter=") &&
+          practicePage.includes("initialChapter={validChapter}");
+
+        const ok = noTranslucentHeader && hasRisoAcrossPages && hasChapterFilter;
+        return {
+          ok,
+          detail: `solidStickyHeader=${noTranslucentHeader}; risoUnified=${hasRisoAcrossPages}; chapterFilterWired=${hasChapterFilter}`,
+        };
+      },
+    },
   ],
 };

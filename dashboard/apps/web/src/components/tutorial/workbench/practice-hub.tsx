@@ -35,6 +35,7 @@ export function PracticeHub({
   homeData,
   initialMode,
   initialCourse,
+  initialChapter = null,
   initialErrorTag,
   initialFavoritesOnly,
   autoStart,
@@ -42,13 +43,16 @@ export function PracticeHub({
   homeData: PracticeHomeData;
   initialMode: PracticeMode;
   initialCourse: string;
+  initialChapter?: string | null;
   initialErrorTag: string | null;
   initialFavoritesOnly: boolean;
   autoStart: boolean;
 }) {
   const [mode, setMode] = useState<PracticeMode>(initialMode);
   const [courseKey, setCourseKey] = useState<string>(initialCourse);
-  const [chapterTitle, setChapterTitle] = useState<string>("");
+  const [chapterTitle, setChapterTitle] = useState<string>(
+    initialChapter ?? "",
+  );
   const [errorTag, setErrorTag] = useState<string>(initialErrorTag ?? "");
   const [size, setSize] = useState<number>(10);
   const [onlyFourOption, setOnlyFourOption] = useState<boolean>(true);
@@ -537,7 +541,7 @@ export function PracticeHub({
         actions={
           <Link
             href="/tutorials/notebook"
-            className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <BookMarked className="size-3.5 text-accent" aria-hidden />
             个人讲义夹 ({homeData.totalWrongPool})
@@ -598,8 +602,8 @@ export function PracticeHub({
       {!hasFetched ? (
         <PracticeReadyCard mode={mode} onStart={() => void startQueue()} />
       ) : queue.length === 0 ? (
-        <section className="rounded-card border border-line bg-surface p-6 text-center">
-          <p className="text-sm font-medium text-ink">
+        <section className="riso-card-sm p-6 text-center">
+          <p className="text-sm font-bold text-ink">
             当前筛选条件下暂无符合条件的题目
           </p>
           <p className="mt-1 text-xs text-muted">
@@ -612,7 +616,7 @@ export function PracticeHub({
         </section>
       ) : (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3">
+          <div className="riso-card-sm flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {queue.map((item, idx) => {
                 const isRecog = mode === "recognize";
@@ -633,14 +637,14 @@ export function PracticeHub({
                     onClick={() => setCursor(idx)}
                     aria-label={`跳到第 ${idx + 1} 题`}
                     className={cn(
-                      "grid size-7 place-items-center rounded-[4px] border font-mono text-2xs num transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "grid size-7 place-items-center rounded-control border-[1.5px] font-mono text-2xs font-bold num transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                       active
-                        ? "border-mark bg-mark font-semibold text-mark-ink"
+                        ? "border-line-strong bg-riso-butter text-riso-ink shadow-control"
                         : done
                           ? done.correct
-                            ? "border-positive/40 bg-positive-soft text-positive"
-                            : "border-negative/40 bg-negative-soft text-negative"
-                          : "border-line bg-surface-2 text-muted hover:text-ink",
+                            ? "border-line-strong bg-riso-mint text-riso-ink"
+                            : "border-line-strong bg-riso-coral text-riso-ink"
+                          : "border-line bg-surface-2 text-muted hover:border-line-strong hover:text-ink",
                     )}
                   >
                     {idx + 1}
@@ -700,7 +704,7 @@ export function PracticeHub({
                     type="button"
                     disabled={cursor === 0}
                     onClick={() => setCursor((c) => Math.max(0, c - 1))}
-                    className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+                    className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1 text-xs font-medium text-ink disabled:opacity-40"
                   >
                     <ArrowLeft className="size-3.5" aria-hidden />
                     上一题
@@ -711,7 +715,7 @@ export function PracticeHub({
                     onClick={() =>
                       setCursor((c) => Math.min(queue.length - 1, c + 1))
                     }
-                    className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+                    className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3 py-1 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
                   >
                     下一题
                     <ArrowRight className="size-3.5" aria-hidden />

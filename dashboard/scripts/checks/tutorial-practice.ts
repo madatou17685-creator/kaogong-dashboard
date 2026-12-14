@@ -32,13 +32,13 @@ export const tutorialPracticeGroup: CheckGroup = {
   checks: [
     {
       id: "PR-01",
-      name: "全 11 门行测课互斥识别分类覆盖 6–10 类且无重复名称",
+      name: "全 7 门行测课互斥识别分类覆盖 6–12 类且无重复名称",
       run: async () => {
         const keys = listXingceCourseKeys();
         const bad: string[] = [];
         for (const k of keys) {
           const cats = COURSE_RECOGNITION_CATEGORIES[k] ?? [];
-          if (cats.length < 6 || cats.length > 10) {
+          if (cats.length < 6 || cats.length > 12) {
             bad.push(`${k}: 分类数=${cats.length}`);
           }
           if (new Set(cats.map((c) => c.label)).size !== cats.length) {
@@ -46,10 +46,10 @@ export const tutorialPracticeGroup: CheckGroup = {
           }
         }
         return {
-          ok: keys.length === 11 && bad.length === 0,
+          ok: keys.length === 7 && bad.length === 0,
           detail:
             bad.length === 0
-              ? `11 门课均已建立 6–10 个互斥识别模型`
+              ? `7 门课均已建立 6–12 个互斥识别模型`
               : bad.join("；"),
         };
       },

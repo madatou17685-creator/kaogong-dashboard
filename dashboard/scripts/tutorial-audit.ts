@@ -20,6 +20,8 @@ const AUDITORS: Record<string, string> = {
   yanyu: "audit-yanyu.ts",
   tuxing: "audit-tuxing.ts",
   shuliang: "audit-shuliang.ts",
+  panduan: "audit-panduan.ts",
+  ziliaofenxi: "audit-ziliaofenxi.ts",
 };
 
 function printUsage(): void {
@@ -27,9 +29,11 @@ function printUsage(): void {
     [
       "用法：npm run tutorial:audit -- --tutorial <key> [--check]",
       "",
-      "  yanyu     复制/审计 14 个笔记 PDF，渲染试点页 + Vision OCR",
-      "  tuxing    审计/渲染图形推理 PDF 原稿",
-      "  shuliang  复制/审计数量关系 17 份 PDF + 250dpi 原稿与 OCR",
+      "  yanyu        复制/审计 14 个笔记 PDF，渲染试点页 + Vision OCR",
+      "  tuxing       审计/渲染图形推理 PDF 原稿",
+      "  shuliang     复制/审计数量关系 17 份 PDF + 250dpi 原稿与 OCR",
+      "  panduan      审计判断推理原稿与题库覆盖",
+      "  ziliaofenxi  审计资料分析原稿与题库覆盖",
     ].join("\n"),
   );
 }
