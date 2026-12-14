@@ -18,6 +18,12 @@ export const LEARNING_ERROR_TAGS = [
   "细化漏看",
   "数错/漏数",
   "空间想象",
+  "找数/读图",
+  "时间/单位坑",
+  "公式/题型误判",
+  "估算精度",
+  "方法选慢",
+  "综合分析漏判",
   "粗心",
 ] as const;
 export type LearningErrorTag = (typeof LEARNING_ERROR_TAGS)[number];

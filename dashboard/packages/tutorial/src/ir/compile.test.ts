@@ -658,8 +658,8 @@ test("compileLessonIR: preserveInTeach=true 的 step-drill 保留在 teachBlocks
   assert.equal(ir.teachBlocks.some((b) => b.id === "h-orphan-end"), false);
   assert.equal(ir.sectionNav?.some((n) => n.targetBlockId === "h-orphan-mid"), false);
 
-  // choice 与 numeric-estimate 分组隔离
+  // choice 与 numeric-estimate 分组隔离，且「速算热身」排在「真题与精编实战」之前
   assert.equal(ir.practiceGroups.length, 2);
-  assert.deepEqual(ir.practiceGroups[0]?.questionIds, ["q-a", "q-b"]);
-  assert.deepEqual(ir.practiceGroups[1]?.questionIds, ["ci-cross"]);
+  assert.deepEqual(ir.practiceGroups[0]?.questionIds, ["ci-cross"]);
+  assert.deepEqual(ir.practiceGroups[1]?.questionIds, ["q-a", "q-b"]);
 });

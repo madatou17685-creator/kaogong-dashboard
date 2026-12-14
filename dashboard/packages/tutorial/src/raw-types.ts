@@ -673,6 +673,21 @@ export interface RawStepDrillBlock extends RawBlockBase {
  * 用户输入一个数，按绝对容差判分；用于「方法看懂了但算不出来」的环节。
  * `answerValue` 与 `tolerance` 同时决定正确区间；`unit` 只做展示，不参与解析。
  */
+export type VisualLabKind =
+  | "cube-net"
+  | "cross-section"
+  | "decision-tree-3x3"
+  | "zlx-fraction-cards"
+  | "zlx-rounding-lab"
+  | "zlx-assume-assign"
+  | "zlx-saltwater-lever";
+
+export interface RawVisualLabBlock extends RawBlockBase {
+  type: "visual-lab";
+  labKind: VisualLabKind;
+  title?: string;
+}
+
 export interface RawCalcInputBlock extends RawBlockBase {
   type: "calc-input";
   title?: string;
@@ -997,6 +1012,7 @@ export type RawKnownBlock =
   | RawArgumentSortBlock
   | RawSourceCompareBlock
   | RawStepDrillBlock
+  | RawVisualLabBlock
   | RawCalcInputBlock
   | RawWorkedExampleBlock
   | RawShenlunMaterialBlock

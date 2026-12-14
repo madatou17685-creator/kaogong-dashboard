@@ -89,6 +89,7 @@ export function PracticeConfigConsole({
   onChangeFavoritesOnly,
   enableTimer,
   onChangeEnableTimer,
+  availableExamTags,
   primaryExamTagMeta,
   examScope,
   onChangeExamScope,
@@ -118,6 +119,12 @@ export function PracticeConfigConsole({
   onChangeFavoritesOnly: (next: boolean) => void;
   enableTimer: boolean;
   onChangeEnableTimer: (next: boolean) => void;
+  availableExamTags: ReadonlyArray<{
+    tag: string;
+    label: string;
+    questionCount: number;
+    years: number[];
+  }>;
   primaryExamTagMeta: {
     tag: string;
     label: string;
@@ -275,7 +282,37 @@ export function PracticeConfigConsole({
       </div>
 
       {primaryExamTagMeta ? (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs">
+        <div className="mt-3 space-y-2 border-t border-line pt-3 text-xs">
+          {availableExamTags.length > 1 ? (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-2xs text-subtle">真题考区：</span>
+              {availableExamTags.map((meta) => {
+                const active = meta.tag === primaryExamTagMeta.tag;
+                return (
+                  <button
+                    key={meta.tag}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      onChangeExamTag(meta.tag);
+                      onChangeExamYear(null);
+                      if (examScope === "all") onChangeExamScope("only");
+                    }}
+                    className={cn(
+                      "rounded-control border px-2 py-0.5 text-2xs transition-colors",
+                      active
+                        ? "border-accent bg-accent-soft font-medium text-accent"
+                        : "border-line bg-surface-2 text-muted hover:text-ink",
+                    )}
+                  >
+                    {meta.label} ({meta.questionCount})
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-2xs text-subtle">专题范围：</span>
             {(
@@ -346,6 +383,7 @@ export function PracticeConfigConsole({
               ))}
             </div>
           ) : null}
+          </div>
         </div>
       ) : null}
 

@@ -8,6 +8,7 @@ import {
   gridTable,
   headingBlock,
   keyPointBlock,
+  materialHighlightBlock,
   mediaBlock,
   mindMapBlock,
   noteBlock,
@@ -107,6 +108,7 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
         title: "本节导航",
         items: [
           { id: "nav-c1-p1-overview", label: "资料分析概述与考情题量", targetBlockId: "c1-p1-h1" },
+          { id: "nav-c1-p1-mh", label: "15 秒读材料定位互动示范", targetBlockId: "c1-p1-mh-read" },
           { id: "nav-c1-p1-sample", label: "2026 国考大纲样题（1～5 题）", targetBlockId: "c1-p1-h2" },
           { id: "nav-c1-p1-we", label: "母题分步精讲（Q1 & Q4）", targetBlockId: "c1-p1-we1" },
           { id: "nav-c1-p1-next", label: "下一节：核心概念与统计术语", targetBlockId: "c1-p1-cta" },
@@ -162,6 +164,66 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           "大纲明确指出：资料分析主要测查报考者对文字、数字、图表等统计性资料的综合理解与分析加工能力。以下 5 题共享同一份「表格 + 文字」材料，先尝试自己读题定位，再展开解析体会每道题背后的考点类型与选项陷阱。",
           "复盘提示：第 1 章例题重在熟悉考察形式与数据定位方式，不必因暂未学速算技巧而焦虑；学完第 2～7 章后再回头看这 5 题，基本可以 3 分钟内全部秒杀。",
         ]),
+        materialHighlightBlock("c1-p1-mh-read", {
+          title: "15 秒读材料互动示范：拿到「表+文」先圈哪 4 处锚点？（点击下方按钮联动定位）",
+          paragraphs: [
+            {
+              id: "c1-p1-mh-para1",
+              content: [
+                { text: "【表格表头】" },
+                { text: "2020 年", markerId: "m1", markerTone: "blue", style: "highlight-blue" },
+                { text: " H 省" },
+                { text: "秋粮 / 玉米 / 稻谷", markerId: "m2", markerTone: "green", style: "highlight-green" },
+                { text: "平均生产成本及同比增速（单位：" },
+                { text: "元/亩、%", markerId: "m3", markerTone: "amber", style: "highlight-yellow" },
+                { text: "）；表格层级分为「生产成本 = 物质费用 + 生产服务支出 + 人工成本」，其中稻谷生产成本 525.7、同比增速 " },
+                { text: "-4.0%", markerId: "m4", markerTone: "rose", style: "highlight-rose" },
+                { text: "。", },
+              ],
+            },
+            {
+              id: "c1-p1-mh-para2",
+              content: [
+                { text: "【材料文字】" },
+                { text: "2020 年", markerId: "m1", markerTone: "blue", style: "highlight-blue" },
+                { text: "，H 省秋粮" },
+                { text: "玉米和稻谷", markerId: "m2", markerTone: "green", style: "highlight-green" },
+                { text: "的市场平均交易价格分别为 2.34 " },
+                { text: "元/公斤", markerId: "m3", markerTone: "amber", style: "highlight-yellow" },
+                { text: "和 2.74 元/公斤，分别比上年上涨 28.6% 和 8.7%。按此价格测算，2020 年全省农户种植玉米、稻谷" },
+                { text: "扣除成本前的产值", markerId: "m4", markerTone: "rose", style: "highlight-rose" },
+                { text: "分别为 957.1 元/亩、1520.7 元/亩，分别比上年增长 33.4%、8.9%。" },
+              ],
+            },
+          ],
+          controls: [
+            {
+              id: "m1",
+              label: "① 圈时间锚点",
+              tone: "blue",
+              text: "先锁「2020 年」：凡题干问 2019 年一律是基期问题，问 2020 年一律是现期问题，防止现期基期张冠李戴。",
+            },
+            {
+              id: "m2",
+              label: "② 圈主体层级",
+              tone: "green",
+              text: "表格横跨「秋粮 / 玉米 / 稻谷」三组双列，读题先锁主体列再找行——Q1 误看玉米列、Q5 误看稻谷列都是最典型串列失分。",
+            },
+            {
+              id: "m3",
+              label: "③ 圈单位换算",
+              tone: "amber",
+              text: "价格单位是「元/公斤」，产值与成本单位是「元/亩」：两者相除（元/亩 ÷ 元/公斤 = 公斤/亩）恰好得到亩产量！",
+            },
+            {
+              id: "m4",
+              label: "④ 圈符号与口径",
+              tone: "rose",
+              text: "重点警觉「-4.0%」负号（基期大于现期）与「扣除成本前的产值」（求利润须减成本，求亩产直接用产值 ÷ 单价）。",
+            },
+          ],
+          footer: "【考场法则】首读材料只扫「时间、主体、单位、特殊口径」4 处结构锚点，绝不默背具体数字；具体数据等看题后再按图索骥。",
+        }),
         q({
           id: "zlx-c1-p1-q01",
           title: "大纲例题 1｜基期量计算",
@@ -202,7 +264,7 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           id: "zlx-c1-p1-q02",
           title: "大纲例题 2｜增长量正负排序",
           source: "2026 国考大纲例题",
-          recognitionCategoryKey: "zlx-ab",
+          recognitionCategoryKey: "zlx-x",
           materialGroup: hProvinceGroup(1),
           stem: "2. 将 2020 年 H 省秋粮机耕、机播、机收、排灌成本按同比增量从高到低的顺序排列，以下正确的是：",
           options: [
@@ -242,7 +304,7 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           id: "zlx-c1-p1-q03",
           title: "大纲例题 3｜平均数同比变化判定",
           source: "2026 国考大纲例题",
-          recognitionCategoryKey: "zlx-prop",
+          recognitionCategoryKey: "zlx-avg-cagr",
           materialGroup: hProvinceGroup(2),
           stem: "3. 2020 年，H 省秋粮玉米和稻谷的亩产与上年相比：",
           options: [
@@ -281,7 +343,7 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           id: "zlx-c1-p1-q04",
           title: "大纲例题 4｜现期倍数与差值复合计算",
           source: "2026 国考大纲例题",
-          recognitionCategoryKey: "zlx-compare",
+          recognitionCategoryKey: "zlx-avg-cagr",
           materialGroup: hProvinceGroup(3),
           stem: "4. 如种植收益＝产值－生产成本，则 2020 年 H 省秋粮稻谷平均每亩的种植收益约是玉米的多少倍？",
           options: [
@@ -867,18 +929,18 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           title: "术语专项 1｜百分点与回落/提高方向",
           source: "精编专项·统计术语排雷",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-ab",
+          recognitionCategoryKey: "zlx-concept",
           stem: "2025 年，某省社会消费品零售总额同比增长 6.8%，增速比上年同期回落 1.4 个百分点；全省网上零售额同比增长 12.5%，占社会消费品零售总额的比重为 28.4%，比上年同期提高 1.5 个百分点。\n\n问题：2024 年，该省社会消费品零售总额同比增速与网上零售额占社会消费品零售总额的比重分别为：",
           options: [
             {
               key: "A",
-              text: "8.2%、26.9%",
-              note: "正确！今年增速比去年回落 1.4 个百分点，故去年增速 = 6.8% + 1.4% = 8.2%；今年比重比去年提高 1.5 个百分点，故去年比重 = 28.4% - 1.5% = 26.9%。",
+              text: "5.4%、26.9%",
+              note: "方向算反：误把「回落 1.4 个百分点」当成减法（6.8% - 1.4% = 5.4%），回落说明今年比去年低，去年应更高。",
             },
             {
               key: "B",
-              text: "5.4%、26.9%",
-              note: "方向算反：误把「回落 1.4 个百分点」当成减法（6.8% - 1.4% = 5.4%），回落说明今年比去年低，去年应更高。",
+              text: "8.2%、26.9%",
+              note: "正确！今年增速比去年回落 1.4 个百分点，故去年增速 = 6.8% + 1.4% = 8.2%；今年比重比去年提高 1.5 个百分点，故去年比重 = 28.4% - 1.5% = 26.9%。",
             },
             {
               key: "C",
@@ -891,10 +953,10 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
               note: "混淆百分点与百分比：百分点只能直接做加减，不可按乘除法 6.8% × (1 + 1.4%) 或 28.4% ÷ 1.015 计算。",
             },
           ],
-          answer: "A",
+          answer: "B",
           analysis: [
             "【口径规则】两个百分数作差（如增速变化、比重变化）用「百分点」，回推去年数值时直接加减，严禁乘除。",
-            "【分步计算】① 2024 年社零增速 = 6.8% + 1.4% = 8.2%（今年回落说明去年更高）；② 2024 年网上零售比重 = 28.4% - 1.5% = 26.9%（今年提高说明去年更低）。选 A。",
+            "【分步计算】① 2024 年社零增速 = 6.8% + 1.4% = 8.2%（今年回落说明去年更高）；② 2024 年网上零售比重 = 28.4% - 1.5% = 26.9%（今年提高说明去年更低）。选 B。",
           ],
         }),
         q({
@@ -902,13 +964,13 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           title: "术语专项 2｜降幅收窄 vs 负增速扩大",
           source: "精编专项·统计术语排雷",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-ab",
+          recognitionCategoryKey: "zlx-concept",
           stem: "2025 年，某市商品房销售面积同比下降 8.4%，降幅比上年收窄 2.6 个百分点；房地产开发投资同比增长 -5.2%，增速比上年扩大 1.8 个百分点。\n\n问题：2024 年，该市商品房销售面积同比增速与房地产开发投资同比增速分别为：",
           options: [
             {
               key: "A",
-              text: "-11.0%、-7.0%",
-              note: "正确！销售面积降幅 8.4% 比去年收窄 2.6 个百分点 ⇒ 去年降幅 = 8.4% + 2.6% = 11.0%（即增速 -11.0%）；开发投资增速 -5.2% 比去年扩大 1.8 个百分点（带符号高 1.8 个百分点）⇒ 去年增速 = -5.2% - 1.8% = -7.0%。",
+              text: "-5.8%、-3.4%",
+              note: "两项正负号方向均判断错误。",
             },
             {
               key: "B",
@@ -922,15 +984,15 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
             },
             {
               key: "D",
-              text: "-5.8%、-3.4%",
-              note: "两项正负号方向均判断错误。",
+              text: "-11.0%、-7.0%",
+              note: "正确！销售面积降幅 8.4% 比去年收窄 2.6 个百分点 ⇒ 去年降幅 = 8.4% + 2.6% = 11.0%（即增速 -11.0%）；开发投资增速 -5.2% 比去年扩大 1.8 个百分点（带符号高 1.8 个百分点）⇒ 去年增速 = -5.2% - 1.8% = -7.0%。",
             },
           ],
-          answer: "A",
+          answer: "D",
           analysis: [
             "【红线辨析】「降幅收窄/扩大」看绝对值；「增速/增幅扩大/缩小」看带符号原值！",
             "① 商品房销售面积：今年降幅 8.4% 比去年收窄 2.6 个百分点 ⇒ 去年降幅 8.4% + 2.6% = 11.0%，补回负号得去年增速 -11.0%。",
-            "② 房地产开发投资：今年增速 -5.2% 比去年「增速扩大」1.8 个百分点 ⇒ 今年带符号数值更高（今年 = 去年 + 1.8%），故去年增速 = -5.2% - 1.8% = -7.0%。选 A。",
+            "② 房地产开发投资：今年增速 -5.2% 比去年「增速扩大」1.8 个百分点 ⇒ 今年带符号数值更高（今年 = 去年 + 1.8%），故去年增速 = -5.2% - 1.8% = -7.0%。选 D。",
           ],
         }),
         q({
@@ -938,7 +1000,7 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           title: "术语专项 3｜跨期同环比基期与累计当月比较",
           source: "精编专项·统计术语排雷",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-ab",
+          recognitionCategoryKey: "zlx-concept",
           stem: "2025 年 1–2 月，某省规模以上工业增加值同比增长 7.2%；3 月当月同比增长 9.6%，环比增长 4.1%；1–3 月累计同比增长 8.0%。\n\n问题：求 2025 年 3 月该省规模以上工业增加值的「同比基期」与「环比基期」依次是，且 2025 年 3 月当月同比增速比 1–2 月：",
           options: [
             {
@@ -972,7 +1034,7 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           title: "术语专项 4｜翻番（2ⁿ）与成数复算",
           source: "精编专项·统计术语排雷",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-ab",
+          recognitionCategoryKey: "zlx-concept",
           stem: "2015 年，某高新区高新技术企业营业收入为 120 亿元。到 2025 年末，该高新区营业收入实现在 2015 年基础上「翻两番并再增长二成」。\n\n问题：2025 年末该高新区高新技术企业营业收入为多少亿元？",
           options: [
             {
@@ -1007,18 +1069,18 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
           title: "术语专项 5｜贸易顺差与贡献率 vs 拉动增长",
           source: "精编专项·统计术语排雷",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-x",
+          recognitionCategoryKey: "zlx-concept",
           stem: "2025 年，某市外贸出口 4800 亿元，进口 3200 亿元；2024 年该市外贸出口为 4000 亿元。已知 2025 年机电产品出口比上年增加 320 亿元。\n\n问题：2025 年该市贸易顺差是多少亿元，且机电产品对全市出口增长的贡献率约为：",
           options: [
             {
               key: "A",
-              text: "1600 亿元、40.0%",
-              note: "正确！贸易顺差 = 出口 - 进口 = 4800 - 3200 = 1600 亿元；全市出口总增量 = 4800 - 4000 = 800 亿元，贡献率 = 320 ÷ 800 = 40.0%。",
+              text: "1600 亿元、8.0%",
+              note: "混淆「贡献率」与「拉动增长」：320 ÷ 4000 = 8.0 个百分点是机电产品「拉动」全市出口增长的百分点，贡献率的分母应为总增量 800 亿元。",
             },
             {
               key: "B",
-              text: "1600 亿元、8.0%",
-              note: "混淆「贡献率」与「拉动增长」：320 ÷ 4000 = 8.0 个百分点是机电产品「拉动」全市出口增长的百分点，贡献率的分母应为总增量 800 亿元。",
+              text: "1600 亿元、40.0%",
+              note: "正确！贸易顺差 = 出口 - 进口 = 4800 - 3200 = 1600 亿元；全市出口总增量 = 4800 - 4000 = 800 亿元，贡献率 = 320 ÷ 800 = 40.0%。",
             },
             {
               key: "C",
@@ -1031,10 +1093,67 @@ export const CH1_LESSONS: readonly ZlxLessonPlan[] = [
               note: "误用机电增量 320 除以今年出口总额 4800（≈6.67%），公式分母错误。",
             },
           ],
-          answer: "A",
+          answer: "B",
           analysis: [
             "【概念对比】① 贸易顺差 = 出口额 - 进口额 = 4800 - 3200 = 1600 亿元；",
-            "② 贡献率 = 部分增量 ÷ 整体增量 = 320 ÷ (4800 - 4000) = 320 ÷ 800 = 40.0%（对比：拉动增长 = 部分增量 ÷ 整体基期 = 320 ÷ 4000 = 8.0 个百分点）。选 A。",
+            "② 贡献率 = 部分增量 ÷ 整体增量 = 320 ÷ (4800 - 4000) = 320 ÷ 800 = 40.0%（对比：拉动增长 = 部分增量 ÷ 整体基期 = 320 ÷ 4000 = 8.0 个百分点）。选 B。",
+          ],
+        }),
+        q({
+          id: "zlx-c1-p2-q6",
+          title: "术语专项 6｜累计反推单月与季度口径防坑",
+          source: "精编专项·统计术语排雷",
+          isRealQuestion: false,
+          recognitionCategoryKey: "zlx-concept",
+          stem: "2025 年 1–9 月，某市规上工业总产值累计为 6480 亿元，其中 1–6 月累计 4200 亿元，1–8 月累计 5680 亿元。\n\n问题：2025 年第三季度（7–9 月）该市规上工业总产值与 9 月当月总产值依次为多少亿元？",
+          options: [
+            { key: "A", text: "2280、800", note: "正确！第三季度（7–9 月）= 1–9 月累计 − 1–6 月累计 = 6480 − 4200 = 2280 亿元；9 月当月 = 1–9 月累计 − 1–8 月累计 = 6480 − 5680 = 800 亿元。" },
+            { key: "B", text: "1480、800", note: "错把 1–8 月减 1–6 月（5680 − 4200 = 1480）当成了第三季度，漏掉了 9 月。" },
+            { key: "C", text: "2280、720", note: "把 1–9 月累计直接除以 9（6480 ÷ 9 = 720）算成了月均，而非 9 月当月值。" },
+            { key: "D", text: "2160、800", note: "误将 1–9 月累计除以 3（2160）当成第三季度产值，忽略了各季度并非均等。" },
+          ],
+          answer: "A",
+          analysis: [
+            "【累计拆解口诀】季度量 = 季末累计 − 上季末累计；单月量 = 本月累计 − 上月累计。",
+            "• 第三季度（7–9 月）= 6480 − 4200 = 2280 亿元；9 月当月 = 6480 − 5680 = 800 亿元。选 A。",
+          ],
+        }),
+        q({
+          id: "zlx-c1-p2-q7",
+          title: "术语专项 7｜闰年 2 月（29 天）与平年 2 月（28 天）日均陷阱",
+          source: "精编专项·统计术语排雷",
+          isRealQuestion: false,
+          recognitionCategoryKey: "zlx-concept",
+          stem: "2024 年 2 月，某物流枢纽日均处理包裹 50 万件；2023 年 2 月日均处理包裹 50 万件。\n\n问题：2024 年 2 月该枢纽包裹总处理量比 2023 年 2 月：",
+          options: [
+            { key: "A", text: "持平（增加 0 万件）", note: "掉进闰年天数坑！2024 年能被 4 整除是闰年，2 月有 29 天；2023 年平年 2 月只有 28 天，日均相同但 2024 年多整整 1 天！" },
+            { key: "B", text: "增加 50 万件（增长约 3.6%）", note: "正确！2024 年 2 月（29 天）= 50 × 29 = 1450 万件，2023 年 2 月（28 天）= 50 × 28 = 1400 万件；同比增加 50 万件，增速 = 1 ÷ 28 ≈ +3.57% ≈ 3.6%。" },
+            { key: "C", text: "减少 50 万件（下降约 3.4%）", note: "方向写反：闰年 2 月比平年多 1 天而非少 1 天。" },
+            { key: "D", text: "增加 100 万件（增长约 7.1%）", note: "天数差错算成 2 天（29 − 28 = 1 天）。" },
+          ],
+          answer: "B",
+          analysis: [
+            "【日均必查日历】2020、2024、2028 为闰年，2 月有 29 天（全年 366 天）；平年 2 月 28 天（全年 365 天）。",
+            "• 2024 年 2 月比 2023 年 2 月多 1 天，日均同为 50 万件 ⇒ 总量多 50 万件，增速 = (29 − 28) / 28 = 1 / 28 ≈ 3.6%。选 B。",
+          ],
+        }),
+        q({
+          id: "zlx-c1-p2-q8",
+          title: "术语专项 8｜产销率与营业收入利润率口径辨析",
+          source: "精编专项·统计术语排雷",
+          isRealQuestion: false,
+          recognitionCategoryKey: "zlx-concept",
+          stem: "2025 年，某工业园区完成工业总产值 2500 亿元，工业销售产值 2450 亿元，实现营业收入 2000 亿元，利润总额 160 亿元。\n\n问题：2025 年该园区工业产品产销率与营业收入利润率依次为：",
+          options: [
+            { key: "A", text: "98.0%、6.4%", note: "利润率分母看错：160 ÷ 2500 = 6.4% 误用了总产值作分母，营业收入利润率分母必须是营业收入（2000 亿元）。" },
+            { key: "B", text: "80.0%、8.0%", note: "产销率分子看错：2000 ÷ 2500 = 80.0% 误用了营业收入，产销率 = 工业销售产值 ÷ 工业总产值。" },
+            { key: "C", text: "98.0%、6.5%", note: "利润率分母误用了销售产值（160 ÷ 2450 ≈ 6.5%）。" },
+            { key: "D", text: "98.0%、8.0%", note: "正确！产销率 = 工业销售产值 ÷ 工业总产值 = 2450 ÷ 2500 = 98.0%；营业收入利润率 = 利润总额 ÷ 营业收入 = 160 ÷ 2000 = 8.0%。" },
+          ],
+          answer: "D",
+          analysis: [
+            "【高频工业经济口径】① 产销率 = 工业销售产值 / 工业总产值 = 2450 / 2500 = 98.0%；",
+            "② 营业收入利润率 = 利润总额 / 营业收入 = 160 / 2000 = 8.0%（严禁拿利润去除总产值！）。选 D。",
           ],
         }),
         workedExampleBlock("c1-p2-we1", {

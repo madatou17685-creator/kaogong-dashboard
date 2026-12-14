@@ -20,6 +20,8 @@ export interface ZlxBuildSummary {
   optionNoteCount: number;
   calcInputCount: number;
   stepDrillCount: number;
+  visualLabCount: number;
+  materialHighlightCount: number;
   assetCount: number;
   dryRun: boolean;
 }
@@ -42,6 +44,8 @@ const SKIP_SCAN_KEYS = new Set([
   "markerTone",
   "diagramKind",
   "drillKind",
+  "labKind",
+  "hintTerms",
   "ratio",
   "mediaType",
   "maxWidth",
@@ -87,11 +91,15 @@ function validateLessons(pages: readonly RawPage[]): {
   optionNoteCount: number;
   calcInputCount: number;
   stepDrillCount: number;
+  visualLabCount: number;
+  materialHighlightCount: number;
 } {
   let questionCount = 0;
   let optionNoteCount = 0;
   let calcInputCount = 0;
   let stepDrillCount = 0;
+  let visualLabCount = 0;
+  let materialHighlightCount = 0;
   const pageIds = new Set<string>();
   const chartAssets = listRegisteredChartAssets();
   const usedAssetSrcs = new Set<string>();
@@ -158,6 +166,27 @@ function validateLessons(pages: readonly RawPage[]): {
           throw new Error(
             `${page.id}#${block.id}: calc-input answerValue/tolerance 非法`,
           );
+        }
+      }
+
+      if (isBlockOfType(block, "visual-lab")) {
+        visualLabCount += 1;
+      }
+
+      if (isBlockOfType(block, "material-highlight")) {
+        materialHighlightCount += 1;
+        const markerIds = new Set<string>();
+        for (const para of block.paragraphs) {
+          for (const tok of para.content) {
+            if (tok.markerId) markerIds.add(tok.markerId);
+          }
+        }
+        for (const ctrl of block.controls) {
+          if (!markerIds.has(ctrl.id)) {
+            throw new Error(
+              `${page.id}#${block.id}: material-highlight control.id=${ctrl.id} 未在段落 markerId 中出现`,
+            );
+          }
         }
       }
 
@@ -293,7 +322,14 @@ function validateLessons(pages: readonly RawPage[]): {
     }
   }
 
-  return { questionCount, optionNoteCount, calcInputCount, stepDrillCount };
+  return {
+    questionCount,
+    optionNoteCount,
+    calcInputCount,
+    stepDrillCount,
+    visualLabCount,
+    materialHighlightCount,
+  };
 }
 
 function buildOutline(
@@ -358,8 +394,14 @@ export function buildZiliaofenxiTutorial(options: {
   fetchedAt?: string;
 }): ZlxBuildSummary {
   const pages = ZLX_LESSONS.map((lesson) => lesson.page);
-  const { questionCount, optionNoteCount, calcInputCount, stepDrillCount } =
-    validateLessons(pages);
+  const {
+    questionCount,
+    optionNoteCount,
+    calcInputCount,
+    stepDrillCount,
+    visualLabCount,
+    materialHighlightCount,
+  } = validateLessons(pages);
   const chartAssets = listRegisteredChartAssets();
 
   const outline = buildOutline(questionCount, calcInputCount);
@@ -431,6 +473,8 @@ export function buildZiliaofenxiTutorial(options: {
     optionNoteCount,
     calcInputCount,
     stepDrillCount,
+    visualLabCount,
+    materialHighlightCount,
     assetCount: ZLX_SVG_ASSETS.length + chartAssets.length,
     dryRun,
   };

@@ -73,7 +73,7 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     key: "ziliaofenxi",
     contentDirName: "ziliaofenxi",
     title: "资料分析（花生十三）",
-    subtitle: "资料分析 · 8 章 28 讲 / ABRX·比重·盐水·比较·年均 & 全真题体系",
+    subtitle: "资料分析 · 8 章 30 讲 / ABRX·比重·盐水·比较·年均 & 7 套一拖五实战体系",
     moduleName: "资料分析",
     basePath: "/tutorials/ziliaofenxi",
     sourceLabel:

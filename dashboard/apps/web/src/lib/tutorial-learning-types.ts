@@ -19,6 +19,12 @@ export const TUTORIAL_ERROR_TAGS = [
   "细化漏看",
   "数错/漏数",
   "空间想象",
+  "找数/读图",
+  "时间/单位坑",
+  "公式/题型误判",
+  "估算精度",
+  "方法选慢",
+  "综合分析漏判",
   "粗心",
 ] as const;
 export type TutorialErrorTag = (typeof TUTORIAL_ERROR_TAGS)[number];
@@ -31,6 +37,17 @@ export function getErrorTagsForCourse(
   courseKey: string | "all",
 ): readonly TutorialErrorTag[] {
   if (courseKey === "all") return TUTORIAL_ERROR_TAGS;
+  if (courseKey === "ziliaofenxi") {
+    return [
+      "找数/读图",
+      "时间/单位坑",
+      "公式/题型误判",
+      "估算精度",
+      "方法选慢",
+      "综合分析漏判",
+      "粗心",
+    ];
+  }
   if (courseKey === "tuxing") {
     return ["不会", "大类定偏", "细化漏看", "数错/漏数", "空间想象", "粗心"];
   }

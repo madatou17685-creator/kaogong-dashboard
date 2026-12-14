@@ -1,4 +1,5 @@
 import { ZLX_SVG } from "./assets.ts";
+import { CH8_EXTRA_LESSONS } from "./ch8-sets.ts";
 import {
   cardGridBlock,
   checklistBlock,
@@ -7,6 +8,7 @@ import {
   formulaBlock,
   gridTable,
   headingBlock,
+  materialHighlightBlock,
   mindMapBlock,
   p,
   q,
@@ -268,6 +270,66 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
             "如果四个选项里出现“无法确定/不能推出”类表述，务必回头核查材料是否真的缺少总量或基期条件（例如只给占比增速未给具体值，或未给部分与整体关系）。",
           ],
         ),
+        materialHighlightBlock("zlx-c8-p1-mh-traps", {
+          title: "综合分析实战扫雷示范：一段材料藏着哪 4 类高频陷阱？（点击按钮联动排查）",
+          paragraphs: [
+            {
+              id: "zlx-c8-mh-p1",
+              content: [
+                { text: "【模拟综合片段】" },
+                { text: "2025 年 1–11 月", markerId: "m1", markerTone: "blue", style: "highlight-blue" },
+                { text: "，某省" },
+                { text: "规模以上数字经济企业", markerId: "m2", markerTone: "green", style: "highlight-green" },
+                { text: "实现营业收入 24000 亿元，同比增长 10.2%；其中数字内容与电商平台营收 3600 亿元，同比" },
+                { text: "下降 10.0%", markerId: "m3", markerTone: "rose", style: "highlight-rose" },
+                { text: "（降幅比上年同期收窄 2.5 个百分点）。" },
+              ],
+            },
+            {
+              id: "zlx-c8-mh-p2",
+              content: [
+                { text: "同期，全省出口货物总重量 4800 " },
+                { text: "万吨", markerId: "m4", markerTone: "amber", style: "highlight-yellow" },
+                { text: "，出口总额 1920 " },
+                { text: "亿元", markerId: "m4", markerTone: "amber", style: "highlight-yellow" },
+                { text: "；若选项问「2025 年" },
+                { text: "全年", markerId: "m1", markerTone: "blue", style: "highlight-blue" },
+                { text: "」「全省" },
+                { text: "全部", markerId: "m2", markerTone: "green", style: "highlight-green" },
+                { text: "数字经济企业」「降幅" },
+                { text: "扩大", markerId: "m3", markerTone: "rose", style: "highlight-rose" },
+                { text: "」或「平均每公斤出口额 40 元」，均需瞬间亮起红灯！" },
+              ],
+            },
+          ],
+          controls: [
+            {
+              id: "m1",
+              label: "① 时间口径陷阱",
+              tone: "blue",
+              text: "材料只给「1–11 月」累计，选项若偷换成「全年」或「11 月当月」且无 1–10 月数据，直接判无法推出或错误。",
+            },
+            {
+              id: "m2",
+              label: "② 统计主体偷换",
+              tone: "green",
+              text: "「规模以上企业」≠「全部企业」，「核心产业」≠「全行业」；综合分析题每读一项先核对定语是否被悄悄删改。",
+            },
+            {
+              id: "m3",
+              label: "③ 负增速与降幅方向",
+              tone: "rose",
+              text: "同比下降 10.0% 且「降幅比上年收窄 2.5 个百分点」⇒ 上年降幅为 12.5%（即上年同比增速 -12.5%），切勿误算成 -7.5%！",
+            },
+            {
+              id: "m4",
+              label: "④ 单位换算量级坑",
+              tone: "amber",
+              text: "1920 亿元 ÷ 4800 万吨 = 4000 元/吨 = 4 元/公斤（1 吨 = 1000 公斤），选项写 40 元/公斤是经典的 10 倍量级陷阱！",
+            },
+          ],
+          footer: "【排查口诀】做第 5 题（综合分析）时，先用这 4 把雷达 3 秒扫一遍 D/C/B/A 的定语、时间、符号和单位，常常不用动笔就能秒杀 2 个干扰项。",
+        }),
 
         // -------------------------------------------------------------------
         // 三、全课思维导图总复盘（3 张核心导图，完整收录 27 新版全套复盘导图）
@@ -935,14 +997,14 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
           materialGroup: c8Set1Group(1),
           stem: "2. 2025 年，该省数字经济核心产业增加值占全省地区生产总值（GDP）的比重比上年同期：",
           options: [
-            { key: "A", text: "上升约 1.25 个百分点", note: "正确！现期比重 = 16800 ÷ 84000 = 20.0%；基期比重 = 15000 ÷ 80000 = 18.75%（或套公式 20% × (12% - 5%) ÷ 1.12 = 1.25 个百分点），上升 1.25 个百分点。" },
+            { key: "A", text: "上升约 7.00 个百分点", note: "直接把增速差 a - b = 12% - 5% = 7 个百分点当成了比重差。" },
             { key: "B", text: "下降约 1.25 个百分点", note: "方向判断相反：部分增速 a = 12.0% > 整体增速 b = 5.0%，比重必上升。" },
             { key: "C", text: "上升约 1.40 个百分点", note: "漏除 (1 + a) 陷阱：直接算 20.0% × (12.0% - 5.0%) = 1.40 个百分点。" },
-            { key: "D", text: "上升约 7.00 个百分点", note: "直接把增速差 a - b = 12% - 5% = 7 个百分点当成了比重差。" },
+            { key: "D", text: "上升约 1.25 个百分点", note: "正确！现期比重 = 16800 ÷ 84000 = 20.0%；基期比重 = 15000 ÷ 80000 = 18.75%（或套公式 20% × (12% - 5%) ÷ 1.12 = 1.25 个百分点），上升 1.25 个百分点。" },
           ],
-          answer: "A",
+          answer: "D",
           analysis: [
-            "【三步走秒杀】① 方向：a = 12.0% > b = 5.0% ⇒ 上升（排 B）；② 算现期比重 16800 / 84000 = 20.0%；③ 套比重差公式 20.0% × (12.0% - 5.0%) / (1 + 12.0%) = 1.40% / 1.12 = 1.25 个百分点（或复用第 1 题基期 15000 与基期 GDP 84000/1.05 = 80000，20.0% - 18.75% = 1.25 个百分点）。选 A。",
+            "【三步走秒杀】① 方向：a = 12.0% > b = 5.0% ⇒ 上升（排 B）；② 算现期比重 16800 / 84000 = 20.0%；③ 套比重差公式 20.0% × (12.0% - 5.0%) / (1 + 12.0%) = 1.40% / 1.12 = 1.25 个百分点（或复用第 1 题基期 15000 与基期 GDP 84000/1.05 = 80000，20.0% - 18.75% = 1.25 个百分点）。选 D。",
           ],
         }),
         q({
@@ -974,19 +1036,19 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
           materialGroup: c8Set1Group(3),
           stem: "4. 表中四个细分领域 2025 年营业收入合计比上年增长了多少亿元，且其中同比增量并列最高的是哪两个领域？",
           options: [
-            { key: "A", text: "2000 亿元；软件与信息技术服务、集成电路与电子信息制造", note: "正确！四领域增量依次为：软件 +900、AI 云计算 +600、集成电路 +900、数字内容 -400；总增量 = 900 + 600 + 900 - 400 = 2000 亿元，软件与集成电路并列最高。" },
+            { key: "A", text: "2000 亿元；人工智能与云计算、软件与信息技术服务", note: "集成电路增量为 9900÷11 = 900 亿元，高于 AI 云计算的 3600÷6 = 600 亿元。" },
             { key: "B", text: "2800 亿元；软件与信息技术服务、数字内容与电商平台", note: "把数字内容负增长 -400 亿元误按正数 +400 亿元相加。" },
-            { key: "C", text: "2000 亿元；人工智能与云计算、软件与信息技术服务", note: "集成电路增量为 9900÷11 = 900 亿元，高于 AI 云计算的 3600÷6 = 600 亿元。" },
+            { key: "C", text: "2000 亿元；软件与信息技术服务、集成电路与电子信息制造", note: "正确！四领域增量依次为：软件 +900、AI 云计算 +600、集成电路 +900、数字内容 -400；总增量 = 900 + 600 + 900 - 400 = 2000 亿元，软件与集成电路并列最高。" },
             { key: "D", text: "2400 亿元；集成电路与电子信息制造、人工智能与云计算", note: "求和时漏减了数字内容与电商平台的减少量 400 亿元。" },
           ],
-          answer: "A",
+          answer: "C",
           analysis: [
             "【415 份数法秒出四项增量】",
             "• 软件（+15%，近似或精确凑 1.15）：6900 ÷ 1.15 × 0.15 = 6000 × 0.15 = +900 亿元；",
             "• AI 云计算（+20% = 1/5）：3600 ÷ 6 = +600 亿元；",
             "• 集成电路（+10% = 1/10）：9900 ÷ 11 = +900 亿元；",
             "• 数字内容（-10% = -1/10）：-3600 ÷ 9 = -400 亿元。",
-            "【汇总】总增量 = 900 + 600 + 900 - 400 = 2000 亿元（同时记住四领域基期之和 = 24000 - 2000 = 22000 亿元，供第 5 题直接复用！），并列最高为软件与集成电路，选 A。",
+            "【汇总】总增量 = 900 + 600 + 900 - 400 = 2000 亿元（同时记住四领域基期之和 = 24000 - 2000 = 22000 亿元，供第 5 题直接复用！），并列最高为软件与集成电路，选 C。",
           ],
         }),
         q({
@@ -994,7 +1056,7 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
           title: "成套一·第 5 题｜综合分析（逆序 C/D + 复用前题）",
           source: "精编实战·综合分析成套一",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-prop",
+          recognitionCategoryKey: "zlx-synthesis",
           materialGroup: c8Set1Group(4),
           stem: "5. 能够从上述资料中推出的是：",
           options: [
@@ -1129,7 +1191,7 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
           title: "成套二·第 5 题｜综合分析选非题（逆序排雷 + 复用前题）",
           source: "精编实战·综合分析成套二",
           isRealQuestion: false,
-          recognitionCategoryKey: "zlx-ab",
+          recognitionCategoryKey: "zlx-synthesis",
           materialGroup: c8Set2Group(4),
           stem: "5. 以下说法不能从上述资料中推出的是：",
           options: [
@@ -1195,20 +1257,21 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
         ),
         ctaNextLesson(
           "zlx-c8-p1-cta",
-          "全课复盘闭环：定点二刷与速算肌肉记忆",
-          "资料分析冲上 90% 正确率的关键，在于把「除法转换」练成肌肉记忆、把「三大复盘导图」练成 10 秒题型反射。建议优先回炉 2.4 除法转换核心，或从第一章开启整课二刷。",
+          "进入进阶成套实战营：8.2 与 8.3（再刷 4 套限时一拖五）",
+          "综合分析是资料分析最容易丢分的阵地。继续进入 8.2（累计拆单月 + 双轴顺差）与 8.3（堆积图联动 + 区域综合），打满 6 套全真限时成套实战！",
           [
             {
-              label: "回炉核心：2.4 除法转换三件套",
-              targetPageId: "zlx-c2-p4",
+              label: "进入 8.2 成套实战进阶（成套三 & 四）",
+              targetPageId: "zlx-c8-p2",
             },
             {
-              label: "从头二刷：1.1 速读材料与高频术语",
-              targetPageId: "zlx-c1-p1",
+              label: "直达 8.3 成套实战冲刺（成套五 & 六）",
+              targetPageId: "zlx-c8-p3",
             },
           ],
         ),
       ],
     },
   },
+  ...CH8_EXTRA_LESSONS,
 ];

@@ -14,6 +14,7 @@ import type {
   RawFormulaBlock,
   RawKeyPointBlock,
   RawMaterialGroup,
+  RawMaterialHighlightBlock,
   RawMedia,
   RawMediaBlock,
   RawMindMapBlock,
@@ -22,22 +23,67 @@ import type {
   RawProseBlock,
   RawRichParagraph,
   RawRichParagraphs,
+  RawRichToken,
   RawSectionHeadingBlock,
   RawStepDrillBlock,
   RawStepDrillStep,
   RawTableBlock,
   RawTableCell,
   RawTableData,
+  RawVisualLabBlock,
   RawWorkedExampleBlock,
   RawWorkedExampleVisual,
+  VisualLabKind,
 } from "../raw-types.ts";
 
+const RICH_INLINE_RE =
+  /(【[^】]{1,20}】|「[^」]{1,24}」|^(?:第[一二三四五六七八九十\d]+步|结论|核心|口诀|避坑|红线|提示|速算|思路|判断|计算|验证|判型|拆解|定位|对照)[：:])/gu;
+
+function styleForInlineSegment(seg: string): string | undefined {
+  if (seg.startsWith("【") && seg.endsWith("】")) {
+    if (/红线|坑|陷阱|误区|易错|注意|严禁|禁止|雷区/u.test(seg)) {
+      return "concept-rose";
+    }
+    if (/口诀|核心|公式|定理|速算|结论|原则|秒杀|真谛/u.test(seg)) {
+      return "concept-blue";
+    }
+    if (/技巧|策略|提速|检验|验证|适用|触发|实战/u.test(seg)) {
+      return "concept-green";
+    }
+    return "strong";
+  }
+  if (seg.startsWith("「") && seg.endsWith("」")) {
+    return "strong";
+  }
+  if (/^(?:避坑|红线)[：:]/u.test(seg)) {
+    return "highlight-rose";
+  }
+  return "strong";
+}
+
 export function p(text: string): RawRichParagraph {
-  return [{ text }];
+  if (!text) return [{ text: "" }];
+  const tokens: RawRichToken[] = [];
+  let lastIndex = 0;
+  RICH_INLINE_RE.lastIndex = 0;
+  for (const match of text.matchAll(RICH_INLINE_RE)) {
+    const start = match.index ?? 0;
+    const seg = match[0];
+    if (start > lastIndex) {
+      tokens.push({ text: text.slice(lastIndex, start) });
+    }
+    const style = styleForInlineSegment(seg);
+    tokens.push(style ? { text: seg, style } : { text: seg });
+    lastIndex = start + seg.length;
+  }
+  if (lastIndex < text.length) {
+    tokens.push({ text: text.slice(lastIndex) });
+  }
+  return tokens.length > 0 ? tokens : [{ text }];
 }
 
 export function ps(...lines: string[]): RawRichParagraphs {
-  return lines.map((line) => [{ text: line }]);
+  return lines.map((line) => p(line));
 }
 
 export interface ZlxOptionSpec {
@@ -56,10 +102,217 @@ export interface QuestionSpec {
   stemTable?: RawTableData;
   stemMedia?: RawMedia;
   materialGroup?: RawMaterialGroup;
+  stemHints?: readonly string[];
   recognitionCategoryKey?: string;
   options: ZlxOptionSpec[];
   answer: "A" | "B" | "C" | "D";
   analysis: string | string[];
+}
+
+const DOMAIN_HINT_TERMS: readonly string[] = [
+  "同比增长",
+  "同比下降",
+  "同比增加",
+  "同比减少",
+  "环比增长",
+  "环比下降",
+  "环比",
+  "百分点",
+  "降幅收窄",
+  "降幅扩大",
+  "增幅扩大",
+  "增幅回落",
+  "比重",
+  "占比",
+  "平均每",
+  "平均值",
+  "平均数",
+  "贸易顺差",
+  "贸易逆差",
+  "顺差",
+  "逆差",
+  "产销率",
+  "利润率",
+  "贡献率",
+  "拉动",
+  "年均增长",
+  "年均增速",
+  "翻两番",
+  "翻一番",
+  "日均",
+  "累计",
+  "当月",
+  "不能推出",
+  "能够推出",
+  "正确的是",
+  "错误的是",
+  "不正确",
+  "多几倍",
+  "增长了几倍",
+  "超过",
+  "不低于",
+];
+
+const NUM_DATE_HINT_RE =
+  /-?\d+(?:\.\d+)?%|\d{4}\s*年(?:\s*\d{1,2}\s*[—–\-~]\s*\d{1,2}\s*月|\s*[第前]?[一二三四1-4]季度|\s*\d{1,2}\s*月)?|\d+\.\d+|\d{3,}/gu;
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+}
+
+function isNumericHint(term: string): boolean {
+  return /^[\d.-]/u.test(term);
+}
+
+function buildHintMatchRegex(term: string, global = false): RegExp {
+  const escaped = escapeRegex(term);
+  const flags = global ? "gu" : "u";
+  if (isNumericHint(term)) {
+    const tailGuard = term.endsWith("%") ? "" : "(?![\\d.%])";
+    return new RegExp(`(?<![\\d.-])${escaped}${tailGuard}`, flags);
+  }
+  return new RegExp(escaped, flags);
+}
+
+function flattenTableText(table?: RawTableData): string {
+  if (!table) return "";
+  const parts: string[] = [];
+  if (table.title) {
+    parts.push(flattenRichOrString(table.title));
+  }
+  if (typeof table.note === "string") {
+    parts.push(table.note);
+  }
+  if (Array.isArray(table.columns)) {
+    parts.push(...table.columns);
+  }
+  if (Array.isArray(table.rows)) {
+    for (const row of table.rows) {
+      for (const cell of row) {
+        if (typeof cell === "string") {
+          parts.push(cell);
+        } else if (cell && typeof cell === "object" && "text" in cell) {
+          parts.push(String(cell.text ?? ""));
+        }
+      }
+    }
+  }
+  return parts.join(" ");
+}
+
+function flattenRichOrString(val?: string | RawRichParagraph): string {
+  if (!val) return "";
+  if (typeof val === "string") return val;
+  return val.map((t) => t.text).join("");
+}
+
+function extractAutoHintTerms(
+  spec: QuestionSpec,
+  analysisLines: readonly string[],
+): string[] {
+  const sourceText = [
+    spec.stem,
+    flattenTableText(spec.stemTable),
+    flattenRichOrString(spec.materialGroup?.stem),
+    flattenTableText(spec.materialGroup?.stemTable),
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const analysisText = analysisLines.join("\n");
+
+  const explicit = (spec.stemHints ?? [])
+    .map((h) => h.trim())
+    .filter((h) => h.length > 0);
+
+  const numericCandidates = new Set<string>();
+  for (const m of sourceText.matchAll(NUM_DATE_HINT_RE)) {
+    const tok = m[0].trim();
+    if (tok.length < 3) continue;
+    // Skip bare 4-digit years like "2024" unless followed by 年 or paired; avoid over-highlighting years alone if we have richer numbers
+    if (/^\d{4}$/u.test(tok) && sourceText.includes(`${tok} 年`)) continue;
+    if (buildHintMatchRegex(tok).test(analysisText)) {
+      numericCandidates.add(tok);
+    }
+  }
+
+  const domainCandidates: string[] = [];
+  for (const term of DOMAIN_HINT_TERMS) {
+    if (sourceText.includes(term) && analysisText.includes(term)) {
+      domainCandidates.push(term);
+    }
+  }
+
+  // Prefer percentages & decimals & longer specific tokens first
+  const sortedNumeric = [...numericCandidates].sort((a, b) => {
+    const score = (s: string) =>
+      (s.includes("%") ? 4 : 0) +
+      (s.includes(".") ? 3 : 0) +
+      (s.includes("年") ? 1 : 2) +
+      s.length * 0.1;
+    return score(b) - score(a);
+  });
+
+  // Remove terms that are strict substrings of an already-chosen term
+  const selected: string[] = [];
+  const tryAdd = (term: string, limit: number) => {
+    if (selected.length >= limit) return;
+    if (selected.some((existing) => existing === term || existing.includes(term))) {
+      return;
+    }
+    // If new term strictly contains an existing numeric term, replace it
+    const idx = selected.findIndex((existing) => term.includes(existing));
+    if (idx !== -1) {
+      selected[idx] = term;
+      return;
+    }
+    selected.push(term);
+  };
+
+  for (const term of explicit) tryAdd(term, 8);
+  for (const term of sortedNumeric) tryAdd(term, 5);
+  for (const term of domainCandidates) tryAdd(term, 6);
+
+  return selected;
+}
+
+function tokenizeAnalysisLineWithHints(
+  line: string,
+  hints: readonly string[],
+): RawRichParagraph {
+  if (hints.length === 0) return p(line);
+  const sorted = [...hints].sort((a, b) => b.length - a.length);
+  // Find all non-overlapping matches with numeric boundary safety
+  const matches: Array<{ start: number; end: number; term: string }> = [];
+  for (const term of sorted) {
+    const re = buildHintMatchRegex(term, true);
+    for (const m of line.matchAll(re)) {
+      const start = m.index ?? 0;
+      const end = start + m[0].length;
+      if (
+        !matches.some(
+          (existing) => !(end <= existing.start || start >= existing.end),
+        )
+      ) {
+        matches.push({ start, end, term: m[0] });
+      }
+    }
+  }
+  if (matches.length === 0) return p(line);
+  matches.sort((a, b) => a.start - b.start);
+
+  const tokens: RawRichToken[] = [];
+  let cursor = 0;
+  for (const m of matches) {
+    if (m.start > cursor) {
+      tokens.push(...p(line.slice(cursor, m.start)));
+    }
+    tokens.push({ text: m.term, style: "highlight", hintTerms: [m.term] });
+    cursor = m.end;
+  }
+  if (cursor < line.length) {
+    tokens.push(...p(line.slice(cursor)));
+  }
+  return tokens.length > 0 ? tokens : p(line);
 }
 
 function extractYear(source: string): number | undefined {
@@ -67,22 +320,52 @@ function extractYear(source: string): number | undefined {
   return m ? Number(m[1]) : undefined;
 }
 
+function normalizeSourceSpacing(source: string): string {
+  return source.replace(/(\d{4})年/gu, "$1 年");
+}
+
+function deriveExamTag(
+  source: string,
+  isRealQuestion: boolean,
+): { examTag: string; examTagLabel: string } | null {
+  if (!isRealQuestion) return null;
+  if (/国考/u.test(source)) {
+    return { examTag: "guokao", examTagLabel: "国考真题" };
+  }
+  if (/联考/u.test(source)) {
+    return { examTag: "liankao", examTagLabel: "联考真题" };
+  }
+  if (/江苏/u.test(source)) {
+    return { examTag: "jiangsu", examTagLabel: "江苏真题" };
+  }
+  if (/广东|深圳|广州/u.test(source)) {
+    return { examTag: "guangdong", examTagLabel: "广东真题" };
+  }
+  return null;
+}
+
 export function q(spec: QuestionSpec): RawExampleRevealBlock {
   const analysisLines = Array.isArray(spec.analysis)
     ? spec.analysis
     : spec.analysis.split(/\n+/).filter((line) => line.trim().length > 0);
-  const examYear = extractYear(spec.source);
+  const source = normalizeSourceSpacing(spec.source);
+  const isRealQuestion = spec.isRealQuestion ?? true;
+  const examYear = extractYear(source);
+  const derivedTag = deriveExamTag(source, isRealQuestion);
+  const hints = extractAutoHintTerms(spec, analysisLines);
   return {
     id: spec.id,
     type: "example-reveal",
     title: spec.title,
-    source: spec.source,
-    isRealQuestion: spec.isRealQuestion ?? true,
+    source,
+    isRealQuestion,
+    ...(derivedTag ?? {}),
     ...(examYear !== undefined ? { examYear } : {}),
-    stem: spec.stem,
+    stem: hints.length > 0 ? [{ text: spec.stem }] : spec.stem,
     ...(spec.stemTable ? { stemTable: spec.stemTable } : {}),
     ...(spec.stemMedia ? { stemMedia: spec.stemMedia } : {}),
     ...(spec.materialGroup ? { materialGroup: spec.materialGroup } : {}),
+    ...(hints.length > 0 ? { hintTerms: { stem: hints } } : {}),
     ...(spec.recognitionCategoryKey
       ? { recognitionCategoryKey: spec.recognitionCategoryKey }
       : {}),
@@ -94,7 +377,9 @@ export function q(spec: QuestionSpec): RawExampleRevealBlock {
       noteTone: opt.key === spec.answer ? "positive" : "negative",
     })),
     answer: spec.answer,
-    analysis: analysisLines.map((line) => [{ text: line }]),
+    analysis: analysisLines.map((line) =>
+      tokenizeAnalysisLineWithHints(line, hints),
+    ),
   };
 }
 
@@ -561,7 +846,7 @@ export function suansuanCtaBlock(
         cohort: "mixed",
         type: d.type ?? "assume",
         count: String(d.count ?? 10),
-        seed: "zlx",
+        seed: "random",
       });
       return {
         label: d.label,
@@ -646,6 +931,51 @@ export function createSvgAsset(
       maxWidth,
       mediaType: "image/svg+xml",
     },
+  };
+}
+
+export function visualLabBlock(
+  id: string,
+  labKind: VisualLabKind,
+  title?: string,
+): RawVisualLabBlock {
+  return {
+    id,
+    type: "visual-lab",
+    labKind,
+    ...(title ? { title } : {}),
+  };
+}
+
+export function materialHighlightBlock(
+  id: string,
+  spec: {
+    title: string;
+    paragraphs: ReadonlyArray<{ id: string; content: RawRichToken[] }>;
+    controls: ReadonlyArray<{
+      id: string;
+      label: string;
+      tone: "blue" | "green" | "amber" | "rose";
+      text: string;
+    }>;
+    footer?: string;
+  },
+): RawMaterialHighlightBlock {
+  return {
+    id,
+    type: "material-highlight",
+    title: spec.title,
+    paragraphs: spec.paragraphs.map((para) => ({
+      id: para.id,
+      content: para.content,
+    })),
+    controls: spec.controls.map((ctrl) => ({
+      id: ctrl.id,
+      label: ctrl.label,
+      tone: ctrl.tone,
+      content: p(ctrl.text),
+    })),
+    ...(spec.footer ? { footer: p(spec.footer) } : {}),
   };
 }
 

@@ -88,6 +88,7 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
   readonly RecognitionCategory[]
 > = {
   ziliaofenxi: [
+    { key: "zlx-concept", label: "概念术语与统计口径", hint: "百分点/降幅收窄/翻番/顺差/贡献率/拉动增长与时间口径排雷" },
     { key: "zlx-speedcalc", label: "速算策略与误差控制", hint: "尾数/高位叠加、小分互换、拆分放缩、化除为乘、假设分配与 415 份数法" },
     { key: "zlx-ab", label: "AB 类：基期与现期/后期", hint: "一般基期、间隔基期、基期和差、假设增量/增速/实际增速求后期" },
     { key: "zlx-x", label: "X 类：增长量与增量比较", hint: "一般增长量、两期增量比、总增量求和、大大则大与追及问题" },
@@ -96,6 +97,7 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "zlx-salt", label: "盐水类：混合增长率与混合思维", hint: "三排序、已知三 R 求量之比、已知二 R 与量之比求第三 R" },
     { key: "zlx-compare", label: "比较类：比值与替代比较", hint: "趋势法/双线法/王者荣耀/差分/基准线，以及五大高频替代比较" },
     { key: "zlx-avg-cagr", label: "平均·倍数与年均类", hint: "现期/基期平均数与倍数、基期环比、年均增量前推与年均增速格尺法" },
+    { key: "zlx-synthesis", label: "综合分析与材料定位", hint: "一拖五第 5 题逆序排查 C/D、先定性后精算与复用前题结果" },
   ],
   yanyu: [
     { key: "yy-center", label: "中心理解（找重点与脉络）", hint: "总分/分总结构、主体词与主旨句同义替换" },
@@ -241,6 +243,9 @@ export function resolveRecognitionCategory(input: {
 
   switch (courseKey) {
     case "ziliaofenxi": {
+      if (lessonId === "zlx-c1-p2") return findCategory(courseKey, "zlx-concept");
+      if (lessonId.startsWith("zlx-c8-") || ch.includes("综合分析"))
+        return findCategory(courseKey, "zlx-synthesis");
       if (lessonId.startsWith("zlx-c2-") || ch.includes("速算"))
         return findCategory(courseKey, "zlx-speedcalc");
       if (lessonId === "zlx-c3-p3" || lessonId === "zlx-c6-p2")

@@ -677,6 +677,7 @@ export function PracticeHub({
         onChangeFavoritesOnly={setFavoritesOnly}
         enableTimer={enableTimer}
         onChangeEnableTimer={setEnableTimer}
+        availableExamTags={availableExamTags}
         primaryExamTagMeta={primaryExamTagMeta}
         examScope={examScope}
         onChangeExamScope={setExamScope}

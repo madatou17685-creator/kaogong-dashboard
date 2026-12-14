@@ -20,6 +20,7 @@ import {
   suansuanCtaBlock,
   tableBlock,
   tipBlock,
+  visualLabBlock,
   warningBlock,
   workedExampleBlock,
   type ZlxLessonPlan,
@@ -64,7 +65,7 @@ const LESSON_C2_P1: ZlxLessonPlan = {
         { id: "nav-c2-p1-map", label: "第二章速算总览", targetBlockId: "c2-p1-mindmap" },
         { id: "nav-c2-p1-tail", label: "2.1.1 尾数法", targetBlockId: "c2-p1-h1" },
         { id: "nav-c2-p1-high", label: "2.1.2 高位叠加", targetBlockId: "c2-p1-h2" },
-        { id: "nav-c2-p1-drill", label: "加减法速算实战", targetBlockId: "c2-p1-h3" },
+        { id: "nav-c2-p1-drill", label: "2.1.3 加减法母题精讲", targetBlockId: "c2-p1-h3" },
       ],
     },
     blocks: [
@@ -338,7 +339,7 @@ const LESSON_C2_P1: ZlxLessonPlan = {
         ],
       }),
 
-      headingBlock("c2-p1-h3", "加减法速算实战练", "动手演练尾数法与高位叠加，建立“先定方法再动笔”的肌肉记忆"),
+      headingBlock("c2-p1-h3", "2.1.3 尾数与高位叠加母题精讲", "把尾数法与高位叠加放进真实选项，建立“先定方法再动笔”的肌肉记忆"),
       calcInputBlock("c2-p1-calc1", {
         title: "加减热身 1（尾数法精确求和）",
         prompt: "计算精确和：14286 + 21543 + 9874 + 13629 = ？",
@@ -450,8 +451,9 @@ const LESSON_C2_P2: ZlxLessonPlan = {
       title: "本节导航",
       items: [
         { id: "nav-c2-p2-frac", label: "2.2.1 小分互换与百化分表", targetBlockId: "c2-p2-h1" },
+        { id: "nav-c2-p2-lab", label: "互动教具：百化分闪卡器", targetBlockId: "c2-p2-lab-frac" },
         { id: "nav-c2-p2-split", label: "2.2.2 乘法拆分与包子法", targetBlockId: "c2-p2-h2" },
-        { id: "nav-c2-p2-exam", label: "真题精讲（例题6–7）", targetBlockId: "c2-p2-h3" },
+        { id: "nav-c2-p2-exam", label: "2.2.3 乘法速算母题精讲", targetBlockId: "c2-p2-h3" },
       ],
     },
     blocks: [
@@ -482,6 +484,11 @@ const LESSON_C2_P2: ZlxLessonPlan = {
         "3/8 = 37.5%，5/8 = 62.5%，7/8 = 87.5%（12.5% 的奇数倍）；",
         "2/3 ≈ 66.7%，3/4 = 75%，5/6 ≈ 83.3%（可转化为 1 - 1/n 倒减，更好算）。",
       ]),
+      visualLabBlock(
+        "c2-p2-lab-frac",
+        "zlx-fraction-cards",
+        "互动教具 · 百化分 & 415 份数法闪卡速记器",
+      ),
 
       calcInputBlock("c2-p2-calc1", {
         title: "【练习1-1】小分互换（1/4）",
@@ -587,7 +594,7 @@ const LESSON_C2_P2: ZlxLessonPlan = {
         source: "讲义【练习2】",
       }),
 
-      headingBlock("c2-p2-h3", "真题精讲（例题6–例题7）", "把拆分与定界思维放进省考真题"),
+      headingBlock("c2-p2-h3", "2.2.3 乘法拆分与定界母题精讲", "把小分互换、包子拆分与定界思维放进省考真题"),
       q({
         id: "zlx-c2-q6",
         title: "例题6 · 80% 封顶秒判（不用硬乘 78.68%）",
@@ -727,6 +734,7 @@ const LESSON_C2_P3: ZlxLessonPlan = {
         { id: "nav-c2-p3-split", label: "2.3.1 拆分法", targetBlockId: "c2-p3-h1" },
         { id: "nav-c2-p3-scale", label: "2.3.2 等比放缩", targetBlockId: "c2-p3-h2" },
         { id: "nav-c2-p3-xp", label: "小P外挂：误差观与放缩边界", targetBlockId: "c2-p3-xp-acc" },
+        { id: "nav-c2-p3-lab", label: "互动教具：截位放缩红绿灯", targetBlockId: "c2-p3-lab-round" },
         { id: "nav-c2-p3-drill", label: "方法选择与误差判定演练", targetBlockId: "c2-p3-stepdrill" },
       ],
     },
@@ -937,6 +945,12 @@ const LESSON_C2_P3: ZlxLessonPlan = {
         ],
       ),
 
+      visualLabBlock(
+        "c2-p3-lab-round",
+        "zlx-rounding-lab",
+        "互动教具 · 截位有效位 & 误差方向红绿灯实验室",
+      ),
+
       stepDrillBlock("c2-p3-stepdrill", {
         title: "方法选择与误差方向实战演练（4 关）",
         intro: [
@@ -1109,8 +1123,9 @@ const LESSON_C2_P4: ZlxLessonPlan = {
       items: [
         { id: "nav-c2-p4-mul", label: "2.4.1 化除为乘", targetBlockId: "c2-p4-h1" },
         { id: "nav-c2-p4-assume", label: "2.4.2 假设分配", targetBlockId: "c2-p4-h2" },
+        { id: "nav-c2-p4-lab", label: "互动教具：假设分配沙盒", targetBlockId: "c2-p4-lab-assume" },
         { id: "nav-c2-p4-415", label: "2.4.3 415 份数法", targetBlockId: "c2-p4-h3" },
-        { id: "nav-c2-p4-cmp", label: "三种方法怎么选", targetBlockId: "c2-p4-cmp-table" },
+        { id: "nav-c2-p4-cmp", label: "三种方法怎么选 + 微练", targetBlockId: "c2-p4-cmp-table" },
       ],
     },
     blocks: [
@@ -1187,6 +1202,11 @@ const LESSON_C2_P4: ZlxLessonPlan = {
         "操作两步走：第一步，给基期分一个好口算的整百数 A₁，立刻乘出对应的增长量 X₁ = A₁ × R，算出余数 B' = B - A₁ - X₁；第二步，把余数 B' 按同样比例分出 A₂ 与 X₂（口算时用 5%、10%、20% 上下浮动估 X₂，再用 A₂ = B' - X₂ 倒减），最后汇总 A = A₁ + A₂，X = X₁ + X₂！",
       ]),
       mediaBlock("c2-p4-svg-assume", ZLX_SVG.assumeAssign, "假设分配标准拆解树示意图"),
+      visualLabBlock(
+        "c2-p4-lab-assume",
+        "zlx-assume-assign",
+        "互动教具 · 假设分配分步拆解交互沙盒",
+      ),
       tipBlock("c2-p4-tip-assume", "假设分配三大实战细节（手写笔记精华）", [
         "余数可以是负数！例如 B = 853、R = 8.4%，先抓整百 A₁ = 800（比 700 更近），得 X₁ = 67，余数 B' = 853 - 867 = -14；继续把 -14 拆成 A₂ = -13、X₂ = -1，汇总 A = 787、X = 66，一步比抓 700 少算一半！",
         "R 为负（如 -3.4%、-4.2%）时，A 与 B 同号但 X 为负，余数分拆极易看错符号，因此 R ∈ [-10%, 0%] 强烈建议切回化除为乘！",
@@ -1431,6 +1451,66 @@ const LESSON_C2_P4: ZlxLessonPlan = {
         "三种除法转换怎么选？（|r| 区间与触发条件总览）",
       ),
 
+      stepDrillBlock("c2-p4-drill-method", {
+        title: "2.4.4 除法转换 10 秒选招微练（4 关：化除为乘 vs 假设分配 vs 415）",
+        intro: [
+          "同样是求基期 A 或增长量 X，选错工具耗时翻倍！练熟「先看正负 → 再看是否贴近 1/n → 否则假设分配」的肌肉反射。",
+        ],
+        steps: [
+          {
+            prompt: "第 1 关：现期 B = 4832，增长率 R = -6.2%，求同比减少量 |X|。哪种方法最稳最快？",
+            options: [
+              { key: "A", text: "化除为乘：r' = 6.2% + 0.38% ≈ 6.6%，直接算 4832 × 6.6%", note: "正确！负增长在 [-10%, 0%] 区间内，化除为乘（加 r²）误差极低且不易搞错减号。" },
+              { key: "B", text: "假设分配：抓整百基期 5000 往回扣", note: "负增长用假设分配容易把符号算反，不如化除为乘稳快。" },
+              { key: "C", text: "415 份数法：按 1/16 = 6.25% 算 4832 ÷ 15", note: "虽然也可算（4832÷15≈322），但 15 除四位数仍需长除；化除为乘 4832×(6%+0.6%) 心算更快。" },
+            ],
+            answer: "A",
+            explanation: [
+              "【口诀】负增长在 -10% 以内，优先化除为乘 r' = r + r²；这里 r' ≈ 6.58%，4832 × (6% + 0.6%) = 290 + 29 = 319（精确 319.4）。",
+            ],
+          },
+          {
+            prompt: "第 2 关：现期 B = 6842，增长率 R = +14.2%，求同比增长量 X。最省脑力的秒杀法是？",
+            options: [
+              { key: "A", text: "化除为乘：r' = 14.2% - 2.0% = 12.2%", note: "|r| 超过 10% 时三阶误差 r³ 开始变大，且乘 12.2% 并不比 415 快。" },
+              { key: "B", text: "415 份数法：14.2% ≈ 1/7，直接算 6842 ÷ 8 ≈ 855（略偏小）", note: "正确！14.2% 与 1/7（14.29%）误差不到 0.1%，415 一步除以 8 即得约 855（精确 850.8）！" },
+              { key: "C", text: "截 3 位直除 6842 ÷ 114", note: "直除出基期还要再用 6842 减基期，两步耗时远超一步除 8。" },
+            ],
+            answer: "B",
+            explanation: [
+              "【触发信号】看到 14.2%、16.7%、12.5%、11.1%、9.1%、20%、25% 紧贴百化分表，立刻激活 415 份数法：B ÷ (n+1) 一步出增量！",
+            ],
+          },
+          {
+            prompt: "第 3 关：现期 B = 738，增长率 R = +18.3%（不贴近常见 1/n），且题目同时要问基期 A 与增长量 X。首选？",
+            options: [
+              { key: "A", text: "假设分配：抓 A₁ = 600 → X₁ = 110，余 28 → 24 | 4，得 A ≈ 624、X ≈ 114", note: "正确！18.3% 在 [0%, 25%] 且不靠近简单 1/n，假设分配一次同步产出 A 与 X，精确值 A=623.8、X=114.2！" },
+              { key: "B", text: "强行按 20% = 1/5 用 415 估算", note: "18.3% 与 20% 偏差近 9%，用 415 估算 X 会偏大近 10%，遇到常规选项容易选错。" },
+              { key: "C", text: "化除为乘 r' = 18.3% - 3.3% = 15%", note: "|r| = 18.3% 远超 10%，r³ ≈ 0.6% 不可忽略，误差偏大。" },
+            ],
+            answer: "A",
+            explanation: [
+              "【核心主场】正增长率在 [0%, 25%] 且不靠近简单百化分（如 13%、18%、22%），正是假设分配的绝对主场！",
+            ],
+          },
+          {
+            prompt: "第 4 关：现期 B = 14265，增长率 R = +17.0%，但选项极其接近：A. 2072.7  B. 2065.7（间距仅 0.3%）。此时应切？",
+            options: [
+              { key: "A", text: "继续用 415（1/6）估 14265 ÷ 7 = 2038", note: "17.0% 与 16.67% 差 0.33%，会带来约 2% 偏差，完全分不开 2072.7 与 2065.7。" },
+              { key: "B", text: "下一讲 2.5 选项凑整反代：令 X' = 2065 凑出整百基期 A' = 12200，算 12200 × 17% = 2074", note: "正确！选项间距 < 1% 时切「选项反代凑整」，一次整百乘法精准锁定 A（2072.7）！" },
+              { key: "C", text: "截 2 位直除 14265 ÷ 1.2", note: "截 2 位误差高达 2.5%，绝对分不开 0.3% 间距的选项。" },
+            ],
+            answer: "B",
+            explanation: [
+              "【精度兜底】任何估算都有边界：当最接近选项相对间距 < 1% 时，不要硬除，立刻用「假设凑整反代 A' × R」反向验证！",
+            ],
+          },
+        ],
+        summary: [
+          "记住四级切换：负 10% 内 → 化除为乘；近 1/n → 415 份数法；正 0~25% 杂数 → 假设分配；选项间距 < 1% → 凑整反代！",
+        ],
+      }),
+
       suansuanCtaBlock(
         "c2-p4-suansuan",
         "站内每日提速联动 · 假设分配 / 415 专项直达",
@@ -1528,7 +1608,7 @@ const LESSON_C2_P5: ZlxLessonPlan = {
         ),
         options: [
           { key: "A", text: "6", note: "错误。远小于 48.7 ÷ 4 ≈ 12.2。" },
-          { key: "B", text: "8", note: "错误。明显偏小。" },
+          { key: "B", text: "8", note: "错误。误按正增长分母 n+1 算成 48.7 ÷ 6 ≈ 8.1，负增长求减少量应除以 n−1（即 4）。" },
           { key: "C", text: "10", note: "错误。48.7 × 19.6% ≈ 9.5 是“现期×|R|陷阱”，负增长基期比现期大，减少量必大于 9.5（接近 12）。" },
           { key: "D", text: "12", note: "正确。-19.6% ≈ -20% = -1/5，按 A:X:B = 5:(-1):4，现期 4 份 = 48.7，1 份 = 48.7 ÷ 4 ≈ 12.2（因 19.6% 略小于 20%，真值略小于 12.2，精确 11.87 ≈ 12）。" },
         ],
@@ -1763,6 +1843,73 @@ const LESSON_C2_P5: ZlxLessonPlan = {
           "【方法二：凑整反代法（更精准）】四个选项在 511~578 之间，看到现期 13140 末两位是 40，立刻令假减少量 |X'| = 560，相加秒凑整百基期：A' = 13140 + 560 = 13700！",
           "【口算锁定】13700 × 4.05% = 13700 × 4% + 13700 × 0.05% = 548 + 6.85 = 554.85 ≈ 555 亿元（精确值 554.66 亿元），精准命中 C！",
         ],
+      }),
+
+      mindMapBlock("c2-p5-mindmap-summary", {
+        title: "第二章收官全景脑图 · 资料分析速算五步工具箱",
+        rootTitle: "速算总体系（2.1–2.5）",
+        rootSubtitle: "先看选项差距，再选最省脑力的工具",
+        rootTone: "orange",
+        branches: [
+          {
+            title: "2.1 加减法",
+            badge: "快准",
+            tone: "blue",
+            children: [
+              { title: "尾数法", subtitle: "精确加减且末位不同，盯末 1~2 位秒杀" },
+              { title: "高位叠加", subtitle: "从左向右分段加，立刻锁定选项区间" },
+              { title: "基准数 / 削峰填谷", subtitle: "多组接近数据求和/求平均，设基准算偏差", compactHidden: true },
+            ],
+          },
+          {
+            title: "2.2 乘法速算",
+            badge: "转化",
+            tone: "green",
+            children: [
+              { title: "百化分（小分互换）", subtitle: "乘 1/n 变除 n（记住互补配对律）" },
+              { title: "乘法拆分 + 包子法", subtitle: "50%/10%/5% ± 若干个 1%（小数点左移两位）" },
+            ],
+          },
+          {
+            title: "2.3 除法与误差",
+            badge: "稳控",
+            tone: "amber",
+            children: [
+              { title: "拆分法（50%/100%/10%）", subtitle: "分子 ≤ 分母求比重首选，余数买包子" },
+              { title: "等比放缩", subtitle: "分母凑整百或两分数通分，分子同比例增减" },
+              { title: "小P 截位与误差方向", subtitle: "近选项留 3 位；分子分母同向抵消、反向叠加", compactHidden: true },
+            ],
+          },
+          {
+            title: "2.4 除法转换（求 A/X）",
+            badge: "核心",
+            tone: "indigo",
+            children: [
+              { title: "化除为乘（|r|≤10%）", subtitle: "负 r'=r+r²，正 r'=r-r²，负增长首选" },
+              { title: "假设分配（0~25%）", subtitle: "抓整百 A₁ 算 X₁，余数再分，同步出 A 与 X" },
+              { title: "415 份数法（近 ±1/n）", subtitle: "正 n,+1,n+1；负 n,-1,n-1，一步除得增量" },
+            ],
+          },
+          {
+            title: "2.5 极近选项假设思维",
+            badge: "必杀",
+            tone: "rose",
+            children: [
+              { title: "凑整反代", subtitle: "借选项凑整百/整十基期 A'，一次乘 R 定真值" },
+              { title: "中间值划界", subtitle: "选两极近选项间的整百/整十基准值一刀切", compactHidden: true },
+            ],
+          },
+        ],
+        footerFlow: {
+          title: "考场出手顺序",
+          steps: [
+            { title: "扫选项相对间距", tone: "blue" },
+            { title: "判题型选对应工具", tone: "green" },
+            { title: "控误差方向不精算", tone: "amber" },
+            { title: "极近间距切凑整反代", tone: "rose" },
+          ],
+        },
+        withToggle: true,
       }),
 
       warningBlock("c2-p5-summary-warn", "第二章收官口诀：先看选项，再出招", [

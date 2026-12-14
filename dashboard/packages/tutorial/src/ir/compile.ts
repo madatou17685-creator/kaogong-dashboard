@@ -567,15 +567,15 @@ function buildPracticeGroups(
   const calcQs = questions.filter((q) => q.kind === "numeric-estimate");
 
   if (choiceQs.length > 0 && calcQs.length > 0) {
-    const choiceGroups = buildChoiceGroups(choiceQs, true);
     const calcGroups = chunkLinearQuestions(
       calcQs,
       "速算热身",
       "速算热身",
       "warmup",
-      "extended",
+      "core",
     );
-    const groups = [...choiceGroups, ...calcGroups];
+    const choiceGroups = buildChoiceGroups(choiceQs, true);
+    const groups = [...calcGroups, ...choiceGroups];
     return {
       groups,
       splitCount: groups.length > 1 ? groups.length : 0,
@@ -810,6 +810,21 @@ function convertRawBlockToTeachBlock(
       ...(block.maxWidth ? { maxWidth: block.maxWidth } : {}),
       ...(block.ratio ? { ratio: block.ratio } : {}),
       ...(block.mediaType ? { mediaType: block.mediaType } : {}),
+    };
+  }
+
+  if (isBlockOfType(block, "visual-lab")) {
+    return {
+      id: block.id,
+      type: "interactive-drill",
+      drillKind: "visual-lab",
+      ...(block.title ? { title: block.title } : {}),
+      payload: {
+        id: block.id,
+        type: "visual-lab",
+        labKind: block.labKind,
+        ...(block.title ? { title: block.title } : {}),
+      },
     };
   }
 

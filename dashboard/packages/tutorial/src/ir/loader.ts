@@ -34,7 +34,7 @@ interface TocLabels {
 const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
   ziliaofenxi: {
     hasPdfSources: false,
-    hasVisualOptions: false,
+    hasVisualOptions: true,
     supportsCalcEstimate: true,
     hasFiveOptionExt: false,
     externalDrillHref: "/suansuan",

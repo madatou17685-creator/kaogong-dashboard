@@ -23,6 +23,7 @@ import type {
   RawSudokuSpec,
   RawTableData,
   RawWorkedExampleStep,
+  VisualLabKind,
 } from "../raw-types.ts";
 
 export const IR_SCHEMA_VERSION = 1;
@@ -126,7 +127,7 @@ export interface TeachMediaBlockIR extends TeachBlockBaseIR {
 export interface VisualLabPayloadIR {
   id: string;
   type: "visual-lab";
-  labKind: "cube-net" | "cross-section" | "decision-tree-3x3";
+  labKind: VisualLabKind;
   title?: string;
 }
 

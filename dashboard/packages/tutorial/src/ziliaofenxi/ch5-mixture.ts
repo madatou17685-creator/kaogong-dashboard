@@ -11,11 +11,13 @@ import {
   headingBlock,
   keyPointBlock,
   mediaBlock,
+  mindMapBlock,
   p,
   proseBlock,
   q,
   stepDrillBlock,
   tableBlock,
+  visualLabBlock,
   warningBlock,
   workedExampleBlock,
   type ZlxLessonPlan,
@@ -59,9 +61,10 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         title: "本节导航",
         items: [
           { id: "nav-c5-p1-1", label: "盐水思想本质", targetBlockId: "c5-p1-h1" },
+          { id: "nav-c5-p1-lab", label: "互动教具：盐水动态杠杆", targetBlockId: "c5-p1-lab-lever" },
           { id: "nav-c5-p1-2", label: "四大高频场景", targetBlockId: "c5-p1-h2" },
           { id: "nav-c5-p1-3", label: "三排序秒杀口诀", targetBlockId: "c5-p1-h3" },
-          { id: "nav-c5-p1-4", label: "真题精练（例1～4）", targetBlockId: "c5-p1-h4" },
+          { id: "nav-c5-p1-4", label: "5.1.3 三排序母题精讲", targetBlockId: "c5-p1-h4" },
         ],
       },
       blocks: [
@@ -95,6 +98,11 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
           "c5-p1-svg-saltwater",
           ZLX_SVG.saltwater,
           "盐水线段法全景图：整体浓度居中偏大，距离与分母量成反比",
+        ),
+        visualLabBlock(
+          "c5-p1-lab-lever",
+          "zlx-saltwater-lever",
+          "互动教具 · 盐水动态杠杆 & 现期代基期偏移演示",
         ),
         headingBlock(
           "c5-p1-h2",
@@ -192,8 +200,8 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         ]),
         headingBlock(
           "c5-p1-h4",
-          "5.1.3 典型真题精练（例题 1 ～ 例题 4）",
-          "覆盖表格累计增速、折线图累计增速、单月与月均、基期单月与月均四类考法",
+          "5.1.3 三排序母题精讲（累计增速与月均转化）",
+          "拆解表格累计增速、折线图累计增速、单月与月均、基期单月与月均四类高频考法",
         ),
         q({
           id: "zlx-c5-p1-q1",
@@ -408,7 +416,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
           id: "zlx-c5-p1-q4",
           title: "例题 4 · 综合分析中的现期/基期时间混合三排序",
           source: "2023年联考",
-          recognitionCategoryKey: "zlx-salt",
+          recognitionCategoryKey: "zlx-synthesis",
           stem: "国家能源局发布：2022 年 1～7 月，全社会用电量累计 49303 亿千瓦时，同比增长 3.4%。分产业看，第一产业用电量 634 亿千瓦时，同比增长 11.1%；第二产业用电量 32552 亿千瓦时，同比增长 1.1%；第三产业用电量 8531 亿千瓦时，同比增长 4.6%；城乡居民生活用电量 7586 亿千瓦时，同比增长 12.5%。\n\n7 月份，全社会用电量 8324 亿千瓦时，同比增长 6.3%。分产业看，第一产业用电量 121 亿千瓦时，同比增长 14.3%；第二产业用电量 5132 亿千瓦时，同比下降 0.1%；第三产业用电量 1591 亿千瓦时，同比增长 11.5%；城乡居民生活用电量 1480 亿千瓦时，同比增长 26.8%。\n\n问题：能够从上述材料中推出的是：",
           options: [
             {
@@ -488,8 +496,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         items: [
           { id: "nav-c5-p2-1", label: "十字交叉与反比", targetBlockId: "c5-p2-h1" },
           { id: "nav-c5-p2-2", label: "基期比 vs 现期比排雷", targetBlockId: "c5-p2-h2" },
-          { id: "nav-c5-p2-3", label: "讲义口算热身", targetBlockId: "c5-p2-h3" },
-          { id: "nav-c5-p2-4", label: "真题精练（例5～8）", targetBlockId: "c5-p2-h4" },
+          { id: "nav-c5-p2-4", label: "5.2.2 已知三 R 求量之比精讲", targetBlockId: "c5-p2-h4" },
         ],
       },
       blocks: [
@@ -635,8 +642,8 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         }),
         headingBlock(
           "c5-p2-h4",
-          "5.2.2 典型真题精练（例题 5 ～ 例题 8）",
-          "四道真题依次覆盖：人数之比、群体占比、具体人数、基期倍数",
+          "5.2.2 已知三 R 求量之比母题精讲",
+          "拆解人数之比、群体占比、具体人数与零绝对量求基期倍数四类考法",
         ),
         q({
           id: "zlx-c5-p2-q1",
@@ -871,9 +878,8 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         title: "本节导航",
         items: [
           { id: "nav-c5-p3-1", label: "先定性后定量流程", targetBlockId: "c5-p3-h1" },
-          { id: "nav-c5-p3-2", label: "线段法口算热身", targetBlockId: "c5-p3-h2" },
-          { id: "nav-c5-p3-3", label: "定性分析真题（例9～13）", targetBlockId: "c5-p3-h3" },
-          { id: "nav-c5-p3-4", label: "定量计算真题（例14～17）", targetBlockId: "c5-p3-h4" },
+          { id: "nav-c5-p3-3", label: "5.3.2 定性分析与基期反转", targetBlockId: "c5-p3-h3" },
+          { id: "nav-c5-p3-4", label: "5.3.3 定量计算与误差修正", targetBlockId: "c5-p3-h4" },
         ],
       },
       blocks: [
@@ -964,8 +970,8 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         }),
         headingBlock(
           "c5-p3-h3",
-          "5.3.2 定性分析真题精练（例题 9 ～ 例题 13）",
-          "体验「居中偏大」如何在考场 10 秒内秒杀国省考真题，同时识破基期反转陷阱",
+          "5.3.2 定性分析母题精讲（居中偏大与基期反转排雷）",
+          "掌握「居中偏大」如何在考场 10 秒内定界排除，同时识破高增速下的基期反转陷阱",
         ),
         q({
           id: "zlx-c5-p3-q1",
@@ -1213,7 +1219,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
         }),
         headingBlock(
           "c5-p3-h4",
-          "5.3.3 定量计算真题精练（例题 14 ～ 例题 17）",
+          "5.3.3 定量计算母题精讲（误差修正方向与二次盐水）",
           "攻克顺差变式、季度拆月、极近选项误差修正以及二次盐水联用",
         ),
         q({
@@ -1390,7 +1396,7 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
           id: "zlx-c5-p3-q9",
           title: "例题 17 · 二次盐水联用求休息日无酬劳动平均用时",
           source: "2019年江苏省考",
-          recognitionCategoryKey: "zlx-salt",
+          recognitionCategoryKey: "zlx-synthesis",
           stem: "2018 年国家统计局组织开展了第二次全国时间利用的随机抽样调查，共调查 48580 人。结果显示，受访居民在一天的活动中，有酬劳动平均用时 4 小时 24 分钟。其中，男性 5 小时 15 分钟，女性 3 小时 35 分钟；城镇居民 3 小时 59 分钟，农村居民 5 小时 1 分钟；工作日 4 小时 50 分钟，休息日 3 小时 19 分钟。受访居民有酬劳动的参与率为 59.0%，其中城镇居民 53.1%。受访居民无酬劳动平均用时 2 小时 42 分钟。其中，女性 3 小时 48 分钟；农村居民 2 小时 39 分钟；工作日 2 小时 34 分钟。受访居民无酬劳动的参与率为 70.2%，其中男性 55.3%。\n\n问题：从上述材料中能够推出的是：",
           options: [
             {
@@ -1422,6 +1428,63 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
             "   - 工作日距整体为 2 份 = 162 - 154 = 8 分钟 ⇒ 1 份 = 4 分钟 ⇒ 休息日距整体 5 份 = 20 分钟 ⇒ 休息日用时 = 162 + 20 = 182 分钟 = 3 小时 2 分钟 > 3 小时，A 正确！",
             "2. 其余三项同样可由盐水速排：B（城镇:农村 = 37:25，城镇更多）、C（男性无酬约 93 分钟 < 120 分钟）、D（农村有酬参与率必 > 59.0%），故本题选 A。",
           ],
+        }),
+        mindMapBlock("c5-p3-mindmap-summary", {
+          title: "第五章收官全景脑图 · 盐水（混合思维）全题型决胜图",
+          rootTitle: "盐水混合思维（5.1–5.3）",
+          rootSubtitle: "前提：A = B / C 且分子分母同时可加",
+          rootTone: "blue",
+          branches: [
+            {
+              title: "5.1 底层前提与三排序",
+              badge: "秒判",
+              tone: "blue",
+              children: [
+                { title: "三大可混合指标", subtitle: "增速（分母基期 A）/ 平均数（人数天数）/ 比重（整体总量）" },
+                { title: "当月 vs 累计排序", subtitle: "累计不滑坡，当月就比累计多（累计增速上升即打勾）" },
+                { title: "末月 vs 前期月均", subtitle: "末月 × n > 累计总和 ⇔ 末月 > 前期月均", compactHidden: true },
+              ],
+            },
+            {
+              title: "5.2 已知三 R 求量比",
+              badge: "反比",
+              tone: "green",
+              children: [
+                { title: "线段法 / 十字交叉", subtitle: "浓度距整体之比 = 分母量反比（A₁ : A₂ = |R−R₂| : |R₁−R|）" },
+                { title: "基期 vs 现期避坑", subtitle: "增速三 R 交叉得的是【基期比】，问现期必再乘 (1+R₁)/(1+R₂)" },
+                { title: "求人数想盐水", subtitle: "人均/平均分/参与率混合，分母本身就是人数，直接得人数比", compactHidden: true },
+              ],
+            },
+            {
+              title: "5.3 已知二 R + 量比求第三 R",
+              badge: "精准",
+              tone: "amber",
+              children: [
+                { title: "先定性排 2~3 项", subtitle: "整体居中，且偏向分母量更大的一方（顺差时出口居中！）" },
+                { title: "现期代基期偏移修正", subtitle: "真值永远比用现期量算出的估算值更偏向「增速小的那一方」" },
+                { title: "二次盐水组合", subtitle: "先由一组指标求人数/天数比，再反代求第二组指标均值", compactHidden: true },
+              ],
+            },
+            {
+              title: "红线禁区",
+              badge: "避坑",
+              tone: "rose",
+              children: [
+                { title: "严禁对平均数增长率套盐水", subtitle: "平均数增长率不满足分母可加" },
+                { title: "严禁混淆顺差与进口谁居中", subtitle: "顺差：出口 = 顺差 + 进口（出口居中）；逆差：进口居中" },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "考场四步决策流",
+            steps: [
+              { title: "认出整体=部分1+部分2", tone: "blue" },
+              { title: "锁定分母量与谁居中", tone: "green" },
+              { title: "先居中偏大定性排项", tone: "amber" },
+              { title: "线段反比+基期偏移修正", tone: "rose" },
+            ],
+          },
+          withToggle: true,
         }),
         checklistBlock("c5-p3-summary", "第五章 · 盐水类考场通关自查清单", [
           "先验前提：必须满足 A = B / C 且分母可加（C = C₁ + C₂），绝不对「平均数的增长率」套盐水。",

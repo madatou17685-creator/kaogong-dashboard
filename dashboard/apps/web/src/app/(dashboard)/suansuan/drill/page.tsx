@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -76,7 +77,14 @@ export default async function SuansuanDrillRoute({
   searchParams,
 }: DrillRouteProps) {
   await connection();
-  const params = await searchParams;
+  const rawParams = await searchParams;
+  const seedRaw = Array.isArray(rawParams.seed)
+    ? rawParams.seed[0]
+    : rawParams.seed;
+  const params =
+    seedRaw === "random"
+      ? { ...rawParams, seed: crypto.randomBytes(6).toString("hex") }
+      : rawParams;
 
   const data = await getSuansuanData();
   if (data.bank === null || data.index === null) {

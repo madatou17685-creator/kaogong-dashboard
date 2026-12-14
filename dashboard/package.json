@@ -40,6 +40,7 @@
     "tutorial:audit:tuxing": "node --experimental-strip-types scripts/audit-tuxing.ts",
     "tutorial:audit:shuliang": "node --experimental-strip-types scripts/audit-shuliang.ts",
     "tutorial:audit:panduan": "node --experimental-strip-types scripts/audit-panduan.ts",
+    "tutorial:audit:ziliaofenxi": "node --experimental-strip-types scripts/audit-ziliaofenxi.ts",
     "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts",
     "tutorial:build:shuliang": "node --experimental-strip-types scripts/build-shuliang.ts",
     "tutorial:build:ketui": "node --experimental-strip-types scripts/build-ketui.ts",
