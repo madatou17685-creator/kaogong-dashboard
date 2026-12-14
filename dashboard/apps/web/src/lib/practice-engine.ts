@@ -180,16 +180,18 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     },
   ],
   shuliang: [
-    { key: "sl-eq", label: "方程与和差倍比", hint: "设中间未知数，结合整除、倍数特性与奇偶/赋零法求解" },
-    { key: "sl-profit", label: "经济利润与分段计费", hint: "理清进价/定价/折扣/利润率，列表拆解分段与最值" },
-    { key: "sl-work", label: "工程问题与牛吃草", hint: "给完工时间赋公倍数总量，给效率比直接赋效率或净消耗" },
-    { key: "sl-travel", label: "行程问题（相遇/追及/时钟）", hint: "画线段图标同反向，用比例法算时间/速度反比与时钟夹角" },
-    { key: "sl-mix", label: "溶液浓度与十字交叉", hint: "抓溶质守恒，混合浓度直接套十字交叉或线段法" },
-    { key: "sl-extreme", label: "最值、容斥与周期循环", hint: "“至少保证”用最不利+1，集合画图去重，周期找最小公倍求余" },
-    { key: "sl-perm", label: "排列组合（捆绑/插空/隔板）", hint: "分清有序无序；相邻捆绑、不邻插空、分同物隔板" },
-    { key: "sl-prob", label: "概率问题（古典/逆向）", hint: "满足数÷总数；复杂条件优先算 1−对立面概率" },
-    { key: "sl-geo", label: "平面与立体几何", hint: "长度找勾股相似、面积用拉窗帘蝴蝶割补，立体展平面/切球构直角" },
-    { key: "sl-special-series", label: "特殊题型与数字推理", hint: "染块换瓶博弈支点套结论；数推缓变作差、陡倍修正、特征拆分组" },
+    { key: "sl-div-ratio", label: "整除、比例、特值与十字交叉", hint: "见倍/分数/百分数先判整除与份数，无具体量赋特值，混合比值用十字交叉" },
+    { key: "sl-eq", label: "方程、不定方程与年龄分段", hint: "设中间量/小未知数建等量关系；不定方程用奇偶/尾数/整除或赋零法" },
+    { key: "sl-seq-extreme", label: "等差数列与最值构造", hint: "等差用中项求和，和定最值反向构造配平，「至少保证」=最不利+1" },
+    { key: "sl-inclusion", label: "两集合与三集合容斥", hint: "分清标准型(两两交)与非标准型(仅两项)，复杂条件画韦恩图从里向外填" },
+    { key: "sl-work", label: "工程问题与牛吃草", hint: "给完工时间赋公倍数总量，给效率比赋效率，动态净消耗套 Y=(N−x)T" },
+    { key: "sl-profit", label: "经济利润与极值统筹", hint: "售价=成本×(1+利润率)，单利×销量最值取两零点均值，分段计费逐段累加" },
+    { key: "sl-mix", label: "溶液浓度与反复稀释", hint: "蒸发加水溶质不变，混合用十字交叉，反复倒出加满水套 C₀(1−a/V)ⁿ" },
+    { key: "sl-travel", label: "行程问题（直线/环线/钟表）", hint: "画线段图标同反向，相遇速度和、追及速度差，环形按圈数、钟表差 5.5°/分" },
+    { key: "sl-perm", label: "排列组合与常考模型", hint: "分清有序无序；相邻捆绑、不邻插空、同素分堆用隔板、错位背 0,1,2,9,44" },
+    { key: "sl-prob", label: "概率问题（古典/独立/伯努利）", hint: "古典算满足÷总数（优先定位法），独立事件相乘，多次重复套 C(n,k)pᵏ(1−p)ⁿ⁻ᵏ" },
+    { key: "sl-geo", label: "平面与立体几何", hint: "长度看勾股与30°/45°/60°、面积用相似k²/拉窗帘/蝴蝶，立体展开构直角与体积k³" },
+    { key: "sl-cycle-special", label: "周期日期与高频小题型", hint: "周期求余/最小公倍，星期注意闰年2.29；植树方阵空瓶称重博弈直接套结论" },
   ],
   ketui: [
     { key: "kt-motion-graph", label: "运动学与运动图像", hint: "区分路程/位移与瞬时/平均速率；s-t斜率=速度，v-t斜率=加速度、面积=位移；弯道防滑 μg≥v²/r" },
@@ -355,65 +357,55 @@ export function resolveRecognitionCategory(input: {
     }
 
     case "shuliang": {
-      if (lessonId.startsWith("shuliang-c1-") || lessonId.startsWith("shuliang-c2-"))
+      if (
+        lessonId === "shuliang-c1-p2" ||
+        lessonId === "shuliang-c1-p3" ||
+        lessonId === "shuliang-c1-p4" ||
+        lessonId === "shuliang-c1-p5"
+      ) {
+        return findCategory(courseKey, "sl-div-ratio");
+      }
+      if (lessonId.startsWith("shuliang-c1-"))
         return findCategory(courseKey, "sl-eq");
-      if (lessonId.startsWith("shuliang-c3-"))
-        return findCategory(courseKey, "sl-profit");
-      if (lessonId.startsWith("shuliang-c4-"))
+      if (
+        lessonId === "shuliang-c2-p4" ||
+        lessonId === "shuliang-c2-p5"
+      ) {
+        return findCategory(courseKey, "sl-inclusion");
+      }
+      if (lessonId.startsWith("shuliang-c2-"))
+        return findCategory(courseKey, "sl-seq-extreme");
+      if (lessonId === "shuliang-c3-p1" || lessonId === "shuliang-c3-p2")
         return findCategory(courseKey, "sl-work");
-      if (lessonId.startsWith("shuliang-c5-") || lessonId.startsWith("shuliang-c6-"))
-        return findCategory(courseKey, "sl-travel");
-      if (lessonId.startsWith("shuliang-c7-"))
+      if (lessonId === "shuliang-c3-p3" || lessonId === "shuliang-c3-p4")
+        return findCategory(courseKey, "sl-profit");
+      if (lessonId === "shuliang-c3-p5")
         return findCategory(courseKey, "sl-mix");
-      if (lessonId.startsWith("shuliang-c8-") || lessonId.startsWith("shuliang-c13-"))
-        return findCategory(courseKey, "sl-extreme");
-      if (
-        lessonId.startsWith("shuliang-c9-") ||
-        lessonId.startsWith("shuliang-c10-") ||
-        lessonId.startsWith("shuliang-c11-")
-      ) {
-        return findCategory(courseKey, "sl-perm");
-      }
-      if (lessonId.startsWith("shuliang-c12-"))
-        return findCategory(courseKey, "sl-prob");
-      if (
-        lessonId.startsWith("shuliang-c14-") ||
-        lessonId.startsWith("shuliang-c15-") ||
-        lessonId.startsWith("shuliang-c16-")
-      ) {
-        return findCategory(courseKey, "sl-geo");
-      }
-      if (lessonId.startsWith("shuliang-c17-") || lessonId.startsWith("shuliang-c18-"))
-        return findCategory(courseKey, "sl-special-series");
-      if (lessonId === "shuliang-c19-p1") return findCategory(courseKey, "sl-eq");
-      if (lessonId === "shuliang-c19-p2") return findCategory(courseKey, "sl-profit");
-      if (lessonId === "shuliang-c19-p3") return findCategory(courseKey, "sl-work");
-      if (lessonId === "shuliang-c19-p4") return findCategory(courseKey, "sl-travel");
-      if (lessonId === "shuliang-c19-p5") return findCategory(courseKey, "sl-extreme");
-      if (lessonId === "shuliang-c19-p6") return findCategory(courseKey, "sl-perm");
-      if (lessonId === "shuliang-c19-p7") return findCategory(courseKey, "sl-geo");
-      if (ch.includes("第十四讲") || ch.includes("第十五讲") || ch.includes("第十六讲"))
-        return findCategory(courseKey, "sl-geo");
-      if (ch.includes("第十七讲") || ch.includes("第十八讲"))
-        return findCategory(courseKey, "sl-special-series");
-      if (ch.includes("第一讲") || ch.includes("第二讲"))
-        return findCategory(courseKey, "sl-eq");
-      if (ch.includes("第三讲")) return findCategory(courseKey, "sl-profit");
-      if (ch.includes("第四讲")) return findCategory(courseKey, "sl-work");
-      if (ch.includes("第五讲") || ch.includes("第六讲"))
+      if (lessonId === "shuliang-c4-p5")
+        return findCategory(courseKey, "sl-cycle-special");
+      if (lessonId.startsWith("shuliang-c4-"))
         return findCategory(courseKey, "sl-travel");
-      if (ch.includes("第七讲")) return findCategory(courseKey, "sl-mix");
-      if (ch.includes("第八讲") || ch.includes("第十三讲"))
-        return findCategory(courseKey, "sl-extreme");
-      if (
-        ch.includes("第九讲") ||
-        ch.includes("第十讲") ||
-        ch.includes("第十一讲")
-      ) {
+      if (lessonId === "shuliang-c5-p4" || lessonId === "shuliang-c5-p5")
+        return findCategory(courseKey, "sl-prob");
+      if (lessonId.startsWith("shuliang-c5-"))
         return findCategory(courseKey, "sl-perm");
-      }
-      if (ch.includes("第十二讲")) return findCategory(courseKey, "sl-prob");
-      return findCategory(courseKey, "sl-eq");
+      if (lessonId.startsWith("shuliang-c6-"))
+        return findCategory(courseKey, "sl-geo");
+      if (lessonId.startsWith("shuliang-c7-"))
+        return findCategory(courseKey, "sl-cycle-special");
+      if (ch.includes("容斥")) return findCategory(courseKey, "sl-inclusion");
+      if (ch.includes("数列") || ch.includes("最值"))
+        return findCategory(courseKey, "sl-seq-extreme");
+      if (ch.includes("工程")) return findCategory(courseKey, "sl-work");
+      if (ch.includes("利润")) return findCategory(courseKey, "sl-profit");
+      if (ch.includes("溶液")) return findCategory(courseKey, "sl-mix");
+      if (ch.includes("行程")) return findCategory(courseKey, "sl-travel");
+      if (ch.includes("概率")) return findCategory(courseKey, "sl-prob");
+      if (ch.includes("排列")) return findCategory(courseKey, "sl-perm");
+      if (ch.includes("几何")) return findCategory(courseKey, "sl-geo");
+      if (ch.includes("特殊") || ch.includes("周期"))
+        return findCategory(courseKey, "sl-cycle-special");
+      return findCategory(courseKey, "sl-div-ratio");
     }
 
     case "ketui": {

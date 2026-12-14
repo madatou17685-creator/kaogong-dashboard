@@ -556,8 +556,74 @@ function buildChoiceGroups(
   );
 }
 
+function buildShuliangSemanticGroups(
+  questions: readonly PracticeQuestionIR[],
+): PracticeGroupIR[] {
+  if (questions.length === 0) return [];
+  if (questions.length < 9) {
+    return [
+      {
+        id: "core",
+        title: `本节盲测精练（${questions.length} 题）`,
+        kind: "core",
+        questionIds: questions.map((q) => q.id),
+        targetSeconds: questions.length * 60,
+      },
+    ];
+  }
+
+  const gdQs: PracticeQuestionIR[] = [];
+  const nonGdQs: PracticeQuestionIR[] = [];
+  for (const q of questions) {
+    if (q.examTag === "guangdong") gdQs.push(q);
+    else nonGdQs.push(q);
+  }
+
+  const coreMatcher = /(?:母题|思维|基础|必会|经典|例题|模型|小P)/u;
+  let coreQs = nonGdQs.filter((q) => coreMatcher.test(q.methodHintTitle ?? ""));
+  let drillQs = nonGdQs.filter((q) => !coreMatcher.test(q.methodHintTitle ?? ""));
+
+  if (coreQs.length === 0 || drillQs.length === 0) {
+    const splitAt = Math.min(6, Math.max(4, Math.ceil(nonGdQs.length / 2)));
+    coreQs = nonGdQs.slice(0, splitAt);
+    drillQs = nonGdQs.slice(splitAt);
+  }
+
+  const pushBucket = (
+    bucket: readonly PracticeQuestionIR[],
+    singleLabel: string,
+    multiPrefix: string,
+    idPrefix: string,
+    kind: PracticeGroupIR["kind"],
+    secPerQuestion: number,
+    out: PracticeGroupIR[],
+  ) => {
+    if (bucket.length === 0) return;
+    const chunks = chunkLinearQuestions(
+      bucket,
+      singleLabel,
+      multiPrefix,
+      idPrefix,
+      kind,
+    );
+    for (const chunk of chunks) {
+      out.push({
+        ...chunk,
+        targetSeconds: chunk.questionIds.length * secPerQuestion,
+      });
+    }
+  };
+
+  const groups: PracticeGroupIR[] = [];
+  pushBucket(coreQs, "母题与思维热身", "母题与思维", "core", "core", 60, groups);
+  pushBucket(drillQs, "真题实战精刷", "真题实战", "drill", "extended", 75, groups);
+  pushBucket(gdQs, "广东真题冲刺", "广东真题", "gd", "extended", 75, groups);
+  return groups;
+}
+
 function buildPracticeGroups(
   questions: readonly PracticeQuestionIR[],
+  courseKey?: string,
 ): { groups: PracticeGroupIR[]; splitCount: number } {
   if (questions.length === 0) {
     return { groups: [], splitCount: 0 };
@@ -565,6 +631,14 @@ function buildPracticeGroups(
 
   const choiceQs = questions.filter((q) => q.kind === "choice");
   const calcQs = questions.filter((q) => q.kind === "numeric-estimate");
+
+  if (courseKey === "shuliang" && calcQs.length === 0 && choiceQs.length > 0) {
+    const groups = buildShuliangSemanticGroups(choiceQs);
+    return {
+      groups,
+      splitCount: groups.length > 1 ? groups.length : 0,
+    };
+  }
 
   if (choiceQs.length > 0 && calcQs.length > 0) {
     const calcGroups = chunkLinearQuestions(
@@ -1204,8 +1278,10 @@ export function compileLessonIR(
   const trimmedTeachBlocks = cleanedTeachBlocks.map((b) =>
     sanitizeTeachNode(b, undefined, courseKey === "tuxing" ? page.id : undefined),
   );
-  const { groups: practiceGroups, splitCount } =
-    buildPracticeGroups(practiceQuestions);
+  const { groups: practiceGroups, splitCount } = buildPracticeGroups(
+    practiceQuestions,
+    courseKey,
+  );
 
   sourcePages.sort((a, b) => a.pageNumber - b.pageNumber);
 
@@ -1279,24 +1355,40 @@ export function compileCourseIR(context: CompileCourseContext): {
     }),
   );
 
-  const lessonSummaries: CourseLessonSummaryIR[] = lessons.map((lesson) => ({
-    lessonId: lesson.lessonId,
-    title: lesson.title,
-    chapterTitle: lesson.chapterTitle,
-    groupTitle: lesson.groupTitle,
-    order: lesson.order,
-    keypoints: lesson.keypoints,
-    teachBlockCount: lesson.teachBlocks.length,
-    questionCount: lesson.practiceQuestions.length,
-    practiceGroupCount: lesson.practiceGroups.length,
-    sourcePageCount: lesson.sourcePages.length,
-    ...(lesson.examTag ? { examTag: lesson.examTag } : {}),
-    ...(lesson.examTagLabel ? { examTagLabel: lesson.examTagLabel } : {}),
-  }));
+  const lessonSummaries: CourseLessonSummaryIR[] = lessons.map((lesson) => {
+    const tagCounts: Record<string, number> = {};
+    for (const q of lesson.practiceQuestions) {
+      if (!q.examTag) continue;
+      tagCounts[q.examTag] = (tagCounts[q.examTag] ?? 0) + 1;
+    }
+    return {
+      lessonId: lesson.lessonId,
+      title: lesson.title,
+      chapterTitle: lesson.chapterTitle,
+      groupTitle: lesson.groupTitle,
+      order: lesson.order,
+      keypoints: lesson.keypoints,
+      teachBlockCount: lesson.teachBlocks.length,
+      questionCount: lesson.practiceQuestions.length,
+      practiceGroupCount: lesson.practiceGroups.length,
+      sourcePageCount: lesson.sourcePages.length,
+      ...(lesson.examTag ? { examTag: lesson.examTag } : {}),
+      ...(lesson.examTagLabel ? { examTagLabel: lesson.examTagLabel } : {}),
+      ...(Object.keys(tagCounts).length > 0
+        ? { examTagQuestionCounts: tagCounts }
+        : {}),
+    };
+  });
 
   const examTagBuckets = new Map<
     string,
-    { label: string; lessonIds: Set<string>; questions: number; years: Set<number> }
+    {
+      label: string;
+      lessonIds: Set<string>;
+      questions: number;
+      years: Set<number>;
+      yearCounts: Map<number, number>;
+    }
   >();
   for (const lesson of lessons) {
     if (lesson.examTag) {
@@ -1305,6 +1397,7 @@ export function compileCourseIR(context: CompileCourseContext): {
         lessonIds: new Set<string>(),
         questions: 0,
         years: new Set<number>(),
+        yearCounts: new Map<number, number>(),
       };
       entry.lessonIds.add(lesson.lessonId);
       examTagBuckets.set(lesson.examTag, entry);
@@ -1316,10 +1409,17 @@ export function compileCourseIR(context: CompileCourseContext): {
         lessonIds: new Set<string>(),
         questions: 0,
         years: new Set<number>(),
+        yearCounts: new Map<number, number>(),
       };
       entry.lessonIds.add(lesson.lessonId);
       entry.questions += 1;
-      if (typeof q.examYear === "number") entry.years.add(q.examYear);
+      if (typeof q.examYear === "number") {
+        entry.years.add(q.examYear);
+        entry.yearCounts.set(
+          q.examYear,
+          (entry.yearCounts.get(q.examYear) ?? 0) + 1,
+        );
+      }
       examTagBuckets.set(q.examTag, entry);
     }
   }
@@ -1333,6 +1433,13 @@ export function compileCourseIR(context: CompileCourseContext): {
               lessons: info.lessonIds.size,
               questions: info.questions,
               years: [...info.years].sort((a, b) => b - a),
+              ...(info.yearCounts.size > 0
+                ? {
+                    yearCounts: Object.fromEntries(
+                      [...info.yearCounts.entries()].sort((a, b) => b[0] - a[0]),
+                    ),
+                  }
+                : {}),
             },
           ]),
         )

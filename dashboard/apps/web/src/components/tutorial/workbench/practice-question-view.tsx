@@ -607,7 +607,11 @@ export function PracticeQuestionView({
 
           {question.stemMedia && question.stemMediaLayout === "above" ? (
             <Figure
-              media={question.stemMedia}
+              media={
+                revealHint
+                  ? question.stemMedia
+                  : { ...question.stemMedia, caption: undefined }
+              }
               tutorialKey={courseKey}
               zoomable={resolvedZoomable}
             />
@@ -642,7 +646,11 @@ export function PracticeQuestionView({
 
           {question.stemMedia && question.stemMediaLayout !== "above" ? (
             <Figure
-              media={question.stemMedia}
+              media={
+                revealHint
+                  ? question.stemMedia
+                  : { ...question.stemMedia, caption: undefined }
+              }
               tutorialKey={courseKey}
               zoomable={resolvedZoomable}
             />

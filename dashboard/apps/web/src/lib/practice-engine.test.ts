@@ -17,8 +17,8 @@ test("practice-engine: 全 7 门行测课互斥识别分类覆盖完整且无作
   for (const manifest of manifests) {
     const categories = COURSE_RECOGNITION_CATEGORIES[manifest.courseKey] ?? [];
     assert.ok(
-      categories.length >= 6 && categories.length <= 10,
-      `${manifest.courseKey} 识别分类数 ${categories.length} 应在 6–10 之间`,
+      categories.length >= 6 && categories.length <= 12,
+      `${manifest.courseKey} 识别分类数 ${categories.length} 应在 6–12 之间`,
     );
     const labels = new Set(categories.map((c) => c.label));
     assert.equal(labels.size, categories.length, `${manifest.courseKey} 分类名称存在重复`);

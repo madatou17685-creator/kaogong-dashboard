@@ -175,7 +175,16 @@ export function MindMapBlock({ block }: { block: RawMindMapBlock }) {
           </div>
         ) : null}
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div
+          className={cn(
+            "mt-3 grid gap-3",
+            block.branches.length === 3
+              ? "sm:grid-cols-3"
+              : block.branches.length === 2 || block.branches.length === 4
+                ? "sm:grid-cols-2"
+                : "sm:grid-cols-2 xl:grid-cols-3",
+          )}
+        >
           {block.branches.map((branch, index) => (
             <Node
               key={branch.id ?? `branch-${index}`}

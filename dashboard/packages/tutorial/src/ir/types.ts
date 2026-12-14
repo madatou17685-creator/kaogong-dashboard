@@ -332,6 +332,8 @@ export interface CourseLessonSummaryIR {
   sourcePageCount: number;
   examTag?: string;
   examTagLabel?: string;
+  /** 本课节按考区标签统计的真题题数（如 { guangdong: 7, liankao: 4 }） */
+  examTagQuestionCounts?: Record<string, number>;
 }
 
 export interface CourseCapabilitiesIR {
@@ -357,7 +359,13 @@ export interface CourseManifestIR {
   lessons: CourseLessonSummaryIR[];
   examTagCounts?: Record<
     string,
-    { label: string; lessons: number; questions: number; years: number[] }
+    {
+      label: string;
+      lessons: number;
+      questions: number;
+      years: number[];
+      yearCounts?: Record<number, number>;
+    }
   >;
   totals: {
     lessons: number;

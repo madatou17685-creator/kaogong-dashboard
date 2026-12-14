@@ -271,6 +271,14 @@ export function PracticeRunner({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {activeGroup?.targetSeconds && !activeMaterialGroup ? (
+            <span
+              className="rounded-control border border-line bg-surface-2/70 px-2 py-1 font-mono text-2xs num text-muted"
+              title="按考场数学运算 60–75 秒/题节奏测算"
+            >
+              建议限时 {Math.max(1, Math.round(activeGroup.targetSeconds / 60))} 分钟
+            </span>
+          ) : null}
           {hasFiveOptionExt ? (
             <button
               type="button"

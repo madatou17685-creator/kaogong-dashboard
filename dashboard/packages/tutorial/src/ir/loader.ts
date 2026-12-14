@@ -65,12 +65,12 @@ const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
     externalDrillLabel: "题型秒判专项",
   },
   shuliang: {
-    hasPdfSources: true,
+    hasPdfSources: false,
     hasVisualOptions: false,
     supportsCalcEstimate: false,
     hasFiveOptionExt: false,
     externalDrillHref: "/tutorials/practice?mode=recognize&course=shuliang",
-    externalDrillLabel: "题型秒判专项",
+    externalDrillLabel: "数量题型秒判专项",
   },
   ketui: {
     hasPdfSources: false,

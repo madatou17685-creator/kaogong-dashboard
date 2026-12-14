@@ -265,15 +265,31 @@ export function loadCourseWorkbenchData(
           allPaths,
           spec?.moduleName ?? manifest.moduleName,
         );
+        const primaryTargetRaw =
+          (spec ? ctx.byPath[spec.primaryPath]?.target : null) ??
+          ctx.overall?.target ??
+          null;
+        const fallbackTargetPct =
+          primaryTargetRaw !== null && primaryTargetRaw > 0
+            ? primaryTargetRaw
+            : null;
         for (const [k, row] of Object.entries(ctx.byPath)) {
+          const targetPct =
+            row.target !== null && row.target > 0
+              ? row.target
+              : fallbackTargetPct;
+          const gapPt =
+            row.accuracy !== null && targetPct !== null
+              ? Math.max(0, Number((targetPct - row.accuracy).toFixed(1)))
+              : row.gap;
           diagnosticsByPath[k] = {
             path: row.path,
             label: row.name,
             n: row.n,
             correct: row.correct,
             accuracyPct: row.accuracy,
-            targetPct: row.target,
-            gapPt: row.gap,
+            targetPct,
+            gapPt,
           };
         }
         if (spec && diagnosticsByPath[spec.primaryPath]) {
@@ -343,29 +359,49 @@ export function loadLessonWorkbenchData(
           queryPaths,
           spec?.moduleName ?? manifest.moduleName,
         );
+        const primaryTargetRaw =
+          (spec ? ctx.byPath[spec.primaryPath]?.target : null) ??
+          ctx.overall?.target ??
+          null;
+        const fallbackTargetPct =
+          primaryTargetRaw !== null && primaryTargetRaw > 0
+            ? primaryTargetRaw
+            : null;
         if (spec && ctx.byPath[spec.primaryPath]) {
           const d = ctx.byPath[spec.primaryPath]!;
+          const targetPct =
+            d.target !== null && d.target > 0 ? d.target : fallbackTargetPct;
           courseDiagnostic = {
             path: d.path,
             label: spec.pathLabel,
             n: d.n,
             correct: d.correct,
             accuracyPct: d.accuracy,
-            targetPct: d.target,
-            gapPt: d.gap,
+            targetPct,
+            gapPt:
+              d.accuracy !== null && targetPct !== null
+                ? Math.max(0, Number((targetPct - d.accuracy).toFixed(1)))
+                : d.gap,
           };
         }
         for (const kp of lesson.keypoints) {
           const hit = ctx.byPath[kp];
           if (!hit) continue;
+          const targetPct =
+            hit.target !== null && hit.target > 0
+              ? hit.target
+              : fallbackTargetPct;
           lessonDiagnostics.push({
             path: hit.path,
             label: hit.name,
             n: hit.n,
             correct: hit.correct,
             accuracyPct: hit.accuracy,
-            targetPct: hit.target,
-            gapPt: hit.gap,
+            targetPct,
+            gapPt:
+              hit.accuracy !== null && targetPct !== null
+                ? Math.max(0, Number((targetPct - hit.accuracy).toFixed(1)))
+                : hit.gap,
           });
         }
       });

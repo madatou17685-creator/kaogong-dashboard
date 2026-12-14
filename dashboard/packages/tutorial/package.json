@@ -8,6 +8,7 @@
     "./ir": "./src/ir/index.ts",
     "./ir-types": "./src/ir/types.ts",
     "./panduan": "./src/panduan/build.ts",
+    "./shuliang": "./src/shuliang/build.ts",
     "./ketui": "./src/ketui/build.ts",
     "./shutui": "./src/shutui/build.ts",
     "./ziliaofenxi": "./src/ziliaofenxi/build.ts",

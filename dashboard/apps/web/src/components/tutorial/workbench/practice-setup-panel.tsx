@@ -152,7 +152,7 @@ export function PracticeConfigConsole({
           <select
             value={courseKey}
             onChange={(e) => onChangeCourseKey(e.target.value)}
-            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-0 text-xs leading-none text-ink"
+            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-1.5 text-xs leading-5 text-ink"
           >
             <option value="all">
               全部 {homeData.courses.length} 门行测 ({homeData.totalQuestions} 题)
@@ -172,7 +172,7 @@ export function PracticeConfigConsole({
             <select
               value={chapterTitle}
               onChange={(e) => onChangeChapterTitle(e.target.value)}
-              className="h-9 max-w-[240px] rounded-control border border-line bg-surface-2 px-2.5 py-0 text-xs leading-none text-ink"
+              className="h-9 max-w-[240px] rounded-control border border-line bg-surface-2 px-2.5 py-1.5 text-xs leading-5 text-ink"
             >
               <option value="">全课程章节均衡抽题</option>
               {activeCourseMeta.chapters.map((ch) => (
@@ -190,7 +190,7 @@ export function PracticeConfigConsole({
             <select
               value={errorTag}
               onChange={(e) => onChangeErrorTag(e.target.value)}
-              className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-0 text-xs leading-none text-ink"
+              className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-1.5 text-xs leading-5 text-ink"
             >
               <option value="">
                 全部错题与待清错因 ({homeData.totalWrongPool})
@@ -209,7 +209,7 @@ export function PracticeConfigConsole({
           <select
             value={size}
             onChange={(e) => onChangeSize(Number(e.target.value))}
-            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-0 font-mono text-xs leading-none num text-ink"
+            className="h-9 rounded-control border border-line bg-surface-2 px-2.5 py-1.5 font-mono text-xs leading-5 num text-ink"
           >
             {[5, 10, 15, 20, 30].map((n) => (
               <option key={n} value={n}>
@@ -287,7 +287,8 @@ export function PracticeConfigConsole({
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-2xs text-subtle">真题考区：</span>
               {availableExamTags.map((meta) => {
-                const active = meta.tag === primaryExamTagMeta.tag;
+                const active =
+                  examScope !== "all" && meta.tag === primaryExamTagMeta.tag;
                 return (
                   <button
                     key={meta.tag}

@@ -1722,70 +1722,36 @@ export const tuxingGroup = createTutorialGroup({
 });
 
 // ---------------------------------------------------------------------------
-// 数量关系（小P）
+// 数量关系（王炎＋小P）
 // ---------------------------------------------------------------------------
 
-interface ShuliangBlock {
-  id?: unknown;
-  type?: unknown;
-  source?: unknown;
-  stem?: unknown;
-  answer?: unknown;
-  answerVerified?: unknown;
-  answerSource?: unknown;
-  pageNumber?: unknown;
-  options?: unknown;
-}
-
-interface ShuliangPageFile {
-  id?: unknown;
-  sectionNav?: { items?: unknown } | null;
-  blocks?: unknown;
-}
-
-interface ShuliangPageSource {
-  file: string;
-  page: ShuliangPageFile;
-  blocks: ShuliangBlock[];
-}
-
-function readShuliangPages(): ShuliangPageSource[] {
+function readShuliangBuiltPages(): Array<{ file: string; page: RawPage }> {
   const definition = getTutorialDefinition("shuliang");
   if (!definition) return [];
-  const srcDir = path.join(tutorialContentDir(definition), "src");
-  if (!existsSync(srcDir)) return [];
+  const pagesDir = path.join(tutorialContentDir(definition), "pages");
+  if (!existsSync(pagesDir)) return [];
 
-  return readdirSync(srcDir)
+  return readdirSync(pagesDir)
     .filter((name) => name.endsWith(".json"))
     .sort()
-    .map((file) => {
-      const page = JSON.parse(
-        readFileSync(path.join(srcDir, file), "utf8"),
-      ) as ShuliangPageFile;
-      const blocks = Array.isArray(page.blocks)
-        ? page.blocks.filter(
-            (block): block is ShuliangBlock =>
-              typeof block === "object" && block !== null,
-          )
-        : [];
-      return { file, page, blocks };
-    });
+    .map((file) => ({
+      file,
+      page: JSON.parse(
+        readFileSync(path.join(pagesDir, file), "utf8"),
+      ) as RawPage,
+    }));
 }
 
-function shuliangBlockId(block: ShuliangBlock, file: string): string {
-  return typeof block.id === "string" ? block.id : `${file}#(无 id)`;
-}
-
-/** 17 条内容检查 + SL-18..SL-22（考点/答案/原稿/导航/覆盖） */
+/** 17 条内容检查 + SL-18..SL-22（考点/教学脚手架/公式/训练场/互动实验台） */
 export const shuliangGroup = createTutorialGroup({
   key: "shuliang",
   prefix: "SL",
-  label: "数量关系（小P）",
-  hint: "npm run tutorial:build:shuliang -- --all",
+  label: "数量关系（王炎＋小P）",
+  hint: "npm run tutorial:build:shuliang",
   extraChecks: [
     {
       id: "SL-18",
-      name: "试点页考点路径都在 keypoint_catalog",
+      name: "32 讲考点路径全部在 keypoint_catalog",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shuliang");
         if (!definition) {
@@ -1830,15 +1796,13 @@ export const shuliangGroup = createTutorialGroup({
           if (unmapped.length > 0) {
             return {
               ok: false,
-              detail: `${unmapped.length} 页没有考点映射（含章回退）：${unmapped.join("、")}`,
+              detail: `${unmapped.length} 页没有考点映射：${unmapped.join("、")}`,
               repro: "npm run tutorial:verify -- --tutorial shuliang",
             };
           }
           return {
             ok: true,
-            detail: `${pageIds.length} 页 / ${paths.length} 条路径全部存在（含父节点：${paths
-              .filter((item) => item.split(" > ").length === 2)
-              .join("、")}）`,
+            detail: `${pageIds.length} 页 / ${paths.length} 条数学运算考点路径全部有效`,
           };
         } finally {
           opened.db.close();
@@ -1847,39 +1811,30 @@ export const shuliangGroup = createTutorialGroup({
     },
     {
       id: "SL-19",
-      name: "答案口径全部为解析原文+复算",
+      name: "32 讲教学脚手架齐全（triggerCard + worked-example + step-drill + sectionNav）",
       run: async (): Promise<CheckResult> => {
-        const pages = readShuliangPages();
+        const pages = readShuliangBuiltPages();
         if (pages.length === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 数量关系内容未导入",
-          };
+          return { ok: true, skipped: true, detail: "skip: 数量关系 pages 未构建" };
         }
-        let total = 0;
         const problems: string[] = [];
-        for (const { file, blocks } of pages) {
-          for (const block of blocks) {
-            if (block.type !== "example-reveal") continue;
-            total += 1;
-            const id = shuliangBlockId(block, file);
-            if (block.answerVerified !== true) {
-              problems.push(`${id} answerVerified !== true`);
-            }
-            if (block.answerSource !== "解析原文+复算") {
-              problems.push(
-                `${id} answerSource=${String(block.answerSource || "(缺失)")}`,
-              );
-            }
+        for (const { file, page } of pages) {
+          const id = page.id || file;
+          if (!page.triggerCard || page.triggerCard.signals.length < 2) {
+            problems.push(`${id} 缺完整 triggerCard`);
           }
-        }
-        if (total === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 试点页无例题",
-          };
+          const navItems = Array.isArray(page.sectionNav?.items)
+            ? page.sectionNav.items
+            : [];
+          if (navItems.length === 0) {
+            problems.push(`${id} 缺 sectionNav`);
+          }
+          if (!page.blocks.some((b) => b.type === "worked-example")) {
+            problems.push(`${id} 缺 worked-example`);
+          }
+          if (!page.blocks.some((b) => b.type === "step-drill")) {
+            problems.push(`${id} 缺 step-drill`);
+          }
         }
         if (problems.length > 0) {
           return {
@@ -1890,470 +1845,21 @@ export const shuliangGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `${total}/${total} 题 answerVerified=true / answerSource=解析原文+复算`,
+          detail: `${pages.length}/${pages.length} 讲均配齐 triggerCard、worked-example、step-drill 与 sectionNav`,
         };
       },
     },
     {
       id: "SL-20",
-      name: "逐题 source 带原稿页码（1–219）或课后作业编号",
-      run: async (): Promise<CheckResult> => {
-        const pages = readShuliangPages();
-        if (pages.length === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 数量关系内容未导入",
-          };
-        }
-        let total = 0;
-        const bad: string[] = [];
-        for (const { file, blocks } of pages) {
-          for (const block of blocks) {
-            if (block.type !== "example-reveal") continue;
-            total += 1;
-            const id = shuliangBlockId(block, file);
-            const source = typeof block.source === "string" ? block.source : "";
-            if (
-              /^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source) ||
-              /^202[2-6]\s*广东省考(?:（(?:乡镇卷|县级卷)）)?\s*·\s*第\s*\d+\s*题$/u.test(
-                source,
-              )
-            ) {
-              continue;
-            }
-            const match = /原稿\s*pp?\.?\s*(\d{1,3})(?:\s*[–—\-~～]\s*(\d{1,3}))?/u.exec(
-              source,
-            );
-            if (!match) {
-              bad.push(`${id} source 缺「原稿 pN」或课后作业编号`);
-              continue;
-            }
-            const from = Number(match[1]);
-            const to = match[2] ? Number(match[2]) : from;
-            if (
-              !Number.isInteger(from) ||
-              !Number.isInteger(to) ||
-              from < 1 ||
-              to > 219 ||
-              from > to
-            ) {
-              bad.push(`${id} 原稿页码越界：${from}–${to}`);
-            }
-          }
-        }
-        if (total === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 试点页无例题",
-          };
-        }
-        if (bad.length > 0) {
-          return {
-            ok: false,
-            detail: `${bad.length} 处问题：${bad.slice(0, 8).join("；")}`,
-            repro: "npm run verify -- --only=SL-20",
-          };
-        }
-        return {
-          ok: true,
-          detail: `${total}/${total} 题 source 均带合法原稿页码（1–219）或课后作业编号`,
-        };
-      },
-    },
-    {
-      id: "SL-21",
-      name: "每页 sectionNav + key-point + tip 齐全",
-      run: async (): Promise<CheckResult> => {
-        const pages = readShuliangPages();
-        if (pages.length === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 数量关系内容未导入",
-          };
-        }
-        const problems: string[] = [];
-        let navPages = 0;
-        for (const { file, page, blocks } of pages) {
-          const id = typeof page.id === "string" ? page.id : file;
-          const navItems = Array.isArray(page.sectionNav?.items)
-            ? page.sectionNav.items
-            : [];
-          if (navItems.length > 0) navPages += 1;
-          else problems.push(`${id} 缺 sectionNav`);
-          if (!blocks.some((block) => block.type === "key-point")) {
-            problems.push(`${id} 缺 key-point`);
-          }
-          if (!blocks.some((block) => block.type === "tip")) {
-            problems.push(`${id} 缺 tip`);
-          }
-        }
-        if (problems.length > 0) {
-          return {
-            ok: false,
-            detail: problems.slice(0, 8).join("；"),
-            repro: "npm run verify -- --only=SL-21",
-          };
-        }
-        return {
-          ok: true,
-          detail: `${pages.length}/${pages.length} 页均有 key-point + tip；sectionNav ${navPages}/${pages.length}`,
-        };
-      },
-    },
-    {
-      id: "SL-22",
-      name: "原稿页覆盖：partial 只查已导入页无重复",
-      run: async (): Promise<CheckResult> => {
-        const definition = getTutorialDefinition("shuliang");
-        if (!definition) {
-          return { ok: false, detail: "registry 里没有 shuliang" };
-        }
-        const contentDir = tutorialContentDir(definition);
-        const pages = readShuliangPages();
-        if (pages.length === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 数量关系内容未导入",
-          };
-        }
-        const index = loadTutorialIndex(contentDir);
-        if (!index) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: outline.json 尚未生成",
-          };
-        }
-
-        const numbers: number[] = [];
-        const problems: string[] = [];
-        for (const { file, blocks } of pages) {
-          for (const block of blocks) {
-            if (block.type !== "pdf-page") continue;
-            if (!Number.isInteger(block.pageNumber)) {
-              problems.push(`${file} pdf-page.pageNumber 非整数`);
-              continue;
-            }
-            const value = Number(block.pageNumber);
-            if (value < 1 || value > 219) {
-              problems.push(`${file} pdf-page.pageNumber 越界：${value}`);
-            }
-            numbers.push(value);
-          }
-        }
-        const duplicates = numbers.filter(
-          (value, indexOf) => numbers.indexOf(value) !== indexOf,
-        );
-        if (duplicates.length > 0) {
-          problems.push(
-            `已导入页原稿重复：${[...new Set(duplicates)].join("、")}`,
-          );
-        }
-
-        const imported = index.pages.length;
-        const total = index.totalOutlinePages;
-        const partial = imported < total;
-        if (!partial) {
-          const unique = new Set(numbers);
-          const missing: number[] = [];
-          for (let page = 1; page <= 219; page += 1) {
-            if (!unique.has(page)) missing.push(page);
-          }
-          if (numbers.length !== 219 || missing.length > 0) {
-            problems.push(
-              `${total}/${total} 时须覆盖 1–219 各一次；实际 ${numbers.length} 次、缺 ${missing.slice(0, 12).join("、")}`,
-            );
-          }
-        }
-
-        if (problems.length > 0) {
-          return {
-            ok: false,
-            detail: problems.slice(0, 8).join("；"),
-            repro: "npm run verify -- --only=SL-22",
-          };
-        }
-        const range =
-          numbers.length > 0
-            ? `pp.${Math.min(...numbers)}–${Math.max(...numbers)}`
-            : "无 pdf-page";
-        return {
-          ok: true,
-          detail: partial
-            ? `partial: ${imported}/${total}；已导入页原稿 ${numbers.length} 次 / ${range}，无重复、页码合法`
-            : `${imported}/${total}；原稿 219 页各一次`,
-        };
-      },
-    },
-    {
-      id: "SL-23",
-      name: "精读增强：66 页来源对照",
-      run: async (): Promise<CheckResult> =>
-        checkEnhancementLayer("shuliang", {
-          requireStepDrill: false,
-          pageNumberMode: "printed",
-        }),
-    },
-    {
-      id: "SL-24",
-      name: "coverage.json 与题库/页面双向一致",
-      run: async (): Promise<CheckResult> => {
-        const definition = getTutorialDefinition("shuliang");
-        if (!definition) {
-          return { ok: false, detail: "registry 里没有 shuliang" };
-        }
-        const contentDir = tutorialContentDir(definition);
-        const coveragePath = path.join(contentDir, "coverage.json");
-        if (!existsSync(coveragePath)) {
-          return {
-            ok: false,
-            detail:
-              "缺 coverage.json；运行 npm run tutorial:build:shuliang -- --all",
-            repro: "npm run tutorial:build:shuliang -- --all",
-          };
-        }
-        const coverage = JSON.parse(
-          readFileSync(coveragePath, "utf8"),
-        ) as TutorialCoverage;
-        const inventoryPath = path.join(
-          contentDir,
-          "question-inventory.json",
-        );
-        if (!existsSync(inventoryPath)) {
-          return { ok: false, detail: "缺 question-inventory.json" };
-        }
-        const inventory = JSON.parse(
-          readFileSync(inventoryPath, "utf8"),
-        ) as {
-          selection: { uniqueExamples: number };
-          pageAudit: Array<{
-            printedPage: number;
-            examples: Array<{
-              id: string | null;
-              selected: boolean;
-              status: string;
-            }>;
-          }>;
-        };
-
-        const problems: string[] = [];
-        const printed = coverage.pages.map((page) => page.printedPage);
-        if (printed.length !== 219 || new Set(printed).size !== 219) {
-          problems.push(
-            `coverage 页数 ${printed.length} / 去重 ${new Set(printed).size}，应为 219`,
-          );
-        }
-        const examples = inventory.pageAudit.flatMap(
-          (page) => page.examples,
-        );
-        const selected = examples.filter((item) => item.selected).length;
-        const catalogued = examples.filter(
-          (item) => item.status === "catalogued",
-        ).length;
-        const needsReview = examples.filter(
-          (item) => item.status === "needs-review",
-        ).length;
-        const duplicate = examples.filter(
-          (item) => item.status === "duplicate",
-        ).length;
-        if (coverage.totals.imported !== selected) {
-          problems.push(
-            `imported ${coverage.totals.imported} != 题库 ${selected}`,
-          );
-        }
-        if (coverage.totals.deferred !== catalogued) {
-          problems.push(
-            `deferred ${coverage.totals.deferred} != 题库 ${catalogued}`,
-          );
-        }
-        if (coverage.totals.needsReview !== needsReview) {
-          problems.push(
-            `needsReview ${coverage.totals.needsReview} != 题库 ${needsReview}`,
-          );
-        }
-        if (coverage.totals.duplicate !== duplicate) {
-          problems.push(
-            `duplicate ${coverage.totals.duplicate} != 题库 ${duplicate}`,
-          );
-        }
-        if (
-          coverage.totals.uniqueExamples !==
-          inventory.selection.uniqueExamples
-        ) {
-          problems.push(
-            `uniqueExamples ${coverage.totals.uniqueExamples} != 题库 ${inventory.selection.uniqueExamples}`,
-          );
-        }
-        const records = coverage.pages.reduce(
-          (sum, page) => sum + page.examples,
-          0,
-        );
-        if (coverage.totals.records !== records) {
-          problems.push(
-            `records ${coverage.totals.records} != 逐页合计 ${records}`,
-          );
-        }
-
-        const index = loadTutorialIndex(contentDir);
-        if (!index) {
-          problems.push("outline.json 尚未生成");
-        }
-        const outlineIds = new Set(
-          index?.pages.map((page) => page.id) ?? [],
-        );
-        const blockCount = new Map<string, number>();
-        for (const { blocks } of readShuliangPages()) {
-          for (const block of blocks) {
-            if (
-              block.type !== "example-reveal" ||
-              typeof block.id !== "string"
-            ) {
-              continue;
-            }
-            blockCount.set(block.id, (blockCount.get(block.id) ?? 0) + 1);
-          }
-        }
-        for (const page of coverage.pages) {
-          if (!page.pageId || !outlineIds.has(page.pageId)) {
-            problems.push(
-              `p.${page.printedPage} pageId 不在 outline：${page.pageId ?? "(空)"}`,
-            );
-          }
-          for (const item of page.items) {
-            if (!item.blockId) continue;
-            const count = blockCount.get(item.blockId) ?? 0;
-            if (count !== 1) {
-              problems.push(
-                `${item.blockId} 在页面中出现 ${count} 次，应为 1`,
-              );
-            }
-          }
-        }
-
-        if (problems.length > 0) {
-          return {
-            ok: false,
-            detail: problems.slice(0, 8).join("；"),
-            repro: "npm run verify -- --only=SL-24",
-          };
-        }
-        return {
-          ok: true,
-          detail: `219 页 / ${coverage.totals.records} 条记录 / 导入 ${coverage.totals.imported}（${coverage.totals.coveragePct}%）/ 未导入 ${coverage.totals.deferred} / 待复核 ${coverage.totals.needsReview}；blockId 全部命中`,
-        };
-      },
-    },
-    {
-      id: "SL-25",
-      name: "逐题原稿可跳转（同页 PDF）",
-      run: async (): Promise<CheckResult> => {
-        const pages = readShuliangPages();
-        if (pages.length === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 数量关系内容未导入",
-          };
-        }
-        // 这 4 题的原稿页落在上一教程页；按钮如实显示「本页未附」，不伪造链接。
-        const crossPage = new Map<string, string>([
-          ["shuliang-c4-p3-q01", "原稿 p.33 属上一教程页 c4-p2"],
-          ["shuliang-c7-p3-q01", "原稿 p.68 属上一教程页 c7-p2"],
-          ["shuliang-c9-p2-q01", "原稿 p.89 属上一教程页 c9-p1"],
-          ["shuliang-c9-p4-q01", "原稿 p.95 属上一教程页 c9-p3"],
-        ]);
-        let total = 0;
-        let jumpable = 0;
-        const unexpected: string[] = [];
-        const seen = new Set<string>();
-        for (const { blocks } of pages) {
-          const pdfPages = new Set(
-            blocks
-              .filter(
-                (block) =>
-                  block.type === "pdf-page" &&
-                  typeof block.pageNumber === "number",
-              )
-              .map((block) => block.pageNumber as number),
-          );
-          for (const block of blocks) {
-            if (
-              block.type !== "example-reveal" ||
-              typeof block.id !== "string"
-            ) {
-              continue;
-            }
-            total += 1;
-            const source =
-              typeof block.source === "string" ? block.source : "";
-            const match = /原稿\s*pp?\.?\s*(\d{1,3})/u.exec(source);
-            if (!match) continue;
-            const pageNumber = Number(match[1]);
-            if (pdfPages.has(pageNumber)) {
-              jumpable += 1;
-              continue;
-            }
-            if (crossPage.has(block.id)) {
-              seen.add(block.id);
-            } else {
-              unexpected.push(`${block.id} 引用 p.${pageNumber}`);
-            }
-          }
-        }
-        const missingWhitelist = [...crossPage.keys()].filter(
-          (id) => !seen.has(id),
-        );
-        if (unexpected.length > 0) {
-          return {
-            ok: false,
-            detail: `${unexpected.length} 题无法同页回源：${unexpected.slice(0, 8).join("；")}`,
-            repro: "npm run verify -- --only=SL-25",
-          };
-        }
-        if (missingWhitelist.length > 0) {
-          return {
-            ok: false,
-            detail: `跨页白名单已失效：${missingWhitelist.join("、")}`,
-            repro: "npm run verify -- --only=SL-25",
-          };
-        }
-        return {
-          ok: true,
-          detail: `${jumpable}/${total} 题同页可回源；${crossPage.size} 题跨页（原稿页在上一教程页），按钮显示「本页未附」`,
-        };
-      },
-    },
-    {
-      id: "SL-26",
       name: "公式项全部有适用/易错说明",
       run: async (): Promise<CheckResult> => {
-        const definition = getTutorialDefinition("shuliang");
-        if (!definition) {
-          return { ok: false, detail: "registry 里没有 shuliang" };
-        }
-        const pagesDir = path.join(
-          tutorialContentDir(definition),
-          "pages",
-        );
-        if (!existsSync(pagesDir)) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: pages 未构建",
-          };
+        const pages = readShuliangBuiltPages();
+        if (pages.length === 0) {
+          return { ok: true, skipped: true, detail: "skip: pages 未构建" };
         }
         let total = 0;
         const bare: string[] = [];
-        for (const file of readdirSync(pagesDir)
-          .filter((name) => name.endsWith(".json"))
-          .sort()) {
-          const page = JSON.parse(
-            readFileSync(path.join(pagesDir, file), "utf8"),
-          ) as RawPage;
+        for (const { file, page } of pages) {
           for (const block of page.blocks) {
             if (!isBlockOfType(block, "formula")) continue;
             for (const item of block.items) {
@@ -2363,9 +1869,7 @@ export const shuliangGroup = createTutorialGroup({
                 note && (Array.isArray(note) ? note.length > 0 : true),
               );
               if (!hasNote) {
-                bare.push(
-                  `${file}#${block.id}/${item.label ?? "(无 label)"}`,
-                );
+                bare.push(`${file}#${block.id}/${item.label ?? "(无 label)"}`);
               }
             }
           }
@@ -2377,195 +1881,146 @@ export const shuliangGroup = createTutorialGroup({
           return {
             ok: false,
             detail: `${bare.length}/${total} 条公式没有 note：${bare.slice(0, 8).join("；")}`,
-            repro: "npm run verify -- --only=SL-26",
+            repro: "npm run verify -- --only=SL-20",
           };
         }
         return {
           ok: true,
-          detail: `${total}/${total} 条公式有 note（适用/易错说明）`,
+          detail: `${total}/${total} 条公式均有适用/易错说明`,
         };
       },
     },
     {
-      id: "SL-27",
-      name: "18 讲识别信号表齐全",
+      id: "SL-21",
+      name: "训练场与广东真题数据完整（四选项/秒判分类/无重题/7 篇全覆盖）",
       run: async (): Promise<CheckResult> => {
-        const definition = getTutorialDefinition("shuliang");
-        if (!definition) {
-          return { ok: false, detail: "registry 里没有 shuliang" };
-        }
-        const pagesDir = path.join(
-          tutorialContentDir(definition),
-          "pages",
-        );
-        if (!existsSync(pagesDir)) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: pages 未构建",
-          };
-        }
-        const problems: string[] = [];
-        let tables = 0;
-        for (let chapter = 1; chapter <= 18; chapter += 1) {
-          const pageId = `shuliang-c${chapter}-p1`;
-          const pagePath = path.join(pagesDir, `${pageId}.json`);
-          if (!existsSync(pagePath)) {
-            problems.push(`${pageId}: 页面未构建`);
-            continue;
-          }
-          const page = JSON.parse(
-            readFileSync(pagePath, "utf8"),
-          ) as RawPage;
-          const matches = page.blocks.filter(
-            (block) =>
-              isBlockOfType(block, "table") &&
-              richTextToPlain(block.title ?? "").includes(
-                `识别信号：第 ${chapter} 讲`,
-              ),
-          );
-          if (matches.length !== 1) {
-            problems.push(
-              `${pageId}: 识别信号表 ${matches.length} 张，应为 1`,
-            );
-            continue;
-          }
-          const table = matches[0];
-          if (!table) continue;
-          if (!isBlockOfType(table, "table")) continue;
-          tables += 1;
-          if (!Array.isArray(table.columns) || table.columns.length !== 4) {
-            problems.push(`${pageId}: 识别信号表列数不是 4`);
-          }
-          const rows = table.rows ?? [];
-          if (rows.length < 4) {
-            problems.push(
-              `${pageId}: 识别信号表只有 ${rows.length} 行，应≥4`,
-            );
-          }
-          for (const [index, row] of rows.entries()) {
-            if (!Array.isArray(row) || row.length !== 4) {
-              problems.push(`${pageId}: 第 ${index + 1} 行列数不是 4`);
-              continue;
-            }
-            for (const cell of row) {
-              if (richTextToPlain(cell).trim().length === 0) {
-                problems.push(`${pageId}: 第 ${index + 1} 行有空单元格`);
-              }
-            }
-          }
-        }
-        if (problems.length > 0) {
-          return {
-            ok: false,
-            detail: problems.slice(0, 8).join("；"),
-            repro: "npm run verify -- --only=SL-27",
-          };
-        }
-        return {
-          ok: true,
-          detail: `18/18 讲各有 1 张识别信号表（4 列、≥4 行、无空单元格）`,
-        };
-      },
-    },
-    {
-      id: "SL-28",
-      name: "训练场数据完整（题干/选项/答案/章节）",
-      run: async (): Promise<CheckResult> => {
-        const pages = readShuliangPages();
+        const pages = readShuliangBuiltPages();
         if (pages.length === 0) {
-          return {
-            ok: true,
-            skipped: true,
-            detail: "skip: 数量关系内容未导入",
-          };
+          return { ok: true, skipped: true, detail: "skip: 数量关系 pages 未构建" };
         }
         let total = 0;
+        let gdCount = 0;
         const problems: string[] = [];
         const seen = new Set<string>();
         const chapters = new Set<number>();
-        for (const { file, blocks } of pages) {
-          const pageMatch = /^(shuliang-c(\d{1,2})-p\d+)\.json$/u.exec(file);
-          if (!pageMatch) {
-            problems.push(`${file}: 页面文件名无法解析讲次`);
+        const categories = new Set<string>();
+        for (const { file, page } of pages) {
+          const m = /^shuliang-c(\d+)-p\d+\.json$/u.exec(file);
+          if (!m) {
+            problems.push(`${file}: 页面文件名不符合 shuliang-cN-pM.json`);
           } else {
-            chapters.add(Number(pageMatch[2]));
+            chapters.add(Number(m[1]));
           }
-          for (const block of blocks) {
-            if (
-              block.type !== "example-reveal" ||
-              typeof block.id !== "string"
-            ) {
-              continue;
-            }
+          for (const block of page.blocks) {
+            if (!isBlockOfType(block, "example-reveal")) continue;
             total += 1;
-            if (seen.has(block.id)) {
-              problems.push(`重复 blockId：${block.id}`);
-            }
+            if (seen.has(block.id)) problems.push(`重复 blockId：${block.id}`);
             seen.add(block.id);
+            if (block.examTag === "guangdong") gdCount += 1;
             if (richTextToPlain(block.stem).trim().length === 0) {
               problems.push(`${block.id}: 题干为空`);
             }
-            const options = Array.isArray(block.options)
-              ? block.options
-              : [];
-            if (options.length < 2) {
-              problems.push(`${block.id}: 选项少于 2 个`);
+            if (!block.recognitionCategoryKey) {
+              problems.push(`${block.id}: 缺少 recognitionCategoryKey`);
+            } else {
+              categories.add(block.recognitionCategoryKey);
+            }
+            const options = block.options ?? [];
+            if (options.length !== 4) {
+              problems.push(`${block.id}: 选项数 ${options.length} != 4`);
               continue;
             }
-            const keys = new Set<string>();
-            for (const option of options) {
-              if (
-                typeof option !== "object" ||
-                option === null ||
-                typeof (option as { key?: unknown }).key !== "string"
-              ) {
-                problems.push(`${block.id}: 存在缺少 key 的选项`);
-                continue;
-              }
-              const key = (option as { key: string }).key;
-              keys.add(key);
-              const text = richTextToPlain(
-                (option as { text?: unknown }).text,
-              ).trim();
-              if (text.length === 0) {
-                problems.push(`${block.id}: 选项 ${key} 文本为空`);
-              }
-            }
-            if (
-              typeof block.answer !== "string" ||
-              !keys.has(block.answer)
-            ) {
+            const keys = new Set(options.map((o) => o.key));
+            if (!keys.has(block.answer ?? "")) {
               problems.push(`${block.id}: 答案不在选项内`);
             }
-            const source =
-              typeof block.source === "string" ? block.source : "";
-            if (
-              !/原稿\s*pp?\.?\s*\d{1,3}/u.test(source) &&
-              !/^第\s*\d+\s*讲课后作业\s*·\s*第\s*\d+\s*题$/u.test(source) &&
-              !/^202[2-6]\s*广东省考(?:（(?:乡镇卷|县级卷)）)?\s*·\s*第\s*\d+\s*题$/u.test(
-                source,
-              )
-            ) {
-              problems.push(`${block.id}: source 缺原稿页码、课后作业编号或广东真题标注`);
+            for (const o of options) {
+              const noteLen = richTextToPlain(o.note ?? "").trim().length;
+              if (noteLen < 10) {
+                problems.push(`${block.id} 选项 ${o.key}: 逐项诊断不足 10 字`);
+              }
             }
           }
         }
-        const missing = Array.from({ length: 18 }, (_, index) => index + 1)
-          .filter((chapter) => !chapters.has(chapter));
-        if (missing.length > 0) {
-          problems.push(`训练场缺少讲次：${missing.join("、")}`);
+        for (let ch = 1; ch <= 7; ch += 1) {
+          if (!chapters.has(ch)) problems.push(`缺少第 ${ch} 篇页面`);
+        }
+        if (gdCount < 60) {
+          problems.push(`广东真题数 ${gdCount} < 60`);
+        }
+        if (categories.size < 12) {
+          problems.push(`题型秒判分类数 ${categories.size} < 12`);
         }
         if (problems.length > 0) {
           return {
             ok: false,
             detail: `${problems.length} 处问题：${problems.slice(0, 8).join("；")}`,
-            repro: "npm run verify -- --only=SL-28",
+            repro: "npm run verify -- --only=SL-21",
           };
         }
         return {
           ok: true,
-          detail: `${total} 道例题全部可进训练场；18 讲均有题；无重复 blockId`,
+          detail: `${total} 道四选项题（广东真题 ${gdCount} 道 / 7 篇 32 讲 / ${categories.size} 类题型秒判），逐项诊断全部 ≥10 字`,
+        };
+      },
+    },
+    {
+      id: "SL-22",
+      name: "7 个数学互动实验台 + 32 讲思维导图齐全且无扫描 pdf-page 残留",
+      run: async (): Promise<CheckResult> => {
+        const pages = readShuliangBuiltPages();
+        if (pages.length === 0) {
+          return { ok: true, skipped: true, detail: "skip: 数量关系 pages 未构建" };
+        }
+        const labs = new Set<string>();
+        const mmChapters = new Set<number>();
+        let mmCount = 0;
+        let pdfPages = 0;
+        for (const { file, page } of pages) {
+          const m = /^shuliang-c(\d+)-p\d+\.json$/u.exec(file);
+          const ch = m ? Number(m[1]) : 0;
+          for (const block of page.blocks) {
+            if (isBlockOfType(block, "visual-lab")) labs.add(block.labKind);
+            if (isBlockOfType(block, "mind-map")) {
+              mmCount += 1;
+              if (ch > 0) mmChapters.add(ch);
+            }
+            if (block.type === "pdf-page") pdfPages += 1;
+          }
+        }
+        const expectedLabs = [
+          "sl-cross-lever",
+          "sl-indef-solver",
+          "sl-venn-builder",
+          "sl-travel-sandbox",
+          "sl-perm-models",
+          "sl-prob-simulator",
+          "sl-geo-models",
+        ];
+        const missingLabs = expectedLabs.filter((k) => !labs.has(k));
+        const missingMm = [1, 2, 3, 4, 5, 6, 7].filter((c) => !mmChapters.has(c));
+        const problems: string[] = [];
+        if (missingLabs.length > 0) {
+          problems.push(`缺少互动实验台：${missingLabs.join("、")}`);
+        }
+        if (missingMm.length > 0 || mmCount < 32) {
+          problems.push(
+            `思维导图不足：覆盖 ${mmChapters.size}/7 篇，共 ${mmCount} 张（期望 >= 32）`,
+          );
+        }
+        if (pdfPages > 0) {
+          problems.push(`残留 ${pdfPages} 个旧 pdf-page 扫描块`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run verify -- --only=SL-22",
+          };
+        }
+        return {
+          ok: true,
+          detail: `7/7 数学互动实验台齐全、${mmCount} 张思维导图覆盖 7/7 篇、0 扫描原稿残留`,
         };
       },
     },

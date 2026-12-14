@@ -680,7 +680,14 @@ export type VisualLabKind =
   | "zlx-fraction-cards"
   | "zlx-rounding-lab"
   | "zlx-assume-assign"
-  | "zlx-saltwater-lever";
+  | "zlx-saltwater-lever"
+  | "sl-cross-lever"
+  | "sl-travel-sandbox"
+  | "sl-perm-models"
+  | "sl-geo-models"
+  | "sl-indef-solver"
+  | "sl-venn-builder"
+  | "sl-prob-simulator";
 
 export interface RawVisualLabBlock extends RawBlockBase {
   type: "visual-lab";

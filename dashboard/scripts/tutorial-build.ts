@@ -34,7 +34,7 @@ function printUsage(): void {
       "  yanyu           张弓言语十二箭（29 页）",
       "  panduan         判断推理（程意＋薛睿＋聂佳）（38 讲）",
       "  tuxing          图形推理（刘义恒）（36 页）",
-      "  shuliang        数量关系（小P）（83 页）",
+      "  shuliang        数量关系（王炎＋小P）（7 篇 32 讲）",
       "  ketui           科学推理 · 广东省考突破（14 讲）",
       "  shutui          数字推理 · 广东省考突破（14 讲）",
     ].join("\n"),
