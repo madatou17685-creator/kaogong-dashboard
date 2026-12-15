@@ -203,14 +203,16 @@ export function InkSettingsButton({
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
       setOpen(false);
       window.requestAnimationFrame(() => triggerRef.current?.focus());
     };
     document.addEventListener("pointerdown", onPointerDown, true);
-    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown, true);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown, true);
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
     };
   }, [open]);
 
@@ -231,7 +233,7 @@ export function InkSettingsButton({
       {open ? (
         <div
           className={cn(
-            "absolute right-0 z-50",
+            "absolute right-0 z-50 max-w-[calc(100vw-1rem)]",
             placement === "up" ? "bottom-full mb-2" : "top-full mt-2",
           )}
         >

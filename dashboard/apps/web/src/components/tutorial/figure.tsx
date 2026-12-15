@@ -30,7 +30,7 @@ export function Figure({
       className={cn("mx-auto w-full", className)}
       style={{ maxWidth: clampMaxWidth(media.maxWidth) }}
     >
-      <div className="rounded-card border border-line bg-media-paper p-2">
+      <div className="riso-sheet bg-media-paper p-2">
         {zoomable ? (
           <ZoomableImage media={media} tutorialKey={tutorialKey} />
         ) : (
@@ -48,7 +48,7 @@ export function Figure({
           {typeof media.caption === "string" ? (
             media.caption
           ) : (
-            <RichText tokens={media.caption} />
+            <RichText tokens={media.caption} courseKey={tutorialKey} />
           )}
         </figcaption>
       ) : null}

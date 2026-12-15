@@ -183,7 +183,7 @@ export function DailyAreaChart({
             type="monotone"
             dataKey="accuracy"
             name="正确率"
-            stroke="var(--riso-mint)"
+            stroke="var(--positive)"
             strokeWidth={2.25}
             dot={
               data.length <= 120
@@ -191,7 +191,7 @@ export function DailyAreaChart({
                     r: 3,
                     strokeWidth: 1.5,
                     stroke: "var(--line-strong)",
-                    fill: "var(--riso-mint)",
+                    fill: "var(--positive)",
                   }
                 : false
             }
@@ -199,7 +199,7 @@ export function DailyAreaChart({
               r: 4.5,
               strokeWidth: 1.5,
               stroke: "var(--line-strong)",
-              fill: "var(--riso-mint)",
+              fill: "var(--positive)",
             }}
             connectNulls={false}
             isAnimationActive={false}

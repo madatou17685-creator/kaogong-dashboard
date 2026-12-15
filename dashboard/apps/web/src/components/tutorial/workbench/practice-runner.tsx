@@ -221,7 +221,7 @@ export function PracticeRunner({
 
   if (questions.length === 0) {
     return (
-      <div className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+      <div className="riso-sheet p-6 text-center text-sm text-muted">
         本节为方法导学页，没有独立盲测题。
       </div>
     );
@@ -232,7 +232,7 @@ export function PracticeRunner({
   return (
     <div className="space-y-4">
       {/* 控制条：分组 + 公考 4 选过滤 + 逐题/整组视图切换 */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3">
+      <div className="riso-sheet flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {groups.length > 1
             ? groups.map((group) => {
@@ -244,6 +244,7 @@ export function PracticeRunner({
                   <button
                     key={group.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => {
                       setActiveGroupId(group.id);
                       setCursor(0);
@@ -306,9 +307,10 @@ export function PracticeRunner({
           >
             <button
               type="button"
+              aria-pressed={layout === "focus"}
               onClick={() => setLayout("focus")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 transition-colors",
+                "tap-compact inline-flex h-7 items-center gap-1 rounded-[4px] px-2.5 transition-colors",
                 layout === "focus"
                   ? "bg-surface font-medium text-ink"
                   : "text-muted hover:text-ink",
@@ -319,9 +321,10 @@ export function PracticeRunner({
             </button>
             <button
               type="button"
+              aria-pressed={layout === "list"}
               onClick={() => setLayout("list")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 transition-colors",
+                "tap-compact inline-flex h-7 items-center gap-1 rounded-[4px] px-2.5 transition-colors",
                 layout === "list"
                   ? "bg-surface font-medium text-ink"
                   : "text-muted hover:text-ink",
@@ -336,7 +339,7 @@ export function PracticeRunner({
 
       {/* 题目展示区 */}
       {visibleQuestions.length === 0 ? (
-        <div className="space-y-3 rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+        <div className="riso-sheet space-y-3 p-6 text-center text-sm text-muted">
           <p>
             当前题组全部为 5 选项/管综拓展题（已隐藏{" "}
             <span className="font-mono num text-ink">
@@ -382,9 +385,11 @@ export function PracticeRunner({
                   <button
                     key={vq.id}
                     type="button"
+                    aria-label={`跳到第 ${idx + 1} 题`}
+                    aria-current={isCur ? "step" : undefined}
                     onClick={() => setCursor(idx)}
                     className={cn(
-                      "grid size-7 place-items-center rounded-[4px] border font-mono text-xs num transition-colors",
+                      "tap-expand grid size-8 place-items-center rounded-[4px] border font-mono text-xs num transition-colors",
                       isCur
                         ? "border-mark bg-mark font-semibold text-mark-ink"
                         : done
@@ -429,13 +434,14 @@ export function PracticeRunner({
             question={currentQuestion}
             indexLabel={`第 ${safeCursor + 1} / ${visibleQuestions.length} 题`}
             courseKey={courseKey}
+            globalShortcuts
             onOpenSourcePage={onOpenSourcePage}
           />
         </div>
       ) : (
         <div className="space-y-4">
           {activeMaterialGroup ? (
-            <section className="rounded-card border border-line bg-surface p-4">
+            <section className="riso-sheet p-4">
               <button
                 type="button"
                 onClick={() => setListMaterialOpen((v) => !v)}

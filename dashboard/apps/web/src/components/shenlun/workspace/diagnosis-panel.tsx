@@ -481,7 +481,7 @@ export function DiagnosisPanel({
                 key={nq}
                 href={`/shenlun/q/${nq}`}
                 prefetch={false}
-                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-ink hover:border-line-strong hover:bg-riso-butter"
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-ink hover:border-line-strong hover:bg-riso-butter hover:text-riso-ink"
               >
                 {question.nextQuestionTitles?.[nq] ?? nq}
                 <ArrowRight className="size-3" />

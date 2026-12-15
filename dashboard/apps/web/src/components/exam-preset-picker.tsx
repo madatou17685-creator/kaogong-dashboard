@@ -52,13 +52,13 @@ export function ExamPresetPicker({
                 )}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
-                      <Compass className="size-3.5 shrink-0 text-accent" aria-hidden />
-                      {preset.name}
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="inline-flex min-w-0 items-start gap-1.5 text-xs font-medium leading-snug text-ink">
+                      <Compass className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+                      <span>{preset.name}</span>
                     </span>
                     {active ? (
-                      <span className="rounded-full border border-line-strong bg-accent px-2 py-0.5 text-2xs font-semibold text-accent-ink">
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-line-strong bg-accent px-2 py-0.5 text-2xs font-semibold text-accent-ink">
                         当前
                       </span>
                     ) : null}

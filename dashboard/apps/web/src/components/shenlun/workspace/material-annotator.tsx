@@ -691,14 +691,14 @@ export function MaterialAnnotator({
       className="flex h-full flex-col overflow-hidden bg-surface"
     >
       {/* 顶部材料索引条 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-line bg-surface-2 px-3 py-1.5">
         <div className="flex flex-wrap items-center gap-1">
           {visibleMaterials.map((m) => (
             <button
               key={m.materialId}
               type="button"
               onClick={() => scrollToMaterial(m.materialId)}
-              className="rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink motion-reduce:transition-none"
+              className="tap-compact inline-flex h-7 items-center rounded-control border border-line bg-surface px-2 text-2xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink motion-reduce:transition-none"
             >
               资料 {m.ordinal}
             </button>
@@ -707,7 +707,7 @@ export function MaterialAnnotator({
             <button
               type="button"
               onClick={() => setShowOtherMaterials((v) => !v)}
-              className="rounded-control border border-dashed border-line px-2 py-1 text-2xs text-subtle hover:text-ink"
+              className="tap-compact inline-flex h-7 items-center rounded-control border border-dashed border-line px-2 text-2xs text-subtle hover:text-ink"
             >
               {showOtherMaterials
                 ? "仅看本题材料"
@@ -732,7 +732,7 @@ export function MaterialAnnotator({
               });
             }}
             className={cn(
-              "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+              "tap-compact inline-flex h-7 items-center gap-1 rounded-control border px-2 text-2xs transition-colors motion-reduce:transition-none",
               searchOpen || searchQuery.trim().length > 0
                 ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
                 : "border-line bg-surface text-muted hover:text-ink",
@@ -750,7 +750,7 @@ export function MaterialAnnotator({
               setShowPaperNotesList(false);
             }}
             className={cn(
-              "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+              "tap-compact inline-flex h-7 items-center gap-1 rounded-control border px-2 text-2xs transition-colors motion-reduce:transition-none",
               showMyNotesList
                 ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
                 : "border-line bg-surface text-muted hover:text-ink",
@@ -769,7 +769,7 @@ export function MaterialAnnotator({
                 setShowMyNotesList(false);
               }}
               className={cn(
-                "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+                "tap-compact inline-flex h-7 items-center gap-1 rounded-control border px-2 text-2xs transition-colors motion-reduce:transition-none",
                 showPaperNotesList
                   ? "border-line-strong bg-riso-butter font-semibold text-riso-ink"
                   : "border-line bg-surface text-muted hover:text-ink",
@@ -789,7 +789,7 @@ export function MaterialAnnotator({
                 setSelectedCandidate(null);
               }}
               className={cn(
-                "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs transition-colors motion-reduce:transition-none",
+                "tap-compact inline-flex h-7 items-center gap-1 rounded-control border px-2 text-2xs transition-colors motion-reduce:transition-none",
                 effectiveXRay
                   ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "border-line bg-surface text-muted hover:text-ink",
@@ -802,11 +802,11 @@ export function MaterialAnnotator({
         </div>
       </div>
 
-      {/* 固定高度划词快捷栏（消除划词时的正文跳动） */}
+      {/* 紧凑划词快捷栏 */}
       <div
         data-shenlun-tag-bar
         className={cn(
-          "flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-b px-3 py-1.5 text-xs transition-colors motion-reduce:transition-none",
+          "flex min-h-[34px] flex-wrap items-center justify-between gap-2 border-b px-3 py-1 text-xs transition-colors motion-reduce:transition-none",
           pending
             ? "border-mark/45 bg-mark/12"
             : "border-line bg-surface-2/60",
@@ -1223,7 +1223,7 @@ export function MaterialAnnotator({
                     await commitActivePhrase(activeAnn);
                     onInsertPhrase(editingPhrase.trim() || activeAnn.quote);
                   }}
-                  className="inline-flex items-center gap-1 rounded-control border border-line-strong bg-surface px-2 py-0.5 text-2xs font-medium text-ink hover:bg-riso-butter"
+                  className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-surface px-2 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
                 >
                   <Plus className="size-3" />
                   插入正文
@@ -1331,12 +1331,12 @@ export function MaterialAnnotator({
                       )
                     }
                     className={cn(
-                      "rounded-control border-l-2 py-1 pl-3 pr-1 transition-colors",
+                      "rounded-control px-2.5 py-1.5 transition-colors",
                       isFocused
-                        ? "border-l-mark bg-mark/10"
+                        ? "bg-mark/12 ring-1 ring-mark/40"
                         : isEvidence
-                          ? "border-l-accent bg-accent/5"
-                          : "border-l-transparent",
+                          ? "bg-accent/8 ring-1 ring-accent/25"
+                          : "",
                     )}
                   >
                     <p className="text-[14.5px] leading-[1.85] text-ink/95">

@@ -6,12 +6,14 @@
 
 ## 1. 设计理念
 
-- **美学基调**：**Paper-and-Ink Risograph（纸墨孔版印刷 / Risograph Press）**。浅色模式以暖棉纸画布 + 奶油纸卡 + 深靛墨字为基底，辅以珊瑚红（Coral）、薄荷青绿（Mint）、黄油黄（Butter）三色专色油墨与硬偏移阴影；深色模式为配套 **Midnight Risograph**，保证双主题正文与交互控件均满足 WCAG AA（≥ 4.5:1）。
-- **克制原则**：
+- **美学基调**：**精致化 Paper-and-Ink Risograph（外稳内静 / Editorial Risograph）**。浅色模式以暖棉纸画布 + 奶油纸卡 + 深靛墨字为基底，辅以珊瑚红（Coral）、薄荷青绿（Mint）、黄油黄（Butter）三色专色油墨；深色模式为配套 **Midnight Risograph**（柔和象牙墨线 `46%` + 护眼暖灰介质纸 `#e3dccb`），保证双主题正文与交互控件均满足 WCAG AA（≥ 4.5:1）。
+- **三层视觉克制原则**：
+  - **外稳（结构大卡 / 主行动）**：使用 `.riso-card` / `.riso-card-active`（`2px solid var(--line-strong)` + 硬偏移阴影）确立页面骨架；
+  - **内静（阅读正文 / 讲义积木）**：使用 `.riso-sheet`（`1.5px solid var(--line-sheet)` + 轻纸面底影），避免正文阅读区被粗黑框切碎；
+  - **轻控（高频工具栏图标 / 次级筛选）**：使用 `.riso-tool`（细线无重影），悬停再给专色反馈；
   - 不用玻璃拟态（禁止 `backdrop-blur`、`bg-canvas/95` 等半透明叠加在正文内容上）；
-  - 不做柔和弥散投影，统一使用硬边实心偏移阴影（`4px 4px 0` / `3px 3px 0` / `2px 2px 0`）；
-  - 所有数字（分数、正确率、耗时、格数、序号）启用 `.num`（`tabular-nums` + `tnum`），保证列对齐与不跳动；
-  - 默认笔迹强调墨色使用 `#bd3c2f`（`INK_DEFAULT_COLOR` / `rgb(189 60 47)`），与印刷朱砂主强调保持同一色相。
+  - 所有数字（分数、正确率、耗时、格数、序号）启用 `.num`（`tabular-nums` + `tnum`）；
+  - 默认笔迹强调墨色使用 `#bd3c2f`（深色模式渲染自动映射至高对比亮朱砂 `#ff9486`）。
 
 ---
 
@@ -28,13 +30,14 @@
 | 次级纸面 / 表头 | `--surface-2` | `bg-surface-2` | `#f4ecdc` | `#28244a` |
 | 槽位 / 分隔区底 | `--surface-3` | `bg-surface-3` | `#e8dec8` | `#35305e` |
 | 侧栏底色 | `--shell` | `bg-shell` | `#f6efe0` | `#100e20` |
-| 细分割线 | `--line` | `border-line` | `rgb(30 27 58 / 22%)` | `rgb(250 244 232 / 22%)` |
-| 强轮廓墨线 | `--line-strong` | `border-line-strong` | `#1e1b3a` | `rgb(250 244 232 / 78%)` |
+| 细分割线 | `--line` | `border-line` | `rgb(30 27 58 / 18%)` | `rgb(250 244 232 / 16%)` |
+| 阅读纸卡墨线 | `--line-sheet` | `border-line-sheet` | `rgb(30 27 58 / 32%)` | `rgb(250 244 232 / 26%)` |
+| 强轮廓墨线 | `--line-strong` | `border-line-strong` | `#1e1b3a` | `rgb(250 244 232 / 46%)` |
 | 主墨字 | `--ink` | `text-ink` | `#1e1b3a` | `#faf4e8` |
 | 次级说明字 | `--muted` | `text-muted` | `#474368` | `#cdc6e0` |
 | 元数据 / 辅助字 | `--subtle` | `text-subtle` | `#595578` | `#b1a9ca` |
 | 模态遮罩层 | `--scrim` | `bg-scrim` | `rgb(25 22 48 / 45%)` | `rgb(11 9 23 / 72%)` |
-| PDF/图片底纸 | `--media-paper` | `bg-media-paper` | `#faf4e8` | `#faf4e8` |
+| PDF/图片底纸 | `--media-paper` | `bg-media-paper` | `#faf4e8` | `#e3dccb`（配合 `brightness(0.92)` 护眼） |
 
 ### 2.2 Risograph 三色专色与语义强调
 
@@ -78,7 +81,9 @@
 - `.riso-card`：`var(--surface)` + `2px solid var(--line-strong)` + `var(--radius-card)` + `var(--shadow-card)`
 - `.riso-card-sm`：同上 + `var(--shadow-card-sm)`
 - `.riso-card-active`：`var(--today-surface)` + `2px solid var(--line-strong)` + `6px 6px 0 var(--riso-coral)`
-- `.riso-pill`：`border: 2px solid var(--line-strong)` + `rounded-full` + `var(--shadow-control)`（含悬停微位移 `translate(-1px, -1px)` 与按压回落）
+- `.riso-sheet`：`var(--surface)` + `1.5px solid var(--line-sheet)` + `var(--radius-card)` + `0 2px 0 var(--line)`（阅读区/内容积木统一表面）
+- `.riso-tool`：`1.5px solid var(--line-sheet)` + `rounded-full` + `var(--surface)`（高频工具栏图标与次级按钮，去重影）
+- `.riso-pill`：`border: 2px solid var(--line-strong)` + `rounded-full` + `var(--shadow-control)`（主 CTA 与强状态徽标）
 
 ---
 
@@ -99,6 +104,6 @@
 ## 5. 无障碍与交互规范
 
 1. **焦点环（`UI-01` 静态检查门禁）**：全站禁止 `outline-none`。统一通过 `:focus-visible` 规则输出 `outline: 2px solid var(--focus)` + `outline-offset: 2px`。
-2. **触控与键盘可达**：高频操作控件保持 ≥ 36–44px 点击热区（`.tap-control`）；抽屉、搜索弹框与移动端侧栏支持 `Escape` 关闭、`Tab` 焦点循环与关闭后焦点归还。
+2. **WCAG 2.5.8 分层触控与沉浸顶栏**：独立按钮在粗指针下保持 ≥ 44px（或通过 `.tap-expand` 伪元素透明扩区保持视觉精致）；行内微角标（`data-inline-trigger`）与复选框本体（由外层 `<label>` 提供 44px 热区）绝不被撑爆；进入课节/申论作答/速算实战路由时，全站顶栏自动收起，合并为单一 52–56px 粘性工作台栏，并同步 `--sticky-chrome-h` 驱动 `scroll-padding-top`。
 3. **减弱动画**：卡片位移与进度条过渡均附带 `motion-reduce:transition-none` / `motion-reduce:transform-none`。
 4. **多考情预设呈现**：设置页预设选择器为 4 列响应网格（`sm:grid-cols-2 lg:grid-cols-4`），覆盖 **江苏 A / 浙江 A / 广东 / 国考**，选中卡使用 `.riso-card-sm` + `bg-riso-butter/35` + Risograph 胶囊徽标。

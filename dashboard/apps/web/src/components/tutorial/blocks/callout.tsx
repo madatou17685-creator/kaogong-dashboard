@@ -48,7 +48,7 @@ export function CalloutBlock({ block }: { block: RawCalloutBlock }) {
   const Icon = TONE_ICON[tone];
 
   return (
-    <aside className={cn("rounded-card border p-4", TONE_BOX[tone])}>
+    <aside className={cn("riso-sheet p-4", TONE_BOX[tone])}>
       <div className="flex gap-2">
         <Icon className={cn("mt-0.5 size-4 shrink-0", TONE_TEXT[tone])} aria-hidden />
         <div className="min-w-0 space-y-2">

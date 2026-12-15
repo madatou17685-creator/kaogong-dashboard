@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { RawMedia } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { X } from "lucide-react";
@@ -137,15 +138,15 @@ export function ImageLightbox({
     };
   }, [open, triggerRef]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={media.alt}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-scrim p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -155,16 +156,16 @@ export function ImageLightbox({
         type="button"
         onClick={onClose}
         aria-label="关闭放大图"
-        className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="riso-pill tap-control absolute right-4 top-4 inline-flex size-11 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <X className="size-5" aria-hidden />
       </button>
       <div
-        className="overflow-hidden rounded-card border border-white/10 bg-media-paper"
+        className="overflow-hidden rounded-card border-2 border-line-strong bg-media-paper shadow-card"
         style={
           rendered
             ? { width: rendered.width, height: rendered.height }
-            : { maxWidth: "95vw", maxHeight: "90vh" }
+            : { maxWidth: "95vw", maxHeight: "90dvh" }
         }
       >
         <img
@@ -175,6 +176,7 @@ export function ImageLightbox({
           className="block h-full w-full object-contain"
         />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

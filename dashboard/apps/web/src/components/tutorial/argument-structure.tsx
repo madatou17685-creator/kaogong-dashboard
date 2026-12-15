@@ -122,7 +122,7 @@ export function ArgumentStructureBlock({
   };
 
   return (
-    <section className="rounded-card border border-line bg-surface p-4">
+    <section className="riso-sheet p-4">
       <header className="space-y-1">
         <p className="text-xs text-subtle">
           {isPassage ? "句间结构拆解" : "结构拆解"}

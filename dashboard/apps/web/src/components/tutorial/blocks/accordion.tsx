@@ -20,7 +20,7 @@ export function AccordionBlock({
       {block.items.map((item, index) => (
         <details
           key={item.id ?? index}
-          className="group rounded-card border border-line bg-surface px-4 py-3"
+          className="group riso-sheet px-4 py-3"
         >
           <summary className="cursor-pointer list-none text-sm font-medium text-ink">
             <span className="mr-2 inline-block text-accent transition-transform motion-reduce:transition-none group-open:rotate-90">

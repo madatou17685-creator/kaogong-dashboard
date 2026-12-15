@@ -55,9 +55,9 @@ function ViewTabs({ active }: { active: SessionView }) {
 
 function OverviewStrip({ overview }: { overview: SessionOverview }) {
   const items = [
-    { label: "全部场次", value: overview.total, note: "sessions 全表" },
-    { label: "已完成", value: overview.completed, note: "status=1" },
-    { label: "未完成", value: overview.uncompleted, note: "status=0" },
+    { label: "全部场次", value: overview.total, note: "含真题与专项" },
+    { label: "已完成", value: overview.completed, note: "已交卷计分" },
+    { label: "未完成", value: overview.uncompleted, note: "中途暂存" },
     { label: "真题/模考", value: overview.completedExams, note: "已完成" },
     {
       label: "有效套卷",
@@ -281,13 +281,12 @@ async function SessionsContent({
 
       <PracticeSubnav />
 
-      <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
+      <div className="riso-sheet flex items-start gap-2 bg-surface-2/70 px-3.5 py-2.5 text-xs leading-5 text-muted">
         <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
         <p>
-          <span className="font-medium text-ink">口径</span>
+          <span className="font-semibold text-ink">口径</span>
           <span className="mx-2 text-subtle">·</span>
-          完成度 = 已答/卷面题；分数优先显示 score/full_mark，练习场没有满分时
-          显示正确/卷面；全站百分位取 report 的 paper_rank_pct。
+          完成度 = 已答题数 / 卷面总题数；套卷优先显示卷面分/满分，无满分练习场显示答对/总题；全站击败率取报告百分位。
         </p>
       </div>
 
@@ -323,7 +322,7 @@ async function SessionsContent({
                   ? "—"
                   : `${data.validStats.avgPercentile.toFixed(1)}%`
               }
-              note={`样本 ${formatInt(data.validStats.percentileN)} 场（paper_rank_pct）`}
+              note={`样本 ${formatInt(data.validStats.percentileN)} 场（全站百分位）`}
             />
           </StatRibbon>
 

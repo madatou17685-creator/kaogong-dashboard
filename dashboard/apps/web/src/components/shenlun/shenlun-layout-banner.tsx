@@ -57,7 +57,7 @@ export function ShenlunLayoutBanner({
           className="riso-card-sm mb-5 flex flex-wrap items-center justify-between gap-3 bg-riso-butter px-4 py-2.5"
         >
           <div className="flex flex-wrap items-center gap-2 text-xs text-riso-ink">
-            <span className="inline-flex items-center rounded-full border border-line-strong bg-surface px-2 py-0.5 font-mono text-[11px] font-bold">
+            <span className="inline-flex items-center rounded-full border border-riso-ink/35 bg-surface px-2 py-0.5 font-mono text-[11px] font-bold text-ink">
               整卷模考进行中
             </span>
             <span className="font-semibold">{activeExam.paperTitle}</span>

@@ -396,7 +396,7 @@ export function QuestionCard({
               id={`${formId}-x`}
               ref={xRef}
               type="text"
-              inputMode="text"
+              inputMode="decimal"
               autoComplete="off"
               enterKeyHint="done"
               value={pairX}

@@ -96,3 +96,24 @@ export function resolveInkPresetHex(
 
   return INK_DEFAULT_COLOR;
 }
+
+const LIGHT_TO_DARK_INK: Record<string, string> = {
+  "#1e1b3a": "#faf4e8",
+  "#bd3c2f": "#ff9486",
+};
+
+const DARK_TO_LIGHT_INK: Record<string, string> = {
+  "#faf4e8": "#1e1b3a",
+  "#ff9486": "#bd3c2f",
+};
+
+/**
+ * 渲染时按当前明暗主题自适应语义墨色，避免浅色画下的深靛墨（#1e1b3a）
+ * 切到深色卡片（#1e1b3a）后完全隐身，或暗色暖白墨切回浅色后看不清。
+ */
+export function adaptStrokeColorForTheme(color: string, isDark: boolean): string {
+  const normalized = normalizeInkColor(color)?.toLowerCase();
+  if (!normalized) return isDark ? "#ff9486" : INK_DEFAULT_COLOR;
+  const table = isDark ? LIGHT_TO_DARK_INK : DARK_TO_LIGHT_INK;
+  return table[normalized] ?? normalized;
+}

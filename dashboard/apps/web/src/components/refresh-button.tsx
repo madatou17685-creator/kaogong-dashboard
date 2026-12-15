@@ -132,7 +132,7 @@ export function RefreshButton() {
         aria-label={pending ? "正在同步" : "立即同步"}
         title={pending ? "正在同步…" : "立即增量同步（约 30 秒）"}
         data-sync-button
-        className="riso-pill tap-control group inline-flex size-9 items-center justify-center bg-surface text-ink hover:bg-riso-mint hover:text-riso-ink disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none motion-reduce:transform-none"
+        className="riso-tool tap-expand group inline-flex size-9 items-center justify-center text-ink hover:bg-riso-mint hover:text-riso-ink disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none motion-reduce:transform-none"
       >
         <RefreshCw
           className={cn(
@@ -173,7 +173,7 @@ export function RefreshButton() {
             type="button"
             onClick={() => setToast(null)}
             aria-label="关闭提示"
-            className="shrink-0 rounded-full border border-line-strong/40 bg-surface/60 p-1 text-riso-ink transition-colors duration-[140ms] hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="tap-expand inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-riso-ink/30 bg-riso-ink/10 text-riso-ink transition-colors duration-[140ms] hover:bg-riso-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-3.5" aria-hidden />
           </button>

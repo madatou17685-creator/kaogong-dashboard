@@ -133,7 +133,7 @@ export function SudokuGrid({
       data-sudoku-size={size}
       data-has-regions={regions ? "true" : "false"}
       data-has-diagonals={diagonals ? "true" : "false"}
-      className="space-y-2.5 rounded-card border border-line bg-surface-2/40 p-3"
+      className="space-y-2.5 riso-sheet-2/40 p-3"
     >
       {/* 顶部图例与清空草稿按钮 */}
       <div className="flex flex-wrap items-center justify-between gap-2">

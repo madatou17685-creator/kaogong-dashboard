@@ -737,12 +737,12 @@ export function XiaotiStudio({
               type="button"
               disabled={navigatingToWorkspace}
               onClick={() => void handleSendToWorkspace("")}
-              className="rounded-card border-2 border-line-strong bg-surface px-3 py-2 text-left transition-colors hover:bg-riso-butter motion-reduce:transition-none"
+              className="group rounded-card border-2 border-line-strong bg-surface px-3 py-2 text-left text-ink transition-colors hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none"
             >
-              <div className="text-xs font-bold text-ink">
+              <div className="text-xs font-bold">
                 {navigatingToWorkspace ? "正在进入工坊…" : "直达申论工坊写完整答卷 →"}
               </div>
-              <div className="text-2xs text-muted">
+              <div className="text-2xs text-muted group-hover:text-riso-ink/80">
                 同步要点桶与审题卡 · 进入限格作答与复盘
               </div>
             </button>

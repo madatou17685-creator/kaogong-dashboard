@@ -17,7 +17,7 @@ function Column({
   zoomable: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded-card border border-line bg-surface p-4">
+    <div className="min-w-0 riso-sheet p-4">
       <h3 className="text-sm font-semibold text-ink">{title}</h3>
       {media ? (
         <Figure

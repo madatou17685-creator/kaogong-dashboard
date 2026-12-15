@@ -59,11 +59,12 @@ export function CheatsheetDrawer({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-label="打开知识速查"
         data-cheatsheet-trigger
-        className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="riso-tool tap-expand inline-flex h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         title="知识速查"
       >
-        <BookOpen className="size-3.5" aria-hidden />
+        <BookOpen className="size-3.5 shrink-0" aria-hidden />
         <span className={alwaysShowLabel ? "inline" : "hidden xl:inline"}>
           {alwaysShowLabel ? "知识速查" : "速查"}
         </span>

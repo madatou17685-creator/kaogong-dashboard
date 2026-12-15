@@ -88,7 +88,7 @@ function sessionModeLabel(session: SuansuanSession): string {
 
 function RubricTable() {
   return (
-    <details open className="mt-4 border-t border-line pt-4">
+    <details className="mt-4 border-t border-line pt-4">
       <summary className="cursor-pointer select-none text-xs text-muted transition-colors hover:text-ink">
         查看评分标准（网页 vs 材料）
       </summary>
@@ -202,8 +202,7 @@ export function SuansuanHome({
             <div className="space-y-2">
               <p className="text-2xs text-muted">构建命令</p>
               <code className="block break-all rounded-control bg-surface-2 px-2.5 py-2 font-mono text-2xs leading-5 text-muted">
-                npm run suansuan:build -- --source
-                {` "/Users/faust/Downloads/考公资料/速算练习"`}
+                npm run suansuan:build -- --source &quot;&lt;你的速算资料目录&gt;&quot;
               </code>
             </div>
           }
@@ -218,7 +217,7 @@ export function SuansuanHome({
 
   if (stats === null) {
     return (
-      <div className="space-y-4" data-suansuan-home data-suansuan-ready="false">
+      <div className="space-y-4" aria-busy="true" data-suansuan-home data-suansuan-ready="false">
         <Skeleton className="h-24 w-full" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {Array.from({ length: 4 }, (_, offset) => (
@@ -306,10 +305,7 @@ export function SuansuanHome({
         />
       ) : null}
 
-      <details
-        open
-        className="riso-card-sm px-5 py-4"
-      >
+      <details className="riso-sheet px-5 py-3.5">
         <summary className="cursor-pointer select-none font-display text-sm font-bold text-ink">
           题库口径
           <span className="ml-2 font-sans text-2xs font-normal text-subtle">

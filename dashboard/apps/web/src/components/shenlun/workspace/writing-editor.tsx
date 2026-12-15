@@ -292,7 +292,7 @@ export function WritingEditor({
                     setActiveCheckId(expanded ? null : item.id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-control border px-1.5 py-0.5 transition-colors motion-reduce:transition-none",
+                    "tap-compact inline-flex min-h-7 items-center gap-1 rounded-control border px-2 py-0.5 transition-colors motion-reduce:transition-none",
                     item.level === "warn"
                       ? "border-warning/50 bg-warning/15 text-warning"
                       : item.level === "ok"
@@ -402,7 +402,7 @@ export function WritingEditor({
             data-shenlun-grid-view
             className="max-h-[460px] flex-1 overflow-auto rounded-card border-2 border-line-strong bg-surface-2 p-2 shadow-card-sm"
           >
-            <p className="mb-1.5 text-[11px] text-subtle sm:hidden">
+            <p className="mb-1.5 text-[11px] text-subtle xl:hidden">
               提示：左右滑动查看完整 {GRID_COLUMNS} 格方格纸
             </p>
             <div className="min-w-[520px] space-y-0.5">
@@ -481,7 +481,7 @@ export function WritingEditor({
               onChangeText(val, c, g);
             }}
             placeholder={placeholder}
-            className="min-h-[280px] flex-1 resize-none rounded-card border-2 border-line-strong bg-surface p-3.5 text-[14.5px] leading-[1.85] text-ink shadow-card-sm focus:border-accent"
+            className="riso-sheet min-h-[280px] flex-1 resize-none p-3.5 text-[14.5px] leading-[1.85] text-ink focus:border-accent"
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 text-2xs">

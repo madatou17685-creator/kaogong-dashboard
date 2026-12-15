@@ -75,6 +75,7 @@ export function SessionScoreChart({
             tick={AXIS_TICK}
             axisLine={{ stroke: GRID_STROKE }}
             tickLine={false}
+            minTickGap={22}
             tickFormatter={(val: string) => val.slice(5)}
           />
           <YAxis
@@ -82,7 +83,7 @@ export function SessionScoreChart({
             tick={AXIS_TICK}
             axisLine={false}
             tickLine={false}
-            width={36}
+            width={42}
           />
           <Tooltip content={(props: TooltipContentProps) => <ScoreTooltip {...props} />} />
           <Line

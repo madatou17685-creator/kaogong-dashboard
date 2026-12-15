@@ -860,13 +860,13 @@ export function EssayStudio({
           type="button"
           disabled={navigating || !activeItem}
           onClick={() => void handleGoWorkspace()}
-          className="flex items-center justify-between gap-2 rounded-card border-2 border-line-strong bg-surface px-3.5 py-2.5 text-left transition-colors hover:bg-riso-butter motion-reduce:transition-none"
+          className="group flex items-center justify-between gap-2 rounded-card border-2 border-line-strong bg-surface px-3.5 py-2.5 text-left text-ink transition-colors hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none"
         >
           <div className="min-w-0">
-            <p className="truncate text-xs font-bold text-ink">
+            <p className="truncate text-xs font-bold">
               {navigating ? "正在进入工坊…" : "直达申论工坊写完整大作文 →"}
             </p>
-            <p className="truncate text-2xs text-muted">
+            <p className="truncate text-2xs text-muted group-hover:text-riso-ink/80">
               同步提纲 · 25 格答题纸 / 纸笔 & AI 精批
             </p>
           </div>
@@ -952,7 +952,7 @@ export function EssayStudio({
         </div>
 
         {drawerOpen && (
-          <div className="lg:sticky lg:top-4">
+          <div className="lg:sticky lg:top-[76px]">
             <DynamicEssayMaterialDrawer
               open={drawerOpen}
               activeTab={drawerTab}

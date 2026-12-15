@@ -12,6 +12,7 @@ import {
   ChevronUp,
   Eraser,
   Hand,
+  PenTool,
   Pencil,
   Redo2,
   Trash2,
@@ -30,6 +31,7 @@ import {
   strokePixels,
   type TutorialStroke,
 } from "@/lib/annotation/ink";
+import { adaptStrokeColorForTheme } from "@/lib/annotation/ink-colors";
 import { inkStrokeWidth } from "@/lib/annotation/ink-settings";
 import {
   clientToPixel,
@@ -226,6 +228,10 @@ export function ScratchPad({
     const ctx = ctxRef.current;
     if (!canvas || !ctx || canvas.width <= 0 || canvas.height <= 0) return;
 
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const stroke of list) {
       if (isEraseStroke(stroke)) {
@@ -247,11 +253,26 @@ export function ScratchPad({
       paintAll(
         ctx,
         strokePixels(stroke, canvas.width),
-        parseInkColor(stroke.color),
+        parseInkColor(adaptStrokeColorForTheme(stroke.color, isDark)),
         strokeDotDiameter(stroke, canvas.width),
       );
     }
   }, []);
+
+  // 明暗主题切换时即时重放草稿，保持高对比朱砂墨色
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof MutationObserver === "undefined") {
+      return;
+    }
+    const observer = new MutationObserver(() => {
+      replay(strokesRef.current);
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, [replay]);
 
   const commit = useCallback(
     (next: ScratchStroke[]) => {
@@ -477,6 +498,8 @@ export function ScratchPad({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, step]);
 
+  const [penOnly, setPenOnly] = useState(false);
+
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!open || tool === "hand") return;
     const pointerType: PointerKind =
@@ -486,6 +509,8 @@ export function ScratchPad({
           ? "touch"
           : "mouse";
     if (pointerType === "mouse" && event.button !== 0) return;
+    // 开启「仅笔书写」防手掌误触：忽略手指/手掌触摸落笔，保留 Apple Pencil 与鼠标
+    if (penOnly && pointerType === "touch") return;
 
     const running = activeRef.current;
     if (running) {
@@ -522,9 +547,12 @@ export function ScratchPad({
 
     const isPen = pointerType === "pen";
     const isErase = tool === "eraser";
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
     const stroke: ScratchStroke = {
       points: [[point.x / canvas.width, point.y / canvas.width]],
-      color: INK_DEFAULT_COLOR,
+      color: adaptStrokeColorForTheme(INK_DEFAULT_COLOR, isDark),
       width: isErase
         ? eraserWidth(rect.width)
         : inkStrokeWidth(inkSettings, rect.width),
@@ -698,10 +726,19 @@ export function ScratchPad({
 
             <span className="mx-0.5 h-6 w-px bg-line" aria-hidden />
 
+            <ToolbarButton
+              label={penOnly ? "已开启仅笔书写（防手掌误触）" : "开启仅笔书写（防手掌误触）"}
+              pressed={penOnly}
+              onClick={() => setPenOnly((v) => !v)}
+            >
+              <PenTool className="size-4" aria-hidden />
+            </ToolbarButton>
+
             <InkSettingsButton
               settings={inkSettings}
               onChange={updateInkSettings}
               onReset={resetInkSettings}
+              placement="down"
             />
           </div>
 

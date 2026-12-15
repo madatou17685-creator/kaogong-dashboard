@@ -98,13 +98,14 @@ function layout(data: readonly TreemapDatum[]): Tile[] {
   return out;
 }
 
-/** 缺口 0 → 薄荷绿；缺口渐大 → 奶油黄过渡珊瑚橙（Risograph 三色油墨） */
+/** 缺口 0 → 薄荷绿；缺口渐大 → 奶油黄过渡珊瑚橙（与背景混合，兼顾暗色护眼） */
 function gapBackground(gap: number): string {
-  if (gap <= 0) return "color-mix(in oklab, var(--riso-mint) 48%, var(--surface))";
+  if (gap <= 0) return "color-mix(in oklab, var(--riso-mint) 36%, var(--surface))";
   const ratio = Math.min(1, gap / 0.25);
-  return `color-mix(in oklab, var(--riso-coral) ${Math.round(
-    22 + ratio * 65,
+  const tint = `color-mix(in oklab, var(--riso-coral) ${Math.round(
+    20 + ratio * 62,
   )}%, var(--riso-butter))`;
+  return `color-mix(in oklab, ${tint} 62%, var(--surface))`;
 }
 
 export function ModuleTreemap({
@@ -127,7 +128,7 @@ export function ModuleTreemap({
     >
       {tiles.map((tile) => {
         const gapPt = tile.datum.gap * 100;
-        const showDetails = tile.w >= 18 && tile.h >= 24;
+        const showDetails = tile.w >= 20 && tile.h >= 34;
         return (
           <div
             key={tile.datum.name}

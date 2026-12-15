@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
+  Menu,
   MinusCircle,
   Pause,
   Pencil,
@@ -13,6 +14,8 @@ import {
   SkipForward,
   XCircle,
 } from "lucide-react";
+import { useAppShell } from "@/components/app-shell-context";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   SUANSUAN_TYPE_LABELS,
   gradeSuansuanAnswer,
@@ -347,6 +350,8 @@ export function SuansuanDrill({
 
   useEffect(() => {
     if (phase !== "answering" || question === undefined) return;
+    // 打开手写草稿板时不抢焦点，避免 iPadOS 切题反复弹出软键盘盖住草稿区
+    if (scratchOpen) return;
     const target =
       question.type === "compare"
         ? compareRef.current
@@ -355,7 +360,7 @@ export function SuansuanDrill({
           : numberRef.current;
     const frame = requestAnimationFrame(() => target?.focus());
     return () => cancelAnimationFrame(frame);
-  }, [phase, index, question]);
+  }, [phase, index, question, scratchOpen]);
 
   useEffect(() => {
     const onVisibility = (): void => {
@@ -480,39 +485,51 @@ export function SuansuanDrill({
     setInputError(null);
   }, []);
 
+  const { openMobileNav } = useAppShell();
   const practiceModeLabel = config.practiceMode === "timed" ? "计时" : "练习";
   const rubricSection = question?.section ?? null;
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4" data-suansuan-drill>
-      <header className="space-y-2">
-        <Link
-          href="/suansuan"
-          className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden />
-          速算首页
-        </Link>
-        <div className="flex flex-wrap items-start justify-between gap-2">
+      {/* 沉浸单行合并顶栏（54px） */}
+      <header className="sticky top-0 z-30 -mx-4 flex min-h-[54px] items-center justify-between gap-2 border-b border-line-sheet bg-canvas px-4 py-1.5 lg:-mx-10 lg:px-10">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={openMobileNav}
+            aria-label="打开主导航"
+            title="主导航"
+            className="riso-tool tap-expand inline-flex size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:hidden"
+          >
+            <Menu className="size-4" aria-hidden />
+          </button>
+          <Link
+            href="/suansuan"
+            aria-label="返回速算首页"
+            className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden />
+            <span className="hidden sm:inline">速算首页</span>
+          </Link>
           <div className="min-w-0">
-            <p className="text-xs tracking-wide text-accent">速算练习</p>
-            <h1 className="mt-1 text-lg font-semibold tracking-tight text-ink">
+            <h1 className="truncate font-display text-sm font-bold tracking-tight text-ink sm:text-base">
               {suansuanConfigLabel(config)}
             </h1>
-            <p className="mt-0.5 text-xs text-muted">
+            <p className="hidden text-2xs text-muted sm:block">
               {total} 题 · {practiceModeLabel}模式 · 本机记录
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
-            <button
-              type="button"
-              onClick={onExit}
-              className="inline-flex min-h-11 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
-            >
-              退出
-            </button>
-          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onExit}
+            className="riso-tool tap-expand inline-flex h-8 items-center px-3 text-xs text-muted hover:text-ink"
+          >
+            退出
+          </button>
         </div>
       </header>
 
@@ -834,10 +851,10 @@ export function SuansuanDrill({
             }
             resume();
           }}
-          className="m-0 h-dvh max-h-none w-[100vw] max-w-none border-0 bg-canvas/95 p-0 backdrop:bg-transparent"
+          className="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-scrim p-0 backdrop:bg-transparent"
         >
           <div className="flex h-full items-center justify-center px-4">
-            <div className="w-full max-w-sm rounded-card border border-line bg-surface p-5">
+            <div className="riso-card w-full max-w-sm bg-surface p-5">
               <h2
                 id="suansuan-pause-title"
                 className="text-base font-semibold text-ink"
@@ -872,7 +889,7 @@ export function SuansuanDrill({
                         setExitConfirm(false);
                         resume();
                       }}
-                      className="inline-flex min-h-11 items-center rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90"
+                      className="inline-flex min-h-11 items-center rounded-card bg-accent px-4 text-sm font-semibold text-accent-ink hover:opacity-90"
                     >
                       继续练习
                     </button>
@@ -883,7 +900,7 @@ export function SuansuanDrill({
                       type="button"
                       data-pause-primary
                       onClick={resume}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-card bg-accent px-4 text-sm font-semibold text-accent-ink hover:opacity-90"
                     >
                       <Play className="size-4" aria-hidden />
                       继续

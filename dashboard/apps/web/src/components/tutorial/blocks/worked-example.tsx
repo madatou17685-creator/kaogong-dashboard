@@ -392,7 +392,7 @@ export function WorkedExampleBlock({
   return (
     <section
       data-worked-example
-      className="rounded-card border border-line bg-surface p-5 space-y-5"
+      className="riso-sheet space-y-5 p-5"
     >
       {/* ── 顶栏：母题精讲标题 + 双模式开关 ───────────────────────── */}
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3.5">
@@ -584,7 +584,7 @@ export function WorkedExampleBlock({
 
       {/* ── 破题第一眼（切入点） ──────────────────────────────────── */}
       {block.entryPoint ? (
-        <div className="flex items-start gap-2 rounded-control border border-line border-l-2 border-l-accent bg-surface-2/45 px-3.5 py-2.5 text-xs leading-5 text-ink">
+        <div className="flex items-start gap-2 rounded-control border border-accent/30 bg-accent-soft/45 px-3.5 py-2.5 text-xs leading-5 text-ink">
           <Compass
             className="mt-0.5 size-3.5 shrink-0 text-accent"
             strokeWidth={1.5}

@@ -28,8 +28,8 @@ export function ThemeToggle() {
       title={isDark ? "切换到浅色" : "切换到深色"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "riso-pill tap-control inline-flex size-9 items-center justify-center",
-        "bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink",
+        "riso-tool tap-expand inline-flex size-9 items-center justify-center",
+        "text-ink hover:bg-riso-butter hover:text-riso-ink",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         "motion-reduce:transition-none motion-reduce:transform-none",
       )}

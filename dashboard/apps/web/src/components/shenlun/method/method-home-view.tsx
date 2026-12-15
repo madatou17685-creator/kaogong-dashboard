@@ -416,7 +416,7 @@ export function ShenlunMethodHomeView({
                         </span>
                         <span className="inline-flex items-center gap-0.5 text-muted group-hover:text-accent">
                           进入学习
-                          <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
+                          <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
                         </span>
                       </div>
                     </Link>

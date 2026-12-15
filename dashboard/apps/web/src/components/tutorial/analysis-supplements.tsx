@@ -29,22 +29,22 @@ function SupplementBody({
       <p className="text-xs font-medium text-ink">{supplement.title}</p>
     ) : supplement.title ? (
       <p className="text-xs font-medium text-ink">
-        <HighlightedRichText tokens={supplement.title} />
+        <HighlightedRichText tokens={supplement.title} tutorialKey={tutorialKey} />
       </p>
     ) : null;
 
   const lines = (
     <div className="space-y-1.5">
       {supplement.lines?.map((line, index) => (
-        <HighlightedParagraph key={index} tokens={line} />
+        <HighlightedParagraph key={index} tokens={line} tutorialKey={tutorialKey} />
       ))}
       {supplement.content
         ? isParagraphs(supplement.content)
           ? supplement.content.map((paragraph, index) => (
-              <HighlightedParagraph key={index} tokens={paragraph} />
+              <HighlightedParagraph key={index} tokens={paragraph} tutorialKey={tutorialKey} />
             ))
           : (
-              <HighlightedParagraph tokens={supplement.content} />
+              <HighlightedParagraph tokens={supplement.content} tutorialKey={tutorialKey} />
             )
         : null}
     </div>
@@ -107,7 +107,7 @@ export function AnalysisSupplements({
       {supplements.map((supplement, index) => (
         <div
           key={supplement.id ?? index}
-          className="rounded-card border border-line bg-surface-2 px-3 py-2.5"
+          className="riso-sheet-2 px-3 py-2.5"
         >
           <SupplementBody supplement={supplement} tutorialKey={tutorialKey} />
         </div>

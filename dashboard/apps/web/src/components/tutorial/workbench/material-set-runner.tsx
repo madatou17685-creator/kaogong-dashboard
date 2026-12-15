@@ -95,9 +95,9 @@ export function MaterialSetRunner({
       className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start"
     >
       {/* ── 左栏：共享题干 + 整套计时 + 公共手写 & 结构化草稿 ─────────── */}
-      <aside className="lg:sticky lg:top-20 lg:col-span-5 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+      <aside className="lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
         <HintHighlightProvider>
-          <section className="relative space-y-3 rounded-card border border-line bg-surface p-4">
+          <section className="riso-sheet relative space-y-3 p-4">
             <LazyQuestionScratchpad
               questionId={matQuestionId}
               courseKey={courseKey}
@@ -135,7 +135,7 @@ export function MaterialSetRunner({
                     type="button"
                     onClick={() => setTimerPaused((p) => !p)}
                     aria-label={timerPaused ? "继续整套计时" : "暂停整套计时"}
-                    className="ml-0.5 rounded-[4px] p-0.5 text-muted hover:text-ink"
+                    className="tap-expand ml-0.5 inline-flex size-6 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
                   >
                     {timerPaused ? (
                       <Play className="size-3" strokeWidth={1.5} aria-hidden />
@@ -150,7 +150,7 @@ export function MaterialSetRunner({
                       setTimerPaused(false);
                     }}
                     aria-label="重置整套计时"
-                    className="rounded-[4px] p-0.5 text-muted hover:text-ink"
+                    className="tap-expand inline-flex size-6 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
                   >
                     <RotateCcw className="size-3" strokeWidth={1.5} aria-hidden />
                   </button>
@@ -213,7 +213,7 @@ export function MaterialSetRunner({
 
       {/* ── 右栏：子问导航 + 独立作答区 ──────────────────────────────── */}
       <div className="space-y-3 lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface px-3 py-2">
+        <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3 py-2">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="本套子问切换">
             {questions.map((sub, idx) => {
               const st = snapshot.questions[sub.id];
@@ -277,6 +277,7 @@ export function MaterialSetRunner({
           courseKey={courseKey}
           showScratchpad={false}
           hideSharedMaterial={true}
+          globalShortcuts
           onOpenSourcePage={onOpenSourcePage}
         />
       </div>

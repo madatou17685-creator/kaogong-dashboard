@@ -103,7 +103,7 @@ function DrawerShell({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-ink/35 sm:p-4"
+      className="fixed inset-0 z-50 flex justify-end bg-scrim sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -113,10 +113,10 @@ function DrawerShell({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="flex h-full w-full max-w-xl flex-col rounded-card border border-line bg-surface text-ink"
+        className="riso-card flex h-full w-full max-w-xl flex-col bg-surface text-ink sm:max-h-[calc(100dvh-2rem)]"
       >
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h2 className="font-display text-base font-medium text-ink">
+          <h2 className="font-display text-base font-semibold text-ink">
             {title}
           </h2>
           <button
@@ -124,7 +124,7 @@ function DrawerShell({
             type="button"
             onClick={onClose}
             aria-label="关闭抽屉"
-            className="rounded-control border border-line p-1.5 text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-tool tap-expand inline-flex size-8 shrink-0 items-center justify-center text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -204,7 +204,7 @@ export function LessonOutlineDrawer({
                       href={`${manifest.basePath}/${item.lessonId}`}
                       onClick={onClose}
                       className={cn(
-                        "flex items-center justify-between gap-2 px-3 py-2.5 text-xs transition-colors hover:bg-surface-2",
+                        "tap-control flex items-center justify-between gap-2 px-3 py-2.5 text-xs transition-colors hover:bg-surface-2",
                         active && "bg-mark-soft font-medium text-ink",
                       )}
                     >
@@ -287,7 +287,9 @@ export function SourcePagesDrawer({
                 type="button"
                 disabled={index <= 0}
                 onClick={() => setIndex((i) => Math.max(0, i - 1))}
-                className="rounded-control border border-line px-2 py-1 disabled:opacity-40"
+                aria-label="上一页原稿"
+                title="上一页原稿"
+                className="riso-tool tap-expand inline-flex size-8 items-center justify-center disabled:opacity-40"
               >
                 <ChevronLeft className="size-3.5" aria-hidden />
               </button>
@@ -301,7 +303,9 @@ export function SourcePagesDrawer({
                 onClick={() =>
                   setIndex((i) => Math.min(sourcePages.length - 1, i + 1))
                 }
-                className="rounded-control border border-line px-2 py-1 disabled:opacity-40"
+                aria-label="下一页原稿"
+                title="下一页原稿"
+                className="riso-tool tap-expand inline-flex size-8 items-center justify-center disabled:opacity-40"
               >
                 <ChevronRight className="size-3.5" aria-hidden />
               </button>
@@ -407,7 +411,7 @@ export function LessonNotesDrawer({
             className="w-full rounded-control border border-line bg-surface-2/40 p-3 text-sm leading-6 text-ink focus:border-accent"
           />
           <div className="flex items-center justify-between">
-            <span className="text-2xs text-positive">
+            <span role="status" aria-live="polite" className="text-2xs text-positive">
               {savedNotice ? "已保存至本地学习库 ✓" : ""}
             </span>
             <button

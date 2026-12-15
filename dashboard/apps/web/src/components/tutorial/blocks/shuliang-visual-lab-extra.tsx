@@ -164,7 +164,7 @@ export function IndefSolverLab() {
   return (
     <section
       data-visual-lab="sl-indef-solver"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -512,7 +512,7 @@ export function VennBuilderLab() {
   return (
     <section
       data-visual-lab="sl-venn-builder"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -894,7 +894,7 @@ export function ProbSimulatorLab() {
   return (
     <section
       data-visual-lab="sl-prob-simulator"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -1099,7 +1099,7 @@ export function ProbSimulatorLab() {
                         textAnchor="middle"
                         fontSize="9.5"
                         fontWeight="700"
-                        fill={isAnchor || isValid ? "#FFFFFF" : "var(--subtle)"}
+                        fill={isAnchor || isValid ? "var(--accent-ink)" : "var(--subtle)"}
                       >
                         {isAnchor ? "甲" : isValid ? "可" : idx + 1}
                       </text>
@@ -1252,7 +1252,7 @@ export function ProbSimulatorLab() {
                     <div className="h-4 flex-1 overflow-hidden rounded bg-surface">
                       <div
                         className={cn(
-                          "h-full rounded transition-all",
+                          "h-full rounded transition-all motion-reduce:transition-none",
                           isTarget ? "bg-accent" : "bg-mark/60",
                         )}
                         style={{ width: `${Math.max(2, item.prob * 100)}%` }}

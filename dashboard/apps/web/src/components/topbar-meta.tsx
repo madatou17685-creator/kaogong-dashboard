@@ -19,7 +19,7 @@ function lastRunNote(run: SyncRunSummary | null): string {
 export function TopbarMetaSkeleton() {
   return (
     <span
-      className="inline-flex h-8 items-center gap-2 rounded-full border-2 border-line-strong bg-surface px-3 shadow-control"
+      className="inline-flex h-8 items-center gap-2 rounded-full border-[1.5px] border-line-sheet bg-surface px-3"
       aria-hidden
     >
       <span className="size-2 rounded-full border border-line-strong bg-surface-3" />
@@ -31,7 +31,7 @@ export function TopbarMetaSkeleton() {
 export function TopbarMetaError() {
   return (
     <span
-      className="inline-flex h-8 min-w-0 items-center gap-2 rounded-full border-2 border-line-strong bg-riso-coral/35 px-3 text-2xs leading-none text-ink shadow-control"
+      className="inline-flex h-8 min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-strong bg-riso-coral/35 px-3 text-2xs leading-none text-ink"
       title="数据库不可用"
     >
       <span
@@ -78,7 +78,7 @@ export async function TopbarMeta() {
     return (
       <span
         className={cn(
-          "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-2 border-line-strong px-3 text-2xs leading-none shadow-control",
+          "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-sheet px-3 text-2xs leading-none",
           pillTone,
         )}
         title={`数据截至 —，${tone.statusLong}；${runNote}${errorNote}`}
@@ -141,7 +141,7 @@ export async function TopbarMeta() {
   return (
     <span
       className={cn(
-        "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-2 border-line-strong px-3 text-2xs leading-none shadow-control",
+        "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-sheet px-3 text-2xs leading-none",
         pillClass,
       )}
       title={`${label}，${tone.statusLong}；${runNote}${snapshotNote}${wrongNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}

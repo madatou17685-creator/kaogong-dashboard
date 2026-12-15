@@ -10,13 +10,13 @@ export function ScopeNotice({
   children: ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-card border-2 border-line-strong bg-surface-2 px-4 py-3 text-xs leading-6 text-muted shadow-card-sm">
-      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-line-strong bg-riso-butter text-riso-ink">
-        <Info className="size-3.5" aria-hidden />
+    <div className="riso-sheet flex items-start gap-2.5 bg-surface-2/75 px-4 py-2.5 text-xs leading-6 text-muted">
+      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-line-sheet bg-riso-butter/85 text-riso-ink">
+        <Info className="size-3" aria-hidden />
       </span>
       <p>
-        <span className="font-bold text-ink">{label}</span>
-        <span className="mx-2 text-subtle">·</span>
+        <span className="font-semibold text-ink">{label}</span>
+        <span className="mx-1.5 text-subtle">·</span>
         {children}
       </p>
     </div>

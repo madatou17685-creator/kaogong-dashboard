@@ -113,7 +113,7 @@ function FractionCardsLab() {
   return (
     <section
       data-visual-lab="zlx-fraction-cards"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="riso-sheet space-y-3 p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -359,7 +359,7 @@ function RoundingErrorLab() {
   return (
     <section
       data-visual-lab="zlx-rounding-lab"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -547,7 +547,7 @@ function AssumeAssignSandbox() {
   return (
     <section
       data-visual-lab="zlx-assume-assign"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -701,7 +701,7 @@ function SaltwaterLeverLab() {
   return (
     <section
       data-visual-lab="zlx-saltwater-lever"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
@@ -786,13 +786,13 @@ function SaltwaterLeverLab() {
           aria-label="盐水混合增长率动态线段杠杆"
         >
           {/* 刻度背景轴 -20%..40% */}
-          <line x1="60" y1="68" x2="540" y2="68" stroke="#CBD5E1" strokeWidth="2" />
+          <line x1="60" y1="68" x2="540" y2="68" stroke="var(--line-sheet)" strokeWidth="2" />
           {[-20, -10, 0, 10, 20, 30, 40].map((tick) => {
             const tx = toX(tick);
             return (
               <g key={tick}>
-                <line x1={tx} y1="63" x2={tx} y2="73" stroke="#94A3B8" strokeWidth="1.2" />
-                <text x={tx} y="88" textAnchor="middle" fontSize="10" fill="#64748B">
+                <line x1={tx} y1="63" x2={tx} y2="73" stroke="var(--subtle)" strokeWidth="1.2" />
+                <text x={tx} y="88" textAnchor="middle" fontSize="10" fill="var(--muted)">
                   {tick}%
                 </text>
               </g>
@@ -800,27 +800,27 @@ function SaltwaterLeverLab() {
           })}
 
           {/* 活跃线段 R1 -> R2 */}
-          <line x1={x1} y1="68" x2={x2} y2="68" stroke="#1D4ED8" strokeWidth="4" strokeLinecap="round" />
+          <line x1={x1} y1="68" x2={x2} y2="68" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />
 
           {/* R1 点 */}
-          <circle cx={x1} cy="68" r="6" fill="#4F46E5" stroke="#FFFFFF" strokeWidth="1.5" />
-          <text x={x1} y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="#312E81">
+          <circle cx={x1} cy="68" r="6" fill="var(--accent)" stroke="var(--surface)" strokeWidth="1.5" />
+          <text x={x1} y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent)">
             R₁={r1}% (A₁={chosen.a1})
           </text>
 
           {/* R2 点 */}
-          <circle cx={x2} cy="68" r="6" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
-          <text x={x2} y="30" textAnchor="middle" fontSize="11" fontWeight="700" fill="#065F46">
+          <circle cx={x2} cy="68" r="6" fill="var(--positive)" stroke="var(--surface)" strokeWidth="1.5" />
+          <text x={x2} y="30" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--positive)">
             R₂={r2}% (A₂={chosen.a2})
           </text>
 
           {/* 真实整体 R 支点 */}
           <polygon
             points={`${xTrue},74 ${xTrue - 7},87 ${xTrue + 7},87`}
-            fill="#D97706"
+            fill="var(--warning)"
           />
-          <circle cx={xTrue} cy="68" r="6.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
-          <text x={xTrue} y="108" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#92400E">
+          <circle cx={xTrue} cy="68" r="6.5" fill="var(--warning)" stroke="var(--surface)" strokeWidth="1.5" />
+          <text x={xTrue} y="108" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--warning)">
             真实 R = {rTrue.toFixed(1)}%
           </text>
 
@@ -832,12 +832,12 @@ function SaltwaterLeverLab() {
                 y1="52"
                 x2={xTrap}
                 y2="82"
-                stroke="#E11D48"
+                stroke="var(--negative)"
                 strokeWidth="2"
                 strokeDasharray="3 2"
               />
-              <circle cx={xTrap} cy="68" r="4.5" fill="#E11D48" />
-              <text x={xTrap} y="124" textAnchor="middle" fontSize="10" fontWeight="700" fill="#BE123C">
+              <circle cx={xTrap} cy="68" r="4.5" fill="var(--negative)" />
+              <text x={xTrap} y="124" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--negative)">
                 现期代基期误算 {rTrap.toFixed(1)}%（偏 {drift > 0 ? `+${drift.toFixed(2)}` : drift.toFixed(2)}pp）
               </text>
             </g>

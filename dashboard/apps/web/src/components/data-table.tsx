@@ -70,7 +70,12 @@ export function DataTable<T>({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="w-full overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={caption ?? "数据表格（可左右滚动）"}
+        className="w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
         <table
           className={cn(
             "w-full border-collapse text-sm",

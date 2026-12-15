@@ -3,6 +3,7 @@
 import {
   Bar,
   BarChart,
+  CartesianGrid,
   Cell,
   ResponsiveContainer,
   Tooltip,
@@ -67,9 +68,14 @@ export function TimeOfDayChart({
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data as TimeOfDayPoint[]}
-          margin={{ top: 8, right: 4, bottom: 4, left: -20 }}
+          margin={{ top: 8, right: 8, bottom: 4, left: 0 }}
           accessibilityLayer={false}
         >
+          <CartesianGrid
+            stroke="var(--chart-grid)"
+            strokeDasharray="3 3"
+            vertical={false}
+          />
           <XAxis
             dataKey="hour"
             tick={AXIS_TICK}
@@ -82,6 +88,7 @@ export function TimeOfDayChart({
             tick={AXIS_TICK}
             axisLine={false}
             tickLine={false}
+            width={36}
             allowDecimals={false}
           />
           <Tooltip

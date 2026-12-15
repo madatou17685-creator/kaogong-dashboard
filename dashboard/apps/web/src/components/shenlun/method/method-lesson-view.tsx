@@ -518,8 +518,8 @@ export function ShenlunMethodLessonView({
     <div className="space-y-5">
       {!focusMode && <ShenlunNav active="method" />}
 
-      {/* 顶部黏性操作条 */}
-      <div className="sticky top-[60px] z-20 rounded-card border-2 border-line-strong bg-canvas px-3 py-2 shadow-card-sm">
+      {/* 沉浸单行顶栏（AppShell 在 /shenlun/method/[pageId] 已自动收起全局顶栏） */}
+      <div className="sticky top-0 z-30 -mx-4 border-b border-line-sheet bg-canvas px-4 py-2 lg:-mx-10 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 text-xs">
             <Link
@@ -585,7 +585,7 @@ export function ShenlunMethodLessonView({
         </div>
         <div className="mt-2 h-0.5 overflow-hidden rounded-full bg-surface-2">
           <div
-            className="h-full bg-mark transition-[width] duration-150"
+            className="h-full bg-mark transition-[width] duration-150 motion-reduce:transition-none"
             style={{ width: `${scrollPct}%` }}
           />
         </div>
@@ -604,7 +604,7 @@ export function ShenlunMethodLessonView({
           <aside className="hidden lg:block">
             <nav
               aria-label="申论方法目录"
-              className="sticky top-28 max-h-[calc(100dvh-8rem)] space-y-4 overflow-y-auto rounded-card border border-line bg-surface p-3"
+              className="riso-sheet sticky top-[calc(var(--sticky-chrome-h,56px)+1rem)] max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] space-y-4 overflow-y-auto p-3"
             >
               {SHENLUN_METHOD_PARTS.map((p) => {
                 const items = SHENLUN_METHOD_LESSONS.filter(

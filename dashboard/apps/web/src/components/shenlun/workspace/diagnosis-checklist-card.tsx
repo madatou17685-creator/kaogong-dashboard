@@ -273,7 +273,7 @@ export function DiagnosisChecklistCard({
             <button
               type="button"
               onClick={handlePrefillByClues}
-              className="inline-flex items-center gap-1 rounded-control border border-line-strong bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink hover:bg-riso-butter"
+              className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-surface-2 px-2 text-[11px] font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
             >
               <Wand2 className="size-3" />
               按关键词预填 ({unreviewedSmallClueHits.length})

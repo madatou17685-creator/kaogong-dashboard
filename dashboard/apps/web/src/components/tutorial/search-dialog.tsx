@@ -227,7 +227,7 @@ export function TutorialSearch({
       document.body.style.overflow = previousOverflow;
       previous?.focus();
     };
-  }, [open, tutorialKey, scope]);
+  }, [open]);
 
   const trimmedQuery = query.trim();
 
@@ -352,11 +352,11 @@ export function TutorialSearch({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="riso-pill inline-flex items-center justify-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="riso-tool tap-expand inline-flex h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         aria-label="搜索教程"
         title="搜索教程（⌘K）"
       >
-        <Search className="size-3.5" aria-hidden />
+        <Search className="size-3.5 shrink-0" aria-hidden />
         <span className="hidden xl:inline">搜索</span>
         <kbd className="hidden rounded border border-line bg-surface-2 px-1 text-2xs text-subtle xl:inline">
           ⌘K
@@ -365,7 +365,7 @@ export function TutorialSearch({
 
       {open
         ? createPortal(
-            <div data-search-overlay className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]">
+            <div data-search-overlay className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[8dvh]">
               <div
                 aria-hidden
                 onClick={() => setOpen(false)}
@@ -412,9 +412,9 @@ export function TutorialSearch({
                       onClick={() => setScope(option.id)}
                       aria-pressed={scope === option.id}
                       className={cn(
-                        "rounded-control border px-2 py-1 text-2xs",
+                        "tap-compact inline-flex h-7 items-center rounded-control border px-2 text-2xs",
                         scope === option.id
-                          ? "border-accent/40 bg-accent/10 text-accent"
+                          ? "border-accent/40 bg-accent/10 font-medium text-accent"
                           : "border-line text-muted hover:bg-surface-2 hover:text-ink",
                       )}
                     >
@@ -433,9 +433,9 @@ export function TutorialSearch({
                       onClick={() => setFilter(option.id)}
                       aria-pressed={filter === option.id}
                       className={cn(
-                        "rounded-control border px-2 py-1 text-2xs",
+                        "tap-compact inline-flex h-7 items-center rounded-control border px-2 text-2xs",
                         filter === option.id
-                          ? "border-accent/40 bg-accent/10 text-accent"
+                          ? "border-accent/40 bg-accent/10 font-medium text-accent"
                           : "border-line text-muted hover:bg-surface-2 hover:text-ink",
                       )}
                     >
@@ -445,7 +445,7 @@ export function TutorialSearch({
                   ))}
                 </div>
 
-                <div className="max-h-[56vh] overflow-y-auto p-2">
+                <div className="max-h-[58dvh] overflow-y-auto p-2">
                   {query.trim().length === 0 ? (
                     recent.length > 0 ? (
                       <div className="space-y-1">

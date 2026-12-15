@@ -26,6 +26,7 @@ import {
   INK_COLOR_PRESETS,
   INK_COLOR_STORAGE_KEY,
   INK_DEFAULT_COLOR_ID,
+  adaptStrokeColorForTheme,
   resolveInkPresetHex,
   sanitizeInkColorId,
   type InkColorId,
@@ -360,11 +361,15 @@ export function AnnotationCanvas({
     setHistory(next);
   }, []);
 
-  /** 整屏重放：undo / redo / 清空 / 改尺寸 / 切编辑态都走这里 */
+  /** 整屏重放：undo / redo / 清空 / 改尺寸 / 切编辑态 / 切明暗主题都走这里 */
   const replay = useCallback((list: readonly TutorialStroke[]) => {
     const canvas = canvasRef.current;
     const ctx = ctxRef.current;
     if (!canvas || !ctx || canvas.width <= 0 || canvas.height <= 0) return;
+
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const stroke of list) {
@@ -387,11 +392,24 @@ export function AnnotationCanvas({
       paintAll(
         ctx,
         strokePixels(stroke, canvas.width),
-        parseInkColor(stroke.color),
+        parseInkColor(adaptStrokeColorForTheme(stroke.color, isDark)),
         strokeDotDiameter(stroke, canvas.width),
       );
     }
   }, []);
+
+  // 监听明暗主题切换，立即重放笔迹以自适应高对比墨色
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof MutationObserver === "undefined") {
+      return;
+    }
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      replay(strokesRef.current);
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, [replay]);
 
   // 挂载时先同步量一次容器。
   // ResizeObserver 的首帧通知在后台标签页 / 被遮挡时不派发，只靠它会让画布

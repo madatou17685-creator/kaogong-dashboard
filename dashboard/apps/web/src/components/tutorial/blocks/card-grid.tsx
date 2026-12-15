@@ -29,7 +29,7 @@ export function CardGridBlock({
         {block.cards.map((card, index) => (
           <div
             key={card.id ?? index}
-            className="min-w-0 rounded-card border border-line bg-surface p-4"
+            className="min-w-0 riso-sheet p-4"
           >
             {card.media ? (
               <Figure

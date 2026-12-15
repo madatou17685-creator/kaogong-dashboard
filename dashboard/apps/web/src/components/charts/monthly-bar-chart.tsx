@@ -102,8 +102,8 @@ export function MonthlyBarChart({
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={{ stroke: GRID_STROKE }}
-            interval={0}
-            minTickGap={0}
+            interval="preserveStartEnd"
+            minTickGap={18}
           />
 
           <YAxis

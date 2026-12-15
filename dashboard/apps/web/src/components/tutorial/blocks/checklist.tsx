@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import type { RawChecklistBlock } from "@kg/tutorial";
 import { BlockHeading } from "@/components/tutorial/blocks/heading";
-import { RichParagraph } from "@/components/tutorial/rich-text";
+import { RichText } from "@/components/tutorial/rich-text";
 import { cn } from "@/lib/cn";
 
 /**
@@ -21,24 +21,12 @@ export function ChecklistBlock({ block }: { block: RawChecklistBlock }) {
   }, 0);
   const allDone = total > 0 && doneCount === total;
 
-  const tone =
-    block.variant === "warning"
-      ? "border-l-warning"
-      : block.variant === "positive"
-        ? "border-l-positive"
-        : "border-l-accent";
-
   const toggle = (id: string) => {
     setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
-    <section
-      className={cn(
-        "rounded-card border border-line border-l bg-surface p-4",
-        tone,
-      )}
-    >
+    <section className="riso-sheet p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {block.title ? <BlockHeading>{block.title}</BlockHeading> : <span />}
         <div className="flex items-center gap-2">
@@ -93,10 +81,14 @@ export function ChecklistBlock({ block }: { block: RawChecklistBlock }) {
                 >
                   <Check className="size-3" strokeWidth={1.5} />
                 </span>
-                <RichParagraph
-                  tokens={item.content}
-                  className={cn("min-w-0 flex-1", isChecked && "text-muted")}
-                />
+                <span
+                  className={cn(
+                    "min-w-0 flex-1 text-[length:calc(15px*var(--wb-scale,1))] leading-[1.85] text-ink",
+                    isChecked && "text-muted",
+                  )}
+                >
+                  <RichText tokens={item.content} />
+                </span>
               </button>
             </li>
           );

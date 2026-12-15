@@ -39,7 +39,7 @@ export function buttonStyles({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-x-px active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none",
+    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-x-px active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0",
     "tap-control",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",

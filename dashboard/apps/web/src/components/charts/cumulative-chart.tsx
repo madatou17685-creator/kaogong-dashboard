@@ -83,7 +83,10 @@ export function CumulativeChart({
           <XAxis
             dataKey="date"
             ticks={buildCumulativeTicks(dates)}
-            tickFormatter={(value) => String(value).slice(2, 7)}
+            tickFormatter={(value) => {
+              const text = String(value);
+              return `${text.slice(2, 4)}/${text.slice(5, 7)}`;
+            }}
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={{ stroke: GRID_STROKE }}

@@ -636,8 +636,9 @@ export function PracticeHub({
                     type="button"
                     onClick={() => setCursor(idx)}
                     aria-label={`跳到第 ${idx + 1} 题`}
+                    aria-current={active ? "step" : undefined}
                     className={cn(
-                      "grid size-7 place-items-center rounded-control border-[1.5px] font-mono text-2xs font-bold num transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "tap-expand grid size-8 place-items-center rounded-control border-[1.5px] font-mono text-2xs font-bold num transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                       active
                         ? "border-line-strong bg-riso-butter text-riso-ink shadow-control"
                         : done
@@ -680,8 +681,8 @@ export function PracticeHub({
 
           {currentItem ? (
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                <span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                <span className="min-w-0">
                   所属：
                   {courseTitleMap[currentItem.question.courseKey] ??
                     currentItem.question.courseKey}
@@ -699,7 +700,7 @@ export function PracticeHub({
                     </span>
                   ) : null}
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2">
                   <button
                     type="button"
                     disabled={cursor === 0}

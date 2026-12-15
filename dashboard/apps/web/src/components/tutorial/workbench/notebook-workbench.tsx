@@ -556,7 +556,7 @@ export function NotebookWorkbench({
                       className="riso-card-sm p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
-                        <div className="flex items-center gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
                           <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
                             {n.courseTitle}
                           </span>
@@ -570,6 +570,7 @@ export function NotebookWorkbench({
                         <div className="mt-2.5 space-y-2">
                           <textarea
                             rows={4}
+                            aria-label={`编辑${n.targetLabel}笔记`}
                             value={editingNoteText}
                             onChange={(e) => setEditingNoteText(e.target.value)}
                             className="w-full rounded-control border border-accent bg-surface-2 p-2.5 text-xs leading-6 text-ink"
@@ -659,8 +660,9 @@ export function NotebookWorkbench({
                       onClick={() =>
                         void handleRemoveBookmark(b.courseKey, b.lessonId)
                       }
+                      aria-label={`取消书签：${b.lessonTitle}`}
                       title="取消书签"
-                      className="shrink-0 rounded-control border border-line p-1.5 text-mark hover:bg-surface-2"
+                      className="riso-tool tap-expand inline-flex size-8 shrink-0 items-center justify-center text-mark hover:bg-surface-2"
                     >
                       <Bookmark className="size-3.5 fill-mark" aria-hidden />
                     </button>
@@ -682,6 +684,7 @@ export function NotebookWorkbench({
                 <button
                   key={c.courseKey}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setCheatsheetCourse(c.courseKey)}
                   className={cn(
                     "riso-pill tap-control px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",

@@ -546,7 +546,7 @@ function SiblingsSection({
               <button
                 type="button"
                 onClick={() => onSwitch(sibling.keypointId)}
-                className="flex w-full items-center justify-between gap-3 rounded-control border-2 border-line-strong bg-surface px-3.5 py-2 text-left text-xs font-medium shadow-control transition-[background-color,transform] duration-150 hover:-translate-x-px hover:-translate-y-px hover:bg-riso-butter/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="flex w-full items-center justify-between gap-3 rounded-control border-2 border-line-strong bg-surface px-3.5 py-2 text-left text-xs font-medium shadow-control transition-[background-color,transform] duration-150 hover:-translate-x-px hover:-translate-y-px hover:bg-riso-butter/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
               >
                 <span className="min-w-0 truncate text-ink">
                   {sibling.name}

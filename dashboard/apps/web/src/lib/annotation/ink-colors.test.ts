@@ -4,6 +4,7 @@ import { INK_DEFAULT_COLOR } from "./ink.ts";
 import {
   INK_COLOR_PRESETS,
   INK_DEFAULT_COLOR_ID,
+  adaptStrokeColorForTheme,
   isInkColorId,
   resolveInkPresetHex,
   sanitizeInkColorId,
@@ -47,4 +48,12 @@ test("resolveInkPresetHex 解析 CSS 变量预设（含 rgb() 转换与空值回
 
   assert.equal(resolveInkPresetHex("default", () => ""), INK_DEFAULT_COLOR);
   assert.equal(resolveInkPresetHex("ink"), INK_DEFAULT_COLOR);
+});
+
+test("adaptStrokeColorForTheme 在深浅主题切换时自动映射语义墨色并保留彩色笔迹", () => {
+  assert.equal(adaptStrokeColorForTheme("#1e1b3a", true), "#faf4e8");
+  assert.equal(adaptStrokeColorForTheme("#bd3c2f", true), "#ff9486");
+  assert.equal(adaptStrokeColorForTheme("#faf4e8", false), "#1e1b3a");
+  assert.equal(adaptStrokeColorForTheme("#ff9486", false), "#bd3c2f");
+  assert.equal(adaptStrokeColorForTheme("#4CA87B", true), "#4ca87b");
 });

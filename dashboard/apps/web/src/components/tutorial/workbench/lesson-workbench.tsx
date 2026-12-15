@@ -22,11 +22,15 @@ import {
   CircleDot,
   FileImage,
   ListTree,
+  Menu,
+  MoreHorizontal,
   StickyNote,
   Target,
 } from "lucide-react";
 import type { CourseLearningSnapshot, LessonStatus } from "@kg/db";
 import type { CourseManifestIR, LessonIR } from "@kg/tutorial/ir-types";
+import { useAppShell } from "@/components/app-shell-context";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { CheatsheetDrawer } from "@/components/tutorial/cheatsheet-drawer";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { LearningSessionProgressBridge } from "@/components/tutorial/workbench/learning-progress-bridge";
@@ -153,6 +157,34 @@ function WorkbenchBody({
   initialSourcePage?: number | null;
   teachSlot: ReactNode;
 }) {
+  const { openMobileNav } = useAppShell();
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        moreMenuRef.current &&
+        !moreMenuRef.current.contains(event.target as Node)
+      ) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMoreMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [moreMenuOpen]);
+
   const {
     snapshot,
     syncError,
@@ -303,156 +335,295 @@ function WorkbenchBody({
       <Suspense fallback={null}>
         <SearchParamsBridge onParams={handleUrlParams} />
       </Suspense>
-      {/* ── Risograph 单行粘性工作台顶栏（实心画布 + 强墨线） ─────────── */}
-      <header className="sticky top-[60px] z-20 -mx-5 border-b-2 border-line-strong bg-canvas px-5 py-2.5 lg:-mx-10 lg:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* 左：返回课程 + 课节标题 + 状态 */}
-          <div className="flex min-w-0 items-center gap-2">
-            <Link
-              href={manifest.basePath}
-              className="riso-pill tap-control inline-flex shrink-0 items-center gap-1 bg-surface px-3 py-1 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <ArrowLeft className="size-3.5" aria-hidden />
-              <span className="hidden sm:inline">{manifest.title}</span>
-            </Link>
-            <span
-              title={lesson.title}
-              className="hidden max-w-[200px] truncate text-xs font-semibold text-ink md:inline xl:max-w-[280px]"
-            >
-              {lesson.title}
+      {/* ── 沉浸单行合并顶栏（54px，桌面/iPad/手机均不折行） ─────────── */}
+      <header className="sticky top-0 z-30 -mx-4 flex h-[54px] items-center justify-between gap-2 border-b border-line-sheet bg-canvas px-3 lg:-mx-10 lg:px-10">
+        {/* 左：移动端主菜单 + 返回课程 + 课节标题 + 状态 */}
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={openMobileNav}
+            aria-label="打开主导航"
+            title="主导航"
+            className="riso-tool tap-expand inline-flex size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:hidden"
+          >
+            <Menu className="size-4" aria-hidden />
+          </button>
+
+          <Link
+            href={manifest.basePath}
+            aria-label={`返回${manifest.title}`}
+            title={`返回${manifest.title}`}
+            className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center justify-center gap-1 px-2.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
+            <span className="hidden max-w-[120px] truncate md:inline xl:max-w-[160px]">
+              {manifest.title}
             </span>
+          </Link>
+
+          <span
+            title={lesson.title}
+            className="hidden max-w-[180px] truncate text-xs font-semibold text-ink xl:inline 2xl:max-w-[260px]"
+          >
+            {lesson.title}
+          </span>
+
+          <span className="hidden sm:inline-flex">
             {status === "unstarted" ? (
               <button
                 type="button"
-                onClick={() => setLessonStatus(lesson.lessonId, "methods_read", 100)}
+                onClick={() =>
+                  setLessonStatus(lesson.lessonId, "methods_read", 100)
+                }
+                aria-label="点击标记本节为已学方法"
                 title="点击标记本节为「已学方法」"
-                className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="tap-compact inline-flex items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <StatusPill status={status} />
               </button>
             ) : (
               <StatusPill status={status} />
             )}
-          </div>
+          </span>
+        </div>
 
-          {/* 中：学方法 ↔ 盲测练 双模开关 */}
-          <div
-            role="tablist"
-            aria-label="学习与练习模式切换"
-            className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-0.5 text-xs shadow-control"
+        {/* 中：学方法 ↔ 盲测练 双模开关 */}
+        <div
+          role="tablist"
+          aria-label="学习与练习模式切换"
+          className="inline-flex shrink-0 items-center rounded-full border-[1.5px] border-line-strong bg-surface-2 p-0.5 text-xs"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "study"}
+            onClick={openStudyTab}
+            className={cn(
+              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              mode === "study"
+                ? "bg-riso-butter font-bold text-riso-ink"
+                : "font-medium text-muted hover:text-ink",
+            )}
           >
+            1 · 学方法
+          </button>
+          {lesson.practiceQuestions.length > 0 ? (
             <button
               type="button"
               role="tab"
-              aria-selected={mode === "study"}
-              onClick={openStudyTab}
+              aria-selected={mode === "practice"}
+              onClick={openPracticeTab}
               className={cn(
-                "rounded-full px-3.5 py-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                mode === "study"
+                "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                mode === "practice"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "font-medium text-muted hover:text-ink",
               )}
             >
-              1 · 学方法
+              2 · 盲测练（{lesson.practiceQuestions.length}）
             </button>
-            {lesson.practiceQuestions.length > 0 ? (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === "practice"}
-                onClick={openPracticeTab}
-                className={cn(
-                  "rounded-full px-3.5 py-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                  mode === "practice"
-                    ? "bg-riso-butter font-bold text-riso-ink"
-                    : "font-medium text-muted hover:text-ink",
-                )}
-              >
-                2 · 盲测练（{lesson.practiceQuestions.length}）
-              </button>
-            ) : null}
+          ) : null}
+        </div>
+
+        {/* 右：高频工具（桌面/iPad 单行清爽排布，窄屏次要项收进「更多」） */}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setDrawer("outline")}
+            aria-label="打开课程目录"
+            title="课程目录"
+            className="riso-tool tap-expand inline-flex h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <ListTree className="size-3.5 shrink-0" aria-hidden />
+            <span className="hidden xl:inline">目录</span>
+          </button>
+
+          <div className="hidden md:inline-flex">
+            <CheatsheetDrawer tutorialKey={manifest.courseKey} />
           </div>
 
-          {/* 右：按需抽屉 + 工具 */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setDrawer("outline")}
-              className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              title="课程目录"
-            >
-              <ListTree className="size-3.5" aria-hidden />
-              <span className="hidden xl:inline">目录</span>
-            </button>
-
-            <CheatsheetDrawer tutorialKey={manifest.courseKey} />
-
-            {lesson.sourcePages.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setSourceTargetPage(lesson.sourcePages[0]?.pageNumber ?? null);
-                  setDrawer("source");
-                }}
-                className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                title="查看讲义原稿"
-              >
-                <FileImage className="size-3.5" aria-hidden />
-                <span className="hidden sm:inline">
-                  原稿({lesson.sourcePages.length})
-                </span>
-              </button>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => setDrawer("notes")}
-              className="riso-pill inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              title="本节笔记"
-            >
-              <StickyNote className="size-3.5" aria-hidden />
-              <span className="hidden xl:inline">笔记</span>
-              {lessonNotesCount > 0 ? (
-                <span className="rounded-full border border-line-strong bg-riso-butter px-1.5 py-px font-mono text-2xs font-bold num text-riso-ink">
-                  {lessonNotesCount}
-                </span>
-              ) : null}
-            </button>
-
-            <TutorialSearch
-              tutorialKey={manifest.courseKey}
-              defaultScope="current"
-            />
-
-            <button
-              type="button"
-              onClick={() => toggleBookmark(lesson.lessonId)}
-              aria-pressed={bookmarked}
-              title={bookmarked ? "取消书签" : "收藏本节"}
-              className={cn(
-                "riso-pill px-2.5 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                bookmarked
-                  ? "bg-riso-butter text-riso-ink"
-                  : "bg-surface text-muted hover:text-ink",
-              )}
-            >
-              <Bookmark
-                className={cn("size-3.5", bookmarked && "fill-current")}
-                aria-hidden
-              />
-            </button>
-
+          {lesson.sourcePages.length > 0 ? (
             <button
               type="button"
               onClick={() => {
-                const next = (scaleIdx + 1) % SCALE_STEPS.length;
-                updateStoredScaleIdx(next);
+                setSourceTargetPage(lesson.sourcePages[0]?.pageNumber ?? null);
+                setDrawer("source");
               }}
-              title="切换正文阅读字号"
-              className="riso-pill hidden bg-surface px-2.5 py-1 font-mono text-2xs font-semibold text-ink hover:bg-surface-2 sm:inline-flex"
+              aria-label={`查看讲义原稿（共 ${lesson.sourcePages.length} 页）`}
+              title="查看讲义原稿"
+              className="riso-tool tap-expand hidden h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex"
             >
-              A {Math.round(scale * 100)}%
+              <FileImage className="size-3.5 shrink-0" aria-hidden />
+              <span className="hidden lg:inline">
+                原稿({lesson.sourcePages.length})
+              </span>
             </button>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => setDrawer("notes")}
+            aria-label={
+              lessonNotesCount > 0
+                ? `打开本节笔记（已有 ${lessonNotesCount} 条）`
+                : "打开本节笔记"
+            }
+            title="本节笔记"
+            className="riso-tool tap-expand hidden h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex"
+          >
+            <StickyNote className="size-3.5 shrink-0" aria-hidden />
+            <span className="hidden xl:inline">笔记</span>
+            {lessonNotesCount > 0 ? (
+              <span className="rounded-full border border-line-strong bg-riso-butter px-1.5 py-px font-mono text-2xs font-bold num text-riso-ink">
+                {lessonNotesCount}
+              </span>
+            ) : null}
+          </button>
+
+          <TutorialSearch
+            tutorialKey={manifest.courseKey}
+            defaultScope="current"
+          />
+
+          <button
+            type="button"
+            onClick={() => toggleBookmark(lesson.lessonId)}
+            aria-pressed={bookmarked}
+            aria-label={bookmarked ? "取消收藏本节" : "收藏本节"}
+            title={bookmarked ? "取消书签" : "收藏本节"}
+            className={cn(
+              "riso-tool tap-expand hidden size-8 items-center justify-center text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex",
+              bookmarked
+                ? "border-line-strong bg-riso-butter text-riso-ink"
+                : "text-muted hover:text-ink",
+            )}
+          >
+            <Bookmark
+              className={cn("size-3.5", bookmarked && "fill-current")}
+              aria-hidden
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const next = (scaleIdx + 1) % SCALE_STEPS.length;
+              updateStoredScaleIdx(next);
+            }}
+            aria-label={`切换正文阅读字号，当前 ${Math.round(scale * 100)}%`}
+            title="切换正文阅读字号"
+            className="riso-tool tap-expand hidden h-8 items-center justify-center px-2.5 font-mono text-2xs font-semibold num text-ink hover:bg-surface-2 md:inline-flex"
+          >
+            A {Math.round(scale * 100)}%
+          </button>
+
+          <div className="hidden sm:inline-flex">
+            <ThemeToggle />
+          </div>
+
+          {/* 窄屏（< md）次要工具折叠菜单 */}
+          <div ref={moreMenuRef} className="relative md:hidden">
+            <button
+              type="button"
+              onClick={() => setMoreMenuOpen((v) => !v)}
+              aria-expanded={moreMenuOpen}
+              aria-haspopup="menu"
+              aria-label="更多课节工具"
+              title="更多课节工具"
+              className="riso-tool tap-expand inline-flex size-8 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink"
+            >
+              <MoreHorizontal className="size-4" aria-hidden />
+            </button>
+            {moreMenuOpen ? (
+              <div
+                role="menu"
+                aria-label="课节工具菜单"
+                className="riso-card absolute right-0 top-full z-40 mt-2 w-52 space-y-1 p-2"
+              >
+                <div className="flex items-center justify-between px-2 py-1">
+                  <span className="text-2xs font-medium text-subtle">
+                    主题与字号
+                  </span>
+                  <ThemeToggle />
+                </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    const next = (scaleIdx + 1) % SCALE_STEPS.length;
+                    updateStoredScaleIdx(next);
+                  }}
+                  className="tap-control flex w-full items-center justify-between rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
+                >
+                  <span>正文阅读字号</span>
+                  <span className="font-mono text-2xs font-semibold num">
+                    {Math.round(scale * 100)}%
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setDrawer("notes");
+                  }}
+                  className="tap-control flex w-full items-center justify-between rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <StickyNote className="size-3.5" aria-hidden />
+                    本节笔记
+                  </span>
+                  {lessonNotesCount > 0 ? (
+                    <span className="font-mono text-2xs num text-accent">
+                      {lessonNotesCount}
+                    </span>
+                  ) : null}
+                </button>
+                {lesson.sourcePages.length > 0 ? (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreMenuOpen(false);
+                      setSourceTargetPage(
+                        lesson.sourcePages[0]?.pageNumber ?? null,
+                      );
+                      setDrawer("source");
+                    }}
+                    className="tap-control flex w-full items-center justify-between rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <FileImage className="size-3.5" aria-hidden />
+                      讲义原稿
+                    </span>
+                    <span className="font-mono text-2xs num text-subtle">
+                      {lesson.sourcePages.length} 页
+                    </span>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    toggleBookmark(lesson.lessonId);
+                    setMoreMenuOpen(false);
+                  }}
+                  className="tap-control flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
+                >
+                  <Bookmark
+                    className={cn("size-3.5", bookmarked && "fill-current")}
+                    aria-hidden
+                  />
+                  {bookmarked ? "取消收藏本节" : "收藏本节"}
+                </button>
+                <div className="border-t border-line pt-1.5">
+                  <CheatsheetDrawer
+                    tutorialKey={manifest.courseKey}
+                    alwaysShowLabel
+                  />
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </header>
@@ -528,7 +699,7 @@ function WorkbenchBody({
                 {manifest.capabilities.externalDrillHref ? (
                   <Link
                     href={manifest.capabilities.externalDrillHref}
-                    className="riso-pill tap-control bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="riso-pill tap-control inline-flex items-center bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {manifest.capabilities.externalDrillLabel ?? "专项练"} →
                   </Link>

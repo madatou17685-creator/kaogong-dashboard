@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Check, RotateCcw, Sparkles, X } from "lucide-react";
 import type { RawRichParagraph, RawStepDrillBlock } from "@kg/tutorial";
 import { BlockHeading } from "@/components/tutorial/blocks/heading";
-import { RichParagraph, RichParagraphs } from "@/components/tutorial/rich-text";
+import { RichParagraphs, RichText } from "@/components/tutorial/rich-text";
 import { cn } from "@/lib/cn";
 
 function StepText({
@@ -17,7 +17,11 @@ function StepText({
   if (typeof value === "string") {
     return <span className={className}>{value}</span>;
   }
-  return <RichParagraph tokens={value} className={className} />;
+  return (
+    <span className={cn("leading-[1.75]", className)}>
+      <RichText tokens={value} />
+    </span>
+  );
 }
 
 /**
@@ -62,7 +66,7 @@ export function StepDrillBlock({ block }: { block: RawStepDrillBlock }) {
   return (
     <section
       data-step-drill={block.id}
-      className="rounded-card border border-line bg-surface p-4 space-y-3"
+      className="riso-sheet space-y-3 p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2 min-w-0">

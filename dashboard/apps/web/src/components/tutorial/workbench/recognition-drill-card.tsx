@@ -138,7 +138,7 @@ export function RecognitionDrillCard({
     <HintHighlightProvider>
       <article
         data-recognition-question={question.id}
-        className="space-y-4 rounded-card border border-line bg-surface p-5"
+        className="riso-sheet space-y-4 p-5"
       >
         {/* 头部状态条 */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
@@ -194,7 +194,7 @@ export function RecognitionDrillCard({
       <div className="h-1 w-full overflow-hidden rounded-[4px] bg-surface-2">
         <div
           className={cn(
-            "h-full transition-all duration-300",
+            "h-full transition-all duration-300 motion-reduce:transition-none",
             answered
               ? answered.correct
                 ? "bg-positive"
@@ -242,7 +242,11 @@ export function RecognitionDrillCard({
 
         {question.stemMedia && question.stemMediaLayout === "above" ? (
           <Figure
-            media={question.stemMedia}
+            media={
+              answered
+                ? question.stemMedia
+                : { ...question.stemMedia, caption: undefined }
+            }
             tutorialKey={question.courseKey}
             zoomable={Boolean(question.stemMedia)}
           />
@@ -280,7 +284,11 @@ export function RecognitionDrillCard({
 
         {question.stemMedia && question.stemMediaLayout !== "above" ? (
           <Figure
-            media={question.stemMedia}
+            media={
+              answered
+                ? question.stemMedia
+                : { ...question.stemMedia, caption: undefined }
+            }
             tutorialKey={question.courseKey}
             zoomable={Boolean(question.stemMedia)}
           />

@@ -227,7 +227,7 @@ export function ScaffoldDrawer({
             type="button"
             data-shenlun-small-phrases-tab
             onClick={() => setPhrasesOpen(true)}
-            className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-2xs font-medium text-ink hover:border-line-strong hover:bg-riso-butter"
+            className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line bg-surface px-2 text-2xs font-medium text-ink hover:border-line-strong hover:bg-riso-butter hover:text-riso-ink"
           >
             <Languages className="size-3" />
             规范词库 ({SHENLUN_PHRASE_CONVERSIONS.length})
@@ -235,7 +235,7 @@ export function ScaffoldDrawer({
           <button
             type="button"
             onClick={() => setCheatsheetOpen(true)}
-            className="inline-flex items-center gap-1 rounded-control border border-line-strong bg-riso-butter px-2 py-0.5 text-2xs font-semibold text-riso-ink hover:bg-riso-coral"
+            className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-riso-butter px-2 text-2xs font-semibold text-riso-ink hover:bg-riso-coral hover:text-riso-ink"
           >
             <BookOpenCheck className="size-3" />
             方法速查
@@ -283,7 +283,7 @@ export function ScaffoldDrawer({
                 onInsertText(pendingReplaceText, "replace");
                 setPendingReplaceText(null);
               }}
-              className="rounded-control border border-line-strong bg-riso-coral px-2.5 py-1 font-bold text-ink"
+              className="rounded-control border border-line-strong bg-riso-coral px-2.5 py-1 font-bold text-riso-ink"
             >
               确认覆盖
             </button>
@@ -359,7 +359,7 @@ export function ScaffoldDrawer({
                     <button
                       type="button"
                       onClick={handleInsertAllAnnotations}
-                      className="inline-flex items-center gap-1 rounded-control border border-line-strong bg-surface px-2 py-0.5 text-2xs font-medium text-ink hover:bg-riso-butter"
+                      className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-surface px-2 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
                     >
                       <Plus className="size-3" />
                       在光标处插入全部

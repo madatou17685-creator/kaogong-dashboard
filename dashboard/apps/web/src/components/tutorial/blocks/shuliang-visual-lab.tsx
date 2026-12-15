@@ -247,7 +247,7 @@ function CrossLeverLab() {
   return (
     <section
       data-visual-lab="sl-cross-lever"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
@@ -976,7 +976,7 @@ function TravelSandboxLab() {
   return (
     <section
       data-visual-lab="sl-travel-sandbox"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
@@ -1719,7 +1719,7 @@ function PermModelsLab() {
   return (
     <section
       data-visual-lab="sl-perm-models"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
@@ -2367,7 +2367,7 @@ function GeoModelsLab() {
   return (
     <section
       data-visual-lab="sl-geo-models"
-      className="space-y-3 rounded-card border border-line bg-surface p-4"
+      className="space-y-3 riso-sheet p-4"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">

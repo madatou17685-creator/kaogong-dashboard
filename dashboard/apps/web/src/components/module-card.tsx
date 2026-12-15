@@ -77,10 +77,10 @@ export function ModuleCard({
           <span className="h-7 w-14 shrink-0" aria-hidden />
         ) : (
           <span
-            className="shrink-0 rounded-full border border-line-strong bg-surface-2 px-2 py-0.5 font-mono text-2xs font-medium num text-ink"
-            title="优先级指数：只用于排序，不是提分预测"
+            className="shrink-0 rounded-full border border-line-sheet bg-surface-2 px-2.5 py-0.5 font-mono text-2xs font-medium num text-muted"
+            title="优先级指数（只用于弱项排序，不是提分预测）"
           >
-            {data.roi.toFixed(4)}
+            优先级 {data.roi.toFixed(2)}
           </span>
         )}
       </div>
@@ -175,7 +175,7 @@ export function ModuleCard({
   );
 
   const shellClass =
-    "riso-card flex h-full flex-col p-6 transition-[box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none";
+    "riso-card flex h-full flex-col p-6 transition-[box-shadow,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0";
 
   return (
     <div className="group relative h-full">
@@ -199,7 +199,7 @@ export function ModuleCard({
         <Link
           href={tutorialHref}
           prefetch={false}
-          className="riso-pill tap-control group/tut absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 bg-surface px-2.5 text-2xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
+          className="riso-tool tap-expand group/tut absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 bg-surface px-2.5 text-2xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
         >
           去学
           <ArrowRight className="size-3 transition-transform duration-[160ms] group-hover/tut:translate-x-0.5 motion-reduce:transition-none" aria-hidden />

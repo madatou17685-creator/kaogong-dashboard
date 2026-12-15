@@ -198,14 +198,14 @@ export function KeypointFilterBar({
               placeholder="搜索考点名或路径…"
               maxLength={SEARCH_MAX_LEN}
               aria-label="搜索考点名称或路径"
-              className="h-8 w-full rounded-full border-2 border-line-strong bg-surface pl-8 pr-7 text-xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="h-8 w-full rounded-full border-[1.5px] border-line-sheet bg-surface pl-8 pr-9 text-xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             />
             {keyword !== "" ? (
               <button
                 type="button"
                 onClick={handleClearSearch}
                 aria-label="清除关键词"
-                className="absolute right-1.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-full text-subtle transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+                className="tap-expand absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-subtle transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
               >
                 <X className="size-3" aria-hidden />
               </button>
@@ -213,7 +213,7 @@ export function KeypointFilterBar({
           </div>
           <button
             type="submit"
-            className="riso-pill tap-control inline-flex h-8 shrink-0 items-center bg-surface px-3 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center px-3 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             筛选
           </button>
@@ -257,10 +257,10 @@ function FilterPill({
       scroll={false}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "tap-control inline-flex h-7 items-center rounded-full border-2 px-2.5 text-2xs transition-[color,background-color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+        "tap-expand inline-flex h-8 items-center rounded-full border-[1.5px] px-2.5 text-2xs transition-[color,background-color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         active
           ? "border-line-strong bg-riso-coral font-bold text-riso-ink"
-          : "border-line-strong/35 bg-surface font-medium text-muted hover:border-line-strong hover:bg-riso-butter/60 hover:text-riso-ink",
+          : "border-line-sheet bg-surface font-medium text-muted hover:border-line-strong hover:bg-riso-butter/60 hover:text-riso-ink",
       )}
     >
       {children}

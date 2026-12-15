@@ -108,7 +108,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
   };
 
   return (
-    <section className="rounded-card border border-line bg-surface p-4">
+    <section className="riso-sheet p-4">
       <header className="space-y-1">
         <p className="text-xs text-subtle">
           分类互动 · {block.items.length} 项 / {block.buckets.length} 个桶

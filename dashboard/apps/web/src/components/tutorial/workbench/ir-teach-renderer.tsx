@@ -34,7 +34,7 @@ function TriggerCard({ card }: { card: TriggerCardIR }) {
   return (
     <section
       data-trigger-card
-      className="rounded-card border border-mark/35 bg-surface p-4"
+      className="riso-sheet border-mark/40 p-4 sm:p-5"
     >
       <div className="flex items-start gap-2.5">
         <Compass className="mt-0.5 size-4 shrink-0 text-mark" aria-hidden />
@@ -371,14 +371,14 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
       {sectionNav.length >= 2 ? (
         <nav
           aria-label="本节小节目录"
-          className="flex flex-wrap items-center gap-1.5 rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs"
+          className="riso-sheet flex flex-wrap items-center gap-1.5 px-3.5 py-2.5 text-xs"
         >
           <span className="mr-1 font-mono text-2xs text-subtle">本节导航：</span>
           {sectionNav.map((item) => (
             <a
               key={item.id}
               href={`#ir-block-${item.targetBlockId}`}
-              className="rounded-control border border-line bg-surface-2/70 px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
+              className="tap-compact inline-flex min-h-7 items-center rounded-control border border-line bg-surface-2/70 px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
             >
               {item.label}
             </a>
@@ -389,19 +389,19 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
       {lesson.triggerCard ? (
         <TriggerCard card={lesson.triggerCard} />
       ) : lesson.intro ? (
-        <div className="rounded-card border border-line bg-surface p-4">
+        <div className="riso-sheet p-4">
           <RichParagraph tokens={lesson.intro} courseKey={lesson.courseKey} />
         </div>
       ) : null}
 
       {visibleBlocks.length === 0 ? (
-        <div className="rounded-card border border-line bg-surface p-5 text-sm text-muted">
+        <div className="riso-sheet p-5 text-sm text-muted">
           本节以专项刷题巩固为主，可直接切换至「盲测练」开始作答。
         </div>
       ) : (
         <div className="space-y-6">
           {visibleBlocks.map((block) => (
-            <div key={block.id} id={`ir-block-${block.id}`} className="scroll-mt-40">
+            <div key={block.id} id={`ir-block-${block.id}`} className="scroll-mt-20">
               <TeachBlockItem
                 block={block}
                 courseKey={lesson.courseKey}

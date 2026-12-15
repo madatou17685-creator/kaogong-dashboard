@@ -442,6 +442,7 @@ export function CourseWorkbenchOverview({
 
         <button
           type="button"
+          aria-expanded={showSource}
           onClick={() => setShowSource((v) => !v)}
           className="text-2xs font-medium text-subtle hover:text-ink"
         >
@@ -473,8 +474,8 @@ export function CourseWorkbenchOverview({
                 className="riso-card-sm overflow-hidden"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-surface-2 px-4 py-3 text-sm font-bold text-ink hover:bg-riso-butter/35">
-                  <span>{chapter.title}</span>
-                  <span className="rounded-full border-[1.5px] border-line-strong bg-surface px-2.5 py-0.5 font-mono text-2xs font-semibold num text-ink">
+                  <span className="min-w-0 truncate">{chapter.title}</span>
+                  <span className="shrink-0 rounded-full border-[1.5px] border-line-strong bg-surface px-2.5 py-0.5 font-mono text-2xs font-semibold num text-ink">
                     {masteredInChap}/{chapter.items.length} 节过关
                   </span>
                 </summary>

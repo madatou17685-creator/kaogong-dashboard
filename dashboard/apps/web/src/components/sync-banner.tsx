@@ -45,8 +45,10 @@ export function SyncBanner({ state }: { state: SyncBannerState | null }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "rounded-card border-2 border-line-strong px-4 py-3 text-xs leading-5 shadow-card-sm",
-        negative ? "bg-riso-coral/22 text-ink" : "bg-riso-butter/30 text-ink",
+        "riso-sheet px-4 py-2.5 text-xs leading-5",
+        negative
+          ? "border-negative/45 bg-riso-coral/18 text-ink"
+          : "border-warning/40 bg-riso-butter/25 text-ink",
       )}
     >
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">

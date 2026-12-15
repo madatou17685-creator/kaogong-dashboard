@@ -160,7 +160,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
             </Link>
             <Link
               href="/tutorials/notebook"
-              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <BookMarked className="size-3.5" aria-hidden />
               讲义夹
@@ -169,7 +169,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               type="button"
               onClick={handleExport}
               disabled={exporting}
-              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-medium text-muted hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Download className="size-3.5" aria-hidden />
               {exporting ? "导出中..." : "备份进度"}
@@ -185,7 +185,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={importing}
-              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-medium text-muted hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Upload className="size-3.5" aria-hidden />
               {importing ? "恢复中..." : "恢复备份"}
@@ -222,7 +222,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
             </span>
 
             {prescription.dueReviewCount > 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-line-strong bg-surface px-4 py-3 shadow-card-sm">
+              <div className="riso-sheet flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div className="flex items-center gap-2 text-sm text-ink">
                   <Flame className="size-4 shrink-0 text-accent" aria-hidden />
                   <span>

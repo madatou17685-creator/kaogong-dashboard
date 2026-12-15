@@ -34,7 +34,7 @@ export function CtaPanelBlock({
   if (onlyHrefActions && actions.length === 0) return null;
 
   return (
-    <section className="rounded-card border border-line bg-surface p-4">
+    <section className="riso-sheet p-4">
       {block.title ? <BlockHeading>{block.title}</BlockHeading> : null}
 
       <div className="mt-2">

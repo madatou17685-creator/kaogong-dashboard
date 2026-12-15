@@ -119,7 +119,7 @@ function OptionZoomButton({
         onClick={() => setOpen(true)}
         aria-label={`放大查看选项 ${optionKey}`}
         title={`放大查看选项 ${optionKey}`}
-        className="shrink-0 rounded-[4px] border border-transparent p-1 text-2xs text-subtle transition-colors hover:border-line hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="tap-expand inline-flex size-7 shrink-0 items-center justify-center rounded-[4px] border border-transparent text-2xs text-subtle transition-colors hover:border-line hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <ZoomIn className="size-3.5" aria-hidden />
       </button>
@@ -468,8 +468,8 @@ export function PracticeQuestionView({
           handleShortcutKey(e.key, e.target, () => e.preventDefault());
         }}
         className={cn(
-          "relative rounded-card border bg-surface p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-          scratchpadEditing ? "border-accent/60" : "border-line",
+          "riso-sheet relative p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+          scratchpadEditing && "border-accent/70",
         )}
       >
         <div className="space-y-4">
@@ -491,7 +491,7 @@ export function PracticeQuestionView({
                   key={pn}
                   type="button"
                   onClick={() => onOpenSourcePage(pn)}
-                  className="inline-flex items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
+                  className="tap-compact inline-flex min-h-6 items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
                 >
                   <FileImage className="size-3" aria-hidden />
                   原稿 p.{pn}
@@ -539,12 +539,13 @@ export function PracticeQuestionView({
               type="button"
               onClick={() => toggleFavorite(question.id, question.lessonId)}
               aria-pressed={favorite}
+              aria-label={favorite ? "取消收藏本题" : "收藏本题"}
               title={favorite ? "取消收藏" : "收藏本题"}
               className={cn(
-                "tap-control inline-flex items-center gap-1 rounded-control border px-2 py-1 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "riso-tool tap-expand inline-flex size-8 items-center justify-center text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 favorite
-                  ? "border-mark/50 bg-mark-soft text-mark"
-                  : "border-line text-muted hover:text-ink",
+                  ? "border-mark/60 bg-mark-soft text-mark"
+                  : "text-muted hover:text-ink",
               )}
             >
               <Star
@@ -835,9 +836,10 @@ export function PracticeQuestionView({
                                 type="button"
                                 onClick={() => toggleExclude(opt.key)}
                                 aria-pressed={isExcluded}
+                                aria-label={isExcluded ? `取消排除选项 ${opt.key}` : `排除选项 ${opt.key}`}
                                 title={isExcluded ? "取消排除" : "排除此项"}
                                 className={cn(
-                                  "shrink-0 rounded-[4px] border p-1 text-2xs transition-colors",
+                                  "tap-expand inline-flex size-7 shrink-0 items-center justify-center rounded-[4px] border text-2xs transition-colors",
                                   isExcluded
                                     ? "border-warning/40 bg-warning-soft text-warning"
                                     : "border-transparent text-subtle hover:border-line hover:text-ink",
@@ -1012,9 +1014,10 @@ export function PracticeQuestionView({
                             type="button"
                             onClick={() => toggleExclude(opt.key)}
                             aria-pressed={isExcluded}
+                            aria-label={isExcluded ? `取消排除选项 ${opt.key}` : `排除选项 ${opt.key}`}
                             title={isExcluded ? "取消排除" : "排除此项"}
                             className={cn(
-                              "shrink-0 rounded-[4px] border p-1 text-2xs transition-colors",
+                              "tap-expand inline-flex size-7 shrink-0 items-center justify-center rounded-[4px] border text-2xs transition-colors",
                               isExcluded
                                 ? "border-warning/40 bg-warning-soft text-warning"
                                 : "border-transparent text-subtle hover:border-line hover:text-ink",
@@ -1119,7 +1122,7 @@ export function PracticeQuestionView({
                       onClick={() => toggleErrorTag(tag)}
                       aria-pressed={active}
                       className={cn(
-                        "rounded-[4px] border px-2 py-0.5 text-2xs transition-colors",
+                        "tap-compact inline-flex min-h-7 items-center rounded-[4px] border px-2 py-0.5 text-2xs transition-colors",
                         active
                           ? "border-mark bg-mark-soft font-medium text-ink"
                           : "border-line bg-surface text-muted hover:text-ink",
@@ -1153,13 +1156,16 @@ export function PracticeQuestionView({
                     {noteOpen ? "收起本题笔记" : noteDraft.trim() ? "查看 / 编辑本题笔记" : "+ 添加本题笔记 / 错因复盘"}
                   </button>
                   {noteSaved ? (
-                    <span className="text-2xs text-positive">已自动保存</span>
+                    <span role="status" aria-live="polite" className="text-2xs text-positive">
+                      已自动保存
+                    </span>
                   ) : null}
                 </div>
                 {noteOpen ? (
                   <div className="mt-2.5 space-y-2">
                     <textarea
                       rows={3}
+                      aria-label="本题笔记与错因复盘"
                       value={noteDraft}
                       onChange={(e) => {
                         setNoteDraft(e.target.value);

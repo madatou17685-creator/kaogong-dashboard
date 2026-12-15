@@ -286,16 +286,29 @@ const AUDIT_SCRIPT = `(() => {
 
   for (const el of controls) {
     if (el.matches("a[href='#main-content']")) continue;
+    // WCAG 2.5.8 行内微触发器（上标角标、行内联动词条）豁免 44x44 盒体约束
+    if (el.hasAttribute("data-inline-trigger")) continue;
 
     const tapControl = el.classList.contains("tap-control") || el.classList.contains("tap");
     const tapInline = el.classList.contains("tap-inline");
+    const tapExpand = el.classList.contains("tap-expand");
     const tap = el.classList.contains("tap");
 
-    let rect = el.getBoundingClientRect();
+    // 原生 checkbox / radio 由外层 <label> 承接 44px 触控命中区
+    const isCheckOrRadio =
+      el.tagName === "INPUT" &&
+      (el.getAttribute("type") === "checkbox" || el.getAttribute("type") === "radio");
+    const hitEl = isCheckOrRadio ? (el.closest("label") || el) : el;
+
+    let rect = hitEl.getBoundingClientRect();
     if (tapInline && (rect.top < 0 || rect.bottom > innerHeight)) {
-      el.scrollIntoView({ block: "center", inline: "nearest" });
-      rect = el.getBoundingClientRect();
+      hitEl.scrollIntoView({ block: "center", inline: "nearest" });
+      rect = hitEl.getBoundingClientRect();
     }
+
+    // .tap-expand 在粗指针下通过 ::after inset:-6px 扩展透明命中区（宽/高各 +12px）
+    const effectiveWidth = tapExpand ? rect.width + 12 : rect.width;
+    const effectiveHeight = tapExpand ? rect.height + 12 : rect.height;
 
     let hitTest = "not-needed";
     if (tapInline) {
@@ -322,7 +335,7 @@ const AUDIT_SCRIPT = `(() => {
       }
     }
 
-    const tooSmall = rect.width < 44 || rect.height < 44;
+    const tooSmall = effectiveWidth < 44 || effectiveHeight < 44;
     if (!tooSmall && hitTest !== "fail") continue;
 
     failures.push({

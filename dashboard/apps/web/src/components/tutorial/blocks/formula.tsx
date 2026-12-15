@@ -18,7 +18,7 @@ export function FormulaBlock({ block }: { block: RawFormulaBlock }) {
       {block.items.map((item, index) => (
         <div
           key={index}
-          className="rounded-card border border-line bg-surface px-4 py-3"
+          className="riso-sheet px-4 py-3"
         >
           {item.label ? (
             <p className="text-xs text-subtle">{item.label}</p>

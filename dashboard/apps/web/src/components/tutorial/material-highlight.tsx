@@ -82,7 +82,7 @@ export function MaterialHighlightBlock({
   return (
     <section
       ref={root}
-      className="rounded-card border border-line bg-surface p-4"
+      className="riso-sheet p-4 sm:p-5"
     >
       {block.title ? (
         <h2 className="text-base font-semibold tracking-tight text-ink">
@@ -111,11 +111,12 @@ export function MaterialHighlightBlock({
         })}
       </div>
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {block.controls.map((control) => {
           const tone =
             TONE_CLASSES[control.tone] ??
             "border-accent/40 bg-accent/10 text-accent";
+          const isShortLabel = control.label.trim().length <= 2;
           return (
             <button
               key={control.id}
@@ -124,15 +125,21 @@ export function MaterialHighlightBlock({
               onClick={() => focusMarker(control.id)}
               aria-pressed={activeMarker === control.id}
               className={cn(
-                "flex min-w-0 gap-2 rounded-control border px-2.5 py-2 text-left transition-colors hover:bg-surface-2",
+                "flex min-w-0 flex-col gap-1.5 rounded-control border px-3 py-2.5 text-left transition-colors hover:bg-surface-2",
+                isShortLabel && "flex-row items-start gap-2.5",
                 tone,
-                activeMarker === control.id ? "ring-2 ring-accent/30" : "",
+                activeMarker === control.id ? "ring-2 ring-accent/40" : "",
               )}
             >
-              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-control border border-line bg-surface-2 text-xs font-medium num">
+              <span
+                className={cn(
+                  "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-control border border-line-sheet bg-surface px-2 py-0.5 text-2xs font-semibold leading-5 num",
+                  isShortLabel ? "min-w-6" : "self-start",
+                )}
+              >
                 {control.label}
               </span>
-              <span className="min-w-0 flex-1 text-[13px] leading-[1.8] text-ink">
+              <span className="min-w-0 flex-1 text-[13px] leading-[1.75] text-ink">
                 <HighlightedRichText tokens={control.content} />
               </span>
             </button>

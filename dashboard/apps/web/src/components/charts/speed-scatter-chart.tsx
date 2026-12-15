@@ -87,7 +87,7 @@ export function SpeedScatterChart({
     <div className="h-[340px] w-full min-w-0" role="img" aria-label={ariaLabel}>
       <ResponsiveContainer width="100%" height="100%">
         <ScatterChart
-          margin={{ top: 22, right: 18, bottom: 26, left: 2 }}
+          margin={{ top: 26, right: 20, bottom: 26, left: 14 }}
           accessibilityLayer={false}
         >
           <CartesianGrid stroke={GRID_STROKE} strokeDasharray="3 3" />
@@ -188,6 +188,7 @@ export function SpeedScatterChart({
             dataKey="scoreRatePct"
             name="卷面得分率"
             domain={[0, 100]}
+            width={44}
             tick={AXIS_TICK}
             axisLine={false}
             tickLine={false}
@@ -196,6 +197,7 @@ export function SpeedScatterChart({
               value: "得分率",
               angle: -90,
               position: "insideLeft",
+              dx: -6,
               fill: "var(--muted)",
               fontSize: 11,
             }}

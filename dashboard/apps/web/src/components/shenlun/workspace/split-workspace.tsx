@@ -9,7 +9,11 @@ import {
   ChevronRight,
   Clock3,
   GripVertical,
+  Menu,
+  Rows2,
 } from "lucide-react";
+import { useAppShell } from "@/components/app-shell-context";
+import { ThemeToggle } from "@/components/theme-toggle";
 import type {
   ShenlunInputMedium,
   ShenlunQuestionWorkspaceData,
@@ -193,7 +197,7 @@ function WorkspaceTimer({
         "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
         inExamMode
           ? examRemainingSec !== null && examRemainingSec <= 900
-            ? "border-line-strong bg-riso-coral font-bold text-ink"
+            ? "border-line-strong bg-riso-coral font-bold text-riso-ink"
             : "border-line-strong bg-riso-butter font-bold text-riso-ink"
           : "border-line bg-surface-2 text-muted",
       )}
@@ -675,22 +679,33 @@ export function SplitWorkspace({
             ? "大作文专项"
             : "题库";
 
+  const { openMobileNav } = useAppShell();
+  const [tabletStacked, setTabletStacked] = useState(false);
+
   return (
     <div
       data-shenlun-workspace={question.questionKey}
-      className="flex -my-7 h-[calc(100dvh-60px)] min-h-[480px] flex-col overflow-hidden lg:-my-9"
+      className="flex h-[100dvh] min-h-[480px] flex-col overflow-hidden"
     >
-      {/* 极简顶栏 */}
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line-strong bg-surface px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-3">
+      {/* 沉浸单行合并顶栏（54px） */}
+      <header className="flex min-h-[54px] flex-wrap items-center justify-between gap-2 border-b border-line-sheet bg-canvas px-3 py-1.5 lg:px-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={openMobileNav}
+            aria-label="打开主导航"
+            title="主导航"
+            className="riso-tool tap-expand inline-flex size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:hidden"
+          >
+            <Menu className="size-4" aria-hidden />
+          </button>
           <Link
             href={backHref}
-            className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+            className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
-            <ArrowLeft className="size-3.5" />
-            {backLabel}
+            <ArrowLeft className="size-3.5" aria-hidden />
+            <span className="hidden sm:inline">{backLabel}</span>
           </Link>
-          <span className="text-line">/</span>
           <div className="min-w-0">
             <h1 className="truncate font-display text-sm font-bold text-ink">
               {question.year} {question.provinceLabel} · 第 {question.ordinal} 题
@@ -699,7 +714,22 @@ export function SplitWorkspace({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-2xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+          {/* iPad 竖屏（md..lg）支持上下分屏对照材料与作答 */}
+          <button
+            type="button"
+            onClick={() => setTabletStacked((v) => !v)}
+            aria-pressed={tabletStacked}
+            title={tabletStacked ? "切回单栏切换" : "开启平板上下分屏（边看材料边作答）"}
+            className={cn(
+              "riso-tool tap-compact hidden h-8 items-center gap-1 px-2.5 text-2xs font-medium md:inline-flex lg:hidden",
+              tabletStacked && "border-line-strong bg-riso-butter text-riso-ink",
+            )}
+          >
+            <Rows2 className="size-3.5" aria-hidden />
+            {tabletStacked ? "上下分屏" : "单栏"}
+          </button>
+
           {/* 计时器（独立子组件隔离每秒状态） */}
           <WorkspaceTimer
             initialElapsedSec={ws.draft?.elapsedSec ?? 0}
@@ -724,14 +754,14 @@ export function SplitWorkspace({
                       await ws.finishPaperSession("abandon");
                       setConfirmAbandonExam(false);
                     }}
-                    className="rounded-control bg-negative px-1.5 py-0.5 text-accent-ink"
+                    className="tap-compact rounded-control bg-negative px-1.5 py-0.5 text-accent-ink"
                   >
                     确认放弃
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmAbandonExam(false)}
-                    className="px-1 text-muted hover:text-ink"
+                    className="tap-compact px-1 text-muted hover:text-ink"
                   >
                     取消
                   </button>
@@ -740,7 +770,7 @@ export function SplitWorkspace({
                 <button
                   type="button"
                   onClick={() => setConfirmAbandonExam(true)}
-                  className="rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-negative/40 hover:text-negative"
+                  className="tap-compact rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-negative/40 hover:text-negative"
                 >
                   放弃模考
                 </button>
@@ -749,7 +779,7 @@ export function SplitWorkspace({
                 type="button"
                 disabled={finishingExam}
                 onClick={() => void handleFinishPaperExam()}
-                className="riso-pill inline-flex items-center bg-riso-butter px-2.5 py-1 font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
+                className="riso-pill tap-compact inline-flex h-8 items-center bg-riso-butter px-2.5 font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
               >
                 {finishingExam ? "交卷保存中…" : "交卷并解锁全部复盘"}
               </button>
@@ -758,15 +788,15 @@ export function SplitWorkspace({
 
           {/* 阶段切换（未交卷/考场锁定期间不可偷看复盘） */}
           {!inExamMode && ws.attempts.length > 0 && (
-            <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+            <div className="inline-flex rounded-full border-[1.5px] border-line-sheet bg-surface-2 p-0.5">
               <button
                 type="button"
                 onClick={() => setStage("write")}
                 className={cn(
-                  "rounded-control px-2 py-0.5 font-medium",
+                  "tap-compact inline-flex h-7 items-center rounded-full px-2.5 font-medium",
                   stage === "write"
                     ? "bg-riso-butter font-bold text-riso-ink"
-                    : "text-muted",
+                    : "text-muted hover:text-ink",
                 )}
               >
                 写作
@@ -775,10 +805,10 @@ export function SplitWorkspace({
                 type="button"
                 onClick={() => setStage("review")}
                 className={cn(
-                  "rounded-control px-2 py-0.5 font-medium",
+                  "tap-compact inline-flex h-7 items-center rounded-full px-2.5 font-medium",
                   stage === "review"
                     ? "bg-riso-butter font-bold text-riso-ink"
-                    : "text-muted",
+                    : "text-muted hover:text-ink",
                 )}
               >
                 对照复盘 ({ws.attempts.length})
@@ -791,10 +821,11 @@ export function SplitWorkspace({
             {question.neighbors.previousQuestionId ? (
               <Link
                 href={`/shenlun/q/${question.paperId}/${question.neighbors.previousQuestionId}${returnToQuery}`}
-                className="inline-flex items-center rounded-control border border-line px-1.5 py-1 text-muted hover:text-ink"
+                aria-label="上一题"
+                className="riso-tool tap-expand inline-flex size-7 items-center justify-center text-muted hover:text-ink"
                 title="上一题"
               >
-                <ChevronLeft className="size-3.5" />
+                <ChevronLeft className="size-3.5" aria-hidden />
               </Link>
             ) : null}
             <span className="px-1 text-subtle num">
@@ -803,13 +834,16 @@ export function SplitWorkspace({
             {question.neighbors.nextQuestionId ? (
               <Link
                 href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}${returnToQuery}`}
-                className="inline-flex items-center rounded-control border border-line px-1.5 py-1 text-muted hover:text-ink"
+                aria-label="下一题"
+                className="riso-tool tap-expand inline-flex size-7 items-center justify-center text-muted hover:text-ink"
                 title="下一题"
               >
-                <ChevronRight className="size-3.5" />
+                <ChevronRight className="size-3.5" aria-hidden />
               </Link>
             ) : null}
           </div>
+
+          <ThemeToggle />
         </div>
       </header>
 
@@ -874,8 +908,13 @@ export function SplitWorkspace({
         </div>
       )}
 
-      {/* 窄屏切换条 */}
-      <div className="grid grid-cols-2 border-b border-line bg-surface-2 text-xs lg:hidden">
+      {/* 窄屏切换条（平板上下分屏开启时自动隐藏） */}
+      <div
+        className={cn(
+          "grid grid-cols-2 border-b border-line bg-surface-2 text-xs lg:hidden",
+          tabletStacked && "md:hidden",
+        )}
+      >
         <button
           type="button"
           onClick={() => setMobilePane("material")}
@@ -902,17 +941,26 @@ export function SplitWorkspace({
         </button>
       </div>
 
-      {/* 主双栏区域 */}
+      {/* 主双栏区域（支持桌面左右分屏 + 平板竖屏上下分屏） */}
       <div
         ref={containerRef}
-        className="flex min-h-0 flex-1 overflow-hidden"
+        className={cn(
+          "flex min-h-0 flex-1 overflow-hidden",
+          tabletStacked ? "md:flex-col lg:flex-row" : "flex-row",
+        )}
       >
-        {/* 左栏：材料阅览与四色划词 */}
+        {/* 左栏/上栏：材料阅览与四色划词 */}
         <div
           style={{ width: `${splitPct}%` }}
           className={cn(
             "min-h-0 border-r border-line max-lg:!w-full",
-            mobilePane === "material" ? "block" : "hidden lg:block",
+            tabletStacked
+              ? mobilePane === "material"
+                ? "block md:h-[42%] md:border-b md:border-r-0 lg:h-auto lg:border-b-0 lg:border-r"
+                : "hidden md:block md:h-[42%] md:border-b md:border-r-0 lg:h-auto lg:border-b-0 lg:border-r"
+              : mobilePane === "material"
+                ? "block"
+                : "hidden lg:block",
           )}
         >
           <MaterialAnnotator
@@ -1013,21 +1061,27 @@ export function SplitWorkspace({
               // ignore
             }
           }}
-          className="hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2 hover:bg-riso-butter lg:flex"
+          className="relative hidden w-2 touch-none select-none cursor-col-resize items-center justify-center bg-surface-2 hover:bg-riso-butter before:absolute before:inset-y-0 before:-inset-x-2.5 before:content-[''] lg:flex"
         >
           <GripVertical className="size-3 text-subtle" />
         </div>
 
-        {/* 右栏：题干 + 写作 / 对照诊断 / 二稿精修 */}
+        {/* 右栏/下栏：题干 + 写作 / 对照诊断 / 二稿精修 */}
         <div
           style={{ width: `${100 - splitPct}%` }}
           className={cn(
-            "flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-5 py-4 max-lg:!w-full",
-            mobilePane === "work" ? "flex" : "hidden lg:flex",
+            "flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-4 py-3 lg:px-5 lg:py-4 max-lg:!w-full",
+            tabletStacked
+              ? mobilePane === "work"
+                ? "flex md:flex-1"
+                : "hidden md:flex md:flex-1"
+              : mobilePane === "work"
+                ? "flex"
+                : "hidden lg:flex",
           )}
         >
           {/* 题干与作答要求卡 */}
-          <section className="mb-3 space-y-2 rounded-card border border-line bg-surface p-3.5">
+          <section className="riso-sheet mb-3 space-y-2 p-3.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-2xs text-subtle">
               <span>
                 {question.maxScore !== null ? `${question.maxScore} 分` : ""}

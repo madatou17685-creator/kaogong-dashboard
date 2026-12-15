@@ -144,13 +144,14 @@ function MarkerBadge({
     <sup className="ml-0.5 align-super">
       <button
         type="button"
+        data-inline-trigger
         onClick={() => marker.onMarkerClick?.(markerId)}
         data-marker-id={markerId}
         aria-label={`定位标记 ${markerId}`}
         className={cn(
-          "inline-flex min-w-[1.1rem] cursor-pointer items-center justify-center rounded-[3px] border px-0.5 text-2xs leading-4 num",
+          "inline-flex h-4 min-w-[1.15rem] cursor-pointer items-center justify-center rounded-[4px] border px-1 text-[11px] font-semibold leading-none num",
           tone,
-          active ? "ring-2 ring-accent/40" : "",
+          active ? "ring-2 ring-accent/50" : "",
         )}
       >
         {markerLabel(markerId)}
@@ -202,6 +203,7 @@ function Token({
       <span className={className}>
         <button
           type="button"
+          data-inline-trigger
           data-hint-terms={token.hintTerms.join("|")}
           className="inline cursor-help border-0 bg-transparent p-0 [font:inherit]"
           onMouseEnter={() => setActiveTerms(token.hintTerms ?? [])}

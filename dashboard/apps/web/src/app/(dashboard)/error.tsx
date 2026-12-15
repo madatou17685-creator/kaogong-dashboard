@@ -35,13 +35,13 @@ export default function DashboardError({
             <button
               type="button"
               onClick={() => reset()}
-              className="inline-flex h-9 items-center rounded-control bg-accent px-3 text-xs font-medium text-accent-ink transition-colors hover:opacity-90"
+              className="riso-pill tap-control inline-flex h-9 items-center bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral"
             >
               重试
             </button>
             <Link
               href="/overview"
-              className="inline-flex h-9 items-center rounded-control border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+              className="riso-tool tap-control inline-flex h-9 items-center px-4 text-xs font-semibold text-ink hover:bg-surface-2"
             >
               回总览
             </Link>

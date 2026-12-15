@@ -122,13 +122,12 @@ export function MindMapBlock({ block }: { block: RawMindMapBlock }) {
       {block.title ? <BlockHeading>{block.title}</BlockHeading> : null}
 
       <div
-        className="rounded-card border border-line bg-surface p-4"
+        className="riso-sheet p-4"
         style={{ maxWidth: clampMaxWidth(block.maxWidth) }}
       >
         <div
           className={cn(
-            "rounded-control border border-line border-l-2 bg-surface-2 px-3 py-2.5",
-            toneBorder(block.rootTone),
+            "rounded-control border border-line-sheet bg-surface-2 px-3 py-2.5",
           )}
         >
           <p className="text-base font-semibold leading-6 text-ink">

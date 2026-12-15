@@ -24,6 +24,10 @@ import {
   type ReactNode,
 } from "react";
 import { BRAND_NAME, BrandMark } from "@/components/brand-mark";
+import {
+  AppShellContext,
+  isFocusedWorkbenchRoute,
+} from "@/components/app-shell-context";
 import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
@@ -315,6 +319,7 @@ export function AppShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
+  const isFocusedRoute = isFocusedWorkbenchRoute(pathname);
   const [open, setOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
@@ -432,112 +437,132 @@ export function AppShell({
   }, [open]);
 
   return (
-    <div className="flex min-h-dvh w-full">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border-2 focus:border-line-strong focus:bg-riso-butter focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-riso-ink focus:shadow-control focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+    <AppShellContext.Provider
+      value={{
+        openMobileNav: () => setOpen(true),
+        isFocusedRoute,
+      }}
+    >
+      <div
+        className="flex min-h-dvh w-full"
+        style={
+          isFocusedRoute
+            ? ({ ["--sticky-chrome-h" as string]: "56px" } as React.CSSProperties)
+            : undefined
+        }
       >
-        跳到主内容
-      </a>
-
-      <aside
-        id="desktop-sidebar"
-        data-shell-chrome
-        className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r-2 border-line-strong bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
-          sidebarCollapsed ? "w-16" : "w-[236px]",
-        )}
-      >
-        <Brand collapsed={sidebarCollapsed} brandSubtitle={brandSubtitle} />
-        <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
-        <SidebarFooter
-          collapsed={sidebarCollapsed}
-          onToggle={toggleStoredSidebarCollapsed}
-        />
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header
-          data-shell-chrome
-          className="sticky top-0 z-30 flex h-[60px] items-center gap-2.5 border-b-2 border-line-strong bg-canvas px-4 lg:px-10"
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border-2 focus:border-line-strong focus:bg-riso-butter focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-riso-ink focus:shadow-control focus:outline-2 focus:outline-offset-2 focus:outline-accent"
         >
-          <button
-            ref={menuRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="打开导航"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            className="riso-pill tap-control inline-flex size-9 shrink-0 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none motion-reduce:transform-none lg:hidden"
-          >
-            <Menu className="size-4" aria-hidden />
-          </button>
+          跳到主内容
+        </a>
 
-          <div className="min-w-0 flex-1">{topbarMeta}</div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <ThemeToggle />
-            <RefreshButton />
-          </div>
-        </header>
-
-        <main
-          id="main-content"
-          tabIndex={-1}
+        <aside
+          id="desktop-sidebar"
+          data-shell-chrome
           className={cn(
-            "mx-auto w-full flex-1 px-5 py-7 lg:px-10 lg:py-9",
-            pathname.startsWith("/shenlun/q/")
-              ? "max-w-[1600px] xl:px-6"
-              : "max-w-[1280px]",
+            "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r-2 border-line-strong bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
+            sidebarCollapsed ? "w-16" : "w-[236px]",
           )}
         >
-          {children}
-        </main>
-      </div>
-
-      {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            aria-hidden
-            onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-scrim"
+          <Brand collapsed={sidebarCollapsed} brandSubtitle={brandSubtitle} />
+          <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
+          <SidebarFooter
+            collapsed={sidebarCollapsed}
+            onToggle={toggleStoredSidebarCollapsed}
           />
+        </aside>
 
-          <aside
-            id="mobile-nav"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="mobile-nav-title"
-            tabIndex={-1}
-            className="relative flex h-full w-[min(86vw,300px)] flex-col border-r-2 border-line-strong bg-shell shadow-card"
-          >
-            <div className="flex h-[60px] items-center justify-between border-b-2 border-line-strong px-4">
-              <div className="flex items-center gap-3">
-                <BrandMark className="size-8 shrink-0" />
-                <span
-                  id="mobile-nav-title"
-                  className="font-display text-[19px] font-bold tracking-tight text-shell-ink"
-                >
-                  {BRAND_NAME}
-                </span>
-              </div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          {!isFocusedRoute ? (
+            <header
+              data-shell-chrome
+              className="sticky top-0 z-30 flex h-[60px] items-center gap-2.5 border-b border-line-sheet bg-canvas px-4 lg:px-10"
+            >
               <button
-                ref={closeRef}
+                ref={menuRef}
                 type="button"
-                onClick={() => setOpen(false)}
-                aria-label="关闭导航"
-                className="riso-pill tap-control inline-flex size-9 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none motion-reduce:transform-none"
+                onClick={() => setOpen(true)}
+                aria-label="打开导航"
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                className="riso-tool tap-expand inline-flex size-9 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none motion-reduce:transform-none lg:hidden"
               >
-                <X className="size-4" aria-hidden />
+                <Menu className="size-4" aria-hidden />
               </button>
-            </div>
 
-            <NavItems pathname={pathname} onNavigate={() => setOpen(false)} />
-            <LocalOnly />
-          </aside>
+              <div className="min-w-0 flex-1">{topbarMeta}</div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <ThemeToggle />
+                <RefreshButton />
+              </div>
+            </header>
+          ) : null}
+
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className={cn(
+              "mx-auto w-full flex-1",
+              isFocusedRoute
+                ? pathname.startsWith("/shenlun/q/")
+                  ? "max-w-[1600px] px-3 pb-4 pt-0 lg:px-6"
+                  : "max-w-[1280px] px-4 pb-8 pt-0 lg:px-10"
+                : pathname.startsWith("/shenlun/q/")
+                  ? "max-w-[1600px] px-5 py-7 xl:px-6 lg:py-9"
+                  : "max-w-[1280px] px-5 py-7 lg:px-10 lg:py-9",
+            )}
+          >
+            {children}
+          </main>
         </div>
-      ) : null}
-    </div>
+
+        {open ? (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <div
+              aria-hidden
+              onClick={() => setOpen(false)}
+              className="absolute inset-0 bg-scrim"
+            />
+
+            <aside
+              id="mobile-nav"
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="mobile-nav-title"
+              tabIndex={-1}
+              className="relative flex h-full w-[min(86vw,300px)] flex-col border-r-2 border-line-strong bg-shell shadow-card"
+            >
+              <div className="flex h-[60px] items-center justify-between border-b-2 border-line-strong px-4">
+                <div className="flex items-center gap-3">
+                  <BrandMark className="size-8 shrink-0" />
+                  <span
+                    id="mobile-nav-title"
+                    className="font-display text-[19px] font-bold tracking-tight text-shell-ink"
+                  >
+                    {BRAND_NAME}
+                  </span>
+                </div>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="关闭导航"
+                  className="riso-tool tap-expand inline-flex size-9 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink motion-reduce:transition-none motion-reduce:transform-none"
+                >
+                  <X className="size-4" aria-hidden />
+                </button>
+              </div>
+
+              <NavItems pathname={pathname} onNavigate={() => setOpen(false)} />
+              <LocalOnly />
+            </aside>
+          </div>
+        ) : null}
+      </div>
+    </AppShellContext.Provider>
   );
 }
