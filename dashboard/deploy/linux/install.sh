@@ -5,6 +5,7 @@
 #
 # 用法：
 #   ./deploy/linux/install.sh
+#   ./deploy/linux/install.sh --build          # 强制重新构建 .next（更新代码后使用）
 #   KG_ALLOWED_HOSTS=kaogong.tailxxxx.ts.net ./deploy/linux/install.sh
 #   ./deploy/linux/install.sh --no-build
 #
@@ -15,14 +16,21 @@ ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 SYSTEMD_DIR="/etc/systemd/system"
 SERVICES=("kaogong-web.service" "kaogong-collector.service")
 RUN_USER="${SUDO_USER:-$(id -un)}"
+FORCE_BUILD=0
 NO_BUILD=0
 
 for arg in "$@"; do
   case "$arg" in
+    --build) FORCE_BUILD=1 ;;
     --no-build) NO_BUILD=1 ;;
     *) printf '未知参数：%s\n' "$arg" >&2; exit 2 ;;
   esac
 done
+
+if [ "$FORCE_BUILD" -eq 1 ] && [ "$NO_BUILD" -eq 1 ]; then
+  printf '✗ --build 与 --no-build 不能同时使用\n' >&2
+  exit 2
+fi
 
 log() { printf '%s\n' "$*"; }
 die() { printf '✗ %s\n' "$*" >&2; exit 1; }
@@ -76,10 +84,10 @@ log "npm：${NPM}（node $(node -v)）"
 log "KG_ALLOWED_HOSTS：${ALLOWED_HOSTS:-（仅本机 127.0.0.1 / localhost）}"
 
 # ── 如需要，带 KG_ALLOWED_HOSTS 构建 apps/web ───────────────────────────
-NEED_BUILD=0
+NEED_BUILD="$FORCE_BUILD"
 if [ ! -d "$ROOT/apps/web/.next" ]; then
   NEED_BUILD=1
-elif [ -n "$ALLOWED_HOSTS" ]; then
+elif [ "$NEED_BUILD" -eq 0 ] && [ -n "$ALLOWED_HOSTS" ]; then
   FIRST_HOST="${ALLOWED_HOSTS%%,*}"
   if ! grep -Fq "$FIRST_HOST" "$ROOT/apps/web/.next/required-server-files.json" 2>/dev/null; then
     NEED_BUILD=1
