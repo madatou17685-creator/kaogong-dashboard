@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isSameOrigin } from "./same-origin.ts";
+import { isSameOrigin, parseAllowedHosts } from "./same-origin.ts";
 
 function makeRequest(url: string, headers: Record<string, string>): Request {
   return new Request(url, {
@@ -97,4 +97,54 @@ test("缺少 Host 头时回退到 request.url 的 loopback host", () => {
     origin: "http://127.0.0.1:9999",
   });
   assert.equal(isSameOrigin(mismatchReq), false);
+});
+
+test("配置 KG_ALLOWED_HOSTS 后，tailscale serve 转发的 X-Forwarded-Host 与 Origin 匹配应放行", () => {
+  const allowed = parseAllowedHosts("https://kaogong.tail1234.ts.net, 100.64.1.2:3108");
+
+  const serveReq = makeRequest("http://127.0.0.1/api/learning", {
+    host: "127.0.0.1:3108",
+    "x-forwarded-host": "kaogong.tail1234.ts.net",
+    origin: "https://kaogong.tail1234.ts.net",
+  });
+  assert.equal(isSameOrigin(serveReq, allowed), true);
+
+  const serveReqWith443 = makeRequest("http://127.0.0.1/api/learning", {
+    host: "127.0.0.1:3108",
+    "x-forwarded-host": "kaogong.tail1234.ts.net:443",
+    origin: "https://kaogong.tail1234.ts.net",
+  });
+  assert.equal(isSameOrigin(serveReqWith443, allowed), true);
+
+  const directIpReq = makeRequest("http://100.64.1.2:3108/api/learning", {
+    host: "100.64.1.2:3108",
+    origin: "http://100.64.1.2:3108",
+  });
+  assert.equal(isSameOrigin(directIpReq, allowed), true);
+});
+
+test("配置 KG_ALLOWED_HOSTS 后，未在白名单中的 X-Forwarded-Host 或跨站 Origin 仍应拒绝", () => {
+  const allowed = parseAllowedHosts("kaogong.tail1234.ts.net");
+
+  const spoofedForwarded = makeRequest("http://127.0.0.1/api/learning", {
+    host: "127.0.0.1:3108",
+    "x-forwarded-host": "evil.example",
+    origin: "https://evil.example",
+  });
+  assert.equal(isSameOrigin(spoofedForwarded, allowed), false);
+
+  const crossOrigin = makeRequest("http://127.0.0.1/api/learning", {
+    host: "127.0.0.1:3108",
+    "x-forwarded-host": "kaogong.tail1234.ts.net",
+    origin: "https://evil.example",
+  });
+  assert.equal(isSameOrigin(crossOrigin, allowed), false);
+
+  const crossSiteHeader = makeRequest("http://127.0.0.1/api/learning", {
+    host: "127.0.0.1:3108",
+    "x-forwarded-host": "kaogong.tail1234.ts.net",
+    origin: "https://kaogong.tail1234.ts.net",
+    "sec-fetch-site": "cross-site",
+  });
+  assert.equal(isSameOrigin(crossSiteHeader, allowed), false);
 });

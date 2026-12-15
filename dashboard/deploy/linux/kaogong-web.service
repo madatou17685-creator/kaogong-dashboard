@@ -1,0 +1,24 @@
+[Unit]
+Description=Kaogong Dashboard Web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+WorkingDirectory=__DASHBOARD_ROOT__
+Environment=NODE_ENV=production
+Environment=TZ=Asia/Shanghai
+Environment=DB_PATH=__DASHBOARD_ROOT__/data/fenbi.db
+Environment=KG_LEARNING_DB_PATH=__DASHBOARD_ROOT__/data/learning.db
+Environment=FENBI_COOKIE_FILE=__DASHBOARD_ROOT__/.secrets/cookie.txt
+Environment=KG_ALLOWED_HOSTS=__KG_ALLOWED_HOSTS__
+Environment=PATH=__NPM_BIN_DIR__:/usr/local/bin:/usr/bin:/bin
+ExecStart=__NPM__ start
+Restart=always
+RestartSec=10
+StandardOutput=append:__DASHBOARD_ROOT__/logs/web.log
+StandardError=append:__DASHBOARD_ROOT__/logs/web.err.log
+
+[Install]
+WantedBy=multi-user.target
