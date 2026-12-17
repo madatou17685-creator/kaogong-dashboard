@@ -3,12 +3,9 @@ import { io } from "next/cache";
 import {
   emptyShenlunOverviewSnapshot,
   getShenlunOverviewSnapshot,
-  listAllShenlunEssayAssets,
   listShenlunAnnotations,
   listShenlunErrorArchive,
-  listUserNotesByCourse,
 } from "@kg/db";
-import { SHENLUN_METHOD_COURSE_KEY } from "@kg/tutorial/shenlun-method";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ReviewCenterView } from "@/components/shenlun/review-center-view";
@@ -23,7 +20,7 @@ import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "复盘与积累 · 申论工坊",
+  title: "精修复盘 · 申论工坊",
 };
 
 export const instant = false;
@@ -62,30 +59,19 @@ export default async function ShenlunReviewRoute({
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
-  const {
-    overview,
-    errorItems,
-    starredAnnotations,
-    essayAssets,
-    methodNotes,
-  } = withLearningReader(
+  const { overview, errorItems, starredAnnotations } = withLearningReader(
     (db) => ({
       overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
       errorItems: listShenlunErrorArchive(db),
       starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
-      essayAssets: listAllShenlunEssayAssets(db),
-      methodNotes: listUserNotesByCourse(db, SHENLUN_METHOD_COURSE_KEY),
     }),
     {
       overview: emptyShenlunOverviewSnapshot(),
       errorItems: [],
       starredAnnotations: [],
-      essayAssets: [],
-      methodNotes: [],
     },
   );
 
-  // 为错因条目解析具体评分点 / 大作文评分维度名称（pointId/criterionId -> label）
   const pointLabelMap: Record<string, string> = {};
   const distinctKeys = [...new Set(errorItems.map((item) => item.questionKey))];
   await Promise.all(
@@ -105,34 +91,27 @@ export default async function ShenlunReviewRoute({
   );
 
   const initialTab =
-    params.tab === "notebook"
-      ? "notebook"
-      : params.tab === "pending"
-        ? "pending"
-        : params.tab === "errors"
-          ? "errors"
-          : overview.pendingReviewQuestionKeys.length > 0
-            ? "pending"
-            : "errors";
+    params.tab === "revised"
+      ? "revised"
+      : params.tab === "errors" || params.tab === "notebook"
+        ? "errors"
+        : "pending";
+
   const initialProvince = resolveDefaultShenlunProvince(
     params.province,
     overview.prefs.province,
   );
-  const isGuokaoBlueprint = isActiveBlueprintGuokao();
 
   return (
     <ReviewCenterView
       manifest={manifest}
+      overview={overview}
       errorItems={errorItems}
       pointLabelMap={pointLabelMap}
       starredAnnotations={starredAnnotations}
-      pendingReviewQuestionKeys={overview.pendingReviewQuestionKeys}
-      microDrillsSummary={overview.microDrillsSummary}
-      essayAssets={essayAssets}
-      methodNotes={methodNotes}
       initialProvince={initialProvince}
       initialTab={initialTab}
-      isGuokaoBlueprint={isGuokaoBlueprint}
+      isGuokaoBlueprint={isActiveBlueprintGuokao()}
     />
   );
 }

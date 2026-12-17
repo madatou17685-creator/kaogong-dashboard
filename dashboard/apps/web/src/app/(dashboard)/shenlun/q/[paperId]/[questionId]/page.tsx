@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import {
+  getShenlunEssayStudioSnapshot,
+  getShenlunOverviewSnapshot,
   getShenlunPaperQuestionStages,
   getShenlunQuestionWorkspaceData,
   listMigratedStorageKeys,
+  type ShenlunEssayAssetRecord,
 } from "@kg/db";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
@@ -68,7 +71,13 @@ export default async function ShenlunQuestionRoute({
   }
 
   const question = result.data;
-  const { initialData, migratedKeys, paperQuestionStages } = withLearningReader(
+  const {
+    initialData,
+    migratedKeys,
+    paperQuestionStages,
+    personalAssets,
+    starredArsenalIds,
+  } = withLearningReader(
     (db) => {
       const data = getShenlunQuestionWorkspaceData(
         db,
@@ -84,10 +93,18 @@ export default async function ShenlunQuestionRoute({
           stages[pq.questionKey] = paperStages[pq.questionKey] ?? "none";
         }
       }
+      const essaySnap = getShenlunEssayStudioSnapshot(db);
+      const overview = getShenlunOverviewSnapshot(db);
+      const rawStars = overview.prefs.arsenal_stars;
+      const stars = Array.isArray(rawStars)
+        ? rawStars.filter((x): x is string => typeof x === "string")
+        : [];
       return {
         initialData: data,
         migratedKeys: listMigratedStorageKeys(db),
         paperQuestionStages: stages,
+        personalAssets: essaySnap.assets,
+        starredArsenalIds: stars,
       };
     },
     {
@@ -105,6 +122,8 @@ export default async function ShenlunQuestionRoute({
       },
       migratedKeys: [] as string[],
       paperQuestionStages: {} as Record<string, "submitted" | "draft" | "none">,
+      personalAssets: [] as ShenlunEssayAssetRecord[],
+      starredArsenalIds: [] as string[],
     },
   );
 
@@ -112,6 +131,7 @@ export default async function ShenlunQuestionRoute({
     query.stage === "revise" || query.stage === "review"
       ? query.stage
       : undefined;
+  const initialShowDiff = query.diff === "1" || query.diff === "true";
   const backHref =
     typeof query.returnTo === "string" &&
     (query.returnTo === "/shenlun" || query.returnTo.startsWith("/shenlun/"))
@@ -124,8 +144,11 @@ export default async function ShenlunQuestionRoute({
       initialData={initialData}
       migratedKeys={migratedKeys}
       initialStage={stageParam}
+      initialShowDiff={initialShowDiff}
       backHref={backHref}
       paperQuestionStages={paperQuestionStages}
+      personalAssets={personalAssets}
+      starredArsenalIds={starredArsenalIds}
     />
   );
 }

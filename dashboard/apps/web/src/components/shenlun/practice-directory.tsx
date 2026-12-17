@@ -221,39 +221,48 @@ export function PracticeDirectory({
   return (
     <ShenlunPage
       active="practice"
-      eyebrow="学习 / 申论 / 题库与整卷"
-      title="真题与整卷"
-      description={`按整卷开启 150 分钟考场限时模考，或按题型逐题精练（江苏 A ${manifest.counts.byProvince["jiangsu-a"]?.questions ?? 0} 题 · 浙江 A ${manifest.counts.byProvince["zhejiang-a"]?.questions ?? 0} 题 · 广东 ${manifest.counts.byProvince.guangdong?.questions ?? 0} 题）。`}
+      eyebrow="学习 / 申论工坊 / 真题工坊"
+      title="真题工坊"
+      description={`点击任意单题直接进入统一双栏实战工作台（小题自动挂载白鹭审题与要点篮，大作文自动挂载袁东提纲与配重体检），或按整卷开启 150 分钟考场限时模考。`}
       actions={
-        <div className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-1 text-2xs shadow-control">
-          <button
-            type="button"
-            data-shenlun-dir-view="papers"
-            onClick={() => setView("papers")}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors motion-reduce:transition-none",
-              view === "papers"
-                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                : "border-transparent font-medium text-muted hover:text-ink",
-            )}
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/shenlun/drills"
+            className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-semibold text-mark hover:bg-surface-2"
           >
-            <Clock3 className="size-3" />
-            按整卷 ({papers.length})
-          </button>
-          <button
-            type="button"
-            data-shenlun-dir-view="questions"
-            onClick={() => setView("questions")}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-1 transition-colors motion-reduce:transition-none",
-              view === "questions"
-                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                : "border-transparent font-medium text-muted hover:text-ink",
-            )}
-          >
-            <Layers className="size-3" />
-            按题型 ({filteredQuestions.length})
-          </button>
+            专项微训（立意/审题/压字/病文）
+            <ArrowRight className="size-3" aria-hidden />
+          </Link>
+          <div className="riso-sheet inline-flex rounded-full p-1 text-2xs">
+            <button
+              type="button"
+              data-shenlun-dir-view="papers"
+              onClick={() => setView("papers")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
+                view === "papers"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-transparent font-medium text-muted hover:text-ink",
+              )}
+            >
+              <Clock3 className="size-3" />
+              按整卷 ({papers.length})
+            </button>
+            <button
+              type="button"
+              data-shenlun-dir-view="questions"
+              onClick={() => setView("questions")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
+                view === "questions"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-transparent font-medium text-muted hover:text-ink",
+              )}
+            >
+              <Layers className="size-3" />
+              按题型 ({filteredQuestions.length})
+            </button>
+          </div>
         </div>
       }
     >

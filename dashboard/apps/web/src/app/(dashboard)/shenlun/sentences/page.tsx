@@ -1,5 +1,7 @@
 import { permanentRedirect } from "next/navigation";
 
-export default function RetiredShenlunSentencesRoute(): never {
-  permanentRedirect("/shenlun/essay?materials=1");
+export const instant = false;
+
+export default function ShenlunLegacySentencesPage() {
+  permanentRedirect("/shenlun/arsenal");
 }

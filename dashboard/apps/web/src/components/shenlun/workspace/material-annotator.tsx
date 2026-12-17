@@ -10,6 +10,7 @@ import {
   Eye,
   ListChecks,
   Plus,
+  Radar,
   Search,
   Star,
   Trash2,
@@ -28,6 +29,11 @@ import {
   SHENLUN_ANNOTATION_TAGS,
   SHENLUN_ANNOTATION_TAG_META,
 } from "@/lib/shenlun2-types";
+import {
+  detectBailuSignalSpans,
+  getBailuAnnotationTags,
+  type BailuSignalSpan,
+} from "@/lib/shenlun-bailu-engine";
 import { cn } from "@/lib/cn";
 import { scrollIntoViewSafe } from "@/lib/motion";
 
@@ -129,6 +135,7 @@ function renderParagraphWithHighlights(input: {
   annotations: readonly ShenlunAnnotationRecord[];
   xraySpans: readonly XRaySpan[];
   searchSpans: readonly Array<{ start: number; end: number }>[number][];
+  signalSpans: readonly BailuSignalSpan[];
   selectedCandidateId: string | null;
   onSelectAnnotation: (ann: ShenlunAnnotationRecord) => void;
   onSelectCandidate: (cand: ShenlunMethodCandidate) => void;
@@ -138,12 +145,18 @@ function renderParagraphWithHighlights(input: {
     annotations,
     xraySpans,
     searchSpans,
+    signalSpans,
     selectedCandidateId,
     onSelectAnnotation,
     onSelectCandidate,
   } = input;
 
-  if (annotations.length === 0 && xraySpans.length === 0 && searchSpans.length === 0) {
+  if (
+    annotations.length === 0 &&
+    xraySpans.length === 0 &&
+    searchSpans.length === 0 &&
+    signalSpans.length === 0
+  ) {
     return text;
   }
 
@@ -159,6 +172,10 @@ function renderParagraphWithHighlights(input: {
   for (const ms of searchSpans) {
     boundaries.add(Math.max(0, Math.min(ms.start, text.length)));
     boundaries.add(Math.max(0, Math.min(ms.end, text.length)));
+  }
+  for (const sg of signalSpans) {
+    boundaries.add(Math.max(0, Math.min(sg.start, text.length)));
+    boundaries.add(Math.max(0, Math.min(sg.end, text.length)));
   }
   const pts = [...boundaries].sort((a, b) => a - b);
 
@@ -178,6 +195,9 @@ function renderParagraphWithHighlights(input: {
     const isSearchHit = searchSpans.some(
       (ms) => ms.start <= start && ms.end >= end,
     );
+    const matchingSignal = signalSpans.find(
+      (sg) => sg.start <= start && sg.end >= end,
+    );
 
     if (matchingAnns.length === 0 && matchingXRay.length === 0) {
       if (isSearchHit) {
@@ -188,6 +208,16 @@ function renderParagraphWithHighlights(input: {
           >
             {slice}
           </mark>,
+        );
+      } else if (matchingSignal) {
+        nodes.push(
+          <span
+            key={`sig-${start}-${end}`}
+            title={`白鹭信号词 · ${matchingSignal.label}`}
+            className="rounded-sm border-b-2 border-dotted border-mark bg-mark/10 px-0.5 font-medium text-mark"
+          >
+            {slice}
+          </span>,
         );
       } else {
         nodes.push(slice);
@@ -272,7 +302,9 @@ function renderParagraphWithHighlights(input: {
 export function MaterialAnnotator({
   materials,
   questionMaterialIds,
+  questionType = "",
   isEssay,
+  allowSignalRadar = false,
   annotations,
   paperAnnotations = [],
   currentQuestionKey,
@@ -289,7 +321,9 @@ export function MaterialAnnotator({
 }: {
   materials: readonly ShenlunMaterial[];
   questionMaterialIds: readonly string[];
+  questionType?: string;
   isEssay: boolean;
+  allowSignalRadar?: boolean;
   annotations: readonly ShenlunAnnotationRecord[];
   paperAnnotations?: readonly ShenlunAnnotationRecord[];
   currentQuestionKey?: string;
@@ -324,6 +358,11 @@ export function MaterialAnnotator({
 }) {
   const [showOtherMaterials, setShowOtherMaterials] = useState(isEssay);
   const [xrayOn, setXrayOn] = useState(Boolean(forceXRay));
+  const [signalRadarOn, setSignalRadarOn] = useState(false);
+  const bailuTags = useMemo(
+    () => getBailuAnnotationTags(questionType),
+    [questionType],
+  );
   const [pending, setPending] = useState<PendingSelection | null>(null);
   const [activeAnnId, setActiveAnnId] = useState<string | null>(null);
   const [editingPhrase, setEditingPhrase] = useState("");
@@ -536,7 +575,7 @@ export function MaterialAnnotator({
         return;
       }
       const idx = Number(event.key) - 1;
-      const tag = SHENLUN_ANNOTATION_TAGS[idx];
+      const tag = bailuTags[idx]?.tag ?? SHENLUN_ANNOTATION_TAGS[idx];
       if (!tag) return;
       event.preventDefault();
       void onCreateAnnotation({ ...pending, tag }).then((created) => {
@@ -550,7 +589,7 @@ export function MaterialAnnotator({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onCreateAnnotation, pending]);
+  }, [bailuTags, onCreateAnnotation, pending]);
 
   const captureParagraphSelection = useCallback(
     (
@@ -780,6 +819,24 @@ export function MaterialAnnotator({
             </button>
           )}
 
+          {allowSignalRadar && (
+            <button
+              type="button"
+              aria-pressed={signalRadarOn}
+              onClick={() => setSignalRadarOn((v) => !v)}
+              title="白鹭关键词阅读雷达：高亮转折、递进、结论、并列信号词（练习辅助，模考自动关闭）"
+              className={cn(
+                "tap-compact inline-flex h-7 items-center gap-1 rounded-control border px-2 text-2xs transition-colors motion-reduce:transition-none",
+                signalRadarOn
+                  ? "border-mark bg-mark/15 font-semibold text-mark"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              <Radar className="size-3" />
+              信号词雷达
+            </button>
+          )}
+
           {allowXRay && methodModel && (
             <button
               type="button"
@@ -819,8 +876,8 @@ export function MaterialAnnotator({
               {pending.quote.length > 24 ? "…" : ""}」
             </span>
             <div className="flex flex-wrap items-center gap-1">
-              {SHENLUN_ANNOTATION_TAGS.map((tag) => {
-                const meta = SHENLUN_ANNOTATION_TAG_META[tag];
+              {bailuTags.map((meta) => {
+                const tag = meta.tag;
                 const style = TAG_STYLE[tag];
                 return (
                   <button
@@ -1308,6 +1365,10 @@ export function MaterialAnnotator({
                   xrayByParagraph.get(paragraph.paragraphId) ?? [];
                 const sSpans =
                   searchResults.byPara.get(paragraph.paragraphId) ?? [];
+                const sigSpans =
+                  allowSignalRadar && signalRadarOn
+                    ? detectBailuSignalSpans(paragraph.text)
+                    : [];
                 return (
                   <div
                     key={paragraph.paragraphId}
@@ -1349,6 +1410,7 @@ export function MaterialAnnotator({
                           annotations: pAnns,
                           xraySpans,
                           searchSpans: sSpans,
+                          signalSpans: sigSpans,
                           selectedCandidateId:
                             selectedCandidate?.candidateId ?? null,
                           onSelectAnnotation: (ann) => {

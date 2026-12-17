@@ -15,6 +15,7 @@ import {
 import { useAppShell } from "@/components/app-shell-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type {
+  ShenlunEssayAssetRecord,
   ShenlunInputMedium,
   ShenlunQuestionWorkspaceData,
 } from "@kg/db";
@@ -27,7 +28,9 @@ import {
   useShenlunWorkspace,
 } from "@/components/shenlun/workspace/use-shenlun-workspace";
 import { MaterialAnnotator } from "@/components/shenlun/workspace/material-annotator";
-import { ScaffoldDrawer } from "@/components/shenlun/workspace/scaffold-drawer";
+import { BailuSmallBar } from "@/components/shenlun/workspace/bailu-small-bar";
+import { YuanDongEssayPanel } from "@/components/shenlun/workspace/yuandong-essay-panel";
+import { ArsenalSideDrawer } from "@/components/shenlun/workspace/arsenal-side-drawer";
 import {
   WritingEditor,
   countNonSpaceChars,
@@ -138,6 +141,7 @@ function WorkspaceTimer({
   inExamMode,
   activePaperSession,
   elapsedSecRef,
+  onWarnEssayPacing,
   onWarn15Min,
   onExpired,
 }: {
@@ -147,6 +151,7 @@ function WorkspaceTimer({
   inExamMode: boolean;
   activePaperSession: { startedAt: number; durationLimitSec: number } | null;
   elapsedSecRef: MutableRefObject<number>;
+  onWarnEssayPacing?: (shouldSwitchToEssay: boolean) => void;
   onWarn15Min?: (nearExpiry: boolean) => void;
   onExpired?: () => void;
 }) {
@@ -184,12 +189,13 @@ function WorkspaceTimer({
 
   useEffect(() => {
     if (!inExamMode || examRemainingSec === null) return;
+    onWarnEssayPacing?.(examRemainingSec > 900 && examRemainingSec <= 3900);
     onWarn15Min?.(examRemainingSec > 0 && examRemainingSec <= 900);
     if (examRemainingSec === 0 && !expiredNotifiedRef.current) {
       expiredNotifiedRef.current = true;
       onExpired?.();
     }
-  }, [examRemainingSec, inExamMode, onExpired, onWarn15Min]);
+  }, [examRemainingSec, inExamMode, onExpired, onWarn15Min, onWarnEssayPacing]);
 
   return (
     <span
@@ -214,15 +220,21 @@ export function SplitWorkspace({
   question,
   initialData,
   initialStage,
+  initialShowDiff = false,
   backHref = "/shenlun/practice",
   paperQuestionStages = {},
+  personalAssets = [],
+  starredArsenalIds = [],
 }: {
   question: ShenlunUnifiedQuestionProjection;
   initialData: ShenlunQuestionWorkspaceData;
   migratedKeys?: readonly string[];
   initialStage?: "write" | "review" | "revise";
+  initialShowDiff?: boolean;
   backHref?: string;
   paperQuestionStages?: Readonly<Record<string, "submitted" | "draft" | "none">>;
+  personalAssets?: readonly ShenlunEssayAssetRecord[];
+  starredArsenalIds?: readonly string[];
 }) {
   const ws = useShenlunWorkspace({
     questionKey: question.questionKey,
@@ -280,8 +292,10 @@ export function SplitWorkspace({
   const [confirmAbandonExam, setConfirmAbandonExam] = useState(false);
   const [examSavedFeedback, setExamSavedFeedback] = useState(false);
   const [examNearExpiry, setExamNearExpiry] = useState(false);
+  const [examEssayPacingWarn, setExamEssayPacingWarn] = useState(false);
+  const [examSummaryOpen, setExamSummaryOpen] = useState(false);
   const [examExpiredDialogOpen, setExamExpiredDialogOpen] = useState(false);
-  const [autoOpenDiff, setAutoOpenDiff] = useState(false);
+  const [autoOpenDiff, setAutoOpenDiff] = useState(initialShowDiff);
   const [localStageOverrides, setLocalStageOverrides] = useState<
     Record<string, "submitted" | "draft" | "none">
   >({});
@@ -641,6 +655,7 @@ export function SplitWorkspace({
         }
       }
       await ws.finishPaperSession("complete");
+      setExamSummaryOpen(true);
       if (submittedNow || ws.attempts.length > 0) {
         setStage("review");
       }
@@ -670,17 +685,18 @@ export function SplitWorkspace({
       : "";
   const backLabel =
     backHref === "/shenlun"
-      ? "今日台"
-      : backHref.startsWith("/shenlun/review")
-        ? "复盘中心"
-        : backHref.startsWith("/shenlun/xiaoti")
-          ? "小题专项"
-          : backHref.startsWith("/shenlun/essay")
-            ? "大作文专项"
-            : "题库";
+      ? "路线与课表"
+      : backHref.startsWith("/shenlun/course")
+        ? "返回课节"
+        : backHref.startsWith("/shenlun/drills")
+          ? "专项微训"
+          : backHref.startsWith("/shenlun/review")
+            ? "精修复盘"
+            : "真题工坊";
 
   const { openMobileNav } = useAppShell();
   const [tabletStacked, setTabletStacked] = useState(false);
+  const [arsenalDrawerOpen, setArsenalDrawerOpen] = useState(false);
 
   return (
     <div
@@ -738,6 +754,7 @@ export function SplitWorkspace({
             inExamMode={inExamMode}
             activePaperSession={ws.activePaperSession}
             elapsedSecRef={elapsedSecRef}
+            onWarnEssayPacing={setExamEssayPacingWarn}
             onWarn15Min={setExamNearExpiry}
             onExpired={() => setExamExpiredDialogOpen(true)}
           />
@@ -846,6 +863,23 @@ export function SplitWorkspace({
           <ThemeToggle />
         </div>
       </header>
+
+      {inExamMode && examEssayPacingWarn && !question.isEssay && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-4 py-1.5 text-2xs font-medium text-mark">
+          <span className="inline-flex items-center gap-1.5">
+            <Clock3 className="size-3.5" aria-hidden />
+            考场配速节拍提醒：距交卷已不足 65 分钟，请尽快收尾小题，务必为大作文稳留 60 分钟！
+          </span>
+          {question.paperQuestions?.find((pq) => pq.questionType === "综合写作") ? (
+            <Link
+              href={`/shenlun/q/${question.paperId}/${question.paperQuestions.find((pq) => pq.questionType === "综合写作")!.questionId}${returnToQuery}`}
+              className="riso-tool tap-compact px-2.5 py-0.5 text-2xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink"
+            >
+              直达本卷大作文 →
+            </Link>
+          ) : null}
+        </div>
+      )}
 
       {inExamMode && examNearExpiry && (
         <div className="flex items-center justify-between gap-2 border-b border-line-strong bg-riso-butter px-4 py-1.5 text-xs font-semibold text-riso-ink">
@@ -966,7 +1000,9 @@ export function SplitWorkspace({
           <MaterialAnnotator
             materials={question.paperMaterials}
             questionMaterialIds={question.questionMaterialIds}
+            questionType={question.questionType}
             isEssay={question.isEssay}
+            allowSignalRadar={!inExamMode}
             annotations={ws.annotations}
             paperAnnotations={initialData.paperAnnotations}
             currentQuestionKey={question.questionKey}
@@ -1147,19 +1183,32 @@ export function SplitWorkspace({
                 </div>
               )}
 
-              {/* 可选脚手架（考场模式下隐藏） */}
-              {!inExamMode && (
-                <ScaffoldDrawer
-                  isEssay={question.isEssay}
+              {/* 白鹭小题引擎 / 袁东大作文引擎（考场模考模式下自动隐藏，零强迫） */}
+              {!inExamMode && !question.isEssay && (
+                <BailuSmallBar
                   questionType={question.questionType}
                   isShortReview={question.isShortReview}
-                  promptText={question.prompt}
-                  hasExistingAnswerText={answerText.trim().length > 0}
-                  scaffold={scaffold}
+                  prompt={question.prompt}
+                  requirements={question.requirements}
+                  wordLimit={question.wordLimit}
                   annotations={ws.annotations}
-                  methodModel={question.methodModel}
+                  scaffold={scaffold}
+                  onChangeScaffold={handleChangeScaffold}
+                  onInsertText={(text, mode) =>
+                    handleInsertText(text, mode ?? "cursor")
+                  }
+                  onOpenArsenal={() => setArsenalDrawerOpen(true)}
+                />
+              )}
+              {!inExamMode && question.isEssay && (
+                <YuanDongEssayPanel
+                  answerText={answerText}
+                  wordLimit={question.wordLimit}
+                  essayDrill={question.essayDrill}
+                  scaffold={scaffold}
                   onChangeScaffold={handleChangeScaffold}
                   onInsertText={handleInsertText}
+                  onOpenArsenal={() => setArsenalDrawerOpen(true)}
                 />
               )}
 
@@ -1218,6 +1267,76 @@ export function SplitWorkspace({
           )}
         </div>
       </div>
+
+      {/* 武器库侧栏抽屉（模考模式下禁用） */}
+      {!inExamMode && (
+        <ArsenalSideDrawer
+          open={arsenalDrawerOpen}
+          defaultCategory={
+            question.isEssay ? "yuandong-essay" : "bailu-mantra"
+          }
+          personalAssets={personalAssets}
+          starredIds={starredArsenalIds}
+          contextHint={`${question.title} ${question.prompt}`}
+          onClose={() => setArsenalDrawerOpen(false)}
+          onInsertText={(text) => {
+            handleInsertText(text, "cursor");
+            setArsenalDrawerOpen(false);
+          }}
+        />
+      )}
+
+      {/* 整卷模考交卷复盘总览弹窗 */}
+      {examSummaryOpen && question.paperQuestions && question.paperQuestions.length > 0 && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div aria-hidden className="absolute inset-0 bg-scrim" />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="整卷模考已交卷"
+            className="riso-card relative z-10 w-full max-w-lg space-y-4 bg-surface p-5"
+          >
+            <div className="space-y-1">
+              <p className="text-2xs font-bold text-mark">150 分钟整卷模考完成</p>
+              <h2 className="font-display text-lg font-bold text-ink">
+                {question.paperTitle} · 全卷复盘已解锁
+              </h2>
+              <p className="text-xs text-muted">
+                所有题目的同屏 10 秒快评、参考答案、材料透视与红笔二稿 Diff 均已解锁，建议趁考场记忆清晰逐题复盘。
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              {question.paperQuestions.map((pq) => {
+                const st = livePaperStages[pq.questionKey] ?? "none";
+                return (
+                  <Link
+                    key={pq.questionKey}
+                    href={`/shenlun/q/${question.paperId}/${pq.questionId}?stage=review&returnTo=${encodeURIComponent(backHref)}`}
+                    onClick={() => setExamSummaryOpen(false)}
+                    className="flex items-center justify-between rounded-control border border-line bg-surface-2/60 px-3 py-2 text-xs hover:border-line-strong hover:bg-surface-2"
+                  >
+                    <span className="font-semibold text-ink">
+                      第 {pq.ordinal} 题 · {pq.isShortReview ? "浙江短评" : pq.questionType}
+                    </span>
+                    <span className="text-2xs font-semibold text-accent">
+                      {st === "submitted" ? "已交卷 · 去 10 秒快评 →" : "去查看解析 →"}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setExamSummaryOpen(false)}
+                className="riso-pill tap-control bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink"
+              >
+                留在当前题复盘
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 150 分钟模考到期确认提示弹窗 */}
       {examExpiredDialogOpen && (

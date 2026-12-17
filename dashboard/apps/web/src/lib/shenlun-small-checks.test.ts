@@ -4,6 +4,7 @@ import {
   assembleSmallQuestionDraft,
   checkLeadingWordBasis,
   estimatePointCoverageClue,
+  extractPointMatchDetails,
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "./shenlun-small-checks.ts";
@@ -91,6 +92,15 @@ test("checkLeadingWordBasis and estimatePointCoverageClue evaluate bigram covera
     ),
     "likely-missed",
   );
+
+  const detail = extractPointMatchDetails(
+    "南京打造《大梦·红楼》沉浸展陈，吸引年轻人重读原著。",
+    "p1",
+    "南京：沉浸展陈、带动重读原著",
+  );
+  assert.equal(detail.clue, "likely-covered");
+  assert.ok(detail.spans.length > 0);
+  assert.ok(detail.matchedTerms.some((t) => t.includes("沉浸") || t.includes("重读")));
 });
 
 test("assembleSmallQuestionDraft formats one-paragraph and bullets cleanly", () => {

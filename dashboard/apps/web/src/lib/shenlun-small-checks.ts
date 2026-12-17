@@ -151,6 +151,92 @@ export function estimatePointCoverageClue(
   return "likely-missed";
 }
 
+export interface PointMatchHighlightSpan {
+  start: number;
+  end: number;
+  pointId: string;
+}
+
+export interface PointMatchDetail {
+  clue: SmallPointClue;
+  matchedTerms: string[];
+  spans: PointMatchHighlightSpan[];
+}
+
+/**
+ * 复盘同屏对照高亮：定位考生作答中命中某采分点（或其锚点）的具体词段区间。
+ */
+export function extractPointMatchDetails(
+  answerText: string,
+  pointId: string,
+  pointLabel: string,
+  anchorQuotes: readonly string[] = [],
+): PointMatchDetail {
+  const clue = estimatePointCoverageClue(answerText, pointLabel, anchorQuotes);
+  if (answerText.trim().length < 4) {
+    return { clue, matchedTerms: [], spans: [] };
+  }
+
+  const targets = [pointLabel, ...anchorQuotes]
+    .map((t) =>
+      t
+        .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
+        .replace(/^[^：:]{1,8}[：:]\s*/u, ""),
+    )
+    .filter((t) => t.trim().length >= 2);
+
+  // 抽出 2-4 字候选关键词段（去高频虚词）
+  const STOP_BIGRAMS = new Set([
+    "以及", "通过", "进行", "推动", "加强", "提高", "提升", "实现", "促进",
+    "建设", "发展", "工作", "问题", "服务", "管理", "机制", "体系", "方面",
+    "有效", "全面", "不断", "进一步", "相关", "主要", "形成", "建立", "完善",
+  ]);
+
+  const rawSpans: PointMatchHighlightSpan[] = [];
+  const termSet = new Set<string>();
+
+  for (const target of targets) {
+    const segs = target
+      .split(/[^\p{Script=Han}a-zA-Z0-9]+/u)
+      .filter((s) => s.length >= 2);
+
+    for (const seg of segs) {
+      // 优先匹配 3–4 字词，再退化到 2 字非停用词
+      const lenOrder = seg.length >= 4 ? [4, 3, 2] : seg.length === 3 ? [3, 2] : [2];
+      for (const win of lenOrder) {
+        for (let i = 0; i <= seg.length - win; i += 1) {
+          const cand = seg.slice(i, i + win);
+          if (win === 2 && STOP_BIGRAMS.has(cand)) continue;
+          let pos = answerText.indexOf(cand);
+          while (pos >= 0) {
+            rawSpans.push({ start: pos, end: pos + cand.length, pointId });
+            termSet.add(cand);
+            pos = answerText.indexOf(cand, pos + cand.length);
+          }
+        }
+      }
+    }
+  }
+
+  // 合并重叠区间
+  rawSpans.sort((a, b) => a.start - b.start || b.end - a.end);
+  const merged: PointMatchHighlightSpan[] = [];
+  for (const sp of rawSpans) {
+    const last = merged[merged.length - 1];
+    if (!last || sp.start > last.end) {
+      merged.push({ ...sp });
+    } else if (sp.end > last.end) {
+      last.end = sp.end;
+    }
+  }
+
+  return {
+    clue,
+    matchedTerms: [...termSet].slice(0, 6),
+    spans: merged,
+  };
+}
+
 function inferGenericGongwenItems(
   prompt: string,
   requirements: readonly string[],

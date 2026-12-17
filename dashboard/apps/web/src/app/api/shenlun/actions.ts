@@ -43,7 +43,13 @@ const ESSAY_REVIEW_STATUSES = new Set<string>([
   "needs-work",
 ]);
 const VALID_ANNOTATION_TAGS = new Set<string>(SHENLUN_ANNOTATION_TAGS);
-const VALID_PREF_KEYS = new Set<string>(["province"]);
+const VALID_PREF_KEYS = new Set<string>([
+  "province",
+  "arsenal_stars",
+  "arsenal_mastered",
+  "arsenal_srs",
+  "drills_done",
+]);
 
 function isValidStatusForKind(
   kind: ShenlunReviewItemKind,
@@ -375,6 +381,17 @@ export function handleShenlunAction(
     const key = str(body.key);
     if (!key || !VALID_PREF_KEYS.has(key)) {
       return badRequest("无效或未允许的 pref key");
+    }
+    if (
+      (key === "arsenal_stars" ||
+        key === "arsenal_mastered" ||
+        key === "drills_done") &&
+      !Array.isArray(body.value)
+    ) {
+      return badRequest(`${key} 必须为数组`);
+    }
+    if (key === "arsenal_srs" && !isRecord(body.value)) {
+      return badRequest("arsenal_srs 必须为对象映射");
     }
     withLearningWriter((db) => setShenlunPref(db, key, body.value));
     return Response.json({ ok: true }, { headers: NO_STORE });

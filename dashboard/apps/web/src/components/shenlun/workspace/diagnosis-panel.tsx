@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
+  AlertTriangle,
   ArrowRight,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   FileDiff,
   PenLine,
   RotateCcw,
 } from "lucide-react";
+import { analyzeEssayDraftYuanDong } from "@/lib/shenlun-yuandong-engine";
 import type {
   ShenlunAiFeedbackRecord,
   ShenlunAiFeedbackStyle,
@@ -21,7 +24,8 @@ import type {
 } from "@kg/db";
 import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import {
-  estimatePointCoverageClue,
+  extractPointMatchDetails,
+  type PointMatchDetail,
   type SmallPointClue,
 } from "@/lib/shenlun-small-checks";
 import { AiFeedbackCard } from "@/components/shenlun/workspace/ai-feedback-card";
@@ -135,8 +139,8 @@ export function DiagnosisPanel({
     return map;
   }, [question.methodModel, refOrgById]);
 
-  const cluesByPointId = useMemo(() => {
-    const map = new Map<string, SmallPointClue>();
+  const matchDetailsByPointId = useMemo(() => {
+    const map = new Map<string, PointMatchDetail>();
     if (question.isEssay || selectedAttempt.answerText.trim().length === 0) {
       return map;
     }
@@ -144,8 +148,9 @@ export function DiagnosisPanel({
       const pointAnchors = anchorsByPoint.get(point.pointId) ?? [];
       map.set(
         point.pointId,
-        estimatePointCoverageClue(
+        extractPointMatchDetails(
           selectedAttempt.answerText,
+          point.pointId,
           point.label,
           pointAnchors.map((a) => a.quote),
         ),
@@ -158,6 +163,97 @@ export function DiagnosisPanel({
     question.points,
     selectedAttempt.answerText,
   ]);
+
+  const cluesByPointId = useMemo(() => {
+    const map = new Map<string, SmallPointClue>();
+    for (const [pid, detail] of matchDetailsByPointId.entries()) {
+      map.set(pid, detail.clue);
+    }
+    return map;
+  }, [matchDetailsByPointId]);
+
+  const [focusedPointId, setFocusedPointId] = useState<string | null>(null);
+  const [batchMarking, setBatchMarking] = useState(false);
+
+  const highlightedAnswerNodes = useMemo(() => {
+    const text = selectedAttempt.answerText;
+    if (!text.trim() || question.isEssay) return null;
+
+    // 收集所有命中区间（选中要点时着重标该要点，否则标所有疑似命中要点）
+    const spans: Array<{ start: number; end: number; focused: boolean }> = [];
+    for (const [pid, detail] of matchDetailsByPointId.entries()) {
+      const isFocused = focusedPointId !== null && pid === focusedPointId;
+      if (focusedPointId !== null && !isFocused) continue;
+      for (const sp of detail.spans) {
+        spans.push({ start: sp.start, end: sp.end, focused: isFocused });
+      }
+    }
+    if (spans.length === 0) return text;
+    spans.sort((a, b) => a.start - b.start || b.end - a.end);
+    const merged: Array<{ start: number; end: number; focused: boolean }> = [];
+    for (const sp of spans) {
+      const last = merged[merged.length - 1];
+      if (!last || sp.start > last.end) {
+        merged.push({ ...sp });
+      } else {
+        if (sp.end > last.end) last.end = sp.end;
+        if (sp.focused) last.focused = true;
+      }
+    }
+    const nodes: React.ReactNode[] = [];
+    let cursor = 0;
+    for (const sp of merged) {
+      if (sp.start > cursor) {
+        nodes.push(text.slice(cursor, sp.start));
+      }
+      nodes.push(
+        <mark
+          key={`${sp.start}-${sp.end}`}
+          className={cn(
+            "rounded-sm px-0.5 text-ink",
+            sp.focused
+              ? "bg-riso-butter ring-1 ring-line-strong font-medium"
+              : "bg-positive/20",
+          )}
+        >
+          {text.slice(sp.start, sp.end)}
+        </mark>,
+      );
+      cursor = sp.end;
+    }
+    if (cursor < text.length) {
+      nodes.push(text.slice(cursor));
+    }
+    return nodes;
+  }, [focusedPointId, matchDetailsByPointId, question.isEssay, selectedAttempt.answerText]);
+
+  const unreviewedLikelyCoveredIds = useMemo(() => {
+    if (question.isEssay) return [];
+    return question.points
+      .filter((pt) => {
+        const rev = reviewMap.get(`point:${pt.pointId}`);
+        return !rev && cluesByPointId.get(pt.pointId) === "likely-covered";
+      })
+      .map((pt) => pt.pointId);
+  }, [cluesByPointId, question.isEssay, question.points, reviewMap]);
+
+  const handleBatchAcceptLikely = async () => {
+    if (unreviewedLikelyCoveredIds.length === 0 || batchMarking) return;
+    setBatchMarking(true);
+    try {
+      await onBatchUpsertReviews(
+        selectedAttempt.id,
+        unreviewedLikelyCoveredIds.map((itemId) => ({
+          itemKind: "point",
+          itemId,
+          status: "covered",
+          errorCauses: [],
+        })),
+      );
+    } finally {
+      setBatchMarking(false);
+    }
+  };
 
   const reviewProgress = useMemo(() => {
     const total = question.isEssay
@@ -206,6 +302,21 @@ export function DiagnosisPanel({
   const nextQuestions = !question.isEssay
     ? (question.methodModel?.model.nextQuestions ?? [])
     : [];
+
+  const essayDiagnosis = useMemo(() => {
+    if (!question.isEssay) return null;
+    const kws: string[] = [];
+    if (question.essayDrill?.keywords.a) kws.push(question.essayDrill.keywords.a);
+    if (question.essayDrill?.keywords.b) kws.push(question.essayDrill.keywords.b);
+    if (question.essayDrill?.keywords.c) kws.push(question.essayDrill.keywords.c);
+    return analyzeEssayDraftYuanDong({
+      answerText: selectedAttempt.answerText,
+      wordLimit: question.wordLimit,
+      keywords: kws,
+    });
+  }, [question.essayDrill, question.isEssay, question.wordLimit, selectedAttempt.answerText]);
+
+  const [showDetailedChecklist, setShowDetailedChecklist] = useState(false);
 
   return (
     <div data-shenlun-diagnosis className="space-y-4 pb-6">
@@ -286,7 +397,337 @@ export function DiagnosisPanel({
         />
       )}
 
-      {/* 1. 置顶外部 AI 零成本闭环精批卡 */}
+      {/* 0. 极简 10 秒快评 / 袁东四档与白鹭病文体检 */}
+      {question.isEssay && essayDiagnosis ? (
+        <section className="riso-sheet space-y-3 p-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-display text-sm font-bold text-ink">
+                袁东四档 & 白鹭病文即时体检
+              </h3>
+              <p className="text-2xs text-mark font-medium">
+                {essayDiagnosis.estimatedTierHint}
+              </p>
+            </div>
+            <span className="num font-mono text-2xs text-subtle">
+              正文 {essayDiagnosis.bodyParagraphCount} 段 · {essayDiagnosis.totalChars} 字
+            </span>
+          </div>
+
+          {essayDiagnosis.paragraphs.length > 0 ? (
+            <div className="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+              {essayDiagnosis.paragraphs.map((p) => (
+                <div
+                  key={p.index}
+                  className={cn(
+                    "rounded-control border px-2 py-1.5 text-2xs",
+                    p.status === "ok"
+                      ? "border-positive/35 bg-positive/8"
+                      : p.status === "short"
+                        ? "border-warning/40 bg-warning/10"
+                        : "border-negative/35 bg-negative/8",
+                  )}
+                >
+                  <div className="flex items-center justify-between font-semibold text-ink">
+                    <span>{p.role}</span>
+                    <span className="num font-mono">{p.charCount}字</span>
+                  </div>
+                  <p className="text-subtle">参考 {p.targetMin}–{p.targetMax}</p>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {/* 袁东四维关键词防跑题矩阵（标题 / 开头 / 主体段 / 结尾） */}
+          {essayDiagnosis.keywordHits.length > 0 ? (
+            <div className="space-y-1.5 rounded-control border border-line bg-surface-2/50 p-2.5">
+              <p className="text-2xs font-bold text-ink">
+                防跑题关键词四维分布矩阵（标题 · 开头 · 主体段 · 结尾）
+              </p>
+              <div className="grid gap-1.5 sm:grid-cols-2">
+                {essayDiagnosis.keywordHits.map((kh) => (
+                  <div
+                    key={kh.keyword}
+                    className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-2xs"
+                  >
+                    <span className="font-bold text-ink">「{kh.keyword}」</span>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span
+                        className={cn(
+                          "rounded px-1.5 py-0.5 font-medium",
+                          kh.inTitle
+                            ? "bg-positive/15 text-positive"
+                            : "bg-negative/12 text-negative",
+                        )}
+                      >
+                        标题{kh.inTitle ? "✓" : "✗"}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded px-1.5 py-0.5 font-medium",
+                          kh.inOpening
+                            ? "bg-positive/15 text-positive"
+                            : "bg-warning/15 text-warning",
+                        )}
+                      >
+                        开头{kh.inOpening ? "✓" : "✗"}
+                      </span>
+                      <span
+                        className={cn(
+                          "num rounded px-1.5 py-0.5 font-medium",
+                          kh.inBodyCount > 0
+                            ? "bg-positive/15 text-positive"
+                            : "bg-warning/15 text-warning",
+                        )}
+                      >
+                        主体×{kh.inBodyCount}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded px-1.5 py-0.5 font-medium",
+                          kh.inEnding
+                            ? "bg-positive/15 text-positive"
+                            : "bg-warning/15 text-warning",
+                        )}
+                      >
+                        结尾{kh.inEnding ? "✓" : "✗"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="grid gap-1.5 sm:grid-cols-2">
+            {essayDiagnosis.checks.map((c) => (
+              <div
+                key={c.id}
+                className="flex items-start gap-1.5 rounded-control border border-line bg-surface-2/50 px-2.5 py-1.5 text-2xs"
+              >
+                {c.level === "ok" ? (
+                  <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-positive" aria-hidden />
+                ) : (
+                  <AlertTriangle
+                    className={cn(
+                      "mt-0.5 size-3.5 shrink-0",
+                      c.level === "danger" ? "text-negative" : "text-warning",
+                    )}
+                    aria-hidden
+                  />
+                )}
+                <div>
+                  <p className="font-semibold text-ink">{c.label}</p>
+                  <p className="text-muted">{c.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : !question.isEssay && question.points.length > 0 ? (
+        <section className="riso-sheet space-y-3 p-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-display text-sm font-bold text-ink">
+                同屏 10 秒快评（左看作答高亮 · 右点采分点打标）
+              </h3>
+              <p className="text-2xs text-subtle">
+                已评 {reviewProgress.done}/{reviewProgress.total}（已中 {reviewProgress.covered} · 漏点 {reviewProgress.missed}）· 点击采分点可联动高亮作答命中词并查看参考锚点
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {unreviewedLikelyCoveredIds.length > 0 ? (
+                <button
+                  type="button"
+                  disabled={batchMarking}
+                  onClick={() => void handleBatchAcceptLikely()}
+                  className="riso-pill tap-compact bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink disabled:opacity-50"
+                >
+                  一键标已中 ({unreviewedLikelyCoveredIds.length} 条疑似命中)
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => setShowDetailedChecklist((v) => !v)}
+                className="text-2xs font-medium text-mark hover:underline"
+              >
+                {showDetailedChecklist ? "收起详细错因表" : "展开详细错因归档"}
+              </button>
+            </div>
+          </div>
+
+          {/* 同屏双栏阅卷区：左=我的作答(命中词高亮)，右=采分点快评列表 */}
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+            <div className="flex flex-col rounded-control border border-line bg-surface p-3">
+              <div className="mb-2 flex items-center justify-between gap-2 border-b border-line pb-1.5 text-2xs">
+                <span className="font-semibold text-ink">
+                  我的作答（
+                  {selectedAttempt.inputMedium === "paper"
+                    ? `纸笔 ${selectedAttempt.charCount} 字`
+                    : `${selectedAttempt.charCount} 字 / ${selectedAttempt.gridCells} 格`}
+                  ）
+                </span>
+                {focusedPointId ? (
+                  <button
+                    type="button"
+                    onClick={() => setFocusedPointId(null)}
+                    className="font-medium text-mark hover:underline"
+                  >
+                    显示全部命中词
+                  </button>
+                ) : (
+                  <span className="text-subtle">绿底 = 疑似命中词</span>
+                )}
+              </div>
+              {selectedAttempt.answerText.trim().length > 0 ? (
+                <p className="max-h-72 overflow-y-auto whitespace-pre-wrap text-[13px] leading-6 text-ink/90">
+                  {highlightedAnswerNodes ?? selectedAttempt.answerText}
+                </p>
+              ) : (
+                <p className="py-6 text-center text-2xs text-subtle">
+                  纸笔手写提交（未录入电子稿），可直接对照右侧采分点与下方参考答案逐条打标。
+                </p>
+              )}
+            </div>
+
+            <div className="max-h-80 space-y-1.5 overflow-y-auto pr-1">
+              {question.points.map((pt) => {
+                const rev = reviewMap.get(`point:${pt.pointId}`);
+                const clue = cluesByPointId.get(pt.pointId);
+                const detail = matchDetailsByPointId.get(pt.pointId);
+                const anchors = anchorsByPoint.get(pt.pointId) ?? [];
+                const isFocused = focusedPointId === pt.pointId;
+                const isMissed = rev?.status === "missed";
+                const isCovered = rev?.status === "covered";
+                const isPartial = rev?.status === "partial";
+                const anchorPid = pt.materialEvidence[0]?.paragraphId;
+                return (
+                  <div
+                    key={pt.pointId}
+                    className={cn(
+                      "rounded-control border px-2.5 py-2 text-2xs transition-colors",
+                      isFocused && "ring-2 ring-line-strong/40",
+                      isMissed
+                        ? "border-negative/45 bg-negative/10"
+                        : isCovered
+                          ? "border-positive/45 bg-positive/10"
+                          : isPartial
+                            ? "border-warning/45 bg-warning/10"
+                            : clue === "likely-covered"
+                              ? "border-positive/25 bg-surface"
+                              : "border-line bg-surface",
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFocusedPointId((cur) =>
+                            cur === pt.pointId ? null : pt.pointId,
+                          )
+                        }
+                        className="min-w-0 flex-1 text-left"
+                      >
+                        <span className="font-medium text-ink">{pt.label}</span>
+                        {!rev && clue === "likely-covered" ? (
+                          <span className="ml-1.5 text-positive">· 疑似命中</span>
+                        ) : !rev && clue === "likely-partial" ? (
+                          <span className="ml-1.5 text-warning">· 部分提及</span>
+                        ) : !rev && clue === "likely-missed" ? (
+                          <span className="ml-1.5 text-negative">· 疑似漏点</span>
+                        ) : null}
+                      </button>
+                      <div className="flex shrink-0 items-center gap-1">
+                        {anchorPid ? (
+                          <button
+                            type="button"
+                            onClick={() => onLocateParagraph(anchorPid)}
+                            className="rounded border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted hover:text-ink"
+                          >
+                            定位
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void onUpsertReview({
+                              attemptId: selectedAttempt.id,
+                              itemKind: "point",
+                              itemId: pt.pointId,
+                              status: isCovered
+                                ? "partial"
+                                : isPartial
+                                  ? "missed"
+                                  : "covered",
+                              errorCauses: isPartial ? ["material-miss"] : [],
+                            })
+                          }
+                          className={cn(
+                            "rounded-full px-2 py-0.5 font-semibold",
+                            isMissed
+                              ? "bg-negative text-accent-ink"
+                              : isPartial
+                                ? "bg-riso-butter text-riso-ink"
+                                : isCovered
+                                  ? "bg-positive text-accent-ink"
+                                  : "bg-surface-2 text-muted hover:text-ink",
+                          )}
+                        >
+                          {isMissed
+                            ? "漏点"
+                            : isPartial
+                              ? "部分"
+                              : isCovered
+                                ? "已中"
+                                : "标记"}
+                        </button>
+                      </div>
+                    </div>
+
+                    {isFocused ? (
+                      <div className="mt-1.5 space-y-1 border-t border-line/70 pt-1.5 text-muted">
+                        {detail && detail.matchedTerms.length > 0 ? (
+                          <p className="text-positive">
+                            作答命中词：{detail.matchedTerms.join("、")}
+                          </p>
+                        ) : (
+                          <p className="text-warning">
+                            作答中未检测到明显字面重合，建议对照下方参考锚点核查或进红笔二稿补写。
+                          </p>
+                        )}
+                        {anchors.slice(0, 2).map((a, idx) => (
+                          <p key={idx}>
+                            <strong className="text-ink">{a.orgLabel}：</strong>
+                            「{a.quote}」
+                          </p>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {reviewProgress.missed > 0 || reviewProgress.partial > 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line-strong/30 bg-riso-butter/35 px-3 py-2 text-2xs">
+              <span className="font-medium text-riso-ink">
+                已标出 {reviewProgress.missed} 处漏点、{reviewProgress.partial} 处部分命中——现在进红笔二稿，系统会自动置顶这些待补要点！
+              </span>
+              <button
+                type="button"
+                onClick={() => onStartRevision("revision")}
+                className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1 font-bold text-riso-ink hover:bg-riso-coral"
+              >
+                <PenLine className="size-3" aria-hidden />
+                立刻红笔二稿补漏
+              </button>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      {/* 1. 外部 AI 零成本闭环精批卡（升级为白鹭/袁东双师阅卷口径） */}
       <AiFeedbackCard
         question={question}
         selectedAttempt={selectedAttempt}
@@ -296,18 +737,20 @@ export function DiagnosisPanel({
         onBatchBackfillReviews={onBatchUpsertReviews}
       />
 
-      {/* 2. 置顶逐点自评与统一错因档案清单 */}
-      <DiagnosisChecklistCard
-        question={question}
-        attemptId={selectedAttempt.id}
-        reviewMap={reviewMap}
-        reviewProgress={reviewProgress}
-        anchorsByPoint={anchorsByPoint}
-        cluesByPointId={cluesByPointId}
-        onUpsertReview={onUpsertReview}
-        onBatchUpsertReviews={onBatchUpsertReviews}
-        onLocateParagraph={onLocateParagraph}
-      />
+      {/* 2. 可选展开：详细逐点自评与 6 类错因归档清单 */}
+      {(question.isEssay || showDetailedChecklist) && (
+        <DiagnosisChecklistCard
+          question={question}
+          attemptId={selectedAttempt.id}
+          reviewMap={reviewMap}
+          reviewProgress={reviewProgress}
+          anchorsByPoint={anchorsByPoint}
+          cluesByPointId={cluesByPointId}
+          onUpsertReview={onUpsertReview}
+          onBatchUpsertReviews={onBatchUpsertReviews}
+          onLocateParagraph={onLocateParagraph}
+        />
+      )}
 
       {/* 3. 多版参考答案对照 */}
       <DiagnosisReferenceViewer

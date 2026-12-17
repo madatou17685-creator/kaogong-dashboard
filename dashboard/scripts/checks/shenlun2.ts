@@ -553,36 +553,32 @@ function checkSL217(): CheckResult {
 
 function checkSL218(): CheckResult {
   const required = [
-    "apps/web/src/app/(dashboard)/shenlun/xiaoti/page.tsx",
-    "apps/web/src/components/shenlun/xiaoti/xiaoti-studio.tsx",
-    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-audit.tsx",
-    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-find.tsx",
-    "apps/web/src/components/shenlun/xiaoti/xiaoti-step-group.tsx",
-    "apps/web/src/components/shenlun/xiaoti/xiaoti-micro-drill-panel.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/course/[slug]/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/arsenal/page.tsx",
+    "apps/web/src/components/shenlun/course/shenlun-course-lesson-view.tsx",
+    "apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx",
+    "apps/web/src/components/shenlun/workspace/bailu-small-bar.tsx",
+    "apps/web/src/components/shenlun/workspace/yuandong-essay-panel.tsx",
+    "apps/web/src/components/shenlun/workspace/arsenal-side-drawer.tsx",
   ];
   for (const p of required) {
     if (!fs.existsSync(rel(p))) {
-      return fail("SL2-18", "小题专项工坊路由或组件缺失", p);
+      return fail("SL2-18", "申论 3.0 核心路由或双师工作台组件缺失", p);
     }
-  }
-  if (fs.existsSync(rel("apps/web/src/components/shenlun/xiaoti/xiaoti-step-write.tsx"))) {
-    return fail("SL2-18", "重复的 xiaoti-step-write.tsx 应移除，成文与复盘应收敛至 /shenlun/q/...");
   }
   const navCode = fs.readFileSync(
     rel("apps/web/src/components/shenlun/shenlun-nav.tsx"),
     "utf8",
   );
-  const studioCode = fs.readFileSync(
-    rel("apps/web/src/components/shenlun/xiaoti/xiaoti-studio.tsx"),
-    "utf8",
-  );
-  if (!navCode.includes('key: "xiaoti"') || !navCode.includes("/shenlun/xiaoti")) {
-    return fail("SL2-18", "ShenlunNav 六格导航未接入小题专项");
+  if (
+    !navCode.includes('key: "home"') ||
+    !navCode.includes('key: "practice"') ||
+    !navCode.includes('key: "arsenal"') ||
+    !navCode.includes('key: "review"')
+  ) {
+    return fail("SL2-18", "ShenlunNav 4 格主航道（路线与课表/真题工坊/武器库/精修复盘）不完整");
   }
-  if (!studioCode.includes("saveDraft") || !studioCode.includes("/shenlun/q/")) {
-    return fail("SL2-18", "小题专项未实现携带归并草稿直入申论工坊单战区");
-  }
-  return pass("/shenlun/xiaoti 路由、六格顶栏导航及单战区草稿接力收敛就绪");
+  return pass("申论 3.0 四格主航道、12 节双师课程、武器库与统一白鹭/袁东工作台就绪");
 }
 
 function checkSL219(): CheckResult {

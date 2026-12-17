@@ -15,6 +15,7 @@ import {
   Info,
   Keyboard,
   PenTool,
+  Printer,
   Send,
 } from "lucide-react";
 import {
@@ -182,6 +183,61 @@ export function WritingEditor({
     (charCount === 0 &&
       (!Number.isFinite(parsedPaperChars) || parsedPaperChars <= 0));
 
+  const handlePrintGridSheet = (blankSheet: boolean) => {
+    if (typeof window === "undefined") return;
+    const totalRows = Math.max(
+      12,
+      Math.ceil((wordLimitMax ?? 1000) / GRID_COLUMNS) + 2,
+    );
+    const sourceRows = blankSheet ? [] : gridLayout.rows;
+    const rowsHtml = Array.from({ length: totalRows })
+      .map((_, rIdx) => {
+        const cellCount = (rIdx + 1) * GRID_COLUMNS;
+        const rowData = sourceRows[rIdx];
+        const cells = Array.from({ length: GRID_COLUMNS })
+          .map((__, cIdx) => {
+            const cell = rowData?.cells[cIdx];
+            const ch = !cell || cell.empty ? "" : cell.display;
+            const escaped = ch
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+            return `<td class="cell">${escaped}</td>`;
+          })
+          .join("");
+        const showMark = cellCount % 100 === 0;
+        return `<tr>${cells}</tr>${
+          showMark
+            ? `<tr class="mark-row"><td colspan="${GRID_COLUMNS}">${cellCount} 字</td></tr>`
+            : ""
+        }`;
+      })
+      .join("");
+    const popup = window.open("", "_blank", "width=900,height=1000");
+    if (!popup) return;
+    popup.document.write(`<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>申论标准 25 格答题纸</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  body { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; color: #1a1a1a; margin: 0; padding: 12px; }
+  h1 { font-size: 14px; margin: 0 0 8px; display: flex; justify-content: space-between; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  td.cell { border: 1px solid #888; height: 26px; text-align: center; vertical-align: middle; font-size: 13px; padding: 0; }
+  tr.mark-row td { border: none; text-align: right; font-size: 10px; color: #666; padding: 1px 2px 5px; }
+</style>
+</head>
+<body>
+  <h1><span>申论标准 25 格答题纸${blankSheet ? "（空白手写练习纸）" : "（已填作答复核稿）"}</span><span>${wordLimitLabel ?? `${wordLimitMax ?? 1000} 字`}</span></h1>
+  <table><tbody>${rowsHtml}</tbody></table>
+  <script>window.onload = function(){ window.print(); };</script>
+</body>
+</html>`);
+    popup.document.close();
+  };
+
   return (
     <div data-shenlun-editor className="flex flex-1 flex-col space-y-2.5">
       {/* 媒介切换 + 字数红线指示 */}
@@ -232,6 +288,15 @@ export function WritingEditor({
             >
               <Grid3X3 className="size-3" />
               {viewMode === "grid" ? "返回编辑" : "25格答题纸"}
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePrintGridSheet(answerText.trim().length === 0)}
+              title="打印标准 A4 25格申论答题纸（有字则打印作答复核稿，空稿则打印空白手写纸）"
+              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:text-ink"
+            >
+              <Printer className="size-3" aria-hidden />
+              打印格纸
             </button>
             <span
               className={cn(
