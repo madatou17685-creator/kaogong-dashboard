@@ -8,6 +8,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
+  Eye,
+  EyeOff,
   GripVertical,
   Menu,
   Rows2,
@@ -17,11 +19,13 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import type {
   ShenlunEssayAssetRecord,
   ShenlunInputMedium,
+  ShenlunPaperSessionReport,
   ShenlunQuestionWorkspaceData,
 } from "@kg/db";
-import type {
-  ShenlunScaffoldData,
-  ShenlunUnifiedQuestionProjection,
+import {
+  formatShenlunDuration,
+  type ShenlunScaffoldData,
+  type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 import {
   parseScaffold,
@@ -42,6 +46,8 @@ import {
   runShenlunSmallChecks,
 } from "@/lib/shenlun-small-checks";
 import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
+import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
+import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
 import { cn } from "@/lib/cn";
 
 function formatClock(sec: number): string {
@@ -294,7 +300,12 @@ export function SplitWorkspace({
   const [examNearExpiry, setExamNearExpiry] = useState(false);
   const [examEssayPacingWarn, setExamEssayPacingWarn] = useState(false);
   const [examSummaryOpen, setExamSummaryOpen] = useState(false);
+  const [examReport, setExamReport] = useState<ShenlunPaperSessionReport | null>(
+    null,
+  );
   const [examExpiredDialogOpen, setExamExpiredDialogOpen] = useState(false);
+  const [peekReference, setPeekReference] = useState(false);
+  const [shortSubmitConfirmOpen, setShortSubmitConfirmOpen] = useState(false);
   const [autoOpenDiff, setAutoOpenDiff] = useState(initialShowDiff);
   const [localStageOverrides, setLocalStageOverrides] = useState<
     Record<string, "submitted" | "draft" | "none">
@@ -385,6 +396,7 @@ export function SplitWorkspace({
   ) => {
     setAnswerText(nextText);
     setCurrentGridCells(gridCells);
+    if (shortSubmitConfirmOpen) setShortSubmitConfirmOpen(false);
     if (examSavedFeedback) setExamSavedFeedback(false);
     if (inExamMode && nextText.trim().length > 0) {
       setLocalStageOverrides((prev) =>
@@ -562,15 +574,31 @@ export function SplitWorkspace({
     }, 900);
   };
 
-  const handleSubmit = async (paperEstimatedChars?: number) => {
+  const shortSubmitThreshold = question.isEssay ? 150 : 30;
+
+  const handleSubmit = async (
+    paperEstimatedChars?: number,
+    options?: { forceShort?: boolean },
+  ) => {
     if (submittingRef.current) return;
+    const charCount =
+      inputMedium === "paper"
+        ? (paperEstimatedChars ?? countNonSpaceChars(answerText))
+        : countNonSpaceChars(answerText);
+
+    if (
+      !options?.forceShort &&
+      !inExamMode &&
+      inputMedium === "keyboard" &&
+      charCount < shortSubmitThreshold
+    ) {
+      setShortSubmitConfirmOpen(true);
+      return;
+    }
+    setShortSubmitConfirmOpen(false);
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      const charCount =
-        inputMedium === "paper"
-          ? (paperEstimatedChars ?? countNonSpaceChars(answerText))
-          : countNonSpaceChars(answerText);
       const gridCells =
         inputMedium === "paper"
           ? answerText.trim().length > 0
@@ -589,6 +617,7 @@ export function SplitWorkspace({
       if (created) {
         lastSubmittedTextRef.current = created.answerText;
         setSelectedAttemptId(created.id);
+        setPeekReference(false);
         setLocalStageOverrides((prev) => ({
           ...prev,
           [question.questionKey]: "submitted",
@@ -604,6 +633,20 @@ export function SplitWorkspace({
       submittingRef.current = false;
       setSubmitting(false);
     }
+  };
+
+  const handleDeleteAttempt = async (attemptId: string): Promise<boolean> => {
+    const remaining = ws.attempts.filter((a) => a.id !== attemptId);
+    const ok = await ws.deleteAttempt(attemptId);
+    if (!ok) return false;
+    if (remaining.length === 0) {
+      setSelectedAttemptId(null);
+      setWriteMode("initial");
+      setStage("write");
+    } else if (selectedAttemptId === attemptId) {
+      setSelectedAttemptId(remaining[0]!.id);
+    }
+    return true;
   };
 
   const handleFinishPaperExam = async () => {
@@ -650,11 +693,24 @@ export function SplitWorkspace({
           if (created) {
             lastSubmittedTextRef.current = created.answerText;
             setSelectedAttemptId(created.id);
+            setLocalStageOverrides((prev) => ({
+              ...prev,
+              [question.questionKey]: "submitted",
+            }));
             submittedNow = true;
           }
         }
       }
-      await ws.finishPaperSession("complete");
+      const finishOutcome = await ws.finishPaperSession("complete");
+      if (finishOutcome?.paperQuestionStages) {
+        setLocalStageOverrides((prev) => ({
+          ...prev,
+          ...finishOutcome.paperQuestionStages,
+        }));
+      }
+      if (finishOutcome?.report) {
+        setExamReport(finishOutcome.report);
+      }
       setExamSummaryOpen(true);
       if (submittedNow || ws.attempts.length > 0) {
         setStage("review");
@@ -678,7 +734,30 @@ export function SplitWorkspace({
     setStage("write");
   };
 
+  const examDurationMin = Math.round(
+    (ws.activePaperSession?.durationLimitSec ??
+      examReport?.durationLimitSec ??
+      9000) / 60,
+  );
+
+  // 考场模式清场：隐藏考前历史批注与跨题历史划词，仅展示本次模考内新建批注
+  const visibleAnnotations = useMemo(() => {
+    if (!inExamMode || !ws.activePaperSession) return ws.annotations;
+    const startedAt = ws.activePaperSession.startedAt;
+    return ws.annotations.filter((ann) => ann.createdAt >= startedAt);
+  }, [inExamMode, ws.activePaperSession, ws.annotations]);
+
+  const visiblePaperAnnotations = useMemo(() => {
+    if (inExamMode) return [];
+    return initialData.paperAnnotations;
+  }, [inExamMode, initialData.paperAnnotations]);
+
   const allowReveal = stage === "review" && !inExamMode && selectedAttempt !== null;
+  const allowXRay = allowReveal || (peekReference && !inExamMode);
+  const peekRefTabLabels = useMemo(
+    () => buildReferenceTabLabels(question.references),
+    [question.references],
+  );
   const returnToQuery =
     backHref && backHref !== "/shenlun/practice"
       ? `?returnTo=${encodeURIComponent(backHref)}`
@@ -803,7 +882,32 @@ export function SplitWorkspace({
             </>
           )}
 
-          {/* 阶段切换（未交卷/考场锁定期间不可偷看复盘） */}
+          {/* 阶段切换（未交卷/考场锁定期间不可偷看复盘；平时练题提供「仅看解析」不污染作答记录） */}
+          {!inExamMode && ws.attempts.length === 0 && (
+            <button
+              type="button"
+              data-shenlun-peek-reference
+              onClick={() => setPeekReference((v) => !v)}
+              className={cn(
+                "riso-tool tap-compact inline-flex h-8 items-center gap-1 px-2.5 font-medium",
+                peekReference
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              {peekReference ? (
+                <>
+                  <EyeOff className="size-3.5" aria-hidden />
+                  返回作答
+                </>
+              ) : (
+                <>
+                  <Eye className="size-3.5" aria-hidden />
+                  仅看解析
+                </>
+              )}
+            </button>
+          )}
           {!inExamMode && ws.attempts.length > 0 && (
             <div className="inline-flex rounded-full border-[1.5px] border-line-sheet bg-surface-2 p-0.5">
               <button
@@ -1003,10 +1107,10 @@ export function SplitWorkspace({
             questionType={question.questionType}
             isEssay={question.isEssay}
             allowSignalRadar={!inExamMode}
-            annotations={ws.annotations}
-            paperAnnotations={initialData.paperAnnotations}
+            annotations={visibleAnnotations}
+            paperAnnotations={visiblePaperAnnotations}
             currentQuestionKey={question.questionKey}
-            allowXRay={allowReveal}
+            allowXRay={allowXRay}
             focusedParagraphId={focusedParagraphState?.id ?? null}
             focusedParagraphSeq={focusedParagraphState?.seq ?? 0}
             evidenceParagraphIds={allEvidenceParagraphIds}
@@ -1167,8 +1271,146 @@ export function SplitWorkspace({
             </div>
           )}
 
-          {stage === "write" ? (
+          {stage === "write" && peekReference && !inExamMode ? (
+            <div className="space-y-4 pb-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line-strong bg-riso-butter/40 px-3.5 py-2.5 text-2xs">
+                <div className="space-y-0.5">
+                  <p className="font-bold text-riso-ink">
+                    只读解析模式（不会写入作答记录，也不影响待自批/练习进度统计）
+                  </p>
+                  <p className="text-muted">
+                    左侧已临时开启材料透视；若已在线下纸笔写完并想记入复盘档案，可返回写作切到「纸笔手写」交卷。
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPeekReference(false)}
+                  className="riso-pill tap-compact shrink-0 bg-riso-butter px-3 py-1 font-bold text-riso-ink hover:bg-riso-coral"
+                >
+                  返回写作
+                </button>
+              </div>
+
+              <DiagnosisReferenceViewer
+                references={question.references}
+                refTabLabels={peekRefTabLabels}
+              />
+
+              {!question.isEssay && question.points.length > 0 && (
+                <section className="riso-sheet space-y-2 p-3.5 text-xs">
+                  <h3 className="font-display text-sm font-bold text-ink">
+                    参考要点清单（共 {question.points.length} 条）
+                  </h3>
+                  <ul className="space-y-2">
+                    {question.points.map((pt, idx) => {
+                      const refSupport = pt.referenceIds.length;
+                      const totalRefs = Math.max(question.references.length, refSupport);
+                      const isMulti = refSupport >= 2;
+                      return (
+                      <li
+                        key={pt.pointId}
+                        className="rounded-control border border-line bg-surface-2/60 p-2.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold text-ink">
+                              {idx + 1}. {pt.label}
+                            </span>
+                            <span
+                              className={cn(
+                                "rounded px-1.5 py-0.5 text-[10px] font-medium",
+                                isMulti
+                                  ? "bg-mark/12 text-mark"
+                                  : "bg-surface text-subtle",
+                              )}
+                            >
+                              {isMulti ? `多源共识 ${refSupport}/${totalRefs}` : "单源参考"}
+                            </span>
+                          </div>
+                          {pt.materialEvidence[0]?.paragraphId && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setFocusedParagraphState((prev) => ({
+                                  id: pt.materialEvidence[0]!.paragraphId,
+                                  seq: (prev?.seq ?? 0) + 1,
+                                }));
+                                setMobilePane("material");
+                              }}
+                              className="text-2xs font-medium text-mark hover:underline"
+                            >
+                              定位材料出处 →
+                            </button>
+                          )}
+                        </div>
+                        {pt.note && (
+                          <p className="mt-1 text-2xs text-subtle">
+                            {pt.note}
+                          </p>
+                        )}
+                      </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+
+              {question.answerNote && (
+                <section className="riso-sheet space-y-1.5 p-3.5 text-xs">
+                  <h3 className="font-display text-sm font-bold text-ink">
+                    解析说明
+                  </h3>
+                  <p className="whitespace-pre-wrap leading-6 text-muted">
+                    {question.answerNote}
+                  </p>
+                </section>
+              )}
+            </div>
+          ) : stage === "write" ? (
             <div className="flex flex-1 flex-col space-y-3">
+              {/* 过短键盘稿二次确认条（防误触/防占位撬锁污染统计） */}
+              {shortSubmitConfirmOpen && (
+                <div
+                  role="alert"
+                  className="space-y-2 rounded-card border-2 border-warning/60 bg-warning/10 px-3.5 py-2.5 text-2xs"
+                >
+                  <p className="font-bold text-ink">
+                    当前仅输入 {countNonSpaceChars(answerText)} 字（低于常规{question.isEssay ? "大作文" : "小题"}字数门槛 {shortSubmitThreshold} 字），确定作为正式答卷提交吗？
+                  </p>
+                  <p className="text-muted">
+                    如果只是想直接看参考答案与材料透视，请点「仅看解析」，不会写入垃圾稿或污染待自批统计。
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setShortSubmitConfirmOpen(false)}
+                      className="riso-tool tap-compact px-2.5 py-1 font-semibold text-ink hover:bg-surface"
+                    >
+                      继续完善草稿
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShortSubmitConfirmOpen(false);
+                        setPeekReference(true);
+                      }}
+                      className="riso-tool tap-compact border-mark/40 px-2.5 py-1 font-semibold text-mark hover:bg-surface"
+                    >
+                      仅看解析（不记作答）
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleSubmit(undefined, { forceShort: true })
+                      }
+                      className="tap-compact rounded-control border border-negative/40 bg-negative/10 px-2.5 py-1 font-semibold text-negative hover:bg-negative/20"
+                    >
+                      仍要正式提交
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* 二稿精修置顶漏点提醒条 */}
               {pinnedWeakLabels.length > 0 && (
                 <div className="rounded-card border border-line-strong bg-riso-butter/40 px-3 py-2 text-2xs">
@@ -1262,6 +1504,7 @@ export function SplitWorkspace({
                   setMobilePane("material");
                 }}
                 onStartRevision={handleStartRevision}
+                onDeleteAttempt={handleDeleteAttempt}
               />
             )
           )}
@@ -1286,40 +1529,81 @@ export function SplitWorkspace({
         />
       )}
 
-      {/* 整卷模考交卷复盘总览弹窗 */}
+      {/* 整卷模考交卷成绩单弹窗 */}
       {examSummaryOpen && question.paperQuestions && question.paperQuestions.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div aria-hidden className="absolute inset-0 bg-scrim" />
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="整卷模考已交卷"
-            className="riso-card relative z-10 w-full max-w-lg space-y-4 bg-surface p-5"
+            aria-label="整卷模考成绩单"
+            className="riso-card relative z-10 w-full max-w-xl space-y-4 bg-surface p-5"
           >
             <div className="space-y-1">
-              <p className="text-2xs font-bold text-mark">150 分钟整卷模考完成</p>
+              <p className="text-2xs font-bold text-mark">
+                {examDurationMin} 分钟整卷模考成绩单
+              </p>
               <h2 className="font-display text-lg font-bold text-ink">
                 {question.paperTitle} · 全卷复盘已解锁
               </h2>
               <p className="text-xs text-muted">
-                所有题目的同屏 10 秒快评、参考答案、材料透视与红笔二稿 Diff 均已解锁，建议趁考场记忆清晰逐题复盘。
+                本场已作答题目已全部入库，所有参考答案、多源采分点、材料透视与红笔二稿 Diff 均已解锁。
               </p>
             </div>
+
+            {examReport && (
+              <div className="grid grid-cols-3 gap-2 rounded-control border border-line bg-surface-2/70 p-3 text-center">
+                <div>
+                  <p className="text-[11px] text-subtle">已交题数</p>
+                  <p className="num font-display text-base font-bold text-ink">
+                    {examReport.items.length} / {question.paperQuestions.length} 题
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-subtle">实际耗时 / 限时</p>
+                  <p className="num font-display text-base font-bold text-ink">
+                    {formatShenlunDuration(examReport.wallElapsedSec)} / {examDurationMin}分
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-subtle">全卷总字数</p>
+                  <p className="num font-display text-base font-bold text-ink">
+                    {examReport.totalChars} 字
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="space-y-1.5">
               {question.paperQuestions.map((pq) => {
                 const st = livePaperStages[pq.questionKey] ?? "none";
+                const item = examReport?.items.find(
+                  (it) => it.questionKey === pq.questionKey,
+                );
                 return (
                   <Link
                     key={pq.questionKey}
                     href={`/shenlun/q/${question.paperId}/${pq.questionId}?stage=review&returnTo=${encodeURIComponent(backHref)}`}
                     onClick={() => setExamSummaryOpen(false)}
-                    className="flex items-center justify-between rounded-control border border-line bg-surface-2/60 px-3 py-2 text-xs hover:border-line-strong hover:bg-surface-2"
+                    className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-2/60 px-3 py-2 text-xs hover:border-line-strong hover:bg-surface-2"
                   >
-                    <span className="font-semibold text-ink">
-                      第 {pq.ordinal} 题 · {pq.isShortReview ? "浙江短评" : pq.questionType}
-                    </span>
-                    <span className="text-2xs font-semibold text-accent">
-                      {st === "submitted" ? "已交卷 · 去 10 秒快评 →" : "去查看解析 →"}
+                    <div className="min-w-0">
+                      <span className="font-semibold text-ink">
+                        第 {pq.ordinal} 题 · {pq.isShortReview ? "浙江短评" : pq.questionType}
+                      </span>
+                      {item ? (
+                        <span className="ml-2 text-2xs text-subtle num">
+                          {item.charCount} 字
+                          {item.elapsedSec > 0
+                            ? ` · 用时 ${formatShenlunDuration(item.elapsedSec)}`
+                            : ""}
+                        </span>
+                      ) : null}
+                    </div>
+                    <span className="shrink-0 text-2xs font-semibold text-accent">
+                      {st === "submitted" || item
+                        ? "已交卷 · 去 10 秒快评 →"
+                        : "未作答 · 看解析 →"}
                     </span>
                   </Link>
                 );
@@ -1338,18 +1622,18 @@ export function SplitWorkspace({
         </div>
       )}
 
-      {/* 150 分钟模考到期确认提示弹窗 */}
+      {/* 整卷模考到期确认提示弹窗 */}
       {examExpiredDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div aria-hidden className="absolute inset-0 bg-scrim" />
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="150 分钟整卷模考已到时"
+            aria-label={`${examDurationMin} 分钟整卷模考已到时`}
             className="riso-card relative z-10 w-full max-w-md space-y-3 bg-surface p-5"
           >
             <h2 className="font-display text-base font-bold text-ink">
-              150 分钟整卷模考时间已到
+              {examDurationMin} 分钟整卷模考时间已到
             </h2>
             <p className="text-xs leading-6 text-muted">
               当前考场倒计时已归零。你可以立即交卷保存所有已作答题目并解锁全部复盘解析，或先暂留本页再补最后几句后手动点击交卷。

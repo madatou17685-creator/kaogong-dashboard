@@ -298,7 +298,7 @@ export function buildShenlunAiGradingPrompt(input: {
   lines.push("");
   lines.push("## 五、请在正文批改末尾附带如下结构化 JSON 代码块（便于本机一键入库）");
   lines.push(
-    `说明：先完成上面清晰易读的中文批改，最后单列一个 \`\`\`shenlun-grading-json 代码块；status 仅限 ${allowedStatuses}；errorCauses 仅限 [${causeGuide}]。`,
+    `说明：先完成上面清晰易读的中文批改，最后单列一个 \`\`\`shenlun-grading-json 代码块；请严格依据答卷内容与采分点独立打分定档，不要参考下方占位结构；status 仅限 ${allowedStatuses}；errorCauses 仅限 [${causeGuide}]。`,
   );
   if (allowedItemIds.length > 0) {
     lines.push(`待评项 ID 列表：${allowedItemIds.join("；")}`);
@@ -307,23 +307,23 @@ export function buildShenlunAiGradingPrompt(input: {
   lines.push(
     JSON.stringify(
       {
-        estimatedScore: question.maxScore ? Math.round(question.maxScore * 0.72 * 10) / 10 : 15,
+        estimatedScore: null,
         maxScore: question.maxScore ?? (question.isEssay ? 40 : 20),
-        tier: question.isEssay ? "二类上" : "良好",
-        summary: "一句话概括核心得分点与最大短板",
-        topActions: ["优先修改动作1", "优先修改动作2", "优先修改动作3"],
+        tier: question.isEssay ? "<按实际质量填写一类/二类上/二类下/三类/四类>" : "<按实际得分填写优秀/良好/合格/待提升>",
+        summary: "<一句话概括核心得分点与最大短板>",
+        topActions: ["<优先修改动作1>", "<优先修改动作2>", "<优先修改动作3>"],
         items: (question.isEssay
           ? question.essayCriteria.slice(0, 1).map((c) => ({
               itemId: c.criterionId,
-              status: "adequate",
+              status: "<strong|adequate|needs-work>",
               errorCauses: [],
-              note: "简要点评",
+              note: "<简要点评>",
             }))
           : question.points.slice(0, 1).map((p) => ({
               itemId: p.pointId,
-              status: "covered",
+              status: "<covered|partial|missed>",
               errorCauses: [],
-              note: "简要点评",
+              note: "<简要点评>",
             }))),
       },
       null,

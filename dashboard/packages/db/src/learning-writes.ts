@@ -45,11 +45,13 @@ export function setLessonStatus(
     lessonId: string;
     status?: LessonStatus;
     readPercent?: number;
+    allowDowngrade?: boolean;
     at?: number;
   },
 ): void {
   const at = input.at ?? Date.now();
   const status = input.status ?? "methods_read";
+  const allowDowngrade = input.allowDowngrade === true;
   const pct =
     input.readPercent === undefined
       ? status === "unstarted"
@@ -78,10 +80,10 @@ export function setLessonStatus(
       mastered: 2,
     };
     const nextStatus =
-      existing && rank[existing.status] > rank[status]
+      !allowDowngrade && existing && rank[existing.status] > rank[status]
         ? existing.status
         : status;
-    const nextPct = Math.max(existing?.read_percent ?? 0, pct);
+    const nextPct = allowDowngrade ? pct : Math.max(existing?.read_percent ?? 0, pct);
     const methodsReadAt =
       nextStatus !== "unstarted" ? (existing?.methods_read_at ?? at) : null;
     const masteredAt =
@@ -94,8 +96,8 @@ export function setLessonStatus(
        ON CONFLICT(course_key, lesson_id) DO UPDATE SET
          status = excluded.status,
          read_percent = excluded.read_percent,
-         methods_read_at = COALESCE(lesson_progress.methods_read_at, excluded.methods_read_at),
-         mastered_at = COALESCE(lesson_progress.mastered_at, excluded.mastered_at)`,
+         methods_read_at = excluded.methods_read_at,
+         mastered_at = excluded.mastered_at`,
     ).run(
       input.courseKey,
       input.lessonId,

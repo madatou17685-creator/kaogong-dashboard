@@ -274,12 +274,12 @@ export function analyzeEssayDraftYuanDong(input: {
   const warnCount = checks.filter((c) => c.level === "warn").length;
   const estimatedTierHint =
     totalChars < 200
-      ? "待成文后评估档位"
+      ? "待成文后做形式体检"
       : dangerCount > 0
-        ? "存在硬伤风险（优先修复红色项，严防掉档）"
+        ? "形式体检存在硬伤（优先修复红色项，严防因缺题/字数/跑词被降档）"
         : warnCount === 0
-          ? "结构与红线全绿（具备冲刺袁东一类文基础）"
-          : "框架基本达标（二类文基础，修复黄色提示可冲一类）";
+          ? "形式体检通过（字数、分段与主题词回扣齐备；实际档位需结合立意与论证质量评判）"
+          : "形式框架基本齐备（建议先处理黄色提醒；实际档位请结合内容深度复核）";
 
   return {
     totalChars,

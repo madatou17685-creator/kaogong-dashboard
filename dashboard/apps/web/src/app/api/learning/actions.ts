@@ -102,6 +102,7 @@ export function handleLearningAction(
           lessonId,
           status,
           readPercent: asOptionalNumber(body.readPercent),
+          allowDowngrade: body.allowDowngrade === true,
           at: asOptionalNumber(body.at),
         }),
       );

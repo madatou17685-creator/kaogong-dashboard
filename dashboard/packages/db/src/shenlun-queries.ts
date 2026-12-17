@@ -30,6 +30,8 @@ import {
   type ShenlunEssayWorkRecord,
   type ShenlunMicroDrillSkillKind,
   type ShenlunOverviewSnapshot,
+  type ShenlunPaperSessionReport,
+  type ShenlunPaperSessionReportItem,
   type ShenlunQuestionProgressSummary,
   type ShenlunQuestionStage,
   type ShenlunQuestionWorkspaceData,
@@ -45,6 +47,72 @@ export function listShenlunSubmittedQuestionKeys(db: DatabaseSync): string[] {
     )
     .all() as Array<{ question_key: string }>;
   return rows.map((row) => row.question_key);
+}
+
+/** 汇总单场整卷模考的成绩单明细（每题用时、字数与整卷实际耗时） */
+export function getShenlunPaperSessionReport(
+  db: DatabaseSync,
+  sessionId: string,
+): ShenlunPaperSessionReport | null {
+  if (!hasShenlunTables(db)) return null;
+  const sessionRow = db
+    .prepare(`SELECT * FROM shenlun_paper_sessions WHERE id = ?`)
+    .get(sessionId) as Record<string, unknown> | undefined;
+  if (!sessionRow) return null;
+  const session = mapSessionRow(sessionRow);
+
+  const attemptRows = db
+    .prepare(
+      `SELECT id, question_key, input_medium, char_count, grid_cells, elapsed_sec, updated_at
+       FROM shenlun_attempts
+       WHERE paper_session_id = ? AND mode != 'draft'
+       ORDER BY updated_at DESC`,
+    )
+    .all(sessionId) as Array<{
+    id: string;
+    question_key: string;
+    input_medium: string;
+    char_count: number;
+    grid_cells: number;
+    elapsed_sec: number;
+  }>;
+
+  const seen = new Set<string>();
+  const items: ShenlunPaperSessionReportItem[] = [];
+  let totalChars = 0;
+  let totalQuestionElapsedSec = 0;
+
+  for (const row of attemptRows) {
+    if (seen.has(row.question_key)) continue;
+    seen.add(row.question_key);
+    const charCount = Number(row.char_count ?? 0);
+    const elapsedSec = Number(row.elapsed_sec ?? 0);
+    totalChars += charCount;
+    totalQuestionElapsedSec += elapsedSec;
+    items.push({
+      questionKey: row.question_key,
+      attemptId: row.id,
+      charCount,
+      gridCells: Number(row.grid_cells ?? 0),
+      elapsedSec,
+      inputMedium: row.input_medium === "paper" ? "paper" : "keyboard",
+    });
+  }
+
+  const endMs = session.completedAt ?? session.abandonedAt ?? Date.now();
+  const wallElapsedSec = Math.max(0, Math.round((endMs - session.startedAt) / 1000));
+
+  return {
+    sessionId: session.id,
+    paperId: session.paperId,
+    durationLimitSec: session.durationLimitSec,
+    startedAt: session.startedAt,
+    completedAt: session.completedAt,
+    wallElapsedSec,
+    totalChars,
+    totalQuestionElapsedSec,
+    items,
+  };
 }
 
 export function getShenlunPaperQuestionStages(

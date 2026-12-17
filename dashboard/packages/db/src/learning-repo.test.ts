@@ -784,3 +784,46 @@ test("learning-repo: saveUserAnnotation 拒绝非法 JSON 或非数组 strokesJs
     db.close();
   });
 });
+
+test("learning-repo: setLessonStatus 默认防降级，allowDowngrade=true 时可撤销掌握并清零 masteredAt", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    setLessonStatus(db, {
+      courseKey: "shenlun-method",
+      lessonId: "c01-audit-and-line-predict",
+      status: "mastered",
+      readPercent: 100,
+      at: 10_000,
+    });
+
+    // 默认调用不可降级
+    setLessonStatus(db, {
+      courseKey: "shenlun-method",
+      lessonId: "c01-audit-and-line-predict",
+      status: "methods_read",
+      readPercent: 60,
+      at: 11_000,
+    });
+    let snap = getCourseLearningSnapshot(db, "shenlun-method");
+    assert.equal(snap.lessons["c01-audit-and-line-predict"]?.status, "mastered");
+    assert.equal(snap.lessons["c01-audit-and-line-predict"]?.masteredAt, 10_000);
+
+    // 显式 allowDowngrade=true 可撤销掌握
+    setLessonStatus(db, {
+      courseKey: "shenlun-method",
+      lessonId: "c01-audit-and-line-predict",
+      status: "methods_read",
+      readPercent: 75,
+      allowDowngrade: true,
+      at: 12_000,
+    });
+    snap = getCourseLearningSnapshot(db, "shenlun-method");
+    assert.equal(snap.lessons["c01-audit-and-line-predict"]?.status, "methods_read");
+    assert.equal(snap.lessons["c01-audit-and-line-predict"]?.readPercent, 75);
+    assert.equal(snap.lessons["c01-audit-and-line-predict"]?.masteredAt, null);
+    assert.equal(snap.lessons["c01-audit-and-line-predict"]?.methodsReadAt, 10_000);
+
+    db.close();
+  });
+});
+

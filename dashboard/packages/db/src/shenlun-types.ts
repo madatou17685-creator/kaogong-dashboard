@@ -68,6 +68,27 @@ export interface ShenlunPaperSessionRecord {
   abandonedAt: number | null;
 }
 
+export interface ShenlunPaperSessionReportItem {
+  questionKey: string;
+  attemptId: string;
+  charCount: number;
+  gridCells: number;
+  elapsedSec: number;
+  inputMedium: ShenlunInputMedium;
+}
+
+export interface ShenlunPaperSessionReport {
+  sessionId: string;
+  paperId: string;
+  durationLimitSec: number;
+  startedAt: number;
+  completedAt: number | null;
+  wallElapsedSec: number;
+  totalChars: number;
+  totalQuestionElapsedSec: number;
+  items: ShenlunPaperSessionReportItem[];
+}
+
 export type ShenlunQuestionStage =
   | "not-started"
   | "drafting"

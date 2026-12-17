@@ -204,10 +204,10 @@ tail -n 50 logs/collector.log logs/collector.err.log
 | 迁移 checksum 冲突 | 已应用的迁移被改过 | 不要改历史迁移；新增 `000N_*.sql`。本地可重建库后重灌 |
 | `npm run verify` 的 RPT 组失败 | 网络 / cookie | 先 `curl /api/health` 与 `npm run sync -- --status`，再按报错重跑 |
 
-## 8. 申论 2.0、教程 IR 与考情预设
+## 8. 申论工坊 3.0、教程 IR 与考情预设
 
 - **多考情预设**：内置 `jiangsu-a`（江苏 A 135 题）、`zhejiang-a`（浙江 A 120 题）、`guangdong`（广东 90 题）、`guokao`（国考地市/执法 130 题），设置页一键切换后同步更新总览折算分、侧栏导航与教程工作台核心/拓展分组及「今日建议」过滤。
-- **申论 2.0（`/shenlun`）**：覆盖 3 个省份（`jiangsu-a` 10 卷 28 题 / `zhejiang-a` 5 卷 15 题 / `guangdong` 6 卷 18 题，共 21 卷 61 题），包含 `/shenlun/method`（方法图谱与母题精讲）、`/shenlun/xiaoti`（小题工作台与微练）、`/shenlun/essay`（大作文训练工坊）、`/shenlun/papers`（整卷模式）与 `/shenlun/errors`（归因错题与复盘），所有状态存入 `data/learning.db`（Schema v8）；旧 `/tutorials/shenlun*` 路由永久重定向到 `/shenlun*`。
+- **申论工坊 3.0（`/shenlun`）**：围绕「白鹭小题 × 袁东大作文」双师闭环设计，覆盖 3 省真题（`jiangsu-a` 10 卷 28 题 / `zhejiang-a` 5 卷 15 题 / `guangdong` 6 卷 18 题，共 21 卷 61 题、16 套完整真卷、44/44 小题句级透视与 17 篇大作文拆题），主航道收敛为 `/shenlun`（4 阶段 12 节路线与课表）、`/shenlun/practice`（真题工坊：单题与 150/180 分钟整卷模考）、`/shenlun/drills`（45 项专项微训）、`/shenlun/arsenal`（187 张武器卡与间隔闪卡）、`/shenlun/review`（精修复盘与错因处方）、`/shenlun/course/[slug]`（课节精学）与 `/shenlun/q/[paperId]/[questionId]`（统一双栏实战工作台，含只读解析、10 秒快评与二稿 Diff）；所有状态存入 `data/learning.db`（Schema v9），旧 `/shenlun/method`、`/shenlun/xiaoti`、`/shenlun/essay`、`/shenlun/papers` 与 `/tutorials/shenlun*` 路由自动重定向兼容。
 - **行测 11 门 IR 教程**：`ziliaofenxi`、`yanyu`、`xingshi`、`lunzheng`、`tuxing`、`shuliang`、`dingyi`、`leibi`、`ketui`、`shutui`、`yituowu` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合 100% IR 全文搜索、全局刷题中心 `/tutorials/practice`（含 3/7/14 天到期复习）与错题/笔记汇总 `/tutorials/notebook`。
 - 题库构建：
 

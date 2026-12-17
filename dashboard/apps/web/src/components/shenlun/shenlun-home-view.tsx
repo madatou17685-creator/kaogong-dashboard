@@ -106,33 +106,45 @@ export function ShenlunHomeView({
     [manifest.questions, overview.questions],
   );
 
-  const masteredArsenalCount = useMemo(
-    () => readStringArrayPref(overview.prefs.arsenal_mastered).length,
-    [overview.prefs.arsenal_mastered],
-  );
+  const masteredArsenalCount = useMemo(() => {
+    const builtInIds = new Set(SHENLUN_ARSENAL_CARDS.map((c) => c.id));
+    return readStringArrayPref(overview.prefs.arsenal_mastered).filter((id) =>
+      builtInIds.has(id),
+    ).length;
+  }, [overview.prefs.arsenal_mastered]);
 
-  // 今日唯一主焦点：1. 有效未完草稿(>=10字) → 2. 待二稿精修 → 3. 路线下一节 → 4. 推荐新题
+  // 今日唯一主焦点：1. 待 10 秒快评 → 2. 待二稿精修 → 3. 有效未完草稿(>=10字) → 4. 路线下一节 → 5. 推荐新题
   const primaryFocus = useMemo(() => {
-    const drafting = manifest.questions
-      .filter((q) => {
-        const p = overview.questions[q.questionKey];
-        return p?.stage === "drafting" && (p.latestCharCount ?? 0) >= 10;
-      })
+    const reviewing = manifest.questions
+      .filter((q) => overview.questions[q.questionKey]?.stage === "reviewing")
       .sort(
         (a, b) =>
-          (overview.questions[b.questionKey]?.latestUpdatedAt ?? 0) -
-          (overview.questions[a.questionKey]?.latestUpdatedAt ?? 0),
+          (overview.questions[b.questionKey]?.latestSubmittedAt ??
+            overview.questions[b.questionKey]?.latestUpdatedAt ??
+            0) -
+          (overview.questions[a.questionKey]?.latestSubmittedAt ??
+            overview.questions[a.questionKey]?.latestUpdatedAt ??
+            0),
       )[0];
-    if (drafting) {
+    if (reviewing) {
+      const p = overview.questions[reviewing.questionKey];
+      const totalItems =
+        reviewing.pointIds.length > 0
+          ? reviewing.pointIds.length
+          : reviewing.criterionIds.length;
+      const doneItems = p?.reviewedItemCount ?? 0;
+      const progressHint =
+        totalItems > 0 ? `（已评 ${doneItems}/${totalItems} 项）` : "";
       return {
-        badge: "继续未完草稿",
-        title: `${drafting.year} ${shenlunPaperProvinceDisplay(drafting.province, drafting.paperId)} · ${drafting.title}`,
+        badge: `优先 · 10 秒快评${progressHint}`,
+        title: `${reviewing.year} ${shenlunPaperProvinceDisplay(reviewing.province, reviewing.paperId)} · ${reviewing.title}`,
         detail:
-          "上次在本题留有草稿，直接回到双栏工作台写完，随后进入 10 秒快评与红笔二稿。",
-        href: questionHref(drafting.paperId, drafting.questionKey, {
+          "刚交完答卷趁记忆最清晰完成逐点快评，标记漏点与错因后自动生成红笔二稿任务。",
+        href: questionHref(reviewing.paperId, reviewing.questionKey, {
+          stage: "review",
           returnTo: "/shenlun",
         }),
-        cta: "继续作答",
+        cta: "进入 10 秒快评",
       };
     }
 
@@ -155,6 +167,29 @@ export function ShenlunHomeView({
           returnTo: "/shenlun",
         }),
         cta: "进入二稿精修",
+      };
+    }
+
+    const drafting = manifest.questions
+      .filter((q) => {
+        const p = overview.questions[q.questionKey];
+        return p?.stage === "drafting" && (p.latestCharCount ?? 0) >= 10;
+      })
+      .sort(
+        (a, b) =>
+          (overview.questions[b.questionKey]?.latestUpdatedAt ?? 0) -
+          (overview.questions[a.questionKey]?.latestUpdatedAt ?? 0),
+      )[0];
+    if (drafting) {
+      return {
+        badge: "继续未完草稿",
+        title: `${drafting.year} ${shenlunPaperProvinceDisplay(drafting.province, drafting.paperId)} · ${drafting.title}`,
+        detail:
+          "上次在本题留有草稿，直接回到双栏工作台写完，随后进入 10 秒快评与红笔二稿。",
+        href: questionHref(drafting.paperId, drafting.questionKey, {
+          returnTo: "/shenlun",
+        }),
+        cta: "继续作答",
       };
     }
 

@@ -9,11 +9,13 @@ import {
   batchUpsertShenlunReviews,
   deleteShenlunAiFeedback,
   deleteShenlunAnnotation,
+  deleteShenlunAttempt,
   deleteShenlunEssayAsset,
   finishShenlunPaperSession,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   getShenlunPaperQuestionStages,
+  getShenlunPaperSessionReport,
   getShenlunPref,
   getShenlunQuestionWorkspaceData,
   getShenlunSmallStudioSnapshot,
@@ -606,4 +608,208 @@ test("schema v9 ai feedback, batch reviews, unreviewed revision preserves error 
     cleanup();
   }
 });
+
+test("finishShenlunPaperSession complete 自动提交同场模考的非空草稿，abandon 不转交且固定 id 素材幂等", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+    const paperId = "jiangsu-a-2026";
+    const session = startShenlunPaperSession(db, {
+      paperId,
+      province: "jiangsu-a",
+      examMode: true,
+      now: 10_000,
+    });
+
+    // q1: 键盘有内容草稿（切题后未手动点提交）
+    saveShenlunDraft(db, {
+      questionKey: `${paperId}/q1`,
+      paperId,
+      paperSessionId: session.id,
+      inputMedium: "keyboard",
+      answerText: "第一题模考草稿正文",
+      charCount: 9,
+      gridCells: 9,
+      elapsedSec: 420,
+      now: 11_000,
+    });
+    // q2: 纸笔模式有估算字数草稿
+    saveShenlunDraft(db, {
+      questionKey: `${paperId}/q2`,
+      paperId,
+      paperSessionId: session.id,
+      inputMedium: "paper",
+      answerText: "",
+      charCount: 250,
+      gridCells: 250,
+      elapsedSec: 600,
+      now: 12_000,
+    });
+    // q3: 空白草稿（交卷后应清理，不得生成提交）
+    saveShenlunDraft(db, {
+      questionKey: `${paperId}/q3`,
+      paperId,
+      paperSessionId: session.id,
+      inputMedium: "keyboard",
+      answerText: "   ",
+      charCount: 0,
+      gridCells: 0,
+      elapsedSec: 10,
+      now: 13_000,
+    });
+    // q4: 已手动提交的题
+    submitShenlunAttempt(db, {
+      questionKey: `${paperId}/q4`,
+      paperId,
+      paperSessionId: session.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "大作文完整答卷",
+      charCount: 7,
+      gridCells: 7,
+      elapsedSec: 2400,
+      now: 14_000,
+    });
+
+    const finished = finishShenlunPaperSession(db, session.id, "complete", 15_000);
+    assert.ok(finished?.completedAt === 15_000);
+
+    const report = getShenlunPaperSessionReport(db, session.id);
+    assert.ok(report !== null);
+    assert.equal(report.items.length, 3);
+    assert.equal(report.totalChars, 9 + 250 + 7);
+    assert.equal(report.totalQuestionElapsedSec, 420 + 600 + 2400);
+    assert.equal(report.wallElapsedSec, 5);
+
+    const stages = getShenlunPaperQuestionStages(db, paperId, {
+      paperSessionId: session.id,
+    });
+    assert.deepEqual(stages, {
+      [`${paperId}/q1`]: "submitted",
+      [`${paperId}/q2`]: "submitted",
+      [`${paperId}/q4`]: "submitted",
+    });
+
+    const q1Ws = getShenlunQuestionWorkspaceData(db, `${paperId}/q1`, paperId);
+    assert.equal(q1Ws.draft, null);
+    assert.equal(q1Ws.attempts.length, 1);
+    assert.equal(q1Ws.attempts[0]?.answerText, "第一题模考草稿正文");
+    assert.equal(q1Ws.attempts[0]?.elapsedSec, 420);
+
+    const q3Ws = getShenlunQuestionWorkspaceData(db, `${paperId}/q3`, paperId);
+    assert.equal(q3Ws.draft, null);
+    assert.equal(q3Ws.attempts.length, 0);
+
+    // abandon 不得把草稿转成提交
+    const session2 = startShenlunPaperSession(db, {
+      paperId: "zhejiang-a-2026",
+      province: "zhejiang-a",
+      examMode: true,
+      now: 20_000,
+    });
+    saveShenlunDraft(db, {
+      questionKey: "zhejiang-a-2026/q1",
+      paperId: "zhejiang-a-2026",
+      paperSessionId: session2.id,
+      inputMedium: "keyboard",
+      answerText: "放弃前的草稿",
+      charCount: 6,
+      gridCells: 6,
+      elapsedSec: 30,
+      now: 21_000,
+    });
+    finishShenlunPaperSession(db, session2.id, "abandon", 22_000);
+    const zjWs = getShenlunQuestionWorkspaceData(db, "zhejiang-a-2026/q1", "zhejiang-a-2026");
+    assert.equal(zjWs.attempts.length, 0);
+
+    // 固定 id 素材 upsert 幂等去重
+    upsertShenlunEssayAsset(db, {
+      id: "ann-slann-1",
+      kind: "custom_material",
+      title: "好句标题",
+      theme: "做法/对策",
+      payloadJson: JSON.stringify({ text: "规范表达 A" }),
+      now: 30_000,
+    });
+    upsertShenlunEssayAsset(db, {
+      id: "ann-slann-1",
+      kind: "custom_material",
+      title: "好句标题",
+      theme: "做法/对策",
+      payloadJson: JSON.stringify({ text: "规范表达 A" }),
+      now: 31_000,
+    });
+    const assets = getShenlunEssayStudioSnapshot(db).assets;
+    assert.equal(assets.filter((a) => a.id === "ann-slann-1").length, 1);
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
+test("deleteShenlunAttempt 级联清理自评与 AI 批改并拒绝删除草稿", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+    const paperId = "jiangsu-a-2026";
+    const qk = `${paperId}/q1`;
+
+    const draft = saveShenlunDraft(db, {
+      questionKey: qk,
+      paperId,
+      inputMedium: "keyboard",
+      answerText: "草稿内容",
+      charCount: 4,
+      gridCells: 4,
+      elapsedSec: 10,
+    });
+    assert.equal(deleteShenlunAttempt(db, draft.id), false);
+
+    const att = submitShenlunAttempt(db, {
+      questionKey: qk,
+      paperId,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "1",
+      charCount: 1,
+      gridCells: 1,
+      elapsedSec: 5,
+    });
+    upsertShenlunReview(db, {
+      attemptId: att.id,
+      questionKey: qk,
+      itemKind: "point",
+      itemId: "q1-p1",
+      status: "missed",
+      errorCauses: ["material-miss"],
+    });
+    upsertShenlunAiFeedback(db, {
+      attemptId: att.id,
+      questionKey: qk,
+      style: "standard",
+      rawText: "AI 评语",
+      estimatedScore: 2,
+      tier: "待提升",
+      summary: "内容过短",
+      topActions: ["补充要点"],
+      parsedJson: null,
+    });
+
+    assert.equal(getShenlunOverviewSnapshot(db).questions[qk]?.submittedCount, 1);
+    assert.equal(deleteShenlunAttempt(db, att.id), true);
+    assert.equal(deleteShenlunAttempt(db, att.id), false);
+
+    const wsAfter = getShenlunQuestionWorkspaceData(db, qk, paperId);
+    assert.equal(wsAfter.attempts.length, 0);
+    assert.deepEqual(wsAfter.reviewsByAttempt, {});
+    assert.deepEqual(wsAfter.aiFeedbackByAttempt, {});
+    assert.equal(getShenlunOverviewSnapshot(db).questions[qk], undefined);
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
 

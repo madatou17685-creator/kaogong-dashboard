@@ -189,6 +189,39 @@ export function submitShenlunAttempt(
   });
 }
 
+export function deleteShenlunAttempt(
+  db: DatabaseSync,
+  attemptId: string,
+): boolean {
+  return withTransaction(db, () => {
+    const existing = db
+      .prepare(`SELECT id, mode FROM shenlun_attempts WHERE id = ?`)
+      .get(attemptId) as { id?: string; mode?: string } | undefined;
+    if (!existing || existing.mode === "draft") {
+      return false;
+    }
+    db.prepare(`DELETE FROM shenlun_reviews WHERE attempt_id = ?`).run(
+      attemptId,
+    );
+    const hasAiTable = db
+      .prepare(
+        `SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'shenlun_ai_feedback'`,
+      )
+      .get();
+    if (hasAiTable) {
+      db.prepare(`DELETE FROM shenlun_ai_feedback WHERE attempt_id = ?`).run(
+        attemptId,
+      );
+    }
+    const res = db
+      .prepare(
+        `DELETE FROM shenlun_attempts WHERE id = ? AND mode != 'draft'`,
+      )
+      .run(attemptId);
+    return Number(res.changes ?? 0) > 0;
+  });
+}
+
 export function upsertShenlunReview(
   db: DatabaseSync,
   input: {
@@ -361,9 +394,79 @@ export function finishShenlunPaperSession(
 ): ShenlunPaperSessionRecord | null {
   return withTransaction(db, () => {
     const col = outcome === "complete" ? "completed_at" : "abandoned_at";
-    db.prepare(
-      `UPDATE shenlun_paper_sessions SET ${col} = ? WHERE id = ? AND completed_at IS NULL AND abandoned_at IS NULL`,
-    ).run(now, sessionId);
+    const updateRes = db
+      .prepare(
+        `UPDATE shenlun_paper_sessions SET ${col} = ? WHERE id = ? AND completed_at IS NULL AND abandoned_at IS NULL`,
+      )
+      .run(now, sessionId);
+
+    if (outcome === "complete" && Number(updateRes.changes ?? 0) > 0) {
+      // 整卷交卷时，自动将该场模考中尚未手动提交的非空草稿转为正式交卷记录，防止切题后漏交
+      const draftRows = db
+        .prepare(
+          `SELECT * FROM shenlun_attempts
+           WHERE paper_session_id = ? AND mode = 'draft'
+           ORDER BY updated_at ASC`,
+        )
+        .all(sessionId) as Record<string, unknown>[];
+
+      const checkDupStmt = db.prepare(
+        `SELECT 1 FROM shenlun_attempts
+         WHERE paper_session_id = ? AND question_key = ? AND mode != 'draft'
+           AND answer_text = ? AND char_count = ?
+         LIMIT 1`,
+      );
+      const insertStmt = db.prepare(
+        `INSERT INTO shenlun_attempts (
+           id, question_key, paper_id, paper_session_id, mode, input_medium,
+           answer_text, char_count, grid_cells, elapsed_sec, scaffold_json,
+           question_hash, rubric_version, created_at, updated_at, submitted_at
+         ) VALUES (?, ?, ?, ?, 'initial', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      );
+      const deleteDraftStmt = db.prepare(
+        `DELETE FROM shenlun_attempts WHERE id = ?`,
+      );
+
+      for (const draftRow of draftRows) {
+        const answerText = String(draftRow.answer_text ?? "");
+        const inputMedium: ShenlunInputMedium =
+          draftRow.input_medium === "paper" ? "paper" : "keyboard";
+        const charCount = Number(draftRow.char_count ?? 0);
+        const hasContent =
+          answerText.trim().length > 0 ||
+          (inputMedium === "paper" && charCount > 0);
+
+        if (hasContent) {
+          const dup = checkDupStmt.get(
+            sessionId,
+            String(draftRow.question_key),
+            answerText,
+            charCount,
+          );
+          if (!dup) {
+            insertStmt.run(
+              makeId("slatt"),
+              String(draftRow.question_key),
+              String(draftRow.paper_id),
+              sessionId,
+              inputMedium,
+              answerText,
+              Math.max(0, Math.round(charCount)),
+              Math.max(0, Math.round(Number(draftRow.grid_cells ?? 0))),
+              Math.max(0, Math.round(Number(draftRow.elapsed_sec ?? 0))),
+              draftRow.scaffold_json != null ? String(draftRow.scaffold_json) : null,
+              draftRow.question_hash != null ? String(draftRow.question_hash) : null,
+              draftRow.rubric_version != null ? String(draftRow.rubric_version) : null,
+              Number(draftRow.created_at ?? now),
+              now,
+              now,
+            );
+          }
+        }
+        deleteDraftStmt.run(String(draftRow.id));
+      }
+    }
+
     const row = db
       .prepare(`SELECT * FROM shenlun_paper_sessions WHERE id = ?`)
       .get(sessionId) as Record<string, unknown> | undefined;

@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  ClipboardList,
   Layers,
   Link2,
   Plus,
@@ -54,11 +55,41 @@ export function BailuSmallBar({
   onOpenArsenal: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
   const [basketOpen, setBasketOpen] = useState(false);
   const [matchOpen, setMatchOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [frontLabel, setFrontLabel] = useState("");
   const [matchedProblemIds, setMatchedProblemIds] = useState<string[]>([]);
+
+  const auditDraft = useMemo(
+    () => ({
+      questionType: scaffold.audit?.questionType ?? "",
+      object: scaffold.audit?.object ?? "",
+      scope: scaffold.audit?.scope ?? "",
+      form: scaffold.audit?.form ?? "",
+    }),
+    [scaffold.audit],
+  );
+  const auditFilledCount = [
+    auditDraft.questionType,
+    auditDraft.object,
+    auditDraft.scope,
+    auditDraft.form,
+  ].filter((v) => v.trim().length > 0).length;
+
+  const updateAuditField = (
+    field: "questionType" | "object" | "scope" | "form",
+    value: string,
+  ) => {
+    onChangeScaffold({
+      ...scaffold,
+      audit: {
+        ...auditDraft,
+        [field]: value,
+      },
+    });
+  };
 
   const prediction = useMemo(
     () =>
@@ -243,6 +274,22 @@ export function BailuSmallBar({
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            data-shenlun-audit-toggle
+            onClick={() => setAuditOpen((v) => !v)}
+            className={cn(
+              "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
+              auditOpen
+                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                : auditFilledCount > 0
+                  ? "border-mark/40 bg-mark/10 text-mark"
+                  : "text-muted hover:text-ink",
+            )}
+          >
+            <ClipboardList className="size-3" aria-hidden />
+            审题四要素{auditFilledCount > 0 ? ` (${auditFilledCount}/4)` : ""}
+          </button>
+          <button
+            type="button"
             onClick={() => setBasketOpen((v) => !v)}
             className={cn(
               "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
@@ -292,6 +339,60 @@ export function BailuSmallBar({
           </button>
         </div>
       </div>
+
+      {/* 折叠面板：15 秒白鹭审题四要素便签（自动同步草稿与 AI 批改上下文） */}
+      {auditOpen ? (
+        <div className="space-y-2 border-t border-line pt-2.5 text-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-ink">
+              15 秒审题四要素自判（先自己抓题干，再动笔找点）
+            </span>
+            <span className="text-subtle">自动存入草稿并随 AI 精批同步</span>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="space-y-1">
+              <span className="text-muted">① 作答任务 / 动词（概括/分析/对策/公文）</span>
+              <input
+                type="text"
+                value={auditDraft.questionType}
+                onChange={(e) => updateAuditField("questionType", e.target.value)}
+                placeholder={`例：${questionType}`}
+                className="w-full rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink placeholder:text-subtle focus:border-accent"
+              />
+            </label>
+            <label className="space-y-1">
+              <span className="text-muted">② 核心作答对象（问什么答什么）</span>
+              <input
+                type="text"
+                value={auditDraft.object}
+                onChange={(e) => updateAuditField("object", e.target.value)}
+                placeholder="例：主要做法、成效或存在问题"
+                className="w-full rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink placeholder:text-subtle focus:border-accent"
+              />
+            </label>
+            <label className="space-y-1">
+              <span className="text-muted">③ 限定材料范围（只读哪几则资料）</span>
+              <input
+                type="text"
+                value={auditDraft.scope}
+                onChange={(e) => updateAuditField("scope", e.target.value)}
+                placeholder="例：给定资料 1–2"
+                className="w-full rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink placeholder:text-subtle focus:border-accent"
+              />
+            </label>
+            <label className="space-y-1">
+              <span className="text-muted">④ 形式与字数红线（是否分段/格式/字数）</span>
+              <input
+                type="text"
+                value={auditDraft.form}
+                onChange={(e) => updateAuditField("form", e.target.value)}
+                placeholder={wordLimit?.label ?? "例：分条作答，不超过 250 字"}
+                className="w-full rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink placeholder:text-subtle focus:border-accent"
+              />
+            </label>
+          </div>
+        </div>
+      ) : null}
 
       {/* 展开：本型白鹭口诀 + 具体要求翻译 */}
       {expanded ? (

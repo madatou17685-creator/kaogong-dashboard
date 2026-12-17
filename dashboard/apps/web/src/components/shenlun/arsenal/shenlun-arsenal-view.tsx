@@ -25,17 +25,19 @@ import {
   type ShenlunArsenalCard,
 } from "@kg/tutorial/shenlun-arsenal";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
+import {
+  isArsenalCardDue,
+  nextFlashcardIndexAfterRate,
+  sortArsenalFlashcardDeck,
+  type ArsenalSrsEntry,
+} from "@/lib/shenlun-arsenal-srs";
 import { scrollIntoViewSafe } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 type ArsenalFilterTab = ArsenalCategory | "all" | "mine";
 type DomainFilter = ArsenalDomain | "all";
 
-export interface ArsenalSrsEntry {
-  dueAt: number;
-  intervalDays: number;
-  level: number;
-}
+export type { ArsenalSrsEntry };
 
 const DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
   { id: "all", label: "全部领域" },
@@ -48,6 +50,10 @@ const DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
   { id: "文化建设", label: "文化文旅" },
   { id: "青年实干", label: "青年实干" },
   { id: "小题通用", label: "小题通用" },
+  { id: "概括题", label: "概括题" },
+  { id: "对策题", label: "对策题" },
+  { id: "综合分析", label: "综合分析" },
+  { id: "应用文", label: "应用文" },
   { id: "大作文通用", label: "大作文通用" },
 ];
 
@@ -138,7 +144,14 @@ export function ShenlunArsenalView({
   const [flipped, setFlipped] = useState(false);
   const [onlyDueOrUnmastered, setOnlyDueOrUnmastered] = useState(true);
   const [clozeMode, setClozeMode] = useState(false);
-  const [nowTs] = useState(() => Date.now());
+  const [nowTs, setNowTs] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNowTs(Date.now());
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const starredSet = useMemo(() => new Set(starredIds), [starredIds]);
   const masteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
@@ -210,7 +223,7 @@ export function ShenlunArsenalView({
     });
   }, [domain, query, starredSet, tab]);
 
-  const flashcardDeck = useMemo(() => {
+  const { flashcardDeck, usingDueFilter } = useMemo(() => {
     const base: ShenlunArsenalCard[] =
       tab === "mine"
         ? [...personalAsArsenalCards, ...filteredBuiltIn]
@@ -218,22 +231,15 @@ export function ShenlunArsenalView({
           ? [...personalAsArsenalCards, ...filteredBuiltIn]
           : filteredBuiltIn;
 
-    const isDue = (id: string) => {
-      const entry = srsMap[id];
-      if (!entry) return !masteredSet.has(id);
-      return entry.dueAt <= nowTs;
-    };
-
     const filtered = onlyDueOrUnmastered
-      ? base.filter((c) => isDue(c.id))
+      ? base.filter((c) => isArsenalCardDue(c.id, srsMap, masteredSet, nowTs))
       : base;
-    const list = filtered.length > 0 ? filtered : base;
-    // 到期卡优先，未背过次之
-    return [...list].sort((a, b) => {
-      const dueA = srsMap[a.id]?.dueAt ?? 0;
-      const dueB = srsMap[b.id]?.dueAt ?? 0;
-      return dueA - dueB;
-    });
+    const activeDueFilter = onlyDueOrUnmastered && filtered.length > 0;
+    const list = activeDueFilter ? filtered : base;
+    return {
+      flashcardDeck: sortArsenalFlashcardDeck(list, srsMap, nowTs),
+      usingDueFilter: activeDueFilter,
+    };
   }, [
     domain,
     filteredBuiltIn,
@@ -275,15 +281,31 @@ export function ShenlunArsenalView({
         };
         if (!masteredSet.has(id)) toggleMastered(id);
       }
+      const removedFromDeck = usingDueFilter && quality !== "again";
+      setNowTs(now);
       setSrsMap((cur) => {
         const next = { ...cur, [id]: nextEntry };
         void savePref("arsenal_srs", next).catch(() => {});
         return next;
       });
-      setCardIndex((i) => i + 1);
+      setCardIndex(
+        nextFlashcardIndexAfterRate({
+          currentIndex: safeIndex,
+          deckLengthBefore: flashcardDeck.length,
+          removedFromDeck,
+        }),
+      );
       setFlipped(false);
     },
-    [activeFlashcard, masteredSet, srsMap, toggleMastered],
+    [
+      activeFlashcard,
+      flashcardDeck.length,
+      masteredSet,
+      safeIndex,
+      srsMap,
+      toggleMastered,
+      usingDueFilter,
+    ],
   );
 
   // 键盘快捷键：Space 翻面，1=生疏 2=模糊 3=记牢
@@ -369,11 +391,15 @@ export function ShenlunArsenalView({
     }
   };
 
+  const builtInMasteredCount = useMemo(() => {
+    const builtInIds = new Set(SHENLUN_ARSENAL_CARDS.map((c) => c.id));
+    return masteredIds.filter((id) => builtInIds.has(id)).length;
+  }, [masteredIds]);
+
   const dueCount = useMemo(() => {
-    return SHENLUN_ARSENAL_CARDS.filter((c) => {
-      const e = srsMap[c.id];
-      return e ? e.dueAt <= nowTs : !masteredSet.has(c.id);
-    }).length;
+    return SHENLUN_ARSENAL_CARDS.filter((c) =>
+      isArsenalCardDue(c.id, srsMap, masteredSet, nowTs),
+    ).length;
   }, [masteredSet, nowTs, srsMap]);
 
   return (
@@ -382,7 +408,7 @@ export function ShenlunArsenalView({
       eyebrow="学习 / 申论工坊 / 武器库"
       title="申论武器库"
       description="按八大主题领域一键聚齐白鹭口诀、袁东五位一体句库、10 哲理 10 效应与经典案例；内置间隔复习闪卡、关键词挖空自测与个人母版同步工作台。"
-      catalog={`内置 ${SHENLUN_ARSENAL_CARDS.length} 张 · 已记牢 ${masteredIds.length} 张 · 待复习 ${dueCount} 张 · 个人母版 ${personalAssets.length} 张`}
+      catalog={`内置 ${SHENLUN_ARSENAL_CARDS.length} 张 · 已记牢 ${builtInMasteredCount} 张 · 待复习 ${dueCount} 张 · 个人母版 ${personalAssets.length} 张`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-line-sheet bg-surface-2 p-0.5">
@@ -401,6 +427,7 @@ export function ShenlunArsenalView({
             <button
               type="button"
               onClick={() => {
+                setNowTs(Date.now());
                 setMode("flashcard");
                 setCardIndex(0);
                 setFlipped(false);

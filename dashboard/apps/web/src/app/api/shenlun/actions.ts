@@ -3,8 +3,11 @@ import {
   batchUpsertShenlunReviews,
   deleteShenlunAiFeedback,
   deleteShenlunAnnotation,
+  deleteShenlunAttempt,
   deleteShenlunEssayAsset,
   finishShenlunPaperSession,
+  getShenlunPaperQuestionStages,
+  getShenlunPaperSessionReport,
   migrateLegacyShenlunLocalStorage,
   recordShenlunMicroDrill,
   saveShenlunDraft,
@@ -138,6 +141,34 @@ export function handleShenlunAction(
       }),
     );
     return Response.json({ ok: true, attempt }, { headers: NO_STORE });
+  }
+
+  if (action === "deleteAttempt") {
+    const attemptId = str(body.attemptId);
+    const questionKey = str(body.questionKey);
+    if (!attemptId || !questionKey) {
+      return badRequest("缺少 attemptId 或 questionKey");
+    }
+    const outcome = withLearningWriter((db) => {
+      const att = db
+        .prepare(`SELECT question_key, mode FROM shenlun_attempts WHERE id = ?`)
+        .get(attemptId) as { question_key?: string; mode?: string } | undefined;
+      if (!att || att.question_key !== questionKey) {
+        return { error: "attemptId 与 questionKey 不匹配" as const };
+      }
+      if (att.mode === "draft") {
+        return { error: "草稿不可通过作废提交接口删除" as const };
+      }
+      const deleted = deleteShenlunAttempt(db, attemptId);
+      return { deleted };
+    });
+    if ("error" in outcome && outcome.error) {
+      return badRequest(outcome.error);
+    }
+    return Response.json(
+      { ok: true, deleted: outcome.deleted },
+      { headers: NO_STORE },
+    );
   }
 
   if (action === "upsertReview") {
@@ -371,10 +402,27 @@ export function handleShenlunAction(
     if (!sessionId) {
       return badRequest("缺少 sessionId");
     }
-    const session = withLearningWriter((db) =>
-      finishShenlunPaperSession(db, sessionId, outcome),
+    const { session, paperQuestionStages, report } = withLearningWriter((db) => {
+      const finished = finishShenlunPaperSession(db, sessionId, outcome);
+      const stages = finished
+        ? getShenlunPaperQuestionStages(db, finished.paperId, {
+            paperSessionId: finished.id,
+          })
+        : {};
+      const sessionReport =
+        finished && outcome === "complete"
+          ? getShenlunPaperSessionReport(db, finished.id)
+          : null;
+      return {
+        session: finished,
+        paperQuestionStages: stages,
+        report: sessionReport,
+      };
+    });
+    return Response.json(
+      { ok: true, session, paperQuestionStages, report },
+      { headers: NO_STORE },
     );
-    return Response.json({ ok: true, session }, { headers: NO_STORE });
   }
 
   if (action === "setPref") {

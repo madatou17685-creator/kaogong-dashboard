@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import {
   emptyShenlunOverviewSnapshot,
+  getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
@@ -59,18 +60,27 @@ export default async function ShenlunReviewRoute({
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
-  const { overview, errorItems, starredAnnotations } = withLearningReader(
-    (db) => ({
-      overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
-      errorItems: listShenlunErrorArchive(db),
-      starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
-    }),
-    {
-      overview: emptyShenlunOverviewSnapshot(),
-      errorItems: [],
-      starredAnnotations: [],
-    },
-  );
+  const { overview, errorItems, starredAnnotations, initialPromotedAnnIds } =
+    withLearningReader(
+      (db) => {
+        const essaySnap = getShenlunEssayStudioSnapshot(db);
+        const promotedIds = essaySnap.assets
+          .filter((a) => a.id.startsWith("ann-"))
+          .map((a) => a.id.slice(4));
+        return {
+          overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
+          errorItems: listShenlunErrorArchive(db),
+          starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
+          initialPromotedAnnIds: promotedIds,
+        };
+      },
+      {
+        overview: emptyShenlunOverviewSnapshot(),
+        errorItems: [],
+        starredAnnotations: [],
+        initialPromotedAnnIds: [] as string[],
+      },
+    );
 
   const pointLabelMap: Record<string, string> = {};
   const distinctKeys = [...new Set(errorItems.map((item) => item.questionKey))];
@@ -109,6 +119,7 @@ export default async function ShenlunReviewRoute({
       errorItems={errorItems}
       pointLabelMap={pointLabelMap}
       starredAnnotations={starredAnnotations}
+      initialPromotedAnnIds={initialPromotedAnnIds}
       initialProvince={initialProvince}
       initialTab={initialTab}
       isGuokaoBlueprint={isActiveBlueprintGuokao()}

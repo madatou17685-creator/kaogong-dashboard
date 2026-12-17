@@ -257,3 +257,15 @@ export function buildShenlunExpectedItemCounts(
   }
   return expectedItemCounts;
 }
+
+export function formatShenlunDuration(sec: number): string {
+  const safe = Math.max(0, Math.round(sec));
+  if (safe < 60) return `${safe}秒`;
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  if (h > 0) {
+    return m > 0 ? `${h}小时${m}分` : `${h}小时`;
+  }
+  return s > 0 ? `${m}分${s}秒` : `${m}分`;
+}

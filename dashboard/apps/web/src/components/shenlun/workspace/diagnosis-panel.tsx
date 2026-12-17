@@ -11,6 +11,7 @@ import {
   FileDiff,
   PenLine,
   RotateCcw,
+  Trash2,
 } from "lucide-react";
 import { analyzeEssayDraftYuanDong } from "@/lib/shenlun-yuandong-engine";
 import type {
@@ -22,7 +23,10 @@ import type {
   ShenlunReviewStatus,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
-import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
+import {
+  formatShenlunDuration,
+  type ShenlunUnifiedQuestionProjection,
+} from "@/lib/shenlun2-types";
 import {
   extractPointMatchDetails,
   type PointMatchDetail,
@@ -49,6 +53,7 @@ export function DiagnosisPanel({
   onDeleteAiFeedback,
   onLocateParagraph,
   onStartRevision,
+  onDeleteAttempt,
 }: {
   question: ShenlunUnifiedQuestionProjection;
   attempts: readonly ShenlunAttemptRecord[];
@@ -88,6 +93,7 @@ export function DiagnosisPanel({
   onDeleteAiFeedback: (attemptId: string) => Promise<void>;
   onLocateParagraph: (paragraphId: string) => void;
   onStartRevision: (mode: "revision" | "retest") => void;
+  onDeleteAttempt?: (attemptId: string) => Promise<boolean>;
 }) {
   const [showDiff, setShowDiff] = useState(initialShowDiff);
   const [prevAutoOpen, setPrevAutoOpen] = useState(initialShowDiff);
@@ -317,6 +323,9 @@ export function DiagnosisPanel({
   }, [question.essayDrill, question.isEssay, question.wordLimit, selectedAttempt.answerText]);
 
   const [showDetailedChecklist, setShowDetailedChecklist] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingAttempt, setDeletingAttempt] = useState(false);
+  const [confirmBatchLikely, setConfirmBatchLikely] = useState(false);
 
   return (
     <div data-shenlun-diagnosis className="space-y-4 pb-6">
@@ -345,7 +354,8 @@ export function DiagnosisPanel({
                 )}
               >
                 第 {versionNo} 稿 · {label}
-                {a.inputMedium === "paper" ? `（纸笔 ${a.charCount}字）` : `（${a.charCount}字）`}
+                {a.inputMedium === "paper" ? `（纸笔 ${a.charCount}字` : `（${a.charCount}字`}
+                {a.elapsedSec > 0 ? ` · ${formatShenlunDuration(a.elapsedSec)}` : ""}）
               </button>
             );
           })}
@@ -385,6 +395,46 @@ export function DiagnosisPanel({
             <RotateCcw className="size-3" />
             闭卷重写
           </button>
+          {onDeleteAttempt &&
+            (confirmDeleteId === selectedAttempt.id ? (
+              <div className="inline-flex items-center gap-1 rounded-control border border-negative/40 bg-negative/10 px-2 py-0.5 text-2xs">
+                <span className="text-negative">确认作废此稿？</span>
+                <button
+                  type="button"
+                  disabled={deletingAttempt}
+                  onClick={async () => {
+                    setDeletingAttempt(true);
+                    try {
+                      await onDeleteAttempt(selectedAttempt.id);
+                    } finally {
+                      setDeletingAttempt(false);
+                      setConfirmDeleteId(null);
+                    }
+                  }}
+                  className="tap-compact rounded-control bg-negative px-1.5 py-0.5 text-accent-ink disabled:opacity-50"
+                >
+                  {deletingAttempt ? "删除中…" : "确认作废"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmDeleteId(null)}
+                  className="tap-compact px-1 text-muted hover:text-ink"
+                >
+                  取消
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                data-shenlun-delete-attempt
+                onClick={() => setConfirmDeleteId(selectedAttempt.id)}
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs text-subtle hover:border-negative/40 hover:text-negative"
+                title="作废并删除当前选中的作答记录（从进度和待自批统计中剔除）"
+              >
+                <Trash2 className="size-3" aria-hidden />
+                作废此稿
+              </button>
+            ))}
         </div>
       </div>
 
@@ -403,7 +453,7 @@ export function DiagnosisPanel({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-ink">
-                袁东四档 & 白鹭病文即时体检
+                大作文形式与结构即时体检（非内容定档）
               </h3>
               <p className="text-2xs text-mark font-medium">
                 {essayDiagnosis.estimatedTierHint}
@@ -537,14 +587,40 @@ export function DiagnosisPanel({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {unreviewedLikelyCoveredIds.length > 0 ? (
-                <button
-                  type="button"
-                  disabled={batchMarking}
-                  onClick={() => void handleBatchAcceptLikely()}
-                  className="riso-pill tap-compact bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink disabled:opacity-50"
-                >
-                  一键标已中 ({unreviewedLikelyCoveredIds.length} 条疑似命中)
-                </button>
+                confirmBatchLikely ? (
+                  <div className="inline-flex flex-wrap items-center gap-1.5 rounded-control border border-line-strong bg-surface-2 px-2 py-1 text-2xs">
+                    <span className="text-ink">
+                      关键词重合仅供参考，确认批量标 {unreviewedLikelyCoveredIds.length} 条为「已中」？
+                    </span>
+                    <button
+                      type="button"
+                      disabled={batchMarking}
+                      onClick={async () => {
+                        await handleBatchAcceptLikely();
+                        setConfirmBatchLikely(false);
+                      }}
+                      className="riso-pill tap-compact bg-riso-mint px-2 py-0.5 font-bold text-riso-ink disabled:opacity-50"
+                    >
+                      {batchMarking ? "写入中…" : "确认写入"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmBatchLikely(false)}
+                      className="tap-compact px-1 text-muted hover:text-ink"
+                    >
+                      取消
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={batchMarking}
+                    onClick={() => setConfirmBatchLikely(true)}
+                    className="riso-tool tap-compact px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50"
+                  >
+                    按线索批量标已中 ({unreviewedLikelyCoveredIds.length} 条仅供参考)
+                  </button>
+                )
               ) : null}
               <button
                 type="button"
@@ -601,6 +677,12 @@ export function DiagnosisPanel({
                 const isCovered = rev?.status === "covered";
                 const isPartial = rev?.status === "partial";
                 const anchorPid = pt.materialEvidence[0]?.paragraphId;
+                const refSupportCount = pt.referenceIds.length;
+                const totalRefCount = Math.max(
+                  question.references.length,
+                  refSupportCount,
+                );
+                const isMultiSource = refSupportCount >= 2;
                 return (
                   <div
                     key={pt.pointId}
@@ -629,6 +711,23 @@ export function DiagnosisPanel({
                         className="min-w-0 flex-1 text-left"
                       >
                         <span className="font-medium text-ink">{pt.label}</span>
+                        <span
+                          title={
+                            isMultiSource
+                              ? `有 ${refSupportCount}/${totalRefCount} 份参考答案支持该要点，高共识核心点`
+                              : `仅源自 ${refSupportCount}/${totalRefCount} 份机构参考答案，属单源参考要点，同义表达即可算中`
+                          }
+                          className={cn(
+                            "ml-1.5 inline-block rounded px-1 py-0.25 text-[10px] font-medium align-middle",
+                            isMultiSource
+                              ? "bg-mark/12 text-mark"
+                              : "bg-surface-2 text-subtle",
+                          )}
+                        >
+                          {isMultiSource
+                            ? `共识 ${refSupportCount}/${totalRefCount}`
+                            : "单源参考"}
+                        </span>
                         {!rev && clue === "likely-covered" ? (
                           <span className="ml-1.5 text-positive">· 疑似命中</span>
                         ) : !rev && clue === "likely-partial" ? (

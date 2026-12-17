@@ -379,6 +379,11 @@ function checkSL212(): CheckResult {
     "apps/web/src/components/tutorial/shenlun-guided-practice.tsx",
     "apps/web/src/components/shenlun/method-workbench",
     "apps/web/src/components/shenlun-hub",
+    "apps/web/src/components/shenlun/essay",
+    "apps/web/src/components/shenlun/method",
+    "apps/web/src/components/shenlun/xiaoti",
+    "apps/web/src/components/shenlun/workspace/scaffold-drawer.tsx",
+    "apps/web/src/components/shenlun/shenlun-elapsed-timer.tsx",
   ];
   const retiredRoutes = [
     "apps/web/src/app/(dashboard)/shenlun/bank/page.tsx",
@@ -400,9 +405,9 @@ function checkSL212(): CheckResult {
     if (!content.includes("permanentRedirect")) errs.push(`no-308:${p}`);
   }
   if (errs.length > 0) {
-    return fail("SL2-12", "申论 2.0 路由收敛与旧债清理未完成", errs.join("; "));
+    return fail("SL2-12", "申论 3.0 路由收敛与旧债清理未完成", errs.join("; "));
   }
-  return pass("新 5+1 路由齐全、旧路由 308 兼容、巨石旧组件彻底拆除");
+  return pass("申论 3.0 路由齐全、旧路由 308 兼容、历史 2.0 死组件彻底拆除");
 }
 
 function checkSL213(): CheckResult {
@@ -458,22 +463,25 @@ function checkSL214(): CheckResult {
 }
 
 function checkSL215(): CheckResult {
-  const retiredPath = rel("apps/web/src/components/shenlun/essay/essay-step-write.tsx");
-  if (fs.existsSync(retiredPath)) {
-    return fail("SL2-15", "重复的 essay-step-write.tsx 应移除，统一收敛至 /shenlun/q/...");
-  }
-  const studioCode = fs.readFileSync(
-    rel("apps/web/src/components/shenlun/essay/essay-studio.tsx"),
-    "utf8",
+  const panelPath = rel(
+    "apps/web/src/components/shenlun/workspace/yuandong-essay-panel.tsx",
   );
-  if (
-    !studioCode.includes("saveDraft") ||
-    !studioCode.includes("/shenlun/q/") ||
-    !studioCode.includes("flushWork")
-  ) {
-    return fail("SL2-15", "大作文专项未正确携带提纲草稿直入 /shenlun/q/[paperId]/[questionId]");
+  const drillsPath = rel(
+    "apps/web/src/components/shenlun/drills/shenlun-drills-view.tsx",
+  );
+  if (!fs.existsSync(panelPath) || !fs.existsSync(drillsPath)) {
+    return fail("SL2-15", "袁东大作文工作台面板或专项微训视图缺失");
   }
-  return pass("大作文工坊收敛为立意快拆 + 3/4 分论点模板，携带提纲草稿直入统一主战区");
+  const panelCode = fs.readFileSync(panelPath, "utf8");
+  const drillsCode = fs.readFileSync(drillsPath, "utf8");
+  if (
+    !panelCode.includes("analyzeEssayDraftYuanDong") ||
+    !panelCode.includes("handleAssembleIntoEditor") ||
+    !drillsCode.includes("SHENLUN_ESSAY_DRILLS")
+  ) {
+    return fail("SL2-15", "大作文立意快训与统一工作台袁东建模未闭环连通");
+  }
+  return pass("大作文立意微训 + 统一双栏工作台袁东建模与形式体检闭环就绪");
 }
 
 function checkSL216(): CheckResult {
@@ -555,11 +563,13 @@ function checkSL218(): CheckResult {
   const required = [
     "apps/web/src/app/(dashboard)/shenlun/course/[slug]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/arsenal/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/drills/page.tsx",
     "apps/web/src/components/shenlun/course/shenlun-course-lesson-view.tsx",
     "apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx",
     "apps/web/src/components/shenlun/workspace/bailu-small-bar.tsx",
     "apps/web/src/components/shenlun/workspace/yuandong-essay-panel.tsx",
     "apps/web/src/components/shenlun/workspace/arsenal-side-drawer.tsx",
+    "apps/web/src/lib/shenlun-arsenal-srs.ts",
   ];
   for (const p of required) {
     if (!fs.existsSync(rel(p))) {

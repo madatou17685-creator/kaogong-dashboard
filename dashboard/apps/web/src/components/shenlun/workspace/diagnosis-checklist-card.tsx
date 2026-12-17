@@ -207,6 +207,10 @@ export function DiagnosisChecklistCard({
       ).length
     : question.points.filter((p) => !reviewMap.has(`point:${p.pointId}`)).length;
 
+  const [pendingBatchAction, setPendingBatchAction] = useState<
+    null | "clues" | "remaining"
+  >(null);
+
   const handlePrefillByClues = () => {
     const items = unreviewedSmallClueHits.map((p) => ({
       itemKind: "point" as const,
@@ -216,6 +220,7 @@ export function DiagnosisChecklistCard({
         : "partial") as ShenlunReviewStatus,
     }));
     void onBatchUpsertReviews(attemptId, items);
+    setPendingBatchAction(null);
   };
 
   const handleMarkRemainingCovered = () => {
@@ -228,6 +233,7 @@ export function DiagnosisChecklistCard({
           status: "adequate" as const,
         }));
       void onBatchUpsertReviews(attemptId, items);
+      setPendingBatchAction(null);
       return;
     }
     const items = question.points
@@ -238,6 +244,7 @@ export function DiagnosisChecklistCard({
         status: "covered" as const,
       }));
     void onBatchUpsertReviews(attemptId, items);
+    setPendingBatchAction(null);
   };
 
   return (
@@ -269,25 +276,55 @@ export function DiagnosisChecklistCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {unreviewedSmallClueHits.length > 0 && (
-            <button
-              type="button"
-              onClick={handlePrefillByClues}
-              className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-surface-2 px-2 text-[11px] font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
-            >
-              <Wand2 className="size-3" />
-              按关键词预填 ({unreviewedSmallClueHits.length})
-            </button>
-          )}
-          {remainingUnreviewedCount > 0 && (
-            <button
-              type="button"
-              onClick={handleMarkRemainingCovered}
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-[11px] text-muted hover:text-ink"
-            >
-              <CheckCheck className="size-3" />
-              其余标为{question.isEssay ? "达标" : "已命中"} ({remainingUnreviewedCount})
-            </button>
+          {pendingBatchAction ? (
+            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-control border border-line-strong bg-surface-2 px-2 py-0.5 text-[11px]">
+              <span className="text-ink">
+                {pendingBatchAction === "clues"
+                  ? `关键词线索仅供参考，确认按线索预填 ${unreviewedSmallClueHits.length} 条？`
+                  : `确认将未逐条核对的 ${remainingUnreviewedCount} 项标为${question.isEssay ? "达标" : "已命中"}？`}
+              </span>
+              <button
+                type="button"
+                onClick={
+                  pendingBatchAction === "clues"
+                    ? handlePrefillByClues
+                    : handleMarkRemainingCovered
+                }
+                className="rounded-control bg-riso-butter px-2 py-0.5 font-bold text-riso-ink hover:bg-riso-coral"
+              >
+                确认写入
+              </button>
+              <button
+                type="button"
+                onClick={() => setPendingBatchAction(null)}
+                className="px-1 text-muted hover:text-ink"
+              >
+                取消
+              </button>
+            </div>
+          ) : (
+            <>
+              {unreviewedSmallClueHits.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPendingBatchAction("clues")}
+                  className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-surface-2 px-2 text-[11px] font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
+                >
+                  <Wand2 className="size-3" />
+                  按关键词预填 ({unreviewedSmallClueHits.length})
+                </button>
+              )}
+              {remainingUnreviewedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPendingBatchAction("remaining")}
+                  className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-[11px] text-muted hover:text-ink"
+                >
+                  <CheckCheck className="size-3" />
+                  其余标为{question.isEssay ? "达标" : "已命中"} ({remainingUnreviewedCount})
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -303,6 +340,12 @@ export function DiagnosisChecklistCard({
               const anchorsOpen = Boolean(openAnchorPoints[point.pointId]);
               const clue = cluesByPointId.get(point.pointId) ?? "unknown";
               const draftKey = `${attemptId}:point:${point.pointId}`;
+              const refSupportCount = point.referenceIds.length;
+              const totalRefCount = Math.max(
+                question.references.length,
+                refSupportCount,
+              );
+              const isMultiSource = refSupportCount >= 2;
 
               return (
                 <div
@@ -319,6 +362,23 @@ export function DiagnosisChecklistCard({
                           </span>
                           {point.label}
                         </p>
+                        <span
+                          title={
+                            isMultiSource
+                              ? `有 ${refSupportCount}/${totalRefCount} 份参考答案支持该要点，属高共识核心点`
+                              : `仅源自 ${refSupportCount}/${totalRefCount} 份参考答案，属单源推断，同义表述即可`
+                          }
+                          className={cn(
+                            "rounded-control border px-1.5 py-0.5 text-[11px]",
+                            isMultiSource
+                              ? "border-mark/35 bg-mark/10 text-mark"
+                              : "border-line bg-surface text-subtle",
+                          )}
+                        >
+                          {isMultiSource
+                            ? `多源共识 ${refSupportCount}/${totalRefCount}`
+                            : "单源参考"}
+                        </span>
                         {!status && clue !== "unknown" && (
                           <span
                             title="基于二字词根的本地线索，仅作辅助判断，请结合语义自评"

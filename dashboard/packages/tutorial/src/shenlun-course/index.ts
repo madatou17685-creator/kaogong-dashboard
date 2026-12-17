@@ -59,6 +59,7 @@ const LESSON_BY_SLUG = new Map(
 const LEGACY_METHOD_REDIRECT: Record<string, string> = {
   "01-audit-and-scoring": "c01-audit-and-line-predict",
   "02-material-reading": "c02-keyword-logic-reading",
+  "02-reading-and-signals": "c02-keyword-logic-reading",
   "03-normative-translation": "c03-grouping-and-frontload",
   "03-expression-refinement": "c03-grouping-and-frontload",
   "04-grouping-and-compression": "c03-grouping-and-frontload",

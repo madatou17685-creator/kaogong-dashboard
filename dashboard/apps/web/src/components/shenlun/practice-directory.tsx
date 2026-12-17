@@ -17,6 +17,7 @@ import {
   persistShenlunProvinceFilter,
 } from "@/components/shenlun/shenlun-province-filter";
 import {
+  formatShenlunDuration,
   isShenlunShortReviewTitle,
   isShenlunTrackFilter,
   matchesShenlunTrackFilter,
@@ -83,6 +84,10 @@ export function PracticeDirectory({
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
+  const [onlyCompletePapers, setOnlyCompletePapers] = useState(false);
+  const [examDurationMin, setExamDurationMin] = useState<150 | 180>(
+    isGuokaoBlueprint ? 180 : 150,
+  );
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
 
@@ -153,12 +158,38 @@ export function PracticeDirectory({
     [overview.sessions],
   );
 
-  const papers = useMemo(
+  const completedSessions = useMemo(
+    () =>
+      overview.sessions
+        .filter((s) => s.completedAt !== null)
+        .slice(0, 5),
+    [overview.sessions],
+  );
+
+  const paperTitleById = useMemo(
+    () => new Map(manifest.papers.map((p) => [p.paperId, p.title])),
+    [manifest.papers],
+  );
+
+  const allProvincePapers = useMemo(
     () =>
       manifest.papers
         .filter((p) => matchesShenlunTrackFilter(p, province))
         .sort((a, b) => Number(b.complete) - Number(a.complete) || b.year - a.year),
     [manifest.papers, province],
+  );
+
+  const completePaperCount = useMemo(
+    () => allProvincePapers.filter((p) => p.complete).length,
+    [allProvincePapers],
+  );
+
+  const papers = useMemo(
+    () =>
+      onlyCompletePapers
+        ? allProvincePapers.filter((p) => p.complete)
+        : allProvincePapers,
+    [allProvincePapers, onlyCompletePapers],
   );
 
   const filteredQuestions = useMemo(() => {
@@ -200,7 +231,7 @@ export function PracticeDirectory({
           paperId,
           province: paperProvince,
           examMode: true,
-          durationLimitSec: 9000,
+          durationLimitSec: examDurationMin * 60,
         }),
       });
       if (!res.ok) {
@@ -223,7 +254,7 @@ export function PracticeDirectory({
       active="practice"
       eyebrow="学习 / 申论工坊 / 真题工坊"
       title="真题工坊"
-      description={`点击任意单题直接进入统一双栏实战工作台（小题自动挂载白鹭审题与要点篮，大作文自动挂载袁东提纲与配重体检），或按整卷开启 150 分钟考场限时模考。`}
+      description={`点击任意单题直接进入统一双栏实战工作台（小题自动挂载白鹭审题与要点篮，大作文自动挂载袁东提纲与配重体检），或按整卷开启 ${examDurationMin} 分钟考场限时模考。`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Link
@@ -278,6 +309,43 @@ export function PracticeDirectory({
           showGuokaoHint={isGuokaoBlueprint}
           className="sm:items-start"
         />
+
+        {view === "papers" && (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-subtle">模考时长</span>
+              {([150, 180] as const).map((min) => (
+                <button
+                  key={min}
+                  type="button"
+                  aria-pressed={examDurationMin === min}
+                  onClick={() => setExamDurationMin(min)}
+                  className={cn(
+                    "rounded-control border px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
+                    examDurationMin === min
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                      : "border-line bg-surface text-muted hover:text-ink",
+                  )}
+                >
+                  {min} 分钟{min === 180 ? "（国考）" : "（省考）"}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-pressed={onlyCompletePapers}
+              onClick={() => setOnlyCompletePapers((v) => !v)}
+              className={cn(
+                "rounded-control border px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
+                onlyCompletePapers
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              仅看完整卷（{completePaperCount}/{allProvincePapers.length}）
+            </button>
+          </div>
+        )}
 
         {view === "questions" && (
           <div className="flex flex-wrap items-center gap-1.5 text-2xs">
@@ -355,6 +423,38 @@ export function PracticeDirectory({
           </Panel>
         ) : (
           <div className="space-y-3">
+            {completedSessions.length > 0 && (
+              <section className="riso-sheet space-y-2 p-3.5 text-2xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-ink">最近整卷模考记录</span>
+                  <span className="text-subtle">共完成 {overview.sessions.filter((s) => s.completedAt !== null).length} 场</span>
+                </div>
+                <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {completedSessions.map((ses) => {
+                    const wallSec = Math.max(
+                      0,
+                      Math.round(((ses.completedAt ?? ses.startedAt) - ses.startedAt) / 1000),
+                    );
+                    const limitMin = Math.round(ses.durationLimitSec / 60);
+                    const pTitle = paperTitleById.get(ses.paperId) ?? ses.paperId;
+                    const dateStr = new Date(ses.completedAt ?? ses.startedAt).toLocaleDateString("zh-CN");
+                    return (
+                      <div
+                        key={ses.id}
+                        className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-2/60 px-2.5 py-1.5"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-ink">{pTitle}</p>
+                          <p className="text-[11px] text-subtle num">
+                            {dateStr} · 耗时 {formatShenlunDuration(wallSec)} / {limitMin}分
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
             {papers.map((paper) => {
               const pQs = manifest.questions
                 .filter((q) => q.paperId === paper.paperId)
@@ -404,7 +504,9 @@ export function PracticeDirectory({
                             className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
                           >
                             <Play className="size-3" />
-                            {completed ? "再刷 150 分钟模考" : "开启 150 分钟考场模式"}
+                            {completed
+                              ? `再刷 ${examDurationMin} 分钟模考`
+                              : `开启 ${examDurationMin} 分钟考场模式`}
                           </button>
                         )
                       ) : null
@@ -442,6 +544,9 @@ export function PracticeDirectory({
                             </p>
                             <p className="text-2xs text-subtle num">
                               {q.maxScore ?? "?"} 分 · {q.wordLimitLabel ?? "见题干"}
+                              {(overview.questions[q.questionKey]?.latestElapsedSec ?? 0) > 0
+                                ? ` · 用时 ${formatShenlunDuration(overview.questions[q.questionKey]!.latestElapsedSec)}`
+                                : ""}
                             </p>
                           </Link>
                         );
@@ -505,6 +610,9 @@ export function PracticeDirectory({
                       <div className="flex shrink-0 items-center gap-3 text-2xs">
                         <span className="text-subtle num">
                           {q.maxScore ?? "?"} 分 · {q.wordLimitLabel ?? "—"}
+                          {(summary?.latestElapsedSec ?? 0) > 0
+                            ? ` · 用时 ${formatShenlunDuration(summary!.latestElapsedSec)}`
+                            : ""}
                         </span>
                         <span
                           className={cn(

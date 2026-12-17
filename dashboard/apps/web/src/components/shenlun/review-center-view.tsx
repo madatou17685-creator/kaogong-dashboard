@@ -20,10 +20,12 @@ import type {
   ShenlunAnnotationRecord,
   ShenlunErrorArchiveItem,
   ShenlunOverviewSnapshot,
+  ShenlunUnifiedErrorCause,
 } from "@kg/db";
 import {
   SHENLUN_ANNOTATION_TAG_META,
   SHENLUN_ERROR_CAUSE_META,
+  formatShenlunDuration,
   matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
   type ShenlunTrackFilter,
@@ -38,14 +40,44 @@ import { cn } from "@/lib/cn";
 
 type ReviewTab = "pending" | "revised" | "errors";
 
+export const SHENLUN_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
+  Record<ShenlunUnifiedErrorCause, { label: string; href: string }>
+> = {
+  "audit-drift": {
+    label: "复训白鹭审题四要素与行数预判（第 01 节）",
+    href: "/shenlun/course/c01-audit-and-line-predict",
+  },
+  "material-miss": {
+    label: "回练白鹭信号词与逻辑阅读（第 02 节）",
+    href: "/shenlun/course/c02-keyword-logic-reading",
+  },
+  "process-as-result": {
+    label: "复训就近合并与前置提炼规范化（第 03 节）",
+    href: "/shenlun/course/c03-grouping-and-frontload",
+  },
+  "grouping-weak": {
+    label: "复训就近合并与前置提炼（第 03 节）",
+    href: "/shenlun/course/c03-grouping-and-frontload",
+  },
+  "word-overflow": {
+    label: "去做大白话转规范词极限压字微训",
+    href: "/shenlun/drills?tab=compress",
+  },
+  "format-defect": {
+    label: "复训应用文分段五把钥匙与格式红线（第 06 节）",
+    href: "/shenlun/course/c06-gongwen-five-keys",
+  },
+};
+
 function qHref(
   paperId: string,
   questionKey: string,
-  stage: "review" | "revise",
+  stage?: "write" | "review" | "revise",
   diff = false,
 ): string {
   const qid = questionKey.split("/")[1] ?? "q1";
-  const sp = new URLSearchParams({ stage, returnTo: "/shenlun/review" });
+  const sp = new URLSearchParams({ returnTo: "/shenlun/review" });
+  if (stage && stage !== "write") sp.set("stage", stage);
   if (diff) sp.set("diff", "1");
   return `/shenlun/q/${paperId}/${qid}?${sp.toString()}`;
 }
@@ -56,6 +88,7 @@ export function ReviewCenterView({
   errorItems,
   pointLabelMap = {},
   starredAnnotations,
+  initialPromotedAnnIds = [],
   initialProvince = "all",
   initialTab = "pending",
   isGuokaoBlueprint = false,
@@ -65,6 +98,7 @@ export function ReviewCenterView({
   errorItems: readonly ShenlunErrorArchiveItem[];
   pointLabelMap?: Readonly<Record<string, string>>;
   starredAnnotations: readonly ShenlunAnnotationRecord[];
+  initialPromotedAnnIds?: readonly string[];
   initialProvince?: ShenlunTrackFilter;
   initialTab?: ReviewTab;
   isGuokaoBlueprint?: boolean;
@@ -74,7 +108,9 @@ export function ReviewCenterView({
   const [starredList, setStarredList] = useState<ShenlunAnnotationRecord[]>(
     () => [...starredAnnotations],
   );
-  const [promotedAnnIds, setPromotedAnnIds] = useState<string[]>([]);
+  const [promotedAnnIds, setPromotedAnnIds] = useState<string[]>(() => [
+    ...initialPromotedAnnIds,
+  ]);
 
   const handlePromoteToArsenal = async (ann: ShenlunAnnotationRecord) => {
     if (promotedAnnIds.includes(ann.id)) return;
@@ -86,6 +122,7 @@ export function ReviewCenterView({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "upsertEssayAsset",
+        id: `ann-${ann.id}`,
         kind: "custom_material",
         title: (ann.refinedPhrase || ann.quote).slice(0, 20),
         theme: SHENLUN_ANNOTATION_TAG_META[ann.tag]?.label ?? "材料好句",
@@ -93,7 +130,9 @@ export function ReviewCenterView({
       }),
     });
     if (res.ok) {
-      setPromotedAnnIds((prev) => [...prev, ann.id]);
+      setPromotedAnnIds((prev) =>
+        prev.includes(ann.id) ? prev : [...prev, ann.id],
+      );
     }
   };
 
@@ -174,47 +213,21 @@ export function ReviewCenterView({
         counts.set(c, (counts.get(c) ?? 0) + 1);
       }
     }
-    const PRESCRIPTIONS: Record<string, { label: string; href: string }> = {
-      "material-miss": {
-        label: "回练白鹭信号词阅读（第 02 节）",
-        href: "/shenlun/course/c02-keyword-logic-reading",
-      },
-      "word-compression": {
-        label: "去做极限压字微训",
-        href: "/shenlun/drills?tab=compress",
-      },
-      "expression-colloquial": {
-        label: "背规范词转化闪卡",
-        href: "/shenlun/arsenal?cat=phrase-convert&mode=flashcard",
-      },
-      "structure-order": {
-        label: "复训审题与 3W/五把钥匙",
-        href: "/shenlun/drills?tab=audit-speed",
-      },
-      "thesis-drift": {
-        label: "去做大作文 10 分钟立意快训",
-        href: "/shenlun/drills?tab=essay-outline",
-      },
-      "argument-shallow": {
-        label: "去做 DAY51 病文找茬与哲理背诵",
-        href: "/shenlun/drills?tab=bad-essay",
-      },
-    };
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
       .slice(0, 4)
-      .map(([cause, count]) => ({
-        cause,
-        count,
-        label:
-          SHENLUN_ERROR_CAUSE_META[
-            cause as keyof typeof SHENLUN_ERROR_CAUSE_META
-          ]?.label ?? cause,
-        prescription: PRESCRIPTIONS[cause] ?? {
-          label: "去专项微训场强化",
-          href: "/shenlun/drills",
-        },
-      }));
+      .map(([cause, count]) => {
+        const typedCause = cause as ShenlunUnifiedErrorCause;
+        return {
+          cause,
+          count,
+          label: SHENLUN_ERROR_CAUSE_META[typedCause]?.label ?? cause,
+          prescription: SHENLUN_ERROR_CAUSE_PRESCRIPTIONS[typedCause] ?? {
+            label: "去专项微训场强化",
+            href: "/shenlun/drills",
+          },
+        };
+      });
   }, [filteredErrors]);
 
   const provinceCounts = useMemo(
@@ -425,24 +438,39 @@ export function ReviewCenterView({
                     <p className="text-2xs text-subtle num">
                       已提交 {progress?.submittedCount ?? 0} 稿 · 最新字数{" "}
                       {progress?.latestCharCount ?? 0} 字
+                      {(progress?.latestElapsedSec ?? 0) > 0
+                        ? ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`
+                        : ""}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
-                    <Link
-                      href={qHref(q.paperId, q.questionKey, "review")}
-                      className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
-                    >
-                      <ClipboardCheck className="size-3.5" aria-hidden />
-                      10 秒快评对照
-                    </Link>
-                    <Link
-                      href={qHref(q.paperId, q.questionKey, "revise")}
-                      className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
-                    >
-                      <PenLine className="size-3.5" aria-hidden />
-                      红笔二稿
-                    </Link>
+                    {isDraft ? (
+                      <Link
+                        href={qHref(q.paperId, q.questionKey, "write")}
+                        className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                      >
+                        <PenLine className="size-3.5" aria-hidden />
+                        继续完成草稿
+                      </Link>
+                    ) : (
+                      <>
+                        <Link
+                          href={qHref(q.paperId, q.questionKey, "review")}
+                          className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
+                        >
+                          <ClipboardCheck className="size-3.5" aria-hidden />
+                          10 秒快评对照
+                        </Link>
+                        <Link
+                          href={qHref(q.paperId, q.questionKey, "revise")}
+                          className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                        >
+                          <PenLine className="size-3.5" aria-hidden />
+                          红笔二稿
+                        </Link>
+                      </>
+                    )}
                   </div>
                 </article>
               );
@@ -483,6 +511,9 @@ export function ReviewCenterView({
                   <h3 className="text-sm font-bold text-ink">{q.title}</h3>
                   <p className="text-2xs text-subtle num">
                     最新定稿 {progress?.latestCharCount ?? 0} 字
+                    {(progress?.latestElapsedSec ?? 0) > 0
+                      ? ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`
+                      : ""}
                   </p>
                 </div>
 

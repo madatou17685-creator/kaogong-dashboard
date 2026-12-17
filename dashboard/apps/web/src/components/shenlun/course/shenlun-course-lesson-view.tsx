@@ -322,25 +322,52 @@ export function ShenlunCourseLessonView({
     [lesson.linkedArsenalIds],
   );
 
-  // 记录课程访问
+  // 记录课程访问，并自动将未开始课节推进为「已读/学习中」（不覆盖已掌握状态）
   useEffect(() => {
-    void fetch("/api/learning", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "visit",
-        courseKey: SHENLUN_COURSE_KEY,
-        lessonId: lesson.slug,
-      }),
-    }).catch(() => {});
+    let cancelled = false;
+    const trackVisitAndRead = async () => {
+      try {
+        await fetch("/api/learning", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "visit",
+            courseKey: SHENLUN_COURSE_KEY,
+            lessonId: lesson.slug,
+          }),
+        });
+        await fetch("/api/learning", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "lesson-status",
+            courseKey: SHENLUN_COURSE_KEY,
+            lessonId: lesson.slug,
+            status: "methods_read",
+            readPercent: 60,
+          }),
+        });
+        if (!cancelled) {
+          setStatus((cur) => (cur === "unstarted" ? "methods_read" : cur));
+        }
+      } catch {
+        // ignore network error
+      }
+    };
+    void trackVisitAndRead();
+    return () => {
+      cancelled = true;
+    };
   }, [lesson.slug]);
 
   const handleSetStatus = useCallback(
     async (nextStatus: LessonStatus) => {
+      const prevStatus = status;
+      const isDowngrade = prevStatus === "mastered" && nextStatus !== "mastered";
       setSavingStatus(true);
       setStatus(nextStatus);
       try {
-        await fetch("/api/learning", {
+        const res = await fetch("/api/learning", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -349,13 +376,19 @@ export function ShenlunCourseLessonView({
             lessonId: lesson.slug,
             status: nextStatus,
             readPercent: nextStatus === "mastered" ? 100 : 75,
+            allowDowngrade: isDowngrade,
           }),
         });
+        if (!res.ok) {
+          setStatus(prevStatus);
+        }
+      } catch {
+        setStatus(prevStatus);
       } finally {
         setSavingStatus(false);
       }
     },
-    [lesson.slug],
+    [lesson.slug, status],
   );
 
   const isMastered = status === "mastered";

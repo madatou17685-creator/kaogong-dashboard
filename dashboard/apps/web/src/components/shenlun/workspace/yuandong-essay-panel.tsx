@@ -195,9 +195,12 @@ export function YuanDongEssayPanel({
   };
 
   const buildOpeningParagraph = (): string => {
-    const titleLine = outline.title.trim() || "以核心对策为笔 绘就高质量发展新篇";
+    const titleLine = outline.title.trim() || "【请结合题干原词拟定标题】";
     const thesisSentence =
-      outline.thesis.trim() || `站在新的历史起点上，唯有${titleLine}，方能行稳致远。`;
+      outline.thesis.trim() ||
+      (outline.title.trim()
+        ? `站在新的历史起点上，唯有${outline.title.trim()}，方能行稳致远。`
+        : "【请在此写出与标题一致的总论点完整句。】");
     const quotePart = openingQuote.trim()
       ? `“${openingQuote.trim().replace(/^[“”"]+|[“”"]+$/gu, "")}。”`
       : "“志之所趋，无远弗届；穷山距海，不能限也。”";
@@ -216,9 +219,12 @@ export function YuanDongEssayPanel({
   };
 
   const handleAssembleIntoEditor = () => {
-    const titleLine = outline.title.trim() || "以核心对策为笔 绘就高质量发展新篇";
+    const titleLine = outline.title.trim() || "【请结合题干原词拟定标题】";
     const thesisSentence =
-      outline.thesis.trim() || `唯有${titleLine}，方能行稳致远。`;
+      outline.thesis.trim() ||
+      (outline.title.trim()
+        ? `唯有${outline.title.trim()}，方能行稳致远。`
+        : "【请结合题干与材料补全总论点。】");
 
     const paras: string[] = [titleLine, buildOpeningParagraph()];
 
@@ -544,7 +550,7 @@ export function YuanDongEssayPanel({
                 type="text"
                 value={outline.title}
                 onChange={(e) => updateOutline({ title: e.target.value })}
-                placeholder="例：以创新为笔 绘就高质量发展新篇"
+                placeholder="例：立足科技创新 推动产业提质增效"
                 className="w-full rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-subtle"
               />
             </label>
@@ -556,7 +562,7 @@ export function YuanDongEssayPanel({
                 type="text"
                 value={outline.thesis}
                 onChange={(e) => updateOutline({ thesis: e.target.value })}
-                placeholder="例：唯有坚持科技创新，方能绘就高质量发展新篇。"
+                placeholder="例：唯有坚持科技创新，方能推动产业提质增效。"
                 className="w-full rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-subtle"
               />
             </label>

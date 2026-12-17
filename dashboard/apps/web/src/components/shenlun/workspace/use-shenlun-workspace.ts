@@ -10,6 +10,7 @@ import type {
   ShenlunAttemptRecord,
   ShenlunInputMedium,
   ShenlunPaperSessionRecord,
+  ShenlunPaperSessionReport,
   ShenlunQuestionWorkspaceData,
   ShenlunReviewItemKind,
   ShenlunReviewRecord,
@@ -205,6 +206,47 @@ export function useShenlunWorkspace(input: {
       }
     },
     [activePaperSessionId, paperId, questionHash, questionKey, rubricVersion],
+  );
+
+  const deleteAttempt = useCallback(
+    async (attemptId: string): Promise<boolean> => {
+      try {
+        const res = await fetch("/api/shenlun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "deleteAttempt",
+            attemptId,
+            questionKey,
+          }),
+        });
+        const json = (await res.json()) as { deleted?: boolean; error?: string };
+        if (!res.ok || !json.deleted) {
+          throw new Error(json.error ?? `HTTP ${res.status}`);
+        }
+        setAttempts((prev) => prev.filter((a) => a.id !== attemptId));
+        setReviewsByAttempt((prev) => {
+          if (!(attemptId in prev)) return prev;
+          const next = { ...prev };
+          delete next[attemptId];
+          return next;
+        });
+        setAiFeedbackByAttempt((prev) => {
+          if (!(attemptId in prev)) return prev;
+          const next = { ...prev };
+          delete next[attemptId];
+          return next;
+        });
+        setSaveState("saved");
+        setSaveError(null);
+        return true;
+      } catch (err) {
+        setSaveState("error");
+        setSaveError(err instanceof Error ? err.message : "作废此稿失败");
+        return false;
+      }
+    },
+    [questionKey],
   );
 
   const upsertReview = useCallback(
@@ -464,8 +506,13 @@ export function useShenlunWorkspace(input: {
   }, []);
 
   const finishPaperSession = useCallback(
-    async (outcome: "complete" | "abandon") => {
-      if (!activePaperSession) return;
+    async (
+      outcome: "complete" | "abandon",
+    ): Promise<{
+      paperQuestionStages: Record<string, "submitted" | "draft" | "none"> | null;
+      report: ShenlunPaperSessionReport | null;
+    } | null> => {
+      if (!activePaperSession) return null;
       try {
         const res = await fetch("/api/shenlun", {
           method: "POST",
@@ -477,10 +524,19 @@ export function useShenlunWorkspace(input: {
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = (await res.json()) as {
+          paperQuestionStages?: Record<string, "submitted" | "draft" | "none">;
+          report?: ShenlunPaperSessionReport | null;
+        };
         setActivePaperSession(null);
+        return {
+          paperQuestionStages: json.paperQuestionStages ?? null,
+          report: json.report ?? null,
+        };
       } catch (err) {
         setSaveState("error");
         setSaveError(err instanceof Error ? err.message : "结束模考状态保存失败");
+        return null;
       }
     },
     [activePaperSession],
@@ -498,6 +554,7 @@ export function useShenlunWorkspace(input: {
     scheduleDraftSave,
     flushDraft,
     submitAttempt,
+    deleteAttempt,
     upsertReview,
     batchUpsertReviews,
     saveAiFeedback,
