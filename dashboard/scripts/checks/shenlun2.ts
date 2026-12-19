@@ -561,19 +561,26 @@ function checkSL217(): CheckResult {
 
 function checkSL218(): CheckResult {
   const required = [
+    "apps/web/src/app/(dashboard)/shenlun/learn/[slug]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/course/[slug]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/arsenal/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/drills/page.tsx",
-    "apps/web/src/components/shenlun/course/shenlun-course-lesson-view.tsx",
+    "apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx",
+    "apps/web/src/components/shenlun/learn/shenlun-teach-renderer.tsx",
+    "apps/web/src/components/shenlun/learn/shenlun-guided-types.ts",
+    "apps/web/src/components/shenlun/learn/shenlun-guided-material-pane.tsx",
+    "apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx",
+    "apps/web/src/components/shenlun/drills/shenlun-extra-drills.tsx",
     "apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx",
     "apps/web/src/components/shenlun/workspace/bailu-small-bar.tsx",
     "apps/web/src/components/shenlun/workspace/yuandong-essay-panel.tsx",
     "apps/web/src/components/shenlun/workspace/arsenal-side-drawer.tsx",
     "apps/web/src/lib/shenlun-arsenal-srs.ts",
+    "packages/tutorial/src/shenlun-curriculum/index.ts",
   ];
   for (const p of required) {
     if (!fs.existsSync(rel(p))) {
-      return fail("SL2-18", "申论 3.0 核心路由或双师工作台组件缺失", p);
+      return fail("SL2-18", "申论 4.0 题型教程路由或工作台组件缺失", p);
     }
   }
   const navCode = fs.readFileSync(
@@ -582,13 +589,19 @@ function checkSL218(): CheckResult {
   );
   if (
     !navCode.includes('key: "home"') ||
+    !navCode.includes('key: "drills"') ||
     !navCode.includes('key: "practice"') ||
     !navCode.includes('key: "arsenal"') ||
     !navCode.includes('key: "review"')
   ) {
-    return fail("SL2-18", "ShenlunNav 4 格主航道（路线与课表/真题工坊/武器库/精修复盘）不完整");
+    return fail(
+      "SL2-18",
+      "ShenlunNav 5 格主航道（题型教程/专项微训/真题模考/素材武器库/精修复盘）不完整",
+    );
   }
-  return pass("申论 3.0 四格主航道、12 节双师课程、武器库与统一白鹭/袁东工作台就绪");
+  return pass(
+    "申论 4.0 五格主航道、7 篇 23 讲题型教程、三段工作台（学方法/双栏 4 步例题带练/真题实战）就绪",
+  );
 }
 
 function checkSL219(): CheckResult {

@@ -31,6 +31,7 @@
     "./shenlun-essay-materials": "./src/shenlun-essay-materials.ts",
     "./shenlun-templates": "./src/shenlun-templates.ts",
     "./shenlun-arsenal": "./src/shenlun-arsenal/index.ts",
-    "./shenlun-course": "./src/shenlun-course/index.ts"
+    "./shenlun-course": "./src/shenlun-course/index.ts",
+    "./shenlun-curriculum": "./src/shenlun-curriculum/index.ts"
   }
 }

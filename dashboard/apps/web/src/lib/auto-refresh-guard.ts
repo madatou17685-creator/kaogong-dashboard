@@ -2,6 +2,8 @@ const AUTO_REFRESH_SKIP_PREFIXES = [
   "/settings",
   "/tutorials",
   "/shenlun/q/",
+  "/shenlun/learn",
+  "/shenlun/drills",
   "/shenlun/essay",
   "/shenlun/xiaoti",
   "/shenlun/method",

@@ -56,3 +56,26 @@ export function isActiveBlueprintGuokao(): boolean {
     return false;
   }
 }
+
+export function resolveActiveExamBlueprintId():
+  | "guokao"
+  | "jiangsu-a"
+  | "zhejiang-a"
+  | "guangdong"
+  | null {
+  try {
+    const bp = withReader(loadActiveBlueprint);
+    const id = resolveExamPresetByName(bp.name).id;
+    if (
+      id === "guokao" ||
+      id === "jiangsu-a" ||
+      id === "zhejiang-a" ||
+      id === "guangdong"
+    ) {
+      return id;
+    }
+  } catch {
+    // 无 fenbi.db 时退化为 null
+  }
+  return null;
+}

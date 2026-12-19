@@ -9,7 +9,14 @@ import type {
   ShenlunReviewStatus,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
-import { PRIMARY_LESSON_FOR_ERROR_CAUSE } from "@kg/tutorial/shenlun-method";
+const ERROR_CAUSE_HREF: Readonly<Record<ShenlunUnifiedErrorCause, string>> = {
+  "audit-drift": "/shenlun/learn/sl-01-audit-elements",
+  "material-miss": "/shenlun/learn/sl-02-reading-signals",
+  "process-as-result": "/shenlun/learn/sl-04-summary-single",
+  "grouping-weak": "/shenlun/learn/sl-03-refine-compress",
+  "word-overflow": "/shenlun/learn/sl-05-summary-compound",
+  "format-defect": "/shenlun/learn/sl-12-gongwen-format",
+};
 import {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
@@ -66,12 +73,12 @@ function WeakCauseEditor({
         })}
         {causes[0] && (
           <Link
-            href={`/shenlun/method/${PRIMARY_LESSON_FOR_ERROR_CAUSE[causes[0]]}`}
+            href={ERROR_CAUSE_HREF[causes[0]]}
             prefetch={false}
             className="ml-auto inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
           >
             <BookOpen className="size-3" />
-            回看对应方法课
+            回看对应题型课
           </Link>
         )}
       </div>

@@ -30,6 +30,7 @@ export function useAppShell(): AppShellContextValue {
 export function isFocusedWorkbenchRoute(pathname: string): boolean {
   if (pathname.startsWith("/shenlun/q/")) return true;
   if (pathname.startsWith("/suansuan/drill")) return true;
+  if (/^\/shenlun\/learn\/[^/]+$/u.test(pathname)) return true;
   if (/^\/shenlun\/method\/[^/]+$/u.test(pathname)) return true;
   if (
     /^\/tutorials\/[^/]+\/[^/]+$/u.test(pathname) &&

@@ -1,0 +1,19 @@
+/* 申论题型教程工作台：基于 --wb-scale 的平滑阅读字号缩放 */
+.shenlun-workbench {
+  --wb-scale: 1;
+}
+
+.shenlun-workbench .workbench-prose {
+  font-size: calc(15px * var(--wb-scale, 1));
+  line-height: 1.85;
+}
+
+.shenlun-workbench .shenlun-scaled-text {
+  font-size: calc(14px * var(--wb-scale, 1));
+  line-height: 1.85;
+}
+
+.shenlun-workbench .shenlun-scaled-sm {
+  font-size: calc(13px * var(--wb-scale, 1));
+  line-height: 1.7;
+}

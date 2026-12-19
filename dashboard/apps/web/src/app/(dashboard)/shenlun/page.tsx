@@ -5,21 +5,32 @@ import {
   emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
+  type LessonStatus,
 } from "@kg/db";
-import { SHENLUN_COURSE_KEY } from "@kg/tutorial/shenlun-course";
+import {
+  SHENLUN_CURRICULUM_COURSE_KEY,
+  SHENLUN_LESSONS,
+  SHENLUN_TRACKS,
+  getLessonBlueprintPriority,
+  guidedExampleQuestionId,
+  resolveCurriculumLessonStatus,
+} from "@kg/tutorial/shenlun-curriculum";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
-import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
+import {
+  ShenlunHomeView,
+  type ShenlunHomeLessonRow,
+} from "@/components/shenlun/shenlun-home-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { isActiveBlueprintGuokao } from "@/lib/shenlun-province-pref";
+import { resolveActiveExamBlueprintId } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "申论工坊 · 路线与课表",
+  title: "申论工坊 · 题型教程",
   description:
-    "白鹭小题体系 × 袁东大作文体系：4 大阶段 12 节通关路线、双栏真题工作台、武器库闪卡背诵与红笔二稿精修。",
+    "按考场题型分 7 篇 23 讲先学后练：通用底层、归纳概括、提出对策、综合分析、公文写作、申论大作文与整卷配速，直连 61 道全真题双栏工作台。",
 };
 
 export const instant = false;
@@ -54,23 +65,62 @@ export default async function ShenlunHomeRoute() {
   const { overview, courseSnapshot } = withLearningReader(
     (db) => {
       const ov = getShenlunOverviewSnapshot(db, { expectedItemCounts });
-      const snap = getCourseLearningSnapshot(db, SHENLUN_COURSE_KEY);
+      const snap = getCourseLearningSnapshot(db, SHENLUN_CURRICULUM_COURSE_KEY);
       return { overview: ov, courseSnapshot: snap };
     },
     {
       overview: emptyShenlunOverviewSnapshot(),
-      courseSnapshot: emptyCourseLearningSnapshot(SHENLUN_COURSE_KEY),
+      courseSnapshot: emptyCourseLearningSnapshot(
+        SHENLUN_CURRICULUM_COURSE_KEY,
+      ),
     },
   );
 
-  const isGuokaoBlueprint = isActiveBlueprintGuokao();
+  const activeBlueprintId = resolveActiveExamBlueprintId();
+
+  const lessonRows: ShenlunHomeLessonRow[] = SHENLUN_LESSONS.map((lesson) => {
+    const status = resolveCurriculumLessonStatus(
+      courseSnapshot.lessons,
+      lesson.slug,
+    ) as LessonStatus;
+    const bookmarked = courseSnapshot.lessons[lesson.slug]?.bookmarked ?? false;
+    const guidedState =
+      courseSnapshot.questions[guidedExampleQuestionId(lesson.slug)];
+    const guidedDone =
+      Boolean(guidedState?.currentCorrect) || status === "mastered";
+    const guidedHasDraft =
+      !guidedDone && (guidedState?.draftPayload?.trim().length ?? 0) > 0;
+    const bankDone = lesson.practiceKeys.filter(
+      (qk) => (overview.questions[qk]?.submittedCount ?? 0) > 0,
+    ).length;
+
+    return {
+      slug: lesson.slug,
+      order: lesson.order,
+      code: lesson.code,
+      trackId: lesson.trackId,
+      title: lesson.title,
+      subtitle: lesson.subtitle,
+      mantra: lesson.mantra,
+      status,
+      bookmarked,
+      guidedDone,
+      guidedHasDraft,
+      bankDone,
+      bankTotal: lesson.practiceKeys.length,
+      practiceKeys: lesson.practiceKeys,
+      priority: getLessonBlueprintPriority(lesson, activeBlueprintId),
+    };
+  });
 
   return (
     <ShenlunHomeView
       manifest={manifest}
       overview={overview}
-      courseSnapshot={courseSnapshot}
-      isGuokaoBlueprint={isGuokaoBlueprint}
+      tracks={SHENLUN_TRACKS}
+      lessonRows={lessonRows}
+      lastLessonId={courseSnapshot.lastLessonId}
+      activeBlueprintId={activeBlueprintId}
     />
   );
 }

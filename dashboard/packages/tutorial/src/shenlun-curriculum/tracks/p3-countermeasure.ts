@@ -1,0 +1,120 @@
+import { pickMethodBlock } from "../helpers.ts";
+import type { ShenlunLesson } from "../types.ts";
+
+/**
+ * 篇 03 · 提出对策题（07–08）
+ */
+export const P3_COUNTERMEASURE_LESSONS: readonly ShenlunLesson[] = [
+  {
+    slug: "sl-07-countermeasure-audit",
+    order: 7,
+    code: "07",
+    trackId: "countermeasure",
+    title: "对策题审题：何时先写问题与篇幅铁律",
+    shortTitle: "写不写问题与篇幅配比",
+    subtitle: "触发先写问题的 2 大开关 · 问题:对策 = 1:2~1:3 · 集中写 vs 一一对应",
+    durationMin: 8,
+    mantra: "对策详细问题简，形式要求别走眼；写问题只写短词，绝不展开写危害挤格子。",
+    triggerCard: {
+      summary:
+        "提出对策题最容易在审题第一步就丢 5–8 分：该写问题没写直接漏一大问，或者问题抄了半页纸导致对策写不展开。",
+      signals: [
+        "必须先写问题的 2 种开关：①题干明确写「先指出/梳理问题再提建议」或要求出现「有针对性」；②材料全是具体问题而题干完全虚指（如“针对面临的诸多问题提建议”）。除此之外一律不写问题！",
+        "篇幅铁律：写问题时「问题 : 对策 = 1 : 2 或 1 : 3」。例如 300 字题（12 行），问题压缩在 3–4 行内用小短词罗列，把 8 行留给详写对策。",
+        "排版开关：只有题干写明「分别指出问题并提出相应对策 / 一一对应」时才按问题逐条配对；常规要求则「先集中简写问题，再集中详写对策」。",
+      ],
+      redLines: [
+        "写问题时切忌大段展开写“原因”和“危害”，只写「主语+病症短词」。",
+        "忘记看「身份限定」：基层岗位绝不能提“修订国家法律/划拨省级财政十亿元”等越权对策。",
+      ],
+    },
+    teachBlocks: [
+      {
+        id: "sl07-decision-table",
+        type: "table",
+        title: "一、对策题审题四大开关速查表",
+        columns: ["题干 / 要求信号", "是否写问题", "排版方式", "篇幅配比"],
+        rows: [
+          ["明确要求「梳理问题并提出对策」", "必写", "先简问题、后详对策（或按要求一一对应）", "问题 1 : 对策 2–3"],
+          ["作答要求出现「有针对性」", "必写", "先用 2–3 行小词集齐痛点，再分条详写对策", "问题 ≤ 1/3 篇幅"],
+          ["题干虚指「针对材料反映的诸多问题提建议」", "必写", "先 2–3 行提炼具体问题，再集中写对策", "问题 ≤ 1/3 篇幅"],
+          ["题干已明确具体问题且无「针对性」", "不写问题", "100% 字数直接分条写对策（前置词+具体抓手）", "对策 100%"],
+        ],
+      },
+      {
+        id: "sl07-identity",
+        type: "callout",
+        tone: "warning",
+        title: "二、别踩「身份越权」与「对策不可行」红线",
+        points: [
+          "先圈定「拟出台意见的主体」：省/市政府可提规划、立法、财政扶持、行业标准；乡镇/社区/基层单位则落到摸排走访、协商议事、向上反映争取支持、宣传引导。",
+          "可行性检验：每条对策都要回答「谁来做 + 用什么具体抓手做」，绝不停留在“加强重视、加大力度”的空话层面。",
+        ],
+      },
+      pickMethodBlock("m15-anatomy-q2", "三、快速切片示意：广东 Q2「问题 + 对策」如何控篇幅不写虚"),
+    ],
+    guidedExample: {
+      questionKey: "guangdong-shishi-2026/q2",
+      kind: "small",
+      focusNote:
+        "重点带练 2026 广东省市 Q2「S 市零碳园区建设的问题梳理与对策建议」：看如何用 1:2 黄金篇幅，3–4 行扫清全部问题、8 行写透针对性对策。",
+      writeTaskTitle: "亲手写出 2026 广东省市 Q2「问题简 + 对策详」全稿",
+      writeTaskPrompt:
+        "按「问题 : 对策 ≈ 1 : 2」在 300 字内完成作答：先用短词罗列零碳园区全部痛点，再分条提出带具体抓手的可行对策，确保每个问题都有对策核销。",
+      writeTargetChars: 300,
+      writePlaceholder: "一、存在问题：……\n二、对策建议：\n1. ……",
+    },
+    practiceKeys: ["guangdong-shishi-2024/q2", "guangdong-xianzhen-2025/q2"],
+    linkedArsenalIds: ["bl-m-06", "phrase-conv-gd-16"],
+    cheatsheetTabId: "audit-reading",
+    highFreqFor: ["guangdong", "guokao"],
+    errorCauses: ["audit-drift", "word-overflow"],
+    sourceNote: "融合对策题审题四开关、篇幅配比铁律与 2026 广东省市 Q2 全步带练。",
+  },
+  {
+    slug: "sl-08-countermeasure-craft",
+    order: 8,
+    code: "08",
+    trackId: "countermeasure",
+    title: "直接摘抄与「围点打援」反推实操",
+    shortTitle: "直接摘抄与围点打援",
+    subtitle: "材料原对策照抄 · 问题周边细节丰满反推 · 交卷前问题-对策连连看",
+    durationMin: 10,
+    mantra: "材料已给无需疑，围点打援不冒险；一问一策连连看，空洞口号绝不写。",
+    triggerCard: {
+      summary:
+        "对策题绝不是“自己拍脑袋想办法”：80% 的得分对策都藏在材料里（专家/群众原话、他地经验、问题周边细节），反推只是补齐最后一块拼图。",
+      signals: [
+        "来源 ① 直接摘抄（最高优先级）：专家建议、政策研究室观点、群众吐槽“要是能像XX那样就好了”——材料已给，无需怀疑直接提炼！",
+        "来源 ② 围点打援反推：遇到材料只给问题没给现成对策时，绝不只写“加强监管”四字空话，而是去扫问题段周边的具体做法/他地经验来丰满抓手。",
+        "来源 ③ 交卷前「连连看核销」：把草稿里列出的每一个问题，与你的对策逐一连线核对，确保没有哪个问题成了“漏网之鱼”。",
+      ],
+      redLines: [
+        "只写抽象反推（如「加强保护、完善制度」），漏抄材料里现成的具体技术规范、资金机制与他地成熟经验。",
+        "照搬他地成功经验时生搬硬套外地专名，未结合本地痛点转化为可执行方案。",
+      ],
+    },
+    teachBlocks: [
+      pickMethodBlock("m09-table", "一、对策三大来源优先级与落地改写"),
+      pickMethodBlock("m09-compare", "二、高分分水岭：空泛套话对策 vs 围点打援实策"),
+      pickMethodBlock("m09-anatomy", "三、快速切片示意：从「人物一句话反馈」里挖出落地对策"),
+    ],
+    guidedExample: {
+      questionKey: "guangdong-xianzhen-2026/q2",
+      kind: "small",
+      focusNote:
+        "带练 2026 广东县镇 Q2「S 市古树名木保护的问题与对策建议」：看如何从“保护性破坏”“应急审批慢”周边细节里围点打援写出硬核实策。",
+      writeTaskTitle: "亲手写出 2026 广东县镇 Q2 完整答案",
+      writeTaskPrompt:
+        "对照第 2–3 步拆出的痛点与围点打援抓手，在 300 字内完整写出问题与可核对的落地建议（做一遍问题-对策连连看，杜绝空洞口号）。",
+      writeTargetChars: 300,
+      writePlaceholder: "一、存在问题：……\n二、对策建议：\n1. ……",
+    },
+    practiceKeys: ["guangdong-shishi-2025/q2", "guangdong-shishi-2024/q2"],
+    linkedArsenalIds: ["bl-m-06", "phrase-conv-gd-09", "phrase-conv-gd-04"],
+    cheatsheetTabId: "audit-reading",
+    highFreqFor: ["guangdong", "guokao"],
+    errorCauses: ["material-miss", "grouping-weak"],
+    sourceNote: "融合对策三来源优先级、围点打援连连看法与 2026 广东县镇 Q2 带练。",
+  },
+];

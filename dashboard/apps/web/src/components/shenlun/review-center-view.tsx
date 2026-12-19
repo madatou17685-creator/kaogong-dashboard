@@ -44,28 +44,28 @@ export const SHENLUN_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
   Record<ShenlunUnifiedErrorCause, { label: string; href: string }>
 > = {
   "audit-drift": {
-    label: "复训白鹭审题四要素与行数预判（第 01 节）",
-    href: "/shenlun/course/c01-audit-and-line-predict",
+    label: "复训第 01 讲 · 审题四要素与字数句数预判",
+    href: "/shenlun/learn/sl-01-audit-elements",
   },
   "material-miss": {
-    label: "回练白鹭信号词与逻辑阅读（第 02 节）",
-    href: "/shenlun/course/c02-keyword-logic-reading",
+    label: "回练第 02 讲 · 信号词与逻辑速读（采点不漏）",
+    href: "/shenlun/learn/sl-02-reading-signals",
   },
   "process-as-result": {
-    label: "复训就近合并与前置提炼规范化（第 03 节）",
-    href: "/shenlun/course/c03-grouping-and-frontload",
+    label: "复训第 04 讲 · 单一要素概括（防做法充成效）",
+    href: "/shenlun/learn/sl-04-summary-single",
   },
   "grouping-weak": {
-    label: "复训就近合并与前置提炼（第 03 节）",
-    href: "/shenlun/course/c03-grouping-and-frontload",
+    label: "复训第 03 讲 · 规范转化、就近合并与四刀压字",
+    href: "/shenlun/learn/sl-03-refine-compress",
   },
   "word-overflow": {
     label: "去做大白话转规范词极限压字微训",
     href: "/shenlun/drills?tab=compress",
   },
   "format-defect": {
-    label: "复训应用文分段五把钥匙与格式红线（第 06 节）",
-    href: "/shenlun/course/c06-gongwen-five-keys",
+    label: "复训第 12 讲 · 公文标题三法与四点格式红线",
+    href: "/shenlun/learn/sl-12-gongwen-format",
   },
 };
 

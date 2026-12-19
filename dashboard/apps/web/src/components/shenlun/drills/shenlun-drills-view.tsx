@@ -10,7 +10,9 @@ import {
   ChevronRight,
   Clock3,
   Eye,
+  FileCheck2,
   Flame,
+  Highlighter,
   PenTool,
   RotateCcw,
   Sparkles,
@@ -29,6 +31,12 @@ import {
   SHENLUN_COMPRESSION_DRILLS,
 } from "@kg/tutorial/shenlun-course";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
+import {
+  GONGWEN_FORMAT_DRILL_COUNT,
+  GongwenFormatDrillPanel,
+  PointHuntDrillPanel,
+  type PointHuntDrillQuestion,
+} from "@/components/shenlun/drills/shenlun-extra-drills";
 import { predictBailuAudit } from "@/lib/shenlun-bailu-engine";
 import {
   isShenlunShortReviewTitle,
@@ -36,7 +44,13 @@ import {
 } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 
-type DrillTab = "essay-outline" | "audit-speed" | "compress" | "bad-essay";
+export type DrillTab =
+  | "audit-speed"
+  | "point-hunt"
+  | "compress"
+  | "gongwen-format"
+  | "essay-outline"
+  | "bad-essay";
 
 const ROLE_CHIP_STYLE: Record<ShenlunEssayRoleKey, string> = {
   topic: "bg-riso-butter text-riso-ink border-line-strong font-bold",
@@ -68,10 +82,12 @@ export interface AuditDrillQuestion {
 
 export function ShenlunDrillsView({
   auditQuestions,
+  pointHuntItems = [],
   initialDoneIds = [],
-  initialTab = "essay-outline",
+  initialTab = "audit-speed",
 }: {
   auditQuestions: readonly AuditDrillQuestion[];
+  pointHuntItems?: readonly PointHuntDrillQuestion[];
   initialDoneIds?: readonly string[];
   initialTab?: DrillTab;
 }) {
@@ -181,41 +197,43 @@ export function ShenlunDrillsView({
   const [badRevealed, setBadRevealed] = useState(false);
 
   const totalDrills =
-    SHENLUN_ESSAY_DRILLS.length +
     auditQuestions.length +
+    pointHuntItems.length +
     SHENLUN_COMPRESSION_DRILLS.length +
+    GONGWEN_FORMAT_DRILL_COUNT +
+    SHENLUN_ESSAY_DRILLS.length +
     BAILU_DIAGNOSTIC_BAD_ESSAYS.length;
 
   return (
     <ShenlunPage
-      active="practice"
+      active="drills"
       eyebrow="学习 / 申论工坊 / 专项微训"
-      title="专项刻意微训练场"
-      description="把听懂的「白鹭小题口诀 + 袁东大作文骨架」拆成 3–10 分钟原子训练：大作文破题分论点、30 秒审题秒判、极限压字与病文找茬，练出考场条件反射。"
-      catalog={`已完成 ${doneIds.length} / ${totalDrills} 项微训练`}
+      title="申论 6 大专项微训场"
+      description="按考场题型高频动作拆成 3–10 分钟碎片速刷：30 秒审题秒判、材料找点剔噪、大白话压字、公文格式排雷、大作文立意与病文找茬。"
+      catalog={`已完成 ${doneIds.length} / ${totalDrills} 项专项微训`}
       actions={
         <Link
-          href="/shenlun/practice"
+          href="/shenlun"
           className="riso-tool tap-control inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
         >
-          返回全真题工坊
+          回题型教程
           <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       }
     >
-      {/* 4 大专项模式切换 */}
+      {/* 6 大专项模式切换 */}
       <section className="riso-sheet flex flex-wrap gap-1.5 p-2">
         {(
           [
             {
-              id: "essay-outline" as const,
-              label: `大作文 10 分钟立意快训 (${SHENLUN_ESSAY_DRILLS.length})`,
-              icon: Target,
+              id: "audit-speed" as const,
+              label: `30 秒审题秒判 (${auditQuestions.length})`,
+              icon: Clock3,
             },
             {
-              id: "audit-speed" as const,
-              label: `白鹭 30 秒审题秒判 (${auditQuestions.length})`,
-              icon: Clock3,
+              id: "point-hunt" as const,
+              label: `材料找点剔噪 (${pointHuntItems.length})`,
+              icon: Highlighter,
             },
             {
               id: "compress" as const,
@@ -223,8 +241,18 @@ export function ShenlunDrillsView({
               icon: PenTool,
             },
             {
+              id: "gongwen-format" as const,
+              label: `公文格式排雷 (${GONGWEN_FORMAT_DRILL_COUNT})`,
+              icon: FileCheck2,
+            },
+            {
+              id: "essay-outline" as const,
+              label: `大作文 10 分钟立意 (${SHENLUN_ESSAY_DRILLS.length})`,
+              icon: Target,
+            },
+            {
               id: "bad-essay" as const,
-              label: `白鹭 DAY51 病文找茬 (${BAILU_DIAGNOSTIC_BAD_ESSAYS.length})`,
+              label: `大作文病文找茬 (${BAILU_DIAGNOSTIC_BAD_ESSAYS.length})`,
               icon: Flame,
             },
           ] as const
@@ -249,6 +277,20 @@ export function ShenlunDrillsView({
           );
         })}
       </section>
+
+      {/* 新增模式 A：材料找点剔噪（44 题句级模型驱动） */}
+      {tab === "point-hunt" ? (
+        <PointHuntDrillPanel
+          items={pointHuntItems}
+          doneSet={doneSet}
+          onMarkDone={markDone}
+        />
+      ) : null}
+
+      {/* 新增模式 B：公文格式排雷 */}
+      {tab === "gongwen-format" ? (
+        <GongwenFormatDrillPanel doneSet={doneSet} onMarkDone={markDone} />
+      ) : null}
 
       {/* 模式 1：大作文 10 分钟破题立意 + 分论点快训 */}
       {tab === "essay-outline" ? (
@@ -644,7 +686,7 @@ export function ShenlunDrillsView({
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <p className="text-xs font-bold text-ink">
-                1. 秒判白鹭母题类型：
+                1. 秒判母题类型：
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {["归纳概括", "综合分析", "提出对策", "公文写作", "浙江短评"].map(
@@ -704,7 +746,7 @@ export function ShenlunDrillsView({
               }}
               className="riso-pill tap-control bg-riso-butter px-5 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
             >
-              核对白鹭审题标准
+              核对审题标准
             </button>
           </div>
 
@@ -734,7 +776,7 @@ export function ShenlunDrillsView({
                 </span>
               </div>
               <p className="text-ink">
-                <strong className="text-mark">本型白鹭口诀：</strong>
+                <strong className="text-mark">本题型口诀：</strong>
                 {auditPrediction.mantra}
               </p>
               {auditPrediction.anomalyNote ? (

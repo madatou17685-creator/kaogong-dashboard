@@ -1,29 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowRight,
+  Bookmark,
   BookOpen,
   CheckCircle2,
   Circle,
-  Clock3,
-  FileEdit,
+  CircleDot,
+  Flame,
+  Layers,
   Sparkles,
 } from "lucide-react";
+import type { LessonStatus, ShenlunOverviewSnapshot } from "@kg/db";
 import type { ShenlunBankManifest } from "@kg/tutorial";
-import type { CourseLearningSnapshot, ShenlunOverviewSnapshot } from "@kg/db";
-import {
-  SHENLUN_COURSE_LESSONS,
-  SHENLUN_COURSE_STAGES,
-  getLessonsForStage,
-  resolveShenlunLessonStatus,
-} from "@kg/tutorial/shenlun-course";
-import { SHENLUN_ARSENAL_CARDS } from "@kg/tutorial/shenlun-arsenal";
-import { shenlunPaperProvinceDisplay } from "@/lib/shenlun2-types";
+import type {
+  ShenlunExamBlueprint,
+  ShenlunTrack,
+  ShenlunTrackId,
+} from "@kg/tutorial/shenlun-curriculum";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { Progress } from "@/components/ui/progress";
+import { shenlunPaperProvinceDisplay } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
+
+type HomeViewMode = "tracks" | "unmastered" | "pending-bank" | "high-freq";
+
+export interface ShenlunHomeLessonRow {
+  slug: string;
+  order: number;
+  code: string;
+  trackId: ShenlunTrackId;
+  title: string;
+  subtitle: string;
+  mantra: string;
+  status: LessonStatus;
+  bookmarked: boolean;
+  guidedDone: boolean;
+  guidedHasDraft: boolean;
+  bankDone: number;
+  bankTotal: number;
+  practiceKeys: readonly string[];
+  priority: "core" | "high-freq" | "extended";
+}
+
+const BLUEPRINT_LABEL: Record<ShenlunExamBlueprint, string> = {
+  guokao: "国考（地市/执法）",
+  "jiangsu-a": "江苏 A 类",
+  "zhejiang-a": "浙江 A 类",
+  guangdong: "广东省考",
+};
 
 function questionHref(
   paperId: string,
@@ -38,82 +65,100 @@ function questionHref(
   return `/shenlun/q/${paperId}/${qid}${qs ? `?${qs}` : ""}`;
 }
 
-function readStringArrayPref(raw: unknown): string[] {
-  if (Array.isArray(raw)) {
-    return raw.filter((x): x is string => typeof x === "string");
+function StatusBadge({ status }: { status: LessonStatus }) {
+  if (status === "mastered") {
+    return (
+      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
+        <CheckCircle2 className="size-3 shrink-0" aria-hidden />
+        已过关
+      </span>
+    );
   }
-  return [];
-}
-
-function masterBadgeClass(master: "白鹭" | "袁东" | "双师融合"): string {
-  if (master === "白鹭") return "bg-mark/12 text-mark border-mark/30";
-  if (master === "袁东") return "bg-accent/12 text-accent border-accent/30";
-  return "bg-riso-butter/60 text-riso-ink border-line-strong/30";
+  if (status === "methods_read") {
+    return (
+      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
+        <CircleDot className="size-3 shrink-0" aria-hidden />
+        已学方法
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line bg-surface-2 px-2 py-0.5 text-2xs font-medium text-subtle">
+      <Circle className="size-3 shrink-0" aria-hidden />
+      未开始
+    </span>
+  );
 }
 
 export function ShenlunHomeView({
   manifest,
   overview,
-  courseSnapshot,
-  isGuokaoBlueprint = false,
+  tracks,
+  lessonRows,
+  lastLessonId = null,
+  activeBlueprintId = null,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
-  courseSnapshot: CourseLearningSnapshot;
-  isGuokaoBlueprint?: boolean;
+  tracks: readonly ShenlunTrack[];
+  lessonRows: readonly ShenlunHomeLessonRow[];
+  lastLessonId?: string | null;
+  activeBlueprintId?: ShenlunExamBlueprint | null;
 }) {
-  const masteredLessonSlugs = useMemo(() => {
-    const set = new Set<string>();
-    for (const lesson of SHENLUN_COURSE_LESSONS) {
-      if (resolveShenlunLessonStatus(courseSnapshot.lessons, lesson.slug) === "mastered") {
-        set.add(lesson.slug);
-      }
-    }
-    return set;
-  }, [courseSnapshot.lessons]);
+  const [selectedTrack, setSelectedTrack] = useState<ShenlunTrackId | "all">(
+    "all",
+  );
+  const [viewMode, setViewMode] = useState<HomeViewMode>("tracks");
 
-  const readLessonSlugs = useMemo(() => {
-    const set = new Set<string>();
-    for (const lesson of SHENLUN_COURSE_LESSONS) {
-      const st = resolveShenlunLessonStatus(courseSnapshot.lessons, lesson.slug);
-      if (st === "methods_read" || st === "mastered") {
-        set.add(lesson.slug);
-      }
-    }
-    return set;
-  }, [courseSnapshot.lessons]);
-
-  const nextLesson = useMemo(() => {
-    return (
-      SHENLUN_COURSE_LESSONS.find((l) => !masteredLessonSlugs.has(l.slug)) ??
-      SHENLUN_COURSE_LESSONS[0]!
-    );
-  }, [masteredLessonSlugs]);
-
-  const answeredCount = useMemo(
-    () =>
-      manifest.questions.filter(
-        (q) => (overview.questions[q.questionKey]?.submittedCount ?? 0) > 0,
-      ).length,
-    [manifest.questions, overview.questions],
+  const rowBySlug = useMemo(
+    () => new Map(lessonRows.map((r) => [r.slug, r])),
+    [lessonRows],
   );
 
-  const revisedCount = useMemo(
-    () =>
-      manifest.questions.filter(
-        (q) => (overview.questions[q.questionKey]?.revisionCount ?? 0) > 0,
-      ).length,
-    [manifest.questions, overview.questions],
-  );
-
-  const masteredArsenalCount = useMemo(() => {
-    const builtInIds = new Set(SHENLUN_ARSENAL_CARDS.map((c) => c.id));
-    return readStringArrayPref(overview.prefs.arsenal_mastered).filter((id) =>
-      builtInIds.has(id),
+  const stats = useMemo(() => {
+    const mastered = lessonRows.filter((r) => r.status === "mastered").length;
+    const methodsRead = lessonRows.filter(
+      (r) => r.status === "methods_read",
     ).length;
-  }, [overview.prefs.arsenal_mastered]);
+    const guidedCompleted = lessonRows.filter((r) => r.guidedDone).length;
+    const guidedDrafting = lessonRows.filter((r) => r.guidedHasDraft).length;
+    const answeredBank = manifest.questions.filter(
+      (q) => (overview.questions[q.questionKey]?.submittedCount ?? 0) > 0,
+    ).length;
+    const revisedBank = manifest.questions.filter(
+      (q) => (overview.questions[q.questionKey]?.revisionCount ?? 0) > 0,
+    ).length;
+    return {
+      mastered,
+      methodsRead,
+      guidedCompleted,
+      guidedDrafting,
+      answeredBank,
+      revisedBank,
+    };
+  }, [lessonRows, manifest.questions, overview.questions]);
 
-  // 今日唯一主焦点：1. 待 10 秒快评 → 2. 待二稿精修 → 3. 有效未完草稿(>=10字) → 4. 路线下一节 → 5. 推荐新题
+  const bankCountByFilter = useMemo(() => {
+    const map: Record<string, number> = { all: manifest.questions.length };
+    for (const q of manifest.questions) {
+      map[q.questionType] = (map[q.questionType] ?? 0) + 1;
+    }
+    return map;
+  }, [manifest.questions]);
+
+  const nextLessonRow = useMemo(() => {
+    if (
+      lastLessonId &&
+      rowBySlug.has(lastLessonId) &&
+      rowBySlug.get(lastLessonId)!.status !== "mastered"
+    ) {
+      return rowBySlug.get(lastLessonId)!;
+    }
+    return (
+      lessonRows.find((r) => r.status !== "mastered") ?? lessonRows[0]!
+    );
+  }, [lastLessonId, lessonRows, rowBySlug]);
+
   const primaryFocus = useMemo(() => {
     const reviewing = manifest.questions
       .filter((q) => overview.questions[q.questionKey]?.stage === "reviewing")
@@ -127,19 +172,11 @@ export function ShenlunHomeView({
             0),
       )[0];
     if (reviewing) {
-      const p = overview.questions[reviewing.questionKey];
-      const totalItems =
-        reviewing.pointIds.length > 0
-          ? reviewing.pointIds.length
-          : reviewing.criterionIds.length;
-      const doneItems = p?.reviewedItemCount ?? 0;
-      const progressHint =
-        totalItems > 0 ? `（已评 ${doneItems}/${totalItems} 项）` : "";
       return {
-        badge: `优先 · 10 秒快评${progressHint}`,
+        badge: "优先 · 10 秒逐点快评",
         title: `${reviewing.year} ${shenlunPaperProvinceDisplay(reviewing.province, reviewing.paperId)} · ${reviewing.title}`,
         detail:
-          "刚交完答卷趁记忆最清晰完成逐点快评，标记漏点与错因后自动生成红笔二稿任务。",
+          "刚交完答卷趁记忆最清晰完成逐点快评，标出漏点与错因后自动生成红笔二稿精修任务。",
         href: questionHref(reviewing.paperId, reviewing.questionKey, {
           stage: "review",
           returnTo: "/shenlun",
@@ -161,7 +198,8 @@ export function ShenlunHomeView({
       return {
         badge: "优先 · 红笔二稿精修",
         title: `${needsRev.year} ${shenlunPaperProvinceDisplay(needsRev.province, needsRev.paperId)} · ${needsRev.title}`,
-        detail: "写 10 道新题不如改透 1 道旧题。进入红笔二稿补齐漏点并查看逐字 Diff。",
+        detail:
+          "写 10 道新题不如改透 1 道旧题。进入红笔二稿挤掉水分补齐漏点，查看逐字 Diff 成长。",
         href: questionHref(needsRev.paperId, needsRev.questionKey, {
           stage: "revise",
           returnTo: "/shenlun",
@@ -185,7 +223,7 @@ export function ShenlunHomeView({
         badge: "继续未完草稿",
         title: `${drafting.year} ${shenlunPaperProvinceDisplay(drafting.province, drafting.paperId)} · ${drafting.title}`,
         detail:
-          "上次在本题留有草稿，直接回到双栏工作台写完，随后进入 10 秒快评与红笔二稿。",
+          "上次在本题留有草稿，直接回到双栏工作台写完，随后进入 10 秒快评与红笔二稿闭环。",
         href: questionHref(drafting.paperId, drafting.questionKey, {
           returnTo: "/shenlun",
         }),
@@ -193,57 +231,90 @@ export function ShenlunHomeView({
       };
     }
 
-    if (masteredLessonSlugs.size < SHENLUN_COURSE_LESSONS.length) {
+    if (stats.mastered < lessonRows.length && nextLessonRow) {
+      const track = tracks.find((t) => t.id === nextLessonRow.trackId);
+      const goPractice = nextLessonRow.status === "methods_read";
       return {
-        badge: `路线第 ${String(nextLesson.order).padStart(2, "0")} 节 · ${nextLesson.master}`,
-        title: nextLesson.title,
-        detail: nextLesson.mantra,
-        href: `/shenlun/course/${nextLesson.slug}`,
-        cta: "开始本节三步精学",
-      };
-    }
-
-    const fresh = [...manifest.questions]
-      .filter((q) => !overview.questions[q.questionKey])
-      .sort((a, b) => b.year - a.year || a.ordinal - b.ordinal)[0];
-    if (fresh) {
-      return {
-        badge: "真题实战推进",
-        title: `${fresh.year} ${shenlunPaperProvinceDisplay(fresh.province, fresh.paperId)} · ${fresh.title}`,
-        detail: "12 节路线已全部掌握，进入双栏工作台检验白鹭小题 / 袁东大作文闭环。",
-        href: questionHref(fresh.paperId, fresh.questionKey, {
-          returnTo: "/shenlun",
-        }),
-        cta: "进入工作台",
+        badge: `${track?.ordinal ?? "题型教程"} · 第 ${nextLessonRow.code} 讲`,
+        title: nextLessonRow.title,
+        detail: nextLessonRow.mantra,
+        href: goPractice
+          ? `/shenlun/learn/${nextLessonRow.slug}?tab=practice`
+          : `/shenlun/learn/${nextLessonRow.slug}`,
+        cta: goPractice ? "进入完整例题带练" : "开始本讲先学后练",
       };
     }
 
     return {
-      badge: "全库冲刺",
-      title: "挑一套完整真卷做 150 分钟考场模考",
-      detail: "模考期间自动锁定方法辅助与武器库，交卷统一解锁 10 秒快评与二稿 Diff。",
+      badge: "全课过关 · 考场冲刺",
+      title: "挑一套完整真卷做 150 / 180 分钟考场模考",
+      detail:
+        "23 讲题型教程已全部过关，进入全真模考检验整卷配速与红笔二稿提分闭环。",
       href: "/shenlun/practice?view=papers",
-      cta: "前往真题工坊",
+      cta: "前往整卷模考",
     };
-  }, [manifest.questions, masteredLessonSlugs.size, nextLesson, overview.questions]);
+  }, [
+    lessonRows.length,
+    manifest.questions,
+    nextLessonRow,
+    overview.questions,
+    stats.mastered,
+    tracks,
+  ]);
 
-  const coursePct = Math.round(
-    (masteredLessonSlugs.size / SHENLUN_COURSE_LESSONS.length) * 100,
+  const selectedTrackMeta = useMemo(
+    () =>
+      selectedTrack === "all"
+        ? null
+        : (tracks.find((t) => t.id === selectedTrack) ?? null),
+    [selectedTrack, tracks],
   );
+
+  const scopedRows = useMemo(() => {
+    if (selectedTrack === "all") return lessonRows;
+    return lessonRows.filter((r) => r.trackId === selectedTrack);
+  }, [lessonRows, selectedTrack]);
+
+  const filteredList = useMemo(() => {
+    if (viewMode === "unmastered") {
+      return scopedRows.filter((r) => r.status !== "mastered");
+    }
+    if (viewMode === "pending-bank") {
+      return scopedRows.filter((r) => r.bankDone < r.bankTotal);
+    }
+    if (viewMode === "high-freq") {
+      return [...scopedRows].sort((a, b) => {
+        const rank = (p: typeof a.priority) =>
+          p === "high-freq" ? 0 : p === "core" ? 1 : 2;
+        return rank(a.priority) - rank(b.priority) || a.order - b.order;
+      });
+    }
+    return scopedRows;
+  }, [scopedRows, viewMode]);
+
+  const visibleTracks = useMemo(() => {
+    if (selectedTrack === "all") return tracks;
+    return tracks.filter((t) => t.id === selectedTrack);
+  }, [selectedTrack, tracks]);
+
+  const coursePct =
+    lessonRows.length > 0
+      ? Math.round((stats.mastered / lessonRows.length) * 100)
+      : 0;
 
   return (
     <ShenlunPage
       active="home"
       eyebrow="学习 / 申论工坊"
-      title="申论工坊"
-      description="白鹭小题体系 × 袁东大作文体系：先学心法与国考经典拆解，再入双栏实战工作台，最后 10 秒快评与红笔二稿闭环。"
+      title="申论题型精学工作台"
+      description="按考场题型分 7 篇 23 讲手把手精学：每讲先学 30 秒识别卡与核心方法，再跟做 1 道完整真题 4 步例题带练，最后直连 61 道全真题双栏实战。"
       catalog={
-        isGuokaoBlueprint
-          ? "当前主考国考 · 课内精选国考/联考经典题 + 61 道江浙粤全真题"
-          : `12 节双师路线 · ${manifest.counts.questions} 道全真题 · ${SHENLUN_ARSENAL_CARDS.length} 张武器卡`
+        activeBlueprintId
+          ? `当前蓝图：${BLUEPRINT_LABEL[activeBlueprintId]} · 7 篇 ${lessonRows.length} 讲 · ${lessonRows.length} 道完整带练 · ${manifest.counts.questions} 道全真题`
+          : `7 篇 ${lessonRows.length} 讲 · ${lessonRows.length} 道完整带练 · ${manifest.counts.questions} 道全真题`
       }
     >
-      {/* 1. 唯一主焦点卡（外稳内静：全页仅此一处强 Risograph 卡片） */}
+      {/* 1. 今日主焦点卡 */}
       <section className="riso-card-active p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
@@ -251,14 +322,16 @@ export function ShenlunHomeView({
               <span className="inline-flex items-center rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
                 {primaryFocus.badge}
               </span>
-              <span className="text-2xs text-muted">今日聚焦</span>
+              <span className="text-2xs text-today-muted">今日处方</span>
             </div>
-            <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+            <h2 className="font-display text-xl font-bold tracking-tight text-today-ink sm:text-2xl">
               {primaryFocus.title}
             </h2>
-            <p className="text-sm leading-6 text-muted">{primaryFocus.detail}</p>
+            <p className="text-sm leading-6 text-today-muted">
+              {primaryFocus.detail}
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             <Link
               href={primaryFocus.href}
               className="riso-pill tap-control inline-flex min-h-11 items-center gap-2 bg-riso-butter px-5 py-2.5 text-xs font-bold text-riso-ink transition-colors hover:bg-riso-coral"
@@ -268,218 +341,402 @@ export function ShenlunHomeView({
             </Link>
             <Link
               href="/shenlun/drills"
-              className="tap-control inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
             >
-              <FileEdit className="size-3.5" aria-hidden />
-              专项微训场
-            </Link>
-            <Link
-              href="/shenlun/practice"
-              className="tap-control inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
-            >
-              <BookOpen className="size-3.5" aria-hidden />
-              去真题工坊
-            </Link>
-            <Link
-              href="/shenlun/arsenal?mode=flashcard"
-              className="tap-control inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
-            >
-              <Sparkles className="size-3.5" aria-hidden />
-              武器库闪卡
+              <Flame className="size-3.5" aria-hidden />
+              专项快训
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 2. 轻量学习进度条（静谧细线纸卡，不做重框堆砌） */}
+      {/* 2. 四格学习账本 */}
       <section className="riso-sheet grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-2xs text-subtle">
-            <span>双师路线掌握</span>
-            <span className="num font-mono font-semibold text-ink">
-              {masteredLessonSlugs.size} / {SHENLUN_COURSE_LESSONS.length} 节
+            <span>题型课节过关</span>
+            <span className="num font-mono font-bold text-ink">
+              {stats.mastered} / {lessonRows.length} 讲
             </span>
           </div>
           <Progress value={coursePct} />
           <p className="text-2xs text-muted">
-            已读 {readLessonSlugs.size} 节 · 可自由跳转任意关卡
+            已学方法 {stats.methodsRead} 讲 · 完成完整例题带练即自动过关
           </p>
         </div>
 
         <Link
+          href={`/shenlun/learn/${nextLessonRow.slug}?tab=practice`}
+          className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
+        >
+          <span className="text-2xs text-subtle">完整例题带练</span>
+          <div className="flex items-baseline gap-1.5">
+            <span className="num font-display text-2xl font-bold text-ink">
+              {stats.guidedCompleted}
+            </span>
+            <span className="num text-xs text-muted">
+              / {lessonRows.length} 题
+            </span>
+          </div>
+          <p className="text-2xs text-muted group-hover:text-ink">
+            {stats.guidedDrafting > 0
+              ? `另有 ${stats.guidedDrafting} 题留有带练草稿`
+              : "4 步手把手带写 · 写完即过关"}
+          </p>
+        </Link>
+
+        <Link
           href="/shenlun/practice?view=questions"
-          className="group space-y-1 rounded-control p-1 -m-1 transition-colors hover:bg-surface-2"
+          className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">全真题实战</span>
           <div className="flex items-baseline gap-1.5">
             <span className="num font-display text-2xl font-bold text-ink">
-              {answeredCount}
+              {stats.answeredBank}
             </span>
             <span className="num text-xs text-muted">
               / {manifest.counts.questions} 题
             </span>
           </div>
           <p className="text-2xs text-muted group-hover:text-ink">
-            覆盖江苏 A · 浙江 A · 广东全量真题
+            江苏 A · 浙江 A · 广东全量双栏实战
           </p>
         </Link>
 
         <Link
           href="/shenlun/review"
-          className="group space-y-1 rounded-control p-1 -m-1 transition-colors hover:bg-surface-2"
+          className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">红笔二稿精修</span>
           <div className="flex items-baseline gap-1.5">
             <span className="num font-display text-2xl font-bold text-ink">
-              {revisedCount}
+              {stats.revisedBank}
             </span>
             <span className="text-xs text-muted">题已改透</span>
           </div>
           <p className="text-2xs text-muted group-hover:text-ink">
             {overview.pendingReviewQuestionKeys.length > 0
-              ? `另有 ${overview.pendingReviewQuestionKeys.length} 题可做 10 秒快评`
-              : "查看一稿 vs 二稿 Diff 成长档案"}
-          </p>
-        </Link>
-
-        <Link
-          href="/shenlun/arsenal"
-          className="group space-y-1 rounded-control p-1 -m-1 transition-colors hover:bg-surface-2"
-        >
-          <span className="text-2xs text-subtle">武器库掌握</span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="num font-display text-2xl font-bold text-ink">
-              {masteredArsenalCount}
-            </span>
-            <span className="num text-xs text-muted">
-              / {SHENLUN_ARSENAL_CARDS.length} 张
-            </span>
-          </div>
-          <p className="text-2xs text-muted group-hover:text-ink">
-            白鹭口诀 · 袁东句库 · 10哲理10效应
+              ? `另有 ${overview.pendingReviewQuestionKeys.length} 题待 10 秒快评`
+              : "查看一稿 vs 二稿 Diff 档案"}
           </p>
         </Link>
       </section>
 
-      {/* 3. 4 大阶段 · 12 节双师融合通关路线 */}
-      <div className="space-y-8">
-        {SHENLUN_COURSE_STAGES.map((stage) => {
-          const lessons = getLessonsForStage(stage.id);
-          const stageDone = lessons.filter((l) =>
-            masteredLessonSlugs.has(l.slug),
-          ).length;
+      {/* 3. 7 大题型直达胶囊 */}
+      <section
+        data-shenlun-track-filter
+        aria-label="按申论题型筛选"
+        className="riso-card-sm space-y-3 p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-2xs font-semibold uppercase tracking-wide text-subtle">
+            按题型模块直达（7 篇 · {lessonRows.length} 讲）
+          </span>
+          {selectedTrackMeta ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/shenlun/drills?tab=${selectedTrackMeta.drillTab}`}
+                className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-mint hover:text-riso-ink"
+              >
+                <Sparkles className="size-3" aria-hidden />
+                {selectedTrackMeta.shortLabel}微训
+              </Link>
+              <Link
+                href={
+                  selectedTrackMeta.practiceTypeFilter === "all"
+                    ? "/shenlun/practice?view=questions"
+                    : `/shenlun/practice?view=questions&type=${encodeURIComponent(selectedTrackMeta.practiceTypeFilter)}`
+                }
+                className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-coral px-3 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-butter"
+              >
+                只刷「{selectedTrackMeta.shortLabel}」真题（
+                {bankCountByFilter[selectedTrackMeta.practiceTypeFilter] ??
+                  manifest.counts.questions}{" "}
+                题）
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+            </div>
+          ) : null}
+        </div>
 
-          return (
-            <section key={stage.id} className="space-y-3.5">
-              <header className="flex flex-wrap items-end justify-between gap-2 border-b border-line pb-2.5">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-2xs">
-                    <span className="font-mono font-semibold uppercase tracking-wider text-mark">
-                      {stage.ordinal}
-                    </span>
-                    <span
-                      className={cn(
-                        "rounded-full border px-2 py-0.5 font-medium",
-                        masterBadgeClass(stage.master),
-                      )}
-                    >
-                      {stage.master}
-                    </span>
-                    <span className="text-subtle">{stage.daySpan}</span>
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-ink">
-                    {stage.title}
-                  </h3>
-                  <p className="text-xs text-muted">{stage.subtitle}</p>
-                </div>
-                <span className="num font-mono text-xs text-subtle">
-                  已掌握 {stageDone}/{lessons.length}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={selectedTrack === "all"}
+            onClick={() => setSelectedTrack("all")}
+            className={cn(
+              "riso-pill tap-control inline-flex items-center gap-1.5 px-3 py-1 text-xs",
+              selectedTrack === "all"
+                ? "bg-riso-butter font-bold text-riso-ink"
+                : "bg-surface font-medium text-ink hover:bg-surface-2",
+            )}
+          >
+            <span>全部题型</span>
+            <span className="num font-mono text-2xs opacity-80">
+              {lessonRows.length}
+            </span>
+          </button>
+
+          {tracks.map((track) => {
+            const active = selectedTrack === track.id;
+            const count = lessonRows.filter(
+              (r) => r.trackId === track.id,
+            ).length;
+            return (
+              <button
+                key={track.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedTrack(track.id)}
+                className={cn(
+                  "riso-pill tap-control inline-flex items-center gap-1.5 px-3 py-1 text-xs",
+                  active
+                    ? "bg-riso-butter font-bold text-riso-ink"
+                    : "bg-surface font-medium text-ink hover:bg-surface-2",
+                )}
+              >
+                <span>{track.shortLabel}</span>
+                <span className="num font-mono text-2xs opacity-80">
+                  {count}
                 </span>
-              </header>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
-              <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-                {lessons.map((lesson) => {
-                  const isMastered = masteredLessonSlugs.has(lesson.slug);
-                  const isRead = readLessonSlugs.has(lesson.slug);
-                  const isNext =
-                    nextLesson.slug === lesson.slug && !isMastered;
-                  const practicedInLesson = lesson.practiceKeys.filter(
-                    (qk) => (overview.questions[qk]?.submittedCount ?? 0) > 0,
-                  ).length;
+      {/* 4. 视图切入条 */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
+        <div
+          role="tablist"
+          aria-label="课节排序与筛选"
+          className="flex flex-wrap gap-2"
+        >
+          {(
+            [
+              ["tracks", "按题型分篇目录"],
+              [
+                "unmastered",
+                `未过关课节 (${scopedRows.filter((r) => r.status !== "mastered").length})`,
+              ],
+              [
+                "pending-bank",
+                `待补配套真题 (${scopedRows.filter((r) => r.bankDone < r.bankTotal).length})`,
+              ],
+              [
+                "high-freq",
+                activeBlueprintId
+                  ? `${BLUEPRINT_LABEL[activeBlueprintId]}高频优先`
+                  : "高频核心优先",
+              ],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={viewMode === id}
+              onClick={() => setViewMode(id)}
+              className={cn(
+                "riso-pill tap-control px-3.5 py-1.5 text-xs",
+                viewMode === id
+                  ? "bg-riso-mint font-bold text-riso-ink"
+                  : "bg-surface font-medium text-ink hover:bg-surface-2",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
-                  return (
-                    <Link
-                      key={lesson.slug}
-                      href={`/shenlun/course/${lesson.slug}`}
-                      className={cn(
-                        "riso-sheet group flex flex-col justify-between gap-3 p-4 transition-[border-color,background-color] duration-150 hover:border-line-strong hover:bg-surface-2/50",
-                        isNext && "border-line-strong bg-today-surface",
-                      )}
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="num font-mono text-xs font-bold text-subtle">
-                              {String(lesson.order).padStart(2, "0")}
-                            </span>
+        <Link
+          href="/settings"
+          className="text-2xs font-medium text-subtle hover:text-ink"
+        >
+          {activeBlueprintId
+            ? `考区蓝图：${BLUEPRINT_LABEL[activeBlueprintId]} · 切换`
+            : "前往设置切换主考省份 →"}
+        </Link>
+      </div>
+
+      {/* 5. 课节列表 */}
+      {viewMode === "tracks" ? (
+        <div className="space-y-4">
+          {visibleTracks.map((track) => {
+            const trackRows = lessonRows.filter((r) => r.trackId === track.id);
+            const masteredInTrack = trackRows.filter(
+              (r) => r.status === "mastered",
+            ).length;
+            const bankKeysInTrack = new Set(
+              trackRows.flatMap((r) => r.practiceKeys),
+            );
+            const bankDoneInTrack = [...bankKeysInTrack].filter(
+              (qk) => (overview.questions[qk]?.submittedCount ?? 0) > 0,
+            ).length;
+
+            return (
+              <details
+                key={track.id}
+                open
+                className="riso-card-sm overflow-hidden"
+              >
+                <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 bg-surface-2 px-4 py-3 hover:bg-riso-butter/35">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 font-mono text-2xs font-bold uppercase tracking-wider text-mark">
+                        <Layers className="size-3" aria-hidden />
+                        {track.ordinal}
+                      </span>
+                      <span className="font-display text-sm font-bold text-ink">
+                        {track.title}
+                      </span>
+                    </div>
+                    <p className="text-2xs text-muted">{track.subtitle}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <span className="num rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-2xs text-muted">
+                      配套真题 {bankDoneInTrack}/{bankKeysInTrack.size}
+                    </span>
+                    <span className="num rounded-full border-[1.5px] border-line-strong bg-surface px-2.5 py-0.5 font-mono text-2xs font-semibold text-ink">
+                      {masteredInTrack}/{trackRows.length} 讲过关
+                    </span>
+                  </div>
+                </summary>
+
+                <ul className="divide-y divide-line border-t-2 border-line-strong bg-surface">
+                  {trackRows.map((row) => {
+                    const isNext =
+                      nextLessonRow?.slug === row.slug &&
+                      row.status !== "mastered";
+                    return (
+                      <li key={row.slug}>
+                        <Link
+                          href={`/shenlun/learn/${row.slug}`}
+                          className={cn(
+                            "flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-riso-butter/20",
+                            isNext && "bg-today-surface/65",
+                          )}
+                        >
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="num font-mono text-xs font-bold text-subtle">
+                                {row.code}
+                              </span>
+                              <StatusBadge status={row.status} />
+                              <span className="text-sm font-bold text-ink">
+                                {row.title}
+                              </span>
+                              {isNext ? (
+                                <span className="rounded-full bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
+                                  下一步
+                                </span>
+                              ) : null}
+                              {row.priority === "high-freq" ? (
+                                <span className="rounded-full border border-mark/40 bg-mark/10 px-2 py-0.5 text-2xs font-semibold text-mark">
+                                  本省高频
+                                </span>
+                              ) : row.priority === "extended" ? (
+                                <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
+                                  拓展
+                                </span>
+                              ) : null}
+                              {row.bookmarked ? (
+                                <Bookmark
+                                  className="size-3.5 fill-mark text-mark"
+                                  aria-label="已收藏"
+                                />
+                              ) : null}
+                            </div>
+                            <p className="truncate text-xs text-muted">
+                              {row.subtitle}
+                            </p>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-3 font-mono text-2xs num text-subtle">
                             <span
                               className={cn(
-                                "rounded-full border px-2 py-0.5 text-2xs font-medium",
-                                masterBadgeClass(lesson.master),
+                                row.guidedDone
+                                  ? "font-semibold text-ink"
+                                  : row.guidedHasDraft
+                                    ? "font-semibold text-mark"
+                                    : "text-subtle",
                               )}
                             >
-                              {lesson.master}
+                              {row.guidedDone
+                                ? "带练 已过关"
+                                : row.guidedHasDraft
+                                  ? "带练 草稿中"
+                                  : "1 道带练"}
                             </span>
-                            {isNext ? (
-                              <span className="rounded-full bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
-                                下一步
-                              </span>
-                            ) : null}
-                          </div>
-                          {isMastered ? (
-                            <CheckCircle2
-                              className="size-4 text-positive shrink-0"
-                              aria-label="已掌握"
-                            />
-                          ) : isRead ? (
-                            <span className="text-2xs font-medium text-mark">
-                              学习中
+                            <span className="inline-flex items-center gap-1">
+                              <BookOpen className="size-3" aria-hidden />
+                              真题 {row.bankDone}/{row.bankTotal}
                             </span>
-                          ) : (
-                            <Circle
-                              className="size-4 text-line-strong/40 shrink-0"
+                            <ArrowRight
+                              className="size-3.5 text-ink"
                               aria-hidden
                             />
-                          )}
-                        </div>
-
-                        <h4 className="text-sm font-bold leading-snug text-ink group-hover:text-accent">
-                          {lesson.title}
-                        </h4>
-                        <p className="text-xs leading-5 text-muted line-clamp-2">
-                          {lesson.mantra}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5 text-2xs text-subtle">
-                        <span className="inline-flex items-center gap-1">
-                          <Clock3 className="size-3" aria-hidden />
-                          {lesson.durationMin} 分钟 · {lesson.classicCases.length}{" "}
-                          例精拆
+                          </div>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            );
+          })}
+        </div>
+      ) : filteredList.length === 0 ? (
+        <div className="riso-card-sm p-6 text-center text-sm text-muted">
+          当前筛选下已全部清零，干得漂亮！
+        </div>
+      ) : (
+        <ul className="riso-card-sm divide-y divide-line overflow-hidden">
+          {filteredList.map((row) => {
+            const track = tracks.find((t) => t.id === row.trackId);
+            return (
+              <li key={row.slug}>
+                <Link
+                  href={`/shenlun/learn/${row.slug}`}
+                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-riso-butter/20"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="num font-mono text-xs font-bold text-subtle">
+                        {row.code}
+                      </span>
+                      <StatusBadge status={row.status} />
+                      <span className="text-sm font-bold text-ink">
+                        {row.title}
+                      </span>
+                      {row.priority === "high-freq" ? (
+                        <span className="rounded-full border border-mark/40 bg-mark/10 px-2 py-0.5 text-2xs font-semibold text-mark">
+                          本省高频
                         </span>
-                        <span className="inline-flex items-center gap-1 num">
-                          <FileEdit className="size-3" aria-hidden />
-                          真题 {practicedInLesson}/{lesson.practiceKeys.length}
+                      ) : row.priority === "extended" ? (
+                        <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
+                          拓展
                         </span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+                      ) : null}
+                    </div>
+                    <p className="text-2xs text-subtle">
+                      {track?.ordinal} · {track?.title} · {row.subtitle}
+                    </p>
+                  </div>
+                  <span className="num font-mono text-2xs font-bold text-accent">
+                    {row.guidedDone
+                      ? "带练已过关"
+                      : row.guidedHasDraft
+                        ? "带练草稿中"
+                        : "待带练"}{" "}
+                    · 真题 {row.bankDone}/{row.bankTotal} →
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </ShenlunPage>
   );
 }

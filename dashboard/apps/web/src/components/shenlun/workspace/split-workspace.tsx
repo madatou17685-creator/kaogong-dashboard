@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import {
   AlertTriangle,
   ArrowLeft,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Clock3,
@@ -764,14 +765,40 @@ export function SplitWorkspace({
       : "";
   const backLabel =
     backHref === "/shenlun"
-      ? "路线与课表"
-      : backHref.startsWith("/shenlun/course")
+      ? "题型教程"
+      : backHref.startsWith("/shenlun/learn") ||
+          backHref.startsWith("/shenlun/course")
         ? "返回课节"
         : backHref.startsWith("/shenlun/drills")
           ? "专项微训"
           : backHref.startsWith("/shenlun/review")
             ? "精修复盘"
-            : "真题工坊";
+            : "真题模考";
+
+  const matchedLesson = useMemo(() => {
+    if (question.isShortReview) {
+      return { slug: "sl-15-zhejiang-short-review", title: "新闻短评与微评论专项" };
+    }
+    if (question.questionType.includes("归纳")) {
+      return { slug: "sl-04-summary-single", title: "单一要素概括" };
+    }
+    if (question.questionType.includes("对策")) {
+      return { slug: "sl-07-countermeasure-audit", title: "对策题审题与篇幅铁律" };
+    }
+    if (question.questionType.includes("分析")) {
+      return { slug: "sl-09-analysis-interpret", title: "词句理解（3W 骨架）" };
+    }
+    if (question.questionType.includes("公文")) {
+      return { slug: "sl-12-gongwen-format", title: "公文标题与格式红线" };
+    }
+    if (
+      question.questionType.includes("写作") ||
+      question.questionType.includes("作文")
+    ) {
+      return { slug: "sl-16-essay-thesis", title: "大作文审题判型与立意" };
+    }
+    return { slug: "sl-01-audit-elements", title: "审题四要素与字数句数预判" };
+  }, [question.isShortReview, question.questionType]);
 
   const { openMobileNav } = useAppShell();
   const [tabletStacked, setTabletStacked] = useState(false);
@@ -810,6 +837,17 @@ export function SplitWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+          {!inExamMode ? (
+            <Link
+              href={`/shenlun/learn/${matchedLesson.slug}`}
+              title={`回看本题型方法课：${matchedLesson.title}`}
+              className="riso-tool tap-compact hidden h-8 items-center gap-1 px-2.5 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink xl:inline-flex"
+            >
+              <BookOpen className="size-3.5" aria-hidden />
+              本题型方法课
+            </Link>
+          ) : null}
+
           {/* iPad 竖屏（md..lg）支持上下分屏对照材料与作答 */}
           <button
             type="button"
