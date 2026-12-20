@@ -95,10 +95,10 @@
           ]
         },
         "jiangsu-a-2026": {
-          "sourceKind": "local-classification",
+          "sourceKind": "fenbi-recollection",
           "answerSourceKind": "public-analysis",
-          "displayName": "2026 江苏 A（题干据原卷 PDF 录入；答案为网络公开解析）",
-          "notes": "题干、作答要求与给定资料据原卷 PDF 录入；参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方。原始 PDF 未入库。"
+          "displayName": "2026 江苏 A · 回忆重构卷（供参考）",
+          "notes": "给定资料为考后回忆整理重构文本（非官方原卷逐字稿），与网络公开解析（唐棣讲申论，2026-11）存在局部口径差异；本地整理的小马哥/白鹭版答卷基于本卷回忆材料编写，仅供结构与方法对照，建议真题演练优先使用 2022–2025 完整卷。"
         }
       }
     },

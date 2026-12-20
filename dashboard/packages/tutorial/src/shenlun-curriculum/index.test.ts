@@ -11,13 +11,16 @@ import {
   SHENLUN_TRACKS,
   getAdjacentShenlunLessons,
   getLessonBlueprintPriority,
+  getLessonMicroPractices,
   getLessonsForTrack,
   getPrimaryLessonForQuestionType,
+  getShenlunErrorCausePrescription,
   getShenlunLesson,
   guidedExampleQuestionId,
   resolveCurriculumLessonStatus,
   resolveShenlunCurriculumSlug,
 } from "./index.ts";
+import { SHENLUN_METHOD_LESSONS } from "../shenlun-method/index.ts";
 
 test("申论新版课程 v2：7 大模块 23 讲结构连续、Tab 1 精简无重复母题", () => {
   assert.equal(SHENLUN_TRACKS.length, 7);
@@ -131,5 +134,64 @@ test("申论新版课程 v2：旧 slug 映射、状态继承、相邻导航与�
   );
   for (const rx of Object.values(CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS)) {
     assert.ok(getShenlunLesson(rx.slug), `错因处方指向无效 slug: ${rx.slug}`);
+  }
+  const all12Causes = [
+    "audit-drift",
+    "material-miss",
+    "process-as-result",
+    "grouping-weak",
+    "word-overflow",
+    "format-defect",
+    "thesis-drift",
+    "hollow-argument",
+    "logic-overlap",
+    "material-copy",
+    "word-shortfall",
+    "tone-mismatch",
+  ];
+  for (const cause of all12Causes) {
+    const rxSmall = getShenlunErrorCausePrescription(cause, { isEssay: false });
+    const rxEssay = getShenlunErrorCausePrescription(cause, { isEssay: true });
+    assert.ok(getShenlunLesson(rxSmall.slug), `小题错因处方无效: ${cause} -> ${rxSmall.slug}`);
+    assert.ok(getShenlunLesson(rxEssay.slug), `作文错因处方无效: ${cause} -> ${rxEssay.slug}`);
+  }
+  assert.equal(
+    getShenlunErrorCausePrescription("audit-drift", { isEssay: true }).slug,
+    "sl-16-essay-thesis",
+  );
+  assert.equal(
+    getShenlunErrorCausePrescription("format-defect", { isEssay: true }).slug,
+    "sl-18-essay-subpoints",
+  );
+  assert.equal(
+    getShenlunErrorCausePrescription("format-defect", { isEssay: false }).slug,
+    "sl-12-gongwen-format",
+  );
+});
+
+test("申论新版课程 v2：23 道方法论自测题全部盘活，且例题带练不依赖回忆重构卷 jiangsu-a-2026", () => {
+  const allMethodMpIds = new Set<string>();
+  for (const lesson of SHENLUN_METHOD_LESSONS) {
+    for (const block of lesson.blocks) {
+      if (block.type === "micro-practice") {
+        allMethodMpIds.add(block.id);
+      }
+    }
+  }
+
+  const revivedIds = new Set<string>();
+  for (const lesson of SHENLUN_LESSONS) {
+    assert.ok(
+      !lesson.guidedExample.questionKey.startsWith("jiangsu-a-2026/"),
+      `回忆重构卷不应作为课程主例题: ${lesson.slug} -> ${lesson.guidedExample.questionKey}`,
+    );
+    for (const mp of getLessonMicroPractices(lesson.slug)) {
+      revivedIds.add(mp.id);
+    }
+  }
+
+  assert.ok(allMethodMpIds.size >= 23, `原方法论自测题应不少于 23 道，当前 ${allMethodMpIds.size}`);
+  for (const id of allMethodMpIds) {
+    assert.ok(revivedIds.has(id), `自测题未被课程盘活: ${id}`);
   }
 });

@@ -24,7 +24,9 @@ import type {
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
 import {
+  SHENLUN_ERROR_CAUSE_META,
   formatShenlunDuration,
+  getShenlunErrorCausesForScope,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 import {
@@ -179,7 +181,7 @@ export function DiagnosisPanel({
   }, [matchDetailsByPointId]);
 
   const [focusedPointId, setFocusedPointId] = useState<string | null>(null);
-  const [batchMarking, setBatchMarking] = useState(false);
+  const smallQuickCauses = useMemo(() => getShenlunErrorCausesForScope(false), []);
 
   const highlightedAnswerNodes = useMemo(() => {
     const text = selectedAttempt.answerText;
@@ -232,34 +234,6 @@ export function DiagnosisPanel({
     }
     return nodes;
   }, [focusedPointId, matchDetailsByPointId, question.isEssay, selectedAttempt.answerText]);
-
-  const unreviewedLikelyCoveredIds = useMemo(() => {
-    if (question.isEssay) return [];
-    return question.points
-      .filter((pt) => {
-        const rev = reviewMap.get(`point:${pt.pointId}`);
-        return !rev && cluesByPointId.get(pt.pointId) === "likely-covered";
-      })
-      .map((pt) => pt.pointId);
-  }, [cluesByPointId, question.isEssay, question.points, reviewMap]);
-
-  const handleBatchAcceptLikely = async () => {
-    if (unreviewedLikelyCoveredIds.length === 0 || batchMarking) return;
-    setBatchMarking(true);
-    try {
-      await onBatchUpsertReviews(
-        selectedAttempt.id,
-        unreviewedLikelyCoveredIds.map((itemId) => ({
-          itemKind: "point",
-          itemId,
-          status: "covered",
-          errorCauses: [],
-        })),
-      );
-    } finally {
-      setBatchMarking(false);
-    }
-  };
 
   const reviewProgress = useMemo(() => {
     const total = question.isEssay
@@ -319,13 +293,22 @@ export function DiagnosisPanel({
       answerText: selectedAttempt.answerText,
       wordLimit: question.wordLimit,
       keywords: kws,
+      genre: question.essayDrill?.genre ?? null,
+      province: question.province,
+      paperId: question.paperId,
     });
-  }, [question.essayDrill, question.isEssay, question.wordLimit, selectedAttempt.answerText]);
+  }, [
+    question.essayDrill,
+    question.isEssay,
+    question.paperId,
+    question.province,
+    question.wordLimit,
+    selectedAttempt.answerText,
+  ]);
 
   const [showDetailedChecklist, setShowDetailedChecklist] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingAttempt, setDeletingAttempt] = useState(false);
-  const [confirmBatchLikely, setConfirmBatchLikely] = useState(false);
 
   return (
     <div data-shenlun-diagnosis className="space-y-4 pb-6">
@@ -586,42 +569,6 @@ export function DiagnosisPanel({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {unreviewedLikelyCoveredIds.length > 0 ? (
-                confirmBatchLikely ? (
-                  <div className="inline-flex flex-wrap items-center gap-1.5 rounded-control border border-line-strong bg-surface-2 px-2 py-1 text-2xs">
-                    <span className="text-ink">
-                      关键词重合仅供参考，确认批量标 {unreviewedLikelyCoveredIds.length} 条为「已中」？
-                    </span>
-                    <button
-                      type="button"
-                      disabled={batchMarking}
-                      onClick={async () => {
-                        await handleBatchAcceptLikely();
-                        setConfirmBatchLikely(false);
-                      }}
-                      className="riso-pill tap-compact bg-riso-mint px-2 py-0.5 font-bold text-riso-ink disabled:opacity-50"
-                    >
-                      {batchMarking ? "写入中…" : "确认写入"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmBatchLikely(false)}
-                      className="tap-compact px-1 text-muted hover:text-ink"
-                    >
-                      取消
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={batchMarking}
-                    onClick={() => setConfirmBatchLikely(true)}
-                    className="riso-tool tap-compact px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50"
-                  >
-                    按线索批量标已中 ({unreviewedLikelyCoveredIds.length} 条仅供参考)
-                  </button>
-                )
-              ) : null}
               <button
                 type="button"
                 onClick={() => setShowDetailedChecklist((v) => !v)}
@@ -718,7 +665,7 @@ export function DiagnosisPanel({
                               : `仅源自 ${refSupportCount}/${totalRefCount} 份机构参考答案，属单源参考要点，同义表达即可算中`
                           }
                           className={cn(
-                            "ml-1.5 inline-block rounded px-1 py-0.25 text-[10px] font-medium align-middle",
+                            "ml-1.5 inline-block rounded px-1 py-0.5 text-2xs font-medium align-middle",
                             isMultiSource
                               ? "bg-mark/12 text-mark"
                               : "bg-surface-2 text-subtle",
@@ -748,19 +695,25 @@ export function DiagnosisPanel({
                         ) : null}
                         <button
                           type="button"
-                          onClick={() =>
+                          onClick={() => {
+                            const nextStatus: ShenlunReviewStatus = isCovered
+                              ? "partial"
+                              : isPartial
+                                ? "missed"
+                                : "covered";
+                            const existingCauses = rev?.errorCauses ?? [];
                             void onUpsertReview({
                               attemptId: selectedAttempt.id,
                               itemKind: "point",
                               itemId: pt.pointId,
-                              status: isCovered
-                                ? "partial"
-                                : isPartial
-                                  ? "missed"
-                                  : "covered",
-                              errorCauses: isPartial ? ["material-miss"] : [],
-                            })
-                          }
+                              status: nextStatus,
+                              errorCauses:
+                                nextStatus === "covered"
+                                  ? []
+                                  : existingCauses,
+                              note: rev?.note ?? null,
+                            });
+                          }}
                           className={cn(
                             "rounded-full px-2 py-0.5 font-semibold",
                             isMissed
@@ -782,6 +735,43 @@ export function DiagnosisPanel({
                         </button>
                       </div>
                     </div>
+
+                    {(isMissed || isPartial) && rev ? (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1 border-t border-line/60 pt-1.5">
+                        <span className="text-2xs text-subtle">错因：</span>
+                        {smallQuickCauses.map((cause) => {
+                          const activeCause = rev.errorCauses.includes(cause);
+                          return (
+                            <button
+                              key={`${pt.pointId}:${cause}`}
+                              type="button"
+                              aria-pressed={activeCause}
+                              onClick={() => {
+                                const nextCauses = activeCause
+                                  ? rev.errorCauses.filter((c) => c !== cause)
+                                  : [...rev.errorCauses, cause];
+                                void onUpsertReview({
+                                  attemptId: selectedAttempt.id,
+                                  itemKind: "point",
+                                  itemId: pt.pointId,
+                                  status: rev.status,
+                                  errorCauses: nextCauses,
+                                  note: rev.note ?? null,
+                                });
+                              }}
+                              className={cn(
+                                "rounded-control border px-1.5 py-0.5 text-2xs transition-colors motion-reduce:transition-none",
+                                activeCause
+                                  ? "border-negative/50 bg-negative/15 font-medium text-negative"
+                                  : "border-line bg-surface text-subtle hover:text-ink",
+                              )}
+                            >
+                              {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
 
                     {isFocused ? (
                       <div className="mt-1.5 space-y-1 border-t border-line/70 pt-1.5 text-muted">

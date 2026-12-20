@@ -365,3 +365,34 @@ test("6 段骨架顺序固定且非空", () => {
     }
   }
 });
+
+test("17 道大作文全部具备主体段解剖、多角度替代提纲、有效材料锚点与病段对照", () => {
+  for (const drill of SHENLUN_ESSAY_DRILLS) {
+    assert.ok(drill.bodyParagraphAnatomy, `${drill.drillId} 缺主体段解剖`);
+    assert.ok(drill.bodyParagraphAnatomy.layers.length >= 3);
+    assert.ok(
+      drill.alternativeAngles && drill.alternativeAngles.length >= 2,
+      `${drill.drillId} 替代提纲不足 2 套`,
+    );
+    assert.ok(
+      drill.materialAnchors && drill.materialAnchors.length >= 3,
+      `${drill.drillId} 材料锚点不足 3 处`,
+    );
+    assert.ok(drill.flawComparison, `${drill.drillId} 缺病段对照`);
+
+    const [paperId, questionId] = drill.questionKey.split("/");
+    const result = readShenlunBankQuestion(paperId!, questionId!);
+    assert.ok(result.data, `${drill.questionKey} 读取失败`);
+    const validParaSet = new Set(
+      result.data.materials.flatMap((m) =>
+        m.paragraphs.map((p) => `${m.materialId}:${p.paragraphId}`),
+      ),
+    );
+    for (const anc of drill.materialAnchors) {
+      assert.ok(
+        validParaSet.has(`${anc.materialId}:${anc.paragraphId}`),
+        `${drill.drillId} 材料锚点 ${anc.materialId}:${anc.paragraphId} 在真题材料中不存在`,
+      );
+    }
+  }
+});

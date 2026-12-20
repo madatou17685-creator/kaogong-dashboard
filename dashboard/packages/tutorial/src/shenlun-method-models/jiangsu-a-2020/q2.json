@@ -29,10 +29,18 @@
     "expected": {
       "questionType": "综合分析",
       "object": "张先生与小胡各自互联网职业观的合理性与局限性辩证评析",
-      "scopeMaterialIds": ["m2"],
+      "scopeMaterialIds": [
+        "m2"
+      ],
       "answerForm": "bullets",
-      "sentenceRange": [3, 5],
-      "pointCountRange": [4, 4]
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        4
+      ]
     },
     "traps": [
       "把整道题答成对两人做法的单一批判（全盘否定张先生与小胡），忽略材料前面大幅篇幅在肯定“做好事、时间价值最大化、敢试新行业”。",
@@ -168,34 +176,46 @@
       "label": "总评各有可取亦偏颇",
       "labelSource": "derived",
       "rationale": "开篇或分述首句先作总体辩证定性：二人职业观均有合理之处，但都存在单一偏颇，须理性看待。",
-      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2"
+      ],
       "order": 1,
       "pointId": "q2-p4"
     },
     {
       "bucketId": "b-q2-p1",
       "label": "张：做公益却主次不分",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "评析张先生：肯其顺应网络潮流做公益、将时间价值最大化；批其混淆工作界限、上班刷手机主次不分。",
-      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2"
+      ],
       "order": 2,
       "pointId": "q2-p1"
     },
     {
       "bucketId": "b-q2-p2",
       "label": "胡：勇试风口缺沉淀",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "评析小胡：肯其敢试新行业、主动谋发展；批其唯名利风口标尺、频繁跳槽稳定性差、缺责任沉淀。",
-      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2"
+      ],
       "order": 3,
       "pointId": "q2-p2"
     },
     {
       "bucketId": "b-q2-p3",
       "label": "结论兼顾本职与担当",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "收束结语：平衡本职工作与兴趣生活，将个人发展同价值创造、社会责任相统一。",
-      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2"
+      ],
       "order": 4,
       "pointId": "q2-p3"
     }
@@ -205,9 +225,14 @@
       "version": "xiaoma",
       "label": "分人辩证评析+结论式（小马哥版）",
       "structure": "先分两段「张先生：合理处+偏差」与「小胡：积极面+偏差」→ 结尾一句给出正确职业观总要求。",
-      "bucketOrder": ["b-q2-p4", "b-q2-p1", "b-q2-p2", "b-q2-p3"],
+      "bucketOrder": [
+        "b-q2-p4",
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3"
+      ],
       "sentencePattern": "【人物】的职业观有其合理处，但存在偏差。他【肯定】；但【剖析偏差】。因此……",
-      "wordCount": 238,
+      "wordCount": 212,
       "risk": "如开篇没有先一句话总括两人观点核心，阅卷时容易在总评维度扣 1–2 分。",
       "bestFor": "适合「分别评析两个人物/观点」的传统江苏综合分析题，结构清晰、无重复。"
     },
@@ -215,9 +240,14 @@
       "version": "bailu",
       "label": "总分总“观点-可取-偏颇”卡片式（白鹭版）",
       "structure": "开篇 1 句总评定调 → 张先生与小胡严格按「观点—可取—偏颇」三段对称拆解 → 一句结语点明正确标尺。",
-      "bucketOrder": ["b-q2-p4", "b-q2-p1", "b-q2-p2", "b-q2-p3"],
+      "bucketOrder": [
+        "b-q2-p4",
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3"
+      ],
       "sentencePattern": "两种职业观各有可取，也各有偏颇。【人物】——观点：……可取：……偏颇：……可见……",
-      "wordCount": 248,
+      "wordCount": 243,
       "risk": "加入固定四字标签较紧绷，每段表述要控制在 60–75 字以内。",
       "bestFor": "适合需要一眼展现「辩证性+条理性」的高分评析题。"
     }
@@ -298,7 +328,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "评析题：先作整体定性判断，再分别辩证剖析张先生与小胡「可取之处+偏颇之处」，最后一句总结正确职业观；250字左右。",
     "waterWords": [

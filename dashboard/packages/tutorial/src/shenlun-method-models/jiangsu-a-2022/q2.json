@@ -29,10 +29,19 @@
     "expected": {
       "questionType": "综合分析",
       "object": "新职业引发代际职业观差异的原因与化解路径（互相理解+政府引导）",
-      "scopeMaterialIds": ["m4", "m5"],
+      "scopeMaterialIds": [
+        "m4",
+        "m5"
+      ],
       "answerForm": "bullets",
-      "sentenceRange": [4, 6],
-      "pointCountRange": [5, 5]
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        5
+      ]
     },
     "traps": [
       "把重心全耗在资料 4 EDG 夺冠热闹和小胡父子吵架剧情，几乎没写资料 5 的「职业分类大典 + 新兴职业职称评审」。",
@@ -186,45 +195,60 @@
     {
       "bucketId": "b-q2-p1",
       "label": "总括定位职业观差异",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "开篇点题：新职业涌现引发代际职业观差异，呼唤理解与引导共同化解。",
-      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2"
+      ],
       "order": 1,
       "pointId": "q2-p1"
     },
     {
       "bucketId": "b-q2-p2",
       "label": "认知冲突致矛盾对立",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "指出老一辈以旧经验视新职业为不务正业、阻挠择业，导致家庭矛盾。",
-      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2"
+      ],
       "order": 2,
       "pointId": "q2-p2"
     },
     {
       "bucketId": "b-q2-p3",
       "label": "两代成员相向理解",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "老一代转变观念包容新兴趣；新一代讲清职业规划与社会价值、主动沟通。",
-      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2"
+      ],
       "order": 3,
       "pointId": "q2-p3"
     },
     {
       "bucketId": "b-q2-p4",
       "label": "政府入典与职称引导",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "政府及时将新职业纳入职业分类大典，并在新兴领域增设重业绩的职称系列。",
-      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2"
+      ],
       "order": 4,
       "pointId": "q2-p4"
     },
     {
       "bucketId": "b-q2-p5",
       "label": "青年筑基与产业互促",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "收束结语：青年提升专业能力担起责任，全社会共育新职业良性生态。",
-      "candidateIds": ["c-q2-p5-1", "c-q2-p5-2"],
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2"
+      ],
       "order": 5,
       "pointId": "q2-p5"
     }
@@ -234,9 +258,15 @@
       "version": "xiaoma",
       "label": "总分总三段解析式（小马哥版）",
       "structure": "1 句总括点明代际差异需要理解与引导 → 一、冲突源于认知错位；二、理解需要双向奔赴；三、引导关键在政府（大典+职称）→ 1 句结尾呼吁尊重新职业。",
-      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
       "sentencePattern": "这句话指出……；一、冲突源于……；二、理解需要……；三、引导关键在……；因此……",
-      "wordCount": 276,
+      "wordCount": 233,
       "risk": "中段解释“双向理解”与“政府举措”务必紧贴资料 4–5 原词，不要写泛化议论。",
       "bestFor": "适合所有言论阐释类综合分析题，逻辑起承转合极清晰。"
     },
@@ -244,9 +274,15 @@
       "version": "bailu",
       "label": "主体双维+例证收束式（白鹭版）",
       "structure": "先破题 → 「社会成员层面」（老一代转变+新一代沟通，嵌入小胡父子微缩例证）→ 「政府层面」（职业大典+职称指挥棒）→ 一句点睛。",
-      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
       "sentencePattern": "社会成员层面——老一代……；新一代……；政府层面——……，以“指挥棒”促进……",
-      "wordCount": 268,
+      "wordCount": 252,
       "risk": "若嵌入小胡案例必须控制在半句内点透教训，切忌把对话故事写成叙事段。",
       "bestFor": "适合题干直接给出「社会成员+政府」两个主体的分析题，结构天然对称。"
     }
@@ -345,7 +381,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "综合分析：必须先一句总括阐释题干名言，再从「冲突—双向理解—政府引导（大典+职称）」分层写；250字左右。",
     "waterWords": [

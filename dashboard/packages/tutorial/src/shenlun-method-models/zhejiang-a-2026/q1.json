@@ -49,10 +49,18 @@
     "expected": {
       "questionType": "公文写作",
       "object": "浙江电力蝶变简报（蝶变轨迹+现今结构概况）",
-      "scopeMaterialIds": ["m3"],
+      "scopeMaterialIds": [
+        "m3"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [3, 6],
-      "pointCountRange": [4, 5]
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
     },
     "traps": [
       "改标题或漏给定标题。",
@@ -287,36 +295,53 @@
     {
       "bucketId": "b-zj-start",
       "label": "蝶变起点",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "本世纪初严重缺电、一次能源自给率低；政策转向，实施风光倍增、优化电源结构。",
-      "candidateIds": ["c-zj-d-1", "c-zj-d-2", "c-zj-d-3", "c-zj-d-4"],
+      "candidateIds": [
+        "c-zj-d-1",
+        "c-zj-d-2",
+        "c-zj-d-3",
+        "c-zj-d-4"
+      ],
       "order": 2,
       "pointId": "q1-p2"
     },
     {
       "bucketId": "b-zj-far",
       "label": "电从远方来",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "建输煤码头形成“海上煤田”，建特高压外电入浙通道，长期外购电量。",
-      "candidateIds": ["c-zj-f-1", "c-zj-f-2", "c-zj-f-3"],
+      "candidateIds": [
+        "c-zj-f-1",
+        "c-zj-f-2",
+        "c-zj-f-3"
+      ],
       "order": 3,
       "pointId": "q1-p3"
     },
     {
       "bucketId": "b-zj-near",
       "label": "电从身边来、创新来",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "核电、水电、光伏、抽蓄、风电等项目陆续投产；总装机与新增装机创新高。",
-      "candidateIds": ["c-zj-n-1", "c-zj-n-2", "c-zj-n-3"],
+      "candidateIds": [
+        "c-zj-n-1",
+        "c-zj-n-2",
+        "c-zj-n-3"
+      ],
       "order": 4,
       "pointId": "q1-p4"
     },
     {
       "bucketId": "b-zj-structure",
       "label": "现今结构概况",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "用装机数据说明多源并存：光伏、水电、抽蓄、风电、核电、煤电。",
-      "candidateIds": ["c-zj-s-1", "c-zj-s-2", "c-zj-s-3"],
+      "candidateIds": [
+        "c-zj-s-1",
+        "c-zj-s-2",
+        "c-zj-s-3"
+      ],
       "order": 5,
       "pointId": "q1-p5"
     }
@@ -334,7 +359,7 @@
         "b-zj-structure"
       ],
       "sentencePattern": "“缺电大省”不再缺电 电力结构面貌一新\n本世纪初……。\n一方面，推动电从“远方来”。……\n另一方面，谋划电从“身边来”“创新来”。……\n截至今年10月底，全省总装机……。",
-      "wordCount": 350,
+      "wordCount": 355,
       "risk": "简报要客观、按时间+结构组织；不要把材料里的场景描写和口号堆进去。",
       "bestFor": "只有一版参考答案时，先学“标题—导语—轨迹—结构”的简报骨架。"
     }
@@ -368,7 +393,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 80,
     "formRequirement": "给定标题；简报正文按“蝶变轨迹 + 现今结构概况”组织；不超过350字。",
     "waterWords": [
@@ -384,25 +412,41 @@
     "formatChecklist": [
       {
         "label": "给定标题",
-        "keywords": ["缺电大省", "电力结构面貌一新"],
+        "keywords": [
+          "缺电大省",
+          "电力结构面貌一新"
+        ],
         "required": true,
         "note": "必须逐字使用题干标题，不能另起。"
       },
       {
         "label": "蝶变轨迹",
-        "keywords": ["本世纪初", "拉闸限电", "缺电"],
+        "keywords": [
+          "本世纪初",
+          "拉闸限电",
+          "缺电"
+        ],
         "required": true,
         "note": "要写清从缺电到不再缺电的过程。"
       },
       {
         "label": "现今结构概况",
-        "keywords": ["装机", "光伏", "核电", "风电"],
+        "keywords": [
+          "装机",
+          "光伏",
+          "核电",
+          "风电"
+        ],
         "required": true,
         "note": "至少写到两类电源和总装机。"
       },
       {
         "label": "层次词",
-        "keywords": ["一方面", "另一方面", "其中"],
+        "keywords": [
+          "一方面",
+          "另一方面",
+          "其中"
+        ],
         "required": false,
         "note": "简报用层次词更清楚；不是硬性格式。"
       }

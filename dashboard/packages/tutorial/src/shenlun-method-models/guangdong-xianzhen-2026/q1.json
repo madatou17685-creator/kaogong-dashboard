@@ -200,7 +200,7 @@
     {
       "bucketId": "b-q1-p1",
       "label": "绿色厂区环境",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "整合第 4 段种 5000 多株树、乡土阔叶树配灌木花草、垂直绿墙及吸碳美化。",
       "candidateIds": [
         "c-q1-p1-1",
@@ -212,7 +212,7 @@
     {
       "bucketId": "b-q1-p2",
       "label": "绿色光伏能源",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "整合第 7 段屋顶光伏年发电 91 万千瓦时、自发自用与余电上网推动能源转型。",
       "candidateIds": [
         "c-q1-p2-1",
@@ -224,7 +224,7 @@
     {
       "bucketId": "b-q1-p3",
       "label": "绿色产品设计",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "整合第 8–9 段纳米涂层替代喷胶、可拆解配件循环及单只耳机减重 2 克减碳。",
       "candidateIds": [
         "c-q1-p3-1",
@@ -236,7 +236,7 @@
     {
       "bucketId": "b-q1-p4",
       "label": "绿色无纸办公",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "整合第 10 段不提供一次性用品、全流程网上无纸化办公及年省数百万张 A4 纸。",
       "candidateIds": [
         "c-q1-p4-1",

@@ -29,10 +29,18 @@
     "expected": {
       "questionType": "公文写作",
       "object": "落实第三届青年干部论坛“保持特色、创新形式、扩大影响、做出品牌”的开展思路",
-      "scopeMaterialIds": ["m6"],
+      "scopeMaterialIds": [
+        "m6"
+      ],
       "answerForm": "bullets",
-      "sentenceRange": [4, 6],
-      "pointCountRange": [5, 5]
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        5
+      ]
     },
     "traps": [
       "把“保持特色”泛化写成“加强组织领导、围绕中心工作”，漏掉前两届最核心的「90后青年主体 + 模拟职务上调一级发言 + 征文与千变万化辩论赛」。",
@@ -165,9 +173,12 @@
     {
       "bucketId": "b-q3-p2",
       "label": "保持特色（模拟+青年）",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "延续主题、以 90 后基层青年干部为主体、保留「模拟职务上调一级发言」与辩论板块。",
-      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "candidateIds": [
+        "c-q3-p2-1",
+        "c-q3-p2-2"
+      ],
       "order": 2,
       "pointId": "q3-p2"
     },
@@ -176,16 +187,22 @@
       "label": "创新形式（选拔+赛制）",
       "labelSource": "derived",
       "rationale": "多元选拔（基层推荐+群众票选），增设沙盘分析、无领导讨论与紧贴热点的辩题。",
-      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "candidateIds": [
+        "c-q3-p3-1",
+        "c-q3-p3-2"
+      ],
       "order": 3,
       "pointId": "q3-p3"
     },
     {
       "bucketId": "b-q3-p4",
       "label": "扩大影响（媒体联办）",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "携手报社电视台新媒体共同联办、直播宣传；邀基层一线与市民企业代表共同参与。",
-      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2"],
+      "candidateIds": [
+        "c-q3-p4-1",
+        "c-q3-p4-2"
+      ],
       "order": 4,
       "pointId": "q3-p4"
     },
@@ -194,7 +211,10 @@
       "label": "做出品牌（周期+育人）",
       "labelSource": "derived",
       "rationale": "固定届次周期与精品板块，建立基层好苗子选手库跟踪培养，持续迭代更新方案。",
-      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "candidateIds": [
+        "c-q3-p5-1",
+        "c-q3-p5-2"
+      ],
       "order": 5,
       "pointId": "q3-p5"
     }
@@ -204,9 +224,15 @@
       "version": "xiaoma",
       "label": "公文抬头+四项落实思路（小马哥版）",
       "structure": "简洁工作标题 + 1 句导语 → 「一、保持特色 / 二、创新形式 / 三、扩大影响 / 四、做出品牌」四条并列实操思路，紧贴题干 350 字。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5"
+      ],
       "sentencePattern": "一、保持特色。……；二、创新形式。选拔上……；活动上……；三、扩大影响。……",
-      "wordCount": 345,
+      "wordCount": 366,
       "risk": "若“创新形式”与“做出品牌”全脱离材料胡编会失分，必须挂钩资料 6 里的辩论热点、媒体联办与发现基层好苗子。",
       "bestFor": "适合既考“资料转化”、又考“合理可行工作建议设计”的活动筹办思路题。"
     },
@@ -214,9 +240,15 @@
       "version": "bailu",
       "label": "举措+目标双层式（白鹭版）",
       "structure": "标题导语后，四项思路全部按「具体举措 + 预期成效」写透，让领导一眼看出为什么要这样办。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5"
+      ],
       "sentencePattern": "一、保持特色。举措：……成效：……；二、创新形式。举措：……成效：……",
-      "wordCount": 330,
+      "wordCount": 337,
       "risk": "加上“举措：/成效：”标签较占字数，语言必须短平快、不要写修饰语。",
       "bestFor": "适合偏向上级汇报“工作思路”、突出方案落地闭环感时选用。"
     }
@@ -315,7 +347,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "工作思路类公文：建议含简洁标题 + 总起，正文严格按「保持特色/创新形式/扩大影响/做出品牌」四条分述，350字左右（免称谓落款）。",
     "waterWords": [
@@ -334,25 +369,46 @@
     "formatChecklist": [
       {
         "label": "标题/总起（可选）",
-        "keywords": ["工作思路", "青年干部论坛", "思路"],
+        "keywords": [
+          "工作思路",
+          "青年干部论坛",
+          "思路"
+        ],
         "required": false,
         "note": "工作思路题免称谓落款，但加上简洁标题更规范。"
       },
       {
         "label": "保持特色",
-        "keywords": ["保持特色", "上调一级", "90后", "青年"],
+        "keywords": [
+          "保持特色",
+          "上调一级",
+          "90后",
+          "青年"
+        ],
         "required": true,
         "note": "必须保留「模拟职务上调一级发言」这一核心特色。"
       },
       {
         "label": "创新形式",
-        "keywords": ["创新形式", "选拔", "讨论", "沙盘", "辩论"],
+        "keywords": [
+          "创新形式",
+          "选拔",
+          "讨论",
+          "沙盘",
+          "辩论"
+        ],
         "required": true,
         "note": "在原有征文+辩论赛基础上扩充选拔与互动形式。"
       },
       {
         "label": "扩大影响与品牌",
-        "keywords": ["扩大影响", "品牌", "媒体", "联办", "周期"],
+        "keywords": [
+          "扩大影响",
+          "品牌",
+          "媒体",
+          "联办",
+          "周期"
+        ],
         "required": true,
         "note": "体现媒体联办与周期化/用人跟踪，缺一不可。"
       }

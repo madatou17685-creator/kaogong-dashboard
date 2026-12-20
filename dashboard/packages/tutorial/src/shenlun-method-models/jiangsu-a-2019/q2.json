@@ -29,10 +29,18 @@
     "expected": {
       "questionType": "综合分析",
       "object": "网友关于“粉丝文化”全盘否定与过度肯定两种片面观点的辩证评析及多方治理路径",
-      "scopeMaterialIds": ["m3"],
+      "scopeMaterialIds": [
+        "m3"
+      ],
       "answerForm": "bullets",
-      "sentenceRange": [3, 5],
-      "pointCountRange": [5, 5]
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        5,
+        5
+      ]
     },
     "traps": [
       "盲目站队第一派网友（把粉丝文化完全定性为“低俗垃圾”），丢掉全部正面作用采分点（精神动力、揭露学术不端与资源垄断）。",
@@ -188,25 +196,34 @@
       "label": "总评双派观点失偏颇",
       "labelSource": "derived",
       "rationale": "首句定性：一派全盘否定不见其利，一派盲目赞誉无视其弊，均失之偏颇。",
-      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2"
+      ],
       "order": 1,
       "pointId": "q2-p1"
     },
     {
       "bucketId": "b-q2-p2",
       "label": "正面精神动力与监督",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "肯定积极面：提供精神动力、助偶像增人气收入、促学术不端/垄断等隐蔽问题曝光。",
-      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2"
+      ],
       "order": 2,
       "pointId": "q2-p2"
     },
     {
       "bucketId": "b-q2-p3",
       "label": "负面低俗占资源乱象",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "剖析危害：迎合低俗、唯利是图、散播焦虑与污/丧文化、占用公共资源扰乱网络秩序。",
-      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2"
+      ],
       "order": 3,
       "pointId": "q2-p3"
     },
@@ -215,7 +232,10 @@
       "label": "偶像粉丝与平台协同",
       "labelSource": "derived",
       "rationale": "多元引导前三维：偶像自律传正能量、粉丝理性举报、平台强化内容审核监测。",
-      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2"
+      ],
       "order": 4,
       "pointId": "q2-p4"
     },
@@ -224,7 +244,10 @@
       "label": "政府依法治网严惩处",
       "labelSource": "derived",
       "rationale": "治理底线：政府完善法规依法监管，严惩恶意骗流量和传播不良信息行为，兴利除弊。",
-      "candidateIds": ["c-q2-p5-1", "c-q2-p5-2"],
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2"
+      ],
       "order": 5,
       "pointId": "q2-p5"
     }
@@ -234,9 +257,15 @@
       "version": "xiaoma",
       "label": "表态—双面剖析—四方共治式（小马哥版）",
       "structure": "1 句亮明两派皆偏颇 → 一层写清积极作用（精神动力+揭露问题）→ 二层写清负面危害（唯利是图+污丧文化+占资源）→ 结尾按「偶像/粉丝/平台/政府」四主体收束对策。",
-      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
       "sentencePattern": "两种观点均有失偏颇：……确实有积极作用：……；但负面影响不容小觑：……。因此，偶像应……；粉丝……；平台……；政府……。",
-      "wordCount": 248,
+      "wordCount": 199,
       "risk": "对策部分四主体各写一句短语即可（约 55 字），切勿反客为主写成长篇大论。",
       "bestFor": "适合传统双派观点评析题，逻辑顺畅、采分关键词覆盖最全。"
     },
@@ -244,9 +273,15 @@
       "version": "bailu",
       "label": "逐一剖析观点一/二合理与偏颇式（白鹭版）",
       "structure": "先破题「各执一端」→ 观点一（全盘否定）合理处 vs 偏颇处 → 观点二（全盘肯定）合理处 vs 偏颇处 → 四方协同兴利除弊。",
-      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
       "sentencePattern": "两种网友观点各执一端，均不全面。观点一——合理处：……；偏颇处：……。观点二——……可见……",
-      "wordCount": 265,
+      "wordCount": 227,
       "risk": "两条观点分别拆“合理/偏颇”时注意不要把同一堆现象反复写两遍，讲究互补交代。",
       "bestFor": "适合题干明确指出“网友不同观点”、突出逐一回应双方论据的高分结构。"
     }
@@ -345,7 +380,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "观点评析题：首句明确判定两派均片面，中间正反双向剖析利弊，最后四方协同对策收束；250字左右。",
     "waterWords": [

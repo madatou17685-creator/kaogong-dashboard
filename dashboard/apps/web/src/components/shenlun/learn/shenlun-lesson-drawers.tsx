@@ -246,7 +246,7 @@ export function ShenlunCheatsheetDrawer({
                 onClick={onClose}
                 className="text-2xs font-medium text-accent hover:underline"
               >
-                去武器库闪卡 →
+                去素材武器库闪卡 →
               </Link>
             </div>
             <div className="space-y-2">

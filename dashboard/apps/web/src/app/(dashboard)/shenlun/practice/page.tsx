@@ -18,7 +18,7 @@ import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "题库与整卷 · 申论工坊",
+  title: "真题模考 · 申论工坊",
 };
 
 export const instant = false;

@@ -160,6 +160,8 @@ async function OverviewContent() {
     daysLeft: data.daysLeft,
     dueReviewCount: learningSummary.tutorial.dueReviews,
     pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
+    pendingShenlunRevision: learningSummary.shenlun.pendingRevision,
+    daysSinceLastShenlun: learningSummary.shenlun.daysSinceLastShenlun,
     activeWrong: debt.active,
     dataAnalysisPaceRatio: data.dataAnalysisPaceRatio,
     nonExamCourseKeys,
@@ -269,7 +271,8 @@ async function OverviewContent() {
 
           <Link
             href={
-              learningSummary.shenlun.pendingDiagnosis > 0
+              learningSummary.shenlun.pendingDiagnosis > 0 ||
+              learningSummary.shenlun.pendingRevision > 0
                 ? "/shenlun/review?tab=pending"
                 : "/shenlun"
             }
@@ -281,16 +284,28 @@ async function OverviewContent() {
                 <Badge tone="warning">
                   待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题
                 </Badge>
+              ) : learningSummary.shenlun.pendingRevision > 0 ? (
+                <Badge tone="warning">
+                  待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题
+                </Badge>
+              ) : learningSummary.shenlun.daysSinceLastShenlun !== null &&
+                learningSummary.shenlun.daysSinceLastShenlun >= 5 ? (
+                <Badge tone="warning">
+                  已 {formatInt(learningSummary.shenlun.daysSinceLastShenlun)} 天未练
+                </Badge>
               ) : (
                 <Badge tone="neutral">闭环中</Badge>
               )}
             </div>
             <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
-              已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题
+              已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题 · 课程{" "}
+              {formatInt(learningSummary.shenlun.masteredLessons)}/
+              {formatInt(learningSummary.shenlun.totalLessons)}
             </p>
             <p className="mt-1.5 font-mono text-2xs num text-subtle">
-              已自批 {formatInt(learningSummary.shenlun.reviewedQuestions)} 题 · 总提交/草稿{" "}
-              {formatInt(learningSummary.shenlun.totalAttempts)} 次
+              已提交作答 {formatInt(learningSummary.shenlun.totalAttempts)} 次 ·
+              待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·
+              素材待背 {formatInt(learningSummary.shenlun.arsenalSrsDue)} 张
             </p>
           </Link>
 

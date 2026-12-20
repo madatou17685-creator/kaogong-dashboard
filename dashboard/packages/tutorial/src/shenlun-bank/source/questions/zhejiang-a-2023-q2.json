@@ -46,14 +46,7 @@
         {
           "pointId": "q2-p1",
           "label": "格式：自拟标题，正文先交代评论对象并表态，再分条展开、结尾总结",
-          "materialEvidence": [
-            {
-              "materialId": "m7",
-              "paragraphId": "m7-p1",
-              "quote": "论文写在大地",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q2-r1"
           ],

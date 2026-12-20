@@ -3,8 +3,10 @@ export {
   SHENLUN_ANNOTATION_TAG_META,
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_UNIFIED_ERROR_CAUSES,
+  getShenlunErrorCausesForScope,
   type ShenlunAnnotationTag,
   type ShenlunAttemptMode,
+  type ShenlunErrorCauseScope,
   type ShenlunInputMedium,
   type ShenlunReviewItemKind,
   type ShenlunReviewStatus,
@@ -45,6 +47,7 @@ export {
   type ShenlunQuestionStage,
   type ShenlunQuestionWorkspaceData,
   type ShenlunReviewRecord,
+  type ShenlunRevisionGrowthSummary,
   type ShenlunSmallStudioSnapshot,
   type ShenlunSmallWorkRecord,
 } from "./shenlun-types.ts";
@@ -56,6 +59,7 @@ export {
   getShenlunQuestionWorkspaceData,
   listShenlunAnnotations,
   listShenlunErrorArchive,
+  listShenlunRevisionGrowthMap,
   listShenlunSubmittedQuestionKeys,
 } from "./shenlun-queries.ts";
 export {

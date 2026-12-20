@@ -33,6 +33,11 @@ export interface ShenlunEssayOutlineScaffold {
   thesis: string;
   points: [string, string, string] | [string, string, string, string];
   materialBasis: string;
+  genre?: "议论文" | "策论文" | "政论文";
+  structureMode?: "yd-5" | "yd-6" | "bl-two-point" | "bl-vertical";
+  polishStyle?: "standard" | "three-verbs" | "heart-hand-shoulder" | "dimensions" | "metaphor";
+  openingCue?: string;
+  theoryIds?: string[];
 }
 
 export interface ShenlunSmallGroupDraft {
@@ -46,6 +51,7 @@ export interface ShenlunScaffoldData {
   audit?: ShenlunAuditScaffold;
   essayOutline?: ShenlunEssayOutlineScaffold;
   smallGroups?: ShenlunSmallGroupDraft[];
+  matchedProblemIds?: string[];
 }
 
 export function resolveEffectiveWordLimit(
@@ -162,7 +168,9 @@ export {
   SHENLUN_ERROR_CAUSE_META,
   SHENLUN_ANNOTATION_TAGS,
   SHENLUN_ANNOTATION_TAG_META,
+  getShenlunErrorCausesForScope,
   type ShenlunAnnotationTag,
+  type ShenlunErrorCauseScope,
   type ShenlunUnifiedErrorCause,
 } from "@kg/db/shenlun-constants";
 

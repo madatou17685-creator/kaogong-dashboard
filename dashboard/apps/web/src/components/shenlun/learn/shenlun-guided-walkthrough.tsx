@@ -32,7 +32,11 @@ import type {
   GuidedExampleData,
   SmallGuidedExampleData,
 } from "@/components/shenlun/learn/shenlun-guided-types";
-import { runShenlunSmallChecks } from "@/lib/shenlun-small-checks";
+import {
+  runShenlunEssayChecks,
+  runShenlunSmallChecks,
+} from "@/lib/shenlun-small-checks";
+import { layoutShenlunText } from "@/components/shenlun/workspace/writing-editor";
 import { scrollIntoViewSafe } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
@@ -64,6 +68,46 @@ const ESSAY_FOCUS_LABEL: Record<string, string> = {
   ending: "四步收束结尾",
   revision: "病段升格示范",
 };
+
+function decodeGuidedDraftPayload(raw: string): {
+  text: string;
+  checkedPoints: string[];
+} {
+  if (!raw) return { text: "", checkedPoints: [] };
+  if (raw.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(raw) as {
+        v?: number;
+        text?: unknown;
+        checkedPoints?: unknown;
+      };
+      if (parsed && parsed.v === 2 && typeof parsed.text === "string") {
+        const pts = Array.isArray(parsed.checkedPoints)
+          ? parsed.checkedPoints.filter((x): x is string => typeof x === "string")
+          : [];
+        return { text: parsed.text, checkedPoints: pts };
+      }
+    } catch {
+      // fall back to raw plain string
+    }
+  }
+  return { text: raw, checkedPoints: [] };
+}
+
+function encodeGuidedDraftPayload(
+  text: string,
+  checkedPoints: readonly string[],
+): string {
+  if (checkedPoints.length === 0) return text;
+  return JSON.stringify({ v: 2, text, checkedPoints });
+}
+
+function scrollToEssayAnchor(paragraphId: string): void {
+  const el = document.getElementById(`guided-essay-anchor-${paragraphId}`);
+  if (el) {
+    scrollIntoViewSafe(el, { block: "center" });
+  }
+}
 
 function scrollToCandidate(candidateId: string): void {
   const el = document.getElementById(`guided-cand-${candidateId}`);
@@ -535,6 +579,7 @@ function EssayRightSteps1To3({
   step,
   activeChunkIdx,
   onSelectChunkIdx,
+  onLocateEssayAnchor,
   onPrev,
   onNext,
 }: {
@@ -543,6 +588,7 @@ function EssayRightSteps1To3({
   step: 1 | 2 | 3;
   activeChunkIdx: number | null;
   onSelectChunkIdx: (idx: number) => void;
+  onLocateEssayAnchor: (materialId: string, paragraphId: string) => void;
   onPrev: () => void;
   onNext: () => void;
 }) {
@@ -683,6 +729,68 @@ function EssayRightSteps1To3({
           {drill.note}
         </div>
 
+        {/* 左栏材料核心锚点速定位（让大作文也能和左栏真题材料双向联动） */}
+        {drill.materialAnchors && drill.materialAnchors.length > 0 ? (
+          <div className="space-y-2 rounded-control border border-line bg-surface p-3.5 text-xs">
+            <p className="font-bold text-ink">
+              左栏材料关键锚点（点击一键定位原文段落）
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {drill.materialAnchors.map((anc) => (
+                <button
+                  key={`${anc.materialId}:${anc.paragraphId}`}
+                  type="button"
+                  onClick={() =>
+                    onLocateEssayAnchor(anc.materialId, anc.paragraphId)
+                  }
+                  className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
+                >
+                  <span className="font-mono font-bold text-mark">
+                    {anc.materialId.toUpperCase()}
+                  </span>
+                  <span>
+                    {anc.role === "thesis"
+                      ? "立意"
+                      : anc.role === "problem"
+                        ? "痛点"
+                        : "案例"}
+                  </span>
+                  <span className="max-w-[180px] truncate text-muted">
+                    · {anc.note}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {/* 多角度替代立意（破除单一模板固化） */}
+        {drill.alternativeAngles && drill.alternativeAngles.length > 0 ? (
+          <details className="rounded-control border border-line bg-surface-2/50 p-3.5 text-xs">
+            <summary className="cursor-pointer font-bold text-mark">
+              查看 {drill.alternativeAngles.length} 套其他高分替代立意与提纲（不唯单一模板）
+            </summary>
+            <div className="mt-2.5 space-y-2.5 border-t border-line pt-2.5">
+              {drill.alternativeAngles.map((alt, idx) => (
+                <div
+                  key={idx}
+                  className="space-y-1 rounded-control border border-line bg-surface p-2.5"
+                >
+                  <p className="font-bold text-ink">
+                    角度 {idx + 1} · {alt.angleLabel}
+                  </p>
+                  <p className="text-2xs text-mark">总论点：{alt.thesis}</p>
+                  <ol className="list-decimal space-y-0.5 pl-4 text-2xs text-muted">
+                    {alt.subpoints.map((sp, spIdx) => (
+                      <li key={spIdx}>{sp}</li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </details>
+        ) : null}
+
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <button
             type="button"
@@ -718,6 +826,57 @@ function EssayRightSteps1To3({
       </div>
 
       <div className="shenlun-scaled-sm space-y-3">
+        {/* 第 19 讲聚焦主体段论证：置顶展示真实主体论证段分层解剖 */}
+        {config.essayFocusSection === "argument" &&
+        drill.bodyParagraphAnatomy ? (
+          <div className="space-y-2.5 rounded-control border-2 border-line-strong bg-riso-butter/20 p-3.5">
+            <p className="font-bold text-mark">
+              主力主体段分层解剖 · {drill.bodyParagraphAnatomy.subpoint}
+            </p>
+            <p className="rounded-control border border-line bg-surface p-2.5 text-xs leading-6 text-ink">
+              {drill.bodyParagraphAnatomy.quote}
+            </p>
+            <ol className="space-y-1.5 text-xs">
+              {drill.bodyParagraphAnatomy.layers.map((layer, idx) => (
+                <li
+                  key={idx}
+                  className="rounded-control border border-line bg-surface px-2.5 py-1.5"
+                >
+                  <span className="font-bold text-mark">{layer.role}：</span>
+                  <span className="text-ink">{layer.text}</span>
+                  <p className="mt-0.5 text-2xs text-muted">{layer.note}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+
+        {/* 第 21 讲聚焦病文诊改：置顶展示本题病段 vs 升格对照 */}
+        {config.essayFocusSection === "revision" && drill.flawComparison ? (
+          <div className="space-y-2.5 rounded-control border-2 border-line-strong bg-surface p-3.5 text-xs">
+            <p className="font-bold text-negative">
+              本题高频病根对照 · {drill.flawComparison.flawType}
+            </p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rounded-control border border-negative/35 bg-negative/8 p-2.5">
+                <p className="font-bold text-negative">失分病段</p>
+                <p className="mt-1 leading-6 text-ink">
+                  {drill.flawComparison.badSnippet}
+                </p>
+                <p className="mt-1 text-2xs text-muted">
+                  病因：{drill.flawComparison.diagnosis}
+                </p>
+              </div>
+              <div className="rounded-control border border-positive/40 bg-positive/10 p-2.5">
+                <p className="font-bold text-positive">一类升格示范</p>
+                <p className="mt-1 leading-6 text-ink">
+                  {drill.flawComparison.upgradedSnippet}
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : null}
+
         <div
           className={cn(
             "rounded-control border p-3.5",
@@ -747,6 +906,24 @@ function EssayRightSteps1To3({
             写法要点：{drill.ending.text}
           </p>
         </div>
+
+        {/* 非第 19 讲也可折叠查看主体段五层解剖 */}
+        {config.essayFocusSection !== "argument" &&
+        drill.bodyParagraphAnatomy ? (
+          <details className="rounded-control border border-line bg-surface-2/50 p-3 text-xs">
+            <summary className="cursor-pointer font-bold text-mark">
+              展开主体论证段分层解剖：{drill.bodyParagraphAnatomy.subpoint}
+            </summary>
+            <div className="mt-2 space-y-1.5 border-t border-line pt-2">
+              {drill.bodyParagraphAnatomy.layers.map((layer, idx) => (
+                <p key={idx} className="text-2xs leading-5 text-ink">
+                  <strong className="text-mark">{layer.role}：</strong>
+                  {layer.text}（{layer.note}）
+                </p>
+              ))}
+            </div>
+          </details>
+        ) : null}
 
         <div className="rounded-control border border-line bg-surface-2/60 p-3.5 text-xs">
           <p className="font-bold text-ink">本题一类文自检红线</p>
@@ -800,9 +977,15 @@ export function ShenlunGuidedWalkthrough({
   onCompleted: () => void;
   onGoToBank: () => void;
 }) {
+  const initialDecoded = useMemo(
+    () => decodeGuidedDraftPayload(initialDraft),
+    [initialDraft],
+  );
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stepsPaneRef = useRef<HTMLElement | null>(null);
-  const lastSavedRef = useRef<string>(initialDraft);
+  const lastSavedRef = useRef<string>(
+    encodeGuidedDraftPayload(initialDecoded.text, initialDecoded.checkedPoints),
+  );
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(initialCompleted ? 4 : 1);
   // 宽容器（≥800px）左右双栏可收起左栏；窄容器（<800px）三态可开关：上下对照 / 专注步骤 / 全屏读材
@@ -816,18 +999,29 @@ export function ShenlunGuidedWalkthrough({
       ? (data.model.candidates[0]?.candidateId ?? null)
       : null,
   );
+  const [activeEssayAnchorParaId, setActiveEssayAnchorParaId] = useState<
+    string | null
+  >(
+    data.kind === "essay"
+      ? (data.drill.materialAnchors?.[0]?.paragraphId ?? null)
+      : null,
+  );
   const [activeBucketId, setActiveBucketId] = useState<string>(
     data.kind === "small" ? (data.model.buckets[0]?.bucketId ?? "") : "",
   );
   const [step4ShowHints, setStep4ShowHints] = useState(false);
   const [skeletonHintOpen, setSkeletonHintOpen] = useState(true);
-  const [draftText, setDraftText] = useState(initialDraft);
+  const [draftText, setDraftText] = useState(initialDecoded.text);
   const [compareOpen, setCompareOpen] = useState(initialCompleted);
   const [refIdx, setRefIdx] = useState(0);
-  const [checkedPoints, setCheckedPoints] = useState<string[]>([]);
+  const [checkedPoints, setCheckedPoints] = useState<string[]>(
+    initialDecoded.checkedPoints,
+  );
   const [completed, setCompleted] = useState(initialCompleted);
   const [saveTip, setSaveTip] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [archiving, setArchiving] = useState(false);
+  const [archivedToBank, setArchivedToBank] = useState(false);
 
   // 课节切换时 render-phase 同步
   const [prevSlug, setPrevSlug] = useState(lessonSlug);
@@ -842,20 +1036,29 @@ export function ShenlunGuidedWalkthrough({
         ? (data.model.candidates[0]?.candidateId ?? null)
         : null,
     );
+    setActiveEssayAnchorParaId(
+      data.kind === "essay"
+        ? (data.drill.materialAnchors?.[0]?.paragraphId ?? null)
+        : null,
+    );
     setActiveBucketId(
       data.kind === "small" ? (data.model.buckets[0]?.bucketId ?? "") : "",
     );
-    setDraftText(initialDraft);
+    setDraftText(initialDecoded.text);
     setCompareOpen(initialCompleted);
     setCompleted(initialCompleted);
-    setCheckedPoints([]);
+    setCheckedPoints(initialDecoded.checkedPoints);
     setSaveTip(null);
     setConfirmClear(false);
+    setArchivedToBank(false);
   }
 
   useEffect(() => {
-    lastSavedRef.current = initialDraft;
-  }, [initialDraft, lessonSlug]);
+    lastSavedRef.current = encodeGuidedDraftPayload(
+      initialDecoded.text,
+      initialDecoded.checkedPoints,
+    );
+  }, [initialDecoded.checkedPoints, initialDecoded.text, lessonSlug]);
 
   const candidateById = useMemo(() => {
     const map = new Map<string, ShenlunMethodCandidate>();
@@ -877,25 +1080,43 @@ export function ShenlunGuidedWalkthrough({
   const charCount = draftText.replace(/\s+/gu, "").length;
   const targetMax = config.writeTargetChars;
   const overLimit = charCount > targetMax;
-  const canComplete = charCount >= 20;
+  const minCompleteChars = Math.max(40, Math.round(targetMax * 0.45));
+  const canComplete = charCount >= minCompleteChars;
 
   const liveChecks = useMemo(() => {
-    if (data.kind !== "small" || charCount < 8) return [];
-    return runShenlunSmallChecks({
+    if (charCount < 12) return [];
+    if (data.kind === "small") {
+      return runShenlunSmallChecks({
+        answerText: draftText,
+        gridCells: charCount,
+        wordLimitMax: data.wordLimit?.max ?? targetMax,
+        questionType: data.questionType,
+        isShortReview: data.isShortReview,
+        prompt: data.prompt,
+        requirements: data.requirements,
+        checks: data.model.checks,
+      });
+    }
+    return runShenlunEssayChecks({
       answerText: draftText,
       gridCells: charCount,
-      wordLimitMax: data.wordLimit?.max ?? targetMax,
-      questionType: data.questionType,
-      isShortReview: data.isShortReview,
-      prompt: data.prompt,
-      requirements: data.requirements,
-      checks: data.model.checks,
+      province: data.drill.province,
+      paperId: data.paperId,
+      wordLimitMin: Math.round(targetMax * 0.6),
+      wordLimitMax: Math.round(targetMax * 1.15),
+      wordLimitLabel: `${targetMax}字内`,
+      keywords: data.drill.keywords,
     });
   }, [charCount, data, draftText, targetMax]);
 
   const persistDraft = useCallback(
-    (textVal: string, tipText = "草稿已自动存至本机") => {
-      lastSavedRef.current = textVal;
+    (
+      textVal: string,
+      checkedVal: readonly string[] = checkedPoints,
+      tipText = "草稿与勾选记录已自动存至本机",
+    ) => {
+      const encoded = encodeGuidedDraftPayload(textVal, checkedVal);
+      lastSavedRef.current = encoded;
       void fetch("/api/learning", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -904,7 +1125,7 @@ export function ShenlunGuidedWalkthrough({
           courseKey,
           questionId: `guided:${lessonSlug}`,
           lessonId: lessonSlug,
-          payload: textVal,
+          payload: encoded,
         }),
       })
         .then((res) => {
@@ -912,18 +1133,73 @@ export function ShenlunGuidedWalkthrough({
         })
         .catch(() => {});
     },
-    [courseKey, lessonSlug],
+    [checkedPoints, courseKey, lessonSlug],
   );
 
-  // 800ms 防抖自动保存（打字后无需失焦也不会丢稿）
+  // 800ms 防抖自动保存（打字与勾选均持久落盘）
   useEffect(() => {
-    if (draftText === lastSavedRef.current) return;
-    if (draftText.replace(/\s+/gu, "").length === 0) return;
+    const encoded = encodeGuidedDraftPayload(draftText, checkedPoints);
+    if (encoded === lastSavedRef.current) return;
+    if (draftText.replace(/\s+/gu, "").length === 0 && checkedPoints.length === 0) return;
     const timer = window.setTimeout(() => {
-      persistDraft(draftText);
+      persistDraft(draftText, checkedPoints);
     }, 800);
     return () => window.clearTimeout(timer);
-  }, [draftText, persistDraft]);
+  }, [checkedPoints, draftText, persistDraft]);
+
+  const handleArchiveToQuestionBank = async () => {
+    if (!canComplete || archiving) return;
+    setArchiving(true);
+    try {
+      const gridCells = layoutShenlunText(draftText, targetMax).physicalCellCount;
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submitAttempt",
+          questionKey: data.questionKey,
+          paperId: data.paperId,
+          mode: "initial",
+          inputMedium: "keyboard",
+          answerText: draftText,
+          charCount,
+          gridCells,
+          elapsedSec: 0,
+        }),
+      });
+      if (res.ok) {
+        setArchivedToBank(true);
+        setSaveTip("已沉淀到真题实战档案，可在精修复盘中心查看或继续二稿精修");
+      }
+    } finally {
+      setArchiving(false);
+    }
+  };
+
+  const locateEssayAnchor = useCallback(
+    (materialId: string, paragraphId: string) => {
+      setActiveEssayAnchorParaId(paragraphId);
+      const isWide = (containerRef.current?.clientWidth ?? 1024) >= 800;
+      let needsMountWait = false;
+      if (isWide && !wideMaterialOpen) {
+        setWideMaterialOpen(true);
+        needsMountWait = true;
+      } else if (!isWide && narrowView === "steps") {
+        setNarrowView("stacked");
+        needsMountWait = true;
+      }
+      if (selectedMatId !== "all" && selectedMatId !== materialId) {
+        setSelectedMatId(materialId);
+        needsMountWait = true;
+      }
+      if (needsMountWait) {
+        window.requestAnimationFrame(() => scrollToEssayAnchor(paragraphId));
+      } else {
+        scrollToEssayAnchor(paragraphId);
+      }
+    },
+    [narrowView, selectedMatId, wideMaterialOpen],
+  );
 
   // 两步清空确认 4 秒自动复位
   useEffect(() => {
@@ -934,7 +1210,11 @@ export function ShenlunGuidedWalkthrough({
 
   const handleCompleteGuided = () => {
     if (!canComplete) return;
-    persistDraft(draftText, "已完成本讲例题带练并自动标记「已过关」");
+    persistDraft(
+      draftText,
+      checkedPoints,
+      "已完成本讲例题带练并自动标记「已过关」",
+    );
     void fetch("/api/learning", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1235,6 +1515,8 @@ export function ShenlunGuidedWalkthrough({
             onSelectCandidate={handleSelectCandidateFromMaterial}
             activeChunkIdx={activeChunkIdx}
             onSelectChunkIdx={(idx) => setActiveChunkIdx(idx)}
+            activeEssayAnchorParaId={activeEssayAnchorParaId}
+            onSelectEssayAnchor={(pid) => setActiveEssayAnchorParaId(pid)}
             step4ShowHints={step4ShowHints}
             onToggleStep4Hints={() => setStep4ShowHints((v) => !v)}
             narrowMode={narrowView === "material" ? "material" : "stacked"}
@@ -1300,6 +1582,7 @@ export function ShenlunGuidedWalkthrough({
               step={step}
               activeChunkIdx={activeChunkIdx}
               onSelectChunkIdx={(idx) => setActiveChunkIdx(idx)}
+              onLocateEssayAnchor={locateEssayAnchor}
               onPrev={() =>
                 handleStepSelect((step > 1 ? step - 1 : 1) as 1 | 2 | 3)
               }
@@ -1401,8 +1684,12 @@ export function ShenlunGuidedWalkthrough({
                     if (confirmClear) setConfirmClear(false);
                   }}
                   onBlur={() => {
-                    if (charCount > 0 && draftText !== lastSavedRef.current) {
-                      persistDraft(draftText);
+                    const encoded = encodeGuidedDraftPayload(
+                      draftText,
+                      checkedPoints,
+                    );
+                    if (charCount > 0 && encoded !== lastSavedRef.current) {
+                      persistDraft(draftText, checkedPoints);
                     }
                   }}
                   rows={data.kind === "small" && targetMax >= 350 ? 10 : 7}
@@ -1436,8 +1723,8 @@ export function ShenlunGuidedWalkthrough({
                   <span className="font-medium text-mark">
                     {saveTip ??
                       (charCount > 0
-                        ? "输入停顿自动存草稿，刷新不丢"
-                        : "写满 20 字即可提交并自动过关")}
+                        ? `输入停顿自动存草稿，刷新不丢（过关门槛 ${minCompleteChars} 字）`
+                        : `写满 ${minCompleteChars} 字即可提交并自动过关`)}
                   </span>
                   {charCount > 0 ? (
                     <button
@@ -1450,7 +1737,7 @@ export function ShenlunGuidedWalkthrough({
                         setDraftText("");
                         setConfirmClear(false);
                         setCheckedPoints([]);
-                        persistDraft("", "已清空当前草稿");
+                        persistDraft("", [], "已清空当前草稿");
                       }}
                       className={cn(
                         "tap-compact inline-flex items-center gap-1 rounded px-2 py-0.5 transition-colors",
@@ -1493,7 +1780,7 @@ export function ShenlunGuidedWalkthrough({
                     title={
                       canComplete
                         ? "保存成稿并自动标记本讲已过关"
-                        : "请至少写满 20 字后再完成本讲过关"
+                        : `请至少写满 ${minCompleteChars} 字后再完成本讲过关`
                     }
                     className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-45"
                   >
@@ -1612,6 +1899,27 @@ export function ShenlunGuidedWalkthrough({
                         : "对照完修改满意后，点击上方「完成带练 · 标记已过关」保存记录。"}
                     </span>
                     <div className="flex flex-wrap gap-2">
+                      {archivedToBank ? (
+                        <Link
+                          href={`/shenlun/q/${data.paperId}/${data.questionId}?stage=review&returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}
+                          className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-mint px-3 py-1.5 text-xs font-bold text-riso-ink"
+                        >
+                          已沉淀至真题档案 · 去复盘 →
+                        </Link>
+                      ) : canComplete ? (
+                        <button
+                          type="button"
+                          disabled={archiving}
+                          onClick={() => void handleArchiveToQuestionBank()}
+                          className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50"
+                        >
+                          {archiving
+                            ? "写入档案中…"
+                            : data.kind === "essay"
+                              ? "沉淀本段至真题档案"
+                              : "沉淀成稿至真题实战档案"}
+                        </button>
+                      ) : null}
                       {data.kind === "essay" ? (
                         <Link
                           href={`/shenlun/q/${data.paperId}/${data.questionId}?returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}

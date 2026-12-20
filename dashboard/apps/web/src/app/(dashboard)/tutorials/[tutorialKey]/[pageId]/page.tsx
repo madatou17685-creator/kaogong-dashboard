@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { IrTeachContent } from "@/components/tutorial/workbench/ir-teach-renderer";
 import { LessonWorkbench } from "@/components/tutorial/workbench/lesson-workbench";
 import { getTutorialDefinition } from "@kg/tutorial";
+import { resolveShenlunCurriculumSlug } from "@kg/tutorial/shenlun-curriculum";
 import { getCourseManifestIR, getLessonIR } from "@/lib/tutorial-ir";
 import { loadLessonWorkbenchData } from "@/lib/queries/tutorial-workbench";
 
@@ -65,7 +66,8 @@ export default async function TutorialPage({
     searchParams,
   ]);
   if (tutorialKey === "shenlun-fangfa") {
-    permanentRedirect(`/shenlun/method/${pageId}`);
+    const canonical = resolveShenlunCurriculumSlug(pageId);
+    permanentRedirect(canonical ? `/shenlun/learn/${canonical}` : "/shenlun");
   }
   if (tutorialKey === "shenlun") {
     permanentRedirect("/shenlun");

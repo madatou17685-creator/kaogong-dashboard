@@ -67,16 +67,11 @@
         {
           "pointId": "q3-p1",
           "label": "格式：分条落实（特色/形式/影响/品牌）",
-          "materialEvidence": [
-            {
-              "materialId": "m6",
-              "paragraphId": "m6-p4",
-              "quote": "创新青年风采”为主题的青年干部论坛主旨演讲中的情景",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案；格式项按公文规范核对"
         },
@@ -92,7 +87,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 2 个要点层次（人工拆条）"
         },
@@ -108,7 +105,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 3 个要点层次（人工拆条）"
         },
@@ -124,7 +123,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 4 个要点层次（人工拆条）"
         },
@@ -140,7 +141,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 5 个要点层次（人工拆条）"
         }

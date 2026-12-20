@@ -2,24 +2,17 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { BookOpen, CheckCheck, ChevronDown, ChevronRight, MapPin, Wand2 } from "lucide-react";
+import { BookOpen, CheckCheck, ChevronDown, ChevronRight, MapPin } from "lucide-react";
 import type {
   ShenlunReviewItemKind,
   ShenlunReviewRecord,
   ShenlunReviewStatus,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
-const ERROR_CAUSE_HREF: Readonly<Record<ShenlunUnifiedErrorCause, string>> = {
-  "audit-drift": "/shenlun/learn/sl-01-audit-elements",
-  "material-miss": "/shenlun/learn/sl-02-reading-signals",
-  "process-as-result": "/shenlun/learn/sl-04-summary-single",
-  "grouping-weak": "/shenlun/learn/sl-03-refine-compress",
-  "word-overflow": "/shenlun/learn/sl-05-summary-compound",
-  "format-defect": "/shenlun/learn/sl-12-gongwen-format",
-};
+import { getShenlunErrorCausePrescription } from "@kg/tutorial/shenlun-curriculum";
 import {
   SHENLUN_ERROR_CAUSE_META,
-  SHENLUN_UNIFIED_ERROR_CAUSES,
+  getShenlunErrorCausesForScope,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
 import type { SmallPointClue } from "@/lib/shenlun-small-checks";
@@ -33,6 +26,7 @@ import {
 function WeakCauseEditor({
   itemKind,
   itemId,
+  isEssay,
   causes,
   noteValue,
   placeholder,
@@ -42,6 +36,7 @@ function WeakCauseEditor({
 }: {
   itemKind: ShenlunReviewItemKind;
   itemId: string;
+  isEssay: boolean;
   causes: readonly ShenlunUnifiedErrorCause[];
   noteValue: string;
   placeholder: string;
@@ -49,16 +44,22 @@ function WeakCauseEditor({
   onChangeNote: (val: string) => void;
   onSaveNote: (val: string) => void;
 }) {
+  const scopedCauses = getShenlunErrorCausesForScope(isEssay);
+  const rx = causes[0]
+    ? getShenlunErrorCausePrescription(causes[0], { isEssay })
+    : null;
   return (
     <div className="space-y-2 border-t border-line pt-2">
       <div className="flex flex-wrap items-center gap-1">
         <span className="mr-1 text-2xs text-subtle">错因：</span>
-        {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
+        {scopedCauses.map((cause) => {
           const selected = causes.includes(cause);
           return (
             <button
               key={`${itemKind}:${itemId}:${cause}`}
               type="button"
+              aria-pressed={selected}
+              title={SHENLUN_ERROR_CAUSE_META[cause].hint}
               onClick={() => onToggleCause(cause)}
               className={cn(
                 "rounded-control border px-2 py-0.5 text-2xs transition-colors motion-reduce:transition-none",
@@ -71,14 +72,14 @@ function WeakCauseEditor({
             </button>
           );
         })}
-        {causes[0] && (
+        {rx && (
           <Link
-            href={ERROR_CAUSE_HREF[causes[0]]}
+            href={rx.href}
             prefetch={false}
             className="ml-auto inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
           >
             <BookOpen className="size-3" />
-            回看对应题型课
+            {rx.label}
           </Link>
         )}
       </div>
@@ -200,14 +201,6 @@ export function DiagnosisChecklistCard({
     });
   };
 
-  const unreviewedSmallClueHits = !question.isEssay
-    ? question.points.filter((p) => {
-        if (reviewMap.has(`point:${p.pointId}`)) return false;
-        const c = cluesByPointId.get(p.pointId);
-        return c === "likely-covered" || c === "likely-partial";
-      })
-    : [];
-
   const remainingUnreviewedCount = question.isEssay
     ? question.essayCriteria.filter(
         (c) => !reviewMap.has(`essay_criterion:${c.criterionId}`),
@@ -215,20 +208,8 @@ export function DiagnosisChecklistCard({
     : question.points.filter((p) => !reviewMap.has(`point:${p.pointId}`)).length;
 
   const [pendingBatchAction, setPendingBatchAction] = useState<
-    null | "clues" | "remaining"
+    null | "remaining"
   >(null);
-
-  const handlePrefillByClues = () => {
-    const items = unreviewedSmallClueHits.map((p) => ({
-      itemKind: "point" as const,
-      itemId: p.pointId,
-      status: (cluesByPointId.get(p.pointId) === "likely-covered"
-        ? "covered"
-        : "partial") as ShenlunReviewStatus,
-    }));
-    void onBatchUpsertReviews(attemptId, items);
-    setPendingBatchAction(null);
-  };
 
   const handleMarkRemainingCovered = () => {
     if (question.isEssay) {
@@ -286,17 +267,12 @@ export function DiagnosisChecklistCard({
           {pendingBatchAction ? (
             <div className="inline-flex flex-wrap items-center gap-1.5 rounded-control border border-line-strong bg-surface-2 px-2 py-0.5 text-[11px]">
               <span className="text-ink">
-                {pendingBatchAction === "clues"
-                  ? `关键词线索仅供参考，确认按线索预填 ${unreviewedSmallClueHits.length} 条？`
-                  : `确认将未逐条核对的 ${remainingUnreviewedCount} 项标为${question.isEssay ? "达标" : "已命中"}？`}
+                确认将未逐条核对的 {remainingUnreviewedCount} 项标为
+                {question.isEssay ? "达标" : "已命中"}？
               </span>
               <button
                 type="button"
-                onClick={
-                  pendingBatchAction === "clues"
-                    ? handlePrefillByClues
-                    : handleMarkRemainingCovered
-                }
+                onClick={handleMarkRemainingCovered}
                 className="rounded-control bg-riso-butter px-2 py-0.5 font-bold text-riso-ink hover:bg-riso-coral"
               >
                 确认写入
@@ -311,16 +287,6 @@ export function DiagnosisChecklistCard({
             </div>
           ) : (
             <>
-              {unreviewedSmallClueHits.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setPendingBatchAction("clues")}
-                  className="tap-compact inline-flex h-7 items-center gap-1 rounded-control border border-line-strong bg-surface-2 px-2 text-[11px] font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
-                >
-                  <Wand2 className="size-3" />
-                  按关键词预填 ({unreviewedSmallClueHits.length})
-                </button>
-              )}
               {remainingUnreviewedCount > 0 && (
                 <button
                   type="button"
@@ -494,6 +460,7 @@ export function DiagnosisChecklistCard({
                     <WeakCauseEditor
                       itemKind="point"
                       itemId={point.pointId}
+                      isEssay={false}
                       causes={causes}
                       noteValue={noteDrafts[draftKey] ?? rec?.note ?? ""}
                       placeholder="记录漏点/提炼失误原因（失焦自动保存至复盘档案）…"
@@ -562,7 +529,7 @@ export function DiagnosisChecklistCard({
                               itemId: criterion.criterionId,
                               status: opt.value,
                               errorCauses:
-                                opt.value === "needs-work" ? causes : [],
+                                opt.value === "strong" ? [] : causes,
                               note: resolveNote(draftKey, rec?.note),
                             })
                           }
@@ -578,10 +545,11 @@ export function DiagnosisChecklistCard({
                       ))}
                     </div>
                   </div>
-                  {isWeak && status && (
+                  {(isWeak || status === "adequate") && status && (
                     <WeakCauseEditor
                       itemKind="essay_criterion"
                       itemId={criterion.criterionId}
+                      isEssay={true}
                       causes={causes}
                       noteValue={noteDrafts[draftKey] ?? rec?.note ?? ""}
                       placeholder="记录该评分维度失分原因（失焦自动保存）…"

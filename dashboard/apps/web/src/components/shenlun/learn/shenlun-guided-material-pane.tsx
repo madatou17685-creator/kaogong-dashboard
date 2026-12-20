@@ -10,7 +10,10 @@ import {
   Minimize2,
   X,
 } from "lucide-react";
-import type { ShenlunEssayRoleKey } from "@kg/tutorial/shenlun-essay-drills";
+import type {
+  ShenlunEssayMaterialAnchor,
+  ShenlunEssayRoleKey,
+} from "@kg/tutorial/shenlun-essay-drills";
 import type {
   ShenlunAuditRole,
   ShenlunMethodCandidate,
@@ -80,6 +83,27 @@ const ROLE_ZH_SHORT: Record<string, string> = {
   background: "背景铺垫",
 };
 
+const ESSAY_ANCHOR_ROLE_META: Record<
+  ShenlunEssayMaterialAnchor["role"],
+  { label: string; cls: string; borderCls: string }
+> = {
+  thesis: {
+    label: "立意总纲锚点",
+    cls: "bg-riso-butter text-riso-ink border-line-strong",
+    borderCls: "border-l-4 border-line-strong bg-riso-butter/18 pl-3 py-1.5 rounded-r-control",
+  },
+  case: {
+    label: "论证案例锚点",
+    cls: "bg-positive/15 text-positive border-positive/40",
+    borderCls: "border-l-4 border-positive bg-positive/8 pl-3 py-1.5 rounded-r-control",
+  },
+  problem: {
+    label: "痛点反证锚点",
+    cls: "bg-negative/12 text-negative border-negative/40",
+    borderCls: "border-l-4 border-negative bg-negative/8 pl-3 py-1.5 rounded-r-control",
+  },
+};
+
 interface SpanMatch {
   start: number;
   end: number;
@@ -118,6 +142,8 @@ export function GuidedMaterialPane({
   onSelectCandidate,
   activeChunkIdx,
   onSelectChunkIdx,
+  activeEssayAnchorParaId = null,
+  onSelectEssayAnchor,
   step4ShowHints,
   onToggleStep4Hints,
   narrowMode,
@@ -134,6 +160,8 @@ export function GuidedMaterialPane({
   onSelectCandidate: (candidateId: string) => void;
   activeChunkIdx: number | null;
   onSelectChunkIdx: (idx: number) => void;
+  activeEssayAnchorParaId?: string | null;
+  onSelectEssayAnchor?: (paragraphId: string) => void;
   step4ShowHints: boolean;
   onToggleStep4Hints: () => void;
   narrowMode: "stacked" | "material";
@@ -152,6 +180,20 @@ export function GuidedMaterialPane({
     }
     return map;
   }, [data]);
+
+  const essayAnchorByParagraph = useMemo(() => {
+    const map = new Map<string, ShenlunEssayMaterialAnchor>();
+    if (data.kind !== "essay") return map;
+    for (const anc of data.drill.materialAnchors ?? []) {
+      map.set(`${anc.materialId}:${anc.paragraphId}`, anc);
+    }
+    return map;
+  }, [data]);
+
+  const showEssayAnchors =
+    data.kind === "essay" &&
+    essayAnchorByParagraph.size > 0 &&
+    (step === 2 || step === 3 || (step === 4 && step4ShowHints));
 
   const visibleMaterials = useMemo(() => {
     if (selectedMatId === "all") return data.materials;
@@ -384,7 +426,8 @@ export function GuidedMaterialPane({
             </span>
           )}
 
-          {data.kind === "small" && step === 4 ? (
+          {(data.kind === "small" || essayAnchorByParagraph.size > 0) &&
+          step === 4 ? (
             <button
               type="button"
               onClick={onToggleStep4Hints}
@@ -400,7 +443,11 @@ export function GuidedMaterialPane({
               ) : (
                 <EyeOff className="size-3" aria-hidden />
               )}
-              {step4ShowHints ? "采分句透视中" : "纯原文裸读（可开透视）"}
+              {step4ShowHints
+                ? data.kind === "essay"
+                  ? "立意与案例锚点透视中"
+                  : "采分句透视中"
+                : "纯原文裸读（可开透视）"}
             </button>
           ) : null}
         </div>
@@ -425,6 +472,21 @@ export function GuidedMaterialPane({
               黄油高亮 = 当前选中「归并桶」对应的全部原文来源句
             </span>
           </div>
+        ) : showEssayAnchors ? (
+          <div className="flex flex-wrap items-center gap-3 text-2xs text-subtle">
+            <span className="inline-flex items-center gap-1">
+              <span className="size-2.5 rounded-full border border-line-strong bg-riso-butter" />
+              立意总纲锚点
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="size-2.5 rounded-full bg-positive" />
+              论证案例锚点
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="size-2.5 rounded-full bg-negative" />
+              痛点反证锚点
+            </span>
+          </div>
         ) : null}
       </div>
 
@@ -444,6 +506,45 @@ export function GuidedMaterialPane({
             <div className="shenlun-scaled-text space-y-3 text-ink">
               {mat.paragraphs.map((para, pIdx) => {
                 const paraKey = `${mat.materialId}:${para.paragraphId}`;
+                const essayAnchor = showEssayAnchors
+                  ? essayAnchorByParagraph.get(paraKey)
+                  : undefined;
+                if (essayAnchor) {
+                  const meta = ESSAY_ANCHOR_ROLE_META[essayAnchor.role];
+                  const isActiveAnchor =
+                    activeEssayAnchorParaId === para.paragraphId;
+                  return (
+                    <div
+                      key={para.paragraphId}
+                      id={`guided-essay-anchor-${para.paragraphId}`}
+                      onClick={() => onSelectEssayAnchor?.(para.paragraphId)}
+                      className={cn(
+                        "cursor-pointer space-y-1 transition-all",
+                        meta.borderCls,
+                        isActiveAnchor && "ring-2 ring-line-strong/80",
+                      )}
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+                        <span
+                          className={cn(
+                            "rounded-full border px-2 py-0.5 font-bold",
+                            meta.cls,
+                          )}
+                        >
+                          {meta.label}
+                        </span>
+                        <span className="text-muted">{essayAnchor.note}</span>
+                      </div>
+                      <p className="indent-[2em]">
+                        <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
+                          ¶{pIdx + 1}
+                        </span>
+                        {para.text}
+                      </p>
+                    </div>
+                  );
+                }
+
                 const paraCands = candidatesByParagraph.get(paraKey) ?? [];
                 const spans =
                   highlightMode === "none" || paraCands.length === 0
@@ -452,7 +553,11 @@ export function GuidedMaterialPane({
 
                 if (spans.length === 0) {
                   return (
-                    <p key={para.paragraphId} className="indent-[2em]">
+                    <p
+                      key={para.paragraphId}
+                      id={`guided-essay-anchor-${para.paragraphId}`}
+                      className="indent-[2em]"
+                    >
                       <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
                         ¶{pIdx + 1}
                       </span>

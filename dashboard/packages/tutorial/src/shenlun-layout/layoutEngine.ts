@@ -394,6 +394,19 @@ export function layoutBlock(input: BlockLayoutInput, profile: LayoutProfile): Bl
   const overflow = overflowCells > 0
 
   const occupiedCellCount = state.cells.reduce((n, c) => n + (c.empty ? 0 : 1), 0)
+  let physicalCellCount = 0
+  for (let idx = state.cells.length - 1; idx >= 0; idx -= 1) {
+    const cell = state.cells[idx]
+    if (cell && !cell.empty) {
+      physicalCellCount = cell.row * columns + cell.column + 1
+      break
+    }
+  }
+  const physicalOverflowCells =
+    capacityCells > 0 && physicalCellCount > capacityCells
+      ? physicalCellCount - capacityCells
+      : 0
+  const physicalOverflow = physicalOverflowCells > 0
 
   return {
     blockId: input.blockId,
@@ -404,10 +417,13 @@ export function layoutBlock(input: BlockLayoutInput, profile: LayoutProfile): Bl
     paragraphs: paragraphInfos,
     logicalCharCount: countLogicalChars(text),
     occupiedCellCount,
+    physicalCellCount,
     capacityCells,
     capacityRows: capacityRows || totalRows,
     overflow,
     overflowCells,
+    physicalOverflow,
+    physicalOverflowCells,
     rules: state.events,
     text,
   }
@@ -423,10 +439,13 @@ export interface BlockLayoutResult {
   paragraphs: ParagraphLayoutInfo[]
   logicalCharCount: number
   occupiedCellCount: number
+  physicalCellCount: number
   capacityCells: number
   capacityRows: number
   overflow: boolean
   overflowCells: number
+  physicalOverflow: boolean
+  physicalOverflowCells: number
   rules: RuleEvent[]
   /** 归一化后的文本（与 offsets 对应） */
   text: string

@@ -93,4 +93,11 @@ test("parseShenlunAiFeedback normalizes essay statuses and handles plain text fa
   assert.equal(essayJson.items[0]?.itemId, "q4-e1");
   assert.equal(essayJson.items[0]?.status, "strong");
   assert.equal(essayJson.items[1]?.status, "needs-work");
+
+  const adequateWithCause = parseShenlunAiFeedback({
+    rawText: `\`\`\`shenlun-grading-json\n{"estimatedScore": 30, "tier": "二类上", "summary": "论证偏薄", "topActions": ["充实机理"], "items": [{"itemId": "q4-e1", "status": "adequate", "errorCauses": ["hollow-argument"]}]}\n\`\`\``,
+    question: ESSAY_QUESTION,
+  });
+  assert.deepEqual(adequateWithCause.items[0]?.errorCauses, ["hollow-argument"]);
+  assert.match(adequateWithCause.parseWarning ?? "", /仅覆盖 1\/2 项/);
 });

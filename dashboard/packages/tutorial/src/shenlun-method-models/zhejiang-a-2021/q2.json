@@ -34,10 +34,20 @@
     "expected": {
       "questionType": "综合分析",
       "object": "新型举国体制的内涵、作用与完善方向",
-      "scopeMaterialIds": ["m7", "m8", "m9"],
+      "scopeMaterialIds": [
+        "m7",
+        "m8",
+        "m9"
+      ],
       "answerForm": "free",
-      "sentenceRange": [5, 8],
-      "pointCountRange": [5, 6]
+      "sentenceRange": [
+        5,
+        8
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
     },
     "traps": [
       "把“举国体制”的旧定义当成“新型举国体制”；漏掉政府力量与市场力量协同。",
@@ -375,7 +385,11 @@
       "label": "总括：政府与市场协同发力",
       "labelSource": "derived",
       "rationale": "先用一句话解释“新型”二字：政府+市场协同，凝聚国家战略科技力量和社会资源，攻克重大科技难题。",
-      "candidateIds": ["c-zj-total-1", "c-zj-total-2", "c-zj-total-3"],
+      "candidateIds": [
+        "c-zj-total-1",
+        "c-zj-total-2",
+        "c-zj-total-3"
+      ],
       "order": 1,
       "pointId": "q2-p1"
     },
@@ -384,7 +398,10 @@
       "label": "应急科研攻关",
       "labelSource": "material",
       "rationale": "疫情是第一个体现：快速组织跨领域专家、产学研协同，把制度优势转化为治理效能。",
-      "candidateIds": ["c-zj-e-1", "c-zj-e-2"],
+      "candidateIds": [
+        "c-zj-e-1",
+        "c-zj-e-2"
+      ],
       "order": 2,
       "pointId": "q2-p2"
     },
@@ -393,34 +410,52 @@
       "label": "全域创新体系",
       "labelSource": "material",
       "rationale": "浙江实验室是第二个体现：多元主体参与的新型研发机构，是新型举国体制的生动实践。",
-      "candidateIds": ["c-zj-i-1", "c-zj-i-2", "c-zj-i-3"],
+      "candidateIds": [
+        "c-zj-i-1",
+        "c-zj-i-2",
+        "c-zj-i-3"
+      ],
       "order": 3,
       "pointId": "q2-p3"
     },
     {
       "bucketId": "b-zj-collab",
       "label": "协同攻关与成果转化",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "全域创新体系内部的两个机制：突破学科界限组织顶尖力量，探索高效成果转化。",
-      "candidateIds": ["c-zj-c-1", "c-zj-c-2", "c-zj-c-3", "c-zj-c-4", "c-zj-c-5"],
+      "candidateIds": [
+        "c-zj-c-1",
+        "c-zj-c-2",
+        "c-zj-c-3",
+        "c-zj-c-4",
+        "c-zj-c-5"
+      ],
       "order": 4,
       "pointId": "q2-p4"
     },
     {
       "bucketId": "b-zj-major",
       "label": "重大系统工程",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "嫦娥五号是第三个体现：复杂度高、技术跨度大，靠全国力量协同和系统方法攻坚。",
-      "candidateIds": ["c-zj-m-1", "c-zj-m-2", "c-zj-m-3", "c-zj-m-4"],
+      "candidateIds": [
+        "c-zj-m-1",
+        "c-zj-m-2",
+        "c-zj-m-3",
+        "c-zj-m-4"
+      ],
       "order": 5,
       "pointId": "q2-p5"
     },
     {
       "bucketId": "b-zj-summary",
       "label": "总结：用好完善",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "结尾回到“未来怎么办”：继续用好和完善新型举国体制的独特优势。",
-      "candidateIds": ["c-zj-s-1", "c-zj-s-2"],
+      "candidateIds": [
+        "c-zj-s-1",
+        "c-zj-s-2"
+      ],
       "order": 6,
       "pointId": "q2-p6"
     }
@@ -439,7 +474,7 @@
         "b-zj-summary"
       ],
       "sentencePattern": "新型举国体制是……的组织模式和运行机制，在……中有重要作用。具体体现为：一是……；二是……；三是……。因此，未来要……。",
-      "wordCount": 500,
+      "wordCount": 453,
       "risk": "单版本参考结构，容易写成三段式复述；每个体现都要落到“机制/作用”，不是罗列案例。",
       "bestFor": "题库只有一版参考答案时，先学“总—分—总”和三个体现。"
     }
@@ -478,7 +513,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 60,
     "formRequirement": "不超过500字；总括—展开（三个体现）—总结；可一段或分条。",
     "waterWords": [

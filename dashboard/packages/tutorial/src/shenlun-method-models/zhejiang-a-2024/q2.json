@@ -376,7 +376,7 @@
     {
       "bucketId": "b-agri",
       "label": "农业提质",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "数字变革，农业提质增效：智慧种植、畜牧、渔业三个领域的智能设施与成效。",
       "candidateIds": [
         "c-agri-1",

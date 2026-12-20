@@ -351,31 +351,37 @@ function TodayAdvice({
 
           <Link
             href={
-              learningSummary.shenlun.pendingDiagnosis > 0
-                ? "/shenlun/review"
+              learningSummary.shenlun.pendingDiagnosis > 0 ||
+              learningSummary.shenlun.pendingRevision > 0
+                ? "/shenlun/review?tab=pending"
                 : "/shenlun"
             }
             className="rounded-control border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/50"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-muted">申论待自批诊断</span>
+              <span className="text-xs text-muted">申论复盘待办</span>
               <span
                 className={cn(
                   "font-mono text-xs font-medium num",
-                  learningSummary.shenlun.pendingDiagnosis > 0
+                  learningSummary.shenlun.pendingDiagnosis > 0 ||
+                    learningSummary.shenlun.pendingRevision > 0
                     ? "text-warning"
                     : "text-positive",
                 )}
               >
                 {learningSummary.shenlun.pendingDiagnosis > 0
                   ? `${formatInt(learningSummary.shenlun.pendingDiagnosis)} 题待自批`
-                  : "闭环齐备"}
+                  : learningSummary.shenlun.pendingRevision > 0
+                    ? `${formatInt(learningSummary.shenlun.pendingRevision)} 题待二稿`
+                    : "闭环齐备"}
               </span>
             </div>
             <p className="mt-1 text-2xs text-subtle">
               {learningSummary.shenlun.pendingDiagnosis > 0
                 ? "补齐采分点自批与错因 →"
-                : "前往申论精练工坊 →"}
+                : learningSummary.shenlun.pendingRevision > 0
+                  ? "完成红笔二稿重写提分 →"
+                  : `课程 ${learningSummary.shenlun.masteredLessons}/${learningSummary.shenlun.totalLessons} 讲 · 前往申论工坊 →`}
             </p>
           </Link>
 
@@ -392,6 +398,83 @@ function TodayAdvice({
             </div>
             <p className="mt-1 text-2xs text-subtle">进入速算限时练习 →</p>
           </Link>
+        </div>
+      </div>
+
+      {/* 轻量「每周申论节奏」（近 7 天自动汇总自 learning.db，零手工打卡负担） */}
+      <div className="mt-4 border-t border-line pt-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-xs font-medium text-ink">
+            每周申论节奏（近 7 天自动追踪）
+          </h3>
+          <span className="font-mono text-2xs text-subtle">
+            建议基线：2 道小题 + 1 篇作文/立意 + 1 次二稿精修
+          </span>
+        </div>
+        <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
+          {(
+            [
+              {
+                label: "小题真题实战",
+                done: learningSummary.shenlun.weeklyRhythm.smallSubmissions,
+                target: 2,
+                unit: "题",
+                href: "/shenlun/practice",
+                cta: "去真题模考 →",
+              },
+              {
+                label: "大作文 / 10 分钟立意",
+                done: learningSummary.shenlun.weeklyRhythm.essayOrOutline,
+                target: 1,
+                unit: "篇",
+                href: "/shenlun/drills?tab=essay-outline",
+                cta: "去立意微训 →",
+              },
+              {
+                label: "红笔二稿精修",
+                done: learningSummary.shenlun.weeklyRhythm.revisions,
+                target: 1,
+                unit: "稿",
+                href: "/shenlun/review?tab=pending",
+                cta: "去精修复盘 →",
+              },
+            ] as const
+          ).map((item) => {
+            const met = item.done >= item.target;
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="rounded-control border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/50"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs text-muted">{item.label}</span>
+                  <span
+                    className={cn(
+                      "font-mono text-xs font-bold num",
+                      met ? "text-positive" : "text-ink",
+                    )}
+                  >
+                    {formatInt(item.done)} / {formatInt(item.target)}{" "}
+                    {item.unit}
+                    {met ? " ✓" : ""}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3">
+                  <div
+                    className={cn(
+                      "h-full rounded-full",
+                      met ? "bg-positive" : "bg-accent",
+                    )}
+                    style={{
+                      width: `${Math.min(100, Math.round((item.done / item.target) * 100))}%`,
+                    }}
+                  />
+                </div>
+                <p className="mt-1.5 text-2xs text-subtle">{item.cta}</p>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </Panel>

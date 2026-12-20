@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { EMPTY, formatInt, formatPercent } from "@/lib/format";
 import { loadErrorsPage } from "@/lib/queries/errors-loader";
 import type { ErrorsPageData } from "@/lib/queries/errors";
+import { readOverviewLearningSummary } from "@/lib/queries/overview-learning";
 import { formatTopCluster } from "@/lib/top-cluster";
 import {
   resolveKeypointTutorialLink,
@@ -364,6 +365,7 @@ async function ErrorsContent() {
   }
 
   const data = result.data;
+  const learningSummary = readOverviewLearningSummary();
   const { debt } = data;
   const topCluster = data.clusters[0] ?? null;
 
@@ -417,10 +419,14 @@ async function ErrorsContent() {
             行测到期复习 →
           </Link>
           <Link
-            href="/shenlun/review"
+            href="/shenlun/review?tab=errors"
             className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
           >
-            申论错因档案 →
+            申论错因档案
+            {learningSummary.shenlun.weakItemCount > 0
+              ? `（${formatInt(learningSummary.shenlun.weakItemCount)} 条待修）`
+              : ""}{" "}
+            →
           </Link>
         </div>
       </div>

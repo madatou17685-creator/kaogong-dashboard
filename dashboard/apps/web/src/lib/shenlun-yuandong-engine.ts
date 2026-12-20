@@ -1,4 +1,5 @@
 import type { ShenlunWordLimit } from "@kg/tutorial";
+import { resolveShenlunWordLimit } from "./shenlun-small-checks.ts";
 
 export type YuanDongGenre = "议论文" | "策论文" | "政论文";
 export type YuanDongStructureMode =
@@ -61,49 +62,66 @@ function splitNonEmptyParagraphs(text: string): string[] {
 }
 
 /**
- * 袁东 200×5/200×6 配重 + 防跑题检测 + 白鹭 DAY51 病文体检引擎
+ * 大作文结构配重、防跑题关键词四维核查与文体比例体检引擎（纯确定性形式体检，非内容评分）
  */
 export function analyzeEssayDraftYuanDong(input: {
   answerText: string;
   wordLimit: ShenlunWordLimit | null;
   keywords?: readonly string[];
+  genre?: YuanDongGenre | string | null;
+  province?: string;
+  paperId?: string;
 }): EssayYuanDongDiagnosis {
-  const { answerText, wordLimit, keywords = [] } = input;
+  const {
+    answerText,
+    wordLimit,
+    keywords = [],
+    genre = null,
+    province,
+    paperId,
+  } = input;
   const rawParas = splitNonEmptyParagraphs(answerText);
   const totalChars = cleanChars(answerText);
 
-  // 第一行若 ≤ 36 字且不以句号结尾，判定为标题
+  // 第一行若 3–36 字且不以句号/分号/逗号结尾，判定为独立标题（支持问号/感叹号设问式政论标题）
   const first = rawParas[0] ?? "";
   const hasTitle =
     rawParas.length >= 2 &&
+    cleanChars(first) >= 3 &&
     cleanChars(first) <= 36 &&
-    !/[。！？]$/u.test(first);
+    !/[。；，]$/u.test(first);
 
   const titleText = hasTitle ? first : "";
   const bodyParas = hasTitle ? rawParas.slice(1) : rawParas;
   const bodyCount = bodyParas.length;
 
-  const targetMaxTotal = wordLimit?.max ?? 1200;
-  const targetMinTotal = wordLimit?.min ?? 1000;
+  const resolvedLimit = resolveShenlunWordLimit(wordLimit, {
+    isEssay: true,
+    province,
+    paperId,
+  });
+  const targetMaxTotal = resolvedLimit.max ?? 1150;
+  const targetMinTotal = resolvedLimit.min ?? 950;
   const isSixPara = targetMinTotal >= 1100 || bodyCount >= 6;
+  const bodyParaMax = targetMaxTotal >= 1150 && bodyCount <= 5 ? 320 : 280;
 
   const paragraphs: EssayParagraphWeight[] = bodyParas.map((p, idx) => {
     const chars = cleanChars(p);
     let role = `主体段 ${idx}`;
     let tMin = 170;
-    let tMax = 260;
+    let tMax = bodyParaMax;
     if (idx === 0) {
       role = "开头段";
-      tMin = 130;
-      tMax = 220;
+      tMin = 120;
+      tMax = 200;
     } else if (idx === bodyCount - 1 && bodyCount >= 3) {
       role = "结尾段";
-      tMin = 120;
-      tMax = 210;
+      tMin = 100;
+      tMax = 180;
     } else {
       role = `分论点段 ${idx}`;
       tMin = 175;
-      tMax = 280;
+      tMax = bodyParaMax;
     }
     const status: EssayParagraphWeight["status"] =
       chars < tMin ? "short" : chars > tMax ? "long" : "ok";
@@ -120,8 +138,8 @@ export function analyzeEssayDraftYuanDong(input: {
 
   // 关键词防跑题检测
   const cleanKeywords = keywords
-    .map((k) => k.replace(/（.*?）/gu, "").trim())
-    .flatMap((k) => k.split(/[\/／]/u).map((x) => x.trim()))
+    .map((k) => k.replace(/（.*?）|\(.*?\)/gu, "").trim())
+    .flatMap((k) => k.split(/[/／]/u).map((x) => x.trim()))
     .filter((k) => k.length >= 2);
   const uniqueKws = [...new Set(cleanKeywords)].slice(0, 4);
 
@@ -137,14 +155,14 @@ export function analyzeEssayDraftYuanDong(input: {
     inEnding: endingText.includes(kw),
   }));
 
-  // 白鹭 DAY51 病文检测：纯对策占比估算
+  // 纯对策占比估算（去除容易误伤“人民需要/社会需要”的泛词“需要”，改匹配动宾对策句式）
   const sentences = bodyParas
     .join("。")
     .split(/[。！？；]/u)
     .map((s) => s.trim())
     .filter((s) => s.length >= 6);
   const countermeasureSentences = sentences.filter((s) =>
-    /(?:应该|应当|必须|需要|要加强|要完善|要推动|要建立|要加大|应加强|应完善|应推动)/u.test(
+    /(?:应该|应当|必须|须要|亟须|要加强|要完善|要推动|要建立|要加大|要深化|要健全|要强化|应加强|应完善|应推动|应建立|应健全|需要加强|需要完善|需要建立|需要推动)/u.test(
       s,
     ),
   );
@@ -153,28 +171,34 @@ export function analyzeEssayDraftYuanDong(input: {
 
   const checks: EssayHealthCheck[] = [];
 
-  // 1. 标题检测
+  // 1. 标题检测（多主题/双主题要求全部关键词回扣，严防偏题漏一端）
   if (!hasTitle) {
     checks.push({
       id: "title",
       level: "danger",
       label: "缺少独立标题",
-      detail: "袁东红线：必须独立成行拟定标题（标题 = 总论点 = 对策 + 影响）。",
+      detail: "阅卷硬红线：大作文无独立标题直接扣 2 分；建议紧扣题干核心词拟出克制政论标题。",
     });
   } else {
-    const titleHitAny =
-      uniqueKws.length === 0 || keywordHits.some((k) => k.inTitle);
+    const missingInTitle = keywordHits.filter((k) => !k.inTitle);
+    const titleHitAll = uniqueKws.length === 0 || missingInTitle.length === 0;
+    const titleHitSome =
+      uniqueKws.length > 0 && missingInTitle.length < uniqueKws.length;
     checks.push({
       id: "title",
-      level: titleHitAny ? "ok" : "warn",
-      label: titleHitAny ? "标题扣住核心词" : "标题未直接出现题干核心词",
-      detail: titleHitAny
+      level: titleHitAll ? "ok" : "warn",
+      label: titleHitAll
+        ? "标题扣全核心词"
+        : titleHitSome
+          ? `标题漏扣「${missingInTitle.map((k) => k.keyword).join(" / ")}」`
+          : "标题未直接出现题干核心词",
+      detail: titleHitAll
         ? `已识别标题《${titleText}》`
-        : `建议按袁东近取原则，在标题中直接嵌入「${uniqueKws.join(" / ")}」防跑题。`,
+        : `双主题/多主题若只顾一端易落三类文，建议在标题或副标题中回扣「${missingInTitle.map((k) => k.keyword).join(" / ")}」。`,
     });
   }
 
-  // 2. 段数与袁东 200×5 / 200×6 配重
+  // 2. 段数与均衡配重
   const idealMinParas = 5;
   const idealMaxParas = isSixPara ? 7 : 6;
   if (bodyCount < idealMinParas) {
@@ -183,7 +207,7 @@ export function analyzeEssayDraftYuanDong(input: {
       level: "warn",
       label: `正文仅 ${bodyCount} 段（偏少）`,
       detail:
-        "袁东规范：1000 字建议 5 段（开头+3分论点+结尾），1200 字建议 6 段；或白鹭纵式 5 段。",
+        "1000 字左右建议 5 段（开头 + 3 个分论点段 + 结尾），1200 字可 5–6 段；遇抽象思辨题亦可用 5 段纵式结构。",
     });
   } else if (bodyCount > idealMaxParas) {
     checks.push({
@@ -197,75 +221,85 @@ export function analyzeEssayDraftYuanDong(input: {
       id: "structure",
       level: "ok",
       label: `结构完整（正文 ${bodyCount} 段）`,
-      detail: "符合袁东 5/6 段或白鹭纵式 5 段黄金骨架。",
+      detail: "段落层次清晰，便于阅卷快速捕捉总分论点。",
     });
   }
 
-  // 3. 开头行数红线（白鹭 ≤8 行 / 220 字）
+  // 3. 开头篇幅红线（建议 5–7 行 / 130–200 字，不超过 220 字）
   const openingChars = cleanChars(openingText);
-  if (openingChars > 230) {
+  if (openingChars > 220) {
     checks.push({
       id: "opening",
       level: "warn",
       label: `开头偏长（${openingChars} 字）`,
-      detail: "白鹭病文提醒：开头控制在 6–8 行（约 160–210 字）最佳，避免头重脚轻。",
+      detail: "开头建议控在 5–7 行（约 130–180 字），迅速破题亮明总论点，避免头重脚轻或空转。",
     });
-  } else if (openingChars > 0 && openingChars < 100) {
+  } else if (openingChars > 0 && openingChars < 90) {
     checks.push({
       id: "opening",
       level: "warn",
       label: `开头偏单薄（${openingChars} 字）`,
-      detail: "可按袁东四步补齐：名言 + 五位一体影响 + 过渡句 + 总论点。",
+      detail: "可补足「题干/材料切入 → 现实意义或问题过渡 → 鲜明总论点」三层，控制在 130–180 字。",
     });
   } else if (openingChars > 0) {
     checks.push({
       id: "opening",
       level: "ok",
       label: `开头篇幅得当（${openingChars} 字）`,
-      detail: "建议核对第一段最后一句是否与标题构成完整总论点。",
+      detail: "请核对第一段末句是否与标题中心思想完全一致。",
     });
   }
 
-  // 4. 白鹭对策占比红线（议论文说理占 5–8 成）
-  if (sentences.length >= 6 && countermeasureRatio > 0.55) {
-    checks.push({
-      id: "argument-ratio",
-      level: "warn",
-      label: `对策句占比偏高（约 ${Math.round(countermeasureRatio * 100)}%）`,
-      detail:
-        "白鹭 DAY51 病文警示：议论文应以说理议论占 5–8 成，避免通篇“要…应…必须…”沦为纯对策文；可补充要素分析、事例或 10 哲理/10 效应理证。",
-    });
-  } else if (sentences.length >= 6) {
-    checks.push({
-      id: "argument-ratio",
-      level: "ok",
-      label: "说理与对策比例合理",
-      detail: "未出现通篇纯对策化倾向，保持议论为主体。",
-    });
+  // 4. 说理与对策比例体检（尊重策论文文体，不误伤策论文）
+  const isPolicyEssay = genre === "策论文";
+  if (sentences.length >= 6) {
+    if (isPolicyEssay) {
+      checks.push({
+        id: "argument-ratio",
+        level: "ok",
+        label: `策论文模式（对策句约 ${Math.round(countermeasureRatio * 100)}%）`,
+        detail: "本题为策论文，请确保每条对策都有具体主体、抓手与材料痛点呼应，避免空喊口号。",
+      });
+    } else if (countermeasureRatio > 0.55) {
+      checks.push({
+        id: "argument-ratio",
+        level: "warn",
+        label: `对策句占比偏高（约 ${Math.round(countermeasureRatio * 100)}%）`,
+        detail:
+          "议论文应以“为什么/深层机理/事实论证”为主（占 5–8 成），避免通篇“要…应…必须…”沦为纯对策罗列。",
+      });
+    } else {
+      checks.push({
+        id: "argument-ratio",
+        level: "ok",
+        label: "说理与对策比例合理",
+        detail: "未出现通篇纯对策化倾向，保持论证分析为主体。",
+      });
+    }
   }
 
-  // 5. 字数红线
+  // 5. 字数红线（与 runShenlunEssayChecks 统一口径）
   if (totalChars > 0) {
-    if (totalChars < targetMinTotal - 100) {
+    if (totalChars < targetMinTotal) {
       checks.push({
         id: "wordcount",
-        level: "danger",
+        level: totalChars < targetMinTotal - 80 ? "danger" : "warn",
         label: `字数不足（当前 ${totalChars} 字）`,
-        detail: `目标 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}，不足下限易被直接降档。`,
+        detail: `目标 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}，不足下限易按每少 50 字扣 1 分甚至降档。`,
       });
-    } else if (totalChars > targetMaxTotal + 120) {
+    } else if (totalChars > targetMaxTotal) {
       checks.push({
         id: "wordcount",
         level: "warn",
         label: `字数偏超（当前 ${totalChars} 字）`,
-        detail: `建议精简赘句，贴近 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}。`,
+        detail: `建议精简赘句，贴近 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}（防超出答题卡格线）。`,
       });
     } else {
       checks.push({
         id: "wordcount",
         level: "ok",
         label: `字数达标（${totalChars} 字）`,
-        detail: `贴合要求（${wordLimit?.label ?? "1000–1200字"}）。`,
+        detail: `贴合要求（${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}）。`,
       });
     }
   }
@@ -309,12 +343,15 @@ export const YUANDONG_POLISH_STYLES: ReadonlyArray<{
   label: string;
   sample: string;
 }> = [
-  { id: "standard", label: "袁东标准式", sample: "推进X，需坚持A，从而B。" },
+  { id: "standard", label: "克制政论标准式", sample: "推进X，需以A为抓手，从而B。" },
   { id: "three-verbs", label: "动真格/下功夫/做文章", sample: "在A上动真格/下功夫/做文章" },
   { id: "heart-hand-shoulder", label: "心上/手上/肩上", sample: "把A放在心上/抓在手上/扛在肩上" },
-  { id: "dimensions", label: "力度/温度/深度", sample: "加大A力度 / 提高A温度 / 挖掘A深度" },
+  { id: "dimensions", label: "力度/温度/深度", sample: "以A加力度 / 升温度 / 挖深度" },
   { id: "metaphor", label: "压舱石/定盘星/新引擎", sample: "A是实现X的压舱石/定盘星/新引擎" },
 ];
+
+const VERB_LEADING_MEASURE_RE =
+  /^(?:加强|强化|提升|提高|优化|完善|健全|推动|推进|深化|加快|拓展|拓宽|加大|夯实|筑牢|搭建|激发|培育|营造|畅通|破解|统筹)/u;
 
 export function polishSubpointYuanDong(input: {
   thesis: string;
@@ -326,14 +363,21 @@ export function polishSubpointYuanDong(input: {
 }): string {
   const t = input.thesis.trim() || "推动高质量发展";
   const m = input.measure.trim() || "夯实关键举措";
-  const e = input.effect.trim() || "绘就发展新篇";
+  const e = input.effect.trim() || "推动长效提质增效";
   const idx = Math.max(0, Math.min(3, input.index));
+  const isVerbPhrase = VERB_LEADING_MEASURE_RE.test(m);
 
   if (input.genre === "政论文") {
     if (input.style === "metaphor") {
       return `${m}，是${t}的${METAPHOR_SLOTS[idx]}，有利于${e}。`;
     }
-    return `${t}，有利于${e}。`;
+    if (input.style === "dimensions") {
+      const [v, n] = DIM_SLOTS[idx]!;
+      return isVerbPhrase
+        ? `${t}，能通过${m}${v}工作${n}，从而${e}。`
+        : `${t}，能${v}${m}的${n}，从而${e}。`;
+    }
+    return `${t}，立足${m}，有利于${e}。`;
   }
 
   if (input.genre === "策论文") {
@@ -345,12 +389,14 @@ export function polishSubpointYuanDong(input: {
     }
     if (input.style === "dimensions") {
       const [v, n] = DIM_SLOTS[idx]!;
-      return `${t}，需要我们${v}${m}的${n}。`;
+      return isVerbPhrase
+        ? `${t}，需要通过${m}${v}落实力度与${n}。`
+        : `${t}，需要我们${v}${m}的${n}。`;
     }
     return `${t}，需要${m}。`;
   }
 
-  // 默认议论文：总论点 + 分论点对策 + 分论点影响
+  // 默认议论文：总论点 + 分论点抓手 + 价值影响
   if (input.style === "three-verbs") {
     return `${t}，需在${m}${THREE_VERB_SLOTS[idx]}，${e}。`;
   }
@@ -359,7 +405,9 @@ export function polishSubpointYuanDong(input: {
   }
   if (input.style === "dimensions") {
     const [v, n] = DIM_SLOTS[idx]!;
-    return `${t}，需${v}${m}的${n}，${e}。`;
+    return isVerbPhrase
+      ? `${t}，需以${m}${v}实践${n}，${e}。`
+      : `${t}，需${v}${m}的${n}，${e}。`;
   }
   if (input.style === "metaphor") {
     return `${m}是${t}的${METAPHOR_SLOTS[idx]}，唯有精准发力，方能${e}。`;

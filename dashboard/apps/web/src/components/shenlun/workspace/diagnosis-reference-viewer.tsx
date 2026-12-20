@@ -22,7 +22,7 @@ export function DiagnosisReferenceViewer({
     () =>
       references.map((ref) => ({
         chars: countNonSpaceChars(ref.answerText),
-        cells: layoutShenlunText(ref.answerText, 2400).occupiedCellCount,
+        cells: layoutShenlunText(ref.answerText, 2400).physicalCellCount,
       })),
     [references],
   );

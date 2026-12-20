@@ -5,7 +5,16 @@ export type ArsenalCategory =
   | "case-quote"
   | "phrase-convert";
 
-export type ArsenalMaster = "白鹭" | "袁东" | "双师融合";
+export type ArsenalMaster =
+  | "白鹭"
+  | "袁东"
+  | "双师融合"
+  | "治理机理"
+  | "大作文审题"
+  | "克制政论"
+  | "结构脚手架"
+  | "实证说理"
+  | "政策论述";
 
 export type ArsenalDomain =
   | "小题通用"
@@ -44,6 +53,8 @@ export interface ShenlunArsenalCard {
   flashcardBack: string;
   /** 额外标签，便于搜索 */
   tags: readonly string[];
+  /** 是否进入 SRS 间隔复习（口诀与结构参考卡默认为纯速查 false，规范词/案例/个人错点进 SRS） */
+  srsEligible?: boolean;
 }
 
 export interface ArsenalCategoryMeta {
@@ -57,37 +68,37 @@ export interface ArsenalCategoryMeta {
 export const ARSENAL_CATEGORIES: readonly ArsenalCategoryMeta[] = [
   {
     id: "bailu-mantra",
-    label: "白鹭小题口诀",
-    shortLabel: "小题口诀",
-    description: "审题四要素、行数句数预判、信号词与逻辑阅读、四大题型实战口诀",
+    label: "小题实战速查",
+    shortLabel: "小题速查",
+    description: "审题四要素、信号词与逻辑阅读、四刀压字与五大题型实战原则（纯速查，不占背诵精力）",
     master: "白鹭",
   },
   {
     id: "yuandong-essay",
-    label: "袁东大作文句库",
-    shortLabel: "大作文句库",
-    description: "标题动词、三字比喻、开头四步、分论点润色、五位一体万能影响与结尾",
-    master: "袁东",
+    label: "大作文结构参考",
+    shortLabel: "大作文参考",
+    description: "克制政论风格标题、开头入题、分论点拆解、主体说理与政策论述视角（纯速查，不套八股）",
+    master: "克制政论",
   },
   {
     id: "theory-effect",
-    label: "10 哲理 & 10 效应",
-    shortLabel: "哲理与效应",
-    description: "白鹭大概率命题的 10 个哲学原理 + 10 个管理学效应，大作文理证提档神器",
-    master: "白鹭",
+    label: "哲理与治理机理",
+    shortLabel: "哲理机理",
+    description: "10 大哲学思辨原理 + 10 大公共治理机理（摒弃网红鸡汤定律，专供大作文深层说理）",
+    master: "治理机理",
   },
   {
     id: "case-quote",
-    label: "案例与名言",
+    label: "鲜活案例与名言",
     shortLabel: "案例名言",
-    description: "微观/中观/宏观经典事例卡与高频权威金句，支持一键插入主体论证段",
+    description: "覆盖政治民生/基层治理/科技/生态/文化等 8 大领域的鲜活实证案例与权威金句（进 SRS）",
     master: "双师融合",
   },
   {
     id: "phrase-convert",
     label: "大白话→规范词",
     shortLabel: "规范转化",
-    description: "材料口语与事例一键压缩为阅卷采分规范词，省格子提密度",
+    description: "56 组高频口语→采分规范词主动转换 + 24 组公文/短评过渡表达（规范词进 SRS 主动回想）",
     master: "白鹭",
   },
 ];

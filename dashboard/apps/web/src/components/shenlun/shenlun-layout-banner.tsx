@@ -29,11 +29,11 @@ export function ShenlunLayoutBanner({
   activeExam: ShenlunActiveExamSummary | null;
 }) {
   const pathname = usePathname();
-  const [nowSec, setNowSec] = useState<number | null>(null);
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
     if (!activeExam) return;
-    const sync = () => setNowSec(Math.floor(Date.now() / 1000));
+    const sync = () => setNowMs(Date.now());
     sync();
     const timer = window.setInterval(sync, 1000);
     return () => window.clearInterval(timer);
@@ -43,9 +43,17 @@ export function ShenlunLayoutBanner({
     activeExam !== null &&
     pathname.startsWith(`/shenlun/q/${activeExam.paperId}/`);
 
+  const durationMinutes = activeExam
+    ? Math.max(1, Math.round(activeExam.durationLimitSec / 60))
+    : 150;
+
   const remainingSec =
-    activeExam && nowSec !== null
-      ? Math.max(0, activeExam.durationLimitSec - (nowSec - activeExam.startedAt))
+    activeExam && nowMs !== null
+      ? Math.max(
+          0,
+          activeExam.durationLimitSec -
+            Math.floor((nowMs - activeExam.startedAt) / 1000),
+        )
       : activeExam?.durationLimitSec ?? 0;
 
   return (
@@ -63,7 +71,7 @@ export function ShenlunLayoutBanner({
             <span className="font-semibold">{activeExam.paperTitle}</span>
             <span className="font-mono text-[11px] tabular-nums">
               {remainingSec === 0
-                ? "已达 150 分钟限时，等待交卷"
+                ? `已达 ${durationMinutes} 分钟限时，等待交卷`
                 : `剩余 ${formatRemaining(remainingSec)}`}
             </span>
           </div>

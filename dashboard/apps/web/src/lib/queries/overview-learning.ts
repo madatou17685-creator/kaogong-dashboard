@@ -3,11 +3,27 @@ import "server-only";
 import type { DatabaseSync } from "node:sqlite";
 import {
   getAllCourseSummaries,
+  getCourseLearningSnapshot,
   getDueReviewQueue,
+  getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
+  listShenlunErrorArchive,
 } from "@kg/db";
+import {
+  SHENLUN_ARSENAL_CARDS,
+  isShenlunArsenalCardSrsEligible,
+} from "@kg/tutorial/shenlun-arsenal";
 import { readShenlunBankManifest } from "@kg/tutorial/shenlun-bank-io";
+import {
+  SHENLUN_CURRICULUM_COURSE_KEY,
+  SHENLUN_LESSONS,
+  resolveCurriculumLessonStatus,
+} from "@kg/tutorial/shenlun-curriculum";
 import { withLearningReader } from "@/lib/learning-db";
+import {
+  isArsenalCardDue,
+  type ArsenalSrsEntry,
+} from "@/lib/shenlun-arsenal-srs";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export interface OverviewLearningSummary {
@@ -24,7 +40,18 @@ export interface OverviewLearningSummary {
     answeredQuestions: number;
     reviewedQuestions: number;
     pendingDiagnosis: number;
+    pendingRevision: number;
     totalAttempts: number;
+    masteredLessons: number;
+    totalLessons: number;
+    arsenalSrsDue: number;
+    weakItemCount: number;
+    daysSinceLastShenlun: number | null;
+    weeklyRhythm: {
+      smallSubmissions: number;
+      essayOrOutline: number;
+      revisions: number;
+    };
   };
   suansuan: {
     totalRuns: number;
@@ -49,7 +76,18 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     answeredQuestions: 0,
     reviewedQuestions: 0,
     pendingDiagnosis: 0,
+    pendingRevision: 0,
     totalAttempts: 0,
+    masteredLessons: 0,
+    totalLessons: SHENLUN_LESSONS.length,
+    arsenalSrsDue: 0,
+    weakItemCount: 0,
+    daysSinceLastShenlun: null,
+    weeklyRhythm: {
+      smallSubmissions: 0,
+      essayOrOutline: 0,
+      revisions: 0,
+    },
   },
   suansuan: {
     totalRuns: 0,
@@ -102,6 +140,103 @@ function readSuansuanSummarySafe(
   };
 }
 
+function readShenlunWeeklyActivitySafe(
+  db: DatabaseSync,
+  nowMs: number,
+  essayKeySet: ReadonlySet<string>,
+  rawOutlineDrafts: unknown,
+): {
+  smallSubmissions: number;
+  essayOrOutline: number;
+  revisions: number;
+  lastActivityAt: number | null;
+} {
+  const sinceMs = nowMs - 7 * 86_400_000;
+  let smallSubmissions = 0;
+  let essayOrOutline = 0;
+  let revisions = 0;
+  let lastActivityAt: number | null = null;
+
+  const hasAttempts = db
+    .prepare(
+      "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='shenlun_attempts'",
+    )
+    .get() as { ok: number } | undefined;
+
+  if (hasAttempts) {
+    const recentRows = db
+      .prepare(
+        `SELECT question_key, mode, COALESCE(submitted_at, updated_at) AS ts
+         FROM shenlun_attempts
+         WHERE mode != 'draft' AND COALESCE(submitted_at, updated_at) >= ?`,
+      )
+      .all(sinceMs) as Array<{
+      question_key: string;
+      mode: string;
+      ts: number;
+    }>;
+    for (const r of recentRows) {
+      if (r.mode === "revision") {
+        revisions += 1;
+      }
+      if (essayKeySet.has(r.question_key)) {
+        essayOrOutline += 1;
+      } else {
+        smallSubmissions += 1;
+      }
+    }
+
+    const latestRow = db
+      .prepare(
+        `SELECT MAX(COALESCE(submitted_at, updated_at)) AS lastTs
+         FROM shenlun_attempts
+         WHERE mode != 'draft'`,
+      )
+      .get() as { lastTs: number | null } | undefined;
+    if (typeof latestRow?.lastTs === "number" && latestRow.lastTs > 0) {
+      lastActivityAt = latestRow.lastTs;
+    }
+  }
+
+  const hasDrills = db
+    .prepare(
+      "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='shenlun_micro_drills'",
+    )
+    .get() as { ok: number } | undefined;
+  if (hasDrills) {
+    const latestDrill = db
+      .prepare(`SELECT MAX(created_at) AS lastTs FROM shenlun_micro_drills`)
+      .get() as { lastTs: number | null } | undefined;
+    if (
+      typeof latestDrill?.lastTs === "number" &&
+      latestDrill.lastTs > (lastActivityAt ?? 0)
+    ) {
+      lastActivityAt = latestDrill.lastTs;
+    }
+  }
+
+  if (
+    rawOutlineDrafts &&
+    typeof rawOutlineDrafts === "object" &&
+    !Array.isArray(rawOutlineDrafts)
+  ) {
+    for (const val of Object.values(
+      rawOutlineDrafts as Record<string, { updatedAt?: unknown }>,
+    )) {
+      if (typeof val?.updatedAt === "number") {
+        if (val.updatedAt >= sinceMs) {
+          essayOrOutline += 1;
+        }
+        if (val.updatedAt > (lastActivityAt ?? 0)) {
+          lastActivityAt = val.updatedAt;
+        }
+      }
+    }
+  }
+
+  return { smallSubmissions, essayOrOutline, revisions, lastActivityAt };
+}
+
 export function readOverviewLearningSummary(
   nowMs: number = Date.now(),
 ): OverviewLearningSummary {
@@ -139,10 +274,16 @@ export function readOverviewLearningSummary(
     }
 
     let expectedItemCounts: Record<string, number> = {};
+    const essayKeySet = new Set<string>();
     try {
       const manifest = readShenlunBankManifest().data;
       if (manifest) {
         expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
+        for (const q of manifest.questions) {
+          if (q.questionType === "综合写作") {
+            essayKeySet.add(q.questionKey);
+          }
+        }
       }
     } catch {
       // 题库未构建时回退空映射
@@ -150,15 +291,81 @@ export function readOverviewLearningSummary(
 
     const shenlunSnap = getShenlunOverviewSnapshot(db, { expectedItemCounts });
     const shenlunList = Object.values(shenlunSnap.questions);
-    const shenlunAnswered = shenlunList.filter((q) => q.submittedCount > 0).length;
+    const shenlunAnswered = shenlunList.filter(
+      (q) => q.submittedCount > 0,
+    ).length;
     const shenlunPending = shenlunList.filter(
       (q) => q.submittedCount > 0 && q.stage === "reviewing",
+    ).length;
+    const shenlunPendingRevision = shenlunList.filter(
+      (q) => q.submittedCount > 0 && q.stage === "needs-revision",
     ).length;
     const shenlunReviewed = Math.max(0, shenlunAnswered - shenlunPending);
     const shenlunTotalAttempts = shenlunList.reduce(
       (sum, q) => sum + q.submittedCount,
       0,
     );
+
+    // 申论 23 讲掌握进度
+    const shenlunCourseState = getCourseLearningSnapshot(
+      db,
+      SHENLUN_CURRICULUM_COURSE_KEY,
+    );
+    let shenlunMasteredLessons = 0;
+    for (const lesson of SHENLUN_LESSONS) {
+      if (
+        resolveCurriculumLessonStatus(shenlunCourseState.lessons, lesson.slug) ===
+        "mastered"
+      ) {
+        shenlunMasteredLessons += 1;
+      }
+    }
+
+    // 申论薄弱漏点 & 高 ROI 素材 SRS 到期卡数
+    const errorArchive = listShenlunErrorArchive(db);
+    const essaySnap = getShenlunEssayStudioSnapshot(db);
+    const rawSrs = shenlunSnap.prefs.arsenal_srs;
+    const srsMap: Record<string, ArsenalSrsEntry> =
+      rawSrs && typeof rawSrs === "object" && !Array.isArray(rawSrs)
+        ? (rawSrs as Record<string, ArsenalSrsEntry>)
+        : {};
+    const starredSet = new Set(
+      Array.isArray(shenlunSnap.prefs.arsenal_stars)
+        ? shenlunSnap.prefs.arsenal_stars.filter(
+            (x): x is string => typeof x === "string",
+          )
+        : [],
+    );
+    const masteredSet = new Set(
+      Array.isArray(shenlunSnap.prefs.arsenal_mastered)
+        ? shenlunSnap.prefs.arsenal_mastered.filter(
+            (x): x is string => typeof x === "string",
+          )
+        : [],
+    );
+    const highRoiIds: string[] = [
+      ...errorArchive.slice(0, 40).map((e) => `mistake-${e.questionKey}-${e.itemId}`),
+      ...essaySnap.starredAnnotations.slice(0, 30).map((a) => `anno-${a.id}`),
+      ...essaySnap.assets.map((a) => `personal-${a.id}`),
+      ...SHENLUN_ARSENAL_CARDS.filter((c) =>
+        isShenlunArsenalCardSrsEligible(c, starredSet),
+      ).map((c) => c.id),
+    ];
+    const arsenalSrsDue = highRoiIds.filter((id) =>
+      isArsenalCardDue(id, srsMap, masteredSet, nowMs),
+    ).length;
+
+    const weekly = readShenlunWeeklyActivitySafe(
+      db,
+      nowMs,
+      essayKeySet,
+      shenlunSnap.prefs.drills_essay_outlines,
+    );
+    const daysSinceLastShenlun =
+      weekly.lastActivityAt !== null
+        ? Math.max(0, Math.floor((nowMs - weekly.lastActivityAt) / 86_400_000))
+        : null;
+
     const suansuan = readSuansuanSummarySafe(db, nowMs);
 
     const hasData =
@@ -166,6 +373,7 @@ export function readOverviewLearningSummary(
       answeredQuestions > 0 ||
       dueQueue.length > 0 ||
       shenlunTotalAttempts > 0 ||
+      shenlunMasteredLessons > 0 ||
       suansuan.totalRuns > 0;
 
     return {
@@ -182,7 +390,18 @@ export function readOverviewLearningSummary(
         answeredQuestions: shenlunAnswered,
         reviewedQuestions: shenlunReviewed,
         pendingDiagnosis: shenlunPending,
+        pendingRevision: shenlunPendingRevision,
         totalAttempts: shenlunTotalAttempts,
+        masteredLessons: shenlunMasteredLessons,
+        totalLessons: SHENLUN_LESSONS.length,
+        arsenalSrsDue,
+        weakItemCount: errorArchive.length,
+        daysSinceLastShenlun,
+        weeklyRhythm: {
+          smallSubmissions: weekly.smallSubmissions,
+          essayOrOutline: weekly.essayOrOutline,
+          revisions: weekly.revisions,
+        },
       },
       suansuan,
     };

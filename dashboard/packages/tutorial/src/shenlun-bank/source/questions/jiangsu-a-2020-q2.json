@@ -70,13 +70,21 @@
           "materialEvidence": [
             {
               "materialId": "m2",
-              "paragraphId": "m2-p1",
-              "quote": "沉迷网络几乎就是年轻人不务正业的代名词。",
+              "paragraphId": "m2-p4",
+              "quote": "“养鸡爱心公益大户”张先生是某单位工作人员",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p4",
+              "quote": "每隔半小时就看一次手机，还干不干其他事？在工作时间不就是不务正业吗？这样的行为不值得提倡。",
               "occurrence": null
             }
           ],
           "referenceIds": [
-            "q2-r1"
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
           ],
           "note": "据参考答案第 1 个要点层次（人工拆条）"
         },
@@ -92,7 +100,9 @@
             }
           ],
           "referenceIds": [
-            "q2-r1"
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
           ],
           "note": "据参考答案第 2 个要点层次（人工拆条）"
         },
@@ -108,7 +118,9 @@
             }
           ],
           "referenceIds": [
-            "q2-r1"
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
           ],
           "note": "据参考答案第 3 个要点层次（人工拆条）"
         },
@@ -124,7 +136,9 @@
             }
           ],
           "referenceIds": [
-            "q2-r1"
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
           ],
           "note": "据参考答案第 4 个要点层次（人工拆条）"
         }

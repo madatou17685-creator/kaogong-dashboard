@@ -46,3 +46,25 @@ test("getBailuAnnotationTags adapts to 3W 中好坏策 for 综合分析", () => 
   assert.equal(tags[2]?.shortLabel, "坏");
   assert.equal(tags[4]?.shortLabel, "策");
 });
+
+test("predictBailuAudit handles approx wordLimit labels and GD gongwen problem+countermeasure", () => {
+  const approx = predictBailuAudit({
+    questionType: "综合分析",
+    prompt: "谈谈对划线句的理解。",
+    requirements: ["250字左右"],
+    wordLimit: { min: null, max: null, label: "250字左右" },
+  });
+  assert.equal(approx.maxChars, 250);
+  assert.equal(approx.estimatedLines, 10);
+
+  const gdGongwen = predictBailuAudit({
+    questionType: "公文写作",
+    prompt: "草拟调研汇报中存在问题和对策建议两部分主要内容。",
+    requirements: ["不超过300字"],
+    wordLimit: { min: null, max: 300, label: "不超过300字" },
+  });
+  assert.equal(gdGongwen.needsProblemSection, true);
+
+  const spans = detectBailuSignalSpans("打通最后一公里，避免冷却退却，不能却步。");
+  assert.equal(spans.length, 0);
+});

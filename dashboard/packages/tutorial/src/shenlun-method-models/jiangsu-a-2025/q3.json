@@ -34,10 +34,18 @@
     "expected": {
       "questionType": "公文写作",
       "object": "扬州市第三届大运河青年文创产业合作大会简讯（标题＋导语＋三亮点＋意义）",
-      "scopeMaterialIds": ["m6"],
+      "scopeMaterialIds": [
+        "m6"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [4, 7],
-      "pointCountRange": [4, 5]
+      "sentenceRange": [
+        4,
+        7
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
     },
     "traps": [
       "写成会议通知、讲话稿或总结，带称谓、分条总结和「谢谢大家」。",
@@ -283,18 +291,25 @@
     {
       "bucketId": "b-format",
       "label": "大会举行",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "简讯第一段必须先交代时间、地点、事件、与会人员；标题另起一行，不加称谓。",
-      "candidateIds": ["c-f-1", "c-f-2"],
+      "candidateIds": [
+        "c-f-1",
+        "c-f-2"
+      ],
       "order": 1,
       "pointId": "q3-p1"
     },
     {
       "bucketId": "b-copyright",
       "label": "版权平台",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "亮点一：版权服务平台发布；保护权益、激发热情、推动创新。",
-      "candidateIds": ["c-p-1", "c-p-2", "c-p-3"],
+      "candidateIds": [
+        "c-p-1",
+        "c-p-2",
+        "c-p-3"
+      ],
       "order": 2,
       "pointId": "q3-p2"
     },
@@ -303,7 +318,10 @@
       "label": "展厅授牌",
       "labelSource": "material",
       "rationale": "亮点二：文创展厅授牌；产学研融合为经济注入活力。",
-      "candidateIds": ["c-e-1", "c-e-2"],
+      "candidateIds": [
+        "c-e-1",
+        "c-e-2"
+      ],
       "order": 3,
       "pointId": "q3-p3"
     },
@@ -312,7 +330,13 @@
       "label": "工作坊",
       "labelSource": "material",
       "rationale": "亮点三：研究生工作坊启动；多高校联合、跨学科、多场景，探讨用户体验设计。",
-      "candidateIds": ["c-w-1", "c-w-2", "c-w-3", "c-w-4", "c-w-5"],
+      "candidateIds": [
+        "c-w-1",
+        "c-w-2",
+        "c-w-3",
+        "c-w-4",
+        "c-w-5"
+      ],
       "order": 4,
       "pointId": "q3-p4"
     },
@@ -321,7 +345,13 @@
       "label": "产业集聚",
       "labelSource": "material",
       "rationale": "结尾背景与意义：大运河申遗 10 年、广陵 2021 年起的文创品牌与生态体系，形成产业集聚。",
-      "candidateIds": ["c-b-1", "c-b-2", "c-b-3", "c-b-4", "c-b-5"],
+      "candidateIds": [
+        "c-b-1",
+        "c-b-2",
+        "c-b-3",
+        "c-b-4",
+        "c-b-5"
+      ],
       "order": 5,
       "pointId": "q3-p5"
     }
@@ -331,9 +361,15 @@
       "version": "xiaoma",
       "label": "小马哥结构（倒金字塔）",
       "structure": "标题＋导语（时间/地点/事件/与会人员）；主体按「版权平台—展厅授牌—工作坊」三个亮点并列；结尾补 2021 年品牌背景、产业集聚与大会意义。",
-      "bucketOrder": ["b-format", "b-copyright", "b-hall", "b-workshop", "b-context"],
+      "bucketOrder": [
+        "b-format",
+        "b-copyright",
+        "b-hall",
+        "b-workshop",
+        "b-context"
+      ],
       "sentencePattern": "运河畔聚青年创客 扬州共谋文创发展\n5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行。青年创客与院校、企业、产业基金嘉宾相聚京杭大运河畔，共谋文创产业发展。\n会上发布大运河青澜文创湾知识产权（版权）服务平台，保护创作者权益、激发创作热情；扬州市大运河青年文创展厅授牌，以产学研融合为经济发展注入新活力。\n同期启动“行走扬州城：文创产品设计与体验研究生工作坊”，由广陵区与多所高校联合实施，聚焦文旅、交通、健康医疗、智慧服务等场景，探讨用户体验设计的创新路径。\n自2021年起，广陵区打造“大运河青年文创”品牌，构建“运河青创”生态体系，形成产业集聚、协同发展态势。大会将进一步凝聚青年创意力量，推动运河文化创造性转化。",
-      "wordCount": 330,
+      "wordCount": 361,
       "risk": "三个亮点并列容易写成流程清单；每个亮点都要带一句意义，否则只是会议记录。",
       "bestFor": "材料按「导语—亮点—背景」排列，先保事实齐全、条理清楚时。"
     },
@@ -341,9 +377,15 @@
       "version": "bailu",
       "label": "白鹭结构（通讯式简讯）",
       "structure": "标题用对仗；导语带现场感；主体用「亮点接连落地」串三个亮点；结尾用申遗 10 周年与产业集聚收束，语言可稍有文采但不虚构。",
-      "bucketOrder": ["b-format", "b-copyright", "b-hall", "b-workshop", "b-context"],
+      "bucketOrder": [
+        "b-format",
+        "b-copyright",
+        "b-hall",
+        "b-workshop",
+        "b-context"
+      ],
       "sentencePattern": "一河通南北 青春创未来\n5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行。青年创客与院校、企业、产业基金嘉宾相聚京杭大运河畔，共赴一场关于创意与传承的约定。\n会场内外，亮点接连落地：大运河青澜文创湾知识产权（版权）服务平台正式发布，为创作者权益撑起“保护伞”；扬州市大运河青年文创展厅授牌，让青年创意有了常设展示窗口；“行走扬州城：文创产品设计与体验研究生工作坊”同步启动，广陵区联合多所高校，聚焦文旅、交通、健康医疗、智慧服务等场景，探索用户体验设计新路径。\n今年是大运河申遗成功10周年，10年来文化力量不断转化为发展能量。广陵区自2021年打造“大运河青年文创”品牌以来，产业集聚、协同发展态势初显。此次大会以产学研深度融合为扬州经济注入新的活力。",
-      "wordCount": 340,
+      "wordCount": 357,
       "risk": "通讯式语言容易加形容词和想象；简讯仍以事实为主，不能编造现场细节。",
       "bestFor": "三个亮点都写到了、但答案像流水账，需要提升可读性时。"
     }
@@ -427,7 +469,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 80,
     "formRequirement": "标题＋导语＋主体（三个亮点）＋意义/结尾；350字左右；消息文体，倒金字塔；不写称谓、分条总结和“谢谢大家”。",
     "waterWords": [
@@ -443,31 +488,57 @@
     "formatChecklist": [
       {
         "label": "标题",
-        "keywords": ["胜利召开", "大会举行", "简讯", "举行"],
+        "keywords": [
+          "胜利召开",
+          "大会举行",
+          "简讯",
+          "举行"
+        ],
         "required": true,
         "note": "简讯要有标题；可对仗、可概括，但不要只写“简讯”两个字。"
       },
       {
         "label": "导语要素",
-        "keywords": ["5月28日", "2024年5月28日", "上午"],
+        "keywords": [
+          "5月28日",
+          "2024年5月28日",
+          "上午"
+        ],
         "required": true,
         "note": "导语至少交代时间、地点、事件；与会人员能写则写。"
       },
       {
         "label": "三个亮点",
-        "keywords": ["版权", "授牌", "工作坊"],
+        "keywords": [
+          "版权",
+          "授牌",
+          "工作坊"
+        ],
         "required": true,
         "note": "三个亮点是本题主体，缺一个就少一个采分点。"
       },
       {
         "label": "意义/结尾",
-        "keywords": ["意义", "注入", "推动", "凝聚", "转化", "产业集聚"],
+        "keywords": [
+          "意义",
+          "注入",
+          "推动",
+          "凝聚",
+          "转化",
+          "产业集聚"
+        ],
         "required": true,
         "note": "结尾要落回产业、人才或运河文化转化，不要空喊口号。"
       },
       {
         "label": "与会人员",
-        "keywords": ["青年创客", "嘉宾", "院校", "企业", "产业基金"],
+        "keywords": [
+          "青年创客",
+          "嘉宾",
+          "院校",
+          "企业",
+          "产业基金"
+        ],
         "required": false,
         "note": "导语里带上与会人员，要素更齐全。"
       }

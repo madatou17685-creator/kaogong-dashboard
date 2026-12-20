@@ -44,14 +44,7 @@
         {
           "pointId": "q1-p1",
           "label": "格式：自拟标题，正文先概括新闻报道并给出评价",
-          "materialEvidence": [
-            {
-              "materialId": "m1",
-              "paragraphId": "m1-p1",
-              "quote": "以元宇宙数实互动方式参与火炬接力的一亿多名“数字火炬手”",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q1-r1"
           ],

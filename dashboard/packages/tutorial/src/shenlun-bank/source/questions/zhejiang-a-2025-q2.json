@@ -47,14 +47,7 @@
         {
           "pointId": "q2-p1",
           "label": "格式：自拟标题，正文先介绍浙江服务型制造成绩并给出评价",
-          "materialEvidence": [
-            {
-              "materialId": "m4",
-              "paragraphId": "m4-p2",
-              "quote": "服务型制造区域发展指数和国家级服务型制造示范城市数量全国“双第一”",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q2-r1"
           ],

@@ -22,22 +22,159 @@ export type SmallPointClue =
   | "likely-missed"
   | "unknown";
 
+export interface ResolvedShenlunWordLimit {
+  min: number | null;
+  max: number | null;
+  target: number | null;
+  isApprox: boolean;
+  label: string;
+}
+
+/**
+ * 统一解析申论字数要求（覆盖“不超过200字”“250字左右”“800-1000字”“1000字左右”等所有考区口径），
+ * 修复 26/61 道“XX字左右”题 `wordLimit.max === null` 导致的体检与预判静默失效。
+ */
+export function resolveShenlunWordLimit(
+  wordLimit:
+    | { min: number | null; max: number | null; label?: string | null }
+    | null
+    | undefined,
+  opts?: { isEssay?: boolean; province?: string; paperId?: string },
+): ResolvedShenlunWordLimit {
+  const label = wordLimit?.label?.trim() ?? "";
+  let min = wordLimit?.min ?? null;
+  let max = wordLimit?.max ?? null;
+  let target: number | null = max ?? min;
+  let isApprox = /左右|约/u.test(label);
+
+  if (min === null && max === null && label) {
+    const rangeMatch = label.match(/(\d{2,4})\s*[-~～—至到]\s*(\d{2,4})/u);
+    if (rangeMatch) {
+      min = Number(rangeMatch[1]);
+      max = Number(rangeMatch[2]);
+      target = max;
+      isApprox = false;
+    } else {
+      const maxMatch = label.match(
+        /(?:不超过|不多于|限|≤)\s*(\d{2,4})|(\d{2,4})\s*字?(?:以内|以下)/u,
+      );
+      if (maxMatch) {
+        max = Number(maxMatch[1] ?? maxMatch[2]);
+        target = max;
+        isApprox = false;
+      } else {
+        const minMatch = label.match(
+          /(?:不少于|≥)\s*(\d{2,4})|(\d{2,4})\s*字?以上/u,
+        );
+        if (minMatch) {
+          min = Number(minMatch[1] ?? minMatch[2]);
+          max = opts?.isEssay ? Math.round(min * 1.2) : null;
+          target = min;
+          isApprox = false;
+        } else {
+          const approxMatch = label.match(/(\d{2,4})\s*字?(?:左右)?/u);
+          if (approxMatch) {
+            const n = Number(approxMatch[1]);
+            target = n;
+            isApprox = true;
+            if (opts?.isEssay || n >= 800) {
+              min = Math.max(800, n - 50);
+              max = n + 150;
+            } else {
+              const tol = Math.max(25, Math.round(n * 0.1));
+              min = Math.max(50, n - tol);
+              max = n + tol;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (opts?.isEssay && min === null && max === null) {
+    const isXianzhen =
+      opts.province === "guangdong" && Boolean(opts.paperId?.includes("xianzhen"));
+    const isZhejiang = opts.province === "zhejiang-a";
+    min = isXianzhen ? 800 : isZhejiang ? 1000 : 950;
+    max = isXianzhen ? 1000 : isZhejiang ? 1200 : 1150;
+    target = isXianzhen ? 900 : isZhejiang ? 1100 : 1000;
+  }
+
+  return { min, max, target, isApprox, label };
+}
+
 const DEFAULT_WATER_WORDS = [
   "随着",
   "背景下",
-  "不断",
-  "进一步",
   "大力",
   "加大力度",
   "高度重视",
   "众所周知",
   "不难发现",
-  "综上所述",
   "由此可见",
   "值得注意的是",
   "广大人民群众",
   "取得了显著成效",
 ] as const;
+
+const SUMMARY_ONLY_WATER_WORDS = ["不断", "进一步", "综上所述"] as const;
+
+const POINT_STOP_BIGRAMS = new Set([
+  "以及", "通过", "进行", "推动", "加强", "提高", "提升", "实现", "促进",
+  "建设", "发展", "工作", "问题", "服务", "管理", "机制", "体系", "方面",
+  "有效", "全面", "不断", "进一步", "相关", "主要", "形成", "建立", "完善",
+]);
+
+const SECTION_HEADING_PREFIX_RE =
+  /^(?:[一二三四五六七八九十\d]+[、.．)）]|（[一二三四五六七八九十\d]+）|存在问题|主要问题|问题梳理|对策建议|整改措施|工作建议|具体做法|主要做法|显著成效|一|二|三|四|问题|对策|建议|原因|意义|成效)[：:\s]?/u;
+
+const STANDALONE_DATE_LINE_RE =
+  /^\s*(?:(?:\d{4}|20[×xX]{2}|[×xX]{2,4}|XXXX)年(?:\d{1,2}|[×xX]{1,2}|XX)月(?:(?:\d{1,2}|[×xX]{1,2}|XX)日)?|(?:\d{4}|[×xX]{4})[-/.]\d{1,2}(?:[-/.]\d{1,2})?)\s*$/u;
+
+function detectSalutationLine(lines: readonly string[]): boolean {
+  const head = lines.slice(0, 3);
+  return head.some((raw) => {
+    const ln = raw.trim();
+    if (!ln || ln.length > 26 || SECTION_HEADING_PREFIX_RE.test(ln)) {
+      return false;
+    }
+    if (
+      /^(?:尊敬的|亲爱的|各位|广大|全市|全县|全镇|全区|亲爱的|同志们|朋友们|市民朋友们|家长朋友们)/u.test(
+        ln,
+      ) &&
+      /[：:]$/u.test(ln)
+    ) {
+      return true;
+    }
+    return /^[\u4e00-\u9fa5A-Za-z0-9·]{2,18}(?:领导|同志|同事|市民|朋友|同学|读者|家长|群众|委员|代表|医院|学校|社区|村委|政府|委员会|局|部|委|办|中心|公司)[：:]$/u.test(
+      ln,
+    );
+  });
+}
+
+function detectClosingDateLine(lines: readonly string[]): boolean {
+  const tail = lines.slice(-3);
+  return tail.some((ln) => STANDALONE_DATE_LINE_RE.test(ln.trim()));
+}
+
+function detectClosingSignatureLine(lines: readonly string[]): boolean {
+  if (lines.length < 2) return false;
+  const tail = lines.slice(-3);
+  return tail.some((raw) => {
+    const ln = raw.trim();
+    if (!ln || STANDALONE_DATE_LINE_RE.test(ln) || SECTION_HEADING_PREFIX_RE.test(ln)) {
+      return false;
+    }
+    return (
+      ln.length >= 2 &&
+      ln.length <= 20 &&
+      !/[。！？；，,：:]/u.test(ln) &&
+      /(?:组|局|委|办|府|政府|委员会|社区|村|镇|县|市|协会|团|部|院|校|中心|单位|代表|团队|编者|宣|敬上|此致|敬礼|女儿|市民|居民|群众|公司)$/u.test(
+        ln,
+      )
+    );
+  });
+}
 
 const SUMMARY_CAP_PATTERNS = [
   /^(?:综上所述|由此可见|总而言之|总体来看|具体如下|主要体现在|主要有以下几个方面|取得了以下(?:显著)?成效)/u,
@@ -118,7 +255,7 @@ export function checkLeadingWordBasis(
 }
 
 /**
- * 复盘阶段纯本地关键词覆盖线索（二字片段匹配），绝不替代人工自评，不计分。
+ * 复盘阶段纯本地关键词覆盖线索（去停用词二字片段匹配），绝不替代人工自评，不计分。
  */
 export function estimatePointCoverageClue(
   answerText: string,
@@ -132,22 +269,24 @@ export function estimatePointCoverageClue(
     .map((t) =>
       t
         .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
-        .replace(/^[^：:]{1,8}[：:]\s*/u, ""),
+        .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, ""),
     )
     .filter((t) => t.trim().length >= 2);
   if (targets.length === 0) return "unknown";
 
   let bestRatio = 0;
   for (const target of targets) {
-    const grams = extractBigrams(target);
-    if (grams.length === 0) continue;
+    const allGrams = extractBigrams(target);
+    if (allGrams.length === 0) continue;
+    const informative = allGrams.filter((g) => !POINT_STOP_BIGRAMS.has(g));
+    const grams = informative.length >= 2 ? informative : allGrams;
     const hits = grams.filter((g) => cleanAns.includes(g)).length;
     const ratio = hits / grams.length;
     if (ratio > bestRatio) bestRatio = ratio;
   }
 
-  if (bestRatio >= 0.48) return "likely-covered";
-  if (bestRatio >= 0.22) return "likely-partial";
+  if (bestRatio >= 0.5) return "likely-covered";
+  if (bestRatio >= 0.24) return "likely-partial";
   return "likely-missed";
 }
 
@@ -181,16 +320,12 @@ export function extractPointMatchDetails(
     .map((t) =>
       t
         .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
-        .replace(/^[^：:]{1,8}[：:]\s*/u, ""),
+        .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, ""),
     )
     .filter((t) => t.trim().length >= 2);
 
   // 抽出 2-4 字候选关键词段（去高频虚词）
-  const STOP_BIGRAMS = new Set([
-    "以及", "通过", "进行", "推动", "加强", "提高", "提升", "实现", "促进",
-    "建设", "发展", "工作", "问题", "服务", "管理", "机制", "体系", "方面",
-    "有效", "全面", "不断", "进一步", "相关", "主要", "形成", "建立", "完善",
-  ]);
+  const STOP_BIGRAMS = POINT_STOP_BIGRAMS;
 
   const rawSpans: PointMatchHighlightSpan[] = [];
   const termSet = new Set<string>();
@@ -309,6 +444,7 @@ export function runShenlunSmallChecks(input: {
   answerText: string;
   gridCells: number;
   wordLimitMax: number | null;
+  wordLimitLabel?: string | null;
   questionType: string;
   isShortReview: boolean;
   prompt: string;
@@ -319,6 +455,7 @@ export function runShenlunSmallChecks(input: {
     answerText,
     gridCells,
     wordLimitMax,
+    wordLimitLabel,
     questionType,
     isShortReview,
     prompt,
@@ -333,16 +470,25 @@ export function runShenlunSmallChecks(input: {
     /一段话/u.test(checks?.formRequirement ?? "") ||
     /一段话/u.test(fullPrompt);
 
+  const resolvedLimit = resolveShenlunWordLimit({
+    min: null,
+    max: wordLimitMax,
+    label: wordLimitLabel ?? requirements.find((r) => /\d{2,4}\s*字/u.test(r)) ?? "",
+  });
+  const effectiveMax = resolvedLimit.max;
+
   // 1. 占格字数检查
-  if (wordLimitMax && wordLimitMax > 0) {
-    const ratio = gridCells / wordLimitMax;
-    if (gridCells > wordLimitMax) {
+  if (effectiveMax && effectiveMax > 0) {
+    const ratio = gridCells / effectiveMax;
+    if (gridCells > effectiveMax) {
       items.push({
         id: "word-limit-over",
         category: "word-limit",
         level: "warn",
-        label: `超红线 +${gridCells - wordLimitMax} 格`,
-        detail: `当前占 ${gridCells}/${wordLimitMax} 格，超格后部分阅卷可能截断不计分，请砍空话或删过程细节。`,
+        label: `超红线 +${gridCells - effectiveMax} 格`,
+        detail: resolvedLimit.isApprox
+          ? `当前占 ${gridCells} 格（本题要求「${resolvedLimit.label}」，建议控在 ${resolvedLimit.min ?? ""}–${effectiveMax} 格内），请砍空话或删过程细节。`
+          : `当前占 ${gridCells}/${effectiveMax} 格，超格后部分阅卷可能截断不计分，请砍空话或删过程细节。`,
       });
     } else if (ratio >= 0.85) {
       items.push({
@@ -350,15 +496,15 @@ export function runShenlunSmallChecks(input: {
         category: "word-limit",
         level: "ok",
         label: `占格理想（${Math.round(ratio * 100)}%）`,
-        detail: `${gridCells}/${wordLimitMax} 格，已进入 85%–100% 高密度区间。`,
+        detail: `${gridCells}/${effectiveMax} 格，已进入 85%–100% 高密度区间。`,
       });
     } else if (trimmed.length > 0 && ratio < 0.6) {
       items.push({
         id: "word-limit-short",
         category: "word-limit",
         level: "info",
-        label: `占格偏少（${gridCells}/${wordLimitMax}）`,
-        detail: `距 85% 理想区间还有约 ${Math.round(wordLimitMax * 0.85) - gridCells} 格，请核对是否漏段或漏并列要点。`,
+        label: `占格偏少（${gridCells}/${effectiveMax}）`,
+        detail: `距 85% 理想区间还有约 ${Math.round(effectiveMax * 0.85) - gridCells} 格，请核对是否漏段或漏并列要点。`,
       });
     }
   }
@@ -419,20 +565,15 @@ export function runShenlunSmallChecks(input: {
 
   // 4. 公文格式清单检测
   if (questionType === "公文写作" && !isShortReview) {
+    const nonEmptyLines = trimmed
+      .split(/\n+/u)
+      .map((ln) => ln.trim())
+      .filter((ln) => ln.length > 0);
     const isPartialContent =
       /主要内容|两部分(?:的)?(?:主要)?内容/u.test(fullPrompt);
-    const hasSalutation =
-      /(?:各位|尊敬的|亲爱的|同志们|朋友们|市民|读者|领导|局|部|委|医院|学校|社区|中心|公司|代表)[：:]/u.test(
-        trimmed,
-      ) ||
-      trimmed
-        .split("\n")
-        .slice(0, 3)
-        .some((ln) => /^[\u4e00-\u9fa5A-Za-z0-9·]{2,18}[：:]$/u.test(ln.trim()));
-    const hasDate =
-      /\d{4}年|\d{1,2}月\d{1,2}日|XXXX年|[×xX]{2,4}年(?:[×xX]{1,2}月)?/u.test(
-        trimmed,
-      );
+    const hasSalutation = detectSalutationLine(nonEmptyLines);
+    const hasDate = detectClosingDateLine(nonEmptyLines);
+    const hasSignature = detectClosingSignatureLine(nonEmptyLines);
 
     if (isPartialContent && (hasSalutation || hasDate)) {
       items.push({
@@ -446,17 +587,20 @@ export function runShenlunSmallChecks(input: {
     }
 
     if (checks?.formatChecklist && checks.formatChecklist.length > 0) {
-      const firstLine = trimmed.split("\n")[0]?.trim() ?? "";
+      const firstLine = nonEmptyLines[0] ?? "";
       const missingRequired: string[] = [];
       const hitLabels: string[] = [];
       for (const item of checks.formatChecklist) {
         const keywordHit = item.keywords.some((kw) => trimmed.includes(kw));
         const titleHeuristic =
           /标题/u.test(item.label) &&
-          firstLine.length >= 4 &&
-          firstLine.length <= 34 &&
+          firstLine.length >= 3 &&
+          firstLine.length <= 36 &&
           !/[。；]$/u.test(firstLine);
-        if (keywordHit || titleHeuristic) {
+        const salutationHeuristic = /称谓|主送/u.test(item.label) && hasSalutation;
+        const closingHeuristic =
+          /落款|日期/u.test(item.label) && (hasDate || hasSignature);
+        if (keywordHit || titleHeuristic || salutationHeuristic || closingHeuristic) {
           hitLabels.push(item.label);
         } else if (item.required) {
           missingRequired.push(item.label);
@@ -481,10 +625,10 @@ export function runShenlunSmallChecks(input: {
       }
     } else if (!isPartialContent) {
       const generic = inferGenericGongwenItems(prompt, requirements, false);
-      const firstLine = trimmed.split("\n")[0]?.trim() ?? "";
+      const firstLine = nonEmptyLines[0] ?? "";
       const hasTitleLine =
-        firstLine.length >= 4 &&
-        firstLine.length <= 34 &&
+        firstLine.length >= 3 &&
+        firstLine.length <= 36 &&
         !/[。；]$/u.test(firstLine);
       const warns: string[] = [];
       if (generic.some((g) => g.label.includes("标题")) && !hasTitleLine) {
@@ -493,8 +637,14 @@ export function runShenlunSmallChecks(input: {
       if (generic.some((g) => g.label.includes("称谓")) && !hasSalutation) {
         warns.push("未检出顶格称谓（如「各位……：」）");
       }
-      if (generic.some((g) => g.label.includes("落款")) && !hasDate) {
-        warns.push("文末未检出日期/落款");
+      if (generic.some((g) => g.label.includes("落款")) && (!hasDate || !hasSignature)) {
+        if (!hasSignature && !hasDate) {
+          warns.push("文末未检出独立落款单位与日期");
+        } else if (!hasDate) {
+          warns.push("文末未检出独立日期行");
+        } else {
+          warns.push("文末未检出独立发文单位/署名行");
+        }
       }
       if (warns.length > 0) {
         items.push({
@@ -575,8 +725,11 @@ export function runShenlunSmallChecks(input: {
     }
   }
 
-  // 6. 水词扫描（合并题库定制词与默认虚词）
+  // 6. 水词扫描（合并题库定制词与默认虚词；综合分析允许“综上所述”作结论收束）
   const waterSet = new Set<string>(DEFAULT_WATER_WORDS);
+  if (questionType === "归纳概括") {
+    for (const w of SUMMARY_ONLY_WATER_WORDS) waterSet.add(w);
+  }
   for (const w of checks?.waterWords ?? []) {
     if (w && !w.includes("…")) waterSet.add(w);
   }
@@ -626,6 +779,8 @@ const ESSAY_CLICHE_PATTERNS: ReadonlyArray<{ re: RegExp; label: string }> = [
   { re: /答好.{1,12}答卷/u, label: "答好…答卷" },
   { re: /共创美好未来/u, label: "共创美好未来" },
   { re: /谱写.{1,10}新篇/u, label: "谱写…新篇" },
+  { re: /绘就.{1,12}(?:壮美|美好|新)?画卷/u, label: "绘就…画卷" },
+  { re: /雄关漫道真如铁|扬帆起航正当时|追风赶月莫停留/u, label: "万金油过渡套句" },
 ];
 
 /**
@@ -638,16 +793,23 @@ export function runShenlunEssayChecks(input: {
   paperId: string;
   wordLimitMin: number | null;
   wordLimitMax: number | null;
+  wordLimitLabel?: string | null;
   keywords?: { a: string; b?: string; c?: string } | null;
 }): SmallCheckItem[] {
   const { answerText, gridCells, province, paperId, keywords } = input;
   const trimmed = answerText.trim();
   const items: SmallCheckItem[] = [];
 
-  const isXianzhen = province === "guangdong" && paperId.includes("xianzhen");
-  const isZhejiang = province === "zhejiang-a";
-  const minBand = input.wordLimitMin ?? (isXianzhen ? 800 : isZhejiang ? 1000 : 900);
-  const maxBand = input.wordLimitMax ?? (isXianzhen ? 1000 : isZhejiang ? 1200 : 1100);
+  const resolved = resolveShenlunWordLimit(
+    {
+      min: input.wordLimitMin,
+      max: input.wordLimitMax,
+      label: input.wordLimitLabel ?? "",
+    },
+    { isEssay: true, province, paperId },
+  );
+  const minBand = resolved.min ?? 950;
+  const maxBand = resolved.max ?? 1150;
 
   if (gridCells > maxBand) {
     items.push({
@@ -683,16 +845,16 @@ export function runShenlunEssayChecks(input: {
     .filter((l) => l.length > 0);
   const firstLine = lines[0] ?? "";
   const hasTitle =
-    firstLine.length >= 4 &&
+    firstLine.length >= 3 &&
     firstLine.length <= 36 &&
-    !/[。！？；，]$/u.test(firstLine);
+    !/[。；，]$/u.test(firstLine);
   if (!hasTitle && lines.length >= 2) {
     items.push({
       id: "essay-title-warn",
       category: "format",
       level: "warn",
       label: "首行疑似缺独立标题",
-      detail: "大作文应单列首行标题；建议用「动词 + 核心对象 + 价值结果」拟题。",
+      detail: "大作文应单列首行标题（无标题硬扣 2 分）；建议紧扣题干核心词拟出克制政论标题。",
     });
   }
 
@@ -703,15 +865,16 @@ export function runShenlunEssayChecks(input: {
       category: "structure",
       level: "info",
       label: `正文仅 ${bodyParas.length} 段（建议 5–6 段）`,
-      detail: "议论文/策论文宜按「开头 + 3–4 个分论点主体段 + 结尾」清晰分段，方便阅卷抓重点。",
+      detail: "议论文/策论文宜按「开头 + 3 个分论点主体段 + 结尾」清晰分段，方便阅卷抓重点。",
     });
   }
 
   const cleanText = normalizeText(trimmed);
   if (keywords) {
-    const reqList = [keywords.a, keywords.b, keywords.c].filter(
-      (k): k is string => Boolean(k && k.trim().length > 0),
-    );
+    const reqList = [keywords.a, keywords.b, keywords.c]
+      .filter((k): k is string => Boolean(k && k.trim().length > 0))
+      .map((k) => k.replace(/（.*?）|\(.*?\)/gu, "").trim())
+      .filter((k) => k.length >= 2);
     const missing = reqList.filter((rawKw) => {
       const variants = rawKw
         .split(/[/／、|]/u)

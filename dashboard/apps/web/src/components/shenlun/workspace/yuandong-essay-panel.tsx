@@ -24,50 +24,44 @@ import {
 } from "@/lib/shenlun-yuandong-engine";
 import { cn } from "@/lib/cn";
 
-const THEME_TYPES = ["单主题", "双主题 AB", "双主题 ABC", "多主题"] as const;
+const THEME_TYPES = [
+  "单主题",
+  "单主题多维度",
+  "双主题 AB",
+  "双主题 ABC",
+  "多主题",
+] as const;
 const GENRES: readonly YuanDongGenre[] = ["议论文", "策论文", "政论文"];
 const STRUCTURE_MODES: ReadonlyArray<{
   id: YuanDongStructureMode;
   label: string;
   hint: string;
 }> = [
-  { id: "yd-5", label: "袁东 5 段 (200×5)", hint: "1000字主力：开头+3分论点+结尾" },
-  { id: "yd-6", label: "袁东 6 段 (200×6)", hint: "1200字：开头+4分论点+结尾" },
-  { id: "bl-two-point", label: "白鹭二分+对策", hint: "仅找到2分论点：开头+2分论点+对策段+结尾" },
-  { id: "bl-vertical", label: "白鹭纵式兜底", hint: "极抽象题救场：开头+破题+反面过渡+案例对策+结尾" },
+  {
+    id: "yd-5",
+    label: "标准 5 段（3 分论点）",
+    hint: "800–1150 字主力：开头 150 + 3 主体段各 230 + 结尾 130",
+  },
+  {
+    id: "yd-6",
+    label: "展开 6 段（4 分论点）",
+    hint: "仅建议浙江 1200 字充裕篇幅：开头 + 4 主体段 + 结尾",
+  },
+  {
+    id: "bl-two-point",
+    label: "二分 + 落地对策段",
+    hint: "材料仅 2 个主维度时：开头 + 2 分论点 + 对策段 + 结尾",
+  },
+  {
+    id: "bl-vertical",
+    label: "5 段纵式兜底结构",
+    hint: "极抽象思辨题应急：开头 + 破题阐释 + 痛点转折 + 案例对策 + 结尾",
+  },
 ];
 
-const OPENING_IMPACT_PRESETS = [
-  {
-    label: "政治民生",
-    text: "这事关人民群众的根本利益，事关政府治理能力和治理水平的提升，事关社会主义现代化建设事业的成败。",
-  },
-  {
-    label: "基层治理",
-    text: "这既是破解治理“堵点”的有效路径，也是打通服务“断点”的关键抓手，更是消除民生“痛点”、夯实基层善治根基的核心举措。",
-  },
-  {
-    label: "科技创新",
-    text: "创新是引领发展的第一动力，新质生产力的核心要素是科技创新，以科技创新推动产业创新，是实现高质量发展的必由之路。",
-  },
-  {
-    label: "生态绿色",
-    text: "良好生态环境是最公平的公共产品、最普惠的民生福祉，把生态优势转化为发展优势，是实现永续发展的必然选择。",
-  },
-  {
-    label: "乡村振兴",
-    text: "民族要复兴，乡村必振兴，统筹城乡融合与产业兴旺，是激活县域经济内生动能、绘就和美乡村画卷的关键之举。",
-  },
-] as const;
-
-const OPENING_TRANSITIONS = [
-  "雄关漫道真如铁，而今迈步从头越。",
-  "扬帆起航正当时，砥砺奋进谱华章。",
-  "追风赶月莫停留，平芜尽处是春山。",
-  "历尽天华成此景，人间万事出艰辛。",
-] as const;
-
-function resolveInitialGenre(essayDrill: ShenlunEssayDrill | null): YuanDongGenre {
+function resolveInitialGenre(
+  essayDrill: ShenlunEssayDrill | null,
+): YuanDongGenre {
   if (!essayDrill) return "议论文";
   if (essayDrill.genre === "策论文") return "策论文";
   if (essayDrill.genre === "政论文") return "政论文";
@@ -87,6 +81,8 @@ export function YuanDongEssayPanel({
   answerText,
   wordLimit,
   essayDrill,
+  province,
+  paperId,
   scaffold,
   onChangeScaffold,
   onInsertText,
@@ -95,6 +91,8 @@ export function YuanDongEssayPanel({
   answerText: string;
   wordLimit: ShenlunWordLimit | null;
   essayDrill: ShenlunEssayDrill | null;
+  province?: string;
+  paperId?: string;
   scaffold: ShenlunScaffoldData;
   onChangeScaffold: (next: ShenlunScaffoldData) => void;
   onInsertText: (text: string, mode?: "cursor" | "append" | "replace") => void;
@@ -102,33 +100,29 @@ export function YuanDongEssayPanel({
 }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [weightOpen, setWeightOpen] = useState(false);
-  const [genre, setGenre] = useState<YuanDongGenre>(() =>
-    resolveInitialGenre(essayDrill),
-  );
-  const [structureMode, setStructureMode] = useState<YuanDongStructureMode>(() =>
-    resolveInitialStructure(wordLimit),
-  );
-  const [polishStyle, setPolishStyle] =
-    useState<YuanDongPolishStyle>("three-verbs");
   const [measureInput, setMeasureInput] = useState(["", "", "", ""]);
   const [effectInput, setEffectInput] = useState(["", "", "", ""]);
-  const [openingQuote, setOpeningQuote] = useState("");
-  const [openingImpactIdx, setOpeningImpactIdx] = useState(0);
-  const [openingTransIdx, setOpeningTransIdx] = useState(0);
-  const [selectedTheoryIds, setSelectedTheoryIds] = useState<string[]>([
-    "",
-    "",
-    "",
-    "",
-  ]);
 
-  const outline = scaffold.essayOutline ?? {
-    themeType: essayDrill?.themeType ?? "单主题",
-    title: "",
-    thesis: "",
-    points: ["", "", ""] as [string, string, string],
-    materialBasis: "",
-  };
+  const outline = useMemo(
+    () =>
+      scaffold.essayOutline ?? {
+        themeType: essayDrill?.themeType ?? "单主题",
+        title: "",
+        thesis: "",
+        points: ["", "", ""] as [string, string, string],
+        materialBasis: "",
+      },
+    [essayDrill?.themeType, scaffold.essayOutline],
+  );
+
+  const genre: YuanDongGenre =
+    outline.genre ?? resolveInitialGenre(essayDrill);
+  const structureMode: YuanDongStructureMode =
+    outline.structureMode ?? resolveInitialStructure(wordLimit);
+  const polishStyle: YuanDongPolishStyle =
+    outline.polishStyle ?? "standard";
+  const openingCue = outline.openingCue ?? "";
+  const selectedTheoryIds = outline.theoryIds ?? ["", "", "", ""];
 
   const keywords = useMemo(() => {
     const list: string[] = [];
@@ -144,8 +138,11 @@ export function YuanDongEssayPanel({
         answerText,
         wordLimit,
         keywords,
+        genre,
+        province,
+        paperId,
       }),
-    [answerText, keywords, wordLimit],
+    [answerText, genre, keywords, paperId, province, wordLimit],
   );
 
   const updateOutline = (
@@ -170,8 +167,8 @@ export function YuanDongEssayPanel({
         nextPoints.push(
           polishSubpointYuanDong({
             thesis: outline.thesis || outline.title,
-            measure: measureInput[i] || `核心举措${i + 1}`,
-            effect: effectInput[i] || `赋能高质量发展`,
+            measure: measureInput[i] || `核心抓手${i + 1}`,
+            effect: effectInput[i] || `推动长效提质增效`,
             genre,
             style: polishStyle,
             index: i,
@@ -194,77 +191,70 @@ export function YuanDongEssayPanel({
     });
   };
 
-  const buildOpeningParagraph = (): string => {
-    const titleLine = outline.title.trim() || "【请结合题干原词拟定标题】";
+  /**
+   * 仅输出干净的「结构化提纲占位」（零套话正文、单换行 `\n` 严格贴合 25 格真实纸面）。
+   */
+  const buildOpeningScaffold = (): string => {
+    const cuePart = openingCue.trim()
+      ? `${openingCue.trim().replace(/[。]+$/u, "")}。`
+      : "【开头切入：用 1–2 句浓缩材料场景或直扣题干原句，点出现实意义/痛点。】";
     const thesisSentence =
       outline.thesis.trim() ||
       (outline.title.trim()
-        ? `站在新的历史起点上，唯有${outline.title.trim()}，方能行稳致远。`
-        : "【请在此写出与标题一致的总论点完整句。】");
-    const quotePart = openingQuote.trim()
-      ? `“${openingQuote.trim().replace(/^[“”"]+|[“”"]+$/gu, "")}。”`
-      : "“志之所趋，无远弗届；穷山距海，不能限也。”";
-    const impactPart =
-      OPENING_IMPACT_PRESETS[openingImpactIdx]?.text ??
-      OPENING_IMPACT_PRESETS[0].text;
-    const transPart =
-      OPENING_TRANSITIONS[openingTransIdx] ?? OPENING_TRANSITIONS[0];
-    return `${quotePart}${impactPart}${transPart}${thesisSentence}`;
+        ? `【总论点收尾：将标题《${outline.title.trim()}》扩写为鲜明中心论点。】`
+        : "【总论点收尾：段尾亮明与标题一致的中心论点（全段控在 130–180 字）。】");
+    return `${cuePart}${thesisSentence}`;
   };
 
   const handleInsertOpeningOnly = () => {
     const titleLine = outline.title.trim();
-    const opening = buildOpeningParagraph();
-    onInsertText(titleLine ? `${titleLine}\n\n${opening}` : opening, "cursor");
+    const opening = buildOpeningScaffold();
+    onInsertText(titleLine ? `${titleLine}\n${opening}` : opening, "cursor");
   };
 
   const handleAssembleIntoEditor = () => {
-    const titleLine = outline.title.trim() || "【请结合题干原词拟定标题】";
-    const thesisSentence =
-      outline.thesis.trim() ||
-      (outline.title.trim()
-        ? `唯有${outline.title.trim()}，方能行稳致远。`
-        : "【请结合题干与材料补全总论点。】");
-
-    const paras: string[] = [titleLine, buildOpeningParagraph()];
+    const titleLine = outline.title.trim() || "【拟定克制政论标题（保留题干核心词）】";
+    const paras: string[] = [titleLine, buildOpeningScaffold()];
 
     if (structureMode === "bl-vertical") {
       paras.push(
-        `回顾时代脉搏，我们不难发现这一命题背后蕴含的深层逻辑。可见，${thesisSentence}`,
+        "【破题阐释段（承）：紧扣题干原句拆解核心内涵与时代意义，结合材料 1–2 个鲜活切片阐理。】",
       );
       paras.push(
-        `揆诸现实，一些领域的短板与堵点仍是困扰发展的一大顽疾。若任其发展，美好蓝图便难以真正落地生根。`,
+        "【痛点转折段（转）：直指材料暴露的现实堵点与深层成因，形成说理张力。】",
       );
       paras.push(
-        `君子之道，辟如行远，必自迩。结合给定材料中的典型实践，今后我们要从制度保障与实干落实两端精准发力，让理念真正落地见效。`,
+        "【案例对策段（合）：围绕上述症结，结合材料举措提出 2–3 条可落地的制度与实践抓手。】",
       );
     } else {
       const activePts = outline.points.slice(0, pointCount);
       activePts.forEach((pt, idx) => {
-        const head = pt.trim() || `分论点 ${idx + 1}：`;
+        const head = pt.trim() || `【分论点 ${idx + 1}（段首亮观点，20–32 字）】`;
         const theoryId = selectedTheoryIds[idx];
         const theoryCard = theoryId
           ? BAILU_THEORY_CARDS.find((c) => c.id === theoryId)
           : null;
-        const theorySentence = theoryCard ? theoryCard.insertText : "";
-        const bodyLead = theorySentence
-          ? `${head}${theorySentence}放眼现实，结合材料实践加以推进，方能把这一举措落到实处。`
-          : `${head}揆诸现实，破解相关堵点亟须精准施策。结合材料典型案例与全国实践拓展，事实充分证明，唯有把这一环节抓实抓细，方能见行见效。`;
-        paras.push(bodyLead);
+        const theoryCue = theoryCard
+          ? `【机理提示：${theoryCard.title}——${theoryCard.mantra}】`
+          : "【机理/痛点剖析：说清为何关键或现实堵点何在】";
+        paras.push(
+          `${head}${theoryCue}【压缩材料案例 ≤3 行：主体+做法+成效】【紧跟分析与变式回扣本段分论点】`,
+        );
       });
       if (structureMode === "bl-two-point") {
         paras.push(
-          `揆诸现实，推动蓝图落地离不开系统施策。今后，应从机制完善与基层执行两端协同发力，确保各项举措落到实处。`,
+          "【集中对策段：结合材料痛点，从制度保障与一线落实两端补齐可执行抓手。】",
         );
       }
     }
 
     paras.push(
-      `“道虽迩，不行不至；事虽小，不为不成。”${thesisSentence}唯有久久为功、步履铿锵，方能在新时代新征程上书写壮美新篇！`,
+      "【克制结尾（110–150 字）：回扣总论点 → 一句串联前文分论点核心词 → 务实收口展望（严禁新起炉灶）。】",
     );
 
+    // 单换行 `\n` 分段，防止 `\n\n` 在 25 格稿纸上制造空白废行
     onInsertText(
-      paras.join("\n\n"),
+      paras.join("\n"),
       answerText.trim().length === 0 ? "replace" : "append",
     );
     setBuilderOpen(false);
@@ -279,18 +269,18 @@ export function YuanDongEssayPanel({
 
   return (
     <section className="riso-sheet space-y-2.5 p-3 text-xs">
-      {/* 顶部紧凑条：袁东积木开关 + 配重体检开关 + 武器库一键插句 */}
+      {/* 顶部紧凑条：大作文结构脚手架开关 + 配重体检开关 + 武器库一键插句 */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-accent/35 bg-accent/10 px-2 py-0.5 text-2xs font-bold text-accent">
-            袁东 × 白鹭大作文
+            大作文结构脚手架
           </span>
           <span className="num font-mono text-2xs text-ink">
             正文 {diagnosis.bodyParagraphCount} 段 · {diagnosis.totalChars} 字
           </span>
           {essayDrill ? (
             <span className="hidden rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted sm:inline">
-              推荐：{essayDrill.genre} · {essayDrill.themeType}
+              参考文体：{genre} · {outline.themeType}
             </span>
           ) : null}
           {diagnosis.totalChars >= 100 ? (
@@ -304,7 +294,7 @@ export function YuanDongEssayPanel({
             >
               {warnOrDangerCount === 0 && missingTitleKwCount === 0
                 ? "结构与防跑题全绿"
-                : `${warnOrDangerCount} 项配重/红线提醒`}
+                : `${warnOrDangerCount} 项结构/红线提醒`}
             </span>
           ) : null}
         </div>
@@ -312,6 +302,7 @@ export function YuanDongEssayPanel({
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-expanded={builderOpen}
             onClick={() => setBuilderOpen((v) => !v)}
             className={cn(
               "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
@@ -321,7 +312,7 @@ export function YuanDongEssayPanel({
             )}
           >
             <Wand2 className="size-3" aria-hidden />
-            {builderOpen ? "收起提纲积木" : "提纲积木"}
+            {builderOpen ? "收起提纲脚手架" : "提纲脚手架"}
           </button>
           <button
             type="button"
@@ -329,10 +320,11 @@ export function YuanDongEssayPanel({
             className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
           >
             <Sparkles className="size-3 text-mark" aria-hidden />
-            武器库插句
+            案例/规范词库
           </button>
           <button
             type="button"
+            aria-expanded={weightOpen}
             onClick={() => setWeightOpen((v) => !v)}
             className="riso-tool tap-compact inline-flex items-center gap-0.5 px-2 py-1 text-2xs text-muted hover:text-ink"
           >
@@ -351,7 +343,7 @@ export function YuanDongEssayPanel({
         <div className="space-y-2.5 border-t border-line pt-2.5 text-2xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-semibold text-ink">
-              袁东 200×5/200×6 配重 & 白鹭病文实时体检
+              大作文段落配重 & 阅卷形式红线体检
             </span>
             <span className="font-medium text-mark">
               {diagnosis.estimatedTierHint}
@@ -474,7 +466,7 @@ export function YuanDongEssayPanel({
         </div>
       ) : null}
 
-      {/* 袁东提纲积木视图（含开头四步拼装器 + 分论点润色 + 白鹭哲理效应注入） */}
+      {/* 大作文结构化提纲脚手架（仅输出骨架占位，不灌入套话废话） */}
       {builderOpen ? (
         <div className="space-y-3 border-t border-line pt-3 text-2xs">
           {/* Step 1: 主题类型 & 结构 & 文体 */}
@@ -486,6 +478,7 @@ export function YuanDongEssayPanel({
                   <button
                     key={t}
                     type="button"
+                    aria-pressed={outline.themeType === t}
                     onClick={() => updateOutline({ themeType: t })}
                     className={cn(
                       "rounded-full border px-2 py-0.5",
@@ -505,7 +498,9 @@ export function YuanDongEssayPanel({
               <select
                 value={structureMode}
                 onChange={(e) =>
-                  setStructureMode(e.target.value as YuanDongStructureMode)
+                  updateOutline({
+                    structureMode: e.target.value as YuanDongStructureMode,
+                  })
                 }
                 aria-label="选择大作文结构"
                 className="w-full rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink"
@@ -519,13 +514,14 @@ export function YuanDongEssayPanel({
             </div>
 
             <div className="space-y-1">
-              <span className="font-semibold text-muted">3. 选文体样式</span>
+              <span className="font-semibold text-muted">3. 选文体倾向</span>
               <div className="flex flex-wrap gap-1">
                 {GENRES.map((g) => (
                   <button
                     key={g}
                     type="button"
-                    onClick={() => setGenre(g)}
+                    aria-pressed={genre === g}
+                    onClick={() => updateOutline({ genre: g })}
                     className={cn(
                       "rounded-full border px-2 py-0.5",
                       genre === g
@@ -540,97 +536,73 @@ export function YuanDongEssayPanel({
             </div>
           </div>
 
-          {/* Step 2: 标题 = 总论点 */}
+          {/* Step 2: 标题与总论点 */}
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="space-y-1">
               <span className="font-semibold text-ink">
-                标题（对策 + 影响，保留题干原词）
+                标题（保留题干核心词，克制政论风）
               </span>
               <input
                 type="text"
                 value={outline.title}
                 onChange={(e) => updateOutline({ title: e.target.value })}
-                placeholder="例：立足科技创新 推动产业提质增效"
+                placeholder="例：做强生产性服务业 赋能新质生产力"
                 className="w-full rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-subtle"
               />
             </label>
             <label className="space-y-1">
               <span className="font-semibold text-ink">
-                开头尾句总论点（= 标题完整句）
+                开头末句总论点（与标题同向）
               </span>
               <input
                 type="text"
                 value={outline.thesis}
                 onChange={(e) => updateOutline({ thesis: e.target.value })}
-                placeholder="例：唯有坚持科技创新，方能推动产业提质增效。"
+                placeholder="例：唯有做强生产性服务业，方能为新质生产力提供坚实支撑。"
                 className="w-full rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-subtle"
               />
             </label>
           </div>
 
-          {/* Step 2.5: 袁东开头四步拼装器 */}
+          {/* Step 2.5: 开头切入锚点 */}
           <div className="space-y-2 rounded-control border border-line bg-surface-2/50 p-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-ink">
-                袁东开头四步拼装（题干/材料名言 + 五位一体影响 + 过渡句 + 总论点）
+                开头切入锚点（建议 130–180 字：材料场景/题干切入 + 现实痛点/价值 + 总论点）
               </span>
               <button
                 type="button"
                 onClick={handleInsertOpeningOnly}
                 className="riso-tool tap-compact px-2 py-0.5 text-2xs font-semibold text-mark hover:bg-surface"
               >
-                仅插入开头段
+                仅插入标题与开头占位
               </button>
             </div>
-            <div className="grid gap-2 sm:grid-cols-3">
-              <input
-                type="text"
-                value={openingQuote}
-                onChange={(e) => setOpeningQuote(e.target.value)}
-                placeholder="① 粘贴题干划线句/材料名言"
-                className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
-              />
-              <select
-                value={openingImpactIdx}
-                onChange={(e) => setOpeningImpactIdx(Number(e.target.value))}
-                aria-label="选择五位一体宏观影响句"
-                className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink"
-              >
-                {OPENING_IMPACT_PRESETS.map((p, idx) => (
-                  <option key={p.label} value={idx}>
-                    ② 五位一体：{p.label}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={openingTransIdx}
-                onChange={(e) => setOpeningTransIdx(Number(e.target.value))}
-                aria-label="选择过渡金句"
-                className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink"
-              >
-                {OPENING_TRANSITIONS.map((t, idx) => (
-                  <option key={t} value={idx}>
-                    ③ {t}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <input
+              type="text"
+              value={openingCue}
+              onChange={(e) => updateOutline({ openingCue: e.target.value })}
+              placeholder="可选：写下你要引用的材料核心场景或题干原句切入（不塞套话）"
+              className="w-full rounded-control border border-line bg-surface px-2.5 py-1.5 text-2xs text-ink placeholder:text-subtle"
+            />
           </div>
 
-          {/* Step 3: 分论点 + 袁东一键排比润色器 + 白鹭哲理效应配对 */}
+          {/* Step 3: 分论点骨架 + 可选理证机理配对 */}
           {structureMode !== "bl-vertical" ? (
             <div className="space-y-2 rounded-control border border-line bg-surface-2/50 p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold text-ink">
-                  分论点（{pointCount} 条）· 袁东润色 & 白鹭哲理/效应理证配对
+                  分论点骨架（{pointCount} 条，同层不交叉）· 可选句式整理 & 哲理/治理机理
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <select
                     value={polishStyle}
                     onChange={(e) =>
-                      setPolishStyle(e.target.value as YuanDongPolishStyle)
+                      updateOutline({
+                        polishStyle: e.target.value as YuanDongPolishStyle,
+                      })
                     }
-                    aria-label="选择袁东排比润色样式"
+                    aria-label="选择分论点整理样式"
                     className="rounded-control border border-line bg-surface px-2 py-0.5 text-2xs text-ink"
                   >
                     {YUANDONG_POLISH_STYLES.map((st) => (
@@ -644,7 +616,7 @@ export function YuanDongEssayPanel({
                     onClick={handleApplyPolish}
                     className="riso-tool tap-compact px-2 py-0.5 text-2xs font-semibold text-mark hover:bg-surface"
                   >
-                    一键排比润色
+                    按所填词组句
                   </button>
                 </div>
               </div>
@@ -652,7 +624,7 @@ export function YuanDongEssayPanel({
               <div className="space-y-2">
                 {Array.from({ length: pointCount }).map((_, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="grid gap-1.5 sm:grid-cols-[110px_110px_minmax(0,1fr)_140px]">
+                    <div className="grid gap-1.5 sm:grid-cols-[110px_110px_minmax(0,1fr)_150px]">
                       <input
                         type="text"
                         value={measureInput[idx] ?? ""}
@@ -661,7 +633,7 @@ export function YuanDongEssayPanel({
                             prev.map((v, i) => (i === idx ? e.target.value : v)),
                           )
                         }
-                        placeholder={`对策词 ${idx + 1}`}
+                        placeholder={`抓手词 ${idx + 1}`}
                         className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
                       />
                       <input
@@ -672,7 +644,7 @@ export function YuanDongEssayPanel({
                             prev.map((v, i) => (i === idx ? e.target.value : v)),
                           )
                         }
-                        placeholder={`影响词 ${idx + 1}`}
+                        placeholder={`价值词 ${idx + 1}`}
                         className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
                       />
                       <input
@@ -697,20 +669,25 @@ export function YuanDongEssayPanel({
                                   ],
                           });
                         }}
-                        placeholder={`分论点 ${idx + 1} 完整句`}
+                        placeholder={`分论点 ${idx + 1} 完整段首句`}
                         className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
                       />
                       <select
                         value={selectedTheoryIds[idx] ?? ""}
-                        onChange={(e) =>
-                          setSelectedTheoryIds((prev) =>
-                            prev.map((v, i) => (i === idx ? e.target.value : v)),
-                          )
-                        }
-                        aria-label={`第 ${idx + 1} 段理证原理`}
+                        onChange={(e) => {
+                          const nextIds = [
+                            selectedTheoryIds[0] ?? "",
+                            selectedTheoryIds[1] ?? "",
+                            selectedTheoryIds[2] ?? "",
+                            selectedTheoryIds[3] ?? "",
+                          ];
+                          nextIds[idx] = e.target.value;
+                          updateOutline({ theoryIds: nextIds });
+                        }}
+                        aria-label={`第 ${idx + 1} 段哲理或治理机理`}
                         className="rounded-control border border-line bg-surface px-1.5 py-1 text-2xs text-muted"
                       >
-                        <option value="">＋ 白鹭哲理/效应</option>
+                        <option value="">＋ 哲理/治理机理</option>
                         {BAILU_THEORY_CARDS.map((card) => (
                           <option key={card.id} value={card.id}>
                             {card.title}
@@ -724,21 +701,21 @@ export function YuanDongEssayPanel({
             </div>
           ) : (
             <p className="rounded-control border border-mark/30 bg-mark/8 px-3 py-2 text-2xs text-ink">
-              已切至<strong>白鹭「起承转合纵式」应急结构</strong>：开头段 →
-              破题段 → 反面过渡段（揆诸现实）→ 案例式对策段 → 四步结尾。点击下方即可一键带入完整 5 段骨架。
+              已切至<strong>5 段起承转合纵式应急结构</strong>：开头亮总论点 →
+              破题阐释段 → 现实痛点转折段 → 案例对策落地段 → 克制结尾。点击下方仅导入干净分段占位，绝不代写套话。
             </p>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-subtle">
-              提纲自动随草稿持久化；也可直接关闭积木在下方盲写
+              提纲选项自动随草稿持久化；导出仅含结构占位与单换行（不浪费 25 格空行）
             </span>
             <button
               type="button"
               onClick={handleAssembleIntoEditor}
               className="riso-pill tap-compact inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
             >
-              一键汇入下方稿纸
+              汇入提纲占位到稿纸
               <ArrowRight className="size-3" aria-hidden />
             </button>
           </div>

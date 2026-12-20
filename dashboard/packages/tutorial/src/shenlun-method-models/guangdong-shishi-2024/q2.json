@@ -210,7 +210,7 @@
     {
       "bucketId": "b-q2-p1",
       "label": "产业集聚不足",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "归并医药上下游集聚度低制约引才与建队，配延续优惠政策与招商引资。",
       "candidateIds": [
         "c-q2-p1-1",
@@ -234,7 +234,7 @@
     {
       "bucketId": "b-q2-p3",
       "label": "数据端口壁垒",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "整合供应商拒共享端口、省市重复开发成数据孤岛，配政策强制共享与统筹对接。",
       "candidateIds": [
         "c-q2-p3-1",
@@ -349,7 +349,7 @@
     {
       "pointId": "q2-p3",
       "referenceId": "q2-r2",
-      "quote": "三、数据流通不畅。平台不愿共享端口，部门层级存在隐形壁垒，系统重复开发成\"孤岛\"。建议：出台共享政策，统筹系统对接。",
+      "quote": "三、数据流通不畅。平台不愿共享端口，部门层级存在隐形壁垒，系统重复开发成“孤岛”。建议：出台共享政策，统筹系统对接。",
       "note": "小马哥：纳入「孤岛」与隐形壁垒。"
     },
     {
@@ -426,6 +426,6 @@
   "nextQuestions": [
     "guangdong-shishi-2025/q2",
     "guangdong-shishi-2026/q2",
-    "guangdong-xianzhen-2024/q2"
+    "guangdong-xianzhen-2026/q2"
   ]
 }

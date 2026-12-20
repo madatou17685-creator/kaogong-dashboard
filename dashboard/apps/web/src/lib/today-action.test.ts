@@ -122,3 +122,19 @@ test("today action: 按考情预设过滤非本考区模块（如浙江/国考�
   assert.equal(list.length, 1);
   assert.match(list[0]?.title ?? "", /混合增长率/);
 });
+
+test("today action: 申论积压待二稿或连续 ≥5 天未练时浮现双核联动提醒", () => {
+  const revList = pickTodayActions({
+    topRoi: [TOP],
+    latestIncomplete: null,
+    pendingShenlunRevision: 2,
+  });
+  assert.ok(revList.some((a) => a.kind === "shenlun-revision"));
+
+  const gapList = pickTodayActions({
+    topRoi: [TOP],
+    latestIncomplete: null,
+    daysSinceLastShenlun: 6,
+  });
+  assert.ok(gapList.some((a) => a.kind === "shenlun-rhythm"));
+});

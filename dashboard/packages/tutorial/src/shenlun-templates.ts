@@ -149,7 +149,7 @@ export const SHENLUN_TEMPLATES: readonly ShenlunTemplate[] = [
       ),
       POINT_FIELD(1, "以资源活化固本，让文化创新有根可依。"),
       POINT_FIELD(2, "以融合创新强筋，让新质生产力有势可乘。"),
-      POINT_FIELD(3, "以机制创新聚力，让创造活力有渠可泄。"),
+      POINT_FIELD(3, "以机制创新聚力，让创造活力充分涌流。"),
       OPENING_FIELD(
         "名言 + 背景 / 影响 + 过渡 + 总论点",
         "“惟创新者进。”当前，文化创新与产业升级同频共振；唯有激发创造活力，方能赋能新质生产力。",
@@ -183,7 +183,7 @@ export const SHENLUN_TEMPLATES: readonly ShenlunTemplate[] = [
       points: [
         "以资源活化固本，让文化创新有根可依。",
         "以融合创新强筋，让新质生产力有势可乘。",
-        "以机制创新聚力，让创造活力有渠可泄。",
+        "以机制创新聚力，让创造活力充分涌流。",
       ],
     },
     checks: [

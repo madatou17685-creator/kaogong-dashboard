@@ -232,7 +232,7 @@
     {
       "bucketId": "b-q2-p2",
       "label": "公共服务短板",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "紧扣教育质量、图书馆、公园医院落后致人口外流，对策落脚补配套与资源下乡。",
       "candidateIds": [
         "c-q2-p2-1",
@@ -256,7 +256,7 @@
     {
       "bucketId": "b-q2-p4",
       "label": "规划要素制约",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "合并园墨村土地道路受限、十余年旧规划滞后及缺资金指导，防漏「修编+指导+资金」。",
       "candidateIds": [
         "c-q2-p4-1",
@@ -466,7 +466,7 @@
   ],
   "nextQuestions": [
     "guangdong-xianzhen-2025/q2",
-    "guangdong-xianzhen-2026/q2",
-    "guangdong-shishi-2024/q2"
+    "jiangsu-a-2024/q3",
+    "zhejiang-a-2025/q1"
   ]
 }

@@ -39,16 +39,26 @@
     "expected": {
       "questionType": "归纳概括",
       "object": "中国品牌“讲好故事”的创新方式与相应成效",
-      "scopeMaterialIds": ["m1", "m2", "m3"],
+      "scopeMaterialIds": [
+        "m1",
+        "m2",
+        "m3"
+      ],
       "answerForm": "one-paragraph",
-      "sentenceRange": [3, 5],
-      "pointCountRange": [4, 5]
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
     },
     "traps": [
       "把做法、投入、执行细节当成效（自研产品、布局研发中心、播放广告）。",
       "只写三个品牌名，不概括「多元叙事／三步走／优质服务」的方式差异。",
       "D 品牌两个采分点（登顶实测、冰雪国风）只写一层，漏掉另一层。",
-      "开头写空泛总括句，占字数却不产生新采分点。",
+      "开头写与材料无关的空泛大帽子总括句（若写总括句，须用材料实词一句收束，不挤占核心要素字数）。",
       "把资料 4 的 Y 市标准联盟写进答案，超出材料 1–3 的范围。"
     ]
   },
@@ -530,16 +540,24 @@
       "label": "多元叙事",
       "labelSource": "material",
       "rationale": "资料首段用「多元叙事方式讲好品牌故事」总起；这一桶只收总括性表述，不强行要求写总括句。",
-      "candidateIds": ["c-sum-1", "c-sum-2"],
+      "candidateIds": [
+        "c-sum-1",
+        "c-sum-2"
+      ],
       "order": 1,
       "pointId": "q1-p1"
     },
     {
       "bucketId": "b-d-summit",
       "label": "登顶实测",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "D 品牌第一层：用登顶珠峰的硬核实测素材，在国际展会讲极限故事，塑造专业形象。",
-      "candidateIds": ["c-d1-1", "c-d1-2", "c-d1-3", "c-d1-4"],
+      "candidateIds": [
+        "c-d1-1",
+        "c-d1-2",
+        "c-d1-3",
+        "c-d1-4"
+      ],
       "order": 2,
       "pointId": "q1-p2"
     },
@@ -613,7 +631,13 @@
       "version": "xiaoma",
       "label": "小马哥结构",
       "structure": "按品牌成条：D 品牌（登顶实测＋冰雪国风）/ H 品牌（三步走：研发、管理、责任）/ G 品牌（优质服务＋数字普惠）；每条内部「方式→成效」一句写完，不写总括句，总括桶放最后只作复盘核对。",
-      "bucketOrder": ["b-d-summit", "b-d-ice", "b-h", "b-g", "b-summary"],
+      "bucketOrder": [
+        "b-d-summit",
+        "b-d-ice",
+        "b-h",
+        "b-g",
+        "b-summary"
+      ],
       "sentencePattern": "D品牌以登顶珠峰实测素材在国际展会讲极限故事，塑造专业可靠形象；又以“尔滨好暖”联动冰雪节、推联名产品，锁定新生代；还将国风设计带上国际时装周，传递东方美学。H品牌以“三步走”布局全球研发、独创“人单合一”、参与标准与公益，实现责任赋能。G品牌以优质服务扎根偏远乡村，参与“数字普惠”，树立国际化标杆。",
       "wordCount": 293,
       "risk": "按品牌写容易写成流水账，D 品牌两个采分点可能挤在一条里，导致 p2 或 p3 只覆盖一个。",
@@ -623,7 +647,13 @@
       "version": "bailu",
       "label": "白鹭结构",
       "structure": "先总括「多元叙事」，再逐品牌写「创新方式／相应成效」；D 品牌拆登顶实测与冰雪国风两层，H 品牌按研发、管理、责任三层，G 品牌按服务、普惠两层。",
-      "bucketOrder": ["b-summary", "b-d-summit", "b-d-ice", "b-h", "b-g"],
+      "bucketOrder": [
+        "b-summary",
+        "b-d-summit",
+        "b-d-ice",
+        "b-h",
+        "b-g"
+      ],
       "sentencePattern": "中国品牌以多元叙事讲好故事：D品牌以登顶实测和冰雪联名塑造形象、锁定年轻群体；H品牌以全球研发、人单合一和责任赋能扎根市场；G品牌以优质服务和数字普惠赢得口碑、树立标杆。",
       "wordCount": 261,
       "risk": "两要素分栏会让字数膨胀，300 字内必须压缩例子，否则超限；总括句若只写空话，会白占字数。",
@@ -683,8 +713,11 @@
     }
   ],
   "checks": {
-    "summarySentence": "forbidden",
-    "leadingWordChars": [4, 8],
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 45,
     "formRequirement": "一段话；不分条、不加序号、不写小标题；不超过300字。",
     "waterWords": [
@@ -706,7 +739,7 @@
     "把做法、投入、执行细节当成效。",
     "只写品牌名，不写「方式→成效」的对应。",
     "D 品牌两个采分点只写一层。",
-    "开头写空泛总括句，占字数不拿分。",
+    "写与材料无关的空泛总括句，占字数却不产生有效要点。",
     "把资料 4 的内容写进答案，超出材料范围。"
   ],
   "nextQuestions": [

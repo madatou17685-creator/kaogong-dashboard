@@ -34,10 +34,18 @@
     "expected": {
       "questionType": "综合分析",
       "object": "“父母在，不远游，游必有方”的当代内涵（结合资料 5 事例）",
-      "scopeMaterialIds": ["m5"],
+      "scopeMaterialIds": [
+        "m5"
+      ],
       "answerForm": "free",
-      "sentenceRange": [4, 8],
-      "pointCountRange": [4, 5]
+      "sentenceRange": [
+        4,
+        8
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
     },
     "traps": [
       "只翻译原句或空谈孝道，不结合三个事例。",
@@ -365,34 +373,56 @@
       "label": "孝顺父母",
       "labelSource": "material",
       "rationale": "开篇先表态：孝亲敬老是天经地义；但「当代」二字要求尽孝方式随时代变化。",
-      "candidateIds": ["c-st-1", "c-st-2"],
+      "candidateIds": [
+        "c-st-1",
+        "c-st-2"
+      ],
       "order": 1,
       "pointId": "q2-p1"
     },
     {
       "bucketId": "b-companion",
       "label": "辞职陪伴",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "小万代表「陪伴优先」：辞职回家、帮爷爷圆梦，是尽孝最朴素的一种。",
-      "candidateIds": ["c-w-1", "c-w-2", "c-w-3", "c-w-4", "c-w-5"],
+      "candidateIds": [
+        "c-w-1",
+        "c-w-2",
+        "c-w-3",
+        "c-w-4",
+        "c-w-5"
+      ],
       "order": 2,
       "pointId": "q2-p2"
     },
     {
       "bucketId": "b-loyalty",
       "label": "为国尽忠",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "黄旭华代表「尽忠即尽孝」：弃医造船、隐姓埋名三十年，以国家使命回报父母。",
-      "candidateIds": ["c-h-1", "c-h-2", "c-h-3", "c-h-4", "c-h-5", "c-h-6"],
+      "candidateIds": [
+        "c-h-1",
+        "c-h-2",
+        "c-h-3",
+        "c-h-4",
+        "c-h-5",
+        "c-h-6"
+      ],
       "order": 3,
       "pointId": "q2-p3"
     },
     {
       "bucketId": "b-balance",
       "label": "尽忠尽孝",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "周先生代表「忠孝两全」：回乡任教，既为家乡尽忠，又陪母亲至九十三岁。",
-      "candidateIds": ["c-z-1", "c-z-2", "c-z-3", "c-z-4", "c-z-5"],
+      "candidateIds": [
+        "c-z-1",
+        "c-z-2",
+        "c-z-3",
+        "c-z-4",
+        "c-z-5"
+      ],
       "order": 4,
       "pointId": "q2-p4"
     },
@@ -401,7 +431,12 @@
       "label": "游必有方",
       "labelSource": "material",
       "rationale": "结论落到「方」：不是禁止远游，而是把父母晚年安排妥当，在事业、国家需要与亲情间平衡。",
-      "candidateIds": ["c-c-1", "c-c-2", "c-c-3", "c-c-4"],
+      "candidateIds": [
+        "c-c-1",
+        "c-c-2",
+        "c-c-3",
+        "c-c-4"
+      ],
       "order": 5,
       "pointId": "q2-p5"
     }
@@ -411,7 +446,13 @@
       "version": "xiaoma",
       "label": "小马哥结构（解释—三层—结论）",
       "structure": "开头一句解释表态；三层并列：陪伴是最基本的孝（小万）/ 尽忠也是尽孝（黄旭华）/ 忠孝可以两全（周先生）；结尾收束到平衡取舍。",
-      "bucketOrder": ["b-stance", "b-companion", "b-loyalty", "b-balance", "b-conclusion"],
+      "bucketOrder": [
+        "b-stance",
+        "b-companion",
+        "b-loyalty",
+        "b-balance",
+        "b-conclusion"
+      ],
       "sentencePattern": "这句话强调孝亲敬老，但尽孝方式应随时代而变。陪伴是最基本的孝：小万辞职回乡陪伴独居爷爷，帮其完成去北京的心愿，让老人安度晚年。尽忠也是尽孝：黄旭华弃医学造船、隐姓埋名三十年，以对国家尽忠回报父母。忠孝可以两全：周先生毕业后回乡任教，既为家乡尽忠，又陪母亲至九十三岁。因此，当代青年应结合国家需要、事业发展与父母实际，做好平衡取舍。",
       "wordCount": 218,
       "risk": "三个人物各成一条，容易写成故事复述；每条都要把「尽孝方式」提炼在句首。",
@@ -421,7 +462,13 @@
       "version": "bailu",
       "label": "白鹭结构（按原句成分拆解）",
       "structure": "把题干原句拆成三层：「父母在」是情感前提（小万）；「不远游」不再是地理禁令（黄旭华、周先生）；「游必有方」是核心，「方」是安顿之方；最后收束到沟通、安排与平衡。",
-      "bucketOrder": ["b-stance", "b-companion", "b-loyalty", "b-balance", "b-conclusion"],
+      "bucketOrder": [
+        "b-stance",
+        "b-companion",
+        "b-loyalty",
+        "b-balance",
+        "b-conclusion"
+      ],
       "sentencePattern": "这句话在当代应读作三层：“父母在”是情感前提，孝亲敬老仍是天经地义，小万辞职陪爷爷、帮其圆梦正是当代表达；“不远游”不再是地理禁令，黄旭华隐姓埋名三十年、未能送父，忠即是孝，周先生回乡任教、陪母至九十三岁，忠孝两全；“游必有方”才是核心，“方”是安顿之方：或妥善安排陪伴与事业，或以国家使命告慰父母，或兼顾事业与尽孝。故当代尽孝，重在以沟通消解误解、以安排托底晚年，在个人发展、国家需要与亲情之间找到平衡。",
       "wordCount": 238,
       "risk": "按原句成分拆解容易写成三层空论，三个人物必须分别落在对应成分里，否则扣题但缺事例。",
@@ -507,7 +554,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 60,
     "formRequirement": "250字左右；表态—三层论证—结论；可一段或分条。",
     "waterWords": [

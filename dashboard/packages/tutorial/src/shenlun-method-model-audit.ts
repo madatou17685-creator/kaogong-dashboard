@@ -195,6 +195,108 @@ export function auditShenlunMethodModel(
     );
   }
 
+  // Hard: 正向候选句与干扰项在同段发生完全重复或包含碰撞
+  const positives = model.candidates.filter((candidate) => candidate.pointId !== null);
+  const trapCandidates = model.candidates.filter((candidate) => candidate.trap !== null);
+  for (const pos of positives) {
+    for (const trap of trapCandidates) {
+      if (
+        pos.paragraphId === trap.paragraphId &&
+        (pos.quote === trap.quote ||
+          pos.quote.includes(trap.quote) ||
+          trap.quote.includes(pos.quote))
+      ) {
+        pushIssue(
+          issues,
+          "hard",
+          "CANDIDATE_POSITIVE_TRAP_COLLISION",
+          `同段正向候选 ${pos.candidateId} 与干扰项 ${trap.candidateId} 文本重叠：「${pos.quote}」vs「${trap.quote}」。`,
+        );
+      }
+    }
+  }
+
+  // Hard: 同一段同一原句被重复归入两个不同采分点
+  for (let i = 0; i < positives.length; i += 1) {
+    for (let j = i + 1; j < positives.length; j += 1) {
+      const a = positives[i]!;
+      const b = positives[j]!;
+      if (
+        a.pointId !== b.pointId &&
+        a.paragraphId === b.paragraphId &&
+        a.quote === b.quote
+      ) {
+        pushIssue(
+          issues,
+          "hard",
+          "CANDIDATE_CROSS_POINT_DUPLICATE",
+          `正向候选 ${a.candidateId}(${a.pointId}) 与 ${b.candidateId}(${b.pointId}) 引用了完全相同的原句：「${a.quote}」。`,
+        );
+      }
+    }
+  }
+
+  // Soft: shapes[].wordCount 与对应参考答案实际去空白字数不一致
+  for (const shape of model.shapes) {
+    const matchedRef =
+      shape.version === "xiaoma"
+        ? references.find((ref) => ref.organization.includes("小马哥"))
+        : shape.version === "bailu"
+          ? references.find((ref) => ref.organization.includes("白鹭"))
+          : shape.version === "single" && references.length === 1
+            ? references[0]
+            : undefined;
+    if (matchedRef) {
+      const actualWords = matchedRef.answerText.replace(/\s+/gu, "").length;
+      if (shape.wordCount !== actualWords) {
+        pushIssue(
+          issues,
+          "soft",
+          "SHAPE_WORDCOUNT_DRIFT",
+          `shape「${shape.version}」标注字数 ${shape.wordCount} 与参考答案实测去空白字数 ${actualWords} 不一致。`,
+        );
+      }
+    }
+  }
+
+  // Soft: bucket.labelSource === "material" 但标签词不在本题材料原文中
+  const materialCorpus = question.materials
+    .flatMap((mat) => mat.paragraphs.map((pg) => pg.text))
+    .join("\n");
+  for (const bucket of model.buckets) {
+    if (bucket.labelSource === "material") {
+      const stripped = bucket.label.replace(/[：:、，。！？「」『』“”（）()\s·—-]/gu, "");
+      if (
+        stripped.length > 0 &&
+        !materialCorpus.includes(bucket.label) &&
+        !materialCorpus.includes(stripped)
+      ) {
+        pushIssue(
+          issues,
+          "soft",
+          "BUCKET_LABEL_NOT_MATERIAL",
+          `分类桶 ${bucket.bucketId}「${bucket.label}」标为 material，但未在给定材料原文中出现。`,
+        );
+      }
+    }
+  }
+
+  // Soft: checks.summarySentence === "forbidden" 但采分点或分类桶里存在总括项
+  if (model.checks.summarySentence === "forbidden") {
+    const hasSummaryPoint = points.some((pt) => /^总括|^总起|^综述/u.test(pt.label));
+    const hasSummaryBucket = model.buckets.some(
+      (b) => /summary/i.test(b.bucketId) || /^总括|^总起|^综述/u.test(b.label),
+    );
+    if (hasSummaryPoint || hasSummaryBucket) {
+      pushIssue(
+        issues,
+        "soft",
+        "SUMMARY_FORBIDDEN_VS_BUCKET",
+        "checks.summarySentence 标为 forbidden，但评分点/分类桶包含总括项，存在口径冲突。",
+      );
+    }
+  }
+
   return {
     questionKey: model.questionKey,
     questionType: model.questionType,

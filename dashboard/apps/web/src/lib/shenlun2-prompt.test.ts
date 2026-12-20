@@ -385,4 +385,29 @@ test("buildShenlunAiGradingPrompt outputs multi-references, essayCriteria, paper
   assert.match(essayPrompt, /q4-e1/);
   assert.match(essayPrompt, /测试总论点/);
   assert.match(essayPrompt, /shenlun-grading-json/);
+  assert.match(essayPrompt, /一类 33–40/);
+  assert.match(essayPrompt, /无标题扣 2 分/);
+  assert.doesNotMatch(essayPrompt, /\[p1\]/);
+  assert.doesNotMatch(essayPrompt, /200×5/);
+  assert.match(essayPrompt, /thesis-drift:立意偏差/);
+});
+
+test("buildShenlunAiGradingPrompt provides dedicated gongwen and countermeasure branches", () => {
+  const gwPrompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "jiangsu-a-2023/q3",
+      province: "jiangsu-a",
+      questionType: "公文写作",
+      isEssay: false,
+      isShortReview: false,
+      prompt: "请拟写一则微视频作品征集启事。",
+    }),
+    answerText: "征集启事内容",
+    inputMedium: "keyboard",
+    charCount: 6,
+    gridCells: 6,
+    style: "standard",
+  });
+  assert.match(gwPrompt, /公文格式（2–4 分）与受众语境逻辑（2–4 分）/);
+  assert.match(gwPrompt, /items 数组必须完整包含下方全部 1 个待评项 ID/);
 });

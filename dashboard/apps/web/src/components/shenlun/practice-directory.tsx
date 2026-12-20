@@ -4,7 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Clock3, Layers, Play } from "lucide-react";
-import type { ShenlunBankManifest } from "@kg/tutorial";
+import {
+  resolveShenlunPaperProvenance,
+  type ShenlunBankManifest,
+  type ShenlunBankProvince,
+} from "@kg/tutorial/shenlun-bank-meta";
+import {
+  GUOKAO_SHENLUN_SCOPE_NOTE,
+  getShenlunProvinceGuide,
+} from "@kg/tutorial/shenlun-province-guide";
 import type {
   ShenlunOverviewSnapshot,
   ShenlunQuestionStage,
@@ -249,12 +257,26 @@ export function PracticeDirectory({
     }
   };
 
+  const activeProvinceGuide = useMemo(() => {
+    const key: ShenlunBankProvince | null =
+      province === "jiangsu-a"
+        ? "jiangsu-a"
+        : province === "zhejiang-a"
+          ? "zhejiang-a"
+          : province === "guangdong" ||
+              province === "guangdong-shishi" ||
+              province === "guangdong-xianzhen"
+            ? "guangdong"
+            : null;
+    return key ? getShenlunProvinceGuide(key) : null;
+  }, [province]);
+
   return (
     <ShenlunPage
       active="practice"
-      eyebrow="学习 / 申论工坊 / 真题工坊"
-      title="真题工坊"
-      description={`点击任意单题直接进入统一双栏实战工作台（小题自动挂载白鹭审题与要点篮，大作文自动挂载袁东提纲与配重体检），或按整卷开启 ${examDurationMin} 分钟考场限时模考。`}
+      eyebrow="学习 / 申论工坊 / 真题模考"
+      title="真题模考"
+      description={`聚焦广东 / 江苏 A / 浙江 A 三省联备（61 题 · 16 套完整卷）：点击任意单题进入统一双栏实战工作台，或按整卷开启 ${examDurationMin} 分钟考场限时模考。`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Link
@@ -309,6 +331,43 @@ export function PracticeDirectory({
           showGuokaoHint={isGuokaoBlueprint}
           className="sm:items-start"
         />
+
+        {isGuokaoBlueprint && (
+          <div className="rounded-card border border-line bg-surface-2/80 px-3 py-2 text-2xs leading-relaxed text-muted">
+            <span className="font-semibold text-ink">国考备考口径提示：</span>
+            {GUOKAO_SHENLUN_SCOPE_NOTE}
+          </div>
+        )}
+
+        {activeProvinceGuide && (
+          <details className="rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs">
+            <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 font-semibold text-ink">
+              <span>
+                {activeProvinceGuide.label} 考情与配速速览（{activeProvinceGuide.papers} 卷 ·{" "}
+                {activeProvinceGuide.questions} 题 · 单卷 {activeProvinceGuide.questionsPerPaper} 题{" "}
+                {activeProvinceGuide.scoreSplit.join("+")} 分）
+              </span>
+              <span className="text-2xs font-normal text-subtle">展开考情对比与复习建议</span>
+            </summary>
+            <div className="mt-2.5 space-y-2 border-t border-line/70 pt-2.5 text-2xs leading-relaxed text-muted">
+              <p>
+                <span className="font-semibold text-ink">大作文口径：</span>第{" "}
+                {activeProvinceGuide.essay.ordinal} 题 · {activeProvinceGuide.essay.score} 分 ·{" "}
+                {activeProvinceGuide.essay.wordLimitLabel}（{activeProvinceGuide.essay.wordLimitNote}）
+              </p>
+              <ul className="list-disc space-y-1 pl-4">
+                {activeProvinceGuide.comparison.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <p className="text-subtle">
+                <span className="font-semibold text-ink">备考节奏：</span>
+                {activeProvinceGuide.reviewSteps.join(" → ")}
+              </p>
+              <p className="text-subtle">{activeProvinceGuide.dataNote}</p>
+            </div>
+          </details>
+        )}
 
         {view === "papers" && (
           <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
@@ -469,6 +528,18 @@ export function PracticeDirectory({
               const activeSid = activeSessionByPaper.get(paper.paperId);
               const completed = completedPaperSet.has(paper.paperId);
               const highlighted = initialHighlightPaper === paper.paperId;
+              const provenance = resolveShenlunPaperProvenance(
+                manifest,
+                paper.paperId,
+                paper.province,
+              );
+              const isRecollectionPaper =
+                provenance?.sourceKind === "fenbi-recollection";
+              const paperKindLabel = isRecollectionPaper
+                ? "回忆重构参考卷"
+                : paper.complete
+                  ? "完整真卷"
+                  : "部分收录";
               return (
                 <div
                   key={paper.paperId}
@@ -478,7 +549,7 @@ export function PracticeDirectory({
                   )}
                 >
                   <Panel
-                    eyebrow={`${paper.year} · ${shenlunPaperProvinceDisplay(paper.province, paper.paperId)} · ${paper.complete ? "完整真卷" : "部分收录"}`}
+                    eyebrow={`${paper.year} · ${shenlunPaperProvinceDisplay(paper.province, paper.paperId)} · ${paperKindLabel}`}
                     title={paper.title}
                     actions={
                       paper.complete && firstQ ? (

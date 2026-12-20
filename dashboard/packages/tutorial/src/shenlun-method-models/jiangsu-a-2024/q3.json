@@ -7,28 +7,33 @@
     "chunks": [
       {
         "text": "在J省文旅厅2023年度“书香支部品质阅读”活动中",
-        "role": "scope",
+        "role": "requirement",
         "note": "先交代活动背景：这是「书香支部 品质阅读」评比中的一个案例。"
       },
       {
         "text": "，紫金图书馆党支部以“‘品诗词之美 扬文化自信’主题党日活动”申报了“最美阅读案例”评比",
         "role": "noun",
-        "note": "点评对象：紫金图书馆党支部的主题党日活动，不是整场评比。"
+        "note": "明确点评对象为紫金图书馆党支部的主题党日阅读案例。"
       },
       {
         "text": "。假如你是J省文旅厅评比活动的一名评委，将对该案例进行点评",
         "role": "requirement",
-        "note": "身份是评委，语气要评价＋建议，不是汇报或宣传。"
+        "note": "评委口吻：先肯定亮点成果，再点出可拓展空间，最后提务实建议；非正式公文，免头尾。"
       },
       {
-        "text": "，请根据“给定资料7”，草拟点评的主要内容",
+        "text": "，请根据“给定资料7”，",
+        "role": "scope",
+        "note": "材料范围锁定给定资料 7。"
+      },
+      {
+        "text": "草拟点评的主要内容",
         "role": "verb",
-        "note": "动词是「草拟点评」：公文写作，要有格式、分条、建议。"
+        "note": "草拟点评主体内容：按「总体评价—特色亮点—不足与建议」组织。"
       },
       {
         "text": "。（20分）",
         "role": "score",
-        "note": "20 分、350 字左右；按 5 个采分点准备。"
+        "note": "20 分、350 字左右，亮点与建议须均衡落点。"
       }
     ],
     "expected": {
@@ -227,16 +232,6 @@
       "note": "专家点评：阐发文化蕴含＋古今对接。"
     },
     {
-      "candidateId": "c-js-1",
-      "materialId": "m7",
-      "paragraphId": "m7-p2",
-      "quote": "组织全体党员干部开展“品诗词之美 扬文化自信”主题党日活动",
-      "role": "measure",
-      "pointId": "q3-p5",
-      "trap": null,
-      "note": "现状：参与主体是党员干部；建议可扩到全体职工与读者。"
-    },
-    {
       "candidateId": "c-js-2",
       "materialId": "m7",
       "paragraphId": "m7-p3",
@@ -265,16 +260,6 @@
       "pointId": "q3-p5",
       "trap": null,
       "note": "建议：用书单和案例成果做传播。"
-    },
-    {
-      "candidateId": "c-js-5",
-      "materialId": "m7",
-      "paragraphId": "m7-p2",
-      "quote": "利用这一热点契机",
-      "role": "measure",
-      "pointId": "q3-p5",
-      "trap": null,
-      "note": "建议：继续借热点，用融媒体放大传播。"
     },
     {
       "candidateId": "t-cg-bg",
@@ -340,7 +325,7 @@
     {
       "bucketId": "b-chengguo",
       "label": "活动成果",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "成果层：提升党员干部能力素质，激发读书积极性，推动书香社会建设。",
       "candidateIds": [
         "c-cg-1",
@@ -390,11 +375,9 @@
       "labelSource": "derived",
       "rationale": "建议层：扩大参与面、丰富形式、融媒体推广，放大示范效应。",
       "candidateIds": [
-        "c-js-1",
         "c-js-2",
         "c-js-3",
-        "c-js-4",
-        "c-js-5"
+        "c-js-4"
       ],
       "order": 5,
       "pointId": "q3-p5"

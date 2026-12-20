@@ -343,16 +343,6 @@
       "note": "YQ 成效：惠及产业链上下游。"
     },
     {
-      "candidateId": "c-end-1",
-      "materialId": "m4",
-      "paragraphId": "m4-p2",
-      "quote": "已成为浙江制造业高质量发展的重要路径",
-      "role": "meaning",
-      "pointId": "q2-p6",
-      "trap": null,
-      "note": "结尾：服务型制造是高质量发展的重要路径。"
-    },
-    {
       "candidateId": "c-end-2",
       "materialId": "m4",
       "paragraphId": "m4-p1",
@@ -472,7 +462,7 @@
     {
       "bucketId": "b-xa",
       "label": "客制化转型",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "XA 电梯：定制化方案，从卖硬件转向卖楼宇交通方案，服务收入占比提升。",
       "candidateIds": [
         "c-xa-1",
@@ -488,7 +478,7 @@
     {
       "bucketId": "b-lb",
       "label": "聚焦烹饪",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "LB 家电：建烹饪学院与曲线数据库，用 AI 推动厨电智能升级。",
       "candidateIds": [
         "c-lb-1",
@@ -504,7 +494,7 @@
     {
       "bucketId": "b-hy",
       "label": "延伸链条",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "HY 集团：向工程总承包和气体销售延伸，以服务巩固市场、倒逼技术升级。",
       "candidateIds": [
         "c-hy-1",
@@ -539,7 +529,6 @@
       "labelSource": "derived",
       "rationale": "结尾：服务基因融入制造，传统产业焕发新生，是高质量发展的重要路径。",
       "candidateIds": [
-        "c-end-1",
         "c-end-2",
         "c-end-3",
         "c-end-4"

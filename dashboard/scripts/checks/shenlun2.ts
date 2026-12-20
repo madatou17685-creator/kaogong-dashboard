@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import {
+  SHENLUN_UNIFIED_ERROR_CAUSES,
   batchUpsertShenlunReviews,
   deleteShenlunEssayAsset,
   getShenlunEssayStudioSnapshot,
@@ -46,7 +47,14 @@ import { SHENLUN_ESSAY_DRILLS } from "../../packages/tutorial/src/shenlun-essay-
 import { diffShenlunDrafts } from "../../apps/web/src/lib/shenlun2-diff.ts";
 import { parseShenlunAiFeedback } from "../../apps/web/src/lib/shenlun2-ai-parser.ts";
 import { buildShenlunAiGradingPrompt } from "../../apps/web/src/lib/shenlun2-prompt.ts";
-import { runShenlunSmallChecks } from "../../apps/web/src/lib/shenlun-small-checks.ts";
+import {
+  createDefaultProfile,
+  layoutBlock,
+} from "../../packages/tutorial/src/shenlun-layout/index.ts";
+import {
+  resolveShenlunWordLimit,
+  runShenlunSmallChecks,
+} from "../../apps/web/src/lib/shenlun-small-checks.ts";
 import type { ShenlunUnifiedQuestionProjection } from "../../apps/web/src/lib/shenlun2-types.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
@@ -200,10 +208,14 @@ function checkSL206(): CheckResult {
     });
     const archive = listShenlunErrorArchive(db);
     db.close();
-    if (archive.length !== 1 || archive[0]?.errorCauses[0] !== "material-miss") {
-      return fail("SL2-06", "统一错因档案写入异常");
+    if (
+      archive.length !== 1 ||
+      archive[0]?.errorCauses[0] !== "material-miss" ||
+      SHENLUN_UNIFIED_ERROR_CAUSES.length !== 12
+    ) {
+      return fail("SL2-06", "统一错因档案写入异常或 12 类错因基线漂移");
     }
-    return pass("learning.db v2 申论表读写、v1 只读安全与 6 类错因归档通过");
+    return pass("learning.db v2 申论表读写、v1 只读安全与 12 类错因归档通过");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -418,6 +430,7 @@ function checkSL213(): CheckResult {
     ESSAY_CLASSIC_CASES.length < 24 ||
     ESSAY_AUTHORITATIVE_QUOTES.length < 24 ||
     ESSAY_MASTER_CHEAT_SHEETS.length !== 4 ||
+    !(ESSAY_MATERIAL_THEMES as readonly string[]).includes("政治民生") ||
     caseThemes.size !== ESSAY_MATERIAL_THEMES.length ||
     quoteThemes.size !== ESSAY_MATERIAL_THEMES.length
   ) {
@@ -509,11 +522,34 @@ function checkSL216(): CheckResult {
     },
   });
   const ids = new Set(checks.map((c) => c.id));
-  if (!ids.has("summary-cap-warn") || !ids.has("water-words")) {
-    return fail("SL2-16", "小题实时确定性体检规则未触发预期提醒", [...ids].join(","));
+  const resolvedLimit = resolveShenlunWordLimit({
+    min: null,
+    max: null,
+    label: "250字左右",
+  });
+  const laidOut = layoutBlock(
+    {
+      blockId: "verify",
+      blockTitle: "物理占格校验",
+      text: "第一段简短内容。\n第二段简短内容。",
+      capacity: 50,
+    },
+    createDefaultProfile(),
+  );
+  if (
+    !ids.has("summary-cap-warn") ||
+    !ids.has("water-words") ||
+    resolvedLimit.max !== 275 ||
+    laidOut.physicalCellCount <= laidOut.logicalCharCount
+  ) {
+    return fail(
+      "SL2-16",
+      "小题实时体检、字数带解析或 25 格物理占格校验未通过",
+      `ids=${[...ids].join(",")}; max=${resolvedLimit.max}; phys=${laidOut.physicalCellCount}/${laidOut.logicalCharCount}`,
+    );
   }
   return pass(
-    `小题实时体检规则生效且规范词库已扩充至 ${SHENLUN_PHRASE_CONVERSIONS.length} 条 / ${SHENLUN_EXPRESSION_THEMES.length} 主题`,
+    `小题体检、字数带解析与 25 格物理占格生效，规范词库 ${SHENLUN_PHRASE_CONVERSIONS.length} 条 / ${SHENLUN_EXPRESSION_THEMES.length} 主题`,
   );
 }
 
@@ -626,6 +662,7 @@ function checkSL219(): CheckResult {
   }
 
   let hardTotal = 0;
+  let softTotal = 0;
   for (const entry of mm.data.models) {
     const modelRes = readShenlunMethodModel(entry.paperId, entry.questionId);
     const qRes = readShenlunBankQuestion(entry.paperId, entry.questionId);
@@ -634,9 +671,14 @@ function checkSL219(): CheckResult {
     }
     const audit = auditShenlunMethodModel(modelRes.data.model, qRes.data);
     hardTotal += audit.hardIssueCount;
+    softTotal += audit.softIssueCount;
   }
-  if (hardTotal > 0) {
-    return fail("SL2-19", "44 份方法模型存在 hard 审计错误", `hard=${hardTotal}`);
+  if (hardTotal > 0 || softTotal > 0) {
+    return fail(
+      "SL2-19",
+      "44 份方法模型存在审计问题",
+      `hard=${hardTotal}, soft=${softTotal}`,
+    );
   }
 
   const part2 = SHENLUN_METHOD_LESSONS.filter((l) => l.partId === "questions");
@@ -655,7 +697,7 @@ function checkSL219(): CheckResult {
     );
   }
   return pass(
-    `全部 44 道小题方法模型 100% 覆盖（hard=0），第 2 篇公文图谱 ${genreCount} 文种、微判别共 ${totalMicro} 题`,
+    `全部 44 道小题方法模型 100% 覆盖（hard=0, soft=0），第 2 篇公文图谱 ${genreCount} 文种、微判别共 ${totalMicro} 题`,
   );
 }
 

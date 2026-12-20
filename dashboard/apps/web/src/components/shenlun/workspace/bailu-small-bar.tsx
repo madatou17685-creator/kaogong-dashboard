@@ -27,6 +27,7 @@ import {
 } from "@/lib/shenlun-bailu-engine";
 import {
   assembleSmallQuestionDraft,
+  resolveShenlunWordLimit,
   type SmallAssembleFormat,
 } from "@/lib/shenlun-small-checks";
 import { cn } from "@/lib/cn";
@@ -60,7 +61,19 @@ export function BailuSmallBar({
   const [matchOpen, setMatchOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [frontLabel, setFrontLabel] = useState("");
-  const [matchedProblemIds, setMatchedProblemIds] = useState<string[]>([]);
+  const matchedProblemIds = useMemo(
+    () => scaffold.matchedProblemIds ?? [],
+    [scaffold.matchedProblemIds],
+  );
+  const toggleMatchedProblem = (id: string) => {
+    const next = matchedProblemIds.includes(id)
+      ? matchedProblemIds.filter((x) => x !== id)
+      : [...matchedProblemIds, id];
+    onChangeScaffold({
+      ...scaffold,
+      matchedProblemIds: next,
+    });
+  };
 
   const auditDraft = useMemo(
     () => ({
@@ -219,7 +232,7 @@ export function BailuSmallBar({
   }, [groups, isShortReview, prediction.isOfficialDoc, prompt, requirements]);
 
   const assembledChars = assembledPreview.replace(/\s+/gu, "").length;
-  const maxLimit = wordLimit?.max ?? null;
+  const maxLimit = resolveShenlunWordLimit(wordLimit).max;
 
   const handleInsertAllOrdered = () => {
     if (sortedAnnotations.length === 0) return;
@@ -452,13 +465,7 @@ export function BailuSmallBar({
                     <button
                       key={p.id}
                       type="button"
-                      onClick={() =>
-                        setMatchedProblemIds((prev) =>
-                          prev.includes(p.id)
-                            ? prev.filter((x) => x !== p.id)
-                            : [...prev, p.id],
-                        )
-                      }
+                      onClick={() => toggleMatchedProblem(p.id)}
                       className={cn(
                         "flex w-full items-start gap-1.5 rounded-control border px-2 py-1.5 text-left transition-colors",
                         done

@@ -272,16 +272,6 @@
       "note": "赛场外：新建超算中心。"
     },
     {
-      "candidateId": "c-end-1",
-      "materialId": "m1",
-      "paragraphId": "m1-p7",
-      "quote": "科技助力城市跃级",
-      "role": "meaning",
-      "pointId": "q1-p5",
-      "trap": null,
-      "note": "结尾：科技助力城市跃级。"
-    },
-    {
       "candidateId": "c-end-2",
       "materialId": "m1",
       "paragraphId": "m1-p7",
@@ -300,16 +290,6 @@
       "pointId": "q1-p5",
       "trap": null,
       "note": "结尾：算力支持。"
-    },
-    {
-      "candidateId": "c-end-4",
-      "materialId": "m1",
-      "paragraphId": "m1-p6",
-      "quote": "怡然享受数实融合科技应用的时代红利",
-      "role": "meaning",
-      "pointId": "q1-p5",
-      "trap": null,
-      "note": "结尾：数实融合的时代红利。"
     },
     {
       "candidateId": "t-proc-1",
@@ -395,7 +375,7 @@
     {
       "bucketId": "b-inside",
       "label": "赛场内",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "赛场内：数字指挥平台、低轨卫星、智能机器人提升办赛和服务水平。",
       "candidateIds": [
         "c-inside-1",
@@ -411,7 +391,7 @@
     {
       "bucketId": "b-outside",
       "label": "赛场外",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "赛场外：数字生活街与基础设施升级，科技助力城市跃级。",
       "candidateIds": [
         "c-outside-1",
@@ -431,10 +411,8 @@
       "labelSource": "derived",
       "rationale": "结尾：Z 省拥抱科技，城市治理与算力持续升级，未来可期。",
       "candidateIds": [
-        "c-end-1",
         "c-end-2",
-        "c-end-3",
-        "c-end-4"
+        "c-end-3"
       ],
       "order": 5,
       "pointId": "q1-p5"

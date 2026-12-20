@@ -5,6 +5,7 @@ import {
   checkLeadingWordBasis,
   estimatePointCoverageClue,
   extractPointMatchDetails,
+  resolveShenlunWordLimit,
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "./shenlun-small-checks.ts";
@@ -227,4 +228,65 @@ test("runShenlunEssayChecks checks province word band, keywords, and cliches", (
   assert.equal(ids.has("essay-para-few"), true);
   assert.equal(ids.has("essay-keyword-miss"), true);
   assert.equal(ids.has("essay-cliche-warn"), true);
+});
+
+test("resolveShenlunWordLimit parses approx labels and fixes null max silent bypass", () => {
+  const smallApprox = resolveShenlunWordLimit({
+    min: null,
+    max: null,
+    label: "250字左右",
+  });
+  assert.equal(smallApprox.target, 250);
+  assert.equal(smallApprox.min, 225);
+  assert.equal(smallApprox.max, 275);
+
+  const essayApprox = resolveShenlunWordLimit(
+    { min: null, max: null, label: "1000字左右" },
+    { isEssay: true, province: "jiangsu-a", paperId: "jiangsu-a-2025" },
+  );
+  assert.equal(essayApprox.min, 950);
+  assert.equal(essayApprox.max, 1150);
+
+  const checks = runShenlunSmallChecks({
+    answerText: "这是一段超过字数要求的江苏小题作答文本。".repeat(20),
+    gridCells: 360,
+    wordLimitMax: null,
+    wordLimitLabel: "250字左右",
+    questionType: "综合分析",
+    isShortReview: false,
+    prompt: "谈谈你的理解",
+    requirements: ["250字左右"],
+  });
+  assert.equal(checks.some((c) => c.id === "word-limit-over"), true);
+});
+
+test("gongwen salutation/date detection avoids false positives on section headers and body years", () => {
+  const partialClean = runShenlunSmallChecks({
+    answerText:
+      "存在问题：\n1. 2024年以来部分园区配套滞后。\n对策建议：\n1. 完善绿电基础设施。",
+    gridCells: 40,
+    wordLimitMax: 300,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "拟写调研汇报中“存在问题”和“对策建议”两部分的主要内容。",
+    requirements: ["不超过300字"],
+  });
+  assert.equal(
+    partialClean.some((c) => c.id === "gongwen-partial-overhead"),
+    false,
+  );
+
+  const formalMissingClosing = runShenlunSmallChecks({
+    answerText:
+      "关于加强社区志愿服务的倡议书\n广大市民朋友们：\n2024年以来，我市志愿服务蓬勃发展，现倡议大家积极参与社区共建。",
+    gridCells: 60,
+    wordLimitMax: 400,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "草拟一份倡议书。",
+    requirements: ["格式规范", "不超过400字"],
+  });
+  const warn = formalMissingClosing.find((c) => c.id === "gongwen-generic-warn");
+  assert.ok(warn);
+  assert.match(warn.detail, /落款/);
 });

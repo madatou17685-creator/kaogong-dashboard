@@ -47,14 +47,7 @@
         {
           "pointId": "q1-p1",
           "label": "格式：标题＋正文，开头交代调研发现的问题，分条提出对策，结尾回扣主题",
-          "materialEvidence": [
-            {
-              "materialId": "m3",
-              "paragraphId": "m3-p1",
-              "quote": "开展了“居民家庭耐用品以旧换新专题调研”",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q1-r1"
           ],

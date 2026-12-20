@@ -198,7 +198,8 @@ export const P1_FOUNDATION_LESSONS: readonly ShenlunLesson[] = [
           },
         ],
       },
-      pickMethodBlock("m04-diff", "四、红笔压字演练：四刀法把 240 字水分挤干"),
+      pickMethodBlock("m04-compare", "四、分类边界：何时就近合并 vs 何时跨段按逻辑重分类"),
+      pickMethodBlock("m04-diff", "五、红笔压字演练：四刀法把 240 字水分挤干"),
     ],
     guidedExample: {
       questionKey: "jiangsu-a-2023/q1",

@@ -51,7 +51,7 @@ export default async function TutorialCoursePage({
 }) {
   const { tutorialKey } = await params;
   if (tutorialKey === "shenlun-fangfa") {
-    permanentRedirect("/shenlun/method");
+    permanentRedirect("/shenlun");
   }
   if (tutorialKey === "shenlun") {
     permanentRedirect("/shenlun");

@@ -108,16 +108,6 @@
       "note": "技术问题：标准不统一、规格各异、设备不兼容。"
     },
     {
-      "candidateId": "c-js-2",
-      "materialId": "m4",
-      "paragraphId": "m4-p2",
-      "quote": "牵头联合12家行业龙头企业、3家权威检测认证机构",
-      "role": "measure",
-      "pointId": "q2-p2",
-      "trap": null,
-      "note": "政府做法：牵头联合龙头企业和检测机构。"
-    },
-    {
       "candidateId": "c-js-3",
       "materialId": "m4",
       "paragraphId": "m4-p2",
@@ -412,7 +402,7 @@
     {
       "bucketId": "b-biaotai",
       "label": "标准桥梁",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "表态层：标准兼具技术、市场、世界三重属性，要求政府履行标准职能。",
       "candidateIds": [
         "c-bt-1",
@@ -426,11 +416,10 @@
     {
       "bucketId": "b-jishu",
       "label": "技术统一",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "技术层：政府牵头标准联盟，统一技术标准、接口规范和数据协议，倒逼产业升级。",
       "candidateIds": [
         "c-js-1",
-        "c-js-2",
         "c-js-3",
         "c-js-4",
         "c-js-5",
@@ -443,7 +432,7 @@
     {
       "bucketId": "b-shichang",
       "label": "市场监管",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "市场层：政府组建第三方监督公司，质量抽查、资质认证、准入监管，规范市场。",
       "candidateIds": [
         "c-sc-1",

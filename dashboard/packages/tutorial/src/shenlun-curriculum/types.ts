@@ -105,6 +105,15 @@ export interface ShenlunGuidedExampleConfig {
   flawedDraftForRevision?: string;
 }
 
+export type ShenlunCurriculumErrorCause =
+  | ShenlunMethodErrorCause
+  | "thesis-drift"
+  | "hollow-argument"
+  | "logic-overlap"
+  | "material-copy"
+  | "word-shortfall"
+  | "tone-mismatch";
+
 export interface ShenlunLesson {
   slug: string;
   order: number;
@@ -131,7 +140,7 @@ export interface ShenlunLesson {
   cheatsheetTabId: ShenlunCheatsheetTab["id"];
   /** 哪些考区属于高频必考（其余在对应蓝图下轻标「拓展」） */
   highFreqFor: readonly ShenlunExamBlueprint[];
-  errorCauses: readonly ShenlunMethodErrorCause[];
+  errorCauses: readonly ShenlunCurriculumErrorCause[];
   /** 页底低调出处说明 */
   sourceNote: string;
 }

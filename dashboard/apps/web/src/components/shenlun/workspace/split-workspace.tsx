@@ -43,6 +43,7 @@ import {
   type WritingEditorHandle,
 } from "@/components/shenlun/workspace/writing-editor";
 import {
+  resolveShenlunWordLimit,
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "@/lib/shenlun-small-checks";
@@ -384,10 +385,20 @@ export function SplitWorkspace({
     [question.points],
   );
 
-  const wordLimitCapacity = question.wordLimit?.max ?? 1200;
+  const resolvedWordLimit = useMemo(
+    () =>
+      resolveShenlunWordLimit(question.wordLimit, {
+        isEssay: question.isEssay,
+        province: question.province,
+        paperId: question.paperId,
+      }),
+    [question.isEssay, question.paperId, question.province, question.wordLimit],
+  );
+
+  const wordLimitCapacity = resolvedWordLimit.max ?? 1200;
 
   const [currentGridCells, setCurrentGridCells] = useState<number>(
-    () => layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount,
+    () => layoutShenlunText(answerText, wordLimitCapacity).physicalCellCount,
   );
 
   const handleChangeText = (
@@ -438,6 +449,7 @@ export function SplitWorkspace({
         paperId: question.paperId,
         wordLimitMin: question.wordLimit?.min ?? null,
         wordLimitMax: question.wordLimit?.max ?? null,
+        wordLimitLabel: question.wordLimit?.label ?? null,
         keywords: question.essayDrill?.keywords ?? null,
       });
     }
@@ -445,6 +457,7 @@ export function SplitWorkspace({
       answerText,
       gridCells: currentGridCells,
       wordLimitMax: question.wordLimit?.max ?? null,
+      wordLimitLabel: question.wordLimit?.label ?? null,
       questionType: question.questionType,
       isShortReview: question.isShortReview,
       prompt: question.prompt,
@@ -464,6 +477,7 @@ export function SplitWorkspace({
     question.province,
     question.questionType,
     question.requirements,
+    question.wordLimit?.label,
     question.wordLimit?.max,
     question.wordLimit?.min,
   ]);
@@ -485,7 +499,7 @@ export function SplitWorkspace({
     const gridCells = layoutShenlunText(
       next,
       wordLimitCapacity,
-    ).occupiedCellCount;
+    ).physicalCellCount;
     handleChangeText(next, countNonSpaceChars(next), gridCells);
   };
 
@@ -494,7 +508,7 @@ export function SplitWorkspace({
     const gridCells = layoutShenlunText(
       answerText,
       wordLimitCapacity,
-    ).occupiedCellCount;
+    ).physicalCellCount;
     ws.scheduleDraftSave({
       answerText,
       charCount: countNonSpaceChars(answerText),
@@ -603,9 +617,9 @@ export function SplitWorkspace({
       const gridCells =
         inputMedium === "paper"
           ? answerText.trim().length > 0
-            ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
+            ? layoutShenlunText(answerText, wordLimitCapacity).physicalCellCount
             : charCount
-          : layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
+          : layoutShenlunText(answerText, wordLimitCapacity).physicalCellCount;
       const created = await ws.submitAttempt({
         mode: writeMode,
         inputMedium,
@@ -680,7 +694,7 @@ export function SplitWorkspace({
         if (charCount > 0 || answerText.trim().length > 0) {
           const gridCells =
             answerText.trim().length > 0
-              ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
+              ? layoutShenlunText(answerText, wordLimitCapacity).physicalCellCount
               : charCount;
           const created = await ws.submitAttempt({
             mode: writeMode,
@@ -728,7 +742,7 @@ export function SplitWorkspace({
     setWriteMode(mode);
     setAnswerText(nextText);
     setCurrentGridCells(
-      layoutShenlunText(nextText, wordLimitCapacity).occupiedCellCount,
+      layoutShenlunText(nextText, wordLimitCapacity).physicalCellCount,
     );
     elapsedSecRef.current = 0;
     setTimerResetToken((prev) => prev + 1);
@@ -988,7 +1002,7 @@ export function SplitWorkspace({
               </Link>
             ) : null}
             <span className="px-1 text-subtle num">
-              {question.neighbors.index + 1}/{question.neighbors.total}
+              {question.neighbors.index}/{question.neighbors.total}
             </span>
             {question.neighbors.nextQuestionId ? (
               <Link
@@ -1027,7 +1041,7 @@ export function SplitWorkspace({
         <div className="flex items-center justify-between gap-2 border-b border-line-strong bg-riso-butter px-4 py-1.5 text-xs font-semibold text-riso-ink">
           <span className="inline-flex items-center gap-1.5">
             <AlertTriangle className="size-3.5" />
-            距 150 分钟考场限时已不足 15 分钟，请注意统筹收尾！
+            距 {examDurationMin} 分钟考场限时已不足 15 分钟，请注意统筹收尾！
           </span>
           <button
             type="button"
@@ -1356,7 +1370,7 @@ export function SplitWorkspace({
                             </span>
                             <span
                               className={cn(
-                                "rounded px-1.5 py-0.5 text-[10px] font-medium",
+                                "rounded px-1.5 py-0.5 text-2xs font-medium",
                                 isMulti
                                   ? "bg-mark/12 text-mark"
                                   : "bg-surface text-subtle",
@@ -1485,6 +1499,8 @@ export function SplitWorkspace({
                   answerText={answerText}
                   wordLimit={question.wordLimit}
                   essayDrill={question.essayDrill}
+                  province={question.province}
+                  paperId={question.paperId}
                   scaffold={scaffold}
                   onChangeScaffold={handleChangeScaffold}
                   onInsertText={handleInsertText}
@@ -1497,7 +1513,7 @@ export function SplitWorkspace({
                 editorRef={editorRef}
                 answerText={answerText}
                 inputMedium={inputMedium}
-                wordLimitMax={question.wordLimit?.max ?? null}
+                wordLimitMax={resolvedWordLimit.max}
                 wordLimitLabel={question.wordLimit?.label ?? null}
                 placeholder={
                   question.isEssay

@@ -247,16 +247,6 @@
       "note": "当地需求：设计要能落地、对村庄有帮助。"
     },
     {
-      "candidateId": "c-need-3",
-      "materialId": "m7",
-      "paragraphId": "m7-p8",
-      "quote": "用木栈道串联起的3个儿童游乐区域",
-      "role": "measure",
-      "pointId": "q2-p5",
-      "trap": null,
-      "note": "当地需求：童趣下畈儿童游乐区域。"
-    },
-    {
       "candidateId": "c-need-4",
       "materialId": "m7",
       "paragraphId": "m7-p8",
@@ -307,16 +297,6 @@
       "note": "商业资本：设计与文具产品结合。"
     },
     {
-      "candidateId": "c-cap-4",
-      "materialId": "m7",
-      "paragraphId": "m7-p7",
-      "quote": "价格从3.5元提高到12元",
-      "role": "effect",
-      "pointId": "q2-p6",
-      "trap": null,
-      "note": "商业资本：IP 植入提升产品价格。"
-    },
-    {
       "candidateId": "c-end-1",
       "materialId": "m7",
       "paragraphId": "m7-p9",
@@ -345,16 +325,6 @@
       "pointId": "q2-p7",
       "trap": null,
       "note": "结尾：作品与时代、社会、乡村紧密联系。"
-    },
-    {
-      "candidateId": "c-end-4",
-      "materialId": "m7",
-      "paragraphId": "m7-p1",
-      "quote": "论文写在大地  设计做在乡村",
-      "role": "meaning",
-      "pointId": "q2-p7",
-      "trap": null,
-      "note": "结尾：回扣论文写在大地、设计做在乡村。"
     },
     {
       "candidateId": "t-bg-1",
@@ -420,7 +390,7 @@
     {
       "bucketId": "b-overview",
       "label": "活动概况",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "开头评论对象：N 市「我在枫湖做毕设」活动，设计作品与乡村文化、产业、空间融合，大学生与村民共同推进落地。",
       "candidateIds": [
         "c-ov-1",
@@ -472,7 +442,6 @@
       "candidateIds": [
         "c-need-1",
         "c-need-2",
-        "c-need-3",
         "c-need-4",
         "c-need-5"
       ],
@@ -487,8 +456,7 @@
       "candidateIds": [
         "c-cap-1",
         "c-cap-2",
-        "c-cap-3",
-        "c-cap-4"
+        "c-cap-3"
       ],
       "order": 6,
       "pointId": "q2-p6"
@@ -501,8 +469,7 @@
       "candidateIds": [
         "c-end-1",
         "c-end-2",
-        "c-end-3",
-        "c-end-4"
+        "c-end-3"
       ],
       "order": 7,
       "pointId": "q2-p7"

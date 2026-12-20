@@ -47,14 +47,7 @@
         {
           "pointId": "q2-p1",
           "label": "格式：自拟标题，正文先介绍中国电力出海概况并给出总体评价",
-          "materialEvidence": [
-            {
-              "materialId": "m8",
-              "paragraphId": "m8-p2",
-              "quote": "中国电力行业在技术创新、产业链、供应链体系等方面形成了独特的竞争优势",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q2-r1"
           ],

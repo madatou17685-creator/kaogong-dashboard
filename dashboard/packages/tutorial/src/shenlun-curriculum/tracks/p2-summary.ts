@@ -111,22 +111,22 @@ export const P2_SUMMARY_LESSONS: readonly ShenlunLesson[] = [
       pickMethodBlock("m05-callout", "三、跨省实战提醒：江苏一段话 vs 浙江/广东分条概括"),
     ],
     guidedExample: {
-      questionKey: "jiangsu-a-2026/q1",
+      questionKey: "jiangsu-a-2024/q1",
       kind: "small",
       focusNote:
-        "重点带练 2026 江苏 A Q1「一段话 + 方式与成效双要素」：注意看第 3 步如何对比两套高分骨架，把 3 个品牌 5 个采分点塞进 300 字一段话。",
-      writeTaskTitle: "亲手写出 2026 江苏 A Q1「一段话」完整成稿",
+        "重点带练 2024 江苏 A Q1「一段话 + 新现象与群体收获双要素」：看第 3 步如何把不同阅读场景的「现象 → 群体收获」成对闭合、高密压进 250 字一段话。",
+      writeTaskTitle: "亲手写出 2024 江苏 A Q1「一段话」完整成稿",
       writeTaskPrompt:
-        "严格遵守「一段话、不分条、不加序号、不写空帽」，用分号串联 3 个品牌各自「创新方式 → 相应成效」双闭环，控制在 300 字以内。",
-      writeTargetChars: 300,
-      writePlaceholder: "（一段话连贯书写，用分号隔开各品牌方式与成效……）",
+        "严格遵守「一段话、不分条、不加序号、不写空帽」，用分号串联各场景「阅读新现象 → 对应群体收获」双闭环，控制在 250 字以内。",
+      writeTargetChars: 250,
+      writePlaceholder: "（一段话连贯书写，用分号隔开各阅读新现象与群体收获……）",
     },
-    practiceKeys: ["jiangsu-a-2024/q1", "jiangsu-a-2023/q1"],
+    practiceKeys: ["jiangsu-a-2023/q1", "jiangsu-a-2022/q1"],
     linkedArsenalIds: ["bl-m-03", "bl-m-05"],
     cheatsheetTabId: "compress-expr",
     highFreqFor: ["jiangsu-a", "guokao"],
     errorCauses: ["word-overflow", "grouping-weak", "process-as-result"],
-    sourceNote: "融合江苏 A「一段话」四刀压字与 2026 江苏 A Q1 全步带练。",
+    sourceNote: "融合江苏 A「一段话」四刀压字与 2024 江苏 A Q1 完整真卷全步带练。",
   },
   {
     slug: "sl-06-summary-inspiration",
@@ -198,12 +198,53 @@ export const P2_SUMMARY_LESSONS: readonly ShenlunLesson[] = [
           },
         ],
       },
+      {
+        id: "sl06-mfarm-case",
+        type: "material-anatomy",
+        title: "三、经典启示题示范解剖：2020 国考「M 农场对青年创业的启示」",
+        sourceLabel: "2020 国考副省 Q2（300 字）",
+        promptSummary: "M 农场的案例为新时代青年创业提供了哪些启示？（如何完成“去水稻/农业化 → 保留通用创业机制”？）",
+        segments: [
+          {
+            text: "创立之初，M 农场就将人工智能引入水稻种植阶段，使用田间机器鸭代替人工巡田除草，",
+            role: "trap",
+            tag: "去农业专名",
+            note: "“水稻种植、机器鸭巡田除草”属具体农业细节，写给青年创业启示须抽象为高新技术赋能。",
+          },
+          {
+            text: "使用物联网技术建立生长模型，实现了无人化、智能化管理，效率提高、成本降低。",
+            role: "point",
+            tag: "启示 1 · 科技赋能",
+            note: "保留通用机制：引入人工智能、物联网等高新技术实现智能化管理、降本增效。",
+          },
+          {
+            text: "以生态稻田为基础，引入旅游、文化、艺术等多元化产业，打造“一二三产业”高度融合的新型全产业链模式。",
+            role: "point",
+            tag: "启示 2 · 全链融合",
+            note: "去掉“生态稻田”，提炼为：依托主业引入文旅艺术等多元业态，推动全产业链融合。",
+          },
+          {
+            text: "农场培养了一批平均年龄 27 岁的知识型、技术型“新型农民”，成为创业生力军。",
+            role: "point",
+            tag: "启示 3 · 青年人才",
+            note: "提炼为：重视培养与吸引知识型、技术型青年人才，重塑行业形象。",
+          },
+          {
+            text: "新时代的创业者一定要紧抓国家乡村振兴战略机遇，有社会担当，做对国家和社会有意义的事。",
+            role: "point",
+            tag: "启示 4 · 战略担当",
+            note: "直接保留原词：顺应国家重大发展战略，厚植家国情怀与社会担当。",
+          },
+        ],
+        takeaway:
+          "示范四条成稿：①科技赋能降本增效 ②多元融合延伸全产业链 ③引育知识型技术型青年人才 ④紧抓国家战略勇担社会责任。下一步带练用 2025 广东县镇荔枝「土特产」真题，让你在真实地方产业故事里亲手演练同类「故事→可复制经验」抽象功力！",
+      },
     ],
     guidedExample: {
       questionKey: "guangdong-xianzhen-2025/q1",
       kind: "small",
       focusNote:
-        "带练 2025 广东县镇 Q1「A 县做好荔枝“土特产”文章的主要做法」：重点学习如何从鲜活乡村产销故事里提炼可复制的特色产业经验骨架。",
+        "带练 2025 广东县镇 Q1「A 县做好荔枝“土特产”文章的主要做法」：本题与启示类共用底层动作——从鲜活乡村产销故事里剔除流水账、抽象提炼「保鲜科技 / 精深加工 / 品牌营销 / 联农带农」等可迁移的经验骨架。",
       writeTaskTitle: "亲手写出 2025 广东县镇 Q1 经验概括全稿",
       writeTaskPrompt:
         "结合前 3 步拆出的技术保鲜、精深加工、品牌营销与联农带农等归并桶，在 200 字内写出凝练规范的做法经验清单。",

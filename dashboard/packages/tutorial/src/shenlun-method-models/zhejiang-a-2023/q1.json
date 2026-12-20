@@ -315,7 +315,7 @@
     {
       "bucketId": "b-direction",
       "label": "风向标",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "树牢风向标：扎根基层也能实现梦想与价值，乡村提供平台、发挥专业所长。",
       "candidateIds": [
         "c-dir-1",
@@ -331,7 +331,7 @@
     {
       "bucketId": "b-high",
       "label": "制高点",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "打造制高点：面对内卷保持清醒冷静，找准定位、规划与赛道，拒绝躺平。",
       "candidateIds": [
         "c-high-1",
@@ -347,7 +347,7 @@
     {
       "bucketId": "b-shoulder",
       "label": "铁肩膀",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "铸就铁肩膀：自觉担当时代责任，接过前辈接力棒接续奋斗。",
       "candidateIds": [
         "c-shoulder-1",

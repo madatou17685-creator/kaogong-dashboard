@@ -45,14 +45,7 @@
         {
           "pointId": "q2-p1",
           "label": "格式：使用给定标题，正文开头交代 Z 省数字乡村建设宗旨",
-          "materialEvidence": [
-            {
-              "materialId": "m3",
-              "paragraphId": "m3-p1",
-              "quote": "共建数字乡村引领区",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q2-r1"
           ],

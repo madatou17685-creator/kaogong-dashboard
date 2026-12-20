@@ -20,13 +20,7 @@
     },
     "maxScore": 25,
     "materialIds": [
-      "m1",
-      "m2",
-      "m3",
-      "m4",
-      "m5",
-      "m6",
-      "m7"
+      "m1"
     ],
     "references": [
       {
@@ -73,16 +67,11 @@
         {
           "pointId": "q1-p1",
           "label": "格式：标题＋前言＋组织者/范围/模式分条",
-          "materialEvidence": [
-            {
-              "materialId": "m1",
-              "paragraphId": "m1-p2",
-              "quote": "“最美基层文化人”颁奖典礼在H省音乐厅举行",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
-            "q1-r1"
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
           ],
           "note": "据参考答案；格式项按公文规范核对"
         },
@@ -98,7 +87,9 @@
             }
           ],
           "referenceIds": [
-            "q1-r1"
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
           ],
           "note": "据参考答案第 2 个要点层次（人工拆条）"
         },
@@ -114,7 +105,9 @@
             }
           ],
           "referenceIds": [
-            "q1-r1"
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
           ],
           "note": "据参考答案第 3 个要点层次（人工拆条）"
         },
@@ -130,7 +123,9 @@
             }
           ],
           "referenceIds": [
-            "q1-r1"
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
           ],
           "note": "据参考答案第 4 个要点层次（人工拆条）"
         },
@@ -146,7 +141,9 @@
             }
           ],
           "referenceIds": [
-            "q1-r1"
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
           ],
           "note": "据参考答案第 5 个要点层次（人工拆条）"
         },
@@ -162,7 +159,9 @@
             }
           ],
           "referenceIds": [
-            "q1-r1"
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
           ],
           "note": "据参考答案第 6 个要点层次（人工拆条）"
         }

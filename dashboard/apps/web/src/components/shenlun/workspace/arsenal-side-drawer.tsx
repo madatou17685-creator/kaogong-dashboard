@@ -114,18 +114,56 @@ export function ArsenalSideDrawer({
     }
     if (category === "smart") {
       const domainSet = new Set(matchedDomains);
-      return SHENLUN_ARSENAL_CARDS.filter((c) => {
+      const isSmallQuestion = defaultCategory === "bailu-mantra";
+      const isGongwenContext =
+        /公文|短评|简讯|简报|倡议|启事|发言|汇报|报告|通知|提纲|方案|宣传|约稿|点评/u.test(
+          contextHint,
+        );
+      const matches = SHENLUN_ARSENAL_CARDS.filter((c) => {
         const hitDomain = domainSet.has(c.domain);
-        if (!hitDomain) return false;
+        const isSmallRelevant =
+          isSmallQuestion &&
+          ((c.category === "phrase-convert" &&
+            (hitDomain ||
+              c.domain === "小题通用" ||
+              (isGongwenContext && c.domain === "应用文"))) ||
+            (c.category === "bailu-mantra" &&
+              (c.domain === "小题通用" ||
+                (isGongwenContext && c.domain === "应用文"))));
+        const isEssayRelevant =
+          !isSmallQuestion &&
+          hitDomain &&
+          (c.category === "case-quote" ||
+            c.category === "theory-effect" ||
+            c.category === "phrase-convert" ||
+            c.category === "yuandong-essay");
+        if (!isSmallRelevant && !isEssayRelevant) return false;
         if (!q) return true;
         return [c.title, c.mantra, c.body, c.domain, ...c.tags]
           .join(" ")
           .toLowerCase()
           .includes(q);
       });
+      return matches.sort((a, b) => {
+        const score = (c: ShenlunArsenalCard): number => {
+          const exactDomain = domainSet.has(c.domain) ? 10 : 0;
+          if (isSmallQuestion) {
+            if (c.category === "phrase-convert" && exactDomain > 0) return 40;
+            if (isGongwenContext && c.domain === "应用文") return 35;
+            if (c.category === "phrase-convert") return 25;
+            if (c.category === "bailu-mantra") return 15;
+            return 0;
+          }
+          if (c.category === "case-quote" && c.srsEligible) return 40 + exactDomain;
+          if (c.category === "theory-effect") return 30 + exactDomain;
+          if (c.category === "case-quote") return 20 + exactDomain;
+          return 10 + exactDomain;
+        };
+        return score(b) - score(a);
+      });
     }
     return filterShenlunArsenal({ category, query });
-  }, [category, matchedDomains, query, starredSet]);
+  }, [category, contextHint, defaultCategory, matchedDomains, query, starredSet]);
 
   if (!open) return null;
 
@@ -210,10 +248,10 @@ export function ArsenalSideDrawer({
             <Sparkles className="size-4 text-mark" aria-hidden />
             <div>
               <h2 className="font-display text-sm font-bold text-ink">
-                申论武器库 · 随时呼出
+                申论素材武器库 · 随时呼出
               </h2>
               <p className="text-2xs text-subtle">
-                已打通内置双师卡片 + 你的个人母版与星标，点击直插光标处
+                已打通规范词、鲜活案例、速查方法与个人母版，点击直插光标处
               </p>
             </div>
           </div>
@@ -238,7 +276,7 @@ export function ArsenalSideDrawer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜口诀、五位一体、哲理、效应、我的母版……"
+              placeholder="搜规范词、案例、治理机理、速查口诀、我的母版……"
               className="w-full rounded-control border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-subtle"
             />
           </div>
@@ -305,7 +343,9 @@ export function ArsenalSideDrawer({
         <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
           {category === "smart" && matchedDomains.length > 0 ? (
             <p className="rounded-control border border-mark/30 bg-mark/8 px-2.5 py-1.5 text-2xs text-ink">
-              已按本题主题智能匹配领域：
+              {defaultCategory === "bailu-mantra"
+                ? "已按本题小题语境优先推送规范转化词与速查规则："
+                : "已按本题主题优先推送鲜活实证案例与治理机理："}
               <strong className="text-mark">{matchedDomains.join(" · ")}</strong>
             </p>
           ) : null}
@@ -363,7 +403,7 @@ export function ArsenalSideDrawer({
           !(category === "mine" && personalCards.length > 0) ? (
             <p className="py-10 text-center text-xs text-subtle">
               {category === "mine"
-                ? "还没有星标卡片或个人母版；前往「武器库」星标或新建母版后，这里会立刻同步。"
+                ? "还没有星标卡片或个人母版；前往「素材武器库」星标或新建母版后，这里会立刻同步。"
                 : "没有匹配的武器卡，换个分类或关键词试试。"}
             </p>
           ) : (

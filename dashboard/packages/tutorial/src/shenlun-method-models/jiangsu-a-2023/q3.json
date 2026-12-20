@@ -6,38 +6,51 @@
   "audit": {
     "chunks": [
       {
-        "text": "假如你是“给定资料6”中Y市文明办的一名工作人员，",
+        "text": "假如你是“给定资料6”中",
+        "role": "scope",
+        "note": "材料全锁定给定资料 6。"
+      },
+      {
+        "text": "Y市文明办的一名工作人员，",
         "role": "requirement",
-        "note": "明确身份是「Y市文明办工作人员」，结尾落款写「Y市文明办」，口吻亲民又有组织动员力。"
+        "note": "发稿主体为 Y 市文明办，落款须对应此身份。"
       },
       {
         "text": "请你为即将举办的“微视频大赛”",
-        "role": "scope",
-        "note": "材料全锁定资料 6；大赛名称为「清风廉韵」微视频大赛，切忌把所有宣传载体混作一团。"
+        "role": "noun",
+        "note": "大赛名称为「清风廉韵」微视频大赛，切忌把所有宣传载体混作一团。"
       },
       {
         "text": "拟写",
         "role": "verb",
-        "note": "动作是「拟写启事」：属于公开动员类应用文，结构重在把“谁能参加—拍什么—怎么拍—怎么投—怎么评展”交代清晰。"
+        "note": "动词「拟写」对应应用文写作。"
       },
       {
         "text": "一则微视频作品征集启事。",
         "role": "noun",
-        "note": "文种锁定「征集启事」：必须带标题、缘由/导语、征集主体条目以及发文落款。"
+        "note": "文种是征集启事：标题＋导语＋征集对象/主题/作品要求/投稿方式与时间＋落款日期。"
       },
       {
         "text": "（20分）",
         "role": "score",
-        "note": "20 分、350 字左右；格式要素与四大正文要点共同构成 5 个采分点。"
+        "note": "20 分、350 字左右，信息要素必须齐全可落地。"
       }
     ],
     "expected": {
       "questionType": "公文写作",
       "object": "“清风廉韵”微视频大赛作品征集启事",
-      "scopeMaterialIds": ["m6"],
+      "scopeMaterialIds": [
+        "m6"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [5, 7],
-      "pointCountRange": [5, 5]
+      "sentenceRange": [
+        5,
+        7
+      ],
+      "pointCountRange": [
+        5,
+        5
+      ]
     },
     "traps": [
       "花大量篇幅复述示例《棋局人生 勿忘初心》的象棋博弈和“红衣美女心魔”剧情，仅需注明「参考作品」片名即可。",
@@ -191,36 +204,49 @@
     {
       "bucketId": "b-q3-p2",
       "label": "传承廉文化目的",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "点明廉文化价值，响应以新时代新方式讲好廉洁故事、传递清风正气的目的。",
-      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "candidateIds": [
+        "c-q3-p2-1",
+        "c-q3-p2-2"
+      ],
       "order": 2,
       "pointId": "q3-p2"
     },
     {
       "bucketId": "b-q3-p3",
       "label": "联办主体与对象",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "明确文明办/妇联/教育局三部门联办、征集时间与「全体市民」对象及创意主题。",
-      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "candidateIds": [
+        "c-q3-p3-1",
+        "c-q3-p3-2"
+      ],
       "order": 3,
       "pointId": "q3-p3"
     },
     {
       "bucketId": "b-q3-p4",
       "label": "时长形态与终端",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "交代作品要求：紧扣廉洁主题有教育意义、30秒–10分钟、多终端摄录、形态多样及原创。",
-      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2", "c-q3-p4-3"],
+      "candidateIds": [
+        "c-q3-p4-1",
+        "c-q3-p4-2",
+        "c-q3-p4-3"
+      ],
       "order": 4,
       "pointId": "q3-p4"
     },
     {
       "bucketId": "b-q3-p5",
       "label": "示范评比与展播",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "列明示例《棋局人生 勿忘初心》、投稿方式（邮箱/联系人占位）、专家评审及公众号展播。",
-      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "candidateIds": [
+        "c-q3-p5-1",
+        "c-q3-p5-2"
+      ],
       "order": 5,
       "pointId": "q3-p5"
     }
@@ -230,9 +256,15 @@
       "version": "xiaoma",
       "label": "规范公文分条式（小马哥版）",
       "structure": "标题 + 缘由导语 + 一至七条分项说明（主题/时间/对象/要求/参考/投稿/评奖展播）+ 右下角落款日期。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5"
+      ],
       "sentencePattern": "一、征集对象：……；四、作品要求：紧扣……；时长……；可用……摄录；七、评选展播：……",
-      "wordCount": 334,
+      "wordCount": 340,
       "risk": "分条项目较多时每条宜精简在 1–2 句，避免条目零碎超字。",
       "bestFor": "适合考场常规征集启事/公告类题目，格式工整、阅卷老师一眼扫全所有采分条目。"
     },
@@ -240,9 +272,15 @@
       "version": "bailu",
       "label": "Q&A 传播动员式（白鹭版）",
       "structure": "标题 + 导语引入 → 用「一、谁能参加 / 二、拍什么 / 三、怎么拍 / 四、怎么投 / 五、有何收获」五步设问组织，兼顾亲和力与完备信息。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5"
+      ],
       "sentencePattern": "一、谁能参加：……；二、拍什么：……；三、怎么拍：……；四、怎么投：……；五、有何收获：……",
-      "wordCount": 318,
+      "wordCount": 367,
       "risk": "语气不可过于随意口语，仍要保持「市文明办」的公信力并带齐落款日期。",
       "bestFor": "适合面向全体市民征稿的宣传类应用文，易读性与动员感最强。"
     }
@@ -341,7 +379,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 60,
     "formRequirement": "征集启事：350字左右，必须含标题、导语、征集核心条目与「Y市文明办」落款。",
     "waterWords": [
@@ -360,25 +401,43 @@
     "formatChecklist": [
       {
         "label": "标题",
-        "keywords": ["征集启事", "启事", "清风廉韵"],
+        "keywords": [
+          "征集启事",
+          "启事",
+          "清风廉韵"
+        ],
         "required": true,
         "note": "必须有明确的「征集启事」标题。"
       },
       {
         "label": "导语缘由",
-        "keywords": ["举办", "征集", "廉", "故事"],
+        "keywords": [
+          "举办",
+          "征集",
+          "廉",
+          "故事"
+        ],
         "required": true,
         "note": "先说明三部门联办目的及邀请背景，再引出分项条款。"
       },
       {
         "label": "征集参数（时长/形态/邮箱）",
-        "keywords": ["30秒", "10分钟", "全体市民", "邮箱", "@"],
+        "keywords": [
+          "30秒",
+          "10分钟",
+          "全体市民",
+          "邮箱",
+          "@"
+        ],
         "required": true,
         "note": "材料明确给定的时间、对象、时长、体裁及投稿占位符不可缺失。"
       },
       {
         "label": "落款",
-        "keywords": ["文明办", "年"],
+        "keywords": [
+          "文明办",
+          "年"
+        ],
         "required": true,
         "note": "启事末尾应写落款「Y市文明办」与日期占位（无需“各位市民：”称谓也可，加了亦合理）。"
       }

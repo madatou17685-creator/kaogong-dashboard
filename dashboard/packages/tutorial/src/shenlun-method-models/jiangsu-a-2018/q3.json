@@ -6,38 +6,51 @@
   "audit": {
     "chunks": [
       {
-        "text": "请以“给定资料5”中李阿姨女儿的名义，",
+        "text": "请以“给定资料5”中",
+        "role": "scope",
+        "note": "全篇材料只用给定资料 5。"
+      },
+      {
+        "text": "李阿姨女儿的名义，",
         "role": "requirement",
-        "note": "严禁写考生本名或胡乱编姓氏，材料 5 首段明确交代“女儿小张”，结尾落款须署名「患者家属 小张」或「小张」。"
+        "note": "明确发信人身份为患者家属（李阿姨女儿），语气真挚恳切。"
       },
       {
         "text": "给刘医生所在的W市第一人民医院",
-        "role": "scope",
-        "note": "锁定收信对象（称谓「W市第一人民医院：」或兼致刘医生），全篇材料只用资料 5。"
+        "role": "requirement",
+        "note": "锁定收信对象（称谓「W市第一人民医院：」或兼致刘医生）。"
       },
       {
         "text": "写",
         "role": "verb",
-        "note": "应用文起草动作：以第一人称患者家属口吻写作，情感真挚有感染力。"
+        "note": "动词提示应用文写作，按感谢信格式成文。"
       },
       {
         "text": "一封感谢信。",
         "role": "noun",
-        "note": "文种与作答对象为「感谢信」：标题 + 称谓 + 缘由与感谢事迹（医术+耐心+医德）+ 致谢学习承诺 + 落款日期。"
+        "note": "文种是感谢信：标题＋称谓＋就诊经历与医德事迹＋致敬感谢＋落款日期。"
       },
       {
         "text": "（25分）",
         "role": "score",
-        "note": "25 分、400 字左右；不要遗漏深夜辨症胸痛与 300 人病友群、拒收礼物两大亮点。"
+        "note": "25 分、350–400 字左右，既有真情实感又不空抒情。"
       }
     ],
     "expected": {
       "questionType": "公文写作",
       "object": "李阿姨女儿小张致W市第一人民医院感谢皮肤科刘医生的书信",
-      "scopeMaterialIds": ["m5"],
+      "scopeMaterialIds": [
+        "m5"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [5, 7],
-      "pointCountRange": [6, 6]
+      "sentenceRange": [
+        5,
+        7
+      ],
+      "pointCountRange": [
+        6,
+        6
+      ]
     },
     "traps": [
       "没看清材料中女儿名字叫「小张」，结尾自写「李某某」「李小姐」或「XXX」。",
@@ -200,36 +213,48 @@
     {
       "bucketId": "b-q3-p2",
       "label": "患病困苦与康复缘由",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "首段交代写信人身份（患者李某女儿小张），说明母亲患干燥综合征多年后经刘医生治愈。",
-      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "candidateIds": [
+        "c-q3-p2-1",
+        "c-q3-p2-2"
+      ],
       "order": 2,
       "pointId": "q3-p2"
     },
     {
       "bucketId": "b-q3-p3",
       "label": "日夜守护与精湛医术",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "用「650天、5000多条微信互动」展现耐心细致，以深夜胸痛精准辨症排险彰显精湛医术。",
-      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "candidateIds": [
+        "c-q3-p3-1",
+        "c-q3-p3-2"
+      ],
       "order": 3,
       "pointId": "q3-p3"
     },
     {
       "bucketId": "b-q3-p4",
       "label": "三百人病友群见大爱",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "赞扬刘医生建起 300 多人微信病友群，让更多患者收获科学指导与关爱。",
-      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2"],
+      "candidateIds": [
+        "c-q3-p4-1",
+        "c-q3-p4-2"
+      ],
       "order": 4,
       "pointId": "q3-p4"
     },
     {
       "bucketId": "b-q3-p5",
       "label": "拒收馈赠显廉洁医德",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "感谢刘医生婉拒礼物、“你们健康就是最好礼物”的高尚医德与无私奉献。",
-      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "candidateIds": [
+        "c-q3-p5-1",
+        "c-q3-p5-2"
+      ],
       "order": 5,
       "pointId": "q3-p5"
     },
@@ -238,7 +263,10 @@
       "label": "代表全家致谢与传承",
       "labelSource": "derived",
       "rationale": "结尾代表全家向刘医生及贵院致以最诚挚谢意，并表态学习传递这份温暖敬业精神。",
-      "candidateIds": ["c-q3-p6-1", "c-q3-p6-2"],
+      "candidateIds": [
+        "c-q3-p6-1",
+        "c-q3-p6-2"
+      ],
       "order": 6,
       "pointId": "q3-p6"
     }
@@ -248,9 +276,16 @@
       "version": "xiaoma",
       "label": "“一谢/二谢/三谢”清晰感谢体（小马哥版）",
       "structure": "《感谢信》+ 称谓 + 首段交代身份、病史与康复结果 → 「一谢耐心细致（650天5000条）/ 二谢医术精湛（深夜排险）/ 三谢医者仁心（病友群+拒礼）」 → 诚挚致谢并传递温暖 + 落款「患者家属 小张」。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5",
+        "b-q3-p6"
+      ],
       "sentencePattern": "一谢他……；二谢他……；三谢他……。请允许我代表全家向……致以……！",
-      "wordCount": 388,
+      "wordCount": 344,
       "risk": "排比分谢要注意防止流于枯燥清单，结尾须加一句走心抒情与感恩承诺。",
       "bestFor": "适合既想在 400 字内稳稳踩齐全部采分点、又想保持书信诚恳结构时选用。"
     },
@@ -258,9 +293,16 @@
       "version": "bailu",
       "label": "细节切入+深情书信散文体（白鹭版）",
       "structure": "以「母亲正在厨房哼着歌」生活场景开篇 → 回溯病中阴霾与 650 天陪伴 → 细腻再现深夜 11 点胸痛微信定心丸瞬间 → 点出 300 人群与拒礼金句 → 升华“医者仁心不在别处”致谢 + 落款。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5",
+        "b-q3-p6"
+      ],
       "sentencePattern": "写下这封信时……；650天，5000多条微信……；医者仁心，不在别处，就在……谢谢您！",
-      "wordCount": 412,
+      "wordCount": 413,
       "risk": "情感渲染与对话细节不可超过 430 字，且必须保留全部硬采分数字（650/5000/300）。",
       "bestFor": "适合发挥题干“情感真挚，有感染力”要求、打造考场高分文学质感感谢信。"
     }
@@ -377,7 +419,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "感谢信全格式：标题《感谢信》、称谓（W市第一人民医院：）、第一人称「我母亲/女儿小张」、结尾致谢 + 落款「小张」与日期；400字左右。",
     "waterWords": [
@@ -396,25 +441,39 @@
     "formatChecklist": [
       {
         "label": "标题",
-        "keywords": ["感谢信"],
+        "keywords": [
+          "感谢信"
+        ],
         "required": true,
         "note": "首行居中写《感谢信》或《致……的感谢信》。"
       },
       {
         "label": "收信单位称谓",
-        "keywords": ["W市第一人民医院", "第一人民医院"],
+        "keywords": [
+          "W市第一人民医院",
+          "第一人民医院"
+        ],
         "required": true,
         "note": "题干明确指明写给「W市第一人民医院」，不可只写“刘医生：”。"
       },
       {
         "label": "第一人称与关键数字",
-        "keywords": ["我", "母亲", "650", "5000", "300"],
+        "keywords": [
+          "我",
+          "母亲",
+          "650",
+          "5000",
+          "300"
+        ],
         "required": true,
         "note": "切忌残存第三人称“李阿姨告诉记者”；三大硬数字（650天/5000条/300人）很有感染力。"
       },
       {
         "label": "落款",
-        "keywords": ["小张", "年"],
+        "keywords": [
+          "小张",
+          "年"
+        ],
         "required": true,
         "note": "材料明确点名李阿姨女儿为「小张」，落款不要写成“XXX”。"
       }

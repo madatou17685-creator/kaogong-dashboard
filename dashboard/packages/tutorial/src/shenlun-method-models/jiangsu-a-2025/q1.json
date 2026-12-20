@@ -39,10 +39,21 @@
     "expected": {
       "questionType": "归纳概括",
       "object": "文化创意与地方旅游深度融合的成效",
-      "scopeMaterialIds": ["m1", "m2", "m3", "m4"],
+      "scopeMaterialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
       "answerForm": "one-paragraph",
-      "sentenceRange": [1, 6],
-      "pointCountRange": [4, 5]
+      "sentenceRange": [
+        1,
+        6
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
     },
     "traps": [
       "把做法、流程、投入当成效（展区数量、领披风、设打卡点、投资 30 亿）。",
@@ -388,18 +399,27 @@
     {
       "bucketId": "b-nj",
       "label": "沉浸展陈",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 1 前半部分集中写南京；「沉浸式展陈」是材料原词，能把项目做法收住，落脚在年轻人重读经典。",
-      "candidateIds": ["c-nj-1", "c-nj-2", "c-nj-3"],
+      "candidateIds": [
+        "c-nj-1",
+        "c-nj-2",
+        "c-nj-3"
+      ],
       "order": 1,
       "pointId": "q1-p1"
     },
     {
       "bucketId": "b-xa",
       "label": "对诗潮玩",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 1 后半部分写西安；「对诗」「潮玩」都是材料原词，合并后能与南京并列。",
-      "candidateIds": ["c-xa-1", "c-xa-2", "c-xa-3", "c-xa-4"],
+      "candidateIds": [
+        "c-xa-1",
+        "c-xa-2",
+        "c-xa-3",
+        "c-xa-4"
+      ],
       "order": 2,
       "pointId": "q1-p2"
     },
@@ -408,7 +428,11 @@
       "label": "游戏文旅新赛道",
       "labelSource": "derived",
       "rationale": "资料 2 单独写山西；「游戏」「文旅」「新赛道」都来自材料，组合成概括词，避免只写「跟着悟空游山西」这个活动名。",
-      "candidateIds": ["c-sx-1", "c-sx-2", "c-sx-3"],
+      "candidateIds": [
+        "c-sx-1",
+        "c-sx-2",
+        "c-sx-3"
+      ],
       "order": 3,
       "pointId": "q1-p3"
     },
@@ -417,16 +441,26 @@
       "label": "恐龙超级 IP",
       "labelSource": "material",
       "rationale": "资料 3 单独写自贡；「恐龙超级IP」是材料原词，产业链与城市品牌都从它延伸。",
-      "candidateIds": ["c-zg-1", "c-zg-2", "c-zg-3", "c-zg-4"],
+      "candidateIds": [
+        "c-zg-1",
+        "c-zg-2",
+        "c-zg-3",
+        "c-zg-4"
+      ],
       "order": 4,
       "pointId": "q1-p4"
     },
     {
       "bucketId": "b-sz",
       "label": "互动文创",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 4 单独写苏州；「互动」「文创」来自材料，VR 与情绪价值都收在这一条里。",
-      "candidateIds": ["c-sz-1", "c-sz-2", "c-sz-3", "c-sz-4"],
+      "candidateIds": [
+        "c-sz-1",
+        "c-sz-2",
+        "c-sz-3",
+        "c-sz-4"
+      ],
       "order": 5,
       "pointId": "q1-p5"
     }
@@ -436,9 +470,15 @@
       "version": "xiaoma",
       "label": "小马哥结构",
       "structure": "五条并列，每条 = 地区 + 概括词 + 做法 + 成效；开头不写总括句，最后可一句收束。",
-      "bucketOrder": ["b-nj", "b-xa", "b-sx", "b-zg", "b-sz"],
+      "bucketOrder": [
+        "b-nj",
+        "b-xa",
+        "b-sx",
+        "b-zg",
+        "b-sz"
+      ],
       "sentencePattern": "南京：打造《大梦·红楼》沉浸展陈，以数字化、行进式体验还原情节，带动年轻人重读经典。",
-      "wordCount": 247,
+      "wordCount": 249,
       "risk": "结构固定好保底，但每条容易写长，做法会挤占成效的字数。",
       "bestFor": "要点容易漏、需要固定结构把五条撑住的时候。"
     },
@@ -446,7 +486,13 @@
       "version": "bailu",
       "label": "白鹭结构",
       "structure": "按文化资源类型分三栏：活化文化资源（南京、西安）/ 打造文化IP（山西、自贡）/ 创新文创产品（苏州）；每栏内按地区配对。",
-      "bucketOrder": ["b-nj", "b-xa", "b-sx", "b-zg", "b-sz"],
+      "bucketOrder": [
+        "b-nj",
+        "b-xa",
+        "b-sx",
+        "b-zg",
+        "b-sz"
+      ],
       "sentencePattern": "活化文化资源：南京……，西安……。打造文化IP：山西……，自贡……。创新文创产品：苏州……。",
       "wordCount": 236,
       "risk": "分栏过细时，同一地区的做法和成效可能被拆开；题干没有类别提示时不要硬套。",
@@ -532,7 +578,10 @@
   ],
   "checks": {
     "summarySentence": "forbidden",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 40,
     "formRequirement": "一段话；不分条、不加序号；不超过250字。",
     "waterWords": [

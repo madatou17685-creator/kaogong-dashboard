@@ -22,6 +22,7 @@ import {
   createDefaultProfile,
   layoutBlock,
   withProfile,
+  type ParagraphMeta,
 } from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
 import type { SmallCheckItem } from "@/lib/shenlun-small-checks";
@@ -33,9 +34,87 @@ const GRID_PROFILE = withProfile(createDefaultProfile(), {
   columns: GRID_COLUMNS,
 });
 
+const DATE_LINE_RE =
+  /^(?:\d{2,4}|[×xX〇○]{2,4})年(?:\d{1,2}|[×xX]{1,2})月(?:\d{1,2}|[×xX]{1,2})日$/u;
+const SECTION_HEADER_RE =
+  /^(?:[一二三四五六七八九十]+[、.．]|（[一二三四五六七八九十]+）|\d+[、.．)]|存在问题|主要问题|问题[：:]|对策|建议|措施|理由|背景|时间|地点|对象|要求|方式|附[：:])/u;
+const SIGNATURE_SUFFIX_RE =
+  /(?:局|委|厅|府|办|会|部|院|社|中心|小组|团队|工作组|社区|村委|公司|单位|市民|居民|群众|代表|全体|家人|女儿|儿子|小[一-龥])$/u;
+
+/**
+ * 自动识别标题居中、顶格称谓与右对齐落款/日期，使 25 格预览与 A4 打印还原真实考场格纸。
+ */
+export function detectShenlunParagraphMetas(
+  text: string,
+): Array<Partial<ParagraphMeta>> {
+  const rawLines = text.replace(/\r\n?/g, "\n").split("\n");
+  const nonEmptyIndices = rawLines
+    .map((line, idx) => ({ idx, trimmed: line.trim() }))
+    .filter((item) => item.trimmed.length > 0);
+  if (nonEmptyIndices.length < 2) {
+    return rawLines.map(() => ({}));
+  }
+
+  const metas: Array<Partial<ParagraphMeta>> = rawLines.map(() => ({}));
+  const first = nonEmptyIndices[0]!;
+  // 首行满足短标题特征（无句末标点、非分条序号、非称谓冒号）→ 居中标题
+  if (
+    first.trimmed.length >= 3 &&
+    first.trimmed.length <= 25 &&
+    !/[。；？！：:，,]$/u.test(first.trimmed) &&
+    !SECTION_HEADER_RE.test(first.trimmed)
+  ) {
+    metas[first.idx] = { kind: "title", align: "center", indentCells: 0 };
+  }
+
+  // 前 3 个非空行中以冒号结尾的短称谓行（排除小节标题）→ 顶格称谓
+  for (const item of nonEmptyIndices.slice(0, 3)) {
+    if (metas[item.idx]?.kind === "title") continue;
+    if (
+      item.trimmed.length <= 22 &&
+      /[：:]$/u.test(item.trimmed) &&
+      !SECTION_HEADER_RE.test(item.trimmed)
+    ) {
+      metas[item.idx] = { kind: "normal", align: "left", indentCells: 0 };
+      break;
+    }
+  }
+
+  // 末 2 个非空行检测右对齐日期与落款单位
+  const last = nonEmptyIndices[nonEmptyIndices.length - 1]!;
+  const prev = nonEmptyIndices[nonEmptyIndices.length - 2];
+  const lastIsDate = DATE_LINE_RE.test(last.trimmed);
+  if (lastIsDate) {
+    metas[last.idx] = { kind: "normal", align: "right", indentCells: 0 };
+    if (
+      prev &&
+      prev.idx !== first.idx &&
+      prev.trimmed.length <= 20 &&
+      !/[。；？！]$/u.test(prev.trimmed)
+    ) {
+      metas[prev.idx] = { kind: "normal", align: "right", indentCells: 0 };
+    }
+  } else if (
+    last.idx !== first.idx &&
+    last.trimmed.length <= 18 &&
+    !/[。；？！，,]$/u.test(last.trimmed) &&
+    SIGNATURE_SUFFIX_RE.test(last.trimmed)
+  ) {
+    metas[last.idx] = { kind: "normal", align: "right", indentCells: 0 };
+  }
+
+  return metas;
+}
+
 export function layoutShenlunText(text: string, capacity: number) {
   return layoutBlock(
-    { blockId: "shenlun-answer", blockTitle: "作答", text, capacity },
+    {
+      blockId: "shenlun-answer",
+      blockTitle: "作答",
+      text,
+      capacity,
+      paragraphs: detectShenlunParagraphMetas(text),
+    },
     GRID_PROFILE,
   );
 }
@@ -93,12 +172,12 @@ export function WritingEditor({
   const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
   const capacity = wordLimitMax ?? 1200;
 
-  // 单次计算布局结果同时供给占格统计与 25 格答题纸渲染
+  // 单次计算布局结果同时供给物理占格统计与 25 格答题纸渲染
   const gridLayout = useMemo(
     () => layoutShenlunText(answerText, capacity),
     [answerText, capacity],
   );
-  const gridCells = gridLayout.occupiedCellCount;
+  const gridCells = gridLayout.physicalCellCount;
 
   useImperativeHandle(
     editorRef,
@@ -137,7 +216,7 @@ export function WritingEditor({
         }
 
         const c = countNonSpaceChars(next);
-        const g = layoutShenlunText(next, capacity).occupiedCellCount;
+        const g = layoutShenlunText(next, capacity).physicalCellCount;
         onChangeText(next, c, g);
         if (nextCaretPos !== null) {
           window.requestAnimationFrame(() => {
@@ -308,7 +387,7 @@ export function WritingEditor({
                     : "text-muted",
               )}
             >
-              {charCount} 字 · 占 {gridCells}
+              {charCount} 字 · 纸面占 {gridCells}
               {limit > 0 ? ` / ${limit}` : ""} 格
               {wordLimitLabel ? `（${wordLimitLabel}）` : ""}
             </span>
@@ -430,7 +509,7 @@ export function WritingEditor({
                 onChange={(e) => {
                   const val = e.target.value;
                   const c = countNonSpaceChars(val);
-                  const g = layoutShenlunText(val, capacity).occupiedCellCount;
+                  const g = layoutShenlunText(val, capacity).physicalCellCount;
                   onChangeText(val, c, g);
                 }}
                 rows={4}
@@ -486,21 +565,25 @@ export function WritingEditor({
                         gridTemplateColumns: `repeat(${GRID_COLUMNS}, minmax(0, 1fr))`,
                       }}
                     >
-                      {row.cells.map((cell) => (
-                        <span
-                          key={`${row.index}-${cell.column}`}
-                          className={cn(
-                            "flex aspect-square items-center justify-center border text-[11px] leading-none",
-                            cell.empty
-                              ? "border-line text-transparent"
-                              : cell.overflow
-                                ? "border-negative bg-negative/15 text-negative"
-                                : "border-line bg-surface text-ink",
-                          )}
-                        >
-                          {cell.empty ? "·" : cell.display}
-                        </span>
-                      ))}
+                      {row.cells.map((cell) => {
+                        const absCellPos = row.index * GRID_COLUMNS + cell.column + 1;
+                        const isCellOverLimit = limit > 0 && absCellPos > limit;
+                        return (
+                          <span
+                            key={`${row.index}-${cell.column}`}
+                            className={cn(
+                              "flex aspect-square items-center justify-center border text-[11px] leading-none",
+                              cell.empty
+                                ? "border-line text-transparent"
+                                : isCellOverLimit || cell.overflow
+                                  ? "border-negative bg-negative/15 text-negative"
+                                  : "border-line bg-surface text-ink",
+                            )}
+                          >
+                            {cell.empty ? "·" : cell.display}
+                          </span>
+                        );
+                      })}
                     </div>
                     {(isRuler || isLimitRow) && (
                       <div className="flex justify-end pr-0.5 font-mono text-2xs num text-subtle">
@@ -515,7 +598,9 @@ export function WritingEditor({
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
-            <span>{GRID_COLUMNS} 格/行 · 标点挤格按常规申论答题纸排布</span>
+            <span>
+              {GRID_COLUMNS} 格/行 · 含缩进/换行/标题落款共占 {gridCells} 物理格（净字 {charCount}）
+            </span>
             <button
               type="button"
               disabled={submitting || answerText.trim().length === 0}
@@ -542,7 +627,7 @@ export function WritingEditor({
             onChange={(e) => {
               const val = e.target.value;
               const c = countNonSpaceChars(val);
-              const g = layoutShenlunText(val, capacity).occupiedCellCount;
+              const g = layoutShenlunText(val, capacity).physicalCellCount;
               onChangeText(val, c, g);
             }}
             placeholder={placeholder}

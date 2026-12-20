@@ -55,3 +55,35 @@ test("Bailu + Yuan Dong course and arsenal data baselines are complete", () => {
   assert.equal(BAILU_THEORY_CARDS.length, 20);
   assert.ok(SHENLUN_ARSENAL_CARDS.length >= 90);
 });
+
+test("analyzeEssayDraftYuanDong enforces all dual-theme title keywords, allows rhetorical titles, and respects policy genre", () => {
+  const body =
+    "个人需要与社会需要在青年择业中彼此统一，顺应人民需要方能实现价值。".repeat(5);
+  const partialTitleEssay = `青春何以不负个人需要？\n${body}\n${body}\n${body}\n${body}\n${body}`;
+  const res = analyzeEssayDraftYuanDong({
+    answerText: partialTitleEssay,
+    wordLimit: { min: null, max: null, label: "1000字左右" },
+    keywords: ["个人需要", "社会需要"],
+    genre: "议论文",
+  });
+  assert.equal(res.hasTitle, true);
+  // Missing second dual-theme keyword "社会需要" must warn
+  assert.ok(res.checks.some((c) => c.id === "title" && c.level === "warn"));
+  // "需要" in "个人需要/社会需要" must NOT trigger false countermeasure warning
+  assert.ok(
+    res.checks.some((c) => c.id === "argument-ratio" && c.level === "ok"),
+  );
+
+  // Policy essay (策论文) must NOT be penalized for high countermeasure ratio
+  const policyBody =
+    "政府应当完善制度保障。部门必须加大投入。社区应该加强治理服务。".repeat(6);
+  const policyRes = analyzeEssayDraftYuanDong({
+    answerText: `以政府新作为护航新职业发展\n${policyBody}\n${policyBody}\n${policyBody}\n${policyBody}\n${policyBody}`,
+    wordLimit: { min: null, max: null, label: "1000字左右" },
+    keywords: ["新职业", "政府新作为"],
+    genre: "策论文",
+  });
+  assert.ok(
+    policyRes.checks.some((c) => c.id === "argument-ratio" && c.level === "ok"),
+  );
+});

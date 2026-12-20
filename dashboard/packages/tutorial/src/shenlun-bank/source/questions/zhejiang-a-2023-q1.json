@@ -46,14 +46,7 @@
         {
           "pointId": "q1-p1",
           "label": "格式：有开场称谓与感谢、结尾号召和致谢，符合线上座谈会发言情境",
-          "materialEvidence": [
-            {
-              "materialId": "m2",
-              "paragraphId": "m2-p1",
-              "quote": "学长学姐讲述自己就业故事与心得的线上座谈会",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
             "q1-r1"
           ],

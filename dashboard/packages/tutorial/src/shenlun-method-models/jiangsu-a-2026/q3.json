@@ -39,10 +39,18 @@
     "expected": {
       "questionType": "公文写作",
       "object": "李教授讲座的简要总结（标题+称谓+分条总结+结束语）",
-      "scopeMaterialIds": ["m6"],
+      "scopeMaterialIds": [
+        "m6"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [4, 7],
-      "pointCountRange": [4, 5]
+      "sentenceRange": [
+        4,
+        7
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
     },
     "traps": [
       "写成新闻稿/简讯，没有称谓和总结口吻。",
@@ -237,36 +245,50 @@
     {
       "bucketId": "b-js-history",
       "label": "回顾历史",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "第一条：秦朝统一标准到明清，三千年标准化脉络；用“回顾—阐释—介绍”的递进，不要逐件文物罗列。",
-      "candidateIds": ["c-js-h-1", "c-js-h-2"],
+      "candidateIds": [
+        "c-js-h-1",
+        "c-js-h-2"
+      ],
       "order": 2,
       "pointId": "q3-p2"
     },
     {
       "bucketId": "b-js-role",
       "label": "阐释作用",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "第二条：三大国际组织 + 国内机构，落到“标准是衔接技术、市场与全球治理的桥梁”。",
-      "candidateIds": ["c-js-r-1", "c-js-r-2", "c-js-r-3"],
+      "candidateIds": [
+        "c-js-r-1",
+        "c-js-r-2",
+        "c-js-r-3"
+      ],
       "order": 3,
       "pointId": "q3-p3"
     },
     {
       "bucketId": "b-js-jiangsu",
       "label": "介绍江苏",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "第三条：南京/苏州/无锡/徐州四个案例，压缩成一句，落到“标准赋能高质量发展”。",
-      "candidateIds": ["c-js-j-1", "c-js-j-2"],
+      "candidateIds": [
+        "c-js-j-1",
+        "c-js-j-2"
+      ],
       "order": 4,
       "pointId": "q3-p4"
     },
     {
       "bucketId": "b-js-close",
       "label": "收束：致谢＋互动",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "结尾：呼应答疑互动，致谢，并提出“学标准、用标准、建标准”的希望。",
-      "candidateIds": ["c-js-c-1", "c-js-c-2", "c-js-c-3"],
+      "candidateIds": [
+        "c-js-c-1",
+        "c-js-c-2",
+        "c-js-c-3"
+      ],
       "order": 5,
       "pointId": "q3-p5"
     }
@@ -384,7 +406,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 80,
     "formRequirement": "标题＋称谓＋分条总结＋结束语；350字左右；标题可自拟但要像总结。",
     "waterWords": [
@@ -400,29 +425,52 @@
     "formatChecklist": [
       {
         "label": "标题",
-        "keywords": ["专题讲座上的总结", "讲座上的总结", "讲座总结"],
+        "keywords": [
+          "专题讲座上的总结",
+          "讲座上的总结",
+          "讲座总结"
+        ],
         "required": true,
         "note": "标题要像总结，不要只写“总结”两个字。"
       },
       {
         "label": "称谓",
-        "keywords": ["各位领导", "各位来宾", "同志们", "大家好"],
+        "keywords": [
+          "各位领导",
+          "各位来宾",
+          "同志们",
+          "大家好"
+        ],
         "required": true
       },
       {
         "label": "分条总结",
-        "keywords": ["一、", "一是", "第一", "1."],
+        "keywords": [
+          "一、",
+          "一是",
+          "第一",
+          "1."
+        ],
         "required": true,
         "note": "三条最好按“回顾—阐释—介绍”递进。"
       },
       {
         "label": "结束语",
-        "keywords": ["谢谢大家", "谢谢", "以上", "感谢"],
+        "keywords": [
+          "谢谢大家",
+          "谢谢",
+          "以上",
+          "感谢"
+        ],
         "required": true
       },
       {
         "label": "呼应互动",
-        "keywords": ["答疑", "提问", "互动"],
+        "keywords": [
+          "答疑",
+          "提问",
+          "互动"
+        ],
         "required": false,
         "note": "呼应现场答疑更加分。"
       }

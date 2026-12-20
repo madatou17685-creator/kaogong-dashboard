@@ -1,7 +1,7 @@
 import type { ShenlunMaterial } from "@kg/tutorial";
 import {
   SHENLUN_ERROR_CAUSE_META,
-  SHENLUN_UNIFIED_ERROR_CAUSES,
+  getShenlunErrorCausesForScope,
   type ShenlunUnifiedQuestionProjection,
 } from "./shenlun2-types.ts";
 
@@ -155,7 +155,7 @@ export function buildShenlunAiGradingPrompt(input: {
 
   lines.push("");
   lines.push("## 三、参考采分点与范文依据（仅供比对，不必拘泥字面重合）");
-  if (question.points.length > 0) {
+  if (!question.isEssay && question.points.length > 0) {
     for (const [idx, point] of question.points.entries()) {
       const evidenceQuotes = point.materialEvidence
         .slice(0, 2)
@@ -166,13 +166,27 @@ export function buildShenlunAiGradingPrompt(input: {
       );
     }
   }
-  if (question.isEssay && question.essayCriteria.length > 0) {
-    lines.push("");
-    lines.push("### 大作文 5 维评分维度（供逐项诊断）");
-    for (const [idx, c] of question.essayCriteria.entries()) {
-      lines.push(
-        `${idx + 1}. [${c.criterionId}] ${c.label}：${c.description}`,
-      );
+  if (question.isEssay) {
+    if (question.points.length > 0) {
+      lines.push("### 参考立意与常见论证角度（仅作内容比对，不必与参考立意完全相同，请勿当作 JSON itemId）");
+      for (const [idx, point] of question.points.entries()) {
+        const evidenceQuotes = point.materialEvidence
+          .slice(0, 2)
+          .map((e) => `「${e.quote}」`)
+          .join(" / ");
+        lines.push(
+          `${idx + 1}. ${point.label}${evidenceQuotes ? `（材料线索：${evidenceQuotes}）` : ""}`,
+        );
+      }
+    }
+    if (question.essayCriteria.length > 0) {
+      lines.push("");
+      lines.push("### 大作文 5 维评分维度（供逐项诊断与 JSON 回填）");
+      for (const [idx, c] of question.essayCriteria.entries()) {
+        lines.push(
+          `${idx + 1}. [${c.criterionId}] ${c.label}：${c.description}`,
+        );
+      }
     }
   }
   if (question.essayDrill) {
@@ -198,49 +212,56 @@ export function buildShenlunAiGradingPrompt(input: {
   }
 
   lines.push("");
-  lines.push("## 四、请按以下结构输出批改结果（融合白鹭小题 + 袁东大作文双师阅卷口径）");
+  lines.push("## 四、请按真实省考阅卷官口径输出批改结果");
   if (question.isEssay) {
+    const is50Pt = (question.maxScore ?? 40) >= 50;
+    const scoreBandText = is50Pt
+      ? `${tierScopeLabel} 50 分档位（一类 41–50 / 二类 31–40 / 三类 20–30 / 四类 0–19）`
+      : `${tierScopeLabel} 40 分档位（一类 33–40 / 二类 25–32 / 三类 16–24 / 四类 0–15）`;
     lines.push(
-      `1. **立意与档位预判（袁东四档跑题红线）**：明确判断标题与开头尾句总论点是否紧扣题干原词、是否符合「标题=总论点=对策+影响」公式，给出${tierScopeLabel}预估档位（一/二/三/四类文）及核心依据。`,
+      `> 阅卷硬扣分红线：无标题扣 2 分；字数不足每少 50 字扣 1 分，明显低于下限（如 1000 字题少于 800 字）直接降入四类；大段照抄给定资料降三/四类；双主题立意漏掉一端最高三类；编造违背给定资料的事实或生硬套用陈词滥调（「以…为笔绘就画卷」「雄关漫道」等）酌情降档。`,
     );
     lines.push(
-      "2. **总分论点逻辑诊断与 200×5/200×6 结构配重**：检查分论点是否清晰同层（议论文「总+对策+影响」/策论文/政论文统一）、开头是否控制在 6–8 行、段尾是否变式回扣分论点。",
+      `1. **立意与档位预判**：按${scoreBandText}独立定档估分。重点判断总论点是否紧扣题干核心关系（双主题须兼顾两端）、立意是否清晰深刻且契合材料主旨；允许自然多样的好标题与结构，不机械强求固定标题句式。`,
     );
     lines.push(
-      "3. **论证深度与白鹭病文体检**：核查说理议论是否占 5–8 成（严查通篇纯对策罗列或名词堆砌），评估「要素论证 + 事例改写与类比推理 + 哲学原理/管理效应理证」是否扎实。",
+      "2. **总分论点逻辑诊断与篇章配重**：检查分论点是否真正支撑总论点、彼此维度是否独立不交叉、层级是否清晰（并列/递进皆可，切忌同义反复或与总论点断层），核查开头能否 3–4 句干净亮明观点、结尾能否收束回扣主旨。",
+    );
+    lines.push(
+      "3. **论证深度、材料转化与文风体检**：核查论据与说理是否结合紧密（严查「以例代议」、流水账复述给定资料、口号排比堆砌，以及在议论文中通篇纯对策罗列）；评价是否把材料个案抽象为公共治理机理、是否拓展了可核实的现实案例或政策逻辑。",
     );
     if (isGdShishi) {
       lines.push(
-        "4. **广东省市卷专项校验**：核查字数是否写足 1000 字左右，是否兼顾政论高度与策论落地，是否紧扣产业科技创新/成果转化/绿色高质量发展材料实证。",
+        "4. **广东省市卷专项校验**：核查字数是否写足 1000 字左右，是否兼顾政论高度与务实落点，是否紧扣产业科技创新、成果转化与绿色高质量发展等材料主线。",
       );
     } else if (isGdXianzhen) {
       lines.push(
-        "4. **广东县镇卷专项校验**：核查字数是否紧贴 800–1000 字要求，是否突出“百千万工程”/乡村产业振兴/绿美广东与民生福祉，警惕用宏观空话代替基层实干论证。",
+        "4. **广东县镇卷专项校验**：核查字数是否紧贴 800–1000 字要求，是否突出“百千万工程”、乡村产业振兴、绿美广东与基层民生实干，警惕用宏观空话替代基层落点。",
       );
     } else if (question.province === "zhejiang-a") {
       lines.push(
-        "4. **浙江 A 50 分大作文专项校验**：核查是否写足 1000–1200 字区间，思辨厚度与材料深层结合是否撑得起 50 分半壁江山。",
+        "4. **浙江 A 50 分大作文专项校验**：核查是否写足 1000–1200 字区间，思辨厚度、辩证视角与材料深层转化是否撑得起 50 分半壁江山。",
       );
     } else {
       lines.push(
-        "4. **江苏 A 40 分大作文专项校验**：核查是否贴合 1000 字左右要求，以及是否在有限篇幅内做到扣题精准、不空喊口号。",
+        "4. **江苏 A 40 分大作文专项校验**：核查是否贴合 1000 字左右要求，以及是否在紧凑篇幅内做到紧扣题干核心词、言之有物、不空喊口号。",
       );
     }
     const lastIdx = 5;
     lines.push(
       style === "upgrade"
-        ? `${lastIdx}. **升格示范**：保留我的核心立意，按袁东「标题+四步开头+三法论证」并融入一条白鹭哲学原理或管理效应，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至${tierScopeLabel}一类文。`
-        : `${lastIdx}. **最优先的 3 条修改清单**：按提分性价比排序，给出可直接动笔修改的具体指令。`,
+        ? `${lastIdx}. **高分升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最薄弱的一个分论点主体段」（语言克制平实、有理有据，严禁套用空洞排比或八股陈词），展示如何升格至${tierScopeLabel}一类文。`
+        : `${lastIdx}. **最优先的 3 条修改清单**：按提分性价比排序，给出二稿可直接动笔修改的具体指令。`,
     );
   } else if (question.isShortReview) {
     lines.push(
-      "1. **短评文体与破题诊断**：是否做到开篇亮明观点、去死板编号、夹叙夹议、有新闻评论的锐度与温度，还是写成了普通归纳概括。",
+      "1. **短评文体与破题诊断**：是否做到开篇亮明观点、去死板序号、夹叙夹议、有新闻评论的锐度与温度，还是写成了普通归纳概括。",
     );
     lines.push(
-      "2. **采分点逐条核验**：用 ✅覆盖 / ⚠️不精准 / ❌遗漏 逐条对照，并指出我漏掉的要点应如何融入评论段落。",
+      "2. **采分点逐条核验**：用 ✅覆盖 / ⚠️表述不精准 / ❌遗漏 逐条对照（同义规范表达即算命中，不死抠字面），并指出漏掉的要点应如何自然融入评论段落。",
     );
     lines.push(
-      "3. **删冗压字与金句打磨**：标出可以压缩的废话，给出精准控制在字数红线内的改写建议。",
+      "3. **删冗压字与语言打磨**：标出占格不给分的废话与口语表达，给出精准控制在字数红线内的改写建议。",
     );
     if (style === "upgrade") {
       lines.push(
@@ -249,23 +270,27 @@ export function buildShenlunAiGradingPrompt(input: {
     }
   } else {
     lines.push(
-      "1. **白鹭审题与采分点逐条核验**：用 ✅覆盖 / ⚠️表述不准 / ❌遗漏 逐条核对，明确指出是否漏掉信号词/首尾句原词、或把「做法/背景」错写成「成效」。",
+      "1. **审题与采分点逐条核验（踩点给分，同义即中）**：用 ✅覆盖 / ⚠️表述不准 / ❌遗漏 逐条核对；重点核查是否漏掉隐含采分点、是否混淆「做法/背景」与「成效/原因」。",
     );
     if (isGdPartialGongwen) {
       lines.push(
-        "2. **局部公文格式与双板块诊断**：本题为广东「主要内容类」局部公文（免称谓、落款与日期），如我误加头尾浪费格子须直接扣点警示；重点核查「问题定性＋对策建议」两板块是否均衡（问题简、对策详）、条理清晰。",
+        "2. **局部公文格式与双板块诊断**：本题为广东「主要内容类」局部公文（免称谓、落款与日期），如误加头尾浪费格子须扣点警示；重点核查「问题定性＋对策建议」两板块是否均衡（问题简、对策详）、条理清晰。",
       );
-    } else if (isGuangdong && question.questionType === "提出对策") {
+    } else if (question.questionType === "公文写作") {
       lines.push(
-        "2. **白鹭对策四口诀与问题与对策一一对应诊断**：核查问题与对策篇幅比是否接近 1:2~1:3（问题简写避原因危害）、是否照抄材料已有对策并“围点打援”补足细节，严查「问题与对策两张皮」或漏核销问题。",
+        "2. **公文格式（2–4 分）与受众语境逻辑（2–4 分）诊断**：核查标题/称谓/落款/日期是否符合该文种与题干限定（不缺项、不画蛇添足），检查行文口吻是否贴合发稿身份与受众对象、结构是否层次分明。",
+      );
+    } else if (question.questionType === "提出对策") {
+      lines.push(
+        "2. **对策有效性（针对性/可行性/可操作性）与问题与对策一一对应诊断**：核查是否写清主体/手段/落点、问题与对策是否逐一核销（问题简写、对策详写，比例接近 1:2~1:3），严查空泛口号、越权自创或「问题与对策两张皮」。",
       );
     } else if (question.questionType === "综合分析") {
       lines.push(
-        "2. **白鹭 3W「中好坏策」顺序诊断**：检查是否先就近解释本质（中），再按「好→坏→策」依序展开，是否犯了在 How 环节乱编半页对策或 200 字内强行分段的错误。",
+        "2. **综合分析逻辑链诊断（解释/表态—多维展开—收束落点）**：检查是否先精准界定本质或亮明态度，再依据材料辩证展开影响/原因/对比，最后自然收束，避免脱离材料过度发散或强行编造半页对策。",
       );
     } else {
       lines.push(
-        "2. **白鹭就近合并、前置提炼与格式诊断**：评价是否做到就近合并、前置提炼词是否源于首尾/原词（非生造词），以及公文分段五把钥匙或一段话格式是否到位。",
+        "2. **分类归并、前置提炼与形式要求诊断**：评价分类维度是否清晰不交叉、前置概括词是否准确源自材料原意（非生造虚词），以及「一段话」或分条格式要求是否严格落实。",
       );
     }
     if (isGuangdong && question.questionType === "归纳概括") {
@@ -274,13 +299,13 @@ export function buildShenlunAiGradingPrompt(input: {
       );
     } else {
       lines.push(
-        "3. **逐句删冗压字**：指出哪些表述占格子不给分，如何把大白话替换为申论规范词。",
+        "3. **逐句删冗压字**：指出哪些表述占格子不给分，如何把大白话替换为精炼的申论规范词。",
       );
     }
     lines.push(
       style === "upgrade"
-        ? "4. **高分定稿示范**：在保留我原有思路的基础上，输出一版严格不超过字数上限、带前置提炼词且要点全覆盖的高分定稿（附最终字数）。"
-        : "4. **二稿修改清单**：给出 3 条最关键的改稿动作。",
+        ? "4. **高分定稿示范**：在保留我原有思路的基础上，输出一版严格不超过字数上限、要点全覆盖的高分定稿（附实测去空白字数）。"
+        : "4. **二稿修改清单**：给出 3 条最关键、可直接动笔改稿的动作。",
     );
   }
 
@@ -288,17 +313,19 @@ export function buildShenlunAiGradingPrompt(input: {
   const allowedStatuses = question.isEssay
     ? `"strong" | "adequate" | "needs-work"`
     : `"covered" | "partial" | "missed"`;
-  const allowedItemIds = question.isEssay
-    ? question.essayCriteria.map((c) => `${c.criterionId}(${c.label})`)
-    : question.points.map((p) => `${p.pointId}(${p.label})`);
-  const causeGuide = SHENLUN_UNIFIED_ERROR_CAUSES.map(
-    (c) => `${c}:${SHENLUN_ERROR_CAUSE_META[c].shortLabel}`,
-  ).join("、");
+  const targetItems = question.isEssay
+    ? question.essayCriteria.map((c) => ({ id: c.criterionId, label: c.label }))
+    : question.points.map((p) => ({ id: p.pointId, label: p.label }));
+  const allowedItemIds = targetItems.map((it) => `${it.id}(${it.label})`);
+  const scopedCauses = getShenlunErrorCausesForScope(question.isEssay);
+  const causeGuide = scopedCauses
+    .map((c) => `${c}:${SHENLUN_ERROR_CAUSE_META[c].shortLabel}`)
+    .join("、");
 
   lines.push("");
   lines.push("## 五、请在正文批改末尾附带如下结构化 JSON 代码块（便于本机一键入库）");
   lines.push(
-    `说明：先完成上面清晰易读的中文批改，最后单列一个 \`\`\`shenlun-grading-json 代码块；请严格依据答卷内容与采分点独立打分定档，不要参考下方占位结构；status 仅限 ${allowedStatuses}；errorCauses 仅限 [${causeGuide}]。`,
+    `说明：先完成上面清晰易读的中文批改，最后单列一个 \`\`\`shenlun-grading-json 代码块；**items 数组必须完整包含下方全部 ${targetItems.length} 个待评项 ID（不得遗漏，不得自造 ID）**；请严格依据答卷质量独立打分定档；status 仅限 ${allowedStatuses}；errorCauses 仅限 [${causeGuide}]。`,
   );
   if (allowedItemIds.length > 0) {
     lines.push(`待评项 ID 列表：${allowedItemIds.join("；")}`);
@@ -309,22 +336,23 @@ export function buildShenlunAiGradingPrompt(input: {
       {
         estimatedScore: null,
         maxScore: question.maxScore ?? (question.isEssay ? 40 : 20),
-        tier: question.isEssay ? "<按实际质量填写一类/二类上/二类下/三类/四类>" : "<按实际得分填写优秀/良好/合格/待提升>",
+        tier: question.isEssay
+          ? "<按实际质量填写一类/二类上/二类下/三类/四类>"
+          : "<按实际得分填写优秀/良好/合格/待提升>",
         summary: "<一句话概括核心得分点与最大短板>",
-        topActions: ["<优先修改动作1>", "<优先修改动作2>", "<优先修改动作3>"],
-        items: (question.isEssay
-          ? question.essayCriteria.slice(0, 1).map((c) => ({
-              itemId: c.criterionId,
-              status: "<strong|adequate|needs-work>",
-              errorCauses: [],
-              note: "<简要点评>",
-            }))
-          : question.points.slice(0, 1).map((p) => ({
-              itemId: p.pointId,
-              status: "<covered|partial|missed>",
-              errorCauses: [],
-              note: "<简要点评>",
-            }))),
+        topActions: [
+          "<优先修改动作1>",
+          "<优先修改动作2>",
+          "<优先修改动作3>",
+        ],
+        items: targetItems.map((it) => ({
+          itemId: it.id,
+          status: question.isEssay
+            ? "<strong|adequate|needs-work>"
+            : "<covered|partial|missed>",
+          errorCauses: [],
+          note: "<简要点评>",
+        })),
       },
       null,
       2,

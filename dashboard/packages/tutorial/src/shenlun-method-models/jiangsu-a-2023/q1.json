@@ -39,10 +39,21 @@
     "expected": {
       "questionType": "归纳概括",
       "object": "各地方和部门借鉴传统文化智慧赋能现代社会治理的做法与成效",
-      "scopeMaterialIds": ["m1", "m2", "m3", "m4"],
+      "scopeMaterialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
       "answerForm": "one-paragraph",
-      "sentenceRange": [4, 6],
-      "pointCountRange": [6, 6]
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        6,
+        6
+      ]
     },
     "traps": [
       "花大量字数复述清代张英「六尺巷」历史典故或苏轼修苏堤经过，挤占现代治理采分点。",
@@ -237,54 +248,73 @@
     {
       "bucketId": "b-q1-p1",
       "label": "六尺巷化解土地纠纷",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 1 大山村案例：借“六尺巷”劝解互让，化解土地纠纷并建成公共绿地。",
-      "candidateIds": ["c-q1-p1-1", "c-q1-p1-2"],
+      "candidateIds": [
+        "c-q1-p1-1",
+        "c-q1-p1-2"
+      ],
       "order": 1,
       "pointId": "q1-p1"
     },
     {
       "bucketId": "b-q1-p2",
       "label": "和为贵调解室改民风",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 1 小雪街道案例：设“和为贵”调解室，减少邻里纠纷、改善民风。",
-      "candidateIds": ["c-q1-p2-1", "c-q1-p2-2"],
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2"
+      ],
       "order": 2,
       "pointId": "q1-p2"
     },
     {
       "bucketId": "b-q1-p3",
       "label": "河长制治水改善水质",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 2 梅林村案例：落实河长制清淤治污，水质由劣V类升为Ⅲ类。",
-      "candidateIds": ["c-q1-p3-1", "c-q1-p3-2"],
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2"
+      ],
       "order": 3,
       "pointId": "q1-p3"
     },
     {
       "bucketId": "b-q1-p4",
       "label": "儒家生态护象群南返",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 3 Y省案例：贯彻儒家生态理想，保障象群安全南返、促进人象和谐。",
-      "candidateIds": ["c-q1-p4-1", "c-q1-p4-2", "c-q1-p4-3"],
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2",
+        "c-q1-p4-3"
+      ],
       "order": 4,
       "pointId": "q1-p4"
     },
     {
       "bucketId": "b-q1-p5",
       "label": "耕读传统建设书香城",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 4 Z市案例：延续“耕读”传统推广全民阅读，改掉陋习、涵养文明。",
-      "candidateIds": ["c-q1-p5-1", "c-q1-p5-2"],
+      "candidateIds": [
+        "c-q1-p5-1",
+        "c-q1-p5-2"
+      ],
       "order": 5,
       "pointId": "q1-p5"
     },
     {
       "bucketId": "b-q1-p6",
       "label": "天下为公统筹战疫情",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "资料 4 抗疫案例：弘扬“天下为公”自觉，统筹驰援并履行国际援助义务。",
-      "candidateIds": ["c-q1-p6-1", "c-q1-p6-2"],
+      "candidateIds": [
+        "c-q1-p6-1",
+        "c-q1-p6-2"
+      ],
       "order": 6,
       "pointId": "q1-p6"
     }
@@ -294,9 +324,16 @@
       "version": "xiaoma",
       "label": "案例并列直出式（小马哥版）",
       "structure": "不分自然段、不写领域分类词，按资料 1–4 顺序用分号串联 6 个主体：地名+传统文化借鉴+具体做法+治理成效。",
-      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5",
+        "b-q1-p6"
+      ],
       "sentencePattern": "【主体】借鉴/延续【传统智慧】，【具体举措】，【治理成效】；",
-      "wordCount": 236,
+      "wordCount": 215,
       "risk": "主体与案例较多，若单条保留过多细节很容易突破 250 字上限。",
       "bestFor": "适合资料按地名并列排布、考生想稳妥保住全部地名+关键词时使用。"
     },
@@ -304,9 +341,16 @@
       "version": "bailu",
       "label": "四大领域合并式（白鹭版）",
       "structure": "用 1 句极短总起后，按「矛盾化解—生态治理—文明培育—应急动员」四大领域归并 6 个案例，每领域统一提炼传统智慧与成效。",
-      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5",
+        "b-q1-p6"
+      ],
       "sentencePattern": "【领域名称】——借鉴【传统理念】，【合并做法】，成效是【共同成效】；",
-      "wordCount": 228,
+      "wordCount": 223,
       "risk": "高度归并时切忌省略具体抓手（如河长制、调解室、书香城市）而只剩抽象概念。",
       "bestFor": "适合追求高度条理感、需要体现“不同领域”显性呼应题干时使用。"
     }
@@ -423,7 +467,10 @@
   ],
   "checks": {
     "summarySentence": "forbidden",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 45,
     "formRequirement": "一段话；不分段、不加序号，用分号隔开；不超过250字。",
     "waterWords": [

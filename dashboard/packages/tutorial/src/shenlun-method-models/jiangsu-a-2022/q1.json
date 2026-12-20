@@ -34,10 +34,20 @@
     "expected": {
       "questionType": "归纳概括",
       "object": "六类新职业对社会发展起到的积极作用",
-      "scopeMaterialIds": ["m1", "m2", "m3"],
+      "scopeMaterialIds": [
+        "m1",
+        "m2",
+        "m3"
+      ],
       "answerForm": "one-paragraph",
-      "sentenceRange": [4, 6],
-      "pointCountRange": [6, 6]
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        6,
+        6
+      ]
     },
     "traps": [
       "把外卖员小宋进城经过、买毛绒玩具道歉、给骑手送姜茶等个人故事当积极作用去写。",
@@ -222,54 +232,72 @@
     {
       "bucketId": "b-q1-p1",
       "label": "外卖骑手稳供保民生",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "外卖员：便利群众生活、提供基础物资保障、促进城市发展与社会稳定。",
-      "candidateIds": ["c-q1-p1-1", "c-q1-p1-2"],
+      "candidateIds": [
+        "c-q1-p1-1",
+        "c-q1-p1-2"
+      ],
       "order": 1,
       "pointId": "q1-p1"
     },
     {
       "bucketId": "b-q1-p2",
       "label": "网络监督提效增信心",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "网络监督师：在线监督学习作息、高效利用时间、提升效率与信心。",
-      "candidateIds": ["c-q1-p2-1", "c-q1-p2-2"],
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2"
+      ],
       "order": 2,
       "pointId": "q1-p2"
     },
     {
       "bucketId": "b-q1-p3",
       "label": "网上导购促理性消费",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "网上导购师：提供购物建议、引导理性消费、提供平等自由就业模式。",
-      "candidateIds": ["c-q1-p3-1", "c-q1-p3-2"],
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2"
+      ],
       "order": 3,
       "pointId": "q1-p3"
     },
     {
       "bucketId": "b-q1-p4",
       "label": "社群管理助企拓就业",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "社群管理师：维持社群活跃、增强用户粘性，为偏内向群体提供稳定就业。",
-      "candidateIds": ["c-q1-p4-1", "c-q1-p4-2"],
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2"
+      ],
       "order": 4,
       "pointId": "q1-p4"
     },
     {
       "bucketId": "b-q1-p5",
       "label": "制冰师助赛事兴冰雪",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "制冰师：服务冬奥赛事、助推冰雪规划落实、保障场地供给并推动群众运动。",
-      "candidateIds": ["c-q1-p5-1", "c-q1-p5-2"],
+      "candidateIds": [
+        "c-q1-p5-1",
+        "c-q1-p5-2"
+      ],
       "order": 5,
       "pointId": "q1-p5"
     },
     {
       "bucketId": "b-q1-p6",
       "label": "助老员护养老传美德",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "助老员：提供贴心居家养老服务、应对老龄社会、弘扬敬老爱老传统美德。",
-      "candidateIds": ["c-q1-p6-1", "c-q1-p6-2"],
+      "candidateIds": [
+        "c-q1-p6-1",
+        "c-q1-p6-2"
+      ],
       "order": 6,
       "pointId": "q1-p6"
     }
@@ -279,9 +307,16 @@
       "version": "xiaoma",
       "label": "六职业逐一分号式（小马哥版）",
       "structure": "不写总起空帽，按资料 1–3 顺序直列六大新职业名称 + 核心积极作用，分号串联在 250 字一段话内。",
-      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5",
+        "b-q1-p6"
+      ],
       "sentencePattern": "【职业名】【动作+直接效果+社会积极作用】；",
-      "wordCount": 237,
+      "wordCount": 211,
       "risk": "6 个主体挤在 250 字内，每个职业只能保留 3 个左右动宾词组，不可写例证。",
       "bestFor": "适合一材一主题并列明确的材料，得分点核对最直接。"
     },
@@ -289,9 +324,16 @@
       "version": "bailu",
       "label": "三维归类式（白鹭版）",
       "structure": "将 6 个新职业按「便利生活与兜底民生（外卖+助老）/ 引导自律与理性（监督+导购）/ 支撑产业与大局（社群+制冰）」三组归纳。",
-      "bucketOrder": ["b-q1-p1", "b-q1-p6", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5"],
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p6",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5"
+      ],
       "sentencePattern": "一是【维度总词】：【职业A】……；【职业B】……。二是……",
-      "wordCount": 244,
+      "wordCount": 197,
       "risk": "加入“一是/二是/三是”维度词会耗掉约 30 字空间，各职业作用词必须压缩得极精炼。",
       "bestFor": "适合想把同质功能合并、突出更高概括层次的高阶练法。"
     }
@@ -408,7 +450,10 @@
   ],
   "checks": {
     "summarySentence": "forbidden",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 45,
     "formRequirement": "一段话；不分段不加序号；不超过250字。",
     "waterWords": [

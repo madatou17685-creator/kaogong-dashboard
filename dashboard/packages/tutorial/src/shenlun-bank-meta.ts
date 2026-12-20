@@ -42,7 +42,7 @@ export const SHENLUN_BANK_PROVINCE_META = {
     shortLabel: "江苏",
     /** 江苏 A 固定 4 题；缺题只标注，不补造 */
     expectedQuestionIds: ["q1", "q2", "q3", "q4"],
-    defaultPaperId: "jiangsu-a-2026",
+    defaultPaperId: "jiangsu-a-2024",
   },
   "zhejiang-a": {
     examType: "浙江省考",

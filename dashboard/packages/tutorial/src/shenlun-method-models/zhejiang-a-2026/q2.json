@@ -63,36 +63,6 @@
       "note": "开头概况：中国电力形成独特竞争优势。"
     },
     {
-      "candidateId": "c-lead-2",
-      "materialId": "m8",
-      "paragraphId": "m8-p2",
-      "quote": "为全球贡献了中国智慧和中国方案",
-      "role": "meaning",
-      "pointId": "q2-p1",
-      "trap": null,
-      "note": "开头评价：贡献中国智慧和中国方案。"
-    },
-    {
-      "candidateId": "c-lead-3",
-      "materialId": "m8",
-      "paragraphId": "m8-p1",
-      "quote": "为世界各国铺就共同发展繁荣之路",
-      "role": "meaning",
-      "pointId": "q2-p1",
-      "trap": null,
-      "note": "开头背景：为世界各国铺就共同发展繁荣之路。"
-    },
-    {
-      "candidateId": "c-lead-4",
-      "materialId": "m8",
-      "paragraphId": "m8-p2",
-      "quote": "2024年，中国主要电力企业新签境外工程承包项目涉及46个国家和地区",
-      "role": "effect",
-      "pointId": "q2-p1",
-      "trap": null,
-      "note": "开头数据：境外工程承包覆盖 46 个国家和地区。"
-    },
-    {
       "candidateId": "c-lead-5",
       "materialId": "m8",
       "paragraphId": "m8-p2",
@@ -433,16 +403,6 @@
       "note": "结尾：回扣中国电力扬帆出海。"
     },
     {
-      "candidateId": "t-bg-1",
-      "materialId": "m8",
-      "paragraphId": "m8-p1",
-      "quote": "2013年3月，习近平总书记提出构建人类命运共同体理念",
-      "role": "background",
-      "pointId": null,
-      "trap": "background",
-      "note": "理念提出时间是背景，不是电力出海案例。"
-    },
-    {
       "candidateId": "t-data-1",
       "materialId": "m8",
       "paragraphId": "m8-p2",
@@ -501,9 +461,6 @@
       "rationale": "格式层：自拟标题；开头介绍中国电力出海概况并评价；主体四个分论点；结尾收束。",
       "candidateIds": [
         "c-lead-1",
-        "c-lead-2",
-        "c-lead-3",
-        "c-lead-4",
         "c-lead-5",
         "c-lead-6"
       ],

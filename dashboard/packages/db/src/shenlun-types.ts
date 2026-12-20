@@ -2,6 +2,7 @@ import type { DatabaseSync } from "node:sqlite";
 import {
   ANNOTATION_TAG_SET,
   ERROR_CAUSE_SET,
+  SHENLUN_UNIFIED_ERROR_CAUSES,
   type ShenlunAnnotationTag,
   type ShenlunAttemptMode,
   type ShenlunInputMedium,
@@ -114,6 +115,20 @@ export interface ShenlunQuestionProgressSummary {
   reviewedItemCount: number;
   weakItemCount: number;
   errorCauses: ShenlunUnifiedErrorCause[];
+}
+
+export interface ShenlunRevisionGrowthSummary {
+  questionKey: string;
+  firstCharCount: number;
+  latestCharCount: number;
+  charDelta: number;
+  firstCoveredCount: number;
+  firstReviewedCount: number;
+  latestCoveredCount: number;
+  latestReviewedCount: number;
+  firstAiScore: number | null;
+  latestAiScore: number | null;
+  latestAiTier: string | null;
 }
 
 export interface ShenlunErrorArchiveItem {
@@ -496,14 +511,11 @@ export function emptyShenlunErrorCauseCounts(): Record<
   ShenlunUnifiedErrorCause,
   number
 > {
-  return {
-    "audit-drift": 0,
-    "material-miss": 0,
-    "process-as-result": 0,
-    "grouping-weak": 0,
-    "word-overflow": 0,
-    "format-defect": 0,
-  };
+  const counts = {} as Record<ShenlunUnifiedErrorCause, number>;
+  for (const cause of SHENLUN_UNIFIED_ERROR_CAUSES) {
+    counts[cause] = 0;
+  }
+  return counts;
 }
 
 export function emptyShenlunMicroDrillsSummary(): ShenlunMicroDrillsSummary {

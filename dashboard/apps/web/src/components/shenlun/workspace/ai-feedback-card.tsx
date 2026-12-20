@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
+  AlertTriangle,
   Check,
   ClipboardPaste,
   Copy,
@@ -90,12 +91,22 @@ export function AiFeedbackCard({
     setLocalError(null);
   }
 
-  const parsedSaved: ParsedShenlunAiFeedback | null = savedFeedback
-    ? parseShenlunAiFeedback({
-        rawText: savedFeedback.rawText,
-        question,
-      })
-    : null;
+  const parsedSaved: ParsedShenlunAiFeedback | null = useMemo(
+    () =>
+      savedFeedback
+        ? parseShenlunAiFeedback({
+            rawText: savedFeedback.rawText,
+            question,
+          })
+        : null,
+    [question, savedFeedback],
+  );
+
+  const parsedDraftPreview: ParsedShenlunAiFeedback | null = useMemo(() => {
+    const trimmed = rawDraft.trim();
+    if (!pasteOpen || trimmed.length < 12) return null;
+    return parseShenlunAiFeedback({ rawText: trimmed, question });
+  }, [pasteOpen, question, rawDraft]);
 
   const extractOutlineSummary = (): string | null => {
     if (!selectedAttempt.scaffoldJson) return null;
@@ -168,7 +179,7 @@ export function AiFeedbackCard({
       });
   };
 
-  const handleSaveParsed = async () => {
+  const handleSaveParsed = async (autoBackfill: boolean) => {
     const trimmed = rawDraft.trim();
     if (!trimmed) {
       setLocalError("请先粘贴外部 AI 返回的精批全文");
@@ -187,6 +198,22 @@ export function AiFeedbackCard({
       topActions: parsed.topActions,
       parsedJson: parsed.parsedJson,
     });
+    if (res && autoBackfill && parsed.items.length > 0) {
+      const ok = await onBatchBackfillReviews(
+        selectedAttempt.id,
+        parsed.items.map((it) => ({
+          itemKind: it.itemKind,
+          itemId: it.itemId,
+          status: it.status,
+          errorCauses: it.errorCauses,
+          note: it.note,
+        })),
+      );
+      if (ok) {
+        setBackfilledTick(true);
+        window.setTimeout(() => setBackfilledTick(false), 2500);
+      }
+    }
     setSaving(false);
     if (res) {
       setPasteOpen(false);
@@ -310,8 +337,42 @@ export function AiFeedbackCard({
             aria-label="粘贴 AI 批改反馈内容"
             className="w-full rounded-control border border-line-strong bg-surface p-2 text-xs leading-6 text-ink"
           />
-          {localError && <p className="text-2xs text-negative">{localError}</p>}
-          <div className="flex justify-end gap-2">
+          {parsedDraftPreview && (
+            <div
+              role="status"
+              className={cn(
+                "flex items-start gap-1.5 rounded-control border px-2.5 py-1.5 text-[11px]",
+                parsedDraftPreview.hasStructured && !parsedDraftPreview.parseWarning
+                  ? "border-positive/35 bg-positive/10 text-positive"
+                  : "border-warning/40 bg-warning/10 text-warning",
+              )}
+            >
+              {parsedDraftPreview.hasStructured && !parsedDraftPreview.parseWarning ? (
+                <Check className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              ) : (
+                <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              )}
+              <span>
+                {parsedDraftPreview.hasStructured
+                  ? `已识别结构化批改：${
+                      parsedDraftPreview.estimatedScore !== null
+                        ? `估分 ${parsedDraftPreview.estimatedScore}${question.maxScore ? `/${question.maxScore}` : ""} · `
+                        : ""
+                    }${parsedDraftPreview.tier ? `${parsedDraftPreview.tier} · ` : ""}可回填 ${parsedDraftPreview.items.length} 项自评。${
+                      parsedDraftPreview.parseWarning
+                        ? ` ${parsedDraftPreview.parseWarning}`
+                        : ""
+                    }`
+                  : parsedDraftPreview.parseWarning}
+              </span>
+            </div>
+          )}
+          {localError && (
+            <p role="alert" className="text-2xs text-negative">
+              {localError}
+            </p>
+          )}
+          <div className="flex flex-wrap justify-end gap-2">
             <button
               type="button"
               onClick={() => setPasteOpen(false)}
@@ -322,10 +383,22 @@ export function AiFeedbackCard({
             <button
               type="button"
               disabled={saving}
-              onClick={() => void handleSaveParsed()}
+              onClick={() => void handleSaveParsed(false)}
+              className="rounded-control border border-line bg-surface px-3 py-1 text-2xs font-medium text-ink hover:bg-surface-2 disabled:opacity-50"
+            >
+              仅保存批改原文
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => void handleSaveParsed(true)}
               className="riso-pill tap-control bg-riso-butter px-3.5 py-1 text-2xs font-bold text-riso-ink disabled:opacity-50"
             >
-              {saving ? "解析保存中…" : "解析并保存批改档案"}
+              {saving
+                ? "解析保存中…"
+                : parsedDraftPreview && parsedDraftPreview.items.length > 0
+                  ? `保存并一键回填 ${parsedDraftPreview.items.length} 项自评`
+                  : "解析并保存批改档案"}
             </button>
           </div>
         </div>
@@ -380,6 +453,16 @@ export function AiFeedbackCard({
               </button>
             </div>
           </div>
+
+          {parsedSaved?.parseWarning && (
+            <div
+              role="status"
+              className="flex items-start gap-1.5 rounded-control border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-[11px] text-warning"
+            >
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              <span>{parsedSaved.parseWarning}</span>
+            </div>
+          )}
 
           {savedFeedback.summary && (
             <p className="text-xs font-medium leading-6 text-ink">

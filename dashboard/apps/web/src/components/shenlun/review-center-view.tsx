@@ -16,16 +16,19 @@ import {
   StarOff,
 } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
+import { getShenlunErrorCausePrescription } from "@kg/tutorial/shenlun-curriculum";
 import type {
   ShenlunAnnotationRecord,
   ShenlunErrorArchiveItem,
   ShenlunOverviewSnapshot,
+  ShenlunRevisionGrowthSummary,
   ShenlunUnifiedErrorCause,
 } from "@kg/db";
 import {
   SHENLUN_ANNOTATION_TAG_META,
   SHENLUN_ERROR_CAUSE_META,
   formatShenlunDuration,
+  isShenlunShortReviewTitle,
   matchesShenlunTrackFilter,
   shenlunPaperProvinceDisplay,
   type ShenlunTrackFilter,
@@ -40,34 +43,17 @@ import { cn } from "@/lib/cn";
 
 type ReviewTab = "pending" | "revised" | "errors";
 
-export const SHENLUN_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
-  Record<ShenlunUnifiedErrorCause, { label: string; href: string }>
-> = {
-  "audit-drift": {
-    label: "复训第 01 讲 · 审题四要素与字数句数预判",
-    href: "/shenlun/learn/sl-01-audit-elements",
-  },
-  "material-miss": {
-    label: "回练第 02 讲 · 信号词与逻辑速读（采点不漏）",
-    href: "/shenlun/learn/sl-02-reading-signals",
-  },
-  "process-as-result": {
-    label: "复训第 04 讲 · 单一要素概括（防做法充成效）",
-    href: "/shenlun/learn/sl-04-summary-single",
-  },
-  "grouping-weak": {
-    label: "复训第 03 讲 · 规范转化、就近合并与四刀压字",
-    href: "/shenlun/learn/sl-03-refine-compress",
-  },
-  "word-overflow": {
-    label: "去做大白话转规范词极限压字微训",
-    href: "/shenlun/drills?tab=compress",
-  },
-  "format-defect": {
-    label: "复训第 12 讲 · 公文标题三法与四点格式红线",
-    href: "/shenlun/learn/sl-12-gongwen-format",
-  },
+const PENDING_STAGE_PRIORITY: Record<string, number> = {
+  reviewing: 0,
+  "needs-revision": 1,
+  drafting: 2,
 };
+
+function practiceTypeHref(type: string, province: ShenlunTrackFilter): string {
+  const sp = new URLSearchParams({ view: "questions", type });
+  if (province !== "all") sp.set("province", province);
+  return `/shenlun/practice?${sp.toString()}`;
+}
 
 function qHref(
   paperId: string,
@@ -87,6 +73,7 @@ export function ReviewCenterView({
   overview,
   errorItems,
   pointLabelMap = {},
+  growthByQuestion = {},
   starredAnnotations,
   initialPromotedAnnIds = [],
   initialProvince = "all",
@@ -97,6 +84,7 @@ export function ReviewCenterView({
   overview: ShenlunOverviewSnapshot;
   errorItems: readonly ShenlunErrorArchiveItem[];
   pointLabelMap?: Readonly<Record<string, string>>;
+  growthByQuestion?: Readonly<Record<string, ShenlunRevisionGrowthSummary>>;
   starredAnnotations: readonly ShenlunAnnotationRecord[];
   initialPromotedAnnIds?: readonly string[];
   initialProvince?: ShenlunTrackFilter;
@@ -105,6 +93,7 @@ export function ReviewCenterView({
 }) {
   const [tab, setTab] = useState<ReviewTab>(initialTab);
   const [province, setProvince] = useState<ShenlunTrackFilter>(initialProvince);
+  const [showAllErrors, setShowAllErrors] = useState(false);
   const [starredList, setStarredList] = useState<ShenlunAnnotationRecord[]>(
     () => [...starredAnnotations],
   );
@@ -136,7 +125,7 @@ export function ReviewCenterView({
     }
   };
 
-  // 跨题申论能力矩阵统计
+  // 跨题申论能力矩阵统计（含浙江短评专项）
   const typeMatrix = useMemo(() => {
     const types = [
       "归纳概括",
@@ -157,6 +146,18 @@ export function ReviewCenterView({
       ).length;
       return { type: t, total: qs.length, practiced, revised };
     });
+  }, [manifest.questions, overview.questions, province]);
+
+  const shortReviewSummary = useMemo(() => {
+    const qs = manifest.questions.filter(
+      (q) =>
+        isShenlunShortReviewTitle(q.title) &&
+        matchesShenlunTrackFilter(q, province),
+    );
+    const practiced = qs.filter(
+      (q) => (overview.questions[q.questionKey]?.submittedCount ?? 0) > 0,
+    ).length;
+    return { total: qs.length, practiced };
   }, [manifest.questions, overview.questions, province]);
 
   const handleProvinceChange = (next: ShenlunTrackFilter) => {
@@ -180,11 +181,15 @@ export function ReviewCenterView({
             progress.stage === "needs-revision" ||
             progress.stage === "drafting"),
       )
-      .sort(
-        (a, b) =>
+      .sort((a, b) => {
+        const pa = PENDING_STAGE_PRIORITY[a.progress?.stage ?? "drafting"] ?? 9;
+        const pb = PENDING_STAGE_PRIORITY[b.progress?.stage ?? "drafting"] ?? 9;
+        if (pa !== pb) return pa - pb;
+        return (
           (b.progress?.latestUpdatedAt ?? 0) -
-          (a.progress?.latestUpdatedAt ?? 0),
-      );
+          (a.progress?.latestUpdatedAt ?? 0)
+        );
+      });
   }, [manifest.questions, overview.questions, province]);
 
   const revisedArchive = useMemo(() => {
@@ -206,26 +211,37 @@ export function ReviewCenterView({
     });
   }, [errorItems, province, questionByKey]);
 
+  const filteredStarred = useMemo(() => {
+    return starredList.filter((ann) => {
+      const q = questionByKey.get(ann.questionKey);
+      return q ? matchesShenlunTrackFilter(q, province) : true;
+    });
+  }, [province, questionByKey, starredList]);
+
   const errorCauseProfile = useMemo(() => {
-    const counts = new Map<string, number>();
+    const counts = new Map<string, { count: number; essayCount: number }>();
     for (const item of filteredErrors) {
+      const isEssayItem = item.itemKind === "essay_criterion";
       for (const c of item.errorCauses) {
-        counts.set(c, (counts.get(c) ?? 0) + 1);
+        const cur = counts.get(c) ?? { count: 0, essayCount: 0 };
+        cur.count += 1;
+        if (isEssayItem) cur.essayCount += 1;
+        counts.set(c, cur);
       }
     }
     return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 4)
-      .map(([cause, count]) => {
+      .sort((a, b) => b[1].count - a[1].count)
+      .slice(0, 6)
+      .map(([cause, stat]) => {
         const typedCause = cause as ShenlunUnifiedErrorCause;
+        const isEssayDominant = stat.essayCount * 2 >= stat.count;
         return {
           cause,
-          count,
+          count: stat.count,
           label: SHENLUN_ERROR_CAUSE_META[typedCause]?.label ?? cause,
-          prescription: SHENLUN_ERROR_CAUSE_PRESCRIPTIONS[typedCause] ?? {
-            label: "去专项微训场强化",
-            href: "/shenlun/drills",
-          },
+          prescription: getShenlunErrorCausePrescription(cause, {
+            isEssay: isEssayDominant,
+          }),
         };
       });
   }, [filteredErrors]);
@@ -282,7 +298,7 @@ export function ReviewCenterView({
           className="riso-tool tap-control inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
         >
           <Sparkles className="size-3.5 text-mark" aria-hidden />
-          管理我的武器库母版
+          管理我的素材武器库
         </Link>
       }
     >
@@ -305,9 +321,10 @@ export function ReviewCenterView({
 
         <div className="grid gap-2 sm:grid-cols-5">
           {typeMatrix.map((row) => (
-            <div
+            <Link
               key={row.type}
-              className="rounded-control border border-line bg-surface-2/50 px-3 py-2 text-2xs"
+              href={practiceTypeHref(row.type, province)}
+              className="rounded-control border border-line bg-surface-2/50 px-3 py-2 text-2xs transition-colors hover:border-line-strong hover:bg-surface-2"
             >
               <p className="font-semibold text-ink">
                 {row.type === "综合写作" ? "大作文" : row.type}
@@ -316,16 +333,34 @@ export function ReviewCenterView({
                 已写 {row.practiced}/{row.total}
               </p>
               <p className="text-subtle num">二稿精修 {row.revised} 题</p>
-            </div>
+            </Link>
           ))}
         </div>
+
+        {shortReviewSummary.total > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+            <span className="text-subtle">
+              专项子题型 · 浙江新闻短评/微评论已练{" "}
+              <strong className="num text-ink">
+                {shortReviewSummary.practiced}/{shortReviewSummary.total}
+              </strong>{" "}
+              题
+            </span>
+            <Link
+              href={practiceTypeHref("浙江短评", province)}
+              className="font-semibold text-mark hover:underline"
+            >
+              直达浙江短评真题 →
+            </Link>
+          </div>
+        )}
 
         {errorCauseProfile.length > 0 ? (
           <div className="grid gap-2 border-t border-line pt-2.5 sm:grid-cols-2">
             {errorCauseProfile.map((ec) => (
               <div
                 key={ec.cause}
-                className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2 text-2xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2 text-2xs"
               >
                 <div>
                   <span className="font-bold text-negative num">
@@ -333,12 +368,20 @@ export function ReviewCenterView({
                   </span>{" "}
                   <span className="font-semibold text-ink">{ec.label}</span>
                 </div>
-                <Link
-                  href={ec.prescription.href}
-                  className="shrink-0 font-semibold text-mark hover:underline"
-                >
-                  {ec.prescription.label} →
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href={ec.prescription.href}
+                    className="shrink-0 font-semibold text-mark hover:underline"
+                  >
+                    {ec.prescription.label} →
+                  </Link>
+                  <Link
+                    href={ec.prescription.practiceHref}
+                    className="shrink-0 rounded-control border border-line bg-surface-2 px-1.5 py-0.5 text-[11px] text-muted hover:text-ink"
+                  >
+                    {ec.prescription.practiceLabel}
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -370,7 +413,7 @@ export function ReviewCenterView({
               },
               {
                 id: "errors" as const,
-                label: `漏点与星标 (${filteredErrors.length + starredList.length})`,
+                label: `漏点与星标 (${filteredErrors.length + filteredStarred.length})`,
               },
             ] as const
           ).map((item) => (
@@ -397,7 +440,7 @@ export function ReviewCenterView({
           <div className="riso-sheet p-6">
             <EmptyState
               title="当前没有积压的待复盘或草稿"
-              description="做得漂亮！前往真题工坊练一道新题，或回看你的红笔二稿成长档案。"
+              description="做得漂亮！前往真题模考练一道新题，或回看你的红笔二稿成长档案。"
             />
           </div>
         ) : (
@@ -490,51 +533,84 @@ export function ReviewCenterView({
           </div>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
-            {revisedArchive.map(({ q, progress }) => (
-              <article
-                key={q.questionKey}
-                className="riso-sheet flex flex-col justify-between gap-3 p-4"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-2xs">
-                    <span className="num font-mono font-semibold text-ink">
-                      {q.year}{" "}
-                      {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·{" "}
-                      {q.questionType}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 font-semibold text-positive">
-                      <CheckCircle2 className="size-3" aria-hidden />
-                      共 {progress?.submittedCount ?? 0} 稿 · 精修{" "}
-                      {progress?.revisionCount ?? 0} 次
-                    </span>
+            {revisedArchive.map(({ q, progress }) => {
+              const g = growthByQuestion[q.questionKey];
+              const charDeltaLabel =
+                g && g.firstCharCount > 0
+                  ? `${g.firstCharCount} → ${g.latestCharCount} 字（${g.charDelta >= 0 ? "+" : ""}${g.charDelta}）`
+                  : `最新定稿 ${progress?.latestCharCount ?? 0} 字`;
+              const covLift =
+                g && g.firstReviewedCount > 0 && g.latestReviewedCount > 0
+                  ? `命中 ${g.firstCoveredCount}/${g.firstReviewedCount} → ${g.latestCoveredCount}/${g.latestReviewedCount}`
+                  : null;
+              const aiDelta =
+                g && (g.latestAiScore !== null || g.latestAiTier)
+                  ? g.firstAiScore !== null &&
+                    g.latestAiScore !== null &&
+                    g.firstAiScore !== g.latestAiScore
+                    ? `AI 估分 ${g.firstAiScore} → ${g.latestAiScore}${g.latestAiTier ? `（${g.latestAiTier}）` : ""}`
+                    : `${g.latestAiScore !== null ? `AI 估分 ${g.latestAiScore}` : ""}${g.latestAiTier ? ` · ${g.latestAiTier}` : ""}`
+                  : null;
+              return (
+                <article
+                  key={q.questionKey}
+                  className="riso-sheet flex flex-col justify-between gap-3 p-4"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-2xs">
+                      <span className="num font-mono font-semibold text-ink">
+                        {q.year}{" "}
+                        {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·{" "}
+                        {q.questionType}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 font-semibold text-positive">
+                        <CheckCircle2 className="size-3" aria-hidden />
+                        共 {progress?.submittedCount ?? 0} 稿 · 精修{" "}
+                        {progress?.revisionCount ?? 0} 次
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold text-ink">{q.title}</h3>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] num">
+                      <span className="rounded-control border border-line bg-surface-2 px-2 py-0.5 text-ink">
+                        {charDeltaLabel}
+                      </span>
+                      {covLift && (
+                        <span className="rounded-control border border-positive/35 bg-positive/10 px-2 py-0.5 font-medium text-positive">
+                          {covLift}
+                        </span>
+                      )}
+                      {aiDelta && (
+                        <span className="rounded-control border border-line-strong bg-riso-butter/70 px-2 py-0.5 font-semibold text-riso-ink">
+                          {aiDelta}
+                        </span>
+                      )}
+                      {(progress?.latestElapsedSec ?? 0) > 0 && (
+                        <span className="text-subtle">
+                          用时 {formatShenlunDuration(progress!.latestElapsedSec)}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <h3 className="text-sm font-bold text-ink">{q.title}</h3>
-                  <p className="text-2xs text-subtle num">
-                    最新定稿 {progress?.latestCharCount ?? 0} 字
-                    {(progress?.latestElapsedSec ?? 0) > 0
-                      ? ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`
-                      : ""}
-                  </p>
-                </div>
 
-                <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
-                  <Link
-                    href={qHref(q.paperId, q.questionKey, "review", true)}
-                    className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
-                  >
-                    <FileDiff className="size-3.5" aria-hidden />
-                    查看一稿 vs 二稿 Diff
-                  </Link>
-                  <Link
-                    href={qHref(q.paperId, q.questionKey, "revise")}
-                    className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs text-muted hover:text-ink"
-                  >
-                    再磨一稿
-                    <ArrowRight className="size-3" aria-hidden />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
+                    <Link
+                      href={qHref(q.paperId, q.questionKey, "review", true)}
+                      className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                    >
+                      <FileDiff className="size-3.5" aria-hidden />
+                      查看一稿 vs 二稿 Diff
+                    </Link>
+                    <Link
+                      href={qHref(q.paperId, q.questionKey, "revise")}
+                      className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs text-muted hover:text-ink"
+                    >
+                      再磨一稿
+                      <ArrowRight className="size-3" aria-hidden />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )
       ) : null}
@@ -552,7 +628,7 @@ export function ReviewCenterView({
               </p>
             ) : (
               <div className="space-y-2">
-                {filteredErrors.slice(0, 30).map((item) => {
+                {(showAllErrors ? filteredErrors : filteredErrors.slice(0, 20)).map((item) => {
                   const q = questionByKey.get(item.questionKey);
                   const label =
                     pointLabelMap[
@@ -577,6 +653,9 @@ export function ReviewCenterView({
                         ) : null}
                       </div>
                       <p className="mt-1 font-medium text-ink">{label}</p>
+                      {item.note ? (
+                        <p className="mt-1 text-2xs text-muted">{item.note}</p>
+                      ) : null}
                       {item.errorCauses.length > 0 ? (
                         <div className="mt-1.5 flex flex-wrap gap-1">
                           {item.errorCauses.map((c) => (
@@ -592,6 +671,17 @@ export function ReviewCenterView({
                     </div>
                   );
                 })}
+                {filteredErrors.length > 20 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllErrors((v) => !v)}
+                    className="w-full rounded-control border border-line bg-surface px-3 py-1.5 text-2xs font-medium text-muted hover:text-ink"
+                  >
+                    {showAllErrors
+                      ? "收起列表"
+                      : `展开全部 ${filteredErrors.length} 条漏点`}
+                  </button>
+                )}
               </div>
             )}
           </section>
@@ -599,17 +689,19 @@ export function ReviewCenterView({
           <section className="riso-sheet space-y-3 p-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-sm font-bold text-ink">
-                材料星标好句摘录 ({starredList.length})
+                材料星标好句摘录 ({filteredStarred.length})
               </h2>
               <Star className="size-4 text-mark" aria-hidden />
             </div>
-            {starredList.length === 0 ? (
+            {filteredStarred.length === 0 ? (
               <p className="py-6 text-center text-xs text-subtle">
-                读给定资料划词时点击「星标」，高价值规范表达会自动收录在此。
+                {starredList.length > 0
+                  ? "当前筛选省份暂无材料星标好句，切换「全部省份」可查看。"
+                  : "读给定资料划词时点击「星标」，高价值规范表达会自动收录在此。"}
               </p>
             ) : (
               <div className="space-y-2">
-                {starredList.map((ann) => (
+                {filteredStarred.map((ann) => (
                   <div
                     key={ann.id}
                     className="rounded-control border border-line bg-surface-2/60 p-3 text-xs"
@@ -632,12 +724,12 @@ export function ReviewCenterView({
                           {promotedAnnIds.includes(ann.id) ? (
                             <>
                               <Check className="size-3" aria-hidden />
-                              已存入武器库
+                              已存入素材武器库
                             </>
                           ) : (
                             <>
                               <Plus className="size-3" aria-hidden />
-                              存入武器库
+                              存入素材武器库
                             </>
                           )}
                         </button>

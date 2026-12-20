@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  advanceSessionQueue,
+  buildClozeText,
+  computeNextSrsEntry,
+  evaluatePhraseRecall,
   isArsenalCardDue,
+  isArsenalCardMastered,
   nextFlashcardIndexAfterRate,
   sortArsenalFlashcardDeck,
   type ArsenalSrsEntry,
@@ -24,6 +29,29 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
     assert.equal(isArsenalCardDue("a3", srsMap, mastered, now), true);
     assert.equal(isArsenalCardDue("new1", srsMap, mastered, now), true);
     assert.equal(isArsenalCardDue("m1", srsMap, mastered, now), false);
+  });
+
+  it("unifies mastery truth with srsMap without split-brain", () => {
+    const srsMap: Record<string, ArsenalSrsEntry> = {
+      strong: { dueAt: now + 4 * dayMs, intervalDays: 4, level: 2 },
+      hard: { dueAt: now + 2 * dayMs, intervalDays: 2, level: 1 },
+      expired: { dueAt: now - 1000, intervalDays: 4, level: 2 },
+      again: { dueAt: now, intervalDays: 0, level: 0 },
+    };
+    const legacy = new Set<string>(["legacy-only", "again", "hard"]);
+
+    assert.equal(isArsenalCardMastered("strong", srsMap, legacy, now), true);
+    assert.equal(isArsenalCardMastered("hard", srsMap, legacy, now), false);
+    assert.equal(isArsenalCardMastered("expired", srsMap, legacy, now), false);
+    assert.equal(isArsenalCardMastered("again", srsMap, legacy, now), false);
+    assert.equal(isArsenalCardMastered("legacy-only", srsMap, legacy, now), true);
+
+    const g1 = computeNextSrsEntry(undefined, "good", now);
+    assert.equal(g1.intervalDays, 4);
+    assert.equal(g1.level, 2);
+    const g2 = computeNextSrsEntry(g1, "good", now);
+    assert.equal(g2.intervalDays, 8);
+    assert.equal(g2.level, 3);
   });
 
   it("prioritizes due review cards ahead of unseen cards and future cards last", () => {
@@ -49,8 +77,42 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
     ]);
   });
 
+  it("re-queues 'again' cards 2 slots ahead without losing them or looping immediately", () => {
+    assert.deepEqual(
+      advanceSessionQueue(["c1", "c2", "c3", "c4"], "c1", "again", false),
+      ["c2", "c3", "c1", "c4"],
+    );
+    assert.deepEqual(
+      advanceSessionQueue(["c1", "c2"], "c1", "again", false),
+      ["c2", "c1"],
+    );
+    assert.deepEqual(
+      advanceSessionQueue(["c1", "c2", "c3"], "c1", "good", false),
+      ["c2", "c3"],
+    );
+    assert.deepEqual(
+      advanceSessionQueue(["c1", "c2", "c3"], "c1", "good", true),
+      ["c2", "c3", "c1"],
+    );
+  });
+
+  it("never mangles 【...】 placeholders in buildClozeText and scores active phrase recall", () => {
+    const sample = "【首句切入：浓缩材料】推动“两业融合”落地，筑牢【核心主题】根基。";
+    const clozed = buildClozeText(sample);
+    assert.ok(clozed.includes("【首句切入：浓缩材料】"));
+    assert.ok(clozed.includes("【核心主题】"));
+    assert.ok(!clozed.includes("【【"));
+    assert.ok(clozed.includes("“ ____ ”"));
+
+    const evalRes = evaluatePhraseRecall(
+      "打破数据壁垒，实现政务服务一网通办",
+      "打破数据壁垒、推动业务协同，实现政务服务“一网通办”",
+    );
+    assert.ok(evalRes.matchedTokens.length >= 2);
+    assert.ok(evalRes.ratio >= 0.5);
+  });
+
   it("does not skip the next card when rating hard/good removes the current card", () => {
-    // 5 cards in due deck, currently at index 1, rated good -> removed, next card shifts to index 1
     assert.equal(
       nextFlashcardIndexAfterRate({
         currentIndex: 1,
@@ -59,7 +121,6 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
       }),
       1,
     );
-    // Last card in due deck removed -> wraps cleanly to 0
     assert.equal(
       nextFlashcardIndexAfterRate({
         currentIndex: 4,
@@ -68,7 +129,6 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
       }),
       0,
     );
-    // Rated 'again' (stays in deck) -> advances to next card
     assert.equal(
       nextFlashcardIndexAfterRate({
         currentIndex: 1,

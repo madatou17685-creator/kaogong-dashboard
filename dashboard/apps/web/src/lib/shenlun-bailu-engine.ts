@@ -1,5 +1,6 @@
 import type { ShenlunAnnotationTag } from "@kg/db";
 import type { ShenlunWordLimit } from "@kg/tutorial";
+import { resolveShenlunWordLimit } from "./shenlun-small-checks.ts";
 
 export interface BailuRequirementHint {
   keyword: string;
@@ -33,7 +34,8 @@ export function predictBailuAudit(input: {
 }): BailuAuditPrediction {
   const { questionType, isShortReview, prompt, requirements, wordLimit } = input;
   const fullReq = `${prompt} ${requirements.join(" ")}`;
-  const maxChars = wordLimit?.max ?? wordLimit?.min ?? null;
+  const resolvedLimit = resolveShenlunWordLimit(wordLimit);
+  const maxChars = resolvedLimit.target ?? resolvedLimit.max ?? resolvedLimit.min ?? null;
   const estimatedLines = maxChars ? Math.max(1, Math.round(maxChars / 25)) : null;
 
   const isCountermeasure = questionType === "提出对策";
@@ -108,14 +110,21 @@ export function predictBailuAudit(input: {
     });
   }
 
+  const asksProblemAndCountermeasure =
+    /先指出问题|指出.*问题|问题.*对策|存在问题.*(?:对策|建议)|有针对性|面临.*问题|梳理.*问题/u.test(
+      fullReq,
+    );
   const needsProblemSection =
-    isCountermeasure &&
-    (/先指出问题|指出.*问题|问题.*对策|有针对性|面临.*问题|梳理.*问题/u.test(fullReq));
+    (isCountermeasure && asksProblemAndCountermeasure) ||
+    (isOfficialDoc &&
+      asksProblemAndCountermeasure &&
+      /对策|建议/u.test(fullReq));
 
   if (needsProblemSection) {
     requirementHints.push({
       keyword: "先写问题",
-      action: "问题小词罗列（避原因危害），问题:对策 ≈ 1:2 或 1:3，最后做连连看",
+      action:
+        "常规题问题:对策 ≈ 1:2–1:3（问题简写避危害）；广东 Q2 若材料分板块对应，可按板块逐条配对，交卷前连连看核销",
     });
   }
 
@@ -199,7 +208,7 @@ const SIGNAL_RULES: ReadonlyArray<{
   {
     kind: "transition",
     label: "转折",
-    regex: /但是|然而|不过|反之|可是|却|尽管|虽然|事实上|实际上|问题在于/gu,
+    regex: /但是|然而|不过|反之|可是|(?<![冷退忘却])却(?![步])|尽管|虽然|事实上|实际上|问题在于/gu,
   },
   {
     kind: "progression",
@@ -209,12 +218,12 @@ const SIGNAL_RULES: ReadonlyArray<{
   {
     kind: "conclusion",
     label: "结论/观点",
-    regex: /因此|所以|故此|总之|由此可见|综上所述|换言之|这意味着|种种|表示|强调|指出|认为|坦言|介绍|总结道|数据显示|据统计/gu,
+    regex: /因此|所以|故此|总之|由此可见|综上所述|换言之|这意味着|强调|指出|认为|总结道|数据显示|据统计/gu,
   },
   {
     kind: "parallel",
     label: "并列",
-    regex: /同时|另外|此外|一方面|另一方面|不仅如此|与此同时|一是|二是|三是|四是|首先|其次|再次|最后/gu,
+    regex: /同时|另外|此外|一方面|另一方面|不仅如此|与此同时|一是|二是|三是|四是|首先|其次|再次|最后(?!一公里)/gu,
   },
 ];
 

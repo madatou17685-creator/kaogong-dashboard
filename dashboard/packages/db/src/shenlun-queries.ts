@@ -36,6 +36,7 @@ import {
   type ShenlunQuestionStage,
   type ShenlunQuestionWorkspaceData,
   type ShenlunReviewRecord,
+  type ShenlunRevisionGrowthSummary,
   type ShenlunSmallWorkRecord,
 } from "./shenlun-types.ts";
 
@@ -604,6 +605,7 @@ export function listShenlunErrorArchive(
     .prepare(
       `SELECT * FROM shenlun_reviews
        WHERE status IN ('partial', 'missed', 'needs-work')
+          OR (status = 'adequate' AND error_causes_json IS NOT NULL AND error_causes_json != '[]')
        ORDER BY updated_at DESC`,
     )
     .all() as Record<string, unknown>[];
@@ -627,6 +629,111 @@ export function listShenlunErrorArchive(
     });
   }
   return items;
+}
+
+/** 汇总每题首稿 → 最新稿的字数、命中覆盖率与 AI 估分/定档成长变化 */
+export function listShenlunRevisionGrowthMap(
+  db: DatabaseSync,
+): Record<string, ShenlunRevisionGrowthSummary> {
+  if (!hasShenlunTables(db)) return {};
+
+  const attemptRows = db
+    .prepare(
+      `SELECT id, question_key, char_count, COALESCE(submitted_at, updated_at) AS ts
+       FROM shenlun_attempts
+       WHERE mode != 'draft'
+       ORDER BY ts ASC, updated_at ASC`,
+    )
+    .all() as Array<{
+    id: string;
+    question_key: string;
+    char_count: number;
+    ts: number;
+  }>;
+
+  if (attemptRows.length === 0) return {};
+
+  const reviewRows = db
+    .prepare(`SELECT attempt_id, status FROM shenlun_reviews`)
+    .all() as Array<{ attempt_id: string; status: string }>;
+  const reviewStatsByAttempt = new Map<
+    string,
+    { reviewed: number; covered: number }
+  >();
+  for (const row of reviewRows) {
+    const cur = reviewStatsByAttempt.get(row.attempt_id) ?? {
+      reviewed: 0,
+      covered: 0,
+    };
+    cur.reviewed += 1;
+    if (row.status === "covered" || row.status === "strong") {
+      cur.covered += 1;
+    }
+    reviewStatsByAttempt.set(row.attempt_id, cur);
+  }
+
+  const aiByAttempt = new Map<
+    string,
+    { score: number | null; tier: string | null }
+  >();
+  if (hasShenlunAiFeedbackTable(db)) {
+    const aiRows = db
+      .prepare(
+        `SELECT attempt_id, estimated_score, tier FROM shenlun_ai_feedback`,
+      )
+      .all() as Array<{
+      attempt_id: string;
+      estimated_score: number | null;
+      tier: string | null;
+    }>;
+    for (const row of aiRows) {
+      aiByAttempt.set(row.attempt_id, {
+        score:
+          typeof row.estimated_score === "number" ? row.estimated_score : null,
+        tier: typeof row.tier === "string" && row.tier ? row.tier : null,
+      });
+    }
+  }
+
+  const attemptsByQuestion = new Map<string, typeof attemptRows>();
+  for (const row of attemptRows) {
+    const list = attemptsByQuestion.get(row.question_key) ?? [];
+    list.push(row);
+    attemptsByQuestion.set(row.question_key, list);
+  }
+
+  const out: Record<string, ShenlunRevisionGrowthSummary> = {};
+  for (const [questionKey, list] of attemptsByQuestion.entries()) {
+    const first = list[0]!;
+    const latest = list[list.length - 1]!;
+    const firstRev = reviewStatsByAttempt.get(first.id) ?? {
+      reviewed: 0,
+      covered: 0,
+    };
+    const latestRev = reviewStatsByAttempt.get(latest.id) ?? {
+      reviewed: 0,
+      covered: 0,
+    };
+    const firstAi = aiByAttempt.get(first.id);
+    const latestAi = aiByAttempt.get(latest.id);
+    const latestChar = Number(latest.char_count ?? 0);
+    const firstChar = Number(first.char_count ?? 0);
+
+    out[questionKey] = {
+      questionKey,
+      firstCharCount: firstChar,
+      latestCharCount: latestChar,
+      charDelta: latestChar - firstChar,
+      firstCoveredCount: firstRev.covered,
+      firstReviewedCount: firstRev.reviewed,
+      latestCoveredCount: latestRev.covered,
+      latestReviewedCount: latestRev.reviewed,
+      firstAiScore: firstAi?.score ?? null,
+      latestAiScore: latestAi?.score ?? null,
+      latestAiTier: latestAi?.tier ?? firstAi?.tier ?? null,
+    };
+  }
+  return out;
 }
 
 export function getShenlunPref(db: DatabaseSync, key: string): unknown {

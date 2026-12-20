@@ -272,7 +272,7 @@
     {
       "bucketId": "b-q2-p4",
       "label": "农民观念制约",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "合扣茶农及各产业农民年长、受教育低、重经验不愿用智能设备，配培训与效益引导。",
       "candidateIds": [
         "c-q2-p4-1",
@@ -284,7 +284,7 @@
     {
       "bucketId": "b-q2-p5",
       "label": "南药标准与人才",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "整合 20 余种南药缺标准及国标、研究力弱与提取炮制人才难招，配政企学共建国标与引育才。",
       "candidateIds": [
         "c-q2-p5-1",
@@ -512,7 +512,7 @@
   ],
   "nextQuestions": [
     "guangdong-xianzhen-2024/q2",
-    "guangdong-xianzhen-2026/q2",
-    "guangdong-shishi-2025/q2"
+    "jiangsu-a-2024/q3",
+    "zhejiang-a-2025/q1"
   ]
 }

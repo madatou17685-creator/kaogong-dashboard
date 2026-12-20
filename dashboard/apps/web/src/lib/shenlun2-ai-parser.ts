@@ -201,14 +201,19 @@ export function parseShenlunAiFeedback(input: {
       const status = normalizeStatus(rec.status, question.isEssay);
       if (!status) continue;
       seenIds.add(def.itemId);
-      const isWeak =
-        status === "partial" || status === "missed" || status === "needs-work";
+      const isWeakOrEssayAdequate =
+        status === "partial" ||
+        status === "missed" ||
+        status === "needs-work" ||
+        (question.isEssay && status === "adequate");
       items.push({
         itemKind: def.itemKind,
         itemId: def.itemId,
         label: def.label,
         status,
-        errorCauses: isWeak ? normalizeCauses(rec.errorCauses) : [],
+        errorCauses: isWeakOrEssayAdequate
+          ? normalizeCauses(rec.errorCauses)
+          : [],
         note:
           typeof rec.note === "string" && rec.note.trim().length > 0
             ? rec.note.trim().slice(0, 240)
@@ -216,6 +221,11 @@ export function parseShenlunAiFeedback(input: {
       });
     }
   }
+
+  const partialWarning =
+    targetDefs.length > 0 && items.length < targetDefs.length
+      ? `结构化 JSON 仅覆盖 ${items.length}/${targetDefs.length} 项（其余 ${targetDefs.length - items.length} 项未返回，回填后请在自评清单手动补标）。`
+      : null;
 
   return {
     hasStructured: true,
@@ -232,6 +242,6 @@ export function parseShenlunAiFeedback(input: {
       topActions,
       items,
     }),
-    parseWarning: null,
+    parseWarning: partialWarning,
   };
 }

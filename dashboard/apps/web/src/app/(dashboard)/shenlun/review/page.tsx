@@ -6,6 +6,8 @@ import {
   getShenlunOverviewSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
+  listShenlunRevisionGrowthMap,
+  type ShenlunRevisionGrowthSummary,
 } from "@kg/db";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
@@ -60,27 +62,34 @@ export default async function ShenlunReviewRoute({
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
-  const { overview, errorItems, starredAnnotations, initialPromotedAnnIds } =
-    withLearningReader(
-      (db) => {
-        const essaySnap = getShenlunEssayStudioSnapshot(db);
-        const promotedIds = essaySnap.assets
-          .filter((a) => a.id.startsWith("ann-"))
-          .map((a) => a.id.slice(4));
-        return {
-          overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
-          errorItems: listShenlunErrorArchive(db),
-          starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
-          initialPromotedAnnIds: promotedIds,
-        };
-      },
-      {
-        overview: emptyShenlunOverviewSnapshot(),
-        errorItems: [],
-        starredAnnotations: [],
-        initialPromotedAnnIds: [] as string[],
-      },
-    );
+  const {
+    overview,
+    errorItems,
+    starredAnnotations,
+    initialPromotedAnnIds,
+    growthByQuestion,
+  } = withLearningReader(
+    (db) => {
+      const essaySnap = getShenlunEssayStudioSnapshot(db);
+      const promotedIds = essaySnap.assets
+        .filter((a) => a.id.startsWith("ann-"))
+        .map((a) => a.id.slice(4));
+      return {
+        overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
+        errorItems: listShenlunErrorArchive(db),
+        starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
+        initialPromotedAnnIds: promotedIds,
+        growthByQuestion: listShenlunRevisionGrowthMap(db),
+      };
+    },
+    {
+      overview: emptyShenlunOverviewSnapshot(),
+      errorItems: [],
+      starredAnnotations: [],
+      initialPromotedAnnIds: [] as string[],
+      growthByQuestion: {} as Record<string, ShenlunRevisionGrowthSummary>,
+    },
+  );
 
   const pointLabelMap: Record<string, string> = {};
   const distinctKeys = [...new Set(errorItems.map((item) => item.questionKey))];
@@ -118,6 +127,7 @@ export default async function ShenlunReviewRoute({
       overview={overview}
       errorItems={errorItems}
       pointLabelMap={pointLabelMap}
+      growthByQuestion={growthByQuestion}
       starredAnnotations={starredAnnotations}
       initialPromotedAnnIds={initialPromotedAnnIds}
       initialProvince={initialProvince}

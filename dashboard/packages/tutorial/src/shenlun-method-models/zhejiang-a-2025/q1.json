@@ -7,23 +7,33 @@
     "chunks": [
       {
         "text": "《J县晚报》拟编辑一期《以旧换新，我来献策》专版",
-        "role": "scope",
+        "role": "requirement",
         "note": "场景是报纸专版约稿，标题要贴「以旧换新，我来献策」，不是正式公文。"
       },
       {
         "text": "，社区干部小赵参与了“居民家庭耐用品以旧换新专题调研”工作，被约稿",
         "role": "noun",
-        "note": "身份是小赵，素材来自专题调研；正文要先交代调研发现的问题。"
+        "note": "身份是参与调研的社区干部小赵，既要接地气反映群众痛点，又要给出可落地的对策。"
       },
       {
-        "text": "。假如你是小赵，根据资料2、3，完成这篇约稿",
+        "text": "。假如你是小赵，",
+        "role": "requirement",
+        "note": "用基层调研参与者第一人称/实务口吻成文，不写红头落款。"
+      },
+      {
+        "text": "根据资料2、3，",
+        "role": "scope",
+        "note": "材料范围锁定资料 2 与资料 3。"
+      },
+      {
+        "text": "完成这篇约稿",
         "role": "verb",
-        "note": "动词是「完成约稿」：应用文写作，要标题、正文、分条对策、结尾。"
+        "note": "按「标题＋调研背景问题＋分条对策＋结尾呼应」完成约稿。"
       },
       {
         "text": "。（20分）",
         "role": "score",
-        "note": "20 分、不超过 350 字；按 7 个采分点准备。"
+        "note": "20 分、500 字左右，问题与建议须一一闭环。"
       }
     ],
     "expected": {
@@ -81,16 +91,6 @@
       "pointId": "q1-p2",
       "trap": null,
       "note": "宣传渠道：线上平台设「以旧换新」专区。"
-    },
-    {
-      "candidateId": "c-promo-4",
-      "materialId": "m2",
-      "paragraphId": "m2-p3",
-      "quote": "以“真金白银”的补贴和折扣为主要卖点",
-      "role": "measure",
-      "pointId": "q1-p2",
-      "trap": null,
-      "note": "宣传内容：把补贴和折扣作为卖点讲清楚。"
     },
     {
       "candidateId": "c-product-1",
@@ -336,13 +336,12 @@
     {
       "bucketId": "b-promo",
       "label": "宣传推广",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "针对知晓度低，多渠道说明补贴力度和参与方式。",
       "candidateIds": [
         "c-promo-1",
         "c-promo-2",
-        "c-promo-3",
-        "c-promo-4"
+        "c-promo-3"
       ],
       "order": 2,
       "pointId": "q1-p2"
@@ -350,7 +349,7 @@
     {
       "bucketId": "b-product",
       "label": "更新产品",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "针对老款多、买不到心仪新款，提供款式新、功能好的新品。",
       "candidateIds": [
         "c-product-1",
@@ -365,7 +364,7 @@
     {
       "bucketId": "b-subsidy",
       "label": "提高补贴",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "针对补贴力度小、门槛高，提升折扣比例、降低参与门槛。",
       "candidateIds": [
         "c-subsidy-1",
@@ -379,7 +378,7 @@
     {
       "bucketId": "b-service",
       "label": "优化流程",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "让购物、补贴发放、回收款项一站式完成，配送上门。",
       "candidateIds": [
         "c-service-1",
@@ -406,7 +405,7 @@
     {
       "bucketId": "b-ending",
       "label": "促消费惠民生",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "结尾回扣：促消费、惠民生，生活品质提升与结构优化双赢。",
       "candidateIds": [
         "c-end-1",

@@ -52,6 +52,7 @@ const VALID_PREF_KEYS = new Set<string>([
   "arsenal_mastered",
   "arsenal_srs",
   "drills_done",
+  "drills_essay_outlines",
 ]);
 
 function isValidStatusForKind(
@@ -438,8 +439,11 @@ export function handleShenlunAction(
     ) {
       return badRequest(`${key} 必须为数组`);
     }
-    if (key === "arsenal_srs" && !isRecord(body.value)) {
-      return badRequest("arsenal_srs 必须为对象映射");
+    if (
+      (key === "arsenal_srs" || key === "drills_essay_outlines") &&
+      !isRecord(body.value)
+    ) {
+      return badRequest(`${key} 必须为对象映射`);
     }
     withLearningWriter((db) => setShenlunPref(db, key, body.value));
     return Response.json({ ok: true }, { headers: NO_STORE });

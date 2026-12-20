@@ -34,10 +34,18 @@
     "expected": {
       "questionType": "公文写作",
       "object": "面向W市新业态群体（快递员/外卖员/网约车司机）的工会招新宣传单",
-      "scopeMaterialIds": ["m6"],
+      "scopeMaterialIds": [
+        "m6"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [5, 7],
-      "pointCountRange": [6, 6]
+      "sentenceRange": [
+        5,
+        7
+      ],
+      "pointCountRange": [
+        6,
+        6
+      ]
     },
     "traps": [
       "把“许多新就业人员对工会职能不了解、发展会员遇挑战”当内部汇报问题写给职工看，宣传单只需讲清好处和痛点关切。",
@@ -201,45 +209,60 @@
     {
       "bucketId": "b-q3-p2",
       "label": "缘由目的引共鸣",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "交代新业态人群破百万、维权难痛点，亮明工会送温暖、增归属感初衷。",
-      "candidateIds": ["c-q3-p2-1", "c-q3-p2-2"],
+      "candidateIds": [
+        "c-q3-p2-1",
+        "c-q3-p2-2"
+      ],
       "order": 2,
       "pointId": "q3-p2"
     },
     {
       "bucketId": "b-q3-p3",
       "label": "物资关怀与体检",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "送围脖手套御寒、8000 免费体检名额与进站义诊、科普健康知识。",
-      "candidateIds": ["c-q3-p3-1", "c-q3-p3-2"],
+      "candidateIds": [
+        "c-q3-p3-1",
+        "c-q3-p3-2"
+      ],
       "order": 3,
       "pointId": "q3-p3"
     },
     {
       "bucketId": "b-q3-p4",
       "label": "五十五家暖心驿站",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "55 家驿站供喝水、歇脚、充电，破解用房紧张与进小区难。",
-      "candidateIds": ["c-q3-p4-1", "c-q3-p4-2"],
+      "candidateIds": [
+        "c-q3-p4-1",
+        "c-q3-p4-2"
+      ],
       "order": 4,
       "pointId": "q3-p4"
     },
     {
       "bucketId": "b-q3-p5",
       "label": "培训与廿四时维权",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "常态化安全/技能/政策培训 + 24 小时心理和法律咨询平台。",
-      "candidateIds": ["c-q3-p5-1", "c-q3-p5-2"],
+      "candidateIds": [
+        "c-q3-p5-1",
+        "c-q3-p5-2"
+      ],
       "order": 5,
       "pointId": "q3-p5"
     },
     {
       "bucketId": "b-q3-p6",
       "label": "下载暖心工惠入会",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "给出明确操作：下载注册「暖心工惠 APP」在线申请入会 + 热烈号召。",
-      "candidateIds": ["c-q3-p6-1", "c-q3-p6-2"],
+      "candidateIds": [
+        "c-q3-p6-1",
+        "c-q3-p6-2"
+      ],
       "order": 6,
       "pointId": "q3-p6"
     }
@@ -249,9 +272,16 @@
       "version": "xiaoma",
       "label": "五大权益清单式（小马哥版）",
       "structure": "亲切主标题 + 称呼与背景关切 + 「一、暖心物资 二、健康服务 三、歇脚驿站 四、成长支持 五、权益保障」 + APP 入会指引 + 落款日期。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5",
+        "b-q3-p6"
+      ],
       "sentencePattern": "一、暖心物资：……；三、歇脚驿站：全市 55 家……；入会很简单：下载并注册……",
-      "wordCount": 335,
+      "wordCount": 357,
       "risk": "条目数达 5 条时每条须控制在 1 句话内，避免写成繁琐公文报告。",
       "bestFor": "适合宣传单既要条目清晰、又要一眼看全全部惠民福利数字的场景。"
     },
@@ -259,9 +289,16 @@
       "version": "bailu",
       "label": "痛点设问+四包揽式（白鹭版）",
       "structure": "先用 3 个贴身痛点设问拉近新业态工友距离 → 「暖心包 / 避风港 / 成长路 / 连心线」四大板块承接全部服务 → 一步 APP 入会号召 + 落款。",
-      "bucketOrder": ["b-q3-p1", "b-q3-p2", "b-q3-p3", "b-q3-p4", "b-q3-p5", "b-q3-p6"],
+      "bucketOrder": [
+        "b-q3-p1",
+        "b-q3-p2",
+        "b-q3-p3",
+        "b-q3-p4",
+        "b-q3-p5",
+        "b-q3-p6"
+      ],
       "sentencePattern": "这里有一份“暖心包”：……；这里有一个“避风港”：……；入会只需一步：……",
-      "wordCount": 318,
+      "wordCount": 351,
       "risk": "修辞抓手生动的同时不可漏掉 8000 名额、55 家驿站、24 小时咨询与 APP 名称等硬指标。",
       "bestFor": "适合强调题干「有吸引力、操作性强」要求的对外招生/招新宣传单。"
     }
@@ -378,7 +415,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "宣传单：350字左右，必须有吸引人标题、新业态工友称呼、分条服务清单、APP 入会指引与落款。",
     "waterWords": [
@@ -397,25 +437,43 @@
     "formatChecklist": [
       {
         "label": "标题",
-        "keywords": ["工会", "入会", "纳新", "温暖"],
+        "keywords": [
+          "工会",
+          "入会",
+          "纳新",
+          "温暖"
+        ],
         "required": true,
         "note": "宣传单标题建议有号召力，不要干写「关于……的通知」。"
       },
       {
         "label": "工友称谓",
-        "keywords": ["工友", "朋友", "骑手", "快递", "司机"],
+        "keywords": [
+          "工友",
+          "朋友",
+          "骑手",
+          "快递",
+          "司机"
+        ],
         "required": true,
         "note": "顶格面向快递员/外卖员/网约车司机等新业态工友问候。"
       },
       {
         "label": "核心权益数据与APP",
-        "keywords": ["55", "24小时", "暖心工惠"],
+        "keywords": [
+          "55",
+          "24小时",
+          "暖心工惠"
+        ],
         "required": true,
         "note": "55 家驿站、24 小时咨询与「暖心工惠APP」操作指引不可遗漏。"
       },
       {
         "label": "落款",
-        "keywords": ["W市总工会", "总工会"],
+        "keywords": [
+          "W市总工会",
+          "总工会"
+        ],
         "required": true,
         "note": "右下角须写发文单位「W市总工会」及日期。"
       }

@@ -39,10 +39,18 @@
     "expected": {
       "questionType": "综合分析",
       "object": "如何让“流量经济”健康发展（效果不一的经验与教训）",
-      "scopeMaterialIds": ["m5"],
+      "scopeMaterialIds": [
+        "m5"
+      ],
       "answerForm": "free",
-      "sentenceRange": [4, 8],
-      "pointCountRange": [3, 4]
+      "sentenceRange": [
+        4,
+        8
+      ],
+      "pointCountRange": [
+        3,
+        4
+      ]
     },
     "traps": [
       "把 B/Z/H 三城故事从头到尾复述一遍，没有回答“如何健康发展”。",
@@ -290,7 +298,10 @@
       "label": "总论：流量有冷热",
       "labelSource": "derived",
       "rationale": "先用一句判断把“效果不一”说清：流量能带来人气，但不等于长久效益；这是综合分析的总括/阐释句。",
-      "candidateIds": ["c-q2-total-1", "c-q2-total-2"],
+      "candidateIds": [
+        "c-q2-total-1",
+        "c-q2-total-2"
+      ],
       "order": 1,
       "pointId": "q2-p1"
     },
@@ -299,25 +310,40 @@
       "label": "B 城：独特资源 + 持续创意",
       "labelSource": "derived",
       "rationale": "B 城是正面经验：立足冰雪资源，持续创意、及时整改、号召市民配合，把流量接住。",
-      "candidateIds": ["c-b-1", "c-b-2", "c-b-3", "c-b-4"],
+      "candidateIds": [
+        "c-b-1",
+        "c-b-2",
+        "c-b-3",
+        "c-b-4"
+      ],
       "order": 2,
       "pointId": "q2-p2"
     },
     {
       "bucketId": "b-q2-z",
       "label": "Z 城：丰富消费形式",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "Z 城既有创意爆品与高效执行，也有消费形式单一、同质化的教训；落点是丰富业态、延伸产业链。",
-      "candidateIds": ["c-z-1", "c-z-2", "c-z-3"],
+      "candidateIds": [
+        "c-z-1",
+        "c-z-2",
+        "c-z-3"
+      ],
       "order": 3,
       "pointId": "q2-p3"
     },
     {
       "bucketId": "b-q2-h",
       "label": "H 城：兼顾居民生活",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "H 城快速反应值得肯定，但缺规划、扰居民，热度只持续 12 天；落点是合理规划、统筹游客与居民。",
-      "candidateIds": ["c-h-1", "c-h-2", "c-h-3", "c-h-4", "c-h-5"],
+      "candidateIds": [
+        "c-h-1",
+        "c-h-2",
+        "c-h-3",
+        "c-h-4",
+        "c-h-5"
+      ],
       "order": 4,
       "pointId": "q2-p4"
     }
@@ -327,9 +353,14 @@
       "version": "xiaoma",
       "label": "小马哥结构（四条并列）",
       "structure": "开头一句总括；四条并列：立足特色引流量 / 培育业态接流量 / 提升治理稳流量 / 真诚服务留流量；结尾一句收束。",
-      "bucketOrder": ["b-q2-total", "b-q2-b", "b-q2-z", "b-q2-h"],
+      "bucketOrder": [
+        "b-q2-total",
+        "b-q2-b",
+        "b-q2-z",
+        "b-q2-h"
+      ],
       "sentencePattern": "流量经济是……。一、立足特色引流量：B城……。二、培育业态接流量：Z城……。三、提升治理稳流量：H城……。四、真诚服务留流量：……。",
-      "wordCount": 300,
+      "wordCount": 282,
       "risk": "四条对策并列，容易写成口号，缺“为什么”的分析；每一条都要带材料事实。",
       "bestFor": "要点容易漏、需要固定四层结构把 B/Z/H 三城都收住时。"
     },
@@ -337,9 +368,14 @@
       "version": "bailu",
       "label": "白鹭结构（三层递进）",
       "structure": "引得来—接得住—留得下：创意决定“引得来”（B/Z），产业决定“接得住”（Z），治理/服务决定“留得下”（H/B）；最后收束到“流量变留量”。",
-      "bucketOrder": ["b-q2-total", "b-q2-b", "b-q2-z", "b-q2-h"],
+      "bucketOrder": [
+        "b-q2-total",
+        "b-q2-b",
+        "b-q2-z",
+        "b-q2-h"
+      ],
       "sentencePattern": "流量经济是……。创意决定流量能否“引得来”：B城……，Z城……。产业决定流量能否“接得住”：Z城……。治理决定流量能否“留得下”：H城……，B城……。创意、产业、治理协同发力，流量方能变“留量”。",
-      "wordCount": 300,
+      "wordCount": 282,
       "risk": "三层递进会把同一城市的做法拆到两层；题干没有明确层次时不要硬套。",
       "bestFor": "要点齐但答案平铺直叙，需要提升结构层次时。"
     }
@@ -408,7 +444,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 60,
     "formRequirement": "300字左右；总论—分层—收束；可一段或分条。",
     "waterWords": [

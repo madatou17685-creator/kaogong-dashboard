@@ -851,7 +851,7 @@ function validateShenlunPaper(paper: ShenlunPaper): string[] {
         fail(errors, `${pointPath}.pointId`, `全卷重复：${point.pointId}`);
       }
       pointIds.add(point.pointId);
-      if (point.materialEvidence.length === 0) {
+      if (point.materialEvidence.length === 0 && !point.label.startsWith("格式")) {
         fail(errors, `${pointPath}.materialEvidence`, "至少需要 1 条材料证据");
       }
       for (const [evidenceIndex, evidence] of point.materialEvidence.entries()) {

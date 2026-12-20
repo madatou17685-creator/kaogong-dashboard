@@ -210,7 +210,7 @@
     {
       "bucketId": "b-q2-p1",
       "label": "供需对接脱节",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "合并叶研究员、王经理与苗博士所指需求脱节，对策直采科技特派员入企与按需定题。",
       "candidateIds": [
         "c-q2-p1-1",
@@ -258,7 +258,7 @@
     {
       "bucketId": "b-q2-p5",
       "label": "政策落地不畅",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "紧扣高校院所未出台实施办法，配督促出台细则、宣传解读、创新联合体与交易平台。",
       "candidateIds": [
         "c-q2-p5-1",
@@ -454,8 +454,8 @@
     "超过 300 字截断第 5 条李处长的政策落地措施。"
   ],
   "nextQuestions": [
-    "guangdong-shishi-2024/q2",
     "guangdong-shishi-2026/q2",
-    "guangdong-xianzhen-2025/q2"
+    "guangdong-shishi-2024/q2",
+    "guangdong-xianzhen-2026/q2"
   ]
 }

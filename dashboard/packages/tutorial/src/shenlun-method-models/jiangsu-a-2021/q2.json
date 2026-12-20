@@ -29,10 +29,19 @@
     "expected": {
       "questionType": "综合分析",
       "object": "精细为民的真“绣花功夫”与重形式应付检查的假“绣花功夫”的比较分析",
-      "scopeMaterialIds": ["m3", "m4"],
+      "scopeMaterialIds": [
+        "m3",
+        "m4"
+      ],
       "answerForm": "bullets",
-      "sentenceRange": [4, 6],
-      "pointCountRange": [5, 5]
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        5
+      ]
     },
     "traps": [
       "把题目答成两段材料概括——第一段抄资料 3 案例，第二段抄资料 4 案例，完全没有「比较维度」（出发点/方式/效果）。",
@@ -186,18 +195,24 @@
     {
       "bucketId": "b-q2-p1",
       "label": "真功夫精细为民治理",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "定性第一种：聚焦民生细处创新，依靠二维码与点位长实现精细为民治理。",
-      "candidateIds": ["c-q2-p1-1", "c-q2-p1-2"],
+      "candidateIds": [
+        "c-q2-p1-1",
+        "c-q2-p1-2"
+      ],
       "order": 1,
       "pointId": "q2-p1"
     },
     {
       "bucketId": "b-q2-p2",
       "label": "假功夫虚活应付检查",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "定性第二种：政绩观偏差，为过考核和造政绩在形式上做文章。",
-      "candidateIds": ["c-q2-p2-1", "c-q2-p2-2"],
+      "candidateIds": [
+        "c-q2-p2-1",
+        "c-q2-p2-2"
+      ],
       "order": 2,
       "pointId": "q2-p2"
     },
@@ -206,7 +221,10 @@
       "label": "出发点为民vs迎检",
       "labelSource": "derived",
       "rationale": "对比第一维：前者破解基层难题满足群众需要，后者只图过关和摆政绩。",
-      "candidateIds": ["c-q2-p3-1", "c-q2-p3-2"],
+      "candidateIds": [
+        "c-q2-p3-1",
+        "c-q2-p3-2"
+      ],
       "order": 3,
       "pointId": "q2-p3"
     },
@@ -215,16 +233,22 @@
       "label": "方式求精vs形式作假",
       "labelSource": "derived",
       "rationale": "对比第二维：前者信息化+责任制精准治理，后者改口径+重复签约+演迎检。",
-      "candidateIds": ["c-q2-p4-1", "c-q2-p4-2"],
+      "candidateIds": [
+        "c-q2-p4-1",
+        "c-q2-p4-2"
+      ],
       "order": 4,
       "pointId": "q2-p4"
     },
     {
       "bucketId": "b-q2-p5",
       "label": "效果增效vs添乱耗资",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "对比第三维：前者省经费提效增幸福，后者扰企耗干浪费财政、失信群众；褒前戒后。",
-      "candidateIds": ["c-q2-p5-1", "c-q2-p5-2"],
+      "candidateIds": [
+        "c-q2-p5-1",
+        "c-q2-p5-2"
+      ],
       "order": 5,
       "pointId": "q2-p5"
     }
@@ -234,9 +258,15 @@
       "version": "xiaoma",
       "label": "双定义 + 三维度直接对位式（小马哥版）",
       "structure": "先用两句话对比定义两种“绣花功夫” → 分「1.出发点不同 / 2.方式不同 / 3.效果不同」每条内置“前者……；后者……”对比 → 结尾一句肯定前者纠治后者。",
-      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
       "sentencePattern": "【维度】不同：前者【微实招/成效】；后者【形式主义表现/后果】。",
-      "wordCount": 265,
+      "wordCount": 231,
       "risk": "容易把例子写得像总结报道，切记只用 4–6 字词核带出示例（如“二维码公示牌”“重复签约”）。",
       "bestFor": "适合典型「比较分析」题目，结构整齐、得分率最稳定。"
     },
@@ -244,9 +274,15 @@
       "version": "bailu",
       "label": "总括对照卡点式（白鹭版）",
       "structure": "先破题「形似而神异」→ 按「出发点—方式—成效」三段并置对比（融入具体关键词）→ 点明真伪功夫边界与态度结论。",
-      "bucketOrder": ["b-q2-p1", "b-q2-p2", "b-q2-p3", "b-q2-p4", "b-q2-p5"],
+      "bucketOrder": [
+        "b-q2-p1",
+        "b-q2-p2",
+        "b-q2-p3",
+        "b-q2-p4",
+        "b-q2-p5"
+      ],
       "sentencePattern": "【维度】——前者【四字概括】……；后者【四字概括】……。可见……",
-      "wordCount": 258,
+      "wordCount": 226,
       "risk": "需注意同时包含“前者/后者定性”与“结尾明确态度表态”，不要只比较不作判断。",
       "bestFor": "适合字数偏紧的 250 字比较分析，对比张力鲜明。"
     }
@@ -345,7 +381,10 @@
   ],
   "checks": {
     "summarySentence": "required",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "比较分析：先界定两种绣花功夫性质，再按「出发点/方式/效果」分条对比，结尾明确褒贬态度；250字左右。",
     "waterWords": [

@@ -20,11 +20,13 @@ import type {
   MethodEssayAnatomyBlock,
   MethodGongwenMatrixBlock,
   MethodMaterialAnatomyBlock,
+  MethodMicroPracticeBlock,
 } from "@kg/tutorial/shenlun-method";
-import type {
-  ShenlunLesson,
-  ShenlunTeachBlock,
-  ShenlunTriggerCard,
+import {
+  getLessonMicroPractices,
+  type ShenlunLesson,
+  type ShenlunTeachBlock,
+  type ShenlunTriggerCard,
 } from "@kg/tutorial/shenlun-curriculum";
 import { cn } from "@/lib/cn";
 
@@ -813,11 +815,158 @@ function TeachBlockItem({ block }: { block: ShenlunTeachBlock }) {
   }
 }
 
+function MicroPracticeQuizCard({
+  block,
+}: {
+  block: MethodMicroPracticeBlock;
+}) {
+  const [selected, setSelected] = useState<string[]>([]);
+  const [revealed, setRevealed] = useState(false);
+
+  const toggleOption = (key: string) => {
+    if (revealed) return;
+    if (block.mode === "single") {
+      setSelected([key]);
+      setRevealed(true);
+    } else {
+      setSelected((cur) =>
+        cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key],
+      );
+    }
+  };
+
+  const answerSet = new Set(block.answers);
+  const isCorrect =
+    revealed &&
+    selected.length === block.answers.length &&
+    selected.every((k) => answerSet.has(k));
+
+  return (
+    <article className="riso-sheet space-y-3 border-line-strong/40 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+            {block.badge} · {block.mode === "multiple" ? "多选判别" : "单选快测"}
+          </span>
+          <h4 className="font-display text-sm font-bold text-ink">
+            {block.title}
+          </h4>
+        </div>
+        {revealed ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSelected([]);
+              setRevealed(false);
+            }}
+            className="text-2xs font-medium text-muted hover:text-ink"
+          >
+            重做一题
+          </button>
+        ) : null}
+      </div>
+
+      {block.context ? (
+        <p className="rounded-control border border-line bg-surface-2/60 px-3 py-2 text-xs leading-6 text-muted">
+          {block.context}
+        </p>
+      ) : null}
+
+      <p className="text-xs font-semibold leading-6 text-ink">{block.stem}</p>
+
+      <div className="space-y-1.5">
+        {block.options.map((opt) => {
+          const picked = selected.includes(opt.key);
+          const right = answerSet.has(opt.key);
+          return (
+            <button
+              key={opt.key}
+              type="button"
+              aria-pressed={picked}
+              onClick={() => toggleOption(opt.key)}
+              className={cn(
+                "w-full rounded-control border px-3 py-2 text-left text-xs transition-colors motion-reduce:transition-none",
+                revealed
+                  ? right
+                    ? "border-positive/50 bg-positive/12 text-ink"
+                    : picked
+                      ? "border-negative/50 bg-negative/12 text-ink"
+                      : "border-line bg-surface text-muted"
+                  : picked
+                    ? "border-line-strong bg-riso-butter/60 font-semibold text-riso-ink"
+                    : "border-line bg-surface text-ink hover:bg-surface-2",
+              )}
+            >
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 font-mono text-2xs font-bold text-mark">
+                  {opt.key}.
+                </span>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <p className="leading-5">{opt.text}</p>
+                  {revealed ? (
+                    <p
+                      className={cn(
+                        "text-2xs leading-5",
+                        right ? "text-positive" : "text-muted",
+                      )}
+                    >
+                      {right ? "✓ " : "✗ "}
+                      {opt.explanation}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {block.mode === "multiple" && !revealed ? (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={selected.length === 0}
+            onClick={() => setRevealed(true)}
+            className="riso-pill tap-compact bg-riso-butter px-3.5 py-1 text-2xs font-bold text-riso-ink disabled:opacity-45"
+          >
+            核对多选答案
+          </button>
+        </div>
+      ) : null}
+
+      {revealed ? (
+        <div
+          role="status"
+          className={cn(
+            "rounded-control border px-3 py-2 text-2xs leading-5",
+            isCorrect
+              ? "border-positive/40 bg-positive/10 text-positive"
+              : "border-warning/40 bg-warning/10 text-ink",
+          )}
+        >
+          <strong className="font-bold">
+            {isCorrect
+              ? "判断准确！"
+              : `参考答案：${block.answers.join("、")}。`}
+          </strong>{" "}
+          {block.takeaway}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
 export function ShenlunTeachRenderer({ lesson }: { lesson: ShenlunLesson }) {
-  const navItems = lesson.teachBlocks.map((b) => ({
-    id: b.id,
-    label: b.title.length > 18 ? `${b.title.slice(0, 18)}…` : b.title,
-  }));
+  const microPractices = getLessonMicroPractices(lesson.slug);
+  const navItems = [
+    ...lesson.teachBlocks.map((b) => ({
+      id: b.id,
+      label: b.title.length > 18 ? `${b.title.slice(0, 18)}…` : b.title,
+    })),
+    ...(microPractices.length > 0
+      ? [{ id: "micro-check", label: `学后即测 (${microPractices.length})` }]
+      : []),
+  ];
 
   return (
     <div className="space-y-6">
@@ -865,6 +1014,28 @@ export function ShenlunTeachRenderer({ lesson }: { lesson: ShenlunLesson }) {
           </div>
         ))}
       </div>
+
+      {/* 学后即测（盘活真实材料微判别题） */}
+      {microPractices.length > 0 ? (
+        <section
+          id="sl-block-micro-check"
+          className="scroll-mt-20 space-y-3 border-t-2 border-dashed border-line pt-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display text-base font-bold text-ink">
+              学后即测 · 真实材料 30 秒微判别（{microPractices.length} 题）
+            </h3>
+            <span className="text-2xs text-subtle">
+              先自检是否真正听懂，再进「2 · 例题带练」动笔
+            </span>
+          </div>
+          <div className="space-y-3">
+            {microPractices.map((mp) => (
+              <MicroPracticeQuizCard key={mp.id} block={mp} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* 页底低调出处说明 */}
       <p className="border-t border-line pt-3 text-2xs text-subtle">

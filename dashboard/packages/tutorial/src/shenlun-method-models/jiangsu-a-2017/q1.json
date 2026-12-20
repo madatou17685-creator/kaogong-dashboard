@@ -6,38 +6,51 @@
   "audit": {
     "chunks": [
       {
-        "text": "如果你是“给定资料1”中J省文化部门的一名工作人员，",
+        "text": "如果你是“给定资料1”中",
+        "role": "scope",
+        "note": "材料范围锁定给定资料 1，其余资料不读。"
+      },
+      {
+        "text": "J省文化部门的一名工作人员，",
         "role": "requirement",
-        "note": "身份限定为「J省文化部门工作人员」，制定面向全省落地的工作方案，结尾可署「J省文化厅」或对应工作机构。"
+        "note": "身份是 J 省文化部门工作人员，口吻正式、落款可用 J 省文化厅。"
       },
       {
         "text": "请你借鉴H省评选“最美基层文化人”的成功做法，",
-        "role": "scope",
+        "role": "noun",
         "note": "核心经验全在资料 1 后半段（p7–p8）：主办承办单位、四大参评群体、多元报名推荐渠道、四步评审流程、四大投票媒介、名额分级表彰。"
       },
       {
         "text": "拟定一份",
         "role": "verb",
-        "note": "动词「拟定」：方案重在可操作条理清楚，结构化分块呈现「目的—组织者—范围条件—报名与评审表彰模式」。"
+        "note": "动词「拟定」对应公文写作，先搭建方案骨架再填实招。"
       },
       {
         "text": "本省开展类似活动的工作方案。",
         "role": "noun",
-        "note": "作答对象与文种为「工作方案」：须包含标题、前言、组织机制与报名评选细则。"
+        "note": "文种是「工作方案」：须交代背景目的、组织架构、评选范围、评选流程与表彰保障。"
       },
       {
         "text": "（25分）",
         "role": "score",
-        "note": "25 分、350 字左右；要把 p7–p8 的活动机制条目一条不落压进方案里。"
+        "note": "25 分、350 字左右，须把 5–6 个模块压缩进 350 字区间。"
       }
     ],
     "expected": {
       "questionType": "公文写作",
       "object": "借鉴H省经验拟定的J省“最美基层文化人”评选工作方案",
-      "scopeMaterialIds": ["m1"],
+      "scopeMaterialIds": [
+        "m1"
+      ],
       "answerForm": "official-doc",
-      "sentenceRange": [5, 7],
-      "pointCountRange": [6, 6]
+      "sentenceRange": [
+        5,
+        7
+      ],
+      "pointCountRange": [
+        6,
+        6
+      ]
     },
     "traps": [
       "把大半篇幅用来概括欧阳老师写童谣、王先生写专著、小何做拼布绣、田大爷唱灯戏四个事迹（这些只是评选对象的具体事迹举例），反而漏掉 p7–p8 的主办方、四大群体、投票渠道与评审环节！",
@@ -200,18 +213,24 @@
     {
       "bucketId": "b-q1-p2",
       "label": "联办组织与推进架构",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "明确J省文化厅、省委网信办、省报业集团主办，各市县文化部门承办，组建专班。",
-      "candidateIds": ["c-q1-p2-1", "c-q1-p2-2"],
+      "candidateIds": [
+        "c-q1-p2-1",
+        "c-q1-p2-2"
+      ],
       "order": 2,
       "pointId": "q1-p2"
     },
     {
       "bucketId": "b-q1-p3",
       "label": "四大文化群体评选面",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "涵盖基层文化工作者、艺术工作者、文化传承者、文化创意者四大群体，兼顾老中青。",
-      "candidateIds": ["c-q1-p3-1", "c-q1-p3-2"],
+      "candidateIds": [
+        "c-q1-p3-1",
+        "c-q1-p3-2"
+      ],
       "order": 3,
       "pointId": "q1-p3"
     },
@@ -220,25 +239,34 @@
       "label": "扎根基层有实绩条件",
       "labelSource": "derived",
       "rationale": "长期扎根基层服务群众精神需求，事迹突出、群众认可、富有积极社会影响力。",
-      "candidateIds": ["c-q1-p4-1", "c-q1-p4-2"],
+      "candidateIds": [
+        "c-q1-p4-1",
+        "c-q1-p4-2"
+      ],
       "order": 4,
       "pointId": "q1-p4"
     },
     {
       "bucketId": "b-q1-p5",
       "label": "三荐报名与全媒投票",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "打破自上而下，采取部门推荐、个人自荐、群众举荐，畅通官网/微信/微博投票。",
-      "candidateIds": ["c-q1-p5-1", "c-q1-p5-2"],
+      "candidateIds": [
+        "c-q1-p5-1",
+        "c-q1-p5-2"
+      ],
       "order": 5,
       "pointId": "q1-p5"
     },
     {
       "bucketId": "b-q1-p6",
       "label": "四步评定分级宣传",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "经专家评审、网络投票、集体决定、社会公示产生获奖与提名奖，举办典礼并宣传。",
-      "candidateIds": ["c-q1-p6-1", "c-q1-p6-2"],
+      "candidateIds": [
+        "c-q1-p6-1",
+        "c-q1-p6-2"
+      ],
       "order": 6,
       "pointId": "q1-p6"
     }
@@ -248,9 +276,16 @@
       "version": "xiaoma",
       "label": "要素分条式工作方案（小马哥版）",
       "structure": "标题 + 1 句目的前言 → 一、组织机构 二、评选范围及条件 三、评选程序与渠道 四、时间安排 五、工作要求 → 落款「J省文化厅」与日期。",
-      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5",
+        "b-q1-p6"
+      ],
       "sentencePattern": "一、组织机构。由……主办，……承办。二、评选范围。面向……；三、评选程序。采取……经过……",
-      "wordCount": 342,
+      "wordCount": 367,
       "risk": "容易直接照抄“H省”“市州文广新局”“华声在线”，答题时须转换为本省或通用表述。",
       "bestFor": "适合各类政府评优表彰工作方案题，模块齐备、可直接照模板执行。"
     },
@@ -258,9 +293,16 @@
       "version": "bailu",
       "label": "时间阶段推进式方案（白鹭版）",
       "structure": "标题 + 按工作流程分五个阶段推进：「一、筹备阶段 二、推荐阶段 三、评选阶段 四、表彰阶段 五、保障措施」+ 落款。",
-      "bucketOrder": ["b-q1-p1", "b-q1-p2", "b-q1-p3", "b-q1-p4", "b-q1-p5", "b-q1-p6"],
+      "bucketOrder": [
+        "b-q1-p1",
+        "b-q1-p2",
+        "b-q1-p3",
+        "b-q1-p4",
+        "b-q1-p5",
+        "b-q1-p6"
+      ],
       "sentencePattern": "一、筹备阶段（×月）。制定方案，明确……；二、推荐阶段（×月）。打通三条渠道：……",
-      "wordCount": 348,
+      "wordCount": 352,
       "risk": "按阶段推进时需特别注意把「条件与四大群体」稳稳放进推荐阶段，不能只顾写时间表而丢门槛条件。",
       "bestFor": "适合需要突出「可操作性」与时序闭环的高级工作方案写法。"
     }
@@ -377,7 +419,10 @@
   ],
   "checks": {
     "summarySentence": "optional",
-    "leadingWordChars": [4, 8],
+    "leadingWordChars": [
+      4,
+      8
+    ],
     "maxSentenceChars": 55,
     "formRequirement": "工作方案：含标题、制定依据前言、分条主体（组织/范围条件/报名/评选表彰）及落款「J省文化厅」，350字左右。",
     "waterWords": [
@@ -396,25 +441,42 @@
     "formatChecklist": [
       {
         "label": "标题",
-        "keywords": ["方案", "最美基层文化人"],
+        "keywords": [
+          "方案",
+          "最美基层文化人"
+        ],
         "required": true,
         "note": "标明「J省“最美基层文化人”评选工作方案」。"
       },
       {
         "label": "主承办与四大群体",
-        "keywords": ["文化厅", "网信办", "基层文化工作者", "文化创意者"],
+        "keywords": [
+          "文化厅",
+          "网信办",
+          "基层文化工作者",
+          "文化创意者"
+        ],
         "required": true,
         "note": "主办三部门与四类参评群体必须写入，避免直接照抄“H省”。"
       },
       {
         "label": "多元推荐与四步评审",
-        "keywords": ["自荐", "举荐", "专家评审", "网络投票", "公示"],
+        "keywords": [
+          "自荐",
+          "举荐",
+          "专家评审",
+          "网络投票",
+          "公示"
+        ],
         "required": true,
         "note": "三荐模式与四步评审环节（专家/投票/集体决定/公示）是关键机制。"
       },
       {
         "label": "落款",
-        "keywords": ["J省文化", "年"],
+        "keywords": [
+          "J省文化",
+          "年"
+        ],
         "required": false,
         "note": "方案类结尾建议补上「J省文化厅」与日期。"
       }

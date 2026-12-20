@@ -14,6 +14,7 @@ import type {
 } from "./types.ts";
 
 export * from "./types.ts";
+export { getLessonMicroPractices } from "./helpers.ts";
 
 /** 与 learning.db 既有申论方法课程命名空间保持一致，实现零迁移平滑衔接 */
 export const SHENLUN_CURRICULUM_COURSE_KEY = "shenlun-method";
@@ -271,7 +272,7 @@ export function getPrimaryLessonForQuestionType(
   return SHENLUN_LESSONS[0]!;
 }
 
-/** 6 类错因精准补课映射（供精修复盘中心 & 诊断面板一键跳转） */
+/** 6 类经典小题错因补课映射（保持兼容；完整 12 类请用 getShenlunErrorCausePrescription） */
 export const CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
   Record<ShenlunMethodErrorCause, { label: string; slug: string; href: string }>
 > = {
@@ -296,9 +297,9 @@ export const CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
     href: "/shenlun/learn/sl-03-refine-compress",
   },
   "word-overflow": {
-    label: "复训第 05 讲 · 复合要素与「一段话」四刀压字",
-    slug: "sl-05-summary-compound",
-    href: "/shenlun/learn/sl-05-summary-compound",
+    label: "复训第 03 讲 · 规范词转化与四刀压字",
+    slug: "sl-03-refine-compress",
+    href: "/shenlun/learn/sl-03-refine-compress",
   },
   "format-defect": {
     label: "复训第 12 讲 · 公文标题三法与四点格式红线",
@@ -306,6 +307,138 @@ export const CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
     href: "/shenlun/learn/sl-12-gongwen-format",
   },
 };
+
+export interface ShenlunErrorCausePrescription {
+  label: string;
+  slug: string;
+  href: string;
+  practiceLabel: string;
+  practiceHref: string;
+}
+
+const ALL_ERROR_CAUSE_PRESCRIPTIONS: Readonly<
+  Record<string, ShenlunErrorCausePrescription>
+> = {
+  "audit-drift": {
+    label: "复训第 01 讲 · 审题四要素与字数预判",
+    slug: "sl-01-audit-elements",
+    href: "/shenlun/learn/sl-01-audit-elements",
+    practiceLabel: "去审题秒判微训",
+    practiceHref: "/shenlun/drills?tab=audit-speed",
+  },
+  "material-miss": {
+    label: "复训第 02 讲 · 信号词与逻辑速读",
+    slug: "sl-02-reading-signals",
+    href: "/shenlun/learn/sl-02-reading-signals",
+    practiceLabel: "去语境找点剔噪",
+    practiceHref: "/shenlun/drills?tab=point-hunt",
+  },
+  "process-as-result": {
+    label: "复训第 04 讲 · 单一要素防串台",
+    slug: "sl-04-summary-single",
+    href: "/shenlun/learn/sl-04-summary-single",
+    practiceLabel: "去归纳概括真题",
+    practiceHref: "/shenlun/practice?view=questions&type=%E5%BD%92%E7%BA%B3%E6%A6%82%E6%8B%AC",
+  },
+  "grouping-weak": {
+    label: "复训第 03 讲 · 就近合并与前置提炼",
+    slug: "sl-03-refine-compress",
+    href: "/shenlun/learn/sl-03-refine-compress",
+    practiceLabel: "去规范词压字微训",
+    practiceHref: "/shenlun/drills?tab=compress",
+  },
+  "word-overflow": {
+    label: "复训第 03 讲 · 规范词转化与四刀压字",
+    slug: "sl-03-refine-compress",
+    href: "/shenlun/learn/sl-03-refine-compress",
+    practiceLabel: "去做极限压字微训",
+    practiceHref: "/shenlun/drills?tab=compress",
+  },
+  "format-defect": {
+    label: "复训第 12 讲 · 公文格式与头尾红线",
+    slug: "sl-12-gongwen-format",
+    href: "/shenlun/learn/sl-12-gongwen-format",
+    practiceLabel: "去公文格式排雷",
+    practiceHref: "/shenlun/drills?tab=gongwen-format",
+  },
+  "thesis-drift": {
+    label: "复训第 16 讲 · 大作文审题立意与双主题兜底",
+    slug: "sl-16-essay-thesis",
+    href: "/shenlun/learn/sl-16-essay-thesis",
+    practiceLabel: "去 10 分钟立意微训",
+    practiceHref: "/shenlun/drills?tab=essay-outline",
+  },
+  "hollow-argument": {
+    label: "复训第 19 讲 · 深度论证（案例转理证）",
+    slug: "sl-19-essay-argument",
+    href: "/shenlun/learn/sl-19-essay-argument",
+    practiceLabel: "去病文诊改微训",
+    practiceHref: "/shenlun/drills?tab=bad-essay",
+  },
+  "logic-overlap": {
+    label: "复训第 18 讲 · 分论点并列不交叉与同层拆解",
+    slug: "sl-18-essay-subpoints",
+    href: "/shenlun/learn/sl-18-essay-subpoints",
+    practiceLabel: "去 10 分钟立意微训",
+    practiceHref: "/shenlun/drills?tab=essay-outline",
+  },
+  "material-copy": {
+    label: "复训第 19 讲 · 材料概括转化与拓展论证",
+    slug: "sl-19-essay-argument",
+    href: "/shenlun/learn/sl-19-essay-argument",
+    practiceLabel: "去做规范词压字微训",
+    practiceHref: "/shenlun/drills?tab=compress",
+  },
+  "word-shortfall": {
+    label: "复训第 20 讲 · 五段配重与结尾升华",
+    slug: "sl-20-essay-ending-vertical",
+    href: "/shenlun/learn/sl-20-essay-ending-vertical",
+    practiceLabel: "去大作文真题演练",
+    practiceHref: "/shenlun/practice?view=questions&type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C",
+  },
+  "tone-mismatch": {
+    label: "复训第 14 讲 · 公文受众语境与文体口吻",
+    slug: "sl-14-gongwen-matrix",
+    href: "/shenlun/learn/sl-14-gongwen-matrix",
+    practiceLabel: "去公文真题专项",
+    practiceHref: "/shenlun/practice?view=questions&type=%E5%85%AC%E6%96%87%E5%86%99%E4%BD%9C",
+  },
+};
+
+/** 唯一权威的申论错因处方路由（区分小题 vs 大作文语境） */
+export function getShenlunErrorCausePrescription(
+  cause: string,
+  options?: { isEssay?: boolean },
+): ShenlunErrorCausePrescription {
+  if (options?.isEssay) {
+    if (cause === "audit-drift") {
+      return ALL_ERROR_CAUSE_PRESCRIPTIONS["thesis-drift"]!;
+    }
+    if (cause === "format-defect") {
+      return ALL_ERROR_CAUSE_PRESCRIPTIONS["logic-overlap"]!;
+    }
+    if (cause === "tone-mismatch") {
+      return {
+        label: "复训第 16 讲 · 议论文/策论文文体识别",
+        slug: "sl-16-essay-thesis",
+        href: "/shenlun/learn/sl-16-essay-thesis",
+        practiceLabel: "去病文诊改微训",
+        practiceHref: "/shenlun/drills?tab=bad-essay",
+      };
+    }
+  } else if (cause === "material-copy") {
+    return ALL_ERROR_CAUSE_PRESCRIPTIONS["word-overflow"]!;
+  }
+  return (
+    ALL_ERROR_CAUSE_PRESCRIPTIONS[cause] ?? {
+      label: "去专项微训场强化",
+      slug: "sl-01-audit-elements",
+      href: "/shenlun/drills",
+      practiceLabel: "去专项微训",
+      practiceHref: "/shenlun/drills",
+    }
+  );
+}
 
 /** 申论每讲例题带练持久化 questionId 生成器（复用 question_states） */
 export function guidedExampleQuestionId(slug: string): string {

@@ -400,10 +400,15 @@ export interface BlockLayoutResult {
   paragraphs: ParagraphLayoutInfo[]
   logicalCharCount: number
   occupiedCellCount: number
+  /** 物理占格数（末字在答题纸上的 1-based 绝对格位，含段首缩进、换行行尾空格、空行与标题/落款独占行） */
+  physicalCellCount: number
   capacityCells: number
   capacityRows: number
   overflow: boolean
   overflowCells: number
+  /** 按物理格位判定的超限状态与超限格数 */
+  physicalOverflow: boolean
+  physicalOverflowCells: number
   rules: RuleEvent[]
   /** 归一化后的文本（与所有 offset 对应） */
   text: string
@@ -435,8 +440,10 @@ export interface LayoutResult {
   paragraphs: ParagraphLayoutInfo[]
   /** 逻辑字符数（按码点计） */
   logicalCharCount: number
-  /** 实际占用格数 */
+  /** 实际占用格数（非空格内容数） */
   occupiedCellCount: number
+  /** 物理占格数（末字在答题纸上的 1-based 绝对格位） */
+  physicalCellCount: number
   /** 目标容量（格数） */
   capacityCells: number
   /** 容量对应的行数 */

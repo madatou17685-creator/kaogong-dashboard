@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  ArrowRight,
   Bookmark,
   Check,
   CheckCircle2,
@@ -20,14 +22,19 @@ import type { ShenlunEssayAssetRecord } from "@kg/db";
 import {
   ARSENAL_CATEGORIES,
   SHENLUN_ARSENAL_CARDS,
+  isShenlunArsenalCardSrsEligible,
   type ArsenalCategory,
   type ArsenalDomain,
   type ShenlunArsenalCard,
 } from "@kg/tutorial/shenlun-arsenal";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import {
+  advanceSessionQueue,
+  buildClozeText,
+  computeNextSrsEntry,
+  evaluatePhraseRecall,
   isArsenalCardDue,
-  nextFlashcardIndexAfterRate,
+  isArsenalCardMastered,
   sortArsenalFlashcardDeck,
   type ArsenalSrsEntry,
 } from "@/lib/shenlun-arsenal-srs";
@@ -38,6 +45,17 @@ type ArsenalFilterTab = ArsenalCategory | "all" | "mine";
 type DomainFilter = ArsenalDomain | "all";
 
 export type { ArsenalSrsEntry };
+
+export interface PersonalSrsReviewItem {
+  id: string;
+  kind: "mistake" | "starred-annotation";
+  sourceLabel: string;
+  questionKey: string;
+  front: string;
+  back: string;
+  insertText: string;
+  badge: string;
+}
 
 const DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
   { id: "all", label: "全部领域" },
@@ -57,6 +75,8 @@ const DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
   { id: "大作文通用", label: "大作文通用" },
 ];
 
+const DAY_MS = 86_400_000;
+
 async function savePref(key: string, value: unknown): Promise<void> {
   await fetch("/api/shenlun", {
     method: "POST",
@@ -75,34 +95,12 @@ function parseAssetText(payloadJson: string): string {
   return payloadJson;
 }
 
-function buildClozeText(text: string): string {
-  // 对引号内核心词、中文顿号/逗号分隔的 4 字短语做考场挖空自测
-  let masked = text.replace(/“([^”]{2,14})”/gu, "“【 ____ 】”");
-  masked = masked.replace(/「([^」]{2,14})」/gu, "「【 ____ 】」");
-  if (masked === text) {
-    // 兜底：隔句遮蔽 4-6 字关键词段
-    const segs = text.split(/([，。；、！？\n])/u);
-    let idx = 0;
-    masked = segs
-      .map((seg) => {
-        if (seg.length >= 6 && !/^[，。；、！？\n]$/u.test(seg)) {
-          idx += 1;
-          if (idx % 2 === 0) {
-            return `${seg.slice(0, 2)}【 ____ 】${seg.slice(-2)}`;
-          }
-        }
-        return seg;
-      })
-      .join("");
-  }
-  return masked;
-}
-
 export function ShenlunArsenalView({
   initialStarredIds,
   initialMasteredIds,
   initialSrsMap = {},
   initialPersonalAssets,
+  initialPersonalSrsItems = [],
   initialCategory = "all",
   initialMode = "browse",
   initialFocusId = null,
@@ -111,6 +109,7 @@ export function ShenlunArsenalView({
   initialMasteredIds: readonly string[];
   initialSrsMap?: Readonly<Record<string, ArsenalSrsEntry>>;
   initialPersonalAssets: readonly ShenlunEssayAssetRecord[];
+  initialPersonalSrsItems?: readonly PersonalSrsReviewItem[];
   initialCategory?: ArsenalFilterTab;
   initialMode?: "browse" | "flashcard";
   initialFocusId?: string | null;
@@ -139,10 +138,13 @@ export function ShenlunArsenalView({
   const [newBody, setNewBody] = useState("");
   const [savingAsset, setSavingAsset] = useState(false);
 
-  // 闪卡状态（支持遗忘曲线到期优先 + 挖空自测 + 键盘快捷键）
-  const [cardIndex, setCardIndex] = useState(0);
+  // 闪卡会话状态（显式队列彻底杜绝「生疏」跳题与下标错位）
+  const [sessionQueue, setSessionQueue] = useState<string[] | null>(null);
+  const [sessionReviewedCount, setSessionReviewedCount] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [recallInput, setRecallInput] = useState("");
   const [onlyDueOrUnmastered, setOnlyDueOrUnmastered] = useState(true);
+  const [onlyHighRoiSrs, setOnlyHighRoiSrs] = useState(true);
   const [clozeMode, setClozeMode] = useState(false);
   const [nowTs, setNowTs] = useState(() => Date.now());
 
@@ -154,7 +156,14 @@ export function ShenlunArsenalView({
   }, []);
 
   const starredSet = useMemo(() => new Set(starredIds), [starredIds]);
-  const masteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
+  const legacyMasteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
+
+  const resetFlashcardSession = useCallback(() => {
+    setSessionQueue(null);
+    setSessionReviewedCount(0);
+    setFlipped(false);
+    setRecallInput("");
+  }, []);
 
   // 自动滚动至 ?focus=<cardId>
   useEffect(() => {
@@ -175,15 +184,59 @@ export function ShenlunArsenalView({
     });
   }, []);
 
-  const toggleMastered = useCallback((id: string) => {
-    setMasteredIds((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((x) => x !== id)
-        : [...prev, id];
-      void savePref("arsenal_mastered", next).catch(() => {});
-      return next;
-    });
-  }, []);
+  // 统一同步 masteredIds 与 srsMap，彻底消除分裂
+  const toggleMastered = useCallback(
+    (id: string) => {
+      const now = Date.now();
+      const currentlyMastered = isArsenalCardMastered(
+        id,
+        srsMap,
+        legacyMasteredSet,
+        now,
+      );
+      setNowTs(now);
+      setMasteredIds((prev) => {
+        const next = currentlyMastered
+          ? prev.filter((x) => x !== id)
+          : prev.includes(id)
+            ? prev
+            : [...prev, id];
+        void savePref("arsenal_mastered", next).catch(() => {});
+        return next;
+      });
+      setSrsMap((prev) => {
+        const nextEntry: ArsenalSrsEntry = currentlyMastered
+          ? { dueAt: now, intervalDays: 0, level: 0 }
+          : { dueAt: now + 7 * DAY_MS, intervalDays: 7, level: 2 };
+        const next = { ...prev, [id]: nextEntry };
+        void savePref("arsenal_srs", next).catch(() => {});
+        return next;
+      });
+    },
+    [legacyMasteredSet, srsMap],
+  );
+
+  const personalSrsAsCards = useMemo<ShenlunArsenalCard[]>(() => {
+    return initialPersonalSrsItems.map((item) => ({
+      id: item.id,
+      category: item.kind === "mistake" ? "phrase-convert" : "case-quote",
+      subCategory:
+        item.kind === "mistake"
+          ? `个人真题漏点 · ${item.badge}`
+          : `星标材料好句 · ${item.badge}`,
+      master: "实证说理",
+      domain: "小题通用",
+      title: item.sourceLabel,
+      mantra: item.badge,
+      body: item.back,
+      insertText: item.insertText,
+      usageTip: `来源真题：${item.questionKey}`,
+      flashcardFront: item.front,
+      flashcardBack: item.back,
+      tags: [item.sourceLabel, item.badge, item.questionKey],
+      srsEligible: true,
+    }));
+  }, [initialPersonalSrsItems]);
 
   const personalAsArsenalCards = useMemo<ShenlunArsenalCard[]>(() => {
     return personalAssets.map((a) => {
@@ -192,16 +245,17 @@ export function ShenlunArsenalView({
         id: `personal-${a.id}`,
         category: "yuandong-essay",
         subCategory: `个人母版 · ${a.theme ?? "自建"}`,
-        master: "双师融合",
+        master: "克制政论",
         domain: "大作文通用",
         title: a.title,
         mantra: `我的个人专属模板（${a.theme ?? "通用"}）`,
         body: text,
         insertText: text,
-        usageTip: "写作工作台「武器库侧栏 → 我的」中可直接一键插入光标处。",
-        flashcardFront: `【个人母版 · ${a.theme ?? "自建"}】闭眼默背「${a.title}」的核心骨架或金句：`,
+        usageTip: "写作工作台「素材武器库侧栏 → 我的」中可直接一键插入光标处。",
+        flashcardFront: `【个人母版 · ${a.theme ?? "自建"}】闭眼默背「${a.title}」的核心骨架或好句：`,
         flashcardBack: text,
         tags: [a.theme ?? "个人母版", a.title],
+        srsEligible: true,
       };
     });
   }, [personalAssets]);
@@ -223,89 +277,112 @@ export function ShenlunArsenalView({
     });
   }, [domain, query, starredSet, tab]);
 
-  const { flashcardDeck, usingDueFilter } = useMemo(() => {
+  const allFlashcardCandidates = useMemo(() => {
     const base: ShenlunArsenalCard[] =
       tab === "mine"
-        ? [...personalAsArsenalCards, ...filteredBuiltIn]
+        ? [...personalSrsAsCards, ...personalAsArsenalCards, ...filteredBuiltIn]
         : tab === "all" && domain === "all"
-          ? [...personalAsArsenalCards, ...filteredBuiltIn]
+          ? [
+              ...personalSrsAsCards,
+              ...personalAsArsenalCards,
+              ...filteredBuiltIn,
+            ]
           : filteredBuiltIn;
 
-    const filtered = onlyDueOrUnmastered
-      ? base.filter((c) => isArsenalCardDue(c.id, srsMap, masteredSet, nowTs))
-      : base;
-    const activeDueFilter = onlyDueOrUnmastered && filtered.length > 0;
-    const list = activeDueFilter ? filtered : base;
-    return {
-      flashcardDeck: sortArsenalFlashcardDeck(list, srsMap, nowTs),
-      usingDueFilter: activeDueFilter,
-    };
+    if (!onlyHighRoiSrs) return base;
+    const highRoi = base.filter((c) =>
+      isShenlunArsenalCardSrsEligible(c, starredSet),
+    );
+    return highRoi;
   }, [
     domain,
     filteredBuiltIn,
-    masteredSet,
-    nowTs,
-    onlyDueOrUnmastered,
+    onlyHighRoiSrs,
     personalAsArsenalCards,
-    srsMap,
+    personalSrsAsCards,
+    starredSet,
     tab,
   ]);
 
-  const safeIndex =
-    flashcardDeck.length > 0 ? cardIndex % flashcardDeck.length : 0;
-  const activeFlashcard: ShenlunArsenalCard | null =
-    flashcardDeck[safeIndex] ?? null;
+  const cardById = useMemo(() => {
+    const map = new Map<string, ShenlunArsenalCard>();
+    for (const c of personalSrsAsCards) map.set(c.id, c);
+    for (const c of personalAsArsenalCards) map.set(c.id, c);
+    for (const c of SHENLUN_ARSENAL_CARDS) map.set(c.id, c);
+    return map;
+  }, [personalAsArsenalCards, personalSrsAsCards]);
+
+  const defaultQueueIds = useMemo(() => {
+    const filtered = onlyDueOrUnmastered
+      ? allFlashcardCandidates.filter((c) =>
+          isArsenalCardDue(c.id, srsMap, legacyMasteredSet, nowTs),
+        )
+      : allFlashcardCandidates;
+    return sortArsenalFlashcardDeck(filtered, srsMap, nowTs).map((c) => c.id);
+  }, [
+    allFlashcardCandidates,
+    legacyMasteredSet,
+    nowTs,
+    onlyDueOrUnmastered,
+    srsMap,
+  ]);
+
+  const effectiveQueue = sessionQueue ?? defaultQueueIds;
+  const activeCardId = effectiveQueue[0] ?? null;
+  const activeFlashcard: ShenlunArsenalCard | null = activeCardId
+    ? (cardById.get(activeCardId) ?? null)
+    : null;
+
+  const isActivePhraseRecall = Boolean(
+    activeFlashcard &&
+      activeFlashcard.category === "phrase-convert" &&
+      activeFlashcard.srsEligible === true &&
+      !activeFlashcard.id.startsWith("mistake-"),
+  );
+
+  const recallEvaluation = useMemo(() => {
+    if (!activeFlashcard || !isActivePhraseRecall || !recallInput.trim()) {
+      return null;
+    }
+    return evaluatePhraseRecall(recallInput, activeFlashcard.insertText);
+  }, [activeFlashcard, isActivePhraseRecall, recallInput]);
 
   const rateFlashcard = useCallback(
     (quality: "again" | "hard" | "good") => {
       if (!activeFlashcard) return;
       const id = activeFlashcard.id;
-      const prev = srsMap[id];
-      const dayMs = 86_400_000;
       const now = Date.now();
-      let nextEntry: ArsenalSrsEntry;
-      if (quality === "again") {
-        nextEntry = { dueAt: now, intervalDays: 0, level: 0 };
-        if (masteredSet.has(id)) toggleMastered(id);
-      } else if (quality === "hard") {
-        nextEntry = { dueAt: now + 2 * dayMs, intervalDays: 2, level: 1 };
-      } else {
-        const nextInterval = Math.min(
-          30,
-          Math.max(4, (prev?.intervalDays ?? 2) * 2),
-        );
-        nextEntry = {
-          dueAt: now + nextInterval * dayMs,
-          intervalDays: nextInterval,
-          level: (prev?.level ?? 0) + 1,
-        };
-        if (!masteredSet.has(id)) toggleMastered(id);
-      }
-      const removedFromDeck = usingDueFilter && quality !== "again";
+      const nextEntry = computeNextSrsEntry(srsMap[id], quality, now);
+
       setNowTs(now);
       setSrsMap((cur) => {
         const next = { ...cur, [id]: nextEntry };
         void savePref("arsenal_srs", next).catch(() => {});
         return next;
       });
-      setCardIndex(
-        nextFlashcardIndexAfterRate({
-          currentIndex: safeIndex,
-          deckLengthBefore: flashcardDeck.length,
-          removedFromDeck,
-        }),
+      setMasteredIds((cur) => {
+        const shouldBeMastered = quality === "good";
+        const has = cur.includes(id);
+        if (shouldBeMastered === has) return cur;
+        const next = shouldBeMastered
+          ? [...cur, id]
+          : cur.filter((x) => x !== id);
+        void savePref("arsenal_mastered", next).catch(() => {});
+        return next;
+      });
+
+      const nextQueue = advanceSessionQueue(
+        effectiveQueue,
+        id,
+        quality,
+        !onlyDueOrUnmastered,
       );
+      setSessionQueue(nextQueue);
+      setSessionReviewedCount((c) => c + 1);
       setFlipped(false);
+      setRecallInput("");
     },
-    [
-      activeFlashcard,
-      flashcardDeck.length,
-      masteredSet,
-      safeIndex,
-      srsMap,
-      toggleMastered,
-      usingDueFilter,
-    ],
+    [activeFlashcard, effectiveQueue, onlyDueOrUnmastered, srsMap],
   );
 
   // 键盘快捷键：Space 翻面，1=生疏 2=模糊 3=记牢
@@ -374,6 +451,7 @@ export function ShenlunArsenalView({
         setNewBody("");
         setCreating(false);
         setTab("mine");
+        resetFlashcardSession();
       }
     } finally {
       setSavingAsset(false);
@@ -391,24 +469,43 @@ export function ShenlunArsenalView({
     }
   };
 
-  const builtInMasteredCount = useMemo(() => {
-    const builtInIds = new Set(SHENLUN_ARSENAL_CARDS.map((c) => c.id));
-    return masteredIds.filter((id) => builtInIds.has(id)).length;
-  }, [masteredIds]);
+  const highRoiPool = useMemo(
+    () => [
+      ...personalSrsAsCards,
+      ...personalAsArsenalCards,
+      ...SHENLUN_ARSENAL_CARDS.filter((c) =>
+        isShenlunArsenalCardSrsEligible(c, starredSet),
+      ),
+    ],
+    [personalAsArsenalCards, personalSrsAsCards, starredSet],
+  );
 
-  const dueCount = useMemo(() => {
-    return SHENLUN_ARSENAL_CARDS.filter((c) =>
-      isArsenalCardDue(c.id, srsMap, masteredSet, nowTs),
-    ).length;
-  }, [masteredSet, nowTs, srsMap]);
+  const highRoiMasteredCount = useMemo(
+    () =>
+      highRoiPool.filter((c) =>
+        isArsenalCardMastered(c.id, srsMap, legacyMasteredSet, nowTs),
+      ).length,
+    [highRoiPool, legacyMasteredSet, nowTs, srsMap],
+  );
+
+  const highRoiDueCount = useMemo(
+    () =>
+      highRoiPool.filter((c) =>
+        isArsenalCardDue(c.id, srsMap, legacyMasteredSet, nowTs),
+      ).length,
+    [highRoiPool, legacyMasteredSet, nowTs, srsMap],
+  );
+
+  const mineTotalCount =
+    initialPersonalSrsItems.length + starredIds.length + personalAssets.length;
 
   return (
     <ShenlunPage
       active="arsenal"
-      eyebrow="学习 / 申论工坊 / 武器库"
-      title="申论武器库"
-      description="按八大主题领域一键聚齐白鹭口诀、袁东五位一体句库、10 哲理 10 效应与经典案例；内置间隔复习闪卡、关键词挖空自测与个人母版同步工作台。"
-      catalog={`内置 ${SHENLUN_ARSENAL_CARDS.length} 张 · 已记牢 ${builtInMasteredCount} 张 · 待复习 ${dueCount} 张 · 个人母版 ${personalAssets.length} 张`}
+      eyebrow="学习 / 申论工坊 / 素材武器库"
+      title="申论素材武器库"
+      description="高 ROI 记忆与速查分离：SRS 聚焦「56 组大白话→规范词主动默写 + 覆盖政治民生的 34 组鲜活案例 + 个人真题漏点与星标好句」；方法口诀与结构参考卡作纯速查，不占用背诵精力。"
+      catalog={`高 ROI 记忆池 ${highRoiPool.length} 张 · 已记牢 ${highRoiMasteredCount} 张 · 待复习 ${highRoiDueCount} 张 · 个人漏点/星标 ${initialPersonalSrsItems.length} 条`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-line-sheet bg-surface-2 p-0.5">
@@ -429,8 +526,7 @@ export function ShenlunArsenalView({
               onClick={() => {
                 setNowTs(Date.now());
                 setMode("flashcard");
-                setCardIndex(0);
-                setFlipped(false);
+                resetFlashcardSession();
               }}
               className={cn(
                 "tap-compact inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium",
@@ -440,7 +536,7 @@ export function ShenlunArsenalView({
               )}
             >
               <Layers className="size-3.5" aria-hidden />
-              间隔闪卡
+              高 ROI 闪卡 ({highRoiDueCount})
             </button>
           </div>
           <button
@@ -449,30 +545,30 @@ export function ShenlunArsenalView({
             className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
           >
             <Plus className="size-3.5" aria-hidden />
-            自建母版/金句
+            自建素材/好句
           </button>
         </div>
       }
     >
-      {/* 自建个人母版卡片 */}
+      {/* 自建个人素材/好句卡片 */}
       {creating ? (
         <section className="riso-sheet space-y-3 p-4">
           <h2 className="font-display text-sm font-bold text-ink">
-            新建个人黄金母版 / 万能金句（同步至写作工作台侧栏与闪卡）
+            新建个人专属素材 / 精修好句（同步至写作工作台侧栏与 SRS 闪卡）
           </h2>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <input
               type="text"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="标题（如：我的基层治理万能开头）"
+              placeholder="标题（如：社区嵌入式养老论证段 / 某省政策案例）"
               className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-subtle"
             />
             <input
               type="text"
               value={newTheme}
               onChange={(e) => setNewTheme(e.target.value)}
-              placeholder="分类标签（如：基层治理 / 政治民生 / 结尾）"
+              placeholder="领域标签（如：政治民生 / 基层治理 / 规范词）"
               className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-subtle"
             />
           </div>
@@ -480,7 +576,7 @@ export function ShenlunArsenalView({
             value={newBody}
             onChange={(e) => setNewBody(e.target.value)}
             rows={4}
-            placeholder="写下你的个人母版、精修好句或高频口诀……"
+            placeholder="写下你的个人素材、精修好句或自总结的规范词……"
             className="w-full rounded-control border border-line bg-surface p-3 text-xs leading-6 text-ink placeholder:text-subtle"
           />
           <div className="flex justify-end gap-2">
@@ -497,13 +593,13 @@ export function ShenlunArsenalView({
               onClick={() => void handleCreateAsset()}
               className="riso-pill tap-compact bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
             >
-              {savingAsset ? "保存中…" : "存入我的武器库"}
+              {savingAsset ? "保存中…" : "存入素材武器库"}
             </button>
           </div>
         </section>
       ) : null}
 
-      {/* 分类条 + 八大主题领域聚齐筛选 + 搜索 */}
+      {/* 分类条 + 领域筛选 + 搜索 */}
       <section className="riso-sheet space-y-3 p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap gap-1.5">
@@ -511,8 +607,7 @@ export function ShenlunArsenalView({
               type="button"
               onClick={() => {
                 setTab("all");
-                setCardIndex(0);
-                setFlipped(false);
+                resetFlashcardSession();
               }}
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
@@ -529,8 +624,7 @@ export function ShenlunArsenalView({
                 type="button"
                 onClick={() => {
                   setTab(cat.id);
-                  setCardIndex(0);
-                  setFlipped(false);
+                  resetFlashcardSession();
                 }}
                 className={cn(
                   "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
@@ -546,8 +640,7 @@ export function ShenlunArsenalView({
               type="button"
               onClick={() => {
                 setTab("mine");
-                setCardIndex(0);
-                setFlipped(false);
+                resetFlashcardSession();
               }}
               className={cn(
                 "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
@@ -557,7 +650,7 @@ export function ShenlunArsenalView({
               )}
             >
               <Bookmark className="size-3" aria-hidden />
-              我的星标与自建 ({starredIds.length + personalAssets.length})
+              我的漏点 · 星标 · 自建 ({mineTotalCount})
             </button>
           </div>
 
@@ -571,10 +664,9 @@ export function ShenlunArsenalView({
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setCardIndex(0);
-                setFlipped(false);
+                resetFlashcardSession();
               }}
-              placeholder="搜口诀、哲理、效应、五位一体……"
+              placeholder="搜规范词、民生案例、治理机理、速查规则……"
               className="w-full rounded-control border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-subtle"
             />
           </div>
@@ -589,8 +681,7 @@ export function ShenlunArsenalView({
               type="button"
               onClick={() => {
                 setDomain(d.id);
-                setCardIndex(0);
-                setFlipped(false);
+                resetFlashcardSession();
               }}
               className={cn(
                 "rounded-full border px-2.5 py-0.5 transition-colors",
@@ -605,16 +696,40 @@ export function ShenlunArsenalView({
         </div>
       </section>
 
-      {/* 模式 1：间隔重复闪卡 + 关键词挖空自测 */}
+      {/* 模式 1：高 ROI 间隔重复闪卡 + 主动规范词默写 */}
       {mode === "flashcard" ? (
         <section className="mx-auto max-w-2xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span className="num font-mono">
-              {flashcardDeck.length > 0
-                ? `第 ${safeIndex + 1} / ${flashcardDeck.length} 张（空格翻面 · 1生疏 / 2模糊 / 3记牢）`
-                : "当前筛选下暂无卡片"}
+              {effectiveQueue.length > 0
+                ? `本轮剩余 ${effectiveQueue.length} 张 · 已完成 ${sessionReviewedCount} 次（Space 翻面 · 1生疏 / 2模糊 / 3记牢）`
+                : sessionReviewedCount > 0
+                  ? `本轮待复习已全部清零（共复习 ${sessionReviewedCount} 次）`
+                  : "当前筛选下暂无待复习记忆卡"}
             </span>
             <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex cursor-pointer items-center gap-1.5">
+                <input
+                  type="checkbox"
+                  checked={onlyHighRoiSrs}
+                  onChange={(e) => {
+                    setOnlyHighRoiSrs(e.target.checked);
+                    resetFlashcardSession();
+                  }}
+                />
+                只背高 ROI 记忆卡
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-1.5">
+                <input
+                  type="checkbox"
+                  checked={onlyDueOrUnmastered}
+                  onChange={(e) => {
+                    setOnlyDueOrUnmastered(e.target.checked);
+                    resetFlashcardSession();
+                  }}
+                />
+                只背到期卡
+              </label>
               <label className="inline-flex cursor-pointer items-center gap-1.5">
                 <input
                   type="checkbox"
@@ -624,27 +739,23 @@ export function ShenlunArsenalView({
                 <EyeOff className="size-3.5 text-mark" aria-hidden />
                 挖空自测
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5">
-                <input
-                  type="checkbox"
-                  checked={onlyDueOrUnmastered}
-                  onChange={(e) => {
-                    setOnlyDueOrUnmastered(e.target.checked);
-                    setCardIndex(0);
-                    setFlipped(false);
-                  }}
-                />
-                只背待复习卡
-              </label>
             </div>
           </div>
+
+          {onlyHighRoiSrs ? (
+            <p className="rounded-control border border-line bg-surface-2/60 px-3 py-2 text-2xs text-muted">
+              高 ROI 队列仅含：<strong>个人真题漏点 &amp; 星标好句</strong>、
+              <strong>56 组大白话→规范词</strong>、
+              <strong>34 组鲜活政策案例（含政治民生）</strong>与你手动星标的卡片；方法口诀与结构参考已自动排除（不占背诵精力）。
+            </p>
+          ) : null}
 
           {activeFlashcard ? (
             <article className="riso-card space-y-5 p-6">
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-riso-butter px-2.5 py-0.5 font-bold text-riso-ink">
-                    {activeFlashcard.master} · {activeFlashcard.subCategory}
+                    {activeFlashcard.subCategory}
                   </span>
                   <span className="text-subtle">{activeFlashcard.domain}</span>
                   {srsMap[activeFlashcard.id]?.intervalDays ? (
@@ -652,9 +763,15 @@ export function ShenlunArsenalView({
                       <Clock3 className="size-3" />
                       当前间隔 {srsMap[activeFlashcard.id]!.intervalDays} 天
                     </span>
+                  ) : srsMap[activeFlashcard.id]?.level === 0 ? (
+                    <span className="rounded-full bg-negative/15 px-2 py-0.5 font-semibold text-negative">
+                      生疏重测
+                    </span>
                   ) : null}
                 </div>
-                {!activeFlashcard.id.startsWith("personal-") ? (
+                {!activeFlashcard.id.startsWith("personal-") &&
+                !activeFlashcard.id.startsWith("mistake-") &&
+                !activeFlashcard.id.startsWith("anno-") ? (
                   <button
                     type="button"
                     onClick={() => toggleStar(activeFlashcard.id)}
@@ -674,11 +791,32 @@ export function ShenlunArsenalView({
 
               <div className="space-y-3 py-2">
                 <p className="text-2xs font-semibold uppercase tracking-wider text-mark">
-                  先闭眼回想（考场主动提取）
+                  {isActivePhraseRecall
+                    ? "主动产出转化（先打字再翻面核对）"
+                    : "先闭眼回想（考场主动提取）"}
                 </p>
-                <h3 className="font-display text-lg font-bold leading-relaxed text-ink">
+                <h3 className="whitespace-pre-line font-display text-lg font-bold leading-relaxed text-ink">
                   {activeFlashcard.flashcardFront}
                 </h3>
+
+                {isActivePhraseRecall && !flipped ? (
+                  <div className="space-y-1.5">
+                    <input
+                      type="text"
+                      value={recallInput}
+                      onChange={(e) => setRecallInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          setFlipped(true);
+                        }
+                      }}
+                      placeholder="试着把上面的材料口语写成 15–25 字规范采分表达（回车翻面核对）…"
+                      className="w-full rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-subtle"
+                    />
+                  </div>
+                ) : null}
+
                 {clozeMode && !flipped ? (
                   <div className="rounded-control border border-dashed border-mark/40 bg-surface-2/60 p-3.5 text-xs leading-6 text-ink">
                     <p className="mb-1 text-2xs font-semibold text-mark">
@@ -693,6 +831,37 @@ export function ShenlunArsenalView({
 
               {flipped ? (
                 <div className="space-y-3 border-t border-line pt-4">
+                  {recallEvaluation ? (
+                    <div className="rounded-control border border-line bg-surface p-3 text-xs space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold text-ink">
+                          你的规范转化：{recallInput}
+                        </span>
+                        <span
+                          className={cn(
+                            "num rounded-full px-2 py-0.5 text-2xs font-bold",
+                            recallEvaluation.ratio >= 0.6
+                              ? "bg-positive/15 text-positive"
+                              : recallEvaluation.ratio > 0
+                                ? "bg-warning/15 text-warning"
+                                : "bg-negative/15 text-negative",
+                          )}
+                        >
+                          核心词命中 {recallEvaluation.matchedTokens.length}/
+                          {recallEvaluation.totalTokens}
+                        </span>
+                      </div>
+                      {recallEvaluation.missingTokens.length > 0 ? (
+                        <p className="text-2xs text-muted">
+                          可补充采分实词：
+                          <span className="font-semibold text-mark">
+                            {recallEvaluation.missingTokens.join(" · ")}
+                          </span>
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+
                   <div className="rounded-control border border-mark/30 bg-surface-2/80 p-4">
                     <p className="text-2xs font-bold text-mark">核心答案</p>
                     <p className="mt-1 whitespace-pre-line text-sm leading-6 text-ink">
@@ -712,7 +881,7 @@ export function ShenlunArsenalView({
                       className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1.5 border-negative/40 px-3 py-2 text-xs font-semibold text-negative hover:bg-negative/10"
                     >
                       <RotateCcw className="size-3.5" aria-hidden />
-                      [1] 生疏 · 重背
+                      [1] 生疏 · 2 张后重测
                     </button>
                     <button
                       type="button"
@@ -745,16 +914,115 @@ export function ShenlunArsenalView({
                 </div>
               )}
             </article>
-          ) : null}
+          ) : (
+            <div className="riso-sheet space-y-3 p-8 text-center">
+              <CheckCircle2
+                className="mx-auto size-8 text-positive"
+                aria-hidden
+              />
+              <p className="text-sm font-bold text-ink">
+                {sessionReviewedCount > 0
+                  ? "本轮到期高 ROI 记忆卡已全部完成！"
+                  : "当前筛选条件下暂无到期记忆卡"}
+              </p>
+              <p className="text-xs text-muted">
+                {onlyHighRoiSrs &&
+                (tab === "bailu-mantra" ||
+                  tab === "yuandong-essay" ||
+                  tab === "theory-effect")
+                  ? "当前分类默认作为「纯速查参考卡」不进 SRS；如需强制闪卡浏览，可取消勾选上方「只背高 ROI 记忆卡」。"
+                  : "可以切换「全部」或取消「只背到期卡」浏览全量素材，也可以去真题工作台继续做题沉淀新漏点。"}
+              </p>
+              <div className="flex flex-wrap justify-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOnlyDueOrUnmastered(false);
+                    resetFlashcardSession();
+                  }}
+                  className="riso-tool tap-compact px-3.5 py-1.5 text-xs font-medium text-ink"
+                >
+                  浏览全部卡片
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("browse")}
+                  className="riso-pill tap-compact bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink"
+                >
+                  返回速查库
+                </button>
+              </div>
+            </div>
+          )}
         </section>
       ) : (
-        /* 模式 2：分类速查 + 个人母版管理 */
+        /* 模式 2：分类速查 + 个人漏点/星标/自建管理 */
         <div className="space-y-6">
+          {(tab === "mine" || (tab === "all" && domain === "all")) &&
+          initialPersonalSrsItems.length > 0 ? (
+            <section className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-base font-bold text-ink">
+                  我的真题漏点与星标材料好句（{initialPersonalSrsItems.length}）
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab("mine");
+                    setMode("flashcard");
+                    resetFlashcardSession();
+                  }}
+                  className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-3 py-1 text-2xs font-bold text-riso-ink"
+                >
+                  <Layers className="size-3" aria-hidden />
+                  专背个人漏点闪卡
+                </button>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                {initialPersonalSrsItems.slice(0, 12).map((item) => (
+                  <article
+                    key={item.id}
+                    className="riso-sheet flex flex-col justify-between gap-2.5 border-warning/35 p-4"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+                        <span
+                          className={cn(
+                            "rounded-full px-2 py-0.5 font-bold",
+                            item.kind === "mistake"
+                              ? "bg-negative/15 text-negative"
+                              : "bg-riso-butter text-riso-ink",
+                          )}
+                        >
+                          {item.kind === "mistake" ? "真题漏点" : "星标好句"} ·{" "}
+                          {item.badge}
+                        </span>
+                        <Link
+                          href={`/shenlun/q/${item.questionKey}?returnTo=/shenlun/arsenal`}
+                          className="inline-flex items-center gap-0.5 font-semibold text-mark hover:underline"
+                        >
+                          回原题
+                          <ArrowRight className="size-3" aria-hidden />
+                        </Link>
+                      </div>
+                      <h3 className="text-xs font-bold text-ink">
+                        {item.sourceLabel}
+                      </h3>
+                      <p className="whitespace-pre-line text-xs leading-6 text-muted">
+                        {item.back}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           {(tab === "mine" || (tab === "all" && domain === "all")) &&
           personalAssets.length > 0 ? (
             <section className="space-y-3">
               <h2 className="font-display text-base font-bold text-ink">
-                我自建的个人母版与金句（{personalAssets.length}）
+                我自建的个人素材与好句（{personalAssets.length}）
               </h2>
               <div className="grid gap-3.5 md:grid-cols-2">
                 {personalAssets.map((asset) => {
@@ -767,7 +1035,7 @@ export function ShenlunArsenalView({
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <span className="text-2xs font-semibold text-mark">
-                            {asset.theme ?? "个人母版"}
+                            {asset.theme ?? "个人素材"}
                           </span>
                           <h3 className="text-sm font-bold text-ink">
                             {asset.title}
@@ -809,7 +1077,13 @@ export function ShenlunArsenalView({
             ) : (
               filteredBuiltIn.map((card) => {
                 const isStarred = starredSet.has(card.id);
-                const isMastered = masteredSet.has(card.id);
+                const isMastered = isArsenalCardMastered(
+                  card.id,
+                  srsMap,
+                  legacyMasteredSet,
+                  nowTs,
+                );
+                const isSrs = isShenlunArsenalCardSrsEligible(card, starredSet);
                 const isFocused = initialFocusId === card.id;
                 return (
                   <article
@@ -829,6 +1103,16 @@ export function ShenlunArsenalView({
                             </span>
                             <span>·</span>
                             <span>{card.domain}</span>
+                            <span
+                              className={cn(
+                                "rounded-full px-1.5 py-0.5 text-2xs font-semibold",
+                                isSrs
+                                  ? "bg-riso-mint/60 text-riso-ink"
+                                  : "bg-surface-2 text-subtle",
+                              )}
+                            >
+                              {isSrs ? "进 SRS" : "纯速查"}
+                            </span>
                           </div>
                           <h3 className="text-sm font-bold text-ink">
                             {card.title}
@@ -840,6 +1124,11 @@ export function ShenlunArsenalView({
                             type="button"
                             onClick={() => toggleStar(card.id)}
                             aria-label={isStarred ? "取消星标" : "加入星标"}
+                            title={
+                              isStarred
+                                ? "已星标（同步进 SRS）"
+                                : "星标收藏（加入个人 SRS）"
+                            }
                             className={cn(
                               "riso-tool tap-compact p-1.5",
                               isStarred
@@ -849,19 +1138,24 @@ export function ShenlunArsenalView({
                           >
                             <Star className="size-3.5" aria-hidden />
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => toggleMastered(card.id)}
-                            aria-label={isMastered ? "取消记牢" : "标为已记牢"}
-                            className={cn(
-                              "riso-tool tap-compact p-1.5",
-                              isMastered
-                                ? "border-positive bg-positive/15 text-positive"
-                                : "text-subtle hover:text-ink",
-                            )}
-                          >
-                            <CheckCircle2 className="size-3.5" aria-hidden />
-                          </button>
+                          {isSrs ? (
+                            <button
+                              type="button"
+                              onClick={() => toggleMastered(card.id)}
+                              aria-label={isMastered ? "取消记牢" : "标为已记牢"}
+                              title={
+                                isMastered ? "已记牢（7 天内免复习）" : "标为已记牢"
+                              }
+                              className={cn(
+                                "riso-tool tap-compact p-1.5",
+                                isMastered
+                                  ? "border-positive bg-positive/15 text-positive"
+                                  : "text-subtle hover:text-ink",
+                              )}
+                            >
+                              <CheckCircle2 className="size-3.5" aria-hidden />
+                            </button>
+                          ) : null}
                         </div>
                       </div>
 
@@ -876,7 +1170,7 @@ export function ShenlunArsenalView({
                     <div className="space-y-2 border-t border-line pt-2.5">
                       <div className="rounded-control border border-line bg-surface-2/50 p-2.5 text-xs leading-5 text-ink">
                         <span className="text-2xs font-semibold text-mark">
-                          考场直接套用：
+                          考场直接落地：
                         </span>
                         <p className="mt-0.5 whitespace-pre-line">
                           {card.insertText}
@@ -891,7 +1185,10 @@ export function ShenlunArsenalView({
                         >
                           {copiedId === card.id ? (
                             <>
-                              <Check className="size-3 text-positive" aria-hidden />
+                              <Check
+                                className="size-3 text-positive"
+                                aria-hidden
+                              />
                               已复制
                             </>
                           ) : (

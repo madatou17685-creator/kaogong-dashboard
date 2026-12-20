@@ -67,16 +67,10 @@
         {
           "pointId": "q3-p1",
           "label": "格式：评委点评，成果—特色—问题建议",
-          "materialEvidence": [
-            {
-              "materialId": "m7",
-              "paragraphId": "m7-p8",
-              "quote": "活动中会评比‘最美阅读案例’",
-              "occurrence": null
-            }
-          ],
+          "materialEvidence": [],
           "referenceIds": [
-            "q3-r1"
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案；格式项按公文规范核对"
         },
@@ -92,7 +86,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 2 个要点层次（人工拆条）"
         },
@@ -108,7 +104,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 3 个要点层次（人工拆条）"
         },
@@ -124,7 +122,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 4 个要点层次（人工拆条）"
         },
@@ -140,7 +140,9 @@
             }
           ],
           "referenceIds": [
-            "q3-r1"
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
           ],
           "note": "据参考答案第 5 个要点层次（人工拆条）"
         }

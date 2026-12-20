@@ -53,6 +53,22 @@ export type TodayAction =
       cta: string;
     }
   | {
+      kind: "shenlun-revision";
+      eyebrow: "申论二稿";
+      href: string;
+      title: string;
+      detail: string;
+      cta: string;
+    }
+  | {
+      kind: "shenlun-rhythm";
+      eyebrow: "申论节奏";
+      href: string;
+      title: string;
+      detail: string;
+      cta: string;
+    }
+  | {
       kind: "suansuan-speed";
       eyebrow: "配速提醒";
       href: string;
@@ -78,6 +94,10 @@ export interface TodayActionInput {
   dueReviewCount?: number;
   /** 申论已作答但未自批诊断题数 */
   pendingShenlunDiagnosis?: number;
+  /** 申论待红笔二稿精修题数（stage === needs-revision） */
+  pendingShenlunRevision?: number;
+  /** 距离上次申论作答或微训的天数 */
+  daysSinceLastShenlun?: number | null;
   /** 活跃错题总数 */
   activeWrong?: number;
   /** 资料分析实测速度 / 预算速度 */
@@ -176,10 +196,33 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
     actions.push({
       kind: "shenlun-diagnosis",
       eyebrow: "申论闭环",
-      href: "/shenlun/review",
+      href: "/shenlun/review?tab=pending",
       title: `完成 ${formatInt(n)} 题申论逐点诊断`,
       detail: "已提交作答但尚未对照采分点自批，补齐复盘才能沉淀错因。",
       cta: "去诊断",
+    });
+  } else if ((input.pendingShenlunRevision ?? 0) > 0) {
+    const n = input.pendingShenlunRevision ?? 0;
+    actions.push({
+      kind: "shenlun-revision",
+      eyebrow: "申论二稿",
+      href: "/shenlun/review?tab=pending",
+      title: `精修 ${formatInt(n)} 道申论红笔二稿`,
+      detail: "一稿已标出漏点/错因，趁记忆清晰完成红笔重写才能真正把分落袋。",
+      cta: "去改二稿",
+    });
+  } else if (
+    input.daysSinceLastShenlun !== undefined &&
+    input.daysSinceLastShenlun !== null &&
+    input.daysSinceLastShenlun >= 5
+  ) {
+    actions.push({
+      kind: "shenlun-rhythm",
+      eyebrow: "申论节奏",
+      href: "/shenlun/drills",
+      title: `申论已 ${formatInt(input.daysSinceLastShenlun)} 天未动笔`,
+      detail: "行测之外别让申论断档：先刷 10 分钟规范词压字或写 1 道小题找回手感。",
+      cta: "去申论微训",
     });
   }
 
@@ -240,7 +283,14 @@ export function pickTodayAction(input: TodayActionInput): TodayAction | null {
     return buildKeypointAction(top);
   }
 
-  if (dueCount > 0 || (input.pendingShenlunDiagnosis ?? 0) > 0) {
+  if (
+    dueCount > 0 ||
+    (input.pendingShenlunDiagnosis ?? 0) > 0 ||
+    (input.pendingShenlunRevision ?? 0) > 0 ||
+    (input.daysSinceLastShenlun !== undefined &&
+      input.daysSinceLastShenlun !== null &&
+      input.daysSinceLastShenlun >= 5)
+  ) {
     return pickTodayActions(input)[0] ?? null;
   }
 

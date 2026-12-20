@@ -501,7 +501,7 @@
     {
       "bucketId": "b-market",
       "label": "市场运作",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "注册实体公司、市场化运作；亩均论英雄、服务排名考核、有进有出的动态管理。",
       "candidateIds": [
         "c-mkt-1",
@@ -517,7 +517,7 @@
     {
       "bucketId": "b-industry",
       "label": "聚焦产业",
-      "labelSource": "material",
+      "labelSource": "derived",
       "rationale": "补齐、做强、优化产业链，跟紧产业培育重点，做地方优势/特色/主导产业的反应堆。",
       "candidateIds": [
         "c-ind-1",
