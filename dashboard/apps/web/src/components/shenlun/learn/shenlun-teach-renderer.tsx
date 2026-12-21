@@ -418,40 +418,47 @@ export function ShenlunTeachRenderer({
   const isFormatMainLesson = lesson.slug === "sl-09-gongwen-format-structure";
 
   return (
-    <div className="space-y-5">
-      {/* 1. 极简动作条（严格 ≤3 行，替代旧版臃肿识别卡与痛点剖析） */}
-      <section
+    <div className="space-y-3.5">
+      {/* 1. 紧凑单行方法提示条（步骤与易错点按需展开，不挤占双栏首屏高度） */}
+      <details
         data-action-strip
-        className="riso-sheet space-y-2 border-l-4 border-l-mark p-3.5 sm:p-4"
+        className="group rounded-control border border-line bg-surface-2/60 px-3.5 py-2"
       >
-        <p className="text-sm font-bold leading-6 text-ink">
-          {lesson.actionStrip.principle}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-1.5 text-2xs">
-          {lesson.actionStrip.steps.map((step, idx) => (
-            <span key={idx} className="inline-flex items-center gap-1">
-              <span className="rounded-full border border-line-strong/35 bg-riso-butter/75 px-2.5 py-0.5 font-semibold text-riso-ink">
-                {step}
-              </span>
-              {idx < lesson.actionStrip.steps.length - 1 ? (
-                <ChevronRight
-                  className="size-3 shrink-0 text-subtle"
-                  aria-hidden
-                />
-              ) : null}
-            </span>
-          ))}
-        </div>
-
-        <p className="flex items-start gap-1.5 text-2xs leading-5 text-negative">
-          <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          <span>
-            <strong>红线：</strong>
-            {lesson.actionStrip.redLine}
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs">
+          <span className="min-w-0 flex-1 truncate text-ink">
+            <strong className="mr-2 font-mono text-mark">核心做法</strong>
+            {lesson.actionStrip.principle}
           </span>
-        </p>
-      </section>
+          <span className="shrink-0 font-medium text-muted group-open:text-ink">
+            <span className="group-open:hidden">展开步骤与易错点 ▾</span>
+            <span className="hidden group-open:inline">收起 ▴</span>
+          </span>
+        </summary>
+        <div className="mt-2.5 space-y-2 border-t border-line pt-2.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            {lesson.actionStrip.steps.map((step, idx) => (
+              <span key={idx} className="inline-flex items-center gap-1">
+                <span className="rounded-full bg-riso-butter/80 px-2.5 py-0.5 font-semibold text-riso-ink">
+                  {step}
+                </span>
+                {idx < lesson.actionStrip.steps.length - 1 ? (
+                  <ChevronRight
+                    className="size-3 shrink-0 text-muted"
+                    aria-hidden
+                  />
+                ) : null}
+              </span>
+            ))}
+          </div>
+          <p className="flex items-start gap-1.5 text-xs leading-5 text-negative">
+            <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <span>
+              <strong>常见失分：</strong>
+              {lesson.actionStrip.redLine}
+            </span>
+          </p>
+        </div>
+      </details>
 
       {/* 2. 公文格式专题课：置顶 5 档 25 格视觉格式图鉴（先看清 5 套占格版式，再看真题逐刀演示） */}
       {lesson.gongwenSpecimensDefaultTier && isFormatMainLesson ? (
@@ -513,8 +520,8 @@ export function ShenlunTeachRenderer({
         </details>
       ) : null}
 
-      <p className="text-2xs leading-5 text-subtle">
-        教研整合说明：{lesson.sourceNote}
+      <p className="text-xs leading-5 text-muted">
+        材料说明：{lesson.sourceNote}
       </p>
     </div>
   );

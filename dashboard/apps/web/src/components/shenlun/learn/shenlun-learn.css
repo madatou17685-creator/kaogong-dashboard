@@ -1,4 +1,4 @@
-/* 申论题型教程工作台：基于 --wb-scale 的平滑阅读字号缩放 */
+/* 申论题型教程工作台：基于 --wb-scale 的平滑阅读字号缩放 + 独立滚动槽 */
 .shenlun-workbench {
   --wb-scale: 1;
 }
@@ -9,11 +9,27 @@
 }
 
 .shenlun-workbench .shenlun-scaled-text {
-  font-size: calc(14px * var(--wb-scale, 1));
-  line-height: 1.85;
+  font-size: calc(14.5px * var(--wb-scale, 1));
+  line-height: 1.9;
 }
 
 .shenlun-workbench .shenlun-scaled-sm {
-  font-size: calc(13px * var(--wb-scale, 1));
-  line-height: 1.7;
+  font-size: calc(13.5px * var(--wb-scale, 1));
+  line-height: 1.75;
+}
+
+.shenlun-workbench .shenlun-scaled-xs {
+  font-size: calc(12.5px * var(--wb-scale, 1));
+  line-height: 1.65;
+}
+
+.shenlun-workbench .shenlun-pane-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* 原生 modal dialog 遮罩：配合 closedby="any" 支持全屏查看 25 格答题纸 */
+dialog.shenlun-grid-dialog::backdrop {
+  background-color: var(--scrim);
 }

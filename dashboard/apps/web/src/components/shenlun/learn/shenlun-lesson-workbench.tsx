@@ -308,11 +308,11 @@ export function ShenlunLessonWorkbench({
 
   return (
     <div
-      className="shenlun-workbench tutorial-workbench space-y-5"
+      className="shenlun-workbench tutorial-workbench space-y-3"
       style={{ ["--wb-scale" as string]: String(scale) }}
     >
-      {/* ── 沉浸单行合并顶栏（54px） ─────────── */}
-      <header className="sticky top-0 z-30 -mx-4 flex h-[54px] items-center justify-between gap-2 border-b border-line-sheet bg-canvas px-3 lg:-mx-10 lg:px-10">
+      {/* ── 沉浸单行合并顶栏（52px） ─────────── */}
+      <header className="sticky top-0 z-30 -mx-4 flex h-[52px] items-center justify-between gap-2 border-b border-line-sheet bg-canvas px-3 lg:-mx-10 lg:px-10">
         {/* 左区 */}
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <button
@@ -335,12 +335,12 @@ export function ShenlunLessonWorkbench({
 
           <span
             title={lesson.title}
-            className="hidden max-w-[190px] truncate text-xs font-semibold text-ink 2xl:inline"
+            className="hidden max-w-[200px] truncate text-xs font-semibold text-ink xl:inline"
           >
             {lesson.code} · {lesson.shortTitle}
           </span>
 
-          <span className="hidden shrink-0 sm:inline-flex">
+          <span className="hidden shrink-0 md:inline-flex">
             {status === "unstarted" ? (
               <button
                 type="button"
@@ -415,7 +415,7 @@ export function ShenlunLessonWorkbench({
           </button>
         </div>
 
-        {/* 右区：高频工具抽屉 */}
+        {/* 右区：核心抽屉 + 「更多」收纳菜单（收藏 / 字号 / 主题） */}
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
@@ -425,7 +425,7 @@ export function ShenlunLessonWorkbench({
             className="riso-tool tap-expand inline-flex h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
             <ListTree className="size-3.5 shrink-0" aria-hidden />
-            <span className="hidden xl:inline">目录</span>
+            <span className="hidden lg:inline">目录</span>
           </button>
 
           <button
@@ -436,7 +436,7 @@ export function ShenlunLessonWorkbench({
             className="riso-tool tap-expand hidden h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink md:inline-flex"
           >
             <Sparkles className="size-3.5 shrink-0" aria-hidden />
-            <span className="hidden lg:inline">口诀速查</span>
+            <span className="hidden lg:inline">口诀</span>
           </button>
 
           <button
@@ -447,62 +447,36 @@ export function ShenlunLessonWorkbench({
             className="riso-tool tap-expand hidden h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink md:inline-flex"
           >
             <StickyNote className="size-3.5 shrink-0" aria-hidden />
-            <span className="hidden xl:inline">笔记</span>
+            <span className="hidden lg:inline">笔记</span>
             {hasNote ? (
               <span className="size-2 rounded-full bg-accent" aria-hidden />
             ) : null}
           </button>
 
-          <button
-            type="button"
-            onClick={handleToggleBookmark}
-            aria-pressed={bookmarked}
-            aria-label={bookmarked ? "取消收藏本讲" : "收藏本讲"}
-            title={bookmarked ? "取消书签" : "收藏本讲"}
-            className={cn(
-              "riso-tool tap-expand hidden size-8 items-center justify-center md:inline-flex",
-              bookmarked
-                ? "border-line-strong bg-riso-butter text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
-          >
-            <Bookmark
-              className={cn("size-3.5", bookmarked && "fill-current")}
-              aria-hidden
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setScaleIdx((i) => (i + 1) % SCALE_STEPS.length)}
-            aria-label={`切换阅读字号，当前 ${Math.round(scale * 100)}%`}
-            title="切换正文与材料阅读字号"
-            className="riso-tool tap-expand hidden h-8 shrink-0 items-center justify-center px-2 font-mono text-2xs font-semibold num text-ink hover:bg-surface-2 md:inline-flex"
-          >
-            A {Math.round(scale * 100)}%
-          </button>
-
-          <div className="hidden sm:inline-flex">
-            <ThemeToggle />
-          </div>
-
-          <div ref={moreMenuRef} className="relative md:hidden">
+          <div ref={moreMenuRef} className="relative">
             <button
               type="button"
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
-              aria-label="更多课节工具"
-              className="riso-tool tap-expand inline-flex size-8 items-center justify-center text-ink hover:bg-riso-butter"
+              aria-label="更多课节设置"
+              title="收藏、阅读字号与主题"
+              className={cn(
+                "riso-tool tap-expand inline-flex h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink",
+                bookmarked && "border-line-strong bg-riso-butter/60 text-riso-ink",
+              )}
             >
-              <MoreHorizontal className="size-4" aria-hidden />
+              <MoreHorizontal className="size-4 shrink-0" aria-hidden />
+              {bookmarked ? (
+                <span className="size-1.5 rounded-full bg-mark" aria-hidden />
+              ) : null}
             </button>
             {moreOpen ? (
               <div
                 role="menu"
-                className="riso-card absolute right-0 top-full z-40 mt-2 w-48 space-y-1 p-2"
+                className="riso-card absolute right-0 top-full z-40 mt-2 w-52 space-y-1 p-2"
               >
-                <div className="flex items-center justify-between px-2 py-1">
-                  <span className="text-2xs text-subtle">主题</span>
+                <div className="flex items-center justify-between px-2.5 py-1.5">
+                  <span className="text-xs text-muted">外观主题</span>
                   <ThemeToggle />
                 </div>
                 <button
@@ -514,33 +488,9 @@ export function ShenlunLessonWorkbench({
                   className="tap-control flex w-full items-center justify-between gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
                 >
                   <span>阅读字号</span>
-                  <span className="num font-mono text-2xs font-bold text-mark">
+                  <span className="num font-mono text-xs font-bold text-mark">
                     A {Math.round(scale * 100)}%
                   </span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setMoreOpen(false);
-                    setDrawer("cheatsheet");
-                  }}
-                  className="tap-control flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
-                >
-                  <Sparkles className="size-3.5" aria-hidden />
-                  速查口诀卡
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setMoreOpen(false);
-                    setDrawer("notes");
-                  }}
-                  className="tap-control flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
-                >
-                  <StickyNote className="size-3.5" aria-hidden />
-                  本讲笔记{hasNote ? "（已有）" : ""}
                 </button>
                 <button
                   type="button"
@@ -552,10 +502,35 @@ export function ShenlunLessonWorkbench({
                   className="tap-control flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
                 >
                   <Bookmark
-                    className={cn("size-3.5", bookmarked && "fill-current")}
+                    className={cn("size-3.5", bookmarked && "fill-current text-mark")}
                     aria-hidden
                   />
-                  {bookmarked ? "取消收藏" : "收藏本讲"}
+                  {bookmarked ? "取消收藏本讲" : "收藏本讲"}
+                </button>
+                <div className="my-1 border-t border-line md:hidden" />
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    setDrawer("cheatsheet");
+                  }}
+                  className="tap-control flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2 md:hidden"
+                >
+                  <Sparkles className="size-3.5" aria-hidden />
+                  速查口诀卡
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    setDrawer("notes");
+                  }}
+                  className="tap-control flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2 md:hidden"
+                >
+                  <StickyNote className="size-3.5" aria-hidden />
+                  本讲笔记{hasNote ? "（已有）" : ""}
                 </button>
               </div>
             ) : null}
@@ -563,40 +538,38 @@ export function ShenlunLessonWorkbench({
         </div>
       </header>
 
-      {/* ── 课节标题锚点 ──────────────────────────────────────────── */}
+      {/* ── 紧凑单行课节标题锚点（把首屏高度留给双栏工作区） ── */}
       <div
         className={cn(
-          "mx-auto space-y-1.5 border-b border-line pb-3.5",
-          isWideWorkspaceTab ? "max-w-[1360px]" : "max-w-[840px]",
+          "mx-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-0.5",
+          isWideWorkspaceTab ? "max-w-[1440px]" : "max-w-[840px]",
         )}
       >
-        <div className="flex flex-wrap items-center gap-2 text-2xs">
-          <span className="font-mono font-bold text-mark">
-            {track.ordinal} · {track.title}
+        <div className="flex min-w-0 flex-wrap items-baseline gap-2">
+          <span className="shrink-0 font-mono text-xs font-bold text-mark">
+            {track.ordinal} · {lesson.code}
           </span>
-          <span className="text-subtle">·</span>
-          <span className="num text-subtle">
-            第 {lesson.code} 讲 · 预计 {lesson.durationMin} 分钟
-          </span>
+          <h1 className="font-display text-lg font-bold leading-snug text-ink sm:text-xl">
+            {lesson.title}
+          </h1>
           {blueprintBadge === "high-freq" ? (
-            <span className="rounded-full border border-line-strong/30 bg-riso-butter px-2 py-0.5 font-bold text-riso-ink">
+            <span className="shrink-0 rounded-full border border-line-strong/30 bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
               本省高频
             </span>
           ) : blueprintBadge === "extended" ? (
-            <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-subtle">
+            <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
               拓展选学
             </span>
           ) : null}
         </div>
-        <h1 className="font-display text-2xl font-bold leading-tight text-ink">
-          {lesson.title}
-        </h1>
-        <p className="text-sm text-muted">{lesson.subtitle}</p>
+        <span className="num shrink-0 text-xs text-muted">
+          预计 {lesson.durationMin} 分钟
+        </span>
       </div>
 
-      {/* ── 主工作区：1·学方法（宽屏双栏示范） / 2·例题带练（全新真题半脱手） / 3·真题实战 ─────── */}
+      {/* ── 主工作区：1·学方法（宽屏等高双栏） / 2·例题带练（等高双栏） / 3·真题实战 ── */}
       {tab === "study" ? (
-        <div className="mx-auto max-w-[1360px] space-y-6">
+        <div className="mx-auto max-w-[1440px] space-y-5">
           <ShenlunTeachRenderer
             lesson={lesson}
             workedExamples={workedExamples}
@@ -610,14 +583,14 @@ export function ShenlunLessonWorkbench({
             aria-hidden
           />
 
-          <section className="riso-card-active p-5 text-today-ink">
+          <section className="riso-card-active p-4 sm:p-5 text-today-ink">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 <p className="text-sm font-bold text-today-ink">
-                  示范真题的 4 步拆解看清了？换一道全新真题，轮到你亲手划线与成稿！
+                  示范看明白了？换一道新真题亲手划线与成稿
                 </p>
-                <p className="text-2xs text-today-muted">
-                  零选择题干扰：纯白原文自由划线找点 → 25 格/纸笔写稿 → 实时体检 + 同屏对照 + 外部 AI 精批闭环
+                <p className="text-xs text-today-muted">
+                  原文划线找点 → 25 格或纸笔写稿 → 对照采分点与 AI 精批
                 </p>
               </div>
               <button
@@ -626,14 +599,14 @@ export function ShenlunLessonWorkbench({
                 className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
               >
                 <BookOpenCheck className="size-3.5" aria-hidden />
-                进入 2 · 新真题例题带练
+                进入 2 · 例题带练
                 <ArrowRight className="size-3.5" aria-hidden />
               </button>
             </div>
           </section>
         </div>
       ) : tab === "practice" ? (
-        <div className="mx-auto max-w-[1360px]">
+        <div className="mx-auto max-w-[1440px]">
           {guidedData ? (
             <ShenlunGuidedWalkthrough
               courseKey={SHENLUN_COURSE_KEY}

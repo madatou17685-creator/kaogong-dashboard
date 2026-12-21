@@ -336,75 +336,99 @@ export function PracticeDirectory({
           className="sm:items-start"
         />
 
-        {view === "papers" && (
-          <details className="rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs">
-            <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 font-semibold text-ink">
-              <span>考前 30 秒配速准备卡 · 江浙粤 150 分钟黄金时间分配</span>
-              <span className="text-2xs font-normal text-subtle">
-                展开各省配速红线
-              </span>
-            </summary>
-            <div className="mt-2.5 overflow-x-auto border-t border-line/70 pt-2.5">
-              <table className="w-full text-left text-2xs">
-                <thead>
-                  <tr className="border-b border-line text-subtle">
-                    <th className="py-1 pr-3">考区</th>
-                    <th className="px-2 py-1">小题总预算</th>
-                    <th className="px-2 py-1">大作文预留（含列提纲）</th>
-                    <th className="px-2 py-1">考场硬红线</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line/60 text-muted">
-                  <tr>
-                    <td className="py-1.5 pr-3 font-semibold text-ink">江苏 A（4 题）</td>
-                    <td className="px-2 py-1.5">Q1–Q3 合计 85 分钟（25+25+35）</td>
-                    <td className="px-2 py-1.5">Q4 留足 60–65 分钟（1000 字）</td>
-                    <td className="px-2 py-1.5">剩 65 分钟必须强行转战大作文</td>
-                  </tr>
-                  <tr>
-                    <td className="py-1.5 pr-3 font-semibold text-ink">浙江 A（3 题）</td>
-                    <td className="px-2 py-1.5">Q1 25 分钟 + Q2 短评 45 分钟</td>
-                    <td className="px-2 py-1.5">Q3 留足 75–80 分钟（1000–1200 字）</td>
-                    <td className="px-2 py-1.5">Q3 占 50 分，绝不可压到不足 65 分钟</td>
-                  </tr>
-                  <tr>
-                    <td className="py-1.5 pr-3 font-semibold text-ink">广东（3 题）</td>
-                    <td className="px-2 py-1.5">Q1 30 分钟 + Q2 40 分钟</td>
-                    <td className="px-2 py-1.5">Q3 留足 75–80 分钟（800–1000 字）</td>
-                    <td className="px-2 py-1.5">Q2 局部公文免头尾，省格留给问题+对策</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        )}
-
-        {activeProvinceGuide && (
+        {(view === "papers" || activeProvinceGuide) && (
           <details className="rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs">
             <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 font-semibold text-ink">
               <span>
-                {activeProvinceGuide.label} 考情与配速速览（{activeProvinceGuide.papers} 卷 ·{" "}
-                {activeProvinceGuide.questions} 题 · 单卷 {activeProvinceGuide.questionsPerPaper} 题{" "}
-                {activeProvinceGuide.scoreSplit.join("+")} 分）
+                {activeProvinceGuide
+                  ? `${activeProvinceGuide.label} 考情与 150 分钟配速速览（${activeProvinceGuide.papers} 卷 · ${activeProvinceGuide.questions} 题 · 单卷 ${activeProvinceGuide.scoreSplit.join("+")} 分）`
+                  : "考前配速卡 · 江浙粤 150 分钟时间分配"}
               </span>
-              <span className="text-2xs font-normal text-subtle">展开考情对比与复习建议</span>
+              <span className="text-2xs font-normal text-subtle">
+                展开考情与配速红线
+              </span>
             </summary>
-            <div className="mt-2.5 space-y-2 border-t border-line/70 pt-2.5 text-2xs leading-relaxed text-muted">
-              <p>
-                <span className="font-semibold text-ink">大作文口径：</span>第{" "}
-                {activeProvinceGuide.essay.ordinal} 题 · {activeProvinceGuide.essay.score} 分 ·{" "}
-                {activeProvinceGuide.essay.wordLimitLabel}（{activeProvinceGuide.essay.wordLimitNote}）
-              </p>
-              <ul className="list-disc space-y-1 pl-4">
-                {activeProvinceGuide.comparison.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <p className="text-subtle">
-                <span className="font-semibold text-ink">备考节奏：</span>
-                {activeProvinceGuide.reviewSteps.join(" → ")}
-              </p>
-              <p className="text-subtle">{activeProvinceGuide.dataNote}</p>
+            <div className="mt-2.5 space-y-3 border-t border-line/70 pt-2.5 text-2xs leading-relaxed text-muted">
+              {activeProvinceGuide ? (
+                <div className="space-y-2">
+                  <p>
+                    <span className="font-semibold text-ink">大作文口径：</span>
+                    第 {activeProvinceGuide.essay.ordinal} 题 ·{" "}
+                    {activeProvinceGuide.essay.score} 分 ·{" "}
+                    {activeProvinceGuide.essay.wordLimitLabel}（
+                    {activeProvinceGuide.essay.wordLimitNote}）
+                  </p>
+                  <ul className="list-disc space-y-1 pl-4">
+                    {activeProvinceGuide.comparison.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <p className="text-subtle">
+                    <span className="font-semibold text-ink">备考节奏：</span>
+                    {activeProvinceGuide.reviewSteps.join(" → ")}
+                  </p>
+                  <p className="text-subtle">{activeProvinceGuide.dataNote}</p>
+                </div>
+              ) : null}
+
+              {view === "papers" ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-2xs">
+                    <thead>
+                      <tr className="border-b border-line text-subtle">
+                        <th className="py-1 pr-3">考区</th>
+                        <th className="px-2 py-1">小题总预算</th>
+                        <th className="px-2 py-1">大作文预留（含列提纲）</th>
+                        <th className="px-2 py-1">考场硬红线</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line/60 text-muted">
+                      <tr>
+                        <td className="py-1.5 pr-3 font-semibold text-ink">
+                          江苏 A（4 题）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q1–Q3 合计 85 分钟（25+25+35）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q4 留足 60–65 分钟（1000 字）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          剩 65 分钟必须强行转战大作文
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-1.5 pr-3 font-semibold text-ink">
+                          浙江 A（3 题）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q1 25 分钟 + Q2 短评 45 分钟
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q3 留足 75–80 分钟（1000–1200 字）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q3 占 50 分，绝不可压到不足 65 分钟
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-1.5 pr-3 font-semibold text-ink">
+                          广东（3 题）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q1 30 分钟 + Q2 40 分钟
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q3 留足 75–80 分钟（800–1000 字）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          Q2 局部公文免头尾，省格留给问题+对策
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
             </div>
           </details>
         )}

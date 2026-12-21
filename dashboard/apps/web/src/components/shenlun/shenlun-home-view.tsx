@@ -306,22 +306,22 @@ export function ShenlunHomeView({
       active="home"
       eyebrow="学习 / 申论工坊"
       title="申论题型精学工作台"
-      description="按考场题型分 6 篇 15 讲范例驱动精学：每讲先跟看 1–2 道真题双栏逐刀演示，再换一道全新官方真题纯白原文划线与 25 格仿练，最后直连 61 道全真题考场实战。"
+      description="按题型分为 6 篇 15 讲：每讲先跟看真题双栏拆解，再换一道新真题亲手划线与成稿，最后进入 61 道真题考场实战。"
       catalog={
         activeBlueprintId
-          ? `当前主考：${BLUEPRINT_LABEL[activeBlueprintId]} · 6 篇 ${lessonRows.length} 讲 · 零选择题 · ${manifest.counts.questions} 道江浙粤全真题`
-          : `6 篇 ${lessonRows.length} 讲 · 零选择题 · ${manifest.counts.questions} 道江浙粤全真题`
+          ? `主考：${BLUEPRINT_LABEL[activeBlueprintId]} · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道江浙粤真题`
+          : `6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道江浙粤真题`
       }
     >
       {/* 1. 今日主焦点卡 */}
       <section className="riso-card-active p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-2xl space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
                 {primaryFocus.badge}
               </span>
-              <span className="text-2xs text-today-muted">今日处方</span>
+              <span className="text-xs text-today-muted">推荐下一步</span>
             </div>
             <h2 className="font-display text-xl font-bold tracking-tight text-today-ink sm:text-2xl">
               {primaryFocus.title}
@@ -338,13 +338,31 @@ export function ShenlunHomeView({
               {primaryFocus.cta}
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
-            <Link
-              href="/shenlun/arsenal?view=gongwen"
-              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
-            >
-              <Grid3X3 className="size-3.5" aria-hidden />
-              公文 5 档格纸图鉴
-            </Link>
+            {nextLessonRow?.trackId === "gongwen" ? (
+              <Link
+                href="/shenlun/arsenal?view=gongwen"
+                className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
+              >
+                <Grid3X3 className="size-3.5" aria-hidden />
+                公文格纸图鉴
+              </Link>
+            ) : nextLessonRow?.trackId === "essay" ? (
+              <Link
+                href="/shenlun/practice?view=outline"
+                className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
+              >
+                <Sparkles className="size-3.5" aria-hidden />
+                10 分钟立意快练
+              </Link>
+            ) : (
+              <Link
+                href="/shenlun/practice?view=questions"
+                className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
+              >
+                <BookOpen className="size-3.5" aria-hidden />
+                浏览真题考场
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -421,7 +439,7 @@ export function ShenlunHomeView({
         </Link>
       </section>
 
-      {/* 3. 7 大题型直达胶囊 */}
+      {/* 3. 6 大题型模块直达胶囊 */}
       <section
         data-shenlun-track-filter
         aria-label="按申论题型筛选"

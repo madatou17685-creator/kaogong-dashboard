@@ -775,13 +775,13 @@ export function ShenlunGuidedWalkthrough({
   const stepTabs =
     data.kind === "small"
       ? ([
-          [1, "① 自己审题定边界"],
-          [2, "② 纯白原文划线找点"],
-          [3, "③ 25格/纸笔成稿与反馈"],
+          [1, "① 审题定边界"],
+          [2, "② 原文划线找点"],
+          [3, "③ 成稿与三层反馈"],
         ] as const)
       : ([
-          [1, "① 审题立意与分论点"],
-          [2, "② 完整25格写稿与反馈"],
+          [1, "① 审题与立意提纲"],
+          [2, "② 写稿与三层反馈"],
         ] as const);
 
   const activeReference =
@@ -793,104 +793,104 @@ export function ShenlunGuidedWalkthrough({
     <div
       ref={containerRef}
       data-guided-practice-v5
-      className="@container/guided space-y-4"
+      className="@container/guided space-y-3"
     >
-      {/* 顶部全新真题带练导览栏 */}
-      <section className="riso-sheet space-y-2.5 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 text-2xs">
-            <span className="rounded-full border border-line-strong bg-riso-mint px-2.5 py-0.5 font-bold text-riso-ink">
-              全新真题半脱手仿练
+      {/* 紧凑带练导览栏：题名 + 状态 + 步进条同层收敛 */}
+      <section className="riso-sheet space-y-2.5 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className="shrink-0 rounded-full border border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+              新题带练
             </span>
-            <span className="num font-mono font-semibold text-ink">
+            <span className="num shrink-0 font-mono text-xs font-semibold text-mark">
               {data.year} {data.provinceDisplay}
             </span>
+            <h2 className="min-w-0 truncate font-display text-sm font-bold text-ink sm:text-base">
+              {data.title}
+            </h2>
             {completed ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 font-bold text-positive">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 text-2xs font-bold text-positive">
                 <CheckCircle2 className="size-3" aria-hidden />
-                本讲带练已过关
+                已过关
               </span>
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
             {!wideMaterialOpen ? (
               <button
                 type="button"
                 onClick={() => setWideMaterialOpen(true)}
-                className="riso-pill tap-compact hidden items-center gap-1 bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-butter @[800px]/guided:inline-flex"
+                className="riso-pill tap-compact hidden items-center gap-1 bg-riso-mint px-2.5 py-1 text-xs font-bold text-riso-ink hover:bg-riso-butter @[800px]/guided:inline-flex"
               >
                 <PanelLeftOpen className="size-3.5" aria-hidden />
-                展开左侧真题材料
+                展开材料
               </button>
             ) : null}
             <Link
               href={`/shenlun/q/${data.paperId}/${data.questionId}?returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}
-              className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
+              className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
             >
               <BookOpen className="size-3" aria-hidden />
-              去独立考场打开本题
+              独立考场
             </Link>
           </div>
         </div>
 
-        <div className="space-y-0.5">
-          <h2 className="font-display text-base font-bold text-ink">
-            {data.title}
-          </h2>
-          <p className="text-xs leading-5 text-muted">{config.focusNote}</p>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="例题带练步骤"
-          className={cn(
-            "grid gap-1.5",
-            data.kind === "small"
-              ? "grid-cols-1 sm:grid-cols-3"
-              : "grid-cols-1 sm:grid-cols-2",
-          )}
-        >
-          {stepTabs.map(([num, label]) => {
-            const active = step === num;
-            const passed = step > num;
-            return (
-              <button
-                key={num}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setStep(num);
-                  if (narrowView === "material") setNarrowView("stacked");
-                }}
-                className={cn(
-                  "tap-compact rounded-control border px-3 py-2 text-left text-xs transition-colors",
-                  active
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                    : passed
-                      ? "border-positive/40 bg-positive/8 font-medium text-ink"
-                      : "border-line bg-surface-2/60 font-medium text-muted hover:text-ink",
-                )}
-              >
-                {label}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-2.5">
+          <div
+            role="tablist"
+            aria-label="例题带练步骤"
+            className={cn(
+              "grid w-full gap-1.5 sm:flex sm:w-auto sm:flex-wrap",
+              data.kind === "small" ? "grid-cols-1" : "grid-cols-2",
+            )}
+          >
+            {stepTabs.map(([num, label]) => {
+              const active = step === num;
+              const passed = step > num;
+              return (
+                <button
+                  key={num}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setStep(num);
+                    if (narrowView === "material") setNarrowView("stacked");
+                  }}
+                  className={cn(
+                    "tap-compact whitespace-nowrap rounded-control border px-3 py-1.5 text-xs transition-colors",
+                    active
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                      : passed
+                        ? "border-positive/35 bg-positive/8 font-medium text-ink"
+                        : "border-transparent bg-surface-2/70 font-medium text-muted hover:text-ink",
+                  )}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="min-w-0 flex-1 text-xs leading-5 text-muted @[1050px]/guided:text-right">
+            {config.focusNote}
+          </p>
         </div>
       </section>
 
-      {/* 双栏主体：左栏全新官方真题材料 + 右栏半脱手跟练 */}
+      {/* 双栏主体：桌面端等高视口锁定 + 左右各自独立滚动 */}
       <div
         className={cn(
-          "grid items-start gap-4",
+          "grid items-stretch gap-3.5 @[800px]/guided:h-[calc(100dvh-168px)] @[800px]/guided:min-h-[540px] @[800px]/guided:grid-rows-[minmax(0,1fr)]",
           wideMaterialOpen
-            ? "@[800px]/guided:grid-cols-[1.06fr_1fr]"
+            ? "@[800px]/guided:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)]"
             : "grid-cols-1",
         )}
       >
         <div
           className={cn(
+            "min-h-0 min-w-0",
             !wideMaterialOpen && "@[800px]/guided:hidden",
             narrowView === "steps" && "hidden @[800px]/guided:block",
           )}
@@ -934,13 +934,15 @@ export function ShenlunGuidedWalkthrough({
             onAddUserHighlight={handleAddHighlight}
             onRemoveUserHighlight={handleRemoveHighlight}
             gradedResult={gradedResult}
+            showSourceMeta={false}
+            fillSplitHeight
           />
         </div>
 
         <section
           ref={stepsPaneRef}
           className={cn(
-            "riso-sheet space-y-4 p-4 sm:p-5",
+            "riso-sheet shenlun-pane-scroll min-h-0 min-w-0 space-y-4 p-4 sm:p-5",
             narrowView === "material" && "hidden @[800px]/guided:block",
           )}
         >

@@ -1,8 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowDown,
+  ChevronDown,
+  ChevronUp,
   Eye,
   EyeOff,
   FileText,
@@ -345,6 +347,17 @@ function renderGradedParagraph(
   return nodes;
 }
 
+function shortMaterialLabel(label: string): string {
+  return label.replace(/^给定资料\s*/u, "资料 ");
+}
+
+function formatRequirementsText(requirements: readonly string[]): string {
+  return requirements
+    .map((r) => r.trim().replace(/[。；;]+$/u, ""))
+    .filter(Boolean)
+    .join("；");
+}
+
 export function GuidedMaterialPane({
   data,
   step,
@@ -369,6 +382,8 @@ export function GuidedMaterialPane({
   onAddUserHighlight,
   onRemoveUserHighlight,
   gradedResult = null,
+  showSourceMeta = true,
+  fillSplitHeight = false,
 }: {
   data: GuidedExampleData;
   step: 1 | 2 | 3 | 4;
@@ -395,7 +410,29 @@ export function GuidedMaterialPane({
   onAddUserHighlight?: (h: Omit<UserMaterialHighlight, "id">) => void;
   onRemoveUserHighlight?: (id: string) => void;
   gradedResult?: HighlightMatchResult | null;
+  /** 外层栏已展示年份省份时可设为 false，避免重复 */
+  showSourceMeta?: boolean;
+  /** 宽屏等高双栏独立滚动模式下撑满父网格行高 */
+  fillSplitHeight?: boolean;
 }) {
+  const [promptOverride, setPromptOverride] = useState<{
+    key: string;
+    expanded: boolean;
+  } | null>(null);
+  const promptStateKey = `${data.questionKey}:${step}`;
+  const defaultPromptExpanded = step === 1;
+  const promptExpanded =
+    promptOverride?.key === promptStateKey
+      ? promptOverride.expanded
+      : defaultPromptExpanded;
+  const togglePromptExpanded = () =>
+    setPromptOverride({ key: promptStateKey, expanded: !promptExpanded });
+
+  const requirementsText = useMemo(
+    () => formatRequirementsText(data.requirements),
+    [data.requirements],
+  );
+
   const candidatesByParagraph = useMemo(() => {
     const map = new Map<string, ShenlunMethodCandidate[]>();
     if (data.kind !== "small") return map;
@@ -547,24 +584,50 @@ export function GuidedMaterialPane({
   return (
     <section
       className={cn(
-        "riso-sheet flex flex-col overflow-hidden @[800px]/guided:sticky @[800px]/guided:top-[66px] @[800px]/guided:max-h-[calc(100dvh-82px)]",
-        narrowMode === "stacked" ? "max-h-[48dvh]" : "max-h-none",
+        "riso-sheet flex min-h-0 flex-col overflow-hidden",
+        fillSplitHeight
+          ? "@[800px]/guided:h-full @[800px]/guided:max-h-none"
+          : "@[800px]/guided:sticky @[800px]/guided:top-[64px] @[800px]/guided:max-h-[calc(100dvh-80px)]",
+        narrowMode === "stacked" ? "max-h-[65dvh] min-h-[360px]" : "max-h-none",
       )}
     >
-      {/* 左栏顶部：真题题干区 */}
-      <div className="shrink-0 space-y-2.5 border-b border-line bg-surface-2/65 p-3.5 sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-2xs font-bold text-mark">
+      {/* 左栏顶部：紧凑题干与材料切换栏（第 2–4 步自动折叠题干，最大化正文可视高度） */}
+      <div className="shrink-0 space-y-2 border-b border-line bg-surface-2/55 px-3.5 py-2.5 sm:px-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-xs font-bold text-mark">
             <FileText className="size-3.5 shrink-0" aria-hidden />
-            {data.year} {data.provinceDisplay} · 真题题干与给定资料
+            <span className="truncate">
+              {showSourceMeta
+                ? `${data.year} ${data.provinceDisplay} · 题干与资料`
+                : "题干与资料"}
+            </span>
           </span>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             {data.wordLimit ? (
-              <span className="num rounded-full border border-line-strong/30 bg-surface px-2 py-0.5 font-mono text-2xs font-semibold text-ink">
+              <span className="num whitespace-nowrap rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-2xs font-semibold text-ink">
                 {data.wordLimit.label}
               </span>
             ) : null}
+
+            <button
+              type="button"
+              onClick={togglePromptExpanded}
+              aria-expanded={promptExpanded}
+              className="riso-tool tap-compact inline-flex h-7 items-center gap-0.5 whitespace-nowrap px-2 text-2xs font-medium text-muted hover:bg-surface hover:text-ink"
+            >
+              {promptExpanded ? (
+                <>
+                  <ChevronUp className="size-3" aria-hidden />
+                  <span>收题干</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="size-3" aria-hidden />
+                  <span>展题干</span>
+                </>
+              )}
+            </button>
 
             <button
               type="button"
@@ -574,12 +637,12 @@ export function GuidedMaterialPane({
                   ? "切换为上下对照视图"
                   : "全屏展开阅读材料"
               }
-              className="riso-tool tap-compact inline-flex h-7 items-center gap-1 px-2 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink @[800px]/guided:hidden"
+              className="riso-tool tap-compact inline-flex h-7 items-center gap-1 whitespace-nowrap px-2 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink @[800px]/guided:hidden"
             >
               {narrowMode === "material" ? (
                 <>
                   <Minimize2 className="size-3" aria-hidden />
-                  <span>上下对照</span>
+                  <span>对照</span>
                 </>
               ) : (
                 <>
@@ -593,7 +656,7 @@ export function GuidedMaterialPane({
               type="button"
               onClick={onCloseMaterial}
               aria-label="收起题干与材料原文"
-              className="riso-tool tap-compact inline-flex h-7 items-center gap-1 px-2 text-2xs font-semibold text-muted hover:bg-riso-coral/30 hover:text-ink"
+              className="riso-tool tap-compact inline-flex h-7 items-center gap-1 whitespace-nowrap px-2 text-2xs font-medium text-muted hover:bg-surface-3 hover:text-ink"
             >
               <X className="size-3" aria-hidden />
               <span>收起</span>
@@ -601,86 +664,110 @@ export function GuidedMaterialPane({
           </div>
         </div>
 
-        {/* 题干正文 */}
-        <div className="shenlun-scaled-sm rounded-control border border-line bg-surface p-3 text-ink">
-          {!suppressPromptChunks && step === 1 && data.kind === "small" ? (
-            <p className="leading-8">
-              {data.model.audit.chunks.map((chunk, idx) => {
-                const style = AUDIT_ROLE_STYLE[chunk.role];
-                const active = activeChunkIdx === idx;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    data-inline-trigger="1"
-                    onClick={() => onSelectChunkIdx(idx)}
-                    className={cn(
-                      "mx-[1.5px] inline box-decoration-clone rounded px-1 py-0.5 text-left transition-colors",
-                      style.cls,
-                      active &&
-                        "ring-2 ring-line-strong ring-offset-1 ring-offset-surface",
-                    )}
-                  >
-                    {chunk.text}
-                  </button>
-                );
-              })}
-            </p>
-          ) : !suppressPromptChunks && step === 1 && data.kind === "essay" ? (
-            <p className="leading-8">
-              {data.drill.chunks.map((chunk, idx) => {
-                if (!chunk.role) return <span key={idx}>{chunk.text}</span>;
-                const style = ESSAY_ROLE_STYLE[chunk.role];
-                const active = activeChunkIdx === idx;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    data-inline-trigger="1"
-                    onClick={() => onSelectChunkIdx(idx)}
-                    className={cn(
-                      "mx-[1.5px] inline box-decoration-clone rounded px-1 py-0.5 text-left transition-colors",
-                      style.cls,
-                      active &&
-                        "ring-2 ring-line-strong ring-offset-1 ring-offset-surface",
-                    )}
-                  >
-                    {chunk.text}
-                  </button>
-                );
-              })}
-            </p>
-          ) : (
-            <p className="font-medium">{data.prompt}</p>
-          )}
-        </div>
+        {/* 题干正文：改为真正的行内 <mark role="button">，彻底杜绝 <button> 强制方块堆叠 */}
+        {promptExpanded ? (
+          <div className="space-y-1.5">
+            <div className="shenlun-scaled-sm rounded-r-control border-l-2 border-mark/50 bg-surface/95 px-3 py-2 text-ink">
+              {!suppressPromptChunks && step === 1 && data.kind === "small" ? (
+                <p className="leading-7">
+                  {data.model.audit.chunks.map((chunk, idx) => {
+                    const style = AUDIT_ROLE_STYLE[chunk.role];
+                    const active = activeChunkIdx === idx;
+                    return (
+                      <mark
+                        key={idx}
+                        role="button"
+                        tabIndex={0}
+                        data-inline-trigger="1"
+                        onClick={() => onSelectChunkIdx(idx)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onSelectChunkIdx(idx);
+                          }
+                        }}
+                        className={cn(
+                          "cursor-pointer box-decoration-clone rounded-[2px] px-[2px] py-[1px] transition-colors",
+                          style.cls,
+                          active &&
+                            "bg-riso-butter text-riso-ink border-b-2 border-line-strong",
+                        )}
+                      >
+                        {chunk.text}
+                      </mark>
+                    );
+                  })}
+                </p>
+              ) : !suppressPromptChunks && step === 1 && data.kind === "essay" ? (
+                <p className="leading-7">
+                  {data.drill.chunks.map((chunk, idx) => {
+                    if (!chunk.role) return <span key={idx}>{chunk.text}</span>;
+                    const style = ESSAY_ROLE_STYLE[chunk.role];
+                    const active = activeChunkIdx === idx;
+                    return (
+                      <mark
+                        key={idx}
+                        role="button"
+                        tabIndex={0}
+                        data-inline-trigger="1"
+                        onClick={() => onSelectChunkIdx(idx)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onSelectChunkIdx(idx);
+                          }
+                        }}
+                        className={cn(
+                          "cursor-pointer box-decoration-clone rounded-[2px] px-[2px] py-[1px] transition-colors",
+                          style.cls,
+                          active &&
+                            "bg-riso-butter text-riso-ink border-b-2 border-line-strong",
+                        )}
+                      >
+                        {chunk.text}
+                      </mark>
+                    );
+                  })}
+                </p>
+              ) : (
+                <p className="font-medium leading-7">{data.prompt}</p>
+              )}
+            </div>
 
-        {data.requirements.length > 0 ? (
-          <p className="text-2xs leading-5 text-muted">
-            <strong className="text-ink">作答要求：</strong>
-            {data.requirements
-              .map((r) => r.trim().replace(/[；;]+$/, ""))
-              .filter(Boolean)
-              .join("；")}
-          </p>
-        ) : null}
+            {requirementsText ? (
+              <p className="text-2xs leading-5 text-muted">
+                <strong className="font-semibold text-ink">要求：</strong>
+                {requirementsText}
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={togglePromptExpanded}
+            className="flex w-full items-center gap-2 rounded-r-control border-l-2 border-mark/40 bg-surface/85 px-2.5 py-1.5 text-left text-xs text-muted hover:bg-surface hover:text-ink"
+          >
+            <span className="min-w-0 flex-1 truncate">{data.prompt}</span>
+            <span className="shrink-0 font-semibold text-mark">查看全文</span>
+          </button>
+        )}
 
-        {/* 材料切换胶囊 + 透视开关 */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        {/* 单行可横向滚动的材料切换胶囊 + 透视开关 */}
+        <div className="flex items-center justify-between gap-2">
           {data.materials.length > 1 ? (
-            <div className="flex flex-wrap gap-1">
+            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto pb-0.5">
               <button
                 type="button"
                 aria-pressed={selectedMatId === "all"}
                 onClick={() => onSelectMatId("all")}
                 className={cn(
-                  "tap-compact rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
+                  "tap-compact shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
                   selectedMatId === "all"
                     ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
-                全部材料 ({data.materials.length})
+                全部 ({data.materials.length})
               </button>
               {data.materials.map((m) => (
                 <button
@@ -689,13 +776,13 @@ export function GuidedMaterialPane({
                   aria-pressed={selectedMatId === m.materialId}
                   onClick={() => onSelectMatId(m.materialId)}
                   className={cn(
-                    "tap-compact rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
+                    "tap-compact shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
                     selectedMatId === m.materialId
                       ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                       : "border-line bg-surface text-muted hover:text-ink",
                   )}
                 >
-                  {m.label}
+                  {shortMaterialLabel(m.label)}
                 </button>
               ))}
             </div>
@@ -788,12 +875,12 @@ export function GuidedMaterialPane({
         ) : null}
       </div>
 
-      {/* 左栏主体：给定资料正文滚动区 */}
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto bg-surface p-4 sm:p-5">
+      {/* 左栏主体：给定资料正文独立滚动区（段号对齐左侧槽位） */}
+      <div className="shenlun-pane-scroll min-h-0 flex-1 space-y-5 bg-surface px-4 py-4 sm:px-5 sm:py-5">
         {visibleMaterials.map((mat) => (
-          <div key={mat.materialId} className="space-y-2.5">
+          <div key={mat.materialId} className="space-y-3">
             <div className="flex flex-wrap items-baseline gap-2 border-b border-line pb-1.5">
-              <span className="rounded bg-surface-2 px-2 py-0.5 font-mono text-2xs font-bold text-mark">
+              <span className="font-mono text-xs font-bold text-mark">
                 {mat.label}
               </span>
               {mat.title ? (
@@ -807,68 +894,73 @@ export function GuidedMaterialPane({
                 const paraUserHighlights =
                   userHighlightsByParagraph.get(paraKey) ?? [];
                 const paraCands = candidatesByParagraph.get(paraKey) ?? [];
+                const paraNo = (
+                  <span className="num select-none pt-[0.22em] text-right font-mono text-2xs text-subtle/85">
+                    {pIdx + 1}
+                  </span>
+                );
 
                 // 模式 A：纯白原文自由划线收集模式
                 if (freeHighlightMode === "collecting") {
                   return (
-                    <p
+                    <div
                       key={para.paragraphId}
                       id={`guided-essay-anchor-${para.paragraphId}`}
                       data-para-key={paraKey}
-                      className="indent-[2em] selection:bg-riso-butter/80"
+                      className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5"
                     >
-                      <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
-                        ¶{pIdx + 1}
-                      </span>
-                      <span
-                        data-para-body={paraKey}
-                        onMouseUp={(e) =>
-                          handleParagraphSelection(
-                            mat.materialId,
-                            para.paragraphId,
+                      {paraNo}
+                      <p className="selection:bg-riso-butter/80">
+                        <span
+                          data-para-body={paraKey}
+                          onMouseUp={(e) =>
+                            handleParagraphSelection(
+                              mat.materialId,
+                              para.paragraphId,
+                              para.text,
+                              e.currentTarget,
+                            )
+                          }
+                          onTouchEnd={(e) =>
+                            handleParagraphSelection(
+                              mat.materialId,
+                              para.paragraphId,
+                              para.text,
+                              e.currentTarget,
+                            )
+                          }
+                        >
+                          {renderCollectingParagraph(
                             para.text,
-                            e.currentTarget,
-                          )
-                        }
-                        onTouchEnd={(e) =>
-                          handleParagraphSelection(
-                            mat.materialId,
-                            para.paragraphId,
-                            para.text,
-                            e.currentTarget,
-                          )
-                        }
-                      >
-                        {renderCollectingParagraph(
-                          para.text,
-                          paraUserHighlights,
-                          onRemoveUserHighlight,
-                        )}
-                      </span>
-                    </p>
+                            paraUserHighlights,
+                            onRemoveUserHighlight,
+                          )}
+                        </span>
+                      </p>
+                    </div>
                   );
                 }
 
                 // 模式 B：自由划线比对后的战报模式
                 if (freeHighlightMode === "graded" && gradedResult) {
                   return (
-                    <p
+                    <div
                       key={para.paragraphId}
                       id={`guided-essay-anchor-${para.paragraphId}`}
-                      className="indent-[2em]"
+                      className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5"
                     >
-                      <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
-                        ¶{pIdx + 1}
-                      </span>
-                      {renderGradedParagraph(
-                        para.text,
-                        paraCands,
-                        paraUserHighlights,
-                        gradedResult,
-                        activeCandidateId,
-                        onSelectCandidate,
-                      )}
-                    </p>
+                      {paraNo}
+                      <p>
+                        {renderGradedParagraph(
+                          para.text,
+                          paraCands,
+                          paraUserHighlights,
+                          gradedResult,
+                          activeCandidateId,
+                          onSelectCandidate,
+                        )}
+                      </p>
+                    </div>
                   );
                 }
 
@@ -902,12 +994,10 @@ export function GuidedMaterialPane({
                         </span>
                         <span className="text-muted">{essayAnchor.note}</span>
                       </div>
-                      <p className="indent-[2em]">
-                        <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
-                          ¶{pIdx + 1}
-                        </span>
-                        {para.text}
-                      </p>
+                      <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5">
+                        {paraNo}
+                        <p>{para.text}</p>
+                      </div>
                     </div>
                   );
                 }
@@ -920,16 +1010,14 @@ export function GuidedMaterialPane({
 
                 if (spans.length === 0) {
                   return (
-                    <p
+                    <div
                       key={para.paragraphId}
                       id={`guided-essay-anchor-${para.paragraphId}`}
-                      className="indent-[2em]"
+                      className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5"
                     >
-                      <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
-                        ¶{pIdx + 1}
-                      </span>
-                      {para.text}
-                    </p>
+                      {paraNo}
+                      <p>{para.text}</p>
+                    </div>
                   );
                 }
 
@@ -961,21 +1049,28 @@ export function GuidedMaterialPane({
                     nodes.push(para.text.slice(m.start, m.end));
                   } else {
                     nodes.push(
-                      <button
+                      <mark
                         key={c.candidateId}
                         id={`guided-cand-${c.candidateId}`}
-                        type="button"
+                        role="button"
+                        tabIndex={0}
                         data-inline-trigger="1"
                         onClick={() => onSelectCandidate(c.candidateId)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onSelectCandidate(c.candidateId);
+                          }
+                        }}
                         className={cn(
-                          "inline box-decoration-clone text-left transition-colors",
+                          "cursor-pointer box-decoration-clone transition-colors",
                           spanCls,
                           isActive &&
                             "ring-2 ring-line-strong ring-offset-1 ring-offset-surface",
                         )}
                       >
                         {para.text.slice(m.start, m.end)}
-                      </button>,
+                      </mark>,
                     );
                   }
                   cursor = m.end;
@@ -985,16 +1080,14 @@ export function GuidedMaterialPane({
                 }
 
                 return (
-                  <p
+                  <div
                     key={para.paragraphId}
                     id={`guided-essay-anchor-${para.paragraphId}`}
-                    className="indent-[2em]"
+                    className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5"
                   >
-                    <span className="mr-1.5 select-none font-mono text-2xs text-subtle">
-                      ¶{pIdx + 1}
-                    </span>
-                    {nodes}
-                  </p>
+                    {paraNo}
+                    <p>{nodes}</p>
+                  </div>
                 );
               })}
             </div>

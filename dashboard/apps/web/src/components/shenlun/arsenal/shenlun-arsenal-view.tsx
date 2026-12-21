@@ -59,8 +59,8 @@ export interface PersonalSrsReviewItem {
   badge: string;
 }
 
-const DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
-  { id: "all", label: "全部领域" },
+const THEME_DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
+  { id: "all", label: "全部" },
   { id: "政治民生", label: "政治民生" },
   { id: "基层治理", label: "基层治理" },
   { id: "科技创新", label: "科技创新" },
@@ -69,6 +69,12 @@ const DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
   { id: "行政执法", label: "执法与营商" },
   { id: "文化建设", label: "文化文旅" },
   { id: "青年实干", label: "青年实干" },
+];
+
+const QUESTION_TYPE_DOMAIN_FILTERS: readonly {
+  id: DomainFilter;
+  label: string;
+}[] = [
   { id: "小题通用", label: "小题通用" },
   { id: "概括题", label: "概括题" },
   { id: "对策题", label: "对策题" },
@@ -698,27 +704,56 @@ export function ShenlunArsenalView({
           </div>
         </div>
 
-        {/* 主题领域一键聚齐条 */}
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-line pt-2.5 text-2xs">
-          <span className="font-semibold text-subtle">按考题领域聚齐：</span>
-          {DOMAIN_FILTERS.map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              onClick={() => {
-                setDomain(d.id);
-                resetFlashcardSession();
-              }}
-              className={cn(
-                "rounded-full border px-2.5 py-0.5 transition-colors",
-                domain === d.id
-                  ? "border-mark bg-mark/12 font-bold text-mark"
-                  : "border-line bg-surface text-muted hover:text-ink",
-              )}
-            >
-              {d.label}
-            </button>
-          ))}
+        {/* 拆分主题领域与适用题型两组筛选，避免 15 个标签混排 */}
+        <div className="space-y-2 border-t border-line pt-2.5 text-2xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-14 shrink-0 font-semibold text-subtle">
+              内容主题
+            </span>
+            {THEME_DOMAIN_FILTERS.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                aria-pressed={domain === d.id}
+                onClick={() => {
+                  setDomain(d.id);
+                  resetFlashcardSession();
+                }}
+                className={cn(
+                  "rounded-full border px-2.5 py-0.5 transition-colors",
+                  domain === d.id
+                    ? "border-mark bg-mark/12 font-bold text-mark"
+                    : "border-line bg-surface text-muted hover:text-ink",
+                )}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-14 shrink-0 font-semibold text-subtle">
+              适用题型
+            </span>
+            {QUESTION_TYPE_DOMAIN_FILTERS.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                aria-pressed={domain === d.id}
+                onClick={() => {
+                  setDomain(d.id);
+                  resetFlashcardSession();
+                }}
+                className={cn(
+                  "rounded-full border px-2.5 py-0.5 transition-colors",
+                  domain === d.id
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : "border-line bg-surface text-muted hover:text-ink",
+                )}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
       ) : null}
