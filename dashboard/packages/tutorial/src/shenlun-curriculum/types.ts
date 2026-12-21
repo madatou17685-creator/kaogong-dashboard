@@ -1,11 +1,9 @@
+import type { GongwenFormatTierId } from "../shenlun-gongwen-specimens.ts";
 import type {
   MethodCalloutBlock,
   MethodCompareBlock,
   MethodDraftDiffBlock,
   MethodEssayAnatomyBlock,
-  MethodGongwenMatrixBlock,
-  MethodMaterialAnatomyBlock,
-  MethodProseBlock,
   MethodRuleCardsBlock,
   MethodStepsBlock,
   MethodTableBlock,
@@ -19,22 +17,10 @@ export type ShenlunTrackId =
   | "countermeasure"
   | "analysis"
   | "gongwen"
-  | "essay"
-  | "exam";
+  | "essay";
 
-export type ShenlunExamBlueprint =
-  | "guokao"
-  | "jiangsu-a"
-  | "zhejiang-a"
-  | "guangdong";
-
-export type ShenlunDrillTabKey =
-  | "audit-speed"
-  | "point-hunt"
-  | "compress"
-  | "gongwen-format"
-  | "essay-outline"
-  | "bad-essay";
+/** 当前题库实有三大考区（江苏 A / 浙江 A / 广东），移除无真题支撑的国考空壳 */
+export type ShenlunExamBlueprint = "jiangsu-a" | "zhejiang-a" | "guangdong";
 
 export interface ShenlunTrack {
   id: ShenlunTrackId;
@@ -50,27 +36,25 @@ export interface ShenlunTrack {
     | "公文写作"
     | "浙江短评"
     | "综合写作";
-  drillTab: ShenlunDrillTabKey;
   cheatsheetTabId: ShenlunCheatsheetTab["id"];
 }
 
-/** 30 秒题型识别卡（与行测 TriggerCard 对齐） */
-export interface ShenlunTriggerCard {
-  summary: string;
-  signals: readonly string[];
-  redLines: readonly string[];
+/** 页顶极简动作条（≤3 行，取代旧版臃肿的「30 秒题型识别卡」与「痛点剖析」说教） */
+export interface ShenlunActionStrip {
+  /** 1 句本讲核心原则 */
+  principle: string;
+  /** 3–4 个考场连续动作胶囊 */
+  steps: readonly string[];
+  /** 1 条最容易丢分的硬红线 */
+  redLine: string;
 }
 
-export type ShenlunTeachBlock =
-  | MethodProseBlock
+export type ShenlunReferenceBlock =
   | MethodRuleCardsBlock
   | MethodStepsBlock
   | MethodCompareBlock
   | MethodTableBlock
   | MethodCalloutBlock
-  | MethodMaterialAnatomyBlock
-  | MethodDraftDiffBlock
-  | MethodGongwenMatrixBlock
   | MethodEssayAnatomyBlock;
 
 export type ShenlunEssayFocusSection =
@@ -82,26 +66,45 @@ export type ShenlunEssayFocusSection =
   | "revision";
 
 /**
- * Tab 2「2 · 例题带练」配置：
- * 每讲绑定 1 道最具代表性的完整真题（依托 44 份小题句级透视模型或 17 份大作文拆题模型）
+ * Tab 1「1 · 学方法」真题逐刀演示剧场配置：
+ * 每讲用 1–2 道完整真题手把手演示「审题定界 → 读材留点砍噪 → 加工/红笔升格 → 25格成品逐句溯源」
  */
-export interface ShenlunGuidedExampleConfig {
-  /** 完整真题唯一 key（如 "jiangsu-a-2026/q1"） */
+export interface ShenlunWorkedExampleConfig {
   questionKey: string;
   kind: "small" | "essay";
-  /** 本讲带练要重点观察的动作提示 */
+  /** 切换例题时的短标签（如「例 1 · 600字新闻短评」「例 2 · 200字微评论」） */
+  label: string;
+  /** 本例核心适配考区（按用户主考省份自动置顶默认展开） */
+  provinceHint: ShenlunExamBlueprint;
+  /** 一句话说明看这道示范题最该盯住什么动作 */
   focusNote: string;
-  /** 第 4 步「轮到你亲手写」标题 */
-  writeTaskTitle: string;
-  /** 第 4 步具体写作指引 */
-  writeTaskPrompt: string;
-  /** 建议目标字数上限 */
-  writeTargetChars: number;
-  /** 写作区占位提示 */
-  writePlaceholder: string;
-  /** 大作文 6 讲专用：聚焦示范与对照的核心段落 */
+  /** 第 3 步直嵌的红笔升格改写对照 */
+  embeddedDiff?: MethodDraftDiffBlock;
+  /** 公文题专用：在第 4 步 25 格成品上叠加对应档位的格式占格标尺 */
+  gongwenTierId?: GongwenFormatTierId;
+  /** 大作文专用：聚焦剖析的范文维度 */
   essayFocusSection?: ShenlunEssayFocusSection;
-  /** 第 21 讲病文诊改专用：待升格的典型病段 */
+}
+
+/**
+ * Tab 2「2 · 例题带练」配置：
+ * 必须使用一道与 Tab 1 示范题完全不同的全新官方真题，
+ * 小题走「审题确认 → 纯白原文自由划线找点 → 25格/纸笔成稿与三层反馈」，
+ * 大作文走「立意提纲校验 → 完整 1000 字 25 格/纸笔自由篇幅写稿（本讲核心段达标即过关）」。
+ */
+export interface ShenlunGuidedExampleConfig {
+  questionKey: string;
+  kind: "small" | "essay";
+  focusNote: string;
+  writeTaskTitle: string;
+  writeTaskPrompt: string;
+  /** 编辑器字数红线（大作文给完整 1000/1200 字格纸，由 minPassChars 控制本讲过关门槛） */
+  writeTargetChars: number;
+  /** 本讲带练最低过关字数（未填时按 writeTargetChars * 0.45 兜底） */
+  minPassChars?: number;
+  writePlaceholder: string;
+  gongwenTierId?: GongwenFormatTierId;
+  essayFocusSection?: ShenlunEssayFocusSection;
   flawedDraftForRevision?: string;
 }
 
@@ -124,23 +127,24 @@ export interface ShenlunLesson {
   subtitle: string;
   durationMin: number;
   mantra: string;
-  triggerCard: ShenlunTriggerCard;
-  /** Tab 1「1 · 学方法」：3–5 分钟纯方法干货积木 */
-  teachBlocks: readonly ShenlunTeachBlock[];
-  /** Tab 2「2 · 例题带练」：1 道真实完整真题左右双栏 4 步手把手带写 */
+  /** Tab 1 页顶 3 行极简动作条 */
+  actionStrip: ShenlunActionStrip;
+  /** Tab 1 主体：1–2 道完整真题双栏逐刀演示剧场 */
+  workedExamples: readonly ShenlunWorkedExampleConfig[];
+  /** Tab 1 页底可选折叠速查规格表（严禁塞入痛点长文或选择题） */
+  referenceBlocks?: readonly ShenlunReferenceBlock[];
+  /** 公文课节启用 5 档 25 格视觉格式图鉴，指定默认展开档位 */
+  gongwenSpecimensDefaultTier?: GongwenFormatTierId;
+  /** 大作文第 1 讲内嵌「10 分钟真题手写提纲」快练开关 */
+  embedEssayOutlineTool?: boolean;
+  /** Tab 2「2 · 例题带练」：1 道全新官方真题半脱手仿练 */
   guidedExample: ShenlunGuidedExampleConfig;
-  /** Tab 3「3 · 真题实战」：其余 2–4 道同题型真题（与 Tab 2 主例题完全错开） */
+  /** Tab 3「3 · 真题实战」：其余同题型真题（与 Tab 1 示范题、Tab 2 带练题完全错开） */
   practiceKeys: readonly string[];
-  practiceCta?: {
-    label: string;
-    href: string;
-    note: string;
-  };
   linkedArsenalIds: readonly string[];
   cheatsheetTabId: ShenlunCheatsheetTab["id"];
-  /** 哪些考区属于高频必考（其余在对应蓝图下轻标「拓展」） */
+  /** 哪些考区属于高频必考 */
   highFreqFor: readonly ShenlunExamBlueprint[];
   errorCauses: readonly ShenlunCurriculumErrorCause[];
-  /** 页底低调出处说明 */
   sourceNote: string;
 }

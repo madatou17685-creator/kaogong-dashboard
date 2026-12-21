@@ -10,6 +10,7 @@ import {
   Clock3,
   Copy,
   EyeOff,
+  Grid3X3,
   Layers,
   Plus,
   RotateCcw,
@@ -28,6 +29,7 @@ import {
   type ShenlunArsenalCard,
 } from "@kg/tutorial/shenlun-arsenal";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
+import { GongwenGridSpecimenCard } from "@/components/shenlun/gongwen-grid-specimen-card";
 import {
   advanceSessionQueue,
   buildClozeText,
@@ -111,12 +113,14 @@ export function ShenlunArsenalView({
   initialPersonalAssets: readonly ShenlunEssayAssetRecord[];
   initialPersonalSrsItems?: readonly PersonalSrsReviewItem[];
   initialCategory?: ArsenalFilterTab;
-  initialMode?: "browse" | "flashcard";
+  initialMode?: "gongwen" | "browse" | "flashcard";
   initialFocusId?: string | null;
 }) {
   const [tab, setTab] = useState<ArsenalFilterTab>(initialCategory);
   const [domain, setDomain] = useState<DomainFilter>("all");
-  const [mode, setMode] = useState<"browse" | "flashcard">(initialMode);
+  const [mode, setMode] = useState<"gongwen" | "browse" | "flashcard">(
+    initialMode,
+  );
   const [query, setQuery] = useState("");
   const [starredIds, setStarredIds] = useState<string[]>(() => [
     ...initialStarredIds,
@@ -243,8 +247,8 @@ export function ShenlunArsenalView({
       const text = parseAssetText(a.payloadJson);
       return {
         id: `personal-${a.id}`,
-        category: "yuandong-essay",
-        subCategory: `个人母版 · ${a.theme ?? "自建"}`,
+        category: "case-quote",
+        subCategory: `个人素材 · ${a.theme ?? "自建"}`,
         master: "克制政论",
         domain: "大作文通用",
         title: a.title,
@@ -335,10 +339,13 @@ export function ShenlunArsenalView({
 
   const isActivePhraseRecall = Boolean(
     activeFlashcard &&
-      activeFlashcard.category === "phrase-convert" &&
+      (activeFlashcard.category === "phrase-convert" ||
+        activeFlashcard.category === "paragraph-compress") &&
       activeFlashcard.srsEligible === true &&
       !activeFlashcard.id.startsWith("mistake-"),
   );
+  const recallInputChars = recallInput.replace(/\s+/gu, "").length;
+  const activeTargetMaxChars = activeFlashcard?.targetMaxChars ?? null;
 
   const recallEvaluation = useMemo(() => {
     if (!activeFlashcard || !isActivePhraseRecall || !recallInput.trim()) {
@@ -502,13 +509,26 @@ export function ShenlunArsenalView({
   return (
     <ShenlunPage
       active="arsenal"
-      eyebrow="学习 / 申论工坊 / 素材武器库"
-      title="申论素材武器库"
-      description="高 ROI 记忆与速查分离：SRS 聚焦「56 组大白话→规范词主动默写 + 覆盖政治民生的 34 组鲜活案例 + 个人真题漏点与星标好句」；方法口诀与结构参考卡作纯速查，不占用背诵精力。"
-      catalog={`高 ROI 记忆池 ${highRoiPool.length} 张 · 已记牢 ${highRoiMasteredCount} 张 · 待复习 ${highRoiDueCount} 张 · 个人漏点/星标 ${initialPersonalSrsItems.length} 条`}
+      eyebrow="学习 / 申论工坊 / 素材与速查"
+      title="素材与速查"
+      description="公文 5 档 25 格标准视觉格式图鉴 + 高 ROI 主动默写 SRS（56 组大白话→规范词、8 组段落极限压字、34 组鲜活案例、个人真题漏点与星标好句）。"
+      catalog={`5 档公文格纸图鉴 · 高 ROI 记忆池 ${highRoiPool.length} 张 · 已记牢 ${highRoiMasteredCount} 张 · 待复习 ${highRoiDueCount} 张`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-line-sheet bg-surface-2 p-0.5">
+            <button
+              type="button"
+              onClick={() => setMode("gongwen")}
+              className={cn(
+                "tap-compact inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium",
+                mode === "gongwen"
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <Grid3X3 className="size-3.5" aria-hidden />
+              公文 5 档格纸
+            </button>
             <button
               type="button"
               onClick={() => setMode("browse")}
@@ -519,7 +539,7 @@ export function ShenlunArsenalView({
                   : "text-muted hover:text-ink",
               )}
             >
-              速查库
+              素材速查库
             </button>
             <button
               type="button"
@@ -536,7 +556,7 @@ export function ShenlunArsenalView({
               )}
             >
               <Layers className="size-3.5" aria-hidden />
-              高 ROI 闪卡 ({highRoiDueCount})
+              高 ROI 默写 ({highRoiDueCount})
             </button>
           </div>
           <button
@@ -599,7 +619,13 @@ export function ShenlunArsenalView({
         </section>
       ) : null}
 
+      {/* 公文 5 档 25 格标准格式图鉴模式 */}
+      {mode === "gongwen" ? (
+        <GongwenGridSpecimenCard heading="公文与应用文 · 5 档 25 格标准格式图鉴（记 5 套版式通吃全题库）" />
+      ) : null}
+
       {/* 分类条 + 领域筛选 + 搜索 */}
+      {mode !== "gongwen" ? (
       <section className="riso-sheet space-y-3 p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap gap-1.5">
@@ -695,9 +721,10 @@ export function ShenlunArsenalView({
           ))}
         </div>
       </section>
+      ) : null}
 
-      {/* 模式 1：高 ROI 间隔重复闪卡 + 主动规范词默写 */}
-      {mode === "flashcard" ? (
+      {/* 模式 1：高 ROI 间隔重复闪卡 + 主动规范词/压字默写 */}
+      {mode === "gongwen" ? null : mode === "flashcard" ? (
         <section className="mx-auto max-w-2xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span className="num font-mono">
@@ -801,19 +828,41 @@ export function ShenlunArsenalView({
 
                 {isActivePhraseRecall && !flipped ? (
                   <div className="space-y-1.5">
-                    <input
-                      type="text"
-                      value={recallInput}
-                      onChange={(e) => setRecallInput(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          setFlipped(true);
-                        }
-                      }}
-                      placeholder="试着把上面的材料口语写成 15–25 字规范采分表达（回车翻面核对）…"
-                      className="w-full rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-subtle"
-                    />
+                    {activeTargetMaxChars ? (
+                      <textarea
+                        rows={3}
+                        value={recallInput}
+                        onChange={(e) => setRecallInput(e.target.value)}
+                        placeholder={`请将上文极限压缩至 ${activeTargetMaxChars} 字以内（留硬事实、删口语铺垫）…`}
+                        className="w-full rounded-control border border-line-strong bg-surface p-2.5 text-xs leading-6 text-ink placeholder:text-subtle"
+                      />
+                    ) : (
+                      <input
+                        type="text"
+                        value={recallInput}
+                        onChange={(e) => setRecallInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            setFlipped(true);
+                          }
+                        }}
+                        placeholder="试着把上面的材料口语写成 15–25 字规范采分表达（回车翻面核对）…"
+                        className="w-full rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-subtle"
+                      />
+                    )}
+                    {activeTargetMaxChars ? (
+                      <p
+                        className={cn(
+                          "num text-right font-mono text-2xs",
+                          recallInputChars > activeTargetMaxChars
+                            ? "font-bold text-negative"
+                            : "text-positive",
+                        )}
+                      >
+                        当前 {recallInputChars} / 红线 {activeTargetMaxChars} 字
+                      </p>
+                    ) : null}
                   </div>
                 ) : null}
 
@@ -926,12 +975,9 @@ export function ShenlunArsenalView({
                   : "当前筛选条件下暂无到期记忆卡"}
               </p>
               <p className="text-xs text-muted">
-                {onlyHighRoiSrs &&
-                (tab === "bailu-mantra" ||
-                  tab === "yuandong-essay" ||
-                  tab === "theory-effect")
-                  ? "当前分类默认作为「纯速查参考卡」不进 SRS；如需强制闪卡浏览，可取消勾选上方「只背高 ROI 记忆卡」。"
-                  : "可以切换「全部」或取消「只背到期卡」浏览全量素材，也可以去真题工作台继续做题沉淀新漏点。"}
+                {onlyHighRoiSrs && tab === "theory-effect"
+                  ? "「政策理论」默认作为「纯速查参考卡」不进 SRS；如需强制闪卡浏览，可取消勾选上方「只背高 ROI 记忆卡」。"
+                  : "可以切换「全部」或取消「只背到期卡」浏览全量素材，也可以去真题考场继续做题沉淀新漏点。"}
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-1">
                 <button

@@ -1,3 +1,4 @@
+import { SHENLUN_COMPRESSION_DRILLS } from "../shenlun-course/micro-drills-data.ts";
 import {
   ESSAY_AUTHORITATIVE_QUOTES,
   ESSAY_CLASSIC_CASES,
@@ -21,7 +22,7 @@ import {
 
 export * from "./types.ts";
 
-/** 小题实战速查卡 / 大作文结构参考卡 / 哲理治理机理卡：均为纯速查，默认不进 SRS 占用背诵精力 */
+/** 保留旧导出兼容历史引用；主素材武器库已彻底移除重复方法口诀卡，只保留高 ROI 可直接产出素材 */
 export const BAILU_MANTRA_CARDS: readonly ShenlunArsenalCard[] =
   RAW_BAILU_MANTRA_CARDS.map((card) => ({ ...card, srsEligible: false }));
 
@@ -100,6 +101,17 @@ function mapPhraseToDomain(item: ShenlunPhraseConversion): ArsenalDomain {
   }
 }
 
+function mapCompressionDomain(tag: string): ArsenalDomain {
+  if (tag.includes("科技")) return "科技创新";
+  if (tag.includes("基层")) return "基层治理";
+  if (tag.includes("乡村")) return "产业发展与乡村振兴";
+  if (tag.includes("营商") || tag.includes("执法")) return "行政执法";
+  if (tag.includes("文旅")) return "文化建设";
+  if (tag.includes("生态")) return "生态绿色";
+  if (tag.includes("民生")) return "政治民生";
+  return "小题通用";
+}
+
 const CASE_AND_QUOTE_CARDS: readonly ShenlunArsenalCard[] = [
   ...ESSAY_CLASSIC_CASES.map<ShenlunArsenalCard>((item) => ({
     id: `case-${item.id}`,
@@ -166,18 +178,46 @@ const PHRASE_CONVERSION_CARDS: readonly ShenlunArsenalCard[] =
     };
   });
 
+/** 从原专项微训迁入的 8 组真题段落极限压字（直接进入 SRS 主动动手产出池） */
+export const PARAGRAPH_COMPRESS_CARDS: readonly ShenlunArsenalCard[] =
+  SHENLUN_COMPRESSION_DRILLS.map<ShenlunArsenalCard>((item) => ({
+    id: `compress-${item.id}`,
+    category: "paragraph-compress",
+    subCategory: `段落极限压字 · ≤${item.targetMaxChars}字`,
+    master: "压字实训",
+    domain: mapCompressionDomain(item.tag),
+    title: `${item.tag}（${item.source}）`,
+    mantra: item.modelCompressed,
+    body: [
+      `【待压原段】${item.rawMaterial}`,
+      `【高分压字示范（≤${item.targetMaxChars}字）】${item.modelCompressed}`,
+      `【压字动作】${item.keyTransformations.join("；")}`,
+    ].join("\n"),
+    insertText: item.modelCompressed,
+    usageTip: `目标把 ${item.rawMaterial.replace(/\s+/gu, "").length} 字长段压缩到 ${item.targetMaxChars} 字内，留核心动宾原词砍故事数字。`,
+    flashcardFront: `【段落极限压字 · 限 ${item.targetMaxChars} 字】\n${item.rawMaterial}`,
+    flashcardBack: `${item.modelCompressed}\n\n关键改刀：\n• ${item.keyTransformations.join("\n• ")}`,
+    targetMaxChars: item.targetMaxChars,
+    tags: [item.tag, item.source, "段落压字", "四刀法"],
+    srsEligible: true,
+  }));
+
+/** 纯化后的主素材库：规范词转化 + 段落极限压字 + 鲜活事例与金句 + 哲理与治理机理 */
 export const SHENLUN_ARSENAL_CARDS: readonly ShenlunArsenalCard[] = [
-  ...BAILU_MANTRA_CARDS,
-  ...YUANDONG_ESSAY_CARDS,
-  ...BAILU_THEORY_CARDS,
-  ...CASE_AND_QUOTE_CARDS,
   ...PHRASE_CONVERSION_CARDS,
+  ...PARAGRAPH_COMPRESS_CARDS,
+  ...CASE_AND_QUOTE_CARDS,
+  ...BAILU_THEORY_CARDS,
 ];
 
 const CARD_BY_ID = new Map(SHENLUN_ARSENAL_CARDS.map((c) => [c.id, c]));
+const LEGACY_CARD_BY_ID = new Map([
+  ...BAILU_MANTRA_CARDS.map((c) => [c.id, c] as const),
+  ...YUANDONG_ESSAY_CARDS.map((c) => [c.id, c] as const),
+]);
 
 export function getShenlunArsenalCard(id: string): ShenlunArsenalCard | null {
-  return CARD_BY_ID.get(id) ?? null;
+  return CARD_BY_ID.get(id) ?? LEGACY_CARD_BY_ID.get(id) ?? null;
 }
 
 export function isShenlunArsenalCardSrsEligible(
@@ -202,7 +242,13 @@ export function filterShenlunArsenal(options: {
 }): ShenlunArsenalCard[] {
   const q = (options.query ?? "").trim().toLowerCase();
   return SHENLUN_ARSENAL_CARDS.filter((card) => {
-    if (options.category && options.category !== "all" && card.category !== options.category) {
+    if (
+      options.category &&
+      options.category !== "all" &&
+      options.category !== "bailu-mantra" &&
+      options.category !== "yuandong-essay" &&
+      card.category !== options.category
+    ) {
       return false;
     }
     if (options.domain && options.domain !== "all" && card.domain !== options.domain) {

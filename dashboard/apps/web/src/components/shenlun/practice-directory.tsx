@@ -3,22 +3,23 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock3, Layers, Play } from "lucide-react";
+import { ArrowRight, Clock3, Layers, PenLine, Play } from "lucide-react";
 import {
   resolveShenlunPaperProvenance,
   type ShenlunBankManifest,
   type ShenlunBankProvince,
 } from "@kg/tutorial/shenlun-bank-meta";
-import {
-  GUOKAO_SHENLUN_SCOPE_NOTE,
-  getShenlunProvinceGuide,
-} from "@kg/tutorial/shenlun-province-guide";
+import { getShenlunProvinceGuide } from "@kg/tutorial/shenlun-province-guide";
 import type {
   ShenlunOverviewSnapshot,
   ShenlunQuestionStage,
 } from "@kg/db";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import {
+  EssayOutlineTrainer,
+  type SavedEssayOutlineDraft,
+} from "@/components/shenlun/essay-outline-trainer";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import {
   ShenlunProvinceFilter,
@@ -35,7 +36,7 @@ import {
 import { scrollIntoViewSafe } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
-type DirectoryView = "papers" | "questions";
+type DirectoryView = "papers" | "questions" | "outline";
 type TypeFilter =
   | "all"
   | "归纳概括"
@@ -72,7 +73,7 @@ export function PracticeDirectory({
   initialStage = "all",
   initialProvince,
   initialHighlightPaper,
-  isGuokaoBlueprint = false,
+  initialOutlineDrafts = {},
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
@@ -82,7 +83,7 @@ export function PracticeDirectory({
   initialStage?: StageFilter;
   initialProvince?: ShenlunTrackFilter;
   initialHighlightPaper?: string;
-  isGuokaoBlueprint?: boolean;
+  initialOutlineDrafts?: Readonly<Record<string, SavedEssayOutlineDraft>>;
 }) {
   const router = useRouter();
   const prefProv = overview.prefs.province;
@@ -93,9 +94,7 @@ export function PracticeDirectory({
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
   const [onlyCompletePapers, setOnlyCompletePapers] = useState(false);
-  const [examDurationMin, setExamDurationMin] = useState<150 | 180>(
-    isGuokaoBlueprint ? 180 : 150,
-  );
+  const examDurationMin = 150;
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
 
@@ -274,48 +273,53 @@ export function PracticeDirectory({
   return (
     <ShenlunPage
       active="practice"
-      eyebrow="学习 / 申论工坊 / 真题模考"
-      title="真题模考"
-      description={`聚焦广东 / 江苏 A / 浙江 A 三省联备（61 题 · 16 套完整卷）：点击任意单题进入统一双栏实战工作台，或按整卷开启 ${examDurationMin} 分钟考场限时模考。`}
+      eyebrow="学习 / 申论工坊 / 真题考场"
+      title="真题考场"
+      description="聚焦江苏 A / 广东 / 浙江 A 三省全量真题（61 题 · 16 套完整卷）：整卷 150 分钟考场限时、按题型单题双栏实战，或做 10 分钟大作文立意手写提纲。"
       actions={
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/shenlun/drills"
-            className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-semibold text-mark hover:bg-surface-2"
+        <div className="riso-sheet inline-flex flex-wrap rounded-full p-1 text-2xs">
+          <button
+            type="button"
+            data-shenlun-dir-view="papers"
+            onClick={() => setView("papers")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
+              view === "papers"
+                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                : "border-transparent font-medium text-muted hover:text-ink",
+            )}
           >
-            专项微训（立意/审题/压字/病文）
-            <ArrowRight className="size-3" aria-hidden />
-          </Link>
-          <div className="riso-sheet inline-flex rounded-full p-1 text-2xs">
-            <button
-              type="button"
-              data-shenlun-dir-view="papers"
-              onClick={() => setView("papers")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
-                view === "papers"
-                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                  : "border-transparent font-medium text-muted hover:text-ink",
-              )}
-            >
-              <Clock3 className="size-3" />
-              按整卷 ({papers.length})
-            </button>
-            <button
-              type="button"
-              data-shenlun-dir-view="questions"
-              onClick={() => setView("questions")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
-                view === "questions"
-                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                  : "border-transparent font-medium text-muted hover:text-ink",
-              )}
-            >
-              <Layers className="size-3" />
-              按题型 ({filteredQuestions.length})
-            </button>
-          </div>
+            <Clock3 className="size-3" />
+            按整卷 ({papers.length})
+          </button>
+          <button
+            type="button"
+            data-shenlun-dir-view="questions"
+            onClick={() => setView("questions")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
+              view === "questions"
+                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                : "border-transparent font-medium text-muted hover:text-ink",
+            )}
+          >
+            <Layers className="size-3" />
+            按题型 ({filteredQuestions.length})
+          </button>
+          <button
+            type="button"
+            data-shenlun-dir-view="outline"
+            onClick={() => setView("outline")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full border px-3 py-1 transition-colors motion-reduce:transition-none",
+              view === "outline"
+                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                : "border-transparent font-medium text-muted hover:text-ink",
+            )}
+          >
+            <PenLine className="size-3" />
+            10 分钟大作文立意
+          </button>
         </div>
       }
     >
@@ -328,15 +332,51 @@ export function PracticeDirectory({
             persistShenlunProvinceFilter(next);
           }}
           counts={provinceCounts}
-          showGuokaoHint={isGuokaoBlueprint}
+          showGuokaoHint={false}
           className="sm:items-start"
         />
 
-        {isGuokaoBlueprint && (
-          <div className="rounded-card border border-line bg-surface-2/80 px-3 py-2 text-2xs leading-relaxed text-muted">
-            <span className="font-semibold text-ink">国考备考口径提示：</span>
-            {GUOKAO_SHENLUN_SCOPE_NOTE}
-          </div>
+        {view === "papers" && (
+          <details className="rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs">
+            <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 font-semibold text-ink">
+              <span>考前 30 秒配速准备卡 · 江浙粤 150 分钟黄金时间分配</span>
+              <span className="text-2xs font-normal text-subtle">
+                展开各省配速红线
+              </span>
+            </summary>
+            <div className="mt-2.5 overflow-x-auto border-t border-line/70 pt-2.5">
+              <table className="w-full text-left text-2xs">
+                <thead>
+                  <tr className="border-b border-line text-subtle">
+                    <th className="py-1 pr-3">考区</th>
+                    <th className="px-2 py-1">小题总预算</th>
+                    <th className="px-2 py-1">大作文预留（含列提纲）</th>
+                    <th className="px-2 py-1">考场硬红线</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line/60 text-muted">
+                  <tr>
+                    <td className="py-1.5 pr-3 font-semibold text-ink">江苏 A（4 题）</td>
+                    <td className="px-2 py-1.5">Q1–Q3 合计 85 分钟（25+25+35）</td>
+                    <td className="px-2 py-1.5">Q4 留足 60–65 分钟（1000 字）</td>
+                    <td className="px-2 py-1.5">剩 65 分钟必须强行转战大作文</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 pr-3 font-semibold text-ink">浙江 A（3 题）</td>
+                    <td className="px-2 py-1.5">Q1 25 分钟 + Q2 短评 45 分钟</td>
+                    <td className="px-2 py-1.5">Q3 留足 75–80 分钟（1000–1200 字）</td>
+                    <td className="px-2 py-1.5">Q3 占 50 分，绝不可压到不足 65 分钟</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 pr-3 font-semibold text-ink">广东（3 题）</td>
+                    <td className="px-2 py-1.5">Q1 30 分钟 + Q2 40 分钟</td>
+                    <td className="px-2 py-1.5">Q3 留足 75–80 分钟（800–1000 字）</td>
+                    <td className="px-2 py-1.5">Q2 局部公文免头尾，省格留给问题+对策</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         )}
 
         {activeProvinceGuide && (
@@ -371,25 +411,9 @@ export function PracticeDirectory({
 
         {view === "papers" && (
           <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-subtle">模考时长</span>
-              {([150, 180] as const).map((min) => (
-                <button
-                  key={min}
-                  type="button"
-                  aria-pressed={examDurationMin === min}
-                  onClick={() => setExamDurationMin(min)}
-                  className={cn(
-                    "rounded-control border px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
-                    examDurationMin === min
-                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                      : "border-line bg-surface text-muted hover:text-ink",
-                  )}
-                >
-                  {min} 分钟{min === 180 ? "（国考）" : "（省考）"}
-                </button>
-              ))}
-            </div>
+            <span className="text-subtle">
+              考场限时标准：<strong className="text-ink">150 分钟</strong>（江浙粤省考统一时长）
+            </span>
             <button
               type="button"
               aria-pressed={onlyCompletePapers}
@@ -471,7 +495,12 @@ export function PracticeDirectory({
         </p>
       )}
 
-      {view === "papers" ? (
+      {view === "outline" ? (
+        <EssayOutlineTrainer
+          initialOutlineDrafts={initialOutlineDrafts}
+          provinceFilter={province}
+        />
+      ) : view === "papers" ? (
         papers.length === 0 ? (
           <Panel title="完整套卷目录">
             <EmptyState

@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { BookOpen, Compass, Flame, RotateCcw, Sparkles } from "lucide-react";
+import { BookOpen, Compass, RotateCcw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export type ShenlunNavKey =
   | "home"
-  | "drills"
   | "practice"
-  | "arsenal"
   | "review"
-  // 兼容旧引用，自动归并到 5 格主航道
+  | "arsenal"
+  // 兼容旧引用，自动归并到 4 格主航道
+  | "drills"
   | "xiaoti"
   | "essay"
   | "method";
 
 const NAV_ITEMS: ReadonlyArray<{
-  key: "home" | "drills" | "practice" | "arsenal" | "review";
+  key: "home" | "practice" | "review" | "arsenal";
   label: string;
   sublabel: string;
   path: string;
@@ -22,59 +22,52 @@ const NAV_ITEMS: ReadonlyArray<{
 }> = [
   {
     key: "home",
-    label: "题型教程",
-    sublabel: "7 篇 · 23 讲",
+    label: "题型精学",
+    sublabel: "6 篇 · 15 讲",
     path: "/shenlun",
     icon: Compass,
   },
   {
-    key: "drills",
-    label: "专项微训",
-    sublabel: "审题 · 找点 · 压字",
-    path: "/shenlun/drills",
-    icon: Flame,
-  },
-  {
     key: "practice",
-    label: "真题模考",
-    sublabel: "单题 · 整卷",
+    label: "真题考场",
+    sublabel: "整卷 · 单题 · 立意",
     path: "/shenlun/practice",
     icon: BookOpen,
   },
   {
-    key: "arsenal",
-    label: "素材武器库",
-    sublabel: "口诀 · 句库 · 闪卡",
-    path: "/shenlun/arsenal",
-    icon: Sparkles,
-  },
-  {
     key: "review",
     label: "精修复盘",
-    sublabel: "红笔二稿 · 错因",
+    sublabel: "快评 · 二稿 · 错因",
     path: "/shenlun/review",
     icon: RotateCcw,
+  },
+  {
+    key: "arsenal",
+    label: "素材与速查",
+    sublabel: "公文格纸 · 默写",
+    path: "/shenlun/arsenal",
+    icon: Sparkles,
   },
 ];
 
 function resolveCanonicalNavKey(
   active: ShenlunNavKey,
-): "home" | "drills" | "practice" | "arsenal" | "review" {
-  if (active === "method") return "home";
+): "home" | "practice" | "review" | "arsenal" {
+  if (active === "method" || active === "drills") return "home";
   if (active === "xiaoti" || active === "essay") return "practice";
   return active;
 }
 
 /**
- * 申论工坊 · 5 格清爽刊物式主航道
- * 题型教程 | 专项微训 | 真题模考 | 素材武器库 | 精修复盘
+ * 申论工坊 · 4 格主航道（v5 精简闭环版）
+ * 题型精学 | 真题考场 | 精修复盘 | 素材与速查
  */
 export function ShenlunNav({ active }: { active: ShenlunNavKey }) {
   const canonical = resolveCanonicalNavKey(active);
   return (
     <nav
       aria-label="申论工坊导航"
-      className="riso-sheet grid grid-cols-2 gap-1.5 p-1.5 sm:grid-cols-3 lg:grid-cols-5"
+      className="riso-sheet grid grid-cols-2 gap-1.5 p-1.5 sm:grid-cols-4"
     >
       {NAV_ITEMS.map((item) => {
         const current = item.key === canonical;
@@ -97,7 +90,7 @@ export function ShenlunNav({ active }: { active: ShenlunNavKey }) {
             <span className="truncate">{item.label}</span>
             <span
               className={cn(
-                "hidden text-2xs 2xl:inline",
+                "hidden text-2xs xl:inline",
                 current ? "font-normal text-riso-ink/75" : "text-subtle",
               )}
             >

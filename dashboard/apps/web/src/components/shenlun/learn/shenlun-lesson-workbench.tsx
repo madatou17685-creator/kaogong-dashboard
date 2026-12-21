@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Circle,
   CircleDot,
+  Grid3X3,
   ListTree,
   Menu,
   MoreHorizontal,
@@ -27,6 +28,7 @@ import type {
 } from "@kg/tutorial/shenlun-curriculum";
 import { useAppShell } from "@/components/app-shell-context";
 import { ThemeToggle } from "@/components/theme-toggle";
+import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import {
   ShenlunCheatsheetDrawer,
   ShenlunNotesDrawer,
@@ -35,9 +37,15 @@ import {
   type ShenlunOutlineTrackGroup,
 } from "@/components/shenlun/learn/shenlun-lesson-drawers";
 import { ShenlunGuidedWalkthrough } from "@/components/shenlun/learn/shenlun-guided-walkthrough";
-import type { GuidedExampleData } from "@/components/shenlun/learn/shenlun-guided-types";
+import type {
+  GuidedExampleData,
+  WorkedExampleLoadedItem,
+} from "@/components/shenlun/learn/shenlun-guided-types";
 import { ShenlunTeachRenderer } from "@/components/shenlun/learn/shenlun-teach-renderer";
-import { shenlunPaperProvinceDisplay } from "@/lib/shenlun2-types";
+import {
+  shenlunPaperProvinceDisplay,
+  type ShenlunUnifiedQuestionProjection,
+} from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 import "@/components/shenlun/learn/shenlun-learn.css";
 
@@ -109,7 +117,11 @@ export function ShenlunLessonWorkbench({
   outlineTracks,
   cheatsheetTabs,
   linkedArsenalCards,
+  workedExamples,
+  defaultWorkedExampleIndex,
+  initialOutlineDrafts = {},
   guidedData,
+  guidedUnifiedQuestion = null,
   initialGuidedDraft,
   initialGuidedCompleted,
   practiceQuestions,
@@ -128,7 +140,11 @@ export function ShenlunLessonWorkbench({
   outlineTracks: readonly ShenlunOutlineTrackGroup[];
   cheatsheetTabs: readonly ShenlunCheatsheetTab[];
   linkedArsenalCards: readonly ShenlunArsenalCard[];
+  workedExamples: readonly WorkedExampleLoadedItem[];
+  defaultWorkedExampleIndex: number;
+  initialOutlineDrafts?: Readonly<Record<string, SavedEssayOutlineDraft>>;
   guidedData: GuidedExampleData | null;
+  guidedUnifiedQuestion?: ShenlunUnifiedQuestionProjection | null;
   initialGuidedDraft: string;
   initialGuidedCompleted: boolean;
   practiceQuestions: readonly ShenlunBankManifest["questions"][number][];
@@ -154,7 +170,6 @@ export function ShenlunLessonWorkbench({
   const studyBottomSentinelRef = useRef<HTMLDivElement | null>(null);
   const modelKeySet = useMemo(() => new Set(methodModelKeys), [methodModelKeys]);
 
-  // 路由切换到新课节时用 render-phase 同步，遵循 React 19 Compiler 规则
   const [prevSlug, setPrevSlug] = useState(lesson.slug);
   if (prevSlug !== lesson.slug) {
     setPrevSlug(lesson.slug);
@@ -166,7 +181,6 @@ export function ShenlunLessonWorkbench({
     setDrawer(null);
   }
 
-  // 记录课节访问（只记录 visit，不提前虚标 methods_read）
   useEffect(() => {
     void fetch("/api/learning", {
       method: "POST",
@@ -203,7 +217,6 @@ export function ShenlunLessonWorkbench({
     [lesson.slug],
   );
 
-  // 滚到「1 · 学方法」底部自动升级为「已学方法」
   useEffect(() => {
     if (tab !== "study" || status !== "unstarted") return;
     const node = studyBottomSentinelRef.current;
@@ -260,6 +273,13 @@ export function ShenlunLessonWorkbench({
     }
   }, []);
 
+  const handleGoToPracticeFromStudy = useCallback(() => {
+    if (status === "unstarted") {
+      persistLessonStatus("methods_read");
+    }
+    switchTab("practice");
+  }, [persistLessonStatus, status, switchTab]);
+
   const handleToggleBookmark = () => {
     setBookmarked((b) => !b);
     void fetch("/api/learning", {
@@ -284,10 +304,11 @@ export function ShenlunLessonWorkbench({
   }).length;
   const scale = SCALE_STEPS[scaleIdx] ?? 1;
   const hasNote = noteText.trim().length > 0;
+  const isWideWorkspaceTab = tab === "study" || tab === "practice";
 
   return (
     <div
-      className="shenlun-workbench tutorial-workbench space-y-6"
+      className="shenlun-workbench tutorial-workbench space-y-5"
       style={{ ["--wb-scale" as string]: String(scale) }}
     >
       {/* ── 沉浸单行合并顶栏（54px） ─────────── */}
@@ -305,11 +326,11 @@ export function ShenlunLessonWorkbench({
 
           <Link
             href="/shenlun"
-            aria-label="返回申论题型教程"
+            aria-label="返回申论题型精学"
             className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center justify-center gap-1 px-2.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
             <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
-            <span className="hidden md:inline">申论教程</span>
+            <span className="hidden md:inline">题型精学</span>
           </Link>
 
           <span
@@ -347,7 +368,7 @@ export function ShenlunLessonWorkbench({
             aria-selected={tab === "study"}
             onClick={() => switchTab("study")}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 sm:px-3 transition-colors",
+              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
               tab === "study"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -361,7 +382,7 @@ export function ShenlunLessonWorkbench({
             aria-selected={tab === "practice"}
             onClick={() => switchTab("practice")}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 sm:px-3 transition-colors",
+              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
               tab === "practice"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -381,7 +402,7 @@ export function ShenlunLessonWorkbench({
             aria-selected={tab === "bank"}
             onClick={() => switchTab("bank")}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 sm:px-3 transition-colors",
+              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
               tab === "bank"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -400,7 +421,7 @@ export function ShenlunLessonWorkbench({
             type="button"
             onClick={() => setDrawer("outline")}
             aria-label="打开课程目录"
-            title="7 篇 23 讲目录"
+            title="6 篇 15 讲目录"
             className="riso-tool tap-expand inline-flex h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
             <ListTree className="size-3.5 shrink-0" aria-hidden />
@@ -465,7 +486,6 @@ export function ShenlunLessonWorkbench({
             <ThemeToggle />
           </div>
 
-          {/* 窄屏折叠菜单 */}
           <div ref={moreMenuRef} className="relative md:hidden">
             <button
               type="button"
@@ -488,7 +508,9 @@ export function ShenlunLessonWorkbench({
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={() => setScaleIdx((i) => (i + 1) % SCALE_STEPS.length)}
+                  onClick={() =>
+                    setScaleIdx((i) => (i + 1) % SCALE_STEPS.length)
+                  }
                   className="tap-control flex w-full items-center justify-between gap-2 rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
                 >
                   <span>阅读字号</span>
@@ -544,8 +566,8 @@ export function ShenlunLessonWorkbench({
       {/* ── 课节标题锚点 ──────────────────────────────────────────── */}
       <div
         className={cn(
-          "mx-auto space-y-2 border-b border-line pb-4",
-          tab === "practice" ? "max-w-[1360px]" : "max-w-[840px]",
+          "mx-auto space-y-1.5 border-b border-line pb-3.5",
+          isWideWorkspaceTab ? "max-w-[1360px]" : "max-w-[840px]",
         )}
       >
         <div className="flex flex-wrap items-center gap-2 text-2xs">
@@ -572,41 +594,39 @@ export function ShenlunLessonWorkbench({
         <p className="text-sm text-muted">{lesson.subtitle}</p>
       </div>
 
-      {/* ── 主工作区：1·学方法 / 2·例题带练（双栏） / 3·真题实战 ─────── */}
+      {/* ── 主工作区：1·学方法（宽屏双栏示范） / 2·例题带练（全新真题半脱手） / 3·真题实战 ─────── */}
       {tab === "study" ? (
-        <div className="mx-auto max-w-[820px] space-y-8">
-          <div className="workbench-prose">
-            <ShenlunTeachRenderer lesson={lesson} />
-          </div>
+        <div className="mx-auto max-w-[1360px] space-y-6">
+          <ShenlunTeachRenderer
+            lesson={lesson}
+            workedExamples={workedExamples}
+            defaultExampleIndex={defaultWorkedExampleIndex}
+            initialOutlineDrafts={initialOutlineDrafts}
+            onGoToPractice={handleGoToPracticeFromStudy}
+          />
           <div
             ref={studyBottomSentinelRef}
             className="h-px w-full"
             aria-hidden
           />
 
-          {/* 学完方法收口引导卡 */}
           <section className="riso-card-active p-5 text-today-ink">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-sm font-bold text-today-ink">
-                  方法规则已看清？下一步用 1 道完整真题手把手带你走完全流程！
+                  示范真题的 4 步拆解看清了？换一道全新真题，轮到你亲手划线与成稿！
                 </p>
                 <p className="text-2xs text-today-muted">
-                  左栏真实材料实时高亮，右栏 4 步轻跟学演示，最后看着骨架亲手写出答案并逐点对照
+                  零选择题干扰：纯白原文自由划线找点 → 25 格/纸笔写稿 → 实时体检 + 同屏对照 + 外部 AI 精批闭环
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  if (status === "unstarted") {
-                    persistLessonStatus("methods_read");
-                  }
-                  switchTab("practice");
-                }}
+                onClick={handleGoToPracticeFromStudy}
                 className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
               >
                 <BookOpenCheck className="size-3.5" aria-hidden />
-                进入 2 · 完整例题带练
+                进入 2 · 新真题例题带练
                 <ArrowRight className="size-3.5" aria-hidden />
               </button>
             </div>
@@ -620,6 +640,7 @@ export function ShenlunLessonWorkbench({
               lessonSlug={lesson.slug}
               config={lesson.guidedExample}
               data={guidedData}
+              unifiedQuestion={guidedUnifiedQuestion}
               initialDraft={initialGuidedDraft}
               initialCompleted={guidedDone}
               onCompleted={handleGuidedCompleted}
@@ -651,7 +672,7 @@ export function ShenlunLessonWorkbench({
               </Link>
             </div>
             <p className="text-xs leading-6 text-muted">
-              以下真题已与「2 · 例题带练」完全错开：进入双栏考场工作台独立限时写完一稿 → 10 秒快评标错因 → 红笔二稿看 Diff。
+              以下真题已与「1 · 示范真题」「2 · 例题带练」严格三题分离，并按你的主考省份置顶排序：进考场限时写出初稿 → 10 秒快评标错因 → 红笔二稿看 Diff。
             </p>
           </section>
 
@@ -704,36 +725,25 @@ export function ShenlunLessonWorkbench({
             })}
           </div>
 
-          {lesson.practiceCta ? (
-            <section className="riso-card-active flex flex-wrap items-center justify-between gap-3 p-5">
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-today-ink">
-                  {lesson.practiceCta.label}
-                </p>
-                <p className="text-xs text-today-muted">
-                  {lesson.practiceCta.note}
-                </p>
-              </div>
-              <Link
-                href={lesson.practiceCta.href}
-                className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-              >
-                立即前往
-                <ArrowRight className="size-3.5" aria-hidden />
-              </Link>
-            </section>
-          ) : null}
-
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/60 p-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line bg-surface-2/60 p-4 text-xs">
             <span className="text-muted">
-              碎片时间想练 3 分钟审题、找点、压字或大作文立意？
+              想进一步练规范表达默写、段落压字或速查公文 5 档格纸？
             </span>
-            <Link
-              href={`/shenlun/drills?tab=${track.drillTab}`}
-              className="font-bold text-accent hover:underline"
-            >
-              前往「专项微训」继续加练 →
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/shenlun/arsenal?view=gongwen"
+                className="inline-flex items-center gap-1 font-semibold text-mark hover:underline"
+              >
+                <Grid3X3 className="size-3.5" aria-hidden />
+                公文 5 档格纸图鉴
+              </Link>
+              <Link
+                href="/shenlun/arsenal?mode=flashcard"
+                className="font-bold text-accent hover:underline"
+              >
+                规范词与压字 SRS 默写 →
+              </Link>
+            </div>
           </div>
         </div>
       )}
@@ -743,7 +753,7 @@ export function ShenlunLessonWorkbench({
         aria-label="课节翻页导航"
         className={cn(
           "mx-auto flex flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-4 text-xs",
-          tab === "practice" ? "max-w-[1360px]" : "max-w-[840px]",
+          isWideWorkspaceTab ? "max-w-[1360px]" : "max-w-[840px]",
         )}
       >
         {prevLesson ? (
@@ -770,7 +780,7 @@ export function ShenlunLessonWorkbench({
             href="/shenlun/practice?view=papers"
             className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-mint px-3.5 py-2 font-bold text-riso-ink hover:bg-riso-butter"
           >
-            学完全部 23 讲 · 去整卷模考 →
+            学完全部 15 讲 · 去整卷模考 →
           </Link>
         )}
       </nav>

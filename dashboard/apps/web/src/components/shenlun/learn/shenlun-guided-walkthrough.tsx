@@ -7,51 +7,62 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
+  ClipboardPaste,
+  Copy,
   Eye,
-  FileText,
-  Layers,
-  Maximize2,
+  Highlighter,
+  MapPin,
   PanelLeftOpen,
   PenLine,
+  Plus,
   RotateCcw,
+  SkipForward,
   Sparkles,
+  Trash2,
   X,
 } from "lucide-react";
+import type { ShenlunInputMedium } from "@kg/db";
 import type { ShenlunGuidedExampleConfig } from "@kg/tutorial/shenlun-curriculum";
-import type { ShenlunMethodCandidate } from "@kg/tutorial/shenlun-method-model";
+import { GongwenGridSpecimenCard } from "@/components/shenlun/gongwen-grid-specimen-card";
 import {
   AUDIT_ROLE_STYLE,
-  ESSAY_ROLE_STYLE,
   GuidedMaterialPane,
 } from "@/components/shenlun/learn/shenlun-guided-material-pane";
 import type {
-  EssayGuidedExampleData,
   GuidedExampleData,
   SmallGuidedExampleData,
 } from "@/components/shenlun/learn/shenlun-guided-types";
 import {
+  WritingEditor,
+  layoutShenlunText,
+  type WritingEditorHandle,
+} from "@/components/shenlun/workspace/writing-editor";
+import {
+  matchUserHighlightsToModel,
+  type HighlightMatchResult,
+  type UserMaterialHighlight,
+} from "@/lib/shenlun-highlight-match";
+import {
+  extractPointMatchDetails,
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "@/lib/shenlun-small-checks";
-import { layoutShenlunText } from "@/components/shenlun/workspace/writing-editor";
+import { analyzeEssayDraftYuanDong } from "@/lib/shenlun-yuandong-engine";
+import {
+  buildShenlunAiGradingPrompt,
+  type ShenlunAiPromptStyle,
+} from "@/lib/shenlun2-prompt";
+import {
+  parseShenlunAiFeedback,
+  type ParsedShenlunAiFeedback,
+} from "@/lib/shenlun2-ai-parser";
+import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
 import { scrollIntoViewSafe } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
-type Step2Filter = "all" | "points" | "traps";
 type NarrowViewMode = "stacked" | "steps" | "material";
-
-const ROLE_ZH: Record<string, string> = {
-  measure: "做法举措",
-  effect: "成效结果",
-  problem: "核心问题",
-  cause: "原因症结",
-  countermeasure: "对策建议",
-  meaning: "本质内涵",
-  background: "背景铺垫",
-};
 
 const FORM_ZH: Record<string, string> = {
   "one-paragraph": "一段话（不分条、不加序号）",
@@ -60,14 +71,8 @@ const FORM_ZH: Record<string, string> = {
   free: "自然段落成文",
 };
 
-const ESSAY_FOCUS_LABEL: Record<string, string> = {
-  thesis: "立意与总论点",
-  opening: "高分开头段",
-  subpoints: "3 条分论点骨架",
-  argument: "主力主体论证段",
-  ending: "四步收束结尾",
-  revision: "病段升格示范",
-};
+const CLICHE_PATTERN =
+  /以[^，。！？；\s]{1,8}为笔|绘就[^，。！？；\s]{0,8}画卷|谱写[^，。！？；\s]{0,8}新篇|雄关漫道真如铁|追风赶月莫停留/u;
 
 function decodeGuidedDraftPayload(raw: string): {
   text: string;
@@ -102,858 +107,264 @@ function encodeGuidedDraftPayload(
   return JSON.stringify({ v: 2, text, checkedPoints });
 }
 
-function scrollToEssayAnchor(paragraphId: string): void {
-  const el = document.getElementById(`guided-essay-anchor-${paragraphId}`);
-  if (el) {
-    scrollIntoViewSafe(el, { block: "center" });
-  }
+function scrollToDomId(id: string): void {
+  const el = document.getElementById(id);
+  if (el) scrollIntoViewSafe(el, { block: "center" });
 }
 
-function scrollToCandidate(candidateId: string): void {
-  const el = document.getElementById(`guided-cand-${candidateId}`);
-  if (el) {
-    scrollIntoViewSafe(el, { block: "center" });
-  }
-}
-
-function scrollToCandidateCard(candidateId: string): void {
-  const el = document.getElementById(`guided-card-${candidateId}`);
-  const scroller = document.getElementById("guided-step2-list");
-  if (el && scroller) {
-    const elRect = el.getBoundingClientRect();
-    const boxRect = scroller.getBoundingClientRect();
-    const nextTop =
-      scroller.scrollTop +
-      (elRect.top - boxRect.top) -
-      Math.max(0, (boxRect.height - elRect.height) / 2);
-    scroller.scrollTop = Math.max(0, nextTop);
-  } else if (el) {
-    scrollIntoViewSafe(el, { block: "nearest" });
-  }
-}
-
-function SmallRightStep1({
-  data,
-  activeChunkIdx,
-  onSelectChunkIdx,
-  onNext,
+/**
+ * 渲染考生自写草稿中命中参考采分点关键词的高亮视图（Layer 2 同屏对照）
+ */
+function HighlightedDraftPreview({
+  text,
+  points,
 }: {
-  data: SmallGuidedExampleData;
-  activeChunkIdx: number | null;
-  onSelectChunkIdx: (idx: number) => void;
-  onNext: () => void;
+  text: string;
+  points: SmallGuidedExampleData["points"];
 }) {
-  const { audit } = data.model;
-  const activeChunk =
-    activeChunkIdx !== null ? audit.chunks[activeChunkIdx] : audit.chunks[0];
+  const spans = useMemo(() => {
+    const raw: Array<{ start: number; end: number }> = [];
+    for (const pt of points) {
+      const detail = extractPointMatchDetails(
+        text,
+        pt.pointId,
+        pt.label,
+        pt.materialEvidence.map((e) => e.quote),
+      );
+      for (const sp of detail.spans) {
+        raw.push({ start: sp.start, end: sp.end });
+      }
+    }
+    raw.sort((a, b) => a.start - b.start || b.end - a.end);
+    const merged: Array<{ start: number; end: number }> = [];
+    for (const sp of raw) {
+      const last = merged[merged.length - 1];
+      if (!last || sp.start > last.end) {
+        merged.push({ ...sp });
+      } else if (sp.end > last.end) {
+        last.end = sp.end;
+      }
+    }
+    return merged;
+  }, [points, text]);
 
-  return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-          第 1 步 · 审题拆指令
-        </span>
-        <h3 className="font-display text-base font-bold text-ink">
-          看清这 4 个硬边界，再进左栏读材料
-        </h3>
-      </div>
+  if (!text.trim()) return null;
 
-      {/* 审题四要素卡 */}
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs">
-          <p className="text-2xs text-subtle">动词定题型</p>
-          <p className="mt-0.5 font-bold text-ink">
-            {data.isShortReview
-              ? "公文写作 · 浙江短评"
-              : audit.expected.questionType}
-          </p>
-        </div>
-        <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs">
-          <p className="text-2xs text-subtle">作答形式与预判</p>
-          <p className="mt-0.5 font-bold text-ink">
-            {FORM_ZH[audit.expected.answerForm] ?? audit.expected.answerForm}
-          </p>
-          <p className="num mt-0.5 text-2xs text-mark">
-            建议 {audit.expected.sentenceRange[0]}–
-            {audit.expected.sentenceRange[1]} 句 ·{" "}
-            {audit.expected.pointCountRange[0] ===
-            audit.expected.pointCountRange[1]
-              ? `${audit.expected.pointCountRange[0]} 个采分点`
-              : `${audit.expected.pointCountRange[0]}–${audit.expected.pointCountRange[1]} 个采分点`}
-          </p>
-        </div>
-        <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs sm:col-span-2">
-          <p className="text-2xs text-subtle">精准作答对象</p>
-          <p className="mt-0.5 font-bold text-ink">{audit.expected.object}</p>
-        </div>
-      </div>
-
-      {/* 逐块审题拆解 */}
-      <div className="space-y-2 rounded-control border border-line bg-surface p-3.5">
-        <p className="text-2xs font-bold text-subtle">
-          题干逐块拆解（点击切换，同步高亮材料区题干）
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {audit.chunks.map((chunk, idx) => {
-            const style = AUDIT_ROLE_STYLE[chunk.role];
-            const isCurrent = (activeChunkIdx ?? 0) === idx;
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => onSelectChunkIdx(idx)}
-                className={cn(
-                  "rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
-                  isCurrent
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                    : "border-line bg-surface-2 text-muted hover:text-ink",
-                )}
-              >
-                {style.label}
-              </button>
-            );
-          })}
-        </div>
-        {activeChunk ? (
-          <div className="shenlun-scaled-sm rounded-control border border-line bg-surface-2/60 p-3">
-            <p className="font-semibold text-mark">
-              [{AUDIT_ROLE_STYLE[activeChunk.role].label}] 「{activeChunk.text}
-              」
-            </p>
-            <p className="mt-1 text-ink">{activeChunk.note}</p>
-          </div>
-        ) : null}
-      </div>
-
-      {/* 本题审题陷阱 */}
-      {audit.traps.length > 0 ? (
-        <div className="space-y-1.5 rounded-control border border-negative/30 bg-negative/5 p-3.5 text-xs">
-          <p className="flex items-center gap-1.5 font-bold text-negative">
-            <AlertTriangle className="size-3.5 shrink-0" aria-hidden />
-            本题高危失分陷阱（落笔前牢记）
-          </p>
-          <ul className="space-y-1 leading-5 text-ink">
-            {audit.traps.map((t, idx) => (
-              <li key={idx}>• {t}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      <div className="flex justify-end pt-1">
-        <button
-          type="button"
-          onClick={onNext}
-          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-        >
-          审题懂了 · 第 2 步看名师读材料找点
-          <ArrowRight className="size-3.5" aria-hidden />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function SmallRightStep2({
-  data,
-  filter,
-  onChangeFilter,
-  activeCandidateId,
-  onSelectCandidate,
-  onPrev,
-  onNext,
-}: {
-  data: SmallGuidedExampleData;
-  filter: Step2Filter;
-  onChangeFilter: (f: Step2Filter) => void;
-  activeCandidateId: string | null;
-  onSelectCandidate: (id: string) => void;
-  onPrev: () => void;
-  onNext: () => void;
-}) {
-  const points = useMemo(
-    () =>
-      data.model.candidates.filter(
-        (c) => c.pointId !== null && c.trap === null,
-      ),
-    [data.model.candidates],
-  );
-  const traps = useMemo(
-    () =>
-      data.model.candidates.filter(
-        (c) => c.trap !== null || c.pointId === null,
-      ),
-    [data.model.candidates],
-  );
-  const list =
-    filter === "points"
-      ? points
-      : filter === "traps"
-        ? traps
-        : data.model.candidates;
-
-  return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <span className="inline-block rounded-full border border-line-strong/30 bg-riso-mint/60 px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-          第 2 步 · 读材料找采分点
-        </span>
-        <h3 className="font-display text-base font-bold text-ink">
-          材料已自动红绿透视：点任意一句双向同步定位
-        </h3>
-        <p className="text-xs text-muted">
-          共标出 <strong className="num text-positive">{points.length}</strong>{" "}
-          处有效采分线索，剔除{" "}
-          <strong className="num text-negative">{traps.length}</strong>{" "}
-          处背景/故事/过程陷阱。
-        </p>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        {(
-          [
-            ["all", `全部线索 (${data.model.candidates.length})`],
-            ["points", `有效采分句 (${points.length})`],
-            ["traps", `干扰陷阱 (${traps.length})`],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={filter === id}
-            onClick={() => onChangeFilter(id)}
-            className={cn(
-              "riso-pill tap-compact px-3 py-1 text-2xs",
-              filter === id
-                ? "bg-riso-butter font-bold text-riso-ink"
-                : "bg-surface text-ink hover:bg-surface-2",
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        id="guided-step2-list"
-        className="max-h-[min(56dvh,560px)] space-y-2 overflow-y-auto p-0.5 pr-1"
+  const nodes: React.ReactNode[] = [];
+  let cursor = 0;
+  for (let i = 0; i < spans.length; i += 1) {
+    const sp = spans[i]!;
+    if (sp.start > cursor) nodes.push(text.slice(cursor, sp.start));
+    nodes.push(
+      <mark
+        key={i}
+        className="rounded-sm border-b-2 border-positive bg-positive/18 px-0.5 text-ink"
       >
-        {list.map((c) => {
-          const isPoint = c.pointId !== null && c.trap === null;
-          const active = activeCandidateId === c.candidateId;
-          return (
-            <button
-              key={c.candidateId}
-              id={`guided-card-${c.candidateId}`}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onSelectCandidate(c.candidateId)}
-              className={cn(
-                "w-full rounded-control border p-3 text-left text-xs transition-colors",
-                active
-                  ? "border-line-strong bg-riso-butter/40 ring-2 ring-line-strong/80"
-                  : isPoint
-                    ? "border-positive/35 bg-positive/5 hover:bg-positive/10"
-                    : "border-negative/30 bg-negative/5 hover:bg-negative/10",
-              )}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span
-                  className={cn(
-                    "rounded-full px-2 py-0.5 text-2xs font-bold",
-                    isPoint
-                      ? "bg-positive/20 text-positive"
-                      : "bg-negative/15 text-negative",
-                  )}
-                >
-                  {isPoint
-                    ? `✓ 留 · ${ROLE_ZH[c.role] ?? c.role}`
-                    : `✗ 砍 · ${ROLE_ZH[c.role] ?? c.role}`}
-                </span>
-                <span className="font-mono text-2xs text-subtle">
-                  {c.materialId.toUpperCase()} · 点击定位原文
-                </span>
-              </div>
-              <p className="shenlun-scaled-sm mt-1.5 font-medium text-ink">
-                「{c.quote}」
-              </p>
-              <p className="mt-1 text-2xs leading-5 text-muted">{c.note}</p>
-            </button>
-          );
-        })}
-      </div>
+        {text.slice(sp.start, sp.end)}
+      </mark>,
+    );
+    cursor = sp.end;
+  }
+  if (cursor < text.length) nodes.push(text.slice(cursor));
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button
-          type="button"
-          onClick={onPrev}
-          className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden />
-          上一步
-        </button>
-        <button
-          type="button"
-          onClick={onNext}
-          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-        >
-          要点看清了 · 第 3 步看怎么归并搭骨架
-          <ArrowRight className="size-3.5" aria-hidden />
-        </button>
-      </div>
+  return (
+    <div className="space-y-1.5 rounded-control border border-line bg-surface p-3 text-xs">
+      <p className="text-2xs font-bold text-ink">
+        你的成稿关键词命中透视（绿色底纹 = 命中参考采分词根，仅供参考请结合语义自查）
+      </p>
+      <p className="shenlun-scaled-sm whitespace-pre-line text-ink">{nodes}</p>
     </div>
   );
 }
 
-function SmallRightStep3({
-  data,
-  activeBucketId,
-  candidateById,
-  onSelectBucket,
-  onLocateSourceCandidate,
-  onPrev,
-  onNext,
+/**
+ * Layer 3：外部 AI 零成本闭环精批卡（一键复制完整题干+材料+采分表 Prompt + 粘贴 JSON 即时解析）
+ */
+function GuidedExternalAiLoop({
+  unifiedQuestion,
+  answerText,
+  inputMedium,
+  charCount,
+  gridCells,
+  outlineSummary,
 }: {
-  data: SmallGuidedExampleData;
-  activeBucketId: string;
-  candidateById: ReadonlyMap<string, ShenlunMethodCandidate>;
-  onSelectBucket: (bucketId: string, firstCandidateId?: string) => void;
-  onLocateSourceCandidate: (candidateId: string) => void;
-  onPrev: () => void;
-  onNext: () => void;
+  unifiedQuestion: ShenlunUnifiedQuestionProjection;
+  answerText: string;
+  inputMedium: ShenlunInputMedium;
+  charCount: number;
+  gridCells: number;
+  outlineSummary?: string | null;
 }) {
-  const [shapeIdx, setShapeIdx] = useState(0);
-  const shapes = data.model.shapes;
-  const activeShape = shapes[shapeIdx % Math.max(1, shapes.length)];
+  const [copiedStyle, setCopiedStyle] = useState<ShenlunAiPromptStyle | null>(
+    null,
+  );
+  const [fallbackModal, setFallbackModal] = useState<string | null>(null);
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const [rawAiText, setRawAiText] = useState("");
+
+  const parsed: ParsedShenlunAiFeedback | null = useMemo(() => {
+    if (rawAiText.trim().length < 12) return null;
+    return parseShenlunAiFeedback({
+      rawText: rawAiText.trim(),
+      question: unifiedQuestion,
+    });
+  }, [rawAiText, unifiedQuestion]);
+
+  const handleCopyPrompt = (style: ShenlunAiPromptStyle) => {
+    const prompt = buildShenlunAiGradingPrompt({
+      question: unifiedQuestion,
+      answerText,
+      inputMedium,
+      charCount,
+      gridCells,
+      style,
+      outlineSummary,
+    });
+    if (!navigator.clipboard) {
+      setFallbackModal(prompt);
+      return;
+    }
+    void navigator.clipboard
+      .writeText(prompt)
+      .then(() => {
+        setCopiedStyle(style);
+        window.setTimeout(() => setCopiedStyle(null), 2000);
+      })
+      .catch(() => setFallbackModal(prompt));
+  };
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-          第 3 步 · 归并提炼与骨架加工
-        </span>
-        <h3 className="font-display text-base font-bold text-ink">
-          点选下方任意「归并桶」，看材料散点如何并成 1 条得分点
-        </h3>
+    <div
+      data-guided-ai-loop
+      className="space-y-2.5 rounded-control border-2 border-line-strong bg-surface p-3.5 text-xs"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="space-y-0.5">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-wide text-mark">
+            第 3 层反馈 · 外部 AI 零成本精批
+          </p>
+          <p className="text-2xs text-muted">
+            一键打包题干+给定资料+采分表+你的成稿，发给任意外部 AI 精批后粘贴回看解析
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => handleCopyPrompt("standard")}
+            className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-2.5 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+          >
+            {copiedStyle === "standard" ? (
+              <Check className="size-3" />
+            ) : (
+              <Copy className="size-3" />
+            )}
+            {copiedStyle === "standard" ? "已复制精批 Prompt" : "复制 AI 精批"}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleCopyPrompt("upgrade")}
+            className="riso-pill tap-compact inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
+          >
+            {copiedStyle === "upgrade" ? (
+              <Check className="size-3 text-positive" />
+            ) : (
+              <Sparkles className="size-3" />
+            )}
+            {copiedStyle === "upgrade" ? "已复制升格 Prompt" : "复制升格改写"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setPasteOpen((v) => !v)}
+            className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
+          >
+            <ClipboardPaste className="size-3" />
+            {pasteOpen ? "收起粘贴框" : "粘贴 AI 反馈"}
+          </button>
+        </div>
       </div>
 
-      {/* 归并桶列表（选中桶自动展开合并来源原句预览） */}
-      <div className="space-y-2">
-        {data.model.buckets.map((bucket) => {
-          const active = bucket.bucketId === activeBucketId;
-          const sources = bucket.candidateIds
-            .map((cid) => candidateById.get(cid))
-            .filter((c): c is ShenlunMethodCandidate => Boolean(c));
-          return (
-            <div
-              key={bucket.bucketId}
-              className={cn(
-                "rounded-control border text-xs transition-colors",
-                active
-                  ? "border-line-strong bg-riso-butter/35"
-                  : "border-line bg-surface hover:bg-surface-2",
-              )}
-            >
-              <button
-                type="button"
-                aria-expanded={active}
-                onClick={() =>
-                  onSelectBucket(bucket.bucketId, bucket.candidateIds[0])
-                }
-                className="w-full p-3 text-left"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="num flex size-5 items-center justify-center rounded-full border border-line-strong bg-surface font-mono text-2xs font-bold text-ink">
-                      {bucket.order}
-                    </span>
-                    <span className="font-bold text-ink">
-                      前置概括词：{bucket.label}
-                    </span>
-                  </div>
-                  <span className="num rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
-                    {bucket.labelSource === "material"
-                      ? "材料原词"
-                      : "凝练提炼"}{" "}
-                    · {bucket.candidateIds.length} 句合成
+      {pasteOpen ? (
+        <div className="space-y-2 rounded-control border border-line bg-surface-2/60 p-3">
+          <textarea
+            rows={4}
+            value={rawAiText}
+            onChange={(e) => setRawAiText(e.target.value)}
+            placeholder="粘贴外部 AI 给你的全文反馈（包含 shenlun-grading-json 代码块即可自动解析估分、档位与逐条得失）…"
+            className="w-full rounded-control border border-line-strong bg-surface p-2 text-xs leading-6 text-ink"
+          />
+          {parsed ? (
+            <div className="space-y-2 rounded-control border border-line bg-surface p-2.5 text-2xs">
+              <div className="flex flex-wrap items-center gap-2">
+                {parsed.estimatedScore !== null ? (
+                  <span className="num rounded bg-riso-butter px-2 py-0.5 font-mono font-bold text-riso-ink">
+                    AI 估分 {parsed.estimatedScore}
+                    {unifiedQuestion.maxScore
+                      ? `/${unifiedQuestion.maxScore}`
+                      : ""}
                   </span>
-                </div>
-                <p className="mt-1.5 leading-5 text-muted">
-                  {bucket.rationale}
+                ) : null}
+                {parsed.tier ? (
+                  <span className="rounded border border-line bg-surface-2 px-2 py-0.5 font-semibold text-ink">
+                    {parsed.tier}
+                  </span>
+                ) : null}
+                {parsed.parseWarning ? (
+                  <span className="text-warning">{parsed.parseWarning}</span>
+                ) : null}
+              </div>
+              {parsed.summary ? (
+                <p className="font-medium leading-5 text-ink">
+                  {parsed.summary}
                 </p>
-              </button>
-
-              {active && sources.length > 0 ? (
-                <div className="space-y-1 border-t border-line-strong/20 bg-surface/80 px-3 py-2.5">
-                  <p className="text-2xs font-semibold text-mark">
-                    本桶合并的原文线索（点击跳转左栏定位）：
-                  </p>
-                  <div className="space-y-1">
-                    {sources.map((src) => (
-                      <button
-                        key={src.candidateId}
-                        type="button"
-                        onClick={() => onLocateSourceCandidate(src.candidateId)}
-                        className="flex w-full items-start gap-2 rounded border border-line/70 bg-surface px-2 py-1.5 text-left text-2xs leading-5 text-ink hover:border-line-strong hover:bg-riso-butter/25"
-                      >
-                        <span className="shrink-0 font-mono font-bold text-mark">
-                          {src.materialId.toUpperCase()}
-                        </span>
-                        <span className="line-clamp-2">「{src.quote}」</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              ) : null}
+              {parsed.topActions.length > 0 ? (
+                <ul className="list-disc space-y-0.5 pl-4 text-muted">
+                  {parsed.topActions.map((act, i) => (
+                    <li key={i}>{act}</li>
+                  ))}
+                </ul>
               ) : null}
             </div>
-          );
-        })}
-      </div>
-
-      {/* 成稿结构方案对比 */}
-      {activeShape ? (
-        <div className="space-y-2.5 rounded-control border border-mark/35 bg-surface-2/60 p-3.5 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="flex items-center gap-1.5 font-bold text-mark">
-              <Layers className="size-3.5" aria-hidden />
-              高分组织骨架思路
-            </p>
-            {shapes.length > 1 ? (
-              <div className="flex gap-1">
-                {shapes.map((s, i) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    onClick={() => setShapeIdx(i)}
-                    className={cn(
-                      "rounded-full border px-2 py-0.5 text-2xs",
-                      i === shapeIdx
-                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                        : "border-line bg-surface text-muted",
-                    )}
-                  >
-                    思路 {i + 1}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <p className="shenlun-scaled-sm text-ink">{activeShape.structure}</p>
-          <p className="text-2xs leading-5 text-muted">
-            <strong className="text-mark">适用场景：</strong>
-            {activeShape.bestFor}
-          </p>
-          <p className="text-2xs leading-5 text-negative">
-            <strong>避坑提醒：</strong>
-            {activeShape.risk}
-          </p>
+          ) : null}
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button
-          type="button"
-          onClick={onPrev}
-          className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden />
-          上一步
-        </button>
-        <button
-          type="button"
-          onClick={onNext}
-          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-        >
-          <PenLine className="size-3.5" aria-hidden />
-          轮到你亲手写一遍（第 4 步）
-          <ArrowRight className="size-3.5" aria-hidden />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function EssayRightSteps1To3({
-  data,
-  config,
-  step,
-  activeChunkIdx,
-  onSelectChunkIdx,
-  onLocateEssayAnchor,
-  onPrev,
-  onNext,
-}: {
-  data: EssayGuidedExampleData;
-  config: ShenlunGuidedExampleConfig;
-  step: 1 | 2 | 3;
-  activeChunkIdx: number | null;
-  onSelectChunkIdx: (idx: number) => void;
-  onLocateEssayAnchor: (materialId: string, paragraphId: string) => void;
-  onPrev: () => void;
-  onNext: () => void;
-}) {
-  const { drill } = data;
-  const focusLabel =
-    ESSAY_FOCUS_LABEL[config.essayFocusSection ?? "thesis"] ?? "核心段落";
-
-  if (step === 1) {
-    return (
-      <div className="space-y-4">
-        <div className="space-y-1">
-          <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-            第 1 步 · 审题判型与定立意
-          </span>
-          <h3 className="font-display text-base font-bold text-ink">
-            看清主题类型、核心词与推荐文体，绝不跑题
-          </h3>
-        </div>
-
-        <div className="grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs">
-            <p className="text-2xs text-subtle">主题类型</p>
-            <p className="mt-0.5 font-bold text-ink">{drill.themeType}</p>
-          </div>
-          <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs">
-            <p className="text-2xs text-subtle">推荐文体</p>
-            <p className="mt-0.5 font-bold text-ink">{drill.genre}</p>
-            <p className="mt-0.5 text-2xs text-muted">{drill.genreReason}</p>
-          </div>
-          <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs sm:col-span-2">
-            <p className="text-2xs text-subtle">必须锁死的核心关键词</p>
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 font-bold text-riso-ink">
-                A：{drill.keywords.a}
-              </span>
-              {drill.keywords.b ? (
-                <span className="rounded-full border border-line-strong bg-riso-mint px-2.5 py-0.5 font-bold text-riso-ink">
-                  B：{drill.keywords.b}
-                </span>
-              ) : null}
-              {drill.keywords.c ? (
-                <span className="rounded-full border border-line-strong bg-surface px-2.5 py-0.5 font-bold text-ink">
-                  C：{drill.keywords.c}
-                </span>
-              ) : null}
-            </div>
-          </div>
-        </div>
-
-        {/* 题干角色切块说明 */}
-        <div className="space-y-2 rounded-control border border-line bg-surface p-3.5 text-xs">
-          <p className="text-2xs font-bold text-subtle">
-            题干切块角色（点击同步高亮材料区题干）
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {drill.chunks.map((ch, idx) => {
-              if (!ch.role) return null;
-              const meta = ESSAY_ROLE_STYLE[ch.role];
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => onSelectChunkIdx(idx)}
-                  className={cn(
-                    "rounded-full border px-2.5 py-0.5 text-2xs",
-                    activeChunkIdx === idx
-                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                      : "border-line bg-surface-2 text-muted hover:text-ink",
-                  )}
-                >
-                  {meta.label}：{ch.text.slice(0, 14)}
-                  {ch.text.length > 14 ? "…" : ""}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="shenlun-scaled-sm space-y-2 rounded-control border border-mark/40 bg-surface-2/70 p-3.5">
-          <p className="font-bold text-mark">示范标题与总论点</p>
-          <p className="font-display text-sm font-bold text-ink">
-            《{drill.referenceTitle}》
-          </p>
-          <p className="text-ink">{drill.referenceThesis}</p>
-        </div>
-
-        <div className="flex justify-end pt-1">
-          <button
-            type="button"
-            onClick={onNext}
-            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+      {fallbackModal !== null ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            aria-hidden
+            onClick={() => setFallbackModal(null)}
+            className="absolute inset-0 bg-scrim"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="手动复制 AI 精批 Prompt"
+            className="riso-card relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col gap-3 bg-surface p-4"
           >
-            立意清楚了 · 第 2 步看 3 条分论点骨架
-            <ArrowRight className="size-3.5" aria-hidden />
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === 2) {
-    return (
-      <div className="space-y-4">
-        <div className="space-y-1">
-          <span className="inline-block rounded-full border border-line-strong/30 bg-riso-mint/60 px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-            第 2 步 · 拆 3 条分论点骨架
-          </span>
-          <h3 className="font-display text-base font-bold text-ink">
-            看范文如何不交叉地撑起全篇三层结构
-          </h3>
-        </div>
-
-        <ol className="space-y-2.5">
-          {drill.referencePoints.map((pt, idx) => (
-            <li
-              key={idx}
-              className="rounded-control border border-line bg-surface p-3.5 text-xs"
-            >
-              <div className="flex items-start gap-2.5">
-                <span className="num flex size-6 shrink-0 items-center justify-center rounded-full border border-line-strong bg-riso-butter font-mono text-2xs font-bold text-riso-ink">
-                  {idx + 1}
-                </span>
-                <div className="space-y-1">
-                  <p className="shenlun-scaled-sm font-bold text-ink">
-                    {pt.text}
-                  </p>
-                  <p className="text-2xs leading-5 text-muted">
-                    范文锚点：「{pt.quote}」
-                  </p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <div className="shenlun-scaled-sm rounded-control border-l-4 border-mark bg-surface-2/70 px-3.5 py-2.5 text-ink">
-          <strong className="text-mark">审题与行文点拨：</strong>
-          {drill.note}
-        </div>
-
-        {/* 左栏材料核心锚点速定位（让大作文也能和左栏真题材料双向联动） */}
-        {drill.materialAnchors && drill.materialAnchors.length > 0 ? (
-          <div className="space-y-2 rounded-control border border-line bg-surface p-3.5 text-xs">
-            <p className="font-bold text-ink">
-              左栏材料关键锚点（点击一键定位原文段落）
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {drill.materialAnchors.map((anc) => (
-                <button
-                  key={`${anc.materialId}:${anc.paragraphId}`}
-                  type="button"
-                  onClick={() =>
-                    onLocateEssayAnchor(anc.materialId, anc.paragraphId)
-                  }
-                  className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
-                >
-                  <span className="font-mono font-bold text-mark">
-                    {anc.materialId.toUpperCase()}
-                  </span>
-                  <span>
-                    {anc.role === "thesis"
-                      ? "立意"
-                      : anc.role === "problem"
-                        ? "痛点"
-                        : "案例"}
-                  </span>
-                  <span className="max-w-[180px] truncate text-muted">
-                    · {anc.note}
-                  </span>
-                </button>
-              ))}
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="font-display text-sm font-bold text-ink">
+                手动复制 AI 精批 Prompt
+              </h4>
+              <button
+                type="button"
+                aria-label="关闭弹窗"
+                onClick={() => setFallbackModal(null)}
+                className="rounded-control p-1 text-subtle hover:text-ink"
+              >
+                <X className="size-4" />
+              </button>
             </div>
+            <textarea
+              readOnly
+              rows={12}
+              value={fallbackModal}
+              onFocus={(e) => e.currentTarget.select()}
+              className="w-full rounded-control border border-line-strong bg-surface-2 p-2.5 text-xs leading-5 text-ink"
+            />
           </div>
-        ) : null}
-
-        {/* 多角度替代立意（破除单一模板固化） */}
-        {drill.alternativeAngles && drill.alternativeAngles.length > 0 ? (
-          <details className="rounded-control border border-line bg-surface-2/50 p-3.5 text-xs">
-            <summary className="cursor-pointer font-bold text-mark">
-              查看 {drill.alternativeAngles.length} 套其他高分替代立意与提纲（不唯单一模板）
-            </summary>
-            <div className="mt-2.5 space-y-2.5 border-t border-line pt-2.5">
-              {drill.alternativeAngles.map((alt, idx) => (
-                <div
-                  key={idx}
-                  className="space-y-1 rounded-control border border-line bg-surface p-2.5"
-                >
-                  <p className="font-bold text-ink">
-                    角度 {idx + 1} · {alt.angleLabel}
-                  </p>
-                  <p className="text-2xs text-mark">总论点：{alt.thesis}</p>
-                  <ol className="list-decimal space-y-0.5 pl-4 text-2xs text-muted">
-                    {alt.subpoints.map((sp, spIdx) => (
-                      <li key={spIdx}>{sp}</li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
-          </details>
-        ) : null}
-
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <button
-            type="button"
-            onClick={onPrev}
-            className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden />
-            上一步
-          </button>
-          <button
-            type="button"
-            onClick={onNext}
-            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-          >
-            骨架清晰了 · 第 3 步看示范段落拆解
-            <ArrowRight className="size-3.5" aria-hidden />
-          </button>
         </div>
-      </div>
-    );
-  }
-
-  // Step 3: 范文核心段落示范拆解
-  return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-          第 3 步 · 示范拆解（聚焦：{focusLabel}）
-        </span>
-        <h3 className="font-display text-base font-bold text-ink">
-          先看范文怎么写好首尾与核心段，下一步你来仿写
-        </h3>
-      </div>
-
-      <div className="shenlun-scaled-sm space-y-3">
-        {/* 第 19 讲聚焦主体段论证：置顶展示真实主体论证段分层解剖 */}
-        {config.essayFocusSection === "argument" &&
-        drill.bodyParagraphAnatomy ? (
-          <div className="space-y-2.5 rounded-control border-2 border-line-strong bg-riso-butter/20 p-3.5">
-            <p className="font-bold text-mark">
-              主力主体段分层解剖 · {drill.bodyParagraphAnatomy.subpoint}
-            </p>
-            <p className="rounded-control border border-line bg-surface p-2.5 text-xs leading-6 text-ink">
-              {drill.bodyParagraphAnatomy.quote}
-            </p>
-            <ol className="space-y-1.5 text-xs">
-              {drill.bodyParagraphAnatomy.layers.map((layer, idx) => (
-                <li
-                  key={idx}
-                  className="rounded-control border border-line bg-surface px-2.5 py-1.5"
-                >
-                  <span className="font-bold text-mark">{layer.role}：</span>
-                  <span className="text-ink">{layer.text}</span>
-                  <p className="mt-0.5 text-2xs text-muted">{layer.note}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ) : null}
-
-        {/* 第 21 讲聚焦病文诊改：置顶展示本题病段 vs 升格对照 */}
-        {config.essayFocusSection === "revision" && drill.flawComparison ? (
-          <div className="space-y-2.5 rounded-control border-2 border-line-strong bg-surface p-3.5 text-xs">
-            <p className="font-bold text-negative">
-              本题高频病根对照 · {drill.flawComparison.flawType}
-            </p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              <div className="rounded-control border border-negative/35 bg-negative/8 p-2.5">
-                <p className="font-bold text-negative">失分病段</p>
-                <p className="mt-1 leading-6 text-ink">
-                  {drill.flawComparison.badSnippet}
-                </p>
-                <p className="mt-1 text-2xs text-muted">
-                  病因：{drill.flawComparison.diagnosis}
-                </p>
-              </div>
-              <div className="rounded-control border border-positive/40 bg-positive/10 p-2.5">
-                <p className="font-bold text-positive">一类升格示范</p>
-                <p className="mt-1 leading-6 text-ink">
-                  {drill.flawComparison.upgradedSnippet}
-                </p>
-              </div>
-            </div>
-          </div>
-        ) : null}
-
-        <div
-          className={cn(
-            "rounded-control border p-3.5",
-            config.essayFocusSection === "opening"
-              ? "border-line-strong bg-riso-butter/25"
-              : "border-line bg-surface",
-          )}
-        >
-          <p className="font-bold text-mark">示范开头段</p>
-          <p className="mt-1 text-ink">{drill.opening.quote}</p>
-          <p className="mt-1 text-2xs text-muted">
-            写法要点：{drill.opening.text}
-          </p>
-        </div>
-
-        <div
-          className={cn(
-            "rounded-control border p-3.5",
-            config.essayFocusSection === "ending"
-              ? "border-line-strong bg-riso-butter/25"
-              : "border-line bg-surface",
-          )}
-        >
-          <p className="font-bold text-mark">示范结尾段</p>
-          <p className="mt-1 text-ink">{drill.ending.quote}</p>
-          <p className="mt-1 text-2xs text-muted">
-            写法要点：{drill.ending.text}
-          </p>
-        </div>
-
-        {/* 非第 19 讲也可折叠查看主体段五层解剖 */}
-        {config.essayFocusSection !== "argument" &&
-        drill.bodyParagraphAnatomy ? (
-          <details className="rounded-control border border-line bg-surface-2/50 p-3 text-xs">
-            <summary className="cursor-pointer font-bold text-mark">
-              展开主体论证段分层解剖：{drill.bodyParagraphAnatomy.subpoint}
-            </summary>
-            <div className="mt-2 space-y-1.5 border-t border-line pt-2">
-              {drill.bodyParagraphAnatomy.layers.map((layer, idx) => (
-                <p key={idx} className="text-2xs leading-5 text-ink">
-                  <strong className="text-mark">{layer.role}：</strong>
-                  {layer.text}（{layer.note}）
-                </p>
-              ))}
-            </div>
-          </details>
-        ) : null}
-
-        <div className="rounded-control border border-line bg-surface-2/60 p-3.5 text-xs">
-          <p className="font-bold text-ink">本题一类文自检红线</p>
-          <ul className="mt-1.5 space-y-1 leading-5 text-muted">
-            {drill.checks.map((ck, idx) => (
-              <li key={idx}>• {ck}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button
-          type="button"
-          onClick={onPrev}
-          className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden />
-          上一步
-        </button>
-        <button
-          type="button"
-          onClick={onNext}
-          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-        >
-          <PenLine className="size-3.5" aria-hidden />
-          轮到你聚焦亲手写一遍（第 4 步）
-          <ArrowRight className="size-3.5" aria-hidden />
-        </button>
-      </div>
+      ) : null}
     </div>
   );
 }
@@ -963,6 +374,7 @@ export function ShenlunGuidedWalkthrough({
   lessonSlug,
   config,
   data,
+  unifiedQuestion = null,
   initialDraft,
   initialCompleted,
   onCompleted,
@@ -972,6 +384,7 @@ export function ShenlunGuidedWalkthrough({
   lessonSlug: string;
   config: ShenlunGuidedExampleConfig;
   data: GuidedExampleData;
+  unifiedQuestion?: ShenlunUnifiedQuestionProjection | null;
   initialDraft: string;
   initialCompleted: boolean;
   onCompleted: () => void;
@@ -983,74 +396,89 @@ export function ShenlunGuidedWalkthrough({
   );
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stepsPaneRef = useRef<HTMLElement | null>(null);
+  const editorRef = useRef<WritingEditorHandle | null>(null);
   const lastSavedRef = useRef<string>(
     encodeGuidedDraftPayload(initialDecoded.text, initialDecoded.checkedPoints),
   );
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(initialCompleted ? 4 : 1);
-  // 宽容器（≥800px）左右双栏可收起左栏；窄容器（<800px）三态可开关：上下对照 / 专注步骤 / 全屏读材
+  // 小题 3 步：1=自己审题, 2=纯白原文自由划线找点, 3=25格/纸笔成稿与三层反馈
+  // 大作文 2 步：1=审题立意与分论点快核, 2=完整1000字25格/纸笔自由篇幅写稿
+  const maxStep = data.kind === "small" ? 3 : 2;
+  const [step, setStep] = useState<1 | 2 | 3>(
+    initialCompleted ? (maxStep as 2 | 3) : 1,
+  );
   const [wideMaterialOpen, setWideMaterialOpen] = useState(true);
   const [narrowView, setNarrowView] = useState<NarrowViewMode>("stacked");
-  const [selectedMatId, setSelectedMatId] = useState<string>("all");
-  const [step2Filter, setStep2Filter] = useState<Step2Filter>("all");
+  const [selectedMatId, setSelectedMatId] = useState("all");
   const [activeChunkIdx, setActiveChunkIdx] = useState<number | null>(0);
   const [activeCandidateId, setActiveCandidateId] = useState<string | null>(
-    data.kind === "small"
-      ? (data.model.candidates[0]?.candidateId ?? null)
-      : null,
+    null,
   );
   const [activeEssayAnchorParaId, setActiveEssayAnchorParaId] = useState<
     string | null
-  >(
-    data.kind === "essay"
-      ? (data.drill.materialAnchors?.[0]?.paragraphId ?? null)
-      : null,
+  >(null);
+
+  // 小题 Step 1：自审输入与核对状态（零选择题）
+  const [auditObjectNote, setAuditObjectNote] = useState("");
+  const [auditFlags, setAuditFlags] = useState<string[]>([]);
+  const [auditRevealed, setAuditRevealed] = useState(initialCompleted);
+
+  // 小题 Step 2 & 大作文 Step 1：纯白原文自由划线
+  const [userHighlights, setUserHighlights] = useState<UserMaterialHighlight[]>(
+    [],
   );
-  const [activeBucketId, setActiveBucketId] = useState<string>(
-    data.kind === "small" ? (data.model.buckets[0]?.bucketId ?? "") : "",
-  );
-  const [step4ShowHints, setStep4ShowHints] = useState(false);
-  const [skeletonHintOpen, setSkeletonHintOpen] = useState(true);
+  const [highlightGraded, setHighlightGraded] = useState(false);
+
+  // 大作文 Step 1：立意与 3 条分论点自写
+  const [essayTitle, setEssayTitle] = useState("");
+  const [essayThesis, setEssayThesis] = useState("");
+  const [essayPts, setEssayPts] = useState<[string, string, string]>([
+    "",
+    "",
+    "",
+  ]);
+  const [essayOutlineRevealed, setEssayOutlineRevealed] = useState(false);
+
+  // 写稿与三层反馈状态
+  const [inputMedium, setInputMedium] =
+    useState<ShenlunInputMedium>("keyboard");
   const [draftText, setDraftText] = useState(initialDecoded.text);
-  const [compareOpen, setCompareOpen] = useState(initialCompleted);
-  const [refIdx, setRefIdx] = useState(0);
   const [checkedPoints, setCheckedPoints] = useState<string[]>(
     initialDecoded.checkedPoints,
   );
+  const [compareOpen, setCompareOpen] = useState(initialCompleted);
   const [completed, setCompleted] = useState(initialCompleted);
-  const [saveTip, setSaveTip] = useState<string | null>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
+  const [refIdx, setRefIdx] = useState(0);
+  const [saveState, setSaveState] = useState<
+    "idle" | "saving" | "saved" | "error"
+  >("idle");
   const [archiving, setArchiving] = useState(false);
   const [archivedToBank, setArchivedToBank] = useState(false);
 
-  // 课节切换时 render-phase 同步
   const [prevSlug, setPrevSlug] = useState(lessonSlug);
   if (prevSlug !== lessonSlug) {
     setPrevSlug(lessonSlug);
-    setStep(initialCompleted ? 4 : 1);
+    const nextMax = data.kind === "small" ? 3 : 2;
+    setStep(initialCompleted ? (nextMax as 2 | 3) : 1);
     setSelectedMatId("all");
-    setStep2Filter("all");
     setActiveChunkIdx(0);
-    setActiveCandidateId(
-      data.kind === "small"
-        ? (data.model.candidates[0]?.candidateId ?? null)
-        : null,
-    );
-    setActiveEssayAnchorParaId(
-      data.kind === "essay"
-        ? (data.drill.materialAnchors?.[0]?.paragraphId ?? null)
-        : null,
-    );
-    setActiveBucketId(
-      data.kind === "small" ? (data.model.buckets[0]?.bucketId ?? "") : "",
-    );
+    setActiveCandidateId(null);
+    setActiveEssayAnchorParaId(null);
+    setAuditObjectNote("");
+    setAuditFlags([]);
+    setAuditRevealed(initialCompleted);
+    setUserHighlights([]);
+    setHighlightGraded(false);
+    setEssayTitle("");
+    setEssayThesis("");
+    setEssayPts(["", "", ""]);
+    setEssayOutlineRevealed(false);
     setDraftText(initialDecoded.text);
+    setCheckedPoints(initialDecoded.checkedPoints);
     setCompareOpen(initialCompleted);
     setCompleted(initialCompleted);
-    setCheckedPoints(initialDecoded.checkedPoints);
-    setSaveTip(null);
-    setConfirmClear(false);
     setArchivedToBank(false);
+    setSaveState("idle");
   }
 
   useEffect(() => {
@@ -1060,35 +488,30 @@ export function ShenlunGuidedWalkthrough({
     );
   }, [initialDecoded.checkedPoints, initialDecoded.text, lessonSlug]);
 
-  const candidateById = useMemo(() => {
-    const map = new Map<string, ShenlunMethodCandidate>();
-    if (data.kind !== "small") return map;
-    for (const c of data.model.candidates) {
-      map.set(c.candidateId, c);
-    }
-    return map;
-  }, [data]);
-
-  const activeBucketCandidateIds = useMemo(() => {
-    if (data.kind !== "small") return new Set<string>();
-    const bucket = data.model.buckets.find(
-      (b) => b.bucketId === activeBucketId,
-    );
-    return new Set(bucket?.candidateIds ?? []);
-  }, [activeBucketId, data]);
-
-  const charCount = draftText.replace(/\s+/gu, "").length;
   const targetMax = config.writeTargetChars;
-  const overLimit = charCount > targetMax;
-  const minCompleteChars = Math.max(40, Math.round(targetMax * 0.45));
-  const canComplete = charCount >= minCompleteChars;
+  const minPassChars =
+    config.minPassChars ?? Math.max(40, Math.round(targetMax * 0.45));
+  const charCount = draftText.replace(/\s+/gu, "").length;
+  const gridCells = useMemo(
+    () => layoutShenlunText(draftText, targetMax).physicalCellCount,
+    [draftText, targetMax],
+  );
+
+  const gradedResult: HighlightMatchResult | null = useMemo(() => {
+    if (data.kind !== "small" || !highlightGraded) return null;
+    return matchUserHighlightsToModel(
+      userHighlights,
+      data.materials,
+      data.model.candidates,
+    );
+  }, [data, highlightGraded, userHighlights]);
 
   const liveChecks = useMemo(() => {
     if (charCount < 12) return [];
     if (data.kind === "small") {
       return runShenlunSmallChecks({
         answerText: draftText,
-        gridCells: charCount,
+        gridCells,
         wordLimitMax: data.wordLimit?.max ?? targetMax,
         questionType: data.questionType,
         isShortReview: data.isShortReview,
@@ -1099,24 +522,64 @@ export function ShenlunGuidedWalkthrough({
     }
     return runShenlunEssayChecks({
       answerText: draftText,
-      gridCells: charCount,
+      gridCells,
       province: data.drill.province,
       paperId: data.paperId,
-      wordLimitMin: Math.round(targetMax * 0.6),
-      wordLimitMax: Math.round(targetMax * 1.15),
-      wordLimitLabel: `${targetMax}字内`,
+      wordLimitMin: data.wordLimit?.min ?? Math.round(targetMax * 0.85),
+      wordLimitMax: data.wordLimit?.max ?? targetMax,
+      wordLimitLabel: data.wordLimit?.label ?? `${targetMax}字`,
       keywords: data.drill.keywords,
     });
-  }, [charCount, data, draftText, targetMax]);
+  }, [charCount, data, draftText, gridCells, targetMax]);
+
+  const essayDiagnosis = useMemo(() => {
+    if (data.kind !== "essay" || charCount < 40) return null;
+    const kws = [
+      data.drill.keywords.a,
+      data.drill.keywords.b,
+      data.drill.keywords.c,
+    ].filter((k): k is string => Boolean(k));
+    return analyzeEssayDraftYuanDong({
+      answerText: draftText,
+      wordLimit: data.wordLimit,
+      keywords: kws,
+      genre: data.drill.genre,
+      province: data.drill.province,
+      paperId: data.paperId,
+    });
+  }, [charCount, data, draftText]);
+
+  const essayOutlineLiveCheck = useMemo(() => {
+    if (data.kind !== "essay") return null;
+    const reqKeywords = [
+      data.drill.keywords.a,
+      data.drill.keywords.b,
+      data.drill.keywords.c,
+    ].filter((k): k is string => Boolean(k && k.trim().length > 0));
+    const head = `${essayTitle} ${essayThesis}`;
+    const covered = reqKeywords.filter(
+      (kw) => head.includes(kw) || (kw.length >= 4 && head.includes(kw.slice(0, 2))),
+    );
+    const missing = reqKeywords.filter((kw) => !covered.includes(kw));
+    const full = `${essayTitle} ${essayThesis} ${essayPts.join(" ")}`;
+    return {
+      covered,
+      missing,
+      allCovered: reqKeywords.length > 0 && missing.length === 0,
+      hasCliche: CLICHE_PATTERN.test(full),
+      filledPts: essayPts.filter((p) => p.trim().length >= 4).length,
+      hasInput:
+        essayTitle.trim().length >= 3 ||
+        essayThesis.trim().length >= 6 ||
+        essayPts.some((p) => p.trim().length >= 4),
+    };
+  }, [data, essayPts, essayThesis, essayTitle]);
 
   const persistDraft = useCallback(
-    (
-      textVal: string,
-      checkedVal: readonly string[] = checkedPoints,
-      tipText = "草稿与勾选记录已自动存至本机",
-    ) => {
+    (textVal: string, checkedVal: readonly string[] = checkedPoints) => {
       const encoded = encodeGuidedDraftPayload(textVal, checkedVal);
       lastSavedRef.current = encoded;
+      setSaveState("saving");
       void fetch("/api/learning", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1128,93 +591,112 @@ export function ShenlunGuidedWalkthrough({
           payload: encoded,
         }),
       })
-        .then((res) => {
-          if (res.ok) setSaveTip(tipText);
-        })
-        .catch(() => {});
+        .then((res) => setSaveState(res.ok ? "saved" : "error"))
+        .catch(() => setSaveState("error"));
     },
     [checkedPoints, courseKey, lessonSlug],
   );
 
-  // 800ms 防抖自动保存（打字与勾选均持久落盘）
   useEffect(() => {
     const encoded = encodeGuidedDraftPayload(draftText, checkedPoints);
     if (encoded === lastSavedRef.current) return;
-    if (draftText.replace(/\s+/gu, "").length === 0 && checkedPoints.length === 0) return;
+    if (
+      draftText.replace(/\s+/gu, "").length === 0 &&
+      checkedPoints.length === 0
+    ) {
+      return;
+    }
     const timer = window.setTimeout(() => {
       persistDraft(draftText, checkedPoints);
     }, 800);
     return () => window.clearTimeout(timer);
   }, [checkedPoints, draftText, persistDraft]);
 
-  const handleArchiveToQuestionBank = async () => {
-    if (!canComplete || archiving) return;
-    setArchiving(true);
-    try {
-      const gridCells = layoutShenlunText(draftText, targetMax).physicalCellCount;
-      const res = await fetch("/api/shenlun", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "submitAttempt",
-          questionKey: data.questionKey,
-          paperId: data.paperId,
-          mode: "initial",
-          inputMedium: "keyboard",
-          answerText: draftText,
-          charCount,
-          gridCells,
-          elapsedSec: 0,
-        }),
+  const handleAddHighlight = useCallback(
+    (h: Omit<UserMaterialHighlight, "id">) => {
+      setUserHighlights((prev) => {
+        const dup = prev.some(
+          (x) =>
+            x.materialId === h.materialId &&
+            x.paragraphId === h.paragraphId &&
+            Math.abs(x.start - h.start) <= 2 &&
+            Math.abs(x.end - h.end) <= 2,
+        );
+        if (dup) return prev;
+        return [
+          ...prev,
+          {
+            ...h,
+            id: `hl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          },
+        ];
       });
-      if (res.ok) {
-        setArchivedToBank(true);
-        setSaveTip("已沉淀到真题实战档案，可在精修复盘中心查看或继续二稿精修");
-      }
-    } finally {
-      setArchiving(false);
-    }
-  };
+    },
+    [],
+  );
 
-  const locateEssayAnchor = useCallback(
-    (materialId: string, paragraphId: string) => {
-      setActiveEssayAnchorParaId(paragraphId);
+  const handleRemoveHighlight = useCallback((id: string) => {
+    setUserHighlights((prev) => prev.filter((x) => x.id !== id));
+  }, []);
+
+  const ensureMaterialVisible = useCallback(
+    (materialId?: string): boolean => {
       const isWide = (containerRef.current?.clientWidth ?? 1024) >= 800;
-      let needsMountWait = false;
+      let needsWait = false;
       if (isWide && !wideMaterialOpen) {
         setWideMaterialOpen(true);
-        needsMountWait = true;
+        needsWait = true;
       } else if (!isWide && narrowView === "steps") {
         setNarrowView("stacked");
-        needsMountWait = true;
+        needsWait = true;
       }
-      if (selectedMatId !== "all" && selectedMatId !== materialId) {
-        setSelectedMatId(materialId);
-        needsMountWait = true;
+      if (materialId && selectedMatId !== "all" && selectedMatId !== materialId) {
+        setSelectedMatId("all");
+        needsWait = true;
       }
-      if (needsMountWait) {
-        window.requestAnimationFrame(() => scrollToEssayAnchor(paragraphId));
-      } else {
-        scrollToEssayAnchor(paragraphId);
-      }
+      return needsWait;
     },
     [narrowView, selectedMatId, wideMaterialOpen],
   );
 
-  // 两步清空确认 4 秒自动复位
-  useEffect(() => {
-    if (!confirmClear) return;
-    const timer = window.setTimeout(() => setConfirmClear(false), 4000);
-    return () => window.clearTimeout(timer);
-  }, [confirmClear]);
+  const locateCandidate = useCallback(
+    (cid: string, materialId?: string) => {
+      setActiveCandidateId(cid);
+      const needsWait = ensureMaterialVisible(materialId);
+      if (needsWait) {
+        window.requestAnimationFrame(() => scrollToDomId(`guided-cand-${cid}`));
+      } else {
+        scrollToDomId(`guided-cand-${cid}`);
+      }
+    },
+    [ensureMaterialVisible],
+  );
 
-  const handleCompleteGuided = () => {
-    if (!canComplete) return;
-    persistDraft(
-      draftText,
-      checkedPoints,
-      "已完成本讲例题带练并自动标记「已过关」",
-    );
+  const locateParagraph = useCallback(
+    (paragraphId: string, materialId?: string) => {
+      setActiveEssayAnchorParaId(paragraphId);
+      const needsWait = ensureMaterialVisible(materialId);
+      if (needsWait) {
+        window.requestAnimationFrame(() =>
+          scrollToDomId(`guided-essay-anchor-${paragraphId}`),
+        );
+      } else {
+        scrollToDomId(`guided-essay-anchor-${paragraphId}`);
+      }
+    },
+    [ensureMaterialVisible],
+  );
+
+  const handleSubmitGuided = (paperEstimatedChars?: number) => {
+    const effectiveChars =
+      inputMedium === "paper"
+        ? Math.max(paperEstimatedChars ?? 0, charCount)
+        : charCount;
+    if (effectiveChars < minPassChars && inputMedium === "keyboard") {
+      setCompareOpen(true);
+      return;
+    }
+    persistDraft(draftText, checkedPoints);
     void fetch("/api/learning", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1224,211 +706,171 @@ export function ShenlunGuidedWalkthrough({
         questionId: `guided:${lessonSlug}`,
         lessonId: lessonSlug,
         source: "lesson",
-        choice: `guided-done:${charCount}chars`,
+        choice: `guided-done:${effectiveChars}chars`,
         correct: true,
       }),
     }).catch(() => {});
     setCompleted(true);
     setCompareOpen(true);
-    setSaveTip("已完成本讲例题带练并自动标记「已过关」");
     onCompleted();
   };
 
-  // 从右栏（第 2/3 步）点击线索时：若材料面板被收起或切到其它材料，先自动显露再定位
-  const locateCandidateInMaterial = useCallback(
-    (cid: string) => {
-      setActiveCandidateId(cid);
-      const cand = candidateById.get(cid);
-      const isWide = (containerRef.current?.clientWidth ?? 1024) >= 800;
-      let needsMountWait = false;
-
-      if (isWide && !wideMaterialOpen) {
-        setWideMaterialOpen(true);
-        needsMountWait = true;
-      } else if (!isWide && narrowView === "steps") {
-        setNarrowView("stacked");
-        needsMountWait = true;
-      }
-
-      if (cand && selectedMatId !== "all" && selectedMatId !== cand.materialId) {
-        setSelectedMatId("all");
-        needsMountWait = true;
-      }
-
-      if (needsMountWait) {
-        window.requestAnimationFrame(() => scrollToCandidate(cid));
-      } else {
-        scrollToCandidate(cid);
-      }
-    },
-    [candidateById, narrowView, selectedMatId, wideMaterialOpen],
-  );
-
-  // 从左栏材料点击高亮句时：同步右侧选中态，并清除冲突筛选后滚动右侧卡片
-  const handleSelectCandidateFromMaterial = useCallback(
-    (cid: string) => {
-      setActiveCandidateId(cid);
-      if (step === 2 && data.kind === "small") {
-        const cand = candidateById.get(cid);
-        if (cand) {
-          const isPoint = cand.pointId !== null && cand.trap === null;
-          if (
-            (step2Filter === "points" && !isPoint) ||
-            (step2Filter === "traps" && isPoint)
-          ) {
-            setStep2Filter("all");
-            window.requestAnimationFrame(() => scrollToCandidateCard(cid));
-            return;
-          }
-        }
-        scrollToCandidateCard(cid);
-      }
-    },
-    [candidateById, data.kind, step, step2Filter],
-  );
-
-  // 点击步骤 1–4 时：若窄屏正处于全屏读材态，自动切回上下对照，避免卡死在材料页且不强劫整页滚动
-  const handleStepSelect = useCallback(
-    (next: 1 | 2 | 3 | 4) => {
-      setStep(next);
-      if (narrowView === "material") {
-        setNarrowView("stacked");
-      }
-    },
-    [narrowView],
-  );
-
-  const handleCloseMaterial = useCallback(() => {
-    const isWide = (containerRef.current?.clientWidth ?? 1024) >= 800;
-    if (isWide) {
-      setWideMaterialOpen(false);
-    } else {
-      setNarrowView("steps");
+  const handleArchiveToReviewCenter = async () => {
+    if (archiving) return;
+    setArchiving(true);
+    try {
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submitAttempt",
+          questionKey: data.questionKey,
+          paperId: data.paperId,
+          mode: "initial",
+          inputMedium,
+          answerText: draftText,
+          charCount,
+          gridCells,
+          elapsedSec: 0,
+        }),
+      });
+      if (res.ok) setArchivedToBank(true);
+    } finally {
+      setArchiving(false);
     }
-  }, []);
+  };
 
-  const handleJumpToStepsFromMaterial = useCallback(() => {
-    setNarrowView("stacked");
-    window.requestAnimationFrame(() => {
-      if (stepsPaneRef.current) {
-        scrollIntoViewSafe(stepsPaneRef.current, { block: "start" });
-      }
-    });
-  }, []);
+  const outlineSummary = useMemo(() => {
+    if (data.kind !== "essay") return null;
+    const parts: string[] = [];
+    if (essayTitle.trim()) parts.push(`标题：${essayTitle.trim()}`);
+    if (essayThesis.trim()) parts.push(`总论点：${essayThesis.trim()}`);
+    const filled = essayPts.filter((p) => p.trim().length > 0);
+    if (filled.length > 0) parts.push(`分论点：${filled.join(" ｜ ")}`);
+    return parts.length > 0 ? parts.join("\n") : null;
+  }, [data.kind, essayPts, essayThesis, essayTitle]);
 
-  const stepLabels =
+  const materialPaneStep: 1 | 2 | 3 | 4 =
+    data.kind === "small"
+      ? step === 1
+        ? 1
+        : 4
+      : step === 1
+        ? essayOutlineRevealed
+          ? 2
+          : 1
+        : 4;
+
+  const freeHighlightMode: "off" | "collecting" | "graded" =
+    data.kind === "small"
+      ? step === 2
+        ? highlightGraded
+          ? "graded"
+          : "collecting"
+        : "off"
+      : step === 1 && !essayOutlineRevealed
+        ? "collecting"
+        : "off";
+
+  const stepTabs =
     data.kind === "small"
       ? ([
-          [1, "① 审题拆指令"],
-          [2, "② 读材找采分点"],
-          [3, "③ 归并搭骨架"],
-          [4, "④ 亲手写稿 & 对照"],
+          [1, "① 自己审题定边界"],
+          [2, "② 纯白原文划线找点"],
+          [3, "③ 25格/纸笔成稿与反馈"],
         ] as const)
       : ([
-          [1, "① 审题定立意"],
-          [2, "② 拆 3 条分论点"],
-          [3, "③ 示范段落拆解"],
-          [4, "④ 分块写透 & 对照"],
+          [1, "① 审题立意与分论点"],
+          [2, "② 完整25格写稿与反馈"],
         ] as const);
-
-  const checklistItems = useMemo(() => {
-    if (data.kind === "small") {
-      return data.points.map((p) => ({ id: p.pointId, label: p.label }));
-    }
-    return data.drill.checks.map((ck, i) => ({ id: `ec-${i}`, label: ck }));
-  }, [data]);
 
   const activeReference =
     data.references[refIdx % Math.max(1, data.references.length)];
-  const activeReferenceChars = activeReference
-    ? activeReference.answerText.replace(/\s+/gu, "").length
-    : 0;
+
+  const canPassNow = inputMedium === "paper" || charCount >= minPassChars;
 
   return (
-    <div ref={containerRef} className="@container/guided space-y-4">
-      {/* 顶部例题导览与 4 步进度条 */}
+    <div
+      ref={containerRef}
+      data-guided-practice-v5
+      className="@container/guided space-y-4"
+    >
+      {/* 顶部全新真题带练导览栏 */}
       <section className="riso-sheet space-y-2.5 p-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2 text-2xs">
-              <span className="rounded-full border border-line-strong bg-riso-butter px-2 py-0.5 font-bold text-riso-ink">
-                完整真题 4 步手把手带练
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 text-2xs">
+            <span className="rounded-full border border-line-strong bg-riso-mint px-2.5 py-0.5 font-bold text-riso-ink">
+              全新真题半脱手仿练
+            </span>
+            <span className="num font-mono font-semibold text-ink">
+              {data.year} {data.provinceDisplay}
+            </span>
+            {completed ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 font-bold text-positive">
+                <CheckCircle2 className="size-3" aria-hidden />
+                本讲带练已过关
               </span>
-              <span className="num font-mono font-semibold text-ink">
-                {data.year} {data.provinceDisplay}
-              </span>
-              {completed ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 font-bold text-positive">
-                  <CheckCircle2 className="size-3" aria-hidden />
-                  本讲带练已过关
-                </span>
-              ) : null}
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-              {/* 宽容器（≥800px）材料被收起时，提供一键恢复按钮 */}
-              {!wideMaterialOpen ? (
-                <button
-                  type="button"
-                  onClick={() => setWideMaterialOpen(true)}
-                  className="riso-pill tap-compact hidden items-center gap-1 bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-butter @[800px]/guided:inline-flex"
-                >
-                  <PanelLeftOpen className="size-3.5" aria-hidden />
-                  展开题干与材料原文
-                </button>
-              ) : null}
-
-              <Link
-                href={`/shenlun/q/${data.paperId}/${data.questionId}?returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}
-                className="riso-tool tap-compact inline-flex shrink-0 items-center gap-1 px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
-              >
-                <BookOpen className="size-3.5" aria-hidden />
-                在考场双栏工作台打开本题
-              </Link>
-            </div>
+            ) : null}
           </div>
 
+          <div className="flex flex-wrap items-center gap-1.5">
+            {!wideMaterialOpen ? (
+              <button
+                type="button"
+                onClick={() => setWideMaterialOpen(true)}
+                className="riso-pill tap-compact hidden items-center gap-1 bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-butter @[800px]/guided:inline-flex"
+              >
+                <PanelLeftOpen className="size-3.5" aria-hidden />
+                展开左侧真题材料
+              </button>
+            ) : null}
+            <Link
+              href={`/shenlun/q/${data.paperId}/${data.questionId}?returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}
+              className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
+            >
+              <BookOpen className="size-3" aria-hidden />
+              去独立考场打开本题
+            </Link>
+          </div>
+        </div>
+
+        <div className="space-y-0.5">
           <h2 className="font-display text-base font-bold text-ink">
             {data.title}
           </h2>
           <p className="text-xs leading-5 text-muted">{config.focusNote}</p>
         </div>
 
-        {/* 4 步切换条（支持方向键左右切换） */}
         <div
           role="tablist"
-          aria-label="例题 4 步带练进度"
-          className="grid grid-cols-2 gap-1.5 sm:grid-cols-4"
+          aria-label="例题带练步骤"
+          className={cn(
+            "grid gap-1.5",
+            data.kind === "small"
+              ? "grid-cols-1 sm:grid-cols-3"
+              : "grid-cols-1 sm:grid-cols-2",
+          )}
         >
-          {stepLabels.map(([num, label]) => {
+          {stepTabs.map(([num, label]) => {
             const active = step === num;
+            const passed = step > num;
             return (
               <button
                 key={num}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => handleStepSelect(num)}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight") {
-                    e.preventDefault();
-                    handleStepSelect((num === 4 ? 1 : num + 1) as 1 | 2 | 3 | 4);
-                  } else if (e.key === "ArrowLeft") {
-                    e.preventDefault();
-                    handleStepSelect((num === 1 ? 4 : num - 1) as 1 | 2 | 3 | 4);
-                  } else if (e.key === "Home") {
-                    e.preventDefault();
-                    handleStepSelect(1);
-                  } else if (e.key === "End") {
-                    e.preventDefault();
-                    handleStepSelect(4);
-                  }
+                onClick={() => {
+                  setStep(num);
+                  if (narrowView === "material") setNarrowView("stacked");
                 }}
                 className={cn(
-                  "tap-control rounded-control border px-2.5 py-2 text-xs transition-colors",
+                  "tap-compact rounded-control border px-3 py-2 text-left text-xs transition-colors",
                   active
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
-                    : "border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink",
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : passed
+                      ? "border-positive/40 bg-positive/8 font-medium text-ink"
+                      : "border-line bg-surface-2/60 font-medium text-muted hover:text-ink",
                 )}
               >
                 {label}
@@ -1436,165 +878,566 @@ export function ShenlunGuidedWalkthrough({
             );
           })}
         </div>
-
-        {/* 窄容器（< 800px）可随时开关的材料控制条：点同一按钮即可开/关，绝不卡死 */}
-        <div className="flex flex-wrap gap-1.5 @[800px]/guided:hidden">
-          <button
-            type="button"
-            aria-pressed={narrowView !== "steps"}
-            onClick={() =>
-              setNarrowView((cur) => (cur === "steps" ? "stacked" : "steps"))
-            }
-            className={cn(
-              "riso-pill tap-control flex-1 px-3 py-1.5 text-xs",
-              narrowView !== "steps"
-                ? "bg-riso-mint font-bold text-riso-ink"
-                : "bg-surface font-medium text-ink hover:bg-surface-2",
-            )}
-          >
-            {narrowView !== "steps" ? (
-              <>
-                <X className="mr-1 inline size-3.5" aria-hidden />
-                收起材料原文
-              </>
-            ) : (
-              <>
-                <FileText className="mr-1 inline size-3.5" aria-hidden />
-                展开题干与材料原文
-              </>
-            )}
-          </button>
-
-          {narrowView === "material" ? (
-            <button
-              type="button"
-              onClick={handleJumpToStepsFromMaterial}
-              className="riso-pill tap-control flex-1 bg-riso-butter px-3 py-1.5 text-xs font-bold text-riso-ink"
-            >
-              <Sparkles className="mr-1 inline size-3.5" aria-hidden />
-              切回第 {step} 步跟学
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setNarrowView("material")}
-              className="riso-tool tap-control flex-1 px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-            >
-              <Maximize2 className="mr-1 inline size-3.5" aria-hidden />
-              全屏读材料
-            </button>
-          )}
-        </div>
       </section>
 
-      {/* 容器自适应主工作区：容器 ≥800px 自动左右双栏，窄容器支持上下对照/专注步骤/全屏读材 */}
+      {/* 双栏主体：左栏全新官方真题材料 + 右栏半脱手跟练 */}
       <div
         className={cn(
-          "grid gap-4 @[800px]/guided:items-start",
+          "grid items-start gap-4",
           wideMaterialOpen
-            ? "@[800px]/guided:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)]"
-            : "@[800px]/guided:grid-cols-1",
+            ? "@[800px]/guided:grid-cols-[1.06fr_1fr]"
+            : "grid-cols-1",
         )}
       >
-        {/* 左栏：完整真题题干 + 真实给定资料（带实时同步高亮与显式收起按钮） */}
         <div
           className={cn(
-            narrowView === "steps" ? "hidden" : "block",
-            wideMaterialOpen
-              ? "@[800px]/guided:block"
-              : "@[800px]/guided:hidden",
+            !wideMaterialOpen && "@[800px]/guided:hidden",
+            narrowView === "steps" && "hidden @[800px]/guided:block",
           )}
         >
           <GuidedMaterialPane
             data={data}
-            step={step}
+            step={materialPaneStep}
             selectedMatId={selectedMatId}
             onSelectMatId={setSelectedMatId}
             activeCandidateId={activeCandidateId}
-            activeBucketCandidateIds={activeBucketCandidateIds}
-            onSelectCandidate={handleSelectCandidateFromMaterial}
+            activeBucketCandidateIds={new Set()}
+            onSelectCandidate={setActiveCandidateId}
             activeChunkIdx={activeChunkIdx}
-            onSelectChunkIdx={(idx) => setActiveChunkIdx(idx)}
+            onSelectChunkIdx={setActiveChunkIdx}
             activeEssayAnchorParaId={activeEssayAnchorParaId}
-            onSelectEssayAnchor={(pid) => setActiveEssayAnchorParaId(pid)}
-            step4ShowHints={step4ShowHints}
-            onToggleStep4Hints={() => setStep4ShowHints((v) => !v)}
+            onSelectEssayAnchor={setActiveEssayAnchorParaId}
+            step4ShowHints={compareOpen}
+            onToggleStep4Hints={() => setCompareOpen((v) => !v)}
             narrowMode={narrowView === "material" ? "material" : "stacked"}
             onToggleNarrowExpand={() =>
-              setNarrowView((cur) =>
-                cur === "material" ? "stacked" : "material",
-              )
+              setNarrowView((m) => (m === "material" ? "stacked" : "material"))
             }
-            onCloseMaterial={handleCloseMaterial}
-            onJumpToSteps={handleJumpToStepsFromMaterial}
+            onCloseMaterial={() => {
+              const isWide = (containerRef.current?.clientWidth ?? 1024) >= 800;
+              if (isWide) setWideMaterialOpen(false);
+              else setNarrowView("steps");
+            }}
+            onJumpToSteps={() => {
+              setNarrowView("stacked");
+              window.requestAnimationFrame(() => {
+                if (stepsPaneRef.current) {
+                  scrollIntoViewSafe(stepsPaneRef.current, { block: "start" });
+                }
+              });
+            }}
+            suppressPromptChunks={
+              data.kind === "small" ? !auditRevealed : !essayOutlineRevealed
+            }
+            freeHighlightMode={freeHighlightMode}
+            userHighlights={userHighlights}
+            onAddUserHighlight={handleAddHighlight}
+            onRemoveUserHighlight={handleRemoveHighlight}
+            gradedResult={gradedResult}
           />
         </div>
 
-        {/* 右栏：4 步轻演示跟学 + 第 4 步亲手写稿与逐点对照 */}
         <section
-          id="guided-steps-pane"
           ref={stepsPaneRef}
           className={cn(
-            "riso-sheet p-4 sm:p-5",
-            narrowView === "material"
-              ? "hidden @[800px]/guided:block"
-              : "block",
+            "riso-sheet space-y-4 p-4 sm:p-5",
+            narrowView === "material" && "hidden @[800px]/guided:block",
           )}
         >
-          {step !== 4 && data.kind === "small" ? (
-            step === 1 ? (
-              <SmallRightStep1
-                data={data}
-                activeChunkIdx={activeChunkIdx}
-                onSelectChunkIdx={(idx) => setActiveChunkIdx(idx)}
-                onNext={() => handleStepSelect(2)}
-              />
-            ) : step === 2 ? (
-              <SmallRightStep2
-                data={data}
-                filter={step2Filter}
-                onChangeFilter={setStep2Filter}
-                activeCandidateId={activeCandidateId}
-                onSelectCandidate={locateCandidateInMaterial}
-                onPrev={() => handleStepSelect(1)}
-                onNext={() => handleStepSelect(3)}
-              />
-            ) : (
-              <SmallRightStep3
-                data={data}
-                activeBucketId={activeBucketId}
-                candidateById={candidateById}
-                onSelectBucket={(bid, firstCid) => {
-                  setActiveBucketId(bid);
-                  if (firstCid) {
-                    locateCandidateInMaterial(firstCid);
-                  }
-                }}
-                onLocateSourceCandidate={locateCandidateInMaterial}
-                onPrev={() => handleStepSelect(2)}
-                onNext={() => handleStepSelect(4)}
-              />
-            )
-          ) : step !== 4 && data.kind === "essay" ? (
-            <EssayRightSteps1To3
-              data={data}
-              config={config}
-              step={step}
-              activeChunkIdx={activeChunkIdx}
-              onSelectChunkIdx={(idx) => setActiveChunkIdx(idx)}
-              onLocateEssayAnchor={locateEssayAnchor}
-              onPrev={() =>
-                handleStepSelect((step > 1 ? step - 1 : 1) as 1 | 2 | 3)
-              }
-              onNext={() => handleStepSelect((step + 1) as 2 | 3 | 4)}
-            />
-          ) : (
-            /* 第 4 步：看着骨架亲手写出答案 + 实时体检 + 对照示范稿与逐点自检 */
+          {narrowView === "steps" ? (
+            <div className="flex justify-end @[800px]/guided:hidden">
+              <button
+                type="button"
+                onClick={() => setNarrowView("stacked")}
+                className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink"
+              >
+                <PanelLeftOpen className="size-3" aria-hidden />
+                展开题干与材料原文
+              </button>
+            </div>
+          ) : null}
+
+          {/* ── 小题 Step 1：自己审题定边界（零选择题） ───────────────── */}
+          {data.kind === "small" && step === 1 ? (
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+                  第 1 步 · 先自己审题定边界
+                </span>
+                <h3 className="font-display text-base font-bold text-ink">
+                  看左侧全新真题题干，用一句话写清作答对象与特殊硬约束
+                </h3>
+              </div>
+
+              <div className="space-y-3 rounded-control border border-line bg-surface-2/50 p-3.5 text-xs">
+                <label className="block space-y-1">
+                  <span className="font-bold text-ink">
+                    1. 本题核心作答对象是什么？（自己提炼 1 句话）
+                  </span>
+                  <input
+                    type="text"
+                    value={auditObjectNote}
+                    onChange={(e) => setAuditObjectNote(e.target.value)}
+                    placeholder="例如：概括 M 村发展林下经济的主要做法与成效…"
+                    className="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-xs text-ink placeholder:text-subtle focus:border-accent"
+                  />
+                </label>
+
+                <div className="space-y-1.5">
+                  <p className="font-bold text-ink">
+                    2. 勾选本题存在的形式硬开关（可多选或全不选）：
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      "一段话（不分条/无序号）",
+                      "先梳理问题、再提对策",
+                      "公文格式（需判 5 档）",
+                      "免头尾/局部内容",
+                      "去编号夹叙夹议（短评）",
+                    ].map((flag) => {
+                      const on = auditFlags.includes(flag);
+                      return (
+                        <button
+                          key={flag}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() =>
+                            setAuditFlags((prev) =>
+                              prev.includes(flag)
+                                ? prev.filter((x) => x !== flag)
+                                : [...prev, flag],
+                            )
+                          }
+                          className={cn(
+                            "tap-compact rounded-full border px-2.5 py-1 text-2xs transition-colors",
+                            on
+                              ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                              : "border-line bg-surface text-muted hover:text-ink",
+                          )}
+                        >
+                          {on ? "✓ " : ""}
+                          {flag}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setAuditRevealed((v) => !v)}
+                    className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                  >
+                    <Eye className="size-3.5" aria-hidden />
+                    {auditRevealed ? "收起标准审题对照" : "核对标准审题边界"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2"
+                  >
+                    进入第 2 步划线找点
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </button>
+                </div>
+              </div>
+
+              {auditRevealed ? (
+                <div className="space-y-3 rounded-control border-2 border-line-strong bg-surface p-3.5 text-xs">
+                  <p className="font-bold text-mark">标准审题边界对照</p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="rounded-control border border-line bg-surface-2/60 p-2.5">
+                      <p className="text-2xs text-subtle">精准作答对象</p>
+                      <p className="mt-0.5 font-bold text-ink">
+                        {data.model.audit.expected.object}
+                      </p>
+                    </div>
+                    <div className="rounded-control border border-line bg-surface-2/60 p-2.5">
+                      <p className="text-2xs text-subtle">呈现形式与要点预判</p>
+                      <p className="mt-0.5 font-bold text-ink">
+                        {FORM_ZH[data.model.audit.expected.answerForm] ??
+                          data.model.audit.expected.answerForm}
+                      </p>
+                      <p className="num text-2xs text-mark">
+                        约 {data.model.audit.expected.pointCountRange[0]}–
+                        {data.model.audit.expected.pointCountRange[1]} 个采分点
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {data.model.audit.chunks.map((ch, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveChunkIdx(idx)}
+                        className={cn(
+                          "rounded-full border px-2 py-0.5 text-2xs",
+                          activeChunkIdx === idx
+                            ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                            : "border-line bg-surface-2 text-muted",
+                        )}
+                      >
+                        {AUDIT_ROLE_STYLE[ch.role].label}：{ch.text.slice(0, 12)}
+                      </button>
+                    ))}
+                  </div>
+                  {data.model.audit.traps.length > 0 ? (
+                    <div className="rounded-control border border-negative/30 bg-negative/5 p-2.5 text-2xs">
+                      <p className="font-bold text-negative">审题雷区：</p>
+                      <ul className="mt-1 space-y-0.5 text-ink">
+                        {data.model.audit.traps.map((t, i) => (
+                          <li key={i}>• {t}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {/* ── 小题 Step 2：纯白原文自由划线找点（零选择题） ────────── */}
+          {data.kind === "small" && step === 2 ? (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="space-y-1">
+                  <span className="inline-block rounded-full border border-line-strong/30 bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+                    第 2 步 · 纯白原文自由划线找点
+                  </span>
+                  <h3 className="font-display text-base font-bold text-ink">
+                    在左侧干净原文上拖选采分句，写稿前先练“眼力”
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  data-skip-highlight-btn
+                  onClick={() => setStep(3)}
+                  className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-muted hover:text-ink"
+                >
+                  <SkipForward className="size-3" aria-hidden />
+                  跳过划线直接写稿
+                </button>
+              </div>
+
+              {!highlightGraded ? (
+                <div className="space-y-3">
+                  <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs leading-6 text-muted">
+                    <p className="flex items-center gap-1.5 font-bold text-ink">
+                      <Highlighter className="size-3.5 text-mark" aria-hidden />
+                      已划出 {userHighlights.length} 处线索（左栏拖选文字即自动加入）
+                    </p>
+                    <p className="mt-0.5 text-2xs">
+                      建议围绕本题作答对象划出{" "}
+                      {data.model.audit.expected.pointCountRange[0]}–
+                      {data.model.audit.expected.pointCountRange[1]}{" "}
+                      处硬事实/做法/痛点句，跳过人物故事与背景铺垫。
+                    </p>
+                  </div>
+
+                  {userHighlights.length > 0 ? (
+                    <ul className="max-h-[300px] space-y-1.5 overflow-y-auto pr-1 text-xs">
+                      {userHighlights.map((h, idx) => (
+                        <li
+                          key={h.id}
+                          className="flex items-start justify-between gap-2 rounded-control border border-line bg-surface p-2.5"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <span className="mr-1.5 font-mono text-2xs font-bold text-mark">
+                              #{idx + 1} {h.materialId.toUpperCase()}
+                            </span>
+                            <span className="text-ink">「{h.quote}」</span>
+                          </div>
+                          <button
+                            type="button"
+                            aria-label="删除该条划线"
+                            onClick={() => handleRemoveHighlight(h.id)}
+                            className="shrink-0 p-1 text-subtle hover:text-negative"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className="rounded-control border border-dashed border-line-strong/50 bg-surface p-5 text-center text-xs text-muted">
+                      还没有划线：请在左栏给定资料中用鼠标拖选你认为的采分句。
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs text-ink hover:bg-surface-2"
+                    >
+                      <ArrowLeft className="size-3.5" />
+                      上一步
+                    </button>
+                    <button
+                      type="button"
+                      data-grade-highlights-btn
+                      onClick={() => setHighlightGraded(true)}
+                      className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                    >
+                      <CheckCircle2 className="size-3.5" />
+                      核对找点战报（与真题模型比对）
+                    </button>
+                  </div>
+                </div>
+              ) : gradedResult ? (
+                <div data-highlight-report className="space-y-3.5">
+                  {/* 找点战报总览 */}
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div className="rounded-control border border-positive/40 bg-positive/10 p-2.5">
+                      <p className="num font-mono text-lg font-bold text-positive">
+                        {gradedResult.hitPointCandidates.length}/
+                        {gradedResult.totalPoints}
+                      </p>
+                      <p className="text-2xs text-ink">
+                        ✓ 精准抓中 ({gradedResult.hitRate}%)
+                      </p>
+                    </div>
+                    <div className="rounded-control border border-warning/40 bg-riso-butter/40 p-2.5">
+                      <p className="num font-mono text-lg font-bold text-warning">
+                        {gradedResult.missedPointCandidates.length}
+                      </p>
+                      <p className="text-2xs text-ink">⚠ 漏掉采分点</p>
+                    </div>
+                    <div className="rounded-control border border-negative/40 bg-negative/10 p-2.5">
+                      <p className="num font-mono text-lg font-bold text-negative">
+                        {gradedResult.hitTrapCandidates.length}
+                      </p>
+                      <p className="text-2xs text-ink">✗ 误划陷阱</p>
+                    </div>
+                  </div>
+
+                  {/* 漏掉的采分点 */}
+                  {gradedResult.missedPointCandidates.length > 0 ? (
+                    <div className="space-y-1.5 rounded-control border border-warning/40 bg-riso-butter/20 p-3 text-xs">
+                      <p className="font-bold text-ink">
+                        ⚠ 漏掉的核心采分句（点击立刻在左栏原文定位）：
+                      </p>
+                      <div className="space-y-1.5">
+                        {gradedResult.missedPointCandidates.map((c) => (
+                          <button
+                            key={c.candidateId}
+                            type="button"
+                            onClick={() =>
+                              locateCandidate(c.candidateId, c.materialId)
+                            }
+                            className="flex w-full items-start justify-between gap-2 rounded-control border border-line bg-surface p-2 text-left hover:border-line-strong"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <p className="font-medium text-ink">「{c.quote}」</p>
+                              <p className="mt-0.5 text-2xs text-muted">
+                                {c.note}
+                              </p>
+                            </div>
+                            <MapPin className="mt-0.5 size-3.5 shrink-0 text-accent" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {/* 误划的陷阱 */}
+                  {gradedResult.hitTrapCandidates.length > 0 ? (
+                    <div className="space-y-1.5 rounded-control border border-negative/35 bg-negative/6 p-3 text-xs">
+                      <p className="font-bold text-negative">
+                        ✗ 误划的背景/干扰陷阱（写稿时坚决砍掉）：
+                      </p>
+                      <div className="space-y-1">
+                        {gradedResult.hitTrapCandidates.map((c) => (
+                          <button
+                            key={c.candidateId}
+                            type="button"
+                            onClick={() =>
+                              locateCandidate(c.candidateId, c.materialId)
+                            }
+                            className="w-full rounded-control border border-negative/25 bg-surface p-2 text-left"
+                          >
+                            <p className="text-muted line-through">
+                              「{c.quote}」
+                            </p>
+                            <p className="mt-0.5 text-2xs text-negative">
+                              陷阱原因：{c.trap ?? c.note}
+                            </p>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setHighlightGraded(false);
+                        setUserHighlights([]);
+                      }}
+                      className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-xs text-muted hover:text-ink"
+                    >
+                      <RotateCcw className="size-3.5" />
+                      清空重划
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                    >
+                      <PenLine className="size-3.5" />
+                      带着线索进入第 3 步写稿（25 格/纸笔）
+                      <ArrowRight className="size-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {/* ── 大作文 Step 1：审题立意与 3 条分论点快核 ─────────────── */}
+          {data.kind === "essay" && step === 1 ? (
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+                  第 1 步 · 先列立意与 3 条分论点（左栏可随手划线存素材）
+                </span>
+                <h3 className="font-display text-base font-bold text-ink">
+                  动笔前 3 分钟锁死主题词与骨架，防跑题、防交叉
+                </h3>
+              </div>
+
+              <div className="space-y-2.5 text-xs">
+                <label className="block space-y-1">
+                  <span className="font-bold text-ink">拟定标题</span>
+                  <input
+                    type="text"
+                    value={essayTitle}
+                    onChange={(e) => setEssayTitle(e.target.value)}
+                    placeholder="紧扣题干核心主题词拟出克制政论标题…"
+                    className="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-xs text-ink"
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <span className="font-bold text-ink">总论点（1 句话）</span>
+                  <input
+                    type="text"
+                    value={essayThesis}
+                    onChange={(e) => setEssayThesis(e.target.value)}
+                    placeholder="点透主题词逻辑关系…"
+                    className="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-xs text-ink"
+                  />
+                </label>
+                <div className="space-y-1.5">
+                  <p className="font-bold text-ink">3 条分论点骨架</p>
+                  {[0, 1, 2].map((idx) => (
+                    <input
+                      key={idx}
+                      type="text"
+                      value={essayPts[idx]}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setEssayPts((prev) => {
+                          const next: [string, string, string] = [...prev];
+                          next[idx] = val;
+                          return next;
+                        });
+                      }}
+                      placeholder={`分论点 ${idx + 1}…`}
+                      className="w-full rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {essayOutlineLiveCheck?.hasInput ? (
+                <div className="flex flex-wrap items-center gap-2 rounded-control border border-line bg-surface-2/60 px-3 py-2 text-2xs">
+                  {essayOutlineLiveCheck.allCovered ? (
+                    <span className="font-bold text-positive">
+                      ✓ 关键词已全覆盖（{essayOutlineLiveCheck.covered.join(" + ")}）
+                    </span>
+                  ) : (
+                    <span className="font-bold text-warning">
+                      ⚠ 标题/总论点待补关键词：{essayOutlineLiveCheck.missing.join("、")}
+                    </span>
+                  )}
+                  {essayOutlineLiveCheck.hasCliche ? (
+                    <span className="font-bold text-negative">
+                      · 检出套话，建议换材料实词
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEssayOutlineRevealed((v) => !v)}
+                  className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2"
+                >
+                  <Eye className="size-3.5" />
+                  {essayOutlineRevealed
+                    ? "收起参考立意与锚点"
+                    : "核对参考立意与多角度方案"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                >
+                  <PenLine className="size-3.5" />
+                  进入第 2 步：25 格完整作答纸写稿
+                  <ArrowRight className="size-3.5" />
+                </button>
+              </div>
+
+              {essayOutlineRevealed ? (
+                <div className="space-y-2.5 rounded-control border-2 border-line-strong bg-surface-2/60 p-3.5 text-xs">
+                  <p className="font-bold text-mark">
+                    参考立意（{data.drill.themeType} · {data.drill.genre}）
+                  </p>
+                  <p className="font-display text-sm font-bold text-ink">
+                    《{data.drill.referenceTitle}》
+                  </p>
+                  <p className="text-ink">{data.drill.referenceThesis}</p>
+                  <ol className="list-decimal space-y-1 pl-4 text-ink">
+                    {data.drill.referencePoints.map((pt, i) => (
+                      <li key={i}>{pt.text}</li>
+                    ))}
+                  </ol>
+                  {data.drill.materialAnchors &&
+                  data.drill.materialAnchors.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {data.drill.materialAnchors.map((anc) => (
+                        <button
+                          key={`${anc.materialId}:${anc.paragraphId}`}
+                          type="button"
+                          onClick={() =>
+                            locateParagraph(anc.paragraphId, anc.materialId)
+                          }
+                          className="riso-tool tap-compact inline-flex items-center gap-1 px-2 py-0.5 text-2xs text-ink"
+                        >
+                          <MapPin className="size-3 text-accent" />
+                          {anc.materialId.toUpperCase()} · {anc.note}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {/* ── 终极写稿步：小题 Step 3 / 大作文 Step 2（统一 WritingEditor + 三层反馈） ── */}
+          {step === maxStep ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="space-y-1">
                   <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-                    第 4 步 · 轮到你亲手写
+                    {data.kind === "small"
+                      ? "第 3 步 · 25 格/纸笔成稿与三层反馈"
+                      : "第 2 步 · 完整 25 格作答纸写稿与反馈"}
                   </span>
                   <h3 className="font-display text-base font-bold text-ink">
                     {config.writeTaskTitle}
@@ -1603,345 +1446,430 @@ export function ShenlunGuidedWalkthrough({
                     {config.writeTaskPrompt}
                   </p>
                 </div>
-                <span
-                  className={cn(
-                    "num shrink-0 rounded-full border px-2.5 py-1 font-mono text-xs font-bold",
-                    overLimit
-                      ? "border-negative bg-negative/12 text-negative"
-                      : "border-line bg-surface-2 text-ink",
-                  )}
+                <button
+                  type="button"
+                  onClick={() => setStep((maxStep - 1) as 1 | 2)}
+                  className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs text-muted hover:text-ink"
                 >
-                  {charCount} / {targetMax} 字
+                  <ArrowLeft className="size-3" />
+                  返回上一步
+                </button>
+              </div>
+
+              {/* 过关门槛说明（大作文支持核心段达标过关 + 自由续写全篇） */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-mark/30 bg-mark/6 px-3 py-2 text-2xs text-ink">
+                <span>
+                  {data.kind === "essay"
+                    ? `过关门槛：写满 ≥${minPassChars} 字完成本讲核心模块即可标为「已过关」；同一张 ${targetMax} 字 25 格作答纸支持继续写完完整大作文。`
+                    : `过关门槛：电脑成稿写满 ≥${minPassChars} 字（或切换「纸笔手写」提交估算字数）即解锁完整对照并标为「已过关」。`}
+                </span>
+                <span className="num font-mono font-bold text-mark">
+                  当前 {charCount} 字
                 </span>
               </div>
 
-              {/* 第 21 讲专用：待诊改病段展示 */}
+              {/* 病文诊改原文块（第 15 讲专用） */}
               {config.flawedDraftForRevision ? (
-                <div className="shenlun-scaled-sm rounded-control border border-negative/35 bg-negative/5 p-3">
-                  <p className="font-bold text-negative">
-                    待升格修改的问题初稿：
-                  </p>
-                  <p className="mt-1 text-ink">
+                <div className="space-y-1.5 rounded-control border border-negative/35 bg-negative/5 p-3 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-negative">
+                      待诊改病段原稿（先找空话/无材料病根，再在下方重写升格）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        editorRef.current?.insertAtCursor(
+                          config.flawedDraftForRevision!,
+                          "replace",
+                        )
+                      }
+                      className="riso-tool tap-compact px-2 py-0.5 text-2xs text-ink"
+                    >
+                      载入编辑器直接改
+                    </button>
+                  </div>
+                  <p className="leading-6 text-muted">
                     {config.flawedDraftForRevision}
                   </p>
                 </div>
               ) : null}
 
-              {/* 可折叠骨架提示（降低动笔畏难） */}
-              <div className="rounded-control border border-line bg-surface-2/60">
-                <button
-                  type="button"
-                  aria-expanded={skeletonHintOpen}
-                  onClick={() => setSkeletonHintOpen((v) => !v)}
-                  className="flex w-full items-center justify-between px-3 py-2 text-xs font-bold text-mark"
-                >
-                  <span>
-                    {data.kind === "small"
-                      ? `参考归并骨架提示（${data.model.buckets.length} 个核心桶）`
-                      : "参考立意与 3 条分论点骨架提示"}
-                  </span>
-                  {skeletonHintOpen ? (
-                    <ChevronUp className="size-3.5" aria-hidden />
-                  ) : (
-                    <ChevronDown className="size-3.5" aria-hidden />
-                  )}
-                </button>
-                {skeletonHintOpen ? (
-                  <div className="border-t border-line px-3 py-2.5 text-xs leading-6 text-muted">
-                    {data.kind === "small" ? (
-                      <div className="flex flex-wrap gap-1.5">
-                        {data.model.buckets.map((b) => (
-                          <span
-                            key={b.bucketId}
-                            className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-2xs font-medium text-ink"
-                          >
-                            {b.order}. {b.label}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="space-y-1">
-                        <p className="font-semibold text-ink">
-                          参考标题：《{data.drill.referenceTitle}》
-                        </p>
-                        {data.drill.referencePoints.map((pt, i) => (
-                          <p key={i}>
-                            {i + 1}. {pt.text}
-                          </p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : null}
-              </div>
-
-              {/* 限字写作区 */}
-              <div className="space-y-2">
-                <textarea
-                  value={draftText}
-                  onChange={(e) => {
-                    setDraftText(e.target.value);
-                    if (confirmClear) setConfirmClear(false);
-                  }}
-                  onBlur={() => {
-                    const encoded = encodeGuidedDraftPayload(
-                      draftText,
-                      checkedPoints,
-                    );
-                    if (charCount > 0 && encoded !== lastSavedRef.current) {
-                      persistDraft(draftText, checkedPoints);
-                    }
-                  }}
-                  rows={data.kind === "small" && targetMax >= 350 ? 10 : 7}
-                  placeholder={config.writePlaceholder}
-                  className="shenlun-scaled-text w-full rounded-control border-2 border-line-strong bg-surface p-3.5 text-ink placeholder:text-subtle"
-                />
-
-                {/* 小题实时确定性体检（空帽/水词/一段话/超字） */}
-                {liveChecks.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5">
-                    {liveChecks.map((ck) => (
-                      <span
-                        key={ck.id}
-                        title={ck.detail}
-                        className={cn(
-                          "rounded-full border px-2.5 py-0.5 text-2xs font-medium",
-                          ck.level === "warn"
-                            ? "border-negative/40 bg-negative/10 text-negative"
-                            : ck.level === "ok"
-                              ? "border-positive/40 bg-positive/10 text-positive"
-                              : "border-line bg-surface-2 text-muted",
-                        )}
+              {/* 已划出的原文线索一键插入条 */}
+              {userHighlights.length > 0 ? (
+                <details className="rounded-control border border-line bg-surface-2/50 p-2.5 text-xs">
+                  <summary className="cursor-pointer select-none text-2xs font-bold text-mark">
+                    我在左栏划出的 {userHighlights.length} 条原文线索（点击可直接插入编辑框）
+                  </summary>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {userHighlights.map((h) => (
+                      <button
+                        key={h.id}
+                        type="button"
+                        onClick={() =>
+                          editorRef.current?.insertAtCursor(h.quote, "cursor")
+                        }
+                        className="inline-flex max-w-full items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-left text-2xs text-ink hover:border-line-strong hover:bg-riso-butter/30"
                       >
-                        {ck.label}：{ck.detail}
-                      </span>
+                        <Plus className="size-3 shrink-0 text-mark" />
+                        <span className="truncate">{h.quote}</span>
+                      </button>
                     ))}
                   </div>
-                ) : null}
+                </details>
+              ) : null}
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-                  <span className="font-medium text-mark">
-                    {saveTip ??
-                      (charCount > 0
-                        ? `输入停顿自动存草稿，刷新不丢（过关门槛 ${minCompleteChars} 字）`
-                        : `写满 ${minCompleteChars} 字即可提交并自动过关`)}
+              {/* 大作文 Step 1 提纲一键带入 */}
+              {data.kind === "essay" && outlineSummary ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/50 px-3 py-2 text-2xs">
+                  <span className="line-clamp-1 text-muted">
+                    已列提纲：{outlineSummary.replace(/\n/g, " · ")}
                   </span>
-                  {charCount > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!confirmClear) {
-                          setConfirmClear(true);
-                          return;
-                        }
-                        setDraftText("");
-                        setConfirmClear(false);
-                        setCheckedPoints([]);
-                        persistDraft("", [], "已清空当前草稿");
-                      }}
-                      className={cn(
-                        "tap-compact inline-flex items-center gap-1 rounded px-2 py-0.5 transition-colors",
-                        confirmClear
-                          ? "bg-negative/15 font-bold text-negative"
-                          : "text-subtle hover:bg-surface-2 hover:text-ink",
-                      )}
-                    >
-                      <RotateCcw className="size-3" aria-hidden />
-                      {confirmClear ? "再点一次确认清空" : "清空重写"}
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-
-              {/* 底部行动按钮 */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-                <button
-                  type="button"
-                  onClick={() => handleStepSelect(3)}
-                  className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-                >
-                  <ArrowLeft className="size-3.5" aria-hidden />
-                  回看第 3 步
-                </button>
-
-                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setCompareOpen((v) => !v)}
-                    className="riso-tool tap-control inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2"
-                  >
-                    <Eye className="size-3.5" aria-hidden />
-                    {compareOpen ? "收起参考示范" : "对照高分示范稿"}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!canComplete}
-                    onClick={handleCompleteGuided}
-                    title={
-                      canComplete
-                        ? "保存成稿并自动标记本讲已过关"
-                        : `请至少写满 ${minCompleteChars} 字后再完成本讲过关`
+                    onClick={() =>
+                      editorRef.current?.insertAtCursor(
+                        [essayTitle, essayThesis, ...essayPts]
+                          .filter((s) => s.trim().length > 0)
+                          .join("\n"),
+                        "append",
+                      )
                     }
-                    className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-45"
+                    className="riso-tool tap-compact shrink-0 px-2 py-0.5 font-semibold text-mark"
                   >
-                    <CheckCircle2 className="size-3.5" aria-hidden />
-                    {completed
-                      ? "更新成稿（本讲已过关 ✓）"
-                      : "完成带练 · 标记已过关"}
-                  </button>
-                </div>
-              </div>
-
-              {/* 已过关但收起对照时的常驻下一步入口 */}
-              {completed && !compareOpen ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line-strong bg-today-surface p-3 text-xs">
-                  <span className="font-medium text-today-ink">
-                    本讲带练已过关，可随时进入「3 · 真题实战」脱手检验！
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onGoToBank}
-                    className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-                  >
-                    进入 3 · 真题实战
-                    <ArrowRight className="size-3.5" aria-hidden />
+                    将提纲带入编辑器
                   </button>
                 </div>
               ) : null}
 
-              {/* 参考示范稿 + 逐点自检对照区 */}
-              {compareOpen ? (
-                <div className="space-y-4 border-t-2 border-line pt-4">
-                  {/* 官方/高分参考答案 */}
-                  {activeReference ? (
-                    <div className="space-y-2 rounded-control border border-mark/40 bg-surface-2/50 p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-xs font-bold text-mark">
-                            高分参考示范稿（{activeReference.label}）
-                          </p>
-                          <span className="num rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-2xs text-subtle">
-                            示范约 {activeReferenceChars} 字
-                          </span>
-                        </div>
-                        {data.references.length > 1 ? (
-                          <div className="flex flex-wrap gap-1">
-                            {data.references.map((r, i) => (
-                              <button
-                                key={r.referenceId}
-                                type="button"
-                                onClick={() => setRefIdx(i)}
-                                className={cn(
-                                  "rounded-full border px-2 py-0.5 text-2xs",
-                                  i === refIdx
-                                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                                    : "border-line bg-surface text-muted",
-                                )}
-                              >
-                                {r.label}
-                              </button>
-                            ))}
-                          </div>
-                        ) : null}
+              {/* 小题可选偷看归并桶支架 + 公文 25 格速查 */}
+              {data.kind === "small" ? (
+                <div className="space-y-2">
+                  <details className="rounded-control border border-line bg-surface-2/40 p-2.5 text-xs">
+                    <summary className="cursor-pointer select-none text-2xs font-semibold text-muted hover:text-ink">
+                      卡壳了？展开查看本题参考归并桶提示（建议先独立成稿）
+                    </summary>
+                    <ol className="mt-2 list-decimal space-y-1 pl-4 text-2xs leading-5 text-ink">
+                      {data.model.buckets.map((b) => (
+                        <li key={b.bucketId}>
+                          <strong>{b.label}：</strong>
+                          <span className="text-muted">{b.rationale}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+
+                  {config.gongwenTierId ? (
+                    <details className="rounded-control border border-mark/30 bg-surface-2/40 p-2.5 text-xs">
+                      <summary className="cursor-pointer select-none text-2xs font-bold text-mark">
+                        展开速查：本题对应公文 25 格占格骨架
+                      </summary>
+                      <div className="mt-2">
+                        <GongwenGridSpecimenCard
+                          defaultTierId={config.gongwenTierId}
+                          lockTier
+                          compact
+                        />
                       </div>
-                      <p className="shenlun-scaled-sm max-h-[340px] overflow-y-auto whitespace-pre-line text-ink">
-                        {activeReference.answerText}
-                      </p>
+                    </details>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {/* 统一 WritingEditor（25 格真实预览 + 打印格纸 + 纸笔双媒介 + 实时规则体检） */}
+              <WritingEditor
+                editorRef={editorRef}
+                answerText={draftText}
+                inputMedium={inputMedium}
+                wordLimitMax={targetMax}
+                wordLimitLabel={data.wordLimit?.label ?? `${targetMax}字`}
+                placeholder={config.writePlaceholder}
+                submitLabel={
+                  canPassNow
+                    ? completed
+                      ? "更新作答并查看三层反馈"
+                      : "提交并解锁三层反馈（标记过关）"
+                    : `再写 ${Math.max(1, minPassChars - charCount)} 字解锁过关（可先看对照）`
+                }
+                submitting={false}
+                saveState={saveState}
+                liveChecks={liveChecks}
+                onChangeText={(nextText) => setDraftText(nextText)}
+                onChangeMedium={setInputMedium}
+                onSubmit={handleSubmitGuided}
+              />
+
+              {/* ── 零成本三层反馈区 ─────────────────────────────────── */}
+              {compareOpen ? (
+                <div
+                  data-guided-feedback-layers
+                  className="space-y-4 border-t-2 border-line-strong pt-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-display text-sm font-bold text-ink">
+                      三层零成本闭环反馈（实时体检 → 同屏自查 → 外部 AI 精批）
+                    </p>
+                    {!completed && !canPassNow ? (
+                      <span className="inline-flex items-center gap-1 text-2xs font-medium text-warning">
+                        <AlertTriangle className="size-3.5" />
+                        尚差 {minPassChars - charCount} 字达标过关
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {/* 大作文 Layer 1.5：远东四维关键词防跑题矩阵 */}
+                  {data.kind === "essay" && essayDiagnosis ? (
+                    <div className="space-y-2 rounded-control border border-line bg-surface-2/60 p-3 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold text-ink">
+                          大作文防跑题关键词四维分布 & 段落配重
+                        </span>
+                        <span className="text-2xs font-semibold text-mark">
+                          {essayDiagnosis.estimatedTierHint}
+                        </span>
+                      </div>
+                      {essayDiagnosis.keywordHits.length > 0 ? (
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-2xs">
+                            <thead>
+                              <tr className="border-b border-line text-subtle">
+                                <th className="py-1 pr-2">核心关键词</th>
+                                <th className="px-2 py-1">标题</th>
+                                <th className="px-2 py-1">开头</th>
+                                <th className="px-2 py-1">主体段命中</th>
+                                <th className="px-2 py-1">结尾</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-line/60">
+                              {essayDiagnosis.keywordHits.map((kh) => (
+                                <tr key={kh.keyword}>
+                                  <td className="py-1 pr-2 font-bold text-ink">
+                                    {kh.keyword}
+                                  </td>
+                                  <td className="px-2 py-1">
+                                    {kh.inTitle ? "✓" : "—"}
+                                  </td>
+                                  <td className="px-2 py-1">
+                                    {kh.inOpening ? "✓" : "—"}
+                                  </td>
+                                  <td className="num px-2 py-1">
+                                    {kh.inBodyCount} 段
+                                  </td>
+                                  <td className="px-2 py-1">
+                                    {kh.inEnding ? "✓" : "—"}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ) : null}
                     </div>
                   ) : null}
 
-                  {/* 逐采分点/红线自检勾选 */}
-                  {checklistItems.length > 0 ? (
-                    <div className="space-y-2 rounded-control border border-line bg-surface p-3.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-ink">
-                          对照上面示范稿，勾选你写到的得分要点：
-                        </span>
-                        <span className="num font-mono text-2xs font-bold text-mark">
-                          已命中 {checkedPoints.length}/{checklistItems.length}
-                        </span>
+                  {/* Layer 2：小题同屏高亮 + 参考答案 + 逐点自检 */}
+                  {data.kind === "small" ? (
+                    <div className="space-y-3">
+                      <HighlightedDraftPreview
+                        text={draftText}
+                        points={data.points}
+                      />
+
+                      {data.references.length > 0 ? (
+                        <div className="space-y-2 rounded-control border border-line bg-surface-2/50 p-3 text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-bold text-mark">
+                              参考示范对照
+                            </span>
+                            {data.references.length > 1 ? (
+                              <div className="flex flex-wrap gap-1">
+                                {data.references.map((r, i) => (
+                                  <button
+                                    key={r.referenceId}
+                                    type="button"
+                                    onClick={() => setRefIdx(i)}
+                                    className={cn(
+                                      "rounded-full border px-2 py-0.5 text-2xs",
+                                      i === refIdx % data.references.length
+                                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                                        : "border-line bg-surface text-muted",
+                                    )}
+                                  >
+                                    {r.label}
+                                  </button>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                          {activeReference ? (
+                            <p className="shenlun-scaled-sm whitespace-pre-line leading-6 text-ink">
+                              {activeReference.answerText}
+                            </p>
+                          ) : null}
+                        </div>
+                      ) : null}
+
+                      {/* 逐点自检打钩 */}
+                      <div className="space-y-1.5 rounded-control border border-line bg-surface p-3 text-xs">
+                        <p className="font-bold text-ink">
+                          逐点核对清单（已勾选 {checkedPoints.length}/
+                          {data.points.length} 条）
+                        </p>
+                        <div className="space-y-1.5">
+                          {data.points.map((pt, idx) => {
+                            const checked = checkedPoints.includes(pt.pointId);
+                            const ev = pt.materialEvidence[0];
+                            return (
+                              <div
+                                key={pt.pointId}
+                                className={cn(
+                                  "flex items-start justify-between gap-2 rounded-control border p-2",
+                                  checked
+                                    ? "border-positive/40 bg-positive/8"
+                                    : "border-line bg-surface-2/40",
+                                )}
+                              >
+                                <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-2">
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={() =>
+                                      setCheckedPoints((prev) =>
+                                        prev.includes(pt.pointId)
+                                          ? prev.filter(
+                                              (id) => id !== pt.pointId,
+                                            )
+                                          : [...prev, pt.pointId],
+                                      )
+                                    }
+                                    className="mt-1 size-3.5 accent-positive"
+                                  />
+                                  <span className="leading-5 text-ink">
+                                    <span className="mr-1 font-mono text-2xs text-subtle">
+                                      {String(idx + 1).padStart(2, "0")}
+                                    </span>
+                                    {pt.label}
+                                  </span>
+                                </label>
+                                {ev ? (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      locateParagraph(ev.paragraphId)
+                                    }
+                                    className="inline-flex shrink-0 items-center gap-0.5 text-2xs text-accent hover:underline"
+                                  >
+                                    <MapPin className="size-3" />
+                                    原文
+                                  </button>
+                                ) : null}
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <div className="space-y-1.5">
-                        {checklistItems.map((pt) => {
-                          const checked = checkedPoints.includes(pt.id);
+                    </div>
+                  ) : (
+                    /* 大作文 Layer 2：参考范文与核心段对照 + 一类文红线打钩 */
+                    <div className="space-y-3">
+                      {activeReference ? (
+                        <details className="rounded-control border border-line bg-surface-2/50 p-3 text-xs">
+                          <summary className="cursor-pointer select-none font-bold text-mark">
+                            展开对照参考一类范文（{activeReference.label}）
+                          </summary>
+                          <p className="shenlun-scaled-sm mt-2 whitespace-pre-line leading-6 text-ink">
+                            {activeReference.answerText}
+                          </p>
+                        </details>
+                      ) : null}
+
+                      <div className="space-y-1.5 rounded-control border border-line bg-surface p-3 text-xs">
+                        <p className="font-bold text-ink">
+                          本题一类文红线自检（已勾选 {checkedPoints.length}/
+                          {data.drill.checks.length} 条）
+                        </p>
+                        {data.drill.checks.map((ck, idx) => {
+                          const cid = `ec-${idx}`;
+                          const checked = checkedPoints.includes(cid);
                           return (
                             <label
-                              key={pt.id}
-                              className="flex min-h-9 cursor-pointer items-start gap-2 rounded-control border border-line bg-surface-2/40 px-2.5 py-2 text-xs leading-5 text-ink hover:bg-surface-2"
+                              key={cid}
+                              className={cn(
+                                "flex cursor-pointer items-start gap-2 rounded-control border p-2",
+                                checked
+                                  ? "border-positive/40 bg-positive/8"
+                                  : "border-line bg-surface-2/40",
+                              )}
                             >
                               <input
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() =>
-                                  setCheckedPoints((cur) =>
-                                    cur.includes(pt.id)
-                                      ? cur.filter((x) => x !== pt.id)
-                                      : [...cur, pt.id],
+                                  setCheckedPoints((prev) =>
+                                    prev.includes(cid)
+                                      ? prev.filter((id) => id !== cid)
+                                      : [...prev, cid],
                                   )
                                 }
-                                className="mt-1 size-3.5 shrink-0 accent-mark"
+                                className="mt-1 size-3.5 accent-positive"
                               />
-                              <span className={cn(checked && "text-positive")}>
-                                {pt.label}
-                              </span>
+                              <span className="leading-5 text-ink">{ck}</span>
                             </label>
                           );
                         })}
                       </div>
                     </div>
+                  )}
+
+                  {/* Layer 3：外部 AI 精批闭环 */}
+                  {unifiedQuestion ? (
+                    <GuidedExternalAiLoop
+                      unifiedQuestion={unifiedQuestion}
+                      answerText={draftText}
+                      inputMedium={inputMedium}
+                      charCount={charCount}
+                      gridCells={gridCells}
+                      outlineSummary={outlineSummary}
+                    />
                   ) : null}
 
-                  {/* 下一步引导：大作文写全篇 or 进入 3·真题实战 */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line-strong bg-today-surface p-3.5 text-xs">
-                    <span className="font-medium text-today-ink">
-                      {completed
-                        ? "本讲例题已经亲手写透，接下来可以脱手去做真题实战检验！"
-                        : "对照完修改满意后，点击上方「完成带练 · 标记已过关」保存记录。"}
-                    </span>
-                    <div className="flex flex-wrap gap-2">
+                  {/* 沉淀进精修复盘 & 去 Tab 3 真题实战 */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/70 p-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
                       {archivedToBank ? (
                         <Link
-                          href={`/shenlun/q/${data.paperId}/${data.questionId}?stage=review&returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}
-                          className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-mint px-3 py-1.5 text-xs font-bold text-riso-ink"
+                          href={`/shenlun/q/${data.paperId}/${data.questionId}`}
+                          className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-3 py-1 font-bold text-riso-ink"
                         >
-                          已沉淀至真题档案 · 去复盘 →
+                          <CheckCircle2 className="size-3.5" />
+                          已沉淀至精修复盘 · 去写红笔二稿 →
                         </Link>
-                      ) : canComplete ? (
+                      ) : (
                         <button
                           type="button"
-                          disabled={archiving}
-                          onClick={() => void handleArchiveToQuestionBank()}
-                          className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50"
+                          disabled={archiving || charCount < 20}
+                          onClick={() => void handleArchiveToReviewCenter()}
+                          className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink disabled:opacity-40"
                         >
                           {archiving
-                            ? "写入档案中…"
-                            : data.kind === "essay"
-                              ? "沉淀本段至真题档案"
-                              : "沉淀成稿至真题实战档案"}
+                            ? "沉淀中…"
+                            : "沉淀成稿至精修复盘（开启二稿 Diff）"}
                         </button>
-                      ) : null}
-                      {data.kind === "essay" ? (
-                        <Link
-                          href={`/shenlun/q/${data.paperId}/${data.questionId}?returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}?tab=practice`)}`}
-                          className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
-                        >
-                          去写本题 1000 字全篇 →
-                        </Link>
-                      ) : null}
-                      <button
-                        type="button"
-                        onClick={onGoToBank}
-                        className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-                      >
-                        进入 3 · 真题实战
-                        <ArrowRight className="size-3.5" aria-hidden />
-                      </button>
+                      )}
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={onGoToBank}
+                      className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-1.5 font-bold text-riso-ink hover:bg-riso-coral"
+                    >
+                      进入 3 · 脱手真题实战
+                      <ArrowRight className="size-3.5" />
+                    </button>
                   </div>
                 </div>
               ) : null}
             </div>
-          )}
+          ) : null}
         </section>
       </div>
     </div>

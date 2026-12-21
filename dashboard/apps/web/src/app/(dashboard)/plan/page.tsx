@@ -427,8 +427,8 @@ function TodayAdvice({
                 done: learningSummary.shenlun.weeklyRhythm.essayOrOutline,
                 target: 1,
                 unit: "篇",
-                href: "/shenlun/drills?tab=essay-outline",
-                cta: "去立意微训 →",
+                href: "/shenlun/practice?view=outline",
+                cta: "去 10 分钟立意 →",
               },
               {
                 label: "红笔二稿精修",

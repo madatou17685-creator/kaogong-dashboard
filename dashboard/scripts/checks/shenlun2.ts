@@ -479,22 +479,22 @@ function checkSL215(): CheckResult {
   const panelPath = rel(
     "apps/web/src/components/shenlun/workspace/yuandong-essay-panel.tsx",
   );
-  const drillsPath = rel(
-    "apps/web/src/components/shenlun/drills/shenlun-drills-view.tsx",
+  const outlinePath = rel(
+    "apps/web/src/components/shenlun/essay-outline-trainer.tsx",
   );
-  if (!fs.existsSync(panelPath) || !fs.existsSync(drillsPath)) {
-    return fail("SL2-15", "袁东大作文工作台面板或专项微训视图缺失");
+  if (!fs.existsSync(panelPath) || !fs.existsSync(outlinePath)) {
+    return fail("SL2-15", "袁东大作文工作台面板或 10 分钟立意提纲组件缺失");
   }
   const panelCode = fs.readFileSync(panelPath, "utf8");
-  const drillsCode = fs.readFileSync(drillsPath, "utf8");
+  const outlineCode = fs.readFileSync(outlinePath, "utf8");
   if (
     !panelCode.includes("analyzeEssayDraftYuanDong") ||
     !panelCode.includes("handleAssembleIntoEditor") ||
-    !drillsCode.includes("SHENLUN_ESSAY_DRILLS")
+    !outlineCode.includes("SHENLUN_ESSAY_DRILLS")
   ) {
-    return fail("SL2-15", "大作文立意快训与统一工作台袁东建模未闭环连通");
+    return fail("SL2-15", "大作文立意提纲与统一工作台袁东建模未闭环连通");
   }
-  return pass("大作文立意微训 + 统一双栏工作台袁东建模与形式体检闭环就绪");
+  return pass("10 分钟大作文立意提纲 + 统一双栏工作台袁东建模与形式体检闭环就绪");
 }
 
 function checkSL216(): CheckResult {
@@ -601,22 +601,26 @@ function checkSL218(): CheckResult {
     "apps/web/src/app/(dashboard)/shenlun/course/[slug]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/arsenal/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/drills/page.tsx",
+    "apps/web/src/components/shenlun/gongwen-grid-specimen-card.tsx",
+    "apps/web/src/components/shenlun/essay-outline-trainer.tsx",
     "apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx",
+    "apps/web/src/components/shenlun/learn/shenlun-worked-theater.tsx",
     "apps/web/src/components/shenlun/learn/shenlun-teach-renderer.tsx",
     "apps/web/src/components/shenlun/learn/shenlun-guided-types.ts",
     "apps/web/src/components/shenlun/learn/shenlun-guided-material-pane.tsx",
     "apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx",
-    "apps/web/src/components/shenlun/drills/shenlun-extra-drills.tsx",
     "apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx",
     "apps/web/src/components/shenlun/workspace/bailu-small-bar.tsx",
     "apps/web/src/components/shenlun/workspace/yuandong-essay-panel.tsx",
     "apps/web/src/components/shenlun/workspace/arsenal-side-drawer.tsx",
+    "apps/web/src/lib/shenlun-highlight-match.ts",
     "apps/web/src/lib/shenlun-arsenal-srs.ts",
     "packages/tutorial/src/shenlun-curriculum/index.ts",
+    "packages/tutorial/src/shenlun-gongwen-specimens.ts",
   ];
   for (const p of required) {
     if (!fs.existsSync(rel(p))) {
-      return fail("SL2-18", "申论 4.0 题型教程路由或工作台组件缺失", p);
+      return fail("SL2-18", "申论 5.0 题型精学路由或工作台组件缺失", p);
     }
   }
   const navCode = fs.readFileSync(
@@ -625,18 +629,32 @@ function checkSL218(): CheckResult {
   );
   if (
     !navCode.includes('key: "home"') ||
-    !navCode.includes('key: "drills"') ||
     !navCode.includes('key: "practice"') ||
+    !navCode.includes('key: "review"') ||
     !navCode.includes('key: "arsenal"') ||
-    !navCode.includes('key: "review"')
+    navCode.includes('path: "/shenlun/drills"')
   ) {
     return fail(
       "SL2-18",
-      "ShenlunNav 5 格主航道（题型教程/专项微训/真题模考/素材武器库/精修复盘）不完整",
+      "ShenlunNav 4 格主航道（题型精学/真题考场/精修复盘/素材与速查）未收敛到位",
+    );
+  }
+  const teachCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/learn/shenlun-teach-renderer.tsx"),
+    "utf8",
+  );
+  if (
+    teachCode.includes("TriggerCard") ||
+    teachCode.includes("MicroPracticeQuizCard") ||
+    !teachCode.includes("ShenlunWorkedTheater")
+  ) {
+    return fail(
+      "SL2-18",
+      "Tab 1「1 · 学方法」未彻底清理旧识别卡/选择题或未接入双栏真题示范剧场",
     );
   }
   return pass(
-    "申论 4.0 五格主航道、7 篇 23 讲题型教程、三段工作台（学方法/双栏 4 步例题带练/真题实战）就绪",
+    "申论 5.0 四格主航道、6 篇 15 讲范例驱动工作台、5 档公文 25 格视觉图鉴与自由划线引擎就绪",
   );
 }
 
@@ -833,7 +851,7 @@ export const shenlun2Group: CheckGroup = {
     { id: "SL2-15", name: "大作文成文与题库复盘同源", run: async () => checkSL215() },
     { id: "SL2-16", name: "小题确定性实时体检与 60+ 规范词库", run: async () => checkSL216() },
     { id: "SL2-17", name: "learning.db v5 小题工作流与微练持久化", run: async () => checkSL217() },
-    { id: "SL2-18", name: "/shenlun/xiaoti 工坊与六格顶栏收敛", run: async () => checkSL218() },
+    { id: "SL2-18", name: "申论 5.0 四格主航道、15 讲范例剧场与公文格纸图鉴", run: async () => checkSL218() },
     { id: "SL2-19", name: "44 道小题方法模型全覆盖与方法手册扩充", run: async () => checkSL219() },
     { id: "SL2-20", name: "Schema v9 AI 批改解析与一键批量回填闭环", run: async () => checkSL220() },
   ],

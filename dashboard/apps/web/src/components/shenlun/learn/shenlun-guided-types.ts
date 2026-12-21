@@ -1,5 +1,6 @@
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunMethodModel } from "@kg/tutorial/shenlun-method-model";
+import type { ShenlunWorkedExampleConfig } from "@kg/tutorial/shenlun-curriculum";
 
 export interface GuidedMaterialParagraph {
   paragraphId: string;
@@ -19,9 +20,16 @@ export interface GuidedReferenceAnswer {
   answerText: string;
 }
 
+export interface GuidedPointEvidence {
+  materialId?: string;
+  paragraphId: string;
+  quote: string;
+}
+
 export interface GuidedScoringPoint {
   pointId: string;
   label: string;
+  materialEvidence: readonly GuidedPointEvidence[];
 }
 
 export interface SmallGuidedExampleData {
@@ -60,3 +68,8 @@ export interface EssayGuidedExampleData {
 }
 
 export type GuidedExampleData = SmallGuidedExampleData | EssayGuidedExampleData;
+
+export interface WorkedExampleLoadedItem {
+  config: ShenlunWorkedExampleConfig;
+  data: GuidedExampleData;
+}

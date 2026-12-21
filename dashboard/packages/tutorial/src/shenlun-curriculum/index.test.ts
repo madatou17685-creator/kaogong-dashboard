@@ -3,6 +3,15 @@ import test from "node:test";
 import { SHENLUN_ARSENAL_CARDS } from "../shenlun-arsenal/index.ts";
 import { readShenlunBankManifest } from "../shenlun-bank-io.ts";
 import { SHENLUN_ESSAY_DRILLS } from "../shenlun-essay-drills.ts";
+import {
+  GONGWEN_FORMAT_SPECIMENS,
+  getGongwenFormatSpecimen,
+} from "../shenlun-gongwen-specimens.ts";
+import {
+  createDefaultProfile,
+  layoutBlock,
+  withProfile,
+} from "../shenlun-layout/index.ts";
 import { readShenlunMethodModelManifest } from "../shenlun-method-model-io.ts";
 import {
   CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS,
@@ -11,20 +20,19 @@ import {
   SHENLUN_TRACKS,
   getAdjacentShenlunLessons,
   getLessonBlueprintPriority,
-  getLessonMicroPractices,
   getLessonsForTrack,
   getPrimaryLessonForQuestionType,
+  getPrimaryWorkedExampleIndex,
   getShenlunErrorCausePrescription,
   getShenlunLesson,
   guidedExampleQuestionId,
   resolveCurriculumLessonStatus,
   resolveShenlunCurriculumSlug,
 } from "./index.ts";
-import { SHENLUN_METHOD_LESSONS } from "../shenlun-method/index.ts";
 
-test("申论新版课程 v2：7 大模块 23 讲结构连续、Tab 1 精简无重复母题", () => {
-  assert.equal(SHENLUN_TRACKS.length, 7);
-  assert.equal(SHENLUN_LESSONS.length, 23);
+test("申论工坊 v5：6 篇 15 讲结构连续、零选择题、示范/带练/实战严格三题分离", () => {
+  assert.equal(SHENLUN_TRACKS.length, 6);
+  assert.equal(SHENLUN_LESSONS.length, 15);
 
   const slugs = new Set<string>();
   const guidedKeys = new Set<string>();
@@ -37,29 +45,54 @@ test("申论新版课程 v2：7 大模块 23 讲结构连续、Tab 1 精简无�
     assert.ok(!slugs.has(lesson.slug), `重复 slug: ${lesson.slug}`);
     slugs.add(lesson.slug);
     assert.ok(trackIds.has(lesson.trackId), `非法 trackId: ${lesson.trackId}`);
-    assert.ok(lesson.triggerCard.summary.length >= 15);
-    assert.ok(lesson.triggerCard.signals.length >= 2);
-    assert.ok(lesson.triggerCard.redLines.length >= 1);
-    assert.ok(lesson.teachBlocks.length >= 2, `教学积木不足 2 个: ${lesson.slug}`);
 
-    // Tab 2「例题带练」主真题唯一且不与 Tab 3 重复
+    // 页顶极简动作条（取代 30 秒识别卡）
+    assert.ok(lesson.actionStrip.principle.length >= 12);
+    assert.ok(
+      lesson.actionStrip.steps.length >= 3 && lesson.actionStrip.steps.length <= 4,
+    );
+    assert.ok(lesson.actionStrip.redLine.length >= 10);
+
+    // Tab 1 示范题：1–2 道真题逐刀演示
+    assert.ok(
+      lesson.workedExamples.length >= 1 && lesson.workedExamples.length <= 2,
+      `示范题数量应为 1–2 道: ${lesson.slug}`,
+    );
+    const workedSet = new Set(lesson.workedExamples.map((w) => w.questionKey));
+    assert.equal(workedSet.size, lesson.workedExamples.length, `示范题内重复: ${lesson.slug}`);
+
+    // Tab 2 带练题：全局唯一、不与 Tab 1 示范题重复、不与 Tab 3 实战题重复、且不用回忆重构卷
     const gk = lesson.guidedExample.questionKey;
-    assert.ok(!guidedKeys.has(gk), `例题带练主真题重复: ${gk} (${lesson.slug})`);
+    assert.ok(!guidedKeys.has(gk), `例题带练主真题跨讲重复: ${gk} (${lesson.slug})`);
     guidedKeys.add(gk);
     assert.ok(
-      !lesson.practiceKeys.includes(gk),
-      `Tab 2 例题与 Tab 3 实战真题重复: ${gk} (${lesson.slug})`,
+      !workedSet.has(gk),
+      `Tab 1 示范题与 Tab 2 带练题重复: ${gk} (${lesson.slug})`,
     );
-    assert.ok(lesson.guidedExample.writeTargetChars >= 60);
+    assert.ok(
+      !lesson.practiceKeys.includes(gk),
+      `Tab 2 带练题与 Tab 3 实战题重复: ${gk} (${lesson.slug})`,
+    );
+    for (const pk of lesson.practiceKeys) {
+      assert.ok(
+        !workedSet.has(pk),
+        `Tab 1 示范题与 Tab 3 实战题重复: ${pk} (${lesson.slug})`,
+      );
+    }
+    assert.ok(
+      !gk.startsWith("jiangsu-a-2026/"),
+      `带练主真题不应使用回忆重构卷: ${lesson.slug} -> ${gk}`,
+    );
+    assert.ok(lesson.guidedExample.writeTargetChars >= 180);
     assert.equal(guidedExampleQuestionId(lesson.slug), `guided:${lesson.slug}`);
   }
 
   for (const track of SHENLUN_TRACKS) {
-    assert.ok(getLessonsForTrack(track.id).length >= 2, `模块课节过少: ${track.id}`);
+    assert.ok(getLessonsForTrack(track.id).length >= 1, `模块无课节: ${track.id}`);
   }
 });
 
-test("申论新版课程 v2：23 讲例题带练 100% 命中 44 份小题模型或 17 份大作文拆题模型", () => {
+test("申论工坊 v5：15 讲所有示范题与带练题 100% 命中 44 份小题模型或 17 份大作文拆题模型", () => {
   const bank = readShenlunBankManifest();
   const mm = readShenlunMethodModelManifest();
   assert.ok(bank.data, "题库 manifest 未就绪");
@@ -71,51 +104,60 @@ test("申论新版课程 v2：23 讲例题带练 100% 命中 44 份小题模型�
   const arsenalIds = new Set(SHENLUN_ARSENAL_CARDS.map((c) => c.id));
 
   for (const lesson of SHENLUN_LESSONS) {
-    const ge = lesson.guidedExample;
-    assert.ok(bankKeys.has(ge.questionKey), `例题不在 61 题主库: ${ge.questionKey}`);
-    if (ge.kind === "small") {
-      assert.ok(
-        modelKeys.has(ge.questionKey),
-        `小题例题未命中 44 份句级透视模型: ${ge.questionKey} (${lesson.slug})`,
-      );
-    } else {
-      assert.ok(
-        essayKeys.has(ge.questionKey),
-        `大作文例题未命中 17 份拆题模型: ${ge.questionKey} (${lesson.slug})`,
-      );
-      assert.ok(ge.essayFocusSection, `大作文缺少 essayFocusSection: ${lesson.slug}`);
+    for (const we of lesson.workedExamples) {
+      assert.ok(bankKeys.has(we.questionKey), `示范题不在主库: ${we.questionKey}`);
+      if (we.kind === "small") {
+        assert.ok(modelKeys.has(we.questionKey), `小题示范题缺模型: ${we.questionKey}`);
+      } else {
+        assert.ok(essayKeys.has(we.questionKey), `大作文示范题缺模型: ${we.questionKey}`);
+      }
+      if (we.gongwenTierId) {
+        assert.equal(getGongwenFormatSpecimen(we.gongwenTierId).id, we.gongwenTierId);
+      }
     }
 
-    assert.ok(lesson.practiceKeys.length >= 2, `配套真题不足: ${lesson.slug}`);
+    const ge = lesson.guidedExample;
+    assert.ok(bankKeys.has(ge.questionKey), `带练题不在主库: ${ge.questionKey}`);
+    if (ge.kind === "small") {
+      assert.ok(modelKeys.has(ge.questionKey), `小题带练题缺模型: ${ge.questionKey}`);
+    } else {
+      assert.ok(essayKeys.has(ge.questionKey), `大作文带练题缺模型: ${ge.questionKey}`);
+      assert.ok(ge.essayFocusSection, `大作文缺少 essayFocusSection: ${lesson.slug}`);
+      assert.ok(ge.writeTargetChars >= 1000, `大作文带练应提供完整千字格纸: ${lesson.slug}`);
+      assert.ok(ge.minPassChars && ge.minPassChars >= 100 && ge.minPassChars <= 300);
+    }
+
+    assert.ok(lesson.practiceKeys.length >= 1, `配套真题不足: ${lesson.slug}`);
     for (const qk of lesson.practiceKeys) {
-      assert.ok(bankKeys.has(qk), `不存在的真题 key: ${qk} (in ${lesson.slug})`);
+      assert.ok(bankKeys.has(qk), `不存在的实战题 key: ${qk} (in ${lesson.slug})`);
     }
     for (const cid of lesson.linkedArsenalIds) {
-      assert.ok(arsenalIds.has(cid), `不存在的武器库卡片 ID: ${cid} (in ${lesson.slug})`);
+      assert.ok(arsenalIds.has(cid), `不存在的素材卡 ID: ${cid} (in ${lesson.slug})`);
     }
   }
 });
 
-test("申论新版课程 v2：旧 slug 映射、状态继承、相邻导航与错因处方全部贯通", () => {
+test("申论工坊 v5：旧 slug 全量映射、状态继承、主考省示范排序与错因处方全部贯通", () => {
   for (const [legacy, target] of Object.entries(LEGACY_SHENLUN_SLUG_MAP)) {
     assert.equal(resolveShenlunCurriculumSlug(legacy), target);
     assert.equal(getShenlunLesson(legacy)?.slug, target);
   }
 
+  // 旧 23 讲 slug 状态无损继承
   assert.equal(
     resolveCurriculumLessonStatus(
-      { "c01-audit-and-line-predict": { status: "mastered" } },
-      "sl-01-audit-elements",
+      { "sl-15-zhejiang-short-review": { status: "mastered" } },
+      "sl-11-zhejiang-short-review",
     ),
     "methods_read",
   );
   assert.equal(
     resolveCurriculumLessonStatus(
       {
-        "c01-audit-and-line-predict": { status: "methods_read" },
-        "sl-01-audit-elements": { status: "mastered" },
+        "sl-15-zhejiang-short-review": { status: "methods_read" },
+        "sl-11-zhejiang-short-review": { status: "mastered" },
       },
-      "sl-01-audit-elements",
+      "sl-11-zhejiang-short-review",
     ),
     "mastered",
   );
@@ -124,13 +166,18 @@ test("申论新版课程 v2：旧 slug 映射、状态继承、相邻导航与�
   assert.equal(adjFirst.prev, null);
   assert.equal(adjFirst.next?.slug, SHENLUN_LESSONS[1]!.slug);
 
-  const zjShort = getShenlunLesson("sl-15-zhejiang-short-review")!;
+  const zjShort = getShenlunLesson("sl-11-zhejiang-short-review")!;
   assert.equal(getLessonBlueprintPriority(zjShort, "zhejiang-a"), "high-freq");
   assert.equal(getLessonBlueprintPriority(zjShort, "guangdong"), "extended");
 
+  // 主考省份自动优先选择匹配示范题
+  const lesson01 = getShenlunLesson("sl-01-audit-reading")!;
+  assert.equal(getPrimaryWorkedExampleIndex(lesson01, "guangdong"), 0);
+  assert.equal(getPrimaryWorkedExampleIndex(lesson01, "jiangsu-a"), 1);
+
   assert.equal(
     getPrimaryLessonForQuestionType("公文写作", true).slug,
-    "sl-15-zhejiang-short-review",
+    "sl-11-zhejiang-short-review",
   );
   for (const rx of Object.values(CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS)) {
     assert.ok(getShenlunLesson(rx.slug), `错因处方指向无效 slug: ${rx.slug}`);
@@ -152,46 +199,55 @@ test("申论新版课程 v2：旧 slug 映射、状态继承、相邻导航与�
   for (const cause of all12Causes) {
     const rxSmall = getShenlunErrorCausePrescription(cause, { isEssay: false });
     const rxEssay = getShenlunErrorCausePrescription(cause, { isEssay: true });
-    assert.ok(getShenlunLesson(rxSmall.slug), `小题错因处方无效: ${cause} -> ${rxSmall.slug}`);
-    assert.ok(getShenlunLesson(rxEssay.slug), `作文错因处方无效: ${cause} -> ${rxEssay.slug}`);
+    assert.ok(getShenlunLesson(rxSmall.slug), `小题错因处方无效: ${cause}`);
+    assert.ok(getShenlunLesson(rxEssay.slug), `作文错因处方无效: ${cause}`);
+    assert.ok(!rxSmall.practiceHref.startsWith("/shenlun/drills"), `不应指向已裁撤的 drills: ${rxSmall.practiceHref}`);
+    assert.ok(!rxEssay.practiceHref.startsWith("/shenlun/drills"), `不应指向已裁撤的 drills: ${rxEssay.practiceHref}`);
   }
-  assert.equal(
-    getShenlunErrorCausePrescription("audit-drift", { isEssay: true }).slug,
-    "sl-16-essay-thesis",
-  );
-  assert.equal(
-    getShenlunErrorCausePrescription("format-defect", { isEssay: true }).slug,
-    "sl-18-essay-subpoints",
-  );
-  assert.equal(
-    getShenlunErrorCausePrescription("format-defect", { isEssay: false }).slug,
-    "sl-12-gongwen-format",
-  );
 });
 
-test("申论新版课程 v2：23 道方法论自测题全部盘活，且例题带练不依赖回忆重构卷 jiangsu-a-2026", () => {
-  const allMethodMpIds = new Set<string>();
-  for (const lesson of SHENLUN_METHOD_LESSONS) {
-    for (const block of lesson.blocks) {
-      if (block.type === "micro-practice") {
-        allMethodMpIds.add(block.id);
-      }
-    }
-  }
+test("申论工坊 v5：5 档公文 25 格视觉图鉴全部通过 shenlun-layout 精确排版", () => {
+  assert.equal(GONGWEN_FORMAT_SPECIMENS.length, 5);
+  const profile = withProfile(createDefaultProfile(), { columns: 25 });
 
-  const revivedIds = new Set<string>();
-  for (const lesson of SHENLUN_LESSONS) {
-    assert.ok(
-      !lesson.guidedExample.questionKey.startsWith("jiangsu-a-2026/"),
-      `回忆重构卷不应作为课程主例题: ${lesson.slug} -> ${lesson.guidedExample.questionKey}`,
+  for (const tier of GONGWEN_FORMAT_SPECIMENS) {
+    const skelLines = tier.skeletonText.split("\n");
+    assert.equal(
+      tier.skeletonParagraphMetas.length,
+      skelLines.length,
+      `骨架段落 meta 行数不匹配: ${tier.id}`,
     );
-    for (const mp of getLessonMicroPractices(lesson.slug)) {
-      revivedIds.add(mp.id);
-    }
-  }
+    const skelLayout = layoutBlock(
+      {
+        blockId: `skel-${tier.id}`,
+        blockTitle: tier.tierLabel,
+        text: tier.skeletonText,
+        capacity: tier.skeletonCapacity,
+        paragraphs: [...tier.skeletonParagraphMetas],
+      },
+      profile,
+    );
+    assert.ok(skelLayout.rows.length >= 4, `骨架排布行数异常: ${tier.id}`);
+    assert.ok(tier.genres.length >= 1);
 
-  assert.ok(allMethodMpIds.size >= 23, `原方法论自测题应不少于 23 道，当前 ${allMethodMpIds.size}`);
-  for (const id of allMethodMpIds) {
-    assert.ok(revivedIds.has(id), `自测题未被课程盘活: ${id}`);
+    for (const genre of tier.genres) {
+      const sampleLines = genre.sampleText.split("\n");
+      assert.equal(
+        genre.sampleParagraphMetas.length,
+        sampleLines.length,
+        `真题示范段落 meta 行数不匹配: ${genre.id}`,
+      );
+      const sampleLayout = layoutBlock(
+        {
+          blockId: `sample-${genre.id}`,
+          blockTitle: genre.sampleTitle,
+          text: genre.sampleText,
+          capacity: Math.max(genre.sampleWordLimit, 300),
+          paragraphs: [...genre.sampleParagraphMetas],
+        },
+        profile,
+      );
+      assert.ok(sampleLayout.physicalCellCount > 0);
+    }
   }
 });

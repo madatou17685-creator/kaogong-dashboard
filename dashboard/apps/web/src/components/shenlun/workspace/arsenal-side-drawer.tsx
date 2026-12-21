@@ -1,7 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Bookmark, Check, Copy, Plus, Search, Sparkles, Star, X } from "lucide-react";
+import {
+  Bookmark,
+  Check,
+  Copy,
+  Grid3X3,
+  Plus,
+  Search,
+  Sparkles,
+  Star,
+  X,
+} from "lucide-react";
 import type { ShenlunEssayAssetRecord } from "@kg/db";
 import {
   ARSENAL_CATEGORIES,
@@ -11,9 +21,10 @@ import {
   type ArsenalDomain,
   type ShenlunArsenalCard,
 } from "@kg/tutorial/shenlun-arsenal";
+import { GongwenGridSpecimenCard } from "@/components/shenlun/gongwen-grid-specimen-card";
 import { cn } from "@/lib/cn";
 
-type DrawerCategory = ArsenalCategory | "all" | "mine" | "smart";
+type DrawerCategory = ArsenalCategory | "all" | "mine" | "smart" | "gongwen";
 
 function inferContextDomains(contextHint: string): ArsenalDomain[] {
   const domains: ArsenalDomain[] = [];
@@ -58,7 +69,7 @@ function parsePersonalAssetText(payloadJson: string): string {
 
 export function ArsenalSideDrawer({
   open,
-  defaultCategory = "yuandong-essay",
+  defaultCategory = "phrase-convert",
   personalAssets = [],
   starredIds = [],
   contextHint = "",
@@ -112,9 +123,12 @@ export function ArsenalSideDrawer({
           .includes(q);
       });
     }
+    if (category === "gongwen") {
+      return [];
+    }
     if (category === "smart") {
       const domainSet = new Set(matchedDomains);
-      const isSmallQuestion = defaultCategory === "bailu-mantra";
+      const isSmallQuestion = defaultCategory === "phrase-convert";
       const isGongwenContext =
         /公文|短评|简讯|简报|倡议|启事|发言|汇报|报告|通知|提纲|方案|宣传|约稿|点评/u.test(
           contextHint,
@@ -127,16 +141,13 @@ export function ArsenalSideDrawer({
             (hitDomain ||
               c.domain === "小题通用" ||
               (isGongwenContext && c.domain === "应用文"))) ||
-            (c.category === "bailu-mantra" &&
-              (c.domain === "小题通用" ||
-                (isGongwenContext && c.domain === "应用文"))));
+            c.category === "paragraph-compress");
         const isEssayRelevant =
           !isSmallQuestion &&
           hitDomain &&
           (c.category === "case-quote" ||
             c.category === "theory-effect" ||
-            c.category === "phrase-convert" ||
-            c.category === "yuandong-essay");
+            c.category === "phrase-convert");
         if (!isSmallRelevant && !isEssayRelevant) return false;
         if (!q) return true;
         return [c.title, c.mantra, c.body, c.domain, ...c.tags]
@@ -151,7 +162,7 @@ export function ArsenalSideDrawer({
             if (c.category === "phrase-convert" && exactDomain > 0) return 40;
             if (isGongwenContext && c.domain === "应用文") return 35;
             if (c.category === "phrase-convert") return 25;
-            if (c.category === "bailu-mantra") return 15;
+            if (c.category === "paragraph-compress") return 20;
             return 0;
           }
           if (c.category === "case-quote" && c.srsEligible) return 40 + exactDomain;
@@ -298,6 +309,19 @@ export function ArsenalSideDrawer({
             ) : null}
             <button
               type="button"
+              onClick={() => setCategory("gongwen")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-2xs font-medium transition-colors",
+                category === "gongwen"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              <Grid3X3 className="size-3" aria-hidden />
+              公文格纸
+            </button>
+            <button
+              type="button"
               onClick={() => setCategory("mine")}
               className={cn(
                 "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-2xs font-medium transition-colors",
@@ -341,11 +365,15 @@ export function ArsenalSideDrawer({
 
         {/* 卡片列表 */}
         <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
+          {category === "gongwen" ? (
+            <GongwenGridSpecimenCard compact />
+          ) : null}
+
           {category === "smart" && matchedDomains.length > 0 ? (
             <p className="rounded-control border border-mark/30 bg-mark/8 px-2.5 py-1.5 text-2xs text-ink">
-              {defaultCategory === "bailu-mantra"
-                ? "已按本题小题语境优先推送规范转化词与速查规则："
-                : "已按本题主题优先推送鲜活实证案例与治理机理："}
+              {defaultCategory === "phrase-convert"
+                ? "已按本题小题语境优先推送规范转化词与段落压字示例："
+                : "已按本题主题优先推送鲜活实证案例与政策理论："}
               <strong className="text-mark">{matchedDomains.join(" · ")}</strong>
             </p>
           ) : null}
@@ -399,7 +427,8 @@ export function ArsenalSideDrawer({
             </div>
           ) : null}
 
-          {items.length === 0 &&
+          {category !== "gongwen" &&
+          items.length === 0 &&
           !(category === "mine" && personalCards.length > 0) ? (
             <p className="py-10 text-center text-xs text-subtle">
               {category === "mine"

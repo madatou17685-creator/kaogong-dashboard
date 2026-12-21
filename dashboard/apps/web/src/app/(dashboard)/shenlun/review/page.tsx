@@ -15,10 +15,7 @@ import { ReviewCenterView } from "@/components/shenlun/review-center-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import {
-  isActiveBlueprintGuokao,
-  resolveDefaultShenlunProvince,
-} from "@/lib/shenlun-province-pref";
+import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
@@ -132,7 +129,6 @@ export default async function ShenlunReviewRoute({
       initialPromotedAnnIds={initialPromotedAnnIds}
       initialProvince={initialProvince}
       initialTab={initialTab}
-      isGuokaoBlueprint={isActiveBlueprintGuokao()}
     />
   );
 }

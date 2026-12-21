@@ -28,9 +28,9 @@ import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "申论工坊 · 题型教程",
+  title: "申论工坊 · 题型精学",
   description:
-    "按考场题型分 7 篇 23 讲先学后练：通用底层、归纳概括、提出对策、综合分析、公文写作、申论大作文与整卷配速，直连 61 道全真题双栏工作台。",
+    "按考场题型分 6 篇 15 讲范例驱动精学：先看 1–2 道真题逐刀演示，再做全新真题自由划线与 25 格仿练，直连 61 道全真题双栏考场实战。",
 };
 
 export const instant = false;
@@ -76,7 +76,13 @@ export default async function ShenlunHomeRoute() {
     },
   );
 
-  const activeBlueprintId = resolveActiveExamBlueprintId();
+  const rawBlueprintId = resolveActiveExamBlueprintId();
+  const activeBlueprintId =
+    rawBlueprintId === "jiangsu-a" ||
+    rawBlueprintId === "zhejiang-a" ||
+    rawBlueprintId === "guangdong"
+      ? rawBlueprintId
+      : null;
 
   const lessonRows: ShenlunHomeLessonRow[] = SHENLUN_LESSONS.map((lesson) => {
     const status = resolveCurriculumLessonStatus(

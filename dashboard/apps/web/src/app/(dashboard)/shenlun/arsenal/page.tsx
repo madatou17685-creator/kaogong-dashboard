@@ -21,9 +21,9 @@ import {
 } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "素材武器库 · 申论工坊",
+  title: "素材与速查 · 申论工坊",
   description:
-    "聚焦高 ROI 主动记忆：56 组大白话→规范词默写、覆盖政治民生等九大领域鲜活案例、个人真题漏点与星标好句 SRS，以及小题/大作文纯速查手册。",
+    "聚焦考场实用武器与高 ROI 主动记忆：公文 5 档 25 格标准格式图鉴、56 组规范词默写、8 组段落极限压字、34 组鲜活案例与个人漏点 SRS。",
 };
 
 export const instant = false;
@@ -37,11 +37,10 @@ function readStringArray(raw: unknown): string[] {
 const VALID_CATS = new Set<string>([
   "all",
   "mine",
-  "bailu-mantra",
-  "yuandong-essay",
-  "theory-effect",
-  "case-quote",
   "phrase-convert",
+  "paragraph-compress",
+  "case-quote",
+  "theory-effect",
 ]);
 
 const CAUSE_LABEL = new Map<string, string>(
@@ -70,7 +69,12 @@ export default async function ShenlunArsenalRoute({
   const initialCategory = (
     VALID_CATS.has(rawCat) ? rawCat : "all"
   ) as ArsenalCategory | "all" | "mine";
-  const initialMode = sp.mode === "flashcard" ? "flashcard" : "browse";
+  const initialMode: "gongwen" | "browse" | "flashcard" =
+    sp.view === "gongwen"
+      ? "gongwen"
+      : sp.mode === "flashcard"
+        ? "flashcard"
+        : "browse";
   const initialFocusId = typeof sp.focus === "string" ? sp.focus : null;
 
   const { overview, essaySnap, errorArchive } = withLearningReader(

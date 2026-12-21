@@ -219,10 +219,10 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
     actions.push({
       kind: "shenlun-rhythm",
       eyebrow: "申论节奏",
-      href: "/shenlun/drills",
+      href: "/shenlun/arsenal?mode=flashcard",
       title: `申论已 ${formatInt(input.daysSinceLastShenlun)} 天未动笔`,
-      detail: "行测之外别让申论断档：先刷 10 分钟规范词压字或写 1 道小题找回手感。",
-      cta: "去申论微训",
+      detail: "行测之外别让申论断档：先刷 10 分钟规范词压字默写或写 1 道真题找回手感。",
+      cta: "去规范词默写",
     });
   }
 

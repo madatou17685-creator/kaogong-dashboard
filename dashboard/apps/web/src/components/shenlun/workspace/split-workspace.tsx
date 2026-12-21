@@ -15,6 +15,7 @@ import {
   Menu,
   Rows2,
 } from "lucide-react";
+import { getPrimaryLessonForQuestionType } from "@kg/tutorial/shenlun-curriculum";
 import { useAppShell } from "@/components/app-shell-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type {
@@ -779,39 +780,20 @@ export function SplitWorkspace({
       : "";
   const backLabel =
     backHref === "/shenlun"
-      ? "题型教程"
+      ? "题型精学"
       : backHref.startsWith("/shenlun/learn") ||
           backHref.startsWith("/shenlun/course")
         ? "返回课节"
-        : backHref.startsWith("/shenlun/drills")
-          ? "专项微训"
-          : backHref.startsWith("/shenlun/review")
-            ? "精修复盘"
-            : "真题模考";
+        : backHref.startsWith("/shenlun/review")
+          ? "精修复盘"
+          : "真题考场";
 
   const matchedLesson = useMemo(() => {
-    if (question.isShortReview) {
-      return { slug: "sl-15-zhejiang-short-review", title: "新闻短评与微评论专项" };
-    }
-    if (question.questionType.includes("归纳")) {
-      return { slug: "sl-04-summary-single", title: "单一要素概括" };
-    }
-    if (question.questionType.includes("对策")) {
-      return { slug: "sl-07-countermeasure-audit", title: "对策题审题与篇幅铁律" };
-    }
-    if (question.questionType.includes("分析")) {
-      return { slug: "sl-09-analysis-interpret", title: "词句理解（3W 骨架）" };
-    }
-    if (question.questionType.includes("公文")) {
-      return { slug: "sl-12-gongwen-format", title: "公文标题与格式红线" };
-    }
-    if (
-      question.questionType.includes("写作") ||
-      question.questionType.includes("作文")
-    ) {
-      return { slug: "sl-16-essay-thesis", title: "大作文审题判型与立意" };
-    }
-    return { slug: "sl-01-audit-elements", title: "审题四要素与字数句数预判" };
+    const lesson = getPrimaryLessonForQuestionType(
+      question.questionType,
+      question.isShortReview,
+    );
+    return { slug: lesson.slug, title: lesson.shortTitle };
   }, [question.isShortReview, question.questionType]);
 
   const { openMobileNav } = useAppShell();
@@ -1570,7 +1552,7 @@ export function SplitWorkspace({
         <ArsenalSideDrawer
           open={arsenalDrawerOpen}
           defaultCategory={
-            question.isEssay ? "yuandong-essay" : "bailu-mantra"
+            question.isEssay ? "case-quote" : "phrase-convert"
           }
           personalAssets={personalAssets}
           starredIds={starredArsenalIds}

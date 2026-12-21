@@ -78,7 +78,6 @@ export function ReviewCenterView({
   initialPromotedAnnIds = [],
   initialProvince = "all",
   initialTab = "pending",
-  isGuokaoBlueprint = false,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
@@ -89,7 +88,6 @@ export function ReviewCenterView({
   initialPromotedAnnIds?: readonly string[];
   initialProvince?: ShenlunTrackFilter;
   initialTab?: ReviewTab;
-  isGuokaoBlueprint?: boolean;
 }) {
   const [tab, setTab] = useState<ReviewTab>(initialTab);
   const [province, setProvince] = useState<ShenlunTrackFilter>(initialProvince);
@@ -312,10 +310,10 @@ export function ReviewCenterView({
             </h2>
           </div>
           <Link
-            href="/shenlun/drills"
+            href="/shenlun/arsenal?mode=flashcard"
             className="text-2xs font-semibold text-accent hover:underline"
           >
-            针对短板去专项微训 →
+            针对短板去规范词与压字默写 →
           </Link>
         </div>
 
@@ -397,7 +395,7 @@ export function ReviewCenterView({
           value={province}
           onChange={handleProvinceChange}
           counts={provinceCounts}
-          showGuokaoHint={isGuokaoBlueprint}
+          showGuokaoHint={false}
         />
 
         <div className="riso-sheet inline-flex gap-1 p-1">
@@ -433,6 +431,30 @@ export function ReviewCenterView({
           ))}
         </div>
       </div>
+
+      {/* 精修三步闭环引导条（零记录或待练清零时展示，吸收原第 23 讲闭环心法） */}
+      {pendingQueue.length === 0 && revisedArchive.length === 0 ? (
+        <section className="riso-sheet grid gap-3 border-l-4 border-l-mark p-4 text-xs sm:grid-cols-3">
+          <div className="space-y-0.5">
+            <p className="font-bold text-mark">① 限时一稿出卷</p>
+            <p className="text-2xs leading-5 text-muted">
+              在「真题考场」不看答案独立完成一稿，暴露真实漏点与字数超格问题。
+            </p>
+          </div>
+          <div className="space-y-0.5">
+            <p className="font-bold text-mark">② 10 秒快评标错因</p>
+            <p className="text-2xs leading-5 text-muted">
+              对照多源采分点勾选覆盖/漏点并打上错因标签，自动开出对应课节补漏处方。
+            </p>
+          </div>
+          <div className="space-y-0.5">
+            <p className="font-bold text-mark">③ 红笔二稿看 Diff</p>
+            <p className="text-2xs leading-5 text-muted">
+              写 10 道新题不如改透 1 道旧题：挤水分、补漏点、换规范词，留存逐字对比成长档案。
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       {/* Tab 1: 待快评与二稿队列 */}
       {tab === "pending" ? (

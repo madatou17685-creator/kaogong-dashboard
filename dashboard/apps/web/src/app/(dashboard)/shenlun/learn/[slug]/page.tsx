@@ -22,24 +22,33 @@ import {
   getAdjacentShenlunLessons,
   getLessonBlueprintPriority,
   getLessonsForTrack,
+  getPrimaryWorkedExampleIndex,
   getShenlunLesson,
   getShenlunTrack,
   guidedExampleQuestionId,
   resolveCurriculumLessonStatus,
+  type ShenlunExamBlueprint,
 } from "@kg/tutorial/shenlun-curriculum";
 import {
   ShenlunLessonWorkbench,
   type ShenlunWorkbenchTab,
 } from "@/components/shenlun/learn/shenlun-lesson-workbench";
 import type { ShenlunOutlineTrackGroup } from "@/components/shenlun/learn/shenlun-lesson-drawers";
-import type { GuidedExampleData } from "@/components/shenlun/learn/shenlun-guided-types";
+import type {
+  GuidedExampleData,
+  WorkedExampleLoadedItem,
+} from "@/components/shenlun/learn/shenlun-guided-types";
+import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { withLearningReader } from "@/lib/learning-db";
 import {
   getShenlunBankPaper,
   getShenlunBankQuestion,
 } from "@/lib/shenlun-bank";
 import { resolveActiveExamBlueprintId } from "@/lib/shenlun-province-pref";
-import { loadShenlunManifest } from "@/lib/shenlun2-projection";
+import {
+  loadShenlunManifest,
+  loadShenlunUnifiedQuestion,
+} from "@/lib/shenlun2-projection";
 import {
   buildShenlunExpectedItemCounts,
   isShenlunShortReviewTitle,
@@ -55,14 +64,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const lesson = getShenlunLesson(slug);
-  if (!lesson) return { title: "申论题型教程" };
+  if (!lesson) return { title: "申论题型精学" };
   return {
     title: `${lesson.code} ${lesson.title} · 申论工坊`,
     description: lesson.mantra,
   };
 }
 
-async function loadGuidedExampleData(
+async function loadExampleData(
   questionKey: string,
   kind: "small" | "essay",
 ): Promise<GuidedExampleData | null> {
@@ -122,6 +131,10 @@ async function loadGuidedExampleData(
       points: bankQ.question.rubric.points.map((p) => ({
         pointId: p.pointId,
         label: p.label,
+        materialEvidence: p.materialEvidence.map((ev) => ({
+          paragraphId: ev.paragraphId,
+          quote: ev.quote,
+        })),
       })),
       references,
       model,
@@ -148,6 +161,30 @@ async function loadGuidedExampleData(
   };
 }
 
+function parseSavedOutlines(
+  raw: unknown,
+): Record<string, SavedEssayOutlineDraft> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: Record<string, SavedEssayOutlineDraft> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!v || typeof v !== "object") continue;
+    const rec = v as Record<string, unknown>;
+    const ptsRaw = Array.isArray(rec.pts) ? rec.pts : [];
+    out[k] = {
+      pickedTheme: typeof rec.pickedTheme === "string" ? rec.pickedTheme : "",
+      title: typeof rec.title === "string" ? rec.title : "",
+      thesis: typeof rec.thesis === "string" ? rec.thesis : "",
+      pts: [
+        typeof ptsRaw[0] === "string" ? ptsRaw[0] : "",
+        typeof ptsRaw[1] === "string" ? ptsRaw[1] : "",
+        typeof ptsRaw[2] === "string" ? ptsRaw[2] : "",
+      ],
+      updatedAt: typeof rec.updatedAt === "number" ? rec.updatedAt : 0,
+    };
+  }
+  return out;
+}
+
 export default async function ShenlunLearnLessonRoute({
   params,
   searchParams,
@@ -165,14 +202,36 @@ export default async function ShenlunLearnLessonRoute({
     redirect(`/shenlun/learn/${lesson.slug}`);
   }
 
-  const [{ manifest }, modelManifestRes, guidedData] = await Promise.all([
+  const [guidedPaperId, guidedQuestionId] =
+    lesson.guidedExample.questionKey.split("/");
+
+  const [
+    { manifest },
+    modelManifestRes,
+    workedLoadedRaw,
+    guidedData,
+    guidedUnifiedRes,
+  ] = await Promise.all([
     loadShenlunManifest(),
     Promise.resolve(readShenlunMethodModelManifest()),
-    loadGuidedExampleData(
+    Promise.all(
+      lesson.workedExamples.map(async (cfg) => {
+        const loaded = await loadExampleData(cfg.questionKey, cfg.kind);
+        return loaded ? { config: cfg, data: loaded } : null;
+      }),
+    ),
+    loadExampleData(
       lesson.guidedExample.questionKey,
       lesson.guidedExample.kind,
     ),
+    guidedPaperId && guidedQuestionId
+      ? loadShenlunUnifiedQuestion(guidedPaperId, guidedQuestionId)
+      : Promise.resolve({ data: null, error: null }),
   ]);
+
+  const workedExamples: WorkedExampleLoadedItem[] = workedLoadedRaw.filter(
+    (item): item is WorkedExampleLoadedItem => item !== null,
+  );
 
   const expectedItemCounts = manifest
     ? buildShenlunExpectedItemCounts(manifest)
@@ -196,8 +255,19 @@ export default async function ShenlunLearnLessonRoute({
 
   const track = getShenlunTrack(lesson.trackId);
   const { prev, next } = getAdjacentShenlunLessons(lesson.slug);
-  const blueprintId = resolveActiveExamBlueprintId();
-  const blueprintBadge = getLessonBlueprintPriority(lesson, blueprintId);
+  const rawBlueprintId = resolveActiveExamBlueprintId();
+  const shenlunBlueprint: ShenlunExamBlueprint | null =
+    rawBlueprintId === "jiangsu-a" ||
+    rawBlueprintId === "zhejiang-a" ||
+    rawBlueprintId === "guangdong"
+      ? rawBlueprintId
+      : null;
+
+  const blueprintBadge = getLessonBlueprintPriority(lesson, shenlunBlueprint);
+  const defaultWorkedExampleIndex = getPrimaryWorkedExampleIndex(
+    lesson,
+    shenlunBlueprint,
+  );
 
   const outlineTracks: ShenlunOutlineTrackGroup[] = SHENLUN_TRACKS.map((t) => ({
     id: t.id,
@@ -229,10 +299,18 @@ export default async function ShenlunLearnLessonRoute({
   const initialGuidedCompleted =
     Boolean(guidedQState?.currentCorrect) || initialStatus === "mastered";
 
+  // 主考省份真题自动排前
   const practiceQuestions = manifest
     ? lesson.practiceKeys
         .map((key) => manifest.questions.find((q) => q.questionKey === key))
         .filter((q): q is NonNullable<typeof q> => q !== undefined)
+        .sort((a, b) => {
+          if (!shenlunBlueprint) return b.year - a.year;
+          const aMatch = a.province === shenlunBlueprint ? 1 : 0;
+          const bMatch = b.province === shenlunBlueprint ? 1 : 0;
+          if (aMatch !== bMatch) return bMatch - aMatch;
+          return b.year - a.year;
+        })
     : [];
 
   const questionStages: Record<string, ShenlunQuestionStage> = {};
@@ -248,6 +326,10 @@ export default async function ShenlunLearnLessonRoute({
     .map((id) => getShenlunArsenalCard(id))
     .filter((c): c is NonNullable<typeof c> => c !== null);
 
+  const initialOutlineDrafts = parseSavedOutlines(
+    overview.prefs.drills_essay_outlines,
+  );
+
   const rawTab = typeof sp.tab === "string" ? sp.tab : undefined;
   const initialTab: ShenlunWorkbenchTab =
     rawTab === "practice" ? "practice" : rawTab === "bank" ? "bank" : "study";
@@ -261,7 +343,11 @@ export default async function ShenlunLearnLessonRoute({
       outlineTracks={outlineTracks}
       cheatsheetTabs={SHENLUN_CHEATSHEET_TABS}
       linkedArsenalCards={linkedArsenalCards}
+      workedExamples={workedExamples}
+      defaultWorkedExampleIndex={defaultWorkedExampleIndex}
+      initialOutlineDrafts={initialOutlineDrafts}
       guidedData={guidedData}
+      guidedUnifiedQuestion={guidedUnifiedRes.data}
       initialGuidedDraft={initialGuidedDraft}
       initialGuidedCompleted={initialGuidedCompleted}
       practiceQuestions={practiceQuestions}

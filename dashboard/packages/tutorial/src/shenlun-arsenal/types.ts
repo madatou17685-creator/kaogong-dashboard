@@ -1,9 +1,11 @@
 export type ArsenalCategory =
-  | "bailu-mantra"
-  | "yuandong-essay"
-  | "theory-effect"
+  | "phrase-convert"
+  | "paragraph-compress"
   | "case-quote"
-  | "phrase-convert";
+  | "theory-effect"
+  // 保留旧值联合以兼容历史调用与 URL，但不再在主目录展示冗余方法口诀卡
+  | "bailu-mantra"
+  | "yuandong-essay";
 
 export type ArsenalMaster =
   | "白鹭"
@@ -14,7 +16,8 @@ export type ArsenalMaster =
   | "克制政论"
   | "结构脚手架"
   | "实证说理"
-  | "政策论述";
+  | "政策论述"
+  | "压字实训";
 
 export type ArsenalDomain =
   | "小题通用"
@@ -39,66 +42,69 @@ export interface ShenlunArsenalCard {
   master: ArsenalMaster;
   domain: ArsenalDomain;
   title: string;
-  /** 极简一句话记忆锚点 / 口诀 */
+  /** 极简一句话记忆锚点 */
   mantra: string;
   /** 正文 / 完整句式 / 原理与解读 */
   body: string;
-  /** 可直接点击插入写作框的落地模板/示范句 */
+  /** 可直接点击插入写作框的落地表达/压缩示范 */
   insertText: string;
   /** 适用场景与用法提示 */
   usageTip: string;
-  /** 闪卡背诵：正面提示（挖空或提问） */
+  /** 闪卡背诵：正面提示（主动产出提问） */
   flashcardFront: string;
   /** 闪卡背诵：背面核心答案 */
   flashcardBack: string;
+  /** 段落压字卡片专用：建议目标字数上限 */
+  targetMaxChars?: number;
   /** 额外标签，便于搜索 */
   tags: readonly string[];
-  /** 是否进入 SRS 间隔复习（口诀与结构参考卡默认为纯速查 false，规范词/案例/个人错点进 SRS） */
+  /** 是否进入 SRS 间隔复习（规范词/段落压字/鲜活案例/个人漏点进 SRS） */
   srsEligible?: boolean;
 }
 
 export interface ArsenalCategoryMeta {
-  id: ArsenalCategory;
+  id: Exclude<ArsenalCategory, "bailu-mantra" | "yuandong-essay">;
   label: string;
   shortLabel: string;
   description: string;
   master: ArsenalMaster;
 }
 
+/**
+ * 纯化后的 4 大高 ROI 素材分类（彻底清空与 15 讲课节重复的纯口诀卡）：
+ * 规范词主动转化 / 段落极限压字 / 鲜活事例与金句 / 哲理与治理机理
+ */
 export const ARSENAL_CATEGORIES: readonly ArsenalCategoryMeta[] = [
   {
-    id: "bailu-mantra",
-    label: "小题实战速查",
-    shortLabel: "小题速查",
-    description: "审题四要素、信号词与逻辑阅读、四刀压字与五大题型实战原则（纯速查，不占背诵精力）",
+    id: "phrase-convert",
+    label: "大白话→规范词",
+    shortLabel: "规范词",
+    description:
+      "56 组高频口语→采分规范词主动默写 + 24 组公文/短评克制衔接表达（规范词进 SRS 手打校验）",
     master: "白鹭",
   },
   {
-    id: "yuandong-essay",
-    label: "大作文结构参考",
-    shortLabel: "大作文参考",
-    description: "克制政论风格标题、开头入题、分论点拆解、主体说理与政策论述视角（纯速查，不套八股）",
-    master: "克制政论",
+    id: "paragraph-compress",
+    label: "真题段落压字",
+    shortLabel: "段落压字",
+    description:
+      "8 组高频材料长段→30 字极限压缩主动实训（原微训高价值动手压字迁入 SRS 记忆池）",
+    master: "压字实训",
+  },
+  {
+    id: "case-quote",
+    label: "鲜活事例与金句",
+    shortLabel: "事例金句",
+    description:
+      "覆盖政治民生/基层治理/科技/生态/文化等 8 大领域的鲜活实证案例（进 SRS）与权威金句",
+    master: "实证说理",
   },
   {
     id: "theory-effect",
     label: "哲理与治理机理",
-    shortLabel: "哲理机理",
-    description: "10 大哲学思辨原理 + 10 大公共治理机理（摒弃网红鸡汤定律，专供大作文深层说理）",
+    shortLabel: "治理机理",
+    description:
+      "10 大唯物辩证法原理 + 10 大公共治理机理（摒弃鸡汤定律，专供大作文深层说理）",
     master: "治理机理",
-  },
-  {
-    id: "case-quote",
-    label: "鲜活案例与名言",
-    shortLabel: "案例名言",
-    description: "覆盖政治民生/基层治理/科技/生态/文化等 8 大领域的鲜活实证案例与权威金句（进 SRS）",
-    master: "双师融合",
-  },
-  {
-    id: "phrase-convert",
-    label: "大白话→规范词",
-    shortLabel: "规范转化",
-    description: "56 组高频口语→采分规范词主动转换 + 24 组公文/短评过渡表达（规范词进 SRS 主动回想）",
-    master: "白鹭",
   },
 ];

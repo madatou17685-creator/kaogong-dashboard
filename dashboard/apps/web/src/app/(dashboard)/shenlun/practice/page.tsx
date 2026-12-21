@@ -8,17 +8,15 @@ import { readShenlunMethodModelManifest } from "@kg/tutorial/shenlun-method-mode
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { PracticeDirectory } from "@/components/shenlun/practice-directory";
+import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import {
-  isActiveBlueprintGuokao,
-  resolveDefaultShenlunProvince,
-} from "@/lib/shenlun-province-pref";
+import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
-  title: "真题模考 · 申论工坊",
+  title: "真题考场 · 申论工坊",
 };
 
 export const instant = false;
@@ -64,7 +62,12 @@ export default async function ShenlunPracticeRoute({
   const mm = readShenlunMethodModelManifest();
   const methodModelKeys = mm.data?.models.map((m) => m.questionKey) ?? [];
 
-  const initialView = params.view === "questions" ? "questions" : "papers";
+  const initialView =
+    params.view === "questions"
+      ? "questions"
+      : params.view === "outline"
+        ? "outline"
+        : "papers";
   const rawType = typeof params.type === "string" ? params.type : "all";
   const validTypes = new Set([
     "all",
@@ -100,7 +103,11 @@ export default async function ShenlunPracticeRoute({
   );
   const initialHighlightPaper =
     typeof params.paper === "string" ? params.paper : undefined;
-  const isGuokaoBlueprint = isActiveBlueprintGuokao();
+  const rawOutlines = overview.prefs.drills_essay_outlines;
+  const initialOutlineDrafts: Record<string, SavedEssayOutlineDraft> =
+    rawOutlines && typeof rawOutlines === "object" && !Array.isArray(rawOutlines)
+      ? (rawOutlines as Record<string, SavedEssayOutlineDraft>)
+      : {};
 
   return (
     <PracticeDirectory
@@ -112,7 +119,7 @@ export default async function ShenlunPracticeRoute({
       initialStage={initialStage}
       initialProvince={initialProvince}
       initialHighlightPaper={initialHighlightPaper}
-      isGuokaoBlueprint={isGuokaoBlueprint}
+      initialOutlineDrafts={initialOutlineDrafts}
     />
   );
 }

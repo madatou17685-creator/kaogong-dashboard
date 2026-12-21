@@ -98,7 +98,7 @@ export function ShenlunOutlineDrawer({
   currentSlug: string;
 }) {
   return (
-    <DrawerShell open={open} title="申论 7 篇 · 23 讲目录" onClose={onClose}>
+    <DrawerShell open={open} title="申论 6 篇 · 15 讲目录" onClose={onClose}>
       <div className="space-y-4">
         {tracks.map((track) => (
           <div key={track.id} className="space-y-1.5">

@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   Circle,
   CircleDot,
-  Flame,
+  Grid3X3,
   Layers,
   Sparkles,
 } from "lucide-react";
@@ -46,7 +46,6 @@ export interface ShenlunHomeLessonRow {
 }
 
 const BLUEPRINT_LABEL: Record<ShenlunExamBlueprint, string> = {
-  guokao: "国考（地市/执法）",
   "jiangsu-a": "江苏 A 类",
   "zhejiang-a": "浙江 A 类",
   guangdong: "广东省考",
@@ -247,11 +246,11 @@ export function ShenlunHomeView({
 
     return {
       badge: "全课过关 · 考场冲刺",
-      title: "挑一套完整真卷做 150 / 180 分钟考场模考",
+      title: "挑一套完整真卷做 150 分钟考场限时模考",
       detail:
-        "23 讲题型教程已全部过关，进入全真模考检验整卷配速与红笔二稿提分闭环。",
+        "15 讲题型精学已全部过关，进入真题考场检验整卷配速与红笔二稿提分闭环。",
       href: "/shenlun/practice?view=papers",
-      cta: "前往整卷模考",
+      cta: "前往真题考场",
     };
   }, [
     lessonRows.length,
@@ -307,11 +306,11 @@ export function ShenlunHomeView({
       active="home"
       eyebrow="学习 / 申论工坊"
       title="申论题型精学工作台"
-      description="按考场题型分 7 篇 23 讲手把手精学：每讲先学 30 秒识别卡与核心方法，再跟做 1 道完整真题 4 步例题带练，最后直连 61 道全真题双栏实战。"
+      description="按考场题型分 6 篇 15 讲范例驱动精学：每讲先跟看 1–2 道真题双栏逐刀演示，再换一道全新官方真题纯白原文划线与 25 格仿练，最后直连 61 道全真题考场实战。"
       catalog={
         activeBlueprintId
-          ? `当前蓝图：${BLUEPRINT_LABEL[activeBlueprintId]} · 7 篇 ${lessonRows.length} 讲 · ${lessonRows.length} 道完整带练 · ${manifest.counts.questions} 道全真题`
-          : `7 篇 ${lessonRows.length} 讲 · ${lessonRows.length} 道完整带练 · ${manifest.counts.questions} 道全真题`
+          ? `当前主考：${BLUEPRINT_LABEL[activeBlueprintId]} · 6 篇 ${lessonRows.length} 讲 · 零选择题 · ${manifest.counts.questions} 道江浙粤全真题`
+          : `6 篇 ${lessonRows.length} 讲 · 零选择题 · ${manifest.counts.questions} 道江浙粤全真题`
       }
     >
       {/* 1. 今日主焦点卡 */}
@@ -340,11 +339,11 @@ export function ShenlunHomeView({
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
             <Link
-              href="/shenlun/drills"
+              href="/shenlun/arsenal?view=gongwen"
               className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
             >
-              <Flame className="size-3.5" aria-hidden />
-              专项快训
+              <Grid3X3 className="size-3.5" aria-hidden />
+              公文 5 档格纸图鉴
             </Link>
           </div>
         </div>
@@ -430,17 +429,27 @@ export function ShenlunHomeView({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-2xs font-semibold uppercase tracking-wide text-subtle">
-            按题型模块直达（7 篇 · {lessonRows.length} 讲）
+            按题型模块直达（6 篇 · {lessonRows.length} 讲）
           </span>
           {selectedTrackMeta ? (
             <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href={`/shenlun/drills?tab=${selectedTrackMeta.drillTab}`}
-                className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-mint hover:text-riso-ink"
-              >
-                <Sparkles className="size-3" aria-hidden />
-                {selectedTrackMeta.shortLabel}微训
-              </Link>
+              {selectedTrackMeta.id === "gongwen" ? (
+                <Link
+                  href="/shenlun/arsenal?view=gongwen"
+                  className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-mint hover:text-riso-ink"
+                >
+                  <Grid3X3 className="size-3" aria-hidden />
+                  5 档公文格纸速查
+                </Link>
+              ) : selectedTrackMeta.id === "essay" ? (
+                <Link
+                  href="/shenlun/practice?view=outline"
+                  className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-mint hover:text-riso-ink"
+                >
+                  <Sparkles className="size-3" aria-hidden />
+                  10 分钟大作文立意
+                </Link>
+              ) : null}
               <Link
                 href={
                   selectedTrackMeta.practiceTypeFilter === "all"
