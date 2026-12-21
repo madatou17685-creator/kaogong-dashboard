@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Bookmark,
   Check,
@@ -28,7 +28,7 @@ type DrawerCategory = ArsenalCategory | "all" | "mine" | "smart" | "gongwen";
 
 function inferContextDomains(contextHint: string): ArsenalDomain[] {
   const domains: ArsenalDomain[] = [];
-  if (/科技|创新|数字|智|AI|新质|产业升级|制造|数据/u.test(contextHint)) {
+  if (/科技|创新|数字|智|AI|新质|产业升级|制造|数据|电力|电网|算力/u.test(contextHint)) {
     domains.push("科技创新");
   }
   if (/基层|社区|治理|网格|群众|调解|街道|窗口/u.test(contextHint)) {
@@ -37,7 +37,7 @@ function inferContextDomains(contextHint: string): ArsenalDomain[] {
   if (/乡村|农村|农业|三农|百千万|县镇|农民|村/u.test(contextHint)) {
     domains.push("产业发展与乡村振兴");
   }
-  if (/生态|绿色|环保|碳|绿美|山水|新能源|电力/u.test(contextHint)) {
+  if (/生态|绿色|环保|碳|绿美|山水|新能源|低碳|光伏/u.test(contextHint)) {
     domains.push("生态绿色");
   }
   if (/执法|法治|营商|监管|市场|行政|信用/u.test(contextHint)) {
@@ -93,6 +93,18 @@ export function ArsenalSideDrawer({
   );
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose, open]);
 
   const starredSet = useMemo(() => new Set(starredIds), [starredIds]);
 

@@ -98,6 +98,8 @@ test("matchUserHighlightsToModel classifies hits, misses, traps, and neutral hig
     SAMPLE_CANDIDATES,
   );
   assert.equal(res.totalPoints, 2);
+  assert.equal(res.hitPointCount, 1);
+  assert.equal(res.missedPointCount, 1);
   assert.equal(res.hitPointCandidates.length, 1);
   assert.equal(res.hitPointCandidates[0]!.candidateId, "c-pt-1");
   assert.equal(res.missedPointCandidates.length, 1);
@@ -107,4 +109,95 @@ test("matchUserHighlightsToModel classifies hits, misses, traps, and neutral hig
   assert.equal(res.hitRate, 50);
   assert.equal(res.gradedHighlights[0]!.kind, "hit");
   assert.equal(res.gradedHighlights[1]!.kind, "trap");
+});
+
+test("matchUserHighlightsToModel aggregates multi-candidate points by unique pointId without false sibling misses", () => {
+  const materials: readonly HighlightMaterialLike[] = [
+    {
+      materialId: "m6",
+      paragraphs: [
+        {
+          paragraphId: "p1",
+          text: "科技、发改等部门协同推进，出台行动计划并给予财政资金支持。同时实行市场化运作，建立有进有出的动态管理机制。",
+        },
+      ],
+    },
+  ];
+  const candidates: readonly ShenlunMethodCandidate[] = [
+    {
+      candidateId: "c-org-1",
+      materialId: "m6",
+      paragraphId: "p1",
+      quote: "科技、发改等部门协同推进",
+      role: "measure",
+      pointId: "q1-p1",
+      trap: null,
+      note: "组织领导：部门协同",
+    },
+    {
+      candidateId: "c-org-2",
+      materialId: "m6",
+      paragraphId: "p1",
+      quote: "出台行动计划并给予财政资金支持",
+      role: "measure",
+      pointId: "q1-p1",
+      trap: null,
+      note: "组织领导：政策与财政",
+    },
+    {
+      candidateId: "c-mkt-1",
+      materialId: "m6",
+      paragraphId: "p1",
+      quote: "实行市场化运作",
+      role: "measure",
+      pointId: "q1-p2",
+      trap: null,
+      note: "市场化运作",
+    },
+    {
+      candidateId: "c-mkt-2",
+      materialId: "m6",
+      paragraphId: "p1",
+      quote: "建立有进有出的动态管理机制",
+      role: "measure",
+      pointId: "q1-p2",
+      trap: null,
+      note: "动态管理机制",
+    },
+  ];
+  const text = materials[0]!.paragraphs[0]!.text;
+  const h1Start = text.indexOf("科技、发改等部门协同推进");
+  const h2Start = text.indexOf("实行市场化运作");
+
+  // 2 个采分点各有 2 条候选句，考生每点各划中 1 句应算 2/2 (100%)，且不把同点另一句报成漏点
+  const res = matchUserHighlightsToModel(
+    [
+      {
+        id: "h1",
+        materialId: "m6",
+        paragraphId: "p1",
+        start: h1Start,
+        end: h1Start + "科技、发改等部门协同推进".length,
+        quote: "科技、发改等部门协同推进",
+      },
+      {
+        id: "h2",
+        materialId: "m6",
+        paragraphId: "p1",
+        start: h2Start,
+        end: h2Start + "实行市场化运作".length,
+        quote: "实行市场化运作",
+      },
+    ],
+    materials,
+    candidates,
+  );
+
+  assert.equal(res.totalPoints, 2);
+  assert.equal(res.hitPointCount, 2);
+  assert.equal(res.missedPointCount, 0);
+  assert.equal(res.hitRate, 100);
+  assert.equal(res.missedPointCandidates.length, 0);
+  assert.equal(res.pointGroups.length, 2);
+  assert.equal(res.pointGroups[0]!.otherCandidates.length, 1);
 });

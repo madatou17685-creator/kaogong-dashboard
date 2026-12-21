@@ -32,20 +32,11 @@ export const P6_ESSAY_LESSONS: readonly ShenlunLesson[] = [
       {
         questionKey: "guangdong-xianzhen-2026/q3",
         kind: "essay",
-        label: "例 1 · 双主题 ABC（广东县镇）",
+        label: "例 1 · 双主题 ABC（绿美生态与长远发展、民生福祉）",
         provinceHint: "guangdong",
         essayFocusSection: "thesis",
         focusNote:
-          "典型 A→B+C 结构（绿美广东生态建设 → 长远发展 + 民生福祉）：看如何锁死三词关系、不漏任一端。",
-      },
-      {
-        questionKey: "jiangsu-a-2026/q4",
-        kind: "essay",
-        label: "例 2 · 品牌与标准双核（江苏 A）",
-        provinceHint: "jiangsu-a",
-        essayFocusSection: "subpoints",
-        focusNote:
-          "看如何把全卷材料拆成互不交叉的三条分论点骨架，并用克制政论句式放上段首。",
+          "典型 A→B+C 结构（绿美广东生态建设 → 长远发展 + 民生福祉）：看如何锁死三词关系、把全卷材料拆成互不交叉的 3–4 条分论点骨架。",
       },
     ],
     embedEssayOutlineTool: true,
@@ -67,11 +58,7 @@ export const P6_ESSAY_LESSONS: readonly ShenlunLesson[] = [
       writePlaceholder:
         "（克制政论标题，锁死“生产性服务业”与“新质生产力”）\n\n总论点：……\n1. 分论点一：……\n2. 分论点二：……\n3. 分论点三：……\n（可继续展开写完全篇）",
     },
-    practiceKeys: [
-      "zhejiang-a-2026/q3",
-      "guangdong-shishi-2026/q3",
-      "jiangsu-a-2025/q4",
-    ],
+    practiceKeys: ["jiangsu-a-2022/q4", "zhejiang-a-2023/q3"],
     linkedArsenalIds: ["case-ec-ind-01", "bl-p-02", "bl-p-04"],
     cheatsheetTabId: "essay-skeleton",
     highFreqFor: ALL_PROVINCES,
@@ -126,11 +113,7 @@ export const P6_ESSAY_LESSONS: readonly ShenlunLesson[] = [
       writePlaceholder:
         "（居中克制标题）\n    （第 1 句紧扣“创新大文章”破题……第 2–3 句现实意义过渡……末句亮明总论点。）",
     },
-    practiceKeys: [
-      "guangdong-xianzhen-2025/q3",
-      "jiangsu-a-2024/q4",
-      "zhejiang-a-2024/q3",
-    ],
+    practiceKeys: ["guangdong-xianzhen-2025/q3", "jiangsu-a-2024/q4"],
     linkedArsenalIds: ["case-ec-ind-02", "bl-p-03", "bl-e-04"],
     cheatsheetTabId: "essay-skeleton",
     highFreqFor: ALL_PROVINCES,
@@ -176,7 +159,7 @@ export const P6_ESSAY_LESSONS: readonly ShenlunLesson[] = [
       kind: "essay",
       essayFocusSection: "argument",
       focusNote:
-        "换题实战「2024 广东省市 Q3 · 高水平科技自立自强」：任选 1 条分论点，在 1000 字格纸上用「分论点+机理+压缩材料案例≤3行+剖析回扣」写透主力论证段（≥220 字即过关，可续写全篇）。",
+        "换题实战「2024 广东省市 Q3 · 高水平科技自立自强」：任选 1 条分论点，在 1000 字格纸上用「分论点+机理+压缩材料案例≤3行+剖析回扣」写透主力论证段（≥200 字即过关，可续写全篇）。",
       writeTaskTitle: "亲手写透 1 个一类主力主体论证段（支持续写全篇）",
       writeTaskPrompt:
         "本讲达标线：任选一条分论点完成 200–260 字深度论证段（≥200 字即过关）；有余力可直接补齐其余段落写完 1000 字全篇。",
@@ -185,11 +168,7 @@ export const P6_ESSAY_LESSONS: readonly ShenlunLesson[] = [
       writePlaceholder:
         "    （段首第一句亮明分论点）……（痛点与机理剖析）……（3 行内压缩材料事例）……（析因外拓 + 变式回扣本段分论点。）",
     },
-    practiceKeys: [
-      "guangdong-xianzhen-2024/q3",
-      "zhejiang-a-2023/q3",
-      "jiangsu-a-2022/q4",
-    ],
+    practiceKeys: ["guangdong-xianzhen-2024/q3", "zhejiang-a-2024/q3"],
     linkedArsenalIds: ["bl-p-08", "bl-e-03", "bl-e-06", "case-ec-ind-01"],
     cheatsheetTabId: "essay-skeleton",
     highFreqFor: ALL_PROVINCES,

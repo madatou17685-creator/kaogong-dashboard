@@ -21,6 +21,7 @@ import {
   CLUE_BADGE,
   ESSAY_STATUSES,
   POINT_STATUSES,
+  computeHonestPointConsensus,
 } from "@/components/shenlun/workspace/diagnosis-panel-meta";
 
 function WeakCauseEditor({
@@ -313,12 +314,11 @@ export function DiagnosisChecklistCard({
               const anchorsOpen = Boolean(openAnchorPoints[point.pointId]);
               const clue = cluesByPointId.get(point.pointId) ?? "unknown";
               const draftKey = `${attemptId}:point:${point.pointId}`;
-              const refSupportCount = point.referenceIds.length;
-              const totalRefCount = Math.max(
-                question.references.length,
-                refSupportCount,
+              const consensus = computeHonestPointConsensus(
+                point.referenceIds,
+                question.references,
+                question.paperId,
               );
-              const isMultiSource = refSupportCount >= 2;
 
               return (
                 <div
@@ -336,21 +336,15 @@ export function DiagnosisChecklistCard({
                           {point.label}
                         </p>
                         <span
-                          title={
-                            isMultiSource
-                              ? `有 ${refSupportCount}/${totalRefCount} 份参考答案支持该要点，属高共识核心点`
-                              : `仅源自 ${refSupportCount}/${totalRefCount} 份参考答案，属单源推断，同义表述即可`
-                          }
+                          title={consensus.badgeTitle}
                           className={cn(
                             "rounded-control border px-1.5 py-0.5 text-[11px]",
-                            isMultiSource
+                            consensus.isMultiSource
                               ? "border-mark/35 bg-mark/10 text-mark"
                               : "border-line bg-surface text-subtle",
                           )}
                         >
-                          {isMultiSource
-                            ? `多源共识 ${refSupportCount}/${totalRefCount}`
-                            : "单源参考"}
+                          {consensus.badgeLabel}
                         </span>
                         {!status && clue !== "unknown" && (
                           <span

@@ -131,7 +131,6 @@ export function ShenlunLessonWorkbench({
   initialBookmarked,
   initialNoteText,
   initialTab = "study",
-  blueprintBadge,
 }: {
   lesson: ShenlunLesson;
   track: ShenlunTrack;
@@ -154,7 +153,6 @@ export function ShenlunLessonWorkbench({
   initialBookmarked: boolean;
   initialNoteText: string;
   initialTab?: ShenlunWorkbenchTab;
-  blueprintBadge: "core" | "high-freq" | "extended";
 }) {
   const { openMobileNav } = useAppShell();
   const [tab, setTab] = useState<ShenlunWorkbenchTab>(initialTab);
@@ -552,15 +550,6 @@ export function ShenlunLessonWorkbench({
           <h1 className="font-display text-lg font-bold leading-snug text-ink sm:text-xl">
             {lesson.title}
           </h1>
-          {blueprintBadge === "high-freq" ? (
-            <span className="shrink-0 rounded-full border border-line-strong/30 bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
-              本省高频
-            </span>
-          ) : blueprintBadge === "extended" ? (
-            <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
-              拓展选学
-            </span>
-          ) : null}
         </div>
         <span className="num shrink-0 text-xs text-muted">
           预计 {lesson.durationMin} 分钟
@@ -645,7 +634,7 @@ export function ShenlunLessonWorkbench({
               </Link>
             </div>
             <p className="text-xs leading-6 text-muted">
-              以下真题已与「1 · 示范真题」「2 · 例题带练」严格三题分离，并按你的主考省份置顶排序：进考场限时写出初稿 → 10 秒快评标错因 → 红笔二稿看 Diff。
+              以下真题已与「1 · 示范真题」「2 · 例题带练」严格三题分离，按年份倒序排列：进考场限时写出初稿 → 10 秒快评标错因 → 红笔二稿看 Diff。
             </p>
           </section>
 

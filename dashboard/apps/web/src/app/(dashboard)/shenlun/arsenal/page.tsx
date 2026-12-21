@@ -139,11 +139,13 @@ export default async function ShenlunArsenalRoute({
         : err.status === "missed" || err.status === "needs-work"
           ? "未命中要点"
           : "覆盖不全";
+    const isEssay = qMeta?.questionType === "综合写作" || err.itemKind === "essay_criterion";
     personalSrsItems.push({
       id: `mistake-${err.questionKey}-${err.itemId}`,
       kind: "mistake",
       sourceLabel,
       questionKey: err.questionKey,
+      questionType: isEssay ? "综合写作" : (qMeta?.questionType ?? "小题通用"),
       front: `【真题漏点复背 · ${sourceLabel}】\n上次失分归因：${causeText}。回想本题这项要点/维度的采分表述与避坑动作：`,
       back: [
         rubricMeta?.label ? `要点标准：${rubricMeta.label}` : `条目：${err.itemId}`,
@@ -167,6 +169,7 @@ export default async function ShenlunArsenalRoute({
       kind: "starred-annotation",
       sourceLabel,
       questionKey: anno.questionKey,
+      questionType: qMeta?.questionType ?? "小题通用",
       front: `【星标材料好句 · ${sourceLabel}】\n材料原句：「${anno.quote}」\n试着提炼其规范概括词或论证角度：`,
       back: anno.refinedPhrase
         ? `你的提炼规范词：${anno.refinedPhrase}\n原句：${anno.quote}`

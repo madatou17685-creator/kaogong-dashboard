@@ -29,8 +29,8 @@
 - 支持「1·学方法 ↔ 2·盲测练」双阶段工作台、分篇/子题型直达筛选、全局 100% IR 全文搜索（不剧透未作答解析）、3/7/14 天遗忘间隔复习队列（`/tutorials/practice`）与错题笔记汇总（`/tutorials/notebook`）。
 
 ### 2.3 申论工坊多省协同工作台（`/shenlun`）
-- **题库规模**：覆盖 **江苏 A / 浙江 A / 广东**（含省市卷与县镇卷）共 21 份试卷（16 份完整真卷 + 5 份部分收录）、61 道真题、462 条原文采分依据与 44 道小题句级透视模型；
-- **单主战区收敛闭环**：所有完整作答、150 分钟考场限时模考、逐点诊断、外部 AI 精批回填（`shenlun_ai_feedback` + `batchUpsertShenlunReviews`）与二稿 Diff 统一收拢至 `/shenlun/q/[paperId]/[questionId]`；`/shenlun/xiaoti` 与 `/shenlun/essay` 聚焦 3 分钟微训与写前审题/找点/归并/提纲工坊并一键携带草稿直入单战区；配合 `/shenlun/method`（4 篇 15 节方法手册）、`/shenlun/practice` 与 `/shenlun/review` 完成全周期复盘；切换「国考」蓝图时在筛选旁给出明确说明。
+- **题库规模**：覆盖 **江苏 A / 浙江 A / 广东**（含省市卷与县镇卷）共 21 份试卷（16 份完整真卷 + 5 份部分收录，其中 `jiangsu-a-2026` 明确标注为回忆参考卷）、61 道真题（55 道正式真题全局去重分配至 15 讲）、462 条原文采分依据、44 道小题句级透视模型、17 篇大作文拆题与 176 张零重叠高 ROI 素材武器卡（支持个人星标 SRS 闪卡）；
+- **通用全题型均衡主航道**：以 **6 篇 15 讲统一题型课表**（`/shenlun` → `/shenlun/learn/[slug]`）贯穿「1·学方法 ↔ 2·例题带练 ↔ 3·真题实战」，全面去省份偏置并支持 **150 分钟（省考）/ 180 分钟（国考）** 双套考场配速与整卷模考（`/shenlun/practice`）；单主战区 `/shenlun/q/[paperId]/[questionId]` 收拢 25 格实时硬伤校验、提纲限时带入、同屏 10 秒快评、诚实多源共识标示（本地方法示范稿不计入机构共识）、零 API 成本外部 AI 精批回填（`shenlun_ai_feedback` + `batchUpsertShenlunReviews`）与红笔二稿 Diff，并与 `/shenlun/arsenal`、`/shenlun/review` 构成完整错因闭环。
 
 ### 2.4 资料分析高频速算（`/suansuan`）
 - 与行测资料分析配速预警联动；内置阶梯题型训练、键盘快捷作答与共享 SVG 自由笔迹草稿板（笔迹内核 `ink.ts` 复用 `@fontsource` 与 Risograph 朱砂墨色）。

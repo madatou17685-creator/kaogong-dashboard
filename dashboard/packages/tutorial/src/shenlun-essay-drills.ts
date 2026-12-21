@@ -459,7 +459,7 @@ const SHENLUN_ESSAY_DRILLS_RAW: readonly ShenlunEssayDrill[] = [
       c: "中国式现代化 / 高质量发展",
     },
     referenceId: "q4-r2",
-    referenceTitle: "以标准筑基 以品牌扬帆 谱写中国式现代化新篇",
+    referenceTitle: "以标准筑基 以品牌扬帆 赋能中国式现代化",
     referenceThesis:
       "以标准筑基、以品牌扬帆，推动高质量发展，方能为中国式现代化积蓄坚实的产业动能。",
     referencePoints: [
@@ -704,7 +704,6 @@ const SHENLUN_ESSAY_DRILLS_RAW: readonly ShenlunEssayDrill[] = [
     keywords: {
       a: "生产性服务业",
       b: "新质生产力",
-      c: "高质量发展",
     },
     referenceId: "q3-r2",
     referenceTitle: "善筑服务之基 厚植科创之能",
@@ -776,7 +775,6 @@ const SHENLUN_ESSAY_DRILLS_RAW: readonly ShenlunEssayDrill[] = [
     keywords: {
       a: "电力自由",
       b: "产业竞争优势",
-      c: "新质生产力",
     },
     referenceId: "q3-r1",
     referenceTitle: "以“电力自由”筑牢产业竞争新优势",
@@ -922,9 +920,9 @@ const SHENLUN_ESSAY_DRILLS_RAW: readonly ShenlunEssayDrill[] = [
       b: "高质量发展",
     },
     referenceId: "q3-r3",
-    referenceTitle: "以“百千万工程”破题，答好高质量发展答卷",
+    referenceTitle: "以“百千万工程”破题，推进广东高质量发展",
     referenceThesis:
-      "紧扣城乡区域发展不平衡这一最大短板，通过强县域、强镇村、促融合、活要素推进“百千万工程”，答好广东高质量发展答卷。",
+      "紧扣城乡区域发展不平衡这一最大短板，通过强县域、强镇村、促融合、活要素推进“百千万工程”，扎实推进广东高质量发展。",
     referencePoints: [
       {
         text: "强县域，以产业为支点，锻造高质量发展“脊梁”。",
@@ -964,8 +962,8 @@ const SHENLUN_ESSAY_DRILLS_RAW: readonly ShenlunEssayDrill[] = [
       { text: "（50分）", role: null },
     ],
     opening: {
-      text: "以“百千万工程”破题，答好高质量发展答卷，正当其时。",
-      quote: "以“百千万工程”破题，答好高质量发展答卷，正当其时。",
+      text: "以“百千万工程”破题，推进广东高质量发展，正当其时。",
+      quote: "以“百千万工程”破题，推进广东高质量发展，正当其时。",
     },
     ending: {
       text: "以强县促镇带村之功，收城乡区域协调之效，广东必能在高质量发展上走在前列。",

@@ -62,7 +62,52 @@ export const CLUE_BADGE: Record<
   },
 };
 
-export function resolveBaseRefLabel(org: string, index: number): string {
+export interface ShenlunReferenceMetaLike {
+  referenceId?: string;
+  organization: string;
+  sourceKind?: string;
+  independence?: string;
+  referenceGroup?: string | null;
+}
+
+/**
+ * 判断参考稿是否属于「本地方法示范稿」（广东 6 卷与江苏 2026 回忆卷上的方法重构版）。
+ * 本地示范稿供结构与 25 格压字对照，不计入机构/外部多源共识计数。
+ */
+export function isLocalRewriteReference(
+  ref: ShenlunReferenceMetaLike,
+  paperId?: string,
+): boolean {
+  if (ref.referenceGroup === "public-analysis") return false;
+  if (/本地整理|本地示范|袁东体系范文/u.test(ref.organization)) return true;
+  if (
+    ref.sourceKind === "teacher" &&
+    (paperId?.startsWith("guangdong-") || paperId === "jiangsu-a-2026")
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function resolveBaseRefLabel(
+  ref: string | ShenlunReferenceMetaLike,
+  index: number,
+  paperId?: string,
+): string {
+  const meta: ShenlunReferenceMetaLike =
+    typeof ref === "string" ? { organization: ref } : ref;
+  const org = meta.organization;
+  const isLocal = isLocalRewriteReference(meta, paperId);
+
+  if (isLocal) {
+    if (/小马哥/u.test(org)) return "小马哥示范(本地)";
+    if (/白鹭/u.test(org)) return "白鹭示范(本地)";
+    if (/袁东/u.test(org)) return "袁东示范(本地)";
+    return org ? `${org}(本地)` : `本地示范 ${index + 1}`;
+  }
+  if (meta.referenceGroup === "public-analysis" || /网络公开解析/u.test(org)) {
+    return "公开解析(回忆)";
+  }
   if (/小马哥/u.test(org)) return "小马哥版";
   if (/白鹭/u.test(org)) return "白鹭版";
   if (/袁东/u.test(org)) return "袁东范文";
@@ -71,10 +116,11 @@ export function resolveBaseRefLabel(org: string, index: number): string {
 }
 
 export function buildReferenceTabLabels(
-  refs: ReadonlyArray<{ organization: string }>,
+  refs: ReadonlyArray<ShenlunReferenceMetaLike>,
+  paperId?: string,
 ): string[] {
   const baseLabels = refs.map((r, idx) =>
-    resolveBaseRefLabel(r.organization, idx),
+    resolveBaseRefLabel(r, idx, paperId),
   );
   const totals = new Map<string, number>();
   for (const label of baseLabels) {
@@ -88,4 +134,89 @@ export function buildReferenceTabLabels(
     seen.set(label, seq);
     return `${label} ${seq}`;
   });
+}
+
+export interface HonestPointConsensus {
+  independentSupportCount: number;
+  independentTotalCount: number;
+  localDemoSupportCount: number;
+  isMultiSource: boolean;
+  badgeLabel: string;
+  compactLabel: string;
+  badgeTitle: string;
+}
+
+/**
+ * 诚实计算要点共识：只统计外部/原卷参考版本，严格剔除本地方法示范稿，避免 1 份原卷 + 2 份本地示范伪造成「共识 3/3」。
+ */
+export function computeHonestPointConsensus(
+  pointReferenceIds: readonly string[],
+  allReferences: ReadonlyArray<ShenlunReferenceMetaLike & { referenceId: string }>,
+  paperId?: string,
+): HonestPointConsensus {
+  const refById = new Map(allReferences.map((r) => [r.referenceId, r]));
+  let independentTotalCount = 0;
+  for (const r of allReferences) {
+    if (!isLocalRewriteReference(r, paperId)) {
+      independentTotalCount += 1;
+    }
+  }
+
+  let independentSupportCount = 0;
+  let localDemoSupportCount = 0;
+  const seen = new Set<string>();
+  for (const rid of pointReferenceIds) {
+    if (seen.has(rid)) continue;
+    seen.add(rid);
+    const ref = refById.get(rid);
+    if (!ref) {
+      independentSupportCount += 1;
+      continue;
+    }
+    if (isLocalRewriteReference(ref, paperId)) {
+      localDemoSupportCount += 1;
+    } else {
+      independentSupportCount += 1;
+    }
+  }
+
+  const denom = Math.max(independentTotalCount, independentSupportCount, 1);
+  const isMultiSource = independentSupportCount >= 2;
+
+  if (isMultiSource) {
+    return {
+      independentSupportCount,
+      independentTotalCount: denom,
+      localDemoSupportCount,
+      isMultiSource: true,
+      badgeLabel: `多源共识 ${independentSupportCount}/${denom}`,
+      compactLabel: `共识 ${independentSupportCount}/${denom}`,
+      badgeTitle:
+        localDemoSupportCount > 0
+          ? `有 ${independentSupportCount}/${denom} 份原卷/外部参考支持该要点（另附 ${localDemoSupportCount} 份本地方法示范稿，不计入共识）`
+          : `有 ${independentSupportCount}/${denom} 份参考版本支持该要点，属高共识核心点`,
+    };
+  }
+
+  if (localDemoSupportCount > 0) {
+    return {
+      independentSupportCount,
+      independentTotalCount: denom,
+      localDemoSupportCount,
+      isMultiSource: false,
+      badgeLabel: "单源参考 + 本地示范",
+      compactLabel: "单源+示范",
+      badgeTitle: `仅源自 ${independentSupportCount}/${denom} 份外部参考（另附 ${localDemoSupportCount} 份本地方法示范稿，已从多源共识剔除），同义表述即可算中`,
+    };
+  }
+
+  return {
+    independentSupportCount,
+    independentTotalCount: denom,
+    localDemoSupportCount: 0,
+    isMultiSource: false,
+    badgeLabel: "单源参考",
+    compactLabel: "单源参考",
+    badgeTitle: `仅源自 ${independentSupportCount}/${denom} 份参考版本，属单源参考要点，同义表述即可算中`,
+  };
 }

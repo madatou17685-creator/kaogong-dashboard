@@ -65,6 +65,18 @@ export type ShenlunEssayFocusSection =
   | "ending"
   | "revision";
 
+/** 强绑定到具体真题的红笔改写对照积木（编译期与单测双门禁杜绝串题） */
+export interface ShenlunEmbeddedDiffBlock extends MethodDraftDiffBlock {
+  questionKey: string;
+}
+
+/** Tab 2 专项带练模式（让 02/05/09 讲真正拥有针对本讲技能的差异化实操） */
+export type ShenlunGuidedDrillMode =
+  | "standard"
+  | "compression"
+  | "countermeasure-match"
+  | "gongwen-tier";
+
 /**
  * Tab 1「1 · 学方法」真题逐刀演示剧场配置：
  * 每讲用 1–2 道完整真题手把手演示「审题定界 → 读材留点砍噪 → 加工/红笔升格 → 25格成品逐句溯源」
@@ -78,8 +90,8 @@ export interface ShenlunWorkedExampleConfig {
   provinceHint: ShenlunExamBlueprint;
   /** 一句话说明看这道示范题最该盯住什么动作 */
   focusNote: string;
-  /** 第 3 步直嵌的红笔升格改写对照 */
-  embeddedDiff?: MethodDraftDiffBlock;
+  /** 第 3 步直嵌的红笔升格改写对照（必须与 questionKey 同题） */
+  embeddedDiff?: ShenlunEmbeddedDiffBlock;
   /** 公文题专用：在第 4 步 25 格成品上叠加对应档位的格式占格标尺 */
   gongwenTierId?: GongwenFormatTierId;
   /** 大作文专用：聚焦剖析的范文维度 */
@@ -95,6 +107,8 @@ export interface ShenlunWorkedExampleConfig {
 export interface ShenlunGuidedExampleConfig {
   questionKey: string;
   kind: "small" | "essay";
+  /** 专项带练交互模式（默认 standard） */
+  drillMode?: ShenlunGuidedDrillMode;
   focusNote: string;
   writeTaskTitle: string;
   writeTaskPrompt: string;
@@ -105,7 +119,10 @@ export interface ShenlunGuidedExampleConfig {
   writePlaceholder: string;
   gongwenTierId?: GongwenFormatTierId;
   essayFocusSection?: ShenlunEssayFocusSection;
+  /** 病段诊改或超限初稿压字原文（15 讲病段升格 / 02 讲四刀压字 / 09 讲视角改写） */
   flawedDraftForRevision?: string;
+  /** 病段/超限稿标题提示 */
+  flawedDraftLabel?: string;
 }
 
 export type ShenlunCurriculumErrorCause =

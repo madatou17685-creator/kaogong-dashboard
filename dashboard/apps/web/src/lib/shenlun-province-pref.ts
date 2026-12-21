@@ -13,7 +13,7 @@ import {
 } from "@/lib/shenlun2-types";
 
 /**
- * 统一解析申论各页面当前激活的省份筛选（优先级：URL param > learning.db shenlun_prefs.province > fenbi.db activeBlueprint 考情预设 > "all"）。
+ * 统一解析申论各页面当前激活的省份筛选（通用全题型均衡模式：仅在显式 URL param 或用户主动保存过 shenlun_prefs.province 时按省筛选，否则默认 "all"）。
  */
 export function resolveDefaultShenlunProvince(
   explicitParam?: unknown,
@@ -31,19 +31,6 @@ export function resolveDefaultShenlunProvince(
   );
   if (isShenlunTrackFilter(dbPref)) {
     return dbPref;
-  }
-  try {
-    const bp = withReader(loadActiveBlueprint);
-    const preset = resolveExamPresetByName(bp.name);
-    if (
-      preset.id === "guangdong" ||
-      preset.id === "jiangsu-a" ||
-      preset.id === "zhejiang-a"
-    ) {
-      return preset.id;
-    }
-  } catch {
-    // 无 fenbi.db 时退化为 all
   }
   return "all";
 }

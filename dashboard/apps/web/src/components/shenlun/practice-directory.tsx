@@ -43,7 +43,7 @@ type TypeFilter =
   | "综合分析"
   | "提出对策"
   | "公文写作"
-  | "浙江短评"
+  | "新闻短评"
   | "综合写作";
 type StageFilter = "all" | "not-started" | "drafting" | "needs-revision" | "done";
 
@@ -94,7 +94,7 @@ export function PracticeDirectory({
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
   const [onlyCompletePapers, setOnlyCompletePapers] = useState(false);
-  const examDurationMin = 150;
+  const [examDurationMin, setExamDurationMin] = useState<150 | 180>(150);
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
 
@@ -203,7 +203,7 @@ export function PracticeDirectory({
     return manifest.questions
       .filter((q) => {
         if (!matchesShenlunTrackFilter(q, province)) return false;
-        if (typeFilter === "浙江短评") {
+        if (typeFilter === "新闻短评") {
           if (!isShenlunShortReviewTitle(q.title)) return false;
         } else if (typeFilter !== "all" && q.questionType !== typeFilter) {
           return false;
@@ -275,7 +275,7 @@ export function PracticeDirectory({
       active="practice"
       eyebrow="学习 / 申论工坊 / 真题考场"
       title="真题考场"
-      description="聚焦江苏 A / 广东 / 浙江 A 三省全量真题（61 题 · 16 套完整卷）：整卷 150 分钟考场限时、按题型单题双栏实战，或做 10 分钟大作文立意手写提纲。"
+      description="全题型真题双栏考场（61 题 · 16 套完整卷）：支持 150 / 180 分钟整卷限时模考、按题型单题配速实战，以及带真实材料与 10 分钟倒计时的大作文立意提纲训练。"
       actions={
         <div className="riso-sheet inline-flex flex-wrap rounded-full p-1 text-2xs">
           <button
@@ -341,8 +341,8 @@ export function PracticeDirectory({
             <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 font-semibold text-ink">
               <span>
                 {activeProvinceGuide
-                  ? `${activeProvinceGuide.label} 考情与 150 分钟配速速览（${activeProvinceGuide.papers} 卷 · ${activeProvinceGuide.questions} 题 · 单卷 ${activeProvinceGuide.scoreSplit.join("+")} 分）`
-                  : "考前配速卡 · 江浙粤 150 分钟时间分配"}
+                  ? `${activeProvinceGuide.label} 考情与 150/180 分钟配速速览（${activeProvinceGuide.papers} 卷 · ${activeProvinceGuide.questions} 题 · 单卷 ${activeProvinceGuide.scoreSplit.join("+")} 分）`
+                  : "考前配速卡 · 150 分钟省考 & 180 分钟国考时间分配"}
               </span>
               <span className="text-2xs font-normal text-subtle">
                 展开考情与配速红线
@@ -413,7 +413,7 @@ export function PracticeDirectory({
                       </tr>
                       <tr>
                         <td className="py-1.5 pr-3 font-semibold text-ink">
-                          广东（3 题）
+                          广东（3 题 · 150分）
                         </td>
                         <td className="px-2 py-1.5">
                           Q1 30 分钟 + Q2 40 分钟
@@ -423,6 +423,20 @@ export function PracticeDirectory({
                         </td>
                         <td className="px-2 py-1.5">
                           Q2 局部公文免头尾，省格留给问题+对策
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-1.5 pr-3 font-semibold text-ink">
+                          国考 / 5 题（180分）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          前 4 题小题合计 105–110 分钟（20+25+25+35）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          大作文留足 70 分钟（1000–1200 字）
+                        </td>
+                        <td className="px-2 py-1.5">
+                          剩 70 分钟强制切入大作文，严防前松后紧
                         </td>
                       </tr>
                     </tbody>
@@ -435,9 +449,27 @@ export function PracticeDirectory({
 
         {view === "papers" && (
           <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-            <span className="text-subtle">
-              考场限时标准：<strong className="text-ink">150 分钟</strong>（江浙粤省考统一时长）
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-subtle">整卷模考时长：</span>
+              <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+                {([150, 180] as const).map((mins) => (
+                  <button
+                    key={mins}
+                    type="button"
+                    aria-pressed={examDurationMin === mins}
+                    onClick={() => setExamDurationMin(mins)}
+                    className={cn(
+                      "rounded-control px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
+                      examDurationMin === mins
+                        ? "bg-riso-butter font-bold text-riso-ink"
+                        : "text-muted hover:text-ink",
+                    )}
+                  >
+                    {mins} 分钟（{mins === 150 ? "省考标准" : "国考/充裕"}）
+                  </button>
+                ))}
+              </div>
+            </div>
             <button
               type="button"
               aria-pressed={onlyCompletePapers}
@@ -464,7 +496,7 @@ export function PracticeDirectory({
                 ["综合分析", "综合分析"],
                 ["提出对策", "提出对策"],
                 ["公文写作", "公文写作"],
-                ["浙江短评", "浙江短评"],
+                ["新闻短评", "新闻短评"],
                 ["综合写作", "大作文"],
               ] as const
             ).map(([val, label]) => (
@@ -651,7 +683,7 @@ export function PracticeDirectory({
                               <span className="font-mono text-subtle">
                                 第 {q.ordinal} 题 ·{" "}
                                 {isShenlunShortReviewTitle(q.title)
-                                  ? "浙江短评"
+                                  ? "新闻短评"
                                   : q.questionType}
                               </span>
                               <span
@@ -718,7 +750,7 @@ export function PracticeDirectory({
                           </span>
                           <span className="rounded-control border border-line px-1.5 py-0.5 text-muted">
                             {isShenlunShortReviewTitle(q.title)
-                              ? "浙江短评"
+                              ? "新闻短评"
                               : q.questionType}
                           </span>
                           {hasXRay && (

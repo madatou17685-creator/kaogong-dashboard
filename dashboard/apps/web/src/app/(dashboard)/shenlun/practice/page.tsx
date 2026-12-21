@@ -69,24 +69,25 @@ export default async function ShenlunPracticeRoute({
         ? "outline"
         : "papers";
   const rawType = typeof params.type === "string" ? params.type : "all";
+  const normalizedType = rawType === "浙江短评" ? "新闻短评" : rawType;
   const validTypes = new Set([
     "all",
     "归纳概括",
     "综合分析",
     "提出对策",
     "公文写作",
-    "浙江短评",
+    "新闻短评",
     "综合写作",
   ]);
   const initialType = (
-    validTypes.has(rawType) ? rawType : "all"
+    validTypes.has(normalizedType) ? normalizedType : "all"
   ) as
     | "all"
     | "归纳概括"
     | "综合分析"
     | "提出对策"
     | "公文写作"
-    | "浙江短评"
+    | "新闻短评"
     | "综合写作";
   const rawStage = typeof params.stage === "string" ? params.stage : "all";
   const initialStage = (

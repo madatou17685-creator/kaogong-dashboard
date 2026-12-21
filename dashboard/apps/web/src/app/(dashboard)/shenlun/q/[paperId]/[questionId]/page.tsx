@@ -11,6 +11,7 @@ import {
 } from "@kg/db";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { SplitWorkspace } from "@/components/shenlun/workspace/split-workspace";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
@@ -77,6 +78,7 @@ export default async function ShenlunQuestionRoute({
     paperQuestionStages,
     personalAssets,
     starredArsenalIds,
+    savedOutlineForQuestion,
   } = withLearningReader(
     (db) => {
       const data = getShenlunQuestionWorkspaceData(
@@ -99,12 +101,23 @@ export default async function ShenlunQuestionRoute({
       const stars = Array.isArray(rawStars)
         ? rawStars.filter((x): x is string => typeof x === "string")
         : [];
+      const rawOutlines = overview.prefs.drills_essay_outlines;
+      const drillId = question.essayDrill?.drillId;
+      const matchedOutline =
+        drillId &&
+        rawOutlines &&
+        typeof rawOutlines === "object" &&
+        !Array.isArray(rawOutlines)
+          ? ((rawOutlines as Record<string, SavedEssayOutlineDraft>)[drillId] ??
+            null)
+          : null;
       return {
         initialData: data,
         migratedKeys: listMigratedStorageKeys(db),
         paperQuestionStages: stages,
         personalAssets: essaySnap.assets,
         starredArsenalIds: stars,
+        savedOutlineForQuestion: matchedOutline,
       };
     },
     {
@@ -124,6 +137,7 @@ export default async function ShenlunQuestionRoute({
       paperQuestionStages: {} as Record<string, "submitted" | "draft" | "none">,
       personalAssets: [] as ShenlunEssayAssetRecord[],
       starredArsenalIds: [] as string[],
+      savedOutlineForQuestion: null as SavedEssayOutlineDraft | null,
     },
   );
 
@@ -132,6 +146,14 @@ export default async function ShenlunQuestionRoute({
       ? query.stage
       : undefined;
   const initialShowDiff = query.diff === "1" || query.diff === "true";
+  const rawTargetMin =
+    typeof query.targetMin === "string" ? Number(query.targetMin) : NaN;
+  const initialTargetMin =
+    Number.isFinite(rawTargetMin) && rawTargetMin >= 5 && rawTargetMin <= 240
+      ? Math.round(rawTargetMin)
+      : null;
+  const initialImportedOutline =
+    query.fromOutline === "1" ? savedOutlineForQuestion : null;
   const backHref =
     typeof query.returnTo === "string" &&
     (query.returnTo === "/shenlun" || query.returnTo.startsWith("/shenlun/"))
@@ -145,6 +167,8 @@ export default async function ShenlunQuestionRoute({
       migratedKeys={migratedKeys}
       initialStage={stageParam}
       initialShowDiff={initialShowDiff}
+      initialTargetMin={initialTargetMin}
+      initialImportedOutline={initialImportedOutline}
       backHref={backHref}
       paperQuestionStages={paperQuestionStages}
       personalAssets={personalAssets}

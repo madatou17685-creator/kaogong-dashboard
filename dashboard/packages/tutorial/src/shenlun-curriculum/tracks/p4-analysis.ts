@@ -1,9 +1,11 @@
 import { pickReferenceBlock } from "../helpers.ts";
 import type { ShenlunLesson } from "../types.ts";
 
+const ALL_PROVINCES = ["jiangsu-a", "zhejiang-a", "guangdong"] as const;
+
 /**
  * 篇 04 · 综合分析题（06–08）
- * 严格匹配题库 9 道综合分析真题（每讲 1 示范 + 1 官方带练 + 1 独立实战，零重复）
+ * 严格零回忆卷、零剧透、零跨讲复用
  */
 export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
   {
@@ -30,7 +32,7 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
       {
         questionKey: "jiangsu-a-2023/q2",
         kind: "small",
-        label: "例 1 · 拆解古语“游必有方”（250字 · 江苏）",
+        label: "例 1 · 拆解古语“游必有方”（250字）",
         provinceHint: "jiangsu-a",
         focusNote:
           "看如何先拆解“游”与“有方”的当代新义，再沿材料多重维度清晰展开，最后一句收束不啰嗦。",
@@ -46,17 +48,17 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
         "换题实战「2021 浙江 A Q2 · 对新型举国体制的理解」：在纯白材料上亲手划出本质内涵、运行优势与落地路径，完成 500 字深度阐释。",
       writeTaskTitle: "在 25 格纸亲手写出 2021 浙江 A Q2 完整阐释",
       writeTaskPrompt:
-        "先用 2 行总括“新型举国体制”的本质内涵，再按材料逻辑分层次展开其优势、机制与现实意义，结尾一句务实收束（≤500 字）。",
+        "先用 2 行总括“新型举国体制”的本质内涵，再按材料逻辑分层次展开其优势、机制与现实意义，结尾一句务实收束（≤500 格）。",
       writeTargetChars: 500,
       minPassChars: 180,
       writePlaceholder: "新型举国体制本质上是指……具体体现在：……因此，……",
     },
-    practiceKeys: ["jiangsu-a-2026/q2"],
+    practiceKeys: ["jiangsu-a-2025/q2"],
     linkedArsenalIds: ["phrase-conv-gov-04", "phrase-conv-ind-04", "bl-e-07"],
     cheatsheetTabId: "audit-reading",
-    highFreqFor: ["jiangsu-a", "zhejiang-a"],
+    highFreqFor: ALL_PROVINCES,
     errorCauses: ["grouping-weak", "audit-drift"],
-    sourceNote: "2023 江苏 A Q2 完整示范 + 2021 浙江 A Q2 官方真卷自由划线带练。",
+    sourceNote: "2023 江苏 A Q2 完整示范 + 2021 浙江 A Q2 官方真卷带练 + 2025 江苏 A Q2 独立实战。",
   },
   {
     slug: "sl-07-analysis-evaluate",
@@ -82,10 +84,10 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
       {
         questionKey: "jiangsu-a-2019/q2",
         kind: "small",
-        label: "例 1 · 评析“粉丝文化”网友争论（250字 · 江苏）",
+        label: "例 1 · 评析“粉丝文化”网友争论（250字）",
         provinceHint: "jiangsu-a",
         focusNote:
-          "经典多方观点争论题：看如何首句定调“各有片面、辩证看待”，正反分栏采全点再规范引导收尾。",
+          "经典多方观点争论题：看如何首句定调“各有片面、辩证看待”，正反剖析再四方协同收尾。",
       },
     ],
     referenceBlocks: [
@@ -102,23 +104,23 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
       },
     ],
     guidedExample: {
-      questionKey: "jiangsu-a-2025/q2",
+      questionKey: "jiangsu-a-2020/q2",
       kind: "small",
       focusNote:
-        "换题实战「2025 江苏 A Q2 · 如何让“流量经济”健康发展」：亲手从材料划出流量经济的红利、乱象症结与长效治本路径，在 300 字内辩证作答。",
-      writeTaskTitle: "在 25 格纸亲手写出 2025 江苏 A Q2 完整答案",
+        "正宗观点评析新题「2020 江苏 A Q2 · 分别评析张先生与小胡的职业观」：先判断两人职业观各自的合理处与局限处，再结合材料逐一辩证评析。",
+      writeTaskTitle: "在 25 格纸亲手写出 2020 江苏 A Q2 观点评析稿",
       writeTaskPrompt:
-        "开篇点明辩证定调，紧扣材料分析流量经济利弊与本质，清晰落脚到让“流量”变“留量”的系统抓手（300 字左右）。",
-      writeTargetChars: 300,
-      minPassChars: 130,
-      writePlaceholder: "“流量经济”有利有弊，要变短期“流量”为长久“留量”，需……",
+        "分别对张先生与小胡的职业观亮明辩证评价（既肯定合理内核，又指明认知局限），结尾一句树立正确择业观收束（250 字左右）。",
+      writeTargetChars: 250,
+      minPassChars: 110,
+      writePlaceholder: "张先生的职业观……（肯定与局限）；小胡的职业观……（肯定与局限）。因此……",
     },
-    practiceKeys: ["jiangsu-a-2022/q2"],
+    practiceKeys: ["jiangsu-a-2024/q3"],
     linkedArsenalIds: ["bl-p-04", "bl-e-08", "phrase-conv-sm-16"],
     cheatsheetTabId: "audit-reading",
-    highFreqFor: ["jiangsu-a"],
+    highFreqFor: ALL_PROVINCES,
     errorCauses: ["audit-drift", "grouping-weak"],
-    sourceNote: "2019 江苏 A Q2 经典网友争论示范 + 2025 江苏 A Q2 流量经济自由划线带练。",
+    sourceNote: "2019 江苏网友争论示范 + 2020 江苏人物职业观评析带练 + 2024 案例点评迁移实战。",
   },
   {
     slug: "sl-08-analysis-compare",
@@ -144,7 +146,7 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
       {
         questionKey: "jiangsu-a-2021/q2",
         kind: "small",
-        label: "例 1 · 两种“绣花功夫”比较（250字 · 江苏）",
+        label: "例 1 · 两种“绣花功夫”比较（250字）",
         provinceHint: "jiangsu-a",
         focusNote:
           "看如何从两段基层治理故事里抽出「出发点 / 方式 / 成效 / 实质」统一维度，打出锋利立体对比。",
@@ -154,21 +156,21 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
       {
         id: "sl08-compare-demo",
         type: "compare",
-        title: "附表 1 · 两张皮罗列 vs 同维度立体对照",
-        leftTitle: "低分两张皮写法",
-        rightTitle: "高分同维度对照写法",
+        title: "附表 1 · 两张皮罗列 vs 同维度立体对照（以“盆景式示范 vs 长效式治理”为例）",
+        leftTitle: "低分两张皮写法（各抄各的）",
+        rightTitle: "高分同维度对照写法（显性公共维度）",
         leftTone: "negative",
         rightTone: "positive",
         pairs: [
           {
-            label: "阅读推广 vs 阅读推销",
-            left: "阅读推广是公益活动，推荐好书。阅读推销是商家卖书，想赚钱。",
-            right: "二者目的、方式与效果截然不同：①目的上，推广以公益惠民涵养书香，推销以商业逐利为导向；②方式上，推广重精挑好书与深度导读，推销重流量炒作与营销话术；③效果上，推广促成深度思考，推销易诱发功利焦虑。",
-            why: "抽出「目的 / 方式 / 效果」三大显性维度成对比较，阅卷一目了然。",
+            label: "政绩观对比短例（独立方法示范）",
+            left: "甲地为了迎检突击刷墙种花，花了不少钱，检查走后就荒废了。乙地平时持续修管网、清沟渠，群众一直很满意。",
+            right: "二者政绩观与治理实效截然不同：①出发点上，前者重向上造景迎检，后者重解决群众急难愁盼；②方式上，前者突击投入搞形象工程，后者着眼地下管网等长效机制；③成效上，前者劳民伤财难以持久，后者惠民利民口碑长存。",
+            why: "抽出「出发点 / 方式 / 成效」三大显性维度成对摆出 A vs B，阅卷一眼看见对比骨架（不剧透本讲带练真题）。",
           },
         ],
       },
-      pickReferenceBlock("m06-table", "附表 2 · 近六年江苏 A Q2 综合分析结构全景"),
+      pickReferenceBlock("m06-table", "附表 2 · 综合分析高频题型结构全景"),
     ],
     guidedExample: {
       questionKey: "jiangsu-a-2024/q2",
@@ -177,16 +179,16 @@ export const P4_ANALYSIS_LESSONS: readonly ShenlunLesson[] = [
         "换题实战「2024 江苏 A Q2 · 阅读推广与阅读推销」：亲手在材料里划出二者在目的、方式、效果上的对应线索，按统一维度写出锋利对比。",
       writeTaskTitle: "在 25 格纸亲手写出 2024 江苏 A Q2 立体对比稿",
       writeTaskPrompt:
-        "按「总括定性 → 同维度成对比较阅读推广与阅读推销 → 价值导向结语」结构完成，控制在 300 字左右。",
+        "按「总括定性 → 同维度成对比较阅读推广与阅读推销 → 价值导向结语」结构完成，控制在 300 格左右。",
       writeTargetChars: 300,
       minPassChars: 130,
       writePlaceholder: "“阅读推广”与“阅读推销”本质不同：1.出发点不同……2.方式不同……",
     },
-    practiceKeys: ["jiangsu-a-2020/q2"],
+    practiceKeys: ["jiangsu-a-2022/q2"],
     linkedArsenalIds: ["bl-p-02", "bl-p-04", "phrase-conv-sm-15"],
     cheatsheetTabId: "audit-reading",
-    highFreqFor: ["jiangsu-a"],
+    highFreqFor: ALL_PROVINCES,
     errorCauses: ["grouping-weak", "audit-drift"],
-    sourceNote: "2021 江苏 A Q2 立体对比示范 + 2024 江苏 A Q2 官方真卷自由划线带练。",
+    sourceNote: "2021 江苏两种绣花功夫示范 + 2024 江苏阅读推广/推销带练 + 2022 江苏代际关系分析实战。",
   },
 ];

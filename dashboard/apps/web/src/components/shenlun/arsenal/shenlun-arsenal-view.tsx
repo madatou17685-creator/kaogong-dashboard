@@ -53,10 +53,25 @@ export interface PersonalSrsReviewItem {
   kind: "mistake" | "starred-annotation";
   sourceLabel: string;
   questionKey: string;
+  questionType?: string;
   front: string;
   back: string;
   insertText: string;
   badge: string;
+}
+
+function resolvePersonalSrsDomain(questionType?: string): ArsenalDomain {
+  if (!questionType) return "小题通用";
+  if (questionType.includes("写作") || questionType.includes("作文")) {
+    return "大作文通用";
+  }
+  if (questionType.includes("概括")) return "概括题";
+  if (questionType.includes("对策")) return "对策题";
+  if (questionType.includes("分析")) return "综合分析";
+  if (questionType.includes("公文") || questionType.includes("短评")) {
+    return "应用文";
+  }
+  return "小题通用";
 }
 
 const THEME_DOMAIN_FILTERS: readonly { id: DomainFilter; label: string }[] = [
@@ -227,25 +242,34 @@ export function ShenlunArsenalView({
   );
 
   const personalSrsAsCards = useMemo<ShenlunArsenalCard[]>(() => {
-    return initialPersonalSrsItems.map((item) => ({
-      id: item.id,
-      category: item.kind === "mistake" ? "phrase-convert" : "case-quote",
-      subCategory:
-        item.kind === "mistake"
-          ? `个人真题漏点 · ${item.badge}`
-          : `星标材料好句 · ${item.badge}`,
-      master: "实证说理",
-      domain: "小题通用",
-      title: item.sourceLabel,
-      mantra: item.badge,
-      body: item.back,
-      insertText: item.insertText,
-      usageTip: `来源真题：${item.questionKey}`,
-      flashcardFront: item.front,
-      flashcardBack: item.back,
-      tags: [item.sourceLabel, item.badge, item.questionKey],
-      srsEligible: true,
-    }));
+    return initialPersonalSrsItems.map((item) => {
+      const resolvedDomain = resolvePersonalSrsDomain(item.questionType);
+      const isEssayItem = resolvedDomain === "大作文通用";
+      return {
+        id: item.id,
+        category:
+          item.kind === "mistake"
+            ? isEssayItem
+              ? "theory-effect"
+              : "phrase-convert"
+            : "case-quote",
+        subCategory:
+          item.kind === "mistake"
+            ? `${isEssayItem ? "大作文漏点" : "个人真题漏点"} · ${item.badge}`
+            : `星标材料好句 · ${item.badge}`,
+        master: isEssayItem ? "克制政论" : "实证说理",
+        domain: resolvedDomain,
+        title: item.sourceLabel,
+        mantra: item.badge,
+        body: item.back,
+        insertText: item.insertText,
+        usageTip: `来源真题：${item.questionKey}`,
+        flashcardFront: item.front,
+        flashcardBack: item.back,
+        tags: [item.sourceLabel, item.badge, item.questionKey, resolvedDomain],
+        srsEligible: true,
+      };
+    });
   }, [initialPersonalSrsItems]);
 
   const personalAsArsenalCards = useMemo<ShenlunArsenalCard[]>(() => {

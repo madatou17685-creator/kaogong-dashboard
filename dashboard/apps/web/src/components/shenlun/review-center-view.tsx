@@ -16,14 +16,17 @@ import {
   StarOff,
 } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
-import { getShenlunErrorCausePrescription } from "@kg/tutorial/shenlun-curriculum";
 import type {
   ShenlunAnnotationRecord,
   ShenlunErrorArchiveItem,
   ShenlunOverviewSnapshot,
   ShenlunRevisionGrowthSummary,
-  ShenlunUnifiedErrorCause,
 } from "@kg/db";
+import { buildShenlunErrorCauseProfile } from "@/lib/shenlun-review-helpers";
+import {
+  computeSingleQuestionBudgetMin,
+  formatPacingComparison,
+} from "@/lib/shenlun-pacing";
 import {
   SHENLUN_ANNOTATION_TAG_META,
   SHENLUN_ERROR_CAUSE_META,
@@ -216,33 +219,10 @@ export function ReviewCenterView({
     });
   }, [province, questionByKey, starredList]);
 
-  const errorCauseProfile = useMemo(() => {
-    const counts = new Map<string, { count: number; essayCount: number }>();
-    for (const item of filteredErrors) {
-      const isEssayItem = item.itemKind === "essay_criterion";
-      for (const c of item.errorCauses) {
-        const cur = counts.get(c) ?? { count: 0, essayCount: 0 };
-        cur.count += 1;
-        if (isEssayItem) cur.essayCount += 1;
-        counts.set(c, cur);
-      }
-    }
-    return [...counts.entries()]
-      .sort((a, b) => b[1].count - a[1].count)
-      .slice(0, 6)
-      .map(([cause, stat]) => {
-        const typedCause = cause as ShenlunUnifiedErrorCause;
-        const isEssayDominant = stat.essayCount * 2 >= stat.count;
-        return {
-          cause,
-          count: stat.count,
-          label: SHENLUN_ERROR_CAUSE_META[typedCause]?.label ?? cause,
-          prescription: getShenlunErrorCausePrescription(cause, {
-            isEssay: isEssayDominant,
-          }),
-        };
-      });
-  }, [filteredErrors]);
+  const errorCauseProfile = useMemo(
+    () => buildShenlunErrorCauseProfile(filteredErrors),
+    [filteredErrors],
+  );
 
   const provinceCounts = useMemo(
     () => ({
@@ -338,17 +318,17 @@ export function ReviewCenterView({
         {shortReviewSummary.total > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
             <span className="text-subtle">
-              专项子题型 · 浙江新闻短评/微评论已练{" "}
+              专项子题型 · 新闻短评 / 微评论已练{" "}
               <strong className="num text-ink">
                 {shortReviewSummary.practiced}/{shortReviewSummary.total}
               </strong>{" "}
               题
             </span>
             <Link
-              href={practiceTypeHref("浙江短评", province)}
+              href={practiceTypeHref("新闻短评", province)}
               className="font-semibold text-mark hover:underline"
             >
-              直达浙江短评真题 →
+              直达新闻短评真题 →
             </Link>
           </div>
         )}
@@ -357,13 +337,16 @@ export function ReviewCenterView({
           <div className="grid gap-2 border-t border-line pt-2.5 sm:grid-cols-2">
             {errorCauseProfile.map((ec) => (
               <div
-                key={ec.cause}
+                key={ec.key}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2 text-2xs"
               >
-                <div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted">
+                    {ec.scopeTag}
+                  </span>
                   <span className="font-bold text-negative num">
                     {ec.count} 次
-                  </span>{" "}
+                  </span>
                   <span className="font-semibold text-ink">{ec.label}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -504,7 +487,21 @@ export function ReviewCenterView({
                       已提交 {progress?.submittedCount ?? 0} 稿 · 最新字数{" "}
                       {progress?.latestCharCount ?? 0} 字
                       {(progress?.latestElapsedSec ?? 0) > 0
-                        ? ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`
+                        ? (() => {
+                            const budgetMin = computeSingleQuestionBudgetMin({
+                              isEssay: q.questionType === "综合写作",
+                              isShortReview: isShenlunShortReviewTitle(q.title),
+                              questionType: q.questionType,
+                              maxScore: q.maxScore ?? null,
+                            });
+                            const cmp = formatPacingComparison(
+                              progress!.latestElapsedSec,
+                              budgetMin,
+                            );
+                            return cmp
+                              ? ` · ${cmp.label}`
+                              : ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`;
+                          })()
                         : ""}
                     </p>
                   </div>
@@ -606,11 +603,32 @@ export function ReviewCenterView({
                           {aiDelta}
                         </span>
                       )}
-                      {(progress?.latestElapsedSec ?? 0) > 0 && (
-                        <span className="text-subtle">
-                          用时 {formatShenlunDuration(progress!.latestElapsedSec)}
-                        </span>
-                      )}
+                      {(progress?.latestElapsedSec ?? 0) > 0 &&
+                        (() => {
+                          const budgetMin = computeSingleQuestionBudgetMin({
+                            isEssay: q.questionType === "综合写作",
+                            isShortReview: isShenlunShortReviewTitle(q.title),
+                            questionType: q.questionType,
+                            maxScore: q.maxScore ?? null,
+                          });
+                          const cmp = formatPacingComparison(
+                            progress!.latestElapsedSec,
+                            budgetMin,
+                          );
+                          return (
+                            <span
+                              className={cn(
+                                cmp?.tone === "warn"
+                                  ? "font-medium text-warning"
+                                  : "text-subtle",
+                              )}
+                            >
+                              {cmp
+                                ? cmp.label
+                                : `用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`}
+                            </span>
+                          );
+                        })()}
                     </div>
                   </div>
 

@@ -5,6 +5,7 @@ import {
   emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
+  listShenlunErrorArchive,
   type LessonStatus,
 } from "@kg/db";
 import {
@@ -23,7 +24,7 @@ import {
 } from "@/components/shenlun/shenlun-home-view";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveActiveExamBlueprintId } from "@/lib/shenlun-province-pref";
+import { buildShenlunErrorCauseProfile } from "@/lib/shenlun-review-helpers";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
@@ -62,27 +63,23 @@ export default async function ShenlunHomeRoute() {
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
-  const { overview, courseSnapshot } = withLearningReader(
+  const { overview, courseSnapshot, errorItems } = withLearningReader(
     (db) => {
       const ov = getShenlunOverviewSnapshot(db, { expectedItemCounts });
       const snap = getCourseLearningSnapshot(db, SHENLUN_CURRICULUM_COURSE_KEY);
-      return { overview: ov, courseSnapshot: snap };
+      const errs = listShenlunErrorArchive(db);
+      return { overview: ov, courseSnapshot: snap, errorItems: errs };
     },
     {
       overview: emptyShenlunOverviewSnapshot(),
       courseSnapshot: emptyCourseLearningSnapshot(
         SHENLUN_CURRICULUM_COURSE_KEY,
       ),
+      errorItems: [],
     },
   );
 
-  const rawBlueprintId = resolveActiveExamBlueprintId();
-  const activeBlueprintId =
-    rawBlueprintId === "jiangsu-a" ||
-    rawBlueprintId === "zhejiang-a" ||
-    rawBlueprintId === "guangdong"
-      ? rawBlueprintId
-      : null;
+  const errorProfile = buildShenlunErrorCauseProfile(errorItems, 12);
 
   const lessonRows: ShenlunHomeLessonRow[] = SHENLUN_LESSONS.map((lesson) => {
     const status = resolveCurriculumLessonStatus(
@@ -108,6 +105,7 @@ export default async function ShenlunHomeRoute() {
       title: lesson.title,
       subtitle: lesson.subtitle,
       mantra: lesson.mantra,
+      durationMin: lesson.durationMin,
       status,
       bookmarked,
       guidedDone,
@@ -115,7 +113,7 @@ export default async function ShenlunHomeRoute() {
       bankDone,
       bankTotal: lesson.practiceKeys.length,
       practiceKeys: lesson.practiceKeys,
-      priority: getLessonBlueprintPriority(lesson, activeBlueprintId),
+      priority: getLessonBlueprintPriority(lesson, null),
     };
   });
 
@@ -125,8 +123,7 @@ export default async function ShenlunHomeRoute() {
       overview={overview}
       tracks={SHENLUN_TRACKS}
       lessonRows={lessonRows}
-      lastLessonId={courseSnapshot.lastLessonId}
-      activeBlueprintId={activeBlueprintId}
+      errorProfile={errorProfile}
     />
   );
 }

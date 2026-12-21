@@ -32,12 +32,30 @@ export interface GradedUserHighlight {
   note: string | null;
 }
 
+export interface HighlightPointGroup {
+  pointId: string;
+  hit: boolean;
+  hitCandidates: ShenlunMethodCandidate[];
+  otherCandidates: ShenlunMethodCandidate[];
+  primaryCandidate: ShenlunMethodCandidate;
+}
+
 export interface HighlightMatchResult {
+  /** 按独立采分点（pointId）汇总后的总采分点数（与审题 pointCountRange 一致） */
   totalPoints: number;
+  /** 至少命中 1 条候选句的独立采分点数 */
+  hitPointCount: number;
+  /** 完全未命中的独立采分点数 */
+  missedPointCount: number;
+  /** 按独立采分点聚合后的明细（每点 1 组） */
+  pointGroups: HighlightPointGroup[];
+  /** 命中的正向候选句列表 */
   hitPointCandidates: ShenlunMethodCandidate[];
+  /** 仅包含完全未命中采分点的代表句（每漏 1 个点展示 1 条，不再对已命中点的同点其他句报漏） */
   missedPointCandidates: ShenlunMethodCandidate[];
   hitTrapCandidates: ShenlunMethodCandidate[];
   gradedHighlights: GradedUserHighlight[];
+  /** 按独立采分点口径计算的命中率（hitPointCount / totalPoints * 100） */
   hitRate: number;
 }
 
@@ -185,21 +203,48 @@ export function matchUserHighlightsToModel(
   const hitPointCandidates = pointCandidates.filter((c) =>
     hitPointIds.has(c.candidateId),
   );
-  const missedPointCandidates = pointCandidates.filter(
-    (c) => !hitPointIds.has(c.candidateId),
-  );
   const hitTrapCandidates = candidates.filter(
     (c) => (c.trap !== null || c.pointId === null) && hitTrapIds.has(c.candidateId),
   );
 
-  const totalPoints = pointCandidates.length;
+  // 按独立采分点（pointId）聚合计分，避免同点拆成多条原句导致分母虚高（如 35 条候选句 vs 6 个采分点）
+  const groupedByPoint = new Map<string, ShenlunMethodCandidate[]>();
+  for (const cand of pointCandidates) {
+    const pid = cand.pointId!;
+    const list = groupedByPoint.get(pid) ?? [];
+    list.push(cand);
+    groupedByPoint.set(pid, list);
+  }
+
+  const pointGroups: HighlightPointGroup[] = [];
+  for (const [pointId, cands] of groupedByPoint.entries()) {
+    const hitCands = cands.filter((c) => hitPointIds.has(c.candidateId));
+    const otherCands = cands.filter((c) => !hitPointIds.has(c.candidateId));
+    pointGroups.push({
+      pointId,
+      hit: hitCands.length > 0,
+      hitCandidates: hitCands,
+      otherCandidates: otherCands,
+      primaryCandidate: hitCands[0] ?? cands[0]!,
+    });
+  }
+
+  const hitPointCount = pointGroups.filter((g) => g.hit).length;
+  const missedPointCount = pointGroups.length - hitPointCount;
+  // 仅对「整点完全未命中」的采分点取 1 条代表句报漏，不对已命中采分点的同点其余句子误报漏点
+  const missedPointCandidates = pointGroups
+    .filter((g) => !g.hit)
+    .map((g) => g.primaryCandidate);
+
+  const totalPoints = pointGroups.length;
   const hitRate =
-    totalPoints > 0
-      ? Math.round((hitPointCandidates.length / totalPoints) * 100)
-      : 100;
+    totalPoints > 0 ? Math.round((hitPointCount / totalPoints) * 100) : 100;
 
   return {
     totalPoints,
+    hitPointCount,
+    missedPointCount,
+    pointGroups,
     hitPointCandidates,
     missedPointCandidates,
     hitTrapCandidates,

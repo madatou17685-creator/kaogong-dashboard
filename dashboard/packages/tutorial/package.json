@@ -32,7 +32,6 @@
     "./shenlun-templates": "./src/shenlun-templates.ts",
     "./shenlun-gongwen-specimens": "./src/shenlun-gongwen-specimens.ts",
     "./shenlun-arsenal": "./src/shenlun-arsenal/index.ts",
-    "./shenlun-course": "./src/shenlun-course/index.ts",
     "./shenlun-curriculum": "./src/shenlun-curriculum/index.ts"
   }
 }

@@ -20,7 +20,6 @@ import {
   SHENLUN_CURRICULUM_COURSE_KEY,
   SHENLUN_TRACKS,
   getAdjacentShenlunLessons,
-  getLessonBlueprintPriority,
   getLessonsForTrack,
   getPrimaryWorkedExampleIndex,
   getShenlunLesson,
@@ -39,6 +38,7 @@ import type {
   WorkedExampleLoadedItem,
 } from "@/components/shenlun/learn/shenlun-guided-types";
 import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
+import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
 import { withLearningReader } from "@/lib/learning-db";
 import {
   getShenlunBankPaper,
@@ -98,9 +98,13 @@ async function loadExampleData(
     })),
   }));
 
+  const refTabLabels = buildReferenceTabLabels(
+    bankQ.question.references,
+    bankQ.paperId,
+  );
   const references = bankQ.question.references.map((r, idx) => ({
     referenceId: r.referenceId,
-    label: r.organization || `参考示范 ${idx + 1}`,
+    label: refTabLabels[idx] ?? (r.organization || `参考示范 ${idx + 1}`),
     answerText: r.answerText,
   }));
 
@@ -263,7 +267,6 @@ export default async function ShenlunLearnLessonRoute({
       ? rawBlueprintId
       : null;
 
-  const blueprintBadge = getLessonBlueprintPriority(lesson, shenlunBlueprint);
   const defaultWorkedExampleIndex = getPrimaryWorkedExampleIndex(
     lesson,
     shenlunBlueprint,
@@ -299,18 +302,12 @@ export default async function ShenlunLearnLessonRoute({
   const initialGuidedCompleted =
     Boolean(guidedQState?.currentCorrect) || initialStatus === "mastered";
 
-  // 主考省份真题自动排前
+  // 通用全题型均衡模式：按年份降序展示本讲脱手真题，不按特定省份偏置排序
   const practiceQuestions = manifest
     ? lesson.practiceKeys
         .map((key) => manifest.questions.find((q) => q.questionKey === key))
         .filter((q): q is NonNullable<typeof q> => q !== undefined)
-        .sort((a, b) => {
-          if (!shenlunBlueprint) return b.year - a.year;
-          const aMatch = a.province === shenlunBlueprint ? 1 : 0;
-          const bMatch = b.province === shenlunBlueprint ? 1 : 0;
-          if (aMatch !== bMatch) return bMatch - aMatch;
-          return b.year - a.year;
-        })
+        .sort((a, b) => b.year - a.year)
     : [];
 
   const questionStages: Record<string, ShenlunQuestionStage> = {};
@@ -357,7 +354,6 @@ export default async function ShenlunLearnLessonRoute({
       initialBookmarked={initialBookmarked}
       initialNoteText={initialNoteText}
       initialTab={initialTab}
-      blueprintBadge={blueprintBadge}
     />
   );
 }

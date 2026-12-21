@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import {
   AlertTriangle,
@@ -48,9 +49,17 @@ import {
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "@/lib/shenlun-small-checks";
+import {
+  computePaperPacingPlan,
+  computeSingleQuestionBudgetMin,
+} from "@/lib/shenlun-pacing";
+import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
 import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
-import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
+import {
+  buildReferenceTabLabels,
+  computeHonestPointConsensus,
+} from "@/components/shenlun/workspace/diagnosis-panel-meta";
 import { cn } from "@/lib/cn";
 
 function formatClock(sec: number): string {
@@ -67,8 +76,26 @@ function formatClock(sec: number): string {
 function hydrateInitialScaffold(
   draftScaffoldJson: string | null,
   initialData: ShenlunQuestionWorkspaceData,
+  importedOutline?: SavedEssayOutlineDraft | null,
 ): ShenlunScaffoldData {
   const base = parseScaffold(draftScaffoldJson);
+  if (
+    importedOutline &&
+    (!base.essayOutline ||
+      (!base.essayOutline.title.trim() && !base.essayOutline.thesis.trim()))
+  ) {
+    base.essayOutline = {
+      themeType: importedOutline.pickedTheme || "",
+      title: importedOutline.title,
+      thesis: importedOutline.thesis,
+      points: [
+        importedOutline.pts[0] ?? "",
+        importedOutline.pts[1] ?? "",
+        importedOutline.pts[2] ?? "",
+      ],
+      materialBasis: "",
+    };
+  }
   if (
     !base.audit &&
     initialData.smallWork?.auditJson
@@ -149,6 +176,9 @@ function WorkspaceTimer({
   resetToken,
   inExamMode,
   activePaperSession,
+  singleBudgetMin,
+  defaultSingleCountdown = false,
+  essaySwitchThresholdSec = 3900,
   elapsedSecRef,
   onWarnEssayPacing,
   onWarn15Min,
@@ -159,6 +189,9 @@ function WorkspaceTimer({
   resetToken: number;
   inExamMode: boolean;
   activePaperSession: { startedAt: number; durationLimitSec: number } | null;
+  singleBudgetMin: number;
+  defaultSingleCountdown?: boolean;
+  essaySwitchThresholdSec?: number;
   elapsedSecRef: MutableRefObject<number>;
   onWarnEssayPacing?: (shouldSwitchToEssay: boolean) => void;
   onWarn15Min?: (nearExpiry: boolean) => void;
@@ -166,6 +199,9 @@ function WorkspaceTimer({
 }) {
   const [displaySec, setDisplaySec] = useState<number>(initialElapsedSec);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [singleCountdown, setSingleCountdown] = useState<boolean>(
+    defaultSingleCountdown,
+  );
   const prevResetRef = useRef(resetToken);
   const expiredNotifiedRef = useRef(false);
 
@@ -198,30 +234,68 @@ function WorkspaceTimer({
 
   useEffect(() => {
     if (!inExamMode || examRemainingSec === null) return;
-    onWarnEssayPacing?.(examRemainingSec > 900 && examRemainingSec <= 3900);
+    onWarnEssayPacing?.(
+      examRemainingSec > 900 && examRemainingSec <= essaySwitchThresholdSec,
+    );
     onWarn15Min?.(examRemainingSec > 0 && examRemainingSec <= 900);
     if (examRemainingSec === 0 && !expiredNotifiedRef.current) {
       expiredNotifiedRef.current = true;
       onExpired?.();
     }
-  }, [examRemainingSec, inExamMode, onExpired, onWarn15Min, onWarnEssayPacing]);
+  }, [
+    essaySwitchThresholdSec,
+    examRemainingSec,
+    inExamMode,
+    onExpired,
+    onWarn15Min,
+    onWarnEssayPacing,
+  ]);
+
+  if (inExamMode && examRemainingSec !== null) {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
+          examRemainingSec <= 900
+            ? "border-line-strong bg-riso-coral font-bold text-riso-ink"
+            : "border-line-strong bg-riso-butter font-bold text-riso-ink",
+        )}
+      >
+        <Clock3 className="size-3" />
+        考场剩余 {formatClock(examRemainingSec)}
+      </span>
+    );
+  }
+
+  const budgetSec = singleBudgetMin * 60;
+  const singleRemaining = budgetSec - displaySec;
+  const isOverBudget = singleRemaining < 0;
 
   return (
-    <span
+    <button
+      type="button"
+      onClick={() => setSingleCountdown((v) => !v)}
+      title={
+        singleCountdown
+          ? `单题建议预算 ${singleBudgetMin} 分钟（点击切换为正计时）`
+          : `单题建议预算 ${singleBudgetMin} 分钟（点击切换为目标倒计时）`
+      }
       className={cn(
-        "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
-        inExamMode
-          ? examRemainingSec !== null && examRemainingSec <= 900
-            ? "border-line-strong bg-riso-coral font-bold text-riso-ink"
-            : "border-line-strong bg-riso-butter font-bold text-riso-ink"
-          : "border-line bg-surface-2 text-muted",
+        "inline-flex items-center gap-1 rounded-control border px-2 py-1 num transition-colors",
+        isOverBudget
+          ? "border-negative/50 bg-negative/12 font-bold text-negative"
+          : singleCountdown
+            ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+            : "border-line bg-surface-2 text-muted hover:text-ink",
       )}
     >
       <Clock3 className="size-3" />
-      {inExamMode && examRemainingSec !== null
-        ? `考场剩余 ${formatClock(examRemainingSec)}`
-        : formatClock(displaySec)}
-    </span>
+      {singleCountdown
+        ? isOverBudget
+          ? `超时 +${formatClock(-singleRemaining)}`
+          : `限时余 ${formatClock(singleRemaining)}`
+        : `${formatClock(displaySec)} / ${singleBudgetMin}分`}
+    </button>
   );
 }
 
@@ -230,6 +304,8 @@ export function SplitWorkspace({
   initialData,
   initialStage,
   initialShowDiff = false,
+  initialTargetMin = null,
+  initialImportedOutline = null,
   backHref = "/shenlun/practice",
   paperQuestionStages = {},
   personalAssets = [],
@@ -240,11 +316,14 @@ export function SplitWorkspace({
   migratedKeys?: readonly string[];
   initialStage?: "write" | "review" | "revise";
   initialShowDiff?: boolean;
+  initialTargetMin?: number | null;
+  initialImportedOutline?: SavedEssayOutlineDraft | null;
   backHref?: string;
   paperQuestionStages?: Readonly<Record<string, "submitted" | "draft" | "none">>;
   personalAssets?: readonly ShenlunEssayAssetRecord[];
   starredArsenalIds?: readonly string[];
 }) {
+  const router = useRouter();
   const ws = useShenlunWorkspace({
     questionKey: question.questionKey,
     paperId: question.paperId,
@@ -287,7 +366,11 @@ export function SplitWorkspace({
     ws.draft?.inputMedium ?? "keyboard",
   );
   const [scaffold, setScaffold] = useState<ShenlunScaffoldData>(() =>
-    hydrateInitialScaffold(ws.draft?.scaffoldJson ?? null, initialData),
+    hydrateInitialScaffold(
+      ws.draft?.scaffoldJson ?? null,
+      initialData,
+      initialImportedOutline,
+    ),
   );
   const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
   const [timerResetToken, setTimerResetToken] = useState(0);
@@ -756,6 +839,44 @@ export function SplitWorkspace({
       9000) / 60,
   );
 
+  const singleBudgetMin = useMemo(
+    () =>
+      computeSingleQuestionBudgetMin({
+        isEssay: question.isEssay,
+        isShortReview: question.isShortReview,
+        questionType: question.questionType,
+        maxScore: question.maxScore,
+        targetMinOverride: initialTargetMin,
+      }),
+    [
+      initialTargetMin,
+      question.isEssay,
+      question.isShortReview,
+      question.maxScore,
+      question.questionType,
+    ],
+  );
+
+  const paperPacing = useMemo(
+    () =>
+      computePaperPacingPlan(
+        (question.paperQuestions ?? []).map((pq) => ({
+          questionId: pq.questionId,
+          ordinal: pq.ordinal,
+          questionType: pq.questionType,
+          isShortReview: pq.isShortReview,
+          maxScore: pq.maxScore ?? null,
+        })),
+        examDurationMin,
+      ),
+    [examDurationMin, question.paperQuestions],
+  );
+
+  const pacingByQuestionId = useMemo(
+    () => new Map(paperPacing.items.map((item) => [item.questionId, item])),
+    [paperPacing.items],
+  );
+
   // 考场模式清场：隐藏考前历史批注与跨题历史划词，仅展示本次模考内新建批注
   const visibleAnnotations = useMemo(() => {
     if (!inExamMode || !ws.activePaperSession) return ws.annotations;
@@ -771,8 +892,8 @@ export function SplitWorkspace({
   const allowReveal = stage === "review" && !inExamMode && selectedAttempt !== null;
   const allowXRay = allowReveal || (peekReference && !inExamMode);
   const peekRefTabLabels = useMemo(
-    () => buildReferenceTabLabels(question.references),
-    [question.references],
+    () => buildReferenceTabLabels(question.references, question.paperId),
+    [question.paperId, question.references],
   );
   const returnToQuery =
     backHref && backHref !== "/shenlun/practice"
@@ -805,9 +926,9 @@ export function SplitWorkspace({
       data-shenlun-workspace={question.questionKey}
       className="flex h-[100dvh] min-h-[480px] flex-col overflow-hidden"
     >
-      {/* 沉浸单行合并顶栏（54px） */}
-      <header className="flex min-h-[54px] flex-wrap items-center justify-between gap-2 border-b border-line-sheet bg-canvas px-3 py-1.5 lg:px-4">
-        <div className="flex min-w-0 items-center gap-2">
+      {/* 沉浸单行合并顶栏（支持窄宽防裁切折行） */}
+      <header className="flex min-h-[54px] flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line-sheet bg-canvas px-3 py-1.5 lg:px-4">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={openMobileNav}
@@ -819,20 +940,23 @@ export function SplitWorkspace({
           </button>
           <Link
             href={backHref}
-            className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
+            className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center gap-1 px-2 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             <span className="hidden sm:inline">{backLabel}</span>
           </Link>
-          <div className="min-w-0">
-            <h1 className="truncate font-display text-sm font-bold text-ink">
-              {question.year} {question.provinceLabel} · 第 {question.ordinal} 题
-              · {question.isShortReview ? "浙江短评" : question.questionType}
+          <div className="min-w-0 flex-1">
+            <h1
+              title={`${question.year} ${question.provinceLabel} · 第 ${question.ordinal} 题 · ${question.isShortReview ? "新闻短评" : question.questionType}`}
+              className="truncate font-display text-sm font-bold text-ink"
+            >
+              {question.year} {question.provinceLabel} · Q{question.ordinal} ·{" "}
+              {question.isShortReview ? "新闻短评" : question.questionType}
             </h1>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 text-2xs">
           {!inExamMode ? (
             <Link
               href={`/shenlun/learn/${matchedLesson.slug}`}
@@ -859,13 +983,16 @@ export function SplitWorkspace({
             {tabletStacked ? "上下分屏" : "单栏"}
           </button>
 
-          {/* 计时器（独立子组件隔离每秒状态） */}
+          {/* 计时器（独立子组件隔离每秒状态；支持单题建议预算倒计时 + 整卷动态节拍提醒） */}
           <WorkspaceTimer
             initialElapsedSec={ws.draft?.elapsedSec ?? 0}
             running={stage === "write"}
             resetToken={timerResetToken}
             inExamMode={inExamMode}
             activePaperSession={ws.activePaperSession}
+            singleBudgetMin={singleBudgetMin}
+            defaultSingleCountdown={initialTargetMin !== null}
+            essaySwitchThresholdSec={paperPacing.essaySwitchRemainingSec}
             elapsedSecRef={elapsedSecRef}
             onWarnEssayPacing={setExamEssayPacingWarn}
             onWarn15Min={setExamNearExpiry}
@@ -883,6 +1010,7 @@ export function SplitWorkspace({
                     onClick={async () => {
                       await ws.finishPaperSession("abandon");
                       setConfirmAbandonExam(false);
+                      router.push(backHref || "/shenlun/practice");
                     }}
                     className="tap-compact rounded-control bg-negative px-1.5 py-0.5 text-accent-ink"
                   >
@@ -1006,7 +1134,7 @@ export function SplitWorkspace({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-4 py-1.5 text-2xs font-medium text-mark">
           <span className="inline-flex items-center gap-1.5">
             <Clock3 className="size-3.5" aria-hidden />
-            考场配速节拍提醒：距交卷已不足 65 分钟，请尽快收尾小题，务必为大作文稳留 60 分钟！
+            考场配速节拍提醒：距交卷已不足 {Math.round(paperPacing.essaySwitchRemainingSec / 60)} 分钟，请尽快收尾小题，务必为大作文稳留 {paperPacing.essayBudgetMin} 分钟！
           </span>
           {question.paperQuestions?.find((pq) => pq.questionType === "综合写作") ? (
             <Link
@@ -1068,6 +1196,11 @@ export function SplitWorkspace({
                   <span className="font-sans">
                     {pq.isShortReview ? "短评" : pq.questionType.slice(0, 2)}
                   </span>
+                  {pacingByQuestionId.get(pq.questionId) ? (
+                    <span className="opacity-75">
+                      ·{pacingByQuestionId.get(pq.questionId)!.budgetMin}m
+                    </span>
+                  ) : null}
                   {status === "submitted"
                     ? " · 已存"
                     : status === "draft"
@@ -1328,6 +1461,10 @@ export function SplitWorkspace({
               <DiagnosisReferenceViewer
                 references={question.references}
                 refTabLabels={peekRefTabLabels}
+                paperId={question.paperId}
+                wordLimitMax={question.wordLimit?.max ?? null}
+                wordLimitLabel={question.wordLimit?.label ?? null}
+                isEssay={question.isEssay}
               />
 
               {!question.isEssay && question.points.length > 0 && (
@@ -1337,9 +1474,11 @@ export function SplitWorkspace({
                   </h3>
                   <ul className="space-y-2">
                     {question.points.map((pt, idx) => {
-                      const refSupport = pt.referenceIds.length;
-                      const totalRefs = Math.max(question.references.length, refSupport);
-                      const isMulti = refSupport >= 2;
+                      const consensus = computeHonestPointConsensus(
+                        pt.referenceIds,
+                        question.references,
+                        question.paperId,
+                      );
                       return (
                       <li
                         key={pt.pointId}
@@ -1351,14 +1490,15 @@ export function SplitWorkspace({
                               {idx + 1}. {pt.label}
                             </span>
                             <span
+                              title={consensus.badgeTitle}
                               className={cn(
                                 "rounded px-1.5 py-0.5 text-2xs font-medium",
-                                isMulti
+                                consensus.isMultiSource
                                   ? "bg-mark/12 text-mark"
                                   : "bg-surface text-subtle",
                               )}
                             >
-                              {isMulti ? `多源共识 ${refSupport}/${totalRefs}` : "单源参考"}
+                              {consensus.badgeLabel}
                             </span>
                           </div>
                           {pt.materialEvidence[0]?.paragraphId && (
@@ -1476,6 +1616,20 @@ export function SplitWorkspace({
                   onOpenArsenal={() => setArsenalDrawerOpen(true)}
                 />
               )}
+              {!inExamMode &&
+                question.isEssay &&
+                initialImportedOutline &&
+                (initialImportedOutline.title || initialImportedOutline.thesis) && (
+                  <div className="rounded-control border border-positive/35 bg-positive/8 px-3 py-2 text-2xs text-ink">
+                    <strong className="text-positive">
+                      ✓ 已带入 10 分钟立意提纲（{singleBudgetMin} 分钟限时成文已启动）：
+                    </strong>
+                    <span className="text-muted">
+                      点下方「提纲脚手架」可查看或一键汇入标题《{initialImportedOutline.title || "待拟"}》与 3 条分论点。
+                    </span>
+                  </div>
+                )}
+
               {!inExamMode && question.isEssay && (
                 <YuanDongEssayPanel
                   answerText={answerText}
@@ -1625,7 +1779,7 @@ export function SplitWorkspace({
                   >
                     <div className="min-w-0">
                       <span className="font-semibold text-ink">
-                        第 {pq.ordinal} 题 · {pq.isShortReview ? "浙江短评" : pq.questionType}
+                        第 {pq.ordinal} 题 · {pq.isShortReview ? "新闻短评" : pq.questionType}
                       </span>
                       {item ? (
                         <span className="ml-2 text-2xs text-subtle num">

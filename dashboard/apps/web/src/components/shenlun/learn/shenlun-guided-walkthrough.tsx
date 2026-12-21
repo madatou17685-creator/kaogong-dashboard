@@ -26,6 +26,7 @@ import {
 import type { ShenlunInputMedium } from "@kg/db";
 import type { ShenlunGuidedExampleConfig } from "@kg/tutorial/shenlun-curriculum";
 import { GongwenGridSpecimenCard } from "@/components/shenlun/gongwen-grid-specimen-card";
+import { ShenlunGuidedSpecializedDrills } from "@/components/shenlun/learn/shenlun-guided-specialized-drills";
 import {
   AUDIT_ROLE_STYLE,
   GuidedMaterialPane,
@@ -70,6 +71,24 @@ const FORM_ZH: Record<string, string> = {
   "official-doc": "公文/应用文规范排版",
   free: "自然段落成文",
 };
+
+const TRAP_ZH: Record<string, string> = {
+  background: "背景铺垫（非采分要素）",
+  process: "过程/细节干扰（需砍掉）",
+  "out-of-scope": "超范围/无关段落",
+  duplicate: "重复表述（与已有采分点重合）",
+};
+
+function formatPointCountRange(range: readonly [number, number]): string {
+  const [min, max] = range;
+  return min === max ? `${min}` : `${min}–${max}`;
+}
+
+function formatAuditChipPreview(text: string): string {
+  const cleaned = text.trim().replace(/^[，。、；：！？\s]+|[，。、；：！？\s]+$/gu, "");
+  const display = cleaned || text.trim();
+  return display.length > 18 ? `${display.slice(0, 18)}…` : display;
+}
 
 const CLICHE_PATTERN =
   /以[^，。！？；\s]{1,8}为笔|绘就[^，。！？；\s]{0,8}画卷|谱写[^，。！？；\s]{0,8}新篇|雄关漫道真如铁|追风赶月莫停留/u;
@@ -454,6 +473,8 @@ export function ShenlunGuidedWalkthrough({
   >("idle");
   const [archiving, setArchiving] = useState(false);
   const [archivedToBank, setArchivedToBank] = useState(false);
+  const [submittedPaperChars, setSubmittedPaperChars] = useState<number>(0);
+  const [autoArchiveOnPass, setAutoArchiveOnPass] = useState(true);
 
   const [prevSlug, setPrevSlug] = useState(lessonSlug);
   if (prevSlug !== lessonSlug) {
@@ -478,6 +499,7 @@ export function ShenlunGuidedWalkthrough({
     setCompareOpen(initialCompleted);
     setCompleted(initialCompleted);
     setArchivedToBank(false);
+    setSubmittedPaperChars(0);
     setSaveState("idle");
   }
 
@@ -496,6 +518,27 @@ export function ShenlunGuidedWalkthrough({
     () => layoutShenlunText(draftText, targetMax).physicalCellCount,
     [draftText, targetMax],
   );
+  const effectiveSmallMax =
+    data.kind === "small" ? (data.wordLimit?.max ?? targetMax) : null;
+  const smallGridRedLine =
+    effectiveSmallMax && effectiveSmallMax > 0
+      ? Math.ceil(effectiveSmallMax * 1.05)
+      : null;
+  const isSmallOverRedLine =
+    data.kind === "small" &&
+    inputMedium === "keyboard" &&
+    smallGridRedLine !== null &&
+    gridCells > smallGridRedLine;
+  const effectiveSubmittedChars =
+    inputMedium === "paper"
+      ? Math.max(submittedPaperChars, charCount)
+      : charCount;
+  const totalCheckItems =
+    data.kind === "small" ? data.points.length : data.drill.checks.length;
+  const meetsCharFloor = effectiveSubmittedChars >= minPassChars;
+  const hasSelfChecked = totalCheckItems === 0 || checkedPoints.length > 0;
+  const canConfirmPass =
+    meetsCharFloor && !isSmallOverRedLine && hasSelfChecked;
 
   const gradedResult: HighlightMatchResult | null = useMemo(() => {
     if (data.kind !== "small" || !highlightGraded) return null;
@@ -529,8 +572,10 @@ export function ShenlunGuidedWalkthrough({
       wordLimitMax: data.wordLimit?.max ?? targetMax,
       wordLimitLabel: data.wordLimit?.label ?? `${targetMax}字`,
       keywords: data.drill.keywords,
+      scope: config.essayFocusSection ?? "full",
+      minPassChars,
     });
-  }, [charCount, data, draftText, gridCells, targetMax]);
+  }, [charCount, config.essayFocusSection, data, draftText, gridCells, minPassChars, targetMax]);
 
   const essayDiagnosis = useMemo(() => {
     if (data.kind !== "essay" || charCount < 40) return null;
@@ -546,8 +591,10 @@ export function ShenlunGuidedWalkthrough({
       genre: data.drill.genre,
       province: data.drill.province,
       paperId: data.paperId,
+      scope: config.essayFocusSection ?? "full",
+      minPassChars,
     });
-  }, [charCount, data, draftText]);
+  }, [charCount, config.essayFocusSection, data, draftText, minPassChars]);
 
   const essayOutlineLiveCheck = useMemo(() => {
     if (data.kind !== "essay") return null;
@@ -688,14 +735,16 @@ export function ShenlunGuidedWalkthrough({
   );
 
   const handleSubmitGuided = (paperEstimatedChars?: number) => {
-    const effectiveChars =
-      inputMedium === "paper"
-        ? Math.max(paperEstimatedChars ?? 0, charCount)
-        : charCount;
-    if (effectiveChars < minPassChars && inputMedium === "keyboard") {
-      setCompareOpen(true);
-      return;
+    if (inputMedium === "paper" && typeof paperEstimatedChars === "number") {
+      setSubmittedPaperChars(Math.max(0, Math.round(paperEstimatedChars)));
     }
+    persistDraft(draftText, checkedPoints);
+    // 先解锁三层反馈与自检门禁，不跳过自查/控格红线直接标记过关
+    setCompareOpen(true);
+  };
+
+  const handleConfirmGuidedPass = () => {
+    if (!canConfirmPass) return;
     persistDraft(draftText, checkedPoints);
     void fetch("/api/learning", {
       method: "POST",
@@ -706,19 +755,22 @@ export function ShenlunGuidedWalkthrough({
         questionId: `guided:${lessonSlug}`,
         lessonId: lessonSlug,
         source: "lesson",
-        choice: `guided-done:${effectiveChars}chars`,
+        choice: `guided-done:${effectiveSubmittedChars}chars`,
         correct: true,
       }),
     }).catch(() => {});
+    if (autoArchiveOnPass && !archivedToBank && effectiveSubmittedChars >= 20) {
+      void handleArchiveToReviewCenter(effectiveSubmittedChars);
+    }
     setCompleted(true);
-    setCompareOpen(true);
     onCompleted();
   };
 
-  const handleArchiveToReviewCenter = async () => {
+  const handleArchiveToReviewCenter = async (overrideChars?: number) => {
     if (archiving) return;
     setArchiving(true);
     try {
+      const finalChars = overrideChars ?? Math.max(charCount, submittedPaperChars);
       const res = await fetch("/api/shenlun", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -729,8 +781,8 @@ export function ShenlunGuidedWalkthrough({
           mode: "initial",
           inputMedium,
           answerText: draftText,
-          charCount,
-          gridCells,
+          charCount: finalChars,
+          gridCells: inputMedium === "paper" && charCount === 0 ? finalChars : gridCells,
           elapsedSec: 0,
         }),
       });
@@ -787,7 +839,7 @@ export function ShenlunGuidedWalkthrough({
   const activeReference =
     data.references[refIdx % Math.max(1, data.references.length)];
 
-  const canPassNow = inputMedium === "paper" || charCount >= minPassChars;
+  const canPassNow = meetsCharFloor && !isSmallOverRedLine;
 
   return (
     <div
@@ -967,7 +1019,10 @@ export function ShenlunGuidedWalkthrough({
                   第 1 步 · 先自己审题定边界
                 </span>
                 <h3 className="font-display text-base font-bold text-ink">
-                  看左侧全新真题题干，用一句话写清作答对象与特殊硬约束
+                  看
+                  <span className="hidden @[800px]/guided:inline">左侧</span>
+                  <span className="@[800px]/guided:hidden">上方</span>
+                  全新真题题干，用一句话写清作答对象与特殊硬约束
                 </h3>
               </div>
 
@@ -1062,8 +1117,7 @@ export function ShenlunGuidedWalkthrough({
                           data.model.audit.expected.answerForm}
                       </p>
                       <p className="num text-2xs text-mark">
-                        约 {data.model.audit.expected.pointCountRange[0]}–
-                        {data.model.audit.expected.pointCountRange[1]} 个采分点
+                        约 {formatPointCountRange(data.model.audit.expected.pointCountRange)} 个采分点
                       </p>
                     </div>
                   </div>
@@ -1072,6 +1126,7 @@ export function ShenlunGuidedWalkthrough({
                       <button
                         key={idx}
                         type="button"
+                        title={ch.text}
                         onClick={() => setActiveChunkIdx(idx)}
                         className={cn(
                           "rounded-full border px-2 py-0.5 text-2xs",
@@ -1080,7 +1135,8 @@ export function ShenlunGuidedWalkthrough({
                             : "border-line bg-surface-2 text-muted",
                         )}
                       >
-                        {AUDIT_ROLE_STYLE[ch.role].label}：{ch.text.slice(0, 12)}
+                        {AUDIT_ROLE_STYLE[ch.role].label}：
+                        {formatAuditChipPreview(ch.text)}
                       </button>
                     ))}
                   </div>
@@ -1108,7 +1164,10 @@ export function ShenlunGuidedWalkthrough({
                     第 2 步 · 纯白原文自由划线找点
                   </span>
                   <h3 className="font-display text-base font-bold text-ink">
-                    在左侧干净原文上拖选采分句，写稿前先练“眼力”
+                    在
+                    <span className="hidden @[800px]/guided:inline">左侧</span>
+                    <span className="@[800px]/guided:hidden">上方</span>
+                    干净原文上拖选采分句，写稿前先练“眼力”
                   </h3>
                 </div>
                 <button
@@ -1127,13 +1186,15 @@ export function ShenlunGuidedWalkthrough({
                   <div className="rounded-control border border-line bg-surface-2/60 p-3 text-xs leading-6 text-muted">
                     <p className="flex items-center gap-1.5 font-bold text-ink">
                       <Highlighter className="size-3.5 text-mark" aria-hidden />
-                      已划出 {userHighlights.length} 处线索（左栏拖选文字即自动加入）
+                      已划出 {userHighlights.length} 处线索（在
+                      <span className="hidden @[800px]/guided:inline">左栏</span>
+                      <span className="@[800px]/guided:hidden">上方材料中</span>
+                      拖选文字即自动加入）
                     </p>
                     <p className="mt-0.5 text-2xs">
-                      建议围绕本题作答对象划出{" "}
-                      {data.model.audit.expected.pointCountRange[0]}–
-                      {data.model.audit.expected.pointCountRange[1]}{" "}
-                      处硬事实/做法/痛点句，跳过人物故事与背景铺垫。
+                      建议围绕本题作答对象划出约{" "}
+                      {formatPointCountRange(data.model.audit.expected.pointCountRange)}{" "}
+                      个核心采分点对应的硬事实/做法/痛点句，跳过人物故事与背景铺垫。
                     </p>
                   </div>
 
@@ -1163,7 +1224,10 @@ export function ShenlunGuidedWalkthrough({
                     </ul>
                   ) : (
                     <div className="rounded-control border border-dashed border-line-strong/50 bg-surface p-5 text-center text-xs text-muted">
-                      还没有划线：请在左栏给定资料中用鼠标拖选你认为的采分句。
+                      还没有划线：请在
+                      <span className="hidden @[800px]/guided:inline">左栏</span>
+                      <span className="@[800px]/guided:hidden">上方</span>
+                      给定资料中用鼠标拖选你认为的采分句。
                     </div>
                   )}
 
@@ -1189,20 +1253,19 @@ export function ShenlunGuidedWalkthrough({
                 </div>
               ) : gradedResult ? (
                 <div data-highlight-report className="space-y-3.5">
-                  {/* 找点战报总览 */}
+                  {/* 找点战报总览（按独立采分点口径聚合，与审题预判点位数一致） */}
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
                     <div className="rounded-control border border-positive/40 bg-positive/10 p-2.5">
                       <p className="num font-mono text-lg font-bold text-positive">
-                        {gradedResult.hitPointCandidates.length}/
-                        {gradedResult.totalPoints}
+                        {gradedResult.hitPointCount}/{gradedResult.totalPoints}
                       </p>
                       <p className="text-2xs text-ink">
-                        ✓ 精准抓中 ({gradedResult.hitRate}%)
+                        ✓ 命中采分点 ({gradedResult.hitRate}%)
                       </p>
                     </div>
                     <div className="rounded-control border border-warning/40 bg-riso-butter/40 p-2.5">
                       <p className="num font-mono text-lg font-bold text-warning">
-                        {gradedResult.missedPointCandidates.length}
+                        {gradedResult.missedPointCount}
                       </p>
                       <p className="text-2xs text-ink">⚠ 漏掉采分点</p>
                     </div>
@@ -1214,11 +1277,14 @@ export function ShenlunGuidedWalkthrough({
                     </div>
                   </div>
 
-                  {/* 漏掉的采分点 */}
+                  {/* 漏掉的采分点（每漏 1 个独立采分点仅提示 1 条核心代表句，不再对已命中点重复报漏） */}
                   {gradedResult.missedPointCandidates.length > 0 ? (
                     <div className="space-y-1.5 rounded-control border border-warning/40 bg-riso-butter/20 p-3 text-xs">
                       <p className="font-bold text-ink">
-                        ⚠ 漏掉的核心采分句（点击立刻在左栏原文定位）：
+                        ⚠ 漏掉的核心采分点（点击立刻在
+                        <span className="hidden @[800px]/guided:inline">左栏</span>
+                        <span className="@[800px]/guided:hidden">上方</span>
+                        原文定位）：
                       </p>
                       <div className="space-y-1.5">
                         {gradedResult.missedPointCandidates.map((c) => (
@@ -1241,6 +1307,52 @@ export function ShenlunGuidedWalkthrough({
                         ))}
                       </div>
                     </div>
+                  ) : (
+                    <div className="rounded-control border border-positive/35 bg-positive/8 px-3 py-2 text-xs font-semibold text-positive">
+                      ✓ 全部 {gradedResult.totalPoints} 个独立采分点均已命中，无整点遗漏！
+                    </div>
+                  )}
+
+                  {/* 已命中采分点的同点补充线索（可折叠） */}
+                  {gradedResult.pointGroups.some(
+                    (g) => g.hit && g.otherCandidates.length > 0,
+                  ) ? (
+                    <details className="rounded-control border border-line bg-surface-2/50 p-2.5 text-xs">
+                      <summary className="cursor-pointer select-none text-2xs font-semibold text-muted hover:text-ink">
+                        查看已命中采分点的其余同点原文表述（可选复核，不计漏点）
+                      </summary>
+                      <div className="mt-2 space-y-1.5">
+                        {gradedResult.pointGroups
+                          .filter((g) => g.hit && g.otherCandidates.length > 0)
+                          .map((g) => (
+                            <div
+                              key={g.pointId}
+                              className="rounded-control border border-line bg-surface p-2 text-2xs"
+                            >
+                              <p className="font-semibold text-positive">
+                                ✓ 已命中：{g.primaryCandidate.note}
+                              </p>
+                              <div className="mt-1 space-y-1">
+                                {g.otherCandidates.map((sib) => (
+                                  <button
+                                    key={sib.candidateId}
+                                    type="button"
+                                    onClick={() =>
+                                      locateCandidate(
+                                        sib.candidateId,
+                                        sib.materialId,
+                                      )
+                                    }
+                                    className="block w-full text-left text-muted hover:text-ink"
+                                  >
+                                    • 同点佐证：「{sib.quote}」
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </details>
                   ) : null}
 
                   {/* 误划的陷阱 */}
@@ -1263,7 +1375,8 @@ export function ShenlunGuidedWalkthrough({
                               「{c.quote}」
                             </p>
                             <p className="mt-0.5 text-2xs text-negative">
-                              陷阱原因：{c.trap ?? c.note}
+                              陷阱类型：{c.trap ? (TRAP_ZH[c.trap] ?? c.trap) : "干扰项"}
+                              {c.note ? ` · ${c.note}` : ""}
                             </p>
                           </button>
                         ))}
@@ -1303,7 +1416,10 @@ export function ShenlunGuidedWalkthrough({
             <div className="space-y-4">
               <div className="space-y-1">
                 <span className="inline-block rounded-full border border-line-strong/30 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-                  第 1 步 · 先列立意与 3 条分论点（左栏可随手划线存素材）
+                  第 1 步 · 先列立意与 3 条分论点（
+                  <span className="hidden @[800px]/guided:inline">左栏</span>
+                  <span className="@[800px]/guided:hidden">上方材料</span>
+                  可随手划线存素材）
                 </span>
                 <h3 className="font-display text-base font-bold text-ink">
                   动笔前 3 分钟锁死主题词与骨架，防跑题、防交叉
@@ -1458,24 +1574,42 @@ export function ShenlunGuidedWalkthrough({
                 </button>
               </div>
 
-              {/* 过关门槛说明（大作文支持核心段达标过关 + 自由续写全篇） */}
+              {/* 过关门槛说明（需满足篇幅 + 控格红线 + 自检打钩，防止水字或超格直通） */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-mark/30 bg-mark/6 px-3 py-2 text-2xs text-ink">
                 <span>
                   {data.kind === "essay"
-                    ? `过关门槛：写满 ≥${minPassChars} 字完成本讲核心模块即可标为「已过关」；同一张 ${targetMax} 字 25 格作答纸支持继续写完完整大作文。`
-                    : `过关门槛：电脑成稿写满 ≥${minPassChars} 字（或切换「纸笔手写」提交估算字数）即解锁完整对照并标为「已过关」。`}
+                    ? `过关门槛：写满 ≥${minPassChars} 字（纸笔模式据实填写估算字数）并完成自查打钩后可标记「已过关」；同一张 ${targetMax} 字格纸支持续写全篇。`
+                    : `过关门槛：成稿 ≥${minPassChars} 字（纸笔模式按估算字数校验）、物理占格不超 ${smallGridRedLine ?? targetMax} 格红线，并完成下方逐点自查后标记「已过关」。`}
                 </span>
                 <span className="num font-mono font-bold text-mark">
-                  当前 {charCount} 字
+                  当前 {charCount} 字 · {gridCells} 格
                 </span>
               </div>
 
-              {/* 病文诊改原文块（第 15 讲专用） */}
-              {config.flawedDraftForRevision ? (
+              {/* 专项互动实操台（第 02 讲四刀压字 / 第 05 讲问题↔对策核销 / 第 09 讲盲判公文 5 档） */}
+              {config.drillMode && config.drillMode !== "standard" ? (
+                <ShenlunGuidedSpecializedDrills
+                  lessonSlug={lessonSlug}
+                  config={config}
+                  currentChars={charCount}
+                  currentCells={gridCells}
+                  targetMax={targetMax}
+                  userHighlights={userHighlights}
+                  onLoadIntoEditor={(snippet, mode = "replace") =>
+                    editorRef.current?.insertAtCursor(snippet, mode)
+                  }
+                />
+              ) : null}
+
+              {/* 病文诊改原文块（第 15 讲等标准诊改课使用；02/09 讲已由上方专项实操台承载） */}
+              {config.flawedDraftForRevision &&
+              config.drillMode !== "compression" &&
+              config.drillMode !== "gongwen-tier" ? (
                 <div className="space-y-1.5 rounded-control border border-negative/35 bg-negative/5 p-3 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-negative">
-                      待诊改病段原稿（先找空话/无材料病根，再在下方重写升格）
+                      {config.flawedDraftLabel ??
+                        "待诊改病段原稿（先找空话/无材料病根，再在下方重写升格）"}
                     </span>
                     <button
                       type="button"
@@ -1500,7 +1634,7 @@ export function ShenlunGuidedWalkthrough({
               {userHighlights.length > 0 ? (
                 <details className="rounded-control border border-line bg-surface-2/50 p-2.5 text-xs">
                   <summary className="cursor-pointer select-none text-2xs font-bold text-mark">
-                    我在左栏划出的 {userHighlights.length} 条原文线索（点击可直接插入编辑框）
+                    我在原文划出的 {userHighlights.length} 条线索（点击可直接插入编辑框）
                   </summary>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {userHighlights.map((h) => (
@@ -1560,7 +1694,7 @@ export function ShenlunGuidedWalkthrough({
                     </ol>
                   </details>
 
-                  {config.gongwenTierId ? (
+                  {config.gongwenTierId && config.drillMode !== "gongwen-tier" ? (
                     <details className="rounded-control border border-mark/30 bg-surface-2/40 p-2.5 text-xs">
                       <summary className="cursor-pointer select-none text-2xs font-bold text-mark">
                         展开速查：本题对应公文 25 格占格骨架
@@ -1586,11 +1720,9 @@ export function ShenlunGuidedWalkthrough({
                 wordLimitLabel={data.wordLimit?.label ?? `${targetMax}字`}
                 placeholder={config.writePlaceholder}
                 submitLabel={
-                  canPassNow
-                    ? completed
-                      ? "更新作答并查看三层反馈"
-                      : "提交并解锁三层反馈（标记过关）"
-                    : `再写 ${Math.max(1, minPassChars - charCount)} 字解锁过关（可先看对照）`
+                  compareOpen
+                    ? "刷新对照与三层反馈"
+                    : "提交成稿 · 解锁三层反馈与自查"
                 }
                 submitting={false}
                 saveState={saveState}
@@ -1610,10 +1742,17 @@ export function ShenlunGuidedWalkthrough({
                     <p className="font-display text-sm font-bold text-ink">
                       三层零成本闭环反馈（实时体检 → 同屏自查 → 外部 AI 精批）
                     </p>
-                    {!completed && !canPassNow ? (
+                    {completed ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2.5 py-0.5 text-2xs font-bold text-positive">
+                        <CheckCircle2 className="size-3.5" />
+                        本讲带练已过关
+                      </span>
+                    ) : !canPassNow ? (
                       <span className="inline-flex items-center gap-1 text-2xs font-medium text-warning">
                         <AlertTriangle className="size-3.5" />
-                        尚差 {minPassChars - charCount} 字达标过关
+                        {isSmallOverRedLine
+                          ? `占格超红线（${gridCells}/${smallGridRedLine} 格），请先压字后再过关`
+                          : `尚差 ${Math.max(1, minPassChars - effectiveSubmittedChars)} 字达标过关`}
                       </span>
                     ) : null}
                   </div>
@@ -1834,39 +1973,118 @@ export function ShenlunGuidedWalkthrough({
                     />
                   ) : null}
 
-                  {/* 沉淀进精修复盘 & 去 Tab 3 真题实战 */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/70 p-3 text-xs">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {archivedToBank ? (
-                        <Link
-                          href={`/shenlun/q/${data.paperId}/${data.questionId}`}
-                          className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-3 py-1 font-bold text-riso-ink"
-                        >
-                          <CheckCircle2 className="size-3.5" />
-                          已沉淀至精修复盘 · 去写红笔二稿 →
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled={archiving || charCount < 20}
-                          onClick={() => void handleArchiveToReviewCenter()}
-                          className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink disabled:opacity-40"
-                        >
-                          {archiving
-                            ? "沉淀中…"
-                            : "沉淀成稿至精修复盘（开启二稿 Diff）"}
-                        </button>
-                      )}
+                  {/* 过关验收门禁卡 & 沉淀精修复盘 & 去 Tab 3 真题实战 */}
+                  <div
+                    data-guided-pass-gate
+                    className="space-y-3 rounded-control border-2 border-line-strong bg-surface-2/75 p-3.5 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-bold text-ink">
+                        过关验收门禁（完成自查后手动确认，杜绝水字与超格直通）
+                      </p>
+                      <span className="text-2xs text-subtle">
+                        {completed ? "已通过验收" : "3 项全绿即可标记过关"}
+                      </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={onGoToBank}
-                      className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-1.5 font-bold text-riso-ink hover:bg-riso-coral"
-                    >
-                      进入 3 · 脱手真题实战
-                      <ArrowRight className="size-3.5" />
-                    </button>
+                    <ul className="grid gap-1.5 text-2xs sm:grid-cols-3">
+                      <li
+                        className={cn(
+                          "rounded-control border px-2.5 py-1.5 font-medium",
+                          meetsCharFloor
+                            ? "border-positive/40 bg-positive/10 text-positive"
+                            : "border-warning/40 bg-warning/10 text-warning",
+                        )}
+                      >
+                        {meetsCharFloor ? "✓" : "⚠"} 篇幅达标：
+                        {effectiveSubmittedChars}/{minPassChars} 字
+                        {inputMedium === "paper" ? "（纸笔估算）" : ""}
+                      </li>
+                      <li
+                        className={cn(
+                          "rounded-control border px-2.5 py-1.5 font-medium",
+                          !isSmallOverRedLine
+                            ? "border-positive/40 bg-positive/10 text-positive"
+                            : "border-negative/40 bg-negative/10 text-negative",
+                        )}
+                      >
+                        {!isSmallOverRedLine ? "✓" : "✗"}{" "}
+                        {data.kind === "small"
+                          ? `控格红线：${gridCells}/${smallGridRedLine ?? targetMax} 格`
+                          : "篇幅模式：核心段/全篇自由"}
+                      </li>
+                      <li
+                        className={cn(
+                          "rounded-control border px-2.5 py-1.5 font-medium",
+                          hasSelfChecked
+                            ? "border-positive/40 bg-positive/10 text-positive"
+                            : "border-warning/40 bg-warning/10 text-warning",
+                        )}
+                      >
+                        {hasSelfChecked ? "✓" : "⚠"} 自查清单：已勾{" "}
+                        {checkedPoints.length}/{totalCheckItems} 条
+                      </li>
+                    </ul>
+
+                    {!completed ? (
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">
+                        <label className="inline-flex cursor-pointer items-center gap-1.5 text-2xs text-muted">
+                          <input
+                            type="checkbox"
+                            checked={autoArchiveOnPass}
+                            onChange={(e) =>
+                              setAutoArchiveOnPass(e.target.checked)
+                            }
+                            className="size-3.5 accent-positive"
+                          />
+                          过关时同步沉淀成稿至精修复盘（支持写红笔二稿）
+                        </label>
+                        <button
+                          type="button"
+                          data-confirm-guided-pass-btn
+                          disabled={!canConfirmPass}
+                          onClick={handleConfirmGuidedPass}
+                          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-positive px-4 py-1.5 text-xs font-bold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <CheckCircle2 className="size-3.5" />
+                          确认自查无误 · 标记本讲过关
+                        </button>
+                      </div>
+                    ) : null}
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {archivedToBank ? (
+                          <Link
+                            href={`/shenlun/q/${data.paperId}/${data.questionId}`}
+                            className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-3 py-1 font-bold text-riso-ink"
+                          >
+                            <CheckCircle2 className="size-3.5" />
+                            已沉淀至精修复盘 · 去写红笔二稿 →
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={archiving || effectiveSubmittedChars < 20}
+                            onClick={() => void handleArchiveToReviewCenter()}
+                            className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink disabled:opacity-40"
+                          >
+                            {archiving
+                              ? "沉淀中…"
+                              : "手动沉淀成稿至精修复盘（开启二稿 Diff）"}
+                          </button>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={onGoToBank}
+                        className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-1.5 font-bold text-riso-ink hover:bg-riso-coral"
+                      >
+                        进入 3 · 脱手真题实战
+                        <ArrowRight className="size-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ) : null}

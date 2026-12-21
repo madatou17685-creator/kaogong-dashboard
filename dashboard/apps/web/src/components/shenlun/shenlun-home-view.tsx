@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Circle,
   CircleDot,
+  Clock,
   Grid3X3,
   Layers,
   Sparkles,
@@ -16,16 +17,19 @@ import {
 import type { LessonStatus, ShenlunOverviewSnapshot } from "@kg/db";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import type {
-  ShenlunExamBlueprint,
   ShenlunTrack,
   ShenlunTrackId,
 } from "@kg/tutorial/shenlun-curriculum";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { Progress } from "@/components/ui/progress";
+import {
+  pickRecommendedNextShenlunLesson,
+  type ShenlunErrorCauseProfileEntry,
+} from "@/lib/shenlun-review-helpers";
 import { shenlunPaperProvinceDisplay } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 
-type HomeViewMode = "tracks" | "unmastered" | "pending-bank" | "high-freq";
+type HomeViewMode = "tracks" | "unmastered" | "pending-bank" | "bookmarked";
 
 export interface ShenlunHomeLessonRow {
   slug: string;
@@ -35,6 +39,7 @@ export interface ShenlunHomeLessonRow {
   title: string;
   subtitle: string;
   mantra: string;
+  durationMin: number;
   status: LessonStatus;
   bookmarked: boolean;
   guidedDone: boolean;
@@ -44,12 +49,6 @@ export interface ShenlunHomeLessonRow {
   practiceKeys: readonly string[];
   priority: "core" | "high-freq" | "extended";
 }
-
-const BLUEPRINT_LABEL: Record<ShenlunExamBlueprint, string> = {
-  "jiangsu-a": "江苏 A 类",
-  "zhejiang-a": "浙江 A 类",
-  guangdong: "广东省考",
-};
 
 function questionHref(
   paperId: string,
@@ -94,25 +93,18 @@ export function ShenlunHomeView({
   overview,
   tracks,
   lessonRows,
-  lastLessonId = null,
-  activeBlueprintId = null,
+  errorProfile = [],
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
   tracks: readonly ShenlunTrack[];
   lessonRows: readonly ShenlunHomeLessonRow[];
-  lastLessonId?: string | null;
-  activeBlueprintId?: ShenlunExamBlueprint | null;
+  errorProfile?: readonly ShenlunErrorCauseProfileEntry[];
 }) {
   const [selectedTrack, setSelectedTrack] = useState<ShenlunTrackId | "all">(
     "all",
   );
   const [viewMode, setViewMode] = useState<HomeViewMode>("tracks");
-
-  const rowBySlug = useMemo(
-    () => new Map(lessonRows.map((r) => [r.slug, r])),
-    [lessonRows],
-  );
 
   const stats = useMemo(() => {
     const mastered = lessonRows.filter((r) => r.status === "mastered").length;
@@ -145,18 +137,11 @@ export function ShenlunHomeView({
     return map;
   }, [manifest.questions]);
 
-  const nextLessonRow = useMemo(() => {
-    if (
-      lastLessonId &&
-      rowBySlug.has(lastLessonId) &&
-      rowBySlug.get(lastLessonId)!.status !== "mastered"
-    ) {
-      return rowBySlug.get(lastLessonId)!;
-    }
-    return (
-      lessonRows.find((r) => r.status !== "mastered") ?? lessonRows[0]!
-    );
-  }, [lastLessonId, lessonRows, rowBySlug]);
+  const nextRecommendation = useMemo(
+    () => pickRecommendedNextShenlunLesson(lessonRows, errorProfile),
+    [errorProfile, lessonRows],
+  );
+  const nextLessonRow = nextRecommendation.lesson;
 
   const primaryFocus = useMemo(() => {
     const reviewing = manifest.questions
@@ -233,20 +218,27 @@ export function ShenlunHomeView({
     if (stats.mastered < lessonRows.length && nextLessonRow) {
       const track = tracks.find((t) => t.id === nextLessonRow.trackId);
       const goPractice = nextLessonRow.status === "methods_read";
+      const isErrorDriven =
+        nextRecommendation.reason === "error-cause" &&
+        nextRecommendation.errorCauseLabel;
       return {
-        badge: `${track?.ordinal ?? "题型教程"} · 第 ${nextLessonRow.code} 讲`,
+        badge: isErrorDriven
+          ? `错因补漏 · 第 ${nextLessonRow.code} 讲`
+          : `${track?.ordinal ?? "题型教程"} · 第 ${nextLessonRow.code} 讲`,
         title: nextLessonRow.title,
-        detail: nextLessonRow.mantra,
+        detail: isErrorDriven
+          ? `你在复盘中标记了 ${nextRecommendation.errorCauseCount} 次「${nextRecommendation.errorCauseScope} · ${nextRecommendation.errorCauseLabel}」，优先补透本讲再刷题提分最快。`
+          : nextLessonRow.mantra,
         href: goPractice
           ? `/shenlun/learn/${nextLessonRow.slug}?tab=practice`
           : `/shenlun/learn/${nextLessonRow.slug}`,
-        cta: goPractice ? "进入完整例题带练" : "开始本讲先学后练",
+        cta: goPractice ? "进入主动带练" : "开始本讲先学后练",
       };
     }
 
     return {
       badge: "全课过关 · 考场冲刺",
-      title: "挑一套完整真卷做 150 分钟考场限时模考",
+      title: "挑一套完整真卷做 150 / 180 分钟考场限时模考",
       detail:
         "15 讲题型精学已全部过关，进入真题考场检验整卷配速与红笔二稿提分闭环。",
       href: "/shenlun/practice?view=papers",
@@ -256,6 +248,10 @@ export function ShenlunHomeView({
     lessonRows.length,
     manifest.questions,
     nextLessonRow,
+    nextRecommendation.errorCauseCount,
+    nextRecommendation.errorCauseLabel,
+    nextRecommendation.errorCauseScope,
+    nextRecommendation.reason,
     overview.questions,
     stats.mastered,
     tracks,
@@ -281,12 +277,8 @@ export function ShenlunHomeView({
     if (viewMode === "pending-bank") {
       return scopedRows.filter((r) => r.bankDone < r.bankTotal);
     }
-    if (viewMode === "high-freq") {
-      return [...scopedRows].sort((a, b) => {
-        const rank = (p: typeof a.priority) =>
-          p === "high-freq" ? 0 : p === "core" ? 1 : 2;
-        return rank(a.priority) - rank(b.priority) || a.order - b.order;
-      });
+    if (viewMode === "bookmarked") {
+      return scopedRows.filter((r) => r.bookmarked);
     }
     return scopedRows;
   }, [scopedRows, viewMode]);
@@ -307,11 +299,7 @@ export function ShenlunHomeView({
       eyebrow="学习 / 申论工坊"
       title="申论题型精学工作台"
       description="按题型分为 6 篇 15 讲：每讲先跟看真题双栏拆解，再换一道新真题亲手划线与成稿，最后进入 61 道真题考场实战。"
-      catalog={
-        activeBlueprintId
-          ? `主考：${BLUEPRINT_LABEL[activeBlueprintId]} · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道江浙粤真题`
-          : `6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道江浙粤真题`
-      }
+      catalog={`通用全题型模式 · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道全真题`}
     >
       {/* 1. 今日主焦点卡 */}
       <section className="riso-card-active p-5 sm:p-6">
@@ -398,7 +386,7 @@ export function ShenlunHomeView({
           <p className="text-2xs text-muted group-hover:text-ink">
             {stats.guidedDrafting > 0
               ? `另有 ${stats.guidedDrafting} 题留有带练草稿`
-              : "4 步手把手带写 · 写完即过关"}
+              : "3 步主动带练（大作文 2 步）· 控格自查过关"}
           </p>
         </Link>
 
@@ -416,7 +404,7 @@ export function ShenlunHomeView({
             </span>
           </div>
           <p className="text-2xs text-muted group-hover:text-ink">
-            江苏 A · 浙江 A · 广东全量双栏实战
+            全题型标准 25 格双栏实战 · 支持 150/180 分套卷
           </p>
         </Link>
 
@@ -551,10 +539,8 @@ export function ShenlunHomeView({
                 `待补配套真题 (${scopedRows.filter((r) => r.bankDone < r.bankTotal).length})`,
               ],
               [
-                "high-freq",
-                activeBlueprintId
-                  ? `${BLUEPRINT_LABEL[activeBlueprintId]}高频优先`
-                  : "高频核心优先",
+                "bookmarked",
+                `已收藏课节 (${scopedRows.filter((r) => r.bookmarked).length})`,
               ],
             ] as const
           ).map(([id, label]) => (
@@ -577,12 +563,10 @@ export function ShenlunHomeView({
         </div>
 
         <Link
-          href="/settings"
+          href="/shenlun/practice?view=papers"
           className="text-2xs font-medium text-subtle hover:text-ink"
         >
-          {activeBlueprintId
-            ? `考区蓝图：${BLUEPRINT_LABEL[activeBlueprintId]} · 切换`
-            : "前往设置切换主考省份 →"}
+          全真考场支持 150 / 180 分钟模考 →
         </Link>
       </div>
 
@@ -655,16 +639,9 @@ export function ShenlunHomeView({
                               </span>
                               {isNext ? (
                                 <span className="rounded-full bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
-                                  下一步
-                                </span>
-                              ) : null}
-                              {row.priority === "high-freq" ? (
-                                <span className="rounded-full border border-mark/40 bg-mark/10 px-2 py-0.5 text-2xs font-semibold text-mark">
-                                  本省高频
-                                </span>
-                              ) : row.priority === "extended" ? (
-                                <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
-                                  拓展
+                                  {nextRecommendation.reason === "error-cause"
+                                    ? "错因优先补漏"
+                                    : "下一步"}
                                 </span>
                               ) : null}
                               {row.bookmarked ? (
@@ -680,6 +657,10 @@ export function ShenlunHomeView({
                           </div>
 
                           <div className="flex shrink-0 items-center gap-3 font-mono text-2xs num text-subtle">
+                            <span className="inline-flex items-center gap-1 text-subtle">
+                              <Clock className="size-3" aria-hidden />
+                              约 {row.durationMin} 分钟
+                            </span>
                             <span
                               className={cn(
                                 row.guidedDone
@@ -736,15 +717,10 @@ export function ShenlunHomeView({
                       <span className="text-sm font-bold text-ink">
                         {row.title}
                       </span>
-                      {row.priority === "high-freq" ? (
-                        <span className="rounded-full border border-mark/40 bg-mark/10 px-2 py-0.5 text-2xs font-semibold text-mark">
-                          本省高频
-                        </span>
-                      ) : row.priority === "extended" ? (
-                        <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-subtle">
-                          拓展
-                        </span>
-                      ) : null}
+                      <span className="num inline-flex items-center gap-1 font-mono text-2xs text-subtle">
+                        <Clock className="size-3" aria-hidden />
+                        约 {row.durationMin} 分钟
+                      </span>
                     </div>
                     <p className="text-2xs text-subtle">
                       {track?.ordinal} · {track?.title} · {row.subtitle}

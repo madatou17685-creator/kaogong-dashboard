@@ -64,7 +64,7 @@ export const SHENLUN_TRACKS: readonly ShenlunTrack[] = [
     ordinal: "篇 05",
     shortLabel: "公文应用文",
     title: "公文与应用文写作",
-    subtitle: "5 档 25 格视觉格式 · 简讯方案与广东局部汇报 · 浙江新闻短评与微评论",
+    subtitle: "5 档 25 格视觉格式 · 简讯方案与局部调研汇报 · 新闻短评与微评论",
     practiceTypeFilter: "公文写作",
     cheatsheetTabId: "gongwen-format",
   },

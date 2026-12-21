@@ -1,9 +1,11 @@
 import { pickReferenceBlock } from "../helpers.ts";
 import type { ShenlunLesson } from "../types.ts";
 
+const ALL_PROVINCES = ["jiangsu-a", "zhejiang-a", "guangdong"] as const;
+
 /**
  * 篇 03 · 提出对策题（05）
- * 合并原第 07/08 讲，匹配题库 4 道提出对策 + 2 道广东问题对策公文，实现零冲突全流程精学
+ * 全流程精学：1 示范 + 1 连连看带练 + 2 纯提出对策独立实战（零公文混装、零跨讲复用）
  */
 export const P3_COUNTERMEASURE_LESSONS: readonly ShenlunLesson[] = [
   {
@@ -24,24 +26,16 @@ export const P3_COUNTERMEASURE_LESSONS: readonly ShenlunLesson[] = [
         "③ 无现成抓手时围点打援反推",
         "④ 1:2 篇幅配比 + 问题对策连连看",
       ],
-      redLine: "把问题抄成半页纸、漏抄材料里的现成具体抓手，或写“加强重视/加大力度”空洞口号与越权对策。",
+      redLine: "把问题抄成半页纸（超过 45% 篇幅）、漏抄材料现成抓手，或写“加强重视/完善机制”空洞口号与越权对策。",
     },
     workedExamples: [
       {
         questionKey: "guangdong-shishi-2026/q2",
         kind: "small",
-        label: "例 1 · 零碳园区问题与对策（300字 · 广东）",
+        label: "例 1 · 零碳园区问题与对策（300字）",
         provinceHint: "guangdong",
         focusNote:
           "重点看「集中写（问题:对策=1:2）」与「按板块逐条问题+对策配对」两套高分骨架，300 格零漏点核销。",
-      },
-      {
-        questionKey: "guangdong-shishi-2025/q2",
-        kind: "small",
-        label: "例 2 · 圆桌发言归并与围点打援（300字 · 广东）",
-        provinceHint: "guangdong",
-        focusNote:
-          "6 位与会者发言如何跨人物合并同类项、直接摘抄“科技特派员/容错机制”等硬抓手，杜绝按人名流水账。",
       },
     ],
     referenceBlocks: [
@@ -72,24 +66,21 @@ export const P3_COUNTERMEASURE_LESSONS: readonly ShenlunLesson[] = [
     guidedExample: {
       questionKey: "guangdong-xianzhen-2026/q2",
       kind: "small",
+      drillMode: "countermeasure-match",
       focusNote:
-        "换题实战「2026 广东县镇 Q2 · S 市古树名木保护的问题与对策建议」：在纯白材料上同时划出痛点与现成线索，做完问题-对策连连看后在 300 格内成稿。",
-      writeTaskTitle: "在 25 格纸亲手写出 2026 广东县镇 Q2 完整答案",
+        "连连看专项「2026 广东县镇 Q2 · S 市古树名木保护的问题与对策建议」：先在原文划出痛点与现成线索，在问题↔对策核销板完成逐条配对排雷后再成稿。",
+      writeTaskTitle: "问题↔对策核销配对 + 300 格成稿",
       writeTaskPrompt:
-        "可选「一、问题（简）二、对策（详）」或「逐条问题+对策配对」，严控 300 格内，确保每个痛点都有实招核销。",
+        "先在配对板完成「一痛点一实招」核销（避开空洞口号与越权表述），再按「问题 1 : 对策 2」配比在 300 物理格内成稿。",
       writeTargetChars: 300,
       minPassChars: 130,
       writePlaceholder: "一、存在问题：……\n二、对策建议：\n1. ……",
     },
-    practiceKeys: [
-      "guangdong-shishi-2024/q2",
-      "guangdong-xianzhen-2025/q2",
-      "guangdong-xianzhen-2024/q2",
-    ],
+    practiceKeys: ["guangdong-shishi-2025/q2", "guangdong-shishi-2024/q2"],
     linkedArsenalIds: ["phrase-conv-gd-16", "phrase-conv-gd-09", "phrase-conv-gd-04"],
     cheatsheetTabId: "audit-reading",
-    highFreqFor: ["guangdong"],
+    highFreqFor: ALL_PROVINCES,
     errorCauses: ["audit-drift", "material-miss", "word-overflow"],
-    sourceNote: "合并对策审题篇幅铁律与围点打援实操，2 道广东真题双示范 + 1 道全新真题自由划线带练。",
+    sourceNote: "聚焦对策审题篇幅铁律、围点打援与问题↔对策核销实操，2 道纯对策独立真题实战。",
   },
 ];

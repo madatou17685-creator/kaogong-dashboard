@@ -269,25 +269,32 @@ async function OverviewContent() {
             </p>
           </Link>
 
-          <Link
-            href={
-              learningSummary.shenlun.pendingDiagnosis > 0 ||
-              learningSummary.shenlun.pendingRevision > 0
-                ? "/shenlun/review?tab=pending"
-                : "/shenlun"
-            }
-            className="riso-card-sm paper-card-interactive group p-5"
-          >
+          <div className="riso-card-sm paper-card-interactive group flex flex-col justify-between p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-muted">申论工坊</span>
+              <Link
+                href="/shenlun"
+                className="text-xs font-bold text-muted hover:text-ink"
+              >
+                申论工坊
+              </Link>
               {learningSummary.shenlun.pendingDiagnosis > 0 ? (
-                <Badge tone="warning">
-                  待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题
-                </Badge>
+                <Link
+                  href="/shenlun/review?tab=pending"
+                  className="transition-opacity hover:opacity-80"
+                >
+                  <Badge tone="warning">
+                    待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题 →
+                  </Badge>
+                </Link>
               ) : learningSummary.shenlun.pendingRevision > 0 ? (
-                <Badge tone="warning">
-                  待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题
-                </Badge>
+                <Link
+                  href="/shenlun/review?tab=pending"
+                  className="transition-opacity hover:opacity-80"
+                >
+                  <Badge tone="warning">
+                    待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 →
+                  </Badge>
+                </Link>
               ) : learningSummary.shenlun.daysSinceLastShenlun !== null &&
                 learningSummary.shenlun.daysSinceLastShenlun >= 5 ? (
                 <Badge tone="warning">
@@ -297,17 +304,19 @@ async function OverviewContent() {
                 <Badge tone="neutral">闭环中</Badge>
               )}
             </div>
-            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
-              已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题 · 课程{" "}
-              {formatInt(learningSummary.shenlun.masteredLessons)}/
-              {formatInt(learningSummary.shenlun.totalLessons)}
-            </p>
-            <p className="mt-1.5 font-mono text-2xs num text-subtle">
-              已提交作答 {formatInt(learningSummary.shenlun.totalAttempts)} 次 ·
-              待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·
-              素材待背 {formatInt(learningSummary.shenlun.arsenalSrsDue)} 张
-            </p>
-          </Link>
+            <Link href="/shenlun" className="block">
+              <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+                已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题 · 课程{" "}
+                {formatInt(learningSummary.shenlun.masteredLessons)}/
+                {formatInt(learningSummary.shenlun.totalLessons)}
+              </p>
+              <p className="mt-1.5 font-mono text-2xs num text-subtle">
+                已提交作答 {formatInt(learningSummary.shenlun.totalAttempts)} 次 ·
+                待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·
+                素材待背 {formatInt(learningSummary.shenlun.arsenalSrsDue)} 张
+              </p>
+            </Link>
+          </div>
 
           <Link
             href="/suansuan"

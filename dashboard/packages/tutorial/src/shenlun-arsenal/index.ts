@@ -1,4 +1,4 @@
-import { SHENLUN_COMPRESSION_DRILLS } from "../shenlun-course/micro-drills-data.ts";
+import { SHENLUN_COMPRESSION_DRILLS } from "./compression-drills.ts";
 import {
   ESSAY_AUTHORITATIVE_QUOTES,
   ESSAY_CLASSIC_CASES,

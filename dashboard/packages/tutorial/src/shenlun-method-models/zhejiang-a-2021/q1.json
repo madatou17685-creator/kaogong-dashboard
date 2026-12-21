@@ -6,12 +6,12 @@
   "audit": {
     "chunks": [
       {
-        "text": "根据资料6",
+        "text": "根据资料6，",
         "role": "scope",
         "note": "材料范围锁定为资料 6，只读这一份，不要读同卷其他题的材料。"
       },
       {
-        "text": "，简要",
+        "text": "简要",
         "role": "requirement",
         "note": "「简要」要求压缩，不展开分析；一条只留做法关键词。"
       },
@@ -21,12 +21,12 @@
         "note": "动词定题型：归纳概括；从材料里提取做法，不做评价。"
       },
       {
-        "text": "浙江产业创新服务综合体建设的主要做法",
+        "text": "浙江产业创新服务综合体建设的主要做法。",
         "role": "noun",
         "note": "作答对象是「浙江产业创新服务综合体建设的主要做法」，不是成效、意义或问题。"
       },
       {
-        "text": "。（20分）",
+        "text": "（20分）",
         "role": "score",
         "note": "20 分、不超过 250 字；按 6 个采分点准备，总括点可写可不写。"
       }
@@ -111,7 +111,7 @@
       "materialId": "m6",
       "paragraphId": "m6-p3",
       "quote": "有效整合孤立、分散的科技创新公共服务资源",
-      "role": "effect",
+      "role": "measure",
       "pointId": "q1-p2",
       "trap": null,
       "note": "组织领导：整合孤立分散的创新资源。"
@@ -152,9 +152,9 @@
       "paragraphId": "m6-p3",
       "quote": "形成强大工作合力",
       "role": "effect",
-      "pointId": "q1-p2",
-      "trap": null,
-      "note": "组织领导：形成工作合力。"
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "「形成强大工作合力」是部门协同后的成效结果；本题只问主要做法，优先保留协同、行动计划、财政支持等硬举措。"
     },
     {
       "candidateId": "c-mkt-1",
@@ -202,9 +202,9 @@
       "paragraphId": "m6-p3",
       "quote": "实现“充分竞争、优胜劣汰”",
       "role": "effect",
-      "pointId": "q1-p3",
-      "trap": null,
-      "note": "市场化：充分竞争、优胜劣汰。"
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "「充分竞争、优胜劣汰」是动态考核带来的成效结果，本题问主要做法，应写注册实体公司、考核、动态管理等具体做法。"
     },
     {
       "candidateId": "c-mkt-6",
@@ -212,9 +212,9 @@
       "paragraphId": "m6-p3",
       "quote": "激发了成长活力",
       "role": "effect",
-      "pointId": "q1-p3",
-      "trap": null,
-      "note": "市场化：激发成长活力。"
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "「激发了成长活力」是市场化运作的结果评价而非做法本身，找做法时应剔除成效修饰语。"
     },
     {
       "candidateId": "c-ind-1",
@@ -272,9 +272,9 @@
       "paragraphId": "m6-p4",
       "quote": "大大增强了诸暨珍珠在国内国际的潮流引领力、行业影响力和市场竞争力",
       "role": "effect",
-      "pointId": "q1-p4",
-      "trap": null,
-      "note": "聚焦产业：增强地方产业竞争力。"
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "这是诸暨珍珠案例的结果成效；本题只问主要做法，不可把成效结果当作做法抄进答案。"
     },
     {
       "candidateId": "c-eco-1",
@@ -301,10 +301,10 @@
       "materialId": "m6",
       "paragraphId": "m6-p5",
       "quote": "形成联合开发、优势互补、成果共享、风险共担的创新创业生态系统",
-      "role": "effect",
+      "role": "measure",
       "pointId": "q1-p5",
       "trap": null,
-      "note": "创新生态：形成联合开发、成果共享、风险共担的生态。"
+      "note": "创新生态：构建联合开发、成果共享、风险共担的生态机制。"
     },
     {
       "candidateId": "c-eco-4",
@@ -312,9 +312,9 @@
       "paragraphId": "m6-p5",
       "quote": "为培育世界级先进电气产业集群提供强力支撑",
       "role": "effect",
-      "pointId": "q1-p5",
-      "trap": null,
-      "note": "创新生态：支撑世界级产业集群。"
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "「为培育……提供强力支撑」属于案例意义与成效，不是建设综合体的具体做法。"
     },
     {
       "candidateId": "c-eco-5",
@@ -331,10 +331,10 @@
       "materialId": "m6",
       "paragraphId": "m6-p5",
       "quote": "打造“产学研用金、才政介美云”十联动的创业创新生态系统",
-      "role": "effect",
+      "role": "measure",
       "pointId": "q1-p5",
       "trap": null,
-      "note": "创新生态：十联动生态。"
+      "note": "创新生态：打造十联动生态机制。"
     },
     {
       "candidateId": "c-env-1",
@@ -352,9 +352,9 @@
       "paragraphId": "m6-p6",
       "quote": "提升公共服务的及时性、精准性、专业性",
       "role": "effect",
-      "pointId": "q1-p6",
-      "trap": null,
-      "note": "营商环境：提升公共服务三性。"
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "「提升及时性、精准性、专业性」偏重服务成效评价；优先提炼数字赋能、全链条体系、一站式窗口等做法动作。"
     },
     {
       "candidateId": "c-env-3",
@@ -371,10 +371,10 @@
       "materialId": "m6",
       "paragraphId": "m6-p6",
       "quote": "打造最优营商环境",
-      "role": "effect",
+      "role": "measure",
       "pointId": "q1-p6",
       "trap": null,
-      "note": "营商环境：打造最优营商环境。"
+      "note": "营商环境：优化打造营商环境。"
     },
     {
       "candidateId": "c-env-5",
@@ -401,10 +401,10 @@
       "materialId": "m6",
       "paragraphId": "m6-p6",
       "quote": "第一时间满足企业在专利申报、产品推介、质量检测、消费维权等方面的个性化需求",
-      "role": "effect",
+      "role": "measure",
       "pointId": "q1-p6",
       "trap": null,
-      "note": "营商环境：及时满足个性化需求。"
+      "note": "营商环境：提供个性化公共服务。"
     },
     {
       "candidateId": "t-bg-1",
@@ -492,8 +492,7 @@
         "c-org-2",
         "c-org-3",
         "c-org-4",
-        "c-org-5",
-        "c-org-6"
+        "c-org-5"
       ],
       "order": 2,
       "pointId": "q1-p2"
@@ -507,9 +506,7 @@
         "c-mkt-1",
         "c-mkt-2",
         "c-mkt-3",
-        "c-mkt-4",
-        "c-mkt-5",
-        "c-mkt-6"
+        "c-mkt-4"
       ],
       "order": 3,
       "pointId": "q1-p3"
@@ -524,8 +521,7 @@
         "c-ind-2",
         "c-ind-3",
         "c-ind-4",
-        "c-ind-5",
-        "c-ind-6"
+        "c-ind-5"
       ],
       "order": 4,
       "pointId": "q1-p4"
@@ -539,7 +535,6 @@
         "c-eco-1",
         "c-eco-2",
         "c-eco-3",
-        "c-eco-4",
         "c-eco-5",
         "c-eco-6"
       ],
@@ -553,7 +548,6 @@
       "rationale": "数字赋能、改革破题，构建全链条服务体系，设一站式窗口，满足个性化需求。",
       "candidateIds": [
         "c-env-1",
-        "c-env-2",
         "c-env-3",
         "c-env-4",
         "c-env-5",

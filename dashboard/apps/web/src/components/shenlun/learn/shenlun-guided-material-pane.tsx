@@ -499,18 +499,34 @@ export function GuidedMaterialPane({
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
     const range = sel.getRangeAt(0);
-    if (
-      !bodyEl.contains(range.startContainer) ||
-      !bodyEl.contains(range.endContainer)
-    ) {
+    if (!range.intersectsNode(bodyEl)) return;
+
+    // 拖选越出段尾空白或跨至段号槽位时，自动裁剪到当前段文本边界，避免静默丢选区
+    const bodyRange = document.createRange();
+    bodyRange.selectNodeContents(bodyEl);
+    const clamped = range.cloneRange();
+    try {
+      if (clamped.compareBoundaryPoints(Range.START_TO_START, bodyRange) < 0) {
+        clamped.setStart(bodyRange.startContainer, bodyRange.startOffset);
+      }
+      if (clamped.compareBoundaryPoints(Range.END_TO_END, bodyRange) > 0) {
+        clamped.setEnd(bodyRange.endContainer, bodyRange.endOffset);
+      }
+    } catch {
       return;
     }
+    if (clamped.collapsed) return;
+
     const start = getCharOffsetWithin(
       bodyEl,
-      range.startContainer,
-      range.startOffset,
+      clamped.startContainer,
+      clamped.startOffset,
     );
-    const end = getCharOffsetWithin(bodyEl, range.endContainer, range.endOffset);
+    const end = getCharOffsetWithin(
+      bodyEl,
+      clamped.endContainer,
+      clamped.endOffset,
+    );
     if (start === null || end === null) return;
     const s = Math.max(0, Math.min(start, end));
     const e = Math.min(paraText.length, Math.max(start, end));
@@ -825,7 +841,10 @@ export function GuidedMaterialPane({
             <Highlighter className="size-3.5 shrink-0 text-mark" aria-hidden />
             <span>
               <strong>纯白原文自由划线：</strong>
-              用鼠标拖选你认为的采分句（再次点击黄色高亮可取消），划完去右栏点「核对找点战报」。
+              用鼠标拖选你认为的采分句（再次点击黄色高亮可取消），划完去
+              <span className="hidden @[800px]/guided:inline">右栏</span>
+              <span className="@[800px]/guided:hidden">下方</span>
+              点「核对找点战报」。
             </span>
           </div>
         ) : freeHighlightMode === "graded" ? (
@@ -907,35 +926,38 @@ export function GuidedMaterialPane({
                       key={para.paragraphId}
                       id={`guided-essay-anchor-${para.paragraphId}`}
                       data-para-key={paraKey}
-                      className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5"
+                      onMouseUp={(e) =>
+                        handleParagraphSelection(
+                          mat.materialId,
+                          para.paragraphId,
+                          para.text,
+                          e.currentTarget.querySelector<HTMLElement>(
+                            "[data-para-body]",
+                          ),
+                        )
+                      }
+                      onTouchEnd={(e) =>
+                        handleParagraphSelection(
+                          mat.materialId,
+                          para.paragraphId,
+                          para.text,
+                          e.currentTarget.querySelector<HTMLElement>(
+                            "[data-para-body]",
+                          ),
+                        )
+                      }
+                      className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5 pb-0.5"
                     >
                       {paraNo}
-                      <p className="selection:bg-riso-butter/80">
-                        <span
-                          data-para-body={paraKey}
-                          onMouseUp={(e) =>
-                            handleParagraphSelection(
-                              mat.materialId,
-                              para.paragraphId,
-                              para.text,
-                              e.currentTarget,
-                            )
-                          }
-                          onTouchEnd={(e) =>
-                            handleParagraphSelection(
-                              mat.materialId,
-                              para.paragraphId,
-                              para.text,
-                              e.currentTarget,
-                            )
-                          }
-                        >
-                          {renderCollectingParagraph(
-                            para.text,
-                            paraUserHighlights,
-                            onRemoveUserHighlight,
-                          )}
-                        </span>
+                      <p
+                        data-para-body={paraKey}
+                        className="cursor-text selection:bg-riso-butter/80"
+                      >
+                        {renderCollectingParagraph(
+                          para.text,
+                          paraUserHighlights,
+                          onRemoveUserHighlight,
+                        )}
                       </p>
                     </div>
                   );
@@ -1132,7 +1154,7 @@ export function GuidedMaterialPane({
                 className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
               >
                 <ArrowDown className="size-3" aria-hidden />
-                返回右栏跟练与写稿
+                返回下方跟练与写稿
               </button>
             </div>
           ) : null}

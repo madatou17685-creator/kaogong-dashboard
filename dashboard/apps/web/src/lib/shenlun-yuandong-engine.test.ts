@@ -5,9 +5,9 @@ import {
   BAILU_THEORY_CARDS,
 } from "@kg/tutorial/shenlun-arsenal";
 import {
-  SHENLUN_COURSE_LESSONS,
-  SHENLUN_COURSE_STAGES,
-} from "@kg/tutorial/shenlun-course";
+  SHENLUN_LESSONS,
+  SHENLUN_TRACKS,
+} from "@kg/tutorial/shenlun-curriculum";
 import {
   analyzeEssayDraftYuanDong,
   polishSubpointYuanDong,
@@ -27,18 +27,20 @@ test("analyzeEssayDraftYuanDong evaluates 5-paragraph structure and detects miss
   assert.ok(res.checks.some((c) => c.id === "title" && c.level === "ok"));
 });
 
-test("polishSubpointYuanDong generates genre-specific parallel subpoints", () => {
+test("polishSubpointYuanDong generates restrained genre-specific parallel subpoints without cliches", () => {
   const arg = polishSubpointYuanDong({
     thesis: "优化营商环境",
     measure: "提升政务效率",
     effect: "跑出审批加速度",
     genre: "议论文",
-    style: "three-verbs",
+    style: "action",
     index: 0,
   });
-  assert.equal(arg, "优化营商环境，需在提升政务效率上动真格，跑出审批加速度。");
+  assert.equal(arg, "优化营商环境，关键在于提升政务效率，从而跑出审批加速度。");
+  assert.equal(/动真格|压舱石|放在心上/u.test(arg), false);
 
-  const policy = polishSubpointYuanDong({
+  // Legacy style values gracefully map to restrained phrasing
+  const legacyPolicy = polishSubpointYuanDong({
     thesis: "优化营商环境",
     measure: "拓宽政企沟通",
     effect: "无",
@@ -46,14 +48,14 @@ test("polishSubpointYuanDong generates genre-specific parallel subpoints", () =>
     style: "three-verbs",
     index: 1,
   });
-  assert.equal(policy, "优化营商环境，需要我们在拓宽政企沟通上下功夫。");
+  assert.equal(legacyPolicy, "优化营商环境，根本抓手在于拓宽政企沟通。");
 });
 
-test("Bailu + Yuan Dong course and arsenal data baselines are complete", () => {
-  assert.equal(SHENLUN_COURSE_STAGES.length, 4);
-  assert.equal(SHENLUN_COURSE_LESSONS.length, 12);
+test("Shenlun 6-track 15-lesson curriculum and arsenal data baselines are complete", () => {
+  assert.equal(SHENLUN_TRACKS.length, 6);
+  assert.equal(SHENLUN_LESSONS.length, 15);
   assert.equal(BAILU_THEORY_CARDS.length, 20);
-  assert.ok(SHENLUN_ARSENAL_CARDS.length >= 90);
+  assert.ok(SHENLUN_ARSENAL_CARDS.length >= 150);
 });
 
 test("analyzeEssayDraftYuanDong enforces all dual-theme title keywords, allows rhetorical titles, and respects policy genre", () => {
@@ -85,5 +87,52 @@ test("analyzeEssayDraftYuanDong enforces all dual-theme title keywords, allows r
   });
   assert.ok(
     policyRes.checks.some((c) => c.id === "argument-ratio" && c.level === "ok"),
+  );
+});
+
+test("intentional-mistake regression #4 (2026 ZJ Q3 essay): off-topic cliche short slogan essay gets zero false green lights", () => {
+  const badEssay = [
+    "以奋斗为笔 绘就时代新画卷",
+    "随着时代发展，我们要大力弘扬奋斗精神，共同努力谱写新篇，答好新时代答卷，开启崭新征程，迈向更加灿烂的未来。",
+    "首先，政府要大力推进改革创新。其次，企业要积极承担社会责任。大家要努力拼搏，共同努力建设美好家园。",
+    "一方面，我们要不断提升治理水平。另一方面，部门要切实落实政策举措。必须加强组织领导，坚持实干担当。",
+    "因此，我们要积极顺应时代潮流。社会各界要高度重视，要不断优化营商环境，要大力营造良好社会氛围。",
+    "综上所述，只要我们共同努力，就一定能共创美好未来，谱写时代新篇！",
+  ].join("\n");
+
+  const res = analyzeEssayDraftYuanDong({
+    answerText: badEssay,
+    wordLimit: { min: 1000, max: 1200, label: "1000-1200字" },
+    keywords: ["电力自由", "产业竞争优势"],
+    genre: "议论文",
+    province: "zhejiang-a",
+    paperId: "zhejiang-a-2026",
+  });
+
+  // 绝不能对 260 字跑题空口号发出“结构完整”或“说理与对策比例合理”的绿灯
+  assert.equal(
+    res.checks.some((c) => c.id === "structure" && c.level === "ok"),
+    false,
+  );
+  assert.equal(
+    res.checks.some((c) => c.id === "argument-ratio" && c.level === "ok"),
+    false,
+  );
+  assert.equal(
+    res.checks.some((c) => c.id === "title" && c.level === "warn"),
+    true,
+  );
+  assert.equal(
+    res.checks.some((c) => c.id === "wordcount" && c.level === "danger"),
+    true,
+  );
+  assert.equal(
+    res.checks.some((c) => c.id === "cliche" && c.level === "warn"),
+    true,
+  );
+  // 开头 50 余字与 108 字口径统一：均报 opening warn，无表格 short vs 检查 ok 矛盾
+  assert.equal(
+    res.checks.some((c) => c.id === "opening" && c.level === "warn"),
+    true,
   );
 });

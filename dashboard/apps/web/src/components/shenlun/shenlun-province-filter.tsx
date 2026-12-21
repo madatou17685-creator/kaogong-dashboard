@@ -141,7 +141,7 @@ export function ShenlunProvinceFilter({
 
       {showGuokaoHint ? (
         <p className="text-[11px] text-muted">
-          当前主考蓝图为国考；申论工坊聚焦江苏 A / 浙江 A / 广东 61 道真题精练。
+          通用全题型均衡模式：默认展示全部 61 道真题（含 150 / 180 分钟模考适配），可按需切换具体省份卷。
         </p>
       ) : null}
     </div>

@@ -1,9 +1,9 @@
 import { SHENLUN_METHOD_LESSONS } from "../shenlun-method/index.ts";
+import type { ShenlunMethodBlock } from "../shenlun-method/types.ts";
 import type {
-  MethodDraftDiffBlock,
-  ShenlunMethodBlock,
-} from "../shenlun-method/types.ts";
-import type { ShenlunReferenceBlock } from "./types.ts";
+  ShenlunEmbeddedDiffBlock,
+  ShenlunReferenceBlock,
+} from "./types.ts";
 
 const METHOD_BLOCK_MAP = new Map<string, ShenlunMethodBlock>();
 for (const lesson of SHENLUN_METHOD_LESSONS) {
@@ -33,14 +33,19 @@ export function pickReferenceBlock(
     : found;
 }
 
-/** 抽取红笔改写对照积木，直接嵌入「1 · 学方法」双栏逐刀演示第 3 步 */
+/** 抽取红笔改写对照积木，显式绑定 questionKey 直接嵌入「1 · 学方法」第 3 步 */
 export function pickMethodDiffBlock(
   blockId: string,
+  questionKey: string,
   overrideTitle?: string,
-): MethodDraftDiffBlock {
+): ShenlunEmbeddedDiffBlock {
   const found = METHOD_BLOCK_MAP.get(blockId);
   if (!found || found.type !== "draft-diff") {
     throw new Error(`Missing Shenlun draft-diff block: ${blockId}`);
   }
-  return overrideTitle ? { ...found, title: overrideTitle } : found;
+  return {
+    ...found,
+    ...(overrideTitle ? { title: overrideTitle } : {}),
+    questionKey,
+  };
 }

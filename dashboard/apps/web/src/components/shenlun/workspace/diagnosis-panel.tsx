@@ -31,12 +31,20 @@ import {
 } from "@/lib/shenlun2-types";
 import {
   extractPointMatchDetails,
+  runShenlunSmallChecks,
   type PointMatchDetail,
   type SmallPointClue,
 } from "@/lib/shenlun-small-checks";
+import {
+  computeSingleQuestionBudgetMin,
+  formatPacingComparison,
+} from "@/lib/shenlun-pacing";
 import { AiFeedbackCard } from "@/components/shenlun/workspace/ai-feedback-card";
 import { RevisionDiffPanel } from "@/components/shenlun/workspace/revision-diff-panel";
-import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
+import {
+  buildReferenceTabLabels,
+  computeHonestPointConsensus,
+} from "@/components/shenlun/workspace/diagnosis-panel-meta";
 import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
 import { DiagnosisChecklistCard } from "@/components/shenlun/workspace/diagnosis-checklist-card";
 import { cn } from "@/lib/cn";
@@ -116,8 +124,8 @@ export function DiagnosisPanel({
   }, [reviews]);
 
   const refTabLabels = useMemo(
-    () => buildReferenceTabLabels(question.references),
-    [question.references],
+    () => buildReferenceTabLabels(question.references, question.paperId),
+    [question.paperId, question.references],
   );
 
   const refOrgById = useMemo(() => {
@@ -306,6 +314,39 @@ export function DiagnosisPanel({
     selectedAttempt.answerText,
   ]);
 
+  const smallHardWarnings = useMemo(() => {
+    if (question.isEssay || selectedAttempt.answerText.trim().length === 0) {
+      return [];
+    }
+    return runShenlunSmallChecks({
+      answerText: selectedAttempt.answerText,
+      gridCells: selectedAttempt.gridCells || selectedAttempt.charCount,
+      wordLimitMax: question.wordLimit?.max ?? null,
+      wordLimitLabel: question.wordLimit?.label ?? null,
+      questionType: question.questionType,
+      isShortReview: question.isShortReview,
+      prompt: question.prompt,
+      requirements: question.requirements,
+      checks: question.methodModel?.model.checks ?? null,
+    }).filter((c) => c.level === "warn");
+  }, [question, selectedAttempt.answerText, selectedAttempt.charCount, selectedAttempt.gridCells]);
+
+  const pacingBadge = useMemo(() => {
+    const budgetMin = computeSingleQuestionBudgetMin({
+      isEssay: question.isEssay,
+      isShortReview: question.isShortReview,
+      questionType: question.questionType,
+      maxScore: question.maxScore,
+    });
+    return formatPacingComparison(selectedAttempt.elapsedSec, budgetMin);
+  }, [
+    question.isEssay,
+    question.isShortReview,
+    question.maxScore,
+    question.questionType,
+    selectedAttempt.elapsedSec,
+  ]);
+
   const [showDetailedChecklist, setShowDetailedChecklist] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingAttempt, setDeletingAttempt] = useState(false);
@@ -342,6 +383,20 @@ export function DiagnosisPanel({
               </button>
             );
           })}
+          {pacingBadge ? (
+            <span
+              className={cn(
+                "rounded-full border px-2 py-0.5 text-2xs font-medium num",
+                pacingBadge.tone === "warn"
+                  ? "border-warning/50 bg-warning/15 text-warning"
+                  : pacingBadge.tone === "fast"
+                    ? "border-positive/40 bg-positive/10 text-positive"
+                    : "border-line bg-surface text-muted",
+              )}
+            >
+              {pacingBadge.label}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -559,6 +614,26 @@ export function DiagnosisPanel({
         </section>
       ) : !question.isEssay && question.points.length > 0 ? (
         <section className="riso-sheet space-y-3 p-4 text-xs">
+          {smallHardWarnings.length > 0 ? (
+            <div
+              data-shenlun-postsubmit-warnings
+              className="space-y-1.5 rounded-control border-2 border-warning/60 bg-warning/10 p-3 text-2xs"
+            >
+              <p className="flex items-center gap-1.5 font-bold text-ink">
+                <AlertTriangle className="size-3.5 shrink-0 text-warning" aria-hidden />
+                交卷硬伤自动复核（发现 {smallHardWarnings.length} 项待修红线，进二稿前优先消除）
+              </p>
+              <ul className="space-y-1">
+                {smallHardWarnings.map((w) => (
+                  <li key={w.id} className="leading-5 text-ink">
+                    <strong className="text-warning">{w.label}：</strong>
+                    <span className="text-muted">{w.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-ink">
@@ -624,12 +699,11 @@ export function DiagnosisPanel({
                 const isCovered = rev?.status === "covered";
                 const isPartial = rev?.status === "partial";
                 const anchorPid = pt.materialEvidence[0]?.paragraphId;
-                const refSupportCount = pt.referenceIds.length;
-                const totalRefCount = Math.max(
-                  question.references.length,
-                  refSupportCount,
+                const consensus = computeHonestPointConsensus(
+                  pt.referenceIds,
+                  question.references,
+                  question.paperId,
                 );
-                const isMultiSource = refSupportCount >= 2;
                 return (
                   <div
                     key={pt.pointId}
@@ -659,21 +733,15 @@ export function DiagnosisPanel({
                       >
                         <span className="font-medium text-ink">{pt.label}</span>
                         <span
-                          title={
-                            isMultiSource
-                              ? `有 ${refSupportCount}/${totalRefCount} 份参考答案支持该要点，高共识核心点`
-                              : `仅源自 ${refSupportCount}/${totalRefCount} 份机构参考答案，属单源参考要点，同义表达即可算中`
-                          }
+                          title={consensus.badgeTitle}
                           className={cn(
                             "ml-1.5 inline-block rounded px-1 py-0.5 text-2xs font-medium align-middle",
-                            isMultiSource
+                            consensus.isMultiSource
                               ? "bg-mark/12 text-mark"
                               : "bg-surface-2 text-subtle",
                           )}
                         >
-                          {isMultiSource
-                            ? `共识 ${refSupportCount}/${totalRefCount}`
-                            : "单源参考"}
+                          {consensus.compactLabel}
                         </span>
                         {!rev && clue === "likely-covered" ? (
                           <span className="ml-1.5 text-positive">· 疑似命中</span>
@@ -845,6 +913,10 @@ export function DiagnosisPanel({
       <DiagnosisReferenceViewer
         references={question.references}
         refTabLabels={refTabLabels}
+        paperId={question.paperId}
+        wordLimitMax={question.wordLimit?.max ?? null}
+        wordLimitLabel={question.wordLimit?.label ?? null}
+        isEssay={question.isEssay}
       />
 
       {/* 4. 我的当稿作答原文 */}

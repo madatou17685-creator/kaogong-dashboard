@@ -297,6 +297,26 @@ export function auditShenlunMethodModel(
     }
   }
 
+  // Soft: 单要素「做法/举措」归纳概括题的正向候选不得混入纯成效（effect）或背景（background）干扰
+  if (model.questionType === "归纳概括") {
+    const obj = model.audit.expected.object;
+    const asksOnlyMeasures =
+      /(?:做法|举措|措施|经验)/u.test(obj) &&
+      !/(?:成效|效果|作用|意义|影响|变化|成绩|原因|问题|难点|优势|特点)/u.test(obj);
+    if (asksOnlyMeasures) {
+      for (const pos of positives) {
+        if (pos.role === "effect" || pos.role === "background") {
+          pushIssue(
+            issues,
+            "soft",
+            "CANDIDATE_ELEMENT_POLLUTION",
+            `单要素做法题正向候选 ${pos.candidateId}（${pos.pointId}）标为 ${pos.role}：「${pos.quote}」，易与审题规则矛盾。`,
+          );
+        }
+      }
+    }
+  }
+
   return {
     questionKey: model.questionKey,
     questionType: model.questionType,

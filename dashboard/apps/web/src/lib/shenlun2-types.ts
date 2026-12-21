@@ -9,6 +9,7 @@ import type {
 } from "@kg/tutorial";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunMethodModelArtifact } from "@kg/tutorial/shenlun-method-model";
+import type { YuanDongPolishStyle } from "./shenlun-yuandong-engine.ts";
 
 export type ShenlunProvinceFilter = "all" | ShenlunBankProvince;
 
@@ -35,7 +36,7 @@ export interface ShenlunEssayOutlineScaffold {
   materialBasis: string;
   genre?: "议论文" | "策论文" | "政论文";
   structureMode?: "yd-5" | "yd-6" | "bl-two-point" | "bl-vertical";
-  polishStyle?: "standard" | "three-verbs" | "heart-hand-shoulder" | "dimensions" | "metaphor";
+  polishStyle?: YuanDongPolishStyle;
   openingCue?: string;
   theoryIds?: string[];
 }
@@ -158,6 +159,7 @@ export interface ShenlunUnifiedQuestionProjection {
     ordinal: number;
     questionType: string;
     isShortReview: boolean;
+    maxScore?: number | null;
   }>;
   /** 迁移推荐题标题映射（用于DiagnosisPanel可读标题显示） */
   nextQuestionTitles?: Readonly<Record<string, string>>;

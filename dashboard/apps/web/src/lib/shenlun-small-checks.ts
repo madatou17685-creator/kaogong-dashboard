@@ -123,6 +123,15 @@ const POINT_STOP_BIGRAMS = new Set([
   "以及", "通过", "进行", "推动", "加强", "提高", "提升", "实现", "促进",
   "建设", "发展", "工作", "问题", "服务", "管理", "机制", "体系", "方面",
   "有效", "全面", "不断", "进一步", "相关", "主要", "形成", "建立", "完善",
+  "资金", "人才", "投入", "宣传", "引导", "政策", "措施", "落实", "创新",
+  "水平", "效率", "质量", "治理", "能力", "保障", "优化", "强化", "深化",
+  "加大", "力度", "重视", "组织", "领导", "监督", "氛围", "开展", "推进",
+  "注重", "积极", "大力", "高度", "切实", "充分", "良好", "规范", "健全",
+  "解决", "应对", "情况", "过程", "现象", "要求", "目标", "任务", "办法",
+  "途径", "方式", "手段", "条件", "环境", "基础", "重点", "难点", "痛点",
+  "短板", "不足", "建议", "对策", "效果", "成效", "作用", "意义", "价值",
+  "影响", "制度", "企业", "政府", "部门", "社会", "群众", "市民", "人民",
+  "地方", "全国", "国家", "持续", "长期", "共同",
 ]);
 
 const SECTION_HEADING_PREFIX_RE =
@@ -179,7 +188,88 @@ function detectClosingSignatureLine(lines: readonly string[]): boolean {
 const SUMMARY_CAP_PATTERNS = [
   /^(?:综上所述|由此可见|总而言之|总体来看|具体如下|主要体现在|主要有以下几个方面|取得了以下(?:显著)?成效)/u,
   /^近年来[，,].{0,24}(?:取得了|呈现|如下)/u,
+  /^根据(?:给定)?(?:材料|资料)/u,
+  /^.{0,24}(?:起到了|发挥了|呈现了|取得了|产生了|体现了).{0,12}(?:作用|成效|做法|特点|变化|效果)[：:，,]/u,
+  /^.{0,18}如下[：:]/u,
 ] as const;
+
+const HOLLOW_COUNTERMEASURE_PHRASES = [
+  "加强宣传引导",
+  "加大宣传力度",
+  "提高思想认识",
+  "强化思想认识",
+  "强化组织领导",
+  "加强组织领导",
+  "完善监督机制",
+  "加大监督力度",
+  "加大投入力度",
+  "加大资金投入",
+  "高度重视",
+  "营造良好氛围",
+  "齐抓共管",
+  "形成工作合力",
+  "严厉打击",
+  "建立长效机制",
+  "完善相关制度",
+  "加强人才引进",
+  "提升服务水平",
+] as const;
+
+const OVERREACH_COUNTERMEASURE_RE =
+  /修订(?:国家)?法律|修改(?:宪法|法律|刑法|民法)|全国统一立法|出台国家(?:级)?法律|无限(?:度)?(?:财政)?兜底|财政全面兜底|强行吊销|强制关停所有|全部关停|一刀切关停|直接判刑|立即逮捕/u;
+
+const JOURNALIST_VOICE_RE =
+  /据记者(?:了解|调查|采访|统计|悉)|记者(?:采访|了解到|走访|发现|获悉)|据悉|据报道|采访得知|本报记者/u;
+
+export interface CountermeasureLineInspection {
+  status: "empty" | "overreach" | "hollow" | "short" | "ok";
+  message: string;
+  matched?: string;
+}
+
+/**
+ * 单条对策即时排雷（供第 05 讲「问题↔对策连连看核销板」实时检测越权与空话套词）
+ */
+export function inspectCountermeasureLine(
+  rawText: string,
+): CountermeasureLineInspection {
+  const text = rawText.trim();
+  if (!text) {
+    return { status: "empty", message: "待填写对应实策（主体+具体抓手）" };
+  }
+  const overreach = OVERREACH_COUNTERMEASURE_RE.exec(text);
+  if (overreach) {
+    return {
+      status: "overreach",
+      matched: overreach[0],
+      message: `疑似越权（${overreach[0]}）：请改写为本级可执行抓手`,
+    };
+  }
+  const compact = text.replace(/\s+/gu, "");
+  const hollow = HOLLOW_COUNTERMEASURE_PHRASES.find((p) => compact.includes(p));
+  if (hollow && compact.length < 22) {
+    return {
+      status: "hollow",
+      matched: hollow,
+      message: `空洞套话（${hollow}）：请补充具体动作、平台或对象`,
+    };
+  }
+  if (compact.length < 8) {
+    return {
+      status: "short",
+      message: "偏短，建议补齐「动作 + 对象/抓手」",
+    };
+  }
+  return {
+    status: "ok",
+    message: hollow
+      ? `已展开抓手（建议把「${hollow}」进一步换为实词）`
+      : "实策具象 · 可核销",
+  };
+}
+
+const EXPLICIT_COUNTERMEASURE_HEADER_RE =
+  /(?:^|\n)\s*(?:[二三四234][、.．)）]\s*)?(?:对策建议|具体对策|整改措施|改进措施|工作建议|对策|建议)(?:如下)?[：:\s\n]/u;
 
 const BULLET_OR_NUMBER_RE =
   /(?:^|\n|；|。)\s*(?:[一二三四五六七八九十]+[、.．]|\d+[.、．)）]|（[一二三四五六七八九十\d]+）|\([一二三四五六七八九十\d]+\))/u;
@@ -265,28 +355,62 @@ export function estimatePointCoverageClue(
   const cleanAns = normalizeText(answerText);
   if (cleanAns.length < 4) return "unknown";
 
-  const targets = [pointLabel, ...anchorQuotes]
-    .map((t) =>
-      t
-        .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
-        .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, ""),
-    )
-    .filter((t) => t.trim().length >= 2);
-  if (targets.length === 0) return "unknown";
-
-  let bestRatio = 0;
-  for (const target of targets) {
-    const allGrams = extractBigrams(target);
-    if (allGrams.length === 0) continue;
-    const informative = allGrams.filter((g) => !POINT_STOP_BIGRAMS.has(g));
-    const grams = informative.length >= 2 ? informative : allGrams;
-    const hits = grams.filter((g) => cleanAns.includes(g)).length;
-    const ratio = hits / grams.length;
-    if (ratio > bestRatio) bestRatio = ratio;
+  // 格式采分点（如「格式：标题/称谓/落款」）不能靠正文词汇重合推断覆盖，一律交由人工与格式体检核对
+  if (/^格式[：:]/u.test(pointLabel.trim())) {
+    return "unknown";
   }
 
-  if (bestRatio >= 0.5) return "likely-covered";
-  if (bestRatio >= 0.24) return "likely-partial";
+  const stripPrefix = (t: string) =>
+    t
+      .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
+      .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, "")
+      .trim();
+
+  const labelTarget = stripPrefix(pointLabel);
+  // 过滤长度过短的碎锚点（如 4 字「共同联办。」），避免误触发整条采分点疑似命中
+  const validAnchors = anchorQuotes
+    .map(stripPrefix)
+    .filter((t) => normalizeText(t).replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "").length >= 5);
+
+  const targets = [labelTarget, ...validAnchors].filter((t) => t.length >= 2);
+  if (targets.length === 0) return "unknown";
+
+  let bestScore = 0;
+  let bestHits = 0;
+  let exactSubstantiveHit = false;
+
+  for (const target of targets) {
+    const cleanTarget = normalizeText(target).replace(
+      /[^\p{Script=Han}a-zA-Z0-9]/gu,
+      "",
+    );
+    const allGrams = [...new Set(extractBigrams(target))];
+    if (allGrams.length === 0) continue;
+    const informative = allGrams.filter((g) => !POINT_STOP_BIGRAMS.has(g));
+    if (informative.length === 0) {
+      if (cleanTarget.length >= 4 && cleanAns.includes(cleanTarget)) {
+        exactSubstantiveHit = true;
+      }
+      continue;
+    }
+    const hits = informative.filter((g) => cleanAns.includes(g)).length;
+    const ratio = hits / informative.length;
+    if (
+      ratio > bestScore ||
+      (ratio === bestScore && hits > bestHits)
+    ) {
+      bestScore = ratio;
+      bestHits = hits;
+    }
+  }
+
+  if (exactSubstantiveHit) return "likely-covered";
+  if ((bestHits >= 2 && bestScore >= 0.55) || (bestHits >= 4 && bestScore >= 0.45)) {
+    return "likely-covered";
+  }
+  if (bestHits >= 2 && bestScore >= 0.32) {
+    return "likely-partial";
+  }
   return "likely-missed";
 }
 
@@ -312,17 +436,25 @@ export function extractPointMatchDetails(
   anchorQuotes: readonly string[] = [],
 ): PointMatchDetail {
   const clue = estimatePointCoverageClue(answerText, pointLabel, anchorQuotes);
-  if (answerText.trim().length < 4) {
+  if (answerText.trim().length < 4 || /^格式[：:]/u.test(pointLabel.trim())) {
     return { clue, matchedTerms: [], spans: [] };
   }
 
-  const targets = [pointLabel, ...anchorQuotes]
-    .map((t) =>
-      t
-        .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
-        .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, ""),
-    )
-    .filter((t) => t.trim().length >= 2);
+  const stripPrefix = (t: string) =>
+    t
+      .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
+      .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, "")
+      .trim();
+
+  const targets = [
+    stripPrefix(pointLabel),
+    ...anchorQuotes
+      .map(stripPrefix)
+      .filter(
+        (t) =>
+          normalizeText(t).replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "").length >= 5,
+      ),
+  ].filter((t) => t.length >= 2);
 
   // 抽出 2-4 字候选关键词段（去高频虚词）
   const STOP_BIGRAMS = POINT_STOP_BIGRAMS;
@@ -563,7 +695,7 @@ export function runShenlunSmallChecks(input: {
     }
   }
 
-  // 4. 公文格式清单检测
+  // 4. 公文格式清单检测（支持双向检测：缺必写项报漏 + 禁写称谓落款题多写报冗余 + 记者第三人称口吻拦截）
   if (questionType === "公文写作" && !isShortReview) {
     const nonEmptyLines = trimmed
       .split(/\n+/u)
@@ -571,25 +703,68 @@ export function runShenlunSmallChecks(input: {
       .filter((ln) => ln.length > 0);
     const isPartialContent =
       /主要内容|两部分(?:的)?(?:主要)?内容/u.test(fullPrompt);
+    const isIdeaOrOutlineNoFormat =
+      /谈谈.{0,12}思路|列出.{0,12}思路|主要思路|不必(?:考虑|拘泥|写)(?:行文)?格式|不要求格式|无需格式/u.test(
+        fullPrompt,
+      );
+    const checklistAllowsSalutationOrClosing = Boolean(
+      checks?.formatChecklist?.some((item) =>
+        /称谓|主送|落款|日期/u.test(item.label),
+      ),
+    );
+    const formForbidsOverhead =
+      /免头尾|无称谓|无落款|免称谓|免落款|不写称谓|不写落款/u.test(
+        checks?.formRequirement ?? "",
+      );
+    const forbidsOverhead =
+      isPartialContent ||
+      formForbidsOverhead ||
+      (isIdeaOrOutlineNoFormat && !checklistAllowsSalutationOrClosing);
+
     const hasSalutation = detectSalutationLine(nonEmptyLines);
     const hasDate = detectClosingDateLine(nonEmptyLines);
     const hasSignature = detectClosingSignatureLine(nonEmptyLines);
 
-    if (isPartialContent && (hasSalutation || hasDate)) {
+    if (forbidsOverhead && (hasSalutation || hasDate || hasSignature)) {
+      const extraParts = [
+        hasSalutation ? "称谓" : "",
+        hasSignature ? "落款单位" : "",
+        hasDate ? "落款日期" : "",
+      ].filter(Boolean);
       items.push({
         id: "gongwen-partial-overhead",
         category: "format",
         level: "warn",
-        label: "局部公文建议删头尾",
-        detail:
-          "题干仅要求写「主要内容」，建议删去称谓或落款日期，把有限字格全留给存在问题与对策建议。",
+        label: isPartialContent
+          ? "局部公文建议删头尾"
+          : `本题免写${extraParts.join("/")}，建议删除`,
+        detail: isPartialContent
+          ? "题干仅要求写「主要内容」，建议删去称谓或落款日期，把有限字格全留给实质要点。"
+          : `检出多余「${extraParts.join("、")}」。本题属无须完整头尾的思路/局部/免格式文体，删去多余头尾可多留 2–3 行写采分实词。`,
       });
+    }
+
+    // 记者第三人称口吻检测（非新闻简讯/报道角色下，代入旁观记者口吻属典型角色跑偏）
+    const isNewsRole = /简讯|新闻报道|通讯|消息稿|报道/u.test(fullPrompt);
+    if (!isNewsRole) {
+      const journalistHit = trimmed.match(JOURNALIST_VOICE_RE);
+      if (journalistHit) {
+        items.push({
+          id: "gongwen-journalist-voice",
+          category: "format",
+          level: "warn",
+          label: "疑含记者第三人称口吻",
+          detail: `检出「${journalistHit[0]}」。本题须代入题干指定身份（如主办方、发言人或工作组）以第一人称或本单位口吻行文，切忌以旁观记者视角转述材料。`,
+        });
+      }
     }
 
     if (checks?.formatChecklist && checks.formatChecklist.length > 0) {
       const firstLine = nonEmptyLines[0] ?? "";
       const missingRequired: string[] = [];
+      const hitRequired: string[] = [];
       const hitLabels: string[] = [];
+      const requiredItems = checks.formatChecklist.filter((i) => i.required);
       for (const item of checks.formatChecklist) {
         const keywordHit = item.keywords.some((kw) => trimmed.includes(kw));
         const titleHeuristic =
@@ -602,6 +777,7 @@ export function runShenlunSmallChecks(input: {
           /落款|日期/u.test(item.label) && (hasDate || hasSignature);
         if (keywordHit || titleHeuristic || salutationHeuristic || closingHeuristic) {
           hitLabels.push(item.label);
+          if (item.required) hitRequired.push(item.label);
         } else if (item.required) {
           missingRequired.push(item.label);
         }
@@ -612,18 +788,31 @@ export function runShenlunSmallChecks(input: {
           category: "format",
           level: "warn",
           label: `公文待补：${missingRequired.join("、")}`,
-          detail: `当前已检出「${hitLabels.join("、") || "正文"}」；请对照核实「${missingRequired.join("、")}」是否完整（仅关键词线索）。`,
+          detail: `当前已检出「${hitLabels.join("、") || "正文"}」；请对照核实必写项「${missingRequired.join("、")}」是否完整（仅关键词线索）。`,
         });
-      } else if (hitLabels.length > 0 && !isPartialContent) {
+      } else if (
+        hitLabels.length > 0 &&
+        !forbidsOverhead &&
+        !items.some((i) => i.id === "gongwen-journalist-voice")
+      ) {
+        const denom =
+          requiredItems.length > 0
+            ? requiredItems.length
+            : checks.formatChecklist.length;
+        const numer =
+          requiredItems.length > 0 ? hitRequired.length : hitLabels.length;
         items.push({
           id: "gongwen-checklist-ok",
           category: "format",
           level: "ok",
-          label: `公文要素检出 (${hitLabels.length}/${checks.formatChecklist.length})`,
+          label:
+            requiredItems.length > 0
+              ? `公文必写项齐备 (${numer}/${denom})`
+              : `公文要素检出 (${numer}/${denom})`,
           detail: `已检测到：${hitLabels.join("、")}。`,
         });
       }
-    } else if (!isPartialContent) {
+    } else if (!forbidsOverhead) {
       const generic = inferGenericGongwenItems(prompt, requirements, false);
       const firstLine = nonEmptyLines[0] ?? "";
       const hasTitleLine =
@@ -658,11 +847,44 @@ export function runShenlunSmallChecks(input: {
     }
   }
 
-  // 4.5 广东高频「问题 + 对策建议」双要素均衡检测
+  // 4.5 提出对策 / 「问题 + 对策建议」双要素均衡、反空洞套话与反越权检测
+  const isCountermeasureTask =
+    questionType === "提出对策" ||
+    (questionType === "公文写作" &&
+      /对策|建议|措施|思路/u.test(fullPrompt));
   const asksProblemAndCountermeasure =
     (questionType === "提出对策" || questionType === "公文写作") &&
     /梳理.{0,12}问题|存在问题|发现的问题/u.test(fullPrompt) &&
     /对策|建议/u.test(fullPrompt);
+
+  let hasCountermeasureDefect = false;
+  if (isCountermeasureTask && trimmed.length >= 30) {
+    const hitHollow = HOLLOW_COUNTERMEASURE_PHRASES.filter((p) =>
+      trimmed.includes(p),
+    );
+    if (hitHollow.length >= 2) {
+      hasCountermeasureDefect = true;
+      items.push({
+        id: "countermeasure-hollow",
+        category: "density",
+        level: "warn",
+        label: `对策空洞套话偏多（${hitHollow.length} 处）`,
+        detail: `检出泛化口号：「${hitHollow.slice(0, 4).join("」「")}」。高分对策须落到「具体主体 + 动作抓手 + 对应痛点」，删掉万金油口号。`,
+      });
+    }
+    const overreachHit = trimmed.match(OVERREACH_COUNTERMEASURE_RE);
+    if (overreachHit) {
+      hasCountermeasureDefect = true;
+      items.push({
+        id: "countermeasure-overreach",
+        category: "structure",
+        level: "warn",
+        label: "疑似越权或超纲对策",
+        detail: `检出「${overreachHit[0]}」。申论提对策严守「主体权限与可行性」红线（基层/地方单位不可修国家法律、不可无限财政兜底或一刀切关停）。`,
+      });
+    }
+  }
+
   if (asksProblemAndCountermeasure && trimmed.length >= 40) {
     const hasProblemCue =
       /问题|不足|短板|缺失|缺乏|薄弱|滞后|脱节|反弹|受限|不畅|繁琐|顾虑|困难|矛盾/u.test(
@@ -681,14 +903,46 @@ export function runShenlunSmallChecks(input: {
         label: `疑似缺「${missingSide}」`,
         detail: `题干要求问题与对策一一对应，当前未检出明显的${missingSide}信号词，注意防止漏掉半边得分。`,
       });
-    } else if (trimmed.length >= 80) {
-      items.push({
-        id: "problem-countermeasure-ok",
-        category: "structure",
-        level: "ok",
-        label: "问题+对策双要素齐备",
-        detail: "已检出问题表述与针对性动宾对策词，交卷前再核对是否一一对应。",
-      });
+    } else {
+      // 计算「问题 vs 对策」篇幅占比（严守问题≤1/3、对策≥2/3的 1:2 铁律）
+      let problemChars = 0;
+      let countermeasureChars = 0;
+      const cmHeaderMatch = EXPLICIT_COUNTERMEASURE_HEADER_RE.exec(trimmed);
+      if (cmHeaderMatch && cmHeaderMatch.index >= Math.floor(trimmed.length * 0.12)) {
+        problemChars = trimmed.slice(0, cmHeaderMatch.index).replace(/\s+/gu, "").length;
+        countermeasureChars = trimmed.slice(cmHeaderMatch.index).replace(/\s+/gu, "").length;
+      } else {
+        const parts = trimmed.split(/[。！？；\n]+/u).filter((s) => s.trim().length > 0);
+        for (const s of parts) {
+          const len = s.replace(/\s+/gu, "").length;
+          const isCm = /对策|建议|加强|完善|建立|健全|推进|优化|简化|放宽|引导|培育|设立|制定|开展|强化/u.test(s);
+          const isProb = /问题|不足|短板|缺失|缺乏|薄弱|滞后|脱节|困难|矛盾|偏低|严重|繁琐|受限/u.test(s);
+          if (isProb && !isCm) problemChars += len;
+          else if (isCm && !isProb) countermeasureChars += len;
+        }
+      }
+      const totalClassified = problemChars + countermeasureChars;
+      const problemRatio = totalClassified > 0 ? problemChars / totalClassified : 0;
+
+      if (totalClassified >= 60 && problemRatio > 0.45) {
+        hasCountermeasureDefect = true;
+        items.push({
+          id: "problem-countermeasure-ratio",
+          category: "structure",
+          level: "warn",
+          label: `问题偏长・对策偏薄（约 ${Math.round(problemRatio * 100)}%:${Math.round((1 - problemRatio) * 100)}%）`,
+          detail:
+            "「问题+对策」题分值大头在对策，建议严守「问题 1/3、对策 2/3」配比：问题用短词高度概括，省出字格写实具体对策。",
+        });
+      } else if (trimmed.length >= 80 && !hasCountermeasureDefect) {
+        items.push({
+          id: "problem-countermeasure-ok",
+          category: "structure",
+          level: "ok",
+          label: "问题+对策配比均衡",
+          detail: "已检出问题表述与针对性动宾对策词且未触发空话/越权红线，交卷前再核对是否一一对应。",
+        });
+      }
     }
   }
 
@@ -783,8 +1037,18 @@ const ESSAY_CLICHE_PATTERNS: ReadonlyArray<{ re: RegExp; label: string }> = [
   { re: /雄关漫道真如铁|扬帆起航正当时|追风赶月莫停留/u, label: "万金油过渡套句" },
 ];
 
+export type EssayCheckScope =
+  | "full"
+  | "thesis"
+  | "subpoints"
+  | "opening"
+  | "argument"
+  | "ending"
+  | "revision";
+
 /**
- * 大作文写中确定性实时体检（分省字数带、分段均衡、标题/主题词回扣、反套壳检查）。
+ * 大作文写中确定性实时体检（分省字数带、分段均衡、标题/主题词回扣、反套壳检查；
+ * 支持带练定向微写 scope，避免定向写开头/主体段时误弹「距达标线还差 730 格」）。
  */
 export function runShenlunEssayChecks(input: {
   answerText: string;
@@ -795,8 +1059,18 @@ export function runShenlunEssayChecks(input: {
   wordLimitMax: number | null;
   wordLimitLabel?: string | null;
   keywords?: { a: string; b?: string; c?: string } | null;
+  scope?: EssayCheckScope;
+  minPassChars?: number | null;
 }): SmallCheckItem[] {
-  const { answerText, gridCells, province, paperId, keywords } = input;
+  const {
+    answerText,
+    gridCells,
+    province,
+    paperId,
+    keywords,
+    scope = "full",
+    minPassChars = null,
+  } = input;
   const trimmed = answerText.trim();
   const items: SmallCheckItem[] = [];
 
@@ -810,14 +1084,37 @@ export function runShenlunEssayChecks(input: {
   );
   const minBand = resolved.min ?? 950;
   const maxBand = resolved.max ?? 1150;
+  const charCount = trimmed.replace(/\s+/gu, "").length;
+  // 若带练微写已续写至全篇 70% 以上，自动切换为全篇口径体检
+  const isMicroWrite =
+    scope !== "full" && gridCells < Math.round(minBand * 0.7);
 
-  if (gridCells > maxBand) {
+  if (isMicroWrite) {
+    const floor = minPassChars ?? 120;
+    if (charCount >= floor) {
+      items.push({
+        id: "essay-micro-ok",
+        category: "word-limit",
+        level: "ok",
+        label: `本讲微写篇幅达标（${charCount} 字 / ${gridCells} 格）`,
+        detail: `已满足本讲核心模块要求（≥${floor} 字）；如需挑战整篇大作文，可继续在同一张格纸续写至 ${minBand}–${maxBand} 格。`,
+      });
+    } else if (charCount > 0) {
+      items.push({
+        id: "essay-micro-short",
+        category: "word-limit",
+        level: "info",
+        label: `距本讲微写门槛还差 ${floor - charCount} 字`,
+        detail: `本讲微写目标 ≥${floor} 字（当前 ${charCount} 字），完成后即可解锁自查过关，也可自由续写全篇。`,
+      });
+    }
+  } else if (gridCells > maxBand) {
     items.push({
       id: "essay-word-over",
       category: "word-limit",
       level: "warn",
       label: `超推荐上限 +${gridCells - maxBand} 格`,
-      detail: `当前占 ${gridCells} 格（本省建议 ${minBand}–${maxBand} 格），注意控制结尾篇幅以免超纸张格线。`,
+      detail: `当前占 ${gridCells} 格（建议 ${minBand}–${maxBand} 格），注意控制结尾篇幅以免超纸张格线。`,
     });
   } else if (gridCells >= minBand) {
     items.push({
@@ -825,7 +1122,7 @@ export function runShenlunEssayChecks(input: {
       category: "word-limit",
       level: "ok",
       label: `篇幅达标（${gridCells}/${minBand}–${maxBand} 格）`,
-      detail: "已进入本省大作文一类文稳妥字数带。",
+      detail: "已进入大作文一类文稳妥字数带。",
     });
   } else if (trimmed.length > 0 && gridCells >= 200) {
     items.push({
@@ -833,7 +1130,7 @@ export function runShenlunEssayChecks(input: {
       category: "word-limit",
       level: "info",
       label: `距达标线还差 ${minBand - gridCells} 格`,
-      detail: `本省大作文推荐写足 ${minBand}–${maxBand} 格，主体段可补充“案例+机理回扣”。`,
+      detail: `整篇大作文推荐写足 ${minBand}–${maxBand} 格，主体段可补充「案例 + 机理回扣」。`,
     });
   }
 
@@ -848,7 +1145,12 @@ export function runShenlunEssayChecks(input: {
     firstLine.length >= 3 &&
     firstLine.length <= 36 &&
     !/[。；，]$/u.test(firstLine);
-  if (!hasTitle && lines.length >= 2) {
+  const needsTitle =
+    !isMicroWrite ||
+    scope === "thesis" ||
+    scope === "subpoints" ||
+    scope === "opening";
+  if (needsTitle && !hasTitle && lines.length >= 2) {
     items.push({
       id: "essay-title-warn",
       category: "format",
@@ -859,7 +1161,30 @@ export function runShenlunEssayChecks(input: {
   }
 
   const bodyParas = hasTitle ? lines.slice(1) : lines;
-  if ((trimmed.length >= 300 || gridCells >= 300) && bodyParas.length < 4) {
+  if (isMicroWrite && scope === "opening" && bodyParas.length >= 1) {
+    const openingChars = (bodyParas[0] ?? "").replace(/\s+/gu, "").length;
+    if (openingChars > 220) {
+      items.push({
+        id: "essay-opening-long",
+        category: "structure",
+        level: "warn",
+        label: `开头偏长（${openingChars} 字）`,
+        detail: "开头建议控在 5–7 行（120–200 字），迅速破题并亮出总论点。",
+      });
+    } else if (openingChars >= 120) {
+      items.push({
+        id: "essay-opening-ok",
+        category: "structure",
+        level: "ok",
+        label: `开头控在 5–7 行（${openingChars} 字）`,
+        detail: "篇幅干脆利落，核对末句是否与标题同向咬合。",
+      });
+    }
+  } else if (
+    !isMicroWrite &&
+    (trimmed.length >= 300 || gridCells >= 300) &&
+    bodyParas.length < 4
+  ) {
     items.push({
       id: "essay-para-few",
       category: "structure",

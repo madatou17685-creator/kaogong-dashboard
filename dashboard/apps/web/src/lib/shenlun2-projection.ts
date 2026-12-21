@@ -99,6 +99,7 @@ export async function loadShenlunUnifiedQuestion(
               ordinal: mq.ordinal,
               questionType: mq.questionType,
               isShortReview: isShenlunShortReviewTitle(mq.title),
+              maxScore: mq.maxScore ?? null,
             }))
         : undefined,
       nextQuestionTitles: (() => {

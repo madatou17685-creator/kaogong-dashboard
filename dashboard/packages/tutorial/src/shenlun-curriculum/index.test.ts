@@ -36,6 +36,7 @@ test("申论工坊 v5：6 篇 15 讲结构连续、零选择题、示范/带练/
 
   const slugs = new Set<string>();
   const guidedKeys = new Set<string>();
+  const globalUsedKeys = new Map<string, string>();
   const trackIds = new Set(SHENLUN_TRACKS.map((t) => t.id));
 
   for (let i = 0; i < SHENLUN_LESSONS.length; i += 1) {
@@ -53,18 +54,41 @@ test("申论工坊 v5：6 篇 15 讲结构连续、零选择题、示范/带练/
     );
     assert.ok(lesson.actionStrip.redLine.length >= 10);
 
-    // Tab 1 示范题：1–2 道真题逐刀演示
+    // Tab 1 示范题：1–2 道真题逐刀演示（严禁回忆重构卷、严禁红笔对照串题）
     assert.ok(
       lesson.workedExamples.length >= 1 && lesson.workedExamples.length <= 2,
       `示范题数量应为 1–2 道: ${lesson.slug}`,
     );
     const workedSet = new Set(lesson.workedExamples.map((w) => w.questionKey));
     assert.equal(workedSet.size, lesson.workedExamples.length, `示范题内重复: ${lesson.slug}`);
+    for (const we of lesson.workedExamples) {
+      assert.ok(
+        !we.questionKey.startsWith("jiangsu-a-2026/"),
+        `示范题不应使用回忆重构卷: ${lesson.slug} -> ${we.questionKey}`,
+      );
+      assert.ok(
+        !globalUsedKeys.has(we.questionKey),
+        `跨讲题池重复（示范）: ${we.questionKey} 已用于 ${globalUsedKeys.get(we.questionKey)}，又出现在 ${lesson.slug}`,
+      );
+      globalUsedKeys.set(we.questionKey, `${lesson.slug}:worked`);
+      if (we.embeddedDiff) {
+        assert.equal(
+          we.embeddedDiff.questionKey,
+          we.questionKey,
+          `红笔对照串题: ${lesson.slug} worked=${we.questionKey} diff=${we.embeddedDiff.questionKey}`,
+        );
+      }
+    }
 
-    // Tab 2 带练题：全局唯一、不与 Tab 1 示范题重复、不与 Tab 3 实战题重复、且不用回忆重构卷
+    // Tab 2 带练题：全局唯一、不与示范/实战重复、且不用回忆重构卷
     const gk = lesson.guidedExample.questionKey;
     assert.ok(!guidedKeys.has(gk), `例题带练主真题跨讲重复: ${gk} (${lesson.slug})`);
     guidedKeys.add(gk);
+    assert.ok(
+      !globalUsedKeys.has(gk),
+      `跨讲题池重复（带练）: ${gk} 已用于 ${globalUsedKeys.get(gk)}，又出现在 ${lesson.slug}`,
+    );
+    globalUsedKeys.set(gk, `${lesson.slug}:guided`);
     assert.ok(
       !workedSet.has(gk),
       `Tab 1 示范题与 Tab 2 带练题重复: ${gk} (${lesson.slug})`,
@@ -78,6 +102,15 @@ test("申论工坊 v5：6 篇 15 讲结构连续、零选择题、示范/带练/
         !workedSet.has(pk),
         `Tab 1 示范题与 Tab 3 实战题重复: ${pk} (${lesson.slug})`,
       );
+      assert.ok(
+        !pk.startsWith("jiangsu-a-2026/"),
+        `实战主干题不应使用回忆重构卷: ${lesson.slug} -> ${pk}`,
+      );
+      assert.ok(
+        !globalUsedKeys.has(pk),
+        `跨讲题池重复（实战）: ${pk} 已用于 ${globalUsedKeys.get(pk)}，又出现在 ${lesson.slug}`,
+      );
+      globalUsedKeys.set(pk, `${lesson.slug}:practice`);
     }
     assert.ok(
       !gk.startsWith("jiangsu-a-2026/"),
@@ -85,6 +118,15 @@ test("申论工坊 v5：6 篇 15 讲结构连续、零选择题、示范/带练/
     );
     assert.ok(lesson.guidedExample.writeTargetChars >= 180);
     assert.equal(guidedExampleQuestionId(lesson.slug), `guided:${lesson.slug}`);
+
+    // 防剧透门禁：08 讲参考附表不得剧透带练题「阅读推广 / 阅读推销」
+    if (lesson.slug === "sl-08-analysis-compare" && lesson.referenceBlocks) {
+      const serialized = JSON.stringify(lesson.referenceBlocks);
+      assert.ok(
+        !serialized.includes("阅读推广") && !serialized.includes("阅读推销"),
+        "第 08 讲 Tab 1 附表不得剧透 Tab 2 带练题（阅读推广/阅读推销）",
+      );
+    }
   }
 
   for (const track of SHENLUN_TRACKS) {
@@ -166,14 +208,15 @@ test("申论工坊 v5：旧 slug 全量映射、状态继承、主考省示范�
   assert.equal(adjFirst.prev, null);
   assert.equal(adjFirst.next?.slug, SHENLUN_LESSONS[1]!.slug);
 
-  const zjShort = getShenlunLesson("sl-11-zhejiang-short-review")!;
-  assert.equal(getLessonBlueprintPriority(zjShort, "zhejiang-a"), "high-freq");
-  assert.equal(getLessonBlueprintPriority(zjShort, "guangdong"), "extended");
+  // 通用全题型模式：全部 15 讲保持 core 核心地位（不按省份降级为拓展选学）
+  const shortReviewLesson = getShenlunLesson("sl-11-zhejiang-short-review")!;
+  assert.equal(getLessonBlueprintPriority(shortReviewLesson, "zhejiang-a"), "core");
+  assert.equal(getLessonBlueprintPriority(shortReviewLesson, "guangdong"), "core");
 
-  // 主考省份自动优先选择匹配示范题
-  const lesson01 = getShenlunLesson("sl-01-audit-reading")!;
-  assert.equal(getPrimaryWorkedExampleIndex(lesson01, "guangdong"), 0);
-  assert.equal(getPrimaryWorkedExampleIndex(lesson01, "jiangsu-a"), 1);
+  // 多例题课节按考区偏好定位默认示范题
+  const lesson10 = getShenlunLesson("sl-10-gongwen-practical")!;
+  assert.equal(getPrimaryWorkedExampleIndex(lesson10, "jiangsu-a"), 0);
+  assert.equal(getPrimaryWorkedExampleIndex(lesson10, "guangdong"), 1);
 
   assert.equal(
     getPrimaryLessonForQuestionType("公文写作", true).slug,
