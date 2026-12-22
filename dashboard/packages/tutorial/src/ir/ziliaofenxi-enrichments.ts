@@ -89,12 +89,14 @@ function makeVisualLab(
   lessonId: string,
   labKind: "zlx-ratio-cagr-lab",
   title: string,
+  mode?: string,
 ): TeachInteractiveDrillBlockIR {
   const payload: VisualLabPayloadIR = {
     id: `${lessonId}-m3-lab-${labKind}`,
     type: "visual-lab",
     labKind,
     title,
+    ...(mode ? { mode } : {}),
   };
   return {
     id: payload.id,
@@ -211,10 +213,10 @@ const MIND_MAP_SPECS: Record<string, MindMapSpec> = {
     rootSubtitle: "按 |R| 大小与是否贴近 1/n 自动分流选法",
     branches: [
       {
-        title: "|R| ≤ 5%：化除为乘",
+        title: "|R| ≤ 10%：化除为乘（负增长首选）",
         tone: "accent",
         children: [
-          { title: "B ÷ (1 ± r) ≈ B × (1 ∓ r)，误差仅 r² 级" },
+          { title: "≤5% 可省 r² 直接 B×(1∓r)；5%–10% 带 r' = r ± r²（负加正减）" },
         ],
       },
       {
@@ -710,12 +712,12 @@ const STEP_DRILL_SPECS: Record<string, DrillSpec> = {
       {
         prompt: "已知现期 B = 8420，同比增速 R = 3.2%，求基期 A 最快的精算方式是？",
         options: [
-          { key: "A", text: "化除为乘：|R| ≤ 5%，直接算 8420 × (1 − 3.2%) ≈ 8420 − 269 ≈ 8151" },
+          { key: "A", text: "化除为乘：|R| ≤ 5% 可省 r²，直接算 8420 × (1 − 3.2%) ≈ 8420 − 269 ≈ 8151" },
           { key: "B", text: "列 4 位长除法 8420 ÷ 1.032" },
           { key: "C", text: "按 1/20 = 5% 估" },
         ],
         answer: "A",
-        explanation: "|R| ≤ 5% 时化除为乘误差仅 r² ≈ 0.1%，又快又准。",
+        explanation: "|R| ≤ 5% 时化除为乘可省 r²（误差约 0.1%）；5%–10% 补上 r' = r ± r² 同样又快又准。",
       },
       {
         prompt: "求「2023 年基期」但材料给的是 2025 年现期以及 2025 年、2024 年两年同比增速 r₁、r₂，第一步先算？",
@@ -728,7 +730,7 @@ const STEP_DRILL_SPECS: Record<string, DrillSpec> = {
         explanation: "间隔基期必须先合成 R间，避免连续除两次导致计算繁琐与误差累积。",
       },
     ],
-    summary: "基期分流：|R|≤5% 化除为乘，隔年先算 R间，一般用假设分配/直除。",
+    summary: "基期分流：|R|≤10%（≤5% 可省 r²）化除为乘，隔年先算 R间，一般用假设分配/直除。",
   },
   "zlx-c3-p2": {
     title: "无剧透方法微练 · 增量不变 vs 增速不变求后期",
@@ -791,12 +793,12 @@ const STEP_DRILL_SPECS: Record<string, DrillSpec> = {
       {
         prompt: "四项数据分别为 420、280、180、120（总和 1000），选对应饼状图最先看哪两个锚点？",
         options: [
-          { key: "A", text: "最大项 42%（略小于半圆 50%）+ 最小项 12%（约 1/8 圆）及顺时针大小顺序" },
-          { key: "B", text: "用量角器算四项精确圆心角" },
-          { key: "C", text: "只看颜色深浅" },
+          { key: "A", text: "最大项 42%（略小于半圆 50%）+ 最小项 12%（约 1/8 圆）及 12 点顺时针顺序" },
+          { key: "B", text: "按 12 点逆时针依次核对四项扇区的先后位置" },
+          { key: "C", text: "逐项精确算出四项百分比到小数点后两位再比大小" },
         ],
         answer: "A",
-        explanation: "盯住 50%（半圆）、25%（直角）、12.5%（半直角）三个视觉基准线，5 秒排掉 3 项。",
+        explanation: "饼图默认从 12 点钟方向顺时针排列（B 项读反方向极易中招），盯住 50%/25%/12.5% 基准线与相邻倍数即可 5 秒排 3 项，无需逐项精算（C 项过慢）。",
       },
       {
         prompt: "已知部分 A = 360，占整体比重为 24%，求整体 B 应列式？",
@@ -883,7 +885,7 @@ const STEP_DRILL_SPECS: Record<string, DrillSpec> = {
         prompt: "用盐水法反推某部分增速时，若题目只给了现期量且两增速相差不大（如 6% vs 9%），实操提速技巧是？",
         options: [
           { key: "A", text: "先用现期量比近似代基期量比算出估点，再微调方向（增速小者基期相对略大）" },
-          { key: "B", text: "直接放弃该题" },
+          { key: "B", text: "直接拿现期量比算出精确值作为最终答案，不做增速偏移方向修正" },
           { key: "C", text: "无视量比直接取两增速平均数" },
         ],
         answer: "A",
@@ -981,154 +983,16 @@ export const ZILIAOFENXI_VISUAL_LABS: Readonly<
   "zlx-c4-p4": makeVisualLab(
     "zlx-c4-p4",
     "zlx-ratio-cagr-lab",
-    "交互教具 · 两期比重差与年均增长率格尺法实验室",
+    "交互教具 · 两期比重差滑杆实验室",
+    "share-diff",
+  ),
+  "zlx-c7-p4": makeVisualLab(
+    "zlx-c7-p4",
+    "zlx-ratio-cagr-lab",
+    "交互教具 · 年均增长率格尺法实验室",
+    "cagr",
   ),
 };
-
-// ── 补齐 zlx-c1-p3（原 2 题 → 5 题）核心公式辨识与数值校验微测 ──────────────
-const EXTRA_ZLX_C1_P3_QUESTIONS: PracticeQuestionIR[] = [
-  {
-    id: "zlx-c1-p3-d01",
-    courseKey: "ziliaofenxi",
-    lessonId: "zlx-c1-p3",
-    kind: "choice",
-    methodHintTitle: "公式辨识 · 间隔增长率精确计算",
-    sourceLabel: "教研方法微测",
-    sourceTier: "handout-drill",
-    isRealQuestion: false,
-    isFiveOption: false,
-    sourcePageNumbers: [],
-    keypoints: ["资料分析 > 增长率 > 间隔增长率"],
-    stem: "2025 年某高新区规上工业增加值同比增长 12%，增速比上年同期加快 2 个百分点。则 2025 年该高新区规上工业增加值比 2023 年增长约：",
-    options: [
-      {
-        key: "A",
-        text: "22.0%",
-        note: "遗漏了间隔增长率的乘积项 r₁ × r₂ = 1.2%。",
-        noteTone: "negative",
-      },
-      {
-        key: "B",
-        text: "23.2%",
-        note: "2024 年增速 r₂ = 12% − 2% = 10%；R间 = 12% + 10% + 12%×10% = 23.2%，精确命中。",
-        noteTone: "positive",
-      },
-      {
-        key: "C",
-        text: "26.0%",
-        note: "把「加快 2 个百分点」误算成 2024 年增速 14%（12%+14%）。",
-        noteTone: "negative",
-      },
-      {
-        key: "D",
-        text: "27.7%",
-        note: "误以 r₂ = 14% 代入间隔公式（12%+14%+1.68%）。",
-        noteTone: "negative",
-      },
-    ],
-    answer: "B",
-    analysis: [
-      [{ text: "先求 2024 年增速：2025 年增速 12% 比上年加快 2 个百分点，故 r₂ = 12% − 2% = 10%（高减低加）。" }],
-      [{ text: "代入间隔增长率公式：R间 = 12% + 10% + 12% × 10% = 22% + 1.2% = 23.2%，选 B。" }],
-    ],
-    hintTerms: { stem: ["同比增长 12%", "加快 2 个百分点", "比 2023 年增长"] },
-    recognitionCategoryKey: "zlx-r",
-  },
-  {
-    id: "zlx-c1-p3-d02",
-    courseKey: "ziliaofenxi",
-    lessonId: "zlx-c1-p3",
-    kind: "choice",
-    methodHintTitle: "公式辨识 · 两期比重差定性 + 定量上界秒杀",
-    sourceLabel: "教研方法微测",
-    sourceTier: "handout-drill",
-    isRealQuestion: false,
-    isFiveOption: false,
-    sourcePageNumbers: [],
-    keypoints: ["资料分析 > 比重 > 两期比重比较"],
-    stem: "2025 年某市高新技术产品出口额为 320 亿元，同比增长 18%；全市外贸出口总额为 800 亿元，同比增长 12%。则 2025 年该市高新技术产品出口额占外贸出口总额的比重比上年同期：",
-    options: [
-      {
-        key: "A",
-        text: "上升约 2.0 个百分点",
-        note: "a=18% > b=12% 上升；精确算 (320/800)×(6%)/1.18 = 0.4×6%/1.18 ≈ 2.03 个百分点，完美命中！",
-        noteTone: "positive",
-      },
-      {
-        key: "B",
-        text: "下降约 2.0 个百分点",
-        note: "方向判反：部分增速 18% > 整体增速 12%，比重必然上升。",
-        noteTone: "negative",
-      },
-      {
-        key: "C",
-        text: "上升约 6.0 个百分点",
-        note: "误用 |a − b| = 6 个百分点，忽略了乘以现期比重 0.4 与除以 (1+a)。",
-        noteTone: "negative",
-      },
-      {
-        key: "D",
-        text: "下降约 6.0 个百分点",
-        note: "方向与数值上界均错误。",
-        noteTone: "negative",
-      },
-    ],
-    answer: "A",
-    analysis: [
-      [{ text: "第一步定方向：部分增速 a = 18% > 整体增速 b = 12%，比重上升（排除 B、D）。" }],
-      [{ text: "第二步定上界并精算：比重差必小于 |18% − 12%| = 6 个百分点（直接排除 C）；精算 0.4 × 6% ÷ 1.18 ≈ 2.03 个百分点，锁定 A。" }],
-    ],
-    hintTerms: { stem: ["同比增长 18%", "同比增长 12%", "比重", "比上年同期"] },
-    recognitionCategoryKey: "zlx-prop",
-  },
-  {
-    id: "zlx-c1-p3-d03",
-    courseKey: "ziliaofenxi",
-    lessonId: "zlx-c1-p3",
-    kind: "choice",
-    methodHintTitle: "公式辨识 · 比值（平均数）增长率计算",
-    sourceLabel: "教研方法微测",
-    sourceTier: "handout-drill",
-    isRealQuestion: false,
-    isFiveOption: false,
-    sourcePageNumbers: [],
-    keypoints: ["资料分析 > 平均数 > 平均数增长率"],
-    stem: "2025 年某省粮食总产量同比增长 15%，同期粮食播种面积同比增长 5%。则 2025 年该省粮食单位面积产量同比增长约：",
-    options: [
-      {
-        key: "A",
-        text: "9.5%",
-        note: "单产 = 总产量 ÷ 播种面积，r = (15% − 5%) ÷ (1 + 5%) = 10% ÷ 1.05 ≈ 9.52%，精准命中。",
-        noteTone: "positive",
-      },
-      {
-        key: "B",
-        text: "10.0%",
-        note: "直接用 15% − 5% 忘记除以分母 (1 + 5%)。",
-        noteTone: "negative",
-      },
-      {
-        key: "C",
-        text: "8.7%",
-        note: "把分母错代成 (1 + 15%) = 1.15（10% ÷ 1.15 ≈ 8.7%）。",
-        noteTone: "negative",
-      },
-      {
-        key: "D",
-        text: "20.8%",
-        note: "误套了乘积增长率 15% + 5% + 0.75%。",
-        noteTone: "negative",
-      },
-    ],
-    answer: "A",
-    analysis: [
-      [{ text: "单位面积产量 = 总产量 ÷ 播种面积，属于典型比值（平均数）增长率。" }],
-      [{ text: "套公式 r = (a − b) ÷ (1 + b) = (15% − 5%) ÷ (1 + 5%) = 10% ÷ 1.05 ≈ 9.52%，选 A。" }],
-    ],
-    hintTerms: { stem: ["总产量同比增长 15%", "播种面积同比增长 5%", "单位面积产量", "同比增长"] },
-    recognitionCategoryKey: "zlx-avg-cagr",
-  },
-];
 
 export function resolveZiliaofenxiRecognitionCategoryKey(
   lessonId: string,
@@ -1239,14 +1103,8 @@ export function injectZiliaofenxiTeachBlocks(
 }
 
 export function appendZiliaofenxiExtraQuestions(
-  lessonId: string,
+  _lessonId: string,
   existing: readonly PracticeQuestionIR[],
 ): PracticeQuestionIR[] {
-  if (lessonId !== "zlx-c1-p3") return [...existing];
-  const seen = new Set(existing.map((q) => q.id));
-  const merged = [...existing];
-  for (const q of EXTRA_ZLX_C1_P3_QUESTIONS) {
-    if (!seen.has(q.id)) merged.push(q);
-  }
-  return merged;
+  return [...existing];
 }

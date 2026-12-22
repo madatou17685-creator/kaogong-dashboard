@@ -230,7 +230,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     <strong className="font-mono num">
                       {prescription.dueReviewCount}
                     </strong>{" "}
-                    题（3/7/14 天遗忘调度）
+                    题（错题次日巩固 · 3/7/14 天间隔复习）
                   </span>
                 </div>
                 <Link
@@ -499,12 +499,23 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
-                      href={card.recommendedHref}
+                      href={hasStarted ? card.recommendedHref : card.firstLessonHref}
                       className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {hasStarted ? "继续学习" : "开始第 1 讲"}
                       <ArrowRight className="size-3.5" aria-hidden />
                     </Link>
+                    {!hasStarted &&
+                    card.weakTarget &&
+                    card.weakTarget.href !== card.firstLessonHref ? (
+                      <Link
+                        href={card.weakTarget.href}
+                        className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-coral/85 px-3 py-1.5 text-xs font-semibold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        title={`粉笔报告缺口 ${card.weakTarget.gapPt.toFixed(1)}pt，直达薄弱课节`}
+                      >
+                        优先补弱：{card.weakTarget.title}
+                      </Link>
+                    ) : null}
                     <Link
                       href={manifest.basePath}
                       className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -658,12 +669,23 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3.5">
                     <Link
-                      href={card.recommendedHref}
+                      href={hasStarted ? card.recommendedHref : card.firstLessonHref}
                       className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {hasStarted ? "继续学习" : "开始第 1 讲"}
                       <ArrowRight className="size-3.5" aria-hidden />
                     </Link>
+                    {!hasStarted &&
+                    card.weakTarget &&
+                    card.weakTarget.href !== card.firstLessonHref ? (
+                      <Link
+                        href={card.weakTarget.href}
+                        className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-coral/80 px-3 py-1.5 text-xs font-semibold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        title={`粉笔报告缺口 ${card.weakTarget.gapPt.toFixed(1)}pt，直达薄弱课节`}
+                      >
+                        优先补弱：{card.weakTarget.title}
+                      </Link>
+                    ) : null}
                     <Link
                       href={manifest.basePath}
                       className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

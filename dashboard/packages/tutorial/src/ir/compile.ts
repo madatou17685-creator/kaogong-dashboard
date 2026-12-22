@@ -1,3 +1,7 @@
+export const DEDUPE_WORKED_EXAMPLE_COURSES: ReadonlySet<string> = new Set([
+  "ziliaofenxi",
+]);
+
 import { richTextToPlain } from "../interactive-blocks.ts";
 import { isBlockOfType } from "../raw-types.ts";
 import type {
@@ -1290,7 +1294,7 @@ export function compileLessonIR(
     }
   }
 
-  const finalPracticeQuestions =
+  const rawPracticeQuestions =
     courseKey === "yanyu"
       ? appendYanyuExtraQuestions(page.id, keypoints, practiceQuestions)
       : courseKey === "panduan"
@@ -1307,8 +1311,21 @@ export function compileLessonIR(
     courseKey,
     page.id,
     teachBlocks,
-    finalPracticeQuestions,
+    rawPracticeQuestions,
   );
+  const workedExampleQuestionIds = DEDUPE_WORKED_EXAMPLE_COURSES.has(courseKey)
+    ? new Set(
+        withSynthesized
+          .filter((b): b is TeachWorkedExampleBlockIR => b.type === "worked-example")
+          .map((b) => b.sourceQuestionId),
+      )
+    : new Set<string>();
+  const finalPracticeQuestions =
+    workedExampleQuestionIds.size > 0
+      ? rawPracticeQuestions.filter((q) => !workedExampleQuestionIds.has(q.id))
+      : rawPracticeQuestions;
+  stats.removedWorkedExampleDuplicates =
+    rawPracticeQuestions.length - finalPracticeQuestions.length;
   const withTuxingInteractive = injectTuxingInteractiveBlocks(
     courseKey,
     page.id,

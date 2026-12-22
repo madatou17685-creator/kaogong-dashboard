@@ -37,6 +37,11 @@ export function MaterialSetRunner({
   cursor,
   onCursorChange,
   onOpenSourcePage,
+  elapsedSeconds: controlledElapsedSeconds,
+  timerPaused: controlledTimerPaused,
+  onTogglePause,
+  onResetTimer,
+  onQuestionSubmitted,
 }: {
   materialGroup: MaterialGroupIR;
   questions: PracticeQuestionIR[];
@@ -44,25 +49,40 @@ export function MaterialSetRunner({
   cursor: number;
   onCursorChange: (nextIndex: number) => void;
   onOpenSourcePage?: (pageNumber: number) => void;
+  /** 可选受控整套计时器：由 PracticeRunner 提升状态，切「逐题专注 ↔ 整组视图」不清零 */
+  elapsedSeconds?: number;
+  timerPaused?: boolean;
+  onTogglePause?: () => void;
+  onResetTimer?: () => void;
+  onQuestionSubmitted?: (
+    questionId: string,
+    correct: boolean,
+    durationMs?: number,
+  ) => void;
 }) {
   const { snapshot } = useLearningSession();
   const safeCursor = Math.min(Math.max(0, cursor), Math.max(0, questions.length - 1));
   const currentQuestion = questions[safeCursor] ?? questions[0];
 
   const [scratchpadEditing, setScratchpadEditing] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [timerPaused, setTimerPaused] = useState(false);
+  const [internalElapsedSeconds, setInternalElapsedSeconds] = useState(0);
+  const [internalTimerPaused, setInternalTimerPaused] = useState(false);
+  const isControlledTimer = controlledElapsedSeconds !== undefined;
+  const elapsedSeconds = controlledElapsedSeconds ?? internalElapsedSeconds;
+  const timerPaused = controlledTimerPaused ?? internalTimerPaused;
 
   const targetSeconds =
     materialGroup.targetSeconds ??
     (questions.length >= 5 ? 420 : questions.length * 90);
 
-  // 切换不同题组时重置整套计时与手写编辑态
+  // 切换不同题组时重置非受控计时与手写编辑态
   const [prevGroupId, setPrevGroupId] = useState(materialGroup.id);
   if (prevGroupId !== materialGroup.id) {
     setPrevGroupId(materialGroup.id);
-    setElapsedSeconds(0);
-    setTimerPaused(false);
+    if (!isControlledTimer) {
+      setInternalElapsedSeconds(0);
+      setInternalTimerPaused(false);
+    }
     setScratchpadEditing(false);
   }
 
@@ -72,12 +92,25 @@ export function MaterialSetRunner({
     questions.every((q) => snapshot.questions[q.id]?.currentChoice !== null && snapshot.questions[q.id]?.currentChoice !== undefined);
 
   useEffect(() => {
-    if (timerPaused || allAnswered) return;
+    if (isControlledTimer || timerPaused || allAnswered) return;
     const id = window.setInterval(() => {
-      setElapsedSeconds((sec) => sec + 1);
+      setInternalElapsedSeconds((sec) => sec + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [allAnswered, timerPaused]);
+  }, [allAnswered, isControlledTimer, timerPaused]);
+
+  const handleTogglePause = () => {
+    if (onTogglePause) onTogglePause();
+    else setInternalTimerPaused((p) => !p);
+  };
+
+  const handleResetTimer = () => {
+    if (onResetTimer) onResetTimer();
+    else {
+      setInternalElapsedSeconds(0);
+      setInternalTimerPaused(false);
+    }
+  };
 
   if (!currentQuestion) return null;
 
@@ -95,7 +128,7 @@ export function MaterialSetRunner({
       className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start"
     >
       {/* ── 左栏：共享题干 + 整套计时 + 公共手写 & 结构化草稿 ─────────── */}
-      <aside className="lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
+      <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
         <HintHighlightProvider>
           <section className="riso-sheet relative space-y-3 p-4">
             <LazyQuestionScratchpad
@@ -133,7 +166,7 @@ export function MaterialSetRunner({
                   <span className="text-subtle">/ {formatClock(targetSeconds)}</span>
                   <button
                     type="button"
-                    onClick={() => setTimerPaused((p) => !p)}
+                    onClick={handleTogglePause}
                     aria-label={timerPaused ? "继续整套计时" : "暂停整套计时"}
                     className="tap-expand ml-0.5 inline-flex size-6 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
                   >
@@ -145,10 +178,7 @@ export function MaterialSetRunner({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      setElapsedSeconds(0);
-                      setTimerPaused(false);
-                    }}
+                    onClick={handleResetTimer}
                     aria-label="重置整套计时"
                     className="tap-expand inline-flex size-6 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
                   >
@@ -212,7 +242,7 @@ export function MaterialSetRunner({
       </aside>
 
       {/* ── 右栏：子问导航 + 独立作答区 ──────────────────────────────── */}
-      <div className="space-y-3 lg:col-span-7">
+      <div className="min-w-0 space-y-3 lg:col-span-7">
         <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3 py-2">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="本套子问切换">
             {questions.map((sub, idx) => {
@@ -279,6 +309,9 @@ export function MaterialSetRunner({
           hideSharedMaterial={true}
           globalShortcuts
           onOpenSourcePage={onOpenSourcePage}
+          onSubmitted={(correct, durationMs) =>
+            onQuestionSubmitted?.(currentQuestion.id, correct, durationMs)
+          }
         />
       </div>
     </div>

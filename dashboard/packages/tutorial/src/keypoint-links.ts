@@ -118,6 +118,19 @@ function buildReverseIndex(): {
     }
   }
 
+  // 资料分析核心考点直达正课讲次（避免被第 2 章速算热身或 4.1 饼图单一讲截胡）
+  const ZLX_PRIMARY_OVERRIDES: Record<string, string> = {
+    "资料分析 > 基期与现期 > 基期计算": "zlx-c3-p1",
+    "资料分析 > 增长量 > 增长量计算": "zlx-c3-p3",
+    "资料分析 > 统计图": "zlx-c6-p3",
+  };
+  for (const [kpPath, pageId] of Object.entries(ZLX_PRIMARY_OVERRIDES)) {
+    const existing = exact.get(kpPath);
+    if (existing) {
+      exact.set(kpPath, { ...existing, courseKey: "ziliaofenxi", pageId });
+    }
+  }
+
   return { exact, allPaths };
 }
 

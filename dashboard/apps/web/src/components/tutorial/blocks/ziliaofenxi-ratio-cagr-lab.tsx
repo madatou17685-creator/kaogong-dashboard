@@ -15,8 +15,16 @@ const CAGR_RULER_N4 = [
   { r: 30, ratio: 2.856 },
 ] as const;
 
-export function ZiliaofenxiRatioCagrLab() {
-  const [tab, setTab] = useState<"ratio-diff" | "cagr">("ratio-diff");
+export function ZiliaofenxiRatioCagrLab({
+  mode = "both",
+}: {
+  mode?: "share-diff" | "cagr" | "both";
+} = {}) {
+  const [tab, setTab] = useState<"ratio-diff" | "cagr">(
+    mode === "cagr" ? "cagr" : "ratio-diff",
+  );
+  const activeTab =
+    mode === "share-diff" ? "ratio-diff" : mode === "cagr" ? "cagr" : tab;
 
   // 两期比重差交互参数
   const [sharePct, setSharePct] = useState(40); // 现期比重 A/B (%)
@@ -40,49 +48,55 @@ export function ZiliaofenxiRatioCagrLab() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-            {tab === "ratio-diff" ? (
+            {activeTab === "ratio-diff" ? (
               <Calculator className="size-3.5" aria-hidden />
             ) : (
               <Ruler className="size-3.5" aria-hidden />
             )}
-            交互教具 · 两期比重差与年均格尺实验室
+            {mode === "share-diff"
+              ? "交互教具 · 两期比重差滑杆实验室"
+              : mode === "cagr"
+                ? "交互教具 · 年均增长率格尺法实验室"
+                : "交互教具 · 两期比重差与年均格尺实验室"}
           </span>
           <h3 className="mt-2 font-display text-lg font-bold text-ink">
-            {tab === "ratio-diff"
+            {activeTab === "ratio-diff"
               ? "两期比重差：定升降 + 秒杀上界 < |a − b| pp"
               : "年均增长率格尺法（n = 4 必背锚点定位）"}
           </h3>
         </div>
 
-        <div className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-0.5 text-xs">
-          <button
-            type="button"
-            onClick={() => setTab("ratio-diff")}
-            className={cn(
-              "rounded-full px-3 py-1 font-bold",
-              tab === "ratio-diff"
-                ? "bg-riso-butter text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
-          >
-            两期比重差
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("cagr")}
-            className={cn(
-              "rounded-full px-3 py-1 font-bold",
-              tab === "cagr"
-                ? "bg-riso-mint text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
-          >
-            年均格尺法
-          </button>
-        </div>
+        {mode === "both" ? (
+          <div className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setTab("ratio-diff")}
+              className={cn(
+                "rounded-full px-3 py-1 font-bold",
+                activeTab === "ratio-diff"
+                  ? "bg-riso-butter text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              两期比重差
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("cagr")}
+              className={cn(
+                "rounded-full px-3 py-1 font-bold",
+                activeTab === "cagr"
+                  ? "bg-riso-mint text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              年均格尺法
+            </button>
+          </div>
+        ) : null}
       </div>
 
-      {tab === "ratio-diff" ? (
+      {activeTab === "ratio-diff" ? (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="riso-card-sm space-y-1.5 p-3 text-xs">

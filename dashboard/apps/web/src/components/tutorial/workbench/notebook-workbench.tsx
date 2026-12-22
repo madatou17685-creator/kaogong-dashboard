@@ -379,7 +379,7 @@ export function NotebookWorkbench({
                 共 {filteredWrong.length} 条错题档案，支持一键拉进统一刷题引擎原地复刷。
               </span>
               <Link
-                href={`/tutorials/practice?mode=${tagFilter ? "error-tag" : "due"}&course=${courseFilter}${tagFilter ? `&errorTag=${encodeURIComponent(tagFilter)}` : ""}`}
+                href={`/tutorials/practice?mode=error-tag&course=${courseFilter}${tagFilter ? `&errorTag=${encodeURIComponent(tagFilter)}` : ""}`}
                 className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
               >
                 原地清零当前错题

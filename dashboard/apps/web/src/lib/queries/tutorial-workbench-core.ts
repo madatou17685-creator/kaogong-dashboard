@@ -2,6 +2,7 @@ import type {
   CourseLearningSnapshot,
   CourseLearningSummary,
   DueReviewItem,
+  SuansuanSummary,
 } from "@kg/db";
 import type { ExamPresetId } from "@kg/db/exam-presets";
 import type { CourseManifestIR, LessonIR } from "@kg/tutorial/ir-types";
@@ -106,6 +107,8 @@ export interface CourseCardWorkbenchModel {
   learning: CourseLearningSummary;
   recommendedLessonId: string;
   recommendedHref: string;
+  firstLessonHref: string;
+  weakTarget: WeakRecommendation | null;
 }
 
 export interface TodayPrescription {
@@ -127,6 +130,25 @@ export interface WorkbenchHomeData {
   totalQuestions: number;
 }
 
+export interface CourseSuansuanSlowestType {
+  type: string;
+  label: string;
+  medianMs: number;
+  accuracyPct: number | null;
+  sampleCount: number;
+  drillHref: string;
+  tutorialHref: string;
+  tutorialLabel: string;
+}
+
+export interface CourseSuansuanEcho {
+  summary: SuansuanSummary;
+  infiniteDrill7dRuns: number;
+  infiniteDrill7dQuestions: number;
+  infiniteDrill7dCorrect: number;
+  slowestType: CourseSuansuanSlowestType | null;
+}
+
 export interface CourseWorkbenchData {
   manifest: CourseManifestIR;
   snapshot: CourseLearningSnapshot;
@@ -135,6 +157,8 @@ export interface CourseWorkbenchData {
   dueCount: number;
   hasFenbiDb: boolean;
   renderedAt: number;
+  suansuanSummary?: SuansuanSummary | null;
+  suansuanEcho?: CourseSuansuanEcho | null;
 }
 
 export interface LessonWorkbenchData {

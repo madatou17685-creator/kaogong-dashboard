@@ -144,13 +144,14 @@ test("compileLessonIR: 清除单源 source-compare、step-drill、重复 arg-str
   assert.equal(ir.sourcePages.length, 1);
   assert.equal(ir.sourcePages[0]?.pageNumber, 12);
 
-  // 题目：1 选择 + 1 独立估算
-  assert.equal(ir.practiceQuestions.length, 2);
-  assert.equal(ir.practiceQuestions[0]?.methodHintTitle, "例1 剧透方法标题");
-  assert.equal(ir.practiceQuestions[0]?.sourceLabel, "讲义练习");
-  assert.equal(ir.practiceQuestions[0]?.sourceTier, "handout-drill");
-  assert.equal(ir.practiceQuestions[1]?.kind, "numeric-estimate");
-  assert.equal(ir.practiceQuestions[1]?.estimateSpec?.answerValue, 575);
+  // 题目：ziliaofenxi 自动合成的母题精讲（q1）去重移出盲测，剩余 1 独立估算
+  assert.equal(ir.cleaning.removedWorkedExampleDuplicates, 1);
+  assert.equal(ir.practiceQuestions.length, 1);
+  assert.equal(ir.practiceQuestions[0]?.kind, "numeric-estimate");
+  assert.equal(ir.practiceQuestions[0]?.estimateSpec?.answerValue, 575);
+  const synthWe = ir.teachBlocks.find((b) => b.type === "worked-example");
+  assert.ok(synthWe && synthWe.type === "worked-example");
+  assert.equal(synthWe.question.sourceLabel, "讲义练习");
 });
 
 test("compileCourseIR: 超长 14 题页自动拆成每组 <=8 题，且保留 5 选项/GMAT 标记", () => {
@@ -659,7 +660,57 @@ test("compileLessonIR: preserveInTeach=true 的 step-drill 保留在 teachBlocks
   assert.equal(ir.sectionNav?.some((n) => n.targetBlockId === "h-orphan-mid"), false);
 
   // choice 与 numeric-estimate 分组隔离，且「速算热身」排在「真题与精编实战」之前
+  // ziliaofenxi 开启母题去重：被自动合成为 worked-example 的 q-a 从盲测题池移出，q-b 留作盲测
+  assert.equal(ir.cleaning.removedWorkedExampleDuplicates, 1);
   assert.equal(ir.practiceGroups.length, 2);
   assert.deepEqual(ir.practiceGroups[0]?.questionIds, ["ci-cross"]);
-  assert.deepEqual(ir.practiceGroups[1]?.questionIds, ["q-a", "q-b"]);
+  assert.deepEqual(ir.practiceGroups[1]?.questionIds, ["q-b"]);
+});
+
+test("compileLessonIR: ziliaofenxi 显式 worked-example 与盲测题严格零交集，其他课程保持原行为", () => {
+  const mkPage = (id: string): RawPage => ({
+    id,
+    nodeId: "n1",
+    title: "防剧透测试",
+    blocks: [
+      { id: "h1", type: "section-heading", title: "一、方法" },
+      {
+        id: "we1",
+        type: "worked-example",
+        title: "母题精讲",
+        sourceQuestionId: "q1",
+        teachingFocus: "核心公式",
+        steps: [
+          { title: "第一步", content: [[{ text: "识别题型。" }]] },
+          { title: "第二步", content: [[{ text: "代入计算。" }]] },
+        ],
+        takeaway: "先判再算",
+      },
+      makeChoice("q1", "母题", "2024 年产值 1200 亿元，增 20%。", "A", "2024 联考"),
+      makeChoice("q2", "盲测1", "2024 年产值 2400 亿元，增 15%。", "B", "2024 国考"),
+    ],
+  });
+
+  const zlxIr = compileLessonIR(
+    { page: mkPage("zlx-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "ziliaofenxi", allCourseStems: [] },
+  );
+  assert.equal(zlxIr.cleaning.removedWorkedExampleDuplicates, 1);
+  assert.deepEqual(
+    zlxIr.practiceQuestions.map((q) => q.id),
+    ["q2"],
+  );
+  const we = zlxIr.teachBlocks.find((b) => b.type === "worked-example");
+  assert.ok(we && we.type === "worked-example");
+  assert.equal(we.question.id, "q1");
+
+  const slIr = compileLessonIR(
+    { page: mkPage("sl-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "shuliang", allCourseStems: [] },
+  );
+  assert.equal(slIr.cleaning.removedWorkedExampleDuplicates, 0);
+  assert.deepEqual(
+    slIr.practiceQuestions.map((q) => q.id),
+    ["q1", "q2"],
+  );
 });

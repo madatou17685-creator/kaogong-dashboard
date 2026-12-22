@@ -43,6 +43,7 @@ import {
 } from "@/components/tutorial/workbench/lazy-scratchpad";
 import { useOptionalLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
+import { diagnoseCalcEstimateTrap } from "@/lib/calc-diagnostics";
 
 export interface PracticeQuestionSessionAdapter {
   questionState: LearningQuestionState | undefined;
@@ -163,6 +164,43 @@ function QuestionElapsedClock({
   );
 }
 
+function getNextPracticePrescription(
+  courseKey: string,
+  errorTags: readonly LearningErrorTag[],
+): { label: string; href: string } | null {
+  if (errorTags.length > 0) {
+    const primary = errorTags[0]!;
+    if (
+      primary === "估算精度" ||
+      primary === "方法选慢" ||
+      primary === "计算"
+    ) {
+      return {
+        label: `针对「${primary}」去速算训练营练 1 组`,
+        href: "/suansuan",
+      };
+    }
+    if (
+      primary === "公式/题型误判" ||
+      primary === "方法不熟" ||
+      primary === "大类定偏"
+    ) {
+      return {
+        label: `针对「${primary}」去做题型秒判`,
+        href: `/tutorials/practice?mode=recognize&course=${courseKey}`,
+      };
+    }
+    return {
+      label: `按「${primary}」错因专项清零`,
+      href: `/tutorials/practice?mode=error-tag&course=${courseKey}&errorTag=${encodeURIComponent(primary)}`,
+    };
+  }
+  return {
+    label: "去讲义夹按错因原地清零",
+    href: `/tutorials/practice?mode=error-tag&course=${courseKey}`,
+  };
+}
+
 export function PracticeQuestionView({
   question,
   indexLabel,
@@ -198,7 +236,7 @@ export function PracticeQuestionView({
   globalShortcuts?: boolean;
   zoomable?: boolean;
   onOpenSourcePage?: (pageNumber: number) => void;
-  onSubmitted?: (correct: boolean) => void;
+  onSubmitted?: (correct: boolean, durationMs?: number) => void;
 }) {
   const contextSession = useOptionalLearningSession();
   const activeAdapter = useMemo<PracticeQuestionSessionAdapter>(() => {
@@ -237,7 +275,10 @@ export function PracticeQuestionView({
     () => new Set(qState?.draftExcludedKeys ?? []),
     [qState?.draftExcludedKeys],
   );
-  const errorTags = qState?.errorTags ?? [];
+  const errorTags = useMemo(
+    () => qState?.errorTags ?? [],
+    [qState?.errorTags],
+  );
   const favorite = qState?.favorite ?? false;
 
   const [pendingChoice, setPendingChoice] = useState<string | null>(
@@ -334,7 +375,7 @@ export function PracticeQuestionView({
       correct,
       durationMs,
     });
-    onSubmitted?.(correct);
+    onSubmitted?.(correct, durationMs);
   }, [
     attemptSource,
     onSubmitted,
@@ -424,7 +465,7 @@ export function PracticeQuestionView({
       correct: analysis.correct,
       durationMs,
     });
-    onSubmitted?.(analysis.correct);
+    onSubmitted?.(analysis.correct, durationMs);
   };
 
   const estimateAnalysis = useMemo(() => {
@@ -440,6 +481,28 @@ export function PracticeQuestionView({
       submittedChoice,
     );
   }, [question.estimateSpec, submitted, submittedChoice]);
+
+  const estimateTrapDiagnosis = useMemo(() => {
+    if (
+      !submitted ||
+      !question.estimateSpec ||
+      !estimateAnalysis ||
+      estimateAnalysis.correct ||
+      estimateAnalysis.value === null
+    ) {
+      return null;
+    }
+    const stemPlain =
+      typeof question.stem === "string"
+        ? question.stem
+        : question.stem.map((t) => t.text).join("");
+    return diagnoseCalcEstimateTrap({
+      stemText: stemPlain,
+      answerValue: question.estimateSpec.answerValue,
+      userValue: estimateAnalysis.value,
+      tolerance: question.estimateSpec.tolerance,
+    });
+  }, [estimateAnalysis, question.estimateSpec, question.stem, submitted]);
 
   const toggleErrorTag = (tag: LearningErrorTag) => {
     const next = errorTags.includes(tag)
@@ -457,6 +520,24 @@ export function PracticeQuestionView({
     hasOptionMedia &&
     question.options.every((opt) => !hasVisibleOptionText(opt.text));
   const revealHint = submitted || showHintBeforeSubmit;
+  const nextPrescription = useMemo(
+    () =>
+      submitted && !isCorrect
+        ? getNextPracticePrescription(courseKey, errorTags)
+        : null,
+    [courseKey, errorTags, isCorrect, submitted],
+  );
+  const defaultScheduleNote = useMemo(() => {
+    if (scheduleFeedback) return scheduleFeedback;
+    if (!submitted) return null;
+    if (!isCorrect) {
+      return "已记入活跃错题并排入次日间隔复习（答对后按 3/7/14 天递增）；当天可随时在讲义夹原地清零";
+    }
+    if (qState?.dueAt) {
+      return "已答对，按 3/7/14 天间隔推后下次复习时间";
+    }
+    return "作答已同步至学习账本";
+  }, [isCorrect, qState?.dueAt, scheduleFeedback, submitted]);
 
   return (
     <HintHighlightProvider>
@@ -750,6 +831,12 @@ export function PracticeQuestionView({
                     {estimateAnalysis.percentLooksDecimal
                       ? " · 单位为 %，请填百分数数值（如 12.5 而非 0.125）"
                       : ""}
+                  </p>
+                ) : null}
+                {estimateTrapDiagnosis ? (
+                  <p className="rounded-[4px] border border-negative/30 bg-negative-soft/70 px-2.5 py-1.5 text-xs leading-5 text-ink">
+                    <span className="font-semibold text-negative">错因定位：</span>
+                    {estimateTrapDiagnosis}
                   </p>
                 ) : null}
               </div>
@@ -1055,14 +1142,24 @@ export function PracticeQuestionView({
         {/* 提交后：排期反馈 + 完整解析 + 快捷错因标签 + 原课直达 / 重做 */}
         {submitted ? (
           <div className="space-y-4 border-t border-line pt-4">
-            {scheduleFeedback ||
+            {defaultScheduleNote ||
             lessonHref ||
+            nextPrescription ||
             (question.relatedLessonId && question.relatedMethodLabel) ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs">
                 <span className="text-muted">
-                  {scheduleFeedback ?? "作答已同步至学习账本"}
+                  {defaultScheduleNote ?? "作答已同步至学习账本"}
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
+                  {nextPrescription ? (
+                    <Link
+                      href={nextPrescription.href}
+                      className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                    >
+                      下一步：{nextPrescription.label}
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </Link>
+                  ) : null}
                   {question.relatedLessonId && question.relatedMethodLabel ? (
                     <Link
                       href={`/tutorials/${courseKey}/${question.relatedLessonId}`}

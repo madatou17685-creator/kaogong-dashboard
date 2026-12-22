@@ -231,91 +231,105 @@ test("Round 2 · 6.3 统计图读图排雷（4 道新增 SVG 题）数学验算"
   assert.equal(Math.max(m3, m4, m5), m5);
 });
 
-test("Round 2 · 8.2 成套实战三 & 四（10 题）数学验算", () => {
-  // Set 3
-  assert.equal(5250 + 44800 + 4950, 55000);
-  assert.ok(Math.abs(5250 / 1.05 + 44800 / 1.12 + 4950 / 0.99 - 50000) < 1e-9);
-  assert.equal(440 + 2530 + 480, 3450);
-  assert.ok(Math.abs(440 / 1.1 + 2530 / 1.15 + 480 / 1.2 - 3000) < 1e-9);
+test("Round 2 · 8.2 成套实战三 & 四（2024 年国考 2 套 10 题）数学验算", () => {
+  // Set 3: 2024 年国考 S 省 12315 诉求
+  assert.equal(findQuestion("zlx-c8-s3-q1")?.answer, "D");
+  const rReport = 8.9 / (26.3 - 8.9);
+  const rComplaint = 14.0 / (55.6 - 14.0);
+  const rConsult = 16.0 / (138.5 - 16.0);
+  assert.ok(rReport > rComplaint && rComplaint > rConsult);
 
-  assert.equal(findQuestion("zlx-c8-s3-q1")?.answer, "B");
-  const r1to10 = ((55000 - 5600 - (50000 - 5600 / 1.12)) / (50000 - 5600 / 1.12)) * 100;
-  assert.equal(r1to10.toFixed(1), "9.8");
-
-  assert.equal(findQuestion("zlx-c8-s3-q2")?.answer, "C");
-  assert.equal(((44800 / 1.12 / 50000) * 100).toFixed(1), "80.0");
+  assert.equal(findQuestion("zlx-c8-s3-q2")?.answer, "A");
+  const hotlineDiff = (304498 / 556063 - 61021 / 263129) * 100;
+  assert.ok(hotlineDiff > 30);
 
   assert.equal(findQuestion("zlx-c8-s3-q3")?.answer, "A");
-  const marginDiff = (3450 / 55000 - 3000 / 50000) * 100;
-  assert.equal(marginDiff.toFixed(2), "0.27");
+  const m = [15.2, 12.8, 20.1, 16.6, 18.5, 21.2, 21.6, 22.0, 20.0, 17.7, 17.8, 17.0];
+  const d2to5 = [m[1]! - m[0]!, m[2]! - m[1]!, m[3]! - m[2]!, m[4]! - m[3]!];
+  assert.ok(d2to5[0]! < 0 && d2to5[1]! > 7 && d2to5[2]! < d2to5[0]! && d2to5[3]! > 0);
 
-  assert.equal(findQuestion("zlx-c8-s3-q4")?.answer, "D");
-  const coalMom = ((12.0 * 30 - 11.2 * 31) / (11.2 * 31)) * 100;
-  assert.equal(coalMom.toFixed(1), "3.7");
+  assert.equal(findQuestion("zlx-c8-s3-q4")?.answer, "A");
+  const q1 = 15.2 + 12.8 + 20.1;
+  const q2 = 16.6 + 18.5 + 21.2;
+  const q3 = 21.6 + 22.0 + 20.0;
+  const q4 = 17.7 + 17.8 + 17.0;
+  assert.equal(Math.min(q1, q2, q3, q4), q1);
 
-  assert.equal(findQuestion("zlx-c8-s3-q5")?.answer, "B");
-  assert.ok(480 / 4950 > 440 / 5250 && 440 / 5250 > 2530 / 44800);
+  assert.equal(findQuestion("zlx-c8-s3-q5")?.answer, "C");
+  assert.ok(121266 / (62890 + 121266) > 2291 / (2078 + 2291));
+  const netSum =
+    62890 + 92029 + 78696 + 7189 + 7280 + 121266 + 35292 + 38045 + 2518 + 2304;
+  assert.ok(netSum > 400000);
 
-  // Set 4
-  assert.equal(findQuestion("zlx-c8-s4-q1")?.answer, "A");
-  assert.equal(1296 - 506 - (1080 - 440), 150);
+  // Set 4: 2024 年国考电化学储能电站
+  assert.equal(findQuestion("zlx-c8-s4-q1")?.answer, "C");
+  const small2021 = 472 - 26 - 275 - (194 - 19 - 114);
+  const total2021 = 472 - 194;
+  assert.equal(((small2021 / total2021) * 100).toFixed(1), "39.6");
 
   assert.equal(findQuestion("zlx-c8-s4-q2")?.answer, "D");
-  assert.equal((((506 - 440) / 440) * 100).toFixed(1), "15.0");
-  assert.equal((1080 / 440).toFixed(2), "2.45");
+  const avgRatio = (4.64 / 19) / (2.92 / 114);
+  assert.ok(Math.abs(avgRatio - 9.534) < 0.01);
 
-  assert.equal(findQuestion("zlx-c8-s4-q3")?.answer, "A");
-  assert.equal(((216 / 282) * 100).toFixed(1), "76.6");
-  assert.equal(((216 / 1520) * 100).toFixed(1), "14.2");
+  assert.equal(findQuestion("zlx-c8-s4-q3")?.answer, "B");
+  assert.equal(((7.86 / (14.05 - 7.86)) * 100).toFixed(1), "127.0");
 
   assert.equal(findQuestion("zlx-c8-s4-q4")?.answer, "B");
-  assert.equal((((1296 / 500) ** 0.2 - 1) * 100).toFixed(1), "21.0");
+  assert.ok(5.6 > 3.7 && 86.5 < 88.7 && 0 < 0.3 && 2.7 < 4.0);
 
   assert.equal(findQuestion("zlx-c8-s4-q5")?.answer, "A");
-  assert.equal(600 - 500, 100); // not strictly > 100
+  assert.ok(5.99 / 26 > (5.99 - 4.64) / (26 - 19));
+  assert.ok(14.05 - 5.99 - 7.23 < 1);
+  assert.ok(100 - 86.5 - 2.7 - 5.6 > 5);
 });
 
-test("Round 2 · 8.3 成套实战五 & 六（10 题）数学验算", () => {
-  // Set 5
-  assert.equal(findQuestion("zlx-c8-s5-q1")?.answer, "C");
-  assert.equal(Math.max(14.4 - 13.5, 12.0 - 9.6, 12.0 - 8.4, 4.8 - 4.5).toFixed(1), "3.6");
+test("Round 2 · 8.3 成套实战五 & 六（2024 年国考/联考 2 套 10 题）数学验算", () => {
+  // Set 5: 2024 年国考中型灌区
+  assert.equal(findQuestion("zlx-c8-s5-q1")?.answer, "A");
+  const midIrr = 27.6 + 15.0 + 11.5 + 26.2 + 27.0 + 6.3;
+  const neIrr = 1.8 + 9.4 + 13.4;
+  assert.ok(midIrr / neIrr > 4.5 && midIrr / neIrr < 5);
 
-  assert.equal(findQuestion("zlx-c8-s5-q2")?.answer, "A");
-  const tot24 = 36.0 / 0.36;
-  const tot25 = 43.2 / 0.4;
-  assert.equal((((tot25 - tot24) / tot24) * 100).toFixed(1), "8.0");
+  assert.equal(findQuestion("zlx-c8-s5-q2")?.answer, "C");
+  const midWater = 6499.5 + 6997.1 + 3291.5 + 10254.1 + 10055.2 + 1020.6;
+  const waterShare = (midWater / 121283.6) * 100;
+  assert.ok(waterShare > 30 && waterShare < 40);
 
-  assert.equal(findQuestion("zlx-c8-s5-q3")?.answer, "D");
-  assert.equal((((20 - 25) / 1.25)).toFixed(1), "-4.0");
+  assert.equal(findQuestion("zlx-c8-s5-q3")?.answer, "C");
+  assert.ok(53.2 / 11.5 > 25.2 / 6.3 && 53.2 / 11.5 > 40.5 / 15.0 && 53.2 / 11.5 > 70.1 / 26.2);
 
-  assert.equal(findQuestion("zlx-c8-s5-q4")?.answer, "B");
-  const over50Count = [
-    [6.5 + 3.3, 27.0],
-    [7.6 + 4.3, 29.6],
-    [8.8 + 5.8, 31.7],
-    [9.6 + 8.4, 36.0],
-    [12.0 + 12.0, 43.2],
-  ].filter(([wp, tot]) => wp! / tot! > 0.5).length;
-  assert.equal(over50Count, 1);
+  assert.equal(findQuestion("zlx-c8-s5-q4")?.answer, "D");
+  const midGrain = 5422.5 + 7469.1 + 4320.2 + 5039.3 + 10885.0 + 3785.6;
+  assert.ok((midGrain / 368000) * 100 > 10);
 
-  assert.equal(findQuestion("zlx-c8-s5-q5")?.answer, "C");
-  assert.ok(tot25 - 43.2 > tot24 - 36.0);
+  assert.equal(findQuestion("zlx-c8-s5-q5")?.answer, "B");
+  const neOver10 = [
+    [neIrr, 264.8],
+    [11.1 + 25.6 + 73.4, 1168.4],
+    [340.5 + 3690.2 + 8443.6, 121918.9],
+    [1662.2 + 2601.9 + 8999.3, 121283.6],
+  ].filter(([ne, tot]) => ne! / tot! > 0.1).length;
+  assert.equal(neOver10, 2);
 
-  // Set 6
-  assert.equal(findQuestion("zlx-c8-s6-q1")?.answer, "B");
-  assert.equal((11200 / 1440).toFixed(2), "7.78");
+  // Set 6: 2024 年联考数字经济核心产业
+  assert.equal(findQuestion("zlx-c8-s6-q1")?.answer, "A");
+  const sw2022 = 12.33 / 1.134;
+  assert.ok(sw2022 > 10.7 && sw2022 < 10.9);
 
-  assert.equal(findQuestion("zlx-c8-s6-q2")?.answer, "C");
-  assert.equal(Math.round(8250 / 1.1 + 1560 / 1.2), 8800);
+  assert.equal(findQuestion("zlx-c8-s6-q2")?.answer, "D");
+  const inet = [21.4, 12.5, 21.2, -1.1, 6.8];
+  const elec = [9.3, 7.7, 15.7, 7.6, 3.4];
+  assert.equal(inet.filter((v, i) => v > elec[i]!).length, 4);
 
-  assert.equal(findQuestion("zlx-c8-s6-q3")?.answer, "D");
-  assert.equal((((243 + 104 + 49) / (1440 / 1.2 - 1044 / 1.16) - 1) * 100).toFixed(1), "32.0");
+  assert.equal(findQuestion("zlx-c8-s6-q3")?.answer, "B");
+  const inet2025 = 1.75 * 1.068 * 1.068;
+  assert.ok(inet2025 > 1.8 && inet2025 < 2.0);
 
-  assert.equal(findQuestion("zlx-c8-s6-q4")?.answer, "A");
-  assert.equal(1440 * 1.2, 1728);
+  assert.equal(findQuestion("zlx-c8-s6-q4")?.answer, "B");
+  assert.ok(inet[3]! < 0);
 
-  assert.equal(findQuestion("zlx-c8-s6-q5")?.answer, "C");
-  assert.equal((((11200 / 1.12 - 8800) / (11200 / 1.12)) * 100).toFixed(1), "12.0");
+  assert.equal(findQuestion("zlx-c8-s6-q5")?.answer, "D");
+  assert.ok(1.223 * 1.188 * 1.093 - 1 > 0.5);
 });
 
 test("Round 2 · 10 道新增速算热身（calc-input）数学验算", () => {

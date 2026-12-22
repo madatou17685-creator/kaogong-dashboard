@@ -574,12 +574,13 @@ function weakGapBucket(c: PracticeCandidate): number {
 }
 
 /**
- * 纯函数组卷入口：根据 5 种模式与过滤条件从候选全池组装本次练习题包。
+ * 纯函数组卷入口（带精确模式候选池总数）：
+ * 返回本次抽出的题包 items 与该模式/筛选条件下的真实匹配池大小 poolTotal。
  */
-export function selectPracticeQueue(
+export function selectPracticeQueueWithMeta(
   candidates: readonly PracticeCandidate[],
   filter: PracticeQueueFilter,
-): PracticeQueueItem[] {
+): { items: PracticeQueueItem[]; poolTotal: number } {
   const size = Math.min(40, Math.max(1, Math.round(filter.size || 10)));
   const rng = createRng(filter.seed ?? Date.now());
 
@@ -615,9 +616,16 @@ export function selectPracticeQueue(
       const aDue = a.progress?.isDue ? 0 : 1;
       const bDue = b.progress?.isDue ? 0 : 1;
       if (aDue !== bDue) return aDue - bDue;
+      // 未清零错题（streak = 0）优先于已答对巩固题（streak >= 1）
+      const aWrong = (a.progress?.streak ?? 0) === 0 ? 0 : 1;
+      const bWrong = (b.progress?.streak ?? 0) === 0 ? 0 : 1;
+      if (aWrong !== bWrong) return aWrong - bWrong;
       return (a.progress?.dueAt ?? 0) - (b.progress?.dueAt ?? 0);
     });
-    return dueList.slice(0, size).map((item) => toQueueItem(item));
+    return {
+      items: dueList.slice(0, size).map((item) => toQueueItem(item)),
+      poolTotal: dueList.length,
+    };
   }
 
   if (filter.mode === "error-tag") {
@@ -639,7 +647,10 @@ export function selectPracticeQueue(
         (b.progress?.latestAttemptAt ?? 0) - (a.progress?.latestAttemptAt ?? 0)
       );
     });
-    return errList.slice(0, size).map((item) => toQueueItem(item));
+    return {
+      items: errList.slice(0, size).map((item) => toQueueItem(item)),
+      poolTotal: errList.length,
+    };
   }
 
   if (filter.mode === "recognize") {
@@ -648,9 +659,12 @@ export function selectPracticeQueue(
       (item) => item.question.kind === "choice",
     );
     const picked = sampleBalancedByCategory(choicePool, size, rng);
-    return picked.map((item) =>
-      toQueueItem(item, buildRecognitionOptionsForCandidate(item, rng)),
-    );
+    return {
+      items: picked.map((item) =>
+        toQueueItem(item, buildRecognitionOptionsForCandidate(item, rng)),
+      ),
+      poolTotal: choicePool.length,
+    };
   }
 
   if (filter.mode === "weak") {
@@ -665,12 +679,28 @@ export function selectPracticeQueue(
     // 从高优先梯队做适度打散抽样（取前 max(size * 2, 24) 题再均衡抽样，避免每轮完全一模一样）
     const topTier = ranked.slice(0, Math.max(size * 2, 24));
     const picked = sampleBalancedByCategory(topTier, size, rng);
-    return picked.map((item) => toQueueItem(item));
+    return {
+      items: picked.map((item) => toQueueItem(item)),
+      poolTotal: baseFiltered.length,
+    };
   }
 
   // timed（专项/限时小测）：跨章节均衡抽样
   const picked = sampleBalancedByCategory(baseFiltered, size, rng);
-  return picked.map((item) => toQueueItem(item));
+  return {
+    items: picked.map((item) => toQueueItem(item)),
+    poolTotal: baseFiltered.length,
+  };
+}
+
+/**
+ * 纯函数组卷入口：根据 5 种模式与过滤条件从候选全池组装本次练习题包。
+ */
+export function selectPracticeQueue(
+  candidates: readonly PracticeCandidate[],
+  filter: PracticeQueueFilter,
+): PracticeQueueItem[] {
+  return selectPracticeQueueWithMeta(candidates, filter).items;
 }
 
 export function clampPracticeSize(raw: string | null | undefined, fallback = 10): number {

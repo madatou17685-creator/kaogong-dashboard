@@ -19,7 +19,7 @@ import type { CourseManifestIR } from "@kg/tutorial/ir-types";
 import { withReader } from "@/lib/db";
 import { withLearningReader } from "@/lib/learning-db";
 import {
-  selectPracticeQueue,
+  selectPracticeQueueWithMeta,
   type PracticeCandidate,
   type PracticeQueueFilter,
   type PracticeQueueItem,
@@ -373,7 +373,7 @@ export function buildPracticeQueue(
 
   const effectivePool =
     targetKeypoint && keypointMatches.length > 0 ? keypointMatches : candidates;
-  const items = selectPracticeQueue(effectivePool, filter);
+  const { items, poolTotal } = selectPracticeQueueWithMeta(effectivePool, filter);
   const courseKeysInQueue = [...new Set(items.map((item) => item.question.courseKey))];
   const notes: Record<string, string> = {};
   if (courseKeysInQueue.length > 0) {
@@ -390,7 +390,7 @@ export function buildPracticeQueue(
   }
   return {
     items,
-    poolTotal: effectivePool.length,
+    poolTotal,
     notes,
   };
 }

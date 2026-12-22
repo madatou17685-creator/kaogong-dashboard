@@ -22,6 +22,8 @@ import {
   suansuanConfigLabel,
   suansuanDrillHref,
   suansuanRubricFor,
+  suansuanStepDemo,
+  suansuanTutorialLinkForType,
   type SuansuanDraft,
   type SuansuanSession,
 } from "@kg/suansuan";
@@ -812,6 +814,13 @@ export function SuansuanDrill({
                   <dt className="shrink-0 text-muted">方法提示</dt>
                   <dd className="text-muted">{feedback.grade.hint}</dd>
                 </div>
+                {question !== undefined &&
+                (!feedback.grade.correct || feedback.skipped) ? (
+                  <div className="flex gap-2">
+                    <dt className="shrink-0 font-medium text-accent">首步拆解</dt>
+                    <dd className="text-ink">{suansuanStepDemo(question)}</dd>
+                  </div>
+                ) : null}
                 {!feedback.skipped ? (
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted">说明</dt>
@@ -831,6 +840,15 @@ export function SuansuanDrill({
                   open={scratchOpen}
                   onToggle={() => setScratchOpen((value) => !value)}
                 />
+                {question !== undefined &&
+                (!feedback.grade.correct || feedback.skipped) ? (
+                  <Link
+                    href={suansuanTutorialLinkForType(question.type).href}
+                    className="inline-flex min-h-11 items-center rounded-card border border-accent/40 bg-surface px-3.5 text-xs font-medium text-accent hover:bg-accent-soft"
+                  >
+                    {suansuanTutorialLinkForType(question.type).label} →
+                  </Link>
+                ) : null}
               </div>
               <p className="mt-1 text-xs text-subtle">Enter 继续</p>
             </div>

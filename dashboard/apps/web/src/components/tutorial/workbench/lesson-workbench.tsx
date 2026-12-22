@@ -324,12 +324,23 @@ function WorkbenchBody({
     setDrawer("source");
   }, []);
 
-  const primaryDiag = lessonDiagnostics[0] ?? courseDiagnostic;
+  // 与目录页「薄弱关联」严格同口径：优先取本讲映射考点中缺口最大的项，确保目录与课节内徽标 100% 一致
+  const primaryDiag = useMemo(() => {
+    let best: FenbiDiagnosticMetric | null = null;
+    let bestGap = -1;
+    for (const d of lessonDiagnostics) {
+      if (d.gapPt !== null && d.gapPt >= bestGap) {
+        bestGap = d.gapPt;
+        best = d;
+      }
+    }
+    return best ?? lessonDiagnostics[0] ?? courseDiagnostic;
+  }, [courseDiagnostic, lessonDiagnostics]);
   const scale = SCALE_STEPS[scaleIdx] ?? 1;
 
   return (
     <div
-      className="tutorial-workbench space-y-6"
+      className="tutorial-workbench min-w-0 space-y-6"
       style={{ ["--wb-scale" as string]: String(scale) }}
     >
       <Suspense fallback={null}>
@@ -399,7 +410,7 @@ function WorkbenchBody({
             aria-selected={mode === "study"}
             onClick={openStudyTab}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               mode === "study"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -414,7 +425,7 @@ function WorkbenchBody({
               aria-selected={mode === "practice"}
               onClick={openPracticeTab}
               className={cn(
-                "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 mode === "practice"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "font-medium text-muted hover:text-ink",
@@ -480,10 +491,12 @@ function WorkbenchBody({
             ) : null}
           </button>
 
-          <TutorialSearch
-            tutorialKey={manifest.courseKey}
-            defaultScope="current"
-          />
+          <div className="hidden sm:inline-flex">
+            <TutorialSearch
+              tutorialKey={manifest.courseKey}
+              defaultScope="current"
+            />
+          </div>
 
           <button
             type="button"
@@ -677,8 +690,8 @@ function WorkbenchBody({
 
       {/* ── 主工作区：学方法（服务端 RSC 槽） vs 盲测练 ──────────────── */}
       {mode === "study" ? (
-        <div className="mx-auto max-w-[760px] space-y-8">
-          <div className="workbench-prose">{teachSlot}</div>
+        <div className="mx-auto min-w-0 max-w-[760px] space-y-8">
+          <div className="workbench-prose min-w-0">{teachSlot}</div>
           <div ref={studyBottomSentinelRef} className="h-px w-full" aria-hidden />
 
           {/* 学完方法收口引导 */}
@@ -691,7 +704,7 @@ function WorkbenchBody({
                     : "本讲为方法导学页，可直接标记过关并进入下一讲"}
                 </p>
                 <p className="mt-1 text-2xs text-today-muted">
-                  作答记录与 3/7/14 天遗忘调度自动保存至本机
+                  错题次日进入间隔复习（当天可随时「原地清零」），答对按 3→7→14 天递增
                 </p>
               </div>
 
@@ -735,8 +748,8 @@ function WorkbenchBody({
         <div
           className={
             lesson.practiceGroups.some((g) => Boolean(g.materialGroupId))
-              ? "mx-auto max-w-[1200px]"
-              : "mx-auto max-w-[840px]"
+              ? "mx-auto min-w-0 max-w-[1200px]"
+              : "mx-auto min-w-0 max-w-[840px]"
           }
         >
           <PracticeRunner
@@ -759,15 +772,15 @@ function WorkbenchBody({
       {/* ── 上一讲 / 下一讲底栏 ────────────────────────────────────── */}
       <nav
         aria-label="课节翻页导航"
-        className="mx-auto flex max-w-[840px] flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-4 text-xs"
+        className="mx-auto flex min-w-0 max-w-[840px] flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-4 text-xs"
       >
         {prevLesson ? (
           <Link
             href={`${manifest.basePath}/${prevLesson.lessonId}`}
-            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-2 font-medium text-ink hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-pill tap-control inline-flex max-w-full min-w-0 items-center gap-1.5 bg-surface px-3.5 py-2 font-medium text-ink hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <ArrowLeft className="size-3.5" aria-hidden />
-            上一讲：{prevLesson.title}
+            <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
+            <span className="truncate">上一讲：{prevLesson.title}</span>
           </Link>
         ) : (
           <span />
@@ -776,10 +789,10 @@ function WorkbenchBody({
         {nextLesson ? (
           <Link
             href={`${manifest.basePath}/${nextLesson.lessonId}`}
-            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-2 font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="riso-pill tap-control inline-flex max-w-full min-w-0 items-center gap-1.5 bg-riso-butter px-3.5 py-2 font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            下一讲：{nextLesson.title}
-            <ArrowRight className="size-3.5" aria-hidden />
+            <span className="truncate">下一讲：{nextLesson.title}</span>
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden />
           </Link>
         ) : (
           <Link

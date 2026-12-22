@@ -13,30 +13,21 @@ import {
   appendTuxingExtraQuestions,
 } from "./tuxing-m3-enrichments.ts";
 
-test("M3 新增 6 个 Visual Labs（判断 4 + 资料 1 + 图推 1）挂载完整", () => {
+test("M3 新增 7 个 Visual Labs（判断 4 + 资料 2 + 图推 1）挂载完整", () => {
   assert.equal(Object.keys(PANDUAN_VISUAL_LABS).length, 4);
-  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, 1);
+  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, 2);
   assert.equal(Object.keys(TUXING_M3_VISUAL_LABS).length, 1);
 });
 
-test("M3 资料分析新增微测题数学验算精确无误", () => {
+test("M3 资料分析 1.3 不再注入超纲题，且 4.4/7.4 实验室分别锁定 share-diff 与 cagr 模式", () => {
   const qs = appendZiliaofenxiExtraQuestions("zlx-c1-p3", []);
-  assert.equal(qs.length, 3);
-
-  // d01: 间隔增长率 r1=12%, r2=10% => 23.2%
-  const rInterval = 0.12 + 0.1 + 0.12 * 0.1;
-  assert.ok(Math.abs(rInterval * 100 - 23.2) < 1e-9);
-  assert.equal(qs[0]?.answer, "B");
-
-  // d02: 两期比重差 (320/800) * (18%-12%) / 1.18 ≈ 2.03 pp -> 约 2.0 个百分点
-  const ratioDiffPP = (320 / 800) * ((18 - 12) / 1.18);
-  assert.ok(Math.abs(ratioDiffPP - 2.033898) < 0.01);
-  assert.equal(qs[1]?.answer, "A");
-
-  // d03: 平均数增长率 (15%-5%)/(1+5%) ≈ 9.52% -> 9.5%
-  const avgGrowthPct = ((15 - 5) / 1.05);
-  assert.ok(Math.abs(avgGrowthPct - 9.5238) < 0.01);
-  assert.equal(qs[2]?.answer, "A");
+  assert.equal(qs.length, 0);
+  const lab44 = ZILIAOFENXI_VISUAL_LABS["zlx-c4-p4"];
+  assert.ok(lab44);
+  assert.equal((lab44.payload as { mode?: string }).mode, "share-diff");
+  const lab74 = ZILIAOFENXI_VISUAL_LABS["zlx-c7-p4"];
+  assert.ok(lab74);
+  assert.equal((lab74.payload as { mode?: string }).mode, "cagr");
 });
 
 test("M3 图推 8 节原 0 题课节全部补齐方法判定微测题（零题节归零）", () => {

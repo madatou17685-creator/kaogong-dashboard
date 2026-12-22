@@ -167,12 +167,15 @@ export function PracticeHub({
       size?: number;
       onlyIds?: string[];
       seed?: number;
+      includeScheduled?: boolean;
     }) => {
       const targetMode = override?.mode ?? mode;
       const targetCourse = override?.courseKey ?? courseKey;
       const targetTag = override?.errorTag ?? errorTag;
       const targetKeypointPath = override?.keypointPath ?? null;
       const targetSize = override?.size ?? size;
+      const targetIncludeScheduled =
+        override?.includeScheduled ?? includeScheduled;
 
       setLoading(true);
       setLoadError(null);
@@ -186,7 +189,7 @@ export function PracticeHub({
         }
         if (targetTag) params.set("errorTag", targetTag);
         if (onlyFourOption) params.set("onlyFourOption", "1");
-        if (includeScheduled) params.set("includeScheduled", "1");
+        if (targetIncludeScheduled) params.set("includeScheduled", "1");
         if (favoritesOnly) params.set("favoritesOnly", "1");
         if (targetKeypointPath) {
           params.set("keypointPath", targetKeypointPath);
@@ -583,7 +586,12 @@ export function PracticeHub({
         onlyFourOption={onlyFourOption}
         onChangeOnlyFourOption={setOnlyFourOption}
         includeScheduled={includeScheduled}
-        onChangeIncludeScheduled={setIncludeScheduled}
+        onChangeIncludeScheduled={(next) => {
+          setIncludeScheduled(next);
+          if (hasFetched && mode === "due") {
+            void startQueue({ includeScheduled: next });
+          }
+        }}
         favoritesOnly={favoritesOnly}
         onChangeFavoritesOnly={setFavoritesOnly}
         enableTimer={enableTimer}

@@ -827,3 +827,146 @@ test("learning-repo: setLessonStatus 默认防降级，allowDowngrade=true 时�
   });
 });
 
+test("learning-repo: SRS 完整时钟演进（T+0 错题 → T+1 到期 → +3 → +7 → +14 毕业，及中途答错重置）", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const DAY = 24 * 60 * 60 * 1000;
+    const t0 = 1_800_000_000_000;
+
+    // T+0：首次答错 → streak=0, dueAt=T0+1d（当天不进到期队，但 currentCorrect=false 可立即错因清零）
+    const r0 = recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q1",
+      lessonId: "zlx-c3-p1",
+      choice: "B",
+      correct: false,
+      at: t0,
+    });
+    assert.equal(r0.streak, 0);
+    assert.equal(r0.dueAt, t0 + DAY);
+    assert.equal(
+      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t0 + 1000 }).length,
+      0,
+    );
+    const qDay0 = getDueReviewQueue(db, {
+      courseKey: "ziliaofenxi",
+      now: t0 + 1000,
+      includeScheduled: true,
+    });
+    assert.equal(qDay0.length, 1);
+    assert.equal(qDay0[0]?.isDue, false);
+
+    // T+1d：到期，答对 → streak=1, dueAt=T1+3d
+    const t1 = t0 + DAY;
+    const qDay1 = getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t1 });
+    assert.equal(qDay1[0]?.isDue, true);
+    const r1 = recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q1",
+      lessonId: "zlx-c3-p1",
+      source: "practice",
+      choice: "A",
+      correct: true,
+      at: t1,
+    });
+    assert.equal(r1.streak, 1);
+    assert.equal(r1.dueAt, t1 + 3 * DAY);
+
+    // T+4d（T1+3d）：再次到期，答对 → streak=2, dueAt=T4+7d
+    const t4 = t1 + 3 * DAY;
+    assert.equal(
+      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t4 - 1 }).length,
+      0,
+    );
+    assert.equal(
+      getDueReviewQueue(db, {
+        courseKey: "ziliaofenxi",
+        now: t4 - 1,
+        includeScheduled: true,
+      })[0]?.isDue,
+      false,
+    );
+    assert.equal(
+      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t4 })[0]?.isDue,
+      true,
+    );
+    const r2 = recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q1",
+      lessonId: "zlx-c3-p1",
+      source: "practice",
+      choice: "A",
+      correct: true,
+      at: t4,
+    });
+    assert.equal(r2.streak, 2);
+    assert.equal(r2.dueAt, t4 + 7 * DAY);
+
+    // T+11d（T4+7d）：再次到期，答对 → streak=3, dueAt=T11+14d
+    const t11 = t4 + 7 * DAY;
+    assert.equal(
+      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t11 })[0]?.isDue,
+      true,
+    );
+    const r3 = recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q1",
+      lessonId: "zlx-c3-p1",
+      source: "practice",
+      choice: "A",
+      correct: true,
+      at: t11,
+    });
+    assert.equal(r3.streak, 3);
+    assert.equal(r3.dueAt, t11 + 14 * DAY);
+
+    // T+25d（T11+14d）：终审答对 → streak=4, dueAt=null（毕业移出排期队列）
+    const t25 = t11 + 14 * DAY;
+    const r4 = recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q1",
+      lessonId: "zlx-c3-p1",
+      source: "practice",
+      choice: "A",
+      correct: true,
+      at: t25,
+    });
+    assert.equal(r4.streak, 4);
+    assert.equal(r4.dueAt, null);
+    assert.equal(
+      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t25 + 100 * DAY }).length,
+      0,
+    );
+
+    // 复发检验：若在第 2 轮复习（streak=1）时答错，立刻重置 streak=0 且 dueAt=T+1d
+    recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q2",
+      lessonId: "zlx-c3-p1",
+      choice: "C",
+      correct: false,
+      at: t0,
+    });
+    recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q2",
+      lessonId: "zlx-c3-p1",
+      choice: "A",
+      correct: true,
+      at: t1,
+    });
+    const relapse = recordQuestionAttempt(db, {
+      courseKey: "ziliaofenxi",
+      questionId: "zlx-srs-q2",
+      lessonId: "zlx-c3-p1",
+      choice: "D",
+      correct: false,
+      at: t4,
+    });
+    assert.equal(relapse.streak, 0);
+    assert.equal(relapse.dueAt, t4 + DAY);
+
+    db.close();
+  });
+});
+

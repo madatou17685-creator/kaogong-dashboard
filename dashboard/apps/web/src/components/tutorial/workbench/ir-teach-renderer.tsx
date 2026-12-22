@@ -318,7 +318,7 @@ function TeachBlockItem({
         return <StepDrillBlock block={p} />;
       }
       if (p.type === "visual-lab") {
-        return <VisualLabBlock labKind={p.labKind} />;
+        return <VisualLabBlock labKind={p.labKind} mode={p.mode} />;
       }
       if (p.type === "cta-panel") {
         // 本节已有盲测练时，隐藏「进入下一节」避免抢流，但保留站内跨模块联动（如 /suansuan）

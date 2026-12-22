@@ -129,6 +129,7 @@ export interface VisualLabPayloadIR {
   type: "visual-lab";
   labKind: VisualLabKind;
   title?: string;
+  mode?: string;
 }
 
 export type TeachInteractivePayloadIR =
@@ -281,6 +282,7 @@ export interface LessonCleaningStats {
   removedStepDrill: number;
   removedDuplicateArgStructure: number;
   removedDuplicateCalcInput: number;
+  removedWorkedExampleDuplicates?: number;
   convertedCalcInput: number;
   extractedPdfPages: number;
   restoredOptionNotes: number;

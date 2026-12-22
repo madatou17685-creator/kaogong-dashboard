@@ -169,9 +169,19 @@ function isKetuiVisualLabKind(kind: VisualLabKind): kind is KetuiVisualLabKind {
   return kind.startsWith("kt-");
 }
 
-export function VisualLabBlock({ labKind }: { labKind: VisualLabKind }) {
+export function VisualLabBlock({
+  labKind,
+  mode,
+}: {
+  labKind: VisualLabKind;
+  mode?: string;
+}) {
   if (labKind === "zlx-ratio-cagr-lab") {
-    return <DynamicZlxRatioCagrLab />;
+    const labMode =
+      mode === "share-diff" || mode === "cagr" || mode === "both"
+        ? mode
+        : "both";
+    return <DynamicZlxRatioCagrLab mode={labMode} />;
   }
   if (labKind === "tx-stroke-grid-lab") {
     return <DynamicTxStrokeGridLab />;

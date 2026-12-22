@@ -61,14 +61,23 @@ export function CourseWorkbenchOverview({
 }: {
   data: CourseWorkbenchData;
 }) {
-  const { manifest, snapshot, diagnosticOverall, diagnosticsByPath, dueCount, renderedAt } =
-    data;
+  const {
+    manifest,
+    snapshot,
+    diagnosticOverall,
+    diagnosticsByPath,
+    dueCount,
+    renderedAt,
+    suansuanSummary,
+    suansuanEcho,
+  } = data;
   const [view, setView] = useState<ViewFilter>("chapters");
   const [selectedChapter, setSelectedChapter] = useState<string>("all");
   const [showSource, setShowSource] = useState(false);
 
   const lessonRows = useMemo(() => {
     const dueByLesson = new Map<string, number>();
+    const wrongByLesson = new Map<string, number>();
     const answeredByLesson = new Map<
       string,
       { answered: number; correct: number }
@@ -89,6 +98,12 @@ export function CourseWorkbenchOverview({
         };
         cur.answered += 1;
         if (qState.currentCorrect) cur.correct += 1;
+        else {
+          wrongByLesson.set(
+            qState.lessonId,
+            (wrongByLesson.get(qState.lessonId) ?? 0) + 1,
+          );
+        }
         answeredByLesson.set(qState.lessonId, cur);
       }
     }
@@ -102,6 +117,11 @@ export function CourseWorkbenchOverview({
         correct: 0,
       };
       const due = dueByLesson.get(lesson.lessonId) ?? 0;
+      const wrong = wrongByLesson.get(lesson.lessonId) ?? 0;
+      const estimatedMinutes = Math.max(
+        8,
+        Math.round(6 + lesson.questionCount * 1.4),
+      );
 
       // 取该课节关联考点的最大粉笔缺口
       let maxGapPt = 0;
@@ -124,6 +144,8 @@ export function CourseWorkbenchOverview({
         answered: ans.answered,
         correct: ans.correct,
         due,
+        wrong,
+        estimatedMinutes,
         maxGapPt,
         weakestName,
         weakestAcc,
@@ -139,15 +161,24 @@ export function CourseWorkbenchOverview({
     ).length;
     const totalAnswered = lessonRows.reduce((s, l) => s + l.answered, 0);
     const totalCorrect = lessonRows.reduce((s, l) => s + l.correct, 0);
+    const activeWrong = lessonRows.reduce((s, l) => s + l.wrong, 0);
+    let scheduledFuture = 0;
+    for (const qState of Object.values(snapshot.questions)) {
+      if (qState.dueAt !== null && qState.dueAt > renderedAt) {
+        scheduledFuture += 1;
+      }
+    }
 
     return {
       mastered,
       methodsRead,
       totalAnswered,
+      activeWrong,
+      scheduledFuture,
       accuracyPct:
         totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : null,
     };
-  }, [lessonRows]);
+  }, [lessonRows, renderedAt, snapshot.questions]);
 
   const chapters = useMemo(() => {
     const map = new Map<string, typeof lessonRows>();
@@ -192,7 +223,7 @@ export function CourseWorkbenchOverview({
       );
     }
     if (view === "due") {
-      return scopedLessonRows.filter((l) => l.due > 0);
+      return scopedLessonRows.filter((l) => l.due > 0 || l.wrong > 0);
     }
     if (view === "unmastered") {
       return scopedLessonRows.filter((l) => l.status !== "mastered");
@@ -318,25 +349,130 @@ export function CourseWorkbenchOverview({
           <p
             className={cn(
               "mt-1 font-mono text-2xl font-medium num",
-              dueCount > 0 ? "text-mark" : "text-ink",
+              stats.activeWrong > 0 || dueCount > 0 ? "text-mark" : "text-ink",
             )}
           >
-            {dueCount} 题
+            {stats.activeWrong > 0 ? `${stats.activeWrong} 错题` : `${dueCount} 到期`}
           </p>
-          <p className="mt-1 text-2xs text-muted">
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-2xs num text-muted">
+            {stats.activeWrong > 0 ? (
+              <Link
+                href={`/tutorials/practice?mode=error-tag&course=${manifest.courseKey}`}
+                className="font-sans font-semibold text-accent hover:underline"
+              >
+                原地清零 →
+              </Link>
+            ) : null}
             {dueCount > 0 ? (
               <Link
                 href={`/tutorials/practice?mode=due&course=${manifest.courseKey}`}
-                className="text-accent hover:underline"
+                className="font-sans text-accent hover:underline"
               >
-                去原地清零 →
+                今日到期 {dueCount} 题 →
               </Link>
-            ) : (
-              "暂无到期复习题目"
-            )}
+            ) : stats.scheduledFuture > 0 ? (
+              <span>已排期 {stats.scheduledFuture} 题（次日起到期）</span>
+            ) : stats.activeWrong === 0 ? (
+              <span>暂无待清错题或到期复习</span>
+            ) : null}
           </p>
         </div>
       </section>
+
+      {/* ── 速算训练营近 7 天联动条（仅含速算能力/摘要的课程渲染） ─────── */}
+      {suansuanEcho !== undefined && suansuanEcho !== null ? (
+        (() => {
+          const sum = suansuanEcho.summary;
+          const total7dRuns = sum.last7dRuns + suansuanEcho.infiniteDrill7dRuns;
+          const total7dQuestions =
+            sum.last7dQuestions + suansuanEcho.infiniteDrill7dQuestions;
+          const total7dCorrect =
+            sum.last7dCorrect + suansuanEcho.infiniteDrill7dCorrect;
+          const slowest = suansuanEcho.slowestType;
+          return (
+            <section
+              data-suansuan-echo
+              aria-label="速算训练营联动"
+              className="riso-card-sm flex flex-wrap items-center justify-between gap-3 bg-surface-2/60 px-4 py-3 text-xs"
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-semibold text-ink">
+                    速算训练营 · 近 7 天手速联动
+                  </p>
+                  {slowest ? (
+                    <span className="rounded-full border border-warning/40 bg-warning-soft px-2 py-0.5 font-mono text-2xs font-medium num text-warning">
+                      最慢/薄弱：{slowest.label}
+                      {slowest.medianMs > 0
+                        ? ` · 中位 ${(slowest.medianMs / 1000).toFixed(1)}s/题`
+                        : ""}
+                      {slowest.accuracyPct !== null
+                        ? ` · 正确率 ${slowest.accuracyPct.toFixed(0)}%`
+                        : ""}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="font-mono text-2xs num text-muted">
+                  {total7dRuns > 0 ? (
+                    <>
+                      近 7 天合并完成 {total7dRuns} 组 · {total7dQuestions} 题 · 正确率{" "}
+                      {total7dQuestions > 0
+                        ? `${((total7dCorrect / total7dQuestions) * 100).toFixed(1)}%`
+                        : "—"}
+                      {suansuanEcho.infiniteDrill7dRuns > 0
+                        ? `（含高频无限练 ${suansuanEcho.infiniteDrill7dRuns} 组）`
+                        : ""}
+                      {sum.totalRuns > 0
+                        ? ` · 题库累计 ${sum.totalRuns} 组 / ${sum.totalQuestions} 题`
+                        : ""}
+                    </>
+                  ) : sum.totalRuns > 0 ? (
+                    <>
+                      近 7 天暂未热身（题库累计 {sum.totalRuns} 组 /{" "}
+                      {sum.totalQuestions} 题）· 建议刷套题前先做 1 组 5 分钟热身
+                    </>
+                  ) : (
+                    "本机尚无速算训练记录 · 建议每天配合第 2 章做 1 组假设分配 / 除法拆分热身"
+                  )}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {slowest ? (
+                  <Link
+                    href={slowest.drillHref}
+                    className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-coral px-3 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    专项练「{slowest.label}」
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                ) : null}
+                <Link
+                  href="/suansuan"
+                  className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  进入速算训练营
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </Link>
+              </div>
+            </section>
+          );
+        })()
+      ) : suansuanSummary !== undefined && suansuanSummary !== null ? (
+        <section
+          data-suansuan-echo
+          aria-label="速算训练营联动"
+          className="riso-card-sm flex flex-wrap items-center justify-between gap-3 bg-surface-2/60 px-4 py-3 text-xs"
+        >
+          <p className="font-semibold text-ink">速算训练营 · 近 7 天手速联动</p>
+          <Link
+            href="/suansuan"
+            className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+          >
+            进入速算训练营
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </section>
+      ) : null}
 
       {/* ── 分篇 / 子题型快捷筛选胶囊 ────────────────────────────────── */}
       {chapters.length >= 2 ? (
@@ -416,7 +552,7 @@ export function CourseWorkbenchOverview({
               ["weak", "按粉笔缺口排序", null],
               [
                 "due",
-                `待复习课节 (${scopedLessonRows.filter((l) => l.due > 0).length})`,
+                `待清错题/复习 (${scopedLessonRows.filter((l) => l.due > 0 || l.wrong > 0).length})`,
                 Clock,
               ],
               ["unmastered", "未过关课节", null],
@@ -498,9 +634,14 @@ export function CourseWorkbenchOverview({
                                 aria-label="已加书签"
                               />
                             ) : null}
+                            {row.wrong > 0 ? (
+                              <span className="rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
+                                活跃错题 {row.wrong}
+                              </span>
+                            ) : null}
                             {row.due > 0 ? (
                               <span className="rounded-full border-[1.5px] border-line-strong bg-riso-coral px-2 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
-                                待复习 {row.due}
+                                到期复习 {row.due}
                               </span>
                             ) : null}
                           </div>
@@ -514,6 +655,7 @@ export function CourseWorkbenchOverview({
                         </div>
 
                         <div className="flex shrink-0 items-center gap-3 font-mono text-2xs num text-subtle">
+                          <span>约 {row.estimatedMinutes} 分钟</span>
                           <span>
                             {row.questionCount > 0
                               ? `${row.answered}/${row.questionCount} 题`
@@ -550,9 +692,14 @@ export function CourseWorkbenchOverview({
                     <span className="truncate text-sm font-semibold text-ink">
                       {row.title}
                     </span>
+                    {row.wrong > 0 ? (
+                      <span className="rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
+                        活跃错题 {row.wrong}
+                      </span>
+                    ) : null}
                     {row.due > 0 ? (
                       <span className="rounded-full border-[1.5px] border-line-strong bg-riso-coral px-2 py-0.5 font-mono text-2xs font-bold num text-riso-ink">
-                        待复习 {row.due}
+                        到期复习 {row.due}
                       </span>
                     ) : null}
                   </div>

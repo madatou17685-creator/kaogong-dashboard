@@ -442,8 +442,8 @@ const svgTruncatedBarTrap = createSvgAsset(
   `
   <g font-family="system-ui, -apple-system, sans-serif">
     <text x="300" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">2025 年 1–4 季度某市跨境电商交易额（亿元）</text>
-    <rect x="380" y="34" width="166" height="22" rx="4" fill="#FFF1F2" stroke="#E11D48"/>
-    <text x="463" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">警示：纵轴起点为 400（非 0）</text>
+    <rect x="92" y="34" width="166" height="22" rx="4" fill="#FFF1F2" stroke="#E11D48"/>
+    <text x="175" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">警示：纵轴起点为 400（非 0）</text>
 
     <!-- 坐标轴与网格 (400->y=200, 500->160, 600->120, 700->80, 800->40) -->
     <line x1="78" y1="200" x2="536" y2="200" stroke="#334155" stroke-width="1.6"/>
@@ -581,246 +581,68 @@ const svgSet2NewEnergyChart = createSvgAsset(
   "600px",
 );
 
-/** 12. 第8章成套实战四专用图：2020–2025 年某省跨境电商进出口额（左轴）与出口增速（右轴） */
-const svgSet4CrossBorderChart = createSvgAsset(
-  "svg-set4-cross-border-chart",
-  "2020至2025年某省跨境电商出口额与进口额分组柱状图及出口同比增速双轴图",
-  "图：2020–2025 年某省跨境电商出口额、进口额（左轴：亿元）与出口同比增速（右轴：%）",
-  "0 0 620 275",
+/** 12. 第8章成套实战三 Q3 专用图：2022 年 S 省 12315 某连续 4 个月接收诉求量环比增量趋势折线图（2–5 月） */
+const svgSet3S12315TrendChart = createSvgAsset(
+  "svg-set3-s12315-trend-chart",
+  "2022年S省12315工作机构某连续4个月接收诉求量环比增量变化趋势折线图",
+  "图：某连续 4 个月接收诉求量环比增量（本月 − 上月）变化趋势（虚线为 0 基准线）",
+  "0 0 560 220",
   `
   <g font-family="system-ui, -apple-system, sans-serif">
-    <text x="310" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">2020–2025 年某省跨境电商进出口额（亿元）与出口同比增速（%）</text>
-    <rect x="112" y="32" width="12" height="10" rx="2" fill="#1D4ED8"/>
-    <text x="129" y="41" font-size="11" fill="#1E3A8A">出口额（左轴）</text>
-    <rect x="235" y="32" width="12" height="10" rx="2" fill="#0D9488"/>
-    <text x="252" y="41" font-size="11" fill="#115E59">进口额（左轴）</text>
-    <line x1="365" y1="37" x2="387" y2="37" stroke="#D97706" stroke-width="2.2"/>
-    <circle cx="376" cy="37" r="3.5" fill="#D97706"/>
-    <text x="393" y="41" font-size="11" fill="#92400E">出口同比增速（右轴）</text>
+    <text x="280" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">某连续 4 个月接收诉求量环比增量变化趋势图</text>
+    <!-- 坐标区域 y=46..186，0 基准线在 y=132；范围 -4..+8 (11.5px/万件) -->
+    <!-- 2月(-2.4 -> 159.6), 3月(+7.3 -> 48.1), 4月(-3.5 -> 172.3), 5月(+1.9 -> 110.2) -->
+    <line x1="68" y1="42" x2="68" y2="188" stroke="#475569" stroke-width="1.4"/>
+    <line x1="68" y1="188" x2="508" y2="188" stroke="#475569" stroke-width="1.4"/>
+    <line x1="68" y1="132" x2="508" y2="132" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="60" y="136" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">0</text>
+    <text x="514" y="136" text-anchor="start" font-size="10" fill="#64748B">增量=0</text>
 
-    <!-- 坐标轴：左轴 0..1600 (y=230..70, 0.1px/亿元)；右轴 0%..40% (y=230..70, 4px/1%) -->
-    <line x1="60" y1="230" x2="560" y2="230" stroke="#475569" stroke-width="1.5"/>
-    <line x1="60" y1="70" x2="60" y2="230" stroke="#1D4ED8" stroke-width="1.4"/>
-    <line x1="560" y1="70" x2="560" y2="230" stroke="#D97706" stroke-width="1.4"/>
-    <line x1="60" y1="190" x2="560" y2="190" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="150" x2="560" y2="150" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="110" x2="560" y2="110" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="70" x2="560" y2="70" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+    <polyline points="132,160 242,48 352,172 462,110" fill="none" stroke="#1D4ED8" stroke-width="2.6"/>
+    <circle cx="132" cy="160" r="4.8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="242" cy="48" r="4.8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="352" cy="172" r="4.8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="462" cy="110" r="4.8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
 
-    <!-- 左轴刻度 -->
-    <text x="54" y="234" text-anchor="end" font-size="10.5" fill="#1E40AF">0</text>
-    <text x="54" y="194" text-anchor="end" font-size="10.5" fill="#1E40AF">400</text>
-    <text x="54" y="154" text-anchor="end" font-size="10.5" fill="#1E40AF">800</text>
-    <text x="54" y="114" text-anchor="end" font-size="10.5" fill="#1E40AF">1200</text>
-    <text x="54" y="74" text-anchor="end" font-size="10.5" fill="#1E40AF">1600</text>
-
-    <!-- 右轴刻度 -->
-    <text x="566" y="234" text-anchor="start" font-size="10.5" fill="#B45309">0%</text>
-    <text x="566" y="194" text-anchor="start" font-size="10.5" fill="#B45309">10%</text>
-    <text x="566" y="154" text-anchor="start" font-size="10.5" fill="#B45309">20%</text>
-    <text x="566" y="114" text-anchor="start" font-size="10.5" fill="#B45309">30%</text>
-    <text x="566" y="74" text-anchor="start" font-size="10.5" fill="#B45309">40%</text>
-
-    <!-- 2020: 出口500(h=50,y=180), 进口300(h=30,y=200) -->
-    <rect x="76" y="180" width="24" height="50" rx="2" fill="#1D4ED8"/>
-    <text x="88" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">500</text>
-    <rect x="103" y="200" width="24" height="30" rx="2" fill="#0D9488"/>
-    <text x="115" y="195" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">300</text>
-    <text x="101" y="247" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2020年</text>
-
-    <!-- 2021: 出口600(h=60,y=170), 进口330(h=33,y=197) -->
-    <rect x="159" y="170" width="24" height="60" rx="2" fill="#1D4ED8"/>
-    <text x="171" y="165" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">600</text>
-    <rect x="186" y="197" width="24" height="33" rx="2" fill="#0D9488"/>
-    <text x="198" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">330</text>
-    <text x="184" y="247" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2021年</text>
-
-    <!-- 2022: 出口720(h=72,y=158), 进口360(h=36,y=194) -->
-    <rect x="242" y="158" width="24" height="72" rx="2" fill="#1D4ED8"/>
-    <text x="254" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">720</text>
-    <rect x="269" y="194" width="24" height="36" rx="2" fill="#0D9488"/>
-    <text x="281" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">360</text>
-    <text x="267" y="247" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2022年</text>
-
-    <!-- 2023: 出口900(h=90,y=140), 进口400(h=40,y=190) -->
-    <rect x="325" y="140" width="24" height="90" rx="2" fill="#1D4ED8"/>
-    <text x="337" y="135" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">900</text>
-    <rect x="352" y="190" width="24" height="40" rx="2" fill="#0D9488"/>
-    <text x="364" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">400</text>
-    <text x="350" y="247" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2023年</text>
-
-    <!-- 2024: 出口1080(h=108,y=122), 进口440(h=44,y=186) -->
-    <rect x="408" y="122" width="24" height="108" rx="2" fill="#1D4ED8"/>
-    <text x="420" y="117" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">1080</text>
-    <rect x="435" y="186" width="24" height="44" rx="2" fill="#0D9488"/>
-    <text x="447" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">440</text>
-    <text x="433" y="247" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2024年</text>
-
-    <!-- 2025: 出口1296(h=129.6,y=100.4), 进口506(h=50.6,y=179.4) -->
-    <rect x="491" y="100.4" width="24" height="129.6" rx="2" fill="#1D4ED8"/>
-    <text x="503" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">1296</text>
-    <rect x="518" y="179.4" width="24" height="50.6" rx="2" fill="#0D9488"/>
-    <text x="530" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">506</text>
-    <text x="516" y="247" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2025年</text>
-
-    <!-- 折线：出口同比增速 2021(20%->150), 2022(20%->150), 2023(25%->130), 2024(20%->150), 2025(20%->150) -->
-    <!-- 注意折线落在柱体上方的清晰带：用胶囊标签显示右轴增速 -->
-    <polyline points="184,150 267,150 350,130 433,150 516,150" fill="none" stroke="#D97706" stroke-width="2.2"/>
-    <circle cx="184" cy="150" r="3.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="163" y="131" width="42" height="14" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.8"/>
-    <text x="184" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">20.0%</text>
-
-    <circle cx="267" cy="150" r="3.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="246" y="131" width="42" height="14" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.8"/>
-    <text x="267" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">20.0%</text>
-
-    <circle cx="350" cy="130" r="3.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="329" y="109" width="42" height="14" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.8"/>
-    <text x="350" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">25.0%</text>
-
-    <circle cx="433" cy="150" r="3.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="412" y="131" width="42" height="14" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.8"/>
-    <text x="433" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">20.0%</text>
-
-    <circle cx="516" cy="150" r="3.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="495" y="131" width="42" height="14" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.8"/>
-    <text x="516" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">20.0%</text>
-
-    <text x="310" y="266" text-anchor="middle" font-size="10" fill="#64748B">注：2020 年出口增速未在图中标出；进出口总额 = 出口额 + 进口额，贸易顺差 = 出口额 − 进口额。</text>
+    <text x="132" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">第 1 个月</text>
+    <text x="242" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">第 2 个月</text>
+    <text x="352" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">第 3 个月</text>
+    <text x="462" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">第 4 个月</text>
   </g>`,
-  "620px",
+  "560px",
 );
 
-/** 13. 第8章成套实战五专用图：2021–2025 年清洁能源发电量堆积柱状图与占总发电量比重折线 */
-const svgSet5EnergyMixChart = createSvgAsset(
-  "svg-set5-energy-mix-chart",
-  "2021至2025年全国清洁能源发电量结构堆积柱状图与占全国总发电量比重双轴图",
-  "图：2021–2025 年全国清洁能源发电量构成（左轴：千亿千瓦时）及占全国总发电量比重（右轴：%）",
-  "0 0 620 285",
+/** 13. 第8章成套实战六 Q4 专用图：2019–2023 年某数字经济指标同比增速走势折线图（互联网业务收入） */
+const svgSet6DigitalTrendChart = createSvgAsset(
+  "svg-set6-digital-trend-chart",
+  "2019至2023年某数字经济指标同比增速变化趋势折线图",
+  "图：2019–2023 年某数字经济指标同比增速变化趋势（虚线为 0% 基准线）",
+  "0 0 580 225",
   `
   <g font-family="system-ui, -apple-system, sans-serif">
-    <text x="310" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">2021–2025 年全国清洁能源发电量构成（千亿千瓦时）及占总发电量比重（%）</text>
-    <!-- 图例 -->
-    <rect x="76" y="31" width="11" height="10" rx="2" fill="#1D4ED8"/>
-    <text x="91" y="40" font-size="10.5" fill="#1E3A8A">水电</text>
-    <rect x="130" y="31" width="11" height="10" rx="2" fill="#059669"/>
-    <text x="145" y="40" font-size="10.5" fill="#065F46">风电</text>
-    <rect x="184" y="31" width="11" height="10" rx="2" fill="#D97706"/>
-    <text x="199" y="40" font-size="10.5" fill="#92400E">光伏</text>
-    <rect x="238" y="31" width="11" height="10" rx="2" fill="#7C3AED"/>
-    <text x="253" y="40" font-size="10.5" fill="#5B21B6">核电</text>
-    <line x1="304" y1="36" x2="326" y2="36" stroke="#E11D48" stroke-width="2.2"/>
-    <circle cx="315" cy="36" r="3.5" fill="#E11D48"/>
-    <text x="332" y="40" font-size="10.5" fill="#9F1239">占全国总发电量比重（右轴：%）</text>
+    <text x="290" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">2019–2023 年某数字经济指标同比增速走势图</text>
+    <!-- 坐标区域 y=46..186，范围 -5%..25% (4.67px/1%)；0% 线在 y=162.7 -->
+    <!-- 2019: 21.4%->62.8; 2020: 12.5%->104.3; 2021: 21.2%->63.7; 2022: -1.1%->167.8; 2023: 6.8%->131.0 -->
+    <line x1="66" y1="44" x2="66" y2="188" stroke="#475569" stroke-width="1.4"/>
+    <line x1="66" y1="188" x2="526" y2="188" stroke="#475569" stroke-width="1.4"/>
+    <line x1="66" y1="163" x2="526" y2="163" stroke="#E11D48" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="58" y="167" text-anchor="end" font-size="10.5" font-weight="700" fill="#BE123C">0%</text>
+    <text x="532" y="167" text-anchor="start" font-size="10" fill="#BE123C">零轴</text>
 
-    <!-- 左轴 0..50 (y=235..65, 3.4px/单位)；右轴 25%..45% (y=235..65, 8.5px/1%) -->
-    <line x1="60" y1="235" x2="555" y2="235" stroke="#475569" stroke-width="1.5"/>
-    <line x1="60" y1="65" x2="60" y2="235" stroke="#334155" stroke-width="1.3"/>
-    <line x1="555" y1="65" x2="555" y2="235" stroke="#E11D48" stroke-width="1.3"/>
-    <line x1="60" y1="201" x2="555" y2="201" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="167" x2="555" y2="167" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="133" x2="555" y2="133" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="99" x2="555" y2="99" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-    <line x1="60" y1="65" x2="555" y2="65" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+    <polyline points="116,63 206,104 296,64 386,168 476,131" fill="none" stroke="#0F766E" stroke-width="2.6"/>
+    <circle cx="116" cy="63" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="206" cy="104" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="296" cy="64" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="386" cy="168" r="4.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="476" cy="131" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"/>
 
-    <text x="54" y="239" text-anchor="end" font-size="10" fill="#334155">0</text>
-    <text x="54" y="205" text-anchor="end" font-size="10" fill="#334155">10</text>
-    <text x="54" y="171" text-anchor="end" font-size="10" fill="#334155">20</text>
-    <text x="54" y="137" text-anchor="end" font-size="10" fill="#334155">30</text>
-    <text x="54" y="103" text-anchor="end" font-size="10" fill="#334155">40</text>
-    <text x="54" y="69" text-anchor="end" font-size="10" fill="#334155">50</text>
-
-    <text x="561" y="239" text-anchor="start" font-size="10" fill="#BE123C">25%</text>
-    <text x="561" y="196" text-anchor="start" font-size="10" fill="#BE123C">30%</text>
-    <text x="561" y="154" text-anchor="start" font-size="10" fill="#BE123C">35%</text>
-    <text x="561" y="111" text-anchor="start" font-size="10" fill="#BE123C">40%</text>
-    <text x="561" y="69" text-anchor="start" font-size="10" fill="#BE123C">45%</text>
-
-    <!-- 2021 (x=92..136, cx=114): 水13.0(44.2), 风6.5(22.1), 光3.3(11.2), 核4.2(14.3) => 合计27.0(y=143.2) -->
-    <rect x="92" y="190.8" width="44" height="44.2" fill="#1D4ED8"/>
-    <text x="114" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">13.0</text>
-    <rect x="92" y="168.7" width="44" height="22.1" fill="#059669"/>
-    <text x="114" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">6.5</text>
-    <rect x="92" y="157.5" width="44" height="11.2" fill="#D97706"/>
-    <text x="114" y="166.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">3.3</text>
-    <rect x="92" y="143.2" width="44" height="14.3" fill="#7C3AED"/>
-    <text x="114" y="153.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4.2</text>
-    <text x="114" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合27.0</text>
-    <text x="114" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2021年</text>
-
-    <!-- 2022 (cx=211): 水13.5(45.9), 风7.6(25.8), 光4.3(14.6), 核4.2(14.3) => 合计29.6(y=134.4) -->
-    <rect x="189" y="189.1" width="44" height="45.9" fill="#1D4ED8"/>
-    <text x="211" y="215" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">13.5</text>
-    <rect x="189" y="163.3" width="44" height="25.8" fill="#059669"/>
-    <text x="211" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">7.6</text>
-    <rect x="189" y="148.7" width="44" height="14.6" fill="#D97706"/>
-    <text x="211" y="159" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4.3</text>
-    <rect x="189" y="134.4" width="44" height="14.3" fill="#7C3AED"/>
-    <text x="211" y="144.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4.2</text>
-    <text x="211" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合29.6</text>
-    <text x="211" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2022年</text>
-
-    <!-- 2023 (cx=308): 水12.8(43.5), 风8.8(29.9), 光5.8(19.7), 核4.3(14.6) => 合计31.7(y=127.3) -->
-    <rect x="286" y="191.5" width="44" height="43.5" fill="#1D4ED8"/>
-    <text x="308" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">12.8</text>
-    <rect x="286" y="161.6" width="44" height="29.9" fill="#059669"/>
-    <text x="308" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">8.8</text>
-    <rect x="286" y="141.9" width="44" height="19.7" fill="#D97706"/>
-    <text x="308" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5.8</text>
-    <rect x="286" y="127.3" width="44" height="14.6" fill="#7C3AED"/>
-    <text x="308" y="137.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4.3</text>
-    <text x="308" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合31.7</text>
-    <text x="308" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2023年</text>
-
-    <!-- 2024 (cx=405): 水13.5(45.9), 风9.6(32.6), 光8.4(28.6), 核4.5(15.3) => 合计36.0(y=112.6) -->
-    <rect x="383" y="189.1" width="44" height="45.9" fill="#1D4ED8"/>
-    <text x="405" y="215" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">13.5</text>
-    <rect x="383" y="156.5" width="44" height="32.6" fill="#059669"/>
-    <text x="405" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">9.6</text>
-    <rect x="383" y="127.9" width="44" height="28.6" fill="#D97706"/>
-    <text x="405" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">8.4</text>
-    <rect x="383" y="112.6" width="44" height="15.3" fill="#7C3AED"/>
-    <text x="405" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4.5</text>
-    <text x="405" y="107" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合36.0</text>
-    <text x="405" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2024年</text>
-
-    <!-- 2025 (cx=502): 水14.4(49.0), 风12.0(40.8), 光12.0(40.8), 核4.8(16.3) => 合计43.2(y=88.1) -->
-    <rect x="480" y="186.0" width="44" height="49.0" fill="#1D4ED8"/>
-    <text x="502" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">14.4</text>
-    <rect x="480" y="145.2" width="44" height="40.8" fill="#059669"/>
-    <text x="502" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">12.0</text>
-    <rect x="480" y="104.4" width="44" height="40.8" fill="#D97706"/>
-    <text x="502" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">12.0</text>
-    <rect x="480" y="88.1" width="44" height="16.3" fill="#7C3AED"/>
-    <text x="502" y="99" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4.8</text>
-    <text x="502" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合43.2</text>
-    <text x="502" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2025年</text>
-
-    <!-- 比重折线（右轴25..45%）：2021(32.0%->175.5), 2022(33.6%->161.9), 2023(34.0%->158.5), 2024(36.0%->141.5), 2025(40.0%->107.5) -->
-    <polyline points="114,175.5 211,161.9 308,158.5 405,141.5 502,107.5" fill="none" stroke="#E11D48" stroke-width="2.2"/>
-    <circle cx="114" cy="175.5" r="3.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="93" y="114" width="42" height="14" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.8"/>
-    <text x="114" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9F1239">32.0%</text>
-
-    <circle cx="211" cy="161.9" r="3.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="190" y="106" width="42" height="14" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.8"/>
-    <text x="211" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9F1239">33.6%</text>
-
-    <circle cx="308" cy="158.5" r="3.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="287" y="99" width="42" height="14" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.8"/>
-    <text x="308" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9F1239">34.0%</text>
-
-    <circle cx="405" cy="141.5" r="3.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="384" y="84" width="42" height="14" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.8"/>
-    <text x="405" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9F1239">36.0%</text>
-
-    <circle cx="502" cy="107.5" r="3.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.3"/>
-    <rect x="481" y="60" width="42" height="14" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.8"/>
-    <text x="502" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9F1239">40.0%</text>
-
-    <text x="310" y="274" text-anchor="middle" font-size="10" fill="#64748B">注：各段柱内数值为该类电源净发电量，柱顶「合」为四类清洁能源之和；红底标签为清洁能源占全国总发电量比重。</text>
+    <text x="116" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">2019年</text>
+    <text x="206" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">2020年</text>
+    <text x="296" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">2021年</text>
+    <text x="386" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">2022年</text>
+    <text x="476" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">2023年</text>
   </g>`,
-  "620px",
+  "580px",
 );
 
 /** 14. 6.3 读图排雷专用图3：堆积柱状图（净段高 vs 柱顶累计高防坑） */
@@ -1092,8 +914,8 @@ export const ZLX_SVG = {
   dualAxisTrap: svgDualAxisTrap.media,
   truncatedBarTrap: svgTruncatedBarTrap.media,
   set2NewEnergyChart: svgSet2NewEnergyChart.media,
-  set4CrossBorderChart: svgSet4CrossBorderChart.media,
-  set5EnergyMixChart: svgSet5EnergyMixChart.media,
+  set3S12315TrendChart: svgSet3S12315TrendChart.media,
+  set6DigitalTrendChart: svgSet6DigitalTrendChart.media,
   chartStackedTrap: svgChartStackedTrap.media,
   chartNegLineTrap: svgChartNegLineTrap.media,
   chartPieClockwiseTrap: svgChartPieClockwiseTrap.media,
@@ -1112,8 +934,8 @@ export const ZLX_SVG_ASSETS: readonly ZlxSvgAsset[] = [
   svgDualAxisTrap.asset,
   svgTruncatedBarTrap.asset,
   svgSet2NewEnergyChart.asset,
-  svgSet4CrossBorderChart.asset,
-  svgSet5EnergyMixChart.asset,
+  svgSet3S12315TrendChart.asset,
+  svgSet6DigitalTrendChart.asset,
   svgChartStackedTrap.asset,
   svgChartNegLineTrap.asset,
   svgChartPieClockwiseTrap.asset,

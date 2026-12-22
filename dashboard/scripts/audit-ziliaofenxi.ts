@@ -16,7 +16,7 @@
  *  9. 一拖五 materialGroup 原子成组（每套 5 问）检查
  * 10. Round 3 交互与富文本门槛：4 个专属 visual-lab / >=2 个 material-highlight / >=75% hintTerms 联动高亮 / 8/8 章脑图 / >=16 个 step-drill / 富文本语义高亮
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildZiliaofenxiTutorial } from "../packages/tutorial/src/ziliaofenxi/build.ts";
@@ -57,9 +57,10 @@ function fail(msg: string) {
 }
 
 const summary = buildZiliaofenxiTutorial({ contentDir: CONTENT_DIR, dryRun: true });
-const totalPracticeExpected = summary.questionCount + summary.calcInputCount;
+const totalPracticeExpected =
+  summary.questionCount + summary.calcInputCount - summary.workedExampleDedupCount;
 pass(
-  `源码构建干跑通过：${summary.pagesWritten} 讲 / ${summary.questionCount} 选择题 + ${summary.calcInputCount} 速算微练（共 ${totalPracticeExpected} 题）/ ${summary.optionNoteCount} 条逐项诊断 / ${summary.assetCount} 个媒体资产`,
+  `源码构建干跑通过：${summary.pagesWritten} 讲 / ${summary.questionCount} 选择题（其中 ${summary.workedExampleDedupCount} 题专供母题精讲去重）+ ${summary.calcInputCount} 速算微练（盲测共 ${totalPracticeExpected} 题）/ ${summary.optionNoteCount} 条逐项诊断 / ${summary.assetCount} 个媒体资产`,
 );
 
 const irManifestPath = path.join(IR_DIR, "manifest.json");
@@ -137,6 +138,11 @@ const fixedSeedLinks: string[] = [];
 const wrongOrderWarmupLessons: string[] = [];
 const badSpacingSources: string[] = [];
 const shortOptionNotes: string[] = [];
+const weTypoSuspects: string[] = [];
+const svgTextOverlaps: string[] = [];
+const spoilerOverlaps: string[] = [];
+const underMinPracticeLessons: string[] = [];
+const orphanHandoutRefs: string[] = [];
 
 for (const meta of irManifest.lessons) {
   const rawPath = path.join(CONTENT_DIR, "pages", `${meta.lessonId}.json`);
@@ -149,6 +155,78 @@ for (const meta of irManifest.lessons) {
   }
   const hasWe = lesson.teachBlocks.some((b) => b.type === "worked-example");
   if (!hasWe) zeroWeLessons.push(meta.lessonId);
+  const practiceIdSet = new Set(lesson.practiceQuestions.map((q) => q.id));
+  for (const tb of lesson.teachBlocks) {
+    if (tb.type === "worked-example" && practiceIdSet.has(tb.sourceQuestionId)) {
+      spoilerOverlaps.push(`${meta.lessonId}#${tb.sourceQuestionId}`);
+    }
+  }
+  if (lesson.practiceQuestions.length < 5) {
+    underMinPracticeLessons.push(`${meta.lessonId}(${lesson.practiceQuestions.length})`);
+  }
+  const visibleTextsToScan: Array<{ loc: string; text: string }> = [];
+  for (const tb of lesson.teachBlocks) {
+    if (tb.type === "worked-example") {
+      const q = tb.question;
+      const rawPoolText = JSON.stringify({
+        stem: q.stem,
+        stemTable: q.stemTable,
+        options: q.options,
+      });
+      const exactPcts = new Set<string>();
+      for (const m of rawPoolText.matchAll(/[+-]?\d+(?:\.\d+)?%/g)) {
+        exactPcts.add(m[0].replace(/^\+/, ""));
+      }
+      // 表格单元格若表头带「%」，数字本身不带 % 号，归一化补入集合
+      const tableNums: number[] = [];
+      if (q.stemTable) {
+        const tableStr = JSON.stringify(q.stemTable);
+        if (tableStr.includes("%")) {
+          for (const row of q.stemTable.rows ?? []) {
+            for (const cell of row) {
+              const plain = richTextToPlain(cell).trim().replace(/^\+/, "");
+              if (/^-?\d+(?:\.\d+)?$/.test(plain)) {
+                exactPcts.add(`${plain}%`);
+                tableNums.push(Number(plain));
+              }
+            }
+          }
+        }
+      }
+      if (tableNums.length > 0) {
+        const stepStr = JSON.stringify(tb.steps);
+        for (const m of stepStr.matchAll(/[+-]?\d+\.\d+%/g)) {
+          const tok = m[0].replace(/^\+/, "");
+          if (exactPcts.has(tok)) continue;
+          const val = Number(tok.slice(0, -1));
+          // 检测类似 16.3% 错抄成 16.0%、6.9% 错抄成 7.1%（与原表数字仅差 0.1–0.3pp 且未在解析出现）
+          const nearTable = tableNums.find(
+            (tn) => Math.abs(Math.abs(tn) - Math.abs(val)) >= 0.09 && Math.abs(Math.abs(tn) - Math.abs(val)) <= 0.31,
+          );
+          if (nearTable !== undefined) {
+            weTypoSuspects.push(`${meta.lessonId}#${tb.id}: ${tok} (疑似原表 ${nearTable}%)`);
+          }
+        }
+      }
+      continue;
+    }
+    visibleTextsToScan.push({
+      loc: `${meta.lessonId}#${tb.id}`,
+      text: JSON.stringify(tb),
+    });
+  }
+  for (const q of lesson.practiceQuestions) {
+    visibleTextsToScan.push({
+      loc: `${meta.lessonId}#${q.id}.stem`,
+      text: richTextToPlain(q.stem),
+    });
+  }
+  for (const item of visibleTextsToScan) {
+    const m = /(?:同例题|回看例题|后文例题|仿例题|见下方例题|见例题|如例题|本讲例题)\s*\d+/u.exec(
+      item.text,
+    );
+    if (m) orphanHandoutRefs.push(`${item.loc}: ${m[0]}`);
+  }
   const sdCount = lesson.teachBlocks.filter(
     (b) => b.type === "interactive-drill" && b.drillKind === "step-drill",
   ).length;
@@ -238,10 +316,28 @@ if (recDist.has("MISSING") || missingRecog.length > 0) {
   pass(`10 类题型秒判全覆盖：${distLine}`);
 }
 
-if (irYearCount >= 160) {
+if (irYearCount >= 140) {
   pass(`年份 IR 就绪：带年份 ${irYearCount} 题`);
 } else {
   fail(`年份元数据不足：irYearCount=${irYearCount}`);
+}
+
+if (spoilerOverlaps.length === 0) {
+  pass("母题精讲 ↔ 盲测练严格零剧透（交集为 0）");
+} else {
+  fail(`存在母题剧透盲测题（${spoilerOverlaps.length} 处）：${spoilerOverlaps.slice(0, 6).join(", ")}`);
+}
+
+if (underMinPracticeLessons.length === 0) {
+  pass(`全部 ${irManifest.lessons.length} 讲去重后盲测题量均 ≥ 5 题`);
+} else {
+  fail(`去重后盲测不足 5 题：${underMinPracticeLessons.join(", ")}`);
+}
+
+if (orphanHandoutRefs.length === 0) {
+  pass("全课零孤立纸质讲义“例题 N”裸编号引用");
+} else {
+  fail(`残留纸质讲义“例题 N”裸引用（${orphanHandoutRefs.length} 处）：${orphanHandoutRefs.slice(0, 5).join("；")}`);
 }
 
 if (zeroSignalLessons.length === 0) {
@@ -313,10 +409,48 @@ if (materialSetCounts.size >= 7 && badSets.length === 0) {
   fail(`一拖五材料成组异常：共 ${materialSetCounts.size} 套（期望 ≥ 7 套），非 5 问=${badSets.length}`);
 }
 
-if (irVisualLabCount === 4) {
-  pass("资料专属交互教具（visual-lab）齐全：4 个（百化分闪卡 / 截位放缩红绿灯 / 假设分配沙盒 / 盐水动态杠杆）");
+if (irVisualLabCount >= 6 && irVisualLabCount <= 8) {
+  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 假设分配沙盒 / 两期比重差滑杆 / 盐水动态杠杆×2 / 年均格尺法）`);
 } else {
-  fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 4 个`);
+  fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 6–8 个`);
+}
+
+if (weTypoSuspects.length === 0) {
+  pass("母题精讲表文百分数一致性复核通过（零疑似抄错原表数字）");
+} else {
+  fail(`母题精讲疑似抄错原表数字（${weTypoSuspects.length} 处）：${weTypoSuspects.slice(0, 5).join("；")}`);
+}
+
+const assetsDir = path.join(CONTENT_DIR, "assets");
+for (const assetFile of readdirSync(assetsDir).filter((f) => f.endsWith(".svg"))) {
+  const svgSrc = readFileSync(path.join(assetsDir, assetFile), "utf8");
+  const texts: Array<{ x: number; y: number; fs: number; text: string }> = [];
+  for (const m of svgSrc.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const attrs = m[1] ?? "";
+    const txt = (m[2] ?? "").replace(/<[^>]+>/g, "").trim();
+    const xM = attrs.match(/\bx="([0-9.]+)"/);
+    const yM = attrs.match(/\by="([0-9.]+)"/);
+    const fsM = attrs.match(/font-size="([0-9.]+)"/);
+    if (xM && yM && txt) {
+      texts.push({ x: Number(xM[1]), y: Number(yM[1]), fs: fsM ? Number(fsM[1]) : 11, text: txt });
+    }
+  }
+  for (let i = 0; i < texts.length; i += 1) {
+    for (let j = i + 1; j < texts.length; j += 1) {
+      const a = texts[i]!;
+      const b = texts[j]!;
+      const wA = Math.max(8, a.text.length * a.fs * 0.32);
+      const wB = Math.max(8, b.text.length * b.fs * 0.32);
+      if (Math.abs(a.x - b.x) < (wA + wB) * 0.8 && Math.abs(a.y - b.y) < Math.max(a.fs, b.fs) * 0.85) {
+        svgTextOverlaps.push(`${assetFile}: "${a.text}" vs "${b.text}"`);
+      }
+    }
+  }
+}
+if (svgTextOverlaps.length === 0) {
+  pass("全课矢量 SVG 零文字重叠碰撞");
+} else {
+  fail(`SVG 存在文字重叠（${svgTextOverlaps.length} 处）：${svgTextOverlaps.slice(0, 4).join("；")}`);
 }
 
 if (irMatHighlightCount >= 2) {

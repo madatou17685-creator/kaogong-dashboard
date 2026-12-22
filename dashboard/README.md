@@ -208,7 +208,7 @@ tail -n 50 logs/collector.log logs/collector.err.log
 
 - **多考情预设**：内置 `jiangsu-a`（江苏 A 135 题）、`zhejiang-a`（浙江 A 120 题）、`guangdong`（广东 90 题）、`guokao`（国考地市/执法 130 题），设置页一键切换后同步更新总览折算分、侧栏导航与教程工作台核心/拓展分组及「今日建议」过滤。
 - **申论工坊（`/shenlun`）**：采用通用全题型均衡模式，覆盖 3 省真题（`jiangsu-a` 10 卷 28 题含 2026 回忆参考卷 / `zhejiang-a` 5 卷 15 题 / `guangdong` 6 卷 18 题，共 21 卷 61 题、16 套完整真卷、44/44 小题句级透视与 17 篇大作文拆题），主航道收敛为 `/shenlun`（6 篇 15 讲统一题型课表与错因推荐）、`/shenlun/learn/[slug]`（1·学方法 ↔ 2·例题带练 ↔ 3·真题实战三题全局去重）、`/shenlun/practice`（真题考场：单题预算倒计时与 150/180 分钟整卷模考）、`/shenlun/arsenal`（176 张高 ROI 素材武器卡与个人星标间隔闪卡）、`/shenlun/review`（精修复盘与按小题/大作文分流错因处方）与 `/shenlun/q/[paperId]/[questionId]`（统一双栏实战工作台，含 25 格零 API 成本实时硬伤体检、同屏 10 秒快评、诚实来源/本地示范稿标注、外部 AI 精批回填与红笔二稿 Diff）；所有状态存入 `data/learning.db`（Schema v9），旧 `/shenlun/method`、`/shenlun/xiaoti`、`/shenlun/essay`、`/shenlun/papers`、`/shenlun/drills`、`/shenlun/course/*` 与 `/tutorials/shenlun*` 路由自动重定向兼容。
-- **行测 11 门 IR 教程**：`ziliaofenxi`、`yanyu`、`xingshi`、`lunzheng`、`tuxing`、`shuliang`、`dingyi`、`leibi`、`ketui`、`shutui`、`yituowu` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合 100% IR 全文搜索、全局刷题中心 `/tutorials/practice`（含 3/7/14 天到期复习）与错题/笔记汇总 `/tutorials/notebook`。
+- **行测 7 门 IR 教程（193 讲）**：`ziliaofenxi`、`yanyu`、`panduan`、`tuxing`、`shuliang`、`ketui`、`shutui` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合 100% IR 全文搜索、全局刷题中心 `/tutorials/practice`（含错题次日巩固 + 3/7/14 天间隔复习与错因即时清零）与错题/笔记汇总 `/tutorials/notebook`。
 - 题库构建：
 
 ```bash

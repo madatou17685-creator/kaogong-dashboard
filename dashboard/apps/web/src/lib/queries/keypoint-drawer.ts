@@ -2,8 +2,8 @@ import "server-only";
 
 import type { DatabaseSync } from "node:sqlite";
 import {
-  countWrongFullPathsByPrefix,
-  getActiveWrongFullPaths,
+  countWrongQuestionSetsByPrefix,
+  getActiveWrongQuestionPathSets,
   getKeypointHistory,
   pickWeakSiblings,
 } from "@kg/db";
@@ -33,7 +33,7 @@ export function buildKeypointDrawerItems(
     db,
     rows.map((row) => row.keypointId),
   );
-  const wrongPaths = getActiveWrongFullPaths(db);
+  const wrongPathSets = getActiveWrongQuestionPathSets(db);
 
   return rows.map((row) => {
     const siblings: KeypointSibling[] = pickWeakSiblings(rows, row, 3).map(
@@ -62,7 +62,7 @@ export function buildKeypointDrawerItems(
       lowSample: row.lowSample,
       priorFrom: row.priorFrom,
       priorN: row.priorN,
-      wrongCount: countWrongFullPathsByPrefix(wrongPaths, row.path),
+      wrongCount: countWrongQuestionSetsByPrefix(wrongPathSets, row.path),
       trend: (history.get(row.keypointId) ?? []).map((point) => ({
         date: point.date,
         capturedAt: point.capturedAt,

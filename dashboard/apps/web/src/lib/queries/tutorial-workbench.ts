@@ -4,13 +4,23 @@ import {
   getAllCourseSummaries,
   getCourseLearningSnapshot,
   getDueReviewQueue,
+  getSuansuanStateJson,
+  getSuansuanSummary,
   getTopRoi,
   getTutorialContext,
   loadActiveBlueprint,
   resolveExamPresetByName,
   type CourseLearningSummary,
   type DueReviewItem,
+  type SuansuanSummary,
 } from "@kg/db";
+import {
+  SUANSUAN_TYPE_LABELS,
+  medianOfPositive,
+  suansuanTutorialLinkForType,
+  typeFromQuestionId,
+  type SuansuanType,
+} from "@kg/suansuan";
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import { withReader } from "@/lib/db";
 import { withLearningReader } from "@/lib/learning-db";
@@ -27,6 +37,8 @@ import {
   emptyCourseSummary,
   type ActiveExamPresetSummary,
   type CourseCardWorkbenchModel,
+  type CourseSuansuanEcho,
+  type CourseSuansuanSlowestType,
   type CourseWorkbenchData,
   type FenbiDiagnosticMetric,
   type LessonWorkbenchData,
@@ -161,20 +173,20 @@ export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
     const learning =
       summaries[manifest.courseKey] ?? emptyCourseSummary(manifest.courseKey);
 
-    // 推荐起点：优先续学页面，其次弱项推荐页，最后本课第 1 讲
-    const weakMatch = fenbi.weakCandidates.find(
-      (w) => w.courseKey === manifest.courseKey,
-    );
+    // 起点分流：「开始第 1 讲」固定指向本课第 1 讲；续学指向 validLast；薄弱考点单独透出供用户按需直达
+    const weakMatch =
+      fenbi.weakCandidates.find((w) => w.courseKey === manifest.courseKey) ??
+      null;
+    const firstLessonId = manifest.lessons[0]?.lessonId ?? "";
+    const firstLessonHref = firstLessonId
+      ? `${manifest.basePath}/${firstLessonId}`
+      : manifest.basePath;
     const validLast =
       learning.lastLessonId &&
       manifest.lessons.some((l) => l.lessonId === learning.lastLessonId)
         ? learning.lastLessonId
         : null;
-    const recommendedLessonId =
-      validLast ??
-      weakMatch?.lessonId ??
-      manifest.lessons[0]?.lessonId ??
-      "";
+    const recommendedLessonId = validLast ?? firstLessonId;
     const recommendedHref = recommendedLessonId
       ? `${manifest.basePath}/${recommendedLessonId}`
       : manifest.basePath;
@@ -186,6 +198,8 @@ export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
       learning,
       recommendedLessonId,
       recommendedHref,
+      firstLessonHref,
+      weakTarget: weakMatch,
     };
   });
 
@@ -232,18 +246,193 @@ export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
   };
 }
 
+function computeSlowestSuansuanType(
+  rawStateJson: string | null,
+): CourseSuansuanSlowestType | null {
+  if (!rawStateJson) return null;
+  try {
+    const parsed = JSON.parse(rawStateJson) as {
+      attempts?: Record<
+        string,
+        Array<{ correct?: boolean; elapsedMs?: number }>
+      >;
+    };
+    const attemptsMap = parsed.attempts;
+    if (!attemptsMap || typeof attemptsMap !== "object") return null;
+
+    const buckets = new Map<
+      SuansuanType,
+      { total: number; correct: number; elapsed: number[] }
+    >();
+    for (const [qid, list] of Object.entries(attemptsMap)) {
+      const t = typeFromQuestionId(qid);
+      if (!t || !Array.isArray(list)) continue;
+      const b = buckets.get(t) ?? { total: 0, correct: 0, elapsed: [] };
+      for (const item of list) {
+        b.total += 1;
+        if (item.correct) b.correct += 1;
+        if (typeof item.elapsedMs === "number" && item.elapsedMs > 0) {
+          b.elapsed.push(item.elapsedMs);
+        }
+      }
+      buckets.set(t, b);
+    }
+
+    let picked: CourseSuansuanSlowestType | null = null;
+    for (const [type, b] of buckets.entries()) {
+      if (b.total < 3) continue;
+      const medianMs = medianOfPositive(b.elapsed) ?? 0;
+      const accuracyPct = b.total > 0 ? (b.correct / b.total) * 100 : null;
+      const tutorialLink = suansuanTutorialLinkForType(type);
+      const candidate: CourseSuansuanSlowestType = {
+        type,
+        label: SUANSUAN_TYPE_LABELS[type],
+        medianMs,
+        accuracyPct,
+        sampleCount: b.total,
+        drillHref: `/suansuan/drill?mode=type&type=${type}&count=15`,
+        tutorialHref: tutorialLink.href,
+        tutorialLabel: tutorialLink.label,
+      };
+      if (!picked) {
+        picked = candidate;
+        continue;
+      }
+      // 正确率低于 80% 优先；否则取中位用时最慢题型
+      const candWeak = (candidate.accuracyPct ?? 100) < 80;
+      const pickWeak = (picked.accuracyPct ?? 100) < 80;
+      if (candWeak !== pickWeak) {
+        if (candWeak) picked = candidate;
+      } else if (candWeak && pickWeak) {
+        if ((candidate.accuracyPct ?? 100) < (picked.accuracyPct ?? 100)) {
+          picked = candidate;
+        }
+      } else if (candidate.medianMs > picked.medianMs) {
+        picked = candidate;
+      }
+    }
+    return picked;
+  } catch {
+    return null;
+  }
+}
+
 export function loadCourseWorkbenchData(
   courseKey: string,
 ): CourseWorkbenchData | null {
   const manifest = getCourseManifestIR(courseKey);
   if (!manifest) return null;
 
-  const { snapshot, dueCount } = withLearningReader(
-    (db) => ({
-      snapshot: getCourseLearningSnapshot(db, courseKey),
-      dueCount: getDueReviewQueue(db, { courseKey }).filter((i) => i.isDue).length,
-    }),
-    { snapshot: emptyCourseSnapshot(courseKey), dueCount: 0 },
+  const renderedAt = Date.now();
+  const emptySuansuanSummary: SuansuanSummary = {
+    totalRuns: 0,
+    totalQuestions: 0,
+    totalCorrect: 0,
+    last7dRuns: 0,
+    last7dQuestions: 0,
+    last7dCorrect: 0,
+    lastRunAt: null,
+  };
+  const { snapshot, dueCount, suansuanSummary, suansuanEcho } = withLearningReader<{
+    snapshot: ReturnType<typeof emptyCourseSnapshot>;
+    dueCount: number;
+    suansuanSummary: SuansuanSummary | null;
+    suansuanEcho: CourseSuansuanEcho | null;
+  }>(
+    (db) => {
+      const snap = getCourseLearningSnapshot(db, courseKey);
+      let suansuan: SuansuanSummary | null = null;
+      let echo: CourseSuansuanEcho | null = null;
+      if (courseKey === "ziliaofenxi") {
+        suansuan = getSuansuanSummary(db, renderedAt);
+        const stateRow = getSuansuanStateJson(db);
+        // 兼容仅写入 suansuan_state JSON 而未落入 suansuan_runs 的历史会话
+        if (suansuan.totalRuns === 0 && stateRow) {
+          try {
+            const parsed = JSON.parse(stateRow.valueJson) as {
+              sessions?: Array<{
+                answeredCount?: number;
+                correctCount?: number;
+                at?: number;
+              }>;
+            };
+            const sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+            const sinceMs = renderedAt - 7 * 24 * 60 * 60 * 1000;
+            let totalQuestions = 0;
+            let totalCorrect = 0;
+            let last7dRuns = 0;
+            let last7dQuestions = 0;
+            let last7dCorrect = 0;
+            let lastRunAt: number | null = null;
+            for (const s of sessions) {
+              const ans = Number(s.answeredCount ?? 0);
+              const cor = Number(s.correctCount ?? 0);
+              const at = Number(s.at ?? 0);
+              totalQuestions += ans;
+              totalCorrect += cor;
+              if (at >= sinceMs) {
+                last7dRuns += 1;
+                last7dQuestions += ans;
+                last7dCorrect += cor;
+              }
+              if (at > 0 && (lastRunAt === null || at > lastRunAt)) {
+                lastRunAt = at;
+              }
+            }
+            suansuan = {
+              totalRuns: sessions.length,
+              totalQuestions,
+              totalCorrect,
+              last7dRuns,
+              last7dQuestions,
+              last7dCorrect,
+              lastRunAt,
+            };
+          } catch {
+            // ignore malformed state JSON
+          }
+        }
+        const since7d = renderedAt - 7 * 24 * 60 * 60 * 1000;
+        let infiniteDrill7dRuns = 0;
+        let infiniteDrill7dQuestions = 0;
+        let infiniteDrill7dCorrect = 0;
+        for (const run of snap.drillRuns) {
+          if (run.at >= since7d) {
+            infiniteDrill7dRuns += 1;
+            infiniteDrill7dQuestions += run.size;
+            infiniteDrill7dCorrect += run.correct;
+          }
+        }
+        echo = {
+          summary: suansuan,
+          infiniteDrill7dRuns,
+          infiniteDrill7dQuestions,
+          infiniteDrill7dCorrect,
+          slowestType: computeSlowestSuansuanType(stateRow?.valueJson ?? null),
+        };
+      }
+      return {
+        snapshot: snap,
+        dueCount: getDueReviewQueue(db, { courseKey }).filter((i) => i.isDue).length,
+        suansuanSummary: suansuan,
+        suansuanEcho: echo,
+      };
+    },
+    {
+      snapshot: emptyCourseSnapshot(courseKey),
+      dueCount: 0,
+      suansuanSummary: courseKey === "ziliaofenxi" ? emptySuansuanSummary : null,
+      suansuanEcho:
+        courseKey === "ziliaofenxi"
+          ? {
+              summary: emptySuansuanSummary,
+              infiniteDrill7dRuns: 0,
+              infiniteDrill7dQuestions: 0,
+              infiniteDrill7dCorrect: 0,
+              slowestType: null,
+            }
+          : null,
+    },
   );
 
   const spec = COURSE_DIAGNOSTIC_MAP[courseKey];
@@ -311,7 +500,9 @@ export function loadCourseWorkbenchData(
     diagnosticsByPath,
     dueCount,
     hasFenbiDb,
-    renderedAt: Date.now(),
+    renderedAt,
+    suansuanSummary,
+    suansuanEcho,
   };
 }
 

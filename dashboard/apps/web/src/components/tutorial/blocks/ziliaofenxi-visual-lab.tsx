@@ -501,11 +501,11 @@ interface AssumeCase {
 }
 
 const ASSUME_PRESETS: readonly AssumeCase[] = [
-  { label: "B=588, R=12.8%（讲义母题）", b: 588, rPct: 12.8 },
-  { label: "B=853, R=8.4%（整百抓 800）", b: 853, rPct: 8.4 },
-  { label: "B=725, R=18.1%（二次分配）", b: 725, rPct: 18.1 },
-  { label: "B=942, R=22.5%（大增速）", b: 942, rPct: 22.5 },
-  { label: "B=6642, R=-33.6%（负增速）", b: 6642, rPct: -33.6 },
+  { label: "B=588, R=12.8%（常规正余数）", b: 588, rPct: 12.8 },
+  { label: "B=634, R=9.2%（就近抓 600 负余数）", b: 634, rPct: 9.2 },
+  { label: "B=816, R=16.5%（中高增速二次分配）", b: 816, rPct: 16.5 },
+  { label: "B=958, R=21.4%（20%+ 负余数）", b: 958, rPct: 21.4 },
+  { label: "B=4260, R=-18.5%（负增速对照）", b: 4260, rPct: -18.5 },
 ];
 
 function defaultFirstA(b: number, rPct: number): number {

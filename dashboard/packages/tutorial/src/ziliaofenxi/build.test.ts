@@ -13,7 +13,7 @@ test("资料分析（花生十三）dry-run 构建与结构完整性校验", () 
   assert.equal(summary.optionNoteCount, summary.questionCount * 4);
   assert.ok(summary.calcInputCount >= 65, `期望 >=65 个手算微练，实际 ${summary.calcInputCount}`);
   assert.ok(summary.stepDrillCount >= 16, `期望 >=16 组互动微练，实际 ${summary.stepDrillCount}`);
-  assert.equal(summary.visualLabCount, 4);
+  assert.equal(summary.visualLabCount, 5);
   assert.ok(summary.materialHighlightCount >= 2, `期望 >=2 个材料圈画，实际 ${summary.materialHighlightCount}`);
   assert.ok(summary.assetCount >= 58, `期望 >=58 张图资产，实际 ${summary.assetCount}`);
 });

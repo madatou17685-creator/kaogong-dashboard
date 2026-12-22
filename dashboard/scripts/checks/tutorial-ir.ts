@@ -476,6 +476,43 @@ export const irGroup: CheckGroup = {
       },
     },
     {
+      id: "IR-12B",
+      name: "资料分析「学方法」母题精讲与「盲测练」零原题剧透且每讲 ≥ 5 题",
+      run: async () => {
+        const manifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 ziliaofenxi IR" };
+        const bad: string[] = [];
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("ziliaofenxi", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`${meta.lessonId}: 缺少 IR`);
+            continue;
+          }
+          const practiceIds = new Set(lesson.practiceQuestions.map((q) => q.id));
+          const workedIds = new Set(
+            lesson.teachBlocks
+              .filter((b) => b.type === "worked-example")
+              .map((b) => (b.type === "worked-example" ? b.sourceQuestionId : "")),
+          );
+          for (const wid of workedIds) {
+            if (practiceIds.has(wid)) {
+              bad.push(`${meta.lessonId}: worked-example ${wid} 剧透盲测题`);
+            }
+          }
+          if (lesson.practiceQuestions.length < 5) {
+            bad.push(`${meta.lessonId}: 去重后盲测仅 ${lesson.practiceQuestions.length} 题 (<5)`);
+          }
+        }
+        return {
+          ok: bad.length === 0,
+          detail:
+            bad.length === 0
+              ? `全部 ${manifest.lessons.length} 讲母题与盲测零交集且每讲 ≥ 5 题`
+              : bad.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
       id: "IR-13",
       name: "全部 7 门行测课（含 panduan 与 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
       run: async () => {
@@ -555,16 +592,16 @@ export const irGroup: CheckGroup = {
           }
         }
 
-        // M4 终验门槛：全 7 课 193 讲 100% 标杆对齐（防退化硬门禁）
+        // M4 终验门槛：全 7 课 193 讲 100% 标杆对齐（防退化硬门禁；资料分析已开启母题防剧透去重）
         const ok =
           manifests.length === 7 &&
           lessons >= 193 &&
-          questions >= 1739 &&
+          questions >= 1700 &&
           mindMapLessons === lessons &&
           stepDrillLessons === lessons &&
           visualLabs >= 26 &&
           explicitRecKeys === questions &&
-          hintTermQuestions >= 1675 &&
+          hintTermQuestions >= 1640 &&
           zeroQuestionLessons === 0;
 
         return {

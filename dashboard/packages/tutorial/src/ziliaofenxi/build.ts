@@ -17,6 +17,7 @@ export interface ZlxBuildSummary {
   contentDir: string;
   pagesWritten: number;
   questionCount: number;
+  workedExampleDedupCount: number;
   optionNoteCount: number;
   calcInputCount: number;
   stepDrillCount: number;
@@ -88,6 +89,7 @@ function sha256Text(value: string): string {
 
 function validateLessons(pages: readonly RawPage[]): {
   questionCount: number;
+  workedExampleDedupCount: number;
   optionNoteCount: number;
   calcInputCount: number;
   stepDrillCount: number;
@@ -95,6 +97,7 @@ function validateLessons(pages: readonly RawPage[]): {
   materialHighlightCount: number;
 } {
   let questionCount = 0;
+  let workedExampleDedupCount = 0;
   let optionNoteCount = 0;
   let calcInputCount = 0;
   let stepDrillCount = 0;
@@ -262,12 +265,14 @@ function validateLessons(pages: readonly RawPage[]): {
       }
     }
 
+    const uniqueWeSourceIds = new Set<string>();
     for (const we of workedExamples) {
       if (!we.sourceQuestionId || !questionIds.has(we.sourceQuestionId)) {
         throw new Error(
           `${page.id}#${we.id}: worked-example sourceQuestionId=${String(we.sourceQuestionId)} 不在本页题池内`,
         );
       }
+      uniqueWeSourceIds.add(we.sourceQuestionId);
       if (!Array.isArray(we.steps) || we.steps.length < 2) {
         throw new Error(
           `${page.id}#${we.id}: worked-example 至少需要 2 步推演`,
@@ -277,6 +282,7 @@ function validateLessons(pages: readonly RawPage[]): {
         throw new Error(`${page.id}#${we.id}: worked-example 缺少 takeaway`);
       }
     }
+    workedExampleDedupCount += uniqueWeSourceIds.size;
 
     if (questionIds.size > 0 && workedExamples.length === 0) {
       throw new Error(`${page.id}: 有题课节至少需要 1 个 worked-example`);
@@ -324,6 +330,7 @@ function validateLessons(pages: readonly RawPage[]): {
 
   return {
     questionCount,
+    workedExampleDedupCount,
     optionNoteCount,
     calcInputCount,
     stepDrillCount,
@@ -396,6 +403,7 @@ export function buildZiliaofenxiTutorial(options: {
   const pages = ZLX_LESSONS.map((lesson) => lesson.page);
   const {
     questionCount,
+    workedExampleDedupCount,
     optionNoteCount,
     calcInputCount,
     stepDrillCount,
@@ -470,6 +478,7 @@ export function buildZiliaofenxiTutorial(options: {
     contentDir: options.contentDir,
     pagesWritten: pages.length,
     questionCount,
+    workedExampleDedupCount,
     optionNoteCount,
     calcInputCount,
     stepDrillCount,

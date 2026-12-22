@@ -6,6 +6,7 @@
  */
 import type {
   SuansuanMethodCard,
+  SuansuanQuestion,
   SuansuanSection,
   SuansuanType,
 } from "./types.ts";
@@ -152,4 +153,100 @@ export function suansuanMethodCard(type: SuansuanType): SuansuanMethodCard {
 
 export function suansuanHintForType(type: SuansuanType): string {
   return SUANSUAN_METHOD_TIPS[type];
+}
+
+export interface SuansuanTutorialBacklink {
+  label: string;
+  href: string;
+}
+
+const SUANSUAN_TUTORIAL_LINKS: Record<SuansuanType, SuansuanTutorialBacklink> = {
+  sum: {
+    label: "回教程 2.1 加减法与尾数法",
+    href: "/tutorials/ziliaofenxi/zlx-c2-p1",
+  },
+  subtract: {
+    label: "回教程 2.1 加减法与尾数法",
+    href: "/tutorials/ziliaofenxi/zlx-c2-p1",
+  },
+  multiply: {
+    label: "回教程 2.2 乘法与百化分",
+    href: "/tutorials/ziliaofenxi/zlx-c2-p2",
+  },
+  divide: {
+    label: "回教程 2.3 除法截位与拆分",
+    href: "/tutorials/ziliaofenxi/zlx-c2-p3",
+  },
+  compare: {
+    label: "回教程 6.1 分数比大小四步法",
+    href: "/tutorials/ziliaofenxi/zlx-c6-p1",
+  },
+  assume: {
+    label: "回教程 2.4 假设分配与 415",
+    href: "/tutorials/ziliaofenxi/zlx-c2-p4",
+  },
+};
+
+export function suansuanTutorialLinkForType(
+  type: SuansuanType,
+): SuansuanTutorialBacklink {
+  return SUANSUAN_TUTORIAL_LINKS[type];
+}
+
+/** 结合当前题干具体数字生成 1 步实操拆解提示（P1-5） */
+export function suansuanStepDemo(question: SuansuanQuestion): string {
+  switch (question.type) {
+    case "sum": {
+      const lastTwo = question.operands.map((n) => Math.abs(n) % 100);
+      const lastTwoSum = lastTwo.reduce((acc, v) => acc + v, 0);
+      const tail = String(lastTwoSum % 100).padStart(2, "0");
+      return `实操第一步：先加末两位 ${lastTwo.join("+")}=${lastTwoSum}（锁尾数 ${tail}），再按高位分段叠加核对总和 ${question.exact}。`;
+    }
+    case "subtract": {
+      const base = Math.round(question.right / 100) * 100;
+      const diffBase = question.left - base;
+      const adjust = base - question.right;
+      const sign = adjust >= 0 ? "+" : "−";
+      return `实操第一步：把减数 ${question.right} 凑到整百 ${base}，先算 ${question.left} − ${base} = ${diffBase}，再 ${sign} ${Math.abs(adjust)} 得 ${question.exact}。`;
+    }
+    case "multiply": {
+      const tens = Math.floor(question.ratePct / 10) * 10;
+      const rem = Number((question.ratePct - tens).toFixed(2));
+      if (tens > 0 && rem > 0) {
+        const part1 = ((question.base * tens) / 100).toFixed(1);
+        const part2 = ((question.base * rem) / 100).toFixed(1);
+        return `实操第一步：拆成 ${tens}% + ${rem}%，先算 ${question.base}×${tens}% = ${part1}，再补 ${question.base}×${rem}% ≈ ${part2}，合计 ≈ ${question.answer.toFixed(1)}。`;
+      }
+      return `实操第一步：先按 10%（${(question.base * 0.1).toFixed(1)}）和 1%（${(question.base * 0.01).toFixed(2)}）拼出 ${question.ratePct}%，结果 ≈ ${question.answer.toFixed(1)}。`;
+    }
+    case "divide": {
+      const half = (question.denominator * 0.5).toFixed(1);
+      const tenPct = (question.denominator * 0.1).toFixed(1);
+      const onePct = (question.denominator * 0.01).toFixed(2);
+      if (Math.abs(question.exactPct - 100) <= 15) {
+        const gap = question.numerator - question.denominator;
+        return `实操第一步：分子接近分母，先凑 100%，差值 ${gap} ÷ ${question.denominator} ≈ ${((gap / question.denominator) * 100).toFixed(2)}%，得 ${question.answerPct.toFixed(2)}%。`;
+      }
+      return `实操第一步：标尺 50%=${half}、10%=${tenPct}、1%=${onePct}；拆分子 ${question.numerator} 逐段累加得 ${question.answerPct.toFixed(2)}%。`;
+    }
+    case "compare": {
+      const leftPct = (
+        (question.left.numerator / question.left.denominator) *
+        100
+      ).toFixed(2);
+      const rightPct = (
+        (question.right.numerator / question.right.denominator) *
+        100
+      ).toFixed(2);
+      return `实操第一步：直除首位或交叉相乘——左 ≈ ${leftPct}%，右 ≈ ${rightPct}%，故填「${question.answer}」。`;
+    }
+    case "assume": {
+      const r = question.ratePct / 100;
+      const step = question.exactA >= 500 ? 100 : question.exactA >= 100 ? 50 : 10;
+      const a1 = Math.max(step, Math.round(question.exactA / step) * step);
+      const x1 = Math.round(a1 * r);
+      const rem = question.current - a1 - x1;
+      return `实操第一步（假设分配）：先抓整 A₁=${a1}，X₁=${a1}×${question.ratePct}%≈${x1}；剩余 B₂=${question.current}−(${a1}${x1 >= 0 ? `+${x1}` : x1})=${rem} 再二次分配，得 A≈${question.answerA}、X≈${question.answerX}。`;
+    }
+  }
 }

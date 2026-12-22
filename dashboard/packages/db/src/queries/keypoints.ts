@@ -315,6 +315,60 @@ export function countWrongFullPathsByPrefix(
 }
 
 /**
+ * 读取全部活跃错题的完整路径集合（按 question_id 归并 wrong_questions.full_path 与 wrong_question_tags.path）。
+ * 解决一题多标签考点（如资料分析「综合分析」同时挂「综合资料」）在仅查主路径时漏计为 0 的问题。
+ */
+export function getActiveWrongQuestionPathSets(db: DatabaseSync): string[][] {
+  const byQuestion = new Map<number, Set<string>>();
+  const primaryRows = db
+    .prepare(
+      `SELECT question_id AS questionId, full_path AS fullPath
+         FROM wrong_questions
+        WHERE cleared_at IS NULL`,
+    )
+    .all() as Array<{ questionId: number; fullPath: string | null }>;
+  for (const row of primaryRows) {
+    const set = byQuestion.get(row.questionId) ?? new Set<string>();
+    if (row.fullPath) set.add(row.fullPath);
+    byQuestion.set(row.questionId, set);
+  }
+
+  try {
+    const tagRows = db
+      .prepare(
+        `SELECT t.question_id AS questionId, t.path AS path
+           FROM wrong_question_tags t
+           JOIN wrong_questions q ON q.question_id = t.question_id
+          WHERE q.cleared_at IS NULL AND t.path IS NOT NULL`,
+      )
+      .all() as Array<{ questionId: number; path: string }>;
+    for (const row of tagRows) {
+      const set = byQuestion.get(row.questionId) ?? new Set<string>();
+      set.add(row.path);
+      byQuestion.set(row.questionId, set);
+    }
+  } catch {
+    // 兼容不含 wrong_question_tags 表的旧测试库
+  }
+
+  return [...byQuestion.values()].map((set) => [...set]);
+}
+
+/** 纯函数：按前缀统计至少命中一次该路径（精确或子路径）的去重活跃错题数 */
+export function countWrongQuestionSetsByPrefix(
+  questionPathSets: readonly (readonly string[])[],
+  path: string,
+): number {
+  let total = 0;
+  for (const paths of questionPathSets) {
+    if (paths.some((p) => p === path || p.startsWith(`${path} > `))) {
+      total += 1;
+    }
+  }
+  return total;
+}
+
+/**
  * 前缀匹配：路径相等，或 key 是 path 的祖先（path 以 `${key} > ` 开头）。
  *
  * 为什么带 ` > `：单纯 startsWith("数量关系") 会把「数量关系式」这类

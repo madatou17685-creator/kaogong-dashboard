@@ -1,11 +1,90 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { ArrowRight, Check, RotateCcw, Sparkles, X } from "lucide-react";
 import type { RawRichParagraph, RawStepDrillBlock } from "@kg/tutorial";
 import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { RichParagraphs, RichText } from "@/components/tutorial/rich-text";
 import { cn } from "@/lib/cn";
+
+interface StepDrillState {
+  cursor: number;
+  answers: Record<string, string>;
+}
+
+const EMPTY_STEP_DRILL_STATE: StepDrillState = { cursor: 0, answers: {} };
+const stepDrillCache = new Map<string, { raw: string | null; parsed: StepDrillState }>();
+const stepDrillListeners = new Map<string, Set<() => void>>();
+
+function subscribeStepDrill(key: string, listener: () => void): () => void {
+  let set = stepDrillListeners.get(key);
+  if (!set) {
+    set = new Set();
+    stepDrillListeners.set(key, set);
+  }
+  set.add(listener);
+  return () => {
+    set?.delete(listener);
+  };
+}
+
+function readStepDrillState(key: string): StepDrillState {
+  if (typeof window === "undefined") return EMPTY_STEP_DRILL_STATE;
+  let raw: string | null = null;
+  try {
+    raw = window.sessionStorage.getItem(key);
+  } catch {
+    return stepDrillCache.get(key)?.parsed ?? EMPTY_STEP_DRILL_STATE;
+  }
+  const cached = stepDrillCache.get(key);
+  if (cached && cached.raw === raw) return cached.parsed;
+  if (!raw) {
+    stepDrillCache.set(key, { raw: null, parsed: EMPTY_STEP_DRILL_STATE });
+    return EMPTY_STEP_DRILL_STATE;
+  }
+  try {
+    const parsed = JSON.parse(raw) as { cursor?: unknown; answers?: unknown };
+    const answers: Record<string, string> = {};
+    if (
+      parsed &&
+      typeof parsed.answers === "object" &&
+      parsed.answers !== null &&
+      !Array.isArray(parsed.answers)
+    ) {
+      for (const [k, v] of Object.entries(parsed.answers)) {
+        if (typeof v === "string") answers[k] = v;
+      }
+    }
+    const cursor =
+      typeof parsed.cursor === "number" && Number.isInteger(parsed.cursor) && parsed.cursor >= 0
+        ? parsed.cursor
+        : 0;
+    const state: StepDrillState = { cursor, answers };
+    stepDrillCache.set(key, { raw, parsed: state });
+    return state;
+  } catch {
+    stepDrillCache.set(key, { raw, parsed: EMPTY_STEP_DRILL_STATE });
+    return EMPTY_STEP_DRILL_STATE;
+  }
+}
+
+function writeStepDrillState(key: string, next: StepDrillState): void {
+  const isEmpty = next.cursor === 0 && Object.keys(next.answers).length === 0;
+  const raw = isEmpty ? null : JSON.stringify(next);
+  stepDrillCache.set(key, { raw, parsed: isEmpty ? EMPTY_STEP_DRILL_STATE : next });
+  if (typeof window !== "undefined") {
+    try {
+      if (raw === null) window.sessionStorage.removeItem(key);
+      else window.sessionStorage.setItem(key, raw);
+    } catch {
+      // 隐私模式写满时仍保持内存态可用
+    }
+  }
+  const listeners = stepDrillListeners.get(key);
+  if (listeners) {
+    for (const listener of listeners) listener();
+  }
+}
 
 function StepText({
   value,
@@ -30,9 +109,31 @@ function StepText({
  * 用于「学方法」正文内的交互排雷/阈值快判，逐关作答后解锁下一关，不写入正式盲测错题统计。
  */
 export function StepDrillBlock({ block }: { block: RawStepDrillBlock }) {
-  const steps = block.steps ?? [];
-  const [cursor, setCursor] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const steps = useMemo(() => block.steps ?? [], [block.steps]);
+  const storageKey = `kg:step-drill:v1:${block.id}`;
+  const subscribe = useCallback(
+    (listener: () => void) => subscribeStepDrill(storageKey, listener),
+    [storageKey],
+  );
+  const getSnapshot = useCallback(
+    () => readStepDrillState(storageKey),
+    [storageKey],
+  );
+  const state = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    () => EMPTY_STEP_DRILL_STATE,
+  );
+  const cursor = state.cursor;
+  const answers = state.answers;
+
+  const setCursor = useCallback(
+    (nextCursor: number) => {
+      const cur = readStepDrillState(storageKey);
+      writeStepDrillState(storageKey, { ...cur, cursor: nextCursor });
+    },
+    [storageKey],
+  );
 
   if (steps.length === 0) return null;
 
@@ -55,12 +156,15 @@ export function StepDrillBlock({ block }: { block: RawStepDrillBlock }) {
 
   const pickOption = (key: string) => {
     if (answered) return;
-    setAnswers((prev) => ({ ...prev, [currentStep.id]: key }));
+    const cur = readStepDrillState(storageKey);
+    writeStepDrillState(storageKey, {
+      ...cur,
+      answers: { ...cur.answers, [currentStep.id]: key },
+    });
   };
 
   const resetAll = () => {
-    setAnswers({});
-    setCursor(0);
+    writeStepDrillState(storageKey, EMPTY_STEP_DRILL_STATE);
   };
 
   return (

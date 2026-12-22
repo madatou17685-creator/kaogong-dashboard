@@ -5,6 +5,8 @@ import {
   emptyCourseSummary,
   type CourseCardWorkbenchModel,
 } from "./tutorial-workbench-core.ts";
+import { countWrongQuestionSetsByPrefix } from "@kg/db";
+import { selectPracticeQueueWithMeta } from "../practice-engine.ts";
 import type { CourseManifestIR } from "@kg/tutorial/ir-types";
 
 function fakeManifest(courseKey: string, title: string, lessonId: string): CourseManifestIR {
@@ -80,6 +82,8 @@ test("buildTodayPrescription: 统计到期复习数、选择最近续学课程�
     },
     recommendedLessonId: "shuliang-c1-p1",
     recommendedHref: "/tutorials/shuliang/shuliang-c1-p1",
+    firstLessonHref: "/tutorials/shuliang/shuliang-c1-p1",
+    weakTarget: null,
   };
 
   const dingyi: CourseCardWorkbenchModel = {
@@ -101,6 +105,8 @@ test("buildTodayPrescription: 统计到期复习数、选择最近续学课程�
     },
     recommendedLessonId: "dingyi-c1-p1",
     recommendedHref: "/tutorials/dingyi/dingyi-c1-p1",
+    firstLessonHref: "/tutorials/dingyi/dingyi-c1-p1",
+    weakTarget: null,
   };
 
   const rx = buildTodayPrescription({
@@ -137,4 +143,102 @@ test("buildTodayPrescription: 统计到期复习数、选择最近续学课程�
   assert.equal(rx.primaryWeak?.gapPt, 15.3);
   assert.equal(rx.continueTarget?.courseKey, "dingyi");
   assert.equal(rx.continueTarget?.lastVisitedAt, 1_700_000_050_000);
+});
+
+test("countWrongQuestionSetsByPrefix: 合并主路径与多标签路径并按题去重", () => {
+  const pathSets = [
+    ["资料分析 > 增长率 > 一般增长率", "资料分析 > 综合分析"],
+    ["资料分析 > 综合分析"],
+    ["资料分析 > 比重 > 现期比重"],
+  ];
+  assert.equal(
+    countWrongQuestionSetsByPrefix(pathSets, "资料分析 > 综合分析"),
+    2,
+  );
+  assert.equal(countWrongQuestionSetsByPrefix(pathSets, "资料分析"), 3);
+});
+
+test("selectPracticeQueueWithMeta: due 模式返回精确过滤 poolTotal 且 streak=0 排在 streak>=1 前面", () => {
+  const now = 2_000_000;
+  const makeCandidate = (id: string, dueAt: number | null, streak: number) => ({
+    question: {
+      id,
+      courseKey: "ziliaofenxi",
+      lessonId: "zlx-c1-p1",
+      sourceBlockId: id,
+      order: 1,
+      kind: "choice" as const,
+      sourceTier: "real-exam" as const,
+      sourceLabel: "2024国考",
+      sourcePageNumbers: [],
+      methodHintTitle: null,
+      isRealQuestion: true,
+      stem: "测试题干",
+      options: [
+        { key: "A", text: "1" },
+        { key: "B", text: "2" },
+      ],
+      answer: "A",
+      analysis: [],
+      isFiveOption: false,
+      keypoints: ["资料分析"],
+    },
+    lessonTitle: "1.1",
+    chapterTitle: "第一章",
+    maxGapPt: 0,
+    triggerSignals: [],
+    progress:
+      dueAt === null
+        ? null
+        : {
+            courseKey: "ziliaofenxi",
+            questionId: id,
+            lessonId: "zlx-c1-p1",
+            dueAt,
+            isDue: dueAt <= now,
+            streak,
+            favorite: false,
+            errorTags: [],
+            attemptCount: 1,
+            firstAttemptCorrect: streak > 0,
+            latestAttemptCorrect: streak > 0,
+            latestAttemptAt: now - 1000,
+          },
+  });
+
+  const pool = [
+    makeCandidate("q-unseen", null, 0),
+    makeCandidate("q-future-s1", now + 100_000, 1),
+    makeCandidate("q-future-s0", now + 200_000, 0),
+    makeCandidate("q-due-s0", now - 5_000, 0),
+  ];
+
+  const baseFilter = {
+    mode: "due" as const,
+    courseKey: "ziliaofenxi",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 20,
+    seed: 1,
+  };
+
+  const dueOnly = selectPracticeQueueWithMeta(pool, baseFilter);
+  assert.equal(dueOnly.poolTotal, 1);
+  assert.deepEqual(
+    dueOnly.items.map((i) => i.question.id),
+    ["q-due-s0"],
+  );
+
+  const withScheduled = selectPracticeQueueWithMeta(pool, {
+    ...baseFilter,
+    includeScheduled: true,
+  });
+  assert.equal(withScheduled.poolTotal, 3);
+  assert.deepEqual(
+    withScheduled.items.map((i) => i.question.id),
+    ["q-due-s0", "q-future-s0", "q-future-s1"],
+  );
 });
