@@ -51,6 +51,7 @@ export function PracticeRunner({
   targetQuestionId,
   nextLesson,
   onOpenSourcePage,
+  onBackToMethods,
   onCompletionEvaluated,
 }: {
   courseKey: string;
@@ -62,9 +63,10 @@ export function PracticeRunner({
   targetQuestionId?: string | null;
   nextLesson?: { lessonId: string; title: string } | null;
   onOpenSourcePage?: (pageNumber: number) => void;
+  onBackToMethods?: () => void;
   onCompletionEvaluated?: (accuracyPct: number) => void;
 }) {
-  const { snapshot, redoQuestions } = useLearningSession();
+  const { snapshot, redoQuestions, setLessonStatus } = useLearningSession();
 
   const [activeGroupId, setActiveGroupId] = useState<string>(
     groups[0]?.id ?? "core",
@@ -85,8 +87,11 @@ export function PracticeRunner({
       if (typeof durationMs === "number" && Number.isFinite(durationMs) && durationMs >= 0) {
         setQuestionDurationsMs((prev) => ({ ...prev, [questionId]: durationMs }));
       }
+      if ((snapshot.lessons[lessonId]?.status ?? "unstarted") === "unstarted") {
+        setLessonStatus(lessonId, "methods_read", 100);
+      }
     },
-    [],
+    [lessonId, setLessonStatus, snapshot.lessons],
   );
 
   const syncKey = `${lessonId}:${targetQuestionId ?? ""}:${groups.map((g) => g.id).join(",")}`;
@@ -214,10 +219,18 @@ export function PracticeRunner({
   }, [fourOptionOnly, questions]);
 
   const lessonSummary = useMemo(() => {
+    const SELF_REPORTED_FAIL_TAGS = new Set([
+      "不会",
+      "大类定偏",
+      "公式/题型误判",
+      "方法不熟",
+    ]);
     let answered = 0;
     let latestCorrect = 0;
+    let qualifiedCorrect = 0;
     let firstSamples = 0;
     let firstCorrect = 0;
+    let selfReportedMethodGapCount = 0;
     const wrongIds: string[] = [];
     let trackedDurationMs = 0;
     let trackedCount = 0;
@@ -227,10 +240,20 @@ export function PracticeRunner({
       const q = evaluationPool[i]!;
       const s = snapshot.questions[q.id];
       if (!s) continue;
+      const hasFailTag = s.errorTags.some((t) => SELF_REPORTED_FAIL_TAGS.has(t));
       if (s.currentChoice !== null) {
         answered += 1;
-        if (s.currentCorrect) latestCorrect += 1;
-        else wrongIds.push(q.id);
+        if (s.currentCorrect) {
+          latestCorrect += 1;
+          if (hasFailTag) {
+            selfReportedMethodGapCount += 1;
+          } else if (s.firstAttemptCorrect === true || s.streak >= 2) {
+            // 仅首答即对（且未自报方法错）或经多次间隔复习独立答对，才计入有效过关分子
+            qualifiedCorrect += 1;
+          }
+        } else {
+          wrongIds.push(q.id);
+        }
       }
       if (s.firstAttemptCorrect !== null) {
         firstSamples += 1;
@@ -274,6 +297,7 @@ export function PracticeRunner({
     const total = evaluationPool.length;
     const allAnswered = total > 0 && answered === total;
     const latestPct = total > 0 ? (latestCorrect / total) * 100 : 0;
+    const qualifiedPct = total > 0 ? (qualifiedCorrect / total) * 100 : 0;
     const firstPct =
       firstSamples > 0 ? (firstCorrect / firstSamples) * 100 : null;
     const totalSec = Math.round(trackedDurationMs / 1000);
@@ -287,9 +311,12 @@ export function PracticeRunner({
       total,
       answered,
       latestCorrect,
+      qualifiedCorrect,
       allAnswered,
       latestPct,
+      qualifiedPct,
       firstPct,
+      selfReportedMethodGapCount,
       wrongIds,
       trackedCount,
       totalSec,
@@ -307,22 +334,22 @@ export function PracticeRunner({
       lastReportedRef.current = null;
       return;
     }
-    const desired = lessonSummary.latestPct >= 80 ? "mastered" : "methods_read";
+    const desired = lessonSummary.qualifiedPct >= 80 ? "mastered" : "methods_read";
     if (
       currentLessonStatus === "mastered" ||
       currentLessonStatus === desired
     ) {
       return;
     }
-    const key = `${lessonId}:${desired}:${Math.round(lessonSummary.latestPct)}`;
+    const key = `${lessonId}:${desired}:${Math.round(lessonSummary.qualifiedPct)}`;
     if (lastReportedRef.current === key) return;
     lastReportedRef.current = key;
-    onCompletionEvaluated?.(lessonSummary.latestPct);
+    onCompletionEvaluated?.(lessonSummary.qualifiedPct);
   }, [
     currentLessonStatus,
     lessonId,
     lessonSummary.allAnswered,
-    lessonSummary.latestPct,
+    lessonSummary.qualifiedPct,
     onCompletionEvaluated,
   ]);
 
@@ -524,7 +551,7 @@ export function PracticeRunner({
                     aria-current={isCur ? "step" : undefined}
                     onClick={() => setCursor(idx)}
                     className={cn(
-                      "tap-expand grid size-8 place-items-center rounded-[4px] border font-mono text-xs num transition-colors",
+                      "tap-expand grid size-9 sm:size-8 place-items-center rounded-[4px] border font-mono text-xs num transition-colors",
                       isCur
                         ? "border-mark bg-mark font-semibold text-mark-ink"
                         : done
@@ -545,7 +572,7 @@ export function PracticeRunner({
                 type="button"
                 disabled={safeCursor <= 0}
                 onClick={() => setCursor((c) => Math.max(0, c - 1))}
-                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+                className="tap-expand inline-flex min-h-9 sm:min-h-8 items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
               >
                 <ArrowLeft className="size-3" aria-hidden />
                 上一题
@@ -556,7 +583,7 @@ export function PracticeRunner({
                 onClick={() =>
                   setCursor((c) => Math.min(visibleQuestions.length - 1, c + 1))
                 }
-                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+                className="tap-expand inline-flex min-h-9 sm:min-h-8 items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
               >
                 下一题
                 <ArrowRight className="size-3" aria-hidden />
@@ -571,6 +598,7 @@ export function PracticeRunner({
             courseKey={courseKey}
             globalShortcuts
             onOpenSourcePage={onOpenSourcePage}
+            onBackToMethods={onBackToMethods}
             onSubmitted={(correct, durationMs) =>
               recordQuestionDuration(currentQuestion.id, correct, durationMs)
             }
@@ -693,6 +721,7 @@ export function PracticeRunner({
               courseKey={courseKey}
               hideSharedMaterial={Boolean(activeMaterialGroup)}
               onOpenSourcePage={onOpenSourcePage}
+              onBackToMethods={onBackToMethods}
               onSubmitted={(correct, durationMs) =>
                 recordQuestionDuration(vq.id, correct, durationMs)
               }
@@ -705,19 +734,31 @@ export function PracticeRunner({
       {lessonSummary.allAnswered ? (
         <section
           data-lesson-summary
-          className="rounded-card border border-positive/40 bg-positive-soft p-5"
+          className={cn(
+            "rounded-card border p-5",
+            lessonSummary.qualifiedPct >= 80
+              ? "border-positive/40 bg-positive-soft"
+              : "border-warning/40 bg-warning-soft/50",
+          )}
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="flex items-center gap-1.5 text-sm font-semibold text-positive">
+                <p
+                  className={cn(
+                    "flex items-center gap-1.5 text-sm font-semibold",
+                    lessonSummary.qualifiedPct >= 80
+                      ? "text-positive"
+                      : "text-ink",
+                  )}
+                >
                   <CheckCircle2 className="size-4" aria-hidden />
                   本节盲测已全部作答（{lessonSummary.total} 题）
                 </p>
                 {lessonSummary.needsSpeedup ? (
                   <span className="inline-flex items-center gap-1 rounded-full border border-warning/50 bg-warning-soft px-2 py-0.5 text-2xs font-bold text-warning">
                     <AlertTriangle className="size-3" aria-hidden />
-                    需提速（不影响过关）
+                    需提速（考场建议 ≤75s/题）
                   </span>
                 ) : null}
               </div>
@@ -727,9 +768,11 @@ export function PracticeRunner({
                 {lessonSummary.firstPct !== null
                   ? ` · 历史首答 ${lessonSummary.firstPct.toFixed(1)}%`
                   : ""}
-                {lessonSummary.latestPct >= 80
+                {lessonSummary.qualifiedPct >= 80
                   ? " · 已达到「已过关」标准 ✓"
-                  : " · 错题已记入次日巩固 + 3/7/14 天间隔复习"}
+                  : lessonSummary.latestPct >= 80
+                    ? " · 已当场订正，但首答未达 80%（或含自报方法错），需经次日间隔复习独立答对后自动过关"
+                    : " · 错题已记入次日巩固 + 3/7/14 天间隔复习"}
               </p>
               {lessonSummary.trackedCount > 0 ||
               lessonSummary.materialSetPacing.length > 0 ? (

@@ -654,9 +654,12 @@ export function selectPracticeQueueWithMeta(
   }
 
   if (filter.mode === "recognize") {
-    // 识别快判聚焦有干文或图形选项的标准选择题
+    // 识别快判聚焦真实考题（剔除纯文字方法微测剧透题；图形推理必须带题干图）
     const choicePool = baseFiltered.filter(
-      (item) => item.question.kind === "choice",
+      (item) =>
+        item.question.kind === "choice" &&
+        item.question.isRealQuestion &&
+        (item.question.courseKey !== "tuxing" || Boolean(item.question.stemMedia)),
     );
     const picked = sampleBalancedByCategory(choicePool, size, rng);
     return {

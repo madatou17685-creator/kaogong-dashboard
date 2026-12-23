@@ -559,6 +559,38 @@
       "keyPointShowBullet": false
     },
     {
+      "id": "tuxing-c2-p4-b-hollow-note",
+      "type": "callout",
+      "variant": "warning",
+      "title": "高频创新补丁：外轮廓残缺 / 挖空宫格怎么算？",
+      "content": [
+        [
+          {
+            "text": "遇到 3×3 宫格出现"
+          },
+          {
+            "text": "缺格（挖空）",
+            "style": "concept-purple"
+          },
+          {
+            "text": "时，直接把「无格（空）」当成与黑/灰、白并列的"
+          },
+          {
+            "text": "第三种颜色状态",
+            "style": "strong"
+          },
+          {
+            "text": "参与位置对应运算（常见规律：同态相消变空，空加任意色保原色）。"
+          }
+        ],
+        [
+          {
+            "text": "读图避坑：当挖空格上下左右都被邻格边框围住时，只差外侧 1 条细边，务必盯紧缺失外框再列组合，并优先用「相同颜色组合输出必一致」速排选项。"
+          }
+        ]
+      ]
+    },
+    {
       "id": "tuxing-c2-p4-q02",
       "type": "example-reveal",
       "title": "例9 外框创新 · 讲义印25/笔记P17",

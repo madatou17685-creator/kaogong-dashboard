@@ -85,23 +85,23 @@ function updateStoredScaleIdx(next: number): void {
 function StatusPill({ status }: { status: LessonStatus }) {
   if (status === "mastered") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-        <CheckCircle2 className="size-3" aria-hidden />
+      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+        <CheckCircle2 className="size-3 shrink-0" aria-hidden />
         已过关
       </span>
     );
   }
   if (status === "methods_read") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-        <CircleDot className="size-3" aria-hidden />
+      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+        <CircleDot className="size-3 shrink-0" aria-hidden />
         已学方法
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line bg-surface-2 px-2.5 py-0.5 text-2xs font-medium text-subtle">
-      <Circle className="size-3" aria-hidden />
+    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line bg-surface-2 px-2.5 py-0.5 text-2xs font-medium text-subtle">
+      <Circle className="size-3 shrink-0" aria-hidden />
       未开始
     </span>
   );
@@ -379,7 +379,7 @@ function WorkbenchBody({
             {lesson.title}
           </span>
 
-          <span className="hidden sm:inline-flex">
+          <span className="hidden shrink-0 sm:inline-flex">
             {status === "unstarted" ? (
               <button
                 type="button"
@@ -388,7 +388,7 @@ function WorkbenchBody({
                 }
                 aria-label="点击标记本节为已学方法"
                 title="点击标记本节为「已学方法」"
-                className="tap-compact inline-flex items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="tap-compact inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <StatusPill status={status} />
               </button>
@@ -709,6 +709,16 @@ function WorkbenchBody({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {manifest.courseKey === "tuxing" &&
+                (lesson.lessonId === "tuxing-c7-p1" ||
+                  lesson.lessonId === "tuxing-c7-p2") ? (
+                  <Link
+                    href="/tutorials/practice?mode=timed&course=tuxing&size=10"
+                    className="riso-pill tap-control inline-flex items-center bg-riso-mint px-3.5 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    无标签 10 题真题混测 →
+                  </Link>
+                ) : null}
                 {manifest.capabilities.externalDrillHref ? (
                   <Link
                     href={manifest.capabilities.externalDrillHref}
@@ -764,6 +774,7 @@ function WorkbenchBody({
             onOpenSourcePage={
               lesson.sourcePages.length > 0 ? openSourcePage : undefined
             }
+            onBackToMethods={openStudyTab}
             onCompletionEvaluated={handleCompletionEvaluated}
           />
         </div>

@@ -107,14 +107,8 @@ export const TUXING_KEYPOINTS: Record<string, string[]> = {
   "tuxing-c6-p7": [
     "判断推理 > 图形推理 > 特殊规律 > 特殊规律-平面拼合",
   ],
-  "tuxing-c7-p1": [
-    "判断推理 > 图形推理",
-    "判断推理 > 图形推理 > 黑白块类",
-  ],
-  "tuxing-c7-p2": [
-    "判断推理 > 图形推理",
-    "判断推理 > 图形推理 > 文字/字母/数字类",
-  ],
+  "tuxing-c7-p1": ["判断推理 > 图形推理"],
+  "tuxing-c7-p2": ["判断推理 > 图形推理"],
 };
 
 export function resolveTuxingKeypointPaths(pageId: string): string[] {

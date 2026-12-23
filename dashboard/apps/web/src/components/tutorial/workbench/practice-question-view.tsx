@@ -156,10 +156,26 @@ function QuestionElapsedClock({
     return () => window.clearInterval(timer);
   }, [resetKey]);
 
+  const overSoftLimit = elapsedSec >= 75;
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-xs num text-subtle">
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 font-mono text-xs num",
+        overSoftLimit ? "font-semibold text-warning" : "text-subtle",
+      )}
+      title={
+        overSoftLimit
+          ? "已超过 75 秒，考场建议先标记跳过避免拖慢整卷节奏"
+          : "本题已用时间"
+      }
+    >
       <Clock className="size-3.5" aria-hidden />
       {elapsedSec}s
+      {overSoftLimit ? (
+        <span className="rounded-[4px] border border-warning/40 bg-warning-soft px-1 py-0.5 text-[10px] font-medium text-warning">
+          建议止损
+        </span>
+      ) : null}
     </span>
   );
 }
@@ -216,6 +232,7 @@ export function PracticeQuestionView({
   globalShortcuts = false,
   zoomable,
   onOpenSourcePage,
+  onBackToMethods,
   onSubmitted,
 }: {
   question: PracticeQuestionIR;
@@ -236,6 +253,7 @@ export function PracticeQuestionView({
   globalShortcuts?: boolean;
   zoomable?: boolean;
   onOpenSourcePage?: (pageNumber: number) => void;
+  onBackToMethods?: () => void;
   onSubmitted?: (correct: boolean, durationMs?: number) => void;
 }) {
   const contextSession = useOptionalLearningSession();
@@ -294,6 +312,7 @@ export function PracticeQuestionView({
   );
   const [noteDraft, setNoteDraft] = useState<string>(adapterNoteText ?? "");
   const [noteSaved, setNoteSaved] = useState(false);
+  const [tagFeedback, setTagFeedback] = useState<string | null>(null);
   const startedAtRef = useRef<number>(0);
 
   const [prevQuestionId, setPrevQuestionId] = useState(question.id);
@@ -302,6 +321,7 @@ export function PracticeQuestionView({
     if (prevQuestionId !== question.id) {
       setPrevQuestionId(question.id);
       setScratchpadEditing(false);
+      setTagFeedback(null);
     }
     setPrevAdapterNote(adapterNoteText);
     setNoteDraft(adapterNoteText ?? "");
@@ -504,11 +524,41 @@ export function PracticeQuestionView({
     });
   }, [estimateAnalysis, question.estimateSpec, question.stem, submitted]);
 
+  const handleGiveUpChoice = useCallback(() => {
+    if (submitted) return;
+    const durationMs = Math.max(0, Date.now() - startedAtRef.current);
+    submitAnswer({
+      questionId: question.id,
+      lessonId: question.lessonId,
+      source: attemptSource,
+      choice: "__GIVE_UP__",
+      correct: false,
+      durationMs,
+    });
+    if (!errorTags.includes("不会")) {
+      setErrorTags(question.id, [...errorTags, "不会"]);
+    }
+    onSubmitted?.(false, durationMs);
+  }, [
+    attemptSource,
+    errorTags,
+    onSubmitted,
+    question.id,
+    question.lessonId,
+    setErrorTags,
+    submitAnswer,
+    submitted,
+  ]);
+
   const toggleErrorTag = (tag: LearningErrorTag) => {
-    const next = errorTags.includes(tag)
-      ? errorTags.filter((t) => t !== tag)
-      : [...errorTags, tag];
+    const adding = !errorTags.includes(tag);
+    const next = adding
+      ? [...errorTags, tag]
+      : errorTags.filter((t) => t !== tag);
     setErrorTags(question.id, next);
+    setTagFeedback(
+      adding ? `已标记「${tag}」并同步至讲义夹·错因清零` : `已取消「${tag}」`,
+    );
   };
 
   const resolvedZoomable =
@@ -601,7 +651,9 @@ export function PracticeQuestionView({
                 ) : (
                   <>
                     <XCircle className="size-3.5" aria-hidden />
-                    答错 · 答案 {question.answer}
+                    {submittedChoice === "__GIVE_UP__"
+                      ? `未选（不会）· 答案 ${question.answer}`
+                      : `答错 · 答案 ${question.answer}`}
                   </>
                 )}
               </span>
@@ -687,7 +739,11 @@ export function PracticeQuestionView({
               media={
                 revealHint
                   ? question.stemMedia
-                  : { ...question.stemMedia, caption: undefined }
+                  : {
+                      ...question.stemMedia,
+                      alt: `${indexLabel} 题干图（点击放大查看）`,
+                      caption: undefined,
+                    }
               }
               tutorialKey={courseKey}
               zoomable={resolvedZoomable}
@@ -726,7 +782,11 @@ export function PracticeQuestionView({
               media={
                 revealHint
                   ? question.stemMedia
-                  : { ...question.stemMedia, caption: undefined }
+                  : {
+                      ...question.stemMedia,
+                      alt: `${indexLabel} 题干图（点击放大查看）`,
+                      caption: undefined,
+                    }
               }
               tutorialKey={courseKey}
               zoomable={resolvedZoomable}
@@ -913,7 +973,11 @@ export function PracticeQuestionView({
                           <div className="flex items-center gap-0.5">
                             {opt.media && resolvedZoomable ? (
                               <OptionZoomButton
-                                media={opt.media}
+                                media={
+                                  revealHint
+                                    ? opt.media
+                                    : { ...opt.media, alt: `选项 ${opt.key} 图形` }
+                                }
                                 optionKey={opt.key}
                                 courseKey={courseKey}
                               />
@@ -962,7 +1026,11 @@ export function PracticeQuestionView({
                             >
                               <img
                                 src={toAssetUrl(opt.media.src, courseKey)}
-                                alt={opt.media.alt || `选项 ${opt.key}`}
+                                alt={
+                                  revealHint
+                                    ? opt.media.alt || `选项 ${opt.key}`
+                                    : `选项 ${opt.key} 图形`
+                                }
                                 loading="lazy"
                                 decoding="async"
                                 className="mx-auto block max-h-36 w-auto max-w-full object-contain"
@@ -1125,15 +1193,24 @@ export function PracticeQuestionView({
                 <span className="text-2xs text-subtle">
                   提示：点击选项选定，点右侧 × 可排除干扰项；按 Enter 提交
                 </span>
-                <button
-                  type="button"
-                  disabled={!pendingChoice}
-                  onClick={handleSubmitChoice}
-                  className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <Check className="size-3.5" aria-hidden />
-                  提交判定
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleGiveUpChoice}
+                    className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    不会，直接看解析
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!pendingChoice}
+                    onClick={handleSubmitChoice}
+                    className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <Check className="size-3.5" aria-hidden />
+                    提交判定
+                  </button>
+                </div>
               </div>
             ) : null}
           </div>
@@ -1144,6 +1221,7 @@ export function PracticeQuestionView({
           <div className="space-y-4 border-t border-line pt-4">
             {defaultScheduleNote ||
             lessonHref ||
+            onBackToMethods ||
             nextPrescription ||
             (question.relatedLessonId && question.relatedMethodLabel) ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs">
@@ -1151,6 +1229,16 @@ export function PracticeQuestionView({
                   {defaultScheduleNote ?? "作答已同步至学习账本"}
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
+                  {!isCorrect && onBackToMethods ? (
+                    <button
+                      type="button"
+                      onClick={onBackToMethods}
+                      className="inline-flex items-center gap-1 font-medium text-mark hover:underline"
+                    >
+                      回看本节方法
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </button>
+                  ) : null}
                   {nextPrescription ? (
                     <Link
                       href={nextPrescription.href}
@@ -1229,6 +1317,15 @@ export function PracticeQuestionView({
                     </button>
                   );
                 })}
+                {tagFeedback ? (
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    className="ml-1 text-2xs font-medium text-mark"
+                  >
+                    {tagFeedback}
+                  </span>
+                ) : null}
               </div>
 
               <button

@@ -687,26 +687,32 @@ export function PracticeHub({
             />
           ) : null}
 
-          {currentItem ? (
+          {currentItem ? (() => {
+            const isCurrentAnswered =
+              mode === "recognize"
+                ? Boolean(recogResults[currentItem.question.id])
+                : questionStates[currentItem.question.id]?.currentChoice != null;
+            return (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                 <span className="min-w-0">
                   所属：
                   {courseTitleMap[currentItem.question.courseKey] ??
                     currentItem.question.courseKey}
-                  {mode !== "recognize" ||
-                  Boolean(recogResults[currentItem.question.id]) ? (
-                    <> · {currentItem.lessonTitle}</>
+                  {isCurrentAnswered ? (
+                    <>
+                      {" "}· {currentItem.lessonTitle}
+                      {currentItem.maxGapPt > 0 ? (
+                        <span className="ml-2 font-mono text-negative num">
+                          (粉笔缺口 -{currentItem.maxGapPt.toFixed(1)}pt)
+                        </span>
+                      ) : null}
+                    </>
                   ) : (
                     <span className="ml-1.5 text-subtle">
-                      · 课节已隐去（作答后揭晓）
+                      · 课节与考点已隐去（作答后揭晓）
                     </span>
                   )}
-                  {currentItem.maxGapPt > 0 ? (
-                    <span className="ml-2 font-mono text-negative num">
-                      (粉笔缺口 -{currentItem.maxGapPt.toFixed(1)}pt)
-                    </span>
-                  ) : null}
                 </span>
                 <div className="flex shrink-0 items-center gap-2">
                   <button
@@ -781,7 +787,8 @@ export function PracticeHub({
                 />
               )}
             </div>
-          ) : null}
+            );
+          })() : null}
         </div>
       )}
 

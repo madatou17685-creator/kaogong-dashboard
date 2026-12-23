@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { richTextToPlain } from "../interactive-blocks.ts";
@@ -704,6 +706,16 @@ test("compileLessonIR: ziliaofenxi 显式 worked-example 与盲测题严格零�
   assert.ok(we && we.type === "worked-example");
   assert.equal(we.question.id, "q1");
 
+  const txIr = compileLessonIR(
+    { page: mkPage("tx-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "tuxing", allCourseStems: [] },
+  );
+  assert.equal(txIr.cleaning.removedWorkedExampleDuplicates, 1);
+  assert.deepEqual(
+    txIr.practiceQuestions.map((q) => q.id),
+    ["q2"],
+  );
+
   const slIr = compileLessonIR(
     { page: mkPage("sl-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
     { courseKey: "shuliang", allCourseStems: [] },
@@ -713,4 +725,79 @@ test("compileLessonIR: ziliaofenxi 显式 worked-example 与盲测题严格零�
     slIr.practiceQuestions.map((q) => q.id),
     ["q1", "q2"],
   );
+});
+
+test("loadTuxingOptionNotes: 全量 161 题零占位词、零 2奇点=2笔 矛盾、零分组注错组", () => {
+  const notes = loadTuxingOptionNotes(DASHBOARD_ROOT);
+  const srcDir = path.join(DASHBOARD_ROOT, "content", "tuxing", "src");
+  const files = fs.readdirSync(srcDir).filter((f) => f.endsWith(".json"));
+  const plain = (v: unknown): string => {
+    if (!v) return "";
+    if (typeof v === "string") return v;
+    if (Array.isArray(v)) return v.map(plain).join("");
+    if (typeof v === "object" && "text" in v && typeof (v as { text: unknown }).text === "string") {
+      return (v as { text: string }).text;
+    }
+    return "";
+  };
+
+  for (const f of files) {
+    const page = JSON.parse(fs.readFileSync(path.join(srcDir, f), "utf8")) as {
+      blocks?: Array<{
+        id?: string;
+        type?: string;
+        answer?: string;
+        options?: Array<{ key: string; text?: unknown }>;
+        analysis?: unknown[];
+      }>;
+    };
+    for (const b of page.blocks ?? []) {
+      if (b.type !== "example-reveal" || !b.id) continue;
+      const optMap = notes[b.id];
+      if (!optMap) continue;
+      const opts = b.options ?? [];
+      const isGrouping =
+        opts.length === 4 &&
+        opts.every((o) => /[①②③④⑤⑥]{3}[，,][①②③④⑤⑥]{3}/u.test(plain(o.text)));
+      const analysisText = (b.analysis ?? []).map(plain).join("\n");
+      for (const o of opts) {
+        const optEntry: { note: string; tone: string } | undefined = optMap[o.key];
+        if (!optEntry) continue;
+        assert.equal(/待复核|暂缺|TODO/u.test(optEntry.note), false, `${b.id}.${o.key} 含占位词`);
+        assert.equal(
+          o.key === b.answer ? optEntry.tone === "positive" : optEntry.tone !== "positive",
+          true,
+          `${b.id}.${o.key} tone 与 answer 不一致`,
+        );
+        assert.equal(
+          /有2奇点/.test(optEntry.note) && /[2两]笔/.test(analysisText),
+          false,
+          `${b.id}.${o.key} 存在 2 奇点=2 笔公式矛盾`,
+        );
+        if (isGrouping && o.key !== b.answer) {
+          const m: RegExpMatchArray | null = plain(o.text).match(/([①②③④⑤⑥]{3})[，,]([①②③④⑤⑥]{3})/u);
+          const nm: RegExpMatchArray | null = optEntry.note.match(
+            /([①②③④⑤⑥]+).{0,20}[与和]([①②③④⑤⑥]+).{0,20}(?:混组|同组|不能同组|归为一|放一组)/u,
+          );
+          if (m && nm) {
+            const g1: string = m[1] ?? "";
+            const g2: string = m[2] ?? "";
+            const left: string[] = Array.from(nm[1] ?? "");
+            const right: string[] = Array.from(nm[2] ?? "");
+            const inG1: boolean =
+              left.every((c: string) => g1.includes(c)) &&
+              right.some((c: string) => g1.includes(c));
+            const inG2: boolean =
+              left.every((c: string) => g2.includes(c)) &&
+              right.some((c: string) => g2.includes(c));
+            assert.equal(
+              inG1 || inG2,
+              true,
+              `${b.id}.${o.key}(${plain(o.text)}) 分组注错组: ${optEntry.note}`,
+            );
+          }
+        }
+      }
+    }
+  }
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ZoomIn } from "lucide-react";
 import type { RawMedia } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { ImageLightbox } from "@/components/tutorial/image-lightbox";
@@ -32,8 +33,15 @@ export function ZoomableImage({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`放大查看：${media.alt}`}
-        className="block w-full cursor-zoom-in rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="group relative block w-full cursor-zoom-in rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-1.5 right-1.5 z-10 inline-flex items-center gap-1 rounded-full border border-line bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-muted shadow-sm backdrop-blur-xs transition-colors group-hover:border-accent/50 group-hover:text-accent"
+        >
+          <ZoomIn className="size-3" />
+          <span className="hidden sm:inline">点击放大</span>
+        </span>
         <img
           src={src}
           alt={media.alt}

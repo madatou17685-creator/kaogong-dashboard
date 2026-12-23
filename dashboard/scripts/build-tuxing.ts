@@ -67,10 +67,10 @@ const PLAN: BuildPlanChapter[] = [
     pages: [
       { id: "tuxing-c1-p0", title: "导学：河南卷复盘与学习规划" },
       { id: "tuxing-c1-p1", title: "1.1 题型入口：五类出题形式" },
-      { id: "tuxing-c1-p2", title: "1.2 3+3 与位置定位：相同图案、个数与重合" },
+      { id: "tuxing-c1-p2", title: "1.2 · 3+3 与位置定位：相同图案、个数与重合" },
       { id: "tuxing-c1-p3", title: "1.3 平移基础：方向、步数、标记与九宫格" },
-      { id: "tuxing-c1-p4", title: "1.4 16 宫格内外分开：点运动与内部规律" },
-      { id: "tuxing-c1-p5", title: "1.5 25 宫格、蜂窝与隐藏外框：大区域和特殊线条" },
+      { id: "tuxing-c1-p4", title: "1.4 · 16 宫格内外分开：点运动与内部规律" },
+      { id: "tuxing-c1-p5", title: "1.5 · 25 宫格、蜂窝与隐藏外框：大区域和特殊线条" },
       { id: "tuxing-c1-p6", title: "1.6 旋转翻转：基础概念、箭头法与时针法" },
       { id: "tuxing-c1-p7", title: "1.7 相邻比较：不动定位、移动与颜色互换" },
     ],
@@ -129,7 +129,7 @@ const PLAN: BuildPlanChapter[] = [
   {
     title: "第七讲 · 总复盘",
     pages: [
-      { id: "tuxing-c7-p1", title: "7.1 3+3 判定树全图与规律优先级" },
+      { id: "tuxing-c7-p1", title: "7.1 · 3+3 判定树全图与规律优先级" },
       { id: "tuxing-c7-p2", title: "7.2 高频易错清单与考场策略" },
     ],
   },

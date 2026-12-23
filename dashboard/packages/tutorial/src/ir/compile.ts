@@ -1,5 +1,6 @@
 export const DEDUPE_WORKED_EXAMPLE_COURSES: ReadonlySet<string> = new Set([
   "ziliaofenxi",
+  "tuxing",
 ]);
 
 import { richTextToPlain } from "../interactive-blocks.ts";

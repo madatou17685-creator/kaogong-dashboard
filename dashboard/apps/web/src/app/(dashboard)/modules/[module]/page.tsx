@@ -23,7 +23,10 @@ import type { ModuleUnseenRow } from "@/lib/queries/module-detail";
 import { loadModuleDetail } from "@/lib/queries/module-detail";
 import { KEYPOINT_PAGE_SIZE } from "@kg/db";
 import type { ModuleBranchRow } from "@kg/db";
-import { resolveModuleTutorialLink } from "@kg/tutorial";
+import {
+  resolveKeypointTutorialLink,
+  resolveModuleTutorialLink,
+} from "@kg/tutorial";
 
 // 动态模块名无法在构建期得知；允许该段阻塞在服务端渲染。
 export const instant = false;
@@ -374,23 +377,40 @@ function branchColumns(
     {
       key: "branch",
       header: "二级考点",
-      cell: (row) => (
-        <div className="min-w-0">
-          <Link
-            href={branchHref(row.keypointId)}
-            prefetch={false}
-            className="tap-control inline-flex items-center gap-1 text-sm text-ink transition-colors hover:text-accent hover:underline"
-          >
-            <span className="truncate">{row.name}</span>
-            <ArrowRight className="size-3 shrink-0" aria-hidden />
-          </Link>
-          <p className="mt-1 text-2xs leading-4 num text-subtle">
-            题库 {formatInt(row.q)} · 占比 {formatPercent(row.share, 1)} ·
-            覆盖 {formatPercent(row.coverage, 2)} · 叶子{" "}
-            {row.answeredLeafCount} 已答 / {row.unseenLeafCount} 未接触
-          </p>
-        </div>
-      ),
+      cell: (row) => {
+        const tutorialTarget =
+          row.path === "判断推理 > 图形推理"
+            ? { href: "/tutorials/tuxing", label: "图形推理教程" }
+            : resolveKeypointTutorialLink(row.path);
+        return (
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={branchHref(row.keypointId)}
+                prefetch={false}
+                className="tap-control inline-flex items-center gap-1 text-sm text-ink transition-colors hover:text-accent hover:underline"
+              >
+                <span className="truncate">{row.name}</span>
+                <ArrowRight className="size-3 shrink-0" aria-hidden />
+              </Link>
+              {tutorialTarget ? (
+                <Link
+                  href={tutorialTarget.href}
+                  prefetch={false}
+                  className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                >
+                  去学{tutorialTarget.label} →
+                </Link>
+              ) : null}
+            </div>
+            <p className="mt-1 text-2xs leading-4 num text-subtle">
+              题库 {formatInt(row.q)} · 占比 {formatPercent(row.share, 1)} ·
+              覆盖 {formatPercent(row.coverage, 2)} · 叶子{" "}
+              {row.answeredLeafCount} 已答 / {row.unseenLeafCount} 未接触
+            </p>
+          </div>
+        );
+      },
     },
     {
       key: "n",
