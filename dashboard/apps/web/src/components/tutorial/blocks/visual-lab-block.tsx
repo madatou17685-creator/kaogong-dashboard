@@ -148,6 +148,7 @@ function isZlxVisualLabKind(kind: VisualLabKind): kind is ZlxVisualLabKind {
   return (
     kind === "zlx-fraction-cards" ||
     kind === "zlx-rounding-lab" ||
+    kind === "zlx-div-to-mul" ||
     kind === "zlx-assume-assign" ||
     kind === "zlx-saltwater-lever"
   );

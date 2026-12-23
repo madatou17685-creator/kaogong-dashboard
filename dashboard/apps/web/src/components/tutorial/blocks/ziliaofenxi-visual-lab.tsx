@@ -12,10 +12,12 @@ import {
   XCircle,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { DivToMulSandbox } from "@/components/tutorial/blocks/ziliaofenxi-div-to-mul-lab";
 
 export type ZlxVisualLabKind =
   | "zlx-fraction-cards"
   | "zlx-rounding-lab"
+  | "zlx-div-to-mul"
   | "zlx-assume-assign"
   | "zlx-saltwater-lever";
 
@@ -498,20 +500,95 @@ interface AssumeCase {
   label: string;
   b: number;
   rPct: number;
+  initialA1?: number;
 }
 
 const ASSUME_PRESETS: readonly AssumeCase[] = [
-  { label: "B=588, R=12.8%（常规正余数）", b: 588, rPct: 12.8 },
-  { label: "B=634, R=9.2%（就近抓 600 负余数）", b: 634, rPct: 9.2 },
-  { label: "B=816, R=16.5%（中高增速二次分配）", b: 816, rPct: 16.5 },
-  { label: "B=958, R=21.4%（20%+ 负余数）", b: 958, rPct: 21.4 },
+  { label: "B=588, R=12.8%（常规两层）", b: 588, rPct: 12.8 },
+  { label: "B=1350, R=19%（笔记经典·三层）", b: 1350, rPct: 19, initialA1: 1000 },
+  { label: "B=634, R=9.2%（就近负余数）", b: 634, rPct: 9.2 },
+  { label: "B=958, R=25.4%（25% 档 4:1）", b: 958, rPct: 25.4 },
+  { label: "B=740, R=33.5%（33% 档 3:1）", b: 740, rPct: 33.5 },
+  { label: "B=820, R=51%（50% 档 2:1）", b: 820, rPct: 51 },
   { label: "B=4260, R=-18.5%（负增速对照）", b: 4260, rPct: -18.5 },
 ];
 
+function round1(val: number): number {
+  return Number(val.toFixed(1));
+}
+
 function defaultFirstA(b: number, rPct: number): number {
   const approxA = b / (1 + rPct / 100);
-  const step = b >= 2000 ? 500 : 100;
+  const step = b >= 2000 ? 500 : b >= 1200 ? 100 : 100;
   return Math.max(step, Math.floor(approxA / step) * step);
+}
+
+interface LastStepRuleInfo {
+  tag: string;
+  formula: string;
+  estHint: string;
+}
+
+function describeLastStepRule(rem: number, rPct: number): LastStepRuleInfo {
+  if (rPct < 0) {
+    return {
+      tag: "负增速提醒",
+      formula: "负增速拆余数易错符号（R ∈ [-10%, 0%] 优先切化除为乘）",
+      estHint: `按符号核对：余数 ${rem}，X末 与 B' 反号，A末 = B' − X末`,
+    };
+  }
+  if (rPct < 20) {
+    const roughX = round1(rem * (rPct / 100));
+    const near20 =
+      rPct >= 17
+        ? `；近 20% 也可按 5:1（${rem} ÷ 6 ≈ ${round1(rem / 6)}）`
+        : "";
+    return {
+      tag: "R < 20% 速拆",
+      formula: "X末 ≈ B' × R，再倒减 A末 = B' − X末",
+      estHint: `口算 ${rem} × ${rPct}% ≈ ${roughX}${near20}`,
+    };
+  }
+  if (rPct < 29) {
+    return {
+      tag: "R ≈ 25% 档（4 : 1）",
+      formula: "X末 ≈ B' ÷ 5，再倒减 A末 = B' − X末",
+      estHint: `口算 ${rem} ÷ 5 ≈ ${round1(rem / 5)}，余下归基期`,
+    };
+  }
+  if (rPct < 42) {
+    return {
+      tag: "R ≈ 33% 档（3 : 1）",
+      formula: "X末 ≈ B' ÷ 4，再倒减 A末 = B' − X末",
+      estHint: `口算 ${rem} ÷ 4 ≈ ${round1(rem / 4)}，余下归基期`,
+    };
+  }
+  if (rPct < 58) {
+    return {
+      tag: "R ≈ 50% 档（2 : 1）",
+      formula: "X末 ≈ B' ÷ 3，再倒减 A末 = B' − X末",
+      estHint: `口算 ${rem} ÷ 3 ≈ ${round1(rem / 3)}，余下归基期`,
+    };
+  }
+  if (rPct < 78) {
+    return {
+      tag: "R ≈ 66% 档（3 : 2）",
+      formula: "X末 ≈ B' × 2/5（先 ÷5 再 ×2），再倒减 A末 = B' − X末",
+      estHint: `口算 ${rem} × 2/5 ≈ ${round1((rem * 2) / 5)}，余下归基期`,
+    };
+  }
+  const half = round1(rem / 2);
+  const bias =
+    rPct < 100
+      ? "R < 100%，平分后给 A 略多一点"
+      : rPct > 100
+        ? "R > 100%，平分后给 X 略多一点"
+        : "R = 100%，恰好 1:1 平分";
+  return {
+    tag: "R ≥ 80% 档（平分微调）",
+    formula: "先按 1 : 1 平分 B'，再据 R 与 100% 的大小微调",
+    estHint: `先平分 ${half} | ${half}，${bias}`,
+  };
 }
 
 function AssumeAssignSandbox() {
@@ -520,12 +597,12 @@ function AssumeAssignSandbox() {
 
   const applyCase = (next: AssumeCase) => {
     setCur(next);
-    setA1(defaultFirstA(next.b, next.rPct));
+    setA1(next.initialA1 ?? defaultFirstA(next.b, next.rPct));
   };
 
   const randomCase = () => {
-    const b = Math.floor(320 + Math.random() * 650);
-    const rPct = Number((4 + Math.random() * 20).toFixed(1));
+    const b = Math.floor(320 + Math.random() * 1150);
+    const rPct = Number((4 + Math.random() * 48).toFixed(1));
     applyCase({ label: `随机 B=${b}, R=${rPct}%`, b, rPct });
   };
 
@@ -533,16 +610,29 @@ function AssumeAssignSandbox() {
   const exactA = cur.b / (1 + r);
   const exactX = cur.b - exactA;
 
-  const x1 = Number((a1 * r).toFixed(1));
-  const rem = Number((cur.b - a1 - x1).toFixed(1));
-  const a2 = Number((rem / (1 + r)).toFixed(1));
-  const x2 = Number((rem - a2).toFixed(1));
+  const x1 = round1(a1 * r);
+  const rem1 = round1(cur.b - a1 - x1);
 
-  const totalA = Number((a1 + a2).toFixed(1));
-  const totalX = Number((x1 + x2).toFixed(1));
+  const hasMidLayer = r > 0 && Math.abs(rem1 / (1 + r)) >= 100;
+  const a2Mid = hasMidLayer
+    ? Math.sign(rem1) * Math.floor(Math.abs(rem1 / (1 + r)) / 100) * 100
+    : 0;
+  const x2Mid = hasMidLayer ? round1(a2Mid * r) : 0;
+  const remFinal = hasMidLayer ? round1(rem1 - a2Mid - x2Mid) : rem1;
+
+  const aFinal = round1(remFinal / (1 + r));
+  const xFinal = round1(remFinal - aFinal);
+
+  const totalA = round1(a1 + a2Mid + aFinal);
+  const totalX = round1(x1 + x2Mid + xFinal);
+
+  const lastRule = describeLastStepRule(remFinal, cur.rPct);
+
   const step = cur.b >= 2000 ? 100 : 50;
-  const minA1 = Math.max(step, Math.floor((exactA * 0.5) / step) * step);
-  const maxA1 = Math.ceil((exactA * 1.35) / step) * step;
+  const baseMinA1 = Math.max(step, Math.floor((exactA * 0.5) / step) * step);
+  const baseMaxA1 = Math.ceil((exactA * 1.35) / step) * step;
+  const minA1 = cur.initialA1 !== undefined ? Math.min(baseMinA1, cur.initialA1) : baseMinA1;
+  const maxA1 = cur.initialA1 !== undefined ? Math.max(baseMaxA1, cur.initialA1) : baseMaxA1;
 
   return (
     <section
@@ -588,11 +678,11 @@ function AssumeAssignSandbox() {
       <div className="rounded-control border border-line bg-surface-2/60 p-3 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-medium text-ink">
-            第一步：试抓好算的整百基期 <span className="font-mono text-accent">A₁ = {a1}</span>
+            第一步：试抓好算的整千/整百基期 <span className="font-mono text-accent">A₁ = {a1}</span>
           </span>
           <button
             type="button"
-            onClick={() => setA1(defaultFirstA(cur.b, cur.rPct))}
+            onClick={() => setA1(cur.initialA1 ?? defaultFirstA(cur.b, cur.rPct))}
             className="inline-flex items-center gap-1 text-2xs text-accent hover:underline"
           >
             <RotateCcw className="size-3" aria-hidden />
@@ -618,10 +708,15 @@ function AssumeAssignSandbox() {
         </div>
       </div>
 
-      {/* 两层拆解卡片 */}
-      <div className="grid gap-2 sm:grid-cols-3">
+      {/* 多层拆解卡片 */}
+      <div
+        className={cn(
+          "grid gap-2",
+          hasMidLayer ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3",
+        )}
+      >
         <div className="rounded-control border border-accent/35 bg-accent-soft/35 p-3">
-          <p className="text-2xs text-subtle">第 1 轮抓整百</p>
+          <p className="text-2xs text-subtle">第 1 轮抓大数</p>
           <p className="mt-1 font-mono text-xs text-ink">
             A₁ = <strong>{a1}</strong>
           </p>
@@ -629,27 +724,45 @@ function AssumeAssignSandbox() {
             X₁ = {a1} × {cur.rPct}% = <strong>{x1}</strong>
           </p>
           <p className="mt-1 font-mono text-2xs text-muted">
-            余数 B′ = {cur.b} − ({a1} + {x1}) = <strong>{rem}</strong>
+            余数 B₁′ = {cur.b} − ({a1} + {x1}) = <strong>{rem1}</strong>
           </p>
         </div>
 
-        <div className="rounded-control border border-line bg-surface-2/50 p-3">
-          <p className="text-2xs text-subtle">第 2 轮分余数 B′ = {rem}</p>
-          <p className="mt-1 font-mono text-xs text-ink">
-            A₂ ≈ <strong>{a2}</strong>
-          </p>
+        {hasMidLayer ? (
+          <div className="rounded-control border border-line bg-surface-2/60 p-3">
+            <p className="text-2xs text-subtle">第 2 轮续抓整百（余数仍大）</p>
+            <p className="mt-1 font-mono text-xs text-ink">
+              A₂ = <strong>{a2Mid}</strong>
+            </p>
+            <p className="font-mono text-xs text-ink">
+              X₂ = {a2Mid} × {cur.rPct}% = <strong>{x2Mid}</strong>
+            </p>
+            <p className="mt-1 font-mono text-2xs text-muted">
+              余数 B₂′ = {rem1} − ({a2Mid} + {x2Mid}) = <strong>{remFinal}</strong>
+            </p>
+          </div>
+        ) : null}
+
+        <div className="rounded-control border border-line bg-surface-2/50 p-3 space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <p className="text-2xs text-subtle">
+              第 {hasMidLayer ? "3" : "2"} 轮 · 最后一步 B′ = {remFinal}
+            </p>
+            <span className="rounded border border-accent/35 bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent">
+              {lastRule.tag}
+            </span>
+          </div>
           <p className="font-mono text-xs text-ink">
-            X₂ ≈ <strong>{x2}</strong>
+            A{hasMidLayer ? "₃" : "₂"} ≈ <strong>{aFinal}</strong>　｜　X{hasMidLayer ? "₃" : "₂"} ≈ <strong>{xFinal}</strong>
           </p>
-          <p className="mt-1 text-2xs text-subtle">
-            {Math.abs(rem) <= Math.abs(cur.b) * 0.12
-              ? "余数极小，口算 1 秒即可收尾！"
-              : "余数偏大，拖动 A₁ 更贴近真实基期会更好算。"}
-          </p>
+          <p className="text-2xs leading-4 text-muted">{lastRule.formula}</p>
+          <p className="font-mono text-2xs leading-4 text-subtle">{lastRule.estHint}</p>
         </div>
 
         <div className="rounded-control border border-positive/40 bg-positive-soft/45 p-3">
-          <p className="text-2xs text-subtle">两轮汇总（对照精确值）</p>
+          <p className="text-2xs text-subtle">
+            {hasMidLayer ? "三轮" : "两轮"}汇总（对照精确值）
+          </p>
           <p className="mt-1 font-mono text-xs font-semibold text-ink">
             基期 A = {totalA}（精算 {exactA.toFixed(1)}）
           </p>
@@ -657,7 +770,7 @@ function AssumeAssignSandbox() {
             增量 X = {totalX}（精算 {exactX.toFixed(1)}）
           </p>
           <p className="mt-1 text-2xs text-muted">
-            恒满足 A + X = {(totalA + totalX).toFixed(1)} = B
+            恒满足 A + X = {round1(totalA + totalX).toFixed(1)} = B
           </p>
         </div>
       </div>
@@ -869,6 +982,8 @@ export function ZiliaofenxiVisualLab({ labKind }: { labKind: ZlxVisualLabKind })
       return <FractionCardsLab />;
     case "zlx-rounding-lab":
       return <RoundingErrorLab />;
+    case "zlx-div-to-mul":
+      return <DivToMulSandbox />;
     case "zlx-assume-assign":
       return <AssumeAssignSandbox />;
     case "zlx-saltwater-lever":

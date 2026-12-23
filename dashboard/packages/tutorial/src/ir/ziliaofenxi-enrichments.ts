@@ -227,10 +227,11 @@ const MIND_MAP_SPECS: Record<string, MindMapSpec> = {
         ],
       },
       {
-        title: "一般 R：假设分配",
+        title: "一般 R：假设分配（抓大放小）",
         tone: "positive",
         children: [
-          { title: "先抓整百 A₁ 算 X₁，再把余数 B' 二次分配，精算无死角" },
+          { title: "逐层抓整千/整百把大数分完，将剩余待分配数 B' 压成小数" },
+          { title: "最后一步速拆：R<20% 用 X≈B'R；25%/33%/50%/66% 按 4:1/3:1/2:1/3:2；≥80% 平分微调" },
         ],
       },
     ],

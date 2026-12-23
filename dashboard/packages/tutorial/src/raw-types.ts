@@ -679,6 +679,7 @@ export type VisualLabKind =
   | "decision-tree-3x3"
   | "zlx-fraction-cards"
   | "zlx-rounding-lab"
+  | "zlx-div-to-mul"
   | "zlx-assume-assign"
   | "zlx-saltwater-lever"
   | "sl-cross-lever"

@@ -108,51 +108,107 @@ const svgAbrx = createSvgAsset(
   "600px",
 );
 
-/** 2. 假设分配拆解树示意图 */
+/** 2. 假设分配拆解树示意图（两层速拆 vs 三层抓大放小双栏对照） */
 const svgAssumeAssign = createSvgAsset(
   "svg-assume-assign-tree",
-  "假设分配法拆解树示意图：以现期B=588、增长率R=12.8%为例分两步抓基期A与增长量X",
-  "假设分配标准拆解树（例：B=588，R=12.8%）：先抓整百 A₁=500 得 X₁=64，余数 24 再分 A₂=21、X₂=3，得 A=521、X=67",
-  "0 0 600 250",
+  "假设分配法拆解树双栏对照示意图：左栏展示B=588、R=12.8%两层速拆，右栏展示B=1350、R=19%三层抓大放小及最后一步按5:1速拆",
+  "假设分配标准拆解树对照：左栏两层速拆（B=588, R=12.8%），右栏多层抓大放小（B=1350, R=19%，余数压小后再按 20%=5:1 拆出 35|6，分 6 或 7 均可）",
+  "0 0 640 296",
   `
   <g font-family="system-ui, -apple-system, sans-serif">
-    <text x="300" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2937">假设分配拆解树（示例：B = 588，R = 12.8%）</text>
-    <!-- 顶部 B -->
-    <rect x="235" y="38" width="130" height="34" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
-    <text x="300" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">现期 B = 588</text>
+    <!-- 左栏底框 -->
+    <rect x="12" y="10" width="296" height="276" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="160" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">两层速拆（B = 588，R = 12.8%）</text>
 
-    <!-- 第一层分支 -->
-    <line x1="270" y1="72" x2="140" y2="112" stroke="#4F46E5" stroke-width="1.8"/>
-    <line x1="300" y1="72" x2="300" y2="112" stroke="#64748B" stroke-width="1.8"/>
-    <line x1="330" y1="72" x2="460" y2="112" stroke="#059669" stroke-width="1.8"/>
+    <!-- 左栏顶部 B -->
+    <rect x="98" y="42" width="124" height="30" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+    <text x="160" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">现期 B = 588</text>
 
-    <rect x="75" y="112" width="130" height="40" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
-    <text x="140" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">A₁ = 500</text>
-    <text x="140" y="146" text-anchor="middle" font-size="10.5" fill="#4338CA">先抓整百（口算好算）</text>
+    <!-- 左栏第 1 层连线 -->
+    <line x1="126" y1="72" x2="72" y2="104" stroke="#4F46E5" stroke-width="1.6"/>
+    <line x1="160" y1="72" x2="160" y2="104" stroke="#64748B" stroke-width="1.6"/>
+    <line x1="194" y1="72" x2="248" y2="104" stroke="#059669" stroke-width="1.6"/>
 
-    <rect x="242" y="112" width="116" height="40" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
-    <text x="300" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">余数 B' = 24</text>
-    <text x="300" y="146" text-anchor="middle" font-size="10.5" fill="#475569">588 - 500 - 64</text>
+    <rect x="26" y="104" width="84" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+    <text x="68" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">A₁ = 500</text>
 
-    <rect x="395" y="112" width="130" height="40" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
-    <text x="460" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">X₁ = 64</text>
-    <text x="460" y="146" text-anchor="middle" font-size="10.5" fill="#047857">500 × 12.8%</text>
+    <rect x="118" y="104" width="84" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+    <text x="160" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">余 24</text>
 
-    <!-- 第二层分支 -->
-    <line x1="278" y1="152" x2="215" y2="186" stroke="#4F46E5" stroke-width="1.5"/>
-    <line x1="322" y1="152" x2="385" y2="186" stroke="#059669" stroke-width="1.5"/>
+    <rect x="210" y="104" width="84" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+    <text x="252" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">X₁ = 64</text>
 
-    <rect x="155" y="186" width="120" height="32" rx="6" fill="#EEF2FF" stroke="#4F46E5"/>
-    <text x="215" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#312E81">A₂ = 21（24-3）</text>
+    <!-- 左栏说明 -->
+    <text x="160" y="160" text-anchor="middle" font-size="10.5" fill="#475569">最后一步（R &lt; 20%：X ≈ B'×R）</text>
 
-    <rect x="325" y="186" width="120" height="32" rx="6" fill="#ECFDF5" stroke="#059669"/>
-    <text x="385" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">X₂ ≈ 3（21×13%）</text>
+    <!-- 左栏第 2 层连线 -->
+    <line x1="138" y1="168" x2="96" y2="192" stroke="#4F46E5" stroke-width="1.5"/>
+    <line x1="182" y1="168" x2="224" y2="192" stroke="#059669" stroke-width="1.5"/>
 
-    <!-- 底部汇总 -->
-    <rect x="80" y="224" width="440" height="22" rx="4" fill="#FFFBEB"/>
-    <text x="300" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">汇总：基期 A = 500 + 21 = 521 　｜　 增长量 X = 64 + 3 = 67（精算 A=521.3, X=66.7）</text>
+    <rect x="38" y="192" width="110" height="32" rx="6" fill="#EEF2FF" stroke="#4F46E5"/>
+    <text x="93" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">A₂ = 21</text>
+
+    <rect x="172" y="192" width="110" height="32" rx="6" fill="#ECFDF5" stroke="#059669"/>
+    <text x="227" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">X₂ ≈ 3</text>
+
+    <!-- 左栏汇总 -->
+    <rect x="26" y="242" width="268" height="30" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="160" y="261" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">汇总：A = 521 ｜ X = 67</text>
+
+    <!-- 右栏底框 -->
+    <rect x="332" y="10" width="296" height="276" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="480" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">三层抓大放小（B = 1350，R = 19%）</text>
+
+    <!-- 右栏顶部 B -->
+    <rect x="416" y="42" width="128" height="28" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+    <text x="480" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">现期 B = 1350</text>
+
+    <!-- 右栏第 1 层连线 -->
+    <line x1="444" y1="70" x2="388" y2="92" stroke="#4F46E5" stroke-width="1.5"/>
+    <line x1="480" y1="70" x2="480" y2="92" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="516" y1="70" x2="572" y2="92" stroke="#059669" stroke-width="1.5"/>
+
+    <rect x="346" y="92" width="84" height="28" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+    <text x="388" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">A₁ = 1000</text>
+
+    <rect x="438" y="92" width="84" height="28" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+    <text x="480" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">余 160</text>
+
+    <rect x="530" y="92" width="84" height="28" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+    <text x="572" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">X₁ = 190</text>
+
+    <!-- 右栏第 2 层连线 -->
+    <line x1="448" y1="120" x2="388" y2="142" stroke="#4F46E5" stroke-width="1.5"/>
+    <line x1="480" y1="120" x2="480" y2="142" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="512" y1="120" x2="572" y2="142" stroke="#059669" stroke-width="1.5"/>
+
+    <rect x="346" y="142" width="84" height="28" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+    <text x="388" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">A₂ = 100</text>
+
+    <rect x="438" y="142" width="84" height="28" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+    <text x="480" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">余 41</text>
+
+    <rect x="530" y="142" width="84" height="28" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+    <text x="572" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">X₂ = 19</text>
+
+    <!-- 右栏说明 -->
+    <text x="480" y="186" text-anchor="middle" font-size="10.2" fill="#475569">≈20% 按 5:1（分 6 或 7 均可）</text>
+
+    <!-- 右栏第 3 层连线 -->
+    <line x1="458" y1="194" x2="416" y2="206" stroke="#4F46E5" stroke-width="1.4"/>
+    <line x1="502" y1="194" x2="544" y2="206" stroke="#059669" stroke-width="1.4"/>
+
+    <rect x="358" y="206" width="110" height="26" rx="6" fill="#EEF2FF" stroke="#4F46E5"/>
+    <text x="413" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">A₃ = 35</text>
+
+    <rect x="492" y="206" width="110" height="26" rx="6" fill="#ECFDF5" stroke="#059669"/>
+    <text x="547" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">X₃ = 6</text>
+
+    <!-- 右栏汇总 -->
+    <rect x="346" y="242" width="268" height="30" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="480" y="261" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">汇总：A = 1135 ｜ X = 215</text>
   </g>`,
-  "600px",
+  "640px",
 );
 
 /** 3. 415 份数法示意图 */
