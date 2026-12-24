@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Edges, OrbitControls, OrthographicCamera } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -51,6 +51,8 @@ function OrthoCameraRig({
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const animatingRef = useRef(false);
+  const initializedCameraRef = useRef<THREE.Camera | null>(null);
+  const lastHandledTickRef = useRef(0);
   const { camera, invalidate } = useThree();
 
   const targetPos = useMemo(
@@ -62,8 +64,22 @@ function OrthoCameraRig({
     [viewMode],
   );
 
+  useLayoutEffect(() => {
+    if (initializedCameraRef.current === camera) return;
+    initializedCameraRef.current = camera;
+    camera.position.set(...CAMERA_TARGETS.iso.pos);
+    camera.up.set(...CAMERA_TARGETS.iso.up);
+    camera.lookAt(0, 0, 0);
+    controlsRef.current?.target.set(0, 0, 0);
+    controlsRef.current?.update();
+    invalidate();
+  }, [camera, invalidate]);
+
   useEffect(() => {
-    if (transitionTick === 0) return;
+    if (transitionTick === 0 || transitionTick === lastHandledTickRef.current) {
+      return;
+    }
+    lastHandledTickRef.current = transitionTick;
     if (reducedMotion) {
       camera.position.copy(targetPos);
       camera.up.copy(targetUp);
@@ -153,7 +169,6 @@ function OrthoScene({
       <RisoCanvasThemeSync background={palette.canvas} />
       <OrthographicCamera
         makeDefault
-        position={[5.6, 4.7, 5.9]}
         zoom={orthoZoom}
         near={-40}
         far={40}

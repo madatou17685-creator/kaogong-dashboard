@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import type { VisualLabKind } from "@kg/tutorial";
-import type { VisualLabKind as TuxingVisualLabKind } from "@/components/tutorial/blocks/tuxing-visual-lab";
 import type { TuxingSpatial3DLabKind } from "@/components/tutorial/blocks/tuxing-spatial-3d-lab";
 import type { ZlxVisualLabKind } from "@/components/tutorial/blocks/ziliaofenxi-visual-lab";
 import type { ShuliangVisualLabKind } from "@/components/tutorial/blocks/shuliang-visual-lab";
@@ -35,21 +34,6 @@ const DynamicTuxingDecisionTreeLab = dynamic(
     loading: () => (
       <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
         正在加载 3+3 交互决策树…
-      </div>
-    ),
-  },
-);
-
-const DynamicTuxingVisualLab = dynamic(
-  () =>
-    import("@/components/tutorial/blocks/tuxing-visual-lab").then(
-      (mod) => mod.TuxingVisualLab,
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
-        正在加载图形交互教具…
       </div>
     ),
   },
@@ -250,5 +234,5 @@ export function VisualLabBlock({
   if (isKetuiVisualLabKind(labKind)) {
     return <DynamicKetuiVisualLab labKind={labKind} />;
   }
-  return <DynamicTuxingVisualLab labKind={labKind as TuxingVisualLabKind} />;
+  return null;
 }

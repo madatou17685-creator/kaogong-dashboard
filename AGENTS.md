@@ -13,7 +13,7 @@
 ## 2. 数据与安全边界
 
 - **`dashboard/data/fenbi.db`**（`DB_PATH` 覆盖）：仅 `dashboard/apps/collector` 可写；`dashboard/apps/web` 以 `readonly: true` 只读打开。
-- **`dashboard/data/learning.db`**（Schema **v9**，`dashboard/packages/db/src/learning-schema.ts`，`KG_LEARNING_DB_PATH` 覆盖）：经同源 API（`/api/learning`、`/api/shenlun`）读写。
+- **`dashboard/data/learning.db`**（Schema **v10**，`dashboard/packages/db/src/learning-schema.ts`，`KG_LEARNING_DB_PATH` 覆盖）：经同源 API（`/api/learning`、`/api/shenlun`）读写。
 - **测试与审查隔离**：强制使用 `KG_LEARNING_DB_PATH` 指向临时沙盒库，或运行 `npm run verify -- --mode=frozen`；**严禁污染真实 `dashboard/data/*.db`**。
 - **保密与离线**：严禁读取、打印或提交 `dashboard/.secrets/cookie.txt` 与 `dashboard/.env`；**零外部 CDN 请求**（字体用本地 `@fontsource/*`，教程图走本地静态路径）。
 

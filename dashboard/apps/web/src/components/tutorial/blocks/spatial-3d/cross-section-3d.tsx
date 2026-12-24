@@ -36,6 +36,8 @@ import {
 } from "./shared";
 
 const DEFAULT_CAM_POS = new THREE.Vector3(3.1, 2.35, 3.25);
+const KEEP_EXPLODE_DIST = 0.1;
+const UPPER_EXPLODE_DIST = 0.42;
 
 type UpperMode = "ghost" | "exploded" | "hidden";
 
@@ -171,19 +173,29 @@ function CrossSectionScene({
     [solid, params],
   );
 
+  const keepShift = upperMode === "exploded" ? KEEP_EXPLODE_DIST : 0;
+
   const keepPlane = useMemo(
     () =>
       new THREE.Plane(
         new THREE.Vector3(-frame.n[0], -frame.n[1], -frame.n[2]),
-        frame.d,
+        frame.d - keepShift,
       ),
-    [frame],
+    [frame, keepShift],
   );
   const cutPlane = useMemo(
     () =>
       new THREE.Plane(
         new THREE.Vector3(frame.n[0], frame.n[1], frame.n[2]),
         -frame.d,
+      ),
+    [frame],
+  );
+  const explodedCutPlane = useMemo(
+    () =>
+      new THREE.Plane(
+        new THREE.Vector3(frame.n[0], frame.n[1], frame.n[2]),
+        -(frame.d + UPPER_EXPLODE_DIST),
       ),
     [frame],
   );
@@ -252,13 +264,21 @@ function CrossSectionScene({
   const keepExplodeOffset: [number, number, number] = useMemo(
     () =>
       upperMode === "exploded"
-        ? [-frame.n[0] * 0.1, -frame.n[1] * 0.1, -frame.n[2] * 0.1]
+        ? [
+            -frame.n[0] * KEEP_EXPLODE_DIST,
+            -frame.n[1] * KEEP_EXPLODE_DIST,
+            -frame.n[2] * KEEP_EXPLODE_DIST,
+          ]
         : [0, 0, 0],
     [upperMode, frame],
   );
 
   const explodeOffset: [number, number, number] = useMemo(
-    () => [frame.n[0] * 0.42, frame.n[1] * 0.42, frame.n[2] * 0.42],
+    () => [
+      frame.n[0] * UPPER_EXPLODE_DIST,
+      frame.n[1] * UPPER_EXPLODE_DIST,
+      frame.n[2] * UPPER_EXPLODE_DIST,
+    ],
     [frame],
   );
 
@@ -367,13 +387,13 @@ function CrossSectionScene({
                   side={THREE.DoubleSide}
                   transparent
                   opacity={0.72}
-                  clippingPlanes={[cutPlane]}
+                  clippingPlanes={[explodedCutPlane]}
                 />
                 <ClippedEdges
                   geometry={solidGeo}
                   threshold={edgeThreshold}
                   color={palette.edge}
-                  clippingPlane={cutPlane}
+                  clippingPlane={explodedCutPlane}
                 />
               </mesh>
               {capGeo ? (

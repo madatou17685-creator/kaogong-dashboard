@@ -77,6 +77,7 @@ function EdgeHighlightBar3D({
     <mesh position={posAndRot.position} rotation={posAndRot.rotation}>
       <cylinderGeometry args={[0.026, 0.026, 0.96, 10]} />
       <meshBasicMaterial
+        key={`edge-${xray}`}
         color={edge.color}
         transparent={xray}
         opacity={xray ? 0.85 : 1}
@@ -161,6 +162,7 @@ function CubeCardFaceMesh({
         <boxGeometry args={[1, CARD_THICKNESS, 1]} />
         {/* 0:+X, 1:-X, 2:+Y (outer), 3:-Y (inner), 4:+Z, 5:-Z */}
         <meshBasicMaterial
+          key={`f0-${xray}`}
           attach="material-0"
           color={sideColor}
           transparent={xray}
@@ -168,6 +170,7 @@ function CubeCardFaceMesh({
           depthWrite={!xray}
         />
         <meshBasicMaterial
+          key={`f1-${xray}`}
           attach="material-1"
           color={sideColor}
           transparent={xray}
@@ -175,6 +178,7 @@ function CubeCardFaceMesh({
           depthWrite={!xray}
         />
         <meshBasicMaterial
+          key={`f2-${xray}`}
           attach="material-2"
           map={texture}
           transparent={xray}
@@ -182,6 +186,7 @@ function CubeCardFaceMesh({
           depthWrite={!xray}
         />
         <meshBasicMaterial
+          key={`f3-${xray}`}
           attach="material-3"
           color={backColor}
           transparent={xray}
@@ -189,6 +194,7 @@ function CubeCardFaceMesh({
           depthWrite={!xray}
         />
         <meshBasicMaterial
+          key={`f4-${xray}`}
           attach="material-4"
           color={sideColor}
           transparent={xray}
@@ -196,6 +202,7 @@ function CubeCardFaceMesh({
           depthWrite={!xray}
         />
         <meshBasicMaterial
+          key={`f5-${xray}`}
           attach="material-5"
           color={sideColor}
           transparent={xray}

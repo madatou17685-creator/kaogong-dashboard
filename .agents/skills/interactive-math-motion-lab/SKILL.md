@@ -10,7 +10,7 @@ description: >-
 
 # Interactive Math & Motion Lab（2D 数学坐标、矢量步进动画与逻辑树）
 
-> 新增第三方包前先向用户确认，且务必确认未打破 `UI-05`（阅读器首屏未压缩 JS `≤ 900KB`）与零外部 CDN 约束。
+> `dashboard/apps/web` 已安装 `mafs`、`gsap` 与 `roughjs`；如需新增其他第三方包（如 `@xyflow/react`）先向用户确认，且务必确认未打破 `UI-05`（阅读器首屏未压缩 JS `≤ 900KB`）与零外部 CDN 约束。
 
 ## 1. 技术选型分工矩阵
 
