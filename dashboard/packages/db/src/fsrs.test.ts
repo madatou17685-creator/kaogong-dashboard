@@ -446,3 +446,33 @@ test("fsrs: 存量迁移、损坏 JSON 容错、downgradeCorrectQuestionToHard �
   assert.equal(getCourseSpeedBudgetSec("ziliaofenxi"), 80);
   assert.equal(getCourseSpeedBudgetSec("shutui"), 60);
 });
+
+test("fsrs: 答错后同日当场重做改对不得推至 3 天后或推进 streak", () => {
+  const t0 = Date.parse("2026-12-24T20:00:00+08:00");
+  const wrong = scheduleXingceFsrsReview({
+    prevStreak: 0,
+    prevDueAt: null,
+    correct: false,
+    at: t0,
+  });
+  assert.equal(wrong.rating, "again");
+  assert.equal(wrong.lapses, 1);
+  assert.equal(wrong.intervalDays, 1);
+
+  const sameDayRedo = scheduleXingceFsrsReview({
+    prevStreak: wrong.streak,
+    prevDueAt: wrong.dueAt,
+    prevFsrsStateJson: wrong.fsrsStateJson,
+    prevLapses: wrong.lapses,
+    prevLeech: wrong.leech,
+    prevLastReviewAt: t0,
+    correct: true,
+    durationMs: 30_000,
+    speedBudgetSec: 75,
+    at: t0 + 2 * 60 * 1000,
+  });
+  assert.equal(sameDayRedo.streak, 0);
+  assert.equal(sameDayRedo.intervalDays, 1);
+  assert.equal(sameDayRedo.dueAt, t0 + 2 * 60 * 1000 + FSRS_DAY_MS);
+  assert.equal(sameDayRedo.graduated, false);
+});

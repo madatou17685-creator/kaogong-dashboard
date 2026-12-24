@@ -474,8 +474,17 @@ export function scheduleXingceFsrsReview(input: {
       : createEmptyCard(new Date(input.at));
 
   const nextLapses = rating === "again" ? prevLapses + 1 : prevLapses;
+  const isSameDayImmediateRedo =
+    rating !== "again" &&
+    inReviewQueue &&
+    prevLapses > 0 &&
+    input.prevStreak === 0 &&
+    typeof input.prevLastReviewAt === "number" &&
+    Number.isFinite(input.prevLastReviewAt) &&
+    input.at >= input.prevLastReviewAt &&
+    input.at - input.prevLastReviewAt < 12 * 60 * 60 * 1000;
   const nextStreak =
-    rating === "again"
+    rating === "again" || isSameDayImmediateRedo
       ? 0
       : rating === "hard"
         ? input.prevStreak
@@ -504,7 +513,7 @@ export function scheduleXingceFsrsReview(input: {
   let dueAt: number | null;
   let graduated = false;
 
-  if (rating === "again") {
+  if (rating === "again" || isSameDayImmediateRedo) {
     intervalDays = 1;
     dueAt = input.at + FSRS_DAY_MS;
     nextCard.due = new Date(dueAt);

@@ -142,38 +142,57 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
           "漏读重开课程的双重边界（如 2018 国考）：重开课既不能在同一天、又不能在第 3 天、且其中一次必须在第 4 天 ⇒ 两次落点唯一只能是 (D1, D4) 或 (D2, D4)。",
         ]),
         workedExampleBlock("pd-c6-p5-we1", {
-          title: "母题示范：混合题「锚点季度＋先后链」瞬间切分前后半区（2025 国考）",
-          sourceQuestionId: "panduan-c6-p5-q01",
-          teachingFocus: "展示 2025 国考 8 次学术会议排进 4 个季度（每季 ≤3 次）时，如何用第 2 季度锚点「丁、辛」把先后链一刀劈成前后两半。",
-          entryPoint: "先画 Q1–Q4 四栏（每栏标上限 ≤3），立刻把确定信息（1）丁、辛钉进 Q2！",
+          title: "方法示范：混合题「锚点月份＋先后链」瞬间切分前后半区（6 场论坛改编）",
+          sourceQuestionId: "panduan-c6-p5-demo1",
+          teachingFocus: "展示混合题如何先用确定锚点钉住时间轴中段，再把严格先后链切进前后半区，联动同组捆绑锁定必然结论。",
+          entryPoint: "先画 1～4 月四栏（每栏标上限 ≤3），立刻把确定信息（1）F4 钉进 2 月！",
           steps: [
             {
-              title: "第一步：以 Q2 的「丁」为中轴，串联先后链封死 Q1 禁区",
+              title: "第一步：以 2 月的「F4」为锚，切开严格先后链",
               ruleTag: "锚点切半区",
               lines: [
-                "由（3）（4）串联得：乙 ＜ 丁（Q2）＜ 丙 ＜ 甲（与戊同季），且 己 ＜ 丙。",
-                "因为丁已钉在 Q2，且丙、甲都在丁之后，所以丁、丙、甲全都不可能出现在 Q1！瞬间砍掉 A（含丙）、B（含丁）、C（含丁），15 秒锁定 D！",
+                "串联得 F1 ＜ F4（2月）＜ F3 ＜ F2（均不同月）。",
+                "因仅剩 1 月在 2 月前、仅剩 3/4 月在 2 月后，故瞬间锁死：F1＝1 月、F3＝3 月、F2＝4 月！",
               ],
               visual: {
                 kind: "group-slots",
-                caption: "2025 国考首问标准排期（D 项）：每季 ≤3 且满足乙<丁<丙<甲、己<丙",
+                caption: "示范排期骨架：锚点钉住 2 月后，F1/F3/F2/F6 全部落位",
                 groups: [
-                  { name: "第 1 季度", capacity: "≤3 次", items: [{ label: "乙", status: "new" }, { label: "己", status: "new" }, { label: "庚", status: "fixed" }] },
-                  { name: "第 2 季度（锚）", capacity: "≤3 次", items: [{ label: "丁", status: "fixed" }, { label: "辛", status: "fixed" }] },
-                  { name: "第 3 季度", capacity: "≤3 次", items: [{ label: "丙", status: "new" }] },
-                  { name: "第 4 季度", capacity: "≤3 次", items: [{ label: "甲", status: "new" }, { label: "戊", status: "new" }] },
+                  { name: "1 月", capacity: "≤3 场", items: [{ label: "F1(必入)", status: "new" }] },
+                  { name: "2 月（锚）", capacity: "≤3 场", items: [{ label: "F4(已知)", status: "fixed" }] },
+                  { name: "3 月", capacity: "≤3 场", items: [{ label: "F3(必入)", status: "new" }] },
+                  { name: "4 月", capacity: "≤3 场", items: [{ label: "F2(必入)", status: "new" }, { label: "F6(捆绑)", status: "pair" }] },
                 ],
               },
             },
             {
-              title: "第二步：记住「庚」为零出场未限定元素，为第 2–5 问加速",
+              title: "第二步：联动同月捆绑与零出场自由元素",
               ruleTag: "混合题提速",
               lines: [
-                "庚在 4 条条件里零限制，可插任意未满季度；而 (甲,戊) 是 2 人捆绑体，必须找至少剩 2 个空席的季度落脚。",
+                "由 F6 与 F2 同月得 F6 必在 4 月（C 项必真）；而 F5 零限制，可插任意未满月份，不可乱猜其位置。",
               ],
             },
           ],
-          takeaway: "混合题（队列＋分组）别同时硬想两个维度：先用「先后链＋锚点」切出时间半区，再用「每栏容量上限」做分组夹逼！",
+          takeaway: "混合题（队列＋分组）别同时硬想两个维度：先用「先后链＋锚点」切出时间半区，再用「同组捆绑与容量上限」锁位置！",
+        }),
+        q({
+          id: "panduan-c6-p5-demo1",
+          title: "方法示范：锚点＋严格先后链＋同月捆绑",
+          source: "教研独立示范题（非计分）",
+          isRealQuestion: false,
+          recognitionCategoryKey: "pd-yituowu",
+          stem: "6 场论坛（F1～F6）安排在 1～4 月举办（每月最多 3 场），需满足：\n（1）F4 安排在 2 月；\n（2）F1 所在月份早于 F4；\n（3）F4 早于 F3，F3 早于 F2（三者不在同一月）；\n（4）F6 与 F2 在同一月。\n由此一定可以得出：",
+          options: [
+            { key: "A", text: "F1 在 2 月", note: "F1 早于 F4（2 月），故 F1 必在 1 月。" },
+            { key: "B", text: "F3 在 4 月", note: "2 月＜F3＜F2≤4 月，故 F3 必在 3 月、F2 必在 4 月。" },
+            { key: "C", text: "F6 在 4 月", note: "F2 锁死在 4 月且 F6 与 F2 同月，故 F6 必在 4 月！" },
+            { key: "D", text: "F5 在 1 月", note: "F5 无限制，可排在 1～4 月任意未满月份。" },
+          ],
+          answer: "C",
+          analysis: [
+            "由（1）（2）（3）得唯一月份链：F1=1 月、F4=2 月、F3=3 月、F2=4 月。",
+            "再由（4）F6 与 F2 同月得 F6=4 月，故选 C。",
+          ],
         }),
         {
           id: "pd-c6-p5-h2",
@@ -1290,106 +1309,59 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
           ),
         },
         workedExampleBlock("pd-c6-p7-we", {
-          title: "压轴步进示范：套四第 20 题——为何恰好确定 5 位求职者而非 6 位？",
-          sourceQuestionId: "panduan-c6-p7-q20",
+          title: "方法示范：分组「独享满额＋人数不等式」如何夹逼双人必入",
+          sourceQuestionId: "panduan-c6-p7-demo1",
           teachingFocus:
-            "拆解「|乙|＞|丙|≥1」与「D≠C 且 D≠G」如何联手把 C、G 双双锁入乙，同时严密证明 D 仍可在甲、丁间自由切换。",
+            "拆解「|Y|＞|Z|≥1」与「V≠T 且 V≠U」如何联手把 T、U 双双锁入 Y 组，同时验证 V 仍可在 X、W 间自由切换。",
           entryPoint:
-            "切忌凭直觉把 C、D、G 全塞给乙！条件（3）明确禁止 D 与 C、G 同组，真正被锁死的是「D 绝不能进乙」。",
+            "切忌凭直觉把 V 也塞进 Y 组！条件（5）禁止 V 与 T、U 同组，若 V 进 Y 则 Y 仅剩 1 人无法大于 Z。",
           steps: [
             {
-              title: "落入已知与绑定：瞬间锁定 F、B、E 三位",
+              title: "落入已知与独享：锁定 P、Q、R、S 四位",
               ruleTag: "第 1 步 · 确定＋独享",
               lines: [
-                "已知 A＝甲，由（2）A、F 同组 ⇒ 立刻锁定 F＝甲（第 1 位确定）；由（1）立刻锁定 B＝丁（第 2 位确定）。",
-                "因为丁已有 B、乙必须多于丙（至少 2 份），所以独享 E 的 HR 只能在甲或丙之中；现在甲已有 A、F，故只能 丙＝{E}（第 3 位确定，丙满额 1 份）。",
+                "已知 P、Q∈X（≥2），R∈W（≥1）。",
+                "因为 |Y|＞|Z|≥1 ⇒ Y 至少 2 人，所以独享一组的 S 唯一只能占 Z＝{S}（1/1 满额）。",
               ],
               visual: {
                 kind: "group-slots",
-                caption: "第 1 帧：F＝甲、B＝丁、E＝丙 三位确定，剩余 C、D、G",
+                caption: "第 1 帧：X/W/Z 已落定，剩余 T、U、V 需让 |Y| ≥ 2",
                 groups: [
-                  {
-                    name: "甲（已有 2）",
-                    capacity: "≥2 席",
-                    items: [
-                      { label: "A", status: "fixed" },
-                      { label: "F(必入)", status: "new" },
-                    ],
-                  },
-                  {
-                    name: "乙（需＞丙）",
-                    capacity: "需 ≥2 席",
-                    items: [
-                      { label: "空位", status: "empty" },
-                      { label: "空位", status: "empty" },
-                    ],
-                  },
-                  {
-                    name: "丙（独享满）",
-                    capacity: "1 / 1 满",
-                    items: [{ label: "E(必入)", status: "new" }],
-                  },
-                  {
-                    name: "丁（已有 1）",
-                    capacity: "≥1 席",
-                    items: [{ label: "B", status: "fixed" }],
-                  },
+                  { name: "X（已有 2）", capacity: "≥2 席", items: [{ label: "P", status: "fixed" }, { label: "Q", status: "fixed" }] },
+                  { name: "Y（需＞Z）", capacity: "需 ≥2 席", items: [{ label: "空位", status: "empty" }, { label: "空位", status: "empty" }] },
+                  { name: "Z（独享满）", capacity: "1 / 1 满", items: [{ label: "S(必入)", status: "new" }] },
+                  { name: "W（已有 1）", capacity: "≥1 席", items: [{ label: "R", status: "fixed" }] },
                 ],
               },
             },
             {
-              title: "反证 D 进不了乙，锁死 C、G 双双归乙",
-              ruleTag: "第 2 步 · 互斥＋数量下限",
+              title: "排斥夹逼：锁定 T、U 必入 Y，V 仍可进 X 或 W",
+              ruleTag: "第 2 步 · 排斥夹逼",
               lines: [
-                "目前未分配的只剩 {C, D, G} 三位，而乙必须满足 |乙|＞|丙|＝1，即乙至少审核 2 份申请。",
-                "假设 D 归乙：由（3）C、G 都不能与 D 同组，乙便无法再收 C 或 G，导致 |乙|＝1＝|丙| 直接矛盾！",
-                "因此 D 绝不能进乙 ⇒ 乙至少 2 份的名额唯一只能由 C 和 G 填满，即锁定 C＝乙（第 4 位确定）、G＝乙（第 5 位确定）！",
-              ],
-              visual: {
-                kind: "group-slots",
-                caption: "第 2 帧：D≠乙 迫使乙＝{C, G}，至此共 5 位确定",
-                groups: [
-                  {
-                    name: "甲",
-                    capacity: "A, F (+D?)",
-                    items: [
-                      { label: "A", status: "fixed" },
-                      { label: "F", status: "fixed" },
-                    ],
-                  },
-                  {
-                    name: "乙（|乙|＝2＞1）",
-                    capacity: "2 / 2",
-                    items: [
-                      { label: "C(必入)", status: "new" },
-                      { label: "G(必入)", status: "new" },
-                    ],
-                  },
-                  {
-                    name: "丙（满）",
-                    capacity: "1 / 1",
-                    items: [{ label: "E", status: "fixed" }],
-                  },
-                  {
-                    name: "丁",
-                    capacity: "B (+D?)",
-                    items: [{ label: "B", status: "fixed" }],
-                  },
-                ],
-              },
-            },
-            {
-              title: "验证最后 1 人 D 的双向合法性，定格答案 5 位",
-              ruleTag: "收口 · 双解验证",
-              lines: [
-                "把 D 放进甲：甲={A,F,D}、乙={C,G}、丙={E}、丁={B}，全部 5 条条件无任何冲突，合法！",
-                "把 D 放进丁：甲={A,F}、乙={C,G}、丙={E}、丁={B,D}，全部 5 条条件同样合法！",
-                "因此其余 6 位求职者中，可确定 HR 的恰为 B、F、E、C、G 共 5 位（唯独 D 无法确定），答案选 D。",
+                "剩 T、U、V 三人，若让 V 进 Y，则 T、U 均被排斥出 Y，|Y|=1 违背 |Y|≥2！故 V∉Y，T、U 双双锁入 Y（C 项必真）。",
               ],
             },
           ],
-          takeaway:
-            "遇到「|乙|≥2 ＋ D 与剩余两人全互斥」的局面，立刻反证「D 若进乙则乙凑不够 2 人」，瞬间反推出剩余两人全归乙。",
+          takeaway: "看到「独享」＋「人数不等式」，先给小额组塞独享人，再用「互斥排斥」把大组逼满。",
+        }),
+        q({
+          id: "panduan-c6-p7-demo1",
+          title: "方法示范：独享组＋人数不等式夹逼",
+          source: "教研独立示范题（非计分）",
+          isRealQuestion: false,
+          recognitionCategoryKey: "pd-yituowu",
+          stem: "7 名成员（P、Q、R、S、T、U、V）分入 X、Y、Z、W 四个组（每组至少 1 人），已知：\n（1）P、Q 同在 X 组；（2）R 在 W 组；（3）S 单独成组；（4）Y 组人数多于 Z 组；（5）V 不与 T、U 同组。\n以下哪项一定正确？",
+          options: [
+            { key: "A", text: "V 在 X 组", note: "V 也可以进 W 组，并非一定在 X 组。" },
+            { key: "B", text: "V 在 W 组", note: "V 也可以进 X 组，并非一定在 W 组。" },
+            { key: "C", text: "T 和 U 均在 Y 组", note: "S 占满 Z={S}，|Y|≥2 且 V 与 T、U 互斥 ⇒ V∉Y，故 T、U 必在 Y 组！" },
+            { key: "D", text: "V 在 Y 组", note: "若 V 在 Y 组则 T、U 不能进 Y，|Y|=1 无法大于 |Z|=1，矛盾。" },
+          ],
+          answer: "C",
+          analysis: [
+            "由 |Y|＞|Z|≥1 知 Y 至少 2 人，S 独享只能进 Z={S}。",
+            "由 V 与 T、U 互斥，V 若入 Y 则 |Y|=1 矛盾，故 V∉Y，剩 T、U 双双必入 Y 组，选 C。",
+          ],
         }),
         {
           id: "pd-c6-p7-h2",
@@ -2463,25 +2435,25 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
         ]),
         workedExampleBlock("pd-c6-p8-we1", {
           title: "考前压轴示范：因果削弱终极对决「因果倒置 vs 另有他因」",
-          sourceQuestionId: "panduan-c6-p8-q02",
+          sourceQuestionId: "panduan-c6-p8-demo1",
           teachingFocus: "考前最后一遍固化论证力度金字塔：当选项同时出现「局部另有他因（C）」与「因果倒置（B）」时，绝不动摇首选因果倒置。",
-          entryPoint: "题干由「睡前读纸质书的人白天专注力更高」推出「睡前读纸质书 → 提升专注力」——典型相关推因果！",
+          entryPoint: "题干由「坚持写复盘笔记的人晋升比例更高」推出「写复盘笔记 → 促进晋升」——典型相关推因果！",
           steps: [
             {
-              title: "第一步：剔除无关项（A）与反向加强项（D）",
+              title: "第一步：剔除无关项（A）与加强项（D）",
               ruleTag: "先排无关与反向",
               lines: [
-                "A 项只谈多数人爱刷短视频，未触及「读纸质书与专注力」的因果链，无关。",
-                "D 项解释少蓝光不干扰褪黑素，是在帮原结论讲机理（反向加强），直接排除。",
+                "A 项只谈年轻员工习惯用语音备忘录，未触及「写笔记与晋升」的因果链，无关。",
+                "D 项解释整理笔记能沉淀方法论、提升汇报质量，是在帮原结论讲机理（反向加强），直接排除。",
               ],
               visual: {
                 kind: "argument-xray",
                 caption: "考前终极力度核对：因果倒置 压制 局部他因",
                 cards: [
-                  { role: "相关论据", text: "睡前读纸质书 >30 分钟者，白天工作专注力评分显著更高", tone: "default" },
-                  { role: "因果论点", text: "睡前读纸质书（因）→ 提升白天工作专注力（果）", tone: "accent" },
-                  { role: "局部他因（C）", text: "部分人同时慢跑（范围受限、未颠覆因果方向）", tone: "negative" },
-                  { role: "因果倒置（B）", text: "高专注力（果）→ 才能坚持每天睡前阅读（因），力度最强！", tone: "positive" },
+                  { role: "相关论据", text: "坚持写工作复盘笔记者，半年内晋升比例显著更高", tone: "default" },
+                  { role: "因果论点", text: "写工作复盘笔记（因）→ 促进员工晋升（果）", tone: "accent" },
+                  { role: "局部他因（C）", text: "部分人同时参加分享会（范围受限、未颠覆因果方向）", tone: "negative" },
+                  { role: "因果倒置（B）", text: "高潜力/业绩突出（果）→ 才坚持写复盘笔记（因），力度最强！", tone: "positive" },
                 ],
               },
             },
@@ -2489,18 +2461,37 @@ export const CH6B_LESSONS: PanduanLessonPlan[] = [
               title: "第二步：B（因果倒置）与 C（局部另有他因）力度对决",
               ruleTag: "力度金字塔决胜",
               lines: [
-                "C 项用「部分人同时慢跑」提出另有他因，既受限于「部分」范围，又未颠覆因果方向。",
-                "B 项直接反推「只有原本高度自律、白天专注力极强的人，才能坚持每天睡前读纸质书」，把 A→B 彻底倒置为 B→A，削弱力度天花板，稳选 B！",
+                "C 项用「部分人参加业务分享会」提出另有他因，既受限于「部分」范围，又未颠覆因果方向。",
+                "B 项直接反推「只有原本业绩突出、具备高潜力的员工才坚持每天写复盘笔记」，把 A→B 倒置为 B→A，削弱力度天花板，稳选 B！",
               ],
             },
           ],
           takeaway: "考场遇到因果削弱二选一时，背出三字诀：「倒置 > 他因 > 举反例」，1 秒定案不反复纠结。",
         }),
+        q({
+          id: "panduan-c6-p8-demo1",
+          title: "考前压轴示范：因果倒置 vs 局部另有他因",
+          source: "教研独立示范题（非计分）",
+          isRealQuestion: false,
+          recognitionCategoryKey: "pd-weaken",
+          stem: "调查发现，坚持每天写工作复盘笔记的员工，半年内的晋升比例显著高于不写笔记的员工。研究者据此认为，写工作复盘笔记促进了员工晋升。\n最能削弱上述结论的是：",
+          options: [
+            { key: "A", text: "多数年轻员工更习惯用语音备忘录替代手写笔记", note: "只谈记录工具偏好，与晋升因果无关。" },
+            { key: "B", text: "只有原本就具备突出业绩和高潜力的员工，才会坚持每天写工作复盘笔记", note: "因果倒置！是业绩好/高潜力导致爱复盘，削弱力度最强。" },
+            { key: "C", text: "部分坚持写笔记的员工同时每周参加一次业务分享会", note: "仅局部另有他因，力度远弱于因果倒置。" },
+            { key: "D", text: "定期复盘笔记能帮助员工沉淀方法论并提升汇报质量", note: "解释因果机理，属于加强项。" },
+          ],
+          answer: "B",
+          analysis: [
+            "因果削弱力度排序：因果倒置 ＞ 另有他因 ＞ 无关/加强。",
+            "B 项直接倒置因果方向（业绩突出/高潜力 → 写笔记），压制 C 项局部他因，选 B。",
+          ],
+        }),
         {
           id: "pd-c6-p8-h4",
           type: "section-heading",
-          title: "四、考前综合压轴检验（3 题）",
-          subtitle: "三道跨篇综合热身题（必然性连锁 ＋ 论证力度比对 ＋ 一拖五分组满额），3 分钟检验实战手感",
+          title: "四、考前综合压轴检验（5 题）",
+          subtitle: "综合检验题（必然性连锁 ＋ 论证力度 ＋ 一拖五分组 ＋ 教研微测），考前检验实战手感",
         },
         q({
           id: "panduan-c6-p8-q01",

@@ -988,6 +988,9 @@ export function SuansuanHome({
         <Link href="/tutorials/ziliaofenxi" className="tap-control inline-flex items-center hover:text-ink">
           资料分析教程
         </Link>
+        <Link href="/tutorials/shuliang" className="tap-control inline-flex items-center hover:text-ink">
+          数量关系教程
+        </Link>
         <Link
           href="/tutorials/ziliaofenxi/zlx-c2-p4"
           className="tap-control inline-flex items-center hover:text-ink"

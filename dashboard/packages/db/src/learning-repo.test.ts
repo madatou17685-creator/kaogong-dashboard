@@ -345,7 +345,8 @@ test("learning-repo: 旧 localStorage 数据幂等无损迁移", () => {
     assert.equal(snap.questions["shuliang-c2-p1-q01"]?.attemptCount, 2);
     assert.equal(snap.questions["shuliang-c2-p1-q01"]?.firstAttemptCorrect, false);
     assert.equal(snap.questions["shuliang-c2-p1-q01"]?.latestAttemptCorrect, true);
-    assert.equal(snap.questions["shuliang-c2-p1-q01"]?.streak, 1);
+    // 5 秒内当场重做答对不推进 streak，仍需次日间隔复测
+    assert.equal(snap.questions["shuliang-c2-p1-q01"]?.streak, 0);
     assert.equal(snap.notes["shuliang-c2-p1-q01"]?.noteText, "先找差值");
 
     db.close();
@@ -386,7 +387,7 @@ test("learning-repo: getPracticeLedgerSnapshot 与 getNotebookSnapshot 跨课聚
       at: t0 + 200,
     });
 
-    // 题目 2：首次答错，重做答对已排期到 +3 天
+    // 题目 2：首次答错，次日复习答对后排期推进到 > +2 天
     recordQuestionAttempt(db, {
       courseKey: "shuliang",
       questionId: "shuliang-c2-p1-q01",
@@ -402,7 +403,7 @@ test("learning-repo: getPracticeLedgerSnapshot 与 getNotebookSnapshot 跨课聚
       source: "practice",
       choice: "A",
       correct: true,
-      at: t0 + 1000,
+      at: t0 + DAY,
     });
 
     // 题目 3：一次做对且无错因（不进错题档案）

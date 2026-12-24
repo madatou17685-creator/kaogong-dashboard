@@ -1,15 +1,16 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import {
   Check,
   Eraser,
   Hand,
+  Palette,
   Pencil,
   Redo2,
   Trash2,
   Undo2,
 } from "lucide-react";
-import type { ReactNode } from "react";
 import type { InkColorId, InkColorPreset } from "@/lib/annotation/ink-colors";
 import { cn } from "@/lib/cn";
 
@@ -61,6 +62,7 @@ export function AnnotationToolbar({
   colorPresets,
   onColorChange,
 }: AnnotationToolbarProps) {
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const activePreset =
     colorPresets && colorId
       ? colorPresets.find((preset) => preset.id === colorId)
@@ -75,7 +77,10 @@ export function AnnotationToolbar({
         <div
           role="radiogroup"
           aria-label="画笔颜色"
-          className="riso-card-sm flex max-w-[calc(100vw-1rem)] flex-wrap items-center justify-center gap-1 bg-surface px-1.5 py-1"
+          className={cn(
+            "riso-card-sm max-w-[calc(100vw-1rem)] items-center justify-center gap-1 bg-surface px-1.5 py-1",
+            paletteOpen ? "flex flex-wrap sm:flex" : "hidden sm:flex",
+          )}
         >
           {colorPresets.map((preset) => {
             const active = colorId === preset.id;
@@ -87,9 +92,12 @@ export function AnnotationToolbar({
                 aria-checked={active}
                 aria-label={`画笔颜色：${preset.label}`}
                 title={preset.label}
-                onClick={() => onColorChange(preset.id)}
+                onClick={() => {
+                  onColorChange(preset.id);
+                  setPaletteOpen(false);
+                }}
                 className={cn(
-                  "tap-expand inline-flex size-8 shrink-0 items-center justify-center rounded-control border transition-colors",
+                  "tap-expand inline-flex size-10 sm:size-8 shrink-0 items-center justify-center rounded-control border transition-colors",
                   active
                     ? "border-mark bg-mark-soft"
                     : "border-transparent hover:border-line hover:bg-surface-2",
@@ -112,11 +120,34 @@ export function AnnotationToolbar({
       <div
         role="toolbar"
         aria-label="批注工具"
-        className="riso-card-sm flex max-w-[calc(100vw-1rem)] flex-wrap items-center justify-center gap-1 bg-surface p-1"
+        className="riso-card-sm flex max-w-[calc(100vw-1rem)] flex-nowrap items-center gap-1 overflow-x-auto bg-surface p-1 sm:flex-wrap sm:justify-center"
       >
         <span className="sr-only">
           用触控笔在题目上书写；工具栏可撤销、擦除、退出
         </span>
+
+        {colorPresets && colorId && onColorChange ? (
+          <button
+            type="button"
+            onClick={() => setPaletteOpen((v) => !v)}
+            aria-expanded={paletteOpen}
+            aria-label="选择画笔颜色"
+            className={cn(
+              BASE_BUTTON,
+              "relative sm:hidden",
+              paletteOpen ? ACTIVE_BUTTON : INACTIVE_BUTTON,
+            )}
+          >
+            <Palette className="size-5" aria-hidden />
+            {activePreset ? (
+              <span
+                aria-hidden
+                className="absolute right-1.5 bottom-1.5 size-2 rounded-full border border-canvas"
+                style={{ backgroundColor: activePreset.swatch }}
+              />
+            ) : null}
+          </button>
+        ) : null}
 
         <button
           type="button"

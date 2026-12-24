@@ -198,15 +198,15 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
           steps: [
             {
               prompt:
-                "第 1 步（完工时间型）：一项工程甲单独做需 12 小时，乙单独做需 15 小时。先由甲工作 3 小时后加入乙共同工作，但合作时效率均下降 20%。最合理的特值设法是？",
+                "第 1 步（完工时间型）：一项工程甲单独做需 10 小时，乙单独做需 15 小时。先由甲工作 2 小时后加入乙共同工作，但合作时效率均下降 20%。最合理的特值设法是？",
               options: [
-                { key: "A", text: "设工作总量 W = 1，甲效率 1/12，乙效率 1/15", note: "分数通分极易算错，且再乘 0.8 极其繁琐。" },
-                { key: "B", text: "设工作总量 W = 60（12 与 15 的最小公倍数），甲效率 5，乙效率 4", note: "正确！60 整除 12 和 15，整数效率乘 0.8 得 7.2，计算极爽。" },
-                { key: "C", text: "设工作总量 W = 36（12 与 3 的公倍数）", note: "3 是中途工作时间不是完工时间，且 36 不能被 15 整除。" },
+                { key: "A", text: "设工作总量 W = 1，甲效率 1/10，乙效率 1/15", note: "分数通分极易算错，且再乘 0.8 极其繁琐。" },
+                { key: "B", text: "设工作总量 W = 30（10 与 15 的最小公倍数），甲效率 3，乙效率 2", note: "正确！30 整除 10 和 15，整数效率乘 0.8 得 4，计算极爽。" },
+                { key: "C", text: "设工作总量 W = 20（10 与 2 的公倍数）", note: "2 是中途工作时间不是完工时间，且 20 不能被 15 整除。" },
               ],
               answer: "B",
               explanation: [
-                "【解析】完工时间型必须取「完工总时间」12 和 15 的最小公倍数 60，得 p甲 = 5、p乙 = 4，合作降效后效率 = (5+4)×0.8 = 7.2。",
+                "【解析】完工时间型必须取「完工总时间」10 和 15 的最小公倍数 30，得 p甲 = 3、p乙 = 2，合作降效后效率 = (3+2)×0.8 = 4。",
               ],
             },
             {
@@ -1113,7 +1113,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p2-q13",
           title: "牛吃草 1｜标准牧场草长模型（时间比反推净效率）",
-          source: "公考经典真题 · 牛吃草原型",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-work",
           stem: "有一块牧场，可供 10 头牛吃 20 天，15 头牛吃 10 天，则它可供 25 头牛吃多少天？",
           options: [
@@ -1134,7 +1134,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p2-q14",
           title: "牛吃草 2｜车站检票口排队消散（高频生活变式）",
-          source: "公考经典真题 · 检票口模型",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-work",
           stem: "某车站在检票前若干分钟就开始排队，每分钟来的旅客人数一样多。从开始检票到等候检票的队伍消失，同时开 4 个检票口需 30 分钟，同时开 5 个检票口需 20 分钟。如果同时打开 7 个检票口，那么需多少分钟？",
           options: [
@@ -1155,7 +1155,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p2-q15",
           title: "牛吃草 3｜水池进出水反推提前注水时间",
-          source: "公考经典真题 · 进出水模型",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-work",
           stem: "一个水池装一个进水管和三个同样的出水管。先打开进水管，等水池存了一些水后再打开出水管。如果同时打开 2 个出水管，那么 8 分钟后水池空；如果同时打开 3 个出水管，那么 5 分钟后水池空。那么出水管比进水管晚开多少分钟？",
           options: [
@@ -1176,7 +1176,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p2-q16",
           title: "牛吃草 4｜天冷草匀速减少（枯萎消耗型变式）",
-          source: "公考经典真题 · 草枯萎模型",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-work",
           stem: "由于天气逐渐冷起来，牧场上的草不仅不长大，反而以固定的速度在减少。已知某块草地上的草可供 20 头牛吃 5 天，或可供 15 头牛吃 6 天。照此计算，可供多少头牛吃 10 天？",
           options: [
@@ -1392,15 +1392,15 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
           steps: [
             {
               prompt:
-                "第 1 步（识破干扰条件）：某服装每件成本 120 元，全部按定价的 8 折销售，每件利润率为 20%。总获利 3600 元，问共购入多少件？",
+                "第 1 步（识破干扰条件）：某服装每件成本 150 元，全部按定价的 9 折销售，每件利润率为 20%。总获利 4800 元，问共购入多少件？",
               options: [
-                { key: "A", text: "必须先算出定价 = 120×1.2÷0.8 = 180 元，再算总销售额求件数", note: "绕了一大圈弯路，定价根本用不到。" },
-                { key: "B", text: "直接算单件利润 = 120×20% = 24 元，件数 = 3600 ÷ 24 = 150 件", note: "正确！8 折纯属干扰条件，单件利润 = 成本 × 利润率一步直出。" },
-                { key: "C", text: "用 3600 ÷ (120×0.8×0.2) 计算", note: "利润率 20% 已经是打 8 折后的实际成本利润率，不能再乘 0.8。" },
+                { key: "A", text: "必须先算出定价 = 150×1.2÷0.9 = 200 元，再算总销售额求件数", note: "绕了一大圈弯路，定价根本用不到。" },
+                { key: "B", text: "直接算单件利润 = 150×20% = 30 元，件数 = 4800 ÷ 30 = 160 件", note: "正确！9 折纯属干扰条件，单件利润 = 成本 × 利润率一步直出。" },
+                { key: "C", text: "用 4800 ÷ (150×0.9×0.2) 计算", note: "利润率 20% 已经是打 9 折后的实际成本利润率，不能再乘 0.9。" },
               ],
               answer: "B",
               explanation: [
-                "【解析】已知成本 120 与实际利润率 20%，单件利润就是 24 元，总获利 3600 ÷ 24 = 150 件，10 秒秒杀。",
+                "【解析】已知成本 150 与实际利润率 20%，单件利润就是 30 元，总获利 4800 ÷ 30 = 160 件，10 秒秒杀。",
               ],
             },
             {
@@ -1991,15 +1991,15 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
             },
             {
               prompt:
-                "第 2 步（三方案等利润求定价）：打八折卖 2 件的利润 = 定价卖 1 件的利润 = 降价 120 元卖 3 件的利润。赋单利份数最省事的是？",
+                "第 2 步（三方案等利润求定价）：打八折卖 2 件的利润 = 定价卖 1 件的利润 = 降价 160 元卖 3 件的利润。赋单利份数最省事的是？",
               options: [
-                { key: "A", text: "设八折单利 3 份、定价单利 6 份、降 120 元单利 2 份", note: "正确！2×3 = 1×6 = 3×2 = 6 份，6−2 = 4 份 = 120 元 → 1 份 = 30 元，打八折少赚 3 份 = 90 元 = 0.2 定价 → 定价 450 元！" },
+                { key: "A", text: "设八折单利 3 份、定价单利 6 份、降 160 元单利 2 份", note: "正确！2×3 = 1×6 = 3×2 = 6 份，6−2 = 4 份 = 160 元 → 1 份 = 40 元，打八折少赚 3 份 = 120 元 = 0.2 定价 → 定价 600 元！" },
                 { key: "B", text: "设成本 x、定价 y 列三元方程组慢慢消元", note: "多引入无用未知数，耗时是份数法的 3 倍。" },
-                { key: "C", text: "设八折单利 2 份、定价单利 1 份、降 120 元单利 3 份", note: "把件数直接当成单利正比了，单利与件数应成反比。" },
+                { key: "C", text: "设八折单利 2 份、定价单利 1 份、降 160 元单利 3 份", note: "把件数直接当成单利正比了，单利与件数应成反比。" },
               ],
               answer: "A",
               explanation: [
-                "【解析】总利同取 lcm(2, 1, 3) = 6 份，立刻得三档单利 3、6、2 份，全程口算 10 秒出 450 元。",
+                "【解析】总利同取 lcm(2, 1, 3) = 6 份，立刻得三档单利 3、6、2 份，全程口算 10 秒出 600 元。",
               ],
             },
             {
@@ -2534,7 +2534,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q01",
           title: "稀释溶质守恒｜40% 杀虫剂稀释到 5% 喷洒 4 亩地",
-          source: "公考经典真题 · 溶液稀释",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "某种杀虫剂每桶 5 公斤，浓度为 40%，使用时需将浓度稀释到 5%，每亩地喷洒 60 公斤。若某农户家有 4 亩地，则至少需要该杀虫剂：",
           options: [
@@ -2555,7 +2555,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q02",
           title: "等量蒸发｜浓度 10% → 12% → 第三次蒸发后浓度",
-          source: "公考经典真题 · 等量蒸发",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "一种溶液，蒸发掉一定量的水后，溶液的浓度为 10%；再蒸发掉同样多的水后，溶液的浓度变为 12%；第三次蒸发掉同样多的水后，溶液的浓度将变为多少？",
           options: [
@@ -2576,7 +2576,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q03",
           title: "干物质不变｜水母含水量 98% 降至 90% 求失水量",
-          source: "公考经典真题 · 干物质守恒",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "有一批新鲜水母重 100 公斤，含水量为 98%，后经过盐渍，该批水母的含水量变为 90%，求在盐渍过程中失去的水的重量是（ ）公斤。",
           options: [
@@ -2597,7 +2597,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q04",
           title: "蒸发补水｜海鱼池塘 3 天盐度 3.5% 升至 5% 求日补水比例",
-          source: "公考经典真题 · 蒸发反比",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "某模拟海洋养殖场有一批海鱼，其池塘具有一定的盐度，且不大于该品种鱼的最适盐度 3.5%。已知每天太阳蒸发掉相同的水量，若不采取任何措施则在第三天结束时，池塘盐度将首次达到该品种鱼可承受的最大盐度限值 5%。为了维持初始盐度不变，每天补充等体积的淡水，问每天可能补充的水量体积最少是原水量的（ ）。",
           options: [
@@ -2618,7 +2618,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q05",
           title: "加溶质提浓｜50 千克 10% 盐水加盐至 20%（溶剂水守恒）",
-          source: "公考经典真题 · 加溶质模型",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "含盐 10% 的盐水 50 千克，要使浓度提高到 20%，需加盐多少千克？",
           options: [
@@ -2639,7 +2639,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q06",
           title: "两液十字交叉｜70% 与 45% 酒精先混 50% 再混剩余液",
-          source: "公考经典真题 · 十字交叉混合",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "有两瓶质量为 1 千克的酒精溶液，浓度分别为 70% 和 45%，先从两瓶中各取部分混合成 1 千克的酒精溶液，测得浓度恰好为 50%，再将这两瓶中剩下的溶液混合，则所得酒精浓度是：",
           options: [
@@ -2660,7 +2660,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q07",
           title: "蒸发+混合联动｜24% 暴晒至 36% 再用 12% 溶液加满",
-          source: "公考经典真题 · 蒸发与混合",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "将一满容器浓度为 24% 的溶液放置太阳下暴晒一段时间，经过一段时间蒸发水分后溶液浓度变为 36% 且无沉淀。然后再用浓度为 12% 的溶液将容器加满。请问容器内溶液浓度变为多少？",
           options: [
@@ -2681,7 +2681,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q08",
           title: "三液混合配制｜60% 与 90% 硫酸加水配 100 克 66% 溶液",
-          source: "公考经典真题 · 三液混合",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "使用浓度为 60% 的硫酸溶液 50 克和浓度为 90% 的硫酸溶液若干克，配制浓度为 66% 的硫酸溶液 100 克，需要加水的质量是：",
           options: [
@@ -2702,7 +2702,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q09",
           title: "多杯整体守恒｜C 杯分倒 A、B 两杯后浓度均为 45%",
-          source: "公考经典真题 · 多杯守恒",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "A 烧杯中有 50 克浓度为 30% 的盐水，B 烧杯中有 30 克浓度为 40% 的盐水，C 烧杯中有未知浓度的盐水 100 克，现将 C 烧杯中的一部分盐水倒入 A 烧杯中，其余的倒入 B 烧杯中，最终两个烧杯中盐水浓度恰好均为 45%，则 C 烧杯中盐水浓度为：",
           options: [
@@ -2723,7 +2723,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q10",
           title: "反复稀释基础｜20% 消毒液倒出 2/5 加满水操作两次",
-          source: "公考经典真题 · 反复稀释",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "从一瓶浓度为 20% 的消毒液中倒出 2/5 后，加满清水，再倒出 2/5，又加满清水，此时消毒液的浓度为：",
           options: [
@@ -2744,7 +2744,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q11",
           title: "反复操作进阶｜70% 盐水倒 40g 补 20% 盐水 5 次（基准平移）",
-          source: "公考经典真题 · 基准平移稀释",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "现有浓度为 70% 的盐水 100 克。从中倒出 40 克，再加入 40 克浓度为 20% 的盐水，如此操作共 5 次后，问盐水的浓度在以下哪个范围内？",
           options: [
@@ -2765,7 +2765,7 @@ export const CH3_LESSONS: readonly ShuliangLessonPlan[] = [
         q({
           id: "shuliang-c3-p5-q12",
           title: "等量互换公式｜甲 90kg 与乙 60kg 互换多少浓度相等",
-          source: "公考经典真题 · 等量互换",
+          source: "公考经典真题",
           recognitionCategoryKey: "sl-mix",
           stem: "甲、乙两只装盐水的桶，甲桶有盐水 90 千克，浓度为 40%；乙桶有盐水 60 千克，浓度为 20%。要使两桶盐水的浓度相等，需把两桶盐水相互交换多少千克？",
           options: [

@@ -2,6 +2,8 @@ export const DEDUPE_WORKED_EXAMPLE_COURSES: ReadonlySet<string> = new Set([
   "ziliaofenxi",
   "tuxing",
   "yanyu",
+  "panduan",
+  "shuliang",
 ]);
 
 import { richTextToPlain } from "../interactive-blocks.ts";
@@ -251,6 +253,35 @@ function normalizeQuestionSource(
   };
 }
 
+function closeUnbalancedDelimiters(text: string): string {
+  const pairs: ReadonlyArray<[string, string]> = [
+    ["（", "）"],
+    ["(", ")"],
+    ["【", "】"],
+    ["「", "」"],
+    ["《", "》"],
+    ["“", "”"],
+  ];
+  let out = text;
+  for (const [open, close] of pairs) {
+    let depth = 0;
+    let lastOpenIdx = -1;
+    for (let i = 0; i < out.length; i += 1) {
+      const ch = out[i];
+      if (ch === open) {
+        depth += 1;
+        lastOpenIdx = i;
+      } else if (ch === close && depth > 0) {
+        depth -= 1;
+      }
+    }
+    if (depth > 0 && lastOpenIdx >= Math.floor(out.length * 0.45)) {
+      out = out.slice(0, lastOpenIdx).replace(/[，、；：,\s]+$/u, "").trim();
+    }
+  }
+  return out;
+}
+
 function truncateCleanly(text: string, maxLen = 96): string {
   const trimmed = text.trim();
   if (trimmed.length <= maxLen) return trimmed;
@@ -263,9 +294,13 @@ function truncateCleanly(text: string, maxLen = 96): string {
     slice.lastIndexOf("、"),
   );
   if (punctIdx >= Math.floor(maxLen * 0.55)) {
-    return slice.slice(0, punctIdx).trim();
+    const cleaned = closeUnbalancedDelimiters(slice.slice(0, punctIdx).trim());
+    if (cleaned.length > 0) return cleaned;
   }
-  return `${slice.slice(0, maxLen - 1).trim()}…`;
+  const safeSlice = closeUnbalancedDelimiters(slice.slice(0, maxLen - 1).trim());
+  return safeSlice.length < slice.length - 1 && /[。！？）】」]$/u.test(safeSlice)
+    ? safeSlice
+    : `${safeSlice}…`;
 }
 
 function deriveTriggerCard(

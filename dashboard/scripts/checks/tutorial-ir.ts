@@ -370,7 +370,7 @@ export const irGroup: CheckGroup = {
         }
         const ok =
           panduan.totals.lessons === 38 &&
-          panduan.totals.practiceQuestions >= 450 &&
+          panduan.totals.practiceQuestions >= 420 &&
           panduan.totals.sourcePages === 0;
         return {
           ok,
@@ -557,6 +557,152 @@ export const irGroup: CheckGroup = {
       },
     },
     {
+      id: "IR-12D",
+      name: "判断推理「学方法」与「盲测练」零剧透、零跨讲重题、12 套一拖五满 5 问且 SVG 含显式宽高",
+      run: async () => {
+        const manifest = loadCourseManifestIR("panduan", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 panduan IR" };
+        const bad: string[] = [];
+        const allQIds = new Map<string, string>();
+        const stemMap = new Map<string, string>();
+        const matSetCounts = new Map<string, number>();
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("panduan", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`${meta.lessonId}: 缺少 IR`);
+            continue;
+          }
+          if (lesson.practiceQuestions.length < 5) {
+            bad.push(`${meta.lessonId}: 去重后盲测仅 ${lesson.practiceQuestions.length} 题 (<5)`);
+          }
+          for (const g of lesson.practiceGroups) {
+            if (g.materialGroupId) {
+              matSetCounts.set(`${meta.lessonId}:${g.materialGroupId}`, g.questionIds.length);
+            }
+          }
+          for (const q of lesson.practiceQuestions) {
+            allQIds.set(q.id, meta.lessonId);
+            const normStem = richTextToPlain(q.stem)
+              .replace(/[\s\p{P}\p{S}]+/gu, "")
+              .toLowerCase();
+            if (normStem.length >= 16) {
+              const prev = stemMap.get(normStem);
+              if (prev) bad.push(`跨讲重题: ${prev} <-> ${meta.lessonId}:${q.id}`);
+              else stemMap.set(normStem, `${meta.lessonId}:${q.id}`);
+            }
+          }
+        }
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("panduan", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) continue;
+          const localIds = new Set(lesson.practiceQuestions.map((q) => q.id));
+          for (const b of lesson.teachBlocks) {
+            if (b.type === "worked-example") {
+              if (localIds.has(b.sourceQuestionId)) {
+                bad.push(`${meta.lessonId}: worked-example ${b.sourceQuestionId} 剧透同讲盲测题`);
+              } else if (allQIds.has(b.sourceQuestionId)) {
+                bad.push(`${meta.lessonId}: worked-example ${b.sourceQuestionId} 跨讲剧透 ${allQIds.get(b.sourceQuestionId)}`);
+              }
+            }
+          }
+        }
+
+        if (matSetCounts.size !== 12) {
+          bad.push(`一拖五材料套题数为 ${matSetCounts.size}，期望 12`);
+        }
+        for (const [key, count] of matSetCounts.entries()) {
+          if (count !== 5) bad.push(`一拖五套题 ${key} 仅 ${count} 问（期望 5）`);
+        }
+
+        const assetsDir = path.join(DASHBOARD_ROOT, "content", "panduan", "assets");
+        const svgFiles = readdirSync(assetsDir).filter((f) => f.endsWith(".svg"));
+        if (svgFiles.length < 21) {
+          bad.push(`SVG 数量不足：${svgFiles.length} (<21)`);
+        }
+        for (const f of svgFiles) {
+          const raw = readFileSync(path.join(assetsDir, f), "utf8");
+          if (!/<svg[^>]*\bwidth="\d+"/u.test(raw) || !/<svg[^>]*\bheight="\d+"/u.test(raw)) {
+            bad.push(`SVG 缺少显式 width/height: ${f}`);
+          }
+        }
+
+        return {
+          ok: bad.length === 0,
+          detail:
+            bad.length === 0
+              ? `全部 ${manifest.lessons.length} 讲零母题剧透、零跨讲重题、12 套一拖五均满 5 问且 ${svgFiles.length} 张 SVG 含显式宽高`
+              : bad.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-12E",
+      name: "数量关系「学方法」与「盲测练」零剧透、零跨讲重题、每讲 ≥ 5 题且 sourceLabel 零方法词泄密",
+      run: async () => {
+        const manifest = loadCourseManifestIR("shuliang", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 shuliang IR" };
+        const bad: string[] = [];
+        const allQIds = new Map<string, string>();
+        const stemMap = new Map<string, string>();
+        const leakSourceRe =
+          /(?:整除|倍数|特值|十字交叉|不定方程|赋零|容斥|牛吃草|检票口|进出水|草枯萎|干物质|蒸发|稀释|加溶质|等量互换|三液混合|多杯守恒|利润|工程|概率|必拿通道|小P专题|模型)/u;
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("shuliang", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`${meta.lessonId}: 缺少 IR`);
+            continue;
+          }
+          if (lesson.practiceQuestions.length < 5) {
+            bad.push(
+              `${meta.lessonId}: 去重后盲测仅 ${lesson.practiceQuestions.length} 题 (<5)`,
+            );
+          }
+          for (const q of lesson.practiceQuestions) {
+            allQIds.set(q.id, meta.lessonId);
+            if (leakSourceRe.test(q.sourceLabel)) {
+              bad.push(`${meta.lessonId}#${q.id}: sourceLabel 泄密 "${q.sourceLabel}"`);
+            }
+            const normStem = richTextToPlain(q.stem)
+              .replace(/[\s\p{P}\p{S}]+/gu, "")
+              .toLowerCase();
+            if (normStem.length >= 16) {
+              const prev = stemMap.get(normStem);
+              if (prev) bad.push(`跨讲重题: ${prev} <-> ${meta.lessonId}:${q.id}`);
+              else stemMap.set(normStem, `${meta.lessonId}:${q.id}`);
+            }
+          }
+        }
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("shuliang", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) continue;
+          const localIds = new Set(lesson.practiceQuestions.map((q) => q.id));
+          for (const b of lesson.teachBlocks) {
+            if (b.type === "worked-example") {
+              if (localIds.has(b.sourceQuestionId)) {
+                bad.push(`${meta.lessonId}: worked-example ${b.sourceQuestionId} 剧透同讲盲测题`);
+              } else if (allQIds.has(b.sourceQuestionId)) {
+                bad.push(
+                  `${meta.lessonId}: worked-example ${b.sourceQuestionId} 跨讲剧透 ${allQIds.get(b.sourceQuestionId)}`,
+                );
+              }
+            }
+          }
+        }
+
+        return {
+          ok: bad.length === 0,
+          detail:
+            bad.length === 0
+              ? `全部 ${manifest.lessons.length} 讲零母题剧透、零跨讲重题、每讲 ≥ 5 题且 0 sourceLabel 方法泄密`
+              : bad.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
       id: "IR-13",
       name: "全部 7 门行测课（含 panduan 与 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
       run: async () => {
@@ -636,16 +782,16 @@ export const irGroup: CheckGroup = {
           }
         }
 
-        // M4 终验门槛：全 7 课 193 讲 100% 标杆对齐（防退化硬门禁；资料分析已开启母题防剧透去重）
+        // M4 终验门槛：全 7 课 193 讲 100% 标杆对齐（防退化硬门禁；资料分析/言语/判断/数量均已开启母题防剧透去重）
         const ok =
           manifests.length === 7 &&
           lessons >= 193 &&
-          questions >= 1700 &&
+          questions >= 1540 &&
           mindMapLessons === lessons &&
           stepDrillLessons === lessons &&
           visualLabs >= 26 &&
           explicitRecKeys === questions &&
-          hintTermQuestions >= 1640 &&
+          hintTermQuestions >= 1480 &&
           zeroQuestionLessons === 0;
 
         return {
@@ -700,7 +846,7 @@ export const panduanGroup: CheckGroup = {
     },
     {
       id: "PD-03",
-      name: "panduan IR 产物完整可读，题池 >=450 题且全量选项诊断 100%",
+      name: "panduan IR 产物完整可读，去重后盲测池 >=420 题且全量选项诊断 100%",
       run: async () => {
         const manifest = loadCourseManifestIR("panduan", DASHBOARD_ROOT);
         if (!manifest) return { ok: false, detail: "缺少 panduan IR" };
@@ -720,7 +866,7 @@ export const panduanGroup: CheckGroup = {
             }
           }
         }
-        const ok = manifest.lessons.length === 38 && totalQ >= 450 && notedOpts === totalOpts;
+        const ok = manifest.lessons.length === 38 && totalQ >= 420 && notedOpts === totalOpts;
         return {
           ok,
           detail: `38 讲 / ${totalQ} 题 / 选项诊断 ${notedOpts}/${totalOpts}`,

@@ -18,7 +18,7 @@ function createSvgAsset(
   maxWidth = `${width}px`,
 ): { asset: PanduanSvgAsset; media: RawMedia } {
   const svgContent = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}">`,
     `  <rect width="${width}" height="${height}" rx="8" fill="#FAF9F5" stroke="#E6E4DC" stroke-width="1"/>`,
     svgBody,
     `</svg>`,

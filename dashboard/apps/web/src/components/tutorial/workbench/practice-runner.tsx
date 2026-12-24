@@ -77,6 +77,7 @@ export function PracticeRunner({
   const [listClockSeq, setListClockSeq] = useState(0);
   const [listMaterialOpen, setListMaterialOpen] = useState(true);
   const [cursor, setCursor] = useState(0);
+  const [skippedIds, setSkippedIds] = useState<Set<string>>(() => new Set());
   const [setTimers, setSetTimers] = useState<
     Record<string, { elapsedSeconds: number; paused: boolean }>
   >({});
@@ -87,7 +88,10 @@ export function PracticeRunner({
   const recordQuestionDuration = useCallback(
     (questionId: string, _correct: boolean, durationMs?: number) => {
       if (typeof durationMs === "number" && Number.isFinite(durationMs) && durationMs >= 0) {
-        setQuestionDurationsMs((prev) => ({ ...prev, [questionId]: durationMs }));
+        // 保留首答真实耗时，防止当场 1s 重做覆写汇总用时
+        setQuestionDurationsMs((prev) =>
+          prev[questionId] !== undefined ? prev : { ...prev, [questionId]: durationMs },
+        );
       }
       setListClockSeq((n) => n + 1);
       if ((snapshot.lessons[lessonId]?.status ?? "unstarted") === "unstarted") {
@@ -409,7 +413,7 @@ export function PracticeRunner({
                         : "border-line bg-surface text-muted hover:text-ink",
                     )}
                   >
-                    {group.title}{" "}
+                    {group.title.replace(/（\s*\d+\s*题\s*）$/u, "").trim()}{" "}
                     <span className="font-mono text-2xs num text-subtle">
                       ({doneInGroup}/{group.questionIds.length})
                     </span>
@@ -538,12 +542,17 @@ export function PracticeRunner({
                 const isCur = idx === safeCursor;
                 const done = st?.currentChoice !== null && st?.currentChoice !== undefined;
                 const ok = st?.currentCorrect === true;
+                const isSkipped = !done && skippedIds.has(vq.id);
 
                 return (
                   <button
                     key={vq.id}
                     type="button"
-                    aria-label={`跳到第 ${idx + 1} 题`}
+                    aria-label={
+                      isSkipped
+                        ? `跳到第 ${idx + 1} 题（已标暂跳过）`
+                        : `跳到第 ${idx + 1} 题`
+                    }
                     aria-current={isCur ? "step" : undefined}
                     onClick={() => setCursor(idx)}
                     className={cn(
@@ -554,7 +563,9 @@ export function PracticeRunner({
                           ? ok
                             ? "border-positive/40 bg-positive-soft text-positive"
                             : "border-negative/40 bg-negative-soft text-negative"
-                          : "border-line bg-surface text-muted hover:text-ink",
+                          : isSkipped
+                            ? "border-warning/60 bg-warning-soft text-warning"
+                            : "border-line bg-surface text-muted hover:text-ink",
                     )}
                   >
                     {idx + 1}
@@ -563,7 +574,34 @@ export function PracticeRunner({
               })}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {snapshot.questions[currentQuestion.id]?.currentChoice == null ? (
+                <button
+                  type="button"
+                  aria-pressed={skippedIds.has(currentQuestion.id)}
+                  onClick={() => {
+                    const qid = currentQuestion.id;
+                    const wasSkipped = skippedIds.has(qid);
+                    setSkippedIds((prev) => {
+                      const next = new Set(prev);
+                      if (wasSkipped) next.delete(qid);
+                      else next.add(qid);
+                      return next;
+                    });
+                    if (!wasSkipped && safeCursor < visibleQuestions.length - 1) {
+                      setCursor((c) => Math.min(visibleQuestions.length - 1, c + 1));
+                    }
+                  }}
+                  className={cn(
+                    "tap-expand inline-flex min-h-9 sm:min-h-8 items-center gap-1 rounded-control border px-2.5 py-1 text-xs transition-colors",
+                    skippedIds.has(currentQuestion.id)
+                      ? "border-warning/60 bg-warning-soft font-medium text-warning"
+                      : "border-line bg-surface text-muted hover:border-warning/50 hover:text-warning",
+                  )}
+                >
+                  {skippedIds.has(currentQuestion.id) ? "已标跳过" : "暂跳过"}
+                </button>
+              ) : null}
               <button
                 type="button"
                 disabled={safeCursor <= 0}

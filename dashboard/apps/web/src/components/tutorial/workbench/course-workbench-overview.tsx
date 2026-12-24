@@ -81,7 +81,7 @@ export function CourseWorkbenchOverview({
     const wrongByLesson = new Map<string, number>();
     const answeredByLesson = new Map<
       string,
-      { answered: number; correct: number }
+      { answered: number; correct: number; firstAnswered: number; firstCorrect: number }
     >();
 
     for (const qState of Object.values(snapshot.questions)) {
@@ -92,18 +92,26 @@ export function CourseWorkbenchOverview({
           (dueByLesson.get(qState.lessonId) ?? 0) + 1,
         );
       }
-      if (qState.currentChoice !== null) {
+      if (qState.currentChoice !== null || qState.firstAttemptCorrect !== null) {
         const cur = answeredByLesson.get(qState.lessonId) ?? {
           answered: 0,
           correct: 0,
+          firstAnswered: 0,
+          firstCorrect: 0,
         };
-        cur.answered += 1;
-        if (qState.currentCorrect) cur.correct += 1;
-        else {
-          wrongByLesson.set(
-            qState.lessonId,
-            (wrongByLesson.get(qState.lessonId) ?? 0) + 1,
-          );
+        if (qState.currentChoice !== null) {
+          cur.answered += 1;
+          if (qState.currentCorrect) cur.correct += 1;
+          else {
+            wrongByLesson.set(
+              qState.lessonId,
+              (wrongByLesson.get(qState.lessonId) ?? 0) + 1,
+            );
+          }
+        }
+        if (qState.firstAttemptCorrect !== null) {
+          cur.firstAnswered += 1;
+          if (qState.firstAttemptCorrect) cur.firstCorrect += 1;
         }
         answeredByLesson.set(qState.lessonId, cur);
       }
@@ -116,6 +124,8 @@ export function CourseWorkbenchOverview({
       const ans = answeredByLesson.get(lesson.lessonId) ?? {
         answered: 0,
         correct: 0,
+        firstAnswered: 0,
+        firstCorrect: 0,
       };
       const due = dueByLesson.get(lesson.lessonId) ?? 0;
       const wrong = wrongByLesson.get(lesson.lessonId) ?? 0;
@@ -129,6 +139,7 @@ export function CourseWorkbenchOverview({
       let weakestName: string | null = null;
       let weakestAcc: number | null = null;
       let weakestTarget: number | null = null;
+      let weakestN: number | null = null;
       for (const kp of lesson.keypoints) {
         const stat = diagnosticsByPath[kp];
         if (!stat || stat.gapPt === null) continue;
@@ -137,6 +148,7 @@ export function CourseWorkbenchOverview({
           weakestName = stat.label;
           weakestAcc = stat.accuracyPct;
           weakestTarget = stat.targetPct;
+          weakestN = stat.n;
         }
       }
 
@@ -146,6 +158,8 @@ export function CourseWorkbenchOverview({
         bookmarked,
         answered: ans.answered,
         correct: ans.correct,
+        firstAnswered: ans.firstAnswered,
+        firstCorrect: ans.firstCorrect,
         due,
         wrong,
         estimatedMinutes,
@@ -153,6 +167,7 @@ export function CourseWorkbenchOverview({
         weakestName,
         weakestAcc,
         weakestTarget,
+        weakestN,
         href: `${manifest.basePath}/${lesson.lessonId}`,
       };
     });
@@ -165,6 +180,8 @@ export function CourseWorkbenchOverview({
     ).length;
     const totalAnswered = lessonRows.reduce((s, l) => s + l.answered, 0);
     const totalCorrect = lessonRows.reduce((s, l) => s + l.correct, 0);
+    const totalFirstAnswered = lessonRows.reduce((s, l) => s + l.firstAnswered, 0);
+    const totalFirstCorrect = lessonRows.reduce((s, l) => s + l.firstCorrect, 0);
     const activeWrong = lessonRows.reduce((s, l) => s + l.wrong, 0);
     let scheduledFuture = 0;
     for (const qState of Object.values(snapshot.questions)) {
@@ -181,6 +198,10 @@ export function CourseWorkbenchOverview({
       scheduledFuture,
       accuracyPct:
         totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : null,
+      firstAccuracyPct:
+        totalFirstAnswered > 0
+          ? (totalFirstCorrect / totalFirstAnswered) * 100
+          : null,
     };
   }, [lessonRows, renderedAt, snapshot.questions]);
 
@@ -271,6 +292,12 @@ export function CourseWorkbenchOverview({
             >
               题型秒判
             </Link>
+            <Link
+              href={`/tutorials/notebook?course=${manifest.courseKey}`}
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              讲义夹
+            </Link>
             {manifest.capabilities.externalDrillHref &&
             !manifest.capabilities.externalDrillHref.startsWith(
               "/tutorials/practice",
@@ -337,14 +364,23 @@ export function CourseWorkbenchOverview({
         </div>
 
         <div className="riso-card-sm p-4">
-          <p className="text-2xs text-subtle">本课做题正确率</p>
+          <p className="text-2xs text-subtle">
+            {stats.firstAccuracyPct !== null ? "本课首答正确率" : "本课做题正确率"}
+          </p>
           <p className="mt-1 font-mono text-2xl font-medium num text-ink">
-            {stats.accuracyPct !== null
-              ? `${stats.accuracyPct.toFixed(1)}%`
-              : "—"}
+            {stats.firstAccuracyPct !== null
+              ? `${stats.firstAccuracyPct.toFixed(1)}%`
+              : stats.accuracyPct !== null
+                ? `${stats.accuracyPct.toFixed(1)}%`
+                : "—"}
           </p>
           <p className="mt-1 font-mono text-2xs num text-muted">
             当前已答 {stats.totalAnswered} / {manifest.totals.practiceQuestions} 题
+            {stats.firstAccuracyPct !== null &&
+            stats.accuracyPct !== null &&
+            Math.abs(stats.accuracyPct - stats.firstAccuracyPct) >= 0.05
+              ? ` · 订正后 ${stats.accuracyPct.toFixed(1)}%`
+              : ""}
           </p>
         </div>
 
@@ -656,7 +692,11 @@ export function CourseWorkbenchOverview({
                               {row.weakestTarget !== null
                                 ? ` / 报告目标 ${row.weakestTarget.toFixed(0)}%`
                                 : ""}{" "}
-                              · 缺口 {row.maxGapPt.toFixed(1)}pt）
+                              · 缺口 {row.maxGapPt.toFixed(1)}pt
+                              {row.weakestN !== null && row.weakestN < 5
+                                ? ` · 小样本 n=${row.weakestN}`
+                                : ""}
+                              ）
                             </p>
                           ) : null}
                         </div>
@@ -715,6 +755,9 @@ export function CourseWorkbenchOverview({
                     {row.weakestName && row.maxGapPt > 0 ? (
                       <span className="ml-2 font-semibold text-negative num">
                         · {row.weakestName} 缺口 {row.maxGapPt.toFixed(1)}pt
+                        {row.weakestN !== null && row.weakestN < 5
+                          ? `（小样本 n=${row.weakestN}）`
+                          : ""}
                       </span>
                     ) : null}
                   </p>

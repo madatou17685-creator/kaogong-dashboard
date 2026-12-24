@@ -378,7 +378,9 @@ export function RecognitionDrillCard({
           </div>
 
           {question.methodHintTitle ? (
-            <p className="text-ink">解法定位：{question.methodHintTitle}</p>
+            <p className="text-ink">
+              解法定位：{question.methodHintTitle.replace(/^真题\s*\d+\s*·\s*/u, "")}
+            </p>
           ) : null}
 
           {item.triggerSignals.length > 0 ? (

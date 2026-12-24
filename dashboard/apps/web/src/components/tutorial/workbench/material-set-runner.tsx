@@ -65,6 +65,7 @@ export function MaterialSetRunner({
   const currentQuestion = questions[safeCursor] ?? questions[0];
 
   const [scratchpadEditing, setScratchpadEditing] = useState(false);
+  const [mobileMaterialOpen, setMobileMaterialOpen] = useState(true);
   const [internalElapsedSeconds, setInternalElapsedSeconds] = useState(0);
   const [internalTimerPaused, setInternalTimerPaused] = useState(false);
   const isControlledTimer = controlledElapsedSeconds !== undefined;
@@ -114,6 +115,9 @@ export function MaterialSetRunner({
 
   if (!currentQuestion) return null;
 
+  const setCorrectCount = questions.filter(
+    (q) => snapshot.questions[q.id]?.currentCorrect === true,
+  ).length;
   const matQuestionId = `mat:${materialGroup.id}`;
   const overTarget = elapsedSeconds > targetSeconds;
   const showSlotScratchpad =
@@ -125,7 +129,10 @@ export function MaterialSetRunner({
     <div
       data-testid="material-set-runner"
       data-material-group-id={materialGroup.id}
-      className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start"
+      className={cn(
+        "grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start",
+        scratchpadEditing && "pb-24 lg:pb-0",
+      )}
     >
       {/* ── 左栏：共享题干 + 整套计时 + 公共手写 & 结构化草稿 ─────────── */}
       <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
@@ -192,11 +199,21 @@ export function MaterialSetRunner({
                   editing={scratchpadEditing}
                   onToggle={() => setScratchpadEditing((v) => !v)}
                 />
+                <button
+                  type="button"
+                  onClick={() => setMobileMaterialOpen((v) => !v)}
+                  className="tap-expand inline-flex min-h-8 items-center rounded-control border border-line bg-surface-2 px-2 py-1 text-2xs font-medium text-muted hover:text-ink lg:hidden"
+                >
+                  {mobileMaterialOpen ? "收起材料" : "展开材料"}
+                </button>
               </div>
             </div>
 
             {/* 共同题干正文 */}
-            <div className="space-y-3" data-testid="shared-material-stem">
+            <div
+              className={cn("space-y-3", !mobileMaterialOpen && "hidden lg:block")}
+              data-testid="shared-material-stem"
+            >
               {typeof materialGroup.stem === "string" ? (
                 <div className="whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink">
                   {materialGroup.stem}
@@ -232,10 +249,12 @@ export function MaterialSetRunner({
 
             {/* 双层结构化槽位草稿（仅一拖五/队列/分组类显示，避免资料分析串味） */}
             {showSlotScratchpad ? (
-              <MaterialSlotScratchpad
-                materialGroup={materialGroup}
-                activeQuestionId={currentQuestion.id}
-              />
+              <div className={cn(!mobileMaterialOpen && "hidden lg:block")}>
+                <MaterialSlotScratchpad
+                  materialGroup={materialGroup}
+                  activeQuestionId={currentQuestion.id}
+                />
+              </div>
             ) : null}
           </section>
         </HintHighlightProvider>
@@ -260,7 +279,7 @@ export function MaterialSetRunner({
                   aria-selected={isCur}
                   onClick={() => onCursorChange(idx)}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-control border px-2.5 py-1 font-mono text-xs num transition-colors",
+                    "tap-expand inline-flex min-h-8 items-center gap-1 rounded-control border px-2.5 py-1 font-mono text-xs num transition-colors",
                     isCur
                       ? "border-mark bg-mark font-semibold text-mark-ink"
                       : done
@@ -281,7 +300,7 @@ export function MaterialSetRunner({
               type="button"
               disabled={safeCursor <= 0}
               onClick={() => onCursorChange(Math.max(0, safeCursor - 1))}
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+              className="tap-expand inline-flex min-h-8 items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
             >
               <ArrowLeft className="size-3" strokeWidth={1.5} aria-hidden />
               上一问
@@ -292,13 +311,29 @@ export function MaterialSetRunner({
               onClick={() =>
                 onCursorChange(Math.min(questions.length - 1, safeCursor + 1))
               }
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+              className="tap-expand inline-flex min-h-8 items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
             >
               下一问
               <ArrowRight className="size-3" strokeWidth={1.5} aria-hidden />
             </button>
           </div>
         </div>
+
+        {allAnswered ? (
+          <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 border-positive/35 bg-positive-soft/30 px-3.5 py-2.5 text-xs">
+            <span className="font-medium text-ink">
+              本套已完成：对 <span className="font-mono num font-semibold">{setCorrectCount}/{questions.length}</span> 问（{((setCorrectCount / questions.length) * 100).toFixed(0)}%）
+            </span>
+            <span
+              className={cn(
+                "font-mono num text-2xs font-medium",
+                overTarget ? "text-warning" : "text-positive",
+              )}
+            >
+              整套用时 {formatClock(elapsedSeconds)} / 参考 {formatClock(targetSeconds)}（{overTarget ? "建议提速" : "配速达标"}）
+            </span>
+          </div>
+        ) : null}
 
         <PracticeQuestionView
           key={currentQuestion.id}

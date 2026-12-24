@@ -37,7 +37,11 @@ export function Figure({
           <img
             src={toAssetUrl(media.src, tutorialKey)}
             alt={media.alt}
-            loading="lazy"
+            loading={
+              media.mediaType === "image/svg+xml" || media.src.endsWith(".svg")
+                ? "eager"
+                : "lazy"
+            }
             decoding="async"
             className="mx-auto block h-auto max-w-full"
           />

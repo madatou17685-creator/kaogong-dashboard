@@ -372,3 +372,37 @@ test("practice-engine: due 与 error-tag 队列按课节/材料组/模型打散�
   });
   assert.equal(leechQueue[0]?.question.id, "c1");
 });
+
+test("practice-engine: weak 模式在存在真题时自动过滤非真题教研微测", () => {
+  const realQ = makeStubCandidate({
+    id: "pd-real-1",
+    courseKey: "panduan",
+    lessonId: "panduan-c1-p1",
+    maxGapPt: 10,
+  });
+  realQ.question.isRealQuestion = true;
+  const drillQ = makeStubCandidate({
+    id: "pd-drill-1",
+    courseKey: "panduan",
+    lessonId: "panduan-c6-p8",
+    maxGapPt: 40,
+  });
+  drillQ.question.isRealQuestion = false;
+  drillQ.question.sourceTier = "handout-drill";
+
+  const picked = selectPracticeQueue([realQ, drillQ], {
+    mode: "weak",
+    courseKey: "panduan",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: true,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 5,
+    seed: 1,
+  });
+  assert.deepEqual(
+    picked.map((item) => item.question.id),
+    ["pd-real-1"],
+  );
+});

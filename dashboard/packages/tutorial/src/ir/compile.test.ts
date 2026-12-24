@@ -3,7 +3,11 @@ import path from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { richTextToPlain } from "../interactive-blocks.ts";
-import { compileCourseIR, compileLessonIR } from "./compile.ts";
+import {
+  DEDUPE_WORKED_EXAMPLE_COURSES,
+  compileCourseIR,
+  compileLessonIR,
+} from "./compile.ts";
 import { loadTuxingOptionNotes } from "./tuxing-option-notes.ts";
 import { DASHBOARD_ROOT } from "../loader.ts";
 import type { RawExampleRevealBlock, RawPage } from "../raw-types.ts";
@@ -730,9 +734,19 @@ test("compileLessonIR: ziliaofenxi 显式 worked-example 与盲测题严格零�
     { page: mkPage("sl-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
     { courseKey: "shuliang", allCourseStems: [] },
   );
-  assert.equal(slIr.cleaning.removedWorkedExampleDuplicates, 0);
+  assert.equal(slIr.cleaning.removedWorkedExampleDuplicates, 1);
   assert.deepEqual(
     slIr.practiceQuestions.map((q) => q.id),
+    ["q2"],
+  );
+
+  const ktIr = compileLessonIR(
+    { page: mkPage("kt-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "ketui", allCourseStems: [] },
+  );
+  assert.equal(ktIr.cleaning.removedWorkedExampleDuplicates, 0);
+  assert.deepEqual(
+    ktIr.practiceQuestions.map((q) => q.id),
     ["q1", "q2"],
   );
 });
@@ -810,4 +824,47 @@ test("loadTuxingOptionNotes: 全量 161 题零占位词、零 2奇点=2笔 矛�
       }
     }
   }
+});
+
+test("compileLessonIR: panduan/shuliang 启用母题去重且 triggerCard 截断不留未闭合左括号", () => {
+  assert.equal(DEDUPE_WORKED_EXAMPLE_COURSES.has("panduan"), true);
+  assert.equal(DEDUPE_WORKED_EXAMPLE_COURSES.has("shuliang"), true);
+
+  const page: RawPage = {
+    id: "pd-trunc-check",
+    nodeId: "n1",
+    title: "截断检查",
+    blocks: [
+      {
+        id: "kp-1",
+        type: "key-point",
+        title: "核心要点",
+        points: [
+          {
+            label: "条件",
+            content: [
+              {
+                text: "若有后勤，必成 [后勤 法务] 2 连块 ⇒ 第 1 天前无第 0 天，第 6 天后无第 7 天，且 2、4 非法务 ⇒ 一步锁定：后勤 ∈ {2, 4, 5}（绝不能在 1、3、6）。",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
+  const ir = compileLessonIR(
+    {
+      page,
+      order: 1,
+      chapterTitle: "第 6 篇",
+      groupTitle: null,
+      keypoints: [],
+    },
+    { courseKey: "panduan", allCourseStems: [] },
+  );
+
+  const sig = ir.triggerCard?.signals[0] ?? "";
+  assert.equal(/（[^）]*$/u.test(sig), false, `不应残留未闭合左括号: ${sig}`);
+  assert.equal(/\([^)]*$/u.test(sig), false, `不应残留未闭合英文左括号: ${sig}`);
 });

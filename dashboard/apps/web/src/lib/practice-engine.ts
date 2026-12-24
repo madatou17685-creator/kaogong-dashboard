@@ -763,7 +763,10 @@ export function selectPracticeQueueWithMeta(
   }
 
   if (filter.mode === "weak") {
-    const ranked = [...baseFiltered].sort((a, b) => {
+    // 优先使用真实公考真题进行薄弱诊断，避免教研微测/自编题混入污染失分评估
+    const realOnly = baseFiltered.filter((item) => item.question.isRealQuestion);
+    const weakPool = realOnly.length > 0 ? realOnly : baseFiltered;
+    const ranked = [...weakPool].sort((a, b) => {
       // 按 0.05pt 分桶以保证比较器满足严格弱序（传递性），再按作答薄弱状态与精确缺口排序
       const bucketDiff = weakGapBucket(b) - weakGapBucket(a);
       if (bucketDiff !== 0) return bucketDiff;
@@ -776,7 +779,7 @@ export function selectPracticeQueueWithMeta(
     const picked = sampleBalancedByCategory(topTier, size, rng);
     return {
       items: picked.map((item) => toQueueItem(item)),
-      poolTotal: baseFiltered.length,
+      poolTotal: weakPool.length,
     };
   }
 

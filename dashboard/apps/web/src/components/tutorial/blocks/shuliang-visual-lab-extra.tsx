@@ -50,7 +50,7 @@ const INDEF_PRESETS: readonly IndefPreset[] = [
   { label: "3x + 4y = 25", tag: "奇偶秒杀", a: 3, b: 4, c: 25 },
   { label: "5x + 3y = 44", tag: "尾数 0/5", a: 5, b: 3, c: 44 },
   { label: "7x + 4y = 56", tag: "因子整除", a: 7, b: 4, c: 56 },
-  { label: "9x + 4y = 59", tag: "综合实战", a: 9, b: 4, c: 59 },
+  { label: "7x + 4y = 53", tag: "综合实战", a: 7, b: 4, c: 53 },
 ];
 
 type ZeroChoice = "y" | "x" | "z";

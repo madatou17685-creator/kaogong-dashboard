@@ -303,35 +303,35 @@ const svgGeoSimilarityButterfly = createSvgAsset(
   "sl-svg-geo-sim-butterfly",
   "相似三角形A/8字模型、拉窗帘等积变形与任意四边形蝴蝶定理示意图",
   "平面几何三大秒杀模型：平行出相似（面积比=相似比²）、平行线间「拉窗帘」底高不变面积相等、任意四边形对角面积乘积 S₁×S₃ = S₂×S₄",
-  "0 0 600 220",
+  "0 0 600 250",
   `
   <g font-family="system-ui, -apple-system, sans-serif">
     <!-- A字相似 -->
-    <text x="102" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#312E81">① 平行 A 字相似</text>
-    <polygon points="102,42 42,166 162,166" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
-    <line x1="72" y1="104" x2="132" y2="104" stroke="#E11D48" stroke-width="2"/>
-    <text x="102" y="96" text-anchor="middle" font-size="10" fill="#E11D48" font-weight="700">DE ∥ BC</text>
-    <text x="102" y="190" text-anchor="middle" font-size="11" fill="#334155">边比 k → 面积比 k²</text>
+    <text x="102" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#312E81">① 平行 A 字相似</text>
+    <polygon points="102,70 42,194 162,194" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+    <line x1="72" y1="132" x2="132" y2="132" stroke="#E11D48" stroke-width="2"/>
+    <text x="102" y="124" text-anchor="middle" font-size="10" fill="#E11D48" font-weight="700">DE ∥ BC</text>
+    <text x="102" y="220" text-anchor="middle" font-size="11" fill="#334155">边比 k → 面积比 k²</text>
 
     <!-- 拉窗帘 -->
-    <text x="300" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">② 平行线拉窗帘</text>
-    <line x1="216" y1="54" x2="384" y2="54" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
-    <line x1="216" y1="166" x2="384" y2="166" stroke="#334155" stroke-width="1.8"/>
-    <polygon points="248,166 346,166 276,54" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.6"/>
-    <polygon points="248,166 346,166 356,54" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
-    <text x="274" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">P₁ → P₂</text>
-    <text x="300" y="190" text-anchor="middle" font-size="11" fill="#334155">同底等高：S△P₁AB = S△P₂AB</text>
+    <text x="300" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">② 平行线拉窗帘</text>
+    <line x1="216" y1="82" x2="384" y2="82" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <line x1="216" y1="194" x2="384" y2="194" stroke="#334155" stroke-width="1.8"/>
+    <polygon points="248,194 346,194 276,82" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.6"/>
+    <polygon points="248,194 346,194 356,82" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="274" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">P₁ → P₂</text>
+    <text x="300" y="220" text-anchor="middle" font-size="11" fill="#334155">同底等高：S△P₁AB = S△P₂AB</text>
 
     <!-- 蝴蝶定理 -->
-    <text x="498" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#9F1239">③ 四边形蝴蝶定理</text>
-    <polygon points="444,58 552,58 574,166 422,166" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
-    <line x1="444" y1="58" x2="574" y2="166" stroke="#E11D48" stroke-width="1.5"/>
-    <line x1="552" y1="58" x2="422" y2="166" stroke="#E11D48" stroke-width="1.5"/>
-    <text x="498" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">S₁</text>
-    <text x="532" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">S₂</text>
-    <text x="498" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">S₃</text>
-    <text x="464" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">S₄</text>
-    <text x="498" y="190" text-anchor="middle" font-size="11" fill="#334155">S₁×S₃ = S₂×S₄（梯形 S₂=S₄）</text>
+    <text x="488" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#9F1239">③ 四边形蝴蝶定理</text>
+    <polygon points="444,86 552,86 574,194 422,194" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+    <line x1="444" y1="86" x2="574" y2="194" stroke="#E11D48" stroke-width="1.5"/>
+    <line x1="552" y1="86" x2="422" y2="194" stroke="#E11D48" stroke-width="1.5"/>
+    <text x="498" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">S₁</text>
+    <text x="532" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">S₂</text>
+    <text x="498" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">S₃</text>
+    <text x="464" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">S₄</text>
+    <text x="498" y="220" text-anchor="middle" font-size="11" fill="#334155">S₁×S₃ = S₂×S₄（梯形 S₂=S₄）</text>
   </g>`,
   "600px",
 );

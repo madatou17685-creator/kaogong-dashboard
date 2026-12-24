@@ -1238,7 +1238,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q02",
         title: "最不利 2 · 六色小球数量不等含不足上限项",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "有 6 种颜色的小球，数量分别为 4，6，8，9，11，10，将它们放在一个盒子里，那么，拿到 6 个相同颜色的球最多需要的次数为：",
         options: [
@@ -1257,7 +1257,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q03",
         title: "最不利 3 · 整数身高区间先算抽屉数",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "某中学一年级学生身高（按整数厘米计算），最矮是 148 厘米，最高的是 170 厘米。如果任意从这些学生中选出若干人，那么，至少要选出多少人才能保证有 5 人身高相同？",
         options: [
@@ -1276,7 +1276,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q04",
         title: "最不利 4 · 逆向抽屉求最多经销商数量",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "某白酒厂家有 10001 箱白酒需要分配给若干地区总经销商，分配要求如下：无论什么分配方式都要有经销商至少分到 201 箱白酒，则经销商至多有（ ）家。",
         options: [
@@ -1295,7 +1295,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q05",
         title: "最不利 5 · 逆向抽屉求部门最多员工数",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "现有 29 份待整理文件，部门经理将待整理的文件分给员工，如果其中至少有一人分到至少 4 份文件，那么这个部门最多有多少名员工？",
         options: [
@@ -1314,7 +1314,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q06",
         title: "最不利 6 · 同余抽屉保证两号差是 13 的倍数",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "有 20 位运动员参加长跑，他们的参赛号码分别是 1，2，3，……，20，至少要从中选出多少个参赛号码，才能保证至少有两个号码的差是 13 的倍数？",
         options: [
@@ -1335,7 +1335,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q07",
         title: "多集合反向 1 · 三人共同借阅杂志最少几本",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "阅览室有 100 本杂志。小赵借阅过其中 75 本，小王借阅过 70 本，小刘借阅过 60 本，则三人共同借阅过的杂志最少有（ ）本。",
         options: [
@@ -1354,7 +1354,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q08",
         title: "多集合反向 2 · 四道题全部答对至少几人",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "某班有 45 人参加一次数学比赛，结果有 35 人答对第一题，有 27 人答对第二题，有 41 人答对第三题，有 38 人答对第四题，则这个班四道题都答对的至少有（ ）人。",
         options: [
@@ -1373,7 +1373,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q09",
         title: "多集合反向 3 · 至少多少人参加不止一个项目",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "有 100 人参加运动会的三个比赛项目，每人至少参加一项，其中未参加跳远的有 50 人，未参加跳高的有 60 人，未参加赛跑的有 70 人，问至少有多少人参加了不止一个项目？",
         options: [
@@ -1392,7 +1392,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q10",
         title: "多集合反向 4 · 五指标合格率至少与顶层瓶颈",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "某乳品抽检包含 5 项核心指标，符合三项及以上指标要求的奶粉品牌可以认定为合格。某次对一批奶粉品牌进行抽检发现，符合上述各项指标要求的品牌数量分别占抽检总量的 82%、78%、73%、90%、57%，那么此次抽检的奶粉品牌的合格率至少是（ ）。",
         options: [
@@ -1430,7 +1430,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q12",
         title: "非典型最值 1 · 提公因式消单价解不等式下界",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "某商店决定改变销售策略，将球衣打九折出售，结果销售数量比原来增加了 50 件，但是销售收入减少了 200 元，则原来销售数量至少有（ ）件。",
         options: [
@@ -1449,7 +1449,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q13",
         title: "函数最值 2 · 消元配方求三数平方和最小值",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stemHints: ["2 倍", "多 6 本", "多 3 本", "平方和"],
         stem: "希望中学为三个特困学生发放课外读本。甲发到的读本数与乙发到的读本数的 2 倍之和比丙发到的读本数多 6 本；甲发到的读本数与丙发到的读本数的 2 倍之和比乙发到的读本数多 3 本，则三个学生发到的读本数的平方和最小值为：",
@@ -1469,7 +1469,7 @@ const LESSON_C2_P3: ShuliangLessonPlan = {
       q({
         id: "c2-p3-q14",
         title: "非典型最值 3 · 整数倍数链条防漏中间量取整",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-seq-extreme",
         stem: "已知正月初六从某火车站乘车出行旅客人数恰好是正月初五的 8.5 倍，且恰好比正月初七少 9%，则正月初七从该火车站乘车出行的旅客人数至少是：",
         options: [
@@ -1927,7 +1927,7 @@ const LESSON_C2_P4: ShuliangLessonPlan = {
       q({
         id: "c2-p4-q10",
         title: "实战 5 · 两集合容斥极值求只及格一门最多",
-        source: "经典真题 · 小P专题",
+        source: "经典真题",
         recognitionCategoryKey: "sl-inclusion",
         stem: "某班级 55 名同学参加语文、数学两门课的考试。已知语文 51 人及格，数学 48 人及格，则只有语文一门课程及格的人数最多有（ ）人。",
         options: [

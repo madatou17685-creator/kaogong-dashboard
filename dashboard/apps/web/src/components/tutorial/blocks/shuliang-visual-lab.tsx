@@ -237,9 +237,15 @@ function CrossLeverLab() {
   const partAAmount = (total * ratioA) / ratioSum;
   const partBAmount = (total * ratioB) / ratioSum;
 
-  // Lever axis mapping
+  // Lever axis mapping（窄区间自动放大局部刻度，防止 0% 与 10% 等预设在左端重叠）
+  const fullSpan = Math.max(1, mode.max - mode.min);
+  const localSpan = Math.max(1, hiRate - loRate);
+  const useZoom = localSpan < fullSpan * 0.35;
+  const zoomPad = Math.max(2, Math.ceil(localSpan * 0.25));
+  const axisMin = useZoom ? Math.max(mode.min, loRate - zoomPad) : mode.min;
+  const axisMax = useZoom ? Math.min(mode.max, hiRate + zoomPad) : mode.max;
   const toLeverX = (val: number) =>
-    48 + ((val - mode.min) / Math.max(1, mode.max - mode.min)) * 464;
+    48 + ((val - axisMin) / Math.max(1, axisMax - axisMin)) * 464;
   const xA = toLeverX(a);
   const xB = toLeverX(b);
   const xR = toLeverX(safeR);
@@ -2470,7 +2476,14 @@ function GeoModelsLab() {
               {/* Parallel lines L1 & L2 */}
               <line x1="24" y1={railY1} x2="476" y2={railY1} stroke="var(--line-strong)" strokeWidth="2" />
               <line x1="24" y1={railY2} x2="476" y2={railY2} stroke="var(--line-strong)" strokeWidth="2" />
-              <text x="30" y={railY1 - 8} fontSize="11" fontWeight="700" fill="var(--subtle)">
+              <text
+                x={pOffset < 230 ? 470 : 30}
+                y={railY1 - 8}
+                textAnchor={pOffset < 230 ? "end" : "start"}
+                fontSize="11"
+                fontWeight="700"
+                fill="var(--subtle)"
+              >
                 L₁（平行轨道 L₁ ∥ L₂）
               </text>
               <text x="30" y={railY2 + 16} fontSize="11" fontWeight="700" fill="var(--subtle)">

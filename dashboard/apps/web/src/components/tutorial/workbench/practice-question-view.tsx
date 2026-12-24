@@ -25,6 +25,7 @@ import type { RawMedia } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { analyzeCalcInput } from "@kg/tutorial/interactive-blocks";
 import type { PracticeOptionIR, PracticeQuestionIR } from "@kg/tutorial/ir-types";
+import { XINGCE_DOWNGRADE_ERROR_TAGS } from "@kg/db/fsrs";
 import { getErrorTagsForCourse } from "@/lib/tutorial-learning";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
@@ -69,13 +70,26 @@ export interface PracticeQuestionSessionAdapter {
   onSaveNote?: (questionId: string, text: string, lessonId?: string) => void;
 }
 
-function SourceBadge({ question }: { question: PracticeQuestionIR }) {
+function SourceBadge({
+  question,
+  revealHint,
+}: {
+  question: PracticeQuestionIR;
+  revealHint: boolean;
+}) {
   const tone =
     question.sourceTier === "real-exam"
       ? "border-accent/35 bg-accent-soft text-accent"
       : question.sourceTier === "gmat-ext"
         ? "border-warning/35 bg-warning-soft text-warning"
         : "border-line bg-surface-2 text-muted";
+
+  const label =
+    !revealHint &&
+    question.sourceTier !== "real-exam" &&
+    question.sourceLabel.includes("·")
+      ? question.sourceLabel.split("·")[0]!.trim()
+      : question.sourceLabel;
 
   return (
     <span
@@ -84,7 +98,7 @@ function SourceBadge({ question }: { question: PracticeQuestionIR }) {
         tone,
       )}
     >
-      {question.sourceLabel}
+      {label}
     </span>
   );
 }
@@ -262,6 +276,7 @@ export function PracticeQuestionView({
   globalShortcuts = false,
   clockEpoch,
   hideDefaultErrorTagLink = false,
+  hideSourceBeforeSubmit = false,
   zoomable,
   onOpenSourcePage,
   onBackToMethods,
@@ -287,6 +302,8 @@ export function PracticeQuestionView({
   clockEpoch?: number;
   /** 已在错因清零模式内时隐藏重复的「去讲义夹按错因原地清零」入口 */
   hideDefaultErrorTagLink?: boolean;
+  /** 无标签统一刷题提交前隐藏 sourceLabel，防止「一拖五/三段论/混合模型」泄密 */
+  hideSourceBeforeSubmit?: boolean;
   zoomable?: boolean;
   onOpenSourcePage?: (pageNumber: number) => void;
   onBackToMethods?: () => void;
@@ -672,7 +689,18 @@ export function PracticeQuestionView({
       return `已记入活跃错题并按 FSRS 排入次日重测队列；当天可随时在讲义夹原地清零${stabilitySuffix}`;
     }
     if (qState?.dueAt) {
-      return `已答对，按 FSRS 记忆稳定度动态推后下次复习时间${stabilitySuffix}`;
+      const refAt = qState.currentAt ?? qState.dueAt;
+      const days = Math.max(
+        1,
+        Math.round((qState.dueAt - refAt) / (24 * 60 * 60 * 1000)),
+      );
+      const downgradeTag = qState.errorTags.find((t) =>
+        XINGCE_DOWNGRADE_ERROR_TAGS.has(t),
+      );
+      if (downgradeTag) {
+        return `已按「${downgradeTag}」降档为 Hard · 下次复习：${days} 天后（暂不计入过关分子）${stabilitySuffix}`;
+      }
+      return `已答对 · 下次复习：${days} 天后（FSRS 间隔排期）${stabilitySuffix}`;
     }
     return `作答已同步至学习账本${stabilitySuffix}`;
   }, [isCorrect, qState, scheduleFeedback, submitted]);
@@ -698,7 +726,13 @@ export function PracticeQuestionView({
             <span className="rounded-[4px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
               {indexLabel}
             </span>
-            <SourceBadge question={question} />
+            {!hideSourceBeforeSubmit || submitted ? (
+              <SourceBadge question={question} revealHint={revealHint} />
+            ) : (
+              <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-subtle">
+                来源已隐去
+              </span>
+            )}
             {question.isFiveOption ? (
               <span className="rounded-[4px] border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
                 5 选项拓展
@@ -782,7 +816,8 @@ export function PracticeQuestionView({
         {/* 剧透防护：提交后才揭晓原 block.title 里的考点/方法提示 */}
         {revealHint && question.methodHintTitle ? (
           <p className="rounded-control border border-accent/25 bg-accent-soft px-3 py-1.5 text-xs text-accent">
-            考点/解法定位：{question.methodHintTitle}
+            考点/解法定位：
+            {question.methodHintTitle.replace(/^真题\s*\d+\s*·\s*/u, "")}
           </p>
         ) : null}
 

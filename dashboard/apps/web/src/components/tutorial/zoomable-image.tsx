@@ -37,7 +37,7 @@ export function ZoomableImage({
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1.5 right-1.5 z-10 inline-flex items-center gap-1 rounded-full border border-line bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-muted shadow-sm backdrop-blur-xs transition-colors group-hover:border-accent/50 group-hover:text-accent"
+          className="pointer-events-none absolute top-1.5 right-1.5 z-10 inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-muted shadow-sm transition-colors group-hover:border-accent/50 group-hover:text-accent"
         >
           <ZoomIn className="size-3" />
           <span className="hidden sm:inline">点击放大</span>
@@ -45,7 +45,7 @@ export function ZoomableImage({
         <img
           src={src}
           alt={media.alt}
-          loading="lazy"
+          loading={media.mediaType === "image/svg+xml" || src.endsWith(".svg") ? "eager" : "lazy"}
           decoding="async"
           className="mx-auto block h-auto max-w-full"
           style={{ maxWidth: clampMaxWidth(media.maxWidth) }}

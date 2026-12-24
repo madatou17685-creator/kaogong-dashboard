@@ -328,7 +328,7 @@ function WorkbenchBody({
     setDrawer("source");
   }, []);
 
-  // 与目录页「薄弱关联」严格同口径：优先取本讲映射考点中缺口最大的项，确保目录与课节内徽标 100% 一致
+  // 与目录页「薄弱关联」严格同口径：优先取本讲映射考点中缺口最大的项；若本讲属于无报告子题型（如广东报告不含定义/类比），不静默回退到无关子题型
   const primaryDiag = useMemo(() => {
     let best: FenbiDiagnosticMetric | null = null;
     let bestGap = -1;
@@ -338,8 +338,19 @@ function WorkbenchBody({
         best = d;
       }
     }
-    return best ?? lessonDiagnostics[0] ?? courseDiagnostic;
-  }, [courseDiagnostic, lessonDiagnostics]);
+    if (best) return best;
+    if (lessonDiagnostics[0]) return lessonDiagnostics[0];
+    if (
+      courseDiagnostic &&
+      lesson.keypoints.length > 0 &&
+      !lesson.keypoints.some(
+        (kp) => kp === courseDiagnostic.path || kp.startsWith(`${courseDiagnostic.path} >`),
+      )
+    ) {
+      return null;
+    }
+    return courseDiagnostic;
+  }, [courseDiagnostic, lesson.keypoints, lessonDiagnostics]);
   const scale = SCALE_STEPS[scaleIdx] ?? 1;
 
   return (
@@ -711,7 +722,10 @@ function WorkbenchBody({
               粉笔正确率 {primaryDiag.accuracyPct?.toFixed(1)}% / 目标{" "}
               {primaryDiag.targetPct?.toFixed(0)}%
             </span>
-            <span>样本 n {primaryDiag.n}</span>
+            <span>
+              样本 n {primaryDiag.n}
+              {primaryDiag.n < 5 ? "（小样本参考）" : ""}
+            </span>
             {(primaryDiag.gapPt ?? 0) > 0 ? (
               <span className="text-negative">
                 缺口 {primaryDiag.gapPt?.toFixed(1)}pt
