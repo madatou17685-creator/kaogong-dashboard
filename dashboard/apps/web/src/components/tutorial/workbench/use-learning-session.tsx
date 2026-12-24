@@ -105,6 +105,7 @@ export interface LearningSessionContextValue {
     lessonId: string,
     status: LessonStatus,
     readPercent?: number,
+    options?: { allowDowngrade?: boolean },
   ) => void;
   toggleBookmark: (lessonId: string) => void;
   submitAnswer: (input: {
@@ -219,12 +220,20 @@ export function LearningSessionProvider({
   );
 
   const setLessonStatus = useCallback(
-    (lessonId: string, status: LessonStatus, readPercent?: number) => {
+    (
+      lessonId: string,
+      status: LessonStatus,
+      readPercent?: number,
+      options?: { allowDowngrade?: boolean },
+    ) => {
       const at = Date.now();
+      const allowDowngrade = options?.allowDowngrade === true;
       setSnapshot((prev) => {
         const cur = prev.lessons[lessonId] ?? emptyLessonState(courseKey, lessonId);
         const nextStatus =
-          STATUS_RANK[status] > STATUS_RANK[cur.status] ? status : cur.status;
+          allowDowngrade || STATUS_RANK[status] > STATUS_RANK[cur.status]
+            ? status
+            : cur.status;
         return {
           ...prev,
           lessons: {
@@ -232,12 +241,15 @@ export function LearningSessionProvider({
             [lessonId]: {
               ...cur,
               status: nextStatus,
-              readPercent: Math.max(cur.readPercent, readPercent ?? cur.readPercent),
+              readPercent: allowDowngrade
+                ? (readPercent ?? cur.readPercent)
+                : Math.max(cur.readPercent, readPercent ?? cur.readPercent),
               methodsReadAt:
-                cur.methodsReadAt ??
-                (STATUS_RANK[nextStatus] >= 1 ? at : null),
+                nextStatus === "unstarted"
+                  ? null
+                  : (cur.methodsReadAt ?? (STATUS_RANK[nextStatus] >= 1 ? at : null)),
               masteredAt:
-                cur.masteredAt ?? (nextStatus === "mastered" ? at : null),
+                nextStatus === "mastered" ? (cur.masteredAt ?? at) : null,
             },
           },
         };
@@ -248,6 +260,7 @@ export function LearningSessionProvider({
         lessonId,
         status,
         ...(readPercent !== undefined ? { readPercent } : {}),
+        ...(allowDowngrade ? { allowDowngrade: true } : {}),
         at,
       });
     },

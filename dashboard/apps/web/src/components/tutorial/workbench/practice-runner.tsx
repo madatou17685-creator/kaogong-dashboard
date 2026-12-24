@@ -16,6 +16,7 @@ import {
   Play,
   RotateCcw,
 } from "lucide-react";
+import { XINGCE_DOWNGRADE_ERROR_TAGS } from "@kg/db/fsrs";
 import type {
   PracticeGroupIR,
   PracticeQuestionIR,
@@ -73,6 +74,7 @@ export function PracticeRunner({
   );
   const [fourOptionOnly, setFourOptionOnly] = useState(false);
   const [layout, setLayout] = useState<RunnerLayout>("focus");
+  const [listClockSeq, setListClockSeq] = useState(0);
   const [listMaterialOpen, setListMaterialOpen] = useState(true);
   const [cursor, setCursor] = useState(0);
   const [setTimers, setSetTimers] = useState<
@@ -87,6 +89,7 @@ export function PracticeRunner({
       if (typeof durationMs === "number" && Number.isFinite(durationMs) && durationMs >= 0) {
         setQuestionDurationsMs((prev) => ({ ...prev, [questionId]: durationMs }));
       }
+      setListClockSeq((n) => n + 1);
       if ((snapshot.lessons[lessonId]?.status ?? "unstarted") === "unstarted") {
         setLessonStatus(lessonId, "methods_read", 100);
       }
@@ -219,13 +222,6 @@ export function PracticeRunner({
   }, [fourOptionOnly, questions]);
 
   const lessonSummary = useMemo(() => {
-    const SELF_REPORTED_FAIL_TAGS = new Set([
-      "不会",
-      "蒙对",
-      "大类定偏",
-      "公式/题型误判",
-      "方法不熟",
-    ]);
     let answered = 0;
     let latestCorrect = 0;
     let qualifiedCorrect = 0;
@@ -241,7 +237,9 @@ export function PracticeRunner({
       const q = evaluationPool[i]!;
       const s = snapshot.questions[q.id];
       if (!s) continue;
-      const hasFailTag = s.errorTags.some((t) => SELF_REPORTED_FAIL_TAGS.has(t));
+      const hasFailTag = s.errorTags.some((t) =>
+        XINGCE_DOWNGRADE_ERROR_TAGS.has(t),
+      );
       if (s.currentChoice !== null) {
         answered += 1;
         if (s.currentCorrect) {
@@ -336,10 +334,7 @@ export function PracticeRunner({
       return;
     }
     const desired = lessonSummary.qualifiedPct >= 80 ? "mastered" : "methods_read";
-    if (
-      currentLessonStatus === "mastered" ||
-      currentLessonStatus === desired
-    ) {
+    if (currentLessonStatus === desired) {
       return;
     }
     const key = `${lessonId}:${desired}:${Math.round(lessonSummary.qualifiedPct)}`;
@@ -720,6 +715,7 @@ export function PracticeRunner({
                   : `第 ${idx + 1} / ${visibleQuestions.length} 题`
               }
               courseKey={courseKey}
+              clockEpoch={listClockSeq}
               hideSharedMaterial={Boolean(activeMaterialGroup)}
               onOpenSourcePage={onOpenSourcePage}
               onBackToMethods={onBackToMethods}

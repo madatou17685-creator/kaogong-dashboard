@@ -384,6 +384,26 @@ test("fsrs: 考期倒计时 ≤ 30 天动态收紧 maximum_interval，且顽固�
 
 test("fsrs: 存量迁移、损坏 JSON 容错、downgradeCorrectQuestionToHard 与速算/课程预算", () => {
   const now = Date.parse("2026-10-10T00:00:00+08:00");
+  assert.equal(
+    determineXingceFsrsRating({
+      correct: true,
+      durationMs: 25_000,
+      speedBudgetSec: 60,
+      errorTags: ["力度/辨析"],
+      prevStreak: 0,
+    }),
+    "hard",
+  );
+  assert.equal(
+    determineXingceFsrsRating({
+      correct: true,
+      durationMs: 25_000,
+      speedBudgetSec: 60,
+      errorTags: ["推理方向"],
+      prevStreak: 0,
+    }),
+    "hard",
+  );
   assert.equal(parseFsrsCardJson("{bad"), null);
   assert.equal(parseFsrsCardJson('{"due":123}'), null);
   assert.equal(parseFsrsCardJson(null), null);

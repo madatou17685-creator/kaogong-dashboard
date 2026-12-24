@@ -25,8 +25,9 @@ function formatChapterCapsuleLabel(title: string): string {
   const strippedPrefix = title
     .replace(/^第\s*[一二三四五六七八九十\d]+\s*[篇章讲箭章]\s*[｜·：:\s]*/u, "")
     .replace(/^高频考点之\s*/u, "")
-    .replace(/（[^）]*）/gu, "")
-    .replace(/\([^)]*\)/gu, "")
+    // 保留序号括号如「（一）」「（二）」避免同名胶囊冲突，仅精简非序号的冗长副注
+    .replace(/（(?![一二三四五六七八九十\d]+）)[^）]*）/gu, "")
+    .replace(/\((?![一二三四五六七八九十\d]+\))[^)]*\)/gu, "")
     .trim();
   return strippedPrefix.length > 0 ? strippedPrefix : title;
 }
@@ -127,6 +128,7 @@ export function CourseWorkbenchOverview({
       let maxGapPt = 0;
       let weakestName: string | null = null;
       let weakestAcc: number | null = null;
+      let weakestTarget: number | null = null;
       for (const kp of lesson.keypoints) {
         const stat = diagnosticsByPath[kp];
         if (!stat || stat.gapPt === null) continue;
@@ -134,6 +136,7 @@ export function CourseWorkbenchOverview({
           maxGapPt = stat.gapPt;
           weakestName = stat.label;
           weakestAcc = stat.accuracyPct;
+          weakestTarget = stat.targetPct;
         }
       }
 
@@ -149,6 +152,7 @@ export function CourseWorkbenchOverview({
         maxGapPt,
         weakestName,
         weakestAcc,
+        weakestTarget,
         href: `${manifest.basePath}/${lesson.lessonId}`,
       };
     });
@@ -648,8 +652,11 @@ export function CourseWorkbenchOverview({
                           {row.weakestName && row.maxGapPt > 0 ? (
                             <p className="mt-1 text-2xs text-muted num">
                               薄弱关联：{row.weakestName}（正确率{" "}
-                              {row.weakestAcc?.toFixed(1)}% · 缺口{" "}
-                              {row.maxGapPt.toFixed(1)}pt）
+                              {row.weakestAcc?.toFixed(1)}%
+                              {row.weakestTarget !== null
+                                ? ` / 报告目标 ${row.weakestTarget.toFixed(0)}%`
+                                : ""}{" "}
+                              · 缺口 {row.maxGapPt.toFixed(1)}pt）
                             </p>
                           ) : null}
                         </div>

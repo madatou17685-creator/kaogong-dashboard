@@ -716,6 +716,16 @@ test("compileLessonIR: ziliaofenxi 显式 worked-example 与盲测题严格零�
     ["q2"],
   );
 
+  const yyIr = compileLessonIR(
+    { page: mkPage("yy-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "yanyu", allCourseStems: [] },
+  );
+  assert.equal(yyIr.cleaning.removedWorkedExampleDuplicates, 1);
+  assert.deepEqual(
+    yyIr.practiceQuestions.map((q) => q.id),
+    ["q2"],
+  );
+
   const slIr = compileLessonIR(
     { page: mkPage("sl-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
     { courseKey: "shuliang", allCourseStems: [] },

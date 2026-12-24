@@ -667,7 +667,11 @@ export function selectPracticeQueueWithMeta(
     if (filter.chapterTitle && item.chapterTitle !== filter.chapterTitle) {
       return false;
     }
-    if (filter.onlyFourOption && item.question.isFiveOption) {
+    if (
+      filter.onlyFourOption &&
+      (item.question.isFiveOption ||
+        (item.question.kind === "choice" && item.question.options.length !== 4))
+    ) {
       return false;
     }
     if (filter.favoritesOnly && !item.progress?.favorite) {

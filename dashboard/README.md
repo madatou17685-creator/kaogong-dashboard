@@ -69,7 +69,7 @@ npm run sync -- --incremental  # 之后日常增量
 - 应用无登录页，严格限定本机 loopback 访问；写接口与 Server Actions 强制同源 `Host` / `Origin` 白名单校验（`127.0.0.1` / `localhost` / `[::1]`）。
 - 两个 SQLite 库分工明确：
   - `data/fenbi.db`：collector 唯一写库（设置页经 `applyPreset` 转发给 collector writer）；`apps/web` 以 `readonly: true` 只读打开。
-  - `data/learning.db`（Schema **v8**）：`apps/web` 通过 `/api/learning` 与 `/api/shenlun` 读写，持久化教程进度/刷题记录/笔记/手写批注/3-7-14 天遗忘队列、速算记录与跨端配置（`suansuan_runs` / `suansuan_state`），以及申论 2.0 全部作答/自评/批注/整卷/大小题工作坊状态。
+  - `data/learning.db`（Schema **v10**）：`apps/web` 通过 `/api/learning` 与 `/api/shenlun` 读写，持久化教程进度/刷题记录/笔记/手写批注/FSRS-6 智能间隔复习队列、速算记录与跨端配置（`suansuan_runs` / `suansuan_state`），以及申论 3.0 全部作答/自评/批注/整卷/大小题工作坊状态。
 - 确认监听地址：
 
 ```bash
@@ -207,8 +207,8 @@ tail -n 50 logs/collector.log logs/collector.err.log
 ## 8. 申论工坊 3.0、教程 IR 与考情预设
 
 - **多考情预设**：内置 `jiangsu-a`（江苏 A 135 题）、`zhejiang-a`（浙江 A 120 题）、`guangdong`（广东 90 题）、`guokao`（国考地市/执法 130 题），设置页一键切换后同步更新总览折算分、侧栏导航与教程工作台核心/拓展分组及「今日建议」过滤。
-- **申论工坊（`/shenlun`）**：采用通用全题型均衡模式，覆盖 3 省真题（`jiangsu-a` 10 卷 28 题含 2026 回忆参考卷 / `zhejiang-a` 5 卷 15 题 / `guangdong` 6 卷 18 题，共 21 卷 61 题、16 套完整真卷、44/44 小题句级透视与 17 篇大作文拆题），主航道收敛为 `/shenlun`（6 篇 15 讲统一题型课表与错因推荐）、`/shenlun/learn/[slug]`（1·学方法 ↔ 2·例题带练 ↔ 3·真题实战三题全局去重）、`/shenlun/practice`（真题考场：单题预算倒计时与 150/180 分钟整卷模考）、`/shenlun/arsenal`（176 张高 ROI 素材武器卡与个人星标间隔闪卡）、`/shenlun/review`（精修复盘与按小题/大作文分流错因处方）与 `/shenlun/q/[paperId]/[questionId]`（统一双栏实战工作台，含 25 格零 API 成本实时硬伤体检、同屏 10 秒快评、诚实来源/本地示范稿标注、外部 AI 精批回填与红笔二稿 Diff）；所有状态存入 `data/learning.db`（Schema v9），旧 `/shenlun/method`、`/shenlun/xiaoti`、`/shenlun/essay`、`/shenlun/papers`、`/shenlun/drills`、`/shenlun/course/*` 与 `/tutorials/shenlun*` 路由自动重定向兼容。
-- **行测 7 门 IR 教程（193 讲）**：`ziliaofenxi`、`yanyu`、`panduan`、`tuxing`、`shuliang`、`ketui`、`shutui` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合 100% IR 全文搜索、全局刷题中心 `/tutorials/practice`（含错题次日巩固 + 3/7/14 天间隔复习与错因即时清零）与错题/笔记汇总 `/tutorials/notebook`。
+- **申论工坊（`/shenlun`）**：采用通用全题型均衡模式，覆盖 3 省真题（`jiangsu-a` 10 卷 28 题含 2026 回忆参考卷 / `zhejiang-a` 5 卷 15 题 / `guangdong` 6 卷 18 题，共 21 卷 61 题、16 套完整真卷、44/44 小题句级透视与 17 篇大作文拆题），主航道收敛为 `/shenlun`（6 篇 15 讲统一题型课表与错因推荐）、`/shenlun/learn/[slug]`（1·学方法 ↔ 2·例题带练 ↔ 3·真题实战三题全局去重）、`/shenlun/practice`（真题考场：单题预算倒计时与 150/180 分钟整卷模考）、`/shenlun/arsenal`（176 张高 ROI 素材武器卡与个人星标间隔闪卡）、`/shenlun/review`（精修复盘与按小题/大作文分流错因处方）与 `/shenlun/q/[paperId]/[questionId]`（统一双栏实战工作台，含 25 格零 API 成本实时硬伤体检、同屏 10 秒快评、诚实来源/本地示范稿标注、外部 AI 精批回填与红笔二稿 Diff）；所有状态存入 `data/learning.db`（Schema v10），旧 `/shenlun/method`、`/shenlun/xiaoti`、`/shenlun/essay`、`/shenlun/papers`、`/shenlun/drills`、`/shenlun/course/*` 与 `/tutorials/shenlun*` 路由自动重定向兼容。
+- **行测 7 门 IR 教程（193 讲）**：`ziliaofenxi`、`yanyu`、`panduan`、`tuxing`、`shuliang`、`ketui`、`shutui` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合 100% IR 全文搜索、全局刷题中心 `/tutorials/practice`（含 FSRS-6 智能间隔复习、顽固错题 Leech 预警与错因即时清零）与错题/笔记汇总 `/tutorials/notebook`。
 - 题库构建：
 
 ```bash
@@ -250,8 +250,8 @@ npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e
 
 ```text
 packages/fenbi    粉笔接口客户端（串行队列、429 Retry-After、超时）
-packages/db       双库 Schema（fenbi.db 9 迁移 + learning.db v8）、repo 层、4 考情预设与查询纯函数
-packages/tutorial 11 门行测 IR 教程 + 申论 2.0 题库 / 方格引擎 / 方法模型
+packages/db       双库 Schema（fenbi.db 9 迁移 + learning.db v10）、repo 层、FSRS-6 调度与 4 考情预设纯函数
+packages/tutorial 7 门行测 IR 教程 + 申论 3.0 题库 / 方格引擎 / 方法模型
 packages/suansuan 速算题库 / 判分 / 会话 / 统计纯逻辑（. 与 ./bank 分入口）
 apps/collector    fenbi.db 唯一写进程（--watch 常驻 + 心跳互斥锁）
 apps/web          Next.js 16 仪表盘（fenbi.db 只读；learning.db via /api/learning & /api/shenlun）

@@ -108,10 +108,18 @@ function Node({
   );
 }
 
+function hasCompactHiddenNode(nodes: readonly RawMindMapNode[]): boolean {
+  for (const node of nodes) {
+    if (node.compactHidden) return true;
+    if (node.children && hasCompactHiddenNode(node.children)) return true;
+  }
+  return false;
+}
+
 export function MindMapBlock({ block }: { block: RawMindMapBlock }) {
-  const hasToggle = Boolean(block.modeToggle);
+  const hasToggle = Boolean(block.modeToggle) && hasCompactHiddenNode(block.branches);
   const [compact, setCompact] = useState(
-    block.modeToggle?.defaultMode !== "full",
+    hasToggle && block.modeToggle?.defaultMode !== "full",
   );
 
   return (

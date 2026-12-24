@@ -15,8 +15,8 @@
     "items": [
       {
         "id": "nav-q4",
-        "label": "例 4",
-        "targetBlockId": "yanyu-c8-p2-q01"
+        "label": "真题精练",
+        "targetBlockId": "yanyu-c8-p2-q02"
       },
       {
         "id": "nav-summary",
@@ -73,71 +73,17 @@
       ]
     },
     {
-      "id": "yanyu-c8-p2-q01",
-      "type": "example-reveal",
-      "source": "例 4（笔记8 p49）",
-      "title": "城市与高科技产业",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "stem": "领先，还意味着最先进的高科技产业和最具创新能力企业家的集聚，能够在城市中水乳交融，________，向外源源不断地释放出能量。\n\n依次填入画横线处最恰当的一项是：",
-      "options": [
-        {
-          "key": "A",
-          "text": [
-            {
-              "text": "争先恐后 盛誉 交相辉映"
-            }
-          ],
-          "note": "“争先恐后”与“集聚”语境不符。",
-          "noteTone": "negative"
-        },
-        {
-          "key": "B",
-          "text": [
-            {
-              "text": "各显神通 美称 互通有无"
-            }
-          ],
-          "note": "“互通有无”多形容消息交换。",
-          "noteTone": "negative"
-        },
-        {
-          "key": "C",
-          "text": [
-            {
-              "text": "各尽所能 桂冠 相得益彰"
-            }
-          ],
-          "note": "“各尽所能”对应集聚后各展所长，“桂冠”对应领先，“相得益彰”对应互相补充、更显好处。",
-          "noteTone": "positive"
-        },
-        {
-          "key": "D",
-          "text": [
-            {
-              "text": "尽心尽力 殊荣 取长补短"
-            }
-          ],
-          "note": "文段没有“短处”，不能选“取长补短”。",
-          "noteTone": "negative"
-        }
-      ],
-      "answer": "C",
-      "answerVerified": true,
-      "analysis": [
+      "id": "yanyu-c8-p2-note-trunc",
+      "type": "callout",
+      "variant": "note",
+      "title": "原稿 p.49 顶部截断题（前半段缺失，不作答）",
+      "content": [
         [
           {
-            "text": "三空分别对应“集聚”“领先”“水乳交融”。"
-          }
-        ],
-        [
-          {
-            "text": "A/B/D 的搭配或语境不合；C 最完整。"
+            "text": "原稿 p.49 顶部残留一道三空例题的后半段（「领先，还意味着最先进的高科技产业……能够在城市中水乳交融，________」），前两空题干在原 PDF 中已截断缺失；为保证盲测严谨性，此处仅作原稿存疑旁注，不编造题干，亦不计入盲测题池。"
           }
         ]
-      ],
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      ]
     },
     {
       "id": "yanyu-c8-p2-q02",

@@ -206,6 +206,7 @@ function WorkbenchBody({
   const [sourceTargetPage, setSourceTargetPage] = useState<number | null>(
     initialSourcePage,
   );
+  const [sourceOpenSeq, setSourceOpenSeq] = useState(0);
   const scaleIdx = useSyncExternalStore(
     subscribeScaleIdx,
     readScaleIdxSnapshot,
@@ -313,7 +314,9 @@ function WorkbenchBody({
       if (latestAccuracyPct >= 80) {
         setLessonStatus(lesson.lessonId, "mastered", 100);
       } else {
-        setLessonStatus(lesson.lessonId, "methods_read", 100);
+        setLessonStatus(lesson.lessonId, "methods_read", 100, {
+          allowDowngrade: true,
+        });
       }
     },
     [lesson.lessonId, setLessonStatus],
@@ -321,6 +324,7 @@ function WorkbenchBody({
 
   const openSourcePage = useCallback((pageNumber: number) => {
     setSourceTargetPage(pageNumber);
+    setSourceOpenSeq((n) => n + 1);
     setDrawer("source");
   }, []);
 
@@ -374,7 +378,7 @@ function WorkbenchBody({
 
           <span
             title={lesson.title}
-            className="hidden max-w-[180px] truncate text-xs font-semibold text-ink xl:inline 2xl:max-w-[260px]"
+            className="hidden max-w-[260px] truncate text-xs font-semibold text-ink 2xl:inline"
           >
             {lesson.title}
           </span>
@@ -458,6 +462,7 @@ function WorkbenchBody({
               type="button"
               onClick={() => {
                 setSourceTargetPage(lesson.sourcePages[0]?.pageNumber ?? null);
+                setSourceOpenSeq((n) => n + 1);
                 setDrawer("source");
               }}
               aria-label={`查看讲义原稿（共 ${lesson.sourcePages.length} 页）`}
@@ -601,6 +606,7 @@ function WorkbenchBody({
                       setSourceTargetPage(
                         lesson.sourcePages[0]?.pageNumber ?? null,
                       );
+                      setSourceOpenSeq((n) => n + 1);
                       setDrawer("source");
                     }}
                     className="tap-control flex w-full items-center justify-between rounded-control px-2.5 py-2 text-xs text-ink hover:bg-surface-2"
@@ -655,19 +661,48 @@ function WorkbenchBody({
       ) : null}
 
       {/* ── 标题与单一精简考情锚点 ─────────────────────────────────── */}
-      <div className="mx-auto max-w-[840px] space-y-2 border-b border-line pb-4">
+      <div
+        className={cn(
+          "mx-auto max-w-[840px] border-b border-line",
+          mode === "practice" ? "space-y-1 pb-2.5 sm:space-y-2 sm:pb-4" : "space-y-2 pb-4",
+        )}
+      >
         {lesson.chapterTitle ? (
-          <p className="text-2xs text-subtle">{lesson.chapterTitle}</p>
+          <p
+            className={cn(
+              "text-2xs text-subtle",
+              mode === "practice" && "hidden sm:block",
+            )}
+          >
+            {lesson.chapterTitle}
+          </p>
         ) : null}
-        <h1 className="font-display text-2xl leading-tight text-ink">
+        <h1
+          className={cn(
+            "font-display leading-tight text-ink",
+            mode === "practice" ? "text-lg sm:text-2xl" : "text-2xl",
+          )}
+        >
           {lesson.title}
         </h1>
         {lesson.subtitle ? (
-          <p className="text-sm text-muted">{lesson.subtitle}</p>
+          <p
+            className={cn(
+              "text-sm text-muted",
+              mode === "practice" && "hidden sm:block",
+            )}
+          >
+            {lesson.subtitle}
+          </p>
         ) : null}
 
         {primaryDiag && primaryDiag.n !== null && primaryDiag.n > 0 ? (
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 font-mono text-2xs num text-muted">
+          <p
+            className={cn(
+              "flex-wrap items-center gap-x-3 gap-y-1 pt-1 font-mono text-2xs num text-muted",
+              mode === "practice" ? "hidden sm:flex" : "flex",
+            )}
+          >
             <span className="inline-flex items-center gap-1 text-accent">
               <Target className="size-3" aria-hidden />
               考情对接：{primaryDiag.label}
@@ -828,6 +863,7 @@ function WorkbenchBody({
         courseKey={manifest.courseKey}
         sourcePages={lesson.sourcePages}
         targetPageNumber={sourceTargetPage}
+        openSeq={sourceOpenSeq}
       />
       <LessonNotesDrawer
         open={drawer === "notes"}

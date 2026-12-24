@@ -92,8 +92,11 @@ export function ModuleCard({
           </p>
           <p className="mt-1.5 text-2xs text-subtle">正确率 · 已答为分母</p>
         </div>
-        <Badge tone={gapPt <= 0 ? "positive" : "negative"}>
-          {gapPt <= 0 ? "达标" : `缺口 ${gapPt.toFixed(1)}pt`}
+        <Badge
+          tone={gapPt <= 0 ? "positive" : "negative"}
+          title="按经验贝叶斯收缩正确率相对激活考情蓝图目标测算的缺口，用于弱项排序"
+        >
+          {gapPt <= 0 ? "达标" : `收缩缺口 ${gapPt.toFixed(1)}pt`}
         </Badge>
       </div>
 
@@ -131,8 +134,8 @@ export function ModuleCard({
             {formatPercent(data.target, 0)}
           </dd>
         </div>
-        <div>
-          <dt className="text-subtle">缺口</dt>
+        <div title="按经验贝叶斯收缩正确率相对激活考情蓝图目标测算的缺口（与直接差值略有差异属正常）">
+          <dt className="text-subtle">收缩缺口</dt>
           <dd
             className={cn(
               "mt-0.5 font-semibold num",

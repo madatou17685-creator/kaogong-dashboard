@@ -36,6 +36,8 @@ export const XINGCE_DOWNGRADE_ERROR_TAGS: ReadonlySet<string> = new Set([
   "大类定偏",
   "方法不熟",
   "公式/题型误判",
+  "力度/辨析",
+  "推理方向",
 ]);
 
 export type FsrsRatingName = "again" | "hard" | "good" | "easy";

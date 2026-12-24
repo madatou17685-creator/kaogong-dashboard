@@ -331,7 +331,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 从薄弱模块开始第一讲
               </h3>
               <p className="mt-1 text-xs leading-5 text-muted">
-                推荐先看左方「今日处方」，每节先用 3–5 分钟读方法卡，再切入盲测练记入掌握度。
+                推荐先看「今日处方」，每节先用 3–5 分钟读方法卡，再切入盲测练记入掌握度。
               </p>
             </div>
           )}

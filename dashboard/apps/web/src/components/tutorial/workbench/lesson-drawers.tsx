@@ -248,21 +248,29 @@ export function SourcePagesDrawer({
   courseKey,
   sourcePages,
   targetPageNumber,
+  openSeq = 0,
 }: {
   open: boolean;
   onClose: () => void;
   courseKey: string;
   sourcePages: SourcePageRefIR[];
   targetPageNumber: number | null;
+  openSeq?: number;
 }) {
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState<"fit" | "150">("fit");
   const [prevTargetPage, setPrevTargetPage] = useState(targetPageNumber);
   const [prevSourcePages, setPrevSourcePages] = useState(sourcePages);
+  const [prevOpenSeq, setPrevOpenSeq] = useState(openSeq);
 
-  if (prevTargetPage !== targetPageNumber || prevSourcePages !== sourcePages) {
+  if (
+    prevTargetPage !== targetPageNumber ||
+    prevSourcePages !== sourcePages ||
+    prevOpenSeq !== openSeq
+  ) {
     setPrevTargetPage(targetPageNumber);
     setPrevSourcePages(sourcePages);
+    setPrevOpenSeq(openSeq);
     if (sourcePages.length > 0 && targetPageNumber !== null) {
       const hitIdx = sourcePages.findIndex(
         (p) => p.pageNumber === targetPageNumber,

@@ -14,6 +14,20 @@ interface YanyuMindMapSpec {
   footerFlow?: YanyuFlowSpec[];
 }
 
+function withCompactHierarchy(nodes: readonly RawMindMapNode[]): RawMindMapNode[] {
+  return nodes.map((branch) => {
+    if (!branch.children || branch.children.length < 2) return branch;
+    const hasExplicit = branch.children.some((c) => c.compactHidden !== undefined);
+    if (hasExplicit) return branch;
+    return {
+      ...branch,
+      children: branch.children.map((child, idx) =>
+        idx >= 1 ? { ...child, compactHidden: true } : child,
+      ),
+    };
+  });
+}
+
 function makeMindMap(lessonId: string, spec: YanyuMindMapSpec): TeachDiagramBlockIR {
   const footerFlow = spec.footerFlow
     ? {
@@ -33,7 +47,7 @@ function makeMindMap(lessonId: string, spec: YanyuMindMapSpec): TeachDiagramBloc
     rootTitle: spec.rootTitle,
     rootSubtitle: [{ text: spec.rootSubtitle }],
     rootTone: "accent",
-    branches: spec.branches,
+    branches: withCompactHierarchy(spec.branches),
     ...(footerFlow ? { footerFlow } : {}),
     modeToggle: { defaultMode: "full" },
   };

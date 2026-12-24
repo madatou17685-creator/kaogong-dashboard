@@ -1,6 +1,7 @@
 export const DEDUPE_WORKED_EXAMPLE_COURSES: ReadonlySet<string> = new Set([
   "ziliaofenxi",
   "tuxing",
+  "yanyu",
 ]);
 
 import { richTextToPlain } from "../interactive-blocks.ts";
@@ -1361,8 +1362,18 @@ export function compileLessonIR(
   sourcePages.sort((a, b) => a.pageNumber - b.pageNumber);
 
   const teachIds = new Set(trimmedTeachBlocks.map((b) => b.id));
+  const seenNavLabels = new Set<string>();
   const navFromPage = (page.sectionNav?.items ?? [])
     .filter((item) => teachIds.has(item.targetBlockId))
+    .filter((item) => {
+      const label =
+        courseKey === "tuxing"
+          ? polishTuxingTeachString(page.id, item.label)
+          : item.label;
+      if (seenNavLabels.has(label)) return false;
+      seenNavLabels.add(label);
+      return true;
+    })
     .map((item) => ({
       id: item.id,
       label:

@@ -977,6 +977,7 @@ export function PracticeHub({
                   scheduleFeedback={
                     scheduleNotes[currentItem.question.id] ?? null
                   }
+                  hideDefaultErrorTagLink={mode === "error-tag"}
                   globalShortcuts
                   showScratchpad={true}
                 />

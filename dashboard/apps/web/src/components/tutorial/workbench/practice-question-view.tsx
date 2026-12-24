@@ -149,11 +149,38 @@ function QuestionElapsedClock({
   }
 
   useEffect(() => {
-    const startedAt = Date.now();
+    let startedAt = Date.now();
+    let hiddenAccumMs = 0;
+    let hiddenAt: number | null =
+      typeof document !== "undefined" && document.visibilityState === "hidden"
+        ? startedAt
+        : null;
+
+    const onVisibilityChange = () => {
+      const now = Date.now();
+      if (document.visibilityState === "hidden") {
+        if (hiddenAt === null) hiddenAt = now;
+      } else if (hiddenAt !== null) {
+        hiddenAccumMs += Math.max(0, now - hiddenAt);
+        hiddenAt = null;
+      }
+    };
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", onVisibilityChange);
+    }
     const timer = window.setInterval(() => {
-      setElapsedSec(Math.floor((Date.now() - startedAt) / 1000));
+      if (hiddenAt !== null) return;
+      const activeMs = Math.max(0, Date.now() - startedAt - hiddenAccumMs);
+      setElapsedSec(Math.floor(activeMs / 1000));
     }, 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      }
+      startedAt = 0;
+    };
   }, [resetKey]);
 
   const overSoftLimit = elapsedSec >= 75;
@@ -183,6 +210,7 @@ function QuestionElapsedClock({
 function getNextPracticePrescription(
   courseKey: string,
   errorTags: readonly LearningErrorTag[],
+  hideDefaultErrorTagLink = false,
 ): { label: string; href: string } | null {
   if (errorTags.length > 0) {
     const primary = errorTags[0]!;
@@ -206,11 +234,13 @@ function getNextPracticePrescription(
         href: `/tutorials/practice?mode=recognize&course=${courseKey}`,
       };
     }
+    if (hideDefaultErrorTagLink) return null;
     return {
       label: `按「${primary}」错因专项清零`,
       href: `/tutorials/practice?mode=error-tag&course=${courseKey}&errorTag=${encodeURIComponent(primary)}`,
     };
   }
+  if (hideDefaultErrorTagLink) return null;
   return {
     label: "去讲义夹按错因原地清零",
     href: `/tutorials/practice?mode=error-tag&course=${courseKey}`,
@@ -230,6 +260,8 @@ export function PracticeQuestionView({
   showScratchpad = true,
   hideSharedMaterial = false,
   globalShortcuts = false,
+  clockEpoch,
+  hideDefaultErrorTagLink = false,
   zoomable,
   onOpenSourcePage,
   onBackToMethods,
@@ -251,6 +283,10 @@ export function PracticeQuestionView({
   hideSharedMaterial?: boolean;
   /** 单题专注视图可开启全局 A-E/1-5/Enter 快捷键 */
   globalShortcuts?: boolean;
+  /** 整组视图下传入递增序号，上一题提交后自动复位后续未作答题计时起点 */
+  clockEpoch?: number;
+  /** 已在错因清零模式内时隐藏重复的「去讲义夹按错因原地清零」入口 */
+  hideDefaultErrorTagLink?: boolean;
   zoomable?: boolean;
   onOpenSourcePage?: (pageNumber: number) => void;
   onBackToMethods?: () => void;
@@ -314,6 +350,10 @@ export function PracticeQuestionView({
   const [noteSaved, setNoteSaved] = useState(false);
   const [tagFeedback, setTagFeedback] = useState<string | null>(null);
   const startedAtRef = useRef<number>(0);
+  const hiddenAccumMsRef = useRef<number>(0);
+  const hiddenStartRef = useRef<number | null>(null);
+  const clockResetKey =
+    clockEpoch !== undefined ? `${question.id}:list:${clockEpoch}` : question.id;
 
   const [prevQuestionId, setPrevQuestionId] = useState(question.id);
   const [prevAdapterNote, setPrevAdapterNote] = useState(adapterNoteText);
@@ -338,12 +378,47 @@ export function PracticeQuestionView({
     setShowEstimateHint(false);
   }
 
-  // 仅在切题或提交态切换（如重做）时复位计时；点选/输入草稿绝不清零计时器
+  // 仅在切题、整组视图推进或提交态切换（如重做）时复位计时；切后台自动暂停，点选草稿不清零
   useEffect(() => {
-    if (!submitted) {
-      startedAtRef.current = Date.now();
+    if (submitted) return;
+    const now = Date.now();
+    startedAtRef.current = now;
+    hiddenAccumMsRef.current = 0;
+    hiddenStartRef.current =
+      typeof document !== "undefined" && document.visibilityState === "hidden"
+        ? now
+        : null;
+
+    const onVisibilityChange = () => {
+      const ts = Date.now();
+      if (document.visibilityState === "hidden") {
+        if (hiddenStartRef.current === null) hiddenStartRef.current = ts;
+      } else if (hiddenStartRef.current !== null) {
+        hiddenAccumMsRef.current += Math.max(0, ts - hiddenStartRef.current);
+        hiddenStartRef.current = null;
+      }
+    };
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", onVisibilityChange);
     }
-  }, [question.id, submitted]);
+    return () => {
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      }
+    };
+  }, [clockResetKey, submitted]);
+
+  const computeElapsedMs = useCallback(() => {
+    const now = Date.now();
+    const pendingHidden =
+      hiddenStartRef.current !== null
+        ? Math.max(0, now - hiddenStartRef.current)
+        : 0;
+    return Math.max(
+      0,
+      now - startedAtRef.current - hiddenAccumMsRef.current - pendingHidden,
+    );
+  }, []);
 
   const selectChoice = useCallback(
     (key: string) => {
@@ -386,7 +461,7 @@ export function PracticeQuestionView({
   const handleSubmitChoice = useCallback(() => {
     if (submitted || !pendingChoice) return;
     const correct = pendingChoice === question.answer;
-    const durationMs = Math.max(0, Date.now() - startedAtRef.current);
+    const durationMs = computeElapsedMs();
     submitAnswer({
       questionId: question.id,
       lessonId: question.lessonId,
@@ -398,6 +473,7 @@ export function PracticeQuestionView({
     onSubmitted?.(correct, durationMs);
   }, [
     attemptSource,
+    computeElapsedMs,
     onSubmitted,
     pendingChoice,
     question.answer,
@@ -476,7 +552,7 @@ export function PracticeQuestionView({
       cleaned,
     );
     if (analysis.value === null) return;
-    const durationMs = Math.max(0, Date.now() - startedAtRef.current);
+    const durationMs = computeElapsedMs();
     submitAnswer({
       questionId: question.id,
       lessonId: question.lessonId,
@@ -526,7 +602,7 @@ export function PracticeQuestionView({
 
   const handleGiveUpChoice = useCallback(() => {
     if (submitted) return;
-    const durationMs = Math.max(0, Date.now() - startedAtRef.current);
+    const durationMs = computeElapsedMs();
     submitAnswer({
       questionId: question.id,
       lessonId: question.lessonId,
@@ -541,6 +617,7 @@ export function PracticeQuestionView({
     onSubmitted?.(false, durationMs);
   }, [
     attemptSource,
+    computeElapsedMs,
     errorTags,
     onSubmitted,
     question.id,
@@ -573,9 +650,13 @@ export function PracticeQuestionView({
   const nextPrescription = useMemo(
     () =>
       submitted && !isCorrect
-        ? getNextPracticePrescription(courseKey, errorTags)
+        ? getNextPracticePrescription(
+            courseKey,
+            errorTags,
+            hideDefaultErrorTagLink,
+          )
         : null,
-    [courseKey, errorTags, isCorrect, submitted],
+    [courseKey, errorTags, hideDefaultErrorTagLink, isCorrect, submitted],
   );
   const defaultScheduleNote = useMemo(() => {
     if (scheduleFeedback) return scheduleFeedback;
@@ -623,24 +704,26 @@ export function PracticeQuestionView({
                 5 选项拓展
               </span>
             ) : null}
-            {question.sourcePageNumbers.map((pn) =>
-              onOpenSourcePage ? (
-                <button
-                  key={pn}
-                  type="button"
-                  onClick={() => onOpenSourcePage(pn)}
-                  className="tap-compact inline-flex min-h-6 items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
-                >
-                  <FileImage className="size-3" aria-hidden />
-                  原稿 p.{pn}
-                </button>
-              ) : null,
-            )}
+            {revealHint
+              ? question.sourcePageNumbers.map((pn) =>
+                  onOpenSourcePage ? (
+                    <button
+                      key={pn}
+                      type="button"
+                      onClick={() => onOpenSourcePage(pn)}
+                      className="tap-compact inline-flex min-h-7 items-center gap-1 rounded-[4px] border border-line px-2 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
+                    >
+                      <FileImage className="size-3" aria-hidden />
+                      原稿 p.{pn}
+                    </button>
+                  ) : null,
+                )
+              : null}
           </div>
 
           <div className="flex items-center gap-2">
             {!submitted ? (
-              <QuestionElapsedClock resetKey={question.id} />
+              <QuestionElapsedClock resetKey={clockResetKey} />
             ) : (
               <span
                 className={cn(
@@ -997,7 +1080,7 @@ export function PracticeQuestionView({
                                 aria-label={isExcluded ? `取消排除选项 ${opt.key}` : `排除选项 ${opt.key}`}
                                 title={isExcluded ? "取消排除" : "排除此项"}
                                 className={cn(
-                                  "tap-expand inline-flex size-7 shrink-0 items-center justify-center rounded-[4px] border text-2xs transition-colors",
+                                  "tap-expand inline-flex size-8 sm:size-7 shrink-0 items-center justify-center rounded-[4px] border text-2xs transition-colors",
                                   isExcluded
                                     ? "border-warning/40 bg-warning-soft text-warning"
                                     : "border-transparent text-subtle hover:border-line hover:text-ink",
@@ -1077,7 +1160,7 @@ export function PracticeQuestionView({
                   <li key={opt.key}>
                     <div
                       className={cn(
-                        "flex h-full items-start gap-2 rounded-control border p-3 transition-colors",
+                        "flex h-full items-center gap-2 rounded-control border px-3 py-1 transition-colors",
                         rowStyle,
                       )}
                     >
@@ -1093,7 +1176,7 @@ export function PracticeQuestionView({
                           }
                         }}
                         aria-pressed={isSelected}
-                        className="flex min-w-0 flex-1 items-start gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="flex min-h-11 min-w-0 flex-1 items-start gap-2.5 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         <span
                           className={cn(
@@ -1179,7 +1262,7 @@ export function PracticeQuestionView({
                             aria-label={isExcluded ? `取消排除选项 ${opt.key}` : `排除选项 ${opt.key}`}
                             title={isExcluded ? "取消排除" : "排除此项"}
                             className={cn(
-                              "tap-expand inline-flex size-7 shrink-0 items-center justify-center rounded-[4px] border text-2xs transition-colors",
+                              "tap-expand inline-flex size-8 sm:size-7 shrink-0 items-center justify-center rounded-[4px] border text-2xs transition-colors",
                               isExcluded
                                 ? "border-warning/40 bg-warning-soft text-warning"
                                 : "border-transparent text-subtle hover:border-line hover:text-ink",
@@ -1204,7 +1287,7 @@ export function PracticeQuestionView({
                   <button
                     type="button"
                     onClick={handleGiveUpChoice}
-                    className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="tap-control inline-flex min-h-11 sm:min-h-9 items-center gap-1 rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     不会，直接看解析
                   </button>
@@ -1212,7 +1295,7 @@ export function PracticeQuestionView({
                     type="button"
                     disabled={!pendingChoice}
                     onClick={handleSubmitChoice}
-                    className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="tap-control inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <Check className="size-3.5" aria-hidden />
                     提交判定
@@ -1319,7 +1402,7 @@ export function PracticeQuestionView({
                       onClick={() => toggleErrorTag(tag)}
                       aria-pressed={active}
                       className={cn(
-                        "tap-compact inline-flex min-h-7 items-center rounded-[4px] border px-2 py-0.5 text-2xs transition-colors",
+                        "tap-compact inline-flex min-h-9 sm:min-h-7 items-center rounded-[4px] border px-2.5 py-1 text-2xs transition-colors",
                         active
                           ? "border-mark bg-mark-soft font-medium text-ink"
                           : "border-line bg-surface text-muted hover:text-ink",
@@ -1343,7 +1426,7 @@ export function PracticeQuestionView({
               <button
                 type="button"
                 onClick={() => redoQuestions([question.id])}
-                className="inline-flex items-center gap-1 text-2xs text-muted hover:text-ink"
+                className="tap-expand inline-flex min-h-9 sm:min-h-7 items-center gap-1 rounded-[4px] px-2 py-1 text-2xs text-muted hover:bg-surface hover:text-ink"
               >
                 <RotateCcw className="size-3" aria-hidden />
                 重做本题（保留首答记录）

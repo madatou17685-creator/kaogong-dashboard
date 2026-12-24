@@ -513,6 +513,50 @@ export const irGroup: CheckGroup = {
       },
     },
     {
+      id: "IR-12C",
+      name: "言语理解「学方法」与「盲测练」零原题剧透、零缺空残题且每讲 ≥ 5 题",
+      run: async () => {
+        const manifest = loadCourseManifestIR("yanyu", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 yanyu IR" };
+        const bad: string[] = [];
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("yanyu", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`${meta.lessonId}: 缺少 IR`);
+            continue;
+          }
+          const practiceIds = new Set(lesson.practiceQuestions.map((q) => q.id));
+          for (const b of lesson.teachBlocks) {
+            if (b.type === "worked-example" && practiceIds.has(b.sourceQuestionId)) {
+              bad.push(`${meta.lessonId}: worked-example ${b.sourceQuestionId} 剧透盲测题`);
+            }
+          }
+          if (lesson.practiceQuestions.length < 5) {
+            bad.push(`${meta.lessonId}: 去重后盲测仅 ${lesson.practiceQuestions.length} 题 (<5)`);
+          }
+          for (const q of lesson.practiceQuestions) {
+            const stemPlain = richTextToPlain(q.stem);
+            if (/填入画横线|填入横线|横线处/u.test(stemPlain)) {
+              const blanks = stemPlain.match(/_{2,}|（\s*）|\(\s*\)/gu) ?? [];
+              const opt0 = richTextToPlain(q.options[0]?.text ?? "").trim();
+              const parts = opt0.split(/\s+/u).filter(Boolean).length;
+              const expected = opt0.length > 8 && parts === 1 ? 1 : parts;
+              if (blanks.length === 0 || blanks.length < expected) {
+                bad.push(`${meta.lessonId}#${q.id}: 横线数 ${blanks.length} < 期望 ${expected}`);
+              }
+            }
+          }
+        }
+        return {
+          ok: bad.length === 0,
+          detail:
+            bad.length === 0
+              ? `全部 ${manifest.lessons.length} 讲母题与盲测零交集、0 缺空残题且每讲 ≥ 5 题`
+              : bad.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
       id: "IR-13",
       name: "全部 7 门行测课（含 panduan 与 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
       run: async () => {

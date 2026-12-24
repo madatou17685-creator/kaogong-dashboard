@@ -383,6 +383,7 @@ export function WorkedExampleBlock({
 }) {
   const [viewMode, setViewMode] = useState<StudyStepViewMode>("all");
   const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [stepRevealEarly, setStepRevealEarly] = useState(false);
 
   const { question, steps } = block;
   const safeIdx = Math.min(activeStepIdx, Math.max(0, steps.length - 1));
@@ -724,76 +725,100 @@ export function WorkedExampleBlock({
       )}
 
       {/* ── 图解 / 标注补充图（图形推理 & 资料分析） ─────────────── */}
-      {question.analysisSupplements && question.analysisSupplements.length > 0 ? (
-        <div className="space-y-2">
-          <p className="text-2xs font-medium text-subtle">老师标注图解</p>
-          <AnalysisSupplements
-            supplements={question.analysisSupplements}
-            tutorialKey={courseKey}
-          />
-        </div>
-      ) : null}
+      {(() => {
+        const showAnswerSection =
+          viewMode === "all" || safeIdx >= steps.length - 1 || stepRevealEarly;
+        if (!showAnswerSection) {
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-dashed border-line-strong bg-surface-2/40 px-3.5 py-2.5 text-xs text-muted">
+              <span>
+                逐帧演练中（第 {safeIdx + 1} / {steps.length} 步），推演至最后一步后自动揭晓答案与选项排雷
+              </span>
+              <button
+                type="button"
+                onClick={() => setStepRevealEarly(true)}
+                className="inline-flex min-h-8 items-center rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-ink hover:border-accent/50 hover:text-accent"
+              >
+                提前揭晓答案
+              </button>
+            </div>
+          );
+        }
+        return (
+          <>
+            {question.analysisSupplements && question.analysisSupplements.length > 0 ? (
+              <div className="space-y-2">
+                <p className="text-2xs font-medium text-subtle">老师标注图解</p>
+                <AnalysisSupplements
+                  supplements={question.analysisSupplements}
+                  tutorialKey={courseKey}
+                />
+              </div>
+            ) : null}
 
-      {/* ── 答案锁定与选项排雷 ───────────────────────────────────── */}
-      <div className="rounded-control border border-line bg-surface-2/40 p-3.5 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-medium text-ink">
-            答案锁定与选项排雷
-          </span>
-          <span className="rounded-[4px] border border-positive/40 bg-positive-soft px-2 py-0.5 font-mono text-2xs font-medium text-positive">
-            正确答案 {question.answer}
-          </span>
-        </div>
+            {/* ── 答案锁定与选项排雷 ───────────────────────────────────── */}
+            <div className="rounded-control border border-line bg-surface-2/40 p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-medium text-ink">
+                  答案锁定与选项排雷
+                </span>
+                <span className="rounded-[4px] border border-positive/40 bg-positive-soft px-2 py-0.5 font-mono text-2xs font-medium text-positive">
+                  正确答案 {question.answer}
+                </span>
+              </div>
 
-        <ul className="space-y-1.5 text-xs leading-5">
-          {question.options
-            .filter((opt) => opt.note !== undefined)
-            .map((opt) => {
-              const isPos = opt.key === question.answer;
-              return (
-                <li
-                  key={opt.key}
-                  className={cn(
-                    "flex items-start gap-2 rounded-[4px] border px-2.5 py-1.5",
-                    isPos
-                      ? "border-positive/35 bg-positive-soft/45 text-ink"
-                      : "border-line bg-surface text-muted",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "font-mono text-2xs font-medium mt-0.5 shrink-0",
-                      isPos ? "text-positive" : "text-negative",
-                    )}
-                  >
-                    {opt.key}
-                    {isPos ? " ✓" : " ✗"}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    {typeof opt.note === "string" ? (
-                      opt.note
-                    ) : opt.note ? (
-                      <RichText tokens={opt.note} courseKey={courseKey} />
-                    ) : null}
-                  </span>
-                </li>
-              );
-            })}
-        </ul>
-      </div>
+              <ul className="space-y-1.5 text-xs leading-5">
+                {question.options
+                  .filter((opt) => opt.note !== undefined)
+                  .map((opt) => {
+                    const isPos = opt.key === question.answer;
+                    return (
+                      <li
+                        key={opt.key}
+                        className={cn(
+                          "flex items-start gap-2 rounded-[4px] border px-2.5 py-1.5",
+                          isPos
+                            ? "border-positive/35 bg-positive-soft/45 text-ink"
+                            : "border-line bg-surface text-muted",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "font-mono text-2xs font-medium mt-0.5 shrink-0",
+                            isPos ? "text-positive" : "text-negative",
+                          )}
+                        >
+                          {opt.key}
+                          {isPos ? " ✓" : " ✗"}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          {typeof opt.note === "string" ? (
+                            opt.note
+                          ) : opt.note ? (
+                            <RichText tokens={opt.note} courseKey={courseKey} />
+                          ) : null}
+                        </span>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
 
-      {/* ── 考场迁移收口 ─────────────────────────────────────────── */}
-      <footer className="flex items-start gap-2 border-t border-line pt-3 text-xs leading-5 text-ink">
-        <Sparkles
-          className="mt-0.5 size-3.5 shrink-0 text-accent"
-          strokeWidth={1.5}
-          aria-hidden
-        />
-        <p>
-          <span className="font-medium text-accent">考场迁移结论：</span>
-          <span>{block.takeaway}</span>
-        </p>
-      </footer>
+            {/* ── 考场迁移收口 ─────────────────────────────────────────── */}
+            <footer className="flex items-start gap-2 border-t border-line pt-3 text-xs leading-5 text-ink">
+              <Sparkles
+                className="mt-0.5 size-3.5 shrink-0 text-accent"
+                strokeWidth={1.5}
+                aria-hidden
+              />
+              <p>
+                <span className="font-medium text-accent">考场迁移结论：</span>
+                <span>{block.takeaway}</span>
+              </p>
+            </footer>
+          </>
+        );
+      })()}
     </section>
   );
 }
