@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import {
   Calculator,
   CheckCircle2,
-  FlaskConical,
   Gauge,
   RefreshCw,
   RotateCcw,
@@ -18,8 +17,7 @@ export type ZlxVisualLabKind =
   | "zlx-fraction-cards"
   | "zlx-rounding-lab"
   | "zlx-div-to-mul"
-  | "zlx-assume-assign"
-  | "zlx-saltwater-lever";
+  | "zlx-assume-assign";
 
 // ============================================================================
 // 1. 百化分 & 415 份数法闪卡速记器（2.2 小分互换 / 2.4 415）
@@ -778,204 +776,6 @@ function AssumeAssignSandbox() {
   );
 }
 
-// ============================================================================
-// 4. 盐水动态杠杆 & 现期代基期误差演示器（5.1 / 5.2 / 5.3）
-// ============================================================================
-
-function SaltwaterLeverLab() {
-  const [r1, setR1] = useState(4);
-  const [r2, setR2] = useState(24);
-  const [ratioIdx, setRatioIdx] = useState(2); // 0..4 => 1:3, 1:2, 1:1, 2:1, 3:1
-  const [showPresentTrap, setShowPresentTrap] = useState(true);
-
-  const ratios = [
-    { label: "1 ∶ 3（部分2大）", a1: 1, a2: 3 },
-    { label: "1 ∶ 2", a1: 1, a2: 2 },
-    { label: "1 ∶ 1（等量居中）", a1: 1, a2: 1 },
-    { label: "2 ∶ 1", a1: 2, a2: 1 },
-    { label: "3 ∶ 1（部分1大）", a1: 3, a2: 1 },
-  ] as const;
-
-  const chosen = ratios[ratioIdx] ?? ratios[2];
-  const rTrue = (chosen.a1 * r1 + chosen.a2 * r2) / (chosen.a1 + chosen.a2);
-  // 若误用现期量比 B1:B2 = A1(1+r1) : A2(1+r2) 去求混合 R
-  const b1 = chosen.a1 * (1 + r1 / 100);
-  const b2 = chosen.a2 * (1 + r2 / 100);
-  const rTrap = (b1 * r1 + b2 * r2) / (b1 + b2);
-  const drift = rTrap - rTrue;
-
-  // Map [-20, 40] -> SVG x [60, 540]
-  const toX = (val: number) => 60 + ((val - -20) / 60) * 480;
-  const x1 = toX(r1);
-  const x2 = toX(r2);
-  const xTrue = toX(rTrue);
-  const xTrap = toX(rTrap);
-
-  return (
-    <section
-      data-visual-lab="zlx-saltwater-lever"
-      className="space-y-3 riso-sheet p-4"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
-        <div className="flex items-center gap-2">
-          <FlaskConical className="size-4 text-mark" aria-hidden />
-          <h3 className="text-sm font-semibold text-ink">
-            互动教具 · 盐水动态杠杆 &「现期代基期」误差演示
-          </h3>
-        </div>
-        <label className="inline-flex cursor-pointer items-center gap-1.5 text-2xs text-muted">
-          <input
-            type="checkbox"
-            checked={showPresentTrap}
-            onChange={(e) => setShowPresentTrap(e.target.checked)}
-            className="accent-accent"
-          />
-          叠加误用「现期量比」偏移点
-        </label>
-      </div>
-
-      {/* 交互滑杆 */}
-      <div className="grid gap-3 sm:grid-cols-3">
-        <label className="space-y-1 text-xs">
-          <span className="flex justify-between text-muted">
-            <span>部分 1 增速 R₁</span>
-            <strong className="font-mono num text-ink">{r1}%</strong>
-          </span>
-          <input
-            type="range"
-            min={-20}
-            max={40}
-            step={1}
-            value={r1}
-            onChange={(e) => setR1(Number(e.target.value))}
-            className="w-full accent-accent"
-          />
-        </label>
-
-        <label className="space-y-1 text-xs">
-          <span className="flex justify-between text-muted">
-            <span>部分 2 增速 R₂</span>
-            <strong className="font-mono num text-ink">{r2}%</strong>
-          </span>
-          <input
-            type="range"
-            min={-20}
-            max={40}
-            step={1}
-            value={r2}
-            onChange={(e) => setR2(Number(e.target.value))}
-            className="w-full accent-accent"
-          />
-        </label>
-
-        <div className="space-y-1 text-xs">
-          <span className="block text-muted">基期量之比 A₁ ∶ A₂</span>
-          <div className="flex flex-wrap gap-1">
-            {ratios.map((rt, idx) => (
-              <button
-                key={rt.label}
-                type="button"
-                onClick={() => setRatioIdx(idx)}
-                className={cn(
-                  "rounded border px-1.5 py-0.5 font-mono text-2xs transition-colors",
-                  ratioIdx === idx
-                    ? "border-accent bg-accent-soft font-semibold text-accent"
-                    : "border-line bg-surface-2 text-muted hover:text-ink",
-                )}
-              >
-                {rt.a1}:{rt.a2}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 动态 SVG 线段杠杆 */}
-      <div className="overflow-x-auto rounded-control border border-line bg-surface-2/40 p-2">
-        <svg
-          viewBox="0 0 600 132"
-          className="mx-auto w-full max-w-[600px]"
-          role="img"
-          aria-label="盐水混合增长率动态线段杠杆"
-        >
-          {/* 刻度背景轴 -20%..40% */}
-          <line x1="60" y1="68" x2="540" y2="68" stroke="var(--line-sheet)" strokeWidth="2" />
-          {[-20, -10, 0, 10, 20, 30, 40].map((tick) => {
-            const tx = toX(tick);
-            return (
-              <g key={tick}>
-                <line x1={tx} y1="63" x2={tx} y2="73" stroke="var(--subtle)" strokeWidth="1.2" />
-                <text x={tx} y="88" textAnchor="middle" fontSize="10" fill="var(--muted)">
-                  {tick}%
-                </text>
-              </g>
-            );
-          })}
-
-          {/* 活跃线段 R1 -> R2 */}
-          <line x1={x1} y1="68" x2={x2} y2="68" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />
-
-          {/* R1 点 */}
-          <circle cx={x1} cy="68" r="6" fill="var(--accent)" stroke="var(--surface)" strokeWidth="1.5" />
-          <text x={x1} y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent)">
-            R₁={r1}% (A₁={chosen.a1})
-          </text>
-
-          {/* R2 点 */}
-          <circle cx={x2} cy="68" r="6" fill="var(--positive)" stroke="var(--surface)" strokeWidth="1.5" />
-          <text x={x2} y="30" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--positive)">
-            R₂={r2}% (A₂={chosen.a2})
-          </text>
-
-          {/* 真实整体 R 支点 */}
-          <polygon
-            points={`${xTrue},74 ${xTrue - 7},87 ${xTrue + 7},87`}
-            fill="var(--warning)"
-          />
-          <circle cx={xTrue} cy="68" r="6.5" fill="var(--warning)" stroke="var(--surface)" strokeWidth="1.5" />
-          <text x={xTrue} y="108" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--warning)">
-            真实 R = {rTrue.toFixed(1)}%
-          </text>
-
-          {/* 误用现期量比偏移点 */}
-          {showPresentTrap && Math.abs(drift) >= 0.05 ? (
-            <g>
-              <line
-                x1={xTrap}
-                y1="52"
-                x2={xTrap}
-                y2="82"
-                stroke="var(--negative)"
-                strokeWidth="2"
-                strokeDasharray="3 2"
-              />
-              <circle cx={xTrap} cy="68" r="4.5" fill="var(--negative)" />
-              <text x={xTrap} y="124" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--negative)">
-                现期代基期误算 {rTrap.toFixed(1)}%（偏 {drift > 0 ? `+${drift.toFixed(2)}` : drift.toFixed(2)}pp）
-              </text>
-            </g>
-          ) : null}
-        </svg>
-      </div>
-
-      <div className="grid gap-2 text-xs sm:grid-cols-2">
-        <div className="rounded-control border border-line bg-surface-2/50 px-3 py-2">
-          <span className="text-subtle">反比核验：</span>
-          <span className="font-mono text-ink">
-            d₁ = {Math.abs(rTrue - r1).toFixed(1)}% ｜ d₂ = {Math.abs(r2 - rTrue).toFixed(1)}% ⇒ d₂∶d₁ ={" "}
-            {chosen.a1}∶{chosen.a2} = A₁∶A₂
-          </span>
-        </div>
-        <div className="rounded-control border border-line bg-surface-2/50 px-3 py-2 text-muted">
-          {Math.abs(drift) < 0.3
-            ? "当前增速差较小，用现期量代基期量误差不到 0.3 个百分点（安全）。"
-            : `增速差达 ${Math.abs(r2 - r1)}pp：现期代基期会向增速高的一侧漂移 ${Math.abs(drift).toFixed(2)}pp，近选项务必修正！`}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function ZiliaofenxiVisualLab({ labKind }: { labKind: ZlxVisualLabKind }) {
   switch (labKind) {
     case "zlx-fraction-cards":
@@ -986,7 +786,5 @@ export function ZiliaofenxiVisualLab({ labKind }: { labKind: ZlxVisualLabKind })
       return <DivToMulSandbox />;
     case "zlx-assume-assign":
       return <AssumeAssignSandbox />;
-    case "zlx-saltwater-lever":
-      return <SaltwaterLeverLab />;
   }
 }

@@ -69,6 +69,81 @@ const DynamicShuliangVisualLab = dynamic(
   },
 );
 
+const DynamicShuliangGeoModelsLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/shuliang-geo-models-lab").then(
+      (mod) => mod.ShuliangGeoModelsLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载平面几何拖拽画板…
+      </div>
+    ),
+  },
+);
+
+const DynamicShuliangTravelSandboxLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/shuliang-travel-sandbox-lab").then(
+      (mod) => mod.ShuliangTravelSandboxLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载行程 6 模型沙盒…
+      </div>
+    ),
+  },
+);
+
+const DynamicShuliangCrossLeverLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/shuliang-cross-lever-lab").then(
+      (mod) => mod.ShuliangCrossLeverLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载十字交叉动态杠杆…
+      </div>
+    ),
+  },
+);
+
+const DynamicZlxSaltwaterLeverLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-saltwater-lever-lab").then(
+      (mod) => mod.ZiliaofenxiSaltwaterLeverLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载盐水动态杠杆…
+      </div>
+    ),
+  },
+);
+
+const DynamicKetuiCircuitContourLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ketui-circuit-contour-lab").then(
+      (mod) => mod.KetuiCircuitContourLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载电路与等高线教具…
+      </div>
+    ),
+  },
+);
+
 const DynamicYanyuVisualLab = dynamic(
   () =>
     import("@/components/tutorial/blocks/yanyu-visual-lab").then(
@@ -164,13 +239,17 @@ function isZlxVisualLabKind(kind: VisualLabKind): kind is ZlxVisualLabKind {
     kind === "zlx-fraction-cards" ||
     kind === "zlx-rounding-lab" ||
     kind === "zlx-div-to-mul" ||
-    kind === "zlx-assume-assign" ||
-    kind === "zlx-saltwater-lever"
+    kind === "zlx-assume-assign"
   );
 }
 
 function isShuliangVisualLabKind(kind: VisualLabKind): kind is ShuliangVisualLabKind {
-  return kind.startsWith("sl-");
+  return (
+    kind === "sl-perm-models" ||
+    kind === "sl-indef-solver" ||
+    kind === "sl-venn-builder" ||
+    kind === "sl-prob-simulator"
+  );
 }
 
 function isYanyuVisualLabKind(kind: VisualLabKind): kind is YanyuVisualLabKind {
@@ -182,7 +261,7 @@ function isPanduanVisualLabKind(kind: VisualLabKind): kind is PanduanVisualLabKi
 }
 
 function isKetuiVisualLabKind(kind: VisualLabKind): kind is KetuiVisualLabKind {
-  return kind.startsWith("kt-");
+  return kind === "kt-physics-lab";
 }
 
 function isSpatial3DLabKind(kind: VisualLabKind): kind is TuxingSpatial3DLabKind {
@@ -218,6 +297,21 @@ export function VisualLabBlock({
   }
   if (labKind === "st-sequence-lab") {
     return <DynamicShutuiSequenceLab />;
+  }
+  if (labKind === "sl-geo-models") {
+    return <DynamicShuliangGeoModelsLab />;
+  }
+  if (labKind === "sl-travel-sandbox") {
+    return <DynamicShuliangTravelSandboxLab />;
+  }
+  if (labKind === "sl-cross-lever") {
+    return <DynamicShuliangCrossLeverLab />;
+  }
+  if (labKind === "zlx-saltwater-lever") {
+    return <DynamicZlxSaltwaterLeverLab />;
+  }
+  if (labKind === "kt-circuit-contour") {
+    return <DynamicKetuiCircuitContourLab />;
   }
   if (isZlxVisualLabKind(labKind)) {
     return <DynamicZiliaofenxiVisualLab labKind={labKind} />;

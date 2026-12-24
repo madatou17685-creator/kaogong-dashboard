@@ -1,4 +1,4 @@
-/* Mafs 局部 Risograph 双主题变量映射（仅随 ketui-visual-lab 动态分片加载） */
+/* Mafs 共享 Risograph 双主题变量映射（仅随使用 Mafs 的动态教具分片加载；严禁引入 mafs/font.css 或外部字体） */
 .kg-mafs-host {
   --mafs-bg: var(--surface-2);
   --mafs-fg: var(--ink);
