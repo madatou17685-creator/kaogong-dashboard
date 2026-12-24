@@ -47,6 +47,11 @@ function emptyQuestionState(
     dueAt: null,
     streak: 0,
     firstAttemptUntraceable: false,
+    lapses: 0,
+    leech: false,
+    fsrsStabilityDays: null,
+    fsrsDifficulty: null,
+    fsrsState: null,
     attemptCount: 0,
     firstAttemptCorrect: null,
     latestAttemptCorrect: null,
@@ -331,7 +336,29 @@ export function LearningSessionProvider({
             typeof data.dueAt === "number" || data.dueAt === null
               ? data.dueAt
               : undefined;
-          if (streak !== undefined || dueAt !== undefined) {
+          const lapses =
+            typeof data.lapses === "number" ? data.lapses : undefined;
+          const leech =
+            typeof data.leech === "boolean" ? data.leech : undefined;
+          const fsrsStabilityDays =
+            typeof data.stabilityDays === "number" || data.stabilityDays === null
+              ? data.stabilityDays
+              : undefined;
+          const fsrsDifficulty =
+            typeof data.difficulty === "number" || data.difficulty === null
+              ? data.difficulty
+              : undefined;
+          const fsrsState =
+            typeof data.fsrsState === "number" || data.fsrsState === null
+              ? data.fsrsState
+              : undefined;
+          if (
+            streak !== undefined ||
+            dueAt !== undefined ||
+            lapses !== undefined ||
+            leech !== undefined ||
+            fsrsStabilityDays !== undefined
+          ) {
             setSnapshot((prev) => {
               const cur = prev.questions[input.questionId];
               if (!cur) return prev;
@@ -343,6 +370,13 @@ export function LearningSessionProvider({
                     ...cur,
                     ...(streak !== undefined ? { streak } : {}),
                     ...(dueAt !== undefined ? { dueAt } : {}),
+                    ...(lapses !== undefined ? { lapses } : {}),
+                    ...(leech !== undefined ? { leech } : {}),
+                    ...(fsrsStabilityDays !== undefined
+                      ? { fsrsStabilityDays }
+                      : {}),
+                    ...(fsrsDifficulty !== undefined ? { fsrsDifficulty } : {}),
+                    ...(fsrsState !== undefined ? { fsrsState } : {}),
                   },
                 },
               };
@@ -435,13 +469,69 @@ export function LearningSessionProvider({
           },
         };
       });
-      void postLearning({
-        action: "error-tags",
-        courseKey,
-        questionId,
-        tags,
-        at,
-      });
+      void postLearning(
+        {
+          action: "error-tags",
+          courseKey,
+          questionId,
+          tags,
+          at,
+        },
+        (data) => {
+          const sched =
+            data.schedule &&
+            typeof data.schedule === "object" &&
+            !Array.isArray(data.schedule)
+              ? (data.schedule as Record<string, unknown>)
+              : null;
+          if (!sched) return;
+          const streak =
+            typeof sched.streak === "number" ? sched.streak : undefined;
+          const dueAt =
+            typeof sched.dueAt === "number" || sched.dueAt === null
+              ? sched.dueAt
+              : undefined;
+          const lapses =
+            typeof sched.lapses === "number" ? sched.lapses : undefined;
+          const leech =
+            typeof sched.leech === "boolean" ? sched.leech : undefined;
+          const fsrsStabilityDays =
+            typeof sched.stabilityDays === "number" ||
+            sched.stabilityDays === null
+              ? sched.stabilityDays
+              : undefined;
+          const fsrsDifficulty =
+            typeof sched.difficulty === "number" || sched.difficulty === null
+              ? sched.difficulty
+              : undefined;
+          const fsrsState =
+            typeof sched.fsrsState === "number" || sched.fsrsState === null
+              ? sched.fsrsState
+              : undefined;
+          setSnapshot((prev) => {
+            const cur = prev.questions[questionId];
+            if (!cur) return prev;
+            return {
+              ...prev,
+              questions: {
+                ...prev.questions,
+                [questionId]: {
+                  ...cur,
+                  ...(streak !== undefined ? { streak } : {}),
+                  ...(dueAt !== undefined ? { dueAt } : {}),
+                  ...(lapses !== undefined ? { lapses } : {}),
+                  ...(leech !== undefined ? { leech } : {}),
+                  ...(fsrsStabilityDays !== undefined
+                    ? { fsrsStabilityDays }
+                    : {}),
+                  ...(fsrsDifficulty !== undefined ? { fsrsDifficulty } : {}),
+                  ...(fsrsState !== undefined ? { fsrsState } : {}),
+                },
+              },
+            };
+          });
+        },
+      );
     },
     [courseKey, postLearning],
   );

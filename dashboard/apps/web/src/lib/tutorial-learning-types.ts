@@ -10,6 +10,7 @@ export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const TUTORIAL_ERROR_TAGS = [
   "不会",
+  "蒙对",
   "方法不熟",
   "审题",
   "推理方向",
@@ -45,16 +46,17 @@ export function getErrorTagsForCourse(
       "估算精度",
       "方法选慢",
       "综合分析漏判",
+      "蒙对",
       "粗心",
     ];
   }
   if (courseKey === "tuxing") {
-    return ["不会", "大类定偏", "细化漏看", "数错/漏数", "空间想象", "粗心"];
+    return ["不会", "蒙对", "大类定偏", "细化漏看", "数错/漏数", "空间想象", "粗心"];
   }
   if (LOGIC_VERBAL_COURSES.has(courseKey)) {
-    return ["不会", "方法不熟", "审题", "推理方向", "力度/辨析", "粗心"];
+    return ["不会", "蒙对", "方法不熟", "审题", "推理方向", "力度/辨析", "粗心"];
   }
-  return ["不会", "方法不熟", "审题", "计算", "粗心"];
+  return ["不会", "蒙对", "方法不熟", "审题", "计算", "粗心"];
 }
 
 export interface TutorialAnswer {

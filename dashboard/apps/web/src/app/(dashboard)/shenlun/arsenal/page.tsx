@@ -6,13 +6,16 @@ import {
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   listShenlunErrorArchive,
+  loadActiveBlueprint,
 } from "@kg/db";
 import type { ArsenalCategory } from "@kg/tutorial/shenlun-arsenal";
 import {
   ShenlunArsenalView,
   type PersonalSrsReviewItem,
 } from "@/components/shenlun/arsenal/shenlun-arsenal-view";
+import { withReader } from "@/lib/db";
 import { withLearningReader } from "@/lib/learning-db";
+import type { ArsenalSrsEntry } from "@/lib/shenlun-arsenal-srs";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import {
@@ -179,13 +182,17 @@ export default async function ShenlunArsenalRoute({
     });
   }
 
+  let examDate: string | null = null;
+  try {
+    examDate = withReader((db) => loadActiveBlueprint(db).examDate ?? null);
+  } catch {
+    examDate = null;
+  }
+
   const rawSrs = overview.prefs.arsenal_srs;
   const initialSrsMap =
     rawSrs && typeof rawSrs === "object" && !Array.isArray(rawSrs)
-      ? (rawSrs as Record<
-          string,
-          { dueAt: number; intervalDays: number; level: number }
-        >)
+      ? (rawSrs as Record<string, ArsenalSrsEntry>)
       : {};
 
   return (
@@ -198,6 +205,7 @@ export default async function ShenlunArsenalRoute({
       initialCategory={initialCategory}
       initialMode={initialMode}
       initialFocusId={initialFocusId}
+      examDate={examDate}
     />
   );
 }

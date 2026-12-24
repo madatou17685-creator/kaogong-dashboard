@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import {
   AlertCircle,
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Bookmark,
@@ -72,6 +73,7 @@ export function NotebookWorkbench({
   const [tab, setTab] = useState<NotebookTab>(initialTab);
   const [courseFilter, setCourseFilter] = useState<string>(initialCourse);
   const [tagFilter, setTagFilter] = useState<string>("");
+  const [onlyLeech, setOnlyLeech] = useState<boolean>(false);
 
   const [wrongItems, setWrongItems] = useState<NotebookQuestionEntry[]>(
     data.wrongQuestions,
@@ -101,9 +103,17 @@ export function NotebookWorkbench({
       : (data.cheatsheetCourses[0]?.courseKey ?? "ziliaofenxi"),
   );
 
+  const leechCount = useMemo(
+    () => wrongItems.filter((item) => item.leech).length,
+    [wrongItems],
+  );
+
   const filteredWrong = useMemo(() => {
     return wrongItems.filter((item) => {
       if (courseFilter !== "all" && item.courseKey !== courseFilter) {
+        return false;
+      }
+      if (onlyLeech && !item.leech) {
         return false;
       }
       if (
@@ -114,7 +124,7 @@ export function NotebookWorkbench({
       }
       return true;
     });
-  }, [courseFilter, tagFilter, wrongItems]);
+  }, [courseFilter, onlyLeech, tagFilter, wrongItems]);
 
   const filteredFavorites = useMemo(() => {
     return favoriteItems.filter(
@@ -352,19 +362,37 @@ export function NotebookWorkbench({
             </select>
 
             {tab === "wrong" ? (
-              <select
-                aria-label="按错因标签筛选"
-                value={tagFilter}
-                onChange={(e) => setTagFilter(e.target.value)}
-                className="h-9 rounded-control border-[1.5px] border-line-strong bg-surface px-2.5 text-xs text-ink"
-              >
-                <option value="">全部错因标签</option>
-                {TUTORIAL_ERROR_TAGS.map((tag) => (
-                  <option key={tag} value={tag}>
-                    {tag}
-                  </option>
-                ))}
-              </select>
+              <>
+                <select
+                  aria-label="按错因标签筛选"
+                  value={tagFilter}
+                  onChange={(e) => setTagFilter(e.target.value)}
+                  className="h-9 rounded-control border-[1.5px] border-line-strong bg-surface px-2.5 text-xs text-ink"
+                >
+                  <option value="">全部错因标签</option>
+                  {TUTORIAL_ERROR_TAGS.map((tag) => (
+                    <option key={tag} value={tag}>
+                      {tag}
+                    </option>
+                  ))}
+                </select>
+                {leechCount > 0 ? (
+                  <button
+                    type="button"
+                    aria-pressed={onlyLeech}
+                    onClick={() => setOnlyLeech((v) => !v)}
+                    className={cn(
+                      "tap-control inline-flex h-9 items-center gap-1 rounded-control border-[1.5px] px-2.5 text-xs font-semibold num transition-colors",
+                      onlyLeech
+                        ? "border-negative bg-negative-soft text-negative"
+                        : "border-line-strong bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    <AlertTriangle className="size-3.5" aria-hidden />
+                    仅顽固错题 ({leechCount})
+                  </button>
+                ) : null}
+              </>
             ) : null}
           </div>
         ) : null}
@@ -411,12 +439,18 @@ export function NotebookWorkbench({
                         ) : null}
                         <span
                           className={cn(
-                            "rounded-[4px] border px-1.5 py-0.5 font-mono",
+                            "rounded-[4px] border px-1.5 py-0.5 font-mono num",
                             badge.tone,
                           )}
                         >
                           {badge.label}
                         </span>
+                        {item.leech ? (
+                          <span className="inline-flex items-center gap-1 rounded-[4px] border border-negative/50 bg-negative-soft px-1.5 py-0.5 font-bold text-negative num">
+                            <AlertTriangle className="size-3" aria-hidden />
+                            顽固错题 · 错 {item.lapses} 次
+                          </span>
+                        ) : null}
                         {item.errorTags.map((t) => (
                           <span
                             key={t}
@@ -430,15 +464,18 @@ export function NotebookWorkbench({
                         {item.stemPreview}
                       </p>
                       <p className="font-mono text-2xs num text-subtle">
-                        尝试 {item.attemptCount} 次 · 连续答对 {item.streak} 次 ·{" "}
-                        {item.sourceLabel}
+                        尝试 {item.attemptCount} 次 · 连续答对 {item.streak} 次
+                        {item.fsrsStabilityDays !== null
+                          ? ` · 稳定度 ${item.fsrsStabilityDays} 天`
+                          : ""}{" "}
+                        · {item.sourceLabel}
                         {item.latestAttemptAt
                           ? ` · 最近作答 ${formatDateTime(item.latestAttemptAt)}`
                           : ""}
                       </p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => void handleToggleFavorite(item)}
@@ -455,10 +492,21 @@ export function NotebookWorkbench({
                         />
                       </button>
                       <Link
+                        href={item.methodHref}
+                        className={cn(
+                          "tap-control inline-flex items-center gap-1 rounded-control border px-2.5 py-1 text-xs font-medium",
+                          item.leech
+                            ? "border-negative/50 bg-negative-soft text-negative hover:opacity-90"
+                            : "border-line bg-surface text-muted hover:text-ink",
+                        )}
+                      >
+                        回原课学方法
+                      </Link>
+                      <Link
                         href={item.href}
                         className="tap-control inline-flex items-center gap-1 rounded-control border border-accent/40 bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent hover:bg-accent/15"
                       >
-                        回原课查看
+                        原题复看
                         <ArrowRight className="size-3" aria-hidden />
                       </Link>
                     </div>

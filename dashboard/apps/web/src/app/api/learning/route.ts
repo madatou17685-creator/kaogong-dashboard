@@ -1,4 +1,5 @@
 import {
+  LEARNING_SCHEMA_VERSION,
   emptyCourseLearningSnapshot,
   exportAllLearningData,
   getAllCourseSummaries,
@@ -97,6 +98,7 @@ export async function GET(request: Request): Promise<Response> {
         (db) => exportAllLearningData(db),
         {
           schemaVersion: 3,
+          dbSchemaVersion: LEARNING_SCHEMA_VERSION,
           exportedAt: new Date().toISOString(),
           courseMeta: [],
           lessonProgress: [],

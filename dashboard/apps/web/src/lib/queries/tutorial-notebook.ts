@@ -30,6 +30,9 @@ export interface NotebookQuestionEntry {
   isDue: boolean;
   dueAt: number | null;
   streak: number;
+  lapses: number;
+  leech: boolean;
+  fsrsStabilityDays: number | null;
   favorite: boolean;
   errorTags: LearningErrorTag[];
   attemptCount: number;
@@ -37,6 +40,7 @@ export interface NotebookQuestionEntry {
   latestAttemptCorrect: boolean | null;
   latestAttemptAt: number | null;
   href: string;
+  methodHref: string;
 }
 
 export interface NotebookNoteEntry {
@@ -178,6 +182,9 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
       isDue: item.isDue,
       dueAt: item.dueAt,
       streak: item.streak,
+      lapses: item.lapses,
+      leech: item.leech,
+      fsrsStabilityDays: item.fsrsStabilityDays,
       favorite: item.favorite,
       errorTags: item.errorTags,
       attemptCount: item.attemptCount,
@@ -187,6 +194,7 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
       href: lessonId
         ? `${m.basePath}/${lessonId}?tab=practice`
         : m.basePath,
+      methodHref: lessonId ? `${m.basePath}/${lessonId}` : m.basePath,
     };
   };
 

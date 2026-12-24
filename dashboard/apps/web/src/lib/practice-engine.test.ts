@@ -5,6 +5,7 @@ import { DASHBOARD_ROOT } from "@kg/tutorial";
 import {
   COURSE_RECOGNITION_CATEGORIES,
   buildRecognitionOptionsForCandidate,
+  interleavePracticeCandidates,
   resolveRecognitionCategory,
   selectPracticeQueue,
   type PracticeCandidate,
@@ -286,4 +287,88 @@ test("practice-engine: 图形推理秒判平面题不混入空间干扰项且功
     .map((o) => o.categoryKey)
     .filter((k) => k.startsWith("tx-space-"));
   assert.equal(spaceKeys.length, 3, "空间题应包含全部 3 个空间子类互当干扰项");
+});
+
+test("practice-engine: due 与 error-tag 队列按课节/材料组/模型打散且保留到期优先", () => {
+  const mkDue = (
+    id: string,
+    lessonId: string,
+    isDue: boolean,
+    dueAt: number,
+    options?: { materialId?: string; leech?: boolean; categoryKey?: string },
+  ): PracticeCandidate => {
+    const c = makeStubCandidate({
+      id,
+      courseKey: "ziliaofenxi",
+      lessonId,
+      isDue,
+      dueAt,
+      errorTags: ["计算"],
+    });
+    if (options?.leech && c.progress) c.progress.leech = true;
+    if (options?.categoryKey) {
+      c.question.recognitionCategoryKey = options.categoryKey;
+    }
+    if (options?.materialId) {
+      c.question.materialGroup = {
+        id: options.materialId,
+        title: `材料 ${options.materialId}`,
+        stem: "共享材料",
+        questionIndex: 1,
+        totalInGroup: 2,
+      };
+    }
+    return c;
+  };
+
+  const raw = [
+    mkDue("a1", "zlx-c3-p1", true, 100, { materialId: "m1", categoryKey: "zlx-ab" }),
+    mkDue("a2", "zlx-c3-p1", true, 110, { materialId: "m1", categoryKey: "zlx-ab" }),
+    mkDue("b1", "zlx-c4-p1", true, 120, { categoryKey: "zlx-prop" }),
+    mkDue("c1", "zlx-c5-p1", true, 130, { categoryKey: "zlx-salt" }),
+    mkDue("s1", "zlx-c4-p1", false, 5000, { categoryKey: "zlx-prop" }),
+  ];
+
+  const interleaved = interleavePracticeCandidates(raw.slice(0, 4));
+  for (let i = 1; i < interleaved.length; i++) {
+    assert.notEqual(
+      interleaved[i]!.question.lessonId,
+      interleaved[i - 1]!.question.lessonId,
+      "有其他课节可选时相邻两题不得撞同一课节",
+    );
+  }
+
+  const dueQueue = selectPracticeQueue(raw, {
+    mode: "due",
+    courseKey: "ziliaofenxi",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: true,
+    favoritesOnly: false,
+    size: 10,
+    seed: 1,
+  });
+  // 到期题始终排在未到期题之前
+  assert.equal(dueQueue[dueQueue.length - 1]?.question.id, "s1");
+  // 前两题不得连续来自 zlx-c3-p1
+  assert.notEqual(
+    dueQueue[0]?.question.lessonId,
+    dueQueue[1]?.question.lessonId,
+  );
+  // 顽固错题（Leech）在同桶内优先
+  const withLeech = [...raw];
+  withLeech[3]!.progress!.leech = true;
+  const leechQueue = selectPracticeQueue(withLeech, {
+    mode: "due",
+    courseKey: "ziliaofenxi",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 1,
+  });
+  assert.equal(leechQueue[0]?.question.id, "c1");
 });

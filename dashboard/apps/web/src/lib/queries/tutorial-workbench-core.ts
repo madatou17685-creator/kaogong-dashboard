@@ -184,6 +184,7 @@ export function emptyCourseSummary(courseKey: string): CourseLearningSummary {
     latestCorrect: 0,
     dueReviews: 0,
     scheduledReviews: 0,
+    leechCount: 0,
     favoritesCount: 0,
     notesCount: 0,
     bookmarksCount: 0,

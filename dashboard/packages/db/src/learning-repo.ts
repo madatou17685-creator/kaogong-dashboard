@@ -34,6 +34,7 @@ export {
   type NotebookSnapshot,
   type PracticeLedgerSnapshot,
   type PracticeQuestionLedgerItem,
+  type QuestionAttemptScheduleResult,
   type SuansuanRunRecord,
   type SuansuanSummary,
 } from "./learning-types.ts";
@@ -51,6 +52,7 @@ export {
   saveUserNote,
   setLessonStatus,
   setQuestionErrorTags,
+  setQuestionErrorTagsWithSchedule,
   toggleLessonBookmark,
   toggleQuestionFavorite,
 } from "./learning-writes.ts";

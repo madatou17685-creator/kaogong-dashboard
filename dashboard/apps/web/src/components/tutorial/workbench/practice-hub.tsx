@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookMarked } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, BookMarked } from "lucide-react";
 import type {
   AttemptSource,
   LearningDrillRunRecord,
@@ -399,9 +399,74 @@ export function PracticeHub({
             const nextStreak = typeof res.streak === "number" ? res.streak : 0;
             const nextDueAt =
               typeof res.dueAt === "number" ? res.dueAt : null;
+            const nextLapses =
+              typeof res.lapses === "number" ? res.lapses : undefined;
+            const nextLeech =
+              typeof res.leech === "boolean" ? res.leech : undefined;
+            const nextStabilityDays =
+              typeof res.stabilityDays === "number" ||
+              res.stabilityDays === null
+                ? res.stabilityDays
+                : undefined;
+            const nextDifficulty =
+              typeof res.difficulty === "number" || res.difficulty === null
+                ? res.difficulty
+                : undefined;
+            const nextFsrsState =
+              typeof res.fsrsState === "number" || res.fsrsState === null
+                ? res.fsrsState
+                : undefined;
+            const nextRating =
+              typeof res.rating === "string" ? res.rating : undefined;
+            const nextIntervalDays =
+              typeof res.intervalDays === "number" || res.intervalDays === null
+                ? res.intervalDays
+                : undefined;
+            const nextGraduated =
+              typeof res.graduated === "boolean" ? res.graduated : undefined;
+            const nextExamClamped =
+              typeof res.examClamped === "boolean"
+                ? res.examClamped
+                : undefined;
+
+            setQuestionStates((prev) => {
+              const cur =
+                prev[questionId] ?? createEmptyQuestionState(currentItem);
+              return {
+                ...prev,
+                [questionId]: {
+                  ...cur,
+                  streak: nextStreak,
+                  dueAt: nextDueAt,
+                  ...(nextLapses !== undefined ? { lapses: nextLapses } : {}),
+                  ...(nextLeech !== undefined ? { leech: nextLeech } : {}),
+                  ...(nextStabilityDays !== undefined
+                    ? { fsrsStabilityDays: nextStabilityDays }
+                    : {}),
+                  ...(nextDifficulty !== undefined
+                    ? { fsrsDifficulty: nextDifficulty }
+                    : {}),
+                  ...(nextFsrsState !== undefined
+                    ? { fsrsState: nextFsrsState }
+                    : {}),
+                },
+              };
+            });
+
             setScheduleNotes((prev) => ({
               ...prev,
-              [questionId]: formatScheduleText(nextStreak, nextDueAt, correct),
+              [questionId]: formatScheduleText({
+                streak: nextStreak,
+                dueAt: nextDueAt,
+                correct,
+                rating: nextRating,
+                intervalDays: nextIntervalDays,
+                stabilityDays: nextStabilityDays,
+                leech: nextLeech,
+                lapses: nextLapses,
+                examClamped: nextExamClamped,
+                graduated: nextGraduated,
+              }),
             }));
           },
         );
@@ -455,12 +520,91 @@ export function PracticeHub({
             },
           };
         });
-        void postLearning({
-          action: "error-tags",
-          courseKey: currentItem.question.courseKey,
-          questionId,
-          tags,
-        });
+        void postLearning(
+          {
+            action: "error-tags",
+            courseKey: currentItem.question.courseKey,
+            questionId,
+            tags,
+          },
+          (res) => {
+            const sched =
+              res.schedule &&
+              typeof res.schedule === "object" &&
+              !Array.isArray(res.schedule)
+                ? (res.schedule as Record<string, unknown>)
+                : null;
+            if (!sched) return;
+            const nextStreak =
+              typeof sched.streak === "number" ? sched.streak : 0;
+            const nextDueAt =
+              typeof sched.dueAt === "number" ? sched.dueAt : null;
+            const nextLapses =
+              typeof sched.lapses === "number" ? sched.lapses : undefined;
+            const nextLeech =
+              typeof sched.leech === "boolean" ? sched.leech : undefined;
+            const nextStabilityDays =
+              typeof sched.stabilityDays === "number" ||
+              sched.stabilityDays === null
+                ? sched.stabilityDays
+                : undefined;
+            const nextDifficulty =
+              typeof sched.difficulty === "number" || sched.difficulty === null
+                ? sched.difficulty
+                : undefined;
+            const nextFsrsState =
+              typeof sched.fsrsState === "number" || sched.fsrsState === null
+                ? sched.fsrsState
+                : undefined;
+            const nextIntervalDays =
+              typeof sched.intervalDays === "number" ||
+              sched.intervalDays === null
+                ? sched.intervalDays
+                : undefined;
+            const nextExamClamped =
+              typeof sched.examClamped === "boolean"
+                ? sched.examClamped
+                : undefined;
+
+            setQuestionStates((prev) => {
+              const cur =
+                prev[questionId] ?? createEmptyQuestionState(currentItem);
+              return {
+                ...prev,
+                [questionId]: {
+                  ...cur,
+                  streak: nextStreak,
+                  dueAt: nextDueAt,
+                  ...(nextLapses !== undefined ? { lapses: nextLapses } : {}),
+                  ...(nextLeech !== undefined ? { leech: nextLeech } : {}),
+                  ...(nextStabilityDays !== undefined
+                    ? { fsrsStabilityDays: nextStabilityDays }
+                    : {}),
+                  ...(nextDifficulty !== undefined
+                    ? { fsrsDifficulty: nextDifficulty }
+                    : {}),
+                  ...(nextFsrsState !== undefined
+                    ? { fsrsState: nextFsrsState }
+                    : {}),
+                },
+              };
+            });
+            setScheduleNotes((prev) => ({
+              ...prev,
+              [questionId]: formatScheduleText({
+                streak: nextStreak,
+                dueAt: nextDueAt,
+                correct: true,
+                rating: "hard",
+                intervalDays: nextIntervalDays,
+                stabilityDays: nextStabilityDays,
+                leech: nextLeech,
+                lapses: nextLapses,
+                examClamped: nextExamClamped,
+              }),
+            }));
+          },
+        );
       },
       toggleFavorite: (questionId, lessonId) => {
         setQuestionStates((prev) => {
@@ -539,6 +683,9 @@ export function PracticeHub({
             全 {homeData.courses.length} 门行测通用原地刷题 · 题库共{" "}
             {homeData.totalQuestions} 题 · 今日到期 {homeData.totalDue} 题 · 已排期{" "}
             {homeData.totalScheduled} 题
+            {homeData.totalLeeches > 0
+              ? ` · 顽固错题 ${homeData.totalLeeches} 题`
+              : ""}
           </span>
         }
         actions={
@@ -638,15 +785,24 @@ export function PracticeHub({
                       }
                     : null;
                 const active = idx === cursor;
+                const isLeechDot = Boolean(
+                  questionStates[item.question.id]?.leech ||
+                    item.progress?.leech,
+                );
                 return (
                   <button
                     key={item.question.id}
                     type="button"
                     onClick={() => setCursor(idx)}
-                    aria-label={`跳到第 ${idx + 1} 题`}
+                    aria-label={
+                      isLeechDot
+                        ? `跳到第 ${idx + 1} 题（顽固错题）`
+                        : `跳到第 ${idx + 1} 题`
+                    }
+                    title={isLeechDot ? "顽固错题" : undefined}
                     aria-current={active ? "step" : undefined}
                     className={cn(
-                      "tap-expand grid size-8 place-items-center rounded-control border-[1.5px] font-mono text-2xs font-bold num transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "tap-expand relative grid size-8 place-items-center rounded-control border-[1.5px] font-mono text-2xs font-bold num transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                       active
                         ? "border-line-strong bg-riso-butter text-riso-ink shadow-control"
                         : done
@@ -657,6 +813,12 @@ export function PracticeHub({
                     )}
                   >
                     {idx + 1}
+                    {isLeechDot ? (
+                      <span
+                        aria-hidden
+                        className="absolute -right-0.5 -top-0.5 size-2 rounded-full border border-line-strong bg-negative"
+                      />
+                    ) : null}
                   </button>
                 );
               })}
@@ -737,6 +899,39 @@ export function PracticeHub({
                   </button>
                 </div>
               </div>
+
+              {mode !== "recognize" &&
+              (currentQuestionState?.leech || currentItem.progress?.leech) ? (
+                (() => {
+                  const leechLapses =
+                    currentQuestionState?.lapses ??
+                    currentItem.progress?.lapses ??
+                    0;
+                  if (!isCurrentAnswered) {
+                    return (
+                      <div className="inline-flex items-center gap-1.5 rounded-control border border-negative/40 bg-negative-soft px-2.5 py-1 text-2xs font-semibold text-negative num">
+                        <AlertTriangle className="size-3.5 shrink-0" aria-hidden />
+                        顽固错题 · 累计错 {leechLapses} 次
+                      </div>
+                    );
+                  }
+                  return (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-negative/40 bg-negative-soft px-3.5 py-2.5 text-xs text-negative">
+                      <span className="inline-flex items-center gap-1.5 font-medium num">
+                        <AlertTriangle className="size-4 shrink-0" aria-hidden />
+                        顽固错题预警（累计错 {leechLapses} 次）：建议回原课重学方法，避免盲刷固化误区
+                      </span>
+                      <Link
+                        href={`/tutorials/${currentItem.question.courseKey}/${currentItem.question.lessonId}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-control border border-negative/50 bg-surface px-2.5 py-1 text-xs font-semibold text-negative hover:bg-surface-2"
+                      >
+                        回原课重学方法 · {currentItem.lessonTitle}
+                        <ArrowRight className="size-3" aria-hidden />
+                      </Link>
+                    </div>
+                  );
+                })()
+              ) : null}
 
               {mode === "recognize" ? (
                 <RecognitionDrillCard

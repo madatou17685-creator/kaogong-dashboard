@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { openLearningReadonly, openLearningWriter } from "./learning-db.ts";
 import {
   clearInteractiveBlockStates,
@@ -30,6 +31,7 @@ import {
   saveUserNote,
   setLessonStatus,
   setQuestionErrorTags,
+  setQuestionErrorTagsWithSchedule,
   toggleLessonBookmark,
   toggleQuestionFavorite,
 } from "./learning-repo.ts";
@@ -78,7 +80,7 @@ test("learning-db: readonly 在库不存在时返回 null，写入后可读", ()
   });
 });
 
-test("learning-repo: 作答、错题次日到期、首答对不入队、连对 3/7/14 天后毕业与重做保留历史", () => {
+test("learning-repo: 作答、错题次日到期、首答对不入队、FSRS 连对递增毕业与重做保留历史", () => {
   withTempDb((file) => {
     const db = openLearningWriter(file);
     const t0 = 1_700_000_000_000;
@@ -102,7 +104,9 @@ test("learning-repo: 作答、错题次日到期、首答对不入队、连对 3
       durationMs: 25_000,
       at: t0 + 1000,
     });
+    assert.equal(r1.rating, "again");
     assert.equal(r1.streak, 0);
+    assert.equal(r1.lapses, 1);
     assert.equal(r1.dueAt, t0 + 1000 + DAY);
 
     // 错题立即进排期但尚未到期（+1 天）
@@ -118,42 +122,44 @@ test("learning-repo: 作答、错题次日到期、首答对不入队、连对 3
     assert.equal(due1.length, 1);
     assert.equal(due1[0]?.isDue, true);
 
-    // 答对一次 -> +3 天
+    // 按期连对 4 次，FSRS 间隔与记忆稳定度严格递增并毕业出队
     const r2 = recordQuestionAttempt(db, {
       courseKey: "yanyu",
       questionId: "yanyu-c1-p1-q01",
       source: "practice",
       choice: "D",
       correct: true,
-      durationMs: 18_000,
-      at: t0 + 5000 + DAY,
+      durationMs: 42_000,
+      at: r1.dueAt!,
     });
     assert.equal(r2.streak, 1);
-    assert.equal(r2.dueAt, t0 + 5000 + 4 * DAY);
+    assert.ok(r2.dueAt !== null && (r2.intervalDays ?? 0) >= 2);
 
-    // 连续答对二次 -> +7 天
     const r3 = recordQuestionAttempt(db, {
       courseKey: "yanyu",
       questionId: "yanyu-c1-p1-q01",
       source: "practice",
       choice: "D",
       correct: true,
-      at: t0 + 5 * DAY,
+      durationMs: 42_000,
+      at: r2.dueAt!,
     });
     assert.equal(r3.streak, 2);
-    assert.equal(r3.dueAt, t0 + 12 * DAY);
+    assert.ok(r3.dueAt !== null && (r3.intervalDays ?? 0) > (r2.intervalDays ?? 0));
+    assert.ok((r3.stabilityDays ?? 0) > (r2.stabilityDays ?? 0));
 
-    // 连续答对三次 -> +14 天，第四次正式毕业出队
     const r4 = recordQuestionAttempt(db, {
       courseKey: "yanyu",
       questionId: "yanyu-c1-p1-q01",
       source: "practice",
       choice: "D",
       correct: true,
-      at: t0 + 13 * DAY,
+      durationMs: 42_000,
+      at: r3.dueAt!,
     });
     assert.equal(r4.streak, 3);
-    assert.equal(r4.dueAt, t0 + 27 * DAY);
+    assert.ok(r4.dueAt !== null && (r4.intervalDays ?? 0) > (r3.intervalDays ?? 0));
+    assert.ok((r4.stabilityDays ?? 0) > (r3.stabilityDays ?? 0));
 
     const r5 = recordQuestionAttempt(db, {
       courseKey: "yanyu",
@@ -161,9 +167,11 @@ test("learning-repo: 作答、错题次日到期、首答对不入队、连对 3
       source: "practice",
       choice: "D",
       correct: true,
-      at: t0 + 28 * DAY,
+      durationMs: 42_000,
+      at: r4.dueAt!,
     });
     assert.equal(r5.streak, 4);
+    assert.equal(r5.graduated, true);
     assert.equal(r5.dueAt, null);
 
     // 首答做对不入队列
@@ -173,6 +181,7 @@ test("learning-repo: 作答、错题次日到期、首答对不入队、连对 3
       lessonId: "yanyu-c1-p1",
       choice: "B",
       correct: true,
+      durationMs: 30_000,
       at: t0 + 1000,
     });
     assert.equal(rFresh.streak, 0);
@@ -827,13 +836,13 @@ test("learning-repo: setLessonStatus 默认防降级，allowDowngrade=true 时�
   });
 });
 
-test("learning-repo: SRS 完整时钟演进（T+0 错题 → T+1 到期 → +3 → +7 → +14 毕业，及中途答错重置）", () => {
+test("learning-repo: FSRS 完整时钟演进（T+0 错题 → 4 次按期答对递增稳定度并毕业，及中途答错重置）", () => {
   withTempDb((file) => {
     const db = openLearningWriter(file);
     const DAY = 24 * 60 * 60 * 1000;
     const t0 = 1_800_000_000_000;
 
-    // T+0：首次答错 → streak=0, dueAt=T0+1d（当天不进到期队，但 currentCorrect=false 可立即错因清零）
+    // T+0：首次答错 → streak=0, lapses=1, dueAt=T0+1d
     const r0 = recordQuestionAttempt(db, {
       courseKey: "ziliaofenxi",
       questionId: "zlx-srs-q1",
@@ -843,6 +852,7 @@ test("learning-repo: SRS 完整时钟演进（T+0 错题 → T+1 到期 → +3 �
       at: t0,
     });
     assert.equal(r0.streak, 0);
+    assert.equal(r0.lapses, 1);
     assert.equal(r0.dueAt, t0 + DAY);
     assert.equal(
       getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t0 + 1000 }).length,
@@ -856,90 +866,53 @@ test("learning-repo: SRS 完整时钟演进（T+0 错题 → T+1 到期 → +3 �
     assert.equal(qDay0.length, 1);
     assert.equal(qDay0[0]?.isDue, false);
 
-    // T+1d：到期，答对 → streak=1, dueAt=T1+3d
-    const t1 = t0 + DAY;
-    const qDay1 = getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t1 });
-    assert.equal(qDay1[0]?.isDue, true);
-    const r1 = recordQuestionAttempt(db, {
-      courseKey: "ziliaofenxi",
-      questionId: "zlx-srs-q1",
-      lessonId: "zlx-c3-p1",
-      source: "practice",
-      choice: "A",
-      correct: true,
-      at: t1,
-    });
-    assert.equal(r1.streak, 1);
-    assert.equal(r1.dueAt, t1 + 3 * DAY);
-
-    // T+4d（T1+3d）：再次到期，答对 → streak=2, dueAt=T4+7d
-    const t4 = t1 + 3 * DAY;
-    assert.equal(
-      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t4 - 1 }).length,
-      0,
-    );
-    assert.equal(
-      getDueReviewQueue(db, {
+    // 4 轮按期 Good 复习：每次间隔与稳定度严格增长，第 4 次毕业出队
+    let prev = r0;
+    let prevInterval = 0;
+    let prevStability = r0.stabilityDays ?? 0;
+    for (let step = 1; step <= 4; step++) {
+      const dueTs = prev.dueAt!;
+      assert.equal(
+        getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: dueTs - 1 }).length,
+        0,
+      );
+      assert.equal(
+        getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: dueTs })[0]?.isDue,
+        true,
+      );
+      const next = recordQuestionAttempt(db, {
         courseKey: "ziliaofenxi",
-        now: t4 - 1,
-        includeScheduled: true,
-      })[0]?.isDue,
-      false,
-    );
-    assert.equal(
-      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t4 })[0]?.isDue,
-      true,
-    );
-    const r2 = recordQuestionAttempt(db, {
-      courseKey: "ziliaofenxi",
-      questionId: "zlx-srs-q1",
-      lessonId: "zlx-c3-p1",
-      source: "practice",
-      choice: "A",
-      correct: true,
-      at: t4,
-    });
-    assert.equal(r2.streak, 2);
-    assert.equal(r2.dueAt, t4 + 7 * DAY);
+        questionId: "zlx-srs-q1",
+        lessonId: "zlx-c3-p1",
+        source: "practice",
+        choice: "A",
+        correct: true,
+        durationMs: 70_000,
+        at: dueTs,
+      });
+      assert.equal(next.streak, step);
+      assert.ok((next.stabilityDays ?? 0) > prevStability);
+      prevStability = next.stabilityDays ?? 0;
+      if (step < 4) {
+        assert.ok(next.dueAt !== null);
+        assert.ok((next.intervalDays ?? 0) > prevInterval);
+        prevInterval = next.intervalDays ?? 0;
+      } else {
+        assert.equal(next.graduated, true);
+        assert.equal(next.dueAt, null);
+        assert.equal(
+          getDueReviewQueue(db, {
+            courseKey: "ziliaofenxi",
+            now: dueTs + 100 * DAY,
+          }).length,
+          0,
+        );
+      }
+      prev = next;
+    }
 
-    // T+11d（T4+7d）：再次到期，答对 → streak=3, dueAt=T11+14d
-    const t11 = t4 + 7 * DAY;
-    assert.equal(
-      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t11 })[0]?.isDue,
-      true,
-    );
-    const r3 = recordQuestionAttempt(db, {
-      courseKey: "ziliaofenxi",
-      questionId: "zlx-srs-q1",
-      lessonId: "zlx-c3-p1",
-      source: "practice",
-      choice: "A",
-      correct: true,
-      at: t11,
-    });
-    assert.equal(r3.streak, 3);
-    assert.equal(r3.dueAt, t11 + 14 * DAY);
-
-    // T+25d（T11+14d）：终审答对 → streak=4, dueAt=null（毕业移出排期队列）
-    const t25 = t11 + 14 * DAY;
-    const r4 = recordQuestionAttempt(db, {
-      courseKey: "ziliaofenxi",
-      questionId: "zlx-srs-q1",
-      lessonId: "zlx-c3-p1",
-      source: "practice",
-      choice: "A",
-      correct: true,
-      at: t25,
-    });
-    assert.equal(r4.streak, 4);
-    assert.equal(r4.dueAt, null);
-    assert.equal(
-      getDueReviewQueue(db, { courseKey: "ziliaofenxi", now: t25 + 100 * DAY }).length,
-      0,
-    );
-
-    // 复发检验：若在第 2 轮复习（streak=1）时答错，立刻重置 streak=0 且 dueAt=T+1d
-    recordQuestionAttempt(db, {
+    // 复发检验：在第 2 轮复习时答错，重置 streak=0、lapses+1 且 dueAt=T+1d
+    const relapse0 = recordQuestionAttempt(db, {
       courseKey: "ziliaofenxi",
       questionId: "zlx-srs-q2",
       lessonId: "zlx-c3-p1",
@@ -947,26 +920,277 @@ test("learning-repo: SRS 完整时钟演进（T+0 错题 → T+1 到期 → +3 �
       correct: false,
       at: t0,
     });
-    recordQuestionAttempt(db, {
+    const relapse1 = recordQuestionAttempt(db, {
       courseKey: "ziliaofenxi",
       questionId: "zlx-srs-q2",
       lessonId: "zlx-c3-p1",
       choice: "A",
       correct: true,
-      at: t1,
+      durationMs: 70_000,
+      at: relapse0.dueAt!,
     });
+    const relapseAt = relapse1.dueAt!;
     const relapse = recordQuestionAttempt(db, {
       courseKey: "ziliaofenxi",
       questionId: "zlx-srs-q2",
       lessonId: "zlx-c3-p1",
       choice: "D",
       correct: false,
-      at: t4,
+      at: relapseAt,
     });
     assert.equal(relapse.streak, 0);
-    assert.equal(relapse.dueAt, t4 + DAY);
+    assert.equal(relapse.lapses, 2);
+    assert.equal(relapse.dueAt, relapseAt + DAY);
 
     db.close();
+  });
+});
+
+test("learning-repo: Schema v9 → v10 自动无损迁移、旧库只读兼容与存量排期平滑接管", () => {
+  withTempDb((file) => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const t0 = 1_780_000_000_000;
+
+    // 构造不含 fsrs_state_json / lapses / leech 的真实 v9 表结构与存量数据
+    const v9 = new DatabaseSync(file);
+    v9.exec(`
+      CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      INSERT INTO schema_meta (key, value) VALUES ('schema_version', '9');
+      CREATE TABLE course_meta (course_key TEXT PRIMARY KEY, last_lesson_id TEXT, last_visited_at INTEGER);
+      CREATE TABLE lesson_progress (
+        course_key TEXT NOT NULL, lesson_id TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'unstarted', read_percent INTEGER NOT NULL DEFAULT 0,
+        bookmarked INTEGER NOT NULL DEFAULT 0, last_visited_at INTEGER, methods_read_at INTEGER, mastered_at INTEGER,
+        PRIMARY KEY (course_key, lesson_id)
+      );
+      CREATE TABLE question_states (
+        course_key TEXT NOT NULL, question_id TEXT NOT NULL, lesson_id TEXT,
+        current_choice TEXT, current_correct INTEGER, current_at INTEGER,
+        draft_choice TEXT, draft_excluded_json TEXT, draft_payload TEXT, draft_updated_at INTEGER,
+        favorite INTEGER NOT NULL DEFAULT 0, error_tags_json TEXT, error_tags_updated_at INTEGER,
+        due_at INTEGER, streak INTEGER NOT NULL DEFAULT 0, first_attempt_untraceable INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (course_key, question_id)
+      );
+      CREATE TABLE question_attempts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, course_key TEXT NOT NULL, question_id TEXT NOT NULL,
+        lesson_id TEXT, source TEXT NOT NULL DEFAULT 'lesson', choice TEXT NOT NULL,
+        correct INTEGER NOT NULL, duration_ms INTEGER, at INTEGER NOT NULL
+      );
+      CREATE TABLE user_notes (course_key TEXT NOT NULL, target_id TEXT NOT NULL, lesson_id TEXT, note_text TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (course_key, target_id));
+      CREATE TABLE user_annotations (course_key TEXT NOT NULL, target_id TEXT NOT NULL, strokes_json TEXT NOT NULL, aspect REAL, updated_at INTEGER NOT NULL, PRIMARY KEY (course_key, target_id));
+      CREATE TABLE drill_runs (id TEXT PRIMARY KEY, course_key TEXT NOT NULL, kind TEXT NOT NULL, chapter INTEGER, size INTEGER NOT NULL, correct INTEGER NOT NULL, duration_ms INTEGER NOT NULL, at INTEGER NOT NULL);
+      CREATE TABLE migration_log (storage_key TEXT PRIMARY KEY, migrated_at INTEGER NOT NULL, item_count INTEGER NOT NULL DEFAULT 0);
+    `);
+    v9.prepare(
+      `INSERT INTO question_states (course_key, question_id, lesson_id, current_choice, current_correct, current_at, due_at, streak)
+       VALUES (?, ?, ?, 'A', 1, ?, ?, 1), (?, ?, ?, 'B', 0, ?, ?, 0)`,
+    ).run(
+      "yanyu",
+      "yanyu-legacy-1",
+      "yanyu-c1-p1",
+      t0,
+      t0 + 3 * DAY,
+      "yanyu",
+      "yanyu-legacy-2",
+      "yanyu-c1-p1",
+      t0,
+      t0 + DAY,
+    );
+    v9.close();
+
+    // 1. 只读打开未迁移的 v9 库：全部查询必须安全通过且不丢 due_at、平滑估算稳定度
+    const ro = openLearningReadonly(file);
+    assert.ok(ro);
+    const snapV9 = getCourseLearningSnapshot(ro, "yanyu");
+    assert.equal(snapV9.questions["yanyu-legacy-1"]?.dueAt, t0 + 3 * DAY);
+    assert.equal(snapV9.questions["yanyu-legacy-1"]?.fsrsStabilityDays, 3);
+    assert.equal(snapV9.questions["yanyu-legacy-2"]?.dueAt, t0 + DAY);
+    assert.equal(snapV9.questions["yanyu-legacy-2"]?.leech, false);
+    assert.equal(
+      getDueReviewQueue(ro, { now: t0 + 2 * DAY, includeScheduled: true }).length,
+      2,
+    );
+    assert.equal(getPracticeLedgerSnapshot(ro, t0 + 2 * DAY).questions.length, 2);
+    assert.equal(getNotebookSnapshot(ro, t0 + 2 * DAY).wrongQuestions.length, 1);
+    assert.equal(getAllCourseSummaries(ro, t0 + 2 * DAY).yanyu?.leechCount, 0);
+    ro.close();
+
+    // 2. 写连接自动迁移 v9 → v10，存量 due_at 与 streak 完好无损
+    const rw = openLearningWriter(file);
+    const ver = rw
+      .prepare(`SELECT value FROM schema_meta WHERE key = 'schema_version'`)
+      .get() as { value: string };
+    assert.equal(ver.value, "10");
+
+    const snapAfterMig = getCourseLearningSnapshot(rw, "yanyu");
+    assert.equal(snapAfterMig.questions["yanyu-legacy-1"]?.dueAt, t0 + 3 * DAY);
+    assert.equal(snapAfterMig.questions["yanyu-legacy-1"]?.streak, 1);
+
+    // 3. 下次作答无缝写入 fsrs_state_json
+    const next = recordQuestionAttempt(rw, {
+      courseKey: "yanyu",
+      questionId: "yanyu-legacy-1",
+      lessonId: "yanyu-c1-p1",
+      source: "practice",
+      choice: "A",
+      correct: true,
+      durationMs: 40_000,
+      at: t0 + 3 * DAY,
+    });
+    assert.equal(next.streak, 2);
+    assert.ok((next.stabilityDays ?? 0) > 3);
+    const rawRow = rw
+      .prepare(
+        `SELECT fsrs_state_json FROM question_states WHERE course_key = 'yanyu' AND question_id = 'yanyu-legacy-1'`,
+      )
+      .get() as { fsrs_state_json: string | null };
+    assert.ok(rawRow.fsrs_state_json && rawRow.fsrs_state_json.includes("stability"));
+    rw.close();
+  });
+});
+
+test("learning-repo: Leech 顽固错题、超时/蒙对降档 Hard、考期钳制与 v9/v10 备份还原", () => {
+  withTempDb((fileA) => {
+    const dbA = openLearningWriter(fileA);
+    const DAY = 24 * 60 * 60 * 1000;
+    const t0 = Date.parse("2026-11-20T08:00:00+08:00");
+
+    // 连续错 3 次（含点「不会」）→ 触发 Leech
+    for (let i = 0; i < 3; i++) {
+      recordQuestionAttempt(dbA, {
+        courseKey: "panduan",
+        questionId: "pd-leech-1",
+        lessonId: "panduan-c1-p1",
+        choice: i === 2 ? "__GIVE_UP__" : "B",
+        correct: false,
+        at: t0 + i * DAY,
+      });
+    }
+    const due = getDueReviewQueue(dbA, { now: t0 + 5 * DAY });
+    assert.equal(due[0]?.leech, true);
+    assert.equal(due[0]?.lapses, 3);
+    assert.equal(getAllCourseSummaries(dbA, t0 + 5 * DAY).panduan?.leechCount, 1);
+    assert.equal(getNotebookSnapshot(dbA, t0 + 5 * DAY).wrongQuestions[0]?.leech, true);
+
+    // 严重超时答对 → 降档 Hard
+    const slow = recordQuestionAttempt(dbA, {
+      courseKey: "yanyu",
+      questionId: "yy-slow-1",
+      lessonId: "yanyu-c1-p1",
+      choice: "C",
+      correct: true,
+      durationMs: 95_000, // 言语预算 50s * 1.5 = 75s
+      speedBudgetSec: 50,
+      at: t0,
+    });
+    assert.equal(slow.rating, "hard");
+    assert.equal(slow.streak, 0);
+    assert.ok(slow.dueAt !== null && slow.dueAt <= t0 + 2 * DAY);
+
+    // 首答做对后补点「蒙对」→ 即时降档入队
+    const guessFresh = recordQuestionAttempt(dbA, {
+      courseKey: "yanyu",
+      questionId: "yy-guess-1",
+      lessonId: "yanyu-c1-p1",
+      choice: "A",
+      correct: true,
+      durationMs: 30_000,
+      speedBudgetSec: 50,
+      at: t0,
+    });
+    assert.equal(guessFresh.dueAt, null);
+    const tagged = setQuestionErrorTagsWithSchedule(dbA, {
+      courseKey: "yanyu",
+      questionId: "yy-guess-1",
+      tags: ["蒙对"],
+      at: t0 + 15_000,
+    });
+    assert.deepEqual(tagged.tags, ["蒙对"]);
+    assert.equal(tagged.schedule?.rating, "hard");
+    assert.ok(tagged.schedule?.dueAt !== null);
+
+    // 考期 ≤ 30 天钳制：距考期 10 天，绝不排到考后
+    const examDate = "2026-11-30";
+    const examMs = Date.parse(`${examDate}T00:00:00+08:00`);
+    const e0 = recordQuestionAttempt(dbA, {
+      courseKey: "shuliang",
+      questionId: "sl-exam-1",
+      lessonId: "shuliang-c1-p1",
+      choice: "A",
+      correct: false,
+      examDate,
+      at: t0,
+    });
+    const e1 = recordQuestionAttempt(dbA, {
+      courseKey: "shuliang",
+      questionId: "sl-exam-1",
+      lessonId: "shuliang-c1-p1",
+      choice: "B",
+      correct: true,
+      durationMs: 40_000,
+      examDate,
+      at: e0.dueAt!,
+    });
+    const e2 = recordQuestionAttempt(dbA, {
+      courseKey: "shuliang",
+      questionId: "sl-exam-1",
+      lessonId: "shuliang-c1-p1",
+      choice: "B",
+      correct: true,
+      durationMs: 30_000,
+      examDate,
+      at: e1.dueAt!,
+    });
+    assert.equal(e2.examClamped, true);
+    assert.ok(e2.dueAt !== null && e2.dueAt < examMs);
+
+    // 导出 v10 备份并还原到新库验证新三列无损往返
+    const exported = exportAllLearningData(dbA);
+    assert.equal(exported.dbSchemaVersion, 10);
+    dbA.close();
+
+    withTempDb((fileB) => {
+      const dbB = openLearningWriter(fileB);
+      importAllLearningData(dbB, exported);
+      const snapB = getCourseLearningSnapshot(dbB, "panduan");
+      assert.equal(snapB.questions["pd-leech-1"]?.leech, true);
+      assert.equal(snapB.questions["pd-leech-1"]?.lapses, 3);
+      assert.ok((snapB.questions["pd-leech-1"]?.fsrsStabilityDays ?? 0) > 0);
+
+      // 兼容导入缺 fsrs_state_json / lapses / leech 的旧版 v9 备份 JSON
+      importAllLearningData(dbB, {
+        schemaVersion: 3,
+        questionStates: [
+          {
+            course_key: "yanyu",
+            question_id: "yy-backup-v9",
+            lesson_id: "yanyu-c1-p1",
+            current_choice: "A",
+            current_correct: 1,
+            current_at: t0,
+            draft_choice: null,
+            draft_excluded_json: null,
+            draft_payload: null,
+            draft_updated_at: null,
+            favorite: 0,
+            error_tags_json: null,
+            error_tags_updated_at: null,
+            due_at: t0 + 7 * DAY,
+            streak: 2,
+            first_attempt_untraceable: 0,
+          },
+        ],
+      });
+      const v9Row = getCourseLearningSnapshot(dbB, "yanyu").questions[
+        "yy-backup-v9"
+      ];
+      assert.equal(v9Row?.dueAt, t0 + 7 * DAY);
+      assert.equal(v9Row?.streak, 2);
+      assert.equal(v9Row?.lapses, 0);
+      assert.equal(v9Row?.leech, false);
+      assert.equal(v9Row?.fsrsStabilityDays, 7);
+      dbB.close();
+    });
   });
 });
 

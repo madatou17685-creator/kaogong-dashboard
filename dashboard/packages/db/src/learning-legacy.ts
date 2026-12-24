@@ -1,8 +1,11 @@
 import type { DatabaseSync } from "node:sqlite";
 import { withTransaction } from "./db.ts";
 import {
+  getCourseSpeedBudgetSec,
+  scheduleXingceFsrsReview,
+} from "./fsrs.ts";
+import {
   clampDurationMs,
-  computeNextReviewSchedule,
   normalizeErrorTags,
   type LessonStatus,
 } from "./learning-common.ts";
@@ -211,6 +214,11 @@ export function importLegacyLocalStorage(
 
           let streak = 0;
           let dueAt: number | null = null;
+          let fsrsStateJson: string | null = null;
+          let lapses = 0;
+          let leech = false;
+          let lastReviewAt: number | null = null;
+          const speedBudgetSec = getCourseSpeedBudgetSec(courseKey);
           if (existingCount === 0 && normalizedAttempts.length > 0) {
             const insertAttempt = db.prepare(
               `INSERT INTO question_attempts (course_key, question_id, source, choice, correct, duration_ms, at)
@@ -225,14 +233,25 @@ export function importLegacyLocalStorage(
                 item.durationMs,
                 item.at,
               );
-              const next = computeNextReviewSchedule(
-                streak,
-                dueAt,
-                item.correct,
-                item.at,
-              );
+              const next = scheduleXingceFsrsReview({
+                prevStreak: streak,
+                prevDueAt: dueAt,
+                prevFsrsStateJson: fsrsStateJson,
+                prevLapses: lapses,
+                prevLeech: leech,
+                prevLastReviewAt: lastReviewAt,
+                correct: item.correct,
+                choice: item.choice,
+                durationMs: item.durationMs,
+                speedBudgetSec,
+                at: item.at,
+              });
               streak = next.streak;
               dueAt = next.dueAt;
+              fsrsStateJson = next.fsrsStateJson;
+              lapses = next.lapses;
+              leech = next.leech;
+              lastReviewAt = item.at;
             }
           }
 
@@ -279,8 +298,9 @@ export function importLegacyLocalStorage(
                current_choice, current_correct, current_at,
                draft_choice, draft_excluded_json, draft_payload, draft_updated_at,
                favorite, error_tags_json, error_tags_updated_at,
-               due_at, streak, first_attempt_untraceable
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+               due_at, streak, first_attempt_untraceable,
+               fsrs_state_json, lapses, leech
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT(course_key, question_id) DO NOTHING`,
           ).run(
             courseKey,
@@ -302,6 +322,9 @@ export function importLegacyLocalStorage(
             dueAt,
             streak,
             isUntraceable ? 1 : 0,
+            fsrsStateJson,
+            lapses,
+            leech ? 1 : 0,
           );
           count += 1;
         }

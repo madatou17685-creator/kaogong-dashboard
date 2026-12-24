@@ -1,8 +1,23 @@
+import type { FsrsRatingName } from "./fsrs.ts";
 import type {
   AttemptSource,
   LearningErrorTag,
   LessonStatus,
 } from "./learning-common.ts";
+
+export interface QuestionAttemptScheduleResult {
+  streak: number;
+  dueAt: number | null;
+  lapses: number;
+  leech: boolean;
+  stabilityDays: number | null;
+  difficulty: number | null;
+  fsrsState: number | null;
+  intervalDays: number | null;
+  rating: FsrsRatingName;
+  graduated: boolean;
+  examClamped: boolean;
+}
 
 export interface LearningAttemptRecord {
   id: number;
@@ -31,6 +46,11 @@ export interface LearningQuestionState {
   dueAt: number | null;
   streak: number;
   firstAttemptUntraceable: boolean;
+  lapses: number;
+  leech: boolean;
+  fsrsStabilityDays: number | null;
+  fsrsDifficulty: number | null;
+  fsrsState: number | null;
   attemptCount: number;
   firstAttemptCorrect: boolean | null;
   latestAttemptCorrect: boolean | null;
@@ -97,6 +117,7 @@ export interface CourseLearningSummary {
   latestCorrect: number;
   dueReviews: number;
   scheduledReviews: number;
+  leechCount: number;
   favoritesCount: number;
   notesCount: number;
   bookmarksCount: number;
@@ -136,6 +157,9 @@ export interface DueReviewItem {
   lessonId: string | null;
   dueAt: number;
   streak: number;
+  lapses: number;
+  leech: boolean;
+  fsrsStabilityDays: number | null;
   errorTags: LearningErrorTag[];
   attemptCount: number;
   latestAttemptAt: number | null;
@@ -151,6 +175,10 @@ export interface PracticeQuestionLedgerItem {
   dueAt: number | null;
   isDue: boolean;
   streak: number;
+  lapses: number;
+  leech: boolean;
+  fsrsStabilityDays: number | null;
+  fsrsDifficulty: number | null;
   attemptCount: number;
   firstAttemptCorrect: boolean | null;
   latestAttemptCorrect: boolean | null;

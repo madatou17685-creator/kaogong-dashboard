@@ -1,6 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
 import { withTransaction } from "./db.ts";
+import { parseFsrsCardJson } from "./fsrs.ts";
 import { hasTable } from "./learning-common.ts";
+import { LEARNING_SCHEMA_VERSION } from "./learning-schema.ts";
 
 function exportTableIfPresent(db: DatabaseSync, tableName: string): unknown[] {
   if (!hasTable(db, tableName)) return [];
@@ -10,6 +12,7 @@ function exportTableIfPresent(db: DatabaseSync, tableName: string): unknown[] {
 export function exportAllLearningData(db: DatabaseSync): Record<string, unknown> {
   return {
     schemaVersion: 3,
+    dbSchemaVersion: LEARNING_SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
     courseMeta: db.prepare(`SELECT * FROM course_meta`).all(),
     lessonProgress: db.prepare(`SELECT * FROM lesson_progress`).all(),
@@ -229,8 +232,9 @@ export function importAllLearningData(
            course_key, question_id, lesson_id, current_choice, current_correct,
            current_at, draft_choice, draft_excluded_json, draft_payload,
            draft_updated_at, favorite, error_tags_json, error_tags_updated_at,
-           due_at, streak, first_attempt_untraceable
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           due_at, streak, first_attempt_untraceable,
+           fsrs_state_json, lapses, leech
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(course_key, question_id) DO UPDATE SET
            lesson_id = COALESCE(excluded.lesson_id, question_states.lesson_id),
            current_choice = excluded.current_choice,
@@ -245,7 +249,10 @@ export function importAllLearningData(
            error_tags_updated_at = excluded.error_tags_updated_at,
            due_at = excluded.due_at,
            streak = excluded.streak,
-           first_attempt_untraceable = excluded.first_attempt_untraceable`,
+           first_attempt_untraceable = excluded.first_attempt_untraceable,
+           fsrs_state_json = excluded.fsrs_state_json,
+           lapses = excluded.lapses,
+           leech = excluded.leech`,
       );
       for (const raw of payload.questionStates) {
         const row = asBackupRecord(raw);
@@ -253,6 +260,11 @@ export function importAllLearningData(
         const courseKey = asBackupString(row.course_key);
         const questionId = asBackupString(row.question_id);
         if (!courseKey || !questionId) continue;
+        const rawFsrs = asBackupNullableString(row.fsrs_state_json);
+        const validFsrs =
+          rawFsrs !== null && parseFsrsCardJson(rawFsrs) !== null
+            ? rawFsrs
+            : null;
         stmt.run(
           courseKey,
           questionId,
@@ -270,6 +282,9 @@ export function importAllLearningData(
           asBackupNullableNumber(row.due_at),
           asBackupInt(row.streak, 0),
           asBackupInt(row.first_attempt_untraceable, 0) ? 1 : 0,
+          validFsrs,
+          Math.max(0, asBackupInt(row.lapses, 0)),
+          asBackupInt(row.leech, 0) ? 1 : 0,
         );
         imported.questionStates += 1;
       }

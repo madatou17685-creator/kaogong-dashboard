@@ -9,6 +9,7 @@ export const LEARNING_DAY_MS = 24 * 60 * 60 * 1000;
 
 export const LEARNING_ERROR_TAGS = [
   "不会",
+  "蒙对",
   "方法不熟",
   "审题",
   "推理方向",
@@ -76,4 +77,16 @@ export function hasTable(db: DatabaseSync, tableName: string): boolean {
     .prepare("SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name=?")
     .get(tableName) as { ok: number } | undefined;
   return Boolean(row);
+}
+
+export function hasColumn(
+  db: DatabaseSync,
+  tableName: string,
+  columnName: string,
+): boolean {
+  if (!hasTable(db, tableName)) return false;
+  const rows = db.prepare(`PRAGMA table_info(${tableName})`).all() as Array<{
+    name: string;
+  }>;
+  return rows.some((row) => row.name === columnName);
 }

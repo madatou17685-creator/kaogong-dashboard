@@ -1,5 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
+import { extractXingceStabilityDays } from "./fsrs.ts";
 import {
+  hasColumn,
   hasTable,
   normalizeErrorTags,
   type LessonStatus,
@@ -127,9 +129,20 @@ export function getCourseLearningSnapshot(
     due_at: number | null;
     streak: number;
     first_attempt_untraceable: number;
+    fsrs_state_json?: string | null;
+    lapses?: number;
+    leech?: number;
   }>;
   for (const row of qRows) {
     const stats = attemptStats.get(row.question_id);
+    const lapses = typeof row.lapses === "number" ? row.lapses : 0;
+    const fsrsMeta = extractXingceStabilityDays({
+      fsrsStateJson: row.fsrs_state_json ?? null,
+      dueAt: row.due_at,
+      streak: row.streak,
+      lastReviewAt: stats?.latestAt ?? row.current_at ?? null,
+      lapses,
+    });
     questions[row.question_id] = {
       courseKey: row.course_key,
       questionId: row.question_id,
@@ -146,6 +159,11 @@ export function getCourseLearningSnapshot(
       dueAt: row.due_at,
       streak: row.streak,
       firstAttemptUntraceable: row.first_attempt_untraceable === 1,
+      lapses,
+      leech: row.leech === 1,
+      fsrsStabilityDays: fsrsMeta.stabilityDays,
+      fsrsDifficulty: fsrsMeta.difficulty,
+      fsrsState: fsrsMeta.state,
       attemptCount: stats?.count ?? 0,
       firstAttemptCorrect:
         row.first_attempt_untraceable === 1
@@ -302,6 +320,7 @@ export function getAllCourseSummaries(
         latestCorrect: 0,
         dueReviews: 0,
         scheduledReviews: 0,
+        leechCount: 0,
         favoritesCount: 0,
         notesCount: 0,
         bookmarksCount: 0,
@@ -343,10 +362,14 @@ export function getAllCourseSummaries(
     if (row.bookmarked === 1) s.bookmarksCount += 1;
   }
 
+  const hasFsrs = hasColumn(db, "question_states", "leech");
   const stateRows = db
     .prepare(
-      `SELECT course_key, question_id, favorite, due_at, first_attempt_untraceable
-       FROM question_states`,
+      hasFsrs
+        ? `SELECT course_key, question_id, favorite, due_at, first_attempt_untraceable, leech
+           FROM question_states`
+        : `SELECT course_key, question_id, favorite, due_at, first_attempt_untraceable
+           FROM question_states`,
     )
     .all() as Array<{
     course_key: string;
@@ -354,6 +377,7 @@ export function getAllCourseSummaries(
     favorite: number;
     due_at: number | null;
     first_attempt_untraceable: number;
+    leech?: number;
   }>;
   const untraceable = new Set<string>();
   for (const row of stateRows) {
@@ -363,6 +387,7 @@ export function getAllCourseSummaries(
     }
     const s = ensure(row.course_key);
     if (row.favorite === 1) s.favoritesCount += 1;
+    if (row.leech === 1) s.leechCount += 1;
     if (row.due_at !== null) {
       if (row.due_at <= now) s.dueReviews += 1;
       else s.scheduledReviews += 1;
@@ -438,9 +463,14 @@ export function getDueReviewQueue(
   if (!options.includeScheduled) params.push(now);
   if (options.courseKey) params.push(options.courseKey);
 
+  const hasFsrs = hasColumn(db, "question_states", "fsrs_state_json");
+  const fsrsCols = hasFsrs
+    ? "qs.fsrs_state_json, qs.lapses, qs.leech,"
+    : "";
   const rows = db
     .prepare(
       `SELECT qs.course_key, qs.question_id, qs.lesson_id, qs.due_at, qs.streak, qs.error_tags_json,
+              ${fsrsCols}
               (SELECT COUNT(*) FROM question_attempts qa WHERE qa.course_key = qs.course_key AND qa.question_id = qs.question_id) AS attempt_count,
               (SELECT MAX(qa.at) FROM question_attempts qa WHERE qa.course_key = qs.course_key AND qa.question_id = qs.question_id) AS latest_at
        FROM question_states qs
@@ -454,6 +484,9 @@ export function getDueReviewQueue(
     due_at: number;
     streak: number;
     error_tags_json: string | null;
+    fsrs_state_json?: string | null;
+    lapses?: number;
+    leech?: number;
     attempt_count: number;
     latest_at: number | null;
   }>;
@@ -468,17 +501,30 @@ export function getDueReviewQueue(
           options.validQuestionIdsByCourse,
         ),
     )
-    .map((row) => ({
-      courseKey: row.course_key,
-      questionId: row.question_id,
-      lessonId: row.lesson_id,
-      dueAt: row.due_at,
-      streak: row.streak,
-      errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
-      attemptCount: row.attempt_count,
-      latestAttemptAt: row.latest_at,
-      isDue: row.due_at <= now,
-    }));
+    .map((row) => {
+      const lapses = typeof row.lapses === "number" ? row.lapses : 0;
+      const fsrsMeta = extractXingceStabilityDays({
+        fsrsStateJson: row.fsrs_state_json ?? null,
+        dueAt: row.due_at,
+        streak: row.streak,
+        lastReviewAt: row.latest_at,
+        lapses,
+      });
+      return {
+        courseKey: row.course_key,
+        questionId: row.question_id,
+        lessonId: row.lesson_id,
+        dueAt: row.due_at,
+        streak: row.streak,
+        lapses,
+        leech: row.leech === 1,
+        fsrsStabilityDays: fsrsMeta.stabilityDays,
+        errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
+        attemptCount: row.attempt_count,
+        latestAttemptAt: row.latest_at,
+        isDue: row.due_at <= now,
+      };
+    });
 }
 
 function loadAllQuestionLedgerItems(
@@ -523,11 +569,17 @@ function loadAllQuestionLedgerItems(
     }
   }
 
+  const hasFsrs = hasColumn(db, "question_states", "fsrs_state_json");
   const stateRows = db
     .prepare(
-      `SELECT course_key, question_id, lesson_id, favorite, error_tags_json,
-              due_at, streak, first_attempt_untraceable
-       FROM question_states`,
+      hasFsrs
+        ? `SELECT course_key, question_id, lesson_id, favorite, error_tags_json,
+                  due_at, streak, first_attempt_untraceable,
+                  fsrs_state_json, lapses, leech
+           FROM question_states`
+        : `SELECT course_key, question_id, lesson_id, favorite, error_tags_json,
+                  due_at, streak, first_attempt_untraceable
+           FROM question_states`,
     )
     .all() as Array<{
     course_key: string;
@@ -538,11 +590,22 @@ function loadAllQuestionLedgerItems(
     due_at: number | null;
     streak: number;
     first_attempt_untraceable: number;
+    fsrs_state_json?: string | null;
+    lapses?: number;
+    leech?: number;
   }>;
 
   return stateRows.map((row) => {
     const key = `${row.course_key}::${row.question_id}`;
     const stats = attemptStats.get(key);
+    const lapses = typeof row.lapses === "number" ? row.lapses : 0;
+    const fsrsMeta = extractXingceStabilityDays({
+      fsrsStateJson: row.fsrs_state_json ?? null,
+      dueAt: row.due_at,
+      streak: row.streak,
+      lastReviewAt: stats?.latestAt ?? null,
+      lapses,
+    });
     return {
       courseKey: row.course_key,
       questionId: row.question_id,
@@ -552,6 +615,10 @@ function loadAllQuestionLedgerItems(
       dueAt: row.due_at,
       isDue: row.due_at !== null && row.due_at <= now,
       streak: row.streak,
+      lapses,
+      leech: row.leech === 1,
+      fsrsStabilityDays: fsrsMeta.stabilityDays,
+      fsrsDifficulty: fsrsMeta.difficulty,
       attemptCount: stats?.count ?? 0,
       firstAttemptCorrect:
         row.first_attempt_untraceable === 1 ? null : (stats?.firstCorrect ?? null),
@@ -613,8 +680,9 @@ export function getNotebookSnapshot(
         (q.dueAt !== null && q.streak === 0 && q.latestAttemptCorrect !== true),
     )
     .sort((a, b) => {
-      // 优先展示当前到期 > 最近答错 > 有排期 > 时间新
+      // 优先展示当前到期 > 顽固错题 > 最近答错 > 有排期 > 时间新
       if (a.isDue !== b.isDue) return a.isDue ? -1 : 1;
+      if (a.leech !== b.leech) return a.leech ? -1 : 1;
       return (b.latestAttemptAt ?? 0) - (a.latestAttemptAt ?? 0);
     });
 

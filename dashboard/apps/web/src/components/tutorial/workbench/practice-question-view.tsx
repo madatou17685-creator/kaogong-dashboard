@@ -580,14 +580,21 @@ export function PracticeQuestionView({
   const defaultScheduleNote = useMemo(() => {
     if (scheduleFeedback) return scheduleFeedback;
     if (!submitted) return null;
+    const stabilitySuffix =
+      typeof qState?.fsrsStabilityDays === "number"
+        ? ` · 稳定度 ${qState.fsrsStabilityDays} 天`
+        : "";
     if (!isCorrect) {
-      return "已记入活跃错题并排入次日间隔复习（答对后按 3/7/14 天递增）；当天可随时在讲义夹原地清零";
+      if (qState?.leech) {
+        return `顽固错题（累计错 ${qState.lapses} 次）已排入明日重测队列，建议回原课重学方法${stabilitySuffix}`;
+      }
+      return `已记入活跃错题并按 FSRS 排入次日重测队列；当天可随时在讲义夹原地清零${stabilitySuffix}`;
     }
     if (qState?.dueAt) {
-      return "已答对，按 3/7/14 天间隔推后下次复习时间";
+      return `已答对，按 FSRS 记忆稳定度动态推后下次复习时间${stabilitySuffix}`;
     }
-    return "作答已同步至学习账本";
-  }, [isCorrect, qState?.dueAt, scheduleFeedback, submitted]);
+    return `作答已同步至学习账本${stabilitySuffix}`;
+  }, [isCorrect, qState, scheduleFeedback, submitted]);
 
   return (
     <HintHighlightProvider>
@@ -1225,7 +1232,12 @@ export function PracticeQuestionView({
             nextPrescription ||
             (question.relatedLessonId && question.relatedMethodLabel) ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs">
-                <span className="text-muted">
+                <span className="text-muted num">
+                  {qState?.leech ? (
+                    <span className="mr-1.5 inline-flex items-center rounded-[4px] border border-negative/50 bg-negative-soft px-1.5 py-0.5 text-2xs font-bold text-negative">
+                      顽固错题 · 错 {qState.lapses} 次
+                    </span>
+                  ) : null}
                   {defaultScheduleNote ?? "作答已同步至学习账本"}
                 </span>
                 <div className="flex flex-wrap items-center gap-3">

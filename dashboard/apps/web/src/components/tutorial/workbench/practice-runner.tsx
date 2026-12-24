@@ -221,6 +221,7 @@ export function PracticeRunner({
   const lessonSummary = useMemo(() => {
     const SELF_REPORTED_FAIL_TAGS = new Set([
       "不会",
+      "蒙对",
       "大类定偏",
       "公式/题型误判",
       "方法不熟",
@@ -772,7 +773,7 @@ export function PracticeRunner({
                   ? " · 已达到「已过关」标准 ✓"
                   : lessonSummary.latestPct >= 80
                     ? " · 已当场订正，但首答未达 80%（或含自报方法错），需经次日间隔复习独立答对后自动过关"
-                    : " · 错题已记入次日巩固 + 3/7/14 天间隔复习"}
+                    : " · 错题已记入次日巩固 + FSRS 智能间隔复习"}
               </p>
               {lessonSummary.trackedCount > 0 ||
               lessonSummary.materialSetPacing.length > 0 ? (

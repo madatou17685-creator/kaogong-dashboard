@@ -1,10 +1,57 @@
+import {
+  migrateLegacyArsenalToFsrsCard,
+  roundFsrsMetric,
+  scheduleArsenalFsrsCard,
+  type FsrsRatingName,
+  type SerializedFsrsCard,
+} from "@kg/db/fsrs";
+
+export type ArsenalSrsQuality = FsrsRatingName;
+
 export interface ArsenalSrsEntry {
   dueAt: number;
   intervalDays: number;
   level: number;
+  fsrs?: SerializedFsrsCard;
+  stabilityDays?: number;
+  difficulty?: number;
+  lapses?: number;
 }
 
 const DAY_MS = 86_400_000;
+
+/**
+ * 读取卡片当前的记忆稳定度（单位：天）；旧格式记录自动按历史间隔平滑估算，零写入副作用。
+ */
+export function getArsenalCardStabilityDays(
+  entry: ArsenalSrsEntry | undefined,
+  nowTs: number,
+): number | null {
+  if (!entry) return null;
+  if (
+    typeof entry.stabilityDays === "number" &&
+    Number.isFinite(entry.stabilityDays)
+  ) {
+    return roundFsrsMetric(entry.stabilityDays);
+  }
+  if (entry.fsrs && Number.isFinite(entry.fsrs.stability)) {
+    return roundFsrsMetric(entry.fsrs.stability);
+  }
+  const migrated = migrateLegacyArsenalToFsrsCard(entry, nowTs);
+  return roundFsrsMetric(migrated.stability);
+}
+
+/**
+ * 预计距下次复习剩余天数（0 表示今日到期或生疏重测，null 表示尚未进入排期）。
+ */
+export function getArsenalCardDaysUntilDue(
+  entry: ArsenalSrsEntry | undefined,
+  nowTs: number,
+): number | null {
+  if (!entry) return null;
+  if (entry.level === 0 || entry.dueAt <= nowTs) return 0;
+  return Math.max(1, Math.ceil((entry.dueAt - nowTs) / DAY_MS));
+}
 
 /**
  * 统一判断一张卡片是否处于「已记牢」状态（消除 masteredSet 与 srsMap 分裂）：
@@ -40,27 +87,52 @@ export function isArsenalCardDue(
   return entry.level === 0 || entry.dueAt <= nowTs;
 }
 
-/** 计算下一次间隔调度状态 */
+/** 使用 ts-fsrs 计算下一次间隔调度状态（向后兼容旧版无 fsrs 字段条目） */
 export function computeNextSrsEntry(
   prev: ArsenalSrsEntry | undefined,
-  quality: "again" | "hard" | "good",
+  quality: ArsenalSrsQuality,
   nowTs: number,
+  options?: { examDate?: string | null },
 ): ArsenalSrsEntry {
-  if (quality === "again") {
-    return { dueAt: nowTs, intervalDays: 0, level: 0 };
-  }
-  if (quality === "hard") {
-    return { dueAt: nowTs + 2 * DAY_MS, intervalDays: 2, level: 1 };
-  }
-  const nextInterval =
-    prev && prev.intervalDays >= 2
-      ? Math.min(30, prev.intervalDays * 2)
-      : 4;
+  const scheduled = scheduleArsenalFsrsCard(prev, quality, nowTs, options);
   return {
-    dueAt: nowTs + nextInterval * DAY_MS,
-    intervalDays: nextInterval,
-    level: Math.max(2, (prev?.level ?? 0) + 1),
+    dueAt: scheduled.dueAt,
+    intervalDays: scheduled.intervalDays,
+    level: scheduled.level,
+    fsrs: scheduled.fsrs,
+    stabilityDays: scheduled.stabilityDays,
+    difficulty: scheduled.difficulty,
+    lapses: scheduled.lapses,
   };
+}
+
+/** 预览四档评分（生疏 / 模糊 / 记牢 / 秒背）在 FSRS 下的预计间隔与记忆稳定度 */
+export function previewArsenalSrsIntervals(
+  prev: ArsenalSrsEntry | undefined,
+  nowTs: number,
+  options?: { examDate?: string | null },
+): Record<
+  ArsenalSrsQuality,
+  { intervalDays: number; stabilityDays: number }
+> {
+  const qualities: readonly ArsenalSrsQuality[] = [
+    "again",
+    "hard",
+    "good",
+    "easy",
+  ];
+  const out = {} as Record<
+    ArsenalSrsQuality,
+    { intervalDays: number; stabilityDays: number }
+  >;
+  for (const q of qualities) {
+    const next = computeNextSrsEntry(prev, q, nowTs, options);
+    out[q] = {
+      intervalDays: next.intervalDays,
+      stabilityDays: next.stabilityDays ?? 0,
+    };
+  }
+  return out;
 }
 
 /**
@@ -106,7 +178,7 @@ export function sortArsenalFlashcardDeck<T extends { id: string }>(
 export function advanceSessionQueue(
   queue: readonly string[],
   currentId: string,
-  quality: "again" | "hard" | "good",
+  quality: ArsenalSrsQuality,
   keepInQueue = false,
 ): string[] {
   const rest = queue.filter((id) => id !== currentId);

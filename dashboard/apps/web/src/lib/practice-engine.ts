@@ -39,6 +39,9 @@ export interface QuestionProgressMeta {
   dueAt: number | null;
   isDue: boolean;
   streak: number;
+  lapses?: number;
+  leech?: boolean;
+  fsrsStabilityDays?: number | null;
   favorite: boolean;
   errorTags: string[];
   attemptCount: number;
@@ -573,6 +576,76 @@ function weakGapBucket(c: PracticeCandidate): number {
   return Math.round(c.maxGapPt * 20);
 }
 
+function resolveCandidateCategoryKey(item: PracticeCandidate): string {
+  const catList = COURSE_RECOGNITION_CATEGORIES[item.question.courseKey] ?? [];
+  const override = item.question.recognitionCategoryKey
+    ? catList.find((c) => c.key === item.question.recognitionCategoryKey)
+    : undefined;
+  const cat =
+    override ??
+    resolveRecognitionCategory({
+      courseKey: item.question.courseKey,
+      lessonId: item.question.lessonId,
+      chapterTitle: item.chapterTitle,
+    });
+  return `${item.question.courseKey}::${cat.key}`;
+}
+
+/**
+ * 确定性间隔打散算法（参考 Anki 实践）：
+ * 在保持输入优先级顺序的基础上，尽量避免连续两题撞到同一课节、同一材料套题或同一识别模型。
+ */
+export function interleavePracticeCandidates(
+  sortedCandidates: readonly PracticeCandidate[],
+): PracticeCandidate[] {
+  if (sortedCandidates.length <= 2) return [...sortedCandidates];
+
+  const remaining = sortedCandidates.map((item) => ({
+    item,
+    lessonKey: `${item.question.courseKey}::${item.question.lessonId}`,
+    materialKey: item.question.materialGroup?.id
+      ? `${item.question.courseKey}::mat::${item.question.materialGroup.id}`
+      : null,
+    categoryKey: resolveCandidateCategoryKey(item),
+  }));
+
+  const out: PracticeCandidate[] = [];
+  let prevLesson: string | null = null;
+  let prevMaterial: string | null = null;
+  let prevCategory: string | null = null;
+
+  while (remaining.length > 0) {
+    let pickIdx = -1;
+    if (prevLesson !== null) {
+      // 1. 优先选课节、材料组、识别模型三者全不同
+      pickIdx = remaining.findIndex(
+        (c) =>
+          c.lessonKey !== prevLesson &&
+          (prevMaterial === null || c.materialKey !== prevMaterial) &&
+          c.categoryKey !== prevCategory,
+      );
+      // 2. 退而选课节与材料组不同
+      if (pickIdx === -1) {
+        pickIdx = remaining.findIndex(
+          (c) =>
+            c.lessonKey !== prevLesson &&
+            (prevMaterial === null || c.materialKey !== prevMaterial),
+        );
+      }
+    }
+    if (pickIdx === -1) pickIdx = 0;
+
+    const [picked] = remaining.splice(pickIdx, 1);
+    if (!picked) break;
+    out.push(picked.item);
+    prevLesson = picked.lessonKey;
+    prevMaterial = picked.materialKey;
+    prevCategory = picked.categoryKey;
+  }
+
+  return out;
+}
+
 /**
  * 纯函数组卷入口（带精确模式候选池总数）：
  * 返回本次抽出的题包 items 与该模式/筛选条件下的真实匹配池大小 poolTotal。
@@ -612,18 +685,29 @@ export function selectPracticeQueueWithMeta(
       if (!item.progress || item.progress.dueAt === null) return false;
       return filter.includeScheduled ? true : item.progress.isDue;
     });
-    dueList.sort((a, b) => {
-      const aDue = a.progress?.isDue ? 0 : 1;
-      const bDue = b.progress?.isDue ? 0 : 1;
-      if (aDue !== bDue) return aDue - bDue;
+    const compareDuePriority = (a: PracticeCandidate, b: PracticeCandidate) => {
+      // 顽固错题（Leech）优先于普通复习题
+      const aLeech = a.progress?.leech ? 0 : 1;
+      const bLeech = b.progress?.leech ? 0 : 1;
+      if (aLeech !== bLeech) return aLeech - bLeech;
       // 未清零错题（streak = 0）优先于已答对巩固题（streak >= 1）
       const aWrong = (a.progress?.streak ?? 0) === 0 ? 0 : 1;
       const bWrong = (b.progress?.streak ?? 0) === 0 ? 0 : 1;
       if (aWrong !== bWrong) return aWrong - bWrong;
       return (a.progress?.dueAt ?? 0) - (b.progress?.dueAt ?? 0);
-    });
+    };
+    const overdueBucket = dueList
+      .filter((item) => item.progress?.isDue)
+      .sort(compareDuePriority);
+    const scheduledBucket = dueList
+      .filter((item) => !item.progress?.isDue)
+      .sort(compareDuePriority);
+    const ordered = [
+      ...interleavePracticeCandidates(overdueBucket),
+      ...interleavePracticeCandidates(scheduledBucket),
+    ];
     return {
-      items: dueList.slice(0, size).map((item) => toQueueItem(item)),
+      items: ordered.slice(0, size).map((item) => toQueueItem(item)),
       poolTotal: dueList.length,
     };
   }
@@ -643,12 +727,16 @@ export function selectPracticeQueueWithMeta(
       const aWrong = a.progress?.latestAttemptCorrect === false ? 0 : 1;
       const bWrong = b.progress?.latestAttemptCorrect === false ? 0 : 1;
       if (aWrong !== bWrong) return aWrong - bWrong;
+      const aLeech = a.progress?.leech ? 0 : 1;
+      const bLeech = b.progress?.leech ? 0 : 1;
+      if (aLeech !== bLeech) return aLeech - bLeech;
       return (
         (b.progress?.latestAttemptAt ?? 0) - (a.progress?.latestAttemptAt ?? 0)
       );
     });
+    const interleaved = interleavePracticeCandidates(errList);
     return {
-      items: errList.slice(0, size).map((item) => toQueueItem(item)),
+      items: interleaved.slice(0, size).map((item) => toQueueItem(item)),
       poolTotal: errList.length,
     };
   }

@@ -5,9 +5,12 @@ import {
   buildClozeText,
   computeNextSrsEntry,
   evaluatePhraseRecall,
+  getArsenalCardDaysUntilDue,
+  getArsenalCardStabilityDays,
   isArsenalCardDue,
   isArsenalCardMastered,
   nextFlashcardIndexAfterRate,
+  previewArsenalSrsIntervals,
   sortArsenalFlashcardDeck,
   type ArsenalSrsEntry,
 } from "./shenlun-arsenal-srs.ts";
@@ -46,12 +49,54 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
     assert.equal(isArsenalCardMastered("again", srsMap, legacy, now), false);
     assert.equal(isArsenalCardMastered("legacy-only", srsMap, legacy, now), true);
 
+    const gAgain = computeNextSrsEntry(undefined, "again", now);
+    const gHard = computeNextSrsEntry(undefined, "hard", now);
     const g1 = computeNextSrsEntry(undefined, "good", now);
-    assert.equal(g1.intervalDays, 4);
+    const gEasy = computeNextSrsEntry(undefined, "easy", now);
+    assert.equal(gAgain.intervalDays, 0);
+    assert.equal(gAgain.level, 0);
+    assert.ok(gHard.intervalDays >= 1);
+    assert.ok(g1.intervalDays >= gHard.intervalDays);
+    assert.ok(gEasy.intervalDays > g1.intervalDays);
     assert.equal(g1.level, 2);
-    const g2 = computeNextSrsEntry(g1, "good", now);
-    assert.equal(g2.intervalDays, 8);
+    assert.ok(g1.fsrs);
+    assert.ok((g1.stabilityDays ?? 0) > 0);
+
+    // 按期二次评「记牢」，间隔与记忆稳定度严格增长
+    const g2 = computeNextSrsEntry(g1, "good", now + g1.intervalDays * dayMs);
+    assert.ok(g2.intervalDays > g1.intervalDays);
+    assert.ok((g2.stabilityDays ?? 0) > (g1.stabilityDays ?? 0));
     assert.equal(g2.level, 3);
+  });
+
+  it("migrates legacy entries without fsrs field and clamps intervals near exam date", () => {
+    const legacyEntry: ArsenalSrsEntry = {
+      dueAt: now + 8 * dayMs,
+      intervalDays: 8,
+      level: 3,
+    };
+    assert.equal(getArsenalCardStabilityDays(legacyEntry, now), 8);
+    assert.equal(getArsenalCardDaysUntilDue(legacyEntry, now), 8);
+
+    const nextFromLegacy = computeNextSrsEntry(
+      legacyEntry,
+      "good",
+      now + 8 * dayMs,
+    );
+    assert.ok(nextFromLegacy.fsrs);
+    assert.ok(nextFromLegacy.intervalDays > 8);
+
+    const examIso = new Date(now + 10 * dayMs).toISOString().slice(0, 10);
+    const clamped = computeNextSrsEntry(legacyEntry, "easy", now, {
+      examDate: examIso,
+    });
+    assert.ok(clamped.intervalDays < 10);
+    const previews = previewArsenalSrsIntervals(legacyEntry, now, {
+      examDate: examIso,
+    });
+    assert.equal(previews.again.intervalDays, 0);
+    assert.ok(previews.easy.intervalDays < 10);
+    assert.ok(previews.good.intervalDays <= previews.easy.intervalDays);
   });
 
   it("prioritizes due review cards ahead of unseen cards and future cards last", () => {
@@ -93,6 +138,10 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
     assert.deepEqual(
       advanceSessionQueue(["c1", "c2", "c3"], "c1", "good", true),
       ["c2", "c3", "c1"],
+    );
+    assert.deepEqual(
+      advanceSessionQueue(["c1", "c2", "c3"], "c1", "easy", false),
+      ["c2", "c3"],
     );
   });
 

@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 9;
+export const LEARNING_SCHEMA_VERSION = 10;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -49,6 +49,9 @@ CREATE TABLE IF NOT EXISTS question_states (
   due_at INTEGER,
   streak INTEGER NOT NULL DEFAULT 0,
   first_attempt_untraceable INTEGER NOT NULL DEFAULT 0,
+  fsrs_state_json TEXT,
+  lapses INTEGER NOT NULL DEFAULT 0,
+  leech INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (course_key, question_id)
 );
 

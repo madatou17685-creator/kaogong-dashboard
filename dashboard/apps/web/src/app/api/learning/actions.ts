@@ -1,24 +1,28 @@
 import {
   LEARNING_ERROR_TAGS,
   clearInteractiveBlockStates,
+  getCourseSpeedBudgetSec,
   importAllLearningData,
   importLegacyLocalStorage,
+  loadActiveBlueprint,
   recordDrillRun,
   recordLessonVisit,
   recordQuestionAttempt,
   recordRecognitionAttempt,
   recordSuansuanRun,
   redoQuestions,
+  resolveExamPresetByName,
   saveInteractiveBlockState,
   saveQuestionDraft,
   saveSuansuanStateJson,
   saveUserAnnotation,
   saveUserNote,
   setLessonStatus,
-  setQuestionErrorTags,
+  setQuestionErrorTagsWithSchedule,
   toggleLessonBookmark,
   toggleQuestionFavorite,
   type AttemptSource,
+  type ExamPreset,
   type LearningErrorTag,
   type LegacyStorageEntry,
   type LessonStatus,
@@ -31,6 +35,7 @@ import {
   asStringArray,
   isRecord,
 } from "@/lib/api-params";
+import { withReader } from "@/lib/db";
 import { withLearningWriter } from "@/lib/learning-db";
 
 const LESSON_STATUSES = new Set<LessonStatus>([
@@ -40,6 +45,23 @@ const LESSON_STATUSES = new Set<LessonStatus>([
 ]);
 const ATTEMPT_SOURCES = new Set<AttemptSource>(["lesson", "practice", "drill"]);
 const ERROR_TAG_SET = new Set<string>(LEARNING_ERROR_TAGS);
+
+function readActiveExamContextSafe(): {
+  examDate: string | null;
+  preset: ExamPreset | undefined;
+} {
+  try {
+    return withReader((db) => {
+      const bp = loadActiveBlueprint(db);
+      return {
+        examDate: bp.examDate ?? null,
+        preset: resolveExamPresetByName(bp.name),
+      };
+    });
+  } catch {
+    return { examDate: null, preset: undefined };
+  }
+}
 
 function badRequest(error: string, status = 400): Response {
   return Response.json({ ok: false, error }, { status, headers: NO_STORE });
@@ -134,6 +156,13 @@ export function handleLearningAction(
         rawSource && ATTEMPT_SOURCES.has(rawSource as AttemptSource)
           ? (rawSource as AttemptSource)
           : undefined;
+      const errorTags = Array.isArray(body.errorTags)
+        ? asStringArray(body.errorTags).filter((tag): tag is LearningErrorTag =>
+            ERROR_TAG_SET.has(tag),
+          )
+        : undefined;
+      const { examDate, preset } = readActiveExamContextSafe();
+      const speedBudgetSec = getCourseSpeedBudgetSec(courseKey, preset);
       const result = withLearningWriter((db) =>
         recordQuestionAttempt(db, {
           courseKey,
@@ -144,6 +173,9 @@ export function handleLearningAction(
           correct,
           durationMs: asOptionalNumber(body.durationMs) ?? null,
           at: asOptionalNumber(body.at),
+          examDate,
+          speedBudgetSec,
+          errorTags,
         }),
       );
       return Response.json({ ok: true, ...result }, { headers: NO_STORE });
@@ -157,6 +189,7 @@ export function handleLearningAction(
       if (!courseKey || !questionId || !choice || correct === null) {
         return badRequest("recognition-attempt 缺少必要字段");
       }
+      const { examDate } = readActiveExamContextSafe();
       const result = withLearningWriter((db) =>
         recordRecognitionAttempt(db, {
           courseKey,
@@ -166,6 +199,7 @@ export function handleLearningAction(
           correct,
           durationMs: asOptionalNumber(body.durationMs) ?? null,
           at: asOptionalNumber(body.at),
+          examDate,
         }),
       );
       return Response.json({ ok: true, ...result }, { headers: NO_STORE });
@@ -249,15 +283,20 @@ export function handleLearningAction(
       const tags = asStringArray(body.tags).filter((tag): tag is LearningErrorTag =>
         ERROR_TAG_SET.has(tag),
       );
+      const { examDate } = readActiveExamContextSafe();
       const saved = withLearningWriter((db) =>
-        setQuestionErrorTags(db, {
+        setQuestionErrorTagsWithSchedule(db, {
           courseKey,
           questionId,
           tags,
           at: asOptionalNumber(body.at),
+          examDate,
         }),
       );
-      return Response.json({ ok: true, tags: saved }, { headers: NO_STORE });
+      return Response.json(
+        { ok: true, tags: saved.tags, schedule: saved.schedule },
+        { headers: NO_STORE },
+      );
     }
 
     case "favorite": {

@@ -54,6 +54,7 @@ export interface PracticeHomeData {
   totalQuestions: number;
   totalDue: number;
   totalScheduled: number;
+  totalLeeches: number;
   totalFavorites: number;
   totalWrongPool: number;
   errorTagCounts: Record<string, number>;
@@ -132,12 +133,14 @@ export function loadPracticeHomeData(): PracticeHomeData {
 
   let totalDue = 0;
   let totalScheduled = 0;
+  let totalLeeches = 0;
   let totalFavorites = 0;
   let totalWrongPool = 0;
 
   for (const q of ledger.questions) {
     if (q.isDue) totalDue += 1;
     else if (q.dueAt !== null) totalScheduled += 1;
+    if (q.leech) totalLeeches += 1;
     if (q.favorite) totalFavorites += 1;
     if (
       q.latestAttemptCorrect === false ||
@@ -185,6 +188,7 @@ export function loadPracticeHomeData(): PracticeHomeData {
     totalQuestions,
     totalDue,
     totalScheduled,
+    totalLeeches,
     totalFavorites,
     totalWrongPool,
     errorTagCounts,
@@ -228,6 +232,9 @@ function toProgressMeta(item: PracticeQuestionLedgerItem): QuestionProgressMeta 
     dueAt: item.dueAt,
     isDue: item.isDue,
     streak: item.streak,
+    lapses: item.lapses,
+    leech: item.leech,
+    fsrsStabilityDays: item.fsrsStabilityDays,
     favorite: item.favorite,
     errorTags: item.errorTags,
     attemptCount: item.attemptCount,

@@ -6,6 +6,10 @@
   "exports": {
     ".": "./src/index.ts",
     "./exam-presets": "./src/exam-presets-pure.ts",
+    "./fsrs": "./src/fsrs.ts",
     "./shenlun-constants": "./src/shenlun-constants.ts"
+  },
+  "dependencies": {
+    "ts-fsrs": "^5.4.2"
   }
 }

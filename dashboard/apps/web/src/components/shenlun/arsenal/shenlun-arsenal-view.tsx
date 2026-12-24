@@ -20,6 +20,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { ShenlunEssayAssetRecord } from "@kg/db";
+import { computeDaysUntilExam } from "@kg/db/fsrs";
 import {
   ARSENAL_CATEGORIES,
   SHENLUN_ARSENAL_CARDS,
@@ -35,10 +36,14 @@ import {
   buildClozeText,
   computeNextSrsEntry,
   evaluatePhraseRecall,
+  getArsenalCardDaysUntilDue,
+  getArsenalCardStabilityDays,
   isArsenalCardDue,
   isArsenalCardMastered,
+  previewArsenalSrsIntervals,
   sortArsenalFlashcardDeck,
   type ArsenalSrsEntry,
+  type ArsenalSrsQuality,
 } from "@/lib/shenlun-arsenal-srs";
 import { scrollIntoViewSafe } from "@/lib/motion";
 import { cn } from "@/lib/cn";
@@ -98,8 +103,6 @@ const QUESTION_TYPE_DOMAIN_FILTERS: readonly {
   { id: "大作文通用", label: "大作文通用" },
 ];
 
-const DAY_MS = 86_400_000;
-
 async function savePref(key: string, value: unknown): Promise<void> {
   await fetch("/api/shenlun", {
     method: "POST",
@@ -127,6 +130,7 @@ export function ShenlunArsenalView({
   initialCategory = "all",
   initialMode = "browse",
   initialFocusId = null,
+  examDate = null,
 }: {
   initialStarredIds: readonly string[];
   initialMasteredIds: readonly string[];
@@ -136,6 +140,7 @@ export function ShenlunArsenalView({
   initialCategory?: ArsenalFilterTab;
   initialMode?: "gongwen" | "browse" | "flashcard";
   initialFocusId?: string | null;
+  examDate?: string | null;
 }) {
   const [tab, setTab] = useState<ArsenalFilterTab>(initialCategory);
   const [domain, setDomain] = useState<DomainFilter>("all");
@@ -209,7 +214,7 @@ export function ShenlunArsenalView({
     });
   }, []);
 
-  // 统一同步 masteredIds 与 srsMap，彻底消除分裂
+  // 统一同步 masteredIds 与 srsMap，彻底消除分裂（使用 ts-fsrs 生成有效记忆状态）
   const toggleMastered = useCallback(
     (id: string) => {
       const now = Date.now();
@@ -230,15 +235,18 @@ export function ShenlunArsenalView({
         return next;
       });
       setSrsMap((prev) => {
-        const nextEntry: ArsenalSrsEntry = currentlyMastered
-          ? { dueAt: now, intervalDays: 0, level: 0 }
-          : { dueAt: now + 7 * DAY_MS, intervalDays: 7, level: 2 };
+        const nextEntry = computeNextSrsEntry(
+          prev[id],
+          currentlyMastered ? "again" : "good",
+          now,
+          { examDate },
+        );
         const next = { ...prev, [id]: nextEntry };
         void savePref("arsenal_srs", next).catch(() => {});
         return next;
       });
     },
-    [legacyMasteredSet, srsMap],
+    [examDate, legacyMasteredSet, srsMap],
   );
 
   const personalSrsAsCards = useMemo<ShenlunArsenalCard[]>(() => {
@@ -384,12 +392,29 @@ export function ShenlunArsenalView({
     return evaluatePhraseRecall(recallInput, activeFlashcard.insertText);
   }, [activeFlashcard, isActivePhraseRecall, recallInput]);
 
+  const daysUntilExam = useMemo(
+    () => computeDaysUntilExam(examDate, nowTs),
+    [examDate, nowTs],
+  );
+
+  const ratingPreviews = useMemo(
+    () =>
+      activeFlashcard
+        ? previewArsenalSrsIntervals(srsMap[activeFlashcard.id], nowTs, {
+            examDate,
+          })
+        : null,
+    [activeFlashcard, examDate, nowTs, srsMap],
+  );
+
   const rateFlashcard = useCallback(
-    (quality: "again" | "hard" | "good") => {
+    (quality: ArsenalSrsQuality) => {
       if (!activeFlashcard) return;
       const id = activeFlashcard.id;
       const now = Date.now();
-      const nextEntry = computeNextSrsEntry(srsMap[id], quality, now);
+      const nextEntry = computeNextSrsEntry(srsMap[id], quality, now, {
+        examDate,
+      });
 
       setNowTs(now);
       setSrsMap((cur) => {
@@ -398,7 +423,7 @@ export function ShenlunArsenalView({
         return next;
       });
       setMasteredIds((cur) => {
-        const shouldBeMastered = quality === "good";
+        const shouldBeMastered = quality === "good" || quality === "easy";
         const has = cur.includes(id);
         if (shouldBeMastered === has) return cur;
         const next = shouldBeMastered
@@ -419,10 +444,10 @@ export function ShenlunArsenalView({
       setFlipped(false);
       setRecallInput("");
     },
-    [activeFlashcard, effectiveQueue, onlyDueOrUnmastered, srsMap],
+    [activeFlashcard, effectiveQueue, examDate, onlyDueOrUnmastered, srsMap],
   );
 
-  // 键盘快捷键：Space 翻面，1=生疏 2=模糊 3=记牢
+  // 键盘快捷键：Space 翻面，1=生疏 2=模糊 3=记牢 4=秒背
   useEffect(() => {
     if (mode !== "flashcard" || !activeFlashcard) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -447,6 +472,9 @@ export function ShenlunArsenalView({
       } else if (flipped && e.key === "3") {
         e.preventDefault();
         rateFlashcard("good");
+      } else if (flipped && e.key === "4") {
+        e.preventDefault();
+        rateFlashcard("easy");
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -788,7 +816,7 @@ export function ShenlunArsenalView({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span className="num font-mono">
               {effectiveQueue.length > 0
-                ? `本轮剩余 ${effectiveQueue.length} 张 · 已完成 ${sessionReviewedCount} 次（Space 翻面 · 1生疏 / 2模糊 / 3记牢）`
+                ? `本轮剩余 ${effectiveQueue.length} 张 · 已完成 ${sessionReviewedCount} 次（Space 翻面 · 1生疏 / 2模糊 / 3记牢 / 4秒背）`
                 : sessionReviewedCount > 0
                   ? `本轮待复习已全部清零（共复习 ${sessionReviewedCount} 次）`
                   : "当前筛选下暂无待复习记忆卡"}
@@ -844,16 +872,45 @@ export function ShenlunArsenalView({
                     {activeFlashcard.subCategory}
                   </span>
                   <span className="text-subtle">{activeFlashcard.domain}</span>
-                  {srsMap[activeFlashcard.id]?.intervalDays ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-subtle num">
-                      <Clock3 className="size-3" />
-                      当前间隔 {srsMap[activeFlashcard.id]!.intervalDays} 天
-                    </span>
-                  ) : srsMap[activeFlashcard.id]?.level === 0 ? (
-                    <span className="rounded-full bg-negative/15 px-2 py-0.5 font-semibold text-negative">
-                      生疏重测
-                    </span>
-                  ) : null}
+                  {(() => {
+                    const entry = srsMap[activeFlashcard.id];
+                    const stabilityDays = getArsenalCardStabilityDays(
+                      entry,
+                      nowTs,
+                    );
+                    const daysUntilDue = getArsenalCardDaysUntilDue(
+                      entry,
+                      nowTs,
+                    );
+                    return (
+                      <>
+                        {stabilityDays !== null ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-subtle num">
+                            记忆稳定度 {stabilityDays} 天
+                          </span>
+                        ) : null}
+                        {entry ? (
+                          daysUntilDue === 0 ? (
+                            <span className="rounded-full bg-negative/15 px-2 py-0.5 font-semibold text-negative">
+                              {entry.level === 0 ? "生疏重测" : "今日到期"}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-subtle num">
+                              <Clock3 className="size-3" aria-hidden />
+                              预计 {daysUntilDue} 天后复习
+                            </span>
+                          )
+                        ) : null}
+                        {daysUntilExam !== null &&
+                        daysUntilExam >= 1 &&
+                        daysUntilExam <= 30 ? (
+                          <span className="rounded-full border border-warning/40 bg-warning-soft px-2 py-0.5 font-semibold text-warning num">
+                            考前 {daysUntilExam} 天冲刺收紧
+                          </span>
+                        ) : null}
+                      </>
+                    );
+                  })()}
                 </div>
                 {!activeFlashcard.id.startsWith("personal-") &&
                 !activeFlashcard.id.startsWith("mistake-") &&
@@ -982,30 +1039,44 @@ export function ShenlunArsenalView({
                       {activeFlashcard.insertText}
                     </p>
                   </div>
-                  <div className="grid gap-2 pt-2 sm:grid-cols-3">
+                  <div className="grid gap-2 pt-2 sm:grid-cols-4">
                     <button
                       type="button"
                       onClick={() => rateFlashcard("again")}
-                      className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1.5 border-negative/40 px-3 py-2 text-xs font-semibold text-negative hover:bg-negative/10"
+                      className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1 border-negative/40 px-2.5 py-2 text-xs font-semibold text-negative hover:bg-negative/10"
                     >
-                      <RotateCcw className="size-3.5" aria-hidden />
-                      [1] 生疏 · 2 张后重测
+                      <RotateCcw className="size-3.5 shrink-0" aria-hidden />
+                      <span className="num">[1] 生疏 · 2 张后</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => rateFlashcard("hard")}
-                      className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-warning hover:bg-warning/10"
+                      className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold text-warning hover:bg-warning/10"
                     >
-                      <Clock3 className="size-3.5" aria-hidden />
-                      [2] 模糊 · 2天后
+                      <Clock3 className="size-3.5 shrink-0" aria-hidden />
+                      <span className="num">
+                        [2] 模糊 · {ratingPreviews?.hard.intervalDays ?? 2} 天后
+                      </span>
                     </button>
                     <button
                       type="button"
                       onClick={() => rateFlashcard("good")}
-                      className="riso-pill tap-control inline-flex min-h-10 items-center justify-center gap-1.5 bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink"
+                      className="riso-pill tap-control inline-flex min-h-10 items-center justify-center gap-1 bg-riso-mint px-3 py-2 text-xs font-bold text-riso-ink"
                     >
-                      <CheckCircle2 className="size-4" aria-hidden />
-                      [3] 记牢 · 延后
+                      <CheckCircle2 className="size-3.5 shrink-0" aria-hidden />
+                      <span className="num">
+                        [3] 记牢 · {ratingPreviews?.good.intervalDays ?? 3} 天后
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => rateFlashcard("easy")}
+                      className="riso-pill tap-control inline-flex min-h-10 items-center justify-center gap-1 bg-riso-butter px-3 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                    >
+                      <Sparkles className="size-3.5 shrink-0" aria-hidden />
+                      <span className="num">
+                        [4] 秒背 · {ratingPreviews?.easy.intervalDays ?? 8} 天后
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -1190,6 +1261,15 @@ export function ShenlunArsenalView({
                 );
                 const isSrs = isShenlunArsenalCardSrsEligible(card, starredSet);
                 const isFocused = initialFocusId === card.id;
+                const srsEntry = srsMap[card.id];
+                const stabilityDays = getArsenalCardStabilityDays(
+                  srsEntry,
+                  nowTs,
+                );
+                const daysUntilDue = getArsenalCardDaysUntilDue(
+                  srsEntry,
+                  nowTs,
+                );
                 return (
                   <article
                     key={card.id}
@@ -1218,6 +1298,25 @@ export function ShenlunArsenalView({
                             >
                               {isSrs ? "进 SRS" : "纯速查"}
                             </span>
+                            {stabilityDays !== null ? (
+                              <span className="rounded-full bg-surface-2 px-1.5 py-0.5 font-mono text-2xs num text-muted">
+                                稳定 {stabilityDays}d
+                              </span>
+                            ) : null}
+                            {srsEntry ? (
+                              <span
+                                className={cn(
+                                  "rounded-full px-1.5 py-0.5 font-mono text-2xs num",
+                                  daysUntilDue === 0
+                                    ? "bg-negative/15 font-semibold text-negative"
+                                    : "bg-surface-2 text-subtle",
+                                )}
+                              >
+                                {daysUntilDue === 0
+                                  ? "待复习"
+                                  : `${daysUntilDue}天后`}
+                              </span>
+                            ) : null}
                           </div>
                           <h3 className="text-sm font-bold text-ink">
                             {card.title}

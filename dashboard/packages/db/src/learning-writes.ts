@@ -1,18 +1,25 @@
 import type { DatabaseSync } from "node:sqlite";
 import { withTransaction } from "./db.ts";
 import {
+  XINGCE_DOWNGRADE_ERROR_TAGS,
+  downgradeCorrectQuestionToHard,
+  getCourseSpeedBudgetSec,
+  scheduleXingceFsrsReview,
+} from "./fsrs.ts";
+import {
   clampDurationMs,
-  computeNextReviewSchedule,
   hasTable,
   normalizeErrorTags,
   type AttemptSource,
   type LearningErrorTag,
   type LessonStatus,
 } from "./learning-common.ts";
-import type {
-  InteractiveBlockState,
-  LearningDrillRunRecord,
-  LearningNoteRecord,
+import {
+  parseJsonStringArray,
+  type InteractiveBlockState,
+  type LearningDrillRunRecord,
+  type LearningNoteRecord,
+  type QuestionAttemptScheduleResult,
 } from "./learning-types.ts";
 
 export function recordLessonVisit(
@@ -143,31 +150,97 @@ export function recordQuestionAttempt(
     correct: boolean;
     durationMs?: number | null;
     at?: number;
+    examDate?: string | null;
+    speedBudgetSec?: number | null;
+    errorTags?: readonly string[];
   },
-): { streak: number; dueAt: number | null } {
+): QuestionAttemptScheduleResult {
   const at = input.at ?? Date.now();
   const source = input.source ?? "lesson";
   const durationMs = clampDurationMs(input.durationMs);
-  let schedule: { streak: number; dueAt: number | null } = {
+  let schedule: QuestionAttemptScheduleResult = {
     streak: 0,
     dueAt: null,
+    lapses: 0,
+    leech: false,
+    stabilityDays: null,
+    difficulty: null,
+    fsrsState: null,
+    intervalDays: null,
+    rating: input.correct ? "good" : "again",
+    graduated: false,
+    examClamped: false,
   };
 
   withTransaction(db, () => {
     const existing = db
       .prepare(
-        `SELECT streak, due_at, lesson_id FROM question_states WHERE course_key = ? AND question_id = ?`,
+        `SELECT streak, due_at, lesson_id, current_at, error_tags_json,
+                fsrs_state_json, lapses, leech
+         FROM question_states WHERE course_key = ? AND question_id = ?`,
       )
       .get(input.courseKey, input.questionId) as
-      | { streak: number; due_at: number | null; lesson_id: string | null }
+      | {
+          streak: number;
+          due_at: number | null;
+          lesson_id: string | null;
+          current_at: number | null;
+          error_tags_json: string | null;
+          fsrs_state_json: string | null;
+          lapses: number;
+          leech: number;
+        }
       | undefined;
 
-    schedule = computeNextReviewSchedule(
-      existing?.streak ?? 0,
-      existing?.due_at ?? null,
-      input.correct,
+    const latestAttemptRow = db
+      .prepare(
+        `SELECT MAX(at) AS latest_at FROM question_attempts
+         WHERE course_key = ? AND question_id = ?`,
+      )
+      .get(input.courseKey, input.questionId) as
+      | { latest_at: number | null }
+      | undefined;
+
+    const prevLastReviewAt =
+      latestAttemptRow?.latest_at ?? existing?.current_at ?? null;
+    const speedBudgetSec =
+      input.speedBudgetSec ?? getCourseSpeedBudgetSec(input.courseKey);
+
+    const fsrsResult = scheduleXingceFsrsReview({
+      prevStreak: existing?.streak ?? 0,
+      prevDueAt: existing?.due_at ?? null,
+      prevFsrsStateJson: existing?.fsrs_state_json ?? null,
+      prevLapses: existing?.lapses ?? 0,
+      prevLeech: existing?.leech === 1,
+      prevLastReviewAt,
+      correct: input.correct,
+      choice: input.choice,
+      durationMs,
+      speedBudgetSec,
+      // 答对时仅采用本次显式传入的标签，避免历史错题旧标签永久锁死 Hard 无法恢复
+      errorTags: input.correct
+        ? (input.errorTags ?? [])
+        : normalizeErrorTags([
+            ...parseJsonStringArray(existing?.error_tags_json ?? null),
+            ...(input.errorTags ?? []),
+          ]),
+      examDate: input.examDate,
       at,
-    );
+    });
+
+    schedule = {
+      streak: fsrsResult.streak,
+      dueAt: fsrsResult.dueAt,
+      lapses: fsrsResult.lapses,
+      leech: fsrsResult.leech,
+      stabilityDays: fsrsResult.stabilityDays,
+      difficulty: fsrsResult.difficulty,
+      fsrsState: fsrsResult.fsrsState,
+      intervalDays: fsrsResult.intervalDays,
+      rating: fsrsResult.rating,
+      graduated: fsrsResult.graduated,
+      examClamped: fsrsResult.examClamped,
+    };
 
     db.prepare(
       `INSERT INTO question_attempts (
@@ -189,8 +262,8 @@ export function recordQuestionAttempt(
          course_key, question_id, lesson_id,
          current_choice, current_correct, current_at,
          draft_choice, draft_excluded_json, draft_payload, draft_updated_at,
-         due_at, streak
-       ) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, NULL, NULL, ?, ?)
+         due_at, streak, fsrs_state_json, lapses, leech
+       ) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, NULL, NULL, ?, ?, ?, ?, ?)
        ON CONFLICT(course_key, question_id) DO UPDATE SET
          lesson_id = COALESCE(excluded.lesson_id, question_states.lesson_id),
          current_choice = excluded.current_choice,
@@ -201,7 +274,10 @@ export function recordQuestionAttempt(
          draft_payload = NULL,
          draft_updated_at = NULL,
          due_at = excluded.due_at,
-         streak = excluded.streak`,
+         streak = excluded.streak,
+         fsrs_state_json = excluded.fsrs_state_json,
+         lapses = excluded.lapses,
+         leech = excluded.leech`,
     ).run(
       input.courseKey,
       input.questionId,
@@ -209,8 +285,11 @@ export function recordQuestionAttempt(
       input.choice,
       input.correct ? 1 : 0,
       at,
-      schedule.dueAt,
-      schedule.streak,
+      fsrsResult.dueAt,
+      fsrsResult.streak,
+      fsrsResult.fsrsStateJson,
+      fsrsResult.lapses,
+      fsrsResult.leech ? 1 : 0,
     );
   });
 
@@ -219,7 +298,7 @@ export function recordQuestionAttempt(
 
 /**
  * 题型秒判答题记录：写入 question_attempts(source='drill')，
- * 判错时加入复习队列（due_at = +24h, streak = 0），但不覆盖普通做题盲测态 current_choice。
+ * 判错时加入复习队列（FSRS Again -> +24h, streak = 0, lapses + 1），但不覆盖普通做题盲测态 current_choice。
  */
 export function recordRecognitionAttempt(
   db: DatabaseSync,
@@ -231,30 +310,82 @@ export function recordRecognitionAttempt(
     correct: boolean;
     durationMs?: number | null;
     at?: number;
+    examDate?: string | null;
+    speedBudgetSec?: number | null;
   },
-): { streak: number; dueAt: number | null } {
+): QuestionAttemptScheduleResult {
   const at = input.at ?? Date.now();
   const durationMs = clampDurationMs(input.durationMs);
-  let schedule: { streak: number; dueAt: number | null } = {
+  let schedule: QuestionAttemptScheduleResult = {
     streak: 0,
     dueAt: null,
+    lapses: 0,
+    leech: false,
+    stabilityDays: null,
+    difficulty: null,
+    fsrsState: null,
+    intervalDays: null,
+    rating: input.correct ? "good" : "again",
+    graduated: false,
+    examClamped: false,
   };
 
   withTransaction(db, () => {
     const existing = db
       .prepare(
-        `SELECT streak, due_at, lesson_id FROM question_states WHERE course_key = ? AND question_id = ?`,
+        `SELECT streak, due_at, lesson_id, current_at, fsrs_state_json, lapses, leech
+         FROM question_states WHERE course_key = ? AND question_id = ?`,
       )
       .get(input.courseKey, input.questionId) as
-      | { streak: number; due_at: number | null; lesson_id: string | null }
+      | {
+          streak: number;
+          due_at: number | null;
+          lesson_id: string | null;
+          current_at: number | null;
+          fsrs_state_json: string | null;
+          lapses: number;
+          leech: number;
+        }
       | undefined;
 
-    schedule = computeNextReviewSchedule(
-      existing?.streak ?? 0,
-      existing?.due_at ?? null,
-      input.correct,
+    const latestAttemptRow = db
+      .prepare(
+        `SELECT MAX(at) AS latest_at FROM question_attempts
+         WHERE course_key = ? AND question_id = ?`,
+      )
+      .get(input.courseKey, input.questionId) as
+      | { latest_at: number | null }
+      | undefined;
+
+    const fsrsResult = scheduleXingceFsrsReview({
+      prevStreak: existing?.streak ?? 0,
+      prevDueAt: existing?.due_at ?? null,
+      prevFsrsStateJson: existing?.fsrs_state_json ?? null,
+      prevLapses: existing?.lapses ?? 0,
+      prevLeech: existing?.leech === 1,
+      prevLastReviewAt:
+        latestAttemptRow?.latest_at ?? existing?.current_at ?? null,
+      correct: input.correct,
+      choice: input.choice,
+      durationMs,
+      speedBudgetSec: input.speedBudgetSec ?? 30,
+      examDate: input.examDate,
       at,
-    );
+    });
+
+    schedule = {
+      streak: fsrsResult.streak,
+      dueAt: fsrsResult.dueAt,
+      lapses: fsrsResult.lapses,
+      leech: fsrsResult.leech,
+      stabilityDays: fsrsResult.stabilityDays,
+      difficulty: fsrsResult.difficulty,
+      fsrsState: fsrsResult.fsrsState,
+      intervalDays: fsrsResult.intervalDays,
+      rating: fsrsResult.rating,
+      graduated: fsrsResult.graduated,
+      examClamped: fsrsResult.examClamped,
+    };
 
     db.prepare(
       `INSERT INTO question_attempts (
@@ -270,21 +401,33 @@ export function recordRecognitionAttempt(
       at,
     );
 
-    if (!input.correct || existing?.due_at !== null || (existing?.streak ?? 0) > 0) {
+    if (
+      !input.correct ||
+      existing?.due_at !== null ||
+      (existing?.streak ?? 0) > 0 ||
+      fsrsResult.dueAt !== null
+    ) {
       db.prepare(
         `INSERT INTO question_states (
-           course_key, question_id, lesson_id, due_at, streak
-         ) VALUES (?, ?, ?, ?, ?)
+           course_key, question_id, lesson_id,
+           due_at, streak, fsrs_state_json, lapses, leech
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(course_key, question_id) DO UPDATE SET
            lesson_id = COALESCE(excluded.lesson_id, question_states.lesson_id),
            due_at = excluded.due_at,
-           streak = excluded.streak`,
+           streak = excluded.streak,
+           fsrs_state_json = excluded.fsrs_state_json,
+           lapses = excluded.lapses,
+           leech = excluded.leech`,
       ).run(
         input.courseKey,
         input.questionId,
         input.lessonId ?? null,
-        schedule.dueAt,
-        schedule.streak,
+        fsrsResult.dueAt,
+        fsrsResult.streak,
+        fsrsResult.fsrsStateJson,
+        fsrsResult.lapses,
+        fsrsResult.leech ? 1 : 0,
       );
     }
   });
@@ -454,18 +597,48 @@ export function redoQuestions(
   });
 }
 
-export function setQuestionErrorTags(
+export function setQuestionErrorTagsWithSchedule(
   db: DatabaseSync,
   input: {
     courseKey: string;
     questionId: string;
     tags: readonly string[];
     at?: number;
+    examDate?: string | null;
   },
-): LearningErrorTag[] {
+): { tags: LearningErrorTag[]; schedule: QuestionAttemptScheduleResult | null } {
   const at = input.at ?? Date.now();
   const normalized = normalizeErrorTags(input.tags);
+  let schedule: QuestionAttemptScheduleResult | null = null;
+
   withTransaction(db, () => {
+    const existing = db
+      .prepare(
+        `SELECT current_correct, current_at, error_tags_json,
+                streak, due_at, fsrs_state_json, lapses, leech
+         FROM question_states
+         WHERE course_key = ? AND question_id = ?`,
+      )
+      .get(input.courseKey, input.questionId) as
+      | {
+          current_correct: number | null;
+          current_at: number | null;
+          error_tags_json: string | null;
+          streak: number;
+          due_at: number | null;
+          fsrs_state_json: string | null;
+          lapses: number;
+          leech: number;
+        }
+      | undefined;
+
+    const prevTags = new Set(
+      normalizeErrorTags(parseJsonStringArray(existing?.error_tags_json ?? null)),
+    );
+    const addedDowngradeTag = normalized.some(
+      (tag) => !prevTags.has(tag) && XINGCE_DOWNGRADE_ERROR_TAGS.has(tag),
+    );
+
     db.prepare(
       `INSERT INTO question_states (
          course_key, question_id, error_tags_json, error_tags_updated_at
@@ -479,8 +652,67 @@ export function setQuestionErrorTags(
       normalized.length > 0 ? JSON.stringify(normalized) : null,
       normalized.length > 0 ? at : null,
     );
+
+    if (existing?.current_correct === 1 && addedDowngradeTag) {
+      const fsrsResult = downgradeCorrectQuestionToHard({
+        prevStreak: existing.streak,
+        prevDueAt: existing.due_at,
+        prevFsrsStateJson: existing.fsrs_state_json,
+        prevLapses: existing.lapses,
+        prevLeech: existing.leech === 1,
+        prevLastReviewAt: existing.current_at,
+        examDate: input.examDate,
+        at,
+      });
+
+      db.prepare(
+        `UPDATE question_states
+         SET due_at = ?,
+             streak = ?,
+             fsrs_state_json = ?,
+             lapses = ?,
+             leech = ?
+         WHERE course_key = ? AND question_id = ?`,
+      ).run(
+        fsrsResult.dueAt,
+        fsrsResult.streak,
+        fsrsResult.fsrsStateJson,
+        fsrsResult.lapses,
+        fsrsResult.leech ? 1 : 0,
+        input.courseKey,
+        input.questionId,
+      );
+
+      schedule = {
+        streak: fsrsResult.streak,
+        dueAt: fsrsResult.dueAt,
+        lapses: fsrsResult.lapses,
+        leech: fsrsResult.leech,
+        stabilityDays: fsrsResult.stabilityDays,
+        difficulty: fsrsResult.difficulty,
+        fsrsState: fsrsResult.fsrsState,
+        intervalDays: fsrsResult.intervalDays,
+        rating: fsrsResult.rating,
+        graduated: fsrsResult.graduated,
+        examClamped: fsrsResult.examClamped,
+      };
+    }
   });
-  return normalized;
+
+  return { tags: normalized, schedule };
+}
+
+export function setQuestionErrorTags(
+  db: DatabaseSync,
+  input: {
+    courseKey: string;
+    questionId: string;
+    tags: readonly string[];
+    at?: number;
+    examDate?: string | null;
+  },
+): LearningErrorTag[] {
+  return setQuestionErrorTagsWithSchedule(db, input).tags;
 }
 
 export function toggleQuestionFavorite(

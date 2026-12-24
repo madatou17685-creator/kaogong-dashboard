@@ -704,7 +704,7 @@ function WorkbenchBody({
                     : "本讲为方法导学页，可直接标记过关并进入下一讲"}
                 </p>
                 <p className="mt-1 text-2xs text-today-muted">
-                  错题次日进入间隔复习（当天可随时「原地清零」），答对按 3→7→14 天递增
+                  错题次日进入间隔复习（当天可随时「原地清零」），答对按 FSRS 遗忘曲线动态排期
                 </p>
               </div>
 
