@@ -25,6 +25,21 @@ const DynamicTuxingSpatial3DLab = dynamic(
   },
 );
 
+const DynamicTuxingDecisionTreeLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/tuxing-decision-tree-lab").then(
+      (mod) => mod.TuxingDecisionTreeLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
+        正在加载 3+3 交互决策树…
+      </div>
+    ),
+  },
+);
+
 const DynamicTuxingVisualLab = dynamic(
   () =>
     import("@/components/tutorial/blocks/tuxing-visual-lab").then(
@@ -213,6 +228,9 @@ export function VisualLabBlock({
   }
   if (labKind === "tx-stroke-grid-lab") {
     return <DynamicTxStrokeGridLab />;
+  }
+  if (labKind === "decision-tree-3x3") {
+    return <DynamicTuxingDecisionTreeLab />;
   }
   if (labKind === "st-sequence-lab") {
     return <DynamicShutuiSequenceLab />;

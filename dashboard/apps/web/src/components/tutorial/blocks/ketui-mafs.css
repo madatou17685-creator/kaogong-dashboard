@@ -1,0 +1,56 @@
+/* Mafs 局部 Risograph 双主题变量映射（仅随 ketui-visual-lab 动态分片加载） */
+.kg-mafs-host {
+  --mafs-bg: var(--surface-2);
+  --mafs-fg: var(--ink);
+  --mafs-origin-color: var(--line-strong);
+  --mafs-line-color: var(--line);
+  --mafs-blue: var(--mark);
+  --mafs-red: var(--accent);
+  --mafs-green: var(--positive);
+  --mafs-orange: var(--warning);
+  --mafs-yellow: var(--riso-butter);
+  --mafs-violet: var(--accent-strong);
+  --grid-line-subdivision-color: var(--line);
+  font-family: var(--font-mono);
+}
+
+.kg-mafs-host .MafsView {
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--line-strong);
+  background-color: var(--surface-2);
+  /* 窄屏允许纵向滚页，拖拽点自身仍保留 touch-action: none */
+  touch-action: pan-y;
+}
+
+.kg-mafs-host .MafsView text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.kg-mafs-host .MafsView:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.kg-mafs-host .mafs-movable-point {
+  touch-action: none;
+}
+
+.kg-mafs-host .mafs-movable-point:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.kg-mafs-host .mafs-movable-point:focus-visible .mafs-movable-point-focus {
+  stroke: var(--focus);
+  stroke-opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kg-mafs-host .mafs-movable-point-focus,
+  .kg-mafs-host .mafs-movable-point-ring,
+  .kg-mafs-host .mafs-movable-point-point {
+    transition: none;
+  }
+}
