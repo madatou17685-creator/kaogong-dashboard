@@ -1148,3 +1148,8 @@ export function TuxingVisualLab({ labKind }: { labKind: VisualLabKind }) {
   if (labKind === "cross-section") return <CrossSectionLab />;
   return <DecisionTree3x3Lab />;
 }
+
+export {
+  CubeNetLab as CubeNetFallback2D,
+  CrossSectionLab as CrossSectionFallback2D,
+};

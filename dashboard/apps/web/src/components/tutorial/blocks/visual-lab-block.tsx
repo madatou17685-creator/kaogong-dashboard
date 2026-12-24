@@ -3,11 +3,27 @@
 import dynamic from "next/dynamic";
 import type { VisualLabKind } from "@kg/tutorial";
 import type { VisualLabKind as TuxingVisualLabKind } from "@/components/tutorial/blocks/tuxing-visual-lab";
+import type { TuxingSpatial3DLabKind } from "@/components/tutorial/blocks/tuxing-spatial-3d-lab";
 import type { ZlxVisualLabKind } from "@/components/tutorial/blocks/ziliaofenxi-visual-lab";
 import type { ShuliangVisualLabKind } from "@/components/tutorial/blocks/shuliang-visual-lab";
 import type { YanyuVisualLabKind } from "@/components/tutorial/blocks/yanyu-visual-lab";
 import type { PanduanVisualLabKind } from "@/components/tutorial/blocks/panduan-visual-lab";
 import type { KetuiVisualLabKind } from "@/components/tutorial/blocks/ketui-visual-lab";
+
+const DynamicTuxingSpatial3DLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/tuxing-spatial-3d-lab").then(
+      (mod) => mod.TuxingSpatial3DLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载 3D 空间交互工作台…
+      </div>
+    ),
+  },
+);
 
 const DynamicTuxingVisualLab = dynamic(
   () =>
@@ -170,6 +186,14 @@ function isKetuiVisualLabKind(kind: VisualLabKind): kind is KetuiVisualLabKind {
   return kind.startsWith("kt-");
 }
 
+function isSpatial3DLabKind(kind: VisualLabKind): kind is TuxingSpatial3DLabKind {
+  return (
+    kind === "cube-net" ||
+    kind === "cross-section" ||
+    kind === "ortho-views"
+  );
+}
+
 export function VisualLabBlock({
   labKind,
   mode,
@@ -177,6 +201,9 @@ export function VisualLabBlock({
   labKind: VisualLabKind;
   mode?: string;
 }) {
+  if (isSpatial3DLabKind(labKind)) {
+    return <DynamicTuxingSpatial3DLab labKind={labKind} />;
+  }
   if (labKind === "zlx-ratio-cagr-lab") {
     const labMode =
       mode === "share-diff" || mode === "cagr" || mode === "both"

@@ -676,6 +676,7 @@ export interface RawStepDrillBlock extends RawBlockBase {
 export type VisualLabKind =
   | "cube-net"
   | "cross-section"
+  | "ortho-views"
   | "decision-tree-3x3"
   | "zlx-fraction-cards"
   | "zlx-rounding-lab"

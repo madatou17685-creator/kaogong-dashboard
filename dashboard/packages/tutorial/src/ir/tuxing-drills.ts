@@ -924,6 +924,12 @@ export const TUXING_LESSON_INTERACTIVE_BLOCKS: Record<
   ],
 
   "tuxing-c6-p4": [
+    makeVisualLab({
+      id: "tuxing-c6-p4-lab-ortho",
+      type: "visual-lab",
+      labKind: "ortho-views",
+      title: "三视图正交投影交互工作台（3D ↔ 主 / 俯 / 左视图）",
+    }),
     makeStepDrill({
       id: "tuxing-c6-p4-drill",
       type: "step-drill",
