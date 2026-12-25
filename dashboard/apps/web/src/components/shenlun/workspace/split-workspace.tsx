@@ -976,7 +976,7 @@ export function SplitWorkspace({
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 text-2xs">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5 text-2xs">
           {!inExamMode ? (
             <Link
               href={`/shenlun/learn/${matchedLesson.slug}`}

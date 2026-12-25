@@ -459,7 +459,7 @@ export function PracticeDirectory({
           <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-subtle">整卷模考时长：</span>
-              <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+              <div className="inline-flex flex-wrap gap-1 rounded-control border border-line bg-surface-2 p-0.5">
                 {([150, 180] as const).map((mins) => (
                   <button
                     key={mins}
@@ -467,7 +467,7 @@ export function PracticeDirectory({
                     aria-pressed={examDurationMin === mins}
                     onClick={() => setExamDurationMin(mins)}
                     className={cn(
-                      "rounded-control px-2.5 py-1 font-medium transition-colors motion-reduce:transition-none",
+                      "tap-control inline-flex min-h-11 items-center justify-center rounded-control px-3 py-1.5 font-medium transition-colors motion-reduce:transition-none",
                       examDurationMin === mins
                         ? "bg-riso-butter font-bold text-riso-ink"
                         : "text-muted hover:text-ink",

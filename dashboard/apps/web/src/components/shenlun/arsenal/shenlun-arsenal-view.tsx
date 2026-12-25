@@ -1043,7 +1043,7 @@ export function ShenlunArsenalView({
                     <button
                       type="button"
                       onClick={() => rateFlashcard("again")}
-                      className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1 border-negative/40 px-2.5 py-2 text-xs font-semibold text-negative hover:bg-negative/10"
+                      className="riso-tool tap-control inline-flex min-h-11 items-center justify-center gap-1 border-negative/40 px-2.5 py-2 text-xs font-semibold text-negative hover:bg-negative/10"
                     >
                       <RotateCcw className="size-3.5 shrink-0" aria-hidden />
                       <span className="num">[1] 生疏 · 2 张后</span>
@@ -1051,7 +1051,7 @@ export function ShenlunArsenalView({
                     <button
                       type="button"
                       onClick={() => rateFlashcard("hard")}
-                      className="riso-tool tap-control inline-flex min-h-10 items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold text-warning hover:bg-warning/10"
+                      className="riso-tool tap-control inline-flex min-h-11 items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold text-warning hover:bg-warning/10"
                     >
                       <Clock3 className="size-3.5 shrink-0" aria-hidden />
                       <span className="num">
@@ -1061,7 +1061,7 @@ export function ShenlunArsenalView({
                     <button
                       type="button"
                       onClick={() => rateFlashcard("good")}
-                      className="riso-pill tap-control inline-flex min-h-10 items-center justify-center gap-1 bg-riso-mint px-3 py-2 text-xs font-bold text-riso-ink"
+                      className="riso-pill tap-control inline-flex min-h-11 items-center justify-center gap-1 bg-riso-mint px-3 py-2 text-xs font-bold text-riso-ink"
                     >
                       <CheckCircle2 className="size-3.5 shrink-0" aria-hidden />
                       <span className="num">
@@ -1071,7 +1071,7 @@ export function ShenlunArsenalView({
                     <button
                       type="button"
                       onClick={() => rateFlashcard("easy")}
-                      className="riso-pill tap-control inline-flex min-h-10 items-center justify-center gap-1 bg-riso-butter px-3 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                      className="riso-pill tap-control inline-flex min-h-11 items-center justify-center gap-1 bg-riso-butter px-3 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral"
                     >
                       <Sparkles className="size-3.5 shrink-0" aria-hidden />
                       <span className="num">

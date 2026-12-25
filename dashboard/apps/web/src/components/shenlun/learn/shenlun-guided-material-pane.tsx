@@ -609,17 +609,17 @@ export function GuidedMaterialPane({
     >
       {/* 左栏顶部：紧凑题干与材料切换栏（第 2–4 步自动折叠题干，最大化正文可视高度） */}
       <div className="shrink-0 space-y-2 border-b border-line bg-surface-2/55 px-3.5 py-2.5 sm:px-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-xs font-bold text-mark">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-xs font-bold text-mark">
             <FileText className="size-3.5 shrink-0" aria-hidden />
-            <span className="truncate">
+            <span>
               {showSourceMeta
                 ? `${data.year} ${data.provinceDisplay} · 题干与资料`
                 : "题干与资料"}
             </span>
           </span>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             {data.wordLimit ? (
               <span className="num whitespace-nowrap rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-2xs font-semibold text-ink">
                 {data.wordLimit.label}
@@ -768,10 +768,10 @@ export function GuidedMaterialPane({
           </button>
         )}
 
-        {/* 单行可横向滚动的材料切换胶囊 + 透视开关 */}
-        <div className="flex items-center justify-between gap-2">
+        {/* 多资料胶囊自动换行展示，避免高序号资料被隐形横裁 */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
           {data.materials.length > 1 ? (
-            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto pb-0.5">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
               <button
                 type="button"
                 aria-pressed={selectedMatId === "all"}
@@ -841,10 +841,21 @@ export function GuidedMaterialPane({
             <Highlighter className="size-3.5 shrink-0 text-mark" aria-hidden />
             <span>
               <strong>纯白原文自由划线：</strong>
-              用鼠标拖选你认为的采分句（再次点击黄色高亮可取消），划完去
-              <span className="hidden @[800px]/guided:inline">右栏</span>
-              <span className="@[800px]/guided:hidden">下方</span>
-              点「核对找点战报」。
+              {data.kind === "essay" ? (
+                <>
+                  用鼠标拖选关键立意句与论证事例（再次点击黄色高亮可取消），划完去
+                  <span className="hidden @[800px]/guided:inline">右栏</span>
+                  <span className="@[800px]/guided:hidden">下方</span>
+                  梳理标题、总论点与 3 条分论点。
+                </>
+              ) : (
+                <>
+                  用鼠标拖选你认为的采分句（再次点击黄色高亮可取消），划完去
+                  <span className="hidden @[800px]/guided:inline">右栏</span>
+                  <span className="@[800px]/guided:hidden">下方</span>
+                  点「核对找点战报」。
+                </>
+              )}
             </span>
           </div>
         ) : freeHighlightMode === "graded" ? (

@@ -46,6 +46,9 @@
 - **卷源补全与校勘**：`jiangsu-a-2026` 当前为考后回忆整理参考卷，拿到正式官方卷与多机构解析后可替换校勘；浙江 2022 A 卷因源题库未收录保持缺卷，拿到授权完整原件后可补录。
 - **2025 江苏历史 hash 边界**：`jiangsu-a-2025/q3` 首条格式点前缀与 `q4` `materialIds` 仅列 `m7` 为保护历史 `questionHash` 兼容而保留；仅在明确授权迁移旧 `attempt` hash 时再统一规范。
 - **二稿语义提醒与打印导出**：二稿 Diff 目前提供逐字对比与人工要点勾选，未检测「表面换词未改实质」；原生 PDF/DOCX 导出与可打印 A4 空白 25 格工作纸留作可选增强。
+- **申论工坊 2026-12-25 盲测审查暂缓工程项（`P2-5`，详见 `dashboard/docs/review-shenlun-blind-2026-12-25.md`）**：
+  - **`next dev`（Turbopack + Cache Components）访问 `/shenlun` 重编译死循环排查**：隔离沙盒实测以 `next dev` 启动后访问 `/shenlun` 触发持续 `✓ Compiled / GET /shenlun 200` 循环（同 Commit `next start` 生产构建完全正常），待排查开发态监听与 `cacheComponents` 交互根因。
+  - **考场页 `/shenlun/q/[paperId]/[questionId]` 首屏 JS 按阶段懒加载拆包**：当前 `/shenlun/learn/[slug]` 已通过懒加载压至 `677 KB`（≤ 900 KB `UI-05` 门禁），但 `/shenlun/q/[paperId]/[questionId]` 首屏未压缩 JS 为 `1111 KB`；后续可将复盘态才用到的 `DiagnosisPanel` / `RevisionDiffPanel` / `AiFeedbackCard` 改为 `next/dynamic({ ssr: false })` 按阶段加载。
 
 ### 5. 速算训练与粉笔驾驶舱细化分析
 - **速算源答案差异复核与扩展**：`ss-61-06-assume-04` 与 `ss-62-05-compare-02` 两处源答案 PDF 存在算术/题干差异，当前标 `excluded` 并按公式值判分，待拿到勘误后再复核；未完成组跨刷新续做、新增期数以及与 `/plan` 联动（需先定义是否计入当日任务口径）留作可选增强。

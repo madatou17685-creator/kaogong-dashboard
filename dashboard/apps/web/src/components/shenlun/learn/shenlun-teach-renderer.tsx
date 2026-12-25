@@ -30,8 +30,20 @@ const DynamicGongwenGridSpecimenCard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="riso-sheet p-5 text-xs text-subtle">
-        正在加载公文 25 格标准版式图鉴…
+      <div
+        aria-busy="true"
+        className="riso-sheet flex min-h-[460px] flex-col justify-between p-5 text-xs text-subtle"
+      >
+        <div className="space-y-3">
+          <div className="h-4 w-48 rounded-control bg-surface-2" />
+          <div className="flex flex-wrap gap-2">
+            <div className="h-7 w-24 rounded-full bg-surface-2" />
+            <div className="h-7 w-24 rounded-full bg-surface-2" />
+            <div className="h-7 w-24 rounded-full bg-surface-2" />
+          </div>
+          <div className="h-72 w-full rounded-control border border-line bg-surface-2/60" />
+        </div>
+        <p className="pt-3">正在加载公文 25 格标准版式图鉴…</p>
       </div>
     ),
   },
@@ -45,8 +57,16 @@ const DynamicEssayOutlineTrainer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="riso-sheet p-5 text-xs text-subtle">
-        正在加载 10 分钟大作文提纲快练…
+      <div
+        aria-busy="true"
+        className="riso-sheet flex min-h-[460px] flex-col justify-between p-5 text-xs text-subtle"
+      >
+        <div className="space-y-3">
+          <div className="h-4 w-56 rounded-control bg-surface-2" />
+          <div className="h-24 w-full rounded-control border border-line bg-surface-2/60" />
+          <div className="h-52 w-full rounded-control border border-line bg-surface-2/60" />
+        </div>
+        <p className="pt-3">正在加载 10 分钟大作文提纲快练…</p>
       </div>
     ),
   },

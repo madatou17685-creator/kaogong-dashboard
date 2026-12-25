@@ -352,29 +352,29 @@ export function WritingEditor({
         </div>
 
         {inputMedium === "keyboard" && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() =>
                 setViewMode((v) => (v === "text" ? "grid" : "text"))
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
+                "inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
                 viewMode === "grid"
                   ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "border-line bg-surface text-muted hover:text-ink",
               )}
             >
-              <Grid3X3 className="size-3" />
+              <Grid3X3 className="size-3 shrink-0" />
               {viewMode === "grid" ? "返回编辑" : "25格答题纸"}
             </button>
             <button
               type="button"
               onClick={() => handlePrintGridSheet(answerText.trim().length === 0)}
               title="打印标准 A4 25格申论答题纸（有字则打印作答复核稿，空稿则打印空白手写纸）"
-              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:text-ink"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:text-ink"
             >
-              <Printer className="size-3" aria-hidden />
+              <Printer className="size-3 shrink-0" aria-hidden />
               打印格纸
             </button>
             <span

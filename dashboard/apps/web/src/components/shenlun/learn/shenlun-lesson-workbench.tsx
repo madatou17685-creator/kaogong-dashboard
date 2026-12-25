@@ -381,7 +381,7 @@ export function ShenlunLessonWorkbench({
             aria-selected={tab === "study"}
             onClick={() => switchTab("study")}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
+              "tap-control inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
               tab === "study"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -395,7 +395,7 @@ export function ShenlunLessonWorkbench({
             aria-selected={tab === "practice"}
             onClick={() => switchTab("practice")}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
+              "tap-control inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
               tab === "practice"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -415,7 +415,7 @@ export function ShenlunLessonWorkbench({
             aria-selected={tab === "bank"}
             onClick={() => switchTab("bank")}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
+              "tap-control inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3",
               tab === "bank"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
