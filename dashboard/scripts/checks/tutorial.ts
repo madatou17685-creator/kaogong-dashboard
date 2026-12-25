@@ -2488,7 +2488,7 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
   checks: [
     {
       id: "ZLX-01",
-      name: "28 讲源码结构完整、block id 唯一且小节编号无错位",
+      name: "30 讲源码结构完整、block id 唯一且小节编号无错位",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
         const problems: string[] = [];
@@ -2511,8 +2511,8 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
-        if (pages.length !== 28) {
-          problems.push(`期望 28 页，实际 ${pages.length} 页`);
+        if (pages.length !== 30) {
+          problems.push(`期望 30 页，实际 ${pages.length} 页`);
         }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
@@ -2557,7 +2557,7 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
         }
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${items} 个导航目标全部命中，28 讲 IR 零孤立标题` };
+          : { ok: true, detail: `${items} 个导航目标全部命中，${pages.length} 讲 IR 零孤立标题` };
       },
     },
     {
@@ -2612,43 +2612,61 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
     },
     {
       id: "ZLX-04",
-      name: "9 个 step-drill 合法且全部保留在 IR 正文",
+      name: "全课 step-drill 合法且源码 100% 保留进 IR 正文",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
         const irManifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
         const problems: string[] = [];
+        const authoredIds = new Set<string>();
         let drills = 0;
         for (const page of pages) {
           for (const drill of zlxAuthoredBlocks(page).drills) {
             drills += 1;
+            authoredIds.add(drill.id);
             for (const problem of validateStepDrillBlock(drill)) {
               problems.push(`${page.id}#${drill.id}: ${problem}`);
             }
           }
         }
-        if (drills < 9) problems.push(`分步推演仅 ${drills} 组，期望 ≥9 组`);
+        if (drills < 16) problems.push(`源码分步推演仅 ${drills} 组，期望 ≥16 组`);
+        let irDrills = 0;
         if (!irManifest) {
           problems.push("缺少 ziliaofenxi IR manifest");
         } else {
           if (irManifest.totals.removedStepDrill !== 0) {
             problems.push(`IR 仍删掉了 ${irManifest.totals.removedStepDrill} 个 step-drill`);
           }
-          const irDrills = irManifest.lessons.reduce((sum, l) => {
+          const irDrillIds = new Set<string>();
+          for (const l of irManifest.lessons) {
             const ir = loadLessonIR("ziliaofenxi", l.lessonId, DASHBOARD_ROOT);
-            return sum + (ir?.teachBlocks.filter((b) => b.type === "interactive-drill" && b.drillKind === "step-drill").length ?? 0);
-          }, 0);
-          if (irDrills !== drills) {
-            problems.push(`IR teachBlocks 中 step-drill=${irDrills}，源码=${drills}`);
+            for (const tb of ir?.teachBlocks ?? []) {
+              if (tb.type === "interactive-drill" && tb.drillKind === "step-drill") {
+                irDrills += 1;
+                irDrillIds.add(tb.id);
+                for (const problem of validateStepDrillBlock(tb.payload as RawStepDrillBlock)) {
+                  problems.push(`IR ${l.lessonId}#${tb.id}: ${problem}`);
+                }
+              }
+            }
+          }
+          for (const authoredId of authoredIds) {
+            if (!irDrillIds.has(authoredId)) {
+              problems.push(`源码 step-drill ${authoredId} 未保留进 IR`);
+            }
+          }
+          if (irDrills < drills) {
+            problems.push(`IR teachBlocks 中 step-drill=${irDrills} < 源码=${drills}`);
           }
         }
+        const injected = Math.max(0, irDrills - drills);
         return problems.length > 0
           ? { ok: false, detail: problems.slice(0, 8).join("；") }
-          : { ok: true, detail: `${drills} 组 step-drill 合法且 100% 保留进 IR` };
+          : { ok: true, detail: `源码 ${drills} 组 + IR 注入 ${injected} 组 = ${irDrills} 组 step-drill 全部合法并保留进 IR` };
       },
     },
     {
       id: "ZLX-05",
-      name: "55 个 calc-input 合法且零误杀全部进入 IR 题池",
+      name: "65 个 calc-input 合法且零误杀全部进入 IR 题池",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
         const irManifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
@@ -2662,15 +2680,15 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
-        if (calcs < 55) problems.push(`估算填空仅 ${calcs} 道，期望 ≥55 道`);
+        if (calcs < 65) problems.push(`估算填空仅 ${calcs} 道，期望 ≥65 道`);
         if (!irManifest) {
           problems.push("缺少 ziliaofenxi IR manifest");
         } else {
           if (irManifest.totals.removedDuplicateCalcInput !== 0) {
             problems.push(`IR 误删 ${irManifest.totals.removedDuplicateCalcInput} 道 calc-input`);
           }
-          if (irManifest.totals.convertedCalcInput < 55) {
-            problems.push(`IR convertedCalcInput=${irManifest.totals.convertedCalcInput} < 55`);
+          if (irManifest.totals.convertedCalcInput < 65) {
+            problems.push(`IR convertedCalcInput=${irManifest.totals.convertedCalcInput} < 65`);
           }
         }
         return problems.length > 0

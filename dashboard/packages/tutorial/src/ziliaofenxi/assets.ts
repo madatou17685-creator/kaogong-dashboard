@@ -466,7 +466,7 @@ const svgDualAxisTrap = createSvgAsset(
     <text x="393" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2024年</text>
 
     <rect x="466" y="65.7" width="38" height="144.3" rx="3" fill="#4F46E5" fill-opacity="0.72"/>
-    <text x="485" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7216</text>
+    <text x="485" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7216</text>
     <text x="485" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">2025年</text>
 
     <!-- 折线：2021(16%->y=82), 2022(15%->y=90), 2023(16%->y=82), 2024(12%->y=114), 2025(15%->y=90) -->
@@ -481,10 +481,12 @@ const svgDualAxisTrap = createSvgAsset(
     <text x="301" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">16.0%</text>
 
     <circle cx="393" cy="114" r="4" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/>
-    <text x="415" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">12.0%</text>
+    <rect x="373" y="122" width="40" height="16" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="1"/>
+    <text x="393" y="133.5" text-anchor="middle" font-size="10" font-weight="700" fill="#9F1239">12.0%</text>
 
     <circle cx="485" cy="90" r="4" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/>
-    <text x="485" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">15.0%</text>
+    <rect x="465" y="98" width="40" height="16" rx="3" fill="#FFF1F2" stroke="#FB7185" stroke-width="1"/>
+    <text x="485" y="109.5" text-anchor="middle" font-size="10" font-weight="700" fill="#9F1239">15.0%</text>
   </g>`,
   "600px",
 );
@@ -861,20 +863,20 @@ const svgChartPieClockwiseTrap = createSvgAsset(
     <text x="160" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">丁 11%</text>
     <text x="183" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">戊6%</text>
 
-    <!-- 右侧图例与核查提示 -->
+    <!-- 右侧图例与口径说明（不预印亿元金额，保持盲测完整性） -->
     <rect x="330" y="58" width="236" height="156" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
     <text x="348" y="80" font-size="11.5" font-weight="700" fill="#1E293B">图例顺序（12 点顺时针）</text>
     <rect x="348" y="92" width="12" height="10" rx="2" fill="#1D4ED8"/>
-    <text x="366" y="101" font-size="11" fill="#334155">甲：云基础设施（38% → 190 亿元）</text>
+    <text x="366" y="101" font-size="11" fill="#334155">甲：云基础设施（38%）</text>
     <rect x="348" y="113" width="12" height="10" rx="2" fill="#059669"/>
-    <text x="366" y="122" font-size="11" fill="#334155">乙：智能终端（27% → 135 亿元）</text>
+    <text x="366" y="122" font-size="11" fill="#334155">乙：智能终端（27%）</text>
     <rect x="348" y="134" width="12" height="10" rx="2" fill="#D97706"/>
-    <text x="366" y="143" font-size="11" fill="#334155">丙：企业软件（18% → 90 亿元）</text>
+    <text x="366" y="143" font-size="11" fill="#334155">丙：企业软件（18%）</text>
     <rect x="348" y="155" width="12" height="10" rx="2" fill="#7C3AED"/>
-    <text x="366" y="164" font-size="11" fill="#334155">丁：芯片模组（11% → 55 亿元）</text>
+    <text x="366" y="164" font-size="11" fill="#334155">丁：芯片模组（11%）</text>
     <rect x="348" y="176" width="12" height="10" rx="2" fill="#E11D48"/>
-    <text x="366" y="185" font-size="11" fill="#334155">戊：其他业务（6% → 30 亿元）</text>
-    <text x="348" y="205" font-size="10" font-weight="600" fill="#B45309">快判：甲+乙 = 65%（刚过半圆+1/4）</text>
+    <text x="366" y="185" font-size="11" fill="#334155">戊：其他业务（6%）</text>
+    <text x="348" y="205" font-size="10" font-weight="600" fill="#475569">注：五项业务占比合计 100%</text>
   </g>`,
   "600px",
 );

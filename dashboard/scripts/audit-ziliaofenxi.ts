@@ -5,16 +5,17 @@
  *   npm run tutorial:audit:ziliaofenxi
  *
  * 审计项：
- *  1. 源码构建干跑校验（28 讲 / 选择题 + 估算微练 / 逐项诊断 / SVG 与图表资产）
+ *  1. 源码构建干跑校验（30 讲 / 选择题 + 估算微练 / 逐项诊断 / SVG 与图表资产）
  *  2. 磁盘 content/ziliaofenxi 与 content/.ir/ziliaofenxi 同步状态与能力位
  *  3. 10 类题型秒判（recognitionCategoryKey）全覆盖与分布
  *  4. 考区标签（examTag：国考/联考/江苏/广东）与年份元数据就绪检查
- *  5. 28 讲 triggerCard.signals / worked-example / IR sectionNav 零蒸发检查
+ *  5. 30 讲 triggerCard.signals / worked-example / IR sectionNav 零蒸发检查
  *  6. IR「学方法」Tab 零残留「真题示例/真题精练/真题精讲」标题检查
  *  7. 速算联动 CTA 零写死 seed=zlx 检查，且速算热身排在真题实战之前
  *  8. 选项答案分布均衡、来源年份空格规范、选项诊断最小长度检查
  *  9. 一拖五 materialGroup 原子成组（每套 5 问）检查
- * 10. Round 3 交互与富文本门槛：4 个专属 visual-lab / >=2 个 material-highlight / >=75% hintTerms 联动高亮 / 8/8 章脑图 / >=16 个 step-drill / 富文本语义高亮
+ * 10. Round 3 交互与富文本门槛：8 个专属 visual-lab / >=2 个 material-highlight / >=75% hintTerms 联动高亮 / 8/8 章脑图 / >=16 个 step-drill / 富文本语义高亮
+ * 11. 反剧透与微练防模式化门禁：step-drill ↔ 盲测池核心数值查重、旧沙盒预设防撞盲测池、注入微练答案单一选项占比 ≤ 45%
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -128,6 +129,56 @@ function countStyledTokens(node: unknown): number {
   return 0;
 }
 
+const CORE_NUM_STOPWORDS = new Set([
+  "100",
+  "1000",
+  "10000",
+  "415",
+  "0.1",
+  "1.1",
+  "1.10",
+  "1.15",
+  "1.2",
+  "1.46",
+  "1.464",
+  "1.75",
+  "1.749",
+  "16.67",
+  "16.7",
+  "14.3",
+  "12.5",
+  "11.1",
+  "9.1",
+]);
+
+function extractCoreNumericTokens(text: string): Set<string> {
+  // 先剥离带「年」或年份区间的公历年份（如 2024 年、2016～2023），保留纯指标数值（如 2000 家）
+  const cleaned = text
+    .replace(/(?:19|20)\d{2}\s*[—–\-~～至]\s*(?:19|20)\d{2}/gu, " ")
+    .replace(/(?:19|20)\d{2}\s*年/gu, " ");
+  const out = new Set<string>();
+  for (const m of cleaned.matchAll(/(?<!\d)(?:\d{3,}(?:\.\d+)?|\d+\.\d+)(?!\d)/gu)) {
+    const tok = m[0];
+    if (CORE_NUM_STOPWORDS.has(tok)) continue;
+    out.add(tok);
+  }
+  return out;
+}
+
+const injectedSdAnsDist: Record<string, number> = {};
+const allPracticeNumIndex: Array<{
+  lessonId: string;
+  id: string;
+  kind: string;
+  nums: Set<string>;
+}> = [];
+const allStepDrillsForOverlap: Array<{
+  lessonId: string;
+  blockId: string;
+  isInjected: boolean;
+  stepId: string;
+  nums: Set<string>;
+}> = [];
 const zeroSignalLessons: string[] = [];
 const zeroWeLessons: string[] = [];
 const zeroSdLessons: string[] = [];
@@ -251,6 +302,39 @@ for (const meta of irManifest.lessons) {
   }
 
   for (const tb of lesson.teachBlocks) {
+    if (tb.type === "interactive-drill" && tb.drillKind === "step-drill") {
+      const payload = tb.payload as {
+        steps?: Array<{
+          id: string;
+          prompt: unknown;
+          options?: Array<{ key: string; text: unknown }>;
+          answer?: string;
+          explanation?: unknown;
+        }>;
+      };
+      const isInjected = tb.id.endsWith("-m3-stepdrill");
+      for (const step of payload.steps ?? []) {
+        if (isInjected && typeof step.answer === "string" && step.answer.length > 0) {
+          injectedSdAnsDist[step.answer] = (injectedSdAnsDist[step.answer] ?? 0) + 1;
+        }
+        const rightOpt = (step.options ?? []).find((o) => o.key === step.answer);
+        const stepText = [
+          richTextToPlain(step.prompt),
+          rightOpt ? richTextToPlain(rightOpt.text) : "",
+          richTextToPlain(step.explanation),
+        ].join(" ");
+        const nums = extractCoreNumericTokens(stepText);
+        if (nums.size >= 2) {
+          allStepDrillsForOverlap.push({
+            lessonId: meta.lessonId,
+            blockId: tb.id,
+            isInjected,
+            stepId: step.id,
+            nums,
+          });
+        }
+      }
+    }
     if (tb.type === "heading" && AWKWARD_TEACH_HEADING_RE.test(tb.title)) {
       awkwardHeadings.push(`${meta.lessonId}#${tb.id}: ${tb.title}`);
     }
@@ -277,6 +361,24 @@ for (const meta of irManifest.lessons) {
   }
 
   for (const q of lesson.practiceQuestions) {
+    const pqText = [
+      richTextToPlain(q.stem),
+      q.stemTable ? JSON.stringify(q.stemTable) : "",
+      q.kind === "choice"
+        ? JSON.stringify(q.options)
+        : q.estimateSpec
+          ? String(q.estimateSpec.answerValue)
+          : "",
+    ].join(" ");
+    const pqNums = extractCoreNumericTokens(pqText);
+    if (pqNums.size >= 1) {
+      allPracticeNumIndex.push({
+        lessonId: meta.lessonId,
+        id: q.id,
+        kind: q.kind,
+        nums: pqNums,
+      });
+    }
     if (q.kind !== "choice") continue;
     const key = q.recognitionCategoryKey ?? "MISSING";
     recDist.set(key, (recDist.get(key) ?? 0) + 1);
@@ -486,6 +588,83 @@ if (irStepDrillCount >= 16) {
   pass(`互动分步微练（step-drill）充足：共 ${irStepDrillCount} 组`);
 } else {
   fail(`step-drill 数量不足：实际 ${irStepDrillCount} 组，期望 >= 16 组`);
+}
+
+// 11a. 注入微练（-m3-stepdrill）答案单一选项占比门禁（杜绝 100% 选 A）
+const totalInjectedSdSteps = Object.values(injectedSdAnsDist).reduce((a, b) => a + b, 0);
+if (totalInjectedSdSteps > 0) {
+  const maxSdShare = Math.max(...Object.values(injectedSdAnsDist)) / totalInjectedSdSteps;
+  const sdDistLine = Object.entries(injectedSdAnsDist)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([k, n]) => `${k}:${n}(${((n / totalInjectedSdSteps) * 100).toFixed(1)}%)`)
+    .join(" ");
+  if (maxSdShare <= 0.45) {
+    pass(`注入微练答案分布均衡（单选项 ≤ 45%）：${sdDistLine}`);
+  } else {
+    fail(`注入微练答案严重偏向单一选项（> 45%）：${sdDistLine}`);
+  }
+}
+
+// 11b. step-drill ↔ 盲测池核心数值查重
+const injectedSdOverlaps: string[] = [];
+const authoredSdOverlaps: string[] = [];
+for (const sd of allStepDrillsForOverlap) {
+  for (const pq of allPracticeNumIndex) {
+    const shared = [...sd.nums].filter((n) => pq.nums.has(n));
+    const isHit =
+      (pq.lessonId === sd.lessonId && shared.length >= 2) ||
+      (pq.lessonId !== sd.lessonId && shared.length >= 3);
+    if (!isHit) continue;
+    const desc = `${sd.lessonId}#${sd.blockId}.${sd.stepId} ↔ ${pq.lessonId}#${pq.id} [${shared.join(",")}]`;
+    if (sd.isInjected) injectedSdOverlaps.push(desc);
+    else authoredSdOverlaps.push(desc);
+  }
+}
+if (injectedSdOverlaps.length === 0) {
+  pass("注入微练 ↔ 盲测池核心数值查重通过（0 重叠）");
+} else {
+  fail(`注入微练疑似剧透盲测池（${injectedSdOverlaps.length} 处）：${injectedSdOverlaps.slice(0, 4).join("；")}`);
+}
+if (authoredSdOverlaps.length === 0) {
+  pass("源码微练 ↔ 盲测池核心数值查重通过（0 重叠）");
+} else {
+  // 卡 1B 清零全 8 章源码微练剧透后升级为 fail()
+  warn(
+    `源码微练 ↔ 盲测池核心数值命中 ${authoredSdOverlaps.length} 处（卡 1B 清洗目标）：${authoredSdOverlaps.slice(0, 6).join("；")}`,
+  );
+}
+
+// 11c. 旧沙盒预设（div-to-mul / rounding）防撞盲测池核心数值门禁
+const labPresetOverlaps: string[] = [];
+const labPresetSpecs: Array<{ file: string; pairRe: RegExp }> = [
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-div-to-mul-lab.tsx"),
+    pairRe: /b:\s*([0-9.]+)\s*,\s*rPct:\s*(-?[0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-rounding-lab.tsx"),
+    pairRe: /a:\s*([0-9.]+)\s*,\s*b:\s*([0-9.]+)/gu,
+  },
+];
+for (const spec of labPresetSpecs) {
+  if (!existsSync(spec.file)) continue;
+  const src = readFileSync(spec.file, "utf8");
+  const baseName = path.basename(spec.file);
+  for (const m of src.matchAll(spec.pairRe)) {
+    const n1 = m[1]!;
+    const n2 = m[2]!.replace(/^-/, "");
+    if (CORE_NUM_STOPWORDS.has(n1) && CORE_NUM_STOPWORDS.has(n2)) continue;
+    for (const pq of allPracticeNumIndex) {
+      if (pq.nums.has(n1) && pq.nums.has(n2)) {
+        labPresetOverlaps.push(`${baseName}(${m[1]}, ${m[2]}) ↔ ${pq.lessonId}#${pq.id}`);
+      }
+    }
+  }
+}
+if (labPresetOverlaps.length === 0) {
+  pass("沙盒预设（div-to-mul / rounding）↔ 盲测池核心数值零撞题");
+} else {
+  fail(`沙盒预设撞题盲测池（${labPresetOverlaps.length} 处）：${labPresetOverlaps.join("；")}`);
 }
 
 console.log("\n--- 课程信息摘要 ---");
