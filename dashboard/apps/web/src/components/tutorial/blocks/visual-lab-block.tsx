@@ -3,8 +3,6 @@
 import dynamic from "next/dynamic";
 import type { VisualLabKind } from "@kg/tutorial";
 import type { TuxingSpatial3DLabKind } from "@/components/tutorial/blocks/tuxing-spatial-3d-lab";
-import type { YanyuVisualLabKind } from "@/components/tutorial/blocks/yanyu-visual-lab";
-import type { PanduanVisualLabKind } from "@/components/tutorial/blocks/panduan-visual-lab";
 import type { KetuiVisualLabKind } from "@/components/tutorial/blocks/ketui-visual-lab";
 
 const DynamicTuxingSpatial3DLab = dynamic(
@@ -247,31 +245,91 @@ const DynamicKetuiContourLab = dynamic(
   },
 );
 
-const DynamicYanyuVisualLab = dynamic(
+const DynamicYanyuPassageXrayLab = dynamic(
   () =>
-    import("@/components/tutorial/blocks/yanyu-visual-lab").then(
-      (mod) => mod.YanyuVisualLab,
+    import("@/components/tutorial/blocks/yanyu-passage-xray-lab").then(
+      (mod) => mod.YanyuPassageXrayLab,
     ),
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
-        正在加载言语理解交互教具…
+      <div className="riso-sheet min-h-[640px] p-5 text-xs text-subtle">
+        正在加载文段脉络 X 光透视器…
       </div>
     ),
   },
 );
 
-const DynamicPanduanVisualLab = dynamic(
+const DynamicYanyuIdiomMatrixLab = dynamic(
   () =>
-    import("@/components/tutorial/blocks/panduan-visual-lab").then(
-      (mod) => mod.PanduanVisualLab,
+    import("@/components/tutorial/blocks/yanyu-idiom-matrix-lab").then(
+      (mod) => mod.YanyuIdiomMatrixLab,
     ),
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
-        正在加载判断推理交互教具…
+      <div className="riso-sheet min-h-[560px] p-5 text-xs text-subtle">
+        正在加载高频成语四维辨析矩阵…
+      </div>
+    ),
+  },
+);
+
+const DynamicPanduanLogicChainLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/panduan-logic-chain-lab").then(
+      (mod) => mod.PanduanLogicChainLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[620px] p-5 text-xs text-subtle">
+        正在加载假言逻辑链推演器…
+      </div>
+    ),
+  },
+);
+
+const DynamicPanduanArgumentCausalLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/panduan-argument-causal-lab").then(
+      (mod) => mod.PanduanArgumentCausalLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[640px] p-5 text-xs text-subtle">
+        正在加载论证因果力度天平…
+      </div>
+    ),
+  },
+);
+
+const DynamicPanduanSyllogismVennLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/panduan-syllogism-venn-lab").then(
+      (mod) => mod.PanduanSyllogismVennLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[540px] p-5 text-xs text-subtle">
+        正在加载三段论圈点文氏图板…
+      </div>
+    ),
+  },
+);
+
+const DynamicPanduanYituowuBoardLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/panduan-yituowu-board-lab").then(
+      (mod) => mod.PanduanYituowuBoardLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[460px] p-5 text-xs text-subtle">
+        正在加载一拖五约束排座沙盘…
       </div>
     ),
   },
@@ -336,14 +394,6 @@ const DynamicShutuiSequenceLab = dynamic(
     ),
   },
 );
-
-function isYanyuVisualLabKind(kind: VisualLabKind): kind is YanyuVisualLabKind {
-  return kind.startsWith("yy-");
-}
-
-function isPanduanVisualLabKind(kind: VisualLabKind): kind is PanduanVisualLabKind {
-  return kind.startsWith("pd-");
-}
 
 function isKetuiVisualLabKind(kind: VisualLabKind): kind is KetuiVisualLabKind {
   return kind === "kt-physics-lab";
@@ -425,11 +475,23 @@ export function VisualLabBlock({
   if (labKind === "sl-prob-simulator") {
     return <DynamicShuliangProbSimulatorLab />;
   }
-  if (isYanyuVisualLabKind(labKind)) {
-    return <DynamicYanyuVisualLab labKind={labKind} />;
+  if (labKind === "yy-passage-xray") {
+    return <DynamicYanyuPassageXrayLab />;
   }
-  if (isPanduanVisualLabKind(labKind)) {
-    return <DynamicPanduanVisualLab labKind={labKind} />;
+  if (labKind === "yy-idiom-matrix") {
+    return <DynamicYanyuIdiomMatrixLab />;
+  }
+  if (labKind === "pd-logic-chain") {
+    return <DynamicPanduanLogicChainLab />;
+  }
+  if (labKind === "pd-argument-causal") {
+    return <DynamicPanduanArgumentCausalLab />;
+  }
+  if (labKind === "pd-syllogism-venn") {
+    return <DynamicPanduanSyllogismVennLab />;
+  }
+  if (labKind === "pd-yituowu-board") {
+    return <DynamicPanduanYituowuBoardLab />;
   }
   if (isKetuiVisualLabKind(labKind)) {
     return <DynamicKetuiVisualLab labKind={labKind} />;
