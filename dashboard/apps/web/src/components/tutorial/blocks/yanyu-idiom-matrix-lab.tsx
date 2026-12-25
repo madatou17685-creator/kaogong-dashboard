@@ -282,10 +282,13 @@ export function YanyuIdiomMatrixLab() {
   };
 
   return (
-    <section className="riso-card p-5 space-y-4">
+    <section
+      data-visual-lab="yy-idiom-matrix"
+      className="riso-card p-5 space-y-4"
+    >
       <div className="border-b-2 border-line pb-3">
         <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
-          <Sparkles className="size-3.5" aria-hidden />
+          <Sparkles className="size-3.5" aria-hidden="true" />
           交互教具 · 高频易混成语与实词四维辨析实验室
         </span>
         <h3 className="mt-2 font-display text-lg font-bold text-ink">
@@ -306,13 +309,19 @@ export function YanyuIdiomMatrixLab() {
             aria-selected={axis === t.id}
             onClick={() => selectAxis(t.id)}
             className={cn(
-              "riso-pill tap-control px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "riso-pill tap-control min-h-[44px] px-3.5 py-2 text-xs motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               axis === t.id
                 ? "bg-riso-mint font-bold text-riso-ink"
                 : "bg-surface font-medium text-ink hover:bg-surface-2",
             )}
           >
-            {t.label}
+            {t.id === "all" ? (
+              <>
+                全部高频组 (<span className="num">8</span>)
+              </>
+            ) : (
+              t.label
+            )}
           </button>
         ))}
       </div>
@@ -323,9 +332,10 @@ export function YanyuIdiomMatrixLab() {
           <button
             key={pair.id}
             type="button"
+            aria-pressed={activePair.id === pair.id}
             onClick={() => selectPair(pair.id)}
             className={cn(
-              "rounded-control border-[1.5px] px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "min-h-[44px] rounded-control border-[1.5px] px-3 py-2 text-xs font-medium transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               activePair.id === pair.id
                 ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
                 : "border-line bg-surface-2 text-muted hover:border-line-strong hover:text-ink",
@@ -344,14 +354,14 @@ export function YanyuIdiomMatrixLab() {
             { side: "right", data: activePair.right, badge: "bg-riso-mint" },
           ] as const
         ).map(({ side, data, badge }) => (
-          <article key={side} className="riso-card-sm p-4 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
+          <article key={side} className="riso-card-sm min-w-0 p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="font-display text-base font-bold text-ink">
                 {data.word}
               </h4>
               <span
                 className={cn(
-                  "rounded-full border border-line-strong px-2 py-0.5 text-2xs font-bold text-riso-ink",
+                  "rounded-full border border-line-strong px-2.5 py-0.5 text-2xs font-bold text-riso-ink",
                   badge,
                 )}
               >
@@ -359,21 +369,21 @@ export function YanyuIdiomMatrixLab() {
               </span>
             </div>
             <dl className="divide-y divide-line text-xs">
-              <div className="grid grid-cols-12 gap-2 py-1.5">
-                <dt className="col-span-4 text-subtle">语义侧重</dt>
-                <dd className="col-span-8 font-medium text-ink">{data.focus}</dd>
+              <div className="grid grid-cols-[4.5rem_1fr] gap-2 py-2">
+                <dt className="text-subtle">语义侧重</dt>
+                <dd className="min-w-0 font-medium text-ink">{data.focus}</dd>
               </div>
-              <div className="grid grid-cols-12 gap-2 py-1.5">
-                <dt className="col-span-4 text-subtle">搭配对象</dt>
-                <dd className="col-span-8 text-muted">{data.target}</dd>
+              <div className="grid grid-cols-[4.5rem_1fr] gap-2 py-2">
+                <dt className="text-subtle">搭配对象</dt>
+                <dd className="min-w-0 text-muted">{data.target}</dd>
               </div>
-              <div className="grid grid-cols-12 gap-2 py-1.5">
-                <dt className="col-span-4 text-subtle">程度轻重</dt>
-                <dd className="col-span-8 text-muted">{data.degree}</dd>
+              <div className="grid grid-cols-[4.5rem_1fr] gap-2 py-2">
+                <dt className="text-subtle">程度轻重</dt>
+                <dd className="min-w-0 text-muted">{data.degree}</dd>
               </div>
-              <div className="grid grid-cols-12 gap-2 py-1.5">
-                <dt className="col-span-4 text-subtle">感情色彩</dt>
-                <dd className="col-span-8 text-muted">{data.tone}</dd>
+              <div className="grid grid-cols-[4.5rem_1fr] gap-2 py-2">
+                <dt className="text-subtle">感情色彩</dt>
+                <dd className="min-w-0 text-muted">{data.tone}</dd>
               </div>
             </dl>
           </article>
@@ -383,7 +393,7 @@ export function YanyuIdiomMatrixLab() {
       {/* 10 秒语境实战 */}
       <div className="riso-card-active p-4 space-y-3 text-today-ink">
         <p className="text-xs font-bold text-today-ink">
-          10 秒语境秒选（核心考点：{activePair.axisLabel}）
+          <span className="num">10</span> 秒语境秒选（核心考点：{activePair.axisLabel}）
         </p>
         <p className="text-sm leading-6 text-today-ink">{activePair.quizStem}</p>
         <div className="flex flex-wrap gap-2">
@@ -398,7 +408,7 @@ export function YanyuIdiomMatrixLab() {
                 type="button"
                 onClick={() => setPicked(side)}
                 className={cn(
-                  "riso-pill tap-control px-4 py-1.5 text-xs font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  "riso-pill tap-control min-h-[44px] px-4 py-2 text-xs font-bold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   picked === null
                     ? "bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink"
                     : isCorrect
@@ -414,7 +424,10 @@ export function YanyuIdiomMatrixLab() {
           })}
         </div>
         {picked !== null ? (
-          <p className="rounded-control border border-line-strong bg-surface p-3 text-xs leading-5 text-ink">
+          <p
+            aria-live="polite"
+            className="rounded-control border border-line-strong bg-surface p-3 text-xs leading-5 text-ink"
+          >
             <strong className="mr-1.5">
               {picked === activePair.answer ? "✓ 命中！" : "✗ 再看异字差异："}
             </strong>
