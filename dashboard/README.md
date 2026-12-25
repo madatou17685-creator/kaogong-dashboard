@@ -22,7 +22,7 @@ npm -v
 ## 2. 首次启动（从零到可访问）
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根（若本机路径含空格或中文，命令参数请加双引号）
 
 npm install
 cp .env.example .env
@@ -220,8 +220,7 @@ npm run tutorial:ir
 - 验证：
 
 ```bash
-npm run verify -- --only=SL2,WB,PR,IR,DY,YTW
-npm run e2e:yituowu
+npm run verify -- --only=SL2,WB,PR,IR,PD
 ```
 
 ## 9. 验收
@@ -230,17 +229,17 @@ npm run e2e:yituowu
 
 ```bash
 npm run lint                                # ESLint + React 19 Compiler 全量检查
-npm test                                    # 纯函数与数据库单测
+npm test                                    # 纯函数与数据库单测（848 条 / 46 suites）
 npm run typecheck                           # TypeScript 全量检查
 npm run build                               # Next.js 16 生产构建
-npm run verify -- --help                    # 查看当前动态分组列表与总条数（33 组 427 条）
+npm run verify -- --help                    # 查看当前动态分组列表与总条数（29 组 363 条）
 npm run verify -- --only=FRZ,INV,COL,M5,UI,SL2,WB,PR,IR,SS
 ```
 
 速算练习：
 
 ```bash
-npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"
+npm run suansuan:build -- --source "<速算原始资料目录>"
 npm run verify -- --only=SS
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
 # 数据页记录写入 learning.db（suansuan_runs / suansuan_state）；草稿板笔迹仅保存在当前题内存，不写 localStorage。

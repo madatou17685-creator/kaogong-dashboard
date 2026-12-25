@@ -246,7 +246,7 @@ interface ShenlunProgressV1 {
 ## 8. 构建与验收
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run tutorial:build:shenlun
 npm run tutorial:verify -- --tutorial all   # 8 个底层教程各 17/17

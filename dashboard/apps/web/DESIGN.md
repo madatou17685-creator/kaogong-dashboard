@@ -1,6 +1,6 @@
 # DESIGN.md · Paper-and-Ink Risograph 设计系统
 
-> **唯一视觉事实源（Single Source of Truth）**，对应实现位于 [globals.css](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/app/globals.css) 与 [layout.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/app/layout.tsx)。
+> **唯一视觉事实源（Single Source of Truth）**，对应实现位于 [globals.css](src/app/globals.css) 与 [layout.tsx](src/app/layout.tsx)。
 
 ---
 

@@ -29,7 +29,7 @@
 - 支持「1·学方法 ↔ 2·盲测练」双阶段工作台、分篇/子题型直达筛选、全局 100% IR 全文搜索（不剧透未作答解析）、FSRS-6 智能间隔复习与顽固错题预警队列（`/tutorials/practice`）与错题笔记汇总（`/tutorials/notebook`）。
 
 ### 2.3 申论工坊多省协同工作台（`/shenlun`）
-- **题库规模**：覆盖 **江苏 A / 浙江 A / 广东**（含省市卷与县镇卷）共 21 份试卷（16 份完整真卷 + 5 份部分收录，其中 `jiangsu-a-2026` 明确标注为回忆参考卷）、61 道真题（55 道正式真题全局去重分配至 15 讲）、462 条原文采分依据、44 道小题句级透视模型、17 篇大作文拆题与 176 张零重叠高 ROI 素材武器卡（支持个人星标 SRS 闪卡）；
+- **题库规模**：覆盖 **江苏 A / 浙江 A / 广东**（含省市卷与县镇卷）共 21 份试卷（16 份完整真卷 + 5 份部分收录，其中 `jiangsu-a-2026` 明确标注为回忆参考卷）、61 道真题、447 条原文采分依据（100% 命中）、44 道小题句级透视模型、17 篇大作文拆题与 176 张零重叠高 ROI 素材武器卡（支持个人星标 FSRS-6 闪卡）；
 - **通用全题型均衡主航道**：以 **6 篇 15 讲统一题型课表**（`/shenlun` → `/shenlun/learn/[slug]`）贯穿「1·学方法 ↔ 2·例题带练 ↔ 3·真题实战」，全面去省份偏置并支持 **150 分钟（省考）/ 180 分钟（国考）** 双套考场配速与整卷模考（`/shenlun/practice`）；单主战区 `/shenlun/q/[paperId]/[questionId]` 收拢 25 格实时硬伤校验、提纲限时带入、同屏 10 秒快评、诚实多源共识标示（本地方法示范稿不计入机构共识）、零 API 成本外部 AI 精批回填（`shenlun_ai_feedback` + `batchUpsertShenlunReviews`）与红笔二稿 Diff，并与 `/shenlun/arsenal`、`/shenlun/review` 构成完整错因闭环。
 
 ### 2.4 资料分析高频速算（`/suansuan`）
@@ -39,10 +39,10 @@
 
 ## 3. 视觉系统与质量门禁
 
-- **视觉规范**：见 [DESIGN.md](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/DESIGN.md)（Paper-and-Ink Risograph + 双主题高对比度 + 本地捆绑 `@fontsource/{fraunces,plus-jakarta-sans,jetbrains-mono}`）。
+- **视觉规范**：见 [DESIGN.md](DESIGN.md)（Paper-and-Ink Risograph + 双主题高对比度 + 本地捆绑 `@fontsource/{fraunces,plus-jakarta-sans,jetbrains-mono}`）。
 - **工程验收命令**：
   - `npm run lint`（ESLint + React 19 Compiler 检查，要求 0 错误 0 警告）
   - `npm run typecheck`（TypeScript 全量静态类型检查）
-  - `npm test`（`node --test` 纯函数与双 SQLite repo 单测）
+  - `npm test`（`node --test` 纯函数与双 SQLite repo 单测，当前 848 条 / 46 suites）
   - `npm run build`（Next.js 16 生产构建）
-  - `npm run verify`（`scripts/verify.ts`，覆盖 **33 组 / 427 条** 数据基线与前后端不变量校验）
+  - `npm run verify`（`scripts/verify.ts`，覆盖 **29 组 / 363 条** 数据基线与前后端不变量校验）

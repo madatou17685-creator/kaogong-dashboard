@@ -119,7 +119,7 @@ key: kg:shenlun-essay-outline:v1
 ## 7. 验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run tutorial:build:shenlun-fangfa   # 17 页 / 4 章 / 173 块 / 19 道自测
 npm test                                # 611/611

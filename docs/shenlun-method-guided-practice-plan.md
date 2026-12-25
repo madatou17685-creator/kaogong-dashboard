@@ -3,8 +3,8 @@
 > 版本：v1.0  
 > 编写日期：2026-11-05  
 > 预计执行：**3 次新会话**  
-> 项目根：`/Users/faust/Documents/考公必胜！`  
-> 代码根：`/Users/faust/Documents/考公必胜！/dashboard`  
+> 项目根：本仓库根目录（相对路径 `.`）  
+> 代码根：`dashboard/`  
 > 入口：`http://127.0.0.1:3108/shenlun/method`
 
 ---
@@ -25,7 +25,7 @@ docs/progress.md 和上一会话交接记录，再检查当前代码与 git 状�
 执行约束：
 
 1. 路径含中文和全角「！」，所有 shell 路径必须加双引号。
-2. 所有命令默认在 `dashboard/` 下执行；先 `cd "/Users/faust/Documents/考公必胜！/dashboard"`。
+2. 所有命令默认在 `dashboard/` 下执行；先 `cd dashboard   # 在仓库根下进入代码根`。
 3. 不改旧 MCP，不读取/打印 cookie，不请求粉笔，不写 SQLite，不新增运行时依赖。
 4. 不手改 `content/**` 生成物；作者态修改后必须重新构建。
 5. 每次会话先查看当前分支；若仍在 main，先创建 `feat/m23-shenlun-guided` 再改代码。三个会话在同一功能分支接续，不擅自 merge/push。
@@ -374,7 +374,7 @@ feat(m23.2): guide q1 review reading and summary methods
 ### 会话一验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run shenlun:bank:build
 npm run tutorial:build:shenlun-fangfa
@@ -469,7 +469,7 @@ feat(m23.4): add guided briefing practice for 2025 q3
 ### 会话二验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run shenlun:bank:build
 npm run tutorial:build:shenlun-fangfa
@@ -557,7 +557,7 @@ test(m23.7): verify guided shenlun method learning
 ### 会话三完整验收
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run shenlun:bank:build
 npm run tutorial:build:shenlun-fangfa

@@ -119,7 +119,7 @@
   - 第一阶段盲测实证：`1.0` Q1、`1.1` Q1、`1.3` Q1 & Q2（2/4 题）、`1.6` Q2（1/3 题）、`2.4` Q1 & Q2（2/5 题）、`3.2` 组 1 Q1 & Q2（2/12 题）、`4.4` Q1 & Q2（2/4 题）、`5.1` Q1 & 另 1 题（2/5 题）、`6.1` Q1 & Q2（2/5 题）、`7.1` Q1（1/2 题）全部在学方法页被原题剧透（见 [blind-answer-log.md](file:///Users/faust/.gemini/antigravity/brain/421fa413-5ed8-45c2-9c68-74a9948a68d5/scratch/blind-answer-log.md) 与截图 `final_step_28.png`、`final_step_64.png`、`final_step_84.png`、`final_step_92.png`、`final_step_134.png`、`final_step_154.png`、`final_step_221.png`）。
   - 第二阶段全量 IR 核查：36/36 节全部存在重题，共 **58 / 177 题（32.8%）** 被原题剧透（其中真题图形题 **50 / 161 = 31.1%**）；有 **12 节（33.3%）** 剧透比例达到 **50%**（`c1-p0`、`c1-p1`、`c1-p2`、`c1-p3`、`c1-p7`、`c2-p1`、`c3-p1`、`c3-p3`、`c4-p1`、`c4-p4`、`c7-p1`、`c7-p2`）。
 - **学习者会因此发生什么**：刚背完答案就去「盲测」，测试的变成 10 秒短期记忆而非规律识别与推演；在 2 题或 4 题课节里只要再蒙对 1 题就能凑满 80% 虚假过关。
-- **根源定位**：[worked-example-synth.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/worked-example-synth.ts#L15-L106) 将 `"tuxing"` 加入 `SYNTH_WORKED_EXAMPLE_COURSES`，调用 `selectMotherQuestions(questions)` 直接从 `practiceQuestions` 抽取 1–2 题生成 `TeachWorkedExampleBlockIR`，编译阶段（[compile.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/compile.ts)）未将这些 `sourceQuestionId` 与盲测计分池隔离。
+- **根源定位**：[worked-example-synth.ts](../packages/tutorial/src/ir/worked-example-synth.ts#L15-L106) 将 `"tuxing"` 加入 `SYNTH_WORKED_EXAMPLE_COURSES`，调用 `selectMotherQuestions(questions)` 直接从 `practiceQuestions` 抽取 1–2 题生成 `TeachWorkedExampleBlockIR`，编译阶段（[compile.ts](../packages/tutorial/src/ir/compile.ts)）未将这些 `sourceQuestionId` 与盲测计分池隔离。
 - **具体改进建议**：
   1. 短期止血：在 `2 · 盲测练` 中将已用作 `母题精讲` 的题目标记为「例题复现（不计入过关分母）」或从盲测题池中移出；对只剩 ≤1 题的课节补充独立变式题/真题；
   2. 中期根治：将「学方法例题」与「盲测独立检验题」拆成互斥题池，至少保证每节有 ≥3 道从未在学方法页露面的纯盲测真题参与过关判定。
@@ -134,7 +134,7 @@
   - 第一阶段实测 `1.6 旋转翻转`：首答 `2/3 = 66.7%`（未过关，`已学方法`）→ 在刚看到 Q1 `答错 · 答案 B` 后立刻点 `重做本题（保留首答记录）` 改选 B → 顶栏立即变成 **`已过关`**，结算条显示 `当前正确率 100.0%（3/3） · 历史首答 66.7% · 已达到「已过关」标准 ✓`；
   - 第一阶段实测 `1.3` Q3：答对后勾选 `大类定偏`（用错规律蒙对）不影响 `1.3` 自动 `已过关`；`1.0`、`1.1`、`1.3` 单题用时 81–90s 均只提示 `需提速（不影响过关）`。
 - **学习者会因此发生什么**：学习者哪怕首答全错（0%），看完答案立刻点 `一键重做 X 道错题` 照抄一遍就能点亮 `已过关`，导致课程目录和首页账本呈现大面积虚假「已掌握」。
-- **根源定位**：[practice-runner.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-runner.tsx#L276-L315) 中 `const desired = lessonSummary.latestPct >= 80 ? "mastered" : "methods_read";` 直接用 `latestPct` 触发 `mastered`，`firstPct` 仅用于展示，`needsSpeedup` 不参与过关门控。
+- **根源定位**：[practice-runner.tsx](../apps/web/src/components/tutorial/workbench/practice-runner.tsx#L276-L315) 中 `const desired = lessonSummary.latestPct >= 80 ? "mastered" : "methods_read";` 直接用 `latestPct` 触发 `mastered`，`firstPct` 仅用于展示，`needsSpeedup` 不参与过关门控。
 - **具体改进建议**：
   1. 课节自动 `已过关` 改为双轨门槛：**首答正确率 `firstPct >= 80%`**（且不含自报 `不会/大类定偏` 的题），**或**错题在**次日及以后的间隔复习队列（非当场 10 分钟内重做）**全部独立答对后才升级为 `已过关`；
   2. 对单题用时超 90s 或均时超 75s 的课节，状态可设为「已做对 · 待提速」而非直接与考场达标混为一谈；
@@ -154,8 +154,8 @@
   5. **第二阶段自动脚本扩展检出同源错乱**：`tuxing-c3-p3-q02` 选项 C、`tuxing-c4-p4-q04` 选项 D、`tuxing-c4-p5-q02` 选项 D 均存在同类「把不同组图写成混组」的 `option-notes` 错误。
 - **学习者会因此发生什么**：学习者刚记住「0 或 2 奇点是一笔画」就被 `4.4` 母题 2 灌输「2 奇点是 2 笔」；对着 `5.1` Q2 和 `1.6` Q1 原图越看越迷茫，丧失对教程可信度的信任。
 - **根源定位**：
-  - [tuxing-option-notes.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/tuxing-option-notes.ts#L62-L75) 仍在加载历史未校对文件 [option-notes.json](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/deepening/option-notes.json)（与 [README.md](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/README.md#L45) 声明「不再上屏选项 note」相违背）；
-  - [tuxing-c5-p1.json](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/src/tuxing-c5-p1.json#L454) 为 M65 本地重写生成，未经视觉复核。
+  - [tuxing-option-notes.ts](../packages/tutorial/src/ir/tuxing-option-notes.ts#L62-L75) 仍在加载历史未校对文件 [option-notes.json](../content/tuxing/deepening/option-notes.json)（与 [README.md](../content/tuxing/README.md#L45) 声明「不再上屏选项 note」相违背）；
+  - [tuxing-c5-p1.json](../content/tuxing/src/tuxing-c5-p1.json#L454) 为 M65 本地重写生成，未经视觉复核。
 - **具体改进建议**：
   1. 立即执行 README 已定策略或逐题校对：先下线未经逐图校对的 `option-notes.json` 自动注入（或在校验脚本里增加自动化规则：分组题选项注提到的图号必须在同一组、笔画题禁用「2 奇点=2 笔」）；
   2. 立即修订上述已确认的 7 道问题题目的主解析与选项注，并对 4.6–7 讲全部 89 道本地重写题做一次人工看图核验（详见第五节题目级问题表）。
@@ -170,9 +170,9 @@
   - 第一阶段实测：`专项小测` Q1 顶部显示 `所属：图形推理 · 2.3 加减拔高：横纵、旋转与相同区域`；`薄弱诊断` Q1 显示 `2.5 标记：点线角面与多个标记`；`题型秒判` 抽检 Q10 为文字剧透微测；`7.1` 盲测为 2 道无图文字题（截图 `final_step_221.png`）。
 - **学习者会因此发生什么**：学习者练完 36 节，每次做题都知道「这题肯定考平移/对称/笔画」，从头到尾没有经过真正无提示的四选项图形混合实战，一上真题卷立刻卡在「第一眼不知道该往哪想」。
 - **根源定位**：
-  - [practice-hub.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-hub.tsx#L694-L705) 仅在 `mode === "recognize"` 时隐去 `currentItem.lessonTitle`，`timed`（专项小测）与 `weak`（薄弱诊断）默认裸露课节名；
-  - [practice-engine.ts](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/practice-engine.ts#L656-L666) 的 `recognize` 过滤仅判断 `item.question.kind === "choice"`，未过滤 `item.question.isRealQuestion === true`（从而混入 16 道文字微测）；
-  - 第七讲 `tuxing-c7-p1`/`c7-p2` 仅挂载了 [tuxing-m3-enrichments.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/tuxing-m3-enrichments.ts#L1326) 的纯文字微测。
+  - [practice-hub.tsx](../apps/web/src/components/tutorial/workbench/practice-hub.tsx#L694-L705) 仅在 `mode === "recognize"` 时隐去 `currentItem.lessonTitle`，`timed`（专项小测）与 `weak`（薄弱诊断）默认裸露课节名；
+  - [practice-engine.ts](../apps/web/src/lib/practice-engine.ts#L656-L666) 的 `recognize` 过滤仅判断 `item.question.kind === "choice"`，未过滤 `item.question.isRealQuestion === true`（从而混入 16 道文字微测）；
+  - 第七讲 `tuxing-c7-p1`/`c7-p2` 仅挂载了 [tuxing-m3-enrichments.ts](../packages/tutorial/src/ir/tuxing-m3-enrichments.ts#L1326) 的纯文字微测。
 - **具体改进建议**：
   1. 在 `practice-hub.tsx` 中让 `专项小测`、`薄弱诊断`、`到期复习` 在**提交作答前默认隐藏 `lessonTitle`**（提交后再揭晓所属课节与缺口）；
   2. 在 `practice-engine.ts` 的 `recognize` 模式里强制过滤 `item.question.isRealQuestion === true`（且图形推理必须有 `stemMedia`），彻底剔除文字微测；
@@ -193,8 +193,8 @@
   - 题干图虽可点击放大，但表面没有任何放大镜提示图标（仅 4 个选项有 `🔍`）；390px 窄屏题号（`32×32px`）、上/下一题（`74×26px`）、选项放大钮（`28×28px`）均低于 44px 触控建议；`1.1` 学方法表格示意小图仅 `45.5×10.3px`。
 - **学习者会因此发生什么**：因看不清而非不会做而失分；手机端做长条图与空间展开图几乎不可用，被迫逐图点开/关闭弹窗打断解题节奏。
 - **根源定位**：
-  - 后半程（4.6–7 讲）仍沿用 `scripts/pdf/extract-tuxing.py` 自动化 PDF 裁图（见 [README.md](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/README.md#L64-L66) 与 [crop-overrides.json](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/crop-overrides.json)）；
-  - [practice-question-view.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-question-view.tsx) 与 [zoomable-image.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/zoomable-image.tsx) 未给题干图加显眼 `点击放大` 徽标，且 390px 下 4 图选项退化为单列而非 2×2 网格。
+  - 后半程（4.6–7 讲）仍沿用 `scripts/pdf/extract-tuxing.py` 自动化 PDF 裁图（见 [README.md](../content/tuxing/README.md#L64-L66) 与 [crop-overrides.json](../content/tuxing/crop-overrides.json)）；
+  - [practice-question-view.tsx](../apps/web/src/components/tutorial/workbench/practice-question-view.tsx) 与 [zoomable-image.tsx](../apps/web/src/components/tutorial/zoomable-image.tsx) 未给题干图加显眼 `点击放大` 徽标，且 390px 下 4 图选项退化为单列而非 2×2 网格。
 - **具体改进建议**：
   1. 重新精裁 `5.1` Q2（补回或前端叠加 `①–⑥` 标号）与 `6.1` Q3（去邻图黑线与印刷字母，扩大有效图面占比），并抽查 4.6–7 讲全部 `crop-overrides`；
   2. 给所有题干图右上角统一加显眼 `🔍 放大` 徽标；对宽纵比 > 3.5 的 6 格长条图，在 390px 窄屏允许横向轻滑或默认放大展示；
@@ -209,7 +209,7 @@
 - **证据**：第一阶段实测 `6.1` Q4（无不会/跳过钮，留空离开不入错题本）、`1.6` Q1 / `4.4` Q3 / `6.1` Q3（课内答错反馈区均无回课链接，仅顶部总 Tab）、`7.1` 连续答错 0/2 无回课引导；第二阶段统计 68/161 图形题 `analysisSupplements` 为空。
 - **学习者会因此发生什么**：遇到不会的题只能蒙一个（25% 蒙对污染数据），或直接跳过从此漏掉该知识盲区；答错后看不到对应方法锚点，只能手动切回 `1 · 学方法` 自己翻找。
 - **根源定位**：
-  - [practice-question-view.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-question-view.tsx#L1172-L1180) 仅在外部传入 `lessonHref` 时渲染 `回原课看方法`，而课内 [practice-runner.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-runner.tsx#L686-L698) 未传入切回 `1 · 学方法`（或锚定对应小节）的回调；
+  - [practice-question-view.tsx](../apps/web/src/components/tutorial/workbench/practice-question-view.tsx#L1172-L1180) 仅在外部传入 `lessonHref` 时渲染 `回原课看方法`，而课内 [practice-runner.tsx](../apps/web/src/components/tutorial/workbench/practice-runner.tsx#L686-L698) 未传入切回 `1 · 学方法`（或锚定对应小节）的回调；
   - `practice-question-view.tsx` 提交按钮区未设计「不会，看解析（记入错题）」入口。
 - **具体改进建议**：
   1. 在 `提交判定` 旁增加次要按钮「不会，直接看解析」（点击后以 `correct=false`、默认标签 `不会` 写入错题与次日复习，直接展开解析）；
@@ -223,9 +223,9 @@
 #### P1-3：后半程内容断崖（4.6–7 讲模板化重写）+ 前置依赖断裂 + 关键细化教考脱节
 
 - **问题是什么**：① 4.6–7 讲本地重写部分质量明显弱于前四讲（如 `6.1` Q3 仅套用通用箭头法模板、漏判相对面）；② 1.0/1.1/1.3 存在超前考查未教术语与方法；③ `2.4` 未教「挖空三态」却在 Q3 考挖空、`5.1` 未教「蜂窝等路径异几何距（`√3` vs `2`）」却在 Q2 考该题；④ `1.0` 仍保留直播班营销与课外班期文案。
-- **证据**：第一阶段实测 `1.0`（直播班话术 + 超前考 16 宫格/奇点/最大面）、`1.3` Q4（超前考 1.4 16 宫格内外分开）、`2.4` Q3、`5.1` Q2、`6.1` Q3；第二阶段核查 [README.md](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/README.md#L30-L35) 证实 4.6–7 讲（15 页 / 89 题）为本地脚本重写，且检出 11 题含相同模板句式（如 `先扫四项共现频率最高的唯一面作为箭头基准面`）。
+- **证据**：第一阶段实测 `1.0`（直播班话术 + 超前考 16 宫格/奇点/最大面）、`1.3` Q4（超前考 1.4 16 宫格内外分开）、`2.4` Q3、`5.1` Q2、`6.1` Q3；第二阶段核查 [README.md](../content/tuxing/README.md#L30-L35) 证实 4.6–7 讲（15 页 / 89 题）为本地脚本重写，且检出 11 题含相同模板句式（如 `先扫四项共现频率最高的唯一面作为箭头基准面`）。
 - **学习者会因此发生什么**：学到第 5、6 讲（恰恰是空间类失分最高区）时解析突然变空洞，遇到创新题（挖空、蜂窝距）按教程步骤完全走不通，只能靠悟性硬扛。
-- **根源定位**：[README.md](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/README.md#L32-L41)（`scripts/rewrite-tuxing-local.ts` 批量重写）；`content/tuxing/src/tuxing-c1-p0.json` 保留原直播录屏转写文案。
+- **根源定位**：[README.md](../content/tuxing/README.md#L32-L41)（`scripts/rewrite-tuxing-local.ts` 批量重写）；`content/tuxing/src/tuxing-c1-p0.json` 保留原直播录屏转写文案。
 - **具体改进建议**：
   1. 清理 `1.0` 导学中的直播班话术（9 节/夸夸刷/超大杯/弹幕/国庆 700 题），改写为与本系统 7 讲 36 节一致的自学路线；把 `1.0` 盲测题改为只考「有一样图案 vs 无一样图案」两主干分流，不提前出现未教名词；
   2. 在 `2.4` 补 1 段「残缺/挖空宫格：把『无格』当作第三种颜色」小节，在 `5.1` 补 1 张「蜂窝相离：路径隔 1 块再区分共线距 `2` vs 斜隔距 `√3`」图示；
@@ -240,8 +240,8 @@
 - **证据**：第一阶段实测 `/modules` → `/modules/判断推理` 与 `/tutorials/tuxing` 截图 `final_step_12.png`、`final_step_221.png`。
 - **学习者会因此发生什么**：从诊断面板看到空间类大失分，点 `去学` 却进了逻辑判断课，找不到图推入口；学总复盘时被误导以为 7.1 是黑白块专项课。
 - **根源定位**：
-  - [keypoint-links.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/keypoint-links.ts#L163) 将 `resolveModuleTutorialLink("判断推理")` 硬编码指向 `panduan`，且 `/modules/[module]` 表格叶子行未接入现成的 `resolveKeypointTutorialLink`；
-  - [tuxing-keypoints.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/tuxing-keypoints.ts#L110-L118) 将 `tuxing-c7-p1` 绑定了 `黑白块类`、`tuxing-c7-p2` 绑定了 `文字/字母/数字类`。
+  - [keypoint-links.ts](../packages/tutorial/src/keypoint-links.ts#L163) 将 `resolveModuleTutorialLink("判断推理")` 硬编码指向 `panduan`，且 `/modules/[module]` 表格叶子行未接入现成的 `resolveKeypointTutorialLink`；
+  - [tuxing-keypoints.ts](../packages/tutorial/src/tuxing-keypoints.ts#L110-L118) 将 `tuxing-c7-p1` 绑定了 `黑白块类`、`tuxing-c7-p2` 绑定了 `文字/字母/数字类`。
 - **具体改进建议**：
   1. 在 `/modules/判断推理` 的子分支（图形推理/逻辑/定义/类比）及所有叶子考点行接入 `resolveKeypointTutorialLink(row.path)`，点击 `空间类-截面图` 直接落到 `/tutorials/tuxing/tuxing-c6-p5`；
   2. 移除 `tuxing-c7-p1`/`c7-p2` 上多余的单一专项考点绑定，仅保留 `判断推理 > 图形推理` 总节点。
@@ -267,7 +267,7 @@
   2. `1.2 3+3`、`1.4 16 宫格`、`1.5 25 宫格`、`7.1 3+3` 因数字间空格渲染极窄，视觉上粘连成 `1.23+3`、`1.416`、`1.525`、`7.13+3`（截图 `final_step_12.png`、`final_step_84.png`、`final_step_221.png`）；
   3. 仅点击顶部 `2 · 盲测练` Tab 进入练习时，顶栏状态保持 `未开始`（只有点页底 `看懂了，进入盲测练` 才标 `已学方法`）；
   4. 答对后勾选 `大类定偏` 复盘标签时静默落库无 Toast 提示，学习者不知它已进入 `讲义夹` 错题档案。
-- **根源定位**：[lesson-workbench.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/lesson-workbench.tsx#L85-L106) `StatusPill` 缺 `whitespace-nowrap shrink-0`；[outline.json](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/outline.json) 序号与数字标题间仅用半角空格；[practice-question-view.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-question-view.tsx#L1215-L1234) 切换标签无反馈文案。
+- **根源定位**：[lesson-workbench.tsx](../apps/web/src/components/tutorial/workbench/lesson-workbench.tsx#L85-L106) `StatusPill` 缺 `whitespace-nowrap shrink-0`；[outline.json](../content/tuxing/outline.json) 序号与数字标题间仅用半角空格；[practice-question-view.tsx](../apps/web/src/components/tutorial/workbench/practice-question-view.tsx#L1215-L1234) 切换标签无反馈文案。
 - **具体改进建议**：`StatusPill` 加 `whitespace-nowrap shrink-0`；4 个数字开头标题加中点分隔（如 `7.1 · 3+3 判定树全图与规律优先级`）；答对后勾选错因标签时在右侧展示轻提示「已加入讲义夹·错因清零」；切换至 `2 · 盲测练` 并作答任意 1 题后自动将 `unstarted` 推进至 `methods_read`。
 - **验收标准**：`1280×900` 下 `StatusPill` 高度 ≤28px 且单行显示；4 节标题视觉无数字粘连；答对后勾选 `大类定偏` 出现可见状态提示。
 
@@ -316,18 +316,18 @@
 
 ### 第 1 件事（Slice 1 · 1 天内可落地）：切断「母题剧透 + 当场重做虚假过关」两条失真通道
 - **做什么**：
-  1. 改 [worked-example-synth.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/worked-example-synth.ts) / [compile.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/compile.ts) 与 [practice-runner.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-runner.tsx)：将 `母题精讲` 用过的原题标记为非盲测例题（不计入盲测过关分母）；
+  1. 改 [worked-example-synth.ts](../packages/tutorial/src/ir/worked-example-synth.ts) / [compile.ts](../packages/tutorial/src/ir/compile.ts) 与 [practice-runner.tsx](../apps/web/src/components/tutorial/workbench/practice-runner.tsx)：将 `母题精讲` 用过的原题标记为非盲测例题（不计入盲测过关分母）；
   2. 改 `practice-runner.tsx:303` 过关判定：改为 `firstPct >= 80%`（或跨日复习队列独立答对）才升级 `mastered`，禁止当场重做照抄秒过关；同时给课内盲测补上「不会，直接看解析（记错）」与答错后「回看方法」按钮。
 - **为什么排第一**：不先堵住这两个漏洞，后面加再多好题、修再多解析，系统吐出来的「已过关」进度依然是假的，学习者继续活在错觉里。
 
 ### 第 2 件事（Slice 2 · 1–2 天）：清零「解析/选项注与题图矛盾」并修复显眼裁图硬伤
 - **做什么**：
-  1. 落实 [README.md](file:///Users/faust/Documents/考公必胜！/dashboard/content/tuxing/README.md#L45) 决定：在 [tuxing-option-notes.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/ir/tuxing-option-notes.ts) 中停用未校对的 `option-notes.json` 注入（或逐题清洗后加自动化分组一致性 & 奇点公式断言进 `scripts/audit-tuxing.ts`）；
+  1. 落实 [README.md](../content/tuxing/README.md#L45) 决定：在 [tuxing-option-notes.ts](../packages/tutorial/src/ir/tuxing-option-notes.ts) 中停用未校对的 `option-notes.json` 注入（或逐题清洗后加自动化分组一致性 & 奇点公式断言进 `scripts/audit-tuxing.ts`）；
   2. 立刻人工看图修正已实证的 `5.1` Q2、`1.6` Q1、`4.4` Q2/Q3、`6.1` Q3 等 7 道错题解析，并重裁 `5.1` Q2（补 `①–⑥`）与 `6.1` Q3（去残边与印刷字母），同时对 4.6–7 讲其余 80+ 本地重写题做一轮快速看图核验。
 - **为什么排第二**：错误解析和缺编号/残缺图属于「直接把人教错」的负价值，比功能缺失伤害更大，且通过停用脏 `option-notes.json` + 加校验脚本可以很快止血。
 
 ### 第 3 件事（Slice 3 · 1 天）：打通真正的「无标签四选项混合盲测」与手机端读图体验
 - **做什么**：
-  1. 在 [practice-hub.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/tutorial/workbench/practice-hub.tsx#L697) 让 `专项小测` 与 `薄弱诊断` 在提交前默认隐藏 `lessonTitle`；在 [practice-engine.ts](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/practice-engine.ts#L658) 让 `recognize` 过滤 `isRealQuestion === true`；把第七讲总复盘从 4 道文字题升级为 10 题无标签真题混测；
+  1. 在 [practice-hub.tsx](../apps/web/src/components/tutorial/workbench/practice-hub.tsx#L697) 让 `专项小测` 与 `薄弱诊断` 在提交前默认隐藏 `lessonTitle`；在 [practice-engine.ts](../apps/web/src/lib/practice-engine.ts#L658) 让 `recognize` 过滤 `isRealQuestion === true`；把第七讲总复盘从 4 道文字题升级为 10 题无标签真题混测；
   2. 给题干图补显眼 `🔍 放大` 徽标、390px 窄屏四图选项改 2×2 布局并补齐 ≥44px 热区，同时顺手修掉顶栏 `已学方法` 竖排溢出、数字标题粘连与 `/modules/判断推理` 图推叶子直达链接。
 - **为什么排第三**：前两步保证「教的对、过关真」后，第三步把图形推理最稀缺的「无提示混图实战识别能力」真正闭环起来，才能把教程所学稳定迁移到考场。

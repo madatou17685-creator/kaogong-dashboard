@@ -152,7 +152,7 @@ SLH 只做纯函数、文件与源码契约检查，不读写真实 localStorage
 ## 5. 验收命令
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run verify -- --only=SLH          # 5/5
 npm run verify -- --only=SLM          # 23/23

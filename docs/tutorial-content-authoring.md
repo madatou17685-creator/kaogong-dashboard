@@ -62,7 +62,7 @@
 ## 6. 生产流程
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 # 1) 审计现状：42 页 / 297 题 / 选项 note 覆盖 / 来源分层
 node --experimental-strip-types scripts/audit-ziliaofenxi-content.ts

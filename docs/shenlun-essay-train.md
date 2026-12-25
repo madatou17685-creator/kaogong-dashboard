@@ -146,7 +146,7 @@ key: kg:shenlun-essay-train:v1
 ## 7. 验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm test
 npm run typecheck

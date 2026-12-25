@@ -89,7 +89,7 @@
 - 模型 `questionHash` 与题库 manifest / 现场重算一致；不一致时工作台拒绝加载
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run shenlun:method:build
 npm run shenlun:method:build -- --dry-run
 npm run shenlun:method:audit -- --strict
@@ -147,7 +147,7 @@ npm run shenlun:method:scaffold -- --question=jiangsu-a-2024/q1 --dry-run
 ## 7. 验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 node --test apps/web/src/lib/shenlun-method-workbench-learning.test.ts
 node --test apps/web/src/lib/shenlun-workbench-coaching.test.ts
 node --test apps/web/src/lib/shenlun-draft-handoff.test.ts

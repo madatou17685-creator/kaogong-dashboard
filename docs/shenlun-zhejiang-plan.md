@@ -3,8 +3,8 @@
 > 版本：v1.0（2026-11-12）  
 > 状态：已完成（M30.1 / M30.2 / M31 / M32 / M32.5，2026-11-12）
 > 任务编号：M30–M32  
-> 适用仓库：`/Users/faust/Documents/考公必胜！`  
-> 代码根：`/Users/faust/Documents/考公必胜！/dashboard`  
+> 适用仓库：本仓库根目录（相对路径 `.`）  
+> 代码根：`dashboard/`  
 > 浙江资料源（只读）：`/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年`  
 > 目标：把浙江 A 建成与江苏 A 并列的第二省题库；默认可切省，首期不做独立浙江课程。
 
@@ -316,7 +316,7 @@ export const SHENLUN_BANK_PROVINCE_META: Record<
 **验证（必须真实输出）**
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run shenlun:bank:build -- --dry-run
 npm run shenlun:bank:build
 npm run verify -- --only=SBL
@@ -413,7 +413,7 @@ npm run build
 **验证**
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 node --experimental-strip-types scripts/import-zhejiang-bank.ts \
   --source-dir "/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年" --dry-run
 node --test scripts/import-zhejiang-bank.test.ts
@@ -494,7 +494,7 @@ npm run build
 **验证**
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run typecheck
 npm test
 npm run build
@@ -557,7 +557,7 @@ npm run verify -- --only=SLX
 **验证**
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run verify -- --only=SLE
 npm run verify -- --only=SET
 npm run verify -- --only=SLT
@@ -599,7 +599,7 @@ npm run e2e:shenlun-zhejiang
 **全量回归**
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run shenlun:bank:build -- --dry-run
 npm run shenlun:bank:build
 npm run build

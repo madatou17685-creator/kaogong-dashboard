@@ -2,7 +2,7 @@
 
 > 状态：**全部完成 · M40.1–M40.5 已交付；M40.5 最终回归 434/434、303/303、154 页 a11y、1335/1335 教程响应式通过**
 > 建议里程碑：**M40 · UI Redesign**（若执行时 M40 已占用，顺延，不复用旧任务 ID）
-> 代码根：`/Users/faust/Documents/考公必胜！/dashboard`
+> 代码根：`dashboard/`（相对仓库根）
 > 目标用户：单一考生本人；桌面为主、手机为辅，每天打开 1–3 次。
 > 用户已确认：优先改善 **数据页 + 学习页**；允许更换现有视觉风格，不只换皮。
 
@@ -206,7 +206,7 @@
 ### 7.4 验证
 
 ```sh
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run typecheck
 npm test
 npm run build
@@ -265,7 +265,7 @@ npm run build
 ### 8.5 验证与证据
 
 ```sh
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run screenshots -- --base=http://127.0.0.1:<临时端口> --only=overview --viewports=390,768,1440 --out="docs/evidence/m40/overview"
 npm run a11y -- --base=http://127.0.0.1:<临时端口> --only=overview
 ```
@@ -332,7 +332,7 @@ npm run a11y -- --base=http://127.0.0.1:<临时端口> --only=overview
 ### 9.6 验证与证据
 
 ```sh
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run screenshots -- --base=http://127.0.0.1:<临时端口> --only=tutorials,tutorials-ziliaofenxi-detail,tutorials-review,shenlun,shenlun-zhejiang --viewports=390,768,1440 --out="docs/evidence/m40/learning-homes"
 npm run e2e:tutorial-learning -- --base=http://127.0.0.1:<临时端口>
 npm run e2e:shenlun-bank -- --base=http://127.0.0.1:<临时端口>
@@ -390,7 +390,7 @@ npm run e2e:shenlun-zhejiang -- --base=http://127.0.0.1:<临时端口>
 ### 10.4 最终命令
 
 ```sh
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run typecheck
 npm test
 npm run build

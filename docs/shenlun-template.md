@@ -115,7 +115,7 @@ kg:shenlun-template:v1
 ## 6. 验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm test                                      # 611/611
 npm run typecheck

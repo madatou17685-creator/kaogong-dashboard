@@ -53,7 +53,7 @@
 
 ### 1.1 必须遵守
 
-- 代码根：`/Users/faust/Documents/考公必胜！/dashboard`
+- 代码根：`dashboard/`（相对仓库根）
 - 所有 shell 命令给含中文/全角「！」的路径加双引号。
 - 不修改旧 MCP `opencode项目/粉笔mcp/`。
 - 不读取、不打印、不提交 `.secrets/` 或 cookie 内容。
@@ -210,7 +210,7 @@
 - 修复前用扩展后的审计能复现 Treemap 失败；修复后：
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run a11y -- --base=http://127.0.0.1:3107 \
   --out=docs/evidence/review-2026-11-13/rf-03/a11y.json
 ```
@@ -224,7 +224,7 @@ npm run a11y -- --base=http://127.0.0.1:3107 \
 
 ```bash
 /Users/faust/.config/opencode/skills/impeccable/scripts/impeccable detect --json \
-  "/Users/faust/Documents/考公必胜！/dashboard/apps/web/src"
+  "dashboard/apps/web/src"
 ```
 
 - 390/1440、深浅主题截图；无横向溢出。
@@ -407,7 +407,7 @@ npm run a11y -- --base=http://127.0.0.1:3107 \
 ### 4.1 每张任务卡都要跑
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run typecheck
 npm test
 npm run build
@@ -418,7 +418,7 @@ npm run build
 ### 4.2 第一批与第二批收尾各跑一次
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run screenshots -- --base=http://127.0.0.1:3107 \
   --out=docs/evidence/review-2026-11-13/gates/screenshots
 npm run a11y -- --base=http://127.0.0.1:3107 \
@@ -428,14 +428,14 @@ npm run a11y -- --base=http://127.0.0.1:3107 \
 生产性能：
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard/apps/web"
+cd dashboard/apps/web   # 在仓库根下进入 apps/web
 ../../node_modules/.bin/next start -H 127.0.0.1 -p 3109
 ```
 
 另开终端：
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run perf -- --base=http://127.0.0.1:3109 \
   --label=review-2026-11-13-after-rf-04
 ```

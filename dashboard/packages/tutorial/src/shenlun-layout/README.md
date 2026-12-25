@@ -79,7 +79,7 @@
 ## 5. 测试
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 node --test packages/tutorial/src/shenlun-layout/*.test.ts
 ```
 

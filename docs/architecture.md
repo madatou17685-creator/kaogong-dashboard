@@ -1,428 +1,210 @@
 # 架构
 
-> 最后更新：2026-11-26 ｜ 对应架构与工程演进对齐（双库 + 申论 2.0 + 8 门 IR 教程）
+> 最后校准：2026-12-25 ｜ 对齐 `main` 真实架构（双 SQLite v10 + 7 门行测 IR + 申论工坊 + FSRS-6 + 速算训练）
 > 口径细节见 [`adr/0001-metrics.md`](adr/0001-metrics.md)，指标字典见 [`metrics.md`](metrics.md)，
-> 运维步骤见 [`handover.md`](handover.md)。
+> 运维与验收见 [`handover.md`](handover.md)，产品与视觉事实源见 [`../dashboard/apps/web/PRODUCT.md`](../dashboard/apps/web/PRODUCT.md) 与 [`../dashboard/apps/web/DESIGN.md`](../dashboard/apps/web/DESIGN.md)。
 
 ## 1. 一句话
 
-一个 Node 24 进程跑 Next.js RSC，一个独立 collector 进程按 150ms 串行队列采集粉笔数据。
-系统采用**双 SQLite** 分工：`data/fenbi.db` 由 collector 唯一写入、web 只读打开；
-`data/learning.db`（Schema v7）承接全站本地学习、申论 2.0 与速算账本，由 web 的同源 API 读写并在 Mac / iPad 间实时同步。
+一个 Node.js 24 进程运行 Next.js 16（App Router + RSC + Turbopack），一个独立 collector 进程按 ≥150ms 串行队列采集粉笔数据。
+系统采用**双 SQLite（WAL）** 物理隔离：
+- `dashboard/data/fenbi.db`（9 份迁移）：由 `apps/collector` 唯一写入，`apps/web` 以 `readonly: true` 只读打开；
+- `dashboard/data/learning.db`（Schema **v10**）：承接全站 7 门行测 IR 精学/FSRS-6 间隔复习/笔记批注、申论工坊全量作答与 AI 精批归档、速算训练记录，由 `apps/web` 通过同源 API（`/api/learning`、`/api/shenlun`）读写。
 
-## 2. 数据流
+## 2. 系统数据流与读写边界
 
 ```mermaid
 flowchart LR
   API["粉笔 Web API<br/>tiku.fenbi.com / ke.fenbi.com"]
 
-  subgraph COL["apps/collector（唯一写库）"]
-    H["syncHistory<br/>练习历史"]
-    R["syncSession<br/>单场 report"]
-    D["syncDetail<br/>逐题明细"]
-    E["syncErrors<br/>错题树"]
-    S["syncReport<br/>报告快照"]
-    I["syncIncremental<br/>--watch 编排"]
+  subgraph COL["apps/collector（fenbi.db 唯一写进程）"]
+    SYNC_JOBS["syncHistory / syncSession / syncDetail<br/>syncErrors / syncReport / syncIncremental"]
+    GUARDS["payload-guards<br/>树完整性与防腰斩闸门"]
+    SETTINGS_W["settings.ts<br/>设置与蓝图独立 writer"]
   end
 
-  subgraph DB["SQLite data/fenbi.db（WAL）"]
-    T1["sessions / session_chapters / session_keypoints"]
-    T2["answers"]
-    T3["report_snapshots / keypoint_stats / keypoint_catalog"]
-    T4["wrong_questions / wrong_question_tags"]
-    T5["daily_rollup / sync_runs / blueprints / plan_weeks"]
+  subgraph FDB["SQLite data/fenbi.db（9 迁移 · WAL）"]
+    FT["sessions / answers / report_snapshots<br/>keypoint_stats / keypoint_catalog<br/>wrong_questions / daily_rollup<br/>sync_runs / blueprints / plan_weeks"]
   end
 
-  subgraph Q["packages/db"]
-    M["queries / metrics<br/>覆盖 · ROI · 折算分 · 速度 · 习惯 · 错题负债"]
+  subgraph LDB["SQLite data/learning.db（Schema v10 · WAL）"]
+    LT1["行测学习 + FSRS-6<br/>lesson_progress / question_states<br/>question_attempts / interactive_block_states<br/>user_notes / user_annotations / drill_runs"]
+    LT2["申论工坊<br/>shenlun_attempts / shenlun_reviews<br/>shenlun_annotations / shenlun_paper_sessions<br/>shenlun_ai_feedback / essay & small work"]
+    LT3["速算训练<br/>suansuan_runs / suansuan_state"]
   end
 
-  subgraph WEB["apps/web（只读）"]
-    RSC["RSC 页面 + Server Components"]
-    ACT["Server Action<br/>设置写路径"]
-    SYNC["POST /api/sync<br/>60s 防抖"]
+  subgraph CONTENT["本地只读内容与编译产物（content/）"]
+    IR["content/.ir/*<br/>7 门行测 IR（193 讲 / 1,550 题）"]
+    SLB["content/shenlun/*<br/>3 省 21 卷 61 题 + 44 份方法模型"]
+    SSB["content/suansuan/*<br/>61/62 期速算题库"]
   end
 
-  API --> H
-  API --> R
-  API --> D
-  API --> E
-  API --> S
-  I --> H
-  I --> R
-  I --> D
-  H --> T1
-  R --> T1
-  R --> T2
-  D --> T2
-  S --> T3
-  E --> T4
-  H --> T5
-  R --> T5
-  D --> T5
+  subgraph WEB["apps/web（Next.js 16 · 127.0.0.1:3108）"]
+    RSC["RSC 页面 + 工作台"]
+    API_R["同源 API<br/>/api/health · /api/sync<br/>/api/learning · /api/shenlun<br/>/api/practice/queue · /api/tutorials/search"]
+    ACT["Server Action（设置写路径）"]
+  end
 
-  T1 --> M
-  T2 --> M
-  T3 --> M
-  T4 --> M
-  T5 --> M
-  M --> RSC
-  RSC --> BROWSER["浏览器<br/>http://127.0.0.1:3108"]
-  ACT --> WRITER["apps/collector/src/settings.ts<br/>独立 writer 进程"]
-  WRITER --> T5
-  SYNC --> I
+  API --> SYNC_JOBS --> GUARDS --> FT
+  FT -->|"readonly: true"| RSC
+  IR --> RSC
+  SLB --> RSC
+  SSB --> RSC
+  RSC <--> BROWSER["浏览器（仅 loopback / Tailscale）"]
+  BROWSER <--> API_R
+  API_R <--> LT1
+  API_R <--> LT2
+  API_R <--> LT3
+  ACT --> SETTINGS_W --> FT
+  API_R -->|"/api/sync（60s 防抖）"| SYNC_JOBS
 ```
 
-关键点：
+核心边界：
+- **串行采集**：`packages/fenbi/src/http.ts` 维护全局串行队列，请求间隔 ≥150ms；重试也在同一队列槽位内，绝不并发打上游。
+- **双库隔离**：`apps/web/src/lib/db.ts` 带 `import "server-only"`，只以 `readonly: true` 打开 `fenbi.db`；设置写路径通过 Server Action 解析 FormData 后 `spawn` `apps/collector/src/settings.ts` 单事务落盘（ADR D30）。
+- **同源校验**：`/api/learning`、`/api/shenlun`、`/api/sync` 与 Settings Server Actions 强制同源 `Host` / `Origin` 校验（loopback + 可选 `KG_ALLOWED_HOSTS`）与请求体上限控制。
+- **零外部 CDN**：字体走本地 `@fontsource/{fraunces,plus-jakarta-sans,jetbrains-mono}`，教程与申论资产走本地静态路由，无第三方遥测或外链依赖。
 
-- **所有粉笔请求串行**：`packages/fenbi/src/http.ts` 的全局队列，请求间隔 ≥150ms；
-  重试也在同一队列槽位内，绝不并发。
-- **写库只有 collector**：web 通过 `openReader()` 以 `readonly: true` 打开；
-  `apps/web/src/lib/db.ts` 带 `import "server-only"`。
-- **设置写路径**：Server Action 只做 FormData 解析，`spawn` collector 的 settings writer，
-  writer 重新校验后单事务写库（ADR D30）。
-- **手动同步**：`POST /api/sync` 先做 Origin/Host 校验与 60s 防抖，再 spawn
-  `collector --incremental --json`，stdout 只取最后一行 JSON（ADR D10）。
+## 3. Workspaces 与脚本
 
-## 3. Workspaces
+代码根位于 `dashboard/`（npm workspaces）：
 
-| 包 | 路径 | 职责 | 写库 |
+| 包 | 路径 | 职责 | 数据库权限 |
 |---|---|---|---|
-| `@kg/fenbi` | `packages/fenbi` | 粉笔 HTTP 客户端：cookie、150ms 串行队列、重试、超时、接口封装 | 否 |
-| `@kg/db` | `packages/db` | 双库 schema/迁移（`fenbi.db` + `learning.db` v7）、读写连接、repo、查询与指标纯函数 | `fenbi.db` writer + `learning.db` repo |
-| `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **`fenbi.db` 唯一写进程** |
-| `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、工作台、`/api/health`、`/api/sync`、`/api/learning`、`/api/shenlun` | `fenbi.db` 只读；`learning.db` 同源 API 读写 |
+| `@kg/fenbi` | `dashboard/packages/fenbi` | 粉笔 HTTP 客户端：cookie、150ms 串行队列、重试、超时、`AuthError`（401/453） | 无 |
+| `@kg/db` | `dashboard/packages/db` | 双库 Schema/迁移（`fenbi.db` 9 迁移 + `learning.db` v10）、repo、指标纯函数、`fsrs.ts`（FSRS-6）、4 考情预设 | `fenbi.db` writer + `learning.db` repo |
+| `@kg/tutorial` | `dashboard/packages/tutorial` | 7 门行测教程定义与 IR 编译器（`ir/`）、考点映射、申论 3 省题库/15 讲课表/176 素材卡/44 份方法模型/Murphy MIT 方格引擎 | 无 |
+| `@kg/suansuan` | `dashboard/packages/suansuan` | 速算 61/62 期题库解析、容差判分与统计纯函数 | 无 |
+| `@kg/collector` | `dashboard/apps/collector` | 粉笔采集 CLI（`history`/`reports`/`details`/`errors`/`snapshot`/`incremental`/`watch`/`status`/`settings`）与载荷闸门 | **`fenbi.db` 唯一写进程** |
+| `@kg/web` | `dashboard/apps/web` | Next.js 16 + React 19 仪表盘、7 门行测 IR 工作台、申论工坊、速算训练与同源 API | `fenbi.db` 只读；`learning.db` 经同源 API 读写 |
 
-脚本：`scripts/verify.ts`（动态分组，实时列表见 `npm run verify -- --help`）、`scripts/backup.ts` / `restore.ts`（双库快照与恢复）、
-`scripts/build-site-stage.ts`（`KG_READONLY_SITE=1` 只读站打包；learning.db 指向 `$DATA_DIR` 并放行学习写入）、`scripts/pull-site-learning.ts`（部署前把线上学习数据拉回本机）、`screenshots.ts` / `a11y.ts` / 各类 `e2e-*.ts`、`perf.ts`、`explain.ts`。
+核心工程脚本（`dashboard/scripts/`）：
+- `verify.ts`（`scripts/checks/*`）：**29 组 / 363 条**基线与工程不变量校验，支持 `--mode=frozen|live|all`、`--only=`、`--json`。
+- `backup.ts` / `restore.ts`：`VACUUM INTO` 双库（`fenbi.db` + `learning.db`）快照备份（各保留 14 份）与安全恢复（支持 `--target learning`）。
+- 内容构建与校验：`build-*.ts`、`build-tutorial-ir.ts`、`verify-tutorial.ts`、`build-shenlun-bank.ts`、`build-shenlun-method-models.ts`、`audit-shenlun-method-models.ts`、`build-suansuan.ts`。
+- 视觉与交互门禁：`check-tutorial-visual-tokens.ts`、`check-tutorial-responsive.ts`、`check-touch-targets.ts`、`a11y.ts`、`screenshots.ts`、`perf.ts`、`e2e-suansuan.ts`。
 
-## 4. 数据库与新鲜度
+## 4. 双 SQLite 数据库与新鲜度边界
+
+### 4.1 `fenbi.db`（9 份迁移 `0001_init.sql`..`0009_sync_runs_index.sql`）
 
 | 概念 | 表/字段 | 语义 |
 |---|---|---|
-| 采集日志 | `sync_runs` | 每次运行一条：mode / status / requests / failed / error / 起止时间 |
-| 数据截至 | `dataAsOf` | 最后一次 **成功的数据写入**（排除 `rollup`），失败时的回退见 D27 |
-| 日汇总 | `daily_rollup` | 按 Asia/Shanghai 归日的可重算汇总；`recomputed_at` 不是数据新鲜度 |
-| 报告快照 | `report_snapshots` | append-only；预测分/排名/覆盖的横截面 |
-| 错题生命周期 | `wrong_questions` | `cleared_at IS NULL` = 活跃；清除按自然日连续 2 天未出现（D15） |
+| 采集日志 | `sync_runs` | 每次运行一条：mode / status / requests / failed / error / `heartbeat_at` / 起止时间 |
+| 数据截至 | `dataAsOf` | 最后一次**成功的数据写入**（排除 `rollup`），失败回退见 ADR D27 |
+| 日汇总 | `daily_rollup` | 按 `Asia/Shanghai` 归日的可重算汇总；`recomputed_at` 不是数据新鲜度 |
+| 报告快照 | `report_snapshots` | append-only；预测分 / 排名 / 覆盖的横截面 |
+| 错题生命周期 | `wrong_questions` | `cleared_at IS NULL` = 活跃；连续 2 个自然日未出现才标记清除（ADR D15） |
+| 考情蓝图 | `blueprints` / `blueprint_modules` | 支持国考 / 江苏 A / 浙江 A / 广东 4 套预设；`target_accuracy` 已接入 `priority.ts` 缺口与 ROI 计算 |
 
-**不要把三个时间混用**：
+三个时间字段**严禁混用**：`sync_runs.finished_at`（本地采集完成）、`report_snapshots.captured_at`（报告快照抓取）、`daily_rollup.recomputed_at`（汇总重算）。顶栏只显示 `dataAsOf`。
 
-1. `sync_runs.finished_at`：本地采集完成时间；
-2. `report_snapshots.captured_at`：报告快照抓取时间；
-3. `daily_rollup.recomputed_at`：汇总重算时间（跑 `--rollup` 就会变）。
+### 4.2 `learning.db`（Schema v10，`packages/db/src/learning-schema.ts`）
 
-顶栏只显示 `dataAsOf`；页脚可并列报告快照与汇总重算时间。
+| 业务域 | 核心数据表 | 说明 |
+|---|---|---|
+| 行测精学与 FSRS-6 | `course_meta`、`lesson_progress`、`question_states`、`question_attempts`、`interactive_block_states`、`user_notes`、`user_annotations`、`drill_runs` | Schema v8 将正文互动块与盲测题池物理隔离；Schema v10 在 `question_states` 新增 `fsrs_state_json` / `lapses` / `leech` 支撑 `ts-fsrs` |
+| 申论工坊 | `shenlun_attempts`、`shenlun_reviews`、`shenlun_annotations`、`shenlun_paper_sessions`、`shenlun_prefs`、`shenlun_essay_work`、`shenlun_essay_assets`、`shenlun_small_work`、`shenlun_micro_drills`、`shenlun_ai_feedback` | 覆盖初稿/二稿/重测、12 类统一错因、段落批注、整卷模考、小题/大作文工坊状态与外部 AI 精批结构化回填（Schema v9） |
+| 速算训练 | `suansuan_runs`、`suansuan_state` | 记录速算组次成绩、耗时与跨端状态 |
+| 元数据与迁移 | `schema_meta`、`migration_log` | Schema 版本管理与旧 `localStorage` 一次性幂等迁移日志 |
 
-## 5. 页面与查询边界
+## 5. 行测 7 门统一 IR 精学工作台（`/tutorials`）
+
+行测全部 7 门课程统一经 `packages/tutorial/src/ir/` 编译为结构化 `dashboard/content/.ir/<courseKey>/`（`manifest.json` + `lessons/*.json`），由同一套「**1 · 学方法 ↔ 2 · 盲测练**」双阶段工作台渲染：
+
+| `courseKey` | 课程名称 | 所属模块 | 课节数 | 教学块 | 盲测题池 | 说明 |
+|---|---|---|---:|---:|---:|---|
+| `ziliaofenxi` | 资料分析（花生十三） | 资料分析 | 30 | 410 | 252 | 149 真题 + 103 讲义精编；支持估算填空 |
+| `yanyu` | 张弓言语十二箭 | 言语理解与表达 | 29 | 405 | 152 | 76 真题 + 76 讲义精编；附 70 页 PDF 原稿 |
+| `panduan` | 判断推理（程意＋薛睿＋聂佳） | 判断推理 | 38 | 415 | 428 | 融合形式/论证/三段论/定义/类比/一拖五；388 真题 + 38 精编 + 2 管综 |
+| `tuxing` | 图形推理 · 命题思维（刘义恒） | 判断推理 | 36 | 417 | 119 | 111 真题 + 8 精编；第 6 讲配 R3F v9 3D 空间实验室 |
+| `shuliang` | 数量关系（王炎＋小P） | 数量关系 | 32 | 340 | 425 | 372 真题 + 53 精编；数字推理独立拆分至 `shutui` |
+| `ketui` | 科学推理 · 广东省考突破 | 判断推理 | 14 | 139 | 85 | 85 道广东真题，配矢量原理/电路示意图 |
+| `shutui` | 数字推理 · 广东省考突破 | 数量关系 | 14 | 136 | 89 | 82 真题 + 7 精编，九大母题体系 |
+| **合计** | **7 门统一 IR 课程** | — | **193** | **2,262** | **1,550** | 原 `xingshi`/`lunzheng`/`dingyi`/`leibi`/`yituowu` 已 308 合并至 `panduan` |
+
+关键架构约束：
+- **零剧透与防虚假过关**：编译期将 `worked-example` 母题示范与盲测计分池隔离；无标签刷题模式（题型秒判 / 专项小测 / 薄弱诊断 / 到期复习）提交前隐藏课节名、考点标签与图片 `alt` 关键词；禁止看答案后原地重做绕过首答成绩触发虚假 `mastered`。
+- **重型互动教具懒加载（`UI-05`）**：15 个动态互动实验室（含图推第 6 讲 R3F v9 + drei + `three-bvh-csg` 3D 空间教具，以及 Mafs / GSAP / Rough.js / React Flow 2D 教具）统一经 `apps/web/src/components/tutorial/blocks/visual-lab-block.tsx` 以 `next/dynamic({ ssr: false })` 按需加载，保证首屏未压缩 JS ≤ 900KB。
+- **统一刷题中心与讲义夹**：`/tutorials/practice` 采用轻量首屏 + `/api/practice/queue` 按需组卷（复用 `PracticeQuestionView` 内核直写 `learning.db`）；`/tutorials/notebook` 汇集错题档案、收藏、笔记书签与 7 门课全站速查手册；`/api/tutorials/search` 100% 走 IR 索引且绝不泄露未作答解析。
+
+## 6. 申论工坊架构（`/shenlun`）
+
+申论工坊已全面收敛为基于 `learning.db` 的多省协同通用题型工作台（不再依赖 `localStorage` 主存，不向行测报告树伪造节点）：
+
+- **多省题库基线**（`content/shenlun/bank/manifest.json`）：覆盖 **3 省 / 21 份试卷（16 完整卷 + 5 部分卷）/ 61 道真题 / 447 条原文采分依据（100% 命中）**：
+  - `jiangsu-a`（江苏 A）：10 卷（5 完整 + 5 部分，含 2026 回忆参考卷）、28 题、145 条依据；
+  - `zhejiang-a`（浙江 A）：5 完整卷、15 题、131 条依据；
+  - `guangdong`（广东省市 + 县镇）：6 完整卷、18 题、171 条依据（含 4 道真实「提出对策」题）。
+  - 按题型分布：归纳概括 12 / 综合分析 9 / 提出对策 4 / 公文写作 19 / 综合写作 17。
+- **配套教研资产**：
+  - **44 / 44 道小题句级方法透视模型**（`content/shenlun/method-models/`，`shenlun:method:audit` 0 hard / 0 soft）；
+  - **17 篇大作文拆题**（江浙粤全覆盖，均配 ≥300 字结构点评 `SL2-02`）；
+  - **176 张零重叠高 ROI 素材武器卡**（`packages/tutorial/src/shenlun-arsenal/`，支持个人星标与 FSRS-6 闪卡）+ **5 档公文 25 格视觉图鉴**；
+  - **Murphy MIT 25 格方格布局引擎**（`packages/tutorial/src/shenlun-layout/`，纯 TypeScript 物理占格计算，无外部 UI 依赖）。
+- **四格主航道与单主战区**：
+  1. `/shenlun` → `/shenlun/learn/[slug]`：**6 篇 15 讲**统一题型课表，贯穿「1 · 学方法（真题示范剧场）↔ 2 · 例题带练（4 步自由划线）↔ 3 · 真题实战」；
+  2. `/shenlun/practice`：真题考场（单题配速倒计时、150 分钟省考 / 180 分钟国考整卷模考、10 分钟大作文立意提纲）；
+  3. `/shenlun/review`：精修复盘中心与 12 类统一错因处方；
+  4. `/shenlun/arsenal`：176 张素材武器卡 + FSRS-6 间隔闪卡 + 5 档公文格纸图鉴；
+  5. `/shenlun/q/[paperId]/[questionId]`：统一双栏作答战区（25 格实时硬伤体检、写作期与考场锁定期间严禁剧透证据与透视 `SL2-08`、纸笔手写免打字交卷 `SL2-09`、同屏 10 秒快评、零 API 成本外部 AI 精批 Prompt 打包与 `shenlun_ai_feedback` 结构化回填、红笔二稿逐字 Diff）。
+- **旧路由兼容层**：原 `/shenlun/method*`、`/shenlun/course/[slug]`、`/shenlun/bank`、`/shenlun/papers*`、`/shenlun/workbench*`、`/shenlun/essay*`、`/shenlun/sentences`、`/shenlun/template`、`/shenlun/xiaoti`、`/shenlun/drills` 及 `/tutorials/shenlun*` 均已收敛为重定向路由，不再维护旧版 2.0 组件（由 `SL2-12` 守卫）。
+
+## 7. FSRS-6 智能间隔复习体系（`ts-fsrs`）
+
+全站间隔复习由共享纯函数模块 `packages/db/src/fsrs.ts` 统一驱动（基于 `ts-fsrs@^5.4.2` FSRS-6 参数，零 Node/SQLite/DOM 依赖，关闭 fuzz 以确保确定性与可测试性）：
+
+- **行测刷题侧**（`learning.db` v10：`question_states.{fsrs_state_json, lapses, leech}`）：
+  - 首答正确且无存疑标签不入队；答错按 `Rating.Again` 排入次日重测队列并 `lapses + 1`。
+  - **防虚假过关**：答对但超速或自标「不会 / 蒙对 / 大类定偏 / 方法不熟 / 公式题型误判 / 力度辨析 / 推理方向」时自动降档为 `Rating.Hard`。
+  - **顽固错题（Leech）**：累计 `lapses ≥ 3` 触发 Leech 预警，需按期连对 3 次解除。
+  - **考期钳制与毕业**：结合设置页考试倒计时动态钳制最大间隔（默认上限 90 天）；按期连对 4 次且记忆稳定度 ≥ 14 天毕业出队。
+- **申论素材卡侧**（`apps/web/src/lib/shenlun-arsenal-srs.ts` + `shenlun_prefs`）：
+  - 176 张素材武器卡支持四档评分（生疏 / 模糊 / 记牢 / 秒背），默认最大间隔 60 天，自动向后兼容历史无 `fsrs` 字段条目。
+
+## 8. 速算训练与统一笔迹内核
+
+- **速算训练**（`/suansuan`、`/suansuan/drill`）：由 `@kg/suansuan` 驱动，收录 61/62 期四海速算题库与 6 类题型速查卡；支持阶梯训练与无限刷题，记录写入 `learning.db`（`suansuan_runs` / `suansuan_state`），与资料分析配速预警联动。
+- **原生笔迹内核（`ink-engine`）**：见 [`../dashboard/docs/ink-engine.md`](../dashboard/docs/ink-engine.md)。教程手写批注与速算草稿板共用 `apps/web/src/lib/annotation/{ink,ink-canvas,ink-settings,history}.ts` 的增量 Canvas 绘制内核，已彻底移除第三方 `perfect-freehand` 依赖。
+
+## 9. 粉笔驾驶舱页面与查询边界
 
 | 页面 | 主要数据源 | 关键口径 |
 |---|---|---|
-| `/overview` | `report_snapshots` + `daily_rollup` | 报告掌握度与单场行为分列 |
-| `/trend` | `daily_rollup` | Asia/Shanghai 归日；无作答日留空 |
-| `/modules` | `keypoint_stats` | 掌握度 = 作答正确率；父节点禁止 sum 子节点 |
-| `/sessions` | `sessions` | 单场卷面得分率 / 完成度；真题单独成组 |
-| `/sessions/[id]` | `sessions` + `session_chapters` + `answers` | 真题无逐题耗时 |
-| `/speed` | `answers` + `session_keypoints` | last60 / all125；模块只给均值 |
-| `/errors` | `wrong_questions` + `wrong_question_tags` | 负债 849；聚类多标签不可相加 |
-| `/plan` | `plan_weeks` + `daily_rollup` + 蓝图 | 周目标套卷与每日作答分开 |
-| `/settings` | `blueprints` + `sync_runs` | 只读展示 + 写路径转发 |
+| `/overview` | `report_snapshots` + `daily_rollup` + `learning.db` | 报告预测分、按激活预设加权折算分、近 60 天曲线与跨模块今日建议 |
+| `/trend` | `daily_rollup` | `Asia/Shanghai` 归日；无作答日留空 |
+| `/modules` / `/modules/[module]` | `keypoint_stats` + `blueprints` | 掌握度 = 作答正确率；父节点禁止 sum 子节点；支持按蓝图 `target_accuracy` 计算缺口 |
+| `/sessions` / `/sessions/[id]` | `sessions` + `session_chapters` + `answers` | 单场卷面得分率 / 完成度；真题单独成组且无逐题耗时 |
+| `/speed` | `answers` + `session_keypoints` | `last60` / `all125`；模块只给均值 |
+| `/errors` | `wrong_questions` + `wrong_question_tags` | 活跃错题负债；聚类多标签不可直接相加 |
+| `/plan` | `plan_weeks` + `daily_rollup` + `blueprints` | 周目标套卷与每日作答分列 |
+| `/settings` | `blueprints` + `sync_runs` | 4 考情预设切换、考期设置、只读同步记录与写路径转发 |
 
-## 6. 部署与运行
+## 10. 部署、运行与降级策略
+
+### 10.1 双形态本机 / 私有部署
 
 ```text
-launchd
-├── com.kaogong.dashboard.web       npm start → next start -H 127.0.0.1 -p 3108
-└── com.kaogong.dashboard.collector npm run sync -- --watch（SYNC_INTERVAL_MS=300000）
+macOS launchd（dashboard/deploy/launchd/）
+├── com.kaogong.dashboard.web        npm start → next start -H 127.0.0.1 -p 3108
+└── com.kaogong.dashboard.collector  npm run sync -- --watch（SYNC_INTERVAL_MS=300000）
+
+Linux systemd（dashboard/deploy/linux/，可选云端私用）
+├── kaogong-web.service              npm start（127.0.0.1:3108 + Tailscale + KG_ALLOWED_HOSTS）
+└── kaogong-collector.service        npm run sync -- --watch
 ```
 
-- web 只监听 `127.0.0.1:3108`；开发用 3107，生产用 3108；远程访问通过 Tailscale Serve（不改 `0.0.0.0`、不用 Funnel）。
-- `KG_READONLY_SITE=1` 时，`api/sync` 与设置 Server Action 返回只读拒绝；若同时 `KG_ALLOW_LEARNING_WRITES=1`，`api/learning` 与 `api/shenlun` 仍可写，但 learning.db 指向平台 `$DATA_DIR`（临时目录，重启/重新部署清空）。静态/部署打包由 `scripts/build-site-stage.ts` 复制 `learning.db`、`fenbi.db.gz`（启动时解压到 `$DATA_DIR`，规避单文件 25MB 上限）、`method-models/`、`deepening/option-notes.json` 与 `content/.ir/`；部署前用 `npm run site:pull` 把线上进度拉回本机。
-- 日志：`logs/web.log`、`logs/web.err.log`、`logs/collector.log`、`logs/collector.err.log`。
-- 备份：`npm run backup`（`VACUUM INTO` 同时导出 `fenbi.db` 与 `learning.db`，各保留 14 份）；恢复：`npm run restore -- <file>`（支持 `--target learning`）。
-- 恢复前停 web/collector；恢复后需重启 web（清理进程内缓存）。
+- 备份：`npm run backup`（`VACUUM INTO` 同时导出 `fenbi.db` + `learning.db`，各保留 14 份）；恢复前必须停止 web 与 collector，恢复后重启 web 清进程内缓存。
+- 历史 ZCode Sites 只读站打包方案（`KG_READONLY_SITE` / `build-site-stage.ts`）已下线移除。
 
-## 7. 失败与降级
+### 10.2 失败与降级矩阵
 
-| 失败 | 行为 |
+| 失败场景 | 系统行为 |
 |---|---|
-| cookie 失效 | HTTP 401/453 或文案命中 → `AuthError` → `sync_runs.status=auth_error`，页面红横幅 |
-| 网络断 | 指数退避重试 3 次 → `failed`；页面红横幅，保留旧数据 |
-| 两个 collector 并发 | `sync_runs` 3 分钟僵尸窗口 + 30 秒心跳（`COALESCE(heartbeat_at, started_at)`）+ `id < selfRunId` 互斥 → 后到者 `locked`，不写库 |
-| 空库 | 页面显示中文空态与首次采集引导，不造假数字 |
-| DB 被移走/不可读 | `/api/health` 503；web 显示数据库不可用，不白屏 |
-| 报告树父节点 | 每个节点用自己的值；禁止 sum 子节点（D19） |
-
-## 教程内容流水线（T10，2026-10-22）
-
-资料分析走“站方 API → JSON 快照”；张弓言语、形式逻辑、论证逻辑、图形推理走“本地 PDF → 提取/裁图 → 作者稿 → 构建”。
-五条线最终都产出同一套 `RawPage`，由同一个阅读器渲染。
-
-```mermaid
-flowchart LR
-  A[本地 PDF 14 个 / 89 页] --> B[audit-yanyu.ts<br/>复制 + sha256 + 页数]
-  B --> C[extract-yanyu.swift<br/>PDFKit 250dpi JPEG + Vision OCR]
-  C --> D[content/yanyu/<br/>source / assets / ocr / audit.json]
-  D --> E[作者稿 src/*.json<br/>答案人工核对 answerVerified]
-  E --> F[build-yanyu.ts<br/>门禁 + 剥离作者字段]
-  F --> G[pages/*.json + outline.json + manifest.json]
-  G --> H[apps/web<br/>/tutorials/yanyu/...]
-  H --> I[localStorage<br/>进度 / 答案 / 书签 / 笔记 / 批注]
-```
-
-**读写边界**：流水线只读源 PDF、只写 `dashboard/content/yanyu/`（gitignored）；
-web 只读内容目录，不写数据库，不请求站方。
-
-**质量门禁**（`build-yanyu.ts`，失败不生成 pages）：
-
-1. `page.id` 与文件名一致，且符合 `yanyu-c{章}-p{页}`；
-2. 每道 `example-reveal` 必须 `answerVerified: true`，答案 ∈ options；
-3. `analysis` 非空；选项 `note` 非空字符串、`noteTone` 白名单；
-4. `pdf-page.src` 以 `assets/` 开头且文件存在，`pageNumber` 在 `source-pages.json`，
-   `ocrText` 非空，`width/height` 为正；
-5. 所有 `sectionNav.targetBlockId` 存在；
-6. 构建后剥离 `answerVerified`，`pages/*.json` 是纯 `RawPage`。
-
-**PDF 规格**：250dpi、JPEG q60（q88 单页约 1.3MB，超出 400–800KB 目标）、
-文件名 `{sha256}.jpg`、保留整页（页眉/页码/手写批注不裁）。
-OCR 只进搜索索引与 `ocrText` 字段，不作为题干/答案来源。
-
-**教程注册表**：`packages/tutorial/src/registry.ts` 统一 key / contentDir / moduleName /
-basePath / keypoints / sourceLabel；新增教程只加一条记录 + 一个内容目录。
-
-**T10.5 最终状态（2026-10-23）**：张弓言语 29/29 页全部导入，367 块、142 道互动题、
-76 个原稿 `pdf-page`、9/9 章末总结；canonical 66 个正文页 1–66 无缺口无重复。
-`tutorial:verify --tutorial all` 三个教程各 17/17，`verify` 174/174。
-
-**M11（2026-10-23）形式逻辑**：源 PDF 是 BOOX 导出——印刷正文为矢量文字、手写批注为
-整页位图 + 隐藏 OCR 层、答案是矢量荧光笔笔迹。因此审计改用 `scripts/pdf/extract-xingshi.py`
-（Python 3 + PyMuPDF，**仅作者期**）：按字体拆印刷/手写，提取荧光笔 stroke 的 bbox，
-250dpi JPEG 由同一脚本渲染。题面切分与「笔迹 × 选项」匹配在
-`scripts/lib/xingshi-inventory.ts`（纯函数 + 11 条单测）。构建门禁与言语共用
-`scripts/lib/tutorial-build.ts`；yanyu 迁移后 pages/outline 哈希不变。
-`pdf-page.pageNumber` 用 PDF 顺序页 1–80（页脚页码按三个分册重排，不能当唯一键）。
-当前 34/34 页、343 块、154 道互动题、80 张原稿；第 2–8 章共 34 页。
-`tutorial:verify` 17/17，`verify` 174/174。
-
-**M12（2026-10-24）论证逻辑**：同一份 BOOX PDF 的论证逻辑分册（213 页，教程范围 p1–p200）。
-作者期管线固定为 **PDF → PyMuPDF 审计 → 作者稿 src → build → pages**：
-
-```mermaid
-flowchart LR
-  A[本地 PDF<br/>213 页 / 47.4 MB] --> B[scripts/pdf/extract-lunzheng.py<br/>PyMuPDF：文字层 / 红笔 stroke / 250dpi JPEG]
-  B --> C[scripts/audit-lunzheng.ts<br/>+ scripts/lib/lunzheng-inventory.ts<br/>题面切分 + 红笔候选]
-  C --> D[content/lunzheng/<br/>source / assets / ocr / lines / highlights / inventory]
-  D --> E[作者稿 src/*.json<br/>356 题 answerVerified + 12+12 互动]
-  E --> F[scripts/build-lunzheng.ts<br/>78 页 PLAN + option-spillover 门禁]
-  F --> G[pages/*.json + outline.json + manifest.json]
-  G --> H[apps/web<br/>/tutorials/lunzheng/...]
-  H --> I[localStorage<br/>kg:tutorial:v1:lunzheng]
-```
-
-**读写边界**：`dashboard/content/lunzheng/` 是**本机只读内容目录**，web 只读不写；
-其中 `source/`、`assets/`（200 张 250dpi JPEG，约 91 MB）、`ocr/`、`pages/`、
-`outline.json`、`manifest.json`、`source.json`、`source-pages.json`、`lines.json`、
-`highlights.json`、`question-inventory.json` 全部 **gitignored**，不提交、不分发。
-只有作者稿 `src/*.json`、`gen-*.mjs`、`README.md`、`canonical-map.md`、
-`question-inventory.md` 进 git。运行时不需要 Python / PyMuPDF，也不需要访问 PDF 源文件。
-
-**当前状态（2026-10-24）**：78/78 页、835 块、356 题、200 张原稿、12 组结构拆解 +
-12 组分类互动、0 未知块 / 0 缺失资源。四教程 `tutorial:verify` 各 17/17；
-`npm run verify` 193/193；`npm test` 162/162；`npm run e2e:lunzheng` 188/188 断言。
-证据在 `dashboard/docs/evidence/t13-lunzheng/`（15 张截图 + responsive / a11y / e2e）。
-
-**M14（2026-10-26）图形推理**：第五个教程，源是 136 页讲义 + 171 页笔记，讲义无文本层，
-题目是“复合位图 + 矢量文字”，选项行有稳定竖线边框。管线固定为
-**PDF → 250dpi 渲染/OCR → inventory → 作者稿 src → build → pages**：
-
-```mermaid
-flowchart LR
-  A[讲义 136 页 + 笔记 171 页<br/>本地 PDF] --> B[scripts/pdf/extract-tuxing.py<br/>PyMuPDF 250dpi + Tesseract chi_sim]
-  B --> C[content/tuxing/<br/>render / ocr / assets<br/>question-inventory.json / exceptions.json]
-  C --> D[作者稿 src/*.json<br/>36 页 / 161 题 / 134+27 选项]
-  D --> E[scripts/build-tuxing.ts<br/>36 页 PLAN + 门禁]
-  E --> F[pages/*.json + outline.json + manifest.json]
-  F --> G[apps/web<br/>/tutorials/tuxing/...]
-  G --> H[localStorage<br/>kg:tutorial:v1:tuxing]
-```
-
-**裁图要点**：题干取复合图上带；选项用竖线列投影切格（5 竖线=4 格、6 竖线=5 格）；
-解析图只取「破解出题者小心思」面板内嵌图；文字选项直接使用 inventory `text`；
-特殊布局（2×2、parts、text-options、row、显式 bbox）写 `crop-overrides.json`，
-例外写 `exceptions.json`（56 条 resolved / 0 open）。
-
-**读写边界**：`dashboard/content/tuxing/` 是**本机只读内容目录**，web 只读不写；
-`source/`、`render/`、`ocr/`、`assets/`（约 1.1k 张 PNG）、`pages/`、`outline.json`、
-`manifest.json`、PDF 全部 **gitignored**，不提交、不分发。只有作者稿 `src/*.json`、
-`README.md`、`answer-key.json`、`question-inventory.json`、`qa-crops.md`、
-`exceptions.json`、`crop-overrides.json`、`source-pages.json` 进 git。
-运行时不需要 Python / Tesseract，也不访问 PDF 源文件。
-
-**当前状态（2026-10-26）**：36/36 页、427 块、161 题、134 图片选项 + 27 文字选项、
-725 图（723 唯一）/ 28 表、0 未知块 / 0 缺失资源。五教程 `tutorial:verify` 各 17/17；
-`npm run verify` **216/217**（仅 RPT-07 排名百分位基线漂移）；`npm test` 162/162；
-`npm run e2e:tuxing` 135/135 断言；36 页 × 390/768/1440 = 108/108；截图 174/174；
-a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
-
-**全局 media clamp（M14.4）**：`apps/web/src/lib/media.ts` 的
-`clampMaxWidth(value)` 统一返回 `min(value, 100%)`，接入 `Figure` /
-`ZoomableImage` / `QuestionCard` / `RichText` / `HintHighlight` / `DataTable`。
-图推作者稿里的 `44rem` / `52rem` / `8.5rem` 不再在 768/390 撑破正文；
-原始值不改，页面仍用同一套组件。M14.5 修复了 `question-card` 把
-`text: []` 当成“有文字”的判定，图片选项恢复 2×2/4 列网格。
-
-**M17（2026-10-31）数量关系**：第六个教程，13 份笔记 144 页 + 3 份讲义 + 1 份课后解析；
-12 份笔记无文本层，统一 250dpi 渲染 + Vision OCR。管线：
-
-```text
-数量关系 PDF（13 册 / 144 页）
-  → PDFKit 250dpi + Vision OCR（复用 scripts/pdf/extract-yanyu.swift，不改）
-  → content/shuliang/{source,assets,ocr,source-pages.json,audit.json}
-  → question-inventory.json（pp.1–144 共 326 条记录 / 325 个不同例；178 导入）
-  → gen-c1..c13.mjs → src/*.json（48 页）
-  → build-shuliang.ts（48 页 PLAN）→ pages/outline/manifest
-  → apps/web /tutorials/shuliang/...
-```
-
-- `source-pages.json` 只映射 13 份笔记的 144 页；讲义/课后解析只作校对，不进页码表。
-- `scripts/audit-shuliang.ts` 先复制 17 个源文件并核对附录 A sha256，再串行渲染；
-  `--check` 只读校验 144/144 asset+ocr、页码 1–144 连续、footerMismatches 均带 reason。
-- 构建复用 `scripts/lib/tutorial-build.ts` 门禁；`build-shuliang.ts` 只写 48 页 PLAN、
-  meta id 4、manifest `shuliang/xiaop-13`、默认 `shuliang-c1-p0`。
-- `content/shuliang/` 与 `content/ziliaofenxi` 等一样是**本机只读内容目录**：
-  web 只读，不写 DB；`source/`、`assets/`、`ocr/`、`pages/`、`outline.json`、
-  `manifest.json` gitignored；作者稿与文本清单 `git add -f`。
-- 当前全量 **48/48 页 / 747 块 / 178 题 / 144 原稿**；`tutorial:verify` 六教程各 17/17；
-  `verify` **245/245**；证据 `dashboard/docs/evidence/m17-full/`。
-
-## 申论内容流水线（M18，2026-11-02）
-
-第七个教程，也是第一个**非行测**教程：没有粉笔报告树，`moduleName=null`，
-不伪造考点 badge、不计算正确率。唯一内容源是 `packages/tutorial/src/shenlun-bank/source/paper.json`。
-
-```mermaid
-flowchart LR
-  A[用户提供 4 份原件<br/>试卷 / 答案解析 / 带格卷 / docx] --> B[content/shenlun/source/<br/>只读副本 + sha256]
-  B --> C[packages/tutorial/src/shenlun-bank/source/paper.json<br/>7 材料 / 4 题 / 11 答案 / 18 评分点]
-  C --> D[packages/tutorial/src/shenlun-build.ts<br/>unknown 校验 + 证据连续 + questionHash]
-  D --> E[scripts/build-shenlun.ts<br/>pages/outline.json/manifest.json]
-  E --> F[apps/web /tutorials/shenlun/...]
-  F --> G[localStorage kg:shenlun:v1<br/>草稿 / attempt / 逐点复盘]
-  F --> H[packages/tutorial/src/shenlun-layout/<br/>Murphy MIT 方格引擎（纯函数）]
-```
-
-**两条 localStorage key 的边界**：
-
-| key | 归属 | 内容 | 写入方 |
-|---|---|---|---|
-| `kg:tutorial:v1:{tutorialKey}` | 旧教程 + 申论阅读进度 | `lastPageId`、页阅读百分比、书签、笔记、批注 | `TutorialProgressProvider` |
-| `kg:shenlun:v1` | 申论作答 | `drafts`（含本稿 startedAt/mode/目标条目）、`attempts`（最多 20/题，含内容点 reviews 与大作文 essayReviews）、改写/闭卷模式 | `use-shenlun-progress` |
-
-两者互不改 schema：申论答案不写进 `kg:tutorial:v1:*` 的 `choice/correct`；
-阅读进度仍走旧 key。申论的 `partial/missed/needs-work` 不进入选择题复习中心。
-新增字段全部为可选，旧记录不改写；`questionHash` 或 `rubricVersion` 不匹配的
-attempt 只作为历史保留，不计入当前卷统计。
-
-**读写边界**：`content/shenlun/` 本机只读；web 不写 DB、不请求外网、不调模型。
-全文搜索只允许同源 GET `/api/tutorials/search`，且申论索引排除
-`references / rubric / essayCriteria / materialEvidence / answerText`；
-E2E 记录作答全程 0 外部请求 / 0 模型请求 / 0 非 GET 请求。
-
-**页面投影**：`paper.json → M+Q+2 = 13 页`。作答页除本题材料快照外，还带
-不带正文的 `materialIndex`，用于把评分点证据（可能来自关联材料之外，如 Q4 证据在资料 6）
-准确跳回材料页段落锚点。
-
-**方格引擎**：只移植 Murphy3569/shenlun-answer-sheet 固定 commit `08c3a63` 的
-纯 TypeScript 布局文件（MIT），不搬 React 应用、caret 编辑器、PDF/DOCX、字体或新依赖。
-详见 `docs/shenlun-module.md` 与 `packages/tutorial/src/shenlun-layout/README.md`。
-
-## 申论 M24 整卷会话与目标卷（2026-11-06）
-
-```mermaid
-flowchart LR
-  A[/shenlun Hub] --> B[active session]
-  B --> C[最近 completed session]
-  C --> D[target paper]
-  D --> E[默认 2026]
-  A --> F[/shenlun/papers/:id]
-  F --> G[kg:shenlun-paper:v1]
-  G --> H[/shenlun/q/:paper/:q?from=paper]
-  H --> I[kg:shenlun:v1 attempts]
-  I --> J[本次会话覆盖 = submittedAt >= startedAt + 当前 hash/rubric]
-```
-
-- 新 key `kg:shenlun-paper:v1` 只存会话；`kg:shenlun:v1` attempt schema 不变。
-- `kg:shenlun-hub:v1:target` 只存完整卷 paperId；坏数据回退 2026。
-- Hub 的 28 题 / 10 卷 / 17 节 / 20 项计划全部回子页；Hub 不保留隐藏列表。
-- 详细决策见 `docs/adr/0004-shenlun-paper-session.md`。
-
-## 申论 M28 给定资料批注（2026-11-07）
-
-| key | 归属 | 内容 | 写入方 |
-|---|---|---|---|
-| `kg:shenlun-annotation:v1` | 给定资料文字批注 | 按 `questionKey` 分组的字符级批注：`paragraphId + start/end + quote + color + note` | `use-shenlun-annotations` |
-
-- 批注只属于一道题，`paperId/questionId` 不同即不可见；
-- 作答页 aside/抽屉与方法论「真题带做」页共用同一 key 与渲染层；
-- 只存本机，不写 DB、不请求服务端；不进入 KPI/正确率/掌握度；
-- offset 是段落 `text` 的 UTF-16 下标，quote 用于原文变化后的唯一位置恢复；
-- 详细规则见 `docs/shenlun-annotations.md`。
-
-## 申论 M29 大作文方法训练（2026-11-10）
-
-| key | 归属 | 内容 | 写入方 |
-|---|---|---|---|
-| `kg:shenlun-essay-train:v1` | 大作文方法训练 | 按 `questionKey` 分组的三步作答、训练草稿、训练提交与自评 | `use-shenlun-essay-train` |
-
-- 只存本机；不写 `kg:shenlun:v1`、不生成 attempt、不进正确率 / 预测分；
-- 与 `kg:shenlun-essay-outline:v1`（提纲）、`kg:shenlun-template:v1`（模板草稿）并排，互不改 schema；
-- 路由：`/shenlun/essay/train`，服务端只投影题干、分值、字数、采分点标签与给定资料，不带完整范文；
-- 详细规则见 `docs/shenlun-essay-train.md`。
-
-## 申论 M30–M32 多省题库与视图（2026-11-12）
-
-```mermaid
-flowchart LR
-  A[content/shenlun/bank/manifest.json<br/>两省合计 43 题] --> B[sliceShenlunBankManifest<br/>province]
-  B --> C[buildShenlunBankStats<br/>当前省 28 / 15]
-  B --> D[当前省 papers / questions]
-  D --> E[Hub / bank / papers / q]
-  D --> F[essay drills<br/>江苏 6 Q4 / 浙江 5 Q3]
-  C --> G[localStorage<br/>paperId / questionKey 隔离]
-```
-
-- 单一题库 + `province`；江苏默认、浙江显式 `?province=zhejiang-a`；非法回退江苏。
-- `complete` 按省期望题号判定（江苏 q1–q4、浙江 q1–q3）；全量 43 只作运维口径。
-- 详情页由 `paper.province` / `question.province` 决定文案，不依赖 query。
-- 浙江 2022 缺卷；浙江参考统一「粉笔参考答案」，不冒充袁东范文。
-- 浙江考情卡在 `packages/tutorial/src/shenlun-province-guide.ts`，Hub 只在浙江渲染。
-- 决策与代价见 `docs/adr/0005-shenlun-multi-province.md`；题库契约见 `docs/shenlun-bank.md`。
-
-### 申论相关 localStorage key（M30–M32 后）
-
-| key | 归属 | 隔离依据 | 说明 |
-|---|---|---|---|
-| `kg:shenlun:v1` | 作答 / 自评 | `questionKey` | 两省不混算；最多 20 attempt/题 |
-| `kg:shenlun-paper:v1` | 整卷会话 | `paperId` | 浙江会话不进入江苏 `x/5` |
-| `kg:shenlun-hub:v1:errors` | 错题 | `paperId/questionId/errorCode` | Hub 按当前卷 paperId 过滤 |
-| `kg:shenlun-annotation:v1` | 材料批注 | `questionKey` | 仅本题可见 |
-| `kg:shenlun-essay-outline:v1` | 作文提纲 | `questionKey` | 浙江 Q3 与江苏 Q4 独立 |
-| `kg:shenlun-essay-train:v1` | 三步训练 | `questionKey` | 江苏 6 / 浙江 5 分母 |
-| `kg:shenlun-template:v1` | 模板草稿/我的模板 | `templateId + questionKey` | 同年不同题不串 |
-| `kg:shenlun-hub:v1:target` | 江苏目标卷 | 江苏完整卷 | 旧 key + 旧 payload 兼容 |
-| `kg:shenlun-hub:v1:target:zhejiang-a` | 浙江目标卷 | 浙江完整卷 | 独立 key，不写江苏 |
-| `kg:shenlun-hub:v1:plan` | 4 周计划 | 江苏 | 浙江暂不使用 |
-
-### 新增脚本与数据位置
-
-- `scripts/import-zhejiang-bank.ts`：浙江 5 卷 raw 导入器；默认 dry-run，`--write` 才写盘；
-  只读外部资料目录，不复制 raw/PDF/DOCX。
-- `scripts/e2e-shenlun-zhejiang.ts`：`e2e:shenlun-zhejiang`，覆盖切省、统计隔离、
-  目标卷隔离、错题隔离、浙江作文/训练/模板、批注冒烟与运行时边界。
-- `packages/tutorial/src/shenlun-province-guide.ts`：浙江考情事实卡；
-  数字由单测对照 manifest，不在 UI 另维护。
-- `packages/tutorial/src/shenlun-essay-drills.ts`：两省作文 drills；
-  江苏 6 Q4、浙江 5 Q3，`shenlunEssayDrillByYear(year, province)` 必传省份。
-
-- 当前状态随后续里程碑持续演进：行测已扩展至 **8 门 IR 教程**（含资料分析、言语、形式逻辑、论证逻辑、图形推理、数量关系、定义判断、一拖五）+ 统一刷题中心 `/tutorials/practice` + 错题本 `/tutorials/notebook`；申论已演进为 **申论 2.0（`learning.db` 持久化 + `/shenlun/*`）**，所有学习、速算、申论记录不再依赖浏览器隔离的 `localStorage` 作为主存。
-- 下方章节保留早期流水线与 key 契约记录作历史口径参考。
+| cookie 失效 | HTTP 401/453 或响应文案命中 → `AuthError` → `sync_runs.status=auth_error`，停止继续空转并在前端显示红色横幅 |
+| 网络中断 / 限流 | 指数退避重试（尊重 429 `Retry-After`）→ 失败写 `failed`，前端显示红色横幅并保留旧数据 |
+| 采集载荷异常 | `payload-guards.ts` 拦截部分树 / 空页 / 错题数不一致 → 写入 `bad_page` / `too_many_pages` / `empty_page` / `duplicate_exercise`，不写脏库；`sync-banner.ts` 统一按红色失败横幅展示（`UI-04`） |
+| 两个 collector 并发 | `sync_runs` 3 分钟僵尸窗口 + 30 秒心跳（`COALESCE(heartbeat_at, started_at)`）+ `id < selfRunId` 互斥 → 后到者标 `locked` 退出，不写库 |
+| 空库 | 页面展示中文空态与首次采集/构建引导，不造假数字 |
+| `fenbi.db` 不可读 | `/api/health` 返回 503；Web 渲染数据库不可用降级页，不白屏 |
+| 报告树父节点 | 每个节点使用自身统计值，禁止 sum 子节点（ADR D19） |

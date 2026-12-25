@@ -1,6 +1,6 @@
 # kaogong-dashboard · 项目守则（Antigravity 常驻规则）
 
-> 仓库根：`/Users/faust/Documents/考公必胜！` · 代码根：`dashboard/`（所有 `npm run` 命令在 `dashboard/` 下执行）。
+> 仓库根：本仓库根目录（相对路径 `.`） · 代码根：`dashboard/`（所有 `npm run` 命令在 `dashboard/` 下执行）。
 > 本文仅列硬约束与索引，不重复全文；细节以引用的事实源文档为准。
 
 ## 1. 工程地图

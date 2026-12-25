@@ -33,11 +33,11 @@
 
 | 冷启动检查项 | 亲身体验到的现象 `[亲身体验]` | 源码核实根因 `[读文件确认]` |
 |---|---|---|
-| 能否第一时间找到工坊首页 | 窄视口下主导航折叠；`/overview` 正文里两处「申论工坊」卡片均直接跳 `/shenlun/review?tab=pending`，第一次点卡片直接被扔进待自批复盘页，进不了 `/shenlun` | [overview/page.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/app/(dashboard)/overview/page.tsx#L272-L278) 当 `pendingDiagnosis > 0 \|\| pendingRevision > 0` 时强行重定向到复盘页 |
-| 今天该学什么 / 从哪开始 | 首页无「今日学习计划」和新手起点说明；顶部焦点被待自批大作文占据；课表 `下一步` 徽章挂在 03 讲（体验完 7 讲后又直接跳到 **15 讲**），完全跳过 01/02 讲 | [shenlun-home-view.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/shenlun-home-view.tsx#L148-L159) `nextLessonRow` 优先返回 `lastLessonId`（上次点开过的未过关课节），不按前置依赖也不看错因 |
-| 学完一讲要多久 | `/shenlun` 首页 **完全不显示单讲预计耗时**（15 张卡片全无时间标注），点进单讲详情页后才看到 `预计 10–14 分钟` | [shenlun-home-view.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/shenlun-home-view.tsx#L30-L46) `ShenlunHomeLessonRow` 未透传 `lesson.durationMin` |
-| 已有进度异常信号 | 冷启动时即见用户历史数据为 `已学方法 10 讲` 但 `完整例题带练 0/15 题` | [shenlun-lesson-workbench.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx#L220-L235) 浏览 Tab 1 触底或切 Tab 2 即自动标 `methods_read`；但 Tab 2 首讲带练难度陡升且体验摩擦大 |
-| 省份偏权与考情错位 | 首页写死「61 道江浙粤真题」「江苏 A · 浙江 A · 广东」，设置页当前激活的却是 **国家公务员（地市/执法）** | [types.ts](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-curriculum/types.ts#L22-L23) 已移除国考枚举，全库 0 道国考真题 |
+| 能否第一时间找到工坊首页 | 窄视口下主导航折叠；`/overview` 正文里两处「申论工坊」卡片均直接跳 `/shenlun/review?tab=pending`，第一次点卡片直接被扔进待自批复盘页，进不了 `/shenlun` | [overview/page.tsx](../apps/web/src/app/(dashboard)/overview/page.tsx#L272-L278) 当 `pendingDiagnosis > 0 \|\| pendingRevision > 0` 时强行重定向到复盘页 |
+| 今天该学什么 / 从哪开始 | 首页无「今日学习计划」和新手起点说明；顶部焦点被待自批大作文占据；课表 `下一步` 徽章挂在 03 讲（体验完 7 讲后又直接跳到 **15 讲**），完全跳过 01/02 讲 | [shenlun-home-view.tsx](../apps/web/src/components/shenlun/shenlun-home-view.tsx#L148-L159) `nextLessonRow` 优先返回 `lastLessonId`（上次点开过的未过关课节），不按前置依赖也不看错因 |
+| 学完一讲要多久 | `/shenlun` 首页 **完全不显示单讲预计耗时**（15 张卡片全无时间标注），点进单讲详情页后才看到 `预计 10–14 分钟` | [shenlun-home-view.tsx](../apps/web/src/components/shenlun/shenlun-home-view.tsx#L30-L46) `ShenlunHomeLessonRow` 未透传 `lesson.durationMin` |
+| 已有进度异常信号 | 冷启动时即见用户历史数据为 `已学方法 10 讲` 但 `完整例题带练 0/15 题` | [shenlun-lesson-workbench.tsx](../apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx#L220-L235) 浏览 Tab 1 触底或切 Tab 2 即自动标 `methods_read`；但 Tab 2 首讲带练难度陡升且体验摩擦大 |
+| 省份偏权与考情错位 | 首页写死「61 道江浙粤真题」「江苏 A · 浙江 A · 广东」，设置页当前激活的却是 **国家公务员（地市/执法）** | [types.ts](../packages/tutorial/src/shenlun-curriculum/types.ts#L22-L23) 已移除国考枚举，全库 0 道国考真题 |
 
 ### 2.2 六篇 15 讲逐讲体验一句话摘要
 
@@ -72,22 +72,22 @@
 
 ## 三、阶段二对照复盘：设计意图 vs 实际体验偏差表
 
-对照 [README.md](file:///Users/faust/Documents/考公必胜！/dashboard/README.md)、[PRODUCT.md](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/PRODUCT.md) 及近 6 次申论提交（`a7fe59b` → `6b468db` → `94b9a74` → `218395e` → `f267b69` → `4d4743b`），文档/提交宣称做到、但实际体验完全对不上的地方共 **12 处**：
+对照 [README.md](../README.md)、[PRODUCT.md](../apps/web/PRODUCT.md) 及近 6 次申论提交（`a7fe59b` → `6b468db` → `94b9a74` → `218395e` → `f267b69` → `4d4743b`），文档/提交宣称做到、但实际体验完全对不上的地方共 **12 处**：
 
 | # | 文档 / 提交宣称的设计意图 `[读文件确认]` | 真实体验到的落差 `[亲身体验]` + 源码实锤 `[读文件确认]` |
 |---|---|---|
-| 1 | `f267b69` / [shenlun-lesson-workbench.tsx:648](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx#L648)：`示范 / 带练 / 实战严格三题分离` | 单测 [index.test.ts:64-81](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-curriculum/index.test.ts#L64-L81) 只校验「单讲内部不重合」。跨讲审计实测：**12 题跨讲复用，Tab 3 全部 36 个槽位中有 14 槽跨讲重叠、10 槽直接复用了其他讲的 Tab 1 演示或 Tab 2 带练**（03 讲 3/3 全复用，12 讲 3/3 全是 13–15 讲的演示题）。 |
+| 1 | `f267b69` / [shenlun-lesson-workbench.tsx:648](../apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx#L648)：`示范 / 带练 / 实战严格三题分离` | 单测 [index.test.ts:64-81](../packages/tutorial/src/shenlun-curriculum/index.test.ts#L64-L81) 只校验「单讲内部不重合」。跨讲审计实测：**12 题跨讲复用，Tab 3 全部 36 个槽位中有 14 槽跨讲重叠、10 槽直接复用了其他讲的 Tab 1 演示或 Tab 2 带练**（03 讲 3/3 全复用，12 讲 3/3 全是 13–15 讲的演示题）。 |
 | 2 | `f267b69`：Tab 1 Step ③ `bucketing with embedded red-pen diff` | 全课 15 讲仅 5 个 `embeddedDiff`，其中 **3/5（60%）挂错题目**（02 讲 `jiangsu-a-2023/q1` 挂 `m04-diff` 2025 江苏、04 讲 `jiangsu-a-2026/q1` 挂 `m05-diff` 2022 江苏、11 讲 `zhejiang-a-2026/q2` 挂 `m08-diff` 2025 浙江并直接剧透 Tab 2）；另 10 个小题演示在名为「加工与红笔升格」的步骤里根本没有红笔对照。 |
-| 3 | `218395e`：`将 jiangsu-a-2026 透明降级为回忆重构参考卷`；[sources.json:101](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-bank/source/sources.json#L101) 建议优先用 2022–2025 完整卷 | 单测仅禁止 Tab 2 用 `jiangsu-a-2026`，却把它放在 **04 讲唯一示范题（q1）、06 讲唯一实战题（q2）、09 讲首道实战题（q3）、12 讲示范例 2（q4）**；04 讲「网络公开解析」公然分 3 段违反一段话且含材料原文不存在的「全心+服务品牌」。 |
-| 4 | `f267b69`：Tab 2 `纯白原文自由划线找点（报告抓中/漏点/陷阱）` | [shenlun-guided-walkthrough.tsx:1133-1135](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1133-L1135) 提示划 `pointCountRange`（3–6 处最终要点），判分分母却是句级 `candidates`（9–35 处）；且 [line 1266](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1266) 直接渲染 `c.trap ?? c.note`，导致全库 238 处陷阱 100% 泄漏英文枚举（`background/process/out-of-scope/duplicate`）。 |
-| 5 | `218395e`：`将错因扩至 12 类并区分小题/大作文处方` | [review-center-view.tsx:235](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/review-center-view.tsx#L235) 聚合时用 `stat.essayCount * 2 >= stat.count` 覆盖整个错因类目，导致 1 次公文格式错 + 1 次大作文结构错被一律路由去「复训第 12 讲 · 大作文提纲」。 |
-| 6 | `218395e`：`清理八股套壳，替换为克制政论参考` | 仍有 **6 篇大作文参考范文**（含 2 篇本地整理的袁东范文）踩中自家 [shenlun-small-checks.ts:777-784](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun-small-checks.ts#L777-L784) 反套壳正则；[shenlun-yuandong-engine.ts:331-351](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun-yuandong-engine.ts#L331-L351) 仍提供「动真格/心上手上肩上/压舱石定盘星」机械润色壳。 |
-| 7 | `f267b69` + 首页文案：`内嵌 10 分钟写提纲训练` | [essay-outline-trainer.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/essay-outline-trainer.tsx#L185-L252) **完全没有 10 分钟倒计时器**，且**根本不渲染给定资料原文**，只能对着两行题干空编 3 条分论点，直接违背 12 讲「从全卷材料抽分论点」铁律。 |
-| 8 | [shenlun-home-view.tsx:401](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/shenlun-home-view.tsx#L401)：`4 步手把手带写 · 写完即过关` | Tab 2 实际已改为 3 步（小题）/ 2 步（大作文）；且 [shenlun-guided-walkthrough.tsx:690-716](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L690-L716) 只要字符数达标（或切纸笔模式 0 字）即可一键 `已过关`，无视超红线、跳过划线或 0 自查。 |
-| 9 | [README.md:210](file:///Users/faust/Documents/考公必胜！/dashboard/README.md#L210) & [PRODUCT.md:33](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/PRODUCT.md#L33) 架构说明 | 两份核心文档仍停留在 3.0 / 2.0 时代（写着 4 阶段 12 节、45 项微训 `/shenlun/drills`、187 张武器卡、150/180 分钟整卷模考、`/shenlun/xiaoti`）；实际已变为 6 篇 15 讲、176 张卡、`/shenlun/drills` 已裁撤、模考在 [practice-directory.tsx:97](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/practice-directory.tsx#L97) 写死 `150` 分钟。 |
+| 3 | `218395e`：`将 jiangsu-a-2026 透明降级为回忆重构参考卷`；[sources.json:101](../packages/tutorial/src/shenlun-bank/source/sources.json#L101) 建议优先用 2022–2025 完整卷 | 单测仅禁止 Tab 2 用 `jiangsu-a-2026`，却把它放在 **04 讲唯一示范题（q1）、06 讲唯一实战题（q2）、09 讲首道实战题（q3）、12 讲示范例 2（q4）**；04 讲「网络公开解析」公然分 3 段违反一段话且含材料原文不存在的「全心+服务品牌」。 |
+| 4 | `f267b69`：Tab 2 `纯白原文自由划线找点（报告抓中/漏点/陷阱）` | [shenlun-guided-walkthrough.tsx:1133-1135](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1133-L1135) 提示划 `pointCountRange`（3–6 处最终要点），判分分母却是句级 `candidates`（9–35 处）；且 [line 1266](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1266) 直接渲染 `c.trap ?? c.note`，导致全库 238 处陷阱 100% 泄漏英文枚举（`background/process/out-of-scope/duplicate`）。 |
+| 5 | `218395e`：`将错因扩至 12 类并区分小题/大作文处方` | [review-center-view.tsx:235](../apps/web/src/components/shenlun/review-center-view.tsx#L235) 聚合时用 `stat.essayCount * 2 >= stat.count` 覆盖整个错因类目，导致 1 次公文格式错 + 1 次大作文结构错被一律路由去「复训第 12 讲 · 大作文提纲」。 |
+| 6 | `218395e`：`清理八股套壳，替换为克制政论参考` | 仍有 **6 篇大作文参考范文**（含 2 篇本地整理的袁东范文）踩中自家 [shenlun-small-checks.ts:777-784](../apps/web/src/lib/shenlun-small-checks.ts#L777-L784) 反套壳正则；[shenlun-yuandong-engine.ts:331-351](../apps/web/src/lib/shenlun-yuandong-engine.ts#L331-L351) 仍提供「动真格/心上手上肩上/压舱石定盘星」机械润色壳。 |
+| 7 | `f267b69` + 首页文案：`内嵌 10 分钟写提纲训练` | [essay-outline-trainer.tsx](../apps/web/src/components/shenlun/essay-outline-trainer.tsx#L185-L252) **完全没有 10 分钟倒计时器**，且**根本不渲染给定资料原文**，只能对着两行题干空编 3 条分论点，直接违背 12 讲「从全卷材料抽分论点」铁律。 |
+| 8 | [shenlun-home-view.tsx:401](../apps/web/src/components/shenlun/shenlun-home-view.tsx#L401)：`4 步手把手带写 · 写完即过关` | Tab 2 实际已改为 3 步（小题）/ 2 步（大作文）；且 [shenlun-guided-walkthrough.tsx:690-716](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L690-L716) 只要字符数达标（或切纸笔模式 0 字）即可一键 `已过关`，无视超红线、跳过划线或 0 自查。 |
+| 9 | [README.md:210](../README.md#L210) & [PRODUCT.md:33](../apps/web/PRODUCT.md#L33) 架构说明 | 两份核心文档仍停留在 3.0 / 2.0 时代（写着 4 阶段 12 节、45 项微训 `/shenlun/drills`、187 张武器卡、150/180 分钟整卷模考、`/shenlun/xiaoti`）；实际已变为 6 篇 15 讲、176 张卡、`/shenlun/drills` 已裁撤、模考在 [practice-directory.tsx:97](../apps/web/src/components/shenlun/practice-directory.tsx#L97) 写死 `150` 分钟。 |
 | 10 | `218395e`：`升级方格引擎核算物理占格` | 编辑器虽能算物理 25 格，但**全库小题参考答案本身有 10 份纯字数超上限、另有 27 份物理 25 格超上限**（最高 `485/300` 格），且考场提交后复盘页彻底隐藏了超格警告。 |
-| 11 | `6b468db`：`show multi-source vs single-source consensus badges` | 所谓「共识 3/3」在广东 6 卷与 2026 江苏卷中，是拿 **1 份真实机构答案（粉笔/公开解析）+ 2 份本地据同一材料改写的小马哥/白鹭版** 互算一致率（[sources.json:101,162](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-bank/source/sources.json#L101)），属于「伪多源共识」；而浙江 A 13/15 题则只有单源粉笔。 |
-| 12 | `f267b69`：`complete learning loop`（带练→实战→复盘→再测） | Tab 2 全部 15 讲带练默认不入复盘中心；大作文漏点进 SRS 闪卡硬编码标为 `小题通用`（[shenlun-arsenal-view.tsx:238](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx#L238)）；考场 `放弃模考` 留在 `?mode=exam` 不退出（[split-workspace.tsx:883-886](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/workspace/split-workspace.tsx#L883-L886)）；首页 `下一步` 不读错因病历。 |
+| 11 | `6b468db`：`show multi-source vs single-source consensus badges` | 所谓「共识 3/3」在广东 6 卷与 2026 江苏卷中，是拿 **1 份真实机构答案（粉笔/公开解析）+ 2 份本地据同一材料改写的小马哥/白鹭版** 互算一致率（[sources.json:101,162](../packages/tutorial/src/shenlun-bank/source/sources.json#L101)），属于「伪多源共识」；而浙江 A 13/15 题则只有单源粉笔。 |
+| 12 | `f267b69`：`complete learning loop`（带练→实战→复盘→再测） | Tab 2 全部 15 讲带练默认不入复盘中心；大作文漏点进 SRS 闪卡硬编码标为 `小题通用`（[shenlun-arsenal-view.tsx:238](../apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx#L238)）；考场 `放弃模考` 留在 `?mode=exam` 不退出（[split-workspace.tsx:883-886](../apps/web/src/components/shenlun/workspace/split-workspace.tsx#L883-L886)）；首页 `下一步` 不读错因病历。 |
 
 ---
 
@@ -99,7 +99,7 @@
 - **位置**：第 02 讲 Tab 1 Step ③、第 04 讲 Tab 1 Step ③、第 08 讲 Tab 1 附表 1、第 11 讲 Tab 1 例 1 Step ③。
 - **证据**：
   - `[亲身体验]` 02 讲看 `2023 江苏 A 传统文化治理`，Step ③ 突现南京《大梦·红楼》/山西黑神话（`2025 江苏 A`）；04 讲看 `2026 江苏 A 品牌故事`，Step ③ 突现外卖骑手/制冰师（`2022 江苏 A`）；11 讲看 `2026 浙江 A 电力出海短评`，Step ③ 突现 `XA/LB 服务型制造`（恰好是 11 讲 Tab 2 带练题）；08 讲 Tab 1 附表 1 直接用 `阅读推广 vs 阅读推销` 做了三维度示范（恰好是 08 讲 Tab 2 带练题）。
-  - `[读文件确认]` [p1-foundation.ts:100-103](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-curriculum/tracks/p1-foundation.ts#L100-L103)（`jiangsu-a-2023/q1` 挂 `m04-diff`）、[p2-summary.ts:116-119](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-curriculum/tracks/p2-summary.ts#L116-L119)（`jiangsu-a-2026/q1` 挂 `m05-diff`）、[p5-gongwen.ts:204-207](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-curriculum/tracks/p5-gongwen.ts#L204-L207)（`zhejiang-a-2026/q2` 挂 `m08-diff`）、[p4-analysis.ts:163-174](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-curriculum/tracks/p4-analysis.ts#L163-L174)（`sl08-compare-demo` 剧透 `jiangsu-a-2024/q2`）。
+  - `[读文件确认]` [p1-foundation.ts:100-103](../packages/tutorial/src/shenlun-curriculum/tracks/p1-foundation.ts#L100-L103)（`jiangsu-a-2023/q1` 挂 `m04-diff`）、[p2-summary.ts:116-119](../packages/tutorial/src/shenlun-curriculum/tracks/p2-summary.ts#L116-L119)（`jiangsu-a-2026/q1` 挂 `m05-diff`）、[p5-gongwen.ts:204-207](../packages/tutorial/src/shenlun-curriculum/tracks/p5-gongwen.ts#L204-L207)（`zhejiang-a-2026/q2` 挂 `m08-diff`）、[p4-analysis.ts:163-174](../packages/tutorial/src/shenlun-curriculum/tracks/p4-analysis.ts#L163-L174)（`sl08-compare-demo` 剧透 `jiangsu-a-2024/q2`）。
 - **学习者代价**：学习者跟着示范拆完材料，到第 3 步突然面对陌生题目，认知链路瞬间断裂；08 / 11 讲刚看完标准对比/升格稿就去做同一道「新题带练」，把独立迁移练习退化成短时记忆默写。
 - **怎么改**：① 立即为 `jiangsu-a-2023/q1`、`jiangsu-a-2026/q1`（或换官方真题）、`zhejiang-a-2026/q2` 重写严格同题的一稿→二稿红笔对照；② 将 08 讲附表 1 改用 08 讲例 1（`两种绣花功夫`）或独立虚构短例；③ 在 `index.test.ts` 增加自动化断言：每个 `embeddedDiff` 显式绑定 `questionKey` 且必须等于所属 `workedExample.questionKey`，`referenceBlocks` 禁止命中本讲 `guidedExample` 的核心实体词。
 - **改动大小**：**小修**（内容替换 + 1 条单测门禁）。
@@ -108,7 +108,7 @@
 - **位置**：全部小题的写中体检（Tab 2 Step ③ & 考场编辑器）与交卷后 `同屏 10 秒快评`。
 - **证据**：
   - `[亲身体验]` 故意犯错 #2（`2024 广东·省市 Q2` 提出对策）：提交 3:1 问题倒挂 + 100% 空洞套话 + 越权「修订国家法律」，Layer 1 亮出绿色 **`问题+对策双要素齐备`**，快评还将第 2 点误判为 **`部分提及`**；故意犯错 #3（`2021 江苏 A Q3` 公文）：加错称谓/落款 + 记者第三人称口吻，Layer 1 漏检，快评竟把「格式」判成 **`疑似命中`**；故意犯错 #1（`2025 广东·省市 Q1`）：超 42 格+空帽+串台成效，复盘页丢弃超格告警且把吹嘘成效句误判为「多元投入与金融服务」`部分提及`。
-  - `[读文件确认]` [shenlun-small-checks.ts:666-692](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun-small-checks.ts#L666-L692) 仅检测全文是否各出现 1 个问题词和 1 个泛动词（如 `加强/完善`）即发绿灯；[lines 179-182](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun-small-checks.ts#L179-L182) 空帽正则漏掉「根据材料…」「…起到了…作用：」；[lines 589-625](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun-small-checks.ts#L589-L625) `formatChecklist` 只查「缺项」不查「多写禁止头尾」与第三人称采访腔；[lines 260-291](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun-small-checks.ts#L260-L291) 用 `Math.max` 取 `[pointLabel, ...anchorQuotes]` 任一短锚点的二字 bigram 覆盖率（≥24% 即 `likely-partial`），遇 `共同联办。` 等极短依据极易误报。
+  - `[读文件确认]` [shenlun-small-checks.ts:666-692](../apps/web/src/lib/shenlun-small-checks.ts#L666-L692) 仅检测全文是否各出现 1 个问题词和 1 个泛动词（如 `加强/完善`）即发绿灯；[lines 179-182](../apps/web/src/lib/shenlun-small-checks.ts#L179-L182) 空帽正则漏掉「根据材料…」「…起到了…作用：」；[lines 589-625](../apps/web/src/lib/shenlun-small-checks.ts#L589-L625) `formatChecklist` 只查「缺项」不查「多写禁止头尾」与第三人称采访腔；[lines 260-291](../apps/web/src/lib/shenlun-small-checks.ts#L260-L291) 用 `Math.max` 取 `[pointLabel, ...anchorQuotes]` 任一短锚点的二字 bigram 覆盖率（≥24% 即 `likely-partial`），遇 `共同联办。` 等极短依据极易误报。
 - **学习者代价**：中等水平考生最缺的就是「发现自己写了假对策/串台/越权/错格式」的镜子；系统乱发绿灯和假阳性 `疑似命中`，会直接强化错误作答习惯，让人误以为「套话也能得分」。
 - **怎么改**：① 对策题把「双要素存在」改为 **问题/对策字数比校验**（若问题占比 >45% 红警）、**空泛套话黑名单检测**（`加强宣传引导/提高思想认识/强化组织领导/完善监督机制` 无具体抓手时红警）与 **身份越权关键词预警**（基层/市级写 `全国统一/修订国家法律`）；② 公文题基于 `gongwenTierId` 双向校验「必写项 + 禁止项」（四档/五档/思路题若检出称谓/落款则红警；书信/发言/工作人员身份若检出 `记者/据采访/据悉` 则红警）；③ 复盘页持久化展示写中硬体检红警（超格/格式违例）；④ 提高 `estimatePointCoverageClue` 门槛（移除泛词/过短锚点，改为「点标签核心词 + 材料实词双命中」且默认不把 `格式` 点跑词根匹配）。
 - **改动大小**：**中改**（规则引擎重写 + 补齐单测）。
@@ -131,9 +131,9 @@
 - **位置**：全部 11 讲小题的 Tab 2 Step ②（`shenlun-guided-walkthrough.tsx`、`shenlun-guided-material-pane.tsx`、`shenlun-method-models/`）。
 - **证据**：
   - `[亲身体验][读文件确认]` **11/11 小题带练全部错位**：UI 提示划 `pointCountRange`（最终归并点数，3–6 处；其中 5 讲因 `min===max` 渲染成 `6–6 / 5–5 / 4–4 处`），判分分母却是句级 `candidates` 数量（9–35 处！如 `zhejiang-a-2021/q1` 提示 `5–6 处` 对 **35 处**，`zhejiang-a-2025/q2` 提示 `5–6 处` 对 **32 处**，`jiangsu-a-2024/q1` 提示 `4–5 处` 对 **29 处**）。
-  - `[亲身体验][读文件确认]` [shenlun-guided-walkthrough.tsx:1266](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1266) 渲染 `c.trap ?? c.note`，导致全部 44 份模型共 **238 条陷阱**（`background: 92, process: 108, out-of-scope: 20, duplicate: 18`）在战报中 100% 展示原始英文键。
-  - `[亲身体验][读文件确认]` [shenlun-guided-material-pane.tsx:502-507](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-material-pane.tsx#L502-L507) 当拖选起止落在行内 `<span>` 尾行右侧空白处时，静默丢弃划线。
-  - `[亲身体验][读文件确认]` [zhejiang-a-2021/q1.json:60-118](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-method-models/zhejiang-a-2021/q1.json#L60-L118) Step ① 雷区禁抄背景和成效，Step ② 却把 `创新平台建设迭代升级的新形态`（`role: meaning`）、`激发了成长活力`（`role: effect`）等标成漏掉采分点。
+  - `[亲身体验][读文件确认]` [shenlun-guided-walkthrough.tsx:1266](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1266) 渲染 `c.trap ?? c.note`，导致全部 44 份模型共 **238 条陷阱**（`background: 92, process: 108, out-of-scope: 20, duplicate: 18`）在战报中 100% 展示原始英文键。
+  - `[亲身体验][读文件确认]` [shenlun-guided-material-pane.tsx:502-507](../apps/web/src/components/shenlun/learn/shenlun-guided-material-pane.tsx#L502-L507) 当拖选起止落在行内 `<span>` 尾行右侧空白处时，静默丢弃划线。
+  - `[亲身体验][读文件确认]` [zhejiang-a-2021/q1.json:60-118](../packages/tutorial/src/shenlun-method-models/zhejiang-a-2021/q1.json#L60-L118) Step ① 雷区禁抄背景和成效，Step ② 却把 `创新平台建设迭代升级的新形态`（`role: meaning`）、`激发了成长活力`（`role: effect`）等标成漏掉采分点。
 - **学习者代价**：学习者严格按指令划 6 处，却每次拿到 `13%–25%` 的惨烈战报和满屏红黄提示，既挫伤信心又逼着学习者直接点「跳过划线直接写稿」（彻底废掉眼力训练）。
 - **怎么改**：① **按「采分点 (`pointId`) 维度」而非「碎片句 (`candidateId`) 维度」计分**！只要划中某 `pointId` 下任一有效证据句即算该采分点命中（分母直接对齐 5–6 个采分点），同时折叠展示该点下其他同义证据句；② 修复 `min===max` 文案（相等显示 `约 6 处`）；③ 第 1266 行改为渲染中文标签 + `c.note`；④ 段落容器改为块级 `<p>` 或放宽 `range` 裁剪到段落内边界；⑤ 清洗 44 份模型里与题干要素冲突的 `candidates`（新增审计规则：问「做法」时禁止 `role: "effect"` 进入正向 `candidates`）。
 - **改动大小**：**中改**（匹配引擎 + UI + 模型审计清洗）。
@@ -142,7 +142,7 @@
 - **位置**：6 篇 15 讲的 `workedExamples` / `guidedExample` / `practiceKeys` 配置。
 - **证据**：
   - `[亲身体验][读文件确认]` 15 讲共 36 个 Tab 3「脱手真题实战」槽位，**14/36（38.9%）跨讲重复，10/36 直接复用了其他讲的 Tab 1 演示或 Tab 2 带练**（含 03 讲 3/3 全是 01/02 讲用过的题，12 讲 3/3 全是 13/14/15 讲的 Tab 1 演示题；广东 2024/2026 Q1 省市与县镇还是同一题）。
-  - `[读文件确认]` `jiangsu-a-2026` 在 [sources.json:100-101](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-bank/source/sources.json#L100-L101) 明注为「考后回忆整理重构文本，与网络公开解析存在局部口径差异」，但仍担任 **04 讲唯一示范题**（且其 `网络公开解析` 违背一段话分 3 段并凭空出现材料里没有的「全心+服务品牌」）与 **06 讲唯一实战题**。
+  - `[读文件确认]` `jiangsu-a-2026` 在 [sources.json:100-101](../packages/tutorial/src/shenlun-bank/source/sources.json#L100-L101) 明注为「考后回忆整理重构文本，与网络公开解析存在局部口径差异」，但仍担任 **04 讲唯一示范题**（且其 `网络公开解析` 违背一段话分 3 段并凭空出现材料里没有的「全心+服务品牌」）与 **06 讲唯一实战题**。
 - **学习者代价**：学习者做「脱手实战」时拿到的其实是一两讲前刚拆透或刚仿写过的熟题，做出来的「高命中率」本质是**熟悉感错觉**而非新题迁移能力；拿有口径污染的回忆卷做唯一示范，会直接教坏格式规则。
 - **怎么改**：① 将 15 讲全局题池划分为互不相交的三池（`演示池 ∩ 带练池 ∩ 实战池 = ∅`，并写入 `index.test.ts` 全局唯一断言）；② 取消 01/02 讲独立占坑过多概括题的设计，或让 01/02 讲只用精短微材料/单段切块专项训练，把完整真题全部释放给 03–04 讲实战；③ 立即把 `jiangsu-a-2026` 从 04 讲唯一示范和 06 讲唯一实战撤下（降级为「回忆参考拓展」），改用官方完整卷替换，并清理其分 3 段且含材料外信息的解析。
 - **改动大小**：**中改**（题池重排 + 单测门禁；彻底做厚需配合 P0-3 补库）。
@@ -152,14 +152,14 @@
 ### P1 · 重要缺陷（明显削弱教学效果、破坏闭环或造成功能失真）
 
 #### P1-1：「10 分钟大作文立意与分论点训练」无计时器、无给定资料原文，违背「从材料抽分论点」核心教法
-- **位置**：第 12 讲 Tab 1 折叠区 & `/shenlun/practice?view=outline`（[essay-outline-trainer.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/essay-outline-trainer.tsx)）。
+- **位置**：第 12 讲 Tab 1 折叠区 & `/shenlun/practice?view=outline`（[essay-outline-trainer.tsx](../apps/web/src/components/shenlun/essay-outline-trainer.tsx)）。
 - **证据**：`[亲身体验][读文件确认]` 页面反复标榜「10 分钟大作文立意与分论点手写提纲」，但既没有 10 分钟倒计时器，也**只展示 2 行题干，不展示该卷任何给定资料**（只给了一个跳去考场的链接）。
 - **学习者代价**：对「大作文写得慢」的考生，没有 10 分钟倒计时就练不出考场立意速度；不给材料原文而要求填 3 条分论点，等于逼着考生脱离材料凭空编造「政府/企业/个人」万金油，直接与 12 讲方法打架。
 - **怎么改**：在 `EssayOutlineTrainer` 左侧接入可折叠的**本卷材料速览/各材料核心段摘要**（至少保留原文阅读切换），顶部增加真正的 **10:00 倒计时开关**与用时记录，并支持一键把已定提纲带入 60 分钟限时成文。
 - **改动大小**：**中改**。
 
 #### P1-2：小题带练（01–11 讲）高度同质化，02 / 05 / 08 / 09 讲完全缺少针对本讲技能的专项操作交互
-- **位置**：全部 11 讲小题 Tab 2（[shenlun-guided-walkthrough.tsx](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx)）。
+- **位置**：全部 11 讲小题 Tab 2（[shenlun-guided-walkthrough.tsx](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx)）。
 - **证据**：`[亲身体验][读文件确认]` 01–11 讲全部套用同一套「① 审题填框 → ② 原文划线 → ③ 直接写全文」3 步壳子：
   - 02 讲教「规范词转化、归并分类、四刀压字」，Tab 2 却没有「大白话改写规范词」「散点拖入归并桶」「给超限初稿动四刀压字」的实操（反观 15 讲大作文就做对了「载入病段直接改」）；
   - 05 讲教「问题对策连连看核销 + 防越权」，Tab 2 没有任何配对核销板；
@@ -170,7 +170,7 @@
 - **改动大小**：**中改**。
 
 #### P1-3：课节「已学方法」与「已过关」门槛过于宽松，且大作文微写带练与全篇体检规则打架
-- **位置**：[shenlun-lesson-workbench.tsx:220-235](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx#L220-L235)、[shenlun-guided-walkthrough.tsx:523-550,690-716](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L690-L716)。
+- **位置**：[shenlun-lesson-workbench.tsx:220-235](../apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx#L220-L235)、[shenlun-guided-walkthrough.tsx:523-550,690-716](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L690-L716)。
 - **证据**：
   - `[亲身体验][读文件确认]` ① 点开课节滚动到底部或点去 Tab 2 即自动标 `已学方法`；② Tab 2 只要键盘输入达到 `minPassChars`（或切换纸笔模式 **0 字**！），**哪怕跳过划线、超红线 +29 格、0 条自查勾选**，点击提交瞬间立刻永久标记 `已过关`；③ 大作文 12–15 讲 Tab 2 明明要求局部微写（如 12 讲 `≥120 字` 写提纲骨架），但 `liveChecks` 和 `essayDiagnosis` 仍按 1000–1200 字全篇标准狂报 `距达标线还差 730 格` 和 `形式体检存在硬伤（优先修复红色项）`。
 - **学习者代价**：虚假的「已过关」账本掩盖真实薄弱环节；而在大作文微写里被满屏「差 730 格硬伤」误报干扰，降低对体检系统的信任度。
@@ -178,7 +178,7 @@
 - **改动大小**：**小修**。
 
 #### P1-4：复盘闭环三处关键断层——公文格式错因误路由去大作文、带练不自动入复盘、首页「下一步」不响应错因病历
-- **位置**：[review-center-view.tsx:219-245](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/review-center-view.tsx#L219-L245)、[shenlun-home-view.tsx:148-159](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/shenlun-home-view.tsx#L148-L159)、[shenlun-arsenal-view.tsx:238](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx#L238)、[overview/page.tsx:272-278](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/app/(dashboard)/overview/page.tsx#L272-L278)。
+- **位置**：[review-center-view.tsx:219-245](../apps/web/src/components/shenlun/review-center-view.tsx#L219-L245)、[shenlun-home-view.tsx:148-159](../apps/web/src/components/shenlun/shenlun-home-view.tsx#L148-L159)、[shenlun-arsenal-view.tsx:238](../apps/web/src/components/shenlun/arsenal/shenlun-arsenal-view.tsx#L238)、[overview/page.tsx:272-278](../apps/web/src/app/(dashboard)/overview/page.tsx#L272-L278)。
 - **证据**：
   - `[亲身体验][读文件确认]` ① `review-center-view.tsx:235` 用 `essayCount * 2 >= count` 把公文 `format-defect` 路由去了第 12 讲大作文提纲；② 完成 7 讲 Tab 2 带练后，默认全不进 `/shenlun/review`（反而点开过题面就产生 2 条空草稿占位）；③ `/shenlun` 首页 `下一步` 只看 `lastLessonId`，在我们对策 0/5、大作文 0/5、02/04/07/08/09 未过关的情况下竟指向第 15 讲；④ `/shenlun/arsenal` 将大作文漏点闪卡硬编码标为 `小题通用`；⑤ `/overview` 的「申论工坊」主卡片直接跳复盘页，隐藏了课程首页入口。
 - **学习者代价**：学习者做完复盘后，系统在首页和错因处方里给出的「下一步」方向是错的或静态的，无法形成「暴露短板 → 精准补课 → 再测验证」的真正闭环。
@@ -186,7 +186,7 @@
 - **改动大小**：**小修**。
 
 #### P1-5：参考答案「同源性失真 + 自身超 25 格红线 + 自打耳光用套壳标题 + 8 题重复同名按钮」
-- **位置**：`content/shenlun/bank/questions/`、[learn/[slug]/page.tsx:101-105](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/app/(dashboard)/shenlun/learn/[slug]/page.tsx#L101-L105)、[sources.json](file:///Users/faust/Documents/考公必胜！/dashboard/packages/tutorial/src/shenlun-bank/source/sources.json)。
+- **位置**：`content/shenlun/bank/questions/`、[learn/[slug]/page.tsx:101-105](../apps/web/src/app/(dashboard)/shenlun/learn/[slug]/page.tsx#L101-L105)、[sources.json](../packages/tutorial/src/shenlun-bank/source/sources.json)。
 - **证据**：
   - `[亲身体验][读文件确认]` ① **重复按钮**：`learn/[slug]/page.tsx` 未调用 `buildReferenceTabLabels`，导致 8 道题（含 05 讲例 2、12 讲例 1、15 讲例 1）在演示/带练页出现 2–3 个同名 `粉笔题库` 按钮；② **自身超格**：小题参考答案有 **10 份纯字数超限**、**27 份物理 25 格超限**（如 `guangdong-xianzhen-2026/q2` 粉笔占 `417/300` 格，`guangdong-xianzhen-2025/q2` 某版占 `485/300` 格）；③ **伪 3/3 共识**：广东 6 卷与 2026 江苏卷的「小马哥/白鹭版」是本地据同一材料改写，却与粉笔/公开解析并列计算 `共识 3/3`，而浙江 A 13/15 题仅单源；④ **反套壳双标**：6 篇大作文示范范文（含 `guangdong-xianzhen-2024/q3` 袁东体系范文 `答好高质量发展答卷`、`jiangsu-a-2026/q4` 袁东 `谱写中国式现代化新篇`）触犯工坊自己的反套壳正则。
 - **学习者代价**：学习者仿照 25 格参考范文去练控格，发现范文自己都爆格；照着学反套壳，翻开示范范文第一眼就是「绘就画卷 / 答好答卷」；把本地改写版当成三家独立名师共识，高估了部分采分点的权威性。
@@ -194,7 +194,7 @@
 - **改动大小**：**中改**。
 
 #### P1-6：整卷配速能力仅停留在「静态表格 + 总倒计时」，缺分题配速、缺 180 分钟模式且「放弃模考」无法退出
-- **位置**：[practice-directory.tsx:97,375-429](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/practice-directory.tsx#L97)、[split-workspace.tsx:199-207,881-890](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/workspace/split-workspace.tsx#L199-L207)。
+- **位置**：[practice-directory.tsx:97,375-429](../apps/web/src/components/shenlun/practice-directory.tsx#L97)、[split-workspace.tsx:199-207,881-890](../apps/web/src/components/shenlun/workspace/split-workspace.tsx#L199-L207)。
 - **证据**：`[亲身体验][读文件确认]` ① `practice-directory.tsx:97` 硬编码 `examDurationMin = 150`（删掉了 README 宣称的 180 分钟选项，且与 `/settings` 激活的国考冲突）；② 模考内只有 `65 分钟`（提醒切大作文）和 `15 分钟` 两个写死节点，**没有按题型/分值动态分配的单题预算计时与超时提醒**，也没有单题限时练习目标倒计时（如 25 分钟练概括、60 分钟练大作文）；③ 点击 `确认放弃` 后只调用 `finishPaperSession("abandon")`，未清除 `?mode=exam` 或跳回列表。
 - **学习者代价**：「大作文写得慢」的考生在单题实战和整卷模考中都拿不到即时配速反馈（只看正计时 `01:18` 不知道自己快了还是慢了），练不出稳定的考场时间肌肉记忆。
 - **怎么改**：① 恢复 `150 / 180 分钟`（或自定义）时长选择；② 单题实战页按分值/题型提供可选目标倒计时（如 20 分题 25 分钟、大作文 60 分钟，超时变色提示），整卷模考按题拆分阶段配速进度条；③ `确认放弃` 后自动清理 URL `?mode=exam` 并回到 `backHref`。
@@ -206,9 +206,9 @@
 
 | 编号 | 问题 | 位置与证据 | 学习者代价 | 改法与大小 |
 |---|---|---|---|---|
-| **P2-1** | **Step ① 审题芯片截断 + 07 讲形式自相矛盾** | `[亲身体验][读文件确认]` [shenlun-guided-walkthrough.tsx:1083](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1083) `ch.text.slice(0, 12)` 截断作答对象（如 `浙江产业创新服务综合体建`），非广东模型如 `zhejiang-a-2021/q1` 仍有标点碎片切块；07 讲 Step ① 写「分条列点」，Step ④ 范文却是 3 个自然段 | 审题复核界面显得粗糙混乱，07 讲学完不知评析题该分条还是分段 | 芯片加省略号或展示完整词；按 `4d4743b` 同样标准修复江浙 33 份模型的 `audit.chunks`；修正 07 讲 `answerForm` 为 `free`（**小修**） |
+| **P2-1** | **Step ① 审题芯片截断 + 07 讲形式自相矛盾** | `[亲身体验][读文件确认]` [shenlun-guided-walkthrough.tsx:1083](../apps/web/src/components/shenlun/learn/shenlun-guided-walkthrough.tsx#L1083) `ch.text.slice(0, 12)` 截断作答对象（如 `浙江产业创新服务综合体建`），非广东模型如 `zhejiang-a-2021/q1` 仍有标点碎片切块；07 讲 Step ① 写「分条列点」，Step ④ 范文却是 3 个自然段 | 审题复核界面显得粗糙混乱，07 讲学完不知评析题该分条还是分段 | 芯片加省略号或展示完整词；按 `4d4743b` 同样标准修复江浙 33 份模型的 `audit.chunks`；修正 07 讲 `answerForm` 为 `free`（**小修**） |
 | **P2-2** | **公文 `2021 江苏 A Q3` 题型/格式口径脱节 + `3/4` 困惑提示** | `[亲身体验][读文件确认]` `2021 江苏 A Q3`（「谈谈开展思路」）放进 10 讲公文却在考场标「常规格式」；`2026 浙江 A Q1` 写齐四档必写项却显示 `公文要素检出 (3/4)` | 混淆「要写格式的公文」与「谈思路的准公文」；看见 `3/4` 误以为漏写 1 项格式 | 明确区分「必写项命中率」与可选项；将无格式「谈思路」题归入对策/方案思路边界说明（**小修**） |
-| **P2-3** | **方法公式缺少边界反例，部分口诀与 25 格物理现实冲突** | `[亲身体验][读文件确认]` ① `25 格/行` 估句数 + 分条换行导致 196 字占 248 格爆线（01/03 讲未讲「换行吃掉尾行空格」）；② `2026 浙江 A` 大作文素材抽屉把 `电力` 归入 `生态绿色`（[arsenal-side-drawer.tsx:40](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/components/shenlun/workspace/arsenal-side-drawer.tsx#L40)），且抽屉不支持 `Esc` 关闭；③ 12 讲带练强行要求标题/总论点含 `高质量发展` 泛词；④ 考场 `yuandong-essay-panel` 仍提供「动真格/压舱石」套壳润色 | 易被机械公式绑架（如以为 195 字就安全、以为每道大作文都要硬塞大词） | 在 02 讲增补「物理换行吃格换算」；拆出能源/产业领域映射并给抽屉加 `Esc` 关闭；移除泛词强制扣词与机械润色壳（**小修**） |
+| **P2-3** | **方法公式缺少边界反例，部分口诀与 25 格物理现实冲突** | `[亲身体验][读文件确认]` ① `25 格/行` 估句数 + 分条换行导致 196 字占 248 格爆线（01/03 讲未讲「换行吃掉尾行空格」）；② `2026 浙江 A` 大作文素材抽屉把 `电力` 归入 `生态绿色`（[arsenal-side-drawer.tsx:40](../apps/web/src/components/shenlun/workspace/arsenal-side-drawer.tsx#L40)），且抽屉不支持 `Esc` 关闭；③ 12 讲带练强行要求标题/总论点含 `高质量发展` 泛词；④ 考场 `yuandong-essay-panel` 仍提供「动真格/压舱石」套壳润色 | 易被机械公式绑架（如以为 195 字就安全、以为每道大作文都要硬塞大词） | 在 02 讲增补「物理换行吃格换算」；拆出能源/产业领域映射并给抽屉加 `Esc` 关闭；移除泛词强制扣词与机械润色壳（**小修**） |
 | **P2-4** | **容器窄于 800px 堆叠时文案仍写「左侧/左栏」+ 考场顶栏右侧裁切** | `[亲身体验][读文件确认]` 窄容器下上下堆叠，但文案写死「看左侧全新真题题干」「在左栏拖选」；1440×900 含侧栏时考场顶栏最右 `下一题`/`切换主题` 被裁切 | 视觉指令与实际位置冲突，导航按钮被截断 | 窄态改为「上方题干/材料」；考场顶栏紧凑化或支持横向折行/收纳（**小修**） |
 | **P2-5** | **文档与代码脱节 + 首页遗留「4 步」旧文案 + 仓库残留三代课程代码** | `[读文件确认]` `README.md`、`PRODUCT.md` 仍描述 3.0/2.0 旧结构；首页写「4 步手把手带写」；`packages/tutorial/src/` 同时存在 `shenlun-curriculum`（v5）、`shenlun-course`（v3）、`shenlun-method`（v2）三代目录 | 维护成本高，旧目录里的错误/过期积木继续被 `pickMethodDiffBlock` 错引用（正是 P0-1 的技术诱因） | 更新 `README.md` / `PRODUCT.md` 与首页文案；把有效积木迁入 `shenlun-curriculum` 后清理 `shenlun-course` 死代码（**小修**） |
 
@@ -236,7 +236,7 @@
 2. **考场工作台的「划词 1–5 标色 → 要点篮归并/提炼 → 同屏 10 秒快评 → 红笔二稿逐字 Diff」主链路** `[亲身体验]`：这是整个工坊完成度最高、最像真实申论提分动作的核心引擎。
 3. **「个人真题漏点 + 手写复盘笔记」自动同步入 SRS 闪卡** `[亲身体验]`：把被动错题本变成主动提取回忆，方向非常正确（只需修好大作文标签误标 `小题通用`）。
 4. **大作文 4D 关键词防跑题矩阵 + 段落配重体检 + 15 讲「病段载入编辑器直接改」与五维范文透视** `[亲身体验]`：真正抓住了大作文跑题、失衡、病段诊改三大硬伤。
-5. **外部 AI 零成本精批 Prompt 结构化打包（[shenlun2-prompt.ts](file:///Users/faust/Documents/考公必胜！/dashboard/apps/web/src/lib/shenlun2-prompt.ts)）** `[读文件确认]`：在本地无模型推理前提下，把材料+采分表+真实评分红线打包成可粘贴回填的闭环思路务实可行。
+5. **外部 AI 零成本精批 Prompt 结构化打包（[shenlun2-prompt.ts](../apps/web/src/lib/shenlun2-prompt.ts)）** `[读文件确认]`：在本地无模型推理前提下，把材料+采分表+真实评分红线打包成可粘贴回填的闭环思路务实可行。
 
 ### 删除或降级（制造干扰、误导或维护负担的设计）
 1. **删除 3 处串题的 `embeddedDiff` 旧积木引用，并清理 `packages/tutorial/src/shenlun-course/` 历史死代码层** `[读文件确认]`：切断「新课误挂旧积木」的根源。

@@ -378,7 +378,7 @@ interface SuansuanWrongEntry {
 ### 8.2 命令
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 # 题库（首次或换源）
 npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"

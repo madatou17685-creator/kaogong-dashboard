@@ -33,7 +33,7 @@ python3 -m pip install --user pymupdf
 ## 用法
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 python3 -I scripts/lib/suansuan/extract.py \
   --source "content/suansuan/source" \
@@ -41,7 +41,7 @@ python3 -I scripts/lib/suansuan/extract.py \
 
 # 也可以直接指向原始资料目录
 python3 -I scripts/lib/suansuan/extract.py \
-  --source "/Users/faust/Downloads/考公资料/速算练习" \
+  --source "<速算原始资料目录>" \
   --out "/tmp/suansuan-raw"
 ```
 

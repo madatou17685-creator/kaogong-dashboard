@@ -190,7 +190,7 @@ M19.4 打磨 slm-10…15：
 ## 4. 构建与验收
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run tutorial:build:shenlun-fangfa
 # 17 页 / 4 章 / 193 块 / 19 道自测 / 7 个带做块；未知块 0；缺失资源 0
@@ -304,7 +304,7 @@ draft 无判分字段。内容未构建时 SLM 24 条统一 skip，正式验收�
 ### 6.3 构建与校验
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 npm run shenlun:bank:build
 npm run tutorial:build:shenlun-fangfa

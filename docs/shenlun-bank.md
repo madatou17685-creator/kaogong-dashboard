@@ -102,7 +102,7 @@ const stats = buildShenlunBankStats(sliced, progress, sessions);
 ## 3. 构建
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run shenlun:bank:build -- --dry-run   # 打印每题字数/材料/要点/证据/hash 对照
 npm run shenlun:bank:build                # 写 content/shenlun/bank/**
 ```
@@ -167,7 +167,7 @@ npm run shenlun:bank:build                # 写 content/shenlun/bank/**
 脚本：`scripts/import-zhejiang-bank.ts`。只读外部资料目录，不执行其中脚本，不复制 raw/PDF/DOCX 进仓库。
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 
 # 默认 dry-run：只审计，不写盘
 node --experimental-strip-types scripts/import-zhejiang-bank.ts \
@@ -238,7 +238,7 @@ node --experimental-strip-types scripts/import-zhejiang-bank.ts \
 ## 9. 验证
 
 ```bash
-cd "/Users/faust/Documents/考公必胜！/dashboard"
+cd dashboard   # 在仓库根下进入代码根
 npm run shenlun:bank:build -- --dry-run
 npm run shenlun:bank:build
 node --test packages/tutorial/src/shenlun-bank.test.ts
