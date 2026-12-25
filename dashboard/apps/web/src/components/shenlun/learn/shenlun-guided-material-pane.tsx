@@ -328,7 +328,7 @@ function renderGradedParagraph(
               "ring-2 ring-line-strong ring-offset-1 ring-offset-surface",
           )}
         >
-          <span className="mr-0.5 font-mono text-[10px] font-bold">
+          <span className="mr-0.5 font-mono text-2xs font-bold">
             {seg.labelPrefix}
           </span>
           {slice}

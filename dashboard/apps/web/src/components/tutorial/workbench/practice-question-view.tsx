@@ -213,7 +213,7 @@ function QuestionElapsedClock({
       <Clock className="size-3.5" aria-hidden />
       {elapsedSec}s
       {overSoftLimit ? (
-        <span className="rounded-[4px] border border-warning/40 bg-warning-soft px-1 py-0.5 text-[10px] font-medium text-warning">
+        <span className="rounded-[4px] border border-warning/40 bg-warning-soft px-1 py-0.5 text-2xs font-medium text-warning">
           建议止损
         </span>
       ) : null}

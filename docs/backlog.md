@@ -47,6 +47,5 @@
 - **速算源答案差异复核与扩展**：`ss-61-06-assume-04` 与 `ss-62-05-compare-02` 两处源答案 PDF 存在算术/题干差异，当前标 `excluded` 并按公式值判分，待拿到勘误后再复核；未完成组跨刷新续做、新增期数以及与 `/plan` 联动（需先定义是否计入当日任务口径）留作可选增强。
 - **模块考点下钻深化**：`/modules/[module]` 后续可按需增加单场口径「每考点秒/题（严禁与报告正确率混算）」与「二级分支 ROI 排序」；`/sessions/[id]` PPR 返回 HTTP 200+404 内容页，以及 `lib/db.ts` 在 standalone 构建下的 Turbopack dynamic fs tracing 警告均留待实际需要时再评估。
 
-### 6. 遗留 Redirect 兼容路由与既有 `WEB-10` 待决策项
+### 6. 遗留 Redirect 兼容路由待决策项
 - **18 个纯重定向路由 + 1 个空壳 layout + 3 处动态路由旧参数兼容跳转**：本轮已拍板暂保留兼容旧书签；若后续确认彻底下线，需同步调整 `scripts/checks/shenlun2.ts`（`SL2-12` / `SL2-18`）、`scripts/checks/tutorial-practice.ts`（`PR-05`）、`scripts/a11y.ts`、`scripts/screenshots.ts` 与 `apps/web/src/lib/auto-refresh-guard.ts`。
-- **`WEB-10`（将在紧随其后的样式清理中清零）**：全站 7 个 `.tsx` 组件存在 18 处 `text-[10px]`，统一升级为设计令牌 `text-2xs`。

@@ -324,11 +324,11 @@ function ProjectionMiniCard({
       <div className="mb-1 flex w-full items-center justify-between gap-1 px-0.5 text-2xs">
         <span className="font-bold text-ink">{label}</span>
         {projection.occludedCount > 0 ? (
-          <span className="num rounded-full bg-riso-coral/30 px-1.5 font-mono text-[10px] font-semibold text-ink">
+          <span className="num shrink-0 whitespace-nowrap rounded-full bg-riso-coral/30 px-1.5 font-mono text-2xs font-semibold text-ink">
             挡{projection.occludedCount}
           </span>
         ) : (
-          <span className="num font-mono text-[10px] text-subtle">
+          <span className="num shrink-0 whitespace-nowrap font-mono text-2xs text-subtle">
             {projection.visibleCount}格
           </span>
         )}
@@ -644,7 +644,7 @@ export function OrthoViews3DLab() {
                       )}
                     >
                       <span>{h}层</span>
-                      <span className="text-[10px] font-normal text-muted">
+                      <span className="text-2xs leading-tight font-normal text-muted">
                         {z === 0 ? "后" : z === 1 ? "中" : "前"}
                         {x + 1}
                       </span>

@@ -341,7 +341,7 @@ export function ReviewCenterView({
                 className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2 text-2xs"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted">
+                  <span className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-2xs font-semibold text-muted">
                     {ec.scopeTag}
                   </span>
                   <span className="font-bold text-negative num">

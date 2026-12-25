@@ -220,7 +220,7 @@ function ReferenceAnswer25Grid({
               ))}
             </div>
             {isRuler || isLimitRow ? (
-              <div className="flex justify-end pr-0.5 font-mono text-[10px] num text-subtle">
+              <div className="flex justify-end pr-0.5 font-mono text-2xs num text-subtle">
                 {isLimitRow
                   ? `▲ 第 ${endCell} 格（上限约 ${wordLimitMax} 格）`
                   : `${endCell} 格`}

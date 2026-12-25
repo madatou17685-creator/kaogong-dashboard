@@ -371,7 +371,7 @@ export function DivToMulSandbox() {
               <span>{preset.label}</span>
               <span
                 className={cn(
-                  "rounded px-1 py-0.25 text-[10px]",
+                  "rounded px-1 py-0.25 text-2xs",
                   active
                     ? "bg-accent/15 text-accent"
                     : "bg-surface-3/70 text-subtle",
@@ -558,7 +558,7 @@ export function DivToMulSandbox() {
                       style={{ width: `${bMacroPct}%` }}
                     />
                     <div
-                      className="flex h-full items-center justify-center bg-riso-butter/85 text-[10px] font-bold text-riso-ink motion-safe:transition-all"
+                      className="flex h-full items-center justify-center bg-riso-butter/85 text-2xs leading-none font-bold text-riso-ink motion-safe:transition-all"
                       style={{ width: `${diffMacroPct}%` }}
                     >
                       {diffMacroPct >= 7 ? "|X|" : ""}
@@ -587,7 +587,7 @@ export function DivToMulSandbox() {
                       style={{ width: `${aMacroPct}%` }}
                     />
                     <div
-                      className="flex h-full items-center justify-center bg-riso-coral/75 text-[10px] font-bold text-riso-ink motion-safe:transition-all"
+                      className="flex h-full items-center justify-center bg-riso-coral/75 text-2xs leading-none font-bold text-riso-ink motion-safe:transition-all"
                       style={{ width: `${diffMacroPct}%` }}
                     >
                       {diffMacroPct >= 7 ? "X" : ""}
@@ -651,7 +651,7 @@ export function DivToMulSandbox() {
                 >
                   <span
                     className={cn(
-                      "whitespace-nowrap rounded border border-line-strong bg-line-strong px-1.5 py-0.5 font-mono text-[10px] font-bold num text-surface",
+                      "whitespace-nowrap rounded border border-line-strong bg-line-strong px-1.5 py-0.5 font-mono text-2xs leading-tight font-bold num text-surface",
                       exactPinPct > 82 ? "-translate-x-[82%]" : "-translate-x-1/2",
                     )}
                   >
@@ -675,7 +675,7 @@ export function DivToMulSandbox() {
                       {/* 负增长：+B×r² 补丁块（开关控制实体贴上 vs 虚线缺口） */}
                       <div
                         className={cn(
-                          "absolute inset-y-0 flex items-center justify-center font-mono text-[10px] font-bold motion-safe:transition-all",
+                          "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-all",
                           patchOn
                             ? "border-r border-line-strong bg-riso-mint text-riso-ink"
                             : "border-2 border-dashed border-negative bg-negative-soft/75 text-negative",
@@ -726,7 +726,7 @@ export function DivToMulSandbox() {
 
                       <div
                         className={cn(
-                          "absolute inset-y-0 flex items-center justify-center font-mono text-[10px] font-bold motion-safe:transition-all",
+                          "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-all",
                           patchOn
                             ? "border-2 border-dashed border-mark bg-surface-2/85 text-mark line-through"
                             : "border-r border-negative bg-riso-coral/85 text-riso-ink",
@@ -788,7 +788,7 @@ export function DivToMulSandbox() {
                   <p className="mt-0.5 font-mono text-xs font-bold num text-ink">
                     {fmt2(xCoarse)}
                   </p>
-                  <p className="text-[10px] text-muted">
+                  <p className="text-2xs leading-4 text-muted">
                     {isNeg ? "偏小" : "偏大"} {fmt2(Math.abs(xCoarse - xExact))}（相对误差 {coarseRelErrPct.toFixed(1)}%）
                   </p>
                 </div>
@@ -813,7 +813,7 @@ export function DivToMulSandbox() {
                     {isNeg ? "+" : "−"}
                     {fmt2(xPatchAbs)}
                   </p>
-                  <p className="text-[10px] text-muted">
+                  <p className="text-2xs leading-4 text-muted">
                     {patchOn
                       ? isNeg
                         ? "已填平绝大部分缺口！"
@@ -839,7 +839,7 @@ export function DivToMulSandbox() {
                   >
                     +{fmt2(xResidual)}
                   </p>
-                  <p className="text-[10px] text-muted">
+                  <p className="text-2xs leading-4 text-muted">
                     {zoneStatus === "danger"
                       ? `占增量 ${upgradedRelErrPct.toFixed(2)}%，超 1% 别硬撑！`
                       : `仅占增量 ${upgradedRelErrPct.toFixed(2)}%，考场直接扔`}

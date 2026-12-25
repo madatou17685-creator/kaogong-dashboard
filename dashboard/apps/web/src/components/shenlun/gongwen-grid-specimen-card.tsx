@@ -108,7 +108,7 @@ function GongwenGridSheet({
         <div
           className={cn(
             "space-y-1",
-            compact ? "min-w-[430px]" : "min-w-[520px]",
+            compact ? "min-w-[460px]" : "min-w-[520px]",
           )}
         >
           {visibleRows.map((row) => {
@@ -152,8 +152,7 @@ function GongwenGridSheet({
                       <span
                         key={`${row.index}-${cell.column}`}
                         className={cn(
-                          "flex aspect-square items-center justify-center border leading-none",
-                          compact ? "text-[10px]" : "text-[11px]",
+                          "flex aspect-square items-center justify-center border text-2xs leading-none",
                           cell.empty
                             ? "border-line/80 bg-surface/40 text-transparent"
                             : tint ?? "border-line bg-surface text-ink",
@@ -166,7 +165,7 @@ function GongwenGridSheet({
                 </div>
 
                 {isRuler ? (
-                  <div className="flex justify-end pr-0.5 font-mono text-[10px] num text-subtle">
+                  <div className="flex justify-end pr-0.5 font-mono text-2xs num text-subtle">
                     {endCell} 格
                   </div>
                 ) : null}
