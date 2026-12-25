@@ -401,3 +401,182 @@ test("inspectCountermeasureLine catches overreach and hollow cliches for Lesson 
     "ok",
   );
 });
+
+test("blind-audit regression (jiangsu-a-2017/q1): single-line body must not falsely pass title check, and catches forbidden salutation & journalist voice", () => {
+  const items = runShenlunSmallChecks({
+    answerText:
+      "各位亲爱的市民朋友们：记者近日采访获悉，H省通过多种方式评选出了最美基层文化人，取得了很好的效果，我省也可以学习借鉴。",
+    gridCells: 60,
+    wordLimitMax: 385,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt:
+      "如果你是“给定资料1”中J省文化部门的一名工作人员，请你借鉴H省评选“最美基层文化人”的成功做法，拟定一份本省开展类似活动的工作方案。（25分）",
+    requirements: ["篇幅350字左右"],
+    checks: {
+      summarySentence: "optional",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 80,
+      formRequirement: "工作方案：含标题、制定依据前言、分条主体及落款「J省文化厅」，350字左右。",
+      waterWords: [],
+      formatChecklist: [
+        { label: "标题", keywords: ["方案", "最美基层文化人"], required: true },
+        { label: "主承办与四大群体", keywords: ["文化厅", "主办"], required: true },
+        { label: "多元推荐与四步评审", keywords: ["推举", "评审"], required: true },
+        { label: "落款", keywords: ["文化厅"], required: false },
+      ],
+    },
+  });
+  const ids = new Set(items.map((i) => i.id));
+  assert.equal(ids.has("gongwen-partial-overhead"), true);
+  assert.equal(ids.has("gongwen-journalist-voice"), true);
+  const checklistWarn = items.find((i) => i.id === "gongwen-checklist-warn");
+  assert.ok(checklistWarn);
+  assert.match(checklistWarn.label, /标题/);
+  assert.doesNotMatch(checklistWarn.detail, /当前已检出「标题/);
+});
+
+test("blind-audit regression (zhejiang-a-2024/q2): catches wrong-tier salutation/closing and gapped journalist voice despite '相关报道' in prompt", () => {
+  const draft = [
+    "一起来见证Z省数字与乡村的精彩蝶变",
+    "尊敬的各位领导、各位来宾：",
+    "记者在乌镇峰会现场采访时了解到，Z省作为全国唯一数字乡村引领区，在博览会上展示了众多成果。据现场工作人员向记者介绍，当地建设了乡村大脑。受访专家表示，未来要继续加大投入力度。",
+    "此致",
+    "敬礼！",
+    "某地宣传部门",
+    "2024年11月20日",
+  ].join("\n");
+  const items = runShenlunSmallChecks({
+    answerText: draft,
+    gridCells: 300,
+    wordLimitMax: 600,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt:
+      "资料3、资料4是世界互联网大会乌镇峰会上数字乡村引领建设成果展的相关报道，现在某地宣传部门想在公众号上推介这方面的信息，请你以“一起来见证Z省数字与乡村的精彩蝶变”为题，为该公众号写一篇文章。（30分）",
+    requirements: ["字数不超过600字"],
+    checks: {
+      summarySentence: "optional",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 80,
+      formRequirement: "使用给定标题；开头交代宗旨，主体三段，结尾展望；不超过600字。",
+      waterWords: [],
+      formatChecklist: [
+        { label: "给定标题", keywords: ["一起来见证Z省数字与乡村的精彩蝶变"], required: true },
+        { label: "开头宗旨", keywords: ["数字乡村"], required: true },
+        { label: "三段主体", keywords: ["乡村大脑", "智慧农业"], required: true },
+        { label: "结尾展望", keywords: ["未来"], required: true },
+      ],
+    },
+  });
+  const ids = new Set(items.map((i) => i.id));
+  assert.equal(ids.has("gongwen-partial-overhead"), true);
+  assert.equal(ids.has("gongwen-journalist-voice"), true);
+  assert.equal(ids.has("gongwen-checklist-ok"), false);
+  const overhead = items.find((i) => i.id === "gongwen-partial-overhead");
+  assert.ok(overhead);
+  assert.match(overhead.detail, /称谓/);
+  assert.match(overhead.detail, /落款/);
+  const checklistWarn = items.find((i) => i.id === "gongwen-checklist-warn");
+  assert.ok(!checklistWarn || !/给定标题/.test(checklistWarn.label));
+});
+
+test("blind-audit regression (zhejiang-a-2023/q1): live speech forbids closing signature/date while allowing salutation", () => {
+  const draft = [
+    "在应届毕业生线上座谈会上的发言",
+    "各位同学：",
+    "感谢大家积极参与本次线上座谈，希望大家保持平实之心，到基层建功立业。谢谢大家！",
+    "A市团市委",
+    "2023年5月4日",
+  ].join("\n");
+  const items = runShenlunSmallChecks({
+    answerText: draft,
+    gridCells: 140,
+    wordLimitMax: 350,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt:
+      "假如你是A市团市委工作人员，负责主持这次线上座谈会，需要对在线参加座谈会的应届毕业生做一个简短的发言。",
+    requirements: ["不超过350字"],
+    checks: {
+      summarySentence: "optional",
+      leadingWordChars: [4, 8],
+      maxSentenceChars: 80,
+      formRequirement: "发言稿：称谓＋开场感谢＋三点主体＋结尾号召/致谢；不超过350字。",
+      waterWords: [],
+      formatChecklist: [
+        { label: "标题", keywords: ["发言"], required: false },
+        { label: "称谓", keywords: ["各位同学", "毕业生"], required: true },
+        { label: "主体", keywords: ["基层"], required: true },
+        { label: "结尾致谢", keywords: ["谢谢"], required: true },
+      ],
+    },
+  });
+  const overhead = items.find((i) => i.id === "gongwen-partial-overhead");
+  assert.ok(overhead);
+  assert.match(overhead.label, /落款/);
+  assert.doesNotMatch(overhead.label, /称谓/);
+});
+
+test("blind-audit regression (guangdong-shishi-2025/q2): catches grassroots overreach, expanded hollow cliches, and downgrades problem-only point hit", () => {
+  const draft =
+    "存在的问题：一是当前科研成果转化与市场实际需求严重脱节；二是高校评价考核偏重论文；三是缺乏既懂技术又懂市场的专业技术经理人队伍；四是存在国有资产流失风险顾虑。\n对策建议：一是加强顶层设计，提高思想认识，完善体制机制，形成工作合力；二是建议立即修改国家科学技术进步法，由国务院统一取消高校论文考核，并强制要求所有科研人员必须辞职创业。";
+  const items = runShenlunSmallChecks({
+    answerText: draft,
+    gridCells: 220,
+    wordLimitMax: 300,
+    questionType: "提出对策",
+    isShortReview: false,
+    prompt:
+      "如果你是G市科技局的工作人员，请根据材料5梳理G市科研成果转化中存在的问题，并提出对策建议。（30分）",
+    requirements: ["不超过300字"],
+  });
+  const ids = new Set(items.map((i) => i.id));
+  assert.equal(ids.has("countermeasure-overreach"), true);
+  const hollow = items.find((i) => i.id === "countermeasure-hollow");
+  assert.ok(hollow);
+  assert.match(hollow.label, /4 处/);
+
+  const detail = extractPointMatchDetails(
+    draft,
+    "q2-p3",
+    "03 中介服务薄弱：缺乏专业技术经理人队伍；对策：壮大专业技术经理人队伍，完善中试熟化平台",
+    ["专业技术经理人队伍"],
+    {
+      questionType: "提出对策",
+      prompt: "梳理G市科研成果转化中存在的问题，并提出对策建议。",
+    },
+  );
+  assert.equal(detail.clue, "likely-partial");
+  assert.equal(detail.clueNote, "仅问题段提及");
+});
+
+test("blind-audit regression (guangdong-shishi-2024/q1): catches bullet empty caps, effect drift on measures prompt, and hides green spans on likely-missed", () => {
+  const draft = [
+    "一、关于全面贯彻落实新质生产力战略部署与人才工作方面：广东高度重视科技创新发展，取得了区域创新能力连续七年位居全国第一的辉煌成效，充分展现了高质量发展新格局，要继续做好人才工作。",
+    "二、关于大力推动各类企业持续健康稳定发展方面：要进一步重视企业在经济发展中的重要地位，推动企业越做越大越做越强，实现产业高质量发展新跨越。",
+  ].join("\n");
+  const items = runShenlunSmallChecks({
+    answerText: draft,
+    gridCells: 220,
+    wordLimitMax: 200,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt:
+      "请根据材料2，概括2024年全省高质量发展大会上，广东就“推进产业科技创新、发展新质生产力”提出的主要举措。（20分）",
+    requirements: ["不超过200字"],
+  });
+  const ids = new Set(items.map((i) => i.id));
+  assert.equal(ids.has("word-limit-over"), true);
+  assert.equal(ids.has("summary-cap-warn"), true);
+  assert.equal(ids.has("summary-element-drift"), true);
+
+  const missedDetail = extractPointMatchDetails(
+    draft,
+    "q1-p1",
+    "人才举措：视人才为珍宝，实施百万英才汇南粤行动，营造近悦远来人才生态",
+    ["视人才为珍宝，真心爱才、悉心育才、倾心引才、精心用才"],
+  );
+  assert.equal(missedDetail.clue, "likely-missed");
+  assert.deepEqual(missedDetail.spans, []);
+});

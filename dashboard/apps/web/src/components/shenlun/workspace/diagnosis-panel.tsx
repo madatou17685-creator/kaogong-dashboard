@@ -169,6 +169,7 @@ export function DiagnosisPanel({
           point.pointId,
           point.label,
           pointAnchors.map((a) => a.quote),
+          { questionType: question.questionType, prompt: question.prompt },
         ),
       );
     }
@@ -177,6 +178,8 @@ export function DiagnosisPanel({
     anchorsByPoint,
     question.isEssay,
     question.points,
+    question.prompt,
+    question.questionType,
     selectedAttempt.answerText,
   ]);
 
@@ -746,7 +749,9 @@ export function DiagnosisPanel({
                         {!rev && clue === "likely-covered" ? (
                           <span className="ml-1.5 text-positive">· 疑似命中</span>
                         ) : !rev && clue === "likely-partial" ? (
-                          <span className="ml-1.5 text-warning">· 部分提及</span>
+                          <span className="ml-1.5 text-warning">
+                            · {detail?.clueNote ? `部分提及（${detail.clueNote}）` : "部分提及"}
+                          </span>
                         ) : !rev && clue === "likely-missed" ? (
                           <span className="ml-1.5 text-negative">· 疑似漏点</span>
                         ) : null}

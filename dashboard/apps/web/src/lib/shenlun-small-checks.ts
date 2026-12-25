@@ -135,20 +135,31 @@ const POINT_STOP_BIGRAMS = new Set([
 ]);
 
 const SECTION_HEADING_PREFIX_RE =
-  /^(?:[一二三四五六七八九十\d]+[、.．)）]|（[一二三四五六七八九十\d]+）|存在问题|主要问题|问题梳理|对策建议|整改措施|工作建议|具体做法|主要做法|显著成效|一|二|三|四|问题|对策|建议|原因|意义|成效)[：:\s]?/u;
+  /^(?:[一二三四五六七八九十\d]+[、.．)）：:]|（[一二三四五六七八九十\d]+）|(?:存在问题|主要问题|问题梳理|对策建议|整改措施|工作建议|具体做法|主要做法|显著成效|问题|对策|建议|原因|意义|成效)[：:])/u;
 
 const STANDALONE_DATE_LINE_RE =
   /^\s*(?:(?:\d{4}|20[×xX]{2}|[×xX]{2,4}|XXXX)年(?:\d{1,2}|[×xX]{1,2}|XX)月(?:(?:\d{1,2}|[×xX]{1,2}|XX)日)?|(?:\d{4}|[×xX]{4})[-/.]\d{1,2}(?:[-/.]\d{1,2})?)\s*$/u;
 
 function detectSalutationLine(lines: readonly string[]): boolean {
   const head = lines.slice(0, 3);
-  return head.some((raw) => {
+  return head.some((raw, idx) => {
     const ln = raw.trim();
-    if (!ln || ln.length > 26 || SECTION_HEADING_PREFIX_RE.test(ln)) {
+    if (!ln || SECTION_HEADING_PREFIX_RE.test(ln)) {
       return false;
     }
     if (
-      /^(?:尊敬的|亲爱的|各位|广大|全市|全县|全镇|全区|亲爱的|同志们|朋友们|市民朋友们|家长朋友们)/u.test(
+      idx <= 1 &&
+      /^(?:尊敬的|亲爱的|各位|广大|全市|全县|全镇|全区|同志们|朋友们|市民朋友们|家长朋友们)[^。！？\n]{0,18}(?:领导|同志|同事|市民|朋友|朋友们|同学|读者|家长|群众|委员|代表|来宾|工友|女士|先生|同志们)[：:]/u.test(
+        ln,
+      )
+    ) {
+      return true;
+    }
+    if (ln.length > 26) {
+      return false;
+    }
+    if (
+      /^(?:尊敬的|亲爱的|各位|广大|全市|全县|全镇|全区|同志们|朋友们|市民朋友们|家长朋友们)/u.test(
         ln,
       ) &&
       /[：:]$/u.test(ln)
@@ -193,7 +204,16 @@ const SUMMARY_CAP_PATTERNS = [
   /^.{0,18}如下[：:]/u,
 ] as const;
 
+const BULLET_EMPTY_CAP_RE =
+  /(?:^|\n)\s*(?:[一二三四五六七八九十\d]+[、.．)）]|（[一二三四五六七八九十\d]+）)\s*(?:关于.{4,26}(?:方面|工作|领域|情况)|在.{4,26}(?:方面|工作上))[：:]/u;
+
+const SUMMARY_EFFECT_DRIFT_RE =
+  /取得了.{0,20}(?:辉煌成效|显著成效|丰硕成果|明显成效|新突破|新跨越)|连续.{0,6}年.{0,10}(?:居|位居|排名|第一|前列)|(?:开创|展现).{0,12}(?:新格局|新局面|新篇章)|作出更大贡献/u;
+
 const HOLLOW_COUNTERMEASURE_PHRASES = [
+  "加强顶层设计",
+  "完善体制机制",
+  "深化改革攻坚",
   "加强宣传引导",
   "加大宣传力度",
   "提高思想认识",
@@ -216,10 +236,10 @@ const HOLLOW_COUNTERMEASURE_PHRASES = [
 ] as const;
 
 const OVERREACH_COUNTERMEASURE_RE =
-  /修订(?:国家)?法律|修改(?:宪法|法律|刑法|民法)|全国统一立法|出台国家(?:级)?法律|无限(?:度)?(?:财政)?兜底|财政全面兜底|强行吊销|强制关停所有|全部关停|一刀切关停|直接判刑|立即逮捕/u;
+  /修订(?:国家)?[^，。！？；\n]{0,12}法|修改(?:宪法|法律|刑法|民法|[^，。！？；\n]{0,12}法)|全国统一立法|出台国家(?:级)?法律|(?:由|建议|要求)?(?:国务院|中央政府|全国人大)[^，。！？；\n]{0,12}(?:出台|取消|修改|统一|废除)|无限(?:度)?(?:财政)?兜底|财政全面兜底|强行吊销|强制关停所有|全部关停|一刀切关停|强制(?:要求)?(?:所有|全部)?[^，。！？；\n]{0,12}(?:辞职|创业|停业|搬迁|关停)|直接判刑|立即逮捕/u;
 
 const JOURNALIST_VOICE_RE =
-  /据记者(?:了解|调查|采访|统计|悉)|记者(?:采访|了解到|走访|发现|获悉)|据悉|据报道|采访得知|本报记者/u;
+  /据记者(?:了解|调查|采访|统计|悉)|记者[^。！？\n]{0,14}(?:采访|了解到|走访|发现|获悉|看到|得知)|向记者(?:介绍|表示|透露|反映|说)|受访(?:专家|者|群众|人士|代表|人员)(?:表示|认为|指出|称|介绍)|据悉|据报道|采访得知|本报记者/u;
 
 export interface CountermeasureLineInspection {
   status: "empty" | "overreach" | "hollow" | "short" | "ok";
@@ -344,6 +364,58 @@ export function checkLeadingWordBasis(
   };
 }
 
+export interface PointCoverageContext {
+  questionType?: string;
+  prompt?: string;
+}
+
+function evaluateCountermeasureSectionOnly(
+  answerText: string,
+  targets: readonly string[],
+  pointLabel: string,
+  ctx?: PointCoverageContext,
+): { problemOnly: boolean } {
+  const isCompositeCountermeasure =
+    ctx?.questionType === "提出对策" ||
+    Boolean(
+      ctx?.prompt &&
+        /梳理.{0,12}问题|存在问题|发现的问题/u.test(ctx.prompt) &&
+        /对策|建议/u.test(ctx.prompt),
+    );
+  if (!isCompositeCountermeasure) return { problemOnly: false };
+  // 纯问题采分点不强制要求在对策段复述
+  if (/^(?:[0-9一二三四五六七八九十]+[、.．：:]\s*)?问题[：:]/u.test(pointLabel.trim())) {
+    return { problemOnly: false };
+  }
+  const cmHeaderMatch = EXPLICIT_COUNTERMEASURE_HEADER_RE.exec(answerText.trim());
+  if (!cmHeaderMatch || cmHeaderMatch.index < Math.floor(answerText.trim().length * 0.12)) {
+    return { problemOnly: false };
+  }
+  const cleanCm = normalizeText(answerText.trim().slice(cmHeaderMatch.index));
+  if (cleanCm.length < 4) return { problemOnly: true };
+
+  for (const target of targets) {
+    const cleanTarget = normalizeText(target).replace(
+      /[^\p{Script=Han}a-zA-Z0-9]/gu,
+      "",
+    );
+    const allGrams = [...new Set(extractBigrams(target))];
+    const informative = allGrams.filter((g) => !POINT_STOP_BIGRAMS.has(g));
+    if (informative.length === 0) {
+      if (cleanTarget.length >= 4 && cleanCm.includes(cleanTarget)) {
+        return { problemOnly: false };
+      }
+      continue;
+    }
+    const cmHits = informative.filter((g) => cleanCm.includes(g)).length;
+    const minNeeded = Math.min(2, informative.length);
+    if (cmHits >= minNeeded) {
+      return { problemOnly: false };
+    }
+  }
+  return { problemOnly: true };
+}
+
 /**
  * 复盘阶段纯本地关键词覆盖线索（去停用词二字片段匹配），绝不替代人工自评，不计分。
  */
@@ -351,6 +423,7 @@ export function estimatePointCoverageClue(
   answerText: string,
   pointLabel: string,
   anchorQuotes: readonly string[] = [],
+  ctx?: PointCoverageContext,
 ): SmallPointClue {
   const cleanAns = normalizeText(answerText);
   if (cleanAns.length < 4) return "unknown";
@@ -404,14 +477,30 @@ export function estimatePointCoverageClue(
     }
   }
 
-  if (exactSubstantiveHit) return "likely-covered";
-  if ((bestHits >= 2 && bestScore >= 0.55) || (bestHits >= 4 && bestScore >= 0.45)) {
-    return "likely-covered";
+  let clue: SmallPointClue = "likely-missed";
+  if (
+    exactSubstantiveHit ||
+    (bestHits >= 2 && bestScore >= 0.55) ||
+    (bestHits >= 4 && bestScore >= 0.45)
+  ) {
+    clue = "likely-covered";
+  } else if (bestHits >= 2 && bestScore >= 0.32) {
+    clue = "likely-partial";
   }
-  if (bestHits >= 2 && bestScore >= 0.32) {
-    return "likely-partial";
+
+  if (clue === "likely-covered") {
+    const { problemOnly } = evaluateCountermeasureSectionOnly(
+      answerText,
+      targets,
+      pointLabel,
+      ctx,
+    );
+    if (problemOnly) {
+      return "likely-partial";
+    }
   }
-  return "likely-missed";
+
+  return clue;
 }
 
 export interface PointMatchHighlightSpan {
@@ -422,6 +511,7 @@ export interface PointMatchHighlightSpan {
 
 export interface PointMatchDetail {
   clue: SmallPointClue;
+  clueNote?: string;
   matchedTerms: string[];
   spans: PointMatchHighlightSpan[];
 }
@@ -434,9 +524,15 @@ export function extractPointMatchDetails(
   pointId: string,
   pointLabel: string,
   anchorQuotes: readonly string[] = [],
+  ctx?: PointCoverageContext,
 ): PointMatchDetail {
-  const clue = estimatePointCoverageClue(answerText, pointLabel, anchorQuotes);
-  if (answerText.trim().length < 4 || /^格式[：:]/u.test(pointLabel.trim())) {
+  const clue = estimatePointCoverageClue(answerText, pointLabel, anchorQuotes, ctx);
+  if (
+    clue === "likely-missed" ||
+    clue === "unknown" ||
+    answerText.trim().length < 4 ||
+    /^格式[：:]/u.test(pointLabel.trim())
+  ) {
     return { clue, matchedTerms: [], spans: [] };
   }
 
@@ -455,6 +551,15 @@ export function extractPointMatchDetails(
           normalizeText(t).replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "").length >= 5,
       ),
   ].filter((t) => t.length >= 2);
+
+  const { problemOnly } = evaluateCountermeasureSectionOnly(
+    answerText,
+    targets,
+    pointLabel,
+    ctx,
+  );
+  const clueNote =
+    clue === "likely-partial" && problemOnly ? "仅问题段提及" : undefined;
 
   // 抽出 2-4 字候选关键词段（去高频虚词）
   const STOP_BIGRAMS = POINT_STOP_BIGRAMS;
@@ -499,6 +604,7 @@ export function extractPointMatchDetails(
 
   return {
     clue,
+    clueNote,
     matchedTerms: [...termSet].slice(0, 6),
     spans: merged,
   };
@@ -695,57 +801,92 @@ export function runShenlunSmallChecks(input: {
     }
   }
 
-  // 4. 公文格式清单检测（支持双向检测：缺必写项报漏 + 禁写称谓落款题多写报冗余 + 记者第三人称口吻拦截）
+  // 4. 公文格式清单检测（支持双向检测：缺必写项报漏 + 分项禁写称谓/落款错档报冗余 + 记者第三人称口吻拦截）
   if (questionType === "公文写作" && !isShortReview) {
     const nonEmptyLines = trimmed
       .split(/\n+/u)
       .map((ln) => ln.trim())
       .filter((ln) => ln.length > 0);
+    const firstLine = nonEmptyLines[0] ?? "";
     const isPartialContent =
       /主要内容|两部分(?:的)?(?:主要)?内容/u.test(fullPrompt);
     const isIdeaOrOutlineNoFormat =
       /谈谈.{0,12}思路|列出.{0,12}思路|主要思路|不必(?:考虑|拘泥|写)(?:行文)?格式|不要求格式|无需格式/u.test(
         fullPrompt,
       );
-    const checklistAllowsSalutationOrClosing = Boolean(
-      checks?.formatChecklist?.some((item) =>
-        /称谓|主送|落款|日期/u.test(item.label),
-      ),
+    const formReq = checks?.formRequirement ?? "";
+    const hasExplicitChecklist = Boolean(
+      checks?.formatChecklist && checks.formatChecklist.length > 0,
     );
-    const formForbidsOverhead =
-      /免头尾|无称谓|无落款|免称谓|免落款|不写称谓|不写落款/u.test(
-        checks?.formRequirement ?? "",
-      );
-    const forbidsOverhead =
+    const checklistAllowsSalutation = Boolean(
+      checks?.formatChecklist?.some((item) => /称谓|主送/u.test(item.label)),
+    );
+    const checklistAllowsClosing = Boolean(
+      checks?.formatChecklist?.some((item) => /落款|日期/u.test(item.label)),
+    );
+    const formForbidsBoth = /免头尾|免完整.{0,4}头尾|无头尾/u.test(formReq);
+    const formForbidsSalutation =
+      formForbidsBoth || /无称谓|免称谓|不写称谓/u.test(formReq);
+    const formForbidsClosing =
+      formForbidsBoth || /无落款|免落款|不写落款/u.test(formReq);
+    const genericItems = hasExplicitChecklist
+      ? []
+      : inferGenericGongwenItems(prompt, requirements, false);
+    const genericAllowsSalutation = genericItems.some((g) =>
+      /称谓|主送/u.test(g.label),
+    );
+    const genericAllowsClosing = genericItems.some((g) =>
+      /落款|日期/u.test(g.label),
+    );
+
+    const forbidsSalutation =
       isPartialContent ||
-      formForbidsOverhead ||
-      (isIdeaOrOutlineNoFormat && !checklistAllowsSalutationOrClosing);
+      formForbidsSalutation ||
+      (hasExplicitChecklist
+        ? !checklistAllowsSalutation
+        : isIdeaOrOutlineNoFormat ||
+          (genericItems.length > 0 && !genericAllowsSalutation));
+    const forbidsClosing =
+      isPartialContent ||
+      formForbidsClosing ||
+      (hasExplicitChecklist
+        ? !checklistAllowsClosing
+        : isIdeaOrOutlineNoFormat ||
+          (genericItems.length > 0 && !genericAllowsClosing));
+    const forbidsOverhead = forbidsSalutation && forbidsClosing;
 
     const hasSalutation = detectSalutationLine(nonEmptyLines);
     const hasDate = detectClosingDateLine(nonEmptyLines);
     const hasSignature = detectClosingSignatureLine(nonEmptyLines);
 
-    if (forbidsOverhead && (hasSalutation || hasDate || hasSignature)) {
-      const extraParts = [
-        hasSalutation ? "称谓" : "",
-        hasSignature ? "落款单位" : "",
-        hasDate ? "落款日期" : "",
-      ].filter(Boolean);
+    const extraParts = [
+      forbidsSalutation && hasSalutation ? "称谓" : "",
+      forbidsClosing && hasSignature ? "落款单位/敬语" : "",
+      forbidsClosing && hasDate ? "落款日期" : "",
+    ].filter(Boolean);
+
+    if (extraParts.length > 0) {
       items.push({
         id: "gongwen-partial-overhead",
         category: "format",
         level: "warn",
         label: isPartialContent
           ? "局部公文建议删头尾"
-          : `本题免写${extraParts.join("/")}，建议删除`,
+          : `公文错档：本题免写${extraParts.join("/")}，建议删除`,
         detail: isPartialContent
           ? "题干仅要求写「主要内容」，建议删去称谓或落款日期，把有限字格全留给实质要点。"
-          : `检出多余「${extraParts.join("、")}」。本题属无须完整头尾的思路/局部/免格式文体，删去多余头尾可多留 2–3 行写采分实词。`,
+          : `检出多余「${extraParts.join("、")}」。请按公文 5 档格式对号入座（如公众号/简报/简讯仅留标题、工作方案/启事免称谓、现场发言免落款日期），删去错档头尾可多留 2–3 行写采分实词。`,
       });
     }
 
-    // 记者第三人称口吻检测（非新闻简讯/报道角色下，代入旁观记者口吻属典型角色跑偏）
-    const isNewsRole = /简讯|新闻报道|通讯|消息稿|报道/u.test(fullPrompt);
+    // 记者第三人称口吻检测（仅真正要求撰写新闻简讯/消息稿/通讯或记者角色时豁免，避免题干提及“材料是相关报道”误豁免）
+    const isNewsRole =
+      /(?:写|拟写|撰写|起草|编发|配发)(?:一[则篇份])?[^。！？\n]{0,14}(?:简讯|新闻报道|通讯|消息稿)/u.test(
+        fullPrompt,
+      ) ||
+      /(?:以|作为)[^。！？\n]{0,10}记者[^。！？\n]{0,8}(?:身份|名义)/u.test(
+        fullPrompt,
+      );
     if (!isNewsRole) {
       const journalistHit = trimmed.match(JOURNALIST_VOICE_RE);
       if (journalistHit) {
@@ -754,24 +895,34 @@ export function runShenlunSmallChecks(input: {
           category: "format",
           level: "warn",
           label: "疑含记者第三人称口吻",
-          detail: `检出「${journalistHit[0]}」。本题须代入题干指定身份（如主办方、发言人或工作组）以第一人称或本单位口吻行文，切忌以旁观记者视角转述材料。`,
+          detail: `检出「${journalistHit[0]}」。本题须代入题干指定身份（如主办方、宣传部门、发言人或工作组）以第一人称或本单位口吻行文，切忌以旁观记者视角转述材料。`,
         });
       }
     }
 
+    const looksLikeStandaloneTitle =
+      nonEmptyLines.length >= 2 &&
+      firstLine.length >= 3 &&
+      firstLine.length <= 36 &&
+      !/[。；：:]$/u.test(firstLine) &&
+      !SECTION_HEADING_PREFIX_RE.test(firstLine) &&
+      !detectSalutationLine([firstLine]);
+
     if (checks?.formatChecklist && checks.formatChecklist.length > 0) {
-      const firstLine = nonEmptyLines[0] ?? "";
       const missingRequired: string[] = [];
       const hitRequired: string[] = [];
       const hitLabels: string[] = [];
       const requiredItems = checks.formatChecklist.filter((i) => i.required);
       for (const item of checks.formatChecklist) {
-        const keywordHit = item.keywords.some((kw) => trimmed.includes(kw));
+        const isTitleItem = /标题/u.test(item.label);
+        const keywordHit = isTitleItem
+          ? looksLikeStandaloneTitle &&
+            item.keywords.some((kw) => firstLine.includes(kw))
+          : item.keywords.some((kw) => trimmed.includes(kw));
         const titleHeuristic =
-          /标题/u.test(item.label) &&
-          firstLine.length >= 3 &&
-          firstLine.length <= 36 &&
-          !/[。；]$/u.test(firstLine);
+          isTitleItem &&
+          looksLikeStandaloneTitle &&
+          !/给定标题/u.test(item.label);
         const salutationHeuristic = /称谓|主送/u.test(item.label) && hasSalutation;
         const closingHeuristic =
           /落款|日期/u.test(item.label) && (hasDate || hasSignature);
@@ -792,8 +943,11 @@ export function runShenlunSmallChecks(input: {
         });
       } else if (
         hitLabels.length > 0 &&
-        !forbidsOverhead &&
-        !items.some((i) => i.id === "gongwen-journalist-voice")
+        !items.some(
+          (i) =>
+            i.id === "gongwen-partial-overhead" ||
+            i.id === "gongwen-journalist-voice",
+        )
       ) {
         const denom =
           requiredItems.length > 0
@@ -813,20 +967,17 @@ export function runShenlunSmallChecks(input: {
         });
       }
     } else if (!forbidsOverhead) {
-      const generic = inferGenericGongwenItems(prompt, requirements, false);
-      const firstLine = nonEmptyLines[0] ?? "";
-      const hasTitleLine =
-        firstLine.length >= 3 &&
-        firstLine.length <= 36 &&
-        !/[。；]$/u.test(firstLine);
       const warns: string[] = [];
-      if (generic.some((g) => g.label.includes("标题")) && !hasTitleLine) {
+      if (
+        genericItems.some((g) => g.label.includes("标题")) &&
+        !looksLikeStandaloneTitle
+      ) {
         warns.push("首行疑似缺独立标题");
       }
-      if (generic.some((g) => g.label.includes("称谓")) && !hasSalutation) {
+      if (genericAllowsSalutation && !hasSalutation) {
         warns.push("未检出顶格称谓（如「各位……：」）");
       }
-      if (generic.some((g) => g.label.includes("落款")) && (!hasDate || !hasSignature)) {
+      if (genericAllowsClosing && (!hasDate || !hasSignature)) {
         if (!hasSignature && !hasDate) {
           warns.push("文末未检出独立落款单位与日期");
         } else if (!hasDate) {
@@ -958,13 +1109,19 @@ export function runShenlunSmallChecks(input: {
 
   if (summaryRule === "forbidden") {
     const capHit = SUMMARY_CAP_PATTERNS.some((re) => re.test(trimmed));
-    if (capHit) {
+    const bulletCapMatch = BULLET_EMPTY_CAP_RE.exec(trimmed);
+    if (capHit || bulletCapMatch) {
+      const snippet = bulletCapMatch
+        ? bulletCapMatch[0].trim().slice(0, 22)
+        : firstPart.slice(0, 20);
       items.push({
         id: "summary-cap-warn",
         category: "structure",
         level: "warn",
-        label: "疑含空总括帽",
-        detail: `首句「${firstPart.slice(0, 20)}…」疑似引入套话，归纳概括建议直接进第 1 条实分要点，省出 15–25 字。`,
+        label: bulletCapMatch ? "疑含逐条长空帽" : "疑含空总括帽",
+        detail: bulletCapMatch
+          ? `检出虚空长小标题「${snippet}…」，建议砍为 4–8 字动宾前置词（如「建强人才梯队：」），把格子全留给采分实词。`
+          : `首句「${snippet}…」疑似引入套话，归纳概括建议直接进第 1 条实分要点，省出 15–25 字。`,
       });
     }
   } else if (summaryRule === "required" && trimmed.length >= 60) {
@@ -975,6 +1132,24 @@ export function runShenlunSmallChecks(input: {
         level: "warn",
         label: "综合分析建议先写总括句",
         detail: "综合分析开篇直接从「1./一、」起手容易丢总括阐释分，建议先用 1 句话点明本质或态度。",
+      });
+    }
+  }
+
+  // 5.5 归纳概括「问做法/举措防成效串台」提示
+  const asksMeasuresOnly =
+    questionType === "归纳概括" &&
+    /(?:主要)?(?:做法|举措|措施|经验)/u.test(prompt) &&
+    !/(?:成效|效果|成绩|作用|意义|变化|影响)/u.test(prompt);
+  if (asksMeasuresOnly) {
+    const driftHit = trimmed.match(SUMMARY_EFFECT_DRIFT_RE);
+    if (driftHit) {
+      items.push({
+        id: "summary-element-drift",
+        category: "structure",
+        level: "warn",
+        label: "疑含成效串台（本题问做法/举措）",
+        detail: `检出成效/结果类表述「${driftHit[0]}」。题干限定概括「做法/举措」，结果夸赞与排名成就不计做法分，建议删除并换回具体动作抓手。`,
       });
     }
   }
