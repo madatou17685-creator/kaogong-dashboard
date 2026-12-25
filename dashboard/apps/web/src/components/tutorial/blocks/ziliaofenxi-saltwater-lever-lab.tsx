@@ -94,6 +94,15 @@ export function ZiliaofenxiSaltwaterLeverLab() {
 
   const arm1 = Math.abs(rTrue - r1);
   const arm2 = Math.abs(r2 - rTrue);
+  const narrowArm = Math.min(arm1, arm2) < viewSpan * 0.26;
+  const xTicks = useMemo(() => {
+    const out: number[] = [];
+    const start = Math.ceil(axisMin / tickStep) * tickStep;
+    for (let v = start; v <= axisMax; v += tickStep) {
+      out.push(v);
+    }
+    return out;
+  }, [axisMin, axisMax, tickStep]);
 
   return (
     <section
@@ -213,23 +222,27 @@ export function ZiliaofenxiSaltwaterLeverLab() {
           ) : null}
         </div>
         <Mafs
-          height={230}
+          height={240}
           pan={false}
           zoom={false}
           preserveAspectRatio={false}
-          viewBox={{ x: [axisMin - xPad, axisMax + xPad], y: [-2.8, 2.8] }}
+          viewBox={{ x: [axisMin - xPad, axisMax + xPad], y: [-2.85, 2.85] }}
         >
           <Coordinates.Cartesian
             subdivisions={false}
             yAxis={false}
             xAxis={{
               lines: tickStep,
-              labels: (n) =>
-                n >= axisMin - 0.1 && n <= axisMax + 0.1 && n % tickStep === 0
-                  ? `${n}%`
-                  : "",
+              labels: false,
             }}
           />
+
+          {/* 显式去重 x 轴刻度（规避 Mafs 边缘双影刻度且位于支点下方不遮挡） */}
+          {xTicks.map((tick) => (
+            <Text key={tick} x={tick} y={-0.96} size={10} color="var(--subtle)">
+              {`${tick}%`}
+            </Text>
+          ))}
 
           {/* 活跃线段 */}
           <Line.Segment
@@ -254,7 +267,7 @@ export function ZiliaofenxiSaltwaterLeverLab() {
           />
           <Text
             x={(r1 + rTrue) / 2}
-            y={1.32}
+            y={narrowArm ? 1.52 : 1.32}
             size={10}
             color="var(--accent)"
           >
@@ -262,7 +275,7 @@ export function ZiliaofenxiSaltwaterLeverLab() {
           </Text>
           <Text
             x={(rTrue + r2) / 2}
-            y={1.32}
+            y={narrowArm ? 0.46 : 1.32}
             size={10}
             color="var(--positive)"
           >
@@ -270,10 +283,10 @@ export function ZiliaofenxiSaltwaterLeverLab() {
           </Text>
 
           {/* 端点标签 */}
-          <Text x={r1} y={2.1} size={10} color="var(--accent)">
+          <Text x={r1} y={2.25} size={10} color="var(--accent)">
             {`R₁=${r1}%`}
           </Text>
-          <Text x={r2} y={2.1} size={10} color="var(--positive)">
+          <Text x={r2} y={2.25} size={10} color="var(--positive)">
             {`R₂=${r2}%`}
           </Text>
 
@@ -281,14 +294,14 @@ export function ZiliaofenxiSaltwaterLeverLab() {
           <Polygon
             points={[
               [rTrue, -0.05],
-              [rTrue - triHalf, -0.68],
-              [rTrue + triHalf, -0.68],
+              [rTrue - triHalf, -0.56],
+              [rTrue + triHalf, -0.56],
             ]}
             color="var(--warning)"
             fillOpacity={0.92}
             weight={1.5}
           />
-          <Text x={rTrue} y={-1.25} size={11} color="var(--warning)">
+          <Text x={rTrue} y={-1.56} size={11} color="var(--warning)">
             {`真实 R=${rTrue.toFixed(1)}%`}
           </Text>
 
@@ -303,13 +316,13 @@ export function ZiliaofenxiSaltwaterLeverLab() {
               />
               <Line.Segment
                 point1={[rTrap, 0.65]}
-                point2={[rTrap, -1.9]}
+                point2={[rTrap, -2.02]}
                 color="var(--negative)"
                 style="dashed"
                 weight={1.8}
               />
               <Point x={rTrap} y={0} color="var(--negative)" />
-              <Text x={rTrap} y={-2.25} size={10} color="var(--negative)">
+              <Text x={rTrap} y={-2.36} size={10} color="var(--negative)">
                 {`误算 ${rTrap.toFixed(1)}%（偏 ${drift > 0 ? `+${drift.toFixed(2)}` : drift.toFixed(2)}pp）`}
               </Text>
             </>

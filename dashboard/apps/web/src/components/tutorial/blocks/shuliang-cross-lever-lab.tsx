@@ -463,23 +463,35 @@ export function ShuliangCrossLeverLab() {
             ) : null}
           </div>
           <Mafs
-            height={220}
+            height={235}
             pan={false}
             zoom={false}
             preserveAspectRatio={false}
-            viewBox={{ x: [axisMin - xPad, axisMax + xPad], y: [-2.6, 2.8] }}
+            viewBox={{ x: [axisMin - xPad, axisMax + xPad], y: [-2.8, 2.8] }}
           >
             <Coordinates.Cartesian
               subdivisions={false}
               yAxis={false}
               xAxis={{
                 lines: tickStep,
-                labels: (n) =>
-                  n >= axisMin - 0.1 && n <= axisMax + 0.1 && n % tickStep === 0
-                    ? `${n}${mode.unit}`
-                    : "",
+                labels: false,
               }}
             />
+
+            {/* 显式去重 x 轴刻度（规避 Mafs 边缘双影刻度且位于支点下方不遮挡） */}
+            {Array.from(
+              {
+                length:
+                  Math.floor((axisMax - Math.ceil(axisMin / tickStep) * tickStep) / tickStep) + 1,
+              },
+              (_, idx) => Math.ceil(axisMin / tickStep) * tickStep + idx * tickStep,
+            )
+              .filter((v) => v >= axisMin - 0.1 && v <= axisMax + 0.1)
+              .map((tick) => (
+                <Text key={tick} x={tick} y={-0.98} size={10} color="var(--subtle)">
+                  {`${tick}${mode.unit}`}
+                </Text>
+              ))}
 
             {/* 杠杆主杆 */}
             <Line.Segment
@@ -519,12 +531,12 @@ export function ShuliangCrossLeverLab() {
               {`臂₂=${diffForA}`}
             </Text>
 
-            {/* 支点三角形 */}
+            {/* 支点三角形（收束在 y=-0.56 以上，确保不遮挡下方刻度） */}
             <Polygon
               points={[
                 [safeR, -0.05],
-                [safeR - triHalf, -0.68],
-                [safeR + triHalf, -0.68],
+                [safeR - triHalf, -0.56],
+                [safeR + triHalf, -0.56],
               ]}
               color="var(--warning)"
               fillOpacity={0.9}
@@ -537,7 +549,7 @@ export function ShuliangCrossLeverLab() {
             </Text>
             <Text
               x={a}
-              y={endpointsClose && a > b ? -1.85 : -1.25}
+              y={endpointsClose && a > b ? -2.25 : -1.62}
               size={10}
               color="var(--accent)"
             >
@@ -545,7 +557,7 @@ export function ShuliangCrossLeverLab() {
             </Text>
             <Text
               x={b}
-              y={endpointsClose && b >= a ? -1.85 : -1.25}
+              y={endpointsClose && b >= a ? -2.25 : -1.62}
               size={10}
               color="var(--mark)"
             >

@@ -554,11 +554,11 @@ export function DivToMulSandbox() {
                 {isNeg ? (
                   <div className="flex h-full w-full">
                     <div
-                      className="h-full bg-mark/25 border-r border-dashed border-line-strong motion-safe:transition-all"
+                      className="h-full bg-mark/25 border-r border-dashed border-line-strong motion-safe:transition-[width]"
                       style={{ width: `${bMacroPct}%` }}
                     />
                     <div
-                      className="flex h-full items-center justify-center bg-riso-butter/85 text-2xs leading-none font-bold text-riso-ink motion-safe:transition-all"
+                      className="flex h-full items-center justify-center bg-riso-butter/85 text-2xs leading-none font-bold text-riso-ink motion-safe:transition-[width]"
                       style={{ width: `${diffMacroPct}%` }}
                     >
                       {diffMacroPct >= 7 ? "|X|" : ""}
@@ -566,7 +566,7 @@ export function DivToMulSandbox() {
                   </div>
                 ) : (
                   <div
-                    className="h-full bg-mark/30 motion-safe:transition-all"
+                    className="h-full bg-mark/30 motion-safe:transition-[width]"
                     style={{ width: `${aMacroPct}%` }}
                   />
                 )}
@@ -583,11 +583,11 @@ export function DivToMulSandbox() {
                 {!isNeg && !isZero ? (
                   <div className="flex h-full w-full">
                     <div
-                      className="h-full bg-accent/25 border-r border-dashed border-line-strong motion-safe:transition-all"
+                      className="h-full bg-accent/25 border-r border-dashed border-line-strong motion-safe:transition-[width]"
                       style={{ width: `${aMacroPct}%` }}
                     />
                     <div
-                      className="flex h-full items-center justify-center bg-riso-coral/75 text-2xs leading-none font-bold text-riso-ink motion-safe:transition-all"
+                      className="flex h-full items-center justify-center bg-riso-coral/75 text-2xs leading-none font-bold text-riso-ink motion-safe:transition-[width]"
                       style={{ width: `${diffMacroPct}%` }}
                     >
                       {diffMacroPct >= 7 ? "X" : ""}
@@ -595,7 +595,7 @@ export function DivToMulSandbox() {
                   </div>
                 ) : (
                   <div
-                    className="h-full bg-accent/30 motion-safe:transition-all"
+                    className="h-full bg-accent/30 motion-safe:transition-[width]"
                     style={{ width: `${bMacroPct}%` }}
                   />
                 )}
@@ -644,20 +644,24 @@ export function DivToMulSandbox() {
             <div className="space-y-3">
               {/* 主放大条容器 */}
               <div className="relative pt-7 pb-7">
-                {/* 精确真值垂直标线（止于柱底，不遮挡下方落点徽章） */}
+                {/* 精确真值垂直标线（止于柱底，不遮挡下方落点徽章；w-0 防窄屏右侧溢出） */}
                 <div
-                  className="pointer-events-none absolute top-0 bottom-7 z-20 flex flex-col items-center motion-safe:transition-all"
+                  className="pointer-events-none absolute top-0 bottom-7 z-20 flex w-0 flex-col items-center motion-safe:transition-[left]"
                   style={{ left: `${Math.min(96, Math.max(4, exactPinPct))}%` }}
                 >
                   <span
                     className={cn(
-                      "whitespace-nowrap rounded border border-line-strong bg-line-strong px-1.5 py-0.5 font-mono text-2xs leading-tight font-bold num text-surface",
-                      exactPinPct > 82 ? "-translate-x-[82%]" : "-translate-x-1/2",
+                      "whitespace-nowrap rounded border border-line-strong bg-ink px-1.5 py-0.5 font-mono text-2xs leading-tight font-bold num text-canvas",
+                      exactPinPct > 70
+                        ? "self-start -translate-x-full"
+                        : exactPinPct < 26
+                          ? "self-start"
+                          : "",
                     )}
                   >
                     真值 {fmt1(xExact)}
                   </span>
-                  <span className="w-0.5 flex-1 bg-line-strong" />
+                  <span className="w-0.5 flex-1 bg-ink" />
                 </div>
 
                 {/* 放大条轨道 */}
@@ -666,7 +670,7 @@ export function DivToMulSandbox() {
                     <>
                       {/* 负增长：左侧主体 B×r */}
                       <div
-                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-accent/25 border-r border-accent/60 font-mono text-[11px] font-bold num text-ink motion-safe:transition-all"
+                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-accent/25 border-r border-accent/60 font-mono text-[11px] font-bold num text-ink motion-safe:transition-[width]"
                         style={{ width: `${coarseBarPct}%` }}
                       >
                         {coarseBarPct >= 26 ? `粗算 B×r = ${fmt1(xCoarse)}` : ""}
@@ -675,7 +679,7 @@ export function DivToMulSandbox() {
                       {/* 负增长：+B×r² 补丁块（开关控制实体贴上 vs 虚线缺口） */}
                       <div
                         className={cn(
-                          "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-all",
+                          "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-[left,width]",
                           patchOn
                             ? "border-r border-line-strong bg-riso-mint text-riso-ink"
                             : "border-2 border-dashed border-negative bg-negative-soft/75 text-negative",
@@ -697,7 +701,7 @@ export function DivToMulSandbox() {
                       {patchOn && exactPinPct > upgradedBarPct + 0.35 ? (
                         <div
                           className={cn(
-                            "absolute inset-y-0 motion-safe:transition-all",
+                            "absolute inset-y-0 motion-safe:transition-[left,width]",
                             zoneStatus === "danger"
                               ? "bg-negative/45"
                               : "bg-riso-butter/70",
@@ -714,7 +718,7 @@ export function DivToMulSandbox() {
                     <>
                       {/* 正增长：开补丁时以升级版为界展示 −r² 切回；关补丁时以真值标线为界高亮珊瑚色多算溢出 */}
                       <div
-                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-mark/28 border-r border-mark/65 font-mono text-[11px] font-bold num text-ink motion-safe:transition-all"
+                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-mark/28 border-r border-mark/65 font-mono text-[11px] font-bold num text-ink motion-safe:transition-[width]"
                         style={{ width: `${patchOn ? upgradedBarPct : exactPinPct}%` }}
                       >
                         {(patchOn ? upgradedBarPct : exactPinPct) >= 26
@@ -726,7 +730,7 @@ export function DivToMulSandbox() {
 
                       <div
                         className={cn(
-                          "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-all",
+                          "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-[left,width]",
                           patchOn
                             ? "border-2 border-dashed border-mark bg-surface-2/85 text-mark line-through"
                             : "border-r border-negative bg-riso-coral/85 text-riso-ink",
@@ -754,21 +758,21 @@ export function DivToMulSandbox() {
                   )}
                 </div>
 
-                {/* 当前落点下角标 */}
+                {/* 当前落点下角标（w-0 防窄屏边界溢出） */}
                 <div
-                  className={cn(
-                    "pointer-events-none absolute bottom-0 z-30 flex items-center gap-1 whitespace-nowrap font-mono text-[11px] font-bold num motion-safe:transition-all",
-                    (patchOn ? upgradedBarPct : coarseBarPct) > 76
-                      ? "-translate-x-[82%]"
-                      : "-translate-x-1/2",
-                  )}
+                  className="pointer-events-none absolute bottom-0 z-30 flex w-0 justify-center whitespace-nowrap font-mono text-[11px] font-bold num motion-safe:transition-[left]"
                   style={{
-                    left: `${Math.min(94, Math.max(12, patchOn ? upgradedBarPct : coarseBarPct))}%`,
+                    left: `${Math.min(96, Math.max(4, patchOn ? upgradedBarPct : coarseBarPct))}%`,
                   }}
                 >
                   <span
                     className={cn(
                       "rounded border px-1.5 py-0.5",
+                      (patchOn ? upgradedBarPct : coarseBarPct) > 70
+                        ? "-translate-x-1/2"
+                        : (patchOn ? upgradedBarPct : coarseBarPct) < 26
+                          ? "translate-x-1/2"
+                          : "",
                       patchOn
                         ? zoneStatus === "danger"
                           ? "border-warning/60 bg-warning-soft text-warning"

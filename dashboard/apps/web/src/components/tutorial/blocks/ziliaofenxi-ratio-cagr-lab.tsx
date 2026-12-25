@@ -458,23 +458,27 @@ export function ZiliaofenxiRatioCagrLab({
                 </span>
               </div>
               <Mafs
-                height={265}
+                height={275}
                 pan={false}
                 zoom={false}
                 preserveAspectRatio={false}
-                viewBox={{ x: [-1.8, 35.5], y: [0.78, 3.25] }}
+                viewBox={{ x: [-2.4, 35.5], y: [0.64, 3.3] }}
               >
                 <Coordinates.Cartesian
                   subdivisions={false}
                   xAxis={{ lines: 5, labels: false }}
                   yAxis={{
                     lines: 0.5,
-                    labels: (n) => (n >= 1 && n <= 3.1 ? n.toFixed(1) : ""),
+                    labels: (n) => (n >= 1.4 && n <= 3.1 ? n.toFixed(1) : ""),
                   }}
                 />
+                {/* 显式 y=1.0 起点标签（左移避开底部 0% 刻度） */}
+                <Text x={-1.45} y={1.04} size={9.5} color="var(--subtle)">
+                  1.0
+                </Text>
                 {/* 显式 x 轴底部刻度（因 viewBox.y 不包含 y=0） */}
                 {[0, 5, 10, 15, 20, 25, 30].map((tick) => (
-                  <Text key={tick} x={tick} y={0.86} size={9.5} color="var(--subtle)">
+                  <Text key={tick} x={tick} y={0.76} size={9.5} color="var(--subtle)">
                     {`${tick}%`}
                   </Text>
                 ))}
@@ -547,15 +551,20 @@ export function ZiliaofenxiRatioCagrLab({
                 <Point x={plotLinearX} y={ratioN4} color="var(--mark)" />
 
                 <Text
-                  x={Math.min(29.5, Math.max(5, (plotExactX + plotLinearX) / 2))}
-                  y={Math.max(1.12, ratioN4 - 0.16)}
+                  x={Math.min(28.5, Math.max(7.5, plotLinearX + 1.4))}
+                  y={Math.max(1.26, ratioN4 - 0.28)}
                   size={10.5}
                   color="var(--negative)"
                 >
                   {`估大 +${overEstGap.toFixed(1)}pp`}
                 </Text>
 
-                <Text x={plotExactX} y={1.0} size={10} color="var(--accent)">
+                <Text
+                  x={Math.min(31, Math.max(4, plotExactX))}
+                  y={ratioN4 >= 1.38 ? 1.06 : Math.min(3.08, ratioN4 + 0.24)}
+                  size={10}
+                  color="var(--accent)"
+                >
                   {`r=${exactCagrPct.toFixed(1)}%`}
                 </Text>
 

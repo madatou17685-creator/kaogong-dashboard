@@ -105,11 +105,11 @@ export function ShuliangGeoModelsLab() {
   const ptCurtainB: Pt = [baseLen / 2, 0];
   const ptCurtainP: Pt = [px, heightLen];
   const curtainArea = (baseLen * heightLen) / 2;
-  // 延续 a3161b3 的 L₁ 标签动态避让策略
+  // 延续 a3161b3 的 L₁ 标签动态避让策略：动点 P 恒在上轨上方，L₁ 轨名放对侧下方防窄屏撞字
   const l1AnchorRight = px < 0;
-  const pLabelAttach = px <= -6 ? "e" : px >= 6 ? "w" : "n";
-  const pLabelX = px <= -6 ? px + 0.45 : px >= 6 ? px - 0.45 : px;
-  const pLabelY = px <= -6 || px >= 6 ? heightLen + 0.1 : heightLen + 0.65;
+  const pLabelAttach = px <= -3.5 ? "e" : px >= 3.5 ? "w" : "n";
+  const pLabelX = px <= -3.5 ? px + 0.4 : px >= 3.5 ? px - 0.4 : px;
+  const pLabelY = heightLen + 0.85;
   const hLabelLeft = px > 4.5;
 
   // 相似缩放整数网格判定
@@ -351,15 +351,15 @@ export function ShuliangGeoModelsLab() {
                 weight={2}
               />
 
-              {/* L1 文案动态避让（延续 a3161b3 规则） */}
+              {/* L1 文案动态避让：置于上轨对侧下方 + 精简文案，窄屏 390px 全程与动点 P 零碰撞 */}
               <Text
                 x={l1AnchorRight ? 8.6 : -8.6}
-                y={heightLen + 0.75}
+                y={heightLen - 0.85}
                 attach={l1AnchorRight ? "w" : "e"}
                 size={11}
                 color="var(--subtle)"
               >
-                L₁（平行轨道 L₁ ∥ L₂）
+                L₁ (∥ L₂)
               </Text>
               <Text x={-8.6} y={-0.95} attach="e" size={11} color="var(--subtle)">
                 L₂
@@ -686,7 +686,7 @@ export function ShuliangGeoModelsLab() {
                     </div>
                     <div className="h-3 w-full overflow-hidden rounded-full border border-line bg-surface">
                       <div
-                        className={cn("h-full rounded-full transition-all motion-reduce:transition-none", row.barCls)}
+                        className={cn("h-full rounded-full transition-[width] motion-reduce:transition-none", row.barCls)}
                         style={{ width: `${pct}%` }}
                       />
                     </div>

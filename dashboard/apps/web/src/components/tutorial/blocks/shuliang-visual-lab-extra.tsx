@@ -1706,7 +1706,7 @@ export function ProbSimulatorLab() {
                     <div className="h-4 flex-1 overflow-hidden rounded bg-surface">
                       <div
                         className={cn(
-                          "h-full rounded transition-all motion-reduce:transition-none",
+                          "h-full rounded transition-[width] motion-reduce:transition-none",
                           isTarget ? "bg-accent" : "bg-mark/60",
                         )}
                         style={{ width: `${Math.max(2, item.prob * 100)}%` }}

@@ -765,7 +765,7 @@ export function TuxingStrokeGridLab() {
 
           <div className="riso-card-sm bg-surface-2 p-4">
             <svg
-              viewBox="0 0 300 184"
+              viewBox="0 -8 300 200"
               className="mx-auto w-full max-w-[360px]"
               role="img"
               aria-label={`${shape.name} 奇点标点与一笔画走线演播图`}
@@ -884,7 +884,7 @@ export function TuxingStrokeGridLab() {
                     }
                     className="cursor-pointer"
                   >
-                    <circle cx={n.x} cy={n.y} r={16} fill="transparent" />
+                    <circle cx={n.x} cy={n.y} r={26} fill="transparent" />
                     <circle
                       cx={n.x}
                       cy={n.y}

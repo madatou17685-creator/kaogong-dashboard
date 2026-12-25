@@ -376,7 +376,7 @@ function PassageXrayLab() {
           className={cn(
             "rounded-full border-[1.5px] px-2.5 py-0.5 font-semibold transition-colors",
             showCore
-              ? "border-line-strong bg-riso-mint/70 text-riso-ink"
+              ? "border-line-strong bg-riso-mint text-riso-ink"
               : "border-line bg-surface-2 text-subtle",
           )}
         >
