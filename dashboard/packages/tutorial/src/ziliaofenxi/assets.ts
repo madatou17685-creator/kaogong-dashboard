@@ -494,14 +494,12 @@ const svgDualAxisTrap = createSvgAsset(
 /** 10. 纵轴非零截断柱状图陷阱示意（起点=400） */
 const svgTruncatedBarTrap = createSvgAsset(
   "svg-truncated-bar-trap",
-  "2025年1至4季度某市跨境电商交易额柱状图，纵轴起点为400亿元而非0",
-  "非零纵轴警报：本图纵轴从 400 起步，二季度柱高虽为一季度的 3 倍，但实际数值仅 550 ÷ 450 ≈ 1.22 倍",
+  "2025年1至4季度某市跨境电商交易额柱状图",
+  "2025 年 1–4 季度某市跨境电商交易额（亿元）",
   "0 0 600 245",
   `
   <g font-family="system-ui, -apple-system, sans-serif">
     <text x="300" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">2025 年 1–4 季度某市跨境电商交易额（亿元）</text>
-    <rect x="92" y="34" width="166" height="22" rx="4" fill="#FFF1F2" stroke="#E11D48"/>
-    <text x="175" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">警示：纵轴起点为 400（非 0）</text>
 
     <!-- 坐标轴与网格 (400->y=200, 500->160, 600->120, 700->80, 800->40) -->
     <line x1="78" y1="200" x2="536" y2="200" stroke="#334155" stroke-width="1.6"/>
@@ -511,7 +509,7 @@ const svgTruncatedBarTrap = createSvgAsset(
     <line x1="78" y1="80" x2="536" y2="80" stroke="#E2E8F0" stroke-dasharray="3 3"/>
     <line x1="78" y1="40" x2="536" y2="40" stroke="#E2E8F0" stroke-dasharray="3 3"/>
 
-    <text x="70" y="204" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">400</text>
+    <text x="70" y="204" text-anchor="end" font-size="10.5" fill="#475569">400</text>
     <text x="70" y="164" text-anchor="end" font-size="10.5" fill="#475569">500</text>
     <text x="70" y="124" text-anchor="end" font-size="10.5" fill="#475569">600</text>
     <text x="70" y="84" text-anchor="end" font-size="10.5" fill="#475569">700</text>

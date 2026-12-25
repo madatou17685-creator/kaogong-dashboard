@@ -511,10 +511,10 @@ if (materialSetCounts.size >= 7 && badSets.length === 0) {
   fail(`一拖五材料成组异常：共 ${materialSetCounts.size} 套（期望 ≥ 7 套），非 5 问=${badSets.length}`);
 }
 
-if (irVisualLabCount >= 6 && irVisualLabCount <= 8) {
-  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 假设分配沙盒 / 两期比重差滑杆 / 盐水动态杠杆×2 / 年均格尺法）`);
+if (irVisualLabCount >= 8 && irVisualLabCount <= 12) {
+  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 化除为乘补丁 / 假设分配沙盒 / 比重·平均数·格尺×3 / 盐水动态杠杆×3）`);
 } else {
-  fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 6–8 个`);
+  fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 8–12 个`);
 }
 
 if (weTypoSuspects.length === 0) {
@@ -628,9 +628,8 @@ if (injectedSdOverlaps.length === 0) {
 if (authoredSdOverlaps.length === 0) {
   pass("源码微练 ↔ 盲测池核心数值查重通过（0 重叠）");
 } else {
-  // 卡 1B 清零全 8 章源码微练剧透后升级为 fail()
-  warn(
-    `源码微练 ↔ 盲测池核心数值命中 ${authoredSdOverlaps.length} 处（卡 1B 清洗目标）：${authoredSdOverlaps.slice(0, 6).join("；")}`,
+  fail(
+    `源码微练疑似剧透盲测池（${authoredSdOverlaps.length} 处）：${authoredSdOverlaps.slice(0, 6).join("；")}`,
   );
 }
 

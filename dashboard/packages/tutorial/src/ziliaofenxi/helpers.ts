@@ -938,12 +938,14 @@ export function visualLabBlock(
   id: string,
   labKind: VisualLabKind,
   title?: string,
+  mode?: string,
 ): RawVisualLabBlock {
   return {
     id,
     type: "visual-lab",
     labKind,
     ...(title ? { title } : {}),
+    ...(mode ? { mode } : {}),
   };
 }
 

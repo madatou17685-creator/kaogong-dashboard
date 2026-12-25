@@ -208,7 +208,7 @@ const DynamicZlxSaltwaterLeverLab = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="riso-sheet p-5 text-xs text-subtle">
+      <div className="riso-sheet min-h-[520px] p-5 text-xs text-subtle">
         正在加载盐水动态杠杆…
       </div>
     ),
@@ -343,8 +343,8 @@ const DynamicZlxRatioCagrLab = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
-        正在加载两期比重与年均格尺教具…
+      <div className="riso-sheet min-h-[540px] p-5 text-xs text-subtle">
+        正在加载比重差·平均数·年均格尺教具…
       </div>
     ),
   },
@@ -419,7 +419,10 @@ export function VisualLabBlock({
   }
   if (labKind === "zlx-ratio-cagr-lab") {
     const labMode =
-      mode === "share-diff" || mode === "cagr" || mode === "both"
+      mode === "share-diff" ||
+      mode === "avg-ratio" ||
+      mode === "cagr" ||
+      mode === "both"
         ? mode
         : "both";
     return <DynamicZlxRatioCagrLab mode={labMode} />;
@@ -443,7 +446,11 @@ export function VisualLabBlock({
     return <DynamicShuliangCrossLeverLab />;
   }
   if (labKind === "zlx-saltwater-lever") {
-    return <DynamicZlxSaltwaterLeverLab />;
+    const leverMode =
+      mode === "qualitative" || mode === "find-ratio" || mode === "error-fix"
+        ? mode
+        : "error-fix";
+    return <DynamicZlxSaltwaterLeverLab mode={leverMode} />;
   }
   if (labKind === "kt-circuit-lab") {
     return <DynamicKetuiCircuitLab />;

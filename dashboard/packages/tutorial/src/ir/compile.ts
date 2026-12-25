@@ -960,6 +960,7 @@ function convertRawBlockToTeachBlock(
         type: "visual-lab",
         labKind: block.labKind,
         ...(block.title ? { title: block.title } : {}),
+        ...(block.mode ? { mode: block.mode } : {}),
       },
     };
   }

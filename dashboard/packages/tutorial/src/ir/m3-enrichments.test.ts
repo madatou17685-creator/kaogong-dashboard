@@ -13,18 +13,21 @@ import {
   appendTuxingExtraQuestions,
 } from "./tuxing-m3-enrichments.ts";
 
-test("M3 新增 7 个 Visual Labs（判断 4 + 资料 2 + 图推 1）挂载完整", () => {
+test("M3 Visual Labs（判断 4 + 资料 3 + 图推 1）挂载完整", () => {
   assert.equal(Object.keys(PANDUAN_VISUAL_LABS).length, 4);
-  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, 2);
+  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, 3);
   assert.equal(Object.keys(TUXING_M3_VISUAL_LABS).length, 1);
 });
 
-test("M3 资料分析 1.3 不再注入超纲题，且 4.4/7.4 实验室分别锁定 share-diff 与 cagr 模式", () => {
+test("M3 资料分析 1.3 不再注入超纲题，且 4.4/7.1/7.4 实验室分别锁定 share-diff、avg-ratio 与 cagr 模式", () => {
   const qs = appendZiliaofenxiExtraQuestions("zlx-c1-p3", []);
   assert.equal(qs.length, 0);
   const lab44 = ZILIAOFENXI_VISUAL_LABS["zlx-c4-p4"];
   assert.ok(lab44);
   assert.equal((lab44.payload as { mode?: string }).mode, "share-diff");
+  const lab71 = ZILIAOFENXI_VISUAL_LABS["zlx-c7-p1"];
+  assert.ok(lab71);
+  assert.equal((lab71.payload as { mode?: string }).mode, "avg-ratio");
   const lab74 = ZILIAOFENXI_VISUAL_LABS["zlx-c7-p4"];
   assert.ok(lab74);
   assert.equal((lab74.payload as { mode?: string }).mode, "cagr");

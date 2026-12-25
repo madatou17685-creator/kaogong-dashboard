@@ -1355,6 +1355,12 @@ export const ZILIAOFENXI_VISUAL_LABS: Readonly<
     "交互教具 · 两期比重差滑杆实验室",
     "share-diff",
   ),
+  "zlx-c7-p1": makeVisualLab(
+    "zlx-c7-p1",
+    "zlx-ratio-cagr-lab",
+    "交互教具 · 两期平均数变化量与增长率对比实验室",
+    "avg-ratio",
+  ),
   "zlx-c7-p4": makeVisualLab(
     "zlx-c7-p4",
     "zlx-ratio-cagr-lab",

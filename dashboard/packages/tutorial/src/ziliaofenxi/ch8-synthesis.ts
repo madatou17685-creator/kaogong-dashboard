@@ -279,24 +279,24 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
                 { text: "【模拟综合片段】" },
                 { text: "2025 年 1–11 月", markerId: "m1", markerTone: "blue", style: "highlight-blue" },
                 { text: "，某省" },
-                { text: "规模以上数字经济企业", markerId: "m2", markerTone: "green", style: "highlight-green" },
-                { text: "实现营业收入 24000 亿元，同比增长 10.2%；其中数字内容与电商平台营收 3600 亿元，同比" },
-                { text: "下降 10.0%", markerId: "m3", markerTone: "rose", style: "highlight-rose" },
-                { text: "（降幅比上年同期收窄 2.5 个百分点）。" },
+                { text: "规模以上纺织服装企业", markerId: "m2", markerTone: "green", style: "highlight-green" },
+                { text: "实现营业收入 18500 亿元，同比增长 8.6%；其中家纺与童装板块营收 2800 亿元，同比" },
+                { text: "下降 6.0%", markerId: "m3", markerTone: "rose", style: "highlight-rose" },
+                { text: "（降幅比上年同期收窄 1.5 个百分点）。" },
               ],
             },
             {
               id: "zlx-c8-mh-p2",
               content: [
-                { text: "同期，全省出口货物总重量 4800 " },
+                { text: "同期，全省出口纺织原料总重量 3200 " },
                 { text: "万吨", markerId: "m4", markerTone: "amber", style: "highlight-yellow" },
-                { text: "，出口总额 1920 " },
+                { text: "，出口总额 1280 " },
                 { text: "亿元", markerId: "m4", markerTone: "amber", style: "highlight-yellow" },
                 { text: "；若选项问「2025 年" },
                 { text: "全年", markerId: "m1", markerTone: "blue", style: "highlight-blue" },
                 { text: "」「全省" },
                 { text: "全部", markerId: "m2", markerTone: "green", style: "highlight-green" },
-                { text: "数字经济企业」「降幅" },
+                { text: "纺织服装企业」「降幅" },
                 { text: "扩大", markerId: "m3", markerTone: "rose", style: "highlight-rose" },
                 { text: "」或「平均每公斤出口额 40 元」，均需瞬间亮起红灯！" },
               ],
@@ -319,13 +319,13 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
               id: "m3",
               label: "③ 负增速与降幅方向",
               tone: "rose",
-              text: "同比下降 10.0% 且「降幅比上年收窄 2.5 个百分点」⇒ 上年降幅为 12.5%（即上年同比增速 -12.5%），切勿误算成 -7.5%！",
+              text: "同比下降 6.0% 且「降幅比上年收窄 1.5 个百分点」⇒ 上年降幅为 7.5%（即上年同比增速 -7.5%），切勿误算成 -4.5%！",
             },
             {
               id: "m4",
               label: "④ 单位换算量级坑",
               tone: "amber",
-              text: "1920 亿元 ÷ 4800 万吨 = 4000 元/吨 = 4 元/公斤（1 吨 = 1000 公斤），选项写 40 元/公斤是经典的 10 倍量级陷阱！",
+              text: "1280 亿元 ÷ 3200 万吨 = 4000 元/吨 = 4 元/公斤（1 吨 = 1000 公斤），选项写 40 元/公斤是经典的 10 倍量级陷阱！",
             },
           ],
           footer: "【排查口诀】做第 5 题（综合分析）时，先用这 4 把雷达 3 秒扫一遍 D/C/B/A 的定语、时间、符号和单位，常常不用动笔就能秒杀 2 个干扰项。",
@@ -797,7 +797,7 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
             {
               id: "zlx-c8-p1-drill-s1",
               prompt:
-                "【场景 1 · 综合分析排查次序】第 5 题问“以下说法能够从资料中推出的是”：A. 2019–2023 年该省研发经费年均增长率超过 11.5%；B. 2023 年出口额与进口额的基期差值超过 120 亿元；C. 2024 年 12 月增速高于 1–11 月累计增速（图给 1–11 月累计 +6.1%，全年 +6.4%）；D. 2024 年第三产业占比同比下降（文给三产增速 +7.2%，GDP 增速 +5.3%）。最省时的排查策略是？",
+                "【场景 1 · 综合分析排查次序】第 5 题问“以下说法能够从资料中推出的是”：A. 2019–2023 年该省研发经费年均增长率超过 11.5%；B. 2023 年出口额与进口额的基期差值超过 120 亿元；C. 2024 年 12 月增速高于 1–11 月累计增速（图给 1–11 月累计 +5.8%，全年 +6.2%）；D. 2024 年第三产业占比同比下降（文给三产增速 +7.5%，GDP 增速 +5.3%）。最省时的排查策略是？",
               options: [
                 {
                   key: "A",
@@ -806,7 +806,7 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
                 },
                 {
                   key: "B",
-                  text: "先用盐水与两期定性秒验 C、D：D 因 7.2% > 5.3% 占比应上升（错），C 因全年 6.4% > 1–11 月 6.1% 则 12 月必高于累计（对），10 秒直选 C",
+                  text: "先用盐水与两期定性秒验 C、D：D 因 7.5% > 5.3% 占比应上升（错），C 因全年 6.2% > 1–11 月 5.8% 则 12 月必高于累计（对），10 秒直选 C",
                   note: "完美命中“逆序 + 先定性后精算”原则，完全绕开 A、B 两个大坑计算",
                 },
                 {
@@ -823,7 +823,7 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
               answer: "B",
               explanation: [
                 "综合分析核心提速策略：逆序扫 C/D + 优先定性验证。",
-                "本题 D 项直接用两期比重口诀（r1=7.2% > r2=5.3% ⇒ 比重上升，与“下降”矛盾）2 秒排除；C 项用盐水累计口诀「只要累计不滑坡，当月就比累计多」（全年 6.4% > 1–11 月 6.1% ⇒ 12 月增速 > 6.4% > 6.1%）3 秒锁真，完全无需动笔算 A 和 B！",
+                "本题 D 项直接用两期比重口诀（r1=7.5% > r2=5.3% ⇒ 比重上升，与“下降”矛盾）2 秒排除；C 项用盐水累计口诀「只要累计不滑坡，当月就比累计多」（全年 6.2% > 1–11 月 5.8% ⇒ 12 月增速 > 6.2% > 5.8%）3 秒锁真，完全无需动笔算 A 和 B！",
               ],
             },
             {
@@ -1294,7 +1294,7 @@ export const CH8_LESSONS: readonly ZlxLessonPlan[] = [
         ctaNextLesson(
           "zlx-c8-p1-cta",
           "进入进阶成套实战营：8.2 与 8.3（再刷 4 套限时一拖五）",
-          "综合分析是资料分析最容易丢分的阵地。继续进入 8.2（累计拆单月 + 双轴顺差）与 8.3（堆积图联动 + 区域综合），打满 6 套全真限时成套实战！",
+          "综合分析是资料分析最容易丢分的阵地。继续进入 8.2（2024 国考真题非整除估算与混合比重）与 8.3（多省大表定位与跨期复利真题），完成全课 6 套限时成套实战！",
           [
             {
               label: "进入 8.2 成套实战进阶（成套三 & 四）",

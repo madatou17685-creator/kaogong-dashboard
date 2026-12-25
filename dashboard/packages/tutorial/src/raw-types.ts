@@ -707,6 +707,7 @@ export interface RawVisualLabBlock extends RawBlockBase {
   type: "visual-lab";
   labKind: VisualLabKind;
   title?: string;
+  mode?: string;
 }
 
 export interface RawCalcInputBlock extends RawBlockBase {
