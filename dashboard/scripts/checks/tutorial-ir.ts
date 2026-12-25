@@ -731,6 +731,117 @@ export const irGroup: CheckGroup = {
       },
     },
     {
+      id: "IR-12F",
+      name: "科学推理「学方法」与「盲测练」零剧透、零选项括号泄底、零 alt/caption 泄密且每讲 ≥ 4 题",
+      run: async () => {
+        const manifest = loadCourseManifestIR("ketui", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 ketui IR" };
+        const bad: string[] = [];
+        const allQIds = new Map<string, string>();
+        const stemMap = new Map<string, string>();
+        const allSvgToQ = new Map<string, string>();
+        const parenSpoilerRe = /^图\s*[A-D]\s*[（(]/u;
+        const altLeakRe =
+          /(?:鞍部|山脊|山谷|陡崖|热敏电阻|串联|并联|家庭电路|平面镜|显性遗传|隐性遗传|食物网|锋面|自转|公转|浮力|压强|杠杆|滑轮|凸透镜)/u;
+        const captionLeakRe =
+          /(?:提示|注意|可知|说明|因此|故|不变|示数|短路|FN\s*=|F浮|口诀)/u;
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("ketui", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`${meta.lessonId}: 缺少 IR`);
+            continue;
+          }
+          if (lesson.practiceQuestions.length < 4) {
+            bad.push(
+              `${meta.lessonId}: 去重后盲测仅 ${lesson.practiceQuestions.length} 题 (<4)`,
+            );
+          }
+          for (const q of lesson.practiceQuestions) {
+            allQIds.set(q.id, meta.lessonId);
+            const normStem = richTextToPlain(q.stem)
+              .replace(/[\s\p{P}\p{S}]+/gu, "")
+              .toLowerCase();
+            if (normStem.length >= 16) {
+              const prev = stemMap.get(normStem);
+              if (prev) bad.push(`跨讲重题: ${prev} <-> ${meta.lessonId}:${q.id}`);
+              else stemMap.set(normStem, `${meta.lessonId}:${q.id}`);
+            }
+            if (q.stemMedia?.src) {
+              allSvgToQ.set(q.stemMedia.src, `${meta.lessonId}:${q.id}`);
+            }
+            for (const opt of q.options) {
+              const optText = richTextToPlain(opt.text).trim();
+              if (parenSpoilerRe.test(optText)) {
+                bad.push(`${meta.lessonId}#${q.id}.${opt.key}: 选项括号泄底 "${optText}"`);
+              }
+            }
+            const alt = q.stemMedia?.alt ?? "";
+            if (altLeakRe.test(alt)) {
+              const m = alt.match(altLeakRe)?.[0];
+              bad.push(`${meta.lessonId}#${q.id}: alt 泄密 "${m}"`);
+            }
+            const cap =
+              q.stemMedia?.caption !== undefined
+                ? richTextToPlain(q.stemMedia.caption)
+                : "";
+            if (captionLeakRe.test(cap)) {
+              const m = cap.match(captionLeakRe)?.[0];
+              bad.push(`${meta.lessonId}#${q.id}: caption 含提示词 "${m}"`);
+            }
+          }
+        }
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("ketui", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) continue;
+          const localIds = new Set(lesson.practiceQuestions.map((q) => q.id));
+          const localStems = new Set(
+            lesson.practiceQuestions.map((q) =>
+              richTextToPlain(q.stem)
+                .replace(/[\s\p{P}\p{S}]+/gu, "")
+                .toLowerCase(),
+            ),
+          );
+          for (const b of lesson.teachBlocks) {
+            if (b.type === "worked-example") {
+              if (localIds.has(b.sourceQuestionId)) {
+                bad.push(
+                  `${meta.lessonId}: worked-example ${b.sourceQuestionId} 剧透同讲盲测题`,
+                );
+              } else if (allQIds.has(b.sourceQuestionId)) {
+                bad.push(
+                  `${meta.lessonId}: worked-example ${b.sourceQuestionId} 跨讲剧透 ${allQIds.get(b.sourceQuestionId)}`,
+                );
+              }
+              const weStem = richTextToPlain(b.question.stem)
+                .replace(/[\s\p{P}\p{S}]+/gu, "")
+                .toLowerCase();
+              if (weStem.length >= 16 && localStems.has(weStem)) {
+                bad.push(
+                  `${meta.lessonId}: worked-example 题干与同讲盲测题重合 (${b.sourceQuestionId})`,
+                );
+              }
+              const weSrc = b.question.stemMedia?.src;
+              if (weSrc && allSvgToQ.has(weSrc)) {
+                bad.push(
+                  `${meta.lessonId}: worked-example SVG 与盲测题重合 (${allSvgToQ.get(weSrc)})`,
+                );
+              }
+            }
+          }
+        }
+
+        return {
+          ok: bad.length === 0,
+          detail:
+            bad.length === 0
+              ? `全部 ${manifest.lessons.length} 讲 0 母题/SVG 剧透、0 选项括号泄底、0 alt/caption 泄密且每讲 ≥ 4 题`
+              : bad.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
       id: "IR-13",
       name: "全部 7 门行测课（含 panduan 与 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
       run: async () => {

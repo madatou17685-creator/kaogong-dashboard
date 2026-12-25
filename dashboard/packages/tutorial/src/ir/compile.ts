@@ -4,6 +4,7 @@ export const DEDUPE_WORKED_EXAMPLE_COURSES: ReadonlySet<string> = new Set([
   "yanyu",
   "panduan",
   "shuliang",
+  "ketui",
 ]);
 
 import { richTextToPlain } from "../interactive-blocks.ts";
@@ -48,6 +49,7 @@ import {
   injectTuxingM3TeachBlocks,
 } from "./tuxing-m3-enrichments.ts";
 import {
+  appendKetuiExtraQuestions,
   deriveKetuiHintTerms,
   injectKetuiTeachBlocks,
   resolveKetuiRecognitionCategoryKey,
@@ -1342,7 +1344,9 @@ export function compileLessonIR(
             ? appendTuxingExtraQuestions(page.id, practiceQuestions)
             : courseKey === "shutui"
               ? appendShutuiExtraQuestions(page.id, practiceQuestions)
-              : practiceQuestions;
+              : courseKey === "ketui"
+                ? appendKetuiExtraQuestions(page.id, keypoints, practiceQuestions)
+                : practiceQuestions;
 
   const withSynthesized = injectSynthesizedWorkedExamples(
     courseKey,

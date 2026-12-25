@@ -245,7 +245,11 @@ export function RecognitionDrillCard({
             media={
               answered
                 ? question.stemMedia
-                : { ...question.stemMedia, caption: undefined }
+                : {
+                    ...question.stemMedia,
+                    alt: `${indexLabel} 题干图（点击放大查看）`,
+                    caption: undefined,
+                  }
             }
             tutorialKey={question.courseKey}
             zoomable={Boolean(question.stemMedia)}
@@ -287,7 +291,11 @@ export function RecognitionDrillCard({
             media={
               answered
                 ? question.stemMedia
-                : { ...question.stemMedia, caption: undefined }
+                : {
+                    ...question.stemMedia,
+                    alt: `${indexLabel} 题干图（点击放大查看）`,
+                    caption: undefined,
+                  }
             }
             tutorialKey={question.courseKey}
             zoomable={Boolean(question.stemMedia)}

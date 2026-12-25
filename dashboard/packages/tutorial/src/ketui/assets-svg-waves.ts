@@ -4,7 +4,7 @@ import { createSvgAsset } from "./helpers.ts";
 export const FIG_2023_Q6_REFRACT = createSvgAsset(
   "fig-2023-q6-refract",
   "竖直线 M1M2 与水平线 N1N2 正交于 O，三条光线 OA、OB、OC 分布在不同象限",
-  "反射角等于入射角且居法线两侧，先找关于同一条轴对称且与轴夹角相等的两条光线定法线",
+  "正交轴 M1M2、N1N2 与三条光线 OA、OB、OC",
   "0 0 340 230",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -30,8 +30,8 @@ export const FIG_2023_Q6_REFRACT = createSvgAsset(
 /** 2022 县级 Q2：镜前圆球与视角位置 */
 export const FIG_2022_Q2_MIRROR_BALL = createSvgAsset(
   "fig-2022-q2-mirror-ball",
-  "上方为观察到的圆球与镜中虚像位置关系，下方 A B C D 为四张俯视平面图显示镜面、球与人的视角",
-  "上方实心大圆为近处圆球，右上方虚线小圆为镜中更远的虚像；对比 A B C D 视角方向下的左右与远近",
+  "上方为观察到的圆球与镜中虚像位置关系，下方 A B C D 为四张俯视平面图",
+  "上方为观察画面；下方为候选俯视图 A/B/C/D",
   "0 0 540 270",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -86,8 +86,8 @@ export const FIG_2022_Q2_MIRROR_BALL = createSvgAsset(
 /** 2022 乡镇 Q4：卡片面向平面镜成像 */
 export const FIG_2022_T4_CARD = createSvgAsset(
   "fig-2022-t4-card",
-  "骑行人物图标卡片正面向平面镜，及其 A B C D 四个镜像候选图",
-  "平面镜成像特点：正立、等大、左右（前后朝向）对称反转",
+  "骑行人物图标卡片面向竖直镜面，下方为 A B C D 四个候选图标",
+  "上方为原卡片；下方为候选图 A/B/C/D",
   "0 0 520 140",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -139,8 +139,8 @@ export const FIG_2022_T4_CARD = createSvgAsset(
 /** 2020 县级 Q3：装有冰块的杯子杯壁温度变化曲线 */
 export const FIG_2020_Q3_ICECUP = createSvgAsset(
   "fig-2020-q3-icecup",
-  "从冰箱拿出装有冰块的杯子，杯壁温度随时间变化的 A B C D 四条候选曲线",
-  "冰块在 0℃ 熔化过程中持续吸热且冰水混合物温度保持 0℃ 不变，全部熔化后水温继续升高至室温",
+  "杯壁温度随时间变化的 A B C D 四条候选曲线",
+  "候选温度—时间曲线 A/B/C/D",
   "0 0 500 220",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -180,8 +180,8 @@ export const FIG_2020_Q3_ICECUP = createSvgAsset(
 /** 2022 县级 Q10：固态物质熔化温度-时间图像 */
 export const FIG_2022_Q10_MELT = createSvgAsset(
   "fig-2022-q10-melt",
-  "固态物质加热过程中温度随时间变化的图像：先从零下升温至0℃水平恒温，再升温至80℃",
-  "晶体熔化段存在水平平台（不断吸热但温度保持熔点不变）",
+  "固态物质加热过程中温度随时间变化的折线图（含 0℃ 水平段与 80℃ 终点）",
+  "温度—时间变化折线图",
   "0 0 360 210",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -201,8 +201,8 @@ export const FIG_2022_Q10_MELT = createSvgAsset(
 /** 2026 Q68：电热毯 3 档位电路图 */
 export const FIG_2026_Q68_BLANKET = createSvgAsset(
   "fig-2026-q68-blanket",
-  "某款电热毯 3 档位（0档关机、1档低功率、2档高功率）的 A B C D 四个候选电路图",
-  "判断开关打到不同触点时「发热元件」是否始终通电以及总电阻 R 大小（P = U²/R）",
+  "电热毯三档位控制电路的 A B C D 四个候选连接方案",
+  "候选电路图 A/B/C/D",
   "0 0 540 310",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -292,8 +292,8 @@ export const FIG_2026_Q68_BLANKET = createSvgAsset(
 /** 2025 Q69：热敏电阻 R1 并联 R2 与灯泡 */
 export const FIG_2025_Q69_THERMISTOR = createSvgAsset(
   "fig-2025-q69-thermistor",
-  "热敏电阻 R1 与电流表 A 串联后和 R2 并联，再整体与灯泡及开关 S 串联",
-  "R1 温度升高导致阻值减小，先推 R并、再推 R总 与干路电流、最后推并联支路分压",
+  "含电源、灯泡、电阻 R1、R2、电流表 A 与开关 S 的电路连接示意图",
+  "电路元件连接示意图（R1 随温度升高阻值减小）",
   "0 0 360 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -325,8 +325,8 @@ export const FIG_2025_Q69_THERMISTOR = createSvgAsset(
 /** 2024 Q69：汽车灯光关闭提醒系统 */
 export const FIG_2024_Q69_CARLIGHT = createSvgAsset(
   "fig-2024-q69-carlight",
-  "汽车熄火后开关 S1 闭合、灯光状态控制 S2 通断的 A B C D 四个提醒系统候选电路图",
-  "需求：S1闭合且S2断开时灯亮+蜂鸣；S1闭合且S2闭合时灯灭+蜂鸣停（提示：考虑局部短路支路）",
+  "含提示灯、蜂鸣器、开关 S1 与 S2 的 A B C D 四个候选电路图",
+  "候选电路图 A/B/C/D",
   "0 0 540 310",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -376,8 +376,8 @@ export const FIG_2024_Q69_CARLIGHT = createSvgAsset(
 /** 2023 县级 Q3：电热水器双开关电路图 */
 export const FIG_2023_Q3_HEATER = createSvgAsset(
   "fig-2023-q3-heater",
-  "电热水器两开关控制电热丝加热与指示灯亮灭的 A B C D 四个候选电路图",
-  "两开关闭合时电热丝与指示灯均工作；断开一个开关后电热丝断电、指示灯仍亮",
+  "含灯、电热丝、开关 S1 与 S2 的 A B C D 四个候选电路图",
+  "候选电路图 A/B/C/D",
   "0 0 540 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10" fill="#141413">`,
@@ -424,8 +424,8 @@ export const FIG_2023_Q3_HEATER = createSvgAsset(
 /** 2022 县级 Q3：家庭电路图甲乙丙 */
 export const FIG_2022_Q3_HOME = createSvgAsset(
   "fig-2022-q3-home",
-  "家庭电路部分示意图：火线、零线、地线接入甲，乙和丙串联接入火线与零线之间",
-  "注意甲同时连接火线、零线与地线；乙紧靠火线侧，丙紧靠零线侧",
+  "三条横向导线（火线、零线、地线）与方框甲、乙、丙的连接示意图",
+  "三条导线与方框甲、乙、丙连接示意图",
   "0 0 380 180",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -452,8 +452,8 @@ export const FIG_2022_Q3_HOME = createSvgAsset(
 /** 2021 县级 Q5：坐位体前屈测试仪电路 */
 export const FIG_2021_Q5_SITREACH = createSvgAsset(
   "fig-2021-q5-sitreach",
-  "坐位体前屈滑块右移时变阻器滑片右移，下方为 A B C D 四个仪表电路候选方案",
-  "要求滑片向右移时电表示数变大；注意电压表相当于断路，并联跨接电源两端时示数不变",
+  "含电表（A 或 V）、定值电阻与变阻器的 A B C D 四个候选电路图",
+  "候选电路图 A/B/C/D",
   "0 0 540 165",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -502,8 +502,8 @@ export const FIG_2021_Q5_SITREACH = createSvgAsset(
 /** 2019 县级 Q2：办公室四盏灯并联电路 */
 export const FIG_2019_Q2_LAMPS = createSvgAsset(
   "fig-2019-q2-lamps",
-  "办公室四盏型号相同的灯与对应四个开关并联在恒压电源两端",
-  "并联支路电压都等于电源电压且互不影响，打开支路越多干路电流越大",
+  "电源两端接入四条各含一个开关与一盏灯的支路示意图",
+  "四盏灯与对应开关电路连接示意图",
   "0 0 320 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,

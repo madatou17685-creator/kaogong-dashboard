@@ -6,6 +6,7 @@ import type {
   RawStepDrillBlock,
 } from "../raw-types.ts";
 import type {
+  PracticeQuestionIR,
   TeachBlockIR,
   TeachCalloutBlockIR,
   TeachDiagramBlockIR,
@@ -1097,5 +1098,133 @@ export function injectKetuiTeachBlocks(
     else out.push(makeStepDrill(lessonId, sdSpec));
   }
 
+  return out;
+}
+
+interface KetuiExtraSpec {
+  id: string;
+  lessonId: string;
+  methodHintTitle: string;
+  recognitionCategoryKey: string;
+  stem: string;
+  options: Array<{ key: "A" | "B" | "C" | "D"; text: string; note: string }>;
+  answer: "A" | "B" | "C" | "D";
+  analysis: string[];
+}
+
+const KETUI_EXTRA_SPECS: readonly KetuiExtraSpec[] = [
+  // ketui-c1-p1: 去重后剩 B, A, A (3 题) → 补 2 道原创微测（答案 C、D），形成 5 题均衡 A,A,B,C,D
+  {
+    id: "ketui-c1-p1-d01",
+    lessonId: "ketui-c1-p1",
+    methodHintTitle: "定性反比与极值代入 · 陌生情境快速排除",
+    recognitionCategoryKey: "kt-force-newton",
+    stem: "某工程团队在设计山区盘山公路时，发现坡道越陡，车辆匀速上坡所需牵引力越大。若忽略阻力，利用极值法令坡道倾角 θ 趋近于 0°（水平路面）与 90°（竖直壁面），可知沿坡向下的重力分力 G∥ 与 θ 的关系是（ ）。",
+    options: [
+      { key: "A", text: "θ 越大，G∥ 越小", note: "θ=0° 时水平面重力沿路面分力为 0，θ=90° 时等于全部重力 G，因此应随 θ 增大而增大而非减小。" },
+      { key: "B", text: "θ 变化时，G∥ 始终等于物重 G", note: "只有在竖直方向（θ=90°）才等于 G，水平放置时 G∥=0。" },
+      { key: "C", text: "θ 越大，G∥ 越大且趋近于 G", note: "正确。G∥ = mg sinθ，令 θ=0° 得 0，令 θ=90° 得 G，故 θ 增大时 G∥ 单调增大并趋近于 G。" },
+      { key: "D", text: "θ 增大时，G∥ 先增大后减小", note: "在 0°~90° 区间内 sinθ 单调递增，不存在先增后减。" },
+    ],
+    answer: "C",
+    analysis: [
+      "第一步定模型：斜面重力分力公式 G∥ = mg sinθ（无需死算三角值）。",
+      "第二步极值代入：θ=0°（平放）⇒ G∥=0；θ=90°（竖直）⇒ G∥=G。直接锁定 C。",
+    ],
+  },
+  {
+    id: "ketui-c1-p1-d02",
+    lessonId: "ketui-c1-p1",
+    methodHintTitle: "控制变量与对照思想 · 科推排除法",
+    recognitionCategoryKey: "kt-chem-concept",
+    stem: "某实验小组想探究「温度是否会影响食盐在水中的溶解速率」。按控制变量原则设计对照实验时，下列说法最合理的是（ ）。",
+    options: [
+      { key: "A", text: "一杯热水加粗盐并搅拌，另一杯冷水加细盐不搅拌", note: "同时改变了温度、颗粒大小和搅拌三个变量，无法归因。" },
+      { key: "B", text: "两杯水温相同，一杯加 5g 细盐，另一杯加 10g 细盐", note: "未改变自变量「温度」，反而改变了溶质质量。" },
+      { key: "C", text: "一杯 100mL 热水加 5g 细盐，另一杯 50mL 冷水加 5g 细盐", note: "同时改变了温度和溶剂体积两个变量，不符合单一变量原则。" },
+      { key: "D", text: "两杯均为 100mL 水且均不搅拌，分别在 20℃ 和 60℃ 下各加 5g 同规格食盐", note: "正确。仅「温度」为唯一变量，溶剂体积、溶质质量与颗粒规格及搅拌条件全部保持一致。" },
+    ],
+    answer: "D",
+    analysis: [
+      "对照实验铁律：想探究哪个因素，就只改变那个因素，其余条件（水量、盐量、颗粒大小、搅拌状态）必须完全一致。",
+      "逐项排错：A、C 均改变多个变量，B 根本没改温度，仅 D 严格满足单一变量控制。",
+    ],
+  },
+  // ketui-c3-p1: 去重后剩 B, D, B (3 题) → 补 2 道原创微测（答案 A、C），形成 5 题均衡 A,B,B,C,D
+  {
+    id: "ketui-c3-p1-d01",
+    lessonId: "ketui-c3-p1",
+    methodHintTitle: "凸透镜成像分界点 · 物距变化速判",
+    recognitionCategoryKey: "kt-optics-waves",
+    stem: "某同学用焦距为 f 的凸透镜做实验，将一支点燃的蜡烛从距离透镜 3f 处缓缓移近至 1.5f 处。在此过程中，光屏上所成的实像变化规律是（ ）。",
+    options: [
+      { key: "A", text: "像始终是倒立的，且逐渐变大、远离透镜", note: "正确。物距 u 从 3f 减小到 1.5f 均大于 f，成倒立实像；遵循「物近像远像变大」，像逐步变大并向远离透镜方向移动。" },
+      { key: "B", text: "像始终是正立的，且逐渐变小", note: "凸透镜仅在物距 u < f 时才成正立放大虚像；u > f 一律成倒立实像。" },
+      { key: "C", text: "像先变小后变大，且一直靠近透镜", note: "u > f 时物距单调减小，像距与像高应单调增大，不存在先变小再变大。" },
+      { key: "D", text: "像的大小保持不变，仅亮度减弱", note: "仅在平面镜成像时物像等大，凸透镜成像大小随物距变化。" },
+    ],
+    answer: "A",
+    analysis: [
+      "记住凸透镜实像口诀：「一倍焦距分虚实（u>f 成倒立实像），物近像远像变大」。",
+      "蜡烛从 3f 移向 1.5f（始终 u>f），故实像始终倒立、像距变大、像高变大，选 A。",
+    ],
+  },
+  {
+    id: "ketui-c3-p1-d02",
+    lessonId: "ketui-c3-p1",
+    methodHintTitle: "光的折射与视深变浅 · 生活现象归类",
+    recognitionCategoryKey: "kt-optics-waves",
+    stem: "渔民站在清澈的岸边用鱼叉叉鱼时，往往需要瞄准看到「鱼」的位置略下方才能命中，其光学原理与下列哪一现象相同（ ）。",
+    options: [
+      { key: "A", text: "平静湖面映出岸边柳树的倒影", note: "水中倒影属于光的反射（平面镜成像）。" },
+      { key: "B", text: "阳光穿过茂密树叶在地面形成圆形光斑", note: "树荫下的圆形光斑是小孔成像，属于光的直线传播。" },
+      { key: "C", text: "插入装水玻璃杯中的铅笔在水面处看起来「折断」", note: "正确。鱼看起来变浅与铅笔水面处「折断」，都是光从水斜射入空气时发生折射造成的虚像偏移。" },
+      { key: "D", text: "晴朗午后路灯杆在地面拉出的清晰影子", note: "影子形成属于光的直线传播。" },
+    ],
+    answer: "C",
+    analysis: [
+      "光从水中斜射入空气时，折射角大于入射角，人眼逆着折射光线看过去，会觉得物体位置偏高（视浅）。",
+      "A 为光的反射，B、D 为光的直线传播，只有 C（水中铅笔弯折）同属光的折射。",
+    ],
+  },
+];
+
+export function appendKetuiExtraQuestions(
+  lessonId: string,
+  keypoints: string[],
+  existing: readonly PracticeQuestionIR[],
+): PracticeQuestionIR[] {
+  const extras = KETUI_EXTRA_SPECS.filter((s) => s.lessonId === lessonId);
+  if (extras.length === 0) return [...existing];
+  const seen = new Set(existing.map((q) => q.id));
+  const out = [...existing];
+  for (const spec of extras) {
+    if (seen.has(spec.id)) continue;
+    out.push({
+      id: spec.id,
+      courseKey: "ketui",
+      lessonId: spec.lessonId,
+      kind: "choice",
+      methodHintTitle: spec.methodHintTitle,
+      sourceLabel: "教研方法微测",
+      sourceTier: "handout-drill",
+      isRealQuestion: false,
+      isFiveOption: false,
+      sourcePageNumbers: [],
+      keypoints,
+      stem: spec.stem,
+      options: spec.options.map((o) => ({
+        key: o.key,
+        text: o.text,
+        note: o.note,
+        noteTone: o.key === spec.answer ? "positive" : "negative",
+      })),
+      answer: spec.answer,
+      analysis: spec.analysis.map((line) => [{ text: line }]),
+      hintTerms: deriveKetuiHintTerms(spec.stem),
+      recognitionCategoryKey: spec.recognitionCategoryKey,
+    });
+    seen.add(spec.id);
+  }
   return out;
 }

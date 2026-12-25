@@ -4,7 +4,7 @@ import { createSvgAsset } from "./helpers.ts";
 export const FIG_2024_Q66_CANDLE = createSvgAsset(
   "fig-2024-q66-candle",
   "将冷碟子放在蜡烛火焰上方收集底部黑色碳黑的传统制墨实验示意图",
-  "冷碟子阻挡氧气进入并降低温度，导致石蜡不完全燃烧生成炭黑",
+  "蜡烛火焰上方放置冷碟子示意图",
   "0 0 260 180",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -23,8 +23,8 @@ export const FIG_2024_Q66_CANDLE = createSvgAsset(
 /** 2023 县级 Q2：甲酸制氢微观示意图 */
 export const FIG_2023_Q2_HCOOH = createSvgAsset(
   "fig-2023-q2-hcooh",
-  "甲酸 HCOOH 在一定条件下分解为二氧化碳与氢气的分子微观变化示意图",
-  "反应前 1 个甲酸分子（1C+2O+2H），反应后生成 1 个二氧化碳分子和 1 个氢气分子",
+  "一种分子在特定条件下分解为两种新分子的微观粒子示意图",
+  "反应前后分子模型示意图",
   "0 0 440 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -57,7 +57,7 @@ export const FIG_2023_Q2_HCOOH = createSvgAsset(
 export const FIG_2020_Q7_FIRE = createSvgAsset(
   "fig-2020-q7-fire",
   "着火点为 t 的可燃物在不同温度与氧气含量坐标点上的分布图",
-  "燃烧三要素：可燃物、温度达到着火点及以上、与氧气接触；低于着火点的 ③ 无法燃烧",
+  "横轴温度、纵轴氧气含量坐标点分布图",
   "0 0 340 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -82,8 +82,8 @@ export const FIG_2020_Q7_FIRE = createSvgAsset(
 /** 2019 县级 Q6：高低蜡烛通入二氧化碳 */
 export const FIG_2019_Q6_CANDLES = createSvgAsset(
   "fig-2019-q6-candles",
-  "一高一矮两只点燃蜡烛置于顶端开口圆筒内，从侧壁上方缓慢注入二氧化碳气体",
-  "二氧化碳不助燃、不可燃且密度大于空气，会下沉堆积在圆筒底部",
+  "一高一矮两支点燃蜡烛置于顶端开口圆筒内，从侧壁上方注入气体",
+  "圆筒内高低两支蜡烛与侧壁注气口示意图",
   "0 0 320 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -104,8 +104,8 @@ export const FIG_2019_Q6_CANDLES = createSvgAsset(
 /** 2026 Q70：海洋生态系统食物网 */
 export const FIG_2026_Q70_FOODWEB = createSvgAsset(
   "fig-2026-q70-foodweb",
-  "海洋生态系统中藻类、磷虾、鳕鱼、其他小型动物、企鹅、鱿鱼和海豹之间的捕食关系食物网",
-  "数食物链从生产者「藻类」出发沿箭头追至最高营养级「海豹」，共有 7 条食物链",
+  "藻类、磷虾、鳕鱼、其他小型动物、企鹅、鱿鱼和海豹之间的箭头连线示意图",
+  "海洋生物箭头连线示意图",
   "0 0 420 260",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -137,8 +137,8 @@ export const FIG_2026_Q70_FOODWEB = createSvgAsset(
 /** 2023 县级 Q9：森林生态系统食物网 */
 export const FIG_2023_Q9_FOODWEB = createSvgAsset(
   "fig-2023-q9-foodweb",
-  "某森林生态系统食物网示意图：甲指向乙、丁、戊，乙指向丙、己，丙指向己，丁指向戊，戊指向己",
-  "找既存在捕食（直接箭头相连）又存在共同食物来源（竞争）的两个物种",
+  "甲、乙、丙、丁、戊、己六个节点间的有向箭头示意图",
+  "节点甲至己有向箭头示意图",
   "0 0 360 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -165,8 +165,8 @@ export const FIG_2023_Q9_FOODWEB = createSvgAsset(
 /** 2021 县级 Q2：生物种群种间关系曲线 */
 export const FIG_2021_Q2_SPECIES = createSvgAsset(
   "fig-2021-q2-species",
-  "甲、乙、丙三张两种生物种群数量 n 随时间 t 变化曲线图",
-  "同升同降为互利共生，交替消长（先增者先减、不同步）为捕食，此消彼长至一方淘汰为竞争",
+  "甲、乙、丙三张两条种群数量 n 随时间 t 变化的曲线图",
+  "甲、乙、丙三组 n-t 曲线图",
   "0 0 460 155",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -199,8 +199,8 @@ export const FIG_2021_Q2_SPECIES = createSvgAsset(
 /** 2021 县级 Q6：X 染色体显性遗传图谱 */
 export const FIG_2021_Q6_PEDIGREE = createSvgAsset(
   "fig-2021-q6-pedigree",
-  "X染色体显性遗传病的 A B C D 四个候选系谱图",
-  "X显性遗传规则：男患者的母亲与女儿必患病；正常男性的女儿不会从父亲获得致病基因",
+  "标有男女图例的 A B C D 四个两代家系候选图",
+  "候选两代家系图 A/B/C/D",
   "0 0 500 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -248,8 +248,8 @@ export const FIG_2021_Q6_PEDIGREE = createSvgAsset(
 /** 2024 Q67：某地等高线地形图 */
 export const FIG_2024_Q67_CONTOUR = createSvgAsset(
   "fig-2024-q67-contour",
-  "某地等高线地形图（单位：米），标有 A（鞍部）、B（山脊）、C（山谷）、D（陡崖）四个点位",
-  "口诀「凸低为脊、凸高为谷」；示坡线/锯齿重合处为陡崖；两山顶之间相对平坦处为鞍部",
+  "某地闭合曲线地形图（单位：米），标有 A、B、C、D 四个点位",
+  "某地等值线地形图（单位：米）与点位 A、B、C、D",
   "0 0 420 220",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -276,8 +276,8 @@ export const FIG_2024_Q67_CONTOUR = createSvgAsset(
 /** 2021 乡镇 Q3：夏至日地球纬线示意图 */
 export const FIG_2021_T3_SOLSTICE = createSvgAsset(
   "fig-2021-t3-solstice",
-  "地球纬线与甲（北极圈）、乙（北回归线附近）、丙（赤道南侧）、丁（南半球）四点位置示意图",
-  "每年夏至太阳直射北回归线，北半球纬度越高白昼越长，北极圈及其以北出现极昼",
+  "地球五条主要纬线与甲、乙、丙、丁四点位置示意图",
+  "主要纬线与甲、乙、丙、丁四点位置示意图",
   "0 0 340 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -300,8 +300,8 @@ export const FIG_2021_T3_SOLSTICE = createSvgAsset(
 /** 2023 县级 Q10：北极上空俯视自转与北极星 */
 export const FIG_2023_Q10_POLARIS = createSvgAsset(
   "fig-2023-q10-polaris",
-  "地球自转与太阳光照示意图：地轴正上方有恒星，站在赤道上观察天穹星星运动",
-  "地轴正上方恒星始终位于地轴延长线上，不随地球自转改变相对方位；四周星辰随地球自西向东（逆时针）旋转而呈现相对运动",
+  "球体昼夜分区、倾斜虚轴、上方星体与右侧平行光束示意图",
+  "昼夜分区、地轴与平行光束示意图",
   "0 0 320 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -324,8 +324,8 @@ export const FIG_2023_Q10_POLARIS = createSvgAsset(
 /** 2026 Q69：锋面雨形成原理示意图 */
 export const FIG_2026_Q69_FRONT = createSvgAsset(
   "fig-2026-q69-front",
-  "锋面雨形成原理的 A B C D 四个冷暖空气交汇降雨示意图",
-  "暖空气密度小在上方、冷空气密度大在下方；降雨发生在冷暖空气交汇的锋面附近",
+  "A B C D 四个冷暖气流交汇与降雨云带候选剖面图",
+  "候选气流交汇剖面图 A/B/C/D",
   "0 0 540 280",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -375,8 +375,8 @@ export const FIG_2026_Q69_FRONT = createSvgAsset(
 /** 2025 Q68：海陆风热力环流图1与图2 */
 export const FIG_2025_Q68_BREEZE = createSvgAsset(
   "fig-2025-q68-breeze",
-  "海陆风示意图：图1高空等压面向海倾斜（海风），图2高空等压面向陆倾斜（陆风）",
-  "近地面气流由高压（低温）吹向低压（高温）；海水比热容大于陆地，升温慢、降温也慢",
+  "图 1 与图 2 展示陆地、海洋上方等压面倾斜与环流箭头",
+  "图 1 与图 2 陆地与海洋气流环流示意图",
   "0 0 420 150",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -404,8 +404,8 @@ export const FIG_2025_Q68_BREEZE = createSvgAsset(
 /** 2020 县级 Q2：北半球甲地等压线风向 */
 export const FIG_2020_Q2_WIND = createSvgAsset(
   "fig-2020-q2-wind",
-  "北半球甲地等压线分布（外侧1008hPa、中1004hPa、内侧1000hPa）及 A B C D 四个风向箭头",
-  "水平气压梯度力垂直等压线由高压指向低压，受北半球地转偏向力影响向右偏转",
+  "外侧 1008hPa、中间 1004hPa、内侧 1000hPa 的闭合曲线及甲处 A B C D 四个方向箭头",
+  "闭合等压线与甲处候选箭头 A/B/C/D",
   "0 0 540 165",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -462,7 +462,7 @@ export const FIG_2020_Q2_WIND = createSvgAsset(
 export const FIG_2022_Q6_EVAP = createSvgAsset(
   "fig-2022-q6-evap",
   "某地森林蒸散、草地蒸散与湖泊蒸发向上箭头示意图",
-  "蒸散包括地面水分蒸发与植物叶片气孔蒸腾，受温度、光照与空气湿度共同调控",
+  "森林、草地与湖泊向上水汽箭头示意图",
   "0 0 380 170",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,

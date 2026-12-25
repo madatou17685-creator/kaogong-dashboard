@@ -4,7 +4,7 @@ import { createSvgAsset } from "./helpers.ts";
 export const FIG_2020_Q9_ST_VT = createSvgAsset(
   "fig-2020-q9-st-vt",
   "公交车位移 s 随时间 t 变化折线图（O-A水平、A-B陡直线、B-C缓直线、C-D水平），以及 A B C D 四个速度 v 随时间 t 变化候选图像",
-  "上方为已知 s-t 图像（A-B 与 B-C 均为倾斜直线，且 A-B 比 B-C 更陡）；下方为选项 A/B/C/D 的 v-t 图像",
+  "上方为已知 s-t 折线图；下方为候选图像 A/B/C/D",
   "0 0 540 320",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -53,7 +53,7 @@ export const FIG_2020_Q9_ST_VT = createSvgAsset(
 export const FIG_2021_Q10_VT = createSvgAsset(
   "fig-2021-q10-vt",
   "汽车速度 V 随时间 T 变化的折线图：0到2分钟匀加速到 V1，2到4分钟匀减速到0，4到6分钟反向匀加速到 V2",
-  "注意坐标轴物理量：纵轴为速度 V，横轴为时间 T(min)，面积表示位移",
+  "纵轴为速度 V，横轴为时间 T(min)",
   "0 0 360 220",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -116,7 +116,7 @@ export const FIG_2022_Q7_CARS = createSvgAsset(
 export const FIG_2023_Q5_VT = createSvgAsset(
   "fig-2023-q5-vt",
   "物体做直线运动时速度 v 与时间 t 关系的折线图",
-  "0 到 t2 速度为正，t2 时刻速度过零反向，t2 到 t4 速度为负",
+  "速度 v—时间 t 折线图",
   "0 0 360 220",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -142,7 +142,7 @@ export const FIG_2023_Q5_VT = createSvgAsset(
 export const FIG_2026_Q66_CHESS = createSvgAsset(
   "fig-2026-q66-chess",
   "多颗棋子叠放在一起，其中倒数第二颗被水平击打向左飞出",
-  "飞出的棋子脱离桌面后仅受重力，上方棋子失去支撑后仅受重力",
+  "棋子叠放及横向击打示意图",
   "0 0 360 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -166,7 +166,7 @@ export const FIG_2026_Q66_CHESS = createSvgAsset(
 export const FIG_2025_Q67_BLOCKS = createSvgAsset(
   "fig-2025-q67-blocks",
   "夹物器匀速夹起三块表面粗糙木块 M1、M2、M3 的示意图",
-  "注意木块间相互接触面与外侧夹板接触面的静摩擦力方向",
+  "夹物器与三块木块 M1、M2、M3 示意图",
   "0 0 320 210",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -188,7 +188,7 @@ export const FIG_2025_Q67_BLOCKS = createSvgAsset(
 export const FIG_2021_Q1_SLOPE = createSvgAsset(
   "fig-2021-q1-slope",
   "物体 A 在水平向左的力 F 作用下静止在斜面体 B 的光滑斜面上，B 静止于水平地面",
-  "斜面完全光滑（A 与 B 之间无摩擦力），对 A、B 整体与隔离分别受力分析",
+  "物体 A、斜面体 B 与水平力 F 示意图",
   "0 0 360 180",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -209,7 +209,7 @@ export const FIG_2021_Q1_SLOPE = createSvgAsset(
 export const FIG_2022_Q9_MAGNETS = createSvgAsset(
   "fig-2022-q9-magnets",
   "两颗互相吸引的磁力球 M1 和 M2 分别用细绳系在上下两个水平面上保持静止",
-  "分别隔离 M1 和 M2 列平衡方程，再利用牛顿第三定律消去相互吸引力",
+  "磁力球 M1、M2 细绳悬挂示意图",
   "0 0 340 200",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -236,7 +236,7 @@ export const FIG_2022_Q9_MAGNETS = createSvgAsset(
 export const FIG_2022_T3_STACK = createSvgAsset(
   "fig-2022-t3-stack",
   "木块甲叠放在木块乙上方静置于水平地面，向右拉乙但两者仍保持静止",
-  "对甲隔离分析静摩擦力，再对甲乙整体分析地面摩擦力",
+  "叠放木块甲、乙与水平拉力示意图",
   "0 0 340 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -257,7 +257,7 @@ export const FIG_2022_T3_STACK = createSvgAsset(
 export const FIG_2022_T7_BOARD = createSvgAsset(
   "fig-2022-t7-board",
   "物体 A 静止在斜木板上表面，木板左端由下方物体 B 支撑，右端落地",
-  "B 向左移动后木板倾角变小但 A 仍保持静止，整体判定木板对 A 的总作用力",
+  "物体 A、斜木板与支撑物 B 示意图",
   "0 0 360 170",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -276,7 +276,7 @@ export const FIG_2022_T7_BOARD = createSvgAsset(
 export const FIG_2026_Q67_COPPER = createSvgAsset(
   "fig-2026-q67-copper",
   "容器底部放实心铜方块并缓慢注水至装满，以及 A B C D 四个方块对底部压力 P 随水深 h 变化图像",
-  "注意横轴是水深 h，铜块浸没前 V排 线性增加、浸没后 V排 不变，支撑力 FN = G - F浮",
+  "上方为容器注水示意图；下方为候选曲线 A/B/C/D",
   "0 0 540 240",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -323,7 +323,7 @@ export const FIG_2026_Q67_COPPER = createSvgAsset(
 export const FIG_2019_Q1_SYRINGE = createSvgAsset(
   "fig-2019-q1-syringe",
   "封闭针筒孔后向外抽拉活塞推杆，筒内放有充气密封小气球",
-  "向外抽拉推杆使针筒内部密闭气体体积增大、压强减小",
+  "针筒与筒内密封小气球示意图",
   "0 0 380 140",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -345,8 +345,8 @@ export const FIG_2019_Q1_SYRINGE = createSvgAsset(
 /** 2020 县级 Q6：甲乙丙丁浮力组合 */
 export const FIG_2020_Q6_BUOYANCY = createSvgAsset(
   "fig-2020-q6-buoyancy",
-  "液面下乙丙漂浮且上表面与液面平齐，甲叠在乙上，丙与浸没球体丁用细绳相连",
-  "注意甲与液体无接触；整体隔离法分析乙和（丙+丁）的受力平衡",
+  "液面下物体乙和丙上表面与液面平齐，甲叠在乙上，丙下方细绳连接浸没球体丁",
+  "容器内物体甲、乙、丙、丁相对位置示意图",
   "0 0 360 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -370,8 +370,8 @@ export const FIG_2020_Q6_BUOYANCY = createSvgAsset(
 /** 2022 县级 Q5：相同小球漂浮比较液体密度 */
 export const FIG_2022_Q5_FLOAT = createSvgAsset(
   "fig-2022-q5-float",
-  "相同小球在甲乙两相同容器中均处于漂浮静止状态且液面高度相同，甲中小球浸入体积更大",
-  "漂浮时 F浮 = G，再用 F浮 = ρ液·g·V排 反比判断液体密度",
+  "甲乙两相同容器中盛有液体且液面高度相同，相同小球在两容器内均静止且浸入深度不同",
+  "甲、乙两容器及液面内小球位置示意图",
   "0 0 360 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -396,7 +396,7 @@ export const FIG_2022_Q5_FLOAT = createSvgAsset(
 export const FIG_2023_Q4_WATERER = createSvgAsset(
   "fig-2023-q4-waterer",
   "倒置密封水瓶插在敞口水箱中的动物自动喂水装置示意图",
-  "平衡时 P大气 = P瓶内气 + ρgh，瓶口露出水面才进气补水",
+  "倒置水瓶与敞口水箱结构示意图",
   "0 0 340 210",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -417,7 +417,7 @@ export const FIG_2023_Q4_WATERER = createSvgAsset(
 export const FIG_2024_Q68_WORK = createSvgAsset(
   "fig-2024-q68-work",
   "物体 M 在推力 F 作用下运动，及对应的 F-t 图像与 v-t 图像",
-  "由 4-6s 匀速可知滑动摩擦力 f=3N；2-4s 与 6-8s 对应 v-t 梯形两腰下方面积（位移）相等",
+  "F-t 与 v-t 双图对比",
   "0 0 540 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#141413">`,
@@ -462,7 +462,7 @@ export const FIG_2024_Q68_WORK = createSvgAsset(
 export const FIG_2019_Q3_LEVERS = createSvgAsset(
   "fig-2019-q3-levers",
   "图1 拾取垃圾用的长臂钳子，图2 修剪树枝用的粗柄短刃剪刀",
-  "判断杠杆类型先找支点、动力臂与阻力臂相对长短",
+  "图1 与图2 工具结构示意图",
   "0 0 380 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -489,7 +489,7 @@ export const FIG_2019_Q3_LEVERS = createSvgAsset(
 export const FIG_2019_Q7_COLLISION = createSvgAsset(
   "fig-2019-q7-collision",
   "光滑水平面上质量较大的甲球向右运动碰撞静止的乙球",
-  "弹性正碰满足动量守恒与机械能不增；大质量撞静止小质量时甲球不会反弹",
+  "甲球与乙球水平面碰撞示意图",
   "0 0 340 130",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -509,7 +509,7 @@ export const FIG_2019_Q7_COLLISION = createSvgAsset(
 export const FIG_2019_T3_HAMMER = createSvgAsset(
   "fig-2019-t3-hammer",
   "羊角锤绕墙面支点 O 转动，利用把手 BC 将 A 处的铁钉拔出",
-  "支点为 O，阻力臂为 OA 垂直距离，动力臂最长可达 OC/OB",
+  "羊角锤与点 O、A、B、C 位置示意图",
   "0 0 340 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -532,7 +532,7 @@ export const FIG_2019_T3_HAMMER = createSvgAsset(
 export const FIG_2020_Q8_CRATES = createSvgAsset(
   "fig-2020-q8-crates",
   "第一次用水平力 F 推一箱货物，第二次用同样大小的水平力 F 拉两箱货物从 A 移动到 B",
-  "功的计算公式 W = F·s，只看力 F 与沿力方向的位移 s",
+  "两次水平移动货物示意图（A 至 B）",
   "0 0 380 150",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -561,8 +561,8 @@ export const FIG_2020_Q8_CRATES = createSvgAsset(
 /** 2021 县级 Q4：高尔夫球动能变化曲线 */
 export const FIG_2021_Q4_GOLF = createSvgAsset(
   "fig-2021-q4-golf",
-  "高尔夫球在无空气阻力下沿抛物线从地面 M 飞到 N，以及四个动能 Ek 随时间 t 变化候选图像",
-  "忽略空气阻力时机械能守恒，最高点竖直速度为 0 但水平速度仍不为 0",
+  "高尔夫球沿弧线从地面 M 飞到 N，以及四个动能 Ek 随时间 t 变化候选图像",
+  "上方为运动轨迹示意图；下方为候选曲线 A/B/C/D",
   "0 0 540 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#141413">`,
@@ -607,7 +607,7 @@ export const FIG_2021_Q4_GOLF = createSvgAsset(
 export const FIG_2022_Q8_PENDULUM = createSvgAsset(
   "fig-2022-q8-pendulum",
   "细绳悬挂的小球从 A 点自由摆动经过最低点 B 到达 C 点",
-  "忽略空气阻力时只有重力做功，细绳拉力始终垂直速度不做功",
+  "单摆 A-B-C 轨迹示意图",
   "0 0 320 190",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,
@@ -628,7 +628,7 @@ export const FIG_2022_Q8_PENDULUM = createSvgAsset(
 export const FIG_2023_T2_INCLINE = createSvgAsset(
   "fig-2023-t2-incline",
   "物体 M 在沿斜面向上的恒力 F 作用下沿粗糙斜面匀速向上移动",
-  "注意斜面对物体的支持力方向垂直斜面，重力方向竖直向下，二者不在同一直线上",
+  "物体 M 沿斜面移动示意图",
   "0 0 340 160",
   [
     `  <g font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#141413">`,

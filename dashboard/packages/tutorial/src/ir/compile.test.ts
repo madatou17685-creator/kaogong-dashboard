@@ -744,9 +744,19 @@ test("compileLessonIR: ziliaofenxi 显式 worked-example 与盲测题严格零�
     { page: mkPage("kt-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
     { courseKey: "ketui", allCourseStems: [] },
   );
-  assert.equal(ktIr.cleaning.removedWorkedExampleDuplicates, 0);
+  assert.equal(ktIr.cleaning.removedWorkedExampleDuplicates, 1);
   assert.deepEqual(
     ktIr.practiceQuestions.map((q) => q.id),
+    ["q2"],
+  );
+
+  const stIr = compileLessonIR(
+    { page: mkPage("st-dedup-demo"), order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "shutui", allCourseStems: [] },
+  );
+  assert.equal(stIr.cleaning.removedWorkedExampleDuplicates, 0);
+  assert.deepEqual(
+    stIr.practiceQuestions.map((q) => q.id),
     ["q1", "q2"],
   );
 });
@@ -826,9 +836,10 @@ test("loadTuxingOptionNotes: 全量 161 题零占位词、零 2奇点=2笔 矛�
   }
 });
 
-test("compileLessonIR: panduan/shuliang 启用母题去重且 triggerCard 截断不留未闭合左括号", () => {
+test("compileLessonIR: panduan/shuliang/ketui 启用母题去重且 triggerCard 截断不留未闭合左括号", () => {
   assert.equal(DEDUPE_WORKED_EXAMPLE_COURSES.has("panduan"), true);
   assert.equal(DEDUPE_WORKED_EXAMPLE_COURSES.has("shuliang"), true);
+  assert.equal(DEDUPE_WORKED_EXAMPLE_COURSES.has("ketui"), true);
 
   const page: RawPage = {
     id: "pd-trunc-check",
