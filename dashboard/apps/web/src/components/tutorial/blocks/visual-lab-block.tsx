@@ -350,6 +350,21 @@ const DynamicZlxRatioCagrLab = dynamic(
   },
 );
 
+const DynamicZlxCompoundRLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-compound-r-lab").then(
+      (mod) => mod.ZiliaofenxiCompoundRLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[600px] p-5 text-xs text-subtle">
+        正在加载复合增长率交互实验室…
+      </div>
+    ),
+  },
+);
+
 const DynamicTxStrokeGridLab = dynamic(
   () =>
     import("@/components/tutorial/blocks/tuxing-stroke-grid-lab").then(
@@ -426,6 +441,11 @@ export function VisualLabBlock({
         ? mode
         : "both";
     return <DynamicZlxRatioCagrLab mode={labMode} />;
+  }
+  if (labKind === "zlx-compound-r-lab") {
+    const compoundMode =
+      mode === "ratio-product" ? "ratio-product" : "interval";
+    return <DynamicZlxCompoundRLab mode={compoundMode} />;
   }
   if (labKind === "tx-stroke-grid-lab") {
     return <DynamicTxStrokeGridLab />;

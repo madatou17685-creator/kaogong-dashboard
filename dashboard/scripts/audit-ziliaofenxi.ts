@@ -511,10 +511,10 @@ if (materialSetCounts.size >= 7 && badSets.length === 0) {
   fail(`一拖五材料成组异常：共 ${materialSetCounts.size} 套（期望 ≥ 7 套），非 5 问=${badSets.length}`);
 }
 
-if (irVisualLabCount >= 8 && irVisualLabCount <= 12) {
-  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 化除为乘补丁 / 假设分配沙盒 / 比重·平均数·格尺×3 / 盐水动态杠杆×3）`);
+if (irVisualLabCount >= 10 && irVisualLabCount <= 16) {
+  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 化除为乘补丁 / 假设分配沙盒 / 复合增长率×2 / 比重·平均数·格尺×3 / 盐水动态杠杆×3）`);
 } else {
-  fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 8–12 个`);
+  fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 10–16 个`);
 }
 
 if (weTypoSuspects.length === 0) {
@@ -643,6 +643,18 @@ const labPresetSpecs: Array<{ file: string; pairRe: RegExp }> = [
   {
     file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-rounding-lab.tsx"),
     pairRe: /a:\s*([0-9.]+)\s*,\s*b:\s*([0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-compound-r-lab.tsx"),
+    pairRe: /r1:\s*(-?[0-9.]+)\s*,\s*r2:\s*(-?[0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-compound-r-lab.tsx"),
+    pairRe: /rGap:\s*(-?[0-9.]+)\s*,\s*r1:\s*(-?[0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-compound-r-lab.tsx"),
+    pairRe: /p0:\s*([0-9.]+)\s*,\s*deltaP:\s*(-?[0-9.]+)/gu,
   },
 ];
 for (const spec of labPresetSpecs) {

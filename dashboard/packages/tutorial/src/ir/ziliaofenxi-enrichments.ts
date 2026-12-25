@@ -91,7 +91,7 @@ function makeStepDrill(
 
 function makeVisualLab(
   lessonId: string,
-  labKind: "zlx-ratio-cagr-lab",
+  labKind: "zlx-ratio-cagr-lab" | "zlx-compound-r-lab",
   title: string,
   mode?: string,
 ): TeachInteractiveDrillBlockIR {
@@ -1349,6 +1349,18 @@ const STEP_DRILL_SPECS: Record<string, DrillSpec> = {
 export const ZILIAOFENXI_VISUAL_LABS: Readonly<
   Record<string, TeachInteractiveDrillBlockIR>
 > = {
+  "zlx-c3-p4": makeVisualLab(
+    "zlx-c3-p4",
+    "zlx-compound-r-lab",
+    "交互教具 · 间隔增长率面积与逆算破界实验室",
+    "interval",
+  ),
+  "zlx-c3-p5": makeVisualLab(
+    "zlx-c3-p5",
+    "zlx-compound-r-lab",
+    "交互教具 · 占比杠杆与日历天数乘积实验室",
+    "ratio-product",
+  ),
   "zlx-c4-p4": makeVisualLab(
     "zlx-c4-p4",
     "zlx-ratio-cagr-lab",

@@ -697,6 +697,7 @@ export type VisualLabKind =
   | "pd-yituowu-board"
   | "pd-argument-causal"
   | "zlx-ratio-cagr-lab"
+  | "zlx-compound-r-lab"
   | "tx-stroke-grid-lab"
   | "kt-physics-lab"
   | "kt-circuit-lab"
