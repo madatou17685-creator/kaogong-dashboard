@@ -699,7 +699,8 @@ export type VisualLabKind =
   | "zlx-ratio-cagr-lab"
   | "tx-stroke-grid-lab"
   | "kt-physics-lab"
-  | "kt-circuit-contour"
+  | "kt-circuit-lab"
+  | "kt-contour-lab"
   | "st-sequence-lab";
 
 export interface RawVisualLabBlock extends RawBlockBase {

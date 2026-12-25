@@ -129,16 +129,31 @@ const DynamicZlxSaltwaterLeverLab = dynamic(
   },
 );
 
-const DynamicKetuiCircuitContourLab = dynamic(
+const DynamicKetuiCircuitLab = dynamic(
   () =>
-    import("@/components/tutorial/blocks/ketui-circuit-contour-lab").then(
-      (mod) => mod.KetuiCircuitContourLab,
+    import("@/components/tutorial/blocks/ketui-circuit-lab").then(
+      (mod) => mod.KetuiCircuitLab,
     ),
   {
     ssr: false,
     loading: () => (
       <div className="riso-sheet p-5 text-xs text-subtle">
-        正在加载电路与等高线教具…
+        正在加载动态串联电路教具…
+      </div>
+    ),
+  },
+);
+
+const DynamicKetuiContourLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ketui-contour-lab").then(
+      (mod) => mod.KetuiContourLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载等高线地形剖面教具…
       </div>
     ),
   },
@@ -310,8 +325,11 @@ export function VisualLabBlock({
   if (labKind === "zlx-saltwater-lever") {
     return <DynamicZlxSaltwaterLeverLab />;
   }
-  if (labKind === "kt-circuit-contour") {
-    return <DynamicKetuiCircuitContourLab />;
+  if (labKind === "kt-circuit-lab") {
+    return <DynamicKetuiCircuitLab />;
+  }
+  if (labKind === "kt-contour-lab") {
+    return <DynamicKetuiContourLab />;
   }
   if (isZlxVisualLabKind(labKind)) {
     return <DynamicZiliaofenxiVisualLab labKind={labKind} />;

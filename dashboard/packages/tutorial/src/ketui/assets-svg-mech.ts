@@ -305,7 +305,8 @@ export const FIG_2026_Q67_COPPER = createSvgAsset(
     `      <line x1="18" y1="84" x2="104" y2="84" stroke="#141413" stroke-width="1.3"/>`,
     `      <line x1="18" y1="84" x2="18" y2="16" stroke="#141413" stroke-width="1.3"/>`,
     `      <text x="23" y="22">P</text><text x="98" y="78">h</text><text x="58" y="100" font-weight="600">C</text>`,
-    `      <polyline points="18,22 18,46 94,46" fill="none" stroke="#141413" stroke-width="2"/>`,
+    `      <polyline points="20,22 20,46 94,46" fill="none" stroke="#D97757" stroke-width="2.4"/>
+      <circle cx="20" cy="22" r="2.6" fill="#D97757"/>`,
     `    </g>`,
     `    <g transform="translate(408, 114)">`,
     `      <rect x="0" y="0" width="118" height="106" rx="4" fill="#FFFFFF" stroke="#E6E4DC"/>`,

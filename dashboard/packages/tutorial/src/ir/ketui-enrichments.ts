@@ -107,7 +107,7 @@ function makeStepDrill(
 
 function makeVisualLab(
   lessonId: string,
-  labKind: "kt-physics-lab" | "kt-circuit-contour",
+  labKind: "kt-physics-lab" | "kt-circuit-lab" | "kt-contour-lab",
   title: string,
 ): TeachInteractiveDrillBlockIR {
   const payload: VisualLabPayloadIR = {
@@ -483,6 +483,8 @@ const DEEP_NOTES: Record<string, DeepNoteSpec> = {
       "折返判定：s-t 图拐点（斜率变号）＝折返；v-t 图穿过横轴（速度变号）＝折返，v-t 图拐点只是加速度变化、速度方向未变！",
       "平均速度陷阱：匀速往返同一路段，平均速度为 0（位移为 0），平均速率 = 2v₁v₂/(v₁+v₂)（调和平均而非算术平均）。",
       "相遇与追及：两物体同时同地出发，v-t 图围成面积相等时才追上，两线相交时刻只是「共速、间距达到极值」时刻！",
+      "初始位置与截距坑：s-t 图纵轴截距表示 t=0 时的出发位置（非零不代表已有初速度）；v-t 图纵轴截距才是初速度 v₀。",
+      "曲线斜率变化坑：s-t 曲线切线越来越陡代表加速、越来越缓代表减速；v-t 曲线切线越来越陡代表加速度增大、而非速度一定反向。",
     ],
   },
   "ketui-c2-p2": {
@@ -972,8 +974,13 @@ export const KETUI_VISUAL_LABS: Readonly<
   ),
   "ketui-c3-p3": makeVisualLab(
     "ketui-c3-p3",
-    "kt-circuit-contour",
-    "交互教具 · 动态电路滑变模拟与等高线山脊山谷剖面切换器",
+    "kt-circuit-lab",
+    "交互教具 · 动态串联电路滑变模拟",
+  ),
+  "ketui-c6-p1": makeVisualLab(
+    "ketui-c6-p1",
+    "kt-contour-lab",
+    "交互教具 · 等高线山脊与山谷剖面联动器",
   ),
 };
 
