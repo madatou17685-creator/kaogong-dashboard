@@ -512,7 +512,7 @@ if (materialSetCounts.size >= 7 && badSets.length === 0) {
 }
 
 if (irVisualLabCount >= 10 && irVisualLabCount <= 16) {
-  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 化除为乘补丁 / 假设分配沙盒 / 复合增长率×2 / 比重·平均数·格尺×3 / 盐水动态杠杆×3）`);
+  pass(`资料专属交互教具（visual-lab）齐全：${irVisualLabCount} 个（百化分闪卡 / 截位放缩红绿灯 / 化除为乘补丁 / 假设分配沙盒 / 复合增长率×2 / 比重·平均数·格尺×3 / 盐水动态杠杆×3 / 比值射线与双线淘汰 / 增量等高面与顺差追及）`);
 } else {
   fail(`visual-lab 数量异常：实际 ${irVisualLabCount} 个，期望 10–16 个`);
 }
@@ -656,6 +656,34 @@ const labPresetSpecs: Array<{ file: string; pairRe: RegExp }> = [
     file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-compound-r-lab.tsx"),
     pairRe: /p0:\s*([0-9.]+)\s*,\s*deltaP:\s*(-?[0-9.]+)/gu,
   },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-fraction-compare-lab.tsx"),
+    pairRe: /a1:\s*([0-9.]+)\s*,\s*b1:\s*([0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-fraction-compare-lab.tsx"),
+    pairRe: /a2:\s*([0-9.]+)\s*,\s*b2:\s*([0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-fraction-compare-lab.tsx"),
+    pairRe: /x:\s*([0-9.]+)\s*,\s*a:\s*([0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-increment-compare-lab.tsx"),
+    pairRe: /b1:\s*([0-9.]+)\s*,\s*r1:\s*(-?[0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-increment-compare-lab.tsx"),
+    pairRe: /b2:\s*([0-9.]+)\s*,\s*r2:\s*(-?[0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-increment-compare-lab.tsx"),
+    pairRe: /exB:\s*([0-9.]+)\s*,\s*exR:\s*(-?[0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-increment-compare-lab.tsx"),
+    pairRe: /imB:\s*([0-9.]+)\s*,\s*imR:\s*(-?[0-9.]+)/gu,
+  },
 ];
 for (const spec of labPresetSpecs) {
   if (!existsSync(spec.file)) continue;
@@ -673,7 +701,7 @@ for (const spec of labPresetSpecs) {
   }
 }
 if (labPresetOverlaps.length === 0) {
-  pass("沙盒预设（div-to-mul / rounding）↔ 盲测池核心数值零撞题");
+  pass("沙盒预设（div-to-mul / rounding / compound-r / fraction-compare / increment-compare）↔ 盲测池核心数值零撞题");
 } else {
   fail(`沙盒预设撞题盲测池（${labPresetOverlaps.length} 处）：${labPresetOverlaps.join("；")}`);
 }

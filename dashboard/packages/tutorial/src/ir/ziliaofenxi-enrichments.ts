@@ -91,7 +91,11 @@ function makeStepDrill(
 
 function makeVisualLab(
   lessonId: string,
-  labKind: "zlx-ratio-cagr-lab" | "zlx-compound-r-lab",
+  labKind:
+    | "zlx-ratio-cagr-lab"
+    | "zlx-compound-r-lab"
+    | "zlx-fraction-compare-lab"
+    | "zlx-increment-compare-lab",
   title: string,
   mode?: string,
 ): TeachInteractiveDrillBlockIR {
@@ -1366,6 +1370,16 @@ export const ZILIAOFENXI_VISUAL_LABS: Readonly<
     "zlx-ratio-cagr-lab",
     "交互教具 · 两期比重差滑杆实验室",
     "share-diff",
+  ),
+  "zlx-c6-p1": makeVisualLab(
+    "zlx-c6-p1",
+    "zlx-fraction-compare-lab",
+    "交互教具 · 比值大小比较同源射线与双线淘汰实验室",
+  ),
+  "zlx-c6-p2": makeVisualLab(
+    "zlx-c6-p2",
+    "zlx-increment-compare-lab",
+    "交互教具 · 增量等高面反转与顺差追及实验室",
   ),
   "zlx-c7-p1": makeVisualLab(
     "zlx-c7-p1",

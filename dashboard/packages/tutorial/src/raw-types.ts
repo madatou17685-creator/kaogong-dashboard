@@ -698,6 +698,8 @@ export type VisualLabKind =
   | "pd-argument-causal"
   | "zlx-ratio-cagr-lab"
   | "zlx-compound-r-lab"
+  | "zlx-fraction-compare-lab"
+  | "zlx-increment-compare-lab"
   | "tx-stroke-grid-lab"
   | "kt-physics-lab"
   | "kt-circuit-lab"

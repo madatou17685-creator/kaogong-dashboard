@@ -365,6 +365,36 @@ const DynamicZlxCompoundRLab = dynamic(
   },
 );
 
+const DynamicZlxFractionCompareLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-fraction-compare-lab").then(
+      (mod) => mod.ZiliaofenxiFractionCompareLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[620px] p-5 text-xs text-subtle">
+        正在加载比值大小比较同源射线与双线淘汰实验室…
+      </div>
+    ),
+  },
+);
+
+const DynamicZlxIncrementCompareLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-increment-compare-lab").then(
+      (mod) => mod.ZiliaofenxiIncrementCompareLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[620px] p-5 text-xs text-subtle">
+        正在加载增量等高面反转与顺差追及实验室…
+      </div>
+    ),
+  },
+);
+
 const DynamicTxStrokeGridLab = dynamic(
   () =>
     import("@/components/tutorial/blocks/tuxing-stroke-grid-lab").then(
@@ -446,6 +476,12 @@ export function VisualLabBlock({
     const compoundMode =
       mode === "ratio-product" ? "ratio-product" : "interval";
     return <DynamicZlxCompoundRLab mode={compoundMode} />;
+  }
+  if (labKind === "zlx-fraction-compare-lab") {
+    return <DynamicZlxFractionCompareLab />;
+  }
+  if (labKind === "zlx-increment-compare-lab") {
+    return <DynamicZlxIncrementCompareLab />;
   }
   if (labKind === "tx-stroke-grid-lab") {
     return <DynamicTxStrokeGridLab />;
