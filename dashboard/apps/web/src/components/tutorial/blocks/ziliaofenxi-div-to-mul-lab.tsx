@@ -200,6 +200,7 @@ export function DivToMulSandbox() {
   const [b, setB] = useState<number>(DIV_MUL_PRESETS[0]!.b);
   const [rPct, setRPct] = useState<number>(DIV_MUL_PRESETS[0]!.rPct);
   const [patchOn, setPatchOn] = useState<boolean>(true);
+  const [focusStep, setFocusStep] = useState<0 | 1 | 2 | 3>(0);
   const [activePresetId, setActivePresetId] = useState<string | null>(
     DIV_MUL_PRESETS[0]!.id,
   );
@@ -331,9 +332,9 @@ export function DivToMulSandbox() {
           <button
             type="button"
             onClick={handleFlipSign}
-            className="inline-flex min-h-8 items-center gap-1 rounded-control border border-line-strong bg-surface-2 px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-control border border-line-strong bg-surface-2 px-3 py-1.5 text-2xs font-semibold text-ink transition-colors hover:bg-surface-3 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            <ArrowLeftRight className="size-3 text-accent" aria-hidden="true" />
+            <ArrowLeftRight className="size-3.5 text-accent" aria-hidden="true" />
             {isZero
               ? "切到 −5.0%"
               : isNeg
@@ -343,9 +344,9 @@ export function DivToMulSandbox() {
           <button
             type="button"
             onClick={handleRandom}
-            className="inline-flex min-h-8 items-center gap-1 rounded-control border border-accent/45 bg-accent-soft px-2.5 py-1 text-2xs font-semibold text-accent hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-control border border-accent/45 bg-accent-soft px-3 py-1.5 text-2xs font-semibold text-accent transition-colors hover:bg-accent/20 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            <RefreshCw className="size-3" aria-hidden="true" />
+            <RefreshCw className="size-3.5" aria-hidden="true" />
             随机出题
           </button>
         </div>
@@ -362,7 +363,7 @@ export function DivToMulSandbox() {
               aria-pressed={active}
               onClick={() => applyPreset(preset)}
               className={cn(
-                "inline-flex min-h-8 items-center gap-1.5 rounded-control border px-2.5 py-1 text-2xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                "inline-flex min-h-[44px] items-center gap-1.5 rounded-control border px-2.5 py-1.5 text-2xs transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                 active
                   ? "border-accent bg-accent-soft font-semibold text-accent"
                   : "border-line bg-surface-2 text-muted hover:text-ink",
@@ -412,7 +413,7 @@ export function DivToMulSandbox() {
               setB(Number(e.target.value));
               setActivePresetId(null);
             }}
-            className="mt-1.5 h-7 w-full cursor-pointer accent-accent"
+            className="mt-1 min-h-[44px] w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <div className="flex justify-between font-mono text-[11px] text-subtle">
             <span>100</span>
@@ -457,7 +458,7 @@ export function DivToMulSandbox() {
               setRPct(Number(Number(e.target.value).toFixed(1)));
               setActivePresetId(null);
             }}
-            className="mt-1.5 h-7 w-full cursor-pointer accent-accent"
+            className="mt-1 min-h-[44px] w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <div className="flex justify-between font-mono text-[11px] text-subtle">
             <span className="text-negative">−15%</span>
@@ -495,7 +496,7 @@ export function DivToMulSandbox() {
             aria-labelledby={patchSwitchLabelId}
             onClick={() => setPatchOn((v) => !v)}
             className={cn(
-              "inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-full border-2 border-line-strong px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              "inline-flex min-h-[44px] w-full items-center justify-between gap-2 rounded-full border-2 border-line-strong px-3 py-1.5 text-xs font-bold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               patchOn
                 ? "bg-riso-mint text-riso-ink"
                 : "bg-surface-2 text-muted",
@@ -787,7 +788,16 @@ export function DivToMulSandbox() {
 
               {/* 三段构成芯片：不管 r 多小都能清晰读出精准拆解 */}
               <div className="grid gap-2 sm:grid-cols-3 text-[11px]">
-                <div className="rounded-control border border-line bg-surface-2/60 p-2">
+                <div
+                  className={cn(
+                    "rounded-control border p-2 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
+                    focusStep === 2
+                      ? "border-2 border-line-strong bg-today-surface"
+                      : focusStep === 1 || focusStep === 3
+                        ? "border-line bg-surface-2/60 opacity-65"
+                        : "border-line bg-surface-2/60",
+                  )}
+                >
                   <p className="text-subtle">① 粗算主体 B × r</p>
                   <p className="mt-0.5 font-mono text-xs font-bold num text-ink">
                     {fmt2(xCoarse)}
@@ -799,10 +809,14 @@ export function DivToMulSandbox() {
 
                 <div
                   className={cn(
-                    "rounded-control border p-2 transition-colors",
-                    patchOn
-                      ? "border-mark/55 bg-mark-soft/45"
-                      : "border-dashed border-negative/60 bg-negative-soft/35",
+                    "rounded-control border p-2 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
+                    focusStep === 1 || focusStep === 2
+                      ? "border-2 border-line-strong bg-today-surface"
+                      : focusStep === 3
+                        ? "border-line bg-surface-2/60 opacity-65"
+                        : patchOn
+                          ? "border-mark/55 bg-mark-soft/45"
+                          : "border-dashed border-negative/60 bg-negative-soft/35",
                   )}
                 >
                   <p className="text-subtle">
@@ -861,6 +875,31 @@ export function DivToMulSandbox() {
           <h4 className="text-xs font-bold text-ink">
             ③ 考场 3 步口算流水线（实时跟着你的参数走）
           </h4>
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="分步高亮引导">
+            {(
+              [
+                [0, "全览"],
+                [1, "① 算 r²"],
+                [2, "② 合 r′"],
+                [3, "③ 乘 B"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={focusStep === id}
+                onClick={() => setFocusStep(id)}
+                className={cn(
+                  "inline-flex min-h-[44px] items-center rounded-control border px-2.5 py-1 text-2xs font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  focusStep === id
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : "border-line bg-surface-2 text-muted hover:text-ink",
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           {fractionHit ? (
             <span className="inline-flex items-center gap-1 rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-[11px] font-bold text-riso-ink">
               <Sparkles className="size-3" aria-hidden="true" />
@@ -871,7 +910,16 @@ export function DivToMulSandbox() {
 
         <div className="grid gap-2.5 sm:grid-cols-3 text-xs">
           {/* Step 1 */}
-          <div className="rounded-control border border-line bg-surface-2/55 p-3 space-y-1">
+          <div
+            className={cn(
+              "space-y-1 rounded-control border p-3 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
+              focusStep === 1
+                ? "border-2 border-line-strong bg-today-surface"
+                : focusStep === 0
+                  ? "border-line bg-surface-2/55"
+                  : "border-line bg-surface-2/55 opacity-65",
+            )}
+          >
             <p className="text-[11px] font-semibold text-subtle">
               第 1 步 · 1 秒口算 r²
             </p>
@@ -882,7 +930,16 @@ export function DivToMulSandbox() {
           </div>
 
           {/* Step 2 */}
-          <div className="rounded-control border border-accent/35 bg-accent-soft/30 p-3 space-y-1">
+          <div
+            className={cn(
+              "space-y-1 rounded-control border p-3 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
+              focusStep === 2
+                ? "border-2 border-line-strong bg-today-surface"
+                : focusStep === 0
+                  ? "border-accent/35 bg-accent-soft/30"
+                  : "border-accent/35 bg-accent-soft/30 opacity-65",
+            )}
+          >
             <p className="text-[11px] font-semibold text-subtle">
               第 2 步 · 合成修正率 r′（{isNeg ? "负加" : "正减"}）
             </p>
@@ -903,7 +960,16 @@ export function DivToMulSandbox() {
           </div>
 
           {/* Step 3 */}
-          <div className="rounded-control border border-positive/40 bg-positive-soft/35 p-3 space-y-1">
+          <div
+            className={cn(
+              "space-y-1 rounded-control border p-3 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
+              focusStep === 3
+                ? "border-2 border-line-strong bg-today-surface"
+                : focusStep === 0
+                  ? "border-positive/40 bg-positive-soft/35"
+                  : "border-positive/40 bg-positive-soft/35 opacity-65",
+            )}
+          >
             <p className="text-[11px] font-semibold text-subtle">
               第 3 步 · 拆分乘 B 得 {isNeg ? "|X|" : "X"}，顺手出 A
             </p>
@@ -928,12 +994,14 @@ export function DivToMulSandbox() {
       {/* 底部：三方误差红绿灯对照栏 */}
       <div
         className={cn(
-          "rounded-control border p-3 text-xs",
-          zoneStatus === "danger"
-            ? "border-negative/55 bg-negative-soft/35"
-            : patchOn
-              ? "border-positive/45 bg-positive-soft/30"
-              : "border-warning/55 bg-warning-soft/35",
+          "rounded-control border p-3 text-xs transition-[border-color,background-color] motion-reduce:transition-none",
+          focusStep === 3
+            ? "border-2 border-line-strong bg-today-surface"
+            : zoneStatus === "danger"
+              ? "border-negative/55 bg-negative-soft/35"
+              : patchOn
+                ? "border-positive/45 bg-positive-soft/30"
+                : "border-warning/55 bg-warning-soft/35",
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">

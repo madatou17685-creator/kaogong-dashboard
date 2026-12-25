@@ -102,35 +102,42 @@ export function ZiliaofenxiFractionCardsLab() {
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
-          <Sparkles className="size-4 text-mark" aria-hidden />
+          <Sparkles className="size-4 shrink-0 text-mark" aria-hidden="true" />
           <h3 className="text-sm font-semibold text-ink">
             互动教具 · 百化分 & 415 闪卡速记器
           </h3>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="练习模式切换">
           <button
             type="button"
+            aria-pressed={mode === "cards"}
             onClick={() => setMode("cards")}
             className={cn(
-              "rounded-control border px-2.5 py-1 text-2xs transition-colors",
+              "inline-flex min-h-[44px] items-center justify-center rounded-control border px-3 py-1.5 text-xs transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               mode === "cards"
-                ? "border-accent bg-accent-soft font-medium text-accent"
+                ? "border-accent bg-accent-soft font-semibold text-accent"
                 : "border-line bg-surface-2 text-muted hover:text-ink",
             )}
           >
-            翻卡记忆 ({visibleCards.length})
+            翻卡记忆 (<span className="num">{visibleCards.length}</span>)
           </button>
           <button
             type="button"
+            aria-pressed={mode === "quiz"}
             onClick={() => setMode("quiz")}
             className={cn(
-              "rounded-control border px-2.5 py-1 text-2xs transition-colors",
+              "inline-flex min-h-[44px] items-center justify-center rounded-control border px-3 py-1.5 text-xs transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               mode === "quiz"
-                ? "border-accent bg-accent-soft font-medium text-accent"
+                ? "border-accent bg-accent-soft font-semibold text-accent"
                 : "border-line bg-surface-2 text-muted hover:text-ink",
             )}
           >
-            极速抢答 {total > 0 ? `(${hits}/${total})` : ""}
+            极速抢答{" "}
+            {total > 0 ? (
+              <span className="ml-1 font-mono num">
+                ({hits}/{total})
+              </span>
+            ) : null}
           </button>
         </div>
       </div>
@@ -138,16 +145,18 @@ export function ZiliaofenxiFractionCardsLab() {
       {mode === "cards" ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <label className="inline-flex cursor-pointer items-center gap-1.5">
+            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 pr-2">
               <input
                 type="checkbox"
                 checked={onlyHard}
                 onChange={(e) => setOnlyHard(e.target.checked)}
-                className="accent-accent"
+                className="tap-expand size-4 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               />
-              只看高频易忘互补组（1/6 ~ 1/19）
+              <span>
+                只看高频易忘互补组（<span className="num">1/6</span> ~ <span className="num">1/19</span>）
+              </span>
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -155,14 +164,14 @@ export function ZiliaofenxiFractionCardsLab() {
                   for (const c of visibleCards) all[c.n] = true;
                   setFlipped(all);
                 }}
-                className="text-2xs text-accent hover:underline"
+                className="inline-flex min-h-[44px] items-center rounded-control border border-line bg-surface-2 px-3 text-xs font-medium text-accent transition-colors hover:border-accent/50 hover:bg-accent-soft/40 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 全部翻开
               </button>
               <button
                 type="button"
                 onClick={() => setFlipped({})}
-                className="text-2xs text-subtle hover:text-ink"
+                className="inline-flex min-h-[44px] items-center rounded-control border border-line bg-surface-2 px-3 text-xs text-subtle transition-colors hover:text-ink motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 全部盖上
               </button>
@@ -179,9 +188,9 @@ export function ZiliaofenxiFractionCardsLab() {
                   onClick={() => toggleCard(card.n)}
                   aria-pressed={isOpen}
                   className={cn(
-                    "flex flex-col items-start justify-between rounded-control border p-2.5 text-left transition-colors",
+                    "flex min-h-[84px] flex-col items-start justify-between rounded-control border p-2.5 text-left motion-safe:transition-[transform,border-color,background-color] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                     isOpen
-                      ? "border-accent/45 bg-accent-soft/45"
+                      ? "border-accent/50 bg-accent-soft/45"
                       : "border-line bg-surface-2 hover:border-line-strong",
                   )}
                 >
@@ -195,10 +204,10 @@ export function ZiliaofenxiFractionCardsLab() {
                   </div>
                   {isOpen ? (
                     <div className="mt-1.5 w-full space-y-0.5 border-t border-line/70 pt-1.5 text-2xs">
-                      <p className="font-mono font-semibold text-accent">
+                      <p className="font-mono font-semibold num text-accent">
                         = 1 / {card.n}
                       </p>
-                      <p className="font-mono text-muted">
+                      <p className="font-mono num text-muted">
                         增 ÷{card.incDiv} ｜ 减 ÷{card.decDiv}
                       </p>
                       {card.pair ? (
@@ -246,7 +255,7 @@ export function ZiliaofenxiFractionCardsLab() {
                   disabled={picked !== null}
                   onClick={() => handlePick(n)}
                   className={cn(
-                    "rounded-control border px-3 py-2.5 font-mono text-sm font-semibold num transition-colors",
+                    "min-h-[44px] rounded-control border px-3 py-2.5 font-mono text-sm font-semibold num motion-safe:transition-[transform,border-color,background-color] motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                     picked === null
                       ? "border-line bg-surface hover:border-accent hover:bg-accent-soft/40"
                       : isCorrect
@@ -262,29 +271,33 @@ export function ZiliaofenxiFractionCardsLab() {
             })}
           </div>
 
-          {picked !== null ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2 text-xs">
-              <div className="flex items-center gap-1.5">
-                {picked === quiz.target.n ? (
-                  <CheckCircle2 className="size-4 text-positive" aria-hidden />
-                ) : (
-                  <XCircle className="size-4 text-negative" aria-hidden />
-                )}
-                <span className="text-ink">
-                  {quiz.target.pct} = 1/{quiz.target.n}（正增长 ÷{quiz.target.incDiv}，负增长 ÷
-                  {quiz.target.decDiv}）
-                  {quiz.target.pair ? ` · ${quiz.target.pair}` : ""}
-                </span>
+          <div aria-live="polite">
+            {picked !== null ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2.5 text-xs">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  {picked === quiz.target.n ? (
+                    <CheckCircle2 className="size-4 shrink-0 text-positive" aria-hidden="true" />
+                  ) : (
+                    <XCircle className="size-4 shrink-0 text-negative" aria-hidden="true" />
+                  )}
+                  <span className="min-w-0 text-ink">
+                    <span className="font-mono num">{quiz.target.pct}</span> ={" "}
+                    <span className="font-mono num">1/{quiz.target.n}</span>
+                    （正增长 <span className="font-mono num">÷{quiz.target.incDiv}</span>，负增长{" "}
+                    <span className="font-mono num">÷{quiz.target.decDiv}</span>）
+                    {quiz.target.pair ? ` · ${quiz.target.pair}` : ""}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={nextQuiz}
+                  className="inline-flex min-h-[44px] items-center rounded-control bg-accent px-4 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  下一题 →
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={nextQuiz}
-                className="rounded-control bg-accent px-3 py-1 text-xs font-medium text-accent-ink hover:bg-accent-strong"
-              >
-                下一题 →
-              </button>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       )}
     </section>
