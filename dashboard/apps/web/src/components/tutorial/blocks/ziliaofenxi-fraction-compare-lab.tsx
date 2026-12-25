@@ -277,7 +277,6 @@ export function ZiliaofenxiFractionCompareLab() {
   const [dlPlaying, setDlPlaying] = useState<boolean>(false);
   const dlSeekId = useId();
 
-  const dlStageRef = useRef<HTMLDivElement | null>(null);
   const dlRoughRef = useRef<SVGGElement | null>(null);
   const dlPlayheadRef = useRef<{ step: number }>({ step: 0 });
   const dlTweenRef = useRef<gsap.core.Tween | null>(null);
@@ -557,43 +556,6 @@ export function ZiliaofenxiFractionCompareLab() {
       }),
     );
   }, [activeTab, dlData]);
-
-  // ── GSAP 管理 Tab 2 步骤淡入/淡出与自动播控 ──
-  useEffect(() => {
-    if (activeTab !== "double-line") return;
-    const root = dlStageRef.current;
-    if (!root) return;
-
-    const ctx = gsap.context(() => {
-      const reduced = prefersReducedMotion();
-      const applyOp = (selector: string, opacity: number) => {
-        if (reduced) {
-          gsap.set(selector, { opacity });
-        } else {
-          gsap.to(selector, {
-            opacity,
-            duration: 0.28,
-            ease: "power2.out",
-            overwrite: true,
-          });
-        }
-      };
-
-      applyOp('[data-dl-layer="anchor"]', dlStep >= 1 ? 1 : 0);
-      applyOp('[data-dl-layer="converge-mark"]', dlStep >= 2 ? 1 : 0);
-      applyOp('[data-dl-layer="final"]', dlStep >= 3 ? 1 : 0);
-
-      for (const it of dlData.items) {
-        const isOut =
-          eliminatedYears.includes(it.year) || (dlStep >= 2 && it.isConverge);
-        applyOp(`[data-dl-node="${it.year}"]`, isOut ? 0.3 : 1);
-      }
-    }, root);
-
-    return () => {
-      ctx.revert();
-    };
-  }, [activeTab, dlStep, eliminatedYears, dlData.items]);
 
   // 自动播放时间线（减动效开启时禁止连续循环；播放按钮已拦截减动效，这里再兜底跳过）
   useEffect(() => {
@@ -1475,10 +1437,7 @@ export function ZiliaofenxiFractionCompareLab() {
           </p>
 
           {/* Rough.js + GSAP 双轨舞台 */}
-          <div
-            ref={dlStageRef}
-            className="space-y-2 rounded-control border border-line bg-surface-2/40 p-2.5"
-          >
+          <div className="space-y-2 rounded-control border border-line bg-surface-2/40 p-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1 font-semibold text-accent">
@@ -1513,7 +1472,13 @@ export function ZiliaofenxiFractionCompareLab() {
               </text>
 
               {/* Step 1: 首年擂主竖向虚线锚 */}
-              <g data-dl-layer="anchor" style={{ opacity: dlStep >= 1 ? 1 : 0 }}>
+              <g
+                data-dl-layer="anchor"
+                className={cn(
+                  "transition-opacity duration-200 motion-reduce:transition-none",
+                  dlStep >= 1 ? "opacity-100" : "opacity-0",
+                )}
+              >
                 <line
                   x1={DL_NODE_XS[0]}
                   y1={28}
@@ -1548,18 +1513,29 @@ export function ZiliaofenxiFractionCompareLab() {
               {/* 5 个年份节点与标签 */}
               {dlData.items.map((it) => {
                 const isElim = eliminatedYears.includes(it.year);
+                const isOut = isElim || (dlStep >= 2 && it.isConverge);
                 const isSurv = !it.isConverge;
                 const isChamp = it.year === dlData.champion.year;
                 const showConvergeBadge =
                   (isElim || dlStep >= 2) && it.isConverge;
 
                 return (
-                  <g key={it.year} data-dl-node={it.year}>
+                  <g
+                    key={it.year}
+                    data-dl-node={it.year}
+                    className={cn(
+                      "transition-opacity duration-200 motion-reduce:transition-none",
+                      isOut ? "opacity-30" : "opacity-100",
+                    )}
+                  >
                     {/* Step 3 幸存高亮带 */}
                     {isSurv ? (
                       <g
                         data-dl-layer="final"
-                        style={{ opacity: dlStep >= 3 ? 1 : 0 }}
+                        className={cn(
+                          "transition-opacity duration-200 motion-reduce:transition-none",
+                          dlStep >= 3 ? "opacity-100" : "opacity-0",
+                        )}
                       >
                         <rect
                           x={it.cx - 32}
@@ -1626,10 +1602,13 @@ export function ZiliaofenxiFractionCompareLab() {
                     </text>
 
                     {/* 收拢淘汰标志 */}
-                    {showConvergeBadge ? (
+                    {it.isConverge ? (
                       <g
                         data-dl-layer="converge-mark"
-                        style={{ opacity: showConvergeBadge ? 1 : 0 }}
+                        className={cn(
+                          "transition-opacity duration-200 motion-reduce:transition-none",
+                          showConvergeBadge ? "opacity-100" : "opacity-0",
+                        )}
                       >
                         <line
                           x1={it.cx - 20}

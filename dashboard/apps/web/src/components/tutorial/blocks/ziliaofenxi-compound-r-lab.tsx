@@ -282,7 +282,11 @@ export function ZiliaofenxiCompoundRLab({
     const absDiff = Math.abs(diff);
     const absR2 = Math.abs(exactR2);
     const relation =
-      r1 === 0 ? "equal" : r1 > 0 ? "shrink" : "breakout";
+      Math.abs(diff) < 0.01 || r1 === 0
+        ? "equal"
+        : r1 > 0
+          ? "shrink"
+          : "breakout";
     const isBreakout = r1 < 0 && Math.abs(diff) > 0.01;
     return { diff, denom, exactR2, absDiff, absR2, relation, isBreakout };
   }, [rGapInput, r1]);
@@ -371,14 +375,18 @@ export function ZiliaofenxiCompoundRLab({
         {
           id: "equal",
           label: "|r₂| = |R间 − r₁|",
-          hint: "r₁ = 0 分母恰好为 1",
+          hint: "r₁ = 0 或 R间 = r₁（Δ = 0）",
         },
       ];
       const correctId = invMath.relation;
       const mnemonic =
         invMath.relation === "breakout"
           ? "警报！r₁ < 0 时分母 1+r₁ < 1，商反而被放大，绝不能套 |r₂| < |Δ|。"
-          : "r₁ > 0 时分母大于 1，|r₂| 一定小于 |R间 − r₁|；r₁ = 0 时严格相等。";
+          : invMath.relation === "equal"
+            ? Math.abs(invMath.diff) < 0.01
+              ? "当 R间 = r₁ 时分子 Δ = 0，直接得 r₂ = 0%，与 |R间 − r₁| 严格相等。"
+              : "r₁ = 0 时分母 1+r₁ 恰好为 1，|r₂| 与 |R间 − r₁| 严格相等。"
+            : "r₁ > 0 时分母大于 1，|r₂| 一定小于 |R间 − r₁|；当 r₁ = 0 或 R间 = r₁ 时两者严格相等。";
       const feedback = `差值 Δ = ${fmtSigned(invMath.diff, 1)}，分母 1+r₁ = ${invMath.denom.toFixed(2)}，精算 r₂ = ${fmtSigned(invMath.exactR2)}（绝对值差 ${(invMath.absR2 - invMath.absDiff).toFixed(2)}pp）。`;
       return {
         question: `当 R间 = ${fmtSigned(rGapInput, 0)}、r₁ = ${fmtSigned(r1, 0)} 时，r₂ 的绝对值与 |R间 − r₁| 谁大？`,

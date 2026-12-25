@@ -188,10 +188,23 @@ function buildBandPolygon(
   steps = 26,
 ): Array<[number, number]> {
   if (bHi - bLo < 4) return [];
+  const xs: number[] = [];
+  for (let i = 0; i <= steps; i += 1) {
+    xs.push(bLo + ((bHi - bLo) * i) / steps);
+  }
+  const exactTopX =
+    signMode === "positive" ? x1 * (1 + 100 / 47) : x1 * (100 / 47 - 1);
+  const roughTopX = br1 / 47;
+  for (const knot of [exactTopX, roughTopX]) {
+    if (Number.isFinite(knot) && knot > bLo && knot < bHi) {
+      xs.push(knot);
+    }
+  }
+  xs.sort((a, b) => a - b);
+
   const upper: Array<[number, number]> = [];
   const lower: Array<[number, number]> = [];
-  for (let i = 0; i <= steps; i += 1) {
-    const b = bLo + ((bHi - bLo) * i) / steps;
+  for (const b of xs) {
     const yRough = clamp(br1 / b, 0, 47);
     const yExact = clamp(calcExactCurveY(b, x1, signMode), 0, 47);
     upper.push([b, Math.max(yRough, yExact)]);
@@ -239,8 +252,8 @@ export function ZiliaofenxiIncrementCompareLab() {
   const imRId = useId();
   const chSeekId = useId();
 
-  const chStageRef = useRef<HTMLDivElement | null>(null);
   const chRoughRef = useRef<SVGGElement | null>(null);
+  const chaseStepRef = useRef<number>(CH_MAX_STEP);
   const chPlayheadRef = useRef<{ step: number }>({ step: CH_MAX_STEP });
   const chTweenRef = useRef<gsap.core.Tween | null>(null);
 
@@ -277,13 +290,11 @@ export function ZiliaofenxiIncrementCompareLab() {
     const hasExactCurve = exactDomainMin < 810;
 
     // 珊瑚红反转夹带（左右两段拼接）
-    const leftBand = buildBandPolygon(
-      Math.max(exactDomainMin, 40),
-      Math.max(exactDomainMin, b1),
-      br1,
-      x1,
-      signMode,
-    );
+    const leftStart = Math.max(40, Math.min(exactDomainMin, br1 / 47));
+    const leftBand =
+      b1 > leftStart
+        ? buildBandPolygon(leftStart, b1, br1, x1, signMode)
+        : [];
     const rightBand = buildBandPolygon(
       Math.max(exactDomainMin, b1),
       820,
@@ -437,6 +448,7 @@ export function ZiliaofenxiIncrementCompareLab() {
       // 增量段 X（Step 1）
       const deltaG = document.createElementNS("http://www.w3.org/2000/svg", "g");
       deltaG.setAttribute("data-ch-layer", "delta");
+      deltaG.style.opacity = chaseStepRef.current >= 1 ? "1" : "0";
       if (!isNeg) {
         const segH = Math.max(2, hB - hA);
         deltaG.appendChild(
@@ -484,30 +496,31 @@ export function ZiliaofenxiIncrementCompareLab() {
     drawStackedColumn(212, 82, chase.imHA, chase.imHB, imR < 0, 31);
   }, [activeTab, chase.BASE_Y, chase.exHA, chase.exHB, chase.imHA, chase.imHB, exR, imR]);
 
-  // ── GSAP 控制 Tab 2 分层显隐 ──
+  // ── GSAP 仅控制 Rough.js 舞台内增量层显隐（避免与 JSX 文本层双重控制及 ctx.revert 闪烁） ──
   useEffect(() => {
+    chaseStepRef.current = chaseStep;
     if (activeTab !== "chase") return;
-    const root = chStageRef.current;
-    if (!root) return;
+    const roughRoot = chRoughRef.current;
+    if (!roughRoot) return;
+    const targets = roughRoot.querySelectorAll<SVGGElement>('[data-ch-layer="delta"]');
+    if (targets.length === 0) return;
 
-    const ctx = gsap.context(() => {
-      const reduced = prefersReducedMotion();
-      const applyOp = (sel: string, op: number) => {
-        if (reduced) {
-          gsap.set(sel, { opacity: op });
-        } else {
-          gsap.to(sel, { opacity: op, duration: 0.28, ease: "power2.out", overwrite: true });
-        }
-      };
-      applyOp('[data-ch-layer="delta"]', chaseStep >= 1 ? 1 : 0);
-      applyOp('[data-ch-layer="compare"]', chaseStep >= 2 ? 1 : 0);
-      applyOp('[data-ch-layer="surplus"]', chaseStep >= 3 && showChaseAnswers ? 1 : 0);
-    }, root);
+    const targetOpacity = chaseStep >= 1 ? 1 : 0;
+    if (prefersReducedMotion()) {
+      gsap.set(targets, { opacity: targetOpacity });
+    } else {
+      gsap.to(targets, {
+        opacity: targetOpacity,
+        duration: 0.2,
+        ease: "power2.out",
+        overwrite: true,
+      });
+    }
 
     return () => {
-      ctx.revert();
+      gsap.killTweensOf(targets);
     };
-  }, [activeTab, chaseStep, showChaseAnswers, chase.exHA, chase.imHA]);
+  }, [activeTab, chaseStep, chase.exHA, chase.exHB, chase.imHA, chase.imHB, exR, imR]);
 
   // 自动播放时间线（减动效已于按钮层拦截，effect 中绝不同步调 setState）
   useEffect(() => {
@@ -1247,10 +1260,7 @@ export function ZiliaofenxiIncrementCompareLab() {
           </p>
 
           {/* Rough.js + GSAP 堆叠柱舞台 */}
-          <div
-            ref={chStageRef}
-            className="space-y-2 rounded-control border border-line bg-surface-2/40 p-2.5"
-          >
+          <div className="space-y-2 rounded-control border border-line bg-surface-2/40 p-2.5">
             <svg
               viewBox={`0 0 ${CH_SVG_W} ${CH_SVG_H}`}
               className="h-auto w-full select-none"
@@ -1276,7 +1286,13 @@ export function ZiliaofenxiIncrementCompareLab() {
               >
                 {`A=${chase.exA.toFixed(0)}`}
               </text>
-              <g data-ch-layer="delta" style={{ opacity: chaseStep >= 1 ? 1 : 0 }}>
+              <g
+                data-ch-layer="delta"
+                className={cn(
+                  "transition-opacity duration-200 motion-reduce:transition-none",
+                  chaseStep >= 1 ? "opacity-100" : "opacity-0",
+                )}
+              >
                 <text
                   x={117}
                   y={Math.max(22, chase.BASE_Y - Math.max(chase.exHA, chase.exHB) - 10)}
@@ -1306,7 +1322,13 @@ export function ZiliaofenxiIncrementCompareLab() {
               >
                 {`A=${chase.imA.toFixed(0)}`}
               </text>
-              <g data-ch-layer="delta" style={{ opacity: chaseStep >= 1 ? 1 : 0 }}>
+              <g
+                data-ch-layer="delta"
+                className={cn(
+                  "transition-opacity duration-200 motion-reduce:transition-none",
+                  chaseStep >= 1 ? "opacity-100" : "opacity-0",
+                )}
+              >
                 <text
                   x={253}
                   y={Math.max(22, chase.BASE_Y - Math.max(chase.imHA, chase.imHB) - 10)}
@@ -1320,7 +1342,13 @@ export function ZiliaofenxiIncrementCompareLab() {
               </g>
 
               {/* Step 2: 中间追及箭头 */}
-              <g data-ch-layer="compare" style={{ opacity: chaseStep >= 2 ? 1 : 0 }}>
+              <g
+                data-ch-layer="compare"
+                className={cn(
+                  "transition-opacity duration-200 motion-reduce:transition-none",
+                  chaseStep >= 2 ? "opacity-100" : "opacity-0",
+                )}
+              >
                 <rect
                   x={162}
                   y={84}
@@ -1350,7 +1378,10 @@ export function ZiliaofenxiIncrementCompareLab() {
               {/* Step 3: 右侧顺差对比卡 */}
               <g
                 data-ch-layer="surplus"
-                style={{ opacity: chaseStep >= 3 && showChaseAnswers ? 1 : 0 }}
+                className={cn(
+                  "transition-opacity duration-200 motion-reduce:transition-none",
+                  chaseStep >= 3 && showChaseAnswers ? "opacity-100" : "opacity-0",
+                )}
               >
                 <rect
                   x={356}

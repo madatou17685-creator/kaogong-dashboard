@@ -236,14 +236,15 @@ export function ZiliaofenxiSaltwaterLeverLab({
   const maxKeyX = Math.max(hiR, activeTrapX);
   const keySpan = Math.max(6, maxKeyX - minKeyX);
   const padRaw = Math.max(4, Math.ceil(keySpan * 0.24));
-  const axisMin = clamp(Math.floor((minKeyX - padRaw) / 5) * 5, -25, 35);
+  const axisMin = clamp(Math.floor((minKeyX - padRaw) / 5) * 5, -80, 35);
   const axisMax = clamp(Math.ceil((maxKeyX + padRaw) / 5) * 5, -15, 45);
   const viewSpan = Math.max(10, axisMax - axisMin);
   const xPad = Math.max(2.5, viewSpan * 0.12);
   const tickStep = useMemo(() => {
     if (viewSpan <= 16) return 2;
     if (viewSpan <= 35) return 5;
-    return 10;
+    if (viewSpan <= 70) return 10;
+    return 20;
   }, [viewSpan]);
   const triHalf = Math.max(0.45, viewSpan * 0.022);
 
