@@ -50,6 +50,7 @@ import {
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "@/lib/shenlun-small-checks";
+import { evaluateGuidedPassGate } from "@/lib/shenlun-guided-pass";
 import { analyzeEssayDraftYuanDong } from "@/lib/shenlun-yuandong-engine";
 import {
   buildShenlunAiGradingPrompt,
@@ -474,7 +475,7 @@ export function ShenlunGuidedWalkthrough({
   const [archiving, setArchiving] = useState(false);
   const [archivedToBank, setArchivedToBank] = useState(false);
   const [submittedPaperChars, setSubmittedPaperChars] = useState<number>(0);
-  const [autoArchiveOnPass, setAutoArchiveOnPass] = useState(true);
+  const [autoArchiveOnPass, setAutoArchiveOnPass] = useState(false);
 
   const [prevSlug, setPrevSlug] = useState(lessonSlug);
   if (prevSlug !== lessonSlug) {
@@ -535,10 +536,45 @@ export function ShenlunGuidedWalkthrough({
       : charCount;
   const totalCheckItems =
     data.kind === "small" ? data.points.length : data.drill.checks.length;
-  const meetsCharFloor = effectiveSubmittedChars >= minPassChars;
-  const hasSelfChecked = totalCheckItems === 0 || checkedPoints.length > 0;
-  const canConfirmPass =
-    meetsCharFloor && !isSmallOverRedLine && hasSelfChecked;
+  const passGate = useMemo(
+    () =>
+      evaluateGuidedPassGate({
+        kind: data.kind,
+        inputMedium,
+        draftText,
+        effectiveSubmittedChars,
+        minPassChars,
+        isSmallOverRedLine,
+        checkedCount: checkedPoints.length,
+        totalCheckItems,
+        points:
+          data.kind === "small"
+            ? data.points.map((pt) => ({
+                label: pt.label,
+                anchorQuotes: pt.materialEvidence.map((e) => e.quote),
+              }))
+            : undefined,
+        coverageContext:
+          data.kind === "small"
+            ? { questionType: data.questionType, prompt: data.prompt }
+            : undefined,
+      }),
+    [
+      checkedPoints.length,
+      data,
+      draftText,
+      effectiveSubmittedChars,
+      inputMedium,
+      isSmallOverRedLine,
+      minPassChars,
+      totalCheckItems,
+    ],
+  );
+  const meetsCharFloor = passGate.meetsCharFloor;
+  const hasSelfChecked = passGate.meetsSelfCheck;
+  const canConfirmPass = passGate.canPass;
+  const hasSmallAuditInput =
+    auditObjectNote.trim().length >= 3 || auditFlags.length > 0;
 
   const gradedResult: HighlightMatchResult | null = useMemo(() => {
     if (data.kind !== "small" || !highlightGraded) return null;
@@ -1083,8 +1119,10 @@ export function ShenlunGuidedWalkthrough({
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <button
                     type="button"
+                    data-reveal-small-audit-btn
+                    disabled={!auditRevealed && !hasSmallAuditInput}
                     onClick={() => setAuditRevealed((v) => !v)}
-                    className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                    className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Eye className="size-3.5" aria-hidden />
                     {auditRevealed ? "收起标准审题对照" : "核对标准审题边界"}
@@ -1098,6 +1136,11 @@ export function ShenlunGuidedWalkthrough({
                     <ArrowRight className="size-3.5" aria-hidden />
                   </button>
                 </div>
+                {!auditRevealed && !hasSmallAuditInput ? (
+                  <p className="text-2xs text-subtle">
+                    先在上方写 1 句核心作答对象（≥3 字）或勾选至少 1 个形式硬开关，再解锁标准审题对照（防零思考剧透）。
+                  </p>
+                ) : null}
               </div>
 
               {auditRevealed ? (
@@ -1491,8 +1534,10 @@ export function ShenlunGuidedWalkthrough({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
+                  data-reveal-essay-outline-btn
+                  disabled={!essayOutlineRevealed && !essayOutlineLiveCheck?.hasInput}
                   onClick={() => setEssayOutlineRevealed((v) => !v)}
-                  className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2"
+                  className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Eye className="size-3.5" />
                   {essayOutlineRevealed
@@ -1509,6 +1554,11 @@ export function ShenlunGuidedWalkthrough({
                   <ArrowRight className="size-3.5" />
                 </button>
               </div>
+              {!essayOutlineRevealed && !essayOutlineLiveCheck?.hasInput ? (
+                <p className="text-2xs text-subtle">
+                  先动笔拟出标题（≥3 字）、总论点（≥6 字）或至少 1 条分论点（≥4 字），再解锁参考立意与材料锚点。
+                </p>
+              ) : null}
 
               {essayOutlineRevealed ? (
                 <div className="space-y-2.5 rounded-control border-2 border-line-strong bg-surface-2/60 p-3.5 text-xs">
@@ -1987,7 +2037,7 @@ export function ShenlunGuidedWalkthrough({
                       </span>
                     </div>
 
-                    <ul className="grid gap-1.5 text-2xs sm:grid-cols-3">
+                    <ul className="grid gap-1.5 text-2xs sm:grid-cols-2 lg:grid-cols-4">
                       <li
                         className={cn(
                           "rounded-control border px-2.5 py-1.5 font-medium",
@@ -2016,6 +2066,20 @@ export function ShenlunGuidedWalkthrough({
                       <li
                         className={cn(
                           "rounded-control border px-2.5 py-1.5 font-medium",
+                          passGate.notRepetitiveSpam && passGate.meetsPointCoverage
+                            ? "border-positive/40 bg-positive/10 text-positive"
+                            : "border-negative/40 bg-negative/10 text-negative",
+                        )}
+                      >
+                        {passGate.notRepetitiveSpam && passGate.meetsPointCoverage
+                          ? "✓ 实质作答：非重复水字"
+                          : !passGate.notRepetitiveSpam
+                            ? `✗ 重复水字：重复率 ${Math.round(passGate.repetitionRatio * 100)}%`
+                            : "✗ 未命中本题材料要点"}
+                      </li>
+                      <li
+                        className={cn(
+                          "rounded-control border px-2.5 py-1.5 font-medium",
                           hasSelfChecked
                             ? "border-positive/40 bg-positive/10 text-positive"
                             : "border-warning/40 bg-warning/10 text-warning",
@@ -2023,8 +2087,21 @@ export function ShenlunGuidedWalkthrough({
                       >
                         {hasSelfChecked ? "✓" : "⚠"} 自查清单：已勾{" "}
                         {checkedPoints.length}/{totalCheckItems} 条
+                        {passGate.requiredSelfCheckCount > 0
+                          ? `（至少 ${passGate.requiredSelfCheckCount} 条）`
+                          : ""}
                       </li>
                     </ul>
+
+                    {!completed && passGate.blockingReasons.length > 0 ? (
+                      <p
+                        role="status"
+                        data-guided-pass-block-reason
+                        className="rounded-control border border-negative/35 bg-negative/8 px-2.5 py-1.5 text-2xs font-medium text-negative"
+                      >
+                        暂不可过关：{passGate.blockingReasons.join("；")}
+                      </p>
+                    ) : null}
 
                     {!completed ? (
                       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">
@@ -2037,7 +2114,7 @@ export function ShenlunGuidedWalkthrough({
                             }
                             className="size-3.5 accent-positive"
                           />
-                          过关时同步沉淀成稿至精修复盘（支持写红笔二稿）
+                          可选：过关时同步沉淀至精修复盘（默认关闭，避免混入独立真题实战计数）
                         </label>
                         <button
                           type="button"

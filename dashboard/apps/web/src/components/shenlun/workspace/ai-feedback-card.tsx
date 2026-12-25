@@ -6,6 +6,7 @@ import {
   Check,
   ClipboardPaste,
   Copy,
+  Eye,
   ListChecks,
   Sparkles,
   Trash2,
@@ -154,6 +155,32 @@ export function AiFeedbackCard({
     }
   };
 
+  const handlePreviewPrompt = (style: ShenlunAiPromptStyle) => {
+    const text = buildShenlunAiGradingPrompt({
+      question,
+      answerText: selectedAttempt.answerText,
+      inputMedium: selectedAttempt.inputMedium,
+      charCount: selectedAttempt.charCount,
+      gridCells: selectedAttempt.gridCells,
+      style,
+      outlineSummary: extractOutlineSummary(),
+    });
+    setFallbackPromptModal(text);
+  };
+
+  const minimalSchemaExample = useMemo(() => {
+    const firstId = question.isEssay
+      ? (question.essayCriteria[0]?.criterionId ?? "q3-e1")
+      : (question.points[0]?.pointId ?? "q1-p1");
+    const sampleStatus = question.isEssay ? "needs-work" : "missed";
+    return [
+      "```shenlun-grading-json",
+      `{ "estimatedScore": ${question.isEssay ? 34 : 15}, "tier": "${question.isEssay ? "二类文" : "二类上"}", "summary": "一句话总评",`,
+      `  "items": [{ "itemId": "${firstId}", "status": "${sampleStatus}", "errorCauses": ["material-miss"], "note": "改进建议" }] }`,
+      "```",
+    ].join("\n");
+  }, [question.essayCriteria, question.isEssay, question.points]);
+
   const handleCopyPrompt = (style: ShenlunAiPromptStyle) => {
     const text = buildShenlunAiGradingPrompt({
       question,
@@ -270,6 +297,15 @@ export function AiFeedbackCard({
           </button>
           <button
             type="button"
+            data-shenlun-ai-preview
+            onClick={() => handlePreviewPrompt("standard")}
+            className="riso-tool tap-compact inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
+          >
+            <Eye className="size-3" aria-hidden />
+            预览 Prompt
+          </button>
+          <button
+            type="button"
             data-shenlun-ai-prompt="upgrade"
             onClick={() => handleCopyPrompt("upgrade")}
             className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
@@ -337,6 +373,14 @@ export function AiFeedbackCard({
             aria-label="粘贴 AI 批改反馈内容"
             className="w-full rounded-control border border-line-strong bg-surface p-2 text-xs leading-6 text-ink"
           />
+          <details className="rounded-control border border-line bg-surface px-2.5 py-1.5 text-[11px] text-muted">
+            <summary className="cursor-pointer select-none font-medium text-ink">
+              查看最小 JSON 回填格式示例（兼容 items / points）
+            </summary>
+            <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap font-mono text-[11px] leading-5 text-ink">
+              {minimalSchemaExample}
+            </pre>
+          </details>
           {parsedDraftPreview && (
             <div
               role="status"
@@ -536,12 +580,12 @@ export function AiFeedbackCard({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="手动复制 AI 精批 Prompt"
+            aria-label="查看或复制 AI 精批 Prompt"
             className="riso-card relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col gap-3 bg-surface p-4"
           >
             <div className="flex items-center justify-between gap-2">
               <h4 className="font-display text-sm font-bold text-ink">
-                手动复制 AI 精批 Prompt
+                查看 / 手动复制 AI 精批 Prompt
               </h4>
               <button
                 type="button"
@@ -553,7 +597,7 @@ export function AiFeedbackCard({
               </button>
             </div>
             <p className="text-2xs text-muted">
-              当前环境限制直接写入剪贴板，请全选下方文本框内容按 Ctrl/Cmd+C 复制：
+              可直接审阅打包给外部 AI 的完整提示词，或点击文本框全选后按 Ctrl/Cmd+C 复制：
             </p>
             <textarea
               readOnly

@@ -1,0 +1,188 @@
+import {
+  estimatePointCoverageClue,
+  type PointCoverageContext,
+} from "./shenlun-small-checks.ts";
+
+export interface GuidedPassPointRef {
+  label: string;
+  anchorQuotes?: readonly string[];
+}
+
+export interface GuidedPassGateInput {
+  kind: "small" | "essay";
+  inputMedium: "keyboard" | "paper";
+  draftText: string;
+  effectiveSubmittedChars: number;
+  minPassChars: number;
+  isSmallOverRedLine: boolean;
+  checkedCount: number;
+  totalCheckItems: number;
+  points?: readonly GuidedPassPointRef[];
+  coverageContext?: PointCoverageContext;
+}
+
+export interface GuidedPassGateResult {
+  canPass: boolean;
+  meetsCharFloor: boolean;
+  withinGridLimit: boolean;
+  notRepetitiveSpam: boolean;
+  repetitionRatio: number;
+  meetsPointCoverage: boolean;
+  matchedPointCount: number;
+  distinctPointStemHits: number;
+  meetsSelfCheck: boolean;
+  requiredSelfCheckCount: number;
+  blockingReasons: string[];
+}
+
+const MAX_ALLOWED_4GRAM_DUP_RATIO = 0.5;
+const MIN_SELF_CHECK_RATIO = 0.6;
+
+const GUIDED_STOP_BIGRAMS = new Set([
+  "以及", "通过", "进行", "推动", "加强", "提高", "提升", "实现", "促进",
+  "建设", "发展", "工作", "问题", "服务", "管理", "机制", "体系", "方面",
+  "有效", "全面", "不断", "进一步", "相关", "主要", "形成", "建立", "完善",
+  "政策", "措施", "落实", "创新", "水平", "效率", "质量", "治理", "能力",
+  "保障", "优化", "强化", "深化", "加大", "力度", "重视", "开展", "推进",
+  "注重", "积极", "大力", "高度", "切实", "充分", "良好", "规范", "健全",
+  "做法", "要点", "材料", "给定", "资料", "产业", "政府", "部门", "社会",
+]);
+
+function normalizeAlphaNumHan(text: string): string {
+  return text
+    .normalize("NFKC")
+    .replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "");
+}
+
+/**
+ * 计算中文/字母数字 4-gram 重复率（拦截复制粘贴循环水字绕过过关门禁）。
+ * 正常申论答卷 4-gram 重复率通常 < 15%，循环粘贴 2–4 遍通常会超过 50%。
+ */
+export function computeText4GramRepetitionRatio(text: string): number {
+  const clean = normalizeAlphaNumHan(text);
+  if (clean.length < 16) return 0;
+  const total = clean.length - 3;
+  const seen = new Set<string>();
+  for (let i = 0; i < total; i += 1) {
+    seen.add(clean.slice(i, i + 4));
+  }
+  return Math.round((1 - seen.size / total) * 1000) / 1000;
+}
+
+function extractSubstantiveBigrams(text: string): string[] {
+  const clean = normalizeAlphaNumHan(
+    text
+      .replace(/^[0-9一二三四五六七八九十]+[、.．：:]\s*/u, "")
+      .replace(/^(?:格式|总括|背景|做法|成效|问题|原因|对策|意义|结论)[：:]\s*/u, ""),
+  );
+  const out = new Set<string>();
+  for (let i = 0; i <= clean.length - 2; i += 1) {
+    const g = clean.slice(i, i + 2);
+    if (!GUIDED_STOP_BIGRAMS.has(g)) out.add(g);
+  }
+  return [...out];
+}
+
+/**
+ * 申论课节例题带练「已过关」确定性守卫：
+ * 1. 篇幅达标 + 小题不超红线；
+ * 2. 电脑作答防重复水字（4-gram 重复率 ≤ 50%）；
+ * 3. 小题电脑作答须命中至少 1 条核心采分点线索（或跨 ≥2 条要点命中实质词根），防完全跑题占位文直通；
+ * 4. 自查清单须勾选至少 60%（而非仅勾 1 项）。
+ */
+export function evaluateGuidedPassGate(
+  input: GuidedPassGateInput,
+): GuidedPassGateResult {
+  const meetsCharFloor = input.effectiveSubmittedChars >= input.minPassChars;
+  const withinGridLimit = !input.isSmallOverRedLine;
+
+  const isKeyboard = input.inputMedium === "keyboard";
+  const repetitionRatio =
+    isKeyboard && input.draftText.trim().length >= 20
+      ? computeText4GramRepetitionRatio(input.draftText)
+      : 0;
+  const notRepetitiveSpam =
+    !isKeyboard || repetitionRatio <= MAX_ALLOWED_4GRAM_DUP_RATIO;
+
+  let matchedPointCount = 0;
+  let distinctPointStemHits = 0;
+  let meetsPointCoverage = true;
+
+  if (
+    input.kind === "small" &&
+    isKeyboard &&
+    input.points &&
+    input.points.length > 0
+  ) {
+    const cleanDraft = normalizeAlphaNumHan(input.draftText);
+    for (const pt of input.points) {
+      const clue = estimatePointCoverageClue(
+        input.draftText,
+        pt.label,
+        pt.anchorQuotes ?? [],
+        input.coverageContext,
+      );
+      if (clue === "likely-covered" || clue === "likely-partial") {
+        matchedPointCount += 1;
+      }
+      const grams = extractSubstantiveBigrams(pt.label);
+      if (grams.filter((g) => cleanDraft.includes(g)).length >= 2) {
+        distinctPointStemHits += 1;
+      }
+    }
+    const minDistinct = Math.min(2, input.points.length);
+    meetsPointCoverage =
+      matchedPointCount >= 1 || distinctPointStemHits >= minDistinct;
+  }
+
+  const requiredSelfCheckCount =
+    input.totalCheckItems <= 0
+      ? 0
+      : Math.max(1, Math.ceil(input.totalCheckItems * MIN_SELF_CHECK_RATIO));
+  const meetsSelfCheck =
+    input.totalCheckItems <= 0 || input.checkedCount >= requiredSelfCheckCount;
+
+  const blockingReasons: string[] = [];
+  if (!meetsCharFloor) {
+    blockingReasons.push(
+      `篇幅尚差 ${Math.max(1, input.minPassChars - input.effectiveSubmittedChars)} 字`,
+    );
+  }
+  if (!withinGridLimit) {
+    blockingReasons.push("物理占格超出红线，请先压字");
+  }
+  if (!notRepetitiveSpam) {
+    blockingReasons.push(
+      `检测到高度重复文本（重复率 ${Math.round(repetitionRatio * 100)}%），请据实独立成稿`,
+    );
+  }
+  if (!meetsPointCoverage) {
+    blockingReasons.push(
+      "作答尚未命中本题核心材料采分点（请对照材料补写实质要点，不可用无关占位文过关）",
+    );
+  }
+  if (!meetsSelfCheck) {
+    blockingReasons.push(
+      `逐点自查至少需核对勾选 ${requiredSelfCheckCount}/${input.totalCheckItems} 条（当前 ${input.checkedCount} 条）`,
+    );
+  }
+
+  return {
+    canPass:
+      meetsCharFloor &&
+      withinGridLimit &&
+      notRepetitiveSpam &&
+      meetsPointCoverage &&
+      meetsSelfCheck,
+    meetsCharFloor,
+    withinGridLimit,
+    notRepetitiveSpam,
+    repetitionRatio,
+    meetsPointCoverage,
+    matchedPointCount,
+    distinctPointStemHits,
+    meetsSelfCheck,
+    requiredSelfCheckCount,
+    blockingReasons,
+  };
+}

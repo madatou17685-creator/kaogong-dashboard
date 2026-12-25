@@ -58,6 +58,14 @@ export function useShenlunWorkspace(input: {
   );
   const [activePaperSession, setActivePaperSession] =
     useState<ShenlunPaperSessionRecord | null>(initial.activePaperSession);
+  const [prevInitialSessionId, setPrevInitialSessionId] = useState<string | null>(
+    initial.activePaperSession?.id ?? null,
+  );
+  const nextInitialSessionId = initial.activePaperSession?.id ?? null;
+  if (nextInitialSessionId !== prevInitialSessionId) {
+    setPrevInitialSessionId(nextInitialSessionId);
+    setActivePaperSession(initial.activePaperSession);
+  }
   const [saveState, setSaveState] = useState<SaveIndicator>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
   const activePaperSessionId = activePaperSession?.id ?? null;

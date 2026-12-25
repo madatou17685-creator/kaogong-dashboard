@@ -101,3 +101,27 @@ test("parseShenlunAiFeedback normalizes essay statuses and handles plain text fa
   assert.deepEqual(adequateWithCause.items[0]?.errorCauses, ["hollow-argument"]);
   assert.match(adequateWithCause.parseWarning ?? "", /仅覆盖 1\/2 项/);
 });
+
+test("parseShenlunAiFeedback supports points alias, Chinese status labels, and numeric ordinal fallback", () => {
+  const raw = `
+\`\`\`shenlun-grading-json
+{
+  "tier": "三类文",
+  "summary": "标题切题但字数不足",
+  "points": [
+    { "id": "01", "name": "审题与立意", "status": "待改进", "comment": "未回应辩证关系" },
+    { "id": "02", "label": "标题与开头", "verdict": "基本达成", "comment": "开头偏薄" }
+  ]
+}
+\`\`\`
+`;
+  const res = parseShenlunAiFeedback({ rawText: raw, question: ESSAY_QUESTION });
+  assert.equal(res.hasStructured, true);
+  assert.equal(res.parseWarning, null);
+  assert.equal(res.items.length, 2);
+  assert.equal(res.items[0]?.itemId, "q4-e1");
+  assert.equal(res.items[0]?.status, "needs-work");
+  assert.equal(res.items[0]?.note, "未回应辩证关系");
+  assert.equal(res.items[1]?.itemId, "q4-e2");
+  assert.equal(res.items[1]?.status, "adequate");
+});

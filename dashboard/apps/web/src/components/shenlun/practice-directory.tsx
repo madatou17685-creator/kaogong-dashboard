@@ -245,13 +245,21 @@ export function PracticeDirectory({
         const json = (await res.json().catch(() => null)) as { error?: string } | null;
         throw new Error(json?.error ?? `HTTP ${res.status}`);
       }
+      const created = (await res.json().catch(() => null)) as {
+        session?: { id?: string };
+      } | null;
+      const sessionParam = created?.session?.id
+        ? `&session=${encodeURIComponent(created.session.id)}`
+        : "";
       router.push(
-        `${questionPath(paperId, firstQuestionKey)}?mode=exam&returnTo=${encodeURIComponent(currentListPath)}`,
+        `${questionPath(paperId, firstQuestionKey)}?mode=exam${sessionParam}&returnTo=${encodeURIComponent(currentListPath)}`,
       );
+      router.refresh();
     } catch (err) {
       setSessionError(
         `开启整卷模考失败：${err instanceof Error ? err.message : "网络错误"}`,
       );
+    } finally {
       setStartingPaperId(null);
     }
   };

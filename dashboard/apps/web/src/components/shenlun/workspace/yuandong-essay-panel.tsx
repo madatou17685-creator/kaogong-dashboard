@@ -81,6 +81,8 @@ export function YuanDongEssayPanel({
   answerText,
   wordLimit,
   essayDrill,
+  prompt = "",
+  hidePreSubmitHints = false,
   province,
   paperId,
   scaffold,
@@ -91,6 +93,8 @@ export function YuanDongEssayPanel({
   answerText: string;
   wordLimit: ShenlunWordLimit | null;
   essayDrill: ShenlunEssayDrill | null;
+  prompt?: string;
+  hidePreSubmitHints?: boolean;
   province?: string;
   paperId?: string;
   scaffold: ShenlunScaffoldData;
@@ -106,17 +110,18 @@ export function YuanDongEssayPanel({
   const outline = useMemo(
     () =>
       scaffold.essayOutline ?? {
-        themeType: essayDrill?.themeType ?? "单主题",
+        themeType: hidePreSubmitHints ? "单主题" : (essayDrill?.themeType ?? "单主题"),
         title: "",
         thesis: "",
         points: ["", "", ""] as [string, string, string],
         materialBasis: "",
       },
-    [essayDrill?.themeType, scaffold.essayOutline],
+    [essayDrill?.themeType, hidePreSubmitHints, scaffold.essayOutline],
   );
 
   const genre: YuanDongGenre =
-    outline.genre ?? resolveInitialGenre(essayDrill);
+    outline.genre ??
+    (hidePreSubmitHints ? "议论文" : resolveInitialGenre(essayDrill));
   const structureMode: YuanDongStructureMode =
     outline.structureMode ?? resolveInitialStructure(wordLimit);
   const polishStyle: YuanDongPolishStyle =
@@ -129,8 +134,15 @@ export function YuanDongEssayPanel({
     if (essayDrill?.keywords.a) list.push(essayDrill.keywords.a);
     if (essayDrill?.keywords.b) list.push(essayDrill.keywords.b);
     if (essayDrill?.keywords.c) list.push(essayDrill.keywords.c);
-    return list;
-  }, [essayDrill]);
+    if (!hidePreSubmitHints) return list;
+    // 提交一稿前仅保留题干中已直接出现的原词，防止泄露提炼型参考立意词
+    return list.filter((kw) => {
+      const clean = kw.replace(/（.*?）|\(.*?\)/gu, "").trim();
+      return clean
+        .split(/[/／、|]/u)
+        .some((v) => v.trim().length > 0 && prompt.includes(v.trim()));
+    });
+  }, [essayDrill, hidePreSubmitHints, prompt]);
 
   const diagnosis = useMemo(
     () =>
@@ -278,7 +290,7 @@ export function YuanDongEssayPanel({
           <span className="num font-mono text-2xs text-ink">
             正文 {diagnosis.bodyParagraphCount} 段 · {diagnosis.totalChars} 字
           </span>
-          {essayDrill ? (
+          {essayDrill && !hidePreSubmitHints ? (
             <span className="hidden rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted sm:inline">
               参考文体：{genre} · {outline.themeType}
             </span>
@@ -408,6 +420,10 @@ export function YuanDongEssayPanel({
                 ))}
               </div>
             </div>
+          ) : hidePreSubmitHints && essayDrill ? (
+            <p className="rounded-control border border-line bg-surface-2/50 px-2.5 py-1.5 text-subtle">
+              独立审题保护中：提炼型立意关键词与参考文体将在提交一稿后于复盘体检中揭示。
+            </p>
           ) : null}
 
           {diagnosis.paragraphs.length > 0 ? (

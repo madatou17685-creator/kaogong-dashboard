@@ -171,7 +171,7 @@ export function ReviewCenterView({
     [manifest.questions],
   );
 
-  const pendingQueue = useMemo(() => {
+  const pendingReviewQueue = useMemo(() => {
     return manifest.questions
       .filter((q) => matchesShenlunTrackFilter(q, province))
       .map((q) => ({ q, progress: overview.questions[q.questionKey] }))
@@ -179,12 +179,11 @@ export function ReviewCenterView({
         ({ progress }) =>
           progress &&
           (progress.stage === "reviewing" ||
-            progress.stage === "needs-revision" ||
-            progress.stage === "drafting"),
+            progress.stage === "needs-revision"),
       )
       .sort((a, b) => {
-        const pa = PENDING_STAGE_PRIORITY[a.progress?.stage ?? "drafting"] ?? 9;
-        const pb = PENDING_STAGE_PRIORITY[b.progress?.stage ?? "drafting"] ?? 9;
+        const pa = PENDING_STAGE_PRIORITY[a.progress?.stage ?? "reviewing"] ?? 9;
+        const pb = PENDING_STAGE_PRIORITY[b.progress?.stage ?? "reviewing"] ?? 9;
         if (pa !== pb) return pa - pb;
         return (
           (b.progress?.latestUpdatedAt ?? 0) -
@@ -192,6 +191,23 @@ export function ReviewCenterView({
         );
       });
   }, [manifest.questions, overview.questions, province]);
+
+  const draftQueue = useMemo(() => {
+    return manifest.questions
+      .filter((q) => matchesShenlunTrackFilter(q, province))
+      .map((q) => ({ q, progress: overview.questions[q.questionKey] }))
+      .filter(({ progress }) => progress && progress.stage === "drafting")
+      .sort(
+        (a, b) =>
+          (b.progress?.latestUpdatedAt ?? 0) -
+          (a.progress?.latestUpdatedAt ?? 0),
+      );
+  }, [manifest.questions, overview.questions, province]);
+
+  const pendingQueue = useMemo(
+    () => [...pendingReviewQueue, ...draftQueue],
+    [draftQueue, pendingReviewQueue],
+  );
 
   const revisedArchive = useMemo(() => {
     return manifest.questions
@@ -386,7 +402,10 @@ export function ReviewCenterView({
             [
               {
                 id: "pending" as const,
-                label: `待快评 / 精修 (${pendingQueue.length})`,
+                label:
+                  draftQueue.length > 0
+                    ? `待快评 / 精修 (${pendingReviewQueue.length}) · 草稿 (${draftQueue.length})`
+                    : `待快评 / 精修 (${pendingReviewQueue.length})`,
               },
               {
                 id: "revised" as const,
@@ -449,94 +468,131 @@ export function ReviewCenterView({
             />
           </div>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
-            {pendingQueue.map(({ q, progress }) => {
-              const isDraft = progress?.stage === "drafting";
-              const needsRev = progress?.stage === "needs-revision";
-              return (
-                <article
-                  key={q.questionKey}
-                  className="riso-sheet flex flex-col justify-between gap-3 p-4"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-                      <span className="num font-mono font-semibold text-ink">
-                        {q.year}{" "}
-                        {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·{" "}
-                        {q.questionType}
-                      </span>
-                      <span
-                        className={cn(
-                          "rounded-full px-2 py-0.5 font-semibold",
-                          needsRev
-                            ? "bg-negative/15 text-negative"
-                            : isDraft
-                              ? "bg-warning/15 text-warning"
-                              : "bg-riso-butter text-riso-ink",
-                        )}
+          <div className="space-y-5">
+            {pendingReviewQueue.length > 0 ? (
+              <div className="space-y-2.5">
+                {draftQueue.length > 0 ? (
+                  <p className="text-2xs font-bold text-ink">
+                    已交卷 · 待快评与红笔二稿（{pendingReviewQueue.length} 题）
+                  </p>
+                ) : null}
+                <div className="grid gap-3 md:grid-cols-2">
+                  {pendingReviewQueue.map(({ q, progress }) => {
+                    const needsRev = progress?.stage === "needs-revision";
+                    return (
+                      <article
+                        key={q.questionKey}
+                        className="riso-sheet flex flex-col justify-between gap-3 p-4"
                       >
-                        {needsRev
-                          ? `待二稿补齐 ${progress?.weakItemCount ?? 0} 处`
-                          : isDraft
-                            ? "未完草稿"
-                            : "待 10 秒快评"}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-ink">{q.title}</h3>
-                    <p className="text-2xs text-subtle num">
-                      已提交 {progress?.submittedCount ?? 0} 稿 · 最新字数{" "}
-                      {progress?.latestCharCount ?? 0} 字
-                      {(progress?.latestElapsedSec ?? 0) > 0
-                        ? (() => {
-                            const budgetMin = computeSingleQuestionBudgetMin({
-                              isEssay: q.questionType === "综合写作",
-                              isShortReview: isShenlunShortReviewTitle(q.title),
-                              questionType: q.questionType,
-                              maxScore: q.maxScore ?? null,
-                            });
-                            const cmp = formatPacingComparison(
-                              progress!.latestElapsedSec,
-                              budgetMin,
-                            );
-                            return cmp
-                              ? ` · ${cmp.label}`
-                              : ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`;
-                          })()
-                        : ""}
-                    </p>
-                  </div>
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+                            <span className="num font-mono font-semibold text-ink">
+                              {q.year}{" "}
+                              {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·{" "}
+                              {q.questionType}
+                            </span>
+                            <span
+                              className={cn(
+                                "rounded-full px-2 py-0.5 font-semibold",
+                                needsRev
+                                  ? "bg-negative/15 text-negative"
+                                  : "bg-riso-butter text-riso-ink",
+                              )}
+                            >
+                              {needsRev
+                                ? `待二稿补齐 ${progress?.weakItemCount ?? 0} 处`
+                                : "待 10 秒快评"}
+                            </span>
+                          </div>
+                          <h3 className="text-sm font-bold text-ink">{q.title}</h3>
+                          <p className="text-2xs text-subtle num">
+                            已提交 {progress?.submittedCount ?? 0} 稿 · 最新字数{" "}
+                            {progress?.latestCharCount ?? 0} 字
+                            {(progress?.latestElapsedSec ?? 0) > 0
+                              ? (() => {
+                                  const budgetMin = computeSingleQuestionBudgetMin({
+                                    isEssay: q.questionType === "综合写作",
+                                    isShortReview: isShenlunShortReviewTitle(q.title),
+                                    questionType: q.questionType,
+                                    maxScore: q.maxScore ?? null,
+                                  });
+                                  const cmp = formatPacingComparison(
+                                    progress!.latestElapsedSec,
+                                    budgetMin,
+                                  );
+                                  return cmp
+                                    ? ` · ${cmp.label}`
+                                    : ` · 用时 ${formatShenlunDuration(progress!.latestElapsedSec)}`;
+                                })()
+                              : ""}
+                          </p>
+                        </div>
 
-                  <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
-                    {isDraft ? (
-                      <Link
-                        href={qHref(q.paperId, q.questionKey, "write")}
-                        className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
-                      >
-                        <PenLine className="size-3.5" aria-hidden />
-                        继续完成草稿
-                      </Link>
-                    ) : (
-                      <>
+                        <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
+                          <Link
+                            href={qHref(q.paperId, q.questionKey, "review")}
+                            className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
+                          >
+                            <ClipboardCheck className="size-3.5" aria-hidden />
+                            10 秒快评对照
+                          </Link>
+                          <Link
+                            href={qHref(q.paperId, q.questionKey, "revise")}
+                            className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                          >
+                            <PenLine className="size-3.5" aria-hidden />
+                            红笔二稿
+                          </Link>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            {draftQueue.length > 0 ? (
+              <div className="space-y-2.5">
+                <p className="text-2xs font-bold text-muted">
+                  未完草稿（{draftQueue.length} 题 · 尚未交卷，不计入上方「已写」统计）
+                </p>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {draftQueue.map(({ q, progress }) => (
+                    <article
+                      key={q.questionKey}
+                      className="riso-sheet flex flex-col justify-between gap-3 border-dashed p-4"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+                          <span className="num font-mono font-semibold text-ink">
+                            {q.year}{" "}
+                            {shenlunPaperProvinceDisplay(q.province, q.paperId)} ·{" "}
+                            {q.questionType}
+                          </span>
+                          <span className="rounded-full bg-warning/15 px-2 py-0.5 font-semibold text-warning">
+                            未完草稿
+                          </span>
+                        </div>
+                        <h3 className="text-sm font-bold text-ink">{q.title}</h3>
+                        <p className="text-2xs text-subtle num">
+                          未交卷草稿 · 当前 {progress?.latestCharCount ?? 0} 字
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
                         <Link
-                          href={qHref(q.paperId, q.questionKey, "review")}
-                          className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
-                        >
-                          <ClipboardCheck className="size-3.5" aria-hidden />
-                          10 秒快评对照
-                        </Link>
-                        <Link
-                          href={qHref(q.paperId, q.questionKey, "revise")}
+                          href={qHref(q.paperId, q.questionKey, "write")}
                           className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
                         >
                           <PenLine className="size-3.5" aria-hidden />
-                          红笔二稿
+                          继续完成草稿
                         </Link>
-                      </>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         )
       ) : null}

@@ -523,9 +523,28 @@ export function SplitWorkspace({
     });
   };
 
+  const hidePreSubmitEssayHints = inExamMode || ws.attempts.length === 0;
+
   const liveChecks = useMemo(() => {
     if (inExamMode) return undefined;
     if (question.isEssay) {
+      const rawKws = question.essayDrill?.keywords ?? null;
+      const filterPromptKw = (kw?: string) => {
+        if (!kw) return undefined;
+        if (!hidePreSubmitEssayHints) return kw;
+        const clean = kw.replace(/（.*?）|\(.*?\)/gu, "").trim();
+        const inPrompt = clean
+          .split(/[/／、|]/u)
+          .some((v) => v.trim().length > 0 && question.prompt.includes(v.trim()));
+        return inPrompt ? kw : undefined;
+      };
+      const safeKeywords = rawKws
+        ? {
+            a: filterPromptKw(rawKws.a) ?? "",
+            b: filterPromptKw(rawKws.b),
+            c: filterPromptKw(rawKws.c),
+          }
+        : null;
       return runShenlunEssayChecks({
         answerText,
         gridCells: currentGridCells,
@@ -534,7 +553,7 @@ export function SplitWorkspace({
         wordLimitMin: question.wordLimit?.min ?? null,
         wordLimitMax: question.wordLimit?.max ?? null,
         wordLimitLabel: question.wordLimit?.label ?? null,
-        keywords: question.essayDrill?.keywords ?? null,
+        keywords: safeKeywords,
       });
     }
     return runShenlunSmallChecks({
@@ -551,6 +570,7 @@ export function SplitWorkspace({
   }, [
     answerText,
     currentGridCells,
+    hidePreSubmitEssayHints,
     inExamMode,
     question.essayDrill,
     question.isEssay,
@@ -1011,6 +1031,7 @@ export function SplitWorkspace({
                       await ws.finishPaperSession("abandon");
                       setConfirmAbandonExam(false);
                       router.push(backHref || "/shenlun/practice");
+                      router.refresh();
                     }}
                     className="tap-compact rounded-control bg-negative px-1.5 py-0.5 text-accent-ink"
                   >
@@ -1635,6 +1656,8 @@ export function SplitWorkspace({
                   answerText={answerText}
                   wordLimit={question.wordLimit}
                   essayDrill={question.essayDrill}
+                  prompt={question.prompt}
+                  hidePreSubmitHints={hidePreSubmitEssayHints}
                   province={question.province}
                   paperId={question.paperId}
                   scaffold={scaffold}

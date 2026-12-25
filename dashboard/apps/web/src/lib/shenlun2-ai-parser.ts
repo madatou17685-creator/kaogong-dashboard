@@ -45,7 +45,11 @@ function extractJsonCandidate(rawText: string): string | null {
       depth -= 1;
       if (depth === 0) {
         const slice = rawText.slice(i, lastBrace + 1);
-        if (slice.includes('"items"') || slice.includes('"summary"')) {
+        if (
+          slice.includes('"items"') ||
+          slice.includes('"points"') ||
+          slice.includes('"summary"')
+        ) {
           return slice;
         }
         break;
@@ -62,13 +66,23 @@ function normalizeStatus(
   if (typeof rawStatus !== "string") return null;
   const s = rawStatus.trim().toLowerCase();
   if (isEssay) {
-    if (s === "strong" || s === "covered" || s === "优秀") return "strong";
-    if (s === "adequate" || s === "partial" || s === "中等" || s === "基本达标") {
+    if (s === "strong" || s === "covered" || s === "优秀" || s === "表现较好") {
+      return "strong";
+    }
+    if (
+      s === "adequate" ||
+      s === "partial" ||
+      s === "中等" ||
+      s === "达标" ||
+      s === "基本达标" ||
+      s === "基本达成"
+    ) {
       return "adequate";
     }
     if (
       s === "needs-work" ||
       s === "missed" ||
+      s === "待改" ||
       s === "待改进" ||
       s === "不足"
     ) {
@@ -76,9 +90,15 @@ function normalizeStatus(
     }
     return null;
   }
-  if (s === "covered" || s === "strong" || s === "覆盖") return "covered";
-  if (s === "partial" || s === "adequate" || s === "部分") return "partial";
-  if (s === "missed" || s === "needs-work" || s === "遗漏") return "missed";
+  if (s === "covered" || s === "strong" || s === "覆盖" || s === "命中") {
+    return "covered";
+  }
+  if (s === "partial" || s === "adequate" || s === "部分" || s === "部分提及") {
+    return "partial";
+  }
+  if (s === "missed" || s === "needs-work" || s === "遗漏" || s === "漏点") {
+    return "missed";
+  }
   return null;
 }
 
@@ -191,14 +211,35 @@ export function parseShenlunAiFeedback(input: {
 
   const items: ParsedAiReviewItem[] = [];
   const seenIds = new Set<string>();
-  if (Array.isArray(obj.items)) {
-    for (const rawItem of obj.items) {
+  const rawItemList = Array.isArray(obj.items)
+    ? obj.items
+    : Array.isArray(obj.points)
+      ? obj.points
+      : null;
+  if (rawItemList) {
+    for (const rawItem of rawItemList) {
       if (typeof rawItem !== "object" || rawItem === null) continue;
       const rec = rawItem as Record<string, unknown>;
-      const rawId = typeof rec.itemId === "string" ? rec.itemId.trim() : "";
-      const def = byId.get(rawId) ?? byLabel.get(rawId);
+      const idCandidates = [rec.itemId, rec.id, rec.label, rec.name]
+        .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+        .map((v) => v.trim());
+      let def =
+        idCandidates.map((c) => byId.get(c) ?? byLabel.get(c)).find(Boolean) ??
+        undefined;
+      if (!def) {
+        const numericCand = idCandidates.find((c) => /^\d{1,2}$/u.test(c));
+        if (numericCand) {
+          const idx = Number(numericCand) - 1;
+          if (idx >= 0 && idx < targetDefs.length) {
+            def = targetDefs[idx];
+          }
+        }
+      }
       if (!def || seenIds.has(def.itemId)) continue;
-      const status = normalizeStatus(rec.status, question.isEssay);
+      const status = normalizeStatus(
+        rec.status ?? rec.verdict ?? rec.rating,
+        question.isEssay,
+      );
       if (!status) continue;
       seenIds.add(def.itemId);
       const isWeakOrEssayAdequate =
@@ -206,6 +247,12 @@ export function parseShenlunAiFeedback(input: {
         status === "missed" ||
         status === "needs-work" ||
         (question.isEssay && status === "adequate");
+      const rawNote =
+        typeof rec.note === "string"
+          ? rec.note
+          : typeof rec.comment === "string"
+            ? rec.comment
+            : "";
       items.push({
         itemKind: def.itemKind,
         itemId: def.itemId,
@@ -214,10 +261,7 @@ export function parseShenlunAiFeedback(input: {
         errorCauses: isWeakOrEssayAdequate
           ? normalizeCauses(rec.errorCauses)
           : [],
-        note:
-          typeof rec.note === "string" && rec.note.trim().length > 0
-            ? rec.note.trim().slice(0, 240)
-            : null,
+        note: rawNote.trim().length > 0 ? rawNote.trim().slice(0, 240) : null,
       });
     }
   }
