@@ -47,10 +47,6 @@
 - **速算源答案差异复核与扩展**：`ss-61-06-assume-04` 与 `ss-62-05-compare-02` 两处源答案 PDF 存在算术/题干差异，当前标 `excluded` 并按公式值判分，待拿到勘误后再复核；未完成组跨刷新续做、新增期数以及与 `/plan` 联动（需先定义是否计入当日任务口径）留作可选增强。
 - **模块考点下钻深化**：`/modules/[module]` 后续可按需增加单场口径「每考点秒/题（严禁与报告正确率混算）」与「二级分支 ROI 排序」；`/sessions/[id]` PPR 返回 HTTP 200+404 内容页，以及 `lib/db.ts` 在 standalone 构建下的 Turbopack dynamic fs tracing 警告均留待实际需要时再评估。
 
-### 6. 遗留 Redirect 兼容路由与既有过时静态断言待决策项
+### 6. 遗留 Redirect 兼容路由与既有 `WEB-10` 待决策项
 - **18 个纯重定向路由 + 1 个空壳 layout + 3 处动态路由旧参数兼容跳转**：本轮已拍板暂保留兼容旧书签；若后续确认彻底下线，需同步调整 `scripts/checks/shenlun2.ts`（`SL2-12` / `SL2-18`）、`scripts/checks/tutorial-practice.ts`（`PR-05`）、`scripts/a11y.ts`、`scripts/screenshots.ts` 与 `apps/web/src/lib/auto-refresh-guard.ts`。
-- **`IR-04 / IR-07 / IR-08` 与 `WEB-08` 既有过时断言**：
-  - `IR-04`（期望 `removedSourceCompare ≥ 90`，现为 `29`）与 `IR-07`（期望 `shuliang.sourcePages === 219`，现为 `0`）：系旧版资料分析与小 P 扫图版数量关系重构为纯 TS 旗舰课前的历史阈值；
-  - `IR-08`（期望 `tuxing` 盲测选项 `totalOpts ≥ 644`，现为 `476/476` 且极性 100% 一致）：系 `9dfe376` 将 42 道母题从盲测池隔离去剧透前的历史阈值；
-  - `WEB-08`：仍在检索已退出申论首页的 `<NextActionCard` 与总览旧链接格式。
-  需经确认后统一按当前旗舰课与现役组件口径校准。
+- **`WEB-10`（将在紧随其后的样式清理中清零）**：全站 7 个 `.tsx` 组件存在 18 处 `text-[10px]`，统一升级为设计令牌 `text-2xs`。

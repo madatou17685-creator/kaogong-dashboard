@@ -214,20 +214,33 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-04",
-      name: "清理全部历史单源 source-compare 与冗余 step-drill",
+      name: "清理全部历史单源 source-compare 与冗余 step-drill（0 残留）",
       run: async () => {
         const courses = loadAllLessons();
         let removedSc = 0;
         let removedSd = 0;
-        for (const { manifest } of courses) {
-          if (!manifest) continue;
-          removedSc += manifest.totals.removedSourceCompare;
-          removedSd += manifest.totals.removedStepDrill;
+        const residual: string[] = [];
+        for (const { key, manifest, lessons } of courses) {
+          if (manifest) {
+            removedSc += manifest.totals.removedSourceCompare;
+            removedSd += manifest.totals.removedStepDrill;
+          }
+          for (const lesson of lessons) {
+            for (const block of lesson.teachBlocks) {
+              const bType = (block as { type: string }).type;
+              if (bType === "source-compare" || bType === "step-drill") {
+                residual.push(`${key}/${lesson.lessonId}#${block.id}:${bType}`);
+              }
+            }
+          }
         }
-        const ok = removedSc >= 90 && removedSd >= 29;
+        const ok = removedSc >= 29 && removedSd >= 29 && residual.length === 0;
         return {
           ok,
-          detail: `removedSourceCompare=${removedSc}（期望 ≥90），removedStepDrill=${removedSd}（期望 ≥29）`,
+          detail:
+            residual.length === 0
+              ? `removedSourceCompare=${removedSc}（≥29），removedStepDrill=${removedSd}（≥29），最终产物 0 残留`
+              : `残留历史块：${residual.slice(0, 6).join("；")}`,
         };
       },
     },
@@ -275,26 +288,41 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-07",
-      name: "原稿 pdf-page 全量抽离至 lesson.sourcePages[]",
+      name: "原稿 pdf-page 全量抽离至 lesson.sourcePages[]（正文中 0 残留）",
       run: async () => {
+        const courses = loadAllLessons();
         const counts = {
           yanyu: loadCourseManifestIR("yanyu", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
           shuliang: loadCourseManifestIR("shuliang", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
           panduan: loadCourseManifestIR("panduan", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
         };
+        const residualPdf: string[] = [];
+        for (const { key, lessons } of courses) {
+          for (const lesson of lessons) {
+            for (const block of lesson.teachBlocks) {
+              if ((block as { type: string }).type === "pdf-page") {
+                residualPdf.push(`${key}/${lesson.lessonId}#${block.id}`);
+              }
+            }
+          }
+        }
         const ok =
           counts.yanyu === 70 &&
-          counts.shuliang === 219 &&
-          counts.panduan === 0;
+          counts.shuliang === 0 &&
+          counts.panduan === 0 &&
+          residualPdf.length === 0;
         return {
           ok,
-          detail: `sourcePages: yanyu=${counts.yanyu}, shuliang=${counts.shuliang}, panduan=${counts.panduan}`,
+          detail:
+            residualPdf.length === 0
+              ? `sourcePages: yanyu=${counts.yanyu}, shuliang=${counts.shuliang}, panduan=${counts.panduan}；teachBlocks 残留 pdf-page=0`
+              : `teachBlocks 残留 pdf-page：${residualPdf.slice(0, 6).join("；")}`,
         };
       },
     },
     {
       id: "IR-08",
-      name: "图形推理恢复 644 条原题诊断且全量选项（含 M3 微测）逐项诊断与极性 100% 一致",
+      name: "图形推理恢复 644 条原题诊断且盲测池（119 题 / 476 选项）100% 诊断与极性一致",
       run: async () => {
         const manifest = loadCourseManifestIR("tuxing", DASHBOARD_ROOT);
         if (!manifest) return { ok: false, detail: "缺少 tuxing IR" };
@@ -322,14 +350,14 @@ export const irGroup: CheckGroup = {
 
         const ok =
           manifest.totals.restoredOptionNotes === 644 &&
-          totalOpts >= 644 &&
+          totalOpts >= 476 &&
           notedOpts === totalOpts &&
           mismatch.length === 0;
         return {
           ok,
           detail:
             mismatch.length === 0
-              ? `全量选项诊断 ${notedOpts}/${totalOpts}（原题恢复 ${manifest.totals.restoredOptionNotes}），极性 100% 一致`
+              ? `盲测池选项诊断 ${notedOpts}/${totalOpts}（原题恢复 ${manifest.totals.restoredOptionNotes}），极性 100% 一致`
               : mismatch.join("；"),
         };
       },

@@ -182,7 +182,6 @@ export const webGroup: CheckGroup = {
           "src/app/(dashboard)/errors/page.tsx",
           "src/app/(dashboard)/plan/page.tsx",
           "src/app/(dashboard)/settings/page.tsx",
-          "src/app/(dashboard)/settings/preview/page.tsx",
           "src/app/api/health/route.ts",
         ];
         const missing = required.filter(
@@ -410,7 +409,7 @@ export const webGroup: CheckGroup = {
     },
     {
       id: "WEB-08",
-      name: "总览/计划/浙江申论行动链顺序与 Top5 可行动",
+      name: "总览/计划/申论首页行动链顺序与 Top5 可行动",
       run: async () => {
         const overviewFile = path.join(
           SRC_DIR,
@@ -451,16 +450,21 @@ export const webGroup: CheckGroup = {
             : "";
         const topLink =
           topBlock.includes("<Link") &&
-          topBlock.includes('href="/modules#keypoints"');
+          topBlock.includes(
+            'href={`/modules/${encodeURIComponent(row.module)}?kp=${row.keypointId}`}',
+          );
 
         const planTodayIndex = plan.indexOf("data-plan-today");
         const planSimulatorIndex = plan.indexOf('title="情景模拟器"');
         const planOrder =
           planTodayIndex >= 0 && planTodayIndex < planSimulatorIndex;
 
-        const hubNextIndex = hub.indexOf("<NextActionCard");
-        const hubStatIndex = hub.indexOf("<StatRibbon");
-        const hubOrder = hubNextIndex >= 0 && hubNextIndex < hubStatIndex;
+        const hubFocusIndex = hub.indexOf("href={primaryFocus.href}");
+        const hubLedgerIndex = hub.indexOf("题型课节过关");
+        const hubOrder =
+          hubFocusIndex >= 0 &&
+          hubLedgerIndex > hubFocusIndex &&
+          hub.includes("primaryFocus.cta");
 
         const okAll = overviewOrder && topLink && planOrder && hubOrder;
         const detail =
@@ -748,10 +752,18 @@ export const webGroup: CheckGroup = {
 
         const overview = readFileSync(overviewFile, "utf8");
         const suansuan = readFileSync(suansuanFile, "utf8");
+        const compactIdx = overview.indexOf("data-today-action-compact");
+        const boardIdx = overview.indexOf("<ScoreBoard");
+        const compactBlock =
+          compactIdx >= 0 && boardIdx > compactIdx
+            ? overview.slice(compactIdx, boardIdx)
+            : "";
         const compactAction =
-          overview.includes("data-today-action-compact") &&
-          overview.includes("lg:hidden") &&
-          overview.includes("<TodayActionPanel action={todayAction}");
+          compactBlock.length > 0 &&
+          compactBlock.includes("lg:hidden") &&
+          /<TodayActionPanel\b[\s\S]*?action=\{todayAction\}/u.test(
+            compactBlock,
+          );
 
         const detailsIndex = suansuan.indexOf("题库口径");
         const nextIndex = suansuan.indexOf('title="下一步"');
