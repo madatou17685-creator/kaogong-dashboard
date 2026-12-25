@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import type { VisualLabKind } from "@kg/tutorial";
 import type { TuxingSpatial3DLabKind } from "@/components/tutorial/blocks/tuxing-spatial-3d-lab";
 import type { ZlxVisualLabKind } from "@/components/tutorial/blocks/ziliaofenxi-visual-lab";
-import type { ShuliangVisualLabKind } from "@/components/tutorial/blocks/shuliang-visual-lab";
 import type { YanyuVisualLabKind } from "@/components/tutorial/blocks/yanyu-visual-lab";
 import type { PanduanVisualLabKind } from "@/components/tutorial/blocks/panduan-visual-lab";
 import type { KetuiVisualLabKind } from "@/components/tutorial/blocks/ketui-visual-lab";
@@ -54,16 +53,61 @@ const DynamicZiliaofenxiVisualLab = dynamic(
   },
 );
 
-const DynamicShuliangVisualLab = dynamic(
+const DynamicShuliangPermModelsLab = dynamic(
   () =>
-    import("@/components/tutorial/blocks/shuliang-visual-lab").then(
-      (mod) => mod.ShuliangVisualLab,
+    import("@/components/tutorial/blocks/shuliang-perm-models-lab").then(
+      (mod) => mod.ShuliangPermModelsLab,
     ),
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
-        正在加载数量关系交互教具…
+      <div className="riso-sheet min-h-[520px] p-5 text-xs text-subtle">
+        正在加载排列组合模型演示器…
+      </div>
+    ),
+  },
+);
+
+const DynamicShuliangIndefSolverLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/shuliang-indef-solver-lab").then(
+      (mod) => mod.ShuliangIndefSolverLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[560px] p-5 text-xs text-subtle">
+        正在加载不定方程秒杀透视器…
+      </div>
+    ),
+  },
+);
+
+const DynamicShuliangVennBuilderLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/shuliang-venn-builder-lab").then(
+      (mod) => mod.ShuliangVennBuilderLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[580px] p-5 text-xs text-subtle">
+        正在加载容斥韦恩图填数器…
+      </div>
+    ),
+  },
+);
+
+const DynamicShuliangProbSimulatorLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/shuliang-prob-simulator-lab").then(
+      (mod) => mod.ShuliangProbSimulatorLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[540px] p-5 text-xs text-subtle">
+        正在加载概率定位与伯努利沙盒…
       </div>
     ),
   },
@@ -258,15 +302,6 @@ function isZlxVisualLabKind(kind: VisualLabKind): kind is ZlxVisualLabKind {
   );
 }
 
-function isShuliangVisualLabKind(kind: VisualLabKind): kind is ShuliangVisualLabKind {
-  return (
-    kind === "sl-perm-models" ||
-    kind === "sl-indef-solver" ||
-    kind === "sl-venn-builder" ||
-    kind === "sl-prob-simulator"
-  );
-}
-
 function isYanyuVisualLabKind(kind: VisualLabKind): kind is YanyuVisualLabKind {
   return kind.startsWith("yy-");
 }
@@ -334,8 +369,17 @@ export function VisualLabBlock({
   if (isZlxVisualLabKind(labKind)) {
     return <DynamicZiliaofenxiVisualLab labKind={labKind} />;
   }
-  if (isShuliangVisualLabKind(labKind)) {
-    return <DynamicShuliangVisualLab labKind={labKind} />;
+  if (labKind === "sl-perm-models") {
+    return <DynamicShuliangPermModelsLab />;
+  }
+  if (labKind === "sl-indef-solver") {
+    return <DynamicShuliangIndefSolverLab />;
+  }
+  if (labKind === "sl-venn-builder") {
+    return <DynamicShuliangVennBuilderLab />;
+  }
+  if (labKind === "sl-prob-simulator") {
+    return <DynamicShuliangProbSimulatorLab />;
   }
   if (isYanyuVisualLabKind(labKind)) {
     return <DynamicYanyuVisualLab labKind={labKind} />;

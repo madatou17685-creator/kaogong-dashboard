@@ -3,17 +3,6 @@
 import { useMemo, useState } from "react";
 import { Layers, Lock } from "lucide-react";
 import { cn } from "@/lib/cn";
-import {
-  IndefSolverLab,
-  ProbSimulatorLab,
-  VennBuilderLab,
-} from "@/components/tutorial/blocks/shuliang-visual-lab-extra";
-
-export type ShuliangVisualLabKind =
-  | "sl-perm-models"
-  | "sl-indef-solver"
-  | "sl-venn-builder"
-  | "sl-prob-simulator";
 
 function factorial(n: number): number {
   if (n <= 1) return 1;
@@ -41,14 +30,14 @@ function comb(n: number, m: number): number {
 
 const DERANGEMENT_TABLE: readonly number[] = [1, 0, 1, 2, 9, 44, 265];
 
-// ============================================================================
+
 // 3. 排列组合四大核心模型演示器（sl-perm-models）
 // ============================================================================
 
 type PermTab = "bundle" | "gap" | "divider" | "derange";
 type DividerSub = "standard" | "zero" | "atleast";
 
-function PermModelsLab() {
+export function ShuliangPermModelsLab() {
   const [tab, setTab] = useState<PermTab>("bundle");
 
   // Bundle state
@@ -668,19 +657,3 @@ function PermModelsLab() {
   );
 }
 
-// ============================================================================
-// 统一导出入口
-// ============================================================================
-
-export function ShuliangVisualLab({ labKind }: { labKind: ShuliangVisualLabKind }) {
-  switch (labKind) {
-    case "sl-perm-models":
-      return <PermModelsLab />;
-    case "sl-indef-solver":
-      return <IndefSolverLab />;
-    case "sl-venn-builder":
-      return <VennBuilderLab />;
-    case "sl-prob-simulator":
-      return <ProbSimulatorLab />;
-  }
-}
