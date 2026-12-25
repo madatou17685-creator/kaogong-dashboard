@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import type { VisualLabKind } from "@kg/tutorial";
 import type { TuxingSpatial3DLabKind } from "@/components/tutorial/blocks/tuxing-spatial-3d-lab";
-import type { ZlxVisualLabKind } from "@/components/tutorial/blocks/ziliaofenxi-visual-lab";
 import type { YanyuVisualLabKind } from "@/components/tutorial/blocks/yanyu-visual-lab";
 import type { PanduanVisualLabKind } from "@/components/tutorial/blocks/panduan-visual-lab";
 import type { KetuiVisualLabKind } from "@/components/tutorial/blocks/ketui-visual-lab";
@@ -38,16 +37,61 @@ const DynamicTuxingDecisionTreeLab = dynamic(
   },
 );
 
-const DynamicZiliaofenxiVisualLab = dynamic(
+const DynamicZlxFractionCardsLab = dynamic(
   () =>
-    import("@/components/tutorial/blocks/ziliaofenxi-visual-lab").then(
-      (mod) => mod.ZiliaofenxiVisualLab,
+    import("@/components/tutorial/blocks/ziliaofenxi-fraction-cards-lab").then(
+      (mod) => mod.ZiliaofenxiFractionCardsLab,
     ),
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-card border border-line bg-surface p-5 text-xs text-subtle">
-        正在加载资料分析交互教具…
+      <div className="riso-sheet min-h-[460px] p-5 text-xs text-subtle">
+        正在加载百化分与 415 闪卡速记器…
+      </div>
+    ),
+  },
+);
+
+const DynamicZlxRoundingLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-rounding-lab").then(
+      (mod) => mod.ZiliaofenxiRoundingLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[560px] p-5 text-xs text-subtle">
+        正在加载截位直除误差实验室…
+      </div>
+    ),
+  },
+);
+
+const DynamicZlxDivToMulLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-div-to-mul-lab").then(
+      (mod) => mod.ZiliaofenxiDivToMulLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[680px] p-5 text-xs text-subtle">
+        正在加载化除为乘可视化补丁沙盒…
+      </div>
+    ),
+  },
+);
+
+const DynamicZlxAssumeAssignLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-assume-assign-lab").then(
+      (mod) => mod.ZiliaofenxiAssumeAssignLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[620px] p-5 text-xs text-subtle">
+        正在加载假设分配步进拆解沙盒…
       </div>
     ),
   },
@@ -293,15 +337,6 @@ const DynamicShutuiSequenceLab = dynamic(
   },
 );
 
-function isZlxVisualLabKind(kind: VisualLabKind): kind is ZlxVisualLabKind {
-  return (
-    kind === "zlx-fraction-cards" ||
-    kind === "zlx-rounding-lab" ||
-    kind === "zlx-div-to-mul" ||
-    kind === "zlx-assume-assign"
-  );
-}
-
 function isYanyuVisualLabKind(kind: VisualLabKind): kind is YanyuVisualLabKind {
   return kind.startsWith("yy-");
 }
@@ -366,8 +401,17 @@ export function VisualLabBlock({
   if (labKind === "kt-contour-lab") {
     return <DynamicKetuiContourLab />;
   }
-  if (isZlxVisualLabKind(labKind)) {
-    return <DynamicZiliaofenxiVisualLab labKind={labKind} />;
+  if (labKind === "zlx-fraction-cards") {
+    return <DynamicZlxFractionCardsLab />;
+  }
+  if (labKind === "zlx-rounding-lab") {
+    return <DynamicZlxRoundingLab />;
+  }
+  if (labKind === "zlx-div-to-mul") {
+    return <DynamicZlxDivToMulLab />;
+  }
+  if (labKind === "zlx-assume-assign") {
+    return <DynamicZlxAssumeAssignLab />;
   }
   if (labKind === "sl-perm-models") {
     return <DynamicShuliangPermModelsLab />;

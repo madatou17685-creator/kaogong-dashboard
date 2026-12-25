@@ -991,3 +991,5 @@ export function DivToMulSandbox() {
     </section>
   );
 }
+
+export const ZiliaofenxiDivToMulLab = DivToMulSandbox;
