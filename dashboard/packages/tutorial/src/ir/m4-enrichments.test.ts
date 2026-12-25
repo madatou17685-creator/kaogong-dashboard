@@ -17,8 +17,11 @@ function isPrime(n: number): boolean {
   return true;
 }
 
-test("M4 新增 3 个 Visual Labs（科推 2 + 数推 1）", () => {
-  assert.equal(Object.keys(KETUI_VISUAL_LABS).length, 2);
+test("M4 Visual Labs（科推拆分归位 3 + 数推 1）", () => {
+  assert.equal(Object.keys(KETUI_VISUAL_LABS).length, 3);
+  assert.equal(KETUI_VISUAL_LABS["ketui-c2-p1"]?.drillKind, "visual-lab");
+  assert.equal(KETUI_VISUAL_LABS["ketui-c3-p3"]?.drillKind, "visual-lab");
+  assert.equal(KETUI_VISUAL_LABS["ketui-c6-p1"]?.drillKind, "visual-lab");
   assert.equal(Object.keys(SHUTUI_VISUAL_LABS).length, 1);
 });
 

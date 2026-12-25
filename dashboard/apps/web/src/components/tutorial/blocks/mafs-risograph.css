@@ -12,12 +12,18 @@
   --mafs-violet: var(--accent-strong);
   --grid-line-subdivision-color: var(--line);
   font-family: var(--font-mono);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .kg-mafs-host .MafsView {
   border-radius: var(--radius-control);
   border: 1.5px solid var(--line-strong);
   background-color: var(--surface-2);
+  width: 100% !important;
+  max-width: 100% !important;
   /* 窄屏允许纵向滚页，拖拽点自身仍保留 touch-action: none */
   touch-action: pan-y;
 }

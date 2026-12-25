@@ -174,7 +174,7 @@ function PhysicsMotionSlopeLab() {
   return (
     <section
       data-visual-lab="kt-physics-lab"
-      className="riso-card p-5 space-y-4"
+      className="riso-card min-w-0 max-w-full space-y-4 overflow-hidden p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
         <div>
@@ -318,7 +318,7 @@ function PhysicsMotionSlopeLab() {
             </div>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid min-w-0 gap-3 md:grid-cols-2">
             {/* v-t 交互坐标系 */}
             <div className="kg-mafs-host riso-sheet space-y-1.5 p-3">
               <div className="flex flex-wrap items-center justify-between gap-1 text-2xs">
@@ -386,7 +386,7 @@ function PhysicsMotionSlopeLab() {
                     <Point x={turnT} y={0} color="var(--riso-coral)" />
                     <Text
                       x={turnT}
-                      y={-3.2}
+                      y={-6.4}
                       size={11}
                       color="var(--accent)"
                     >
@@ -571,7 +571,7 @@ function PhysicsMotionSlopeLab() {
               ))}
             </div>
             <span className="text-2xs font-medium text-subtle">
-              拖动右端黄点可直接旋转斜面倾角 θ
+              拖动图上黄点或下方滑块调节倾角 θ
             </span>
           </div>
 
@@ -674,7 +674,12 @@ function PhysicsMotionSlopeLab() {
                 color="var(--ink)"
                 weight={3}
               />
-              <Text x={gTip[0] + 0.12} y={gTip[1] - 0.18} attach="s" color="var(--ink)">
+              <Text
+                x={thetaDeg >= 80 ? gTip[0] + 0.28 : gTip[0] + 0.12}
+                y={thetaDeg >= 80 ? gTip[1] - 0.34 : gTip[1] - 0.22}
+                attach={thetaDeg >= 80 ? "e" : "s"}
+                color="var(--ink)"
+              >
                 {`G=100N`}
               </Text>
 
@@ -688,8 +693,8 @@ function PhysicsMotionSlopeLab() {
                     weight={3}
                   />
                   <Text
-                    x={gParTip[0] - 0.15}
-                    y={gParTip[1] + 0.12}
+                    x={gParTip[0] - (thetaDeg >= 80 ? 0.34 : 0.36)}
+                    y={gParTip[1] + (thetaDeg >= 80 ? 0.12 : 0.24)}
                     attach="w"
                     color="var(--accent)"
                   >

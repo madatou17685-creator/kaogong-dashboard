@@ -424,6 +424,9 @@ export function PracticeRunner({
                 <span className="font-mono text-xs num text-muted">
                   本节进度：{lessonSummary.answered}/{lessonSummary.total} 题 · 对{" "}
                   {lessonSummary.latestCorrect}
+                  {lessonSummary.selfReportedMethodGapCount > 0
+                    ? `（含自报蒙对/方法错 ${lessonSummary.selfReportedMethodGapCount}，有效过关分子 ${lessonSummary.qualifiedCorrect}）`
+                    : ""}
                 </span>
               )}
         </div>
@@ -800,6 +803,9 @@ export function PracticeRunner({
               <p className="font-mono text-xs num text-ink">
                 当前正确率 {lessonSummary.latestPct.toFixed(1)}%（
                 {lessonSummary.latestCorrect}/{lessonSummary.total}）
+                {lessonSummary.selfReportedMethodGapCount > 0
+                  ? ` · 有效过关 ${lessonSummary.qualifiedPct.toFixed(1)}%（${lessonSummary.qualifiedCorrect}/${lessonSummary.total}，已排除 ${lessonSummary.selfReportedMethodGapCount} 道自报蒙对/方法错）`
+                  : ""}
                 {lessonSummary.firstPct !== null
                   ? ` · 历史首答 ${lessonSummary.firstPct.toFixed(1)}%`
                   : ""}

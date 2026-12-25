@@ -170,6 +170,11 @@ function QuestionElapsedClock({
         ? startedAt
         : null;
 
+    const sync = () => {
+      if (hiddenAt !== null) return;
+      const activeMs = Math.max(0, Date.now() - startedAt - hiddenAccumMs);
+      setElapsedSec(Math.floor(activeMs / 1000));
+    };
     const onVisibilityChange = () => {
       const now = Date.now();
       if (document.visibilityState === "hidden") {
@@ -177,17 +182,14 @@ function QuestionElapsedClock({
       } else if (hiddenAt !== null) {
         hiddenAccumMs += Math.max(0, now - hiddenAt);
         hiddenAt = null;
+        sync();
       }
     };
 
     if (typeof document !== "undefined") {
       document.addEventListener("visibilitychange", onVisibilityChange);
     }
-    const timer = window.setInterval(() => {
-      if (hiddenAt !== null) return;
-      const activeMs = Math.max(0, Date.now() - startedAt - hiddenAccumMs);
-      setElapsedSec(Math.floor(activeMs / 1000));
-    }, 1000);
+    const timer = window.setInterval(sync, 1000);
     return () => {
       window.clearInterval(timer);
       if (typeof document !== "undefined") {
@@ -770,7 +772,9 @@ export function PracticeQuestionView({
                 {isCorrect ? (
                   <>
                     <CheckCircle2 className="size-3.5" aria-hidden />
-                    答对
+                    {qState?.firstAttemptCorrect === false
+                      ? "重做答对（首答错）"
+                      : "答对"}
                   </>
                 ) : (
                   <>

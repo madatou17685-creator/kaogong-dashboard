@@ -404,7 +404,7 @@ export function NotebookWorkbench({
           {filteredWrong.length > 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3.5 py-2.5 text-xs">
               <span className="text-muted">
-                共 {filteredWrong.length} 条错题档案，支持一键拉进统一刷题引擎原地复刷。
+                共 {filteredWrong.length} 条错题档案（含活跃错题、已当场订正待复测题及自报蒙对/方法错题；课节总览「错题」仅计当前未订正活跃题），支持一键拉进统一刷题引擎原地复刷。
               </span>
               <Link
                 href={`/tutorials/practice?mode=error-tag&course=${courseFilter}${tagFilter ? `&errorTag=${encodeURIComponent(tagFilter)}` : ""}`}

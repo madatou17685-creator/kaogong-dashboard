@@ -40,6 +40,7 @@ export function ZoomableImage({
           className="pointer-events-none absolute top-1.5 right-1.5 z-10 inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-muted shadow-sm transition-colors group-hover:border-accent/50 group-hover:text-accent"
         >
           <ZoomIn className="size-3" />
+          <span className="sm:hidden">放大</span>
           <span className="hidden sm:inline">点击放大</span>
         </span>
         <img

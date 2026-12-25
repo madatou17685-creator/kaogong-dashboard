@@ -34,7 +34,8 @@ export default async function TutorialPracticePage({
   ]);
 
   const rawMode = readString(params.mode);
-  const normalizedMode = rawMode === "quiz" ? "timed" : rawMode;
+  const normalizedMode =
+    rawMode === "quiz" ? "timed" : rawMode === "review" ? "due" : rawMode;
   const initialMode: PracticeMode =
     normalizedMode && MODES.has(normalizedMode as PracticeMode)
       ? (normalizedMode as PracticeMode)

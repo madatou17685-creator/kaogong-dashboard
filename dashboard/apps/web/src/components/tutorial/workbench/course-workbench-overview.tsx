@@ -134,15 +134,20 @@ export function CourseWorkbenchOverview({
         Math.round(6 + lesson.questionCount * 1.4),
       );
 
-      // 取该课节关联考点的最大粉笔缺口
+      // 取该课节关联考点的最大粉笔缺口（忽略 n=0 零样本节点，避免伪造 0.0% / 70pt 缺口）
       let maxGapPt = 0;
       let weakestName: string | null = null;
       let weakestAcc: number | null = null;
       let weakestTarget: number | null = null;
       let weakestN: number | null = null;
+      let firstZeroSampleName: string | null = null;
       for (const kp of lesson.keypoints) {
         const stat = diagnosticsByPath[kp];
-        if (!stat || stat.gapPt === null) continue;
+        if (!stat) continue;
+        if (stat.n === 0 || stat.accuracyPct === null || stat.gapPt === null) {
+          if (!firstZeroSampleName) firstZeroSampleName = stat.label;
+          continue;
+        }
         if (stat.gapPt >= maxGapPt) {
           maxGapPt = stat.gapPt;
           weakestName = stat.label;
@@ -150,6 +155,10 @@ export function CourseWorkbenchOverview({
           weakestTarget = stat.targetPct;
           weakestN = stat.n;
         }
+      }
+      if (!weakestName && firstZeroSampleName) {
+        weakestName = firstZeroSampleName;
+        weakestN = 0;
       }
 
       return {
@@ -685,7 +694,11 @@ export function CourseWorkbenchOverview({
                               </span>
                             ) : null}
                           </div>
-                          {row.weakestName && row.maxGapPt > 0 ? (
+                          {row.weakestName && row.weakestN === 0 ? (
+                            <p className="mt-1 text-2xs text-subtle">
+                              关联考点：{row.weakestName}（暂无粉笔作答样本）
+                            </p>
+                          ) : row.weakestName && row.maxGapPt > 0 ? (
                             <p className="mt-1 text-2xs text-muted num">
                               薄弱关联：{row.weakestName}（正确率{" "}
                               {row.weakestAcc?.toFixed(1)}%
@@ -752,7 +765,11 @@ export function CourseWorkbenchOverview({
                   </div>
                   <p className="mt-1 text-2xs text-subtle">
                     {row.chapterTitle ?? manifest.title}
-                    {row.weakestName && row.maxGapPt > 0 ? (
+                    {row.weakestName && row.weakestN === 0 ? (
+                      <span className="ml-2 text-subtle">
+                        · {row.weakestName}（暂无粉笔作答样本）
+                      </span>
+                    ) : row.weakestName && row.maxGapPt > 0 ? (
                       <span className="ml-2 font-semibold text-negative num">
                         · {row.weakestName} 缺口 {row.maxGapPt.toFixed(1)}pt
                         {row.weakestN !== null && row.weakestN < 5

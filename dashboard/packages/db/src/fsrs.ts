@@ -604,7 +604,7 @@ export function downgradeCorrectQuestionToHard(input: {
       baseMaxInterval: XINGCE_DEFAULT_MAX_INTERVAL_DAYS,
       isLeech: result.leech,
     });
-    const hardCapDays = Math.min(2, examClamp.maxIntervalDays);
+    const hardCapDays = Math.min(1, examClamp.maxIntervalDays);
     capTargets.push(input.at + hardCapDays * FSRS_DAY_MS);
   }
   const maxAllowedDueAt =
