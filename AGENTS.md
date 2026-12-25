@@ -26,7 +26,7 @@
 - **UI 门禁**：
   - `UI-01`：`dashboard/apps/web/src` 中 `outline-none` 出现次数必须为 `0`。
   - `UI-02`：`globals.css` 禁 `0.01ms` 全局动画压制。
-  - `UI-05`：`/tutorials/[tutorialKey]/[pageId]` 与 `/shenlun/method/[pageId]` 首屏未压缩 JS `≤ 900KB`；所有重型 3D/数学/动效教具强制经 `dashboard/apps/web/src/components/tutorial/blocks/visual-lab-block.tsx` 以 `next/dynamic({ ssr: false })` 懒加载。
+  - `UI-05`：`/tutorials/[tutorialKey]/[pageId]` 与 `/shenlun/learn/[slug]` 首屏未压缩 JS `≤ 900KB`；所有重型 3D/数学/动效教具强制经 `dashboard/apps/web/src/components/tutorial/blocks/visual-lab-block.tsx` 以 `next/dynamic({ ssr: false })` 懒加载。
   - `UI-06`：`behavior: "smooth"` 仅限 `dashboard/apps/web/src/lib/motion.ts`；所有新增动效必须尊重 `prefersReducedMotion()`。
 - **笔迹内核**：手写批注与速算草稿统一沿用原生 `ink-engine`（`dashboard/docs/ink-engine.md`、`dashboard/apps/web/src/lib/annotation/ink.ts`），禁止用第三方画布库替换。
 

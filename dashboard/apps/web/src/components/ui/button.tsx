@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant =
@@ -49,25 +49,6 @@ export function buttonStyles({
   );
 }
 
-export function Button({
-  variant,
-  size,
-  className,
-  type = "button",
-  ...props
-}: ComponentProps<"button"> & {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-}) {
-  return (
-    <button
-      type={type}
-      className={buttonStyles({ variant, size, className })}
-      {...props}
-    />
-  );
-}
-
 export function ButtonLink({
   variant,
   size,
@@ -79,33 +60,5 @@ export function ButtonLink({
 }) {
   return (
     <Link className={buttonStyles({ variant, size, className })} {...props} />
-  );
-}
-
-export function IconButton({
-  label,
-  variant = "secondary",
-  className,
-  children,
-  ...props
-}: Omit<ComponentProps<"button">, "aria-label" | "title"> & {
-  label: string;
-  variant?: ButtonVariant;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      className={buttonStyles({
-        variant,
-        size: "icon",
-        className: cn("tap", className),
-      })}
-      {...props}
-    >
-      {children}
-    </button>
   );
 }

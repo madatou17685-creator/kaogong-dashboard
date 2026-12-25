@@ -113,13 +113,13 @@ function formatValue(key: InkSettingKey, value: number): string {
   return value.toFixed(range.digits);
 }
 
-export interface InkSettingsPanelProps {
+interface InkSettingsPanelProps {
   settings: InkSettings;
   onChange: (patch: Partial<InkSettings>) => void;
   onReset: () => void;
 }
 
-export function InkSettingsPanel({
+function InkSettingsPanel({
   settings,
   onChange,
   onReset,

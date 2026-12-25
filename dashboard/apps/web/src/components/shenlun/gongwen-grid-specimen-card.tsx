@@ -43,7 +43,7 @@ const ANNOTATION_TONE_CLS: Record<
   },
 };
 
-export function GongwenGridSheet({
+function GongwenGridSheet({
   text,
   capacity,
   paragraphMetas,

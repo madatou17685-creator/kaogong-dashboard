@@ -13,20 +13,11 @@
 
 ## P1（近期高价值工程卫生与数据维护）
 
-### 1. 静态死代码与遗留重定向路由收尾（待确认）
-- **无引用组件与导出**：
-  - `dashboard/apps/web/src/components/ui/next-action-card.tsx`（94 行，`NextActionCard`）：全仓库零引用，可确认后删除。
-  - `dashboard/apps/web/src/components/ui/button.tsx` 中的 `Button`、`IconButton` 导出：全站已统一使用同文件 `buttonStyles` / `ButtonLink`，两组件零外部引用，可确认后瘦身。
-- **无运行时引用 `lib/`**：
-  - `dashboard/apps/web/src/lib/tutorial.ts`（69 行）：原旧版非-IR 读取封装，零引用，可确认后删除。
-  - `dashboard/apps/web/src/lib/tutorial-outline-groups.ts`（122 行）：运行时零引用，但仍被同名测试与 `scripts/checks/ui.ts`（`UI-08`）引用；下线前需同步迁移或拆除 `UI-08` 与单测。
-- **遗留重定向兼容路由**：当前存在 18 个纯重定向路由文件（申论 15 个 + 教程 3 个）以及 3 个动态路由内的旧 `tutorialKey` 跳转分支；若确认旧书签无需保留，下线时须同步清理 `scripts/checks/shenlun2.ts`（`SL2-12`）、`scripts/checks/tutorial-practice.ts`（`PR-05`）、`scripts/checks/ui.ts`（`UI-05` 仍在测量已重定向的 `/shenlun/method/[pageId]`）、`scripts/a11y.ts`、`scripts/screenshots.ts` 与 `apps/web/src/lib/auto-refresh-guard.ts`。
-
-### 2. 报告快照刷新与 `verify` 精确断言解耦
+### 1. 报告快照刷新与 `verify` 精确断言解耦
 - `fenbi.db` 的 `report_snapshots` 仍锚定历史基准截面，`RPT-07`（live 排名百分位）随粉笔全站人数自然漂移。
 - 若后续执行 `npm run sync -- --report-snapshot` 刷新生产快照，必须把绑定旧快照精确值的断言（`SNP-02/04/05/06/07/09`、`M2-*`、`M4-*`）迁移为结构不变量或 `FRZ` 合成库断言；**禁止**刷新后直接改写硬编码期望值绕过。
 
-### 3. 采集载荷闸门稳健性补强（`dashboard/apps/collector/src/payload-guards.ts`）
+### 2. 采集载荷闸门稳健性补强（`dashboard/apps/collector/src/payload-guards.ts`）
 - **`inspectReportTree` 补充 `missingId` 计数**：当前仅统计 `{ flatCount, depth0Count, duplicateIds }`，缺少数字 `id` 的异常节点会落到 `insertSnapshot` 事务中抛 SQLite 类型错误（虽会整体回滚，但报错不够可读）；建议在闸门层前置拦截并给出可读原因。
 - **`guardWrongTree` 评估合法收缩逃生口**：当前 `apiCount !== flatCount` 为硬相等阻断，缺少类似 `KG_ALLOW_TREE_SHRINK` 的显式人工放行开关。若粉笔调整 `allCount` 口径或用户大规模清空错题本导致合法收缩，需先只读比对 `allCount` 与 `flattenWrongTree` 唯一题数，再决定是否加显式环境变量放行；**禁止**把相等判定放宽为容差。
 
@@ -55,3 +46,11 @@
 ### 5. 速算训练与粉笔驾驶舱细化分析
 - **速算源答案差异复核与扩展**：`ss-61-06-assume-04` 与 `ss-62-05-compare-02` 两处源答案 PDF 存在算术/题干差异，当前标 `excluded` 并按公式值判分，待拿到勘误后再复核；未完成组跨刷新续做、新增期数以及与 `/plan` 联动（需先定义是否计入当日任务口径）留作可选增强。
 - **模块考点下钻深化**：`/modules/[module]` 后续可按需增加单场口径「每考点秒/题（严禁与报告正确率混算）」与「二级分支 ROI 排序」；`/sessions/[id]` PPR 返回 HTTP 200+404 内容页，以及 `lib/db.ts` 在 standalone 构建下的 Turbopack dynamic fs tracing 警告均留待实际需要时再评估。
+
+### 6. 遗留 Redirect 兼容路由与既有过时静态断言待决策项
+- **18 个纯重定向路由 + 1 个空壳 layout + 3 处动态路由旧参数兼容跳转**：本轮已拍板暂保留兼容旧书签；若后续确认彻底下线，需同步调整 `scripts/checks/shenlun2.ts`（`SL2-12` / `SL2-18`）、`scripts/checks/tutorial-practice.ts`（`PR-05`）、`scripts/a11y.ts`、`scripts/screenshots.ts` 与 `apps/web/src/lib/auto-refresh-guard.ts`。
+- **`IR-04 / IR-07 / IR-08` 与 `WEB-08` 既有过时断言**：
+  - `IR-04`（期望 `removedSourceCompare ≥ 90`，现为 `29`）与 `IR-07`（期望 `shuliang.sourcePages === 219`，现为 `0`）：系旧版资料分析与小 P 扫图版数量关系重构为纯 TS 旗舰课前的历史阈值；
+  - `IR-08`（期望 `tuxing` 盲测选项 `totalOpts ≥ 644`，现为 `476/476` 且极性 100% 一致）：系 `9dfe376` 将 42 道母题从盲测池隔离去剧透前的历史阈值；
+  - `WEB-08`：仍在检索已退出申论首页的 `<NextActionCard` 与总览旧链接格式。
+  需经确认后统一按当前旗舰课与现役组件口径校准。

@@ -140,7 +140,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 | `dashboard/packages/suansuan/src/` | 速算 61/62 期题库、判分容差与统计纯函数 |
 | `dashboard/apps/collector/src/` | 采集 CLI（`history`/`reports`/`details`/`errors`/`snapshot`/`incremental`/`watch`/`status`/`settings`）与载荷闸门 |
 | `dashboard/apps/web/src/` | Next.js 16 仪表盘、行测 7 门 IR 工作台、申论工坊、速算训练与同源 API |
-| `dashboard/scripts/verify.ts` | 动态基线与工程不变量校验器（29 组 / 363 条） |
+| `dashboard/scripts/verify.ts` | 动态基线与工程不变量校验器（29 组 / 362 条） |
 | `dashboard/deploy/` | macOS `launchd/` 与 Linux `linux/` 部署模板与安装/发布脚本 |
 
 ## 6. 标准验收基线
@@ -152,19 +152,19 @@ cd dashboard
 
 npm run lint                                    # ESLint + React 19 Compiler（要求 0 error / 0 warning）
 npm run typecheck                               # TypeScript 全量检查（0 error）
-npm test                                        # 848/848 通过（46 suites，node --test）
+npm test                                        # 844/844 通过（46 suites，node --test）
 npm run build                                   # Next.js 16 生产构建
 npm run verify -- --mode=frozen                 # 5/5 离线合成库门禁（不碰生产库）
 npm run verify -- --only=FRZ,INV,COL,M5,UI,SL2,WB,PR,IR,SS
-npm run verify                                  # 29 组 / 363 条（RPT 需网络与有效 cookie）
+npm run verify                                  # 29 组 / 362 条（RPT 需网络与有效 cookie）
 ```
 
-实时分组以 `npm run verify -- --help` 为准，当前基线（**29 组 / 363 条**）：
+实时分组以 `npm run verify -- --help` 为准，当前基线（**29 组 / 362 条**）：
 
 ```text
 FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5
-/ M2 38 / M4 12 / M5 4 / WEB 19 / UI 8 / TUT 22 / YAN 26 / PD 5 / TX 33 / SL 27
-/ KT 6 / ST 6 / IR 18 / WB 7 / PR 6 / SL2 20 / M15 5 / SS 14 / ZLX 7 = 363
+/ M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 26 / PD 5 / TX 33 / SL 27
+/ KT 6 / ST 6 / IR 18 / WB 7 / PR 6 / SL2 20 / M15 5 / SS 14 / ZLX 7 = 362
 ```
 
 教程、申论与 UI 专项验收命令：

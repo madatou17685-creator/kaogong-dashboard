@@ -137,7 +137,7 @@ function HeaderCell({
   );
 }
 
-export function BodyRows({
+function BodyRows({
   rows,
   columnCount,
   cellClass,

@@ -229,10 +229,10 @@ npm run verify -- --only=SL2,WB,PR,IR,PD
 
 ```bash
 npm run lint                                # ESLint + React 19 Compiler 全量检查
-npm test                                    # 纯函数与数据库单测（848 条 / 46 suites）
+npm test                                    # 纯函数与数据库单测（844 条 / 46 suites）
 npm run typecheck                           # TypeScript 全量检查
 npm run build                               # Next.js 16 生产构建
-npm run verify -- --help                    # 查看当前动态分组列表与总条数（29 组 363 条）
+npm run verify -- --help                    # 查看当前动态分组列表与总条数（29 组 362 条）
 npm run verify -- --only=FRZ,INV,COL,M5,UI,SL2,WB,PR,IR,SS
 ```
 

@@ -43,6 +43,6 @@
 - **工程验收命令**：
   - `npm run lint`（ESLint + React 19 Compiler 检查，要求 0 错误 0 警告）
   - `npm run typecheck`（TypeScript 全量静态类型检查）
-  - `npm test`（`node --test` 纯函数与双 SQLite repo 单测，当前 848 条 / 46 suites）
+  - `npm test`（`node --test` 纯函数与双 SQLite repo 单测，当前 844 条 / 46 suites）
   - `npm run build`（Next.js 16 生产构建）
-  - `npm run verify`（`scripts/verify.ts`，覆盖 **29 组 / 363 条** 数据基线与前后端不变量校验）
+  - `npm run verify`（`scripts/verify.ts`，覆盖 **29 组 / 362 条** 数据基线与前后端不变量校验）

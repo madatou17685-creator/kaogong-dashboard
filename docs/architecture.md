@@ -79,7 +79,7 @@ flowchart LR
 | `@kg/web` | `dashboard/apps/web` | Next.js 16 + React 19 仪表盘、7 门行测 IR 工作台、申论工坊、速算训练与同源 API | `fenbi.db` 只读；`learning.db` 经同源 API 读写 |
 
 核心工程脚本（`dashboard/scripts/`）：
-- `verify.ts`（`scripts/checks/*`）：**29 组 / 363 条**基线与工程不变量校验，支持 `--mode=frozen|live|all`、`--only=`、`--json`。
+- `verify.ts`（`scripts/checks/*`）：**29 组 / 362 条**基线与工程不变量校验，支持 `--mode=frozen|live|all`、`--only=`、`--json`。
 - `backup.ts` / `restore.ts`：`VACUUM INTO` 双库（`fenbi.db` + `learning.db`）快照备份（各保留 14 份）与安全恢复（支持 `--target learning`）。
 - 内容构建与校验：`build-*.ts`、`build-tutorial-ir.ts`、`verify-tutorial.ts`、`build-shenlun-bank.ts`、`build-shenlun-method-models.ts`、`audit-shenlun-method-models.ts`、`build-suansuan.ts`。
 - 视觉与交互门禁：`check-tutorial-visual-tokens.ts`、`check-tutorial-responsive.ts`、`check-touch-targets.ts`、`a11y.ts`、`screenshots.ts`、`perf.ts`、`e2e-suansuan.ts`。

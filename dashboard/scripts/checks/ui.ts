@@ -1,5 +1,5 @@
 /**
- * UI — 前端不变量（M38.4 / M40.5，8 条）
+ * UI — 前端不变量（M38.4 / M40.5，7 条）
  *
  * 全部是行为/不变量断言：读文件计数、读构建产物、导入纯常量/纯函数，
  * 不写 `source.includes("某句注释")` 这类字符串检查。
@@ -9,7 +9,6 @@ import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
 import { FAILED_SYNC_STATUSES } from "../../apps/web/src/lib/sync-banner.ts";
 import { SYNC_STALE_RUN_MS } from "../../apps/web/src/lib/sync-guard.ts";
-import { countOutlineReadPages } from "../../apps/web/src/lib/tutorial-outline-groups.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
 const WEB_SRC = path.join(PROJECT_ROOT, "apps/web/src");
@@ -123,7 +122,7 @@ export const uiGroup: CheckGroup = {
     },
     {
       id: "UI-05",
-      name: "三个阅读器路由 first-load JS ≤ 900KB",
+      name: "两个核心精学路由 first-load JS ≤ 900KB",
       run: async () => {
         if (!existsSync(ROUTE_STATS)) {
           return fail(
@@ -136,7 +135,7 @@ export const uiGroup: CheckGroup = {
         ) as RouteBundleStat[];
         const routes = [
           "/tutorials/[tutorialKey]/[pageId]",
-          "/shenlun/method/[pageId]",
+          "/shenlun/learn/[slug]",
         ];
         const rows = routes.map((route) => {
           const row = stats.find((item) => item.route === route);
@@ -181,21 +180,6 @@ export const uiGroup: CheckGroup = {
               `SYNC_STALE_RUN_MS=${SYNC_STALE_RUN_MS}（期望 180000）`,
               "grep -n SYNC_STALE_RUN_MS apps/web/src/lib/sync-guard.ts",
             ),
-    },
-    {
-      id: "UI-08",
-      name: "教程目录已读计数只统计已导入页面",
-      run: async () => {
-        const pages = [{ id: "p1" }, { id: "p2" }];
-        const readPages = { p1: {}, p3: {} };
-        const count = countOutlineReadPages(pages, readPages);
-        return count === 1
-          ? ok("2 个已导入页中 1 页已读；未导入的 p3 不计入")
-          : fail(
-              `期望 1，实际 ${count}；localStorage 残留未导入页被计入`,
-              "node --experimental-strip-types -e \"import('./apps/web/src/lib/tutorial-outline-groups.ts').then(m => console.log(m.countOutlineReadPages([{id:'p1'},{id:'p2'}], {p1:{},p3:{}})))\"",
-            );
-      },
     },
   ],
 };

@@ -28,7 +28,7 @@ export function TopbarMetaSkeleton() {
   );
 }
 
-export function TopbarMetaError() {
+function TopbarMetaError() {
   return (
     <span
       className="inline-flex h-8 min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-strong bg-riso-coral/35 px-3 text-2xs leading-none text-ink"

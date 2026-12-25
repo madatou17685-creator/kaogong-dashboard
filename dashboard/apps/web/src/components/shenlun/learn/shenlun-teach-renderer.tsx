@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -16,14 +17,40 @@ import type {
   ShenlunLesson,
   ShenlunReferenceBlock,
 } from "@kg/tutorial/shenlun-curriculum";
-import { GongwenGridSpecimenCard } from "@/components/shenlun/gongwen-grid-specimen-card";
-import {
-  EssayOutlineTrainer,
-  type SavedEssayOutlineDraft,
-} from "@/components/shenlun/essay-outline-trainer";
+import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { ShenlunWorkedTheater } from "@/components/shenlun/learn/shenlun-worked-theater";
 import type { WorkedExampleLoadedItem } from "@/components/shenlun/learn/shenlun-guided-types";
 import { cn } from "@/lib/cn";
+
+const DynamicGongwenGridSpecimenCard = dynamic(
+  () =>
+    import("@/components/shenlun/gongwen-grid-specimen-card").then(
+      (mod) => mod.GongwenGridSpecimenCard,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载公文 25 格标准版式图鉴…
+      </div>
+    ),
+  },
+);
+
+const DynamicEssayOutlineTrainer = dynamic(
+  () =>
+    import("@/components/shenlun/essay-outline-trainer").then(
+      (mod) => mod.EssayOutlineTrainer,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-5 text-xs text-subtle">
+        正在加载 10 分钟大作文提纲快练…
+      </div>
+    ),
+  },
+);
 
 const ESSAY_DIM_META: Record<
   EssayAnatomyDimension,
@@ -462,7 +489,7 @@ export function ShenlunTeachRenderer({
 
       {/* 2. 公文格式专题课：置顶 5 档 25 格视觉格式图鉴（先看清 5 套占格版式，再看真题逐刀演示） */}
       {lesson.gongwenSpecimensDefaultTier && isFormatMainLesson ? (
-        <GongwenGridSpecimenCard
+        <DynamicGongwenGridSpecimenCard
           defaultTierId={lesson.gongwenSpecimensDefaultTier}
           heading="先看 5 套 25 格标准版式（支持「空白骨架 ↔ 真题满格」即时切换）"
         />
@@ -483,7 +510,7 @@ export function ShenlunTeachRenderer({
             展开对照：公文与应用文 5 档 25 格标准格式图鉴（默认定位本讲对应档位）
           </summary>
           <div className="mt-3">
-            <GongwenGridSpecimenCard
+            <DynamicGongwenGridSpecimenCard
               defaultTierId={lesson.gongwenSpecimensDefaultTier}
             />
           </div>
@@ -497,7 +524,7 @@ export function ShenlunTeachRenderer({
             展开加练：10 分钟大作文真题手写提纲训（17 道真题实时扣词校验）
           </summary>
           <div className="mt-3">
-            <EssayOutlineTrainer
+            <DynamicEssayOutlineTrainer
               compact
               initialOutlineDrafts={initialOutlineDrafts}
               defaultQuestionKey={lesson.workedExamples[0]?.questionKey}

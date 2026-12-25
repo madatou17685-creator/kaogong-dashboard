@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -36,7 +37,6 @@ import {
   type ShenlunDrawerTab,
   type ShenlunOutlineTrackGroup,
 } from "@/components/shenlun/learn/shenlun-lesson-drawers";
-import { ShenlunGuidedWalkthrough } from "@/components/shenlun/learn/shenlun-guided-walkthrough";
 import type {
   GuidedExampleData,
   WorkedExampleLoadedItem,
@@ -48,6 +48,21 @@ import {
 } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 import "@/components/shenlun/learn/shenlun-learn.css";
+
+const DynamicShenlunGuidedWalkthrough = dynamic(
+  () =>
+    import("@/components/shenlun/learn/shenlun-guided-walkthrough").then(
+      (mod) => mod.ShenlunGuidedWalkthrough,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-6 text-xs text-subtle">
+        正在加载双栏例题带练工作台…
+      </div>
+    ),
+  },
+);
 
 export type ShenlunWorkbenchTab = "study" | "practice" | "bank";
 
@@ -597,7 +612,7 @@ export function ShenlunLessonWorkbench({
       ) : tab === "practice" ? (
         <div className="mx-auto max-w-[1440px]">
           {guidedData ? (
-            <ShenlunGuidedWalkthrough
+            <DynamicShenlunGuidedWalkthrough
               courseKey={SHENLUN_COURSE_KEY}
               lessonSlug={lesson.slug}
               config={lesson.guidedExample}
