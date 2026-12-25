@@ -160,8 +160,8 @@ function CubeNetLab() {
     <section className="rounded-card border border-accent/35 bg-surface p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-[4px] bg-accent-soft px-2 py-0.5 font-mono text-2xs font-medium text-accent">
-            <Box className="size-3" aria-hidden />
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-accent-soft px-2 py-0.5 font-mono text-2xs font-medium text-accent">
+            <Box className="size-3 shrink-0" aria-hidden />
             交互教具
           </span>
           <h3 className="text-sm font-semibold text-ink">
@@ -743,8 +743,8 @@ function CrossSectionLab() {
     <section className="rounded-card border border-accent/35 bg-surface p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-[4px] bg-accent-soft px-2 py-0.5 font-mono text-2xs font-medium text-accent">
-            <Scissors className="size-3" aria-hidden />
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-accent-soft px-2 py-0.5 font-mono text-2xs font-medium text-accent">
+            <Scissors className="size-3 shrink-0" aria-hidden />
             交互图鉴
           </span>
           <h3 className="text-sm font-semibold text-ink">

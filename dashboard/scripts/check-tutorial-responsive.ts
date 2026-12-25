@@ -255,6 +255,17 @@ const MEASURE = `(() => {
     const container = el.closest(".overflow-x-auto, [data-scroll-container]");
     return container !== null && container !== el ? container : null;
   };
+  const inClippedMafsSvg = (el) => {
+    if (!(el instanceof SVGElement)) return false;
+    const host = el.closest(".kg-mafs-host, .MafsView");
+    if (!host) return false;
+    const hStyle = getComputedStyle(host);
+    if (hStyle.overflow !== "hidden" && hStyle.overflowX !== "hidden" && hStyle.overflow !== "clip" && hStyle.overflowX !== "clip") {
+      return false;
+    }
+    const hr = host.getBoundingClientRect();
+    return hr.left >= -1 && hr.right <= innerWidth + 1;
+  };
   const textOf = (el) => (el.textContent ?? "").trim().replace(/\\s+/g, " ").slice(0, 60);
   const classOf = (el) =>
     typeof el.className === "string" ? el.className.slice(0, 180) : "";
@@ -267,6 +278,7 @@ const MEASURE = `(() => {
     if (rect.width === 0 && rect.height === 0) continue;
     if (rect.right <= innerWidth + 1 && rect.left >= -1) continue;
     if (inScrollContainer(el) !== null) continue;
+    if (inClippedMafsSvg(el)) continue;
     offenders.push({
       tag: el.tagName.toLowerCase(),
       id: el.id ?? "",
@@ -277,7 +289,7 @@ const MEASURE = `(() => {
       width: Math.round(rect.width * 10) / 10,
     });
   }
-  const images = [...document.querySelectorAll("article img")];
+  const images = [...document.querySelectorAll("article img, main img")];
   const broken = images.filter((img) => img.complete && img.naturalWidth === 0);
   const bodyText = document.body?.innerText ?? "";
   // M35.4：不再用正文里的裸“404”（资料分析数据会误伤），改用标题/错误页专属文案。
@@ -297,7 +309,7 @@ const MEASURE = `(() => {
     offenders: offenders.slice(0, 30),
     imageCount: images.length,
     brokenImages: broken.length,
-    hasArticle: document.querySelector("article") !== null,
+    hasArticle: document.querySelector("article, main") !== null,
     errorText:
       strongError || titleError
         ? (title + " " + bodyText.slice(0, 160)).trim()
@@ -312,11 +324,11 @@ async function loadAndSettle(cdp: Cdp, url: string): Promise<void> {
     if (ready === "complete") break;
     await sleep(100);
   }
-  // PPR / loading 骨架之后，正文 article 可能晚于 load 事件；等内容挂载再测。
+  // PPR / loading 骨架之后，正文容器可能晚于 load 事件；等内容挂载再测。
   for (let i = 0; i < 100; i += 1) {
     const hasArticle = await evaluate<boolean>(
       cdp,
-      'document.querySelector("article") !== null',
+      'document.querySelector("article, main") !== null',
     ).catch(() => false);
     if (hasArticle) break;
     await sleep(100);
@@ -332,7 +344,7 @@ async function loadAndSettle(cdp: Cdp, url: string): Promise<void> {
       }
       window.scrollTo(0, 0);
       await Promise.all(
-        [...document.querySelectorAll("article img")].map((img) =>
+        [...document.querySelectorAll("article img, main img")].map((img) =>
           img.complete
             ? Promise.resolve()
             : new Promise((r) => {

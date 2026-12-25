@@ -335,17 +335,21 @@ function ProjectionMiniCard({
       </div>
       <svg
         viewBox={`0 0 ${size} ${size}`}
-        className="h-[88px] w-[88px] rounded-control bg-media-paper"
+        className="h-[88px] w-[88px] rounded-control border border-line bg-canvas [--depth-0:var(--surface)] [--depth-1:var(--surface-3)] [--depth-2:color-mix(in_srgb,var(--surface-3)_72%,var(--ink))] dark:[--depth-0:color-mix(in_srgb,var(--surface-3)_76%,var(--ink))] dark:[--depth-1:var(--surface-2)] dark:[--depth-2:var(--surface)]"
         role="img"
         aria-label={`${label} 2D 正交投影`}
       >
-        {/* Soft cell fills */}
+        {/* Light/Dark 自适应深度分层填充（拉大 0/1 层区分度） */}
         {projection.cells.map((c) => {
           if (!c.occupied) return null;
           const x = pad + c.u * cell;
           const y = pad + c.v * cell;
           const shade =
-            c.frontDepth === 0 ? "#fffdf7" : c.frontDepth === 1 ? "#f4ecdc" : "#e8dec8";
+            c.frontDepth === 0
+              ? "var(--depth-0)"
+              : c.frontDepth === 1
+                ? "var(--depth-1)"
+                : "var(--depth-2)";
           return (
             <rect
               key={`${c.u}-${c.v}`}
@@ -367,7 +371,7 @@ function ProjectionMiniCard({
                 y1={pad + e.y1 * cell}
                 x2={pad + e.x2 * cell}
                 y2={pad + e.y2 * cell}
-                stroke="#bd3c2f"
+                stroke="var(--accent)"
                 strokeWidth="1.6"
                 strokeDasharray="3,2.5"
               />
@@ -382,7 +386,7 @@ function ProjectionMiniCard({
             y1={pad + e.y1 * cell}
             x2={pad + e.x2 * cell}
             y2={pad + e.y2 * cell}
-            stroke={highlightStepsAndHidden ? "#1a6654" : "#1e1b3a"}
+            stroke={highlightStepsAndHidden ? "var(--mark)" : "var(--ink)"}
             strokeWidth={highlightStepsAndHidden ? 2.8 : 2.1}
             strokeLinecap="round"
           />
@@ -396,7 +400,7 @@ function ProjectionMiniCard({
             y1={pad + e.y1 * cell}
             x2={pad + e.x2 * cell}
             y2={pad + e.y2 * cell}
-            stroke="#1e1b3a"
+            stroke="var(--ink)"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
@@ -536,9 +540,9 @@ export function OrthoViews3DLab() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-2.5">
           {showFallback2D ? (
-            <div className="riso-sheet flex h-[280px] flex-col items-center justify-center gap-2 p-4 text-center text-xs text-muted">
+            <div className="riso-sheet flex flex-col items-center justify-center gap-1.5 px-4 py-5 text-center text-xs text-muted">
               <p className="font-semibold text-ink">当前环境未启用 WebGL，已切换 2D 三视图互动模式</p>
-              <p>右侧三张投影图与下方 3×3 层高编辑器仍完全实时联动。</p>
+              <p>配套三张正交投影图与 3×3 层高编辑器仍完全实时联动，可继续点选视图与增删积木。</p>
             </div>
           ) : (
             <div className="relative">
@@ -546,8 +550,8 @@ export function OrthoViews3DLab() {
                 contextLost={contextLost}
                 onContextLost={() => setContextLost(true)}
                 fallback2D={
-                  <div className="riso-sheet flex h-[280px] items-center justify-center p-4 text-xs text-muted">
-                    WebGL 上下文已回退，请使用右侧 2D 三视图面板交互。
+                  <div className="riso-sheet flex items-center justify-center px-4 py-5 text-center text-xs text-muted">
+                    WebGL 上下文已回退，请使用配套 2D 三视图与 3×3 层高面板继续交互。
                   </div>
                 }
                 heightClassName="h-[300px] sm:h-[340px]"

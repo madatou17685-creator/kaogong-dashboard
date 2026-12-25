@@ -5,9 +5,11 @@ import {
   createContext,
   useContext,
   useEffect,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { Lock, Move3d } from "lucide-react";
 import { useThree } from "@react-three/fiber";
 import type { CubeArrowDir, CubeCornerMark } from "./cube-net-math";
 import { getArrowAngleDeg } from "./cube-net-math";
@@ -147,6 +149,30 @@ export function useReducedMotion(): boolean {
   );
 }
 
+function subscribeCoarsePointer(callback: () => void): () => void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => undefined;
+  }
+  const mq = window.matchMedia("(pointer: coarse)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getCoarsePointerSnapshot(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+export function useIsCoarsePointer(): boolean {
+  return useSyncExternalStore(
+    subscribeCoarsePointer,
+    getCoarsePointerSnapshot,
+    () => false,
+  );
+}
+
 let cachedWebGLSupport: boolean | null = null;
 const noopSubscribe = () => () => undefined;
 
@@ -223,6 +249,9 @@ export function Safe3DViewport({
   children: ReactNode;
 }) {
   const supported = useWebGLSupported();
+  const isCoarsePointer = useIsCoarsePointer();
+  // 粗指针触控端默认允许单指纵滑翻页，点击「开启 3D 旋转」后再接管画布手势；桌面端始终直接可拖拽
+  const [touchRotateEnabled, setTouchRotateEnabled] = useState(false);
 
   if (supported === false || contextLost) return <>{fallback2D}</>;
   if (supported === null) {
@@ -235,16 +264,46 @@ export function Safe3DViewport({
     );
   }
 
+  const interactive = !isCoarsePointer || touchRotateEnabled;
+
   return (
     <CanvasErrorBoundary fallback={fallback2D}>
       <ContextLostHandlerContext.Provider value={onContextLost}>
         <div
-          className={`relative ${heightClassName} w-full overflow-hidden rounded-card border-2 border-line-strong bg-canvas touch-none overscroll-contain`}
+          className={`relative ${heightClassName} w-full overflow-hidden rounded-card border-2 border-line-strong bg-canvas ${
+            interactive ? "touch-none overscroll-contain" : "touch-pan-y"
+          }`}
           role="region"
           aria-label={ariaLabel}
           onContextMenu={(e) => e.preventDefault()}
         >
-          {children}
+          <div className={interactive ? "h-full w-full" : "pointer-events-none h-full w-full"}>
+            {children}
+          </div>
+          {isCoarsePointer ? (
+            <button
+              type="button"
+              onClick={() => setTouchRotateEnabled((v) => !v)}
+              aria-pressed={touchRotateEnabled}
+              className={
+                touchRotateEnabled
+                  ? "riso-tool tap-control absolute left-2.5 top-2.5 z-20 min-h-[44px] border-line-strong bg-surface px-3 text-xs font-semibold text-ink shadow-control"
+                  : "riso-tool tap-control absolute left-2.5 top-2.5 z-20 min-h-[44px] border-line-strong bg-riso-butter px-3 text-xs font-semibold text-riso-ink shadow-control"
+              }
+            >
+              {touchRotateEnabled ? (
+                <>
+                  <Lock className="size-3.5 shrink-0" aria-hidden />
+                  锁定滚页
+                </>
+              ) : (
+                <>
+                  <Move3d className="size-3.5 shrink-0" aria-hidden />
+                  开启 3D 旋转
+                </>
+              )}
+            </button>
+          ) : null}
         </div>
       </ContextLostHandlerContext.Provider>
     </CanvasErrorBoundary>

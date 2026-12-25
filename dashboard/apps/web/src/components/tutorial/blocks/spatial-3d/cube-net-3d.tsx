@@ -32,7 +32,9 @@ import {
 } from "./shared";
 
 const CARD_THICKNESS = 0.024;
-const DEFAULT_CAM_POS = new THREE.Vector3(2.85, 2.55, 3.05);
+const DEFAULT_CAM_POS = new THREE.Vector3(3.15, 2.75, 3.45);
+const NARROW_CAM_POS = new THREE.Vector3(3.85, 3.25, 4.25);
+const DEFAULT_CAM_TARGET = new THREE.Vector3(0, -0.18, 0);
 
 function edgeCoords2D(
   row: number,
@@ -318,7 +320,8 @@ function CubeNetScene({
   onSelectFace: (id: number) => void;
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const { camera, invalidate } = useThree();
+  const { camera, size, invalidate } = useThree();
+  const isNarrowCanvas = size.width < 360;
   const net = CUBE_NETS[netIdx]!;
   const selectedFace =
     net.faces.find((f) => f.id === selectedFaceId) ?? net.faces[0]!;
@@ -334,12 +337,12 @@ function CubeNetScene({
   }, [progress, netIdx, selectedFaceId, displayMode, showPublicEdges, xray, palette, invalidate]);
 
   useEffect(() => {
-    if (resetTick === 0) return;
-    camera.position.copy(DEFAULT_CAM_POS);
-    controlsRef.current?.target.set(0, 0, 0);
+    const camPos = isNarrowCanvas ? NARROW_CAM_POS : DEFAULT_CAM_POS;
+    camera.position.copy(camPos);
+    controlsRef.current?.target.copy(DEFAULT_CAM_TARGET);
     controlsRef.current?.update();
     invalidate();
-  }, [resetTick, camera, invalidate]);
+  }, [isNarrowCanvas, resetTick, camera, invalidate]);
 
   useFrame((_, rawDelta) => {
     if (!isAnimating || targetProgress === null) return;
@@ -379,7 +382,7 @@ function CubeNetScene({
         enableDamping={!reducedMotion}
         dampingFactor={0.12}
         minDistance={2.2}
-        maxDistance={8.5}
+        maxDistance={9.5}
         onChange={() => invalidate()}
       />
       <WebGLContextGuard />
@@ -736,7 +739,7 @@ export function CubeNet3DLab() {
                 flat
                 frameloop="demand"
                 dpr={[1, 2]}
-                camera={{ position: [2.85, 2.55, 3.05], fov: 36, near: 0.1, far: 40 }}
+                camera={{ position: [3.15, 2.75, 3.45], fov: 36, near: 0.1, far: 40 }}
               >
                 <CubeNetScene
                   netIdx={netIdx}
