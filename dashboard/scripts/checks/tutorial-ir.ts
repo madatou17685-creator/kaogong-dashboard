@@ -842,6 +842,270 @@ export const irGroup: CheckGroup = {
       },
     },
     {
+      id: "IR-12G",
+      name: "数字推理「学方法」与「盲测练」零母题重叠、正课/总表/微练/教具预设零原题泄底且每讲 ≥ 5 题",
+      run: async () => {
+        const manifest = loadCourseManifestIR("shutui", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 shutui IR" };
+        const bad: string[] = [];
+
+        const plainNode = (node: unknown): string => {
+          if (node === null || node === undefined) return "";
+          if (typeof node === "string") return node;
+          if (Array.isArray(node)) return node.map(plainNode).join("");
+          if (typeof node === "object") {
+            const obj = node as Record<string, unknown>;
+            if (typeof obj.text === "string") return obj.text;
+            const skip = new Set([
+              "id",
+              "type",
+              "src",
+              "key",
+              "tone",
+              "noteTone",
+              "diagramKind",
+              "drillKind",
+            ]);
+            return Object.entries(obj)
+              .filter(([k]) => !skip.has(k))
+              .map(([, v]) => plainNode(v))
+              .join(" ");
+          }
+          return "";
+        };
+
+        const extractNumTokens = (text: string): string[] =>
+          [...text.matchAll(/-?\d+(?:\/\d+|\.\d+)?/gu)].map((m) => m[0]);
+
+        // 提取连续数字列表片段（不跨中文长句拼接），用于精准比对图形数阵行/圆圈
+        const extractNumListSpans = (text: string): string[][] =>
+          [
+            ...text.matchAll(
+              /-?\d+(?:\/\d+|\.\d+)?(?:[\s,，、/|()（）[\]·?]+-?\d+(?:\/\d+|\.\d+)?){2,}/gu,
+            ),
+          ].map((m) => extractNumTokens(m[0]));
+
+        const hasContiguousSubseq = (
+          haystack: readonly string[],
+          needle: readonly string[],
+        ): boolean => {
+          if (needle.length === 0 || haystack.length < needle.length) return false;
+          for (let i = 0; i <= haystack.length - needle.length; i += 1) {
+            let match = true;
+            for (let j = 0; j < needle.length; j += 1) {
+              if (haystack[i + j] !== needle[j]) {
+                match = false;
+                break;
+              }
+            }
+            if (match) return true;
+          }
+          return false;
+        };
+
+        const leakSourceRe =
+          /(?:多级|作差|作商|作和|作积|递推|幂次|奇偶|分组|反约分|通分|分子减分母|机械|数位|数阵|因数分解|整除|质数|合数|等差|等比|勾股)/u;
+
+        const lessons: Array<NonNullable<ReturnType<typeof loadLessonIR>>> = [];
+        const allQIds = new Map<string, string>();
+        const allPracticeSigs = new Map<string, string>();
+        const allSvgToQ = new Map<string, string>();
+        const pqChecks: Array<{
+          lessonId: string;
+          qid: string;
+          isGraphic: boolean;
+          windows: string[][];
+        }> = [];
+
+        const trivialGridRows = new Set([
+          "1,2,3",
+          "2,3,4",
+          "1,2,3,4",
+          "2,3,4,5",
+        ]);
+
+        for (const meta of manifest.lessons) {
+          const lesson = loadLessonIR("shutui", meta.lessonId, DASHBOARD_ROOT);
+          if (!lesson) {
+            bad.push(`${meta.lessonId}: 缺少 IR`);
+            continue;
+          }
+          lessons.push(lesson);
+          if (lesson.practiceQuestions.length < 5) {
+            bad.push(
+              `${meta.lessonId}: 去重后盲测仅 ${lesson.practiceQuestions.length} 题 (<5)`,
+            );
+          }
+          for (const q of lesson.practiceQuestions) {
+            allQIds.set(q.id, meta.lessonId);
+            if (leakSourceRe.test(q.sourceLabel)) {
+              bad.push(`${meta.lessonId}#${q.id}: sourceLabel 泄密 "${q.sourceLabel}"`);
+            }
+            const stemPlain = richTextToPlain(q.stem);
+            const normStem = stemPlain
+              .replace(/[\s\p{P}\p{S}]+/gu, "")
+              .toLowerCase();
+            const sig = `${normStem}|${q.stemMedia?.src ?? ""}`;
+            if (normStem.length >= 8) {
+              const prev = allPracticeSigs.get(sig);
+              if (prev) bad.push(`重题: ${prev} <-> ${meta.lessonId}:${q.id}`);
+              else allPracticeSigs.set(sig, `${meta.lessonId}:${q.id}`);
+            }
+            if (q.stemMedia?.src) {
+              allSvgToQ.set(q.stemMedia.src, `${meta.lessonId}:${q.id}`);
+            }
+
+            const qToks = extractNumTokens(stemPlain);
+            const windows: string[][] = [];
+            let isGraphic = false;
+            if (qToks.length >= 3) {
+              const win = qToks.length >= 4 ? 4 : 3;
+              for (let i = 0; i <= qToks.length - win; i += 1) {
+                windows.push(qToks.slice(i, i + win));
+              }
+            } else if (q.stemMedia?.alt) {
+              isGraphic = true;
+              const body = q.stemMedia.alt.includes("：")
+                ? q.stemMedia.alt.split("：", 2)[1] ?? ""
+                : q.stemMedia.alt;
+              const segs = body
+                .split(/[；/、]+/u)
+                .map((seg) => extractNumTokens(seg))
+                .filter((toks) => toks.length >= 3);
+              for (const segToks of segs) {
+                const hasDistinctiveNum = segToks.some(
+                  (t) => Math.abs(Number(t)) >= 15,
+                );
+                if (
+                  hasDistinctiveNum &&
+                  !trivialGridRows.has(segToks.join(","))
+                ) {
+                  windows.push(segToks);
+                }
+              }
+              // 连续两行/两圆圈拼接指纹（≥5 数字），防止低数值表格被整表抄入讲义
+              for (let i = 0; i < segs.length - 1; i += 1) {
+                const pair = [...(segs[i] ?? []), ...(segs[i + 1] ?? [])];
+                if (pair.length >= 5) windows.push(pair);
+              }
+            }
+            if (windows.length > 0) {
+              pqChecks.push({ lessonId: meta.lessonId, qid: q.id, isGraphic, windows });
+            }
+          }
+        }
+
+        // 1. 校验 worked-example 零重叠（同讲与跨讲）
+        for (const lesson of lessons) {
+          for (const b of lesson.teachBlocks) {
+            if (b.type !== "worked-example") continue;
+            if (allQIds.has(b.sourceQuestionId)) {
+              bad.push(
+                `${lesson.lessonId}: worked-example ${b.sourceQuestionId} 与盲测题重叠 (${allQIds.get(b.sourceQuestionId)})`,
+              );
+            }
+            const weNorm = richTextToPlain(b.question.stem)
+              .replace(/[\s\p{P}\p{S}]+/gu, "")
+              .toLowerCase();
+            const weSig = `${weNorm}|${b.question.stemMedia?.src ?? ""}`;
+            if (weNorm.length >= 8 && allPracticeSigs.has(weSig)) {
+              bad.push(
+                `${lesson.lessonId}: worked-example 题干与盲测题重合 (${allPracticeSigs.get(weSig)})`,
+              );
+            }
+            const weSrc = b.question.stemMedia?.src;
+            if (weSrc && allSvgToQ.has(weSrc)) {
+              bad.push(
+                `${lesson.lessonId}: worked-example SVG 与盲测题重合 (${allSvgToQ.get(weSrc)})`,
+              );
+            }
+          }
+        }
+
+        // 2. 收集全部非 worked-example 教学块（含 40 题总表、步进微练、triggerCard、intro）与教具 SEQ_CASES 预设
+        const teachTokenStreams: Array<{
+          label: string;
+          tokens: string[];
+          listSpans: string[][];
+        }> = [];
+        const pushTeachText = (label: string, text: string) => {
+          teachTokenStreams.push({
+            label,
+            tokens: extractNumTokens(text),
+            listSpans: extractNumListSpans(text),
+          });
+        };
+        for (const lesson of lessons) {
+          if (lesson.intro) {
+            pushTeachText(`${lesson.lessonId}:intro`, plainNode(lesson.intro));
+          }
+          if (lesson.triggerCard) {
+            pushTeachText(
+              `${lesson.lessonId}:triggerCard`,
+              plainNode(lesson.triggerCard),
+            );
+          }
+          for (const b of lesson.teachBlocks) {
+            if (b.type === "worked-example") continue;
+            pushTeachText(`${lesson.lessonId}:${b.id}`, plainNode(b));
+          }
+        }
+
+        const visualLabPath = path.join(
+          DASHBOARD_ROOT,
+          "apps",
+          "web",
+          "src",
+          "components",
+          "tutorial",
+          "blocks",
+          "shutui-visual-lab.tsx",
+        );
+        if (!existsSync(visualLabPath)) {
+          bad.push("缺少 shutui-visual-lab.tsx");
+        } else {
+          const labRaw = readFileSync(visualLabPath, "utf8");
+          const seqCaseRe = /id:\s*"([^"]+)"[\s\S]*?nums:\s*\[([^\]]+)\]/gu;
+          let caseCount = 0;
+          for (const m of labRaw.matchAll(seqCaseRe)) {
+            caseCount += 1;
+            pushTeachText(
+              `shutui-visual-lab:SEQ_CASES:${m[1]}`,
+              m[2] ?? "",
+            );
+          }
+          if (caseCount === 0) {
+            bad.push("shutui-visual-lab.tsx 未解析到 SEQ_CASES 预设");
+          }
+        }
+
+        // 3. 交叉比对：0 正课/总表/微练/教具预设泄底
+        for (const item of pqChecks) {
+          for (const src of teachTokenStreams) {
+            const hit = item.isGraphic
+              ? item.windows.find((w) =>
+                  src.listSpans.some((span) => hasContiguousSubseq(span, w)),
+                )
+              : item.windows.find((w) => hasContiguousSubseq(src.tokens, w));
+            if (hit) {
+              bad.push(
+                `${item.qid} 在 ${src.label} 泄底 (${hit.join(",")})`,
+              );
+              break;
+            }
+          }
+        }
+
+        return {
+          ok: bad.length === 0,
+          detail:
+            bad.length === 0
+              ? `全部 ${lessons.length} 讲（${allQIds.size} 盲测题）0 例题重叠、0 正课/总表/微练/教具预设泄底且每讲 ≥ 5 题`
+              : bad.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
       id: "IR-13",
       name: "全部 7 门行测课（含 panduan 与 shuliang）通过 verifyTutorial 资产/SHA256/占位符全检",
       run: async () => {
@@ -1396,7 +1660,7 @@ export const shutuiGroup: CheckGroup = {
     },
     {
       id: "ST-03",
-      name: "82 道原始真题保真 + 讲义补充练诚实标注、全 4 选项诊断极性 100% 一致且含 12 张可读 SVG",
+      name: "89 盲测题（68 真题 + 21 讲义微测）+ 14 母题保真、全 4 选项诊断极性 100% 一致且含 12 张可读 SVG",
       run: async () => {
         const manifest = loadCourseManifestIR("shutui", DASHBOARD_ROOT);
         if (!manifest || manifest.lessons.length !== 14) {
@@ -1405,16 +1669,30 @@ export const shutuiGroup: CheckGroup = {
             detail: `lessons=${manifest?.lessons.length ?? 0}，期望 14`,
           };
         }
+        let practiceTotal = 0;
         let realQuestions = 0;
         let drillQuestions = 0;
+        let workedExampleCount = 0;
         let opts = 0;
         let noted = 0;
+        let weOpts = 0;
+        let weNoted = 0;
         let svgQuestions = 0;
         const bad: string[] = [];
         const assetsDir = path.join(DASHBOARD_ROOT, "content", "shutui", "assets");
         const assetFiles = existsSync(assetsDir)
           ? readdirSync(assetsDir).filter((f) => /^[a-f0-9]{64}\.svg$/u.test(f))
           : [];
+
+        const verifySvg = (label: string, src: string) => {
+          svgQuestions += 1;
+          const name = path.basename(src);
+          if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
+            bad.push(`${label}: 非法 SVG 文件名 ${name}`);
+          } else if (!existsSync(path.join(assetsDir, name))) {
+            bad.push(`${label}: 缺少 SVG 文件 ${name}`);
+          }
+        };
 
         for (const item of manifest.lessons) {
           const lesson = loadLessonIR("shutui", item.lessonId, DASHBOARD_ROOT);
@@ -1423,22 +1701,19 @@ export const shutuiGroup: CheckGroup = {
             continue;
           }
           for (const q of lesson.practiceQuestions) {
+            practiceTotal += 1;
             if (q.sourceTier === "handout-drill") {
               drillQuestions += 1;
               if (q.isRealQuestion) bad.push(`${q.id}: handout-drill 的 isRealQuestion 应为 false`);
-            } else {
+            } else if (q.sourceTier === "real-exam") {
               realQuestions += 1;
               if (!q.isRealQuestion) bad.push(`${q.id}: 原题 isRealQuestion 应为 true`);
+            } else {
+              bad.push(`${q.id}: 意外 sourceTier=${String(q.sourceTier)}`);
             }
             if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
             if (q.stemMedia) {
-              svgQuestions += 1;
-              const name = path.basename(q.stemMedia.src);
-              if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
-                bad.push(`${q.id}: 非法 SVG 文件名 ${name}`);
-              } else if (!existsSync(path.join(assetsDir, name))) {
-                bad.push(`${q.id}: 缺少 SVG 文件 ${name}`);
-              }
+              verifySvg(q.id, q.stemMedia.src);
             }
             for (const o of q.options) {
               opts += 1;
@@ -1448,21 +1723,47 @@ export const shutuiGroup: CheckGroup = {
               if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
             }
           }
+
+          for (const block of lesson.teachBlocks) {
+            if (block.type !== "worked-example") continue;
+            workedExampleCount += 1;
+            const wq = block.question;
+            if (wq.options.length !== 4) {
+              bad.push(`${block.sourceQuestionId}: 母题选项数 ${wq.options.length}`);
+            }
+            if (wq.stemMedia) {
+              verifySvg(block.sourceQuestionId, wq.stemMedia.src);
+            }
+            for (const o of wq.options) {
+              weOpts += 1;
+              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
+              if (txt.length > 0) weNoted += 1;
+              const exp = o.key === wq.answer ? "positive" : "negative";
+              if (o.noteTone !== exp) {
+                bad.push(`${block.sourceQuestionId}.${o.key}: 母题 tone mismatch`);
+              }
+            }
+          }
         }
 
         const ok =
           bad.length === 0 &&
-          realQuestions === 82 &&
-          opts >= 328 &&
-          noted === opts &&
+          practiceTotal === 89 &&
+          realQuestions === 68 &&
+          drillQuestions === 21 &&
+          workedExampleCount === 14 &&
+          opts === 356 &&
+          noted === 356 &&
+          weOpts === 56 &&
+          weNoted === 56 &&
           svgQuestions === 10 &&
           assetFiles.length === 12;
         return {
           ok,
           detail: ok
-            ? `${realQuestions} 真题 + ${drillQuestions} 讲义练 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 题配图 + ${assetFiles.length} 张 SVG 就绪`
+            ? `${practiceTotal} 盲测题（${realQuestions} 真题 + ${drillQuestions} 讲义微测）· ${workedExampleCount} 母题 · ${noted + weNoted}/${opts + weOpts} 选项诊断一致 · ${svgQuestions} 题配图 + ${assetFiles.length} 张 SVG 就绪`
             : bad.slice(0, 5).join("；") ||
-              `real=${realQuestions}, opts=${opts}, noted=${noted}, svgQ=${svgQuestions}, assets=${assetFiles.length}`,
+              `practice=${practiceTotal}(real=${realQuestions},drill=${drillQuestions}), we=${workedExampleCount}, opts=${noted}/${opts}, weOpts=${weNoted}/${weOpts}, svgQ=${svgQuestions}, assets=${assetFiles.length}`,
         };
       },
     },

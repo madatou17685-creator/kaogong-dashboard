@@ -1,15 +1,14 @@
 # 待办与范围外想法
 
-> 最后校准：2026-12-26（已按 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 与 Batch 1A 实施现状校准；2026-10 至 2026-11 已完结及已被新架构取代的历史条目已完整归档至 [`archive/backlog-history.md`](archive/backlog-history.md)）。
+> 最后校准：2026-12-26（已按 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 与 Batch 1A / Batch 1B 实施现状校准；2026-10 至 2026-11 已完结及已被新架构取代的历史条目已完整归档至 [`archive/backlog-history.md`](archive/backlog-history.md)）。
 > 遵循 `AGENTS.md` §4：任务范围外的想法记录在此，不顺手做。
 
 ---
 
 ## P0（阻断 / 数据安全 / 回归红线）
 
-> **Batch 1A 已清零工程门禁双红灯（`P0-2`）及高危底线（`P1-13`、`P1-15` 脱敏、`P1-17`、`P1-18`）**：`npm test`（867/867）与 `verify --only=KT-03,COL,UI`（20/20）现已恢复全绿。以下为 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 第四节定稿蓝图中待后续批次推进的其余 P0 项：
+> **Batch 1A 已清零工程门禁双红灯（`P0-2`）及高危底线（`P1-13`、`P1-15` 脱敏、`P1-17`、`P1-18`）**；**Batch 1B 已清零 `shutui` 数字推理防剧透缺陷（`P0-1`、`ST-03` 更新与 `P1-23` 中 `IR-12G` 门禁）**：7/7 行测课全部纳入 `DEDUPE_WORKED_EXAMPLE_COURSES`，`npm test`（867/867）与 `verify --only=ST,IR,UI`（33/33）全绿。以下为 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 第四节定稿蓝图中待后续批次推进的其余 P0 项：
 
-- **`P0-1`（排期 Batch 1B）**：`shutui` 数字推理未入 `DEDUPE_WORKED_EXAMPLE_COURSES` 且正课/总表/微练/教具存在 43 道原题剧透，缺 `IR-12G` 门禁。
 - **`P0-3` / `P0-4` / `P0-5`（排期 Batch 3）**：`/shenlun/q/[paperId]/[questionId]`（1,117 KB）与 `/speed` `/trend` `/overview`（>900 KB）首屏 JS 拆包至 ≤750 KB，3D/物理教具 `IntersectionObserver` 视口懒加载，以及 `/shenlun` 开发态预取与 `<Suspense>` 隔离。
 - **`P0-6` / `P0-7`（排期 Batch 4）**：40+ 条 `verify` 历史快照精确值断言迁移至 `FRZ` 解耦；统一 `PRODUCT.md` / `dashboard/README.md` 与 Linux systemd + Tailscale 白名单部署边界口径。
 

@@ -58,8 +58,18 @@ test("M4 科推 14 节全部精确映射到合法 kt-* 识别分类", () => {
   }
 });
 
-test("M4 数推新增 7 道微测题数学规律程序化验算全对", () => {
-  assert.equal(SHUTUI_M4_EXTRA_QUESTIONS.length, 7);
+test("M4 数推 21 道盲测补充微测题数学规律程序化验算全对", () => {
+  assert.equal(SHUTUI_M4_EXTRA_QUESTIONS.length, 21);
+
+  // c1-p1-d01: 五位数循环左移 -> 29147 -> 91472
+  const shiftLeft = (s: string) => s.slice(1) + s[0];
+  assert.equal(shiftLeft("29147"), "91472");
+
+  // c1-p1-d02: 分子-分母 = 3, 6, 11, 18, 27, 38 -> 97 - 59 = 38
+  assert.deepEqual(
+    [16 - 13, 25 - 19, 42 - 31, 55 - 37, 70 - 43, 97 - 59],
+    [3, 6, 11, 18, 27, 38],
+  );
 
   // c1-p2-d01: 47 后下一个质数为 53
   let nextPrime = 48;
@@ -71,6 +81,23 @@ test("M4 数推新增 7 道微测题数学规律程序化验算全对", () => {
   while (isPrime(nextComp)) nextComp += 1;
   assert.equal(nextComp, 18);
 
+  // c1-p2-d03: q=4 等比 -> 192 * 4 = 768
+  assert.equal(192 * 4, 768);
+
+  // c1-p2-d04: 正负交替等差 -> +25
+  assert.equal(21 + 4, 25);
+
+  // c2-p1-d01: 正负交替负公比差 -64, +32, -16, +8, -4 -> 40 - 4 = 36
+  assert.equal(40 - 4, 36);
+  assert.equal((32 + 40) / 2, 36);
+
+  // c2-p1-d02: 二级差 4, 6, 8, 10 -> 56 + (23 + 10) = 89
+  assert.equal(56 + 23 + 10, 89);
+
+  // c2-p1-d03: 中间留空作差 1, 5, 9, 13, 17 -> 5+1=6, 6+5=11
+  assert.equal(5 + 1, 6);
+  assert.equal(6 + 5, 11);
+
   // c3-p1-d01: 偶数位公比 2 -> 24 * 2 = 48
   assert.equal(24 * 2, 48);
 
@@ -79,6 +106,26 @@ test("M4 数推新增 7 道微测题数学规律程序化验算全对", () => {
   assert.equal(11 + 23, 34);
   assert.equal(15 + 19, 34);
   assert.equal(34 - 4, 30);
+
+  // c3-p1-d03: 双括号双等比 -> 52*2=104, 100*2=200
+  assert.equal(52 * 2, 104);
+  assert.equal(100 * 2, 200);
+
+  // c3-p1-d04: 第 9 项奇数位公差 +5 -> 21 + 5 = 26
+  assert.equal(21 + 5, 26);
+
+  // c3-p4-d01: 分子-分母 = 21, 16, 12, 9, 7, 6 -> 19 - 13 = 6
+  assert.deepEqual(
+    [73 - 52, 59 - 43, 43 - 31, 37 - 28, 23 - 16, 19 - 13],
+    [21, 16, 12, 9, 7, 6],
+  );
+
+  // c3-p4-d02: 斐波那契分数联动 -> 18 / (11 + 18) = 18/29
+  assert.equal(11 + 18, 29);
+
+  // c3-p4-d03: 和作分子、积作分母 -> (11+30)/(11*30) = 41/330
+  assert.equal(11 + 30, 41);
+  assert.equal(11 * 30, 330);
 
   // c4-p2-d01: 自然数 * 质数 -> 6 * 13 = 78
   assert.equal(6 * 13, 78);
@@ -95,6 +142,16 @@ test("M4 数推新增 7 道微测题数学规律程序化验算全对", () => {
     [102, 213, 315, 426, 519, 639].map(digitSum),
     [3, 6, 9, 12, 15, 18],
   );
+
+  // c4-p2-d04: 奇偶交替 + 7 的倍数 -> 56(偶,7*8), 63(奇,7*9)
+  assert.equal(56 % 7, 0);
+  assert.equal(63 % 7, 0);
+  assert.equal(56 % 2, 0);
+  assert.equal(63 % 2, 1);
+
+  // c4-p2-d05: 质数 * 奇数 -> 13 * 15 = 195
+  assert.equal(isPrime(13), true);
+  assert.equal(13 * 15, 195);
 
   for (const q of SHUTUI_M4_EXTRA_QUESTIONS) {
     assert.equal(q.sourceTier, "handout-drill");
