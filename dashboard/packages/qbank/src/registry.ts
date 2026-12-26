@@ -1,0 +1,64 @@
+/**
+ * 题库注册表（预留言语 / 判断 / 图推 / 数量多模块扩展）
+ */
+import { qbankCourseKey } from "./client.ts";
+import type { QbankBankDefinition, QbankSubjectMeta } from "./types.ts";
+
+export const QBANK_SUBJECTS: readonly QbankSubjectMeta[] = [
+  {
+    subject: "ziliaofenxi",
+    label: "资料分析",
+    description: "套题模考与速算配速专项（四篇二十题）",
+  },
+  {
+    subject: "yanyu",
+    label: "言语理解",
+    description: "中心理解、逻辑填空与语句表达（待接入）",
+  },
+  {
+    subject: "panduan",
+    label: "判断推理",
+    description: "逻辑判断、定义判断与类比推理（待接入）",
+  },
+  {
+    subject: "tuxing",
+    label: "图形推理",
+    description: "平面规律与立体空间专项（待接入）",
+  },
+  {
+    subject: "shuliang",
+    label: "数量关系",
+    description: "高频考点与思维快解专项（待接入）",
+  },
+];
+
+export const QBANK_REGISTRY: readonly QbankBankDefinition[] = [
+  {
+    bankKey: "ziliaofenxi-600",
+    courseKey: qbankCourseKey("ziliaofenxi-600"),
+    subject: "ziliaofenxi",
+    subjectLabel: "资料分析",
+    title: "资料分析 600 题",
+    subtitle: "花生十三 · 30 套 × 20 题实战题库（MVP 已开放第 01–02 套）",
+    contentSubdir: "ziliaofenxi-600",
+    status: "active",
+    totalPlannedSets: 30,
+    totalPlannedQuestions: 600,
+  },
+];
+
+const BY_KEY = new Map(QBANK_REGISTRY.map((def) => [def.bankKey, def]));
+
+export function getQbankDefinition(
+  bankKey: string,
+): QbankBankDefinition | null {
+  return BY_KEY.get(bankKey) ?? null;
+}
+
+export function listQbankDefinitions(): readonly QbankBankDefinition[] {
+  return QBANK_REGISTRY;
+}
+
+export function listActiveQbankDefinitions(): readonly QbankBankDefinition[] {
+  return QBANK_REGISTRY.filter((def) => def.status === "active");
+}

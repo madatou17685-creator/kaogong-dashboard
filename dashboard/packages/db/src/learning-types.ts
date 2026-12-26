@@ -207,6 +207,7 @@ export interface NotebookSnapshot {
 export interface CourseQueryFilterOptions {
   now?: number;
   excludeCourseKeys?: readonly string[];
+  excludeCoursePrefixes?: readonly string[];
   validQuestionIdsByCourse?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 

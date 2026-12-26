@@ -1,0 +1,225 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import {
+  formatPeanutDelta,
+  normalizeQbankCategory,
+  stripSetSpoilers,
+  toQbankAssetUrl,
+  validateQbankBank,
+  loadQbankSet,
+  type QbankManifest,
+  type QbankSetData,
+} from "./index.ts";
+
+test("qbank: ziliaofenxi-600 第 01-02 套全量通过强门禁校验（40 题）", () => {
+  const report = validateQbankBank("ziliaofenxi-600");
+  assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
+  assert.equal(report.readySets, 2);
+  assert.equal(report.readyMaterials, 8);
+  assert.equal(report.readyQuestions, 40);
+  assert.equal(report.assetCount, 2);
+  assert.equal(report.issues.length, 0);
+});
+
+test("qbank: stripSetSpoilers 数据层严格剥离全部防剧透字段", () => {
+  const full = loadQbankSet("ziliaofenxi-600", 1);
+  assert.ok(full);
+  const pub = stripSetSpoilers(full);
+  const serialized = JSON.stringify(pub);
+
+  for (const forbidden of [
+    '"answer"',
+    '"referenceAccuracy"',
+    '"questionType"',
+    '"category"',
+    '"analysis"',
+    '"peanutNotes"',
+    '"materialHints"',
+    '"sourceExam"',
+    '"fullAnswerKey"',
+    '"locators"',
+    "四川省公务员",
+    "假设分配①",
+    "CBABC",
+  ]) {
+    assert.equal(
+      serialized.includes(forbidden),
+      false,
+      `脱敏结果不应包含 ${forbidden}`,
+    );
+  }
+});
+
+test("qbank: 纯函数工具（分类归一化 / 花生均分对比 / 资产 URL）", () => {
+  assert.equal(normalizeQbankCategory("ABRX类之基期"), "基期");
+  assert.equal(normalizeQbankCategory("ABRX类之增长量"), "增长量");
+  assert.equal(normalizeQbankCategory("ABRX类之乘积增长率"), "增长率");
+  assert.equal(normalizeQbankCategory("比重类之基期比重"), "比重");
+  assert.equal(normalizeQbankCategory("平均类之一般平均数"), "平均数与倍数");
+  assert.equal(normalizeQbankCategory("综合分析题（包含考点：基期）"), "综合分析");
+
+  assert.equal(formatPeanutDelta(15, 12.6).tone, "positive");
+  assert.equal(formatPeanutDelta(15, 12.6).label, "高于均分 +2.4");
+  assert.equal(formatPeanutDelta(10, 12.6).tone, "negative");
+  assert.equal(formatPeanutDelta(12.6, 12.6).tone, "neutral");
+
+  const fakeSha = "a".repeat(64);
+  assert.equal(
+    toQbankAssetUrl("ziliaofenxi-600", `assets/${fakeSha}.png`),
+    `/qbank/ziliaofenxi-600/assets/${fakeSha}.png`,
+  );
+  assert.equal(
+    toQbankAssetUrl("ziliaofenxi-600", "/qbank/custom/x.png"),
+    "/qbank/custom/x.png",
+  );
+});
+
+test("qbank: 校验器捕获缺题 / 五字母不一致 / 剧透 / 坏资产，且兼容四图表选项", () => {
+  const tmpDir = path.join(
+    "/tmp",
+    `kaogong-qbank-val-${process.pid}-${Date.now()}`,
+  );
+  mkdirSync(path.join(tmpDir, "sets"), { recursive: true });
+  mkdirSync(path.join(tmpDir, "assets"), { recursive: true });
+
+  try {
+    const imgBytes = Buffer.from("fake-png-bytes-for-chart-option");
+    const sha = createHash("sha256").update(imgBytes).digest("hex");
+    writeFileSync(path.join(tmpDir, "assets", `${sha}.png`), imgBytes);
+
+    const makeValidSet = (): QbankSetData => ({
+      bankKey: "ziliaofenxi-600",
+      setNo: 3,
+      title: "练习题 03 套",
+      status: "ready",
+      recommendedMinutes: 25,
+      benchmark: { peanutAvgCorrect: 12.5, peanutAvgWrong: 7.5 },
+      sourcePages: { questionPdf: [11, 15], answerPdf: [27, 40] },
+      materials: [1, 2, 3, 4].map((mNo) => ({
+        id: `m${mNo}`,
+        materialNo: mNo,
+        title: `材料${mNo}`,
+        questionRange: [(mNo - 1) * 5 + 1, mNo * 5] as [number, number],
+        sourceExam: "模拟真题",
+        fullAnswerKey: "ABCDA",
+        blocks: [{ type: "paragraph", text: "这是一段无剧透的测试材料正文。" }],
+        locators: [],
+        questions: [0, 1, 2, 3, 4].map((qi) => {
+          const qNo = (mNo - 1) * 5 + qi + 1;
+          const answer = (["A", "B", "C", "D", "A"] as const)[qi]!;
+          const isChartOpt = mNo === 1 && qi === 0;
+          return {
+            id: `s03-q${qNo}`,
+            bankKey: "ziliaofenxi-600",
+            setNo: 3,
+            materialNo: mNo,
+            questionNo: qNo,
+            globalNo: 40 + qNo,
+            stem: isChartOpt ? "以下柱状图符合要求的是：" : `测试题干 ${qNo}`,
+            options: (["A", "B", "C", "D"] as const).map((k) =>
+              isChartOpt
+                ? {
+                    key: k,
+                    media: {
+                      src: `assets/${sha}.png`,
+                      alt: `选项 ${k} 统计图`,
+                    },
+                  }
+                : { key: k, text: `选项${k}` },
+            ),
+            answer,
+            referenceAccuracy: 65,
+            questionType: "比重类之现期比重",
+            category: "比重",
+            tags: ["测试"],
+            analysis: ["解析内容"],
+            peanutNotes: [],
+            materialHints: [],
+            crossCheck: {
+              questionPdfPage: 11,
+              answerPdfPage: 27,
+              stemMatches: true,
+              optionsMatch: true,
+              optionCount: 4,
+            },
+          };
+        }),
+      })),
+    });
+
+    const manifest: QbankManifest = {
+      schemaVersion: 1,
+      bankKey: "ziliaofenxi-600",
+      courseKey: "qbank:ziliaofenxi-600",
+      title: "测试",
+      subtitle: "测试",
+      subject: "ziliaofenxi",
+      totalPlannedSets: 1,
+      totalPlannedQuestions: 20,
+      readySetCount: 1,
+      readyQuestionCount: 20,
+      pitfallThreshold: 60,
+      sets: [
+        {
+          setNo: 3,
+          title: "练习题 03 套",
+          status: "ready",
+          questionCount: 20,
+          materialCount: 4,
+          recommendedMinutes: 25,
+          benchmark: { peanutAvgCorrect: 12.5, peanutAvgWrong: 7.5 },
+          sourcePages: { questionPdf: [11, 15], answerPdf: [27, 40] },
+          categories: ["比重"],
+          pitfallCount: 0,
+        },
+      ],
+      categoryCounts: [{ category: "比重", count: 20 }],
+      pitfallQuestionIds: [],
+      updatedAt: new Date().toISOString(),
+    };
+
+    writeFileSync(
+      path.join(tmpDir, "manifest.json"),
+      JSON.stringify(manifest),
+    );
+    const validSet = makeValidSet();
+    writeFileSync(
+      path.join(tmpDir, "sets", "set-03.json"),
+      JSON.stringify(validSet),
+    );
+
+    // 1. 四图表选项合法通过
+    const okReport = validateQbankBank("ziliaofenxi-600", { contentDir: tmpDir });
+    assert.equal(okReport.ok, true, JSON.stringify(okReport.issues));
+    assert.equal(okReport.assetCount, 1);
+
+    // 2. 注入多个错误：五字母不一致 + 剧透词 + 交叉比对 false + 坏图片
+    const broken = makeValidSet();
+    broken.materials[0]!.fullAnswerKey = "BBBBB";
+    broken.materials[0]!.blocks = [
+      { type: "paragraph", text: "这里误混入了（第1题数据）标注" },
+    ];
+    broken.materials[0]!.questions[1]!.crossCheck.stemMatches = false;
+    broken.materials[0]!.questions[0]!.options[0]!.media!.src =
+      "assets/not-exist.png";
+    writeFileSync(
+      path.join(tmpDir, "sets", "set-03.json"),
+      JSON.stringify(broken),
+    );
+
+    const badReport = validateQbankBank("ziliaofenxi-600", {
+      contentDir: tmpDir,
+    });
+    assert.equal(badReport.ok, false);
+    const codes = new Set(badReport.issues.map((i) => i.code));
+    assert.ok(codes.has("FULL_ANSWER_MISMATCH"));
+    assert.ok(codes.has("PRE_SUBMIT_SPOILER"));
+    assert.ok(codes.has("CROSSCHECK_STEM_MISMATCH"));
+    assert.ok(codes.has("BAD_ASSET_PATH"));
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

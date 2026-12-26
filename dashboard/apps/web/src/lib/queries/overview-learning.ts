@@ -245,10 +245,12 @@ export function readOverviewLearningSummary(
     const courseSummaries = getAllCourseSummaries(db, {
       now: nowMs,
       excludeCourseKeys: excludeShenlun,
+      excludeCoursePrefixes: ["qbank:"],
     });
     const dueQueue = getDueReviewQueue(db, {
       now: nowMs,
       excludeCourseKeys: excludeShenlun,
+      excludeCoursePrefixes: ["qbank:"],
     });
 
     let masteredLessons = 0;

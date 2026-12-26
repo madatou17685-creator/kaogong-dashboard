@@ -1,0 +1,24 @@
+[
+  {
+    "id": "s01-m2-chart",
+    "setNo": 1,
+    "pdf": "question",
+    "page": 2,
+    "box": [0.1, 0.376, 0.9, 0.7],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2016~2021年全国数据及互联网业务收入发展情况"
+  },
+  {
+    "id": "s02-m1-chart",
+    "setNo": 2,
+    "pdf": "question",
+    "page": 6,
+    "box": [0.08, 0.22, 0.89, 0.5],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2017~2021年重庆市人均可支配收入统计"
+  }
+]

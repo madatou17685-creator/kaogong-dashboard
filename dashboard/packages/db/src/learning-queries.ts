@@ -22,6 +22,15 @@ import {
   type PracticeQuestionLedgerItem,
 } from "./learning-types.ts";
 
+function isExcludedCourse(
+  courseKey: string,
+  excluded: ReadonlySet<string>,
+  excludedPrefixes: readonly string[],
+): boolean {
+  if (excluded.has(courseKey)) return true;
+  return excludedPrefixes.some((prefix) => courseKey.startsWith(prefix));
+}
+
 function isAllowedQuestion(
   courseKey: string,
   questionId: string,
@@ -302,6 +311,7 @@ export function getAllCourseSummaries(
     typeof nowOrOptions === "number" ? { now: nowOrOptions } : nowOrOptions;
   const now = opts.now ?? Date.now();
   const excluded = new Set(opts.excludeCourseKeys ?? []);
+  const excludedPrefixes = opts.excludeCoursePrefixes ?? [];
   const validByCourse = opts.validQuestionIdsByCourse;
 
   const summaries = new Map<string, CourseLearningSummary>();
@@ -338,7 +348,7 @@ export function getAllCourseSummaries(
     last_visited_at: number | null;
   }>;
   for (const row of metaRows) {
-    if (excluded.has(row.course_key)) continue;
+    if (isExcludedCourse(row.course_key, excluded, excludedPrefixes)) continue;
     const s = ensure(row.course_key);
     s.lastLessonId = row.last_lesson_id;
     s.lastVisitedAt = row.last_visited_at;
@@ -352,7 +362,7 @@ export function getAllCourseSummaries(
     bookmarked: number;
   }>;
   for (const row of lessonRows) {
-    if (excluded.has(row.course_key)) continue;
+    if (isExcludedCourse(row.course_key, excluded, excludedPrefixes)) continue;
     const s = ensure(row.course_key);
     if (row.status === "methods_read") s.methodsReadLessons += 1;
     if (row.status === "mastered") {
@@ -381,7 +391,7 @@ export function getAllCourseSummaries(
   }>;
   const untraceable = new Set<string>();
   for (const row of stateRows) {
-    if (excluded.has(row.course_key)) continue;
+    if (isExcludedCourse(row.course_key, excluded, excludedPrefixes)) continue;
     if (!isAllowedQuestion(row.course_key, row.question_id, validByCourse)) {
       continue;
     }
@@ -408,7 +418,7 @@ export function getAllCourseSummaries(
     { courseKey: string; first: number; latest: number }
   >();
   for (const row of attemptRows) {
-    if (excluded.has(row.course_key)) continue;
+    if (isExcludedCourse(row.course_key, excluded, excludedPrefixes)) continue;
     if (!isAllowedQuestion(row.course_key, row.question_id, validByCourse)) {
       continue;
     }
@@ -438,7 +448,7 @@ export function getAllCourseSummaries(
     .prepare(`SELECT course_key, COUNT(*) as cnt FROM user_notes GROUP BY course_key`)
     .all() as Array<{ course_key: string; cnt: number }>;
   for (const row of noteRows) {
-    if (excluded.has(row.course_key)) continue;
+    if (isExcludedCourse(row.course_key, excluded, excludedPrefixes)) continue;
     ensure(row.course_key).notesCount = row.cnt;
   }
 
@@ -452,11 +462,13 @@ export function getDueReviewQueue(
     now?: number;
     includeScheduled?: boolean;
     excludeCourseKeys?: readonly string[];
+    excludeCoursePrefixes?: readonly string[];
     validQuestionIdsByCourse?: ReadonlyMap<string, ReadonlySet<string>>;
   } = {},
 ): DueReviewItem[] {
   const now = options.now ?? Date.now();
   const excluded = new Set(options.excludeCourseKeys ?? []);
+  const excludedPrefixes = options.excludeCoursePrefixes ?? [];
   const whereCourse = options.courseKey ? "AND qs.course_key = ?" : "";
   const whereAttemptCourse = options.courseKey ? "WHERE course_key = ?" : "";
   const whereDue = options.includeScheduled ? "qs.due_at IS NOT NULL" : "qs.due_at <= ?";
@@ -502,7 +514,7 @@ export function getDueReviewQueue(
   return rows
     .filter(
       (row) =>
-        !excluded.has(row.course_key) &&
+        !isExcludedCourse(row.course_key, excluded, excludedPrefixes) &&
         isAllowedQuestion(
           row.course_key,
           row.question_id,
@@ -638,9 +650,22 @@ function loadAllQuestionLedgerItems(
 
 export function getPracticeLedgerSnapshot(
   db: DatabaseSync,
-  now: number = Date.now(),
+  nowOrOptions:
+    | number
+    | {
+        now?: number;
+        excludeCourseKeys?: readonly string[];
+        excludeCoursePrefixes?: readonly string[];
+      } = Date.now(),
 ): PracticeLedgerSnapshot {
-  const questions = loadAllQuestionLedgerItems(db, now);
+  const opts =
+    typeof nowOrOptions === "number" ? { now: nowOrOptions } : nowOrOptions;
+  const now = opts.now ?? Date.now();
+  const excluded = new Set(opts.excludeCourseKeys ?? []);
+  const excludedPrefixes = opts.excludeCoursePrefixes ?? [];
+  const questions = loadAllQuestionLedgerItems(db, now).filter(
+    (q) => !isExcludedCourse(q.courseKey, excluded, excludedPrefixes),
+  );
   const runRows = db
     .prepare(
       `SELECT id, course_key, kind, chapter, size, correct, duration_ms, at
@@ -661,7 +686,9 @@ export function getPracticeLedgerSnapshot(
 
   return {
     questions,
-    recentRuns: runRows.map((row) => ({
+    recentRuns: runRows
+      .filter((row) => !isExcludedCourse(row.course_key, excluded, excludedPrefixes))
+      .map((row) => ({
       id: row.id,
       courseKey: row.course_key,
       kind: row.kind,
@@ -676,9 +703,22 @@ export function getPracticeLedgerSnapshot(
 
 export function getNotebookSnapshot(
   db: DatabaseSync,
-  now: number = Date.now(),
+  nowOrOptions:
+    | number
+    | {
+        now?: number;
+        excludeCourseKeys?: readonly string[];
+        excludeCoursePrefixes?: readonly string[];
+      } = Date.now(),
 ): NotebookSnapshot {
-  const allQuestions = loadAllQuestionLedgerItems(db, now);
+  const opts =
+    typeof nowOrOptions === "number" ? { now: nowOrOptions } : nowOrOptions;
+  const now = opts.now ?? Date.now();
+  const excluded = new Set(opts.excludeCourseKeys ?? []);
+  const excludedPrefixes = opts.excludeCoursePrefixes ?? [];
+  const allQuestions = loadAllQuestionLedgerItems(db, now).filter(
+    (q) => !isExcludedCourse(q.courseKey, excluded, excludedPrefixes),
+  );
   const wrongQuestions = allQuestions
     .filter(
       (q) =>
@@ -729,14 +769,18 @@ export function getNotebookSnapshot(
   return {
     wrongQuestions,
     favorites,
-    notes: noteRows.map((row) => ({
+    notes: noteRows
+      .filter((row) => !isExcludedCourse(row.course_key, excluded, excludedPrefixes))
+      .map((row) => ({
       courseKey: row.course_key,
       targetId: row.target_id,
       lessonId: row.lesson_id,
       noteText: row.note_text,
       updatedAt: row.updated_at,
     })),
-    bookmarks: bookmarkRows.map((row) => ({
+    bookmarks: bookmarkRows
+      .filter((row) => !isExcludedCourse(row.course_key, excluded, excludedPrefixes))
+      .map((row) => ({
       courseKey: row.course_key,
       lessonId: row.lesson_id,
       status: row.status,

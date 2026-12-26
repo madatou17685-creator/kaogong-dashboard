@@ -177,8 +177,8 @@ export function loadPracticeHomeData(): PracticeHomeData {
   const manifests = getAllXingceCourseManifestsIR();
   const { summaries, ledger } = withLearningReader(
     (db) => ({
-      summaries: getAllCourseSummaries(db),
-      ledger: getPracticeLedgerSnapshot(db),
+      summaries: getAllCourseSummaries(db, { excludeCoursePrefixes: ["qbank:"] }),
+      ledger: getPracticeLedgerSnapshot(db, { excludeCoursePrefixes: ["qbank:"] }),
     }),
     { summaries: {}, ledger: EMPTY_LEDGER },
   );
@@ -336,7 +336,7 @@ export function buildPracticeQueue(
   }
 
   const ledger = withLearningReader(
-    (db) => getPracticeLedgerSnapshot(db),
+    (db) => getPracticeLedgerSnapshot(db, { excludeCoursePrefixes: ["qbank:"] }),
     EMPTY_LEDGER,
   );
   const progressMap = new Map<string, QuestionProgressMeta>();

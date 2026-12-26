@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openLearningReadonly, openLearningWriter } from "./learning-db.ts";
+import { LEARNING_SCHEMA_VERSION } from "./learning-schema.ts";
 import {
   clearInteractiveBlockStates,
   exportAllLearningData,
@@ -1021,7 +1022,7 @@ test("learning-repo: Schema v9 → v10 自动无损迁移、旧库只读兼容�
     const ver = rw
       .prepare(`SELECT value FROM schema_meta WHERE key = 'schema_version'`)
       .get() as { value: string };
-    assert.equal(ver.value, "10");
+    assert.equal(ver.value, String(LEARNING_SCHEMA_VERSION));
 
     const snapAfterMig = getCourseLearningSnapshot(rw, "yanyu");
     assert.equal(snapAfterMig.questions["yanyu-legacy-1"]?.dueAt, t0 + 3 * DAY);
@@ -1147,7 +1148,7 @@ test("learning-repo: Leech 顽固错题、超时/蒙对降档 Hard、考期钳�
 
     // 导出 v10 备份并还原到新库验证新三列无损往返
     const exported = exportAllLearningData(dbA);
-    assert.equal(exported.dbSchemaVersion, 10);
+    assert.equal(exported.dbSchemaVersion, LEARNING_SCHEMA_VERSION);
     dbA.close();
 
     withTempDb((fileB) => {

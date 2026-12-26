@@ -30,4 +30,5 @@ export * from "./queries/tutorial-context.ts";
 export * from "./learning-schema.ts";
 export * from "./learning-db.ts";
 export * from "./learning-repo.ts";
+export * from "./qbank-repo.ts";
 export * from "./shenlun-repo.ts";

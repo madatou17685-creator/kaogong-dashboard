@@ -25,6 +25,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOTS = [
   "apps/web/src/components/tutorial",
   "apps/web/src/app/(dashboard)/tutorials",
+  "apps/web/src/components/qbank",
+  "apps/web/src/app/(dashboard)/qbank",
 ];
 
 const EXTRA_FILES = [

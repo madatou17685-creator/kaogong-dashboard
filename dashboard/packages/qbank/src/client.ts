@@ -1,0 +1,155 @@
+/**
+ * 题库客户端纯函数工具（零 Node 依赖，前后端共享）
+ */
+import type {
+  QbankMaterial,
+  QbankPublicMaterial,
+  QbankPublicQuestion,
+  QbankPublicSetData,
+  QbankQuestion,
+  QbankRevealedQuestion,
+  QbankSetData,
+} from "./types.ts";
+
+/** 默认低正确率坑题阈值（参考正确率 < 60%） */
+export const QBANK_PITFALL_ACCURACY_THRESHOLD = 60;
+
+/**
+ * 题库命名空间前缀，用于在 learning.db 中与现有 7 门行测教程严格隔离。
+ */
+export const QBANK_COURSE_PREFIX = "qbank:";
+
+export function qbankCourseKey(bankKey: string): string {
+  return `${QBANK_COURSE_PREFIX}${bankKey}`;
+}
+
+export function isQbankCourseKey(courseKey: string): boolean {
+  return courseKey.startsWith(QBANK_COURSE_PREFIX);
+}
+
+/**
+ * 从原文【题型分类】归一化为主分类桶。
+ */
+export function normalizeQbankCategory(questionType: string): string {
+  const text = questionType.trim();
+  if (/综合分析/u.test(text)) return "综合分析";
+  if (/比重/u.test(text)) return "比重";
+  if (/平均数|倍数|比值/u.test(text)) return "平均数与倍数";
+  if (/增长量|增量/u.test(text)) return "增长量";
+  if (/增长率|增速|年均增长|拉动增长|贡献率|混合增长/u.test(text)) {
+    return "增长率";
+  }
+  if (/基期/u.test(text)) return "基期";
+  return "其他";
+}
+
+/**
+ * 数据层防剧透：剥离单题全部答案/正确率/题型/解析/花生批注/定位/交叉校验字段。
+ */
+export function stripQuestionSpoilers(q: QbankQuestion): QbankPublicQuestion {
+  return {
+    id: q.id,
+    bankKey: q.bankKey,
+    setNo: q.setNo,
+    materialNo: q.materialNo,
+    questionNo: q.questionNo,
+    globalNo: q.globalNo,
+    stem: q.stem,
+    ...(q.stemMedia ? { stemMedia: q.stemMedia } : {}),
+    options: q.options.map((opt) => ({
+      key: opt.key,
+      ...(opt.text !== undefined ? { text: opt.text } : {}),
+      ...(opt.media ? { media: opt.media } : {}),
+    })),
+  };
+}
+
+/**
+ * 提交判分后提取揭晓负载（包含所属材料的定位标注与真题出处）。
+ */
+export function extractRevealedQuestion(
+  q: QbankQuestion,
+  mat: QbankMaterial,
+): QbankRevealedQuestion {
+  return {
+    questionId: q.id,
+    answer: q.answer,
+    referenceAccuracy: q.referenceAccuracy,
+    questionType: q.questionType,
+    category: q.category,
+    tags: q.tags,
+    analysis: q.analysis,
+    peanutNotes: q.peanutNotes,
+    materialHints: q.materialHints,
+    materialLocators: mat.locators.filter(
+      (loc) => loc.questionNo === q.questionNo,
+    ),
+    sourceExam: mat.sourceExam,
+  };
+}
+
+/**
+ * 数据层防剧透：剥离材料中真题出处、全篇答案与定位标注。
+ */
+export function stripMaterialSpoilers(mat: QbankMaterial): QbankPublicMaterial {
+  return {
+    id: mat.id,
+    materialNo: mat.materialNo,
+    title: mat.title,
+    questionRange: mat.questionRange,
+    blocks: mat.blocks,
+    questions: mat.questions.map(stripQuestionSpoilers),
+  };
+}
+
+/**
+ * 数据层防剧透：整套题脱敏。
+ */
+export function stripSetSpoilers(set: QbankSetData): QbankPublicSetData {
+  return {
+    bankKey: set.bankKey,
+    setNo: set.setNo,
+    title: set.title,
+    status: set.status,
+    recommendedMinutes: set.recommendedMinutes,
+    benchmark: set.benchmark,
+    materials: set.materials.map(stripMaterialSpoilers),
+  };
+}
+
+/**
+ * 对比花生平均对题数。
+ */
+export function formatPeanutDelta(
+  score: number,
+  peanutAvg: number,
+): {
+  delta: number;
+  label: string;
+  tone: "positive" | "negative" | "neutral";
+} {
+  const delta = Math.round((score - peanutAvg) * 10) / 10;
+  if (delta > 0) {
+    return {
+      delta,
+      label: `高于均分 +${delta.toFixed(1)}`,
+      tone: "positive",
+    };
+  }
+  if (delta < 0) {
+    return {
+      delta,
+      label: `低于均分 ${delta.toFixed(1)}`,
+      tone: "negative",
+    };
+  }
+  return {
+    delta: 0,
+    label: "持平均分 0.0",
+    tone: "neutral",
+  };
+}
+
+export function padSetNo(setNo: number): string {
+  return String(setNo).padStart(2, "0");
+}

@@ -1,0 +1,137 @@
+/**
+ * 独立题库刷题 API 路由
+ *
+ * GET /api/qbank（严格只读不建库，数据层防剧透剥离）：
+ *  - ?mode=overview[&bankKey=ziliaofenxi-600]
+ *  - ?mode=set&bankKey=ziliaofenxi-600&setNo=1
+ *  - ?mode=drill&bankKey=ziliaofenxi-600&filter=category|pitfall|due|wrong|favorite[&category=...]
+ *
+ * POST /api/qbank（同源校验 + 服务端判分 + 事务写入 learning.db）
+ */
+import {
+  DEFAULT_MAX_JSON_BYTES,
+  readJsonBodyWithLimit,
+  safeErrorMessage,
+} from "@/lib/api-body";
+import { NO_STORE, asNonEmptyString, asOptionalString, isRecord } from "@/lib/api-params";
+import {
+  loadQbankDrillPageData,
+  loadQbankHomeData,
+  loadQbankSetPageData,
+  type QbankDrillMode,
+  type QbankReviewTab,
+} from "@/lib/queries/qbank";
+import { isSameOrigin } from "@/lib/same-origin";
+import { handleQbankAction } from "./actions";
+
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const url = new URL(request.url);
+    const mode = asOptionalString(url.searchParams.get("mode")) ?? "overview";
+    const bankKey =
+      asOptionalString(url.searchParams.get("bankKey")) ?? "ziliaofenxi-600";
+
+    if (mode === "overview") {
+      const data = loadQbankHomeData();
+      return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "set") {
+      const setNo = Number(url.searchParams.get("setNo") ?? "0");
+      if (!Number.isInteger(setNo) || setNo < 1) {
+        return Response.json(
+          { error: "无效的 setNo" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const data = loadQbankSetPageData(bankKey, setNo);
+      if (!data) {
+        return Response.json(
+          { error: "套卷不存在或尚未提取" },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+      return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "drill") {
+      const filter = asOptionalString(url.searchParams.get("filter")) ?? "pitfall";
+      let drillMode: QbankDrillMode = "pitfall";
+      let reviewTab: QbankReviewTab = "due";
+      if (filter === "category") drillMode = "category";
+      else if (filter === "pitfall") drillMode = "pitfall";
+      else if (filter === "due" || filter === "wrong" || filter === "favorite") {
+        drillMode = "review";
+        reviewTab = filter;
+      } else {
+        return Response.json(
+          { error: `不支持的 filter: ${filter}` },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const data = loadQbankDrillPageData(bankKey, {
+        mode: drillMode,
+        category: asOptionalString(url.searchParams.get("category")),
+        reviewTab,
+      });
+      if (!data) {
+        return Response.json(
+          { error: "题库不存在或未激活" },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+      return Response.json(data, { headers: NO_STORE });
+    }
+
+    return Response.json(
+      { error: `不支持的 mode: ${mode}` },
+      { status: 400, headers: NO_STORE },
+    );
+  } catch (error) {
+    return Response.json(
+      { error: safeErrorMessage(error, "读取题库数据失败") },
+      { status: 500, headers: NO_STORE },
+    );
+  }
+}
+
+export async function POST(request: Request): Promise<Response> {
+  if (!isSameOrigin(request)) {
+    return Response.json(
+      { ok: false, error: "仅允许同源请求写入题库学习记录" },
+      { status: 403, headers: NO_STORE },
+    );
+  }
+
+  const parsed = await readJsonBodyWithLimit(request, DEFAULT_MAX_JSON_BYTES);
+  if (!parsed.ok) {
+    return Response.json(
+      { ok: false, error: parsed.error },
+      { status: parsed.status, headers: NO_STORE },
+    );
+  }
+  const body = parsed.body;
+  if (!isRecord(body)) {
+    return Response.json(
+      { ok: false, error: "请求体必须为 JSON 对象" },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
+  const action = asNonEmptyString(body.action);
+  if (!action) {
+    return Response.json(
+      { ok: false, error: "缺少 action" },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
+  try {
+    return handleQbankAction(action, body);
+  } catch (error) {
+    return Response.json(
+      { ok: false, error: safeErrorMessage(error, "写入题库记录失败") },
+      { status: 500, headers: NO_STORE },
+    );
+  }
+}

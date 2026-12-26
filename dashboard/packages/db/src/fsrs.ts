@@ -216,6 +216,20 @@ export function getCourseSpeedBudgetSec(
   courseKey: string,
   preset?: ExamPreset,
 ): number {
+  if (courseKey.startsWith("qbank:")) {
+    const bankKey = courseKey.slice("qbank:".length);
+    const subjectPrefix = bankKey.split("-")[0] ?? "";
+    if (subjectPrefix === "shutui") {
+      if (preset?.moduleSpeedBudgetsSec?.["数量关系"]) {
+        return Math.min(60, getModuleSpeedBudgetSec("数量关系", preset));
+      }
+      return 60;
+    }
+    const mapped = COURSE_MODULE_MAP[subjectPrefix];
+    if (mapped) {
+      return getModuleSpeedBudgetSec(mapped, preset);
+    }
+  }
   if (courseKey === "shutui") {
     if (preset?.moduleSpeedBudgetsSec?.["数量关系"]) {
       return Math.min(60, getModuleSpeedBudgetSec("数量关系", preset));

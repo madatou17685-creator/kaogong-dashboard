@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -283,6 +283,11 @@ export function PracticeQuestionView({
   onOpenSourcePage,
   onBackToMethods,
   onSubmitted,
+  onServerSubmit,
+  submittingServer = false,
+  postSubmitExtra,
+  hideDefaultAnalysis = false,
+  deferredSelection,
 }: {
   question: PracticeQuestionIR;
   indexLabel: string;
@@ -310,6 +315,21 @@ export function PracticeQuestionView({
   onOpenSourcePage?: (pageNumber: number) => void;
   onBackToMethods?: () => void;
   onSubmitted?: (correct: boolean, durationMs?: number) => void;
+  /** 服务端判分钩子（如独立题库 /qbank，提交前前端零答案） */
+  onServerSubmit?: (choice: string, durationMs: number) => Promise<void> | void;
+  /** 服务端判分中禁用重复提交 */
+  submittingServer?: boolean;
+  /** 提交后附加的专属解析区（如参考正确率、题型分类、花生批注） */
+  postSubmitExtra?: ReactNode;
+  /** 当 postSubmitExtra 已包含完整解析时隐藏默认「解析拆解」块 */
+  hideDefaultAnalysis?: boolean;
+  /** 整套模考延迟判分态：仅选答与排除，不展示提交按钮/计时警告/任何答案提示 */
+  deferredSelection?: {
+    selectedChoice: string | null;
+    excludedKeys: readonly string[];
+    onSelectChoice: (key: string | null) => void;
+    onToggleExclude: (key: string) => void;
+  };
 }) {
   const contextSession = useOptionalLearningSession();
   const activeAdapter = useMemo<PracticeQuestionSessionAdapter>(() => {
@@ -341,12 +361,18 @@ export function PracticeQuestionView({
     noteText: adapterNoteText,
     onSaveNote,
   } = activeAdapter;
-  const submittedChoice = qState?.currentChoice ?? null;
-  const submitted = submittedChoice !== null;
+  const isDeferred = Boolean(deferredSelection);
+  const submittedChoice = isDeferred ? null : (qState?.currentChoice ?? null);
+  const submitted = !isDeferred && submittedChoice !== null;
   const isCorrect = qState?.currentCorrect ?? false;
   const excludedSet = useMemo(
-    () => new Set(qState?.draftExcludedKeys ?? []),
-    [qState?.draftExcludedKeys],
+    () =>
+      new Set(
+        deferredSelection
+          ? deferredSelection.excludedKeys
+          : (qState?.draftExcludedKeys ?? []),
+      ),
+    [deferredSelection, qState?.draftExcludedKeys],
   );
   const errorTags = useMemo(
     () => qState?.errorTags ?? [],
@@ -354,9 +380,12 @@ export function PracticeQuestionView({
   );
   const favorite = qState?.favorite ?? false;
 
-  const [pendingChoice, setPendingChoice] = useState<string | null>(
+  const [pendingChoiceState, setPendingChoice] = useState<string | null>(
     qState?.draftChoice ?? null,
   );
+  const pendingChoice = deferredSelection
+    ? deferredSelection.selectedChoice
+    : pendingChoiceState;
   const [estimateInput, setEstimateInput] = useState<string>(
     qState?.draftPayload ?? "",
   );
@@ -442,6 +471,12 @@ export function PracticeQuestionView({
   const selectChoice = useCallback(
     (key: string) => {
       if (submitted) return;
+      if (deferredSelection) {
+        deferredSelection.onSelectChoice(
+          deferredSelection.selectedChoice === key ? null : key,
+        );
+        return;
+      }
       const next = pendingChoice === key ? null : key;
       setPendingChoice(next);
       // 如果之前被标记排除，直接取消该排除
@@ -455,11 +490,15 @@ export function PracticeQuestionView({
         excludedKeys: nextExcluded,
       });
     },
-    [excludedSet, pendingChoice, question.id, question.lessonId, saveDraft, submitted],
+    [deferredSelection, excludedSet, pendingChoice, question.id, question.lessonId, saveDraft, submitted],
   );
 
   const toggleExclude = (key: string) => {
     if (submitted) return;
+    if (deferredSelection) {
+      deferredSelection.onToggleExclude(key);
+      return;
+    }
     const next = new Set(excludedSet);
     if (next.has(key)) {
       next.delete(key);
@@ -478,9 +517,13 @@ export function PracticeQuestionView({
   };
 
   const handleSubmitChoice = useCallback(() => {
-    if (submitted || !pendingChoice) return;
-    const correct = pendingChoice === question.answer;
+    if (isDeferred || submitted || submittingServer || !pendingChoice) return;
     const durationMs = computeElapsedMs();
+    if (onServerSubmit) {
+      void onServerSubmit(pendingChoice, durationMs);
+      return;
+    }
+    const correct = pendingChoice === question.answer;
     submitAnswer({
       questionId: question.id,
       lessonId: question.lessonId,
@@ -493,6 +536,8 @@ export function PracticeQuestionView({
   }, [
     attemptSource,
     computeElapsedMs,
+    isDeferred,
+    onServerSubmit,
     onSubmitted,
     pendingChoice,
     question.answer,
@@ -500,6 +545,7 @@ export function PracticeQuestionView({
     question.lessonId,
     submitAnswer,
     submitted,
+    submittingServer,
   ]);
 
   const handleShortcutKey = useCallback(
@@ -517,7 +563,7 @@ export function PracticeQuestionView({
       }
       if (submitted || question.kind === "numeric-estimate") return;
       if (key === "Enter") {
-        if (pendingChoice) {
+        if (!isDeferred && pendingChoice) {
           preventDefault();
           handleSubmitChoice();
         }
@@ -540,6 +586,7 @@ export function PracticeQuestionView({
     },
     [
       handleSubmitChoice,
+      isDeferred,
       pendingChoice,
       question.kind,
       question.options,
@@ -620,8 +667,12 @@ export function PracticeQuestionView({
   }, [estimateAnalysis, question.estimateSpec, question.stem, submitted]);
 
   const handleGiveUpChoice = useCallback(() => {
-    if (submitted) return;
+    if (isDeferred || submitted || submittingServer) return;
     const durationMs = computeElapsedMs();
+    if (onServerSubmit) {
+      void onServerSubmit("__GIVE_UP__", durationMs);
+      return;
+    }
     submitAnswer({
       questionId: question.id,
       lessonId: question.lessonId,
@@ -638,12 +689,15 @@ export function PracticeQuestionView({
     attemptSource,
     computeElapsedMs,
     errorTags,
+    isDeferred,
+    onServerSubmit,
     onSubmitted,
     question.id,
     question.lessonId,
     setErrorTags,
     submitAnswer,
     submitted,
+    submittingServer,
   ]);
 
   const toggleErrorTag = (tag: LearningErrorTag) => {
@@ -758,7 +812,11 @@ export function PracticeQuestionView({
           </div>
 
           <div className="flex items-center gap-2">
-            {!submitted ? (
+            {isDeferred ? (
+              <span className="inline-flex items-center rounded-control border border-line bg-surface-2 px-2 py-0.5 font-mono text-2xs text-muted">
+                {pendingChoice ? `已选 ${pendingChoice}` : "未作答"}
+              </span>
+            ) : !submitted ? (
               <QuestionElapsedClock resetKey={clockResetKey} />
             ) : (
               <span
@@ -1317,7 +1375,7 @@ export function PracticeQuestionView({
               })}
             </ul>
 
-            {!submitted ? (
+            {!submitted && !isDeferred ? (
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span className="text-2xs text-subtle">
                   提示：点击选项选定，点右侧 × 可排除干扰项；按 Enter 提交
@@ -1325,19 +1383,20 @@ export function PracticeQuestionView({
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
+                    disabled={submittingServer}
                     onClick={handleGiveUpChoice}
-                    className="tap-control inline-flex min-h-11 sm:min-h-9 items-center gap-1 rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="tap-control inline-flex min-h-11 sm:min-h-9 items-center gap-1 rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     不会，直接看解析
                   </button>
                   <button
                     type="button"
-                    disabled={!pendingChoice}
+                    disabled={!pendingChoice || submittingServer}
                     onClick={handleSubmitChoice}
                     className="tap-control inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <Check className="size-3.5" aria-hidden />
-                    提交判定
+                    {submittingServer ? "判分中..." : "提交判定"}
                   </button>
                 </div>
               </div>
@@ -1404,26 +1463,30 @@ export function PracticeQuestionView({
               </div>
             ) : null}
 
-            <div className="space-y-2">
-              <p className="text-xs font-semibold tracking-wide text-accent">
-                解析拆解
-              </p>
+            {!hideDefaultAnalysis ? (
               <div className="space-y-2">
-                {question.analysis.map((para, i) => (
-                  <HighlightedParagraph
-                    key={i}
-                    tokens={para}
+                <p className="text-xs font-semibold tracking-wide text-accent">
+                  解析拆解
+                </p>
+                <div className="space-y-2">
+                  {question.analysis.map((para, i) => (
+                    <HighlightedParagraph
+                      key={i}
+                      tokens={para}
+                      tutorialKey={courseKey}
+                    />
+                  ))}
+                </div>
+                {question.analysisSupplements ? (
+                  <AnalysisSupplements
+                    supplements={question.analysisSupplements}
                     tutorialKey={courseKey}
                   />
-                ))}
+                ) : null}
               </div>
-              {question.analysisSupplements ? (
-                <AnalysisSupplements
-                  supplements={question.analysisSupplements}
-                  tutorialKey={courseKey}
-                />
-              ) : null}
-            </div>
+            ) : null}
+
+            {postSubmitExtra}
 
             {/* 一键错因标签（点即写入 learning.db，无需多一步弹窗） */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5">

@@ -4,6 +4,7 @@ import {
   BookOpen,
   BookOpenText,
   Calculator,
+  ClipboardList,
   FileText,
   Layers,
   LayoutDashboard,
@@ -67,6 +68,7 @@ const NAV_GROUPS: readonly NavGroupDef[] = [
     label: "工坊",
     items: [
       { href: "/tutorials", label: "行测教程", icon: BookOpen },
+      { href: "/qbank", label: "题库刷题", icon: ClipboardList },
       { href: "/shenlun", label: "申论工坊", icon: BookOpenText },
       { href: "/suansuan", label: "速算练习", icon: Calculator },
     ],

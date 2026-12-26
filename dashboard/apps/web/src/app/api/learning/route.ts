@@ -119,6 +119,7 @@ export async function GET(request: Request): Promise<Response> {
           shenlunSmallWork: [],
           shenlunMicroDrills: [],
           interactiveBlockStates: [],
+          qbankSessions: [],
         },
       );
       return Response.json(payload, { headers: NO_STORE });

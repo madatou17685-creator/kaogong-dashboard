@@ -34,6 +34,7 @@ export function exportAllLearningData(db: DatabaseSync): Record<string, unknown>
     shenlunSmallWork: exportTableIfPresent(db, "shenlun_small_work"),
     shenlunMicroDrills: exportTableIfPresent(db, "shenlun_micro_drills"),
     interactiveBlockStates: exportTableIfPresent(db, "interactive_block_states"),
+    qbankSessions: exportTableIfPresent(db, "qbank_sessions"),
   };
 }
 
@@ -83,6 +84,7 @@ export interface LearningBackupImportResult {
     shenlunSmallWork: number;
     shenlunMicroDrills: number;
     interactiveBlockStates: number;
+    qbankSessions: number;
   };
 }
 
@@ -153,6 +155,7 @@ export function importAllLearningData(
     shenlunSmallWork: 0,
     shenlunMicroDrills: 0,
     interactiveBlockStates: 0,
+    qbankSessions: 0,
   };
 
   withTransaction(db, () => {
@@ -927,6 +930,88 @@ export function importAllLearningData(
           asBackupInt(row.updated_at, Date.now()),
         );
         imported.interactiveBlockStates += 1;
+      }
+    }
+
+    if (
+      Array.isArray(payload.qbankSessions) &&
+      hasTable(db, "qbank_sessions")
+    ) {
+      const validModes = new Set(["mock", "material", "topic", "pitfall", "review"]);
+      const validStatuses = new Set(["in_progress", "completed", "abandoned"]);
+      const stmt = db.prepare(
+        `INSERT INTO qbank_sessions (
+           id, bank_key, set_no, mode, status, material_no,
+           time_limit_sec, elapsed_sec, current_index,
+           answers_json, excluded_json, material_durations_json, question_durations_json,
+           total_questions, answered_count, correct_count,
+           started_at, updated_at, completed_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET
+           status = excluded.status,
+           time_limit_sec = excluded.time_limit_sec,
+           elapsed_sec = excluded.elapsed_sec,
+           current_index = excluded.current_index,
+           answers_json = excluded.answers_json,
+           excluded_json = excluded.excluded_json,
+           material_durations_json = excluded.material_durations_json,
+           question_durations_json = excluded.question_durations_json,
+           total_questions = excluded.total_questions,
+           answered_count = excluded.answered_count,
+           correct_count = excluded.correct_count,
+           updated_at = excluded.updated_at,
+           completed_at = excluded.completed_at`,
+      );
+      for (const raw of payload.qbankSessions) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const id = asBackupString(row.id);
+        const bankKey = asBackupString(row.bank_key);
+        const mode = asBackupString(row.mode);
+        const status = asBackupString(row.status);
+        if (
+          !id ||
+          !bankKey ||
+          !mode ||
+          !validModes.has(mode) ||
+          !status ||
+          !validStatuses.has(status)
+        ) {
+          continue;
+        }
+        const now = Date.now();
+        stmt.run(
+          id,
+          bankKey,
+          asBackupInt(row.set_no, 1),
+          mode,
+          status,
+          asBackupNullableNumber(row.material_no) !== null
+            ? asBackupInt(row.material_no, 1)
+            : null,
+          asBackupNullableNumber(row.time_limit_sec) !== null
+            ? asBackupInt(row.time_limit_sec, 1500)
+            : null,
+          asBackupInt(row.elapsed_sec, 0),
+          asBackupInt(row.current_index, 0),
+          typeof row.answers_json === "string" ? row.answers_json : "{}",
+          typeof row.excluded_json === "string" ? row.excluded_json : "{}",
+          typeof row.material_durations_json === "string"
+            ? row.material_durations_json
+            : "{}",
+          typeof row.question_durations_json === "string"
+            ? row.question_durations_json
+            : "{}",
+          asBackupInt(row.total_questions, 20),
+          asBackupInt(row.answered_count, 0),
+          asBackupInt(row.correct_count, 0),
+          asBackupInt(row.started_at, now),
+          asBackupInt(row.updated_at, now),
+          asBackupNullableNumber(row.completed_at) !== null
+            ? asBackupInt(row.completed_at, now)
+            : null,
+        );
+        imported.qbankSessions += 1;
       }
     }
   });

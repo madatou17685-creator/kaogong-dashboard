@@ -38,7 +38,10 @@ export function getErrorTagsForCourse(
   courseKey: string | "all",
 ): readonly TutorialErrorTag[] {
   if (courseKey === "all") return TUTORIAL_ERROR_TAGS;
-  if (courseKey === "ziliaofenxi") {
+  const normalized = courseKey.startsWith("qbank:")
+    ? (courseKey.slice("qbank:".length).split("-")[0] ?? courseKey)
+    : courseKey;
+  if (normalized === "ziliaofenxi") {
     return [
       "找数/读图",
       "时间/单位坑",
@@ -50,10 +53,10 @@ export function getErrorTagsForCourse(
       "粗心",
     ];
   }
-  if (courseKey === "tuxing") {
+  if (normalized === "tuxing") {
     return ["不会", "蒙对", "大类定偏", "细化漏看", "数错/漏数", "空间想象", "粗心"];
   }
-  if (LOGIC_VERBAL_COURSES.has(courseKey)) {
+  if (LOGIC_VERBAL_COURSES.has(normalized)) {
     return ["不会", "蒙对", "方法不熟", "审题", "推理方向", "力度/辨析", "粗心"];
   }
   return ["不会", "蒙对", "方法不熟", "审题", "计算", "粗心"];

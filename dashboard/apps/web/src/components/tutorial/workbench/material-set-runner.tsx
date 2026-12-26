@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Clock, Pause, Play, RotateCcw } from "lucide-react";
 import type { MaterialGroupIR, PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
@@ -42,6 +42,8 @@ export function MaterialSetRunner({
   onTogglePause,
   onResetTimer,
   onQuestionSubmitted,
+  renderMaterialBody,
+  renderQuestionView,
 }: {
   materialGroup: MaterialGroupIR;
   questions: PracticeQuestionIR[];
@@ -59,6 +61,10 @@ export function MaterialSetRunner({
     correct: boolean,
     durationMs?: number,
   ) => void;
+  /** 可选自定义左栏材料正文（如独立题库的有序块 + 提交后定位高亮） */
+  renderMaterialBody?: () => ReactNode;
+  /** 可选自定义右栏作答卡片（如独立题库服务端判分与防剧透解析插槽） */
+  renderQuestionView?: (question: PracticeQuestionIR, index: number) => ReactNode;
 }) {
   const { snapshot } = useLearningSession();
   const safeCursor = Math.min(Math.max(0, cursor), Math.max(0, questions.length - 1));
@@ -214,37 +220,43 @@ export function MaterialSetRunner({
               className={cn("space-y-3", !mobileMaterialOpen && "hidden lg:block")}
               data-testid="shared-material-stem"
             >
-              {typeof materialGroup.stem === "string" ? (
-                <div className="whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink">
-                  {materialGroup.stem}
-                </div>
+              {renderMaterialBody ? (
+                renderMaterialBody()
               ) : (
-                <HighlightedParagraph
-                  tokens={materialGroup.stem}
-                  tutorialKey={courseKey}
-                  className="text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85]"
-                />
-              )}
-
-              {materialGroup.stemTable ? (
-                <DataTable
-                  table={materialGroup.stemTable}
-                  renderText={(tokens) => (
-                    <HighlightedRichText
-                      tokens={tokens}
+                <>
+                  {typeof materialGroup.stem === "string" ? (
+                    <div className="whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink">
+                      {materialGroup.stem}
+                    </div>
+                  ) : (
+                    <HighlightedParagraph
+                      tokens={materialGroup.stem}
                       tutorialKey={courseKey}
+                      className="text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85]"
                     />
                   )}
-                />
-              ) : null}
 
-              {materialGroup.stemMedia ? (
-                <Figure
-                  media={materialGroup.stemMedia}
-                  tutorialKey={courseKey}
-                  zoomable
-                />
-              ) : null}
+                  {materialGroup.stemTable ? (
+                    <DataTable
+                      table={materialGroup.stemTable}
+                      renderText={(tokens) => (
+                        <HighlightedRichText
+                          tokens={tokens}
+                          tutorialKey={courseKey}
+                        />
+                      )}
+                    />
+                  ) : null}
+
+                  {materialGroup.stemMedia ? (
+                    <Figure
+                      media={materialGroup.stemMedia}
+                      tutorialKey={courseKey}
+                      zoomable
+                    />
+                  ) : null}
+                </>
+              )}
             </div>
 
             {/* 双层结构化槽位草稿（仅一拖五/队列/分组类显示，避免资料分析串味） */}
@@ -335,19 +347,23 @@ export function MaterialSetRunner({
           </div>
         ) : null}
 
-        <PracticeQuestionView
-          key={currentQuestion.id}
-          question={currentQuestion}
-          indexLabel={`第 ${safeCursor + 1} / ${questions.length} 问`}
-          courseKey={courseKey}
-          showScratchpad={false}
-          hideSharedMaterial={true}
-          globalShortcuts
-          onOpenSourcePage={onOpenSourcePage}
-          onSubmitted={(correct, durationMs) =>
-            onQuestionSubmitted?.(currentQuestion.id, correct, durationMs)
-          }
-        />
+        {renderQuestionView ? (
+          renderQuestionView(currentQuestion, safeCursor)
+        ) : (
+          <PracticeQuestionView
+            key={currentQuestion.id}
+            question={currentQuestion}
+            indexLabel={`第 ${safeCursor + 1} / ${questions.length} 问`}
+            courseKey={courseKey}
+            showScratchpad={false}
+            hideSharedMaterial={true}
+            globalShortcuts
+            onOpenSourcePage={onOpenSourcePage}
+            onSubmitted={(correct, durationMs) =>
+              onQuestionSubmitted?.(currentQuestion.id, correct, durationMs)
+            }
+          />
+        )}
       </div>
     </div>
   );

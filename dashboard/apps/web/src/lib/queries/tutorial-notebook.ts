@@ -114,7 +114,7 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
   }
 
   const snap = withLearningReader(
-    (db) => getNotebookSnapshot(db),
+    (db) => getNotebookSnapshot(db, { excludeCoursePrefixes: ["qbank:"] }),
     EMPTY_NOTEBOOK,
   );
 

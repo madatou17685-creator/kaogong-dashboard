@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 10;
+export const LEARNING_SCHEMA_VERSION = 11;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -321,4 +321,36 @@ CREATE TABLE IF NOT EXISTS shenlun_ai_feedback (
 
 CREATE INDEX IF NOT EXISTS idx_sl_ai_feedback_q
   ON shenlun_ai_feedback (question_key, updated_at DESC);
+
+-- ============================================================
+-- 独立题库刷题会话表（Schema v11，支持 20 题整套模考断点续做与各篇耗时）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS qbank_sessions (
+  id TEXT PRIMARY KEY,
+  bank_key TEXT NOT NULL,
+  set_no INTEGER NOT NULL,
+  mode TEXT NOT NULL CHECK(mode IN ('mock', 'material', 'topic', 'pitfall', 'review')),
+  status TEXT NOT NULL DEFAULT 'in_progress' CHECK(status IN ('in_progress', 'completed', 'abandoned')),
+  material_no INTEGER,
+  time_limit_sec INTEGER,
+  elapsed_sec INTEGER NOT NULL DEFAULT 0,
+  current_index INTEGER NOT NULL DEFAULT 0,
+  answers_json TEXT NOT NULL DEFAULT '{}',
+  excluded_json TEXT NOT NULL DEFAULT '{}',
+  material_durations_json TEXT NOT NULL DEFAULT '{}',
+  question_durations_json TEXT NOT NULL DEFAULT '{}',
+  total_questions INTEGER NOT NULL DEFAULT 20,
+  answered_count INTEGER NOT NULL DEFAULT 0,
+  correct_count INTEGER NOT NULL DEFAULT 0,
+  started_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  completed_at INTEGER
+);
+
+CREATE INDEX IF NOT EXISTS idx_qbank_sessions_lookup
+  ON qbank_sessions (bank_key, set_no, mode, status, updated_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_qbank_sessions_bank
+  ON qbank_sessions (bank_key, updated_at DESC);
 `;

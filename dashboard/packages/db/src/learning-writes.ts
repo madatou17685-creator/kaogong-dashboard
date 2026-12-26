@@ -153,6 +153,8 @@ export function recordQuestionAttempt(
     examDate?: string | null;
     speedBudgetSec?: number | null;
     errorTags?: readonly string[];
+    /** 仅当调用方已开启外层 SQLite 事务时设为 true，避免嵌套 BEGIN */
+    inTransaction?: boolean;
   },
 ): QuestionAttemptScheduleResult {
   const at = input.at ?? Date.now();
@@ -172,7 +174,7 @@ export function recordQuestionAttempt(
     examClamped: false,
   };
 
-  withTransaction(db, () => {
+  const runBody = () => {
     const existing = db
       .prepare(
         `SELECT streak, due_at, lesson_id, current_at, error_tags_json,
@@ -291,7 +293,13 @@ export function recordQuestionAttempt(
       fsrsResult.lapses,
       fsrsResult.leech ? 1 : 0,
     );
-  });
+  };
+
+  if (input.inTransaction) {
+    runBody();
+  } else {
+    withTransaction(db, runBody);
+  }
 
   return schedule;
 }

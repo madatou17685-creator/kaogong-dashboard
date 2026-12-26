@@ -156,8 +156,14 @@ export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
     dueItems: DueReviewItem[];
   }>(
     (db) => ({
-      summaries: getAllCourseSummaries(db, { excludeCourseKeys: excludeShenlun }),
-      dueItems: getDueReviewQueue(db, { excludeCourseKeys: excludeShenlun }),
+      summaries: getAllCourseSummaries(db, {
+        excludeCourseKeys: excludeShenlun,
+        excludeCoursePrefixes: ["qbank:"],
+      }),
+      dueItems: getDueReviewQueue(db, {
+        excludeCourseKeys: excludeShenlun,
+        excludeCoursePrefixes: ["qbank:"],
+      }),
     }),
     { summaries: {}, dueItems: [] },
   );

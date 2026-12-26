@@ -34,5 +34,7 @@ export function isFocusedWorkbenchRoute(pathname: string): boolean {
   if (/^\/tutorials\/[^/]+\/[^/]+$/u.test(pathname)) {
     return true;
   }
+  if (/^\/qbank\/[^/]+\/set\/\d+$/u.test(pathname)) return true;
+  if (/^\/qbank\/[^/]+\/drill$/u.test(pathname)) return true;
   return false;
 }

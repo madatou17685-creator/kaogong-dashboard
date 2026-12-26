@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "bankKey": "ziliaofenxi-600",
+  "courseKey": "qbank:ziliaofenxi-600",
+  "title": "资料分析 600 题",
+  "subtitle": "花生十三 · 30 套 × 20 题实战题库（MVP 已开放第 01–02 套）",
+  "subject": "ziliaofenxi",
+  "totalPlannedSets": 30,
+  "totalPlannedQuestions": 600,
+  "readySetCount": 2,
+  "readyQuestionCount": 40,
+  "pitfallThreshold": 60,
+  "sets": [
+    {
+      "setNo": 1,
+      "title": "练习题 01 套",
+      "status": "ready",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": {
+        "peanutAvgCorrect": 12.6,
+        "peanutAvgWrong": 7.4
+      },
+      "sourcePages": {
+        "questionPdf": [
+          1,
+          5
+        ],
+        "answerPdf": [
+          3,
+          14
+        ]
+      },
+      "categories": [
+        "基期",
+        "增长量",
+        "比重",
+        "综合分析",
+        "增长率",
+        "平均数与倍数"
+      ],
+      "pitfallCount": 9
+    },
+    {
+      "setNo": 2,
+      "title": "练习题 02 套",
+      "status": "ready",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": {
+        "peanutAvgCorrect": 12.6,
+        "peanutAvgWrong": 7.4
+      },
+      "sourcePages": {
+        "questionPdf": [
+          6,
+          10
+        ],
+        "answerPdf": [
+          15,
+          26
+        ]
+      },
+      "categories": [
+        "平均数与倍数",
+        "基期",
+        "比重",
+        "增长率",
+        "综合分析",
+        "其他",
+        "增长量"
+      ],
+      "pitfallCount": 9
+    },
+    {
+      "setNo": 3,
+      "title": "练习题 03 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          27,
+          40
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 4,
+      "title": "练习题 04 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          41,
+          54
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 5,
+      "title": "练习题 05 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          55,
+          67
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 6,
+      "title": "练习题 06 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          68,
+          80
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 7,
+      "title": "练习题 07 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          81,
+          92
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 8,
+      "title": "练习题 08 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          93,
+          104
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 9,
+      "title": "练习题 09 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          105,
+          118
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 10,
+      "title": "练习题 10 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          119,
+          132
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 11,
+      "title": "练习题 11 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          133,
+          146
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 12,
+      "title": "练习题 12 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          147,
+          160
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 13,
+      "title": "练习题 13 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          161,
+          172
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 14,
+      "title": "练习题 14 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          173,
+          184
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 15,
+      "title": "练习题 15 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          185,
+          198
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 16,
+      "title": "练习题 16 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          199,
+          212
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 17,
+      "title": "练习题 17 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          213,
+          224
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 18,
+      "title": "练习题 18 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          225,
+          236
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 19,
+      "title": "练习题 19 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          237,
+          250
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 20,
+      "title": "练习题 20 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          251,
+          264
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 21,
+      "title": "练习题 21 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          265,
+          276
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 22,
+      "title": "练习题 22 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          277,
+          288
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 23,
+      "title": "练习题 23 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          289,
+          302
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 24,
+      "title": "练习题 24 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          303,
+          314
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 25,
+      "title": "练习题 25 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          315,
+          326
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 26,
+      "title": "练习题 26 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          327,
+          338
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 27,
+      "title": "练习题 27 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          339,
+          352
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 28,
+      "title": "练习题 28 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          353,
+          364
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 29,
+      "title": "练习题 29 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          365,
+          378
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 30,
+      "title": "练习题 30 套",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 4,
+      "recommendedMinutes": 25,
+      "benchmark": null,
+      "sourcePages": {
+        "answerPdf": [
+          379,
+          392
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    }
+  ],
+  "categoryCounts": [
+    {
+      "category": "比重",
+      "count": 11
+    },
+    {
+      "category": "增长率",
+      "count": 9
+    },
+    {
+      "category": "增长量",
+      "count": 6
+    },
+    {
+      "category": "综合分析",
+      "count": 6
+    },
+    {
+      "category": "基期",
+      "count": 5
+    },
+    {
+      "category": "平均数与倍数",
+      "count": 2
+    },
+    {
+      "category": "其他",
+      "count": 1
+    }
+  ],
+  "pitfallQuestionIds": [
+    "zlx600-s01-q04",
+    "zlx600-s01-q08",
+    "zlx600-s01-q12",
+    "zlx600-s01-q13",
+    "zlx600-s01-q14",
+    "zlx600-s01-q16",
+    "zlx600-s01-q18",
+    "zlx600-s01-q19",
+    "zlx600-s01-q20",
+    "zlx600-s02-q04",
+    "zlx600-s02-q06",
+    "zlx600-s02-q08",
+    "zlx600-s02-q09",
+    "zlx600-s02-q10",
+    "zlx600-s02-q11",
+    "zlx600-s02-q15",
+    "zlx600-s02-q16",
+    "zlx600-s02-q19"
+  ],
+  "updatedAt": "2026-12-26T17:34:27.640Z"
+}
