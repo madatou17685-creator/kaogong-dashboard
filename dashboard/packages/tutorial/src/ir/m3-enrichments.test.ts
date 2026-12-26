@@ -13,24 +13,42 @@ import {
   appendTuxingExtraQuestions,
 } from "./tuxing-m3-enrichments.ts";
 
-test("M3 Visual Labs（判断 4 + 资料 3 + 图推 1）挂载完整", () => {
+test("M3 Visual Labs（判断 4 + 资料 7 + 图推 1）挂载完整", () => {
   assert.equal(Object.keys(PANDUAN_VISUAL_LABS).length, 4);
-  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, 3);
+  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, 7);
   assert.equal(Object.keys(TUXING_M3_VISUAL_LABS).length, 1);
 });
 
-test("M3 资料分析 1.3 不再注入超纲题，且 4.4/7.1/7.4 实验室分别锁定 share-diff、avg-ratio 与 cagr 模式", () => {
+test("M3 资料分析 1.3 不再注入超纲题，且全部 7 个实验室挂载与模式正确", () => {
   const qs = appendZiliaofenxiExtraQuestions("zlx-c1-p3", []);
   assert.equal(qs.length, 0);
-  const lab44 = ZILIAOFENXI_VISUAL_LABS["zlx-c4-p4"];
-  assert.ok(lab44);
-  assert.equal((lab44.payload as { mode?: string }).mode, "share-diff");
-  const lab71 = ZILIAOFENXI_VISUAL_LABS["zlx-c7-p1"];
-  assert.ok(lab71);
-  assert.equal((lab71.payload as { mode?: string }).mode, "avg-ratio");
-  const lab74 = ZILIAOFENXI_VISUAL_LABS["zlx-c7-p4"];
-  assert.ok(lab74);
-  assert.equal((lab74.payload as { mode?: string }).mode, "cagr");
+
+  const expectedLabs: ReadonlyArray<{
+    lessonId: string;
+    labKind: string;
+    mode?: string;
+  }> = [
+    { lessonId: "zlx-c3-p4", labKind: "zlx-compound-r-lab", mode: "interval" },
+    {
+      lessonId: "zlx-c3-p5",
+      labKind: "zlx-compound-r-lab",
+      mode: "ratio-product",
+    },
+    { lessonId: "zlx-c4-p4", labKind: "zlx-ratio-cagr-lab", mode: "share-diff" },
+    { lessonId: "zlx-c6-p1", labKind: "zlx-fraction-compare-lab" },
+    { lessonId: "zlx-c6-p2", labKind: "zlx-increment-compare-lab" },
+    { lessonId: "zlx-c7-p1", labKind: "zlx-ratio-cagr-lab", mode: "avg-ratio" },
+    { lessonId: "zlx-c7-p4", labKind: "zlx-ratio-cagr-lab", mode: "cagr" },
+  ];
+
+  assert.equal(Object.keys(ZILIAOFENXI_VISUAL_LABS).length, expectedLabs.length);
+  for (const expected of expectedLabs) {
+    const lab = ZILIAOFENXI_VISUAL_LABS[expected.lessonId];
+    assert.ok(lab, `缺少资料分析教具：${expected.lessonId}`);
+    const payload = lab.payload as { labKind?: string; mode?: string };
+    assert.equal(payload.labKind, expected.labKind, expected.lessonId);
+    assert.equal(payload.mode, expected.mode, expected.lessonId);
+  }
 });
 
 test("M3 图推 8 节原 0 题课节全部补齐方法判定微测题（零题节归零）", () => {

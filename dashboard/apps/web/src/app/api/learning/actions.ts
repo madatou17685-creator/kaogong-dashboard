@@ -30,11 +30,18 @@ import {
 import {
   NO_STORE,
   asNonEmptyString,
-  asOptionalNumber,
   asOptionalString,
   asStringArray,
   isRecord,
 } from "@/lib/api-params";
+import {
+  parseOptionalBoundedFinite,
+  parseOptionalNonNegativeFinite,
+  parseOptionalPositiveFinite,
+  parseOptionalTimestampMs,
+  validateDrillRunMetrics,
+  validateSuansuanRunMetrics,
+} from "@/lib/api-validation";
 import { withReader } from "@/lib/db";
 import { withLearningWriter } from "@/lib/learning-db";
 
@@ -97,11 +104,13 @@ export function handleLearningAction(
       if (!courseKey || !lessonId) {
         return badRequest("缺少 courseKey 或 lessonId");
       }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       withLearningWriter((db) =>
         recordLessonVisit(db, {
           courseKey,
           lessonId,
-          at: asOptionalNumber(body.at),
+          at: at.value,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -113,6 +122,15 @@ export function handleLearningAction(
       if (!courseKey || !lessonId) {
         return badRequest("缺少 courseKey 或 lessonId");
       }
+      const readPercent = parseOptionalBoundedFinite(
+        body.readPercent,
+        "readPercent",
+        0,
+        100,
+      );
+      if (!readPercent.ok) return badRequest(readPercent.error);
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       const rawStatus = asOptionalString(body.status);
       const status =
         rawStatus && LESSON_STATUSES.has(rawStatus as LessonStatus)
@@ -123,9 +141,9 @@ export function handleLearningAction(
           courseKey,
           lessonId,
           status,
-          readPercent: asOptionalNumber(body.readPercent),
+          readPercent: readPercent.value,
           allowDowngrade: body.allowDowngrade === true,
-          at: asOptionalNumber(body.at),
+          at: at.value,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -151,6 +169,13 @@ export function handleLearningAction(
       if (!courseKey || !questionId || !choice || correct === null) {
         return badRequest("answer 缺少必要字段");
       }
+      const durationMs = parseOptionalNonNegativeFinite(
+        body.durationMs,
+        "durationMs",
+      );
+      if (!durationMs.ok) return badRequest(durationMs.error);
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       const rawSource = asOptionalString(body.source);
       const source =
         rawSource && ATTEMPT_SOURCES.has(rawSource as AttemptSource)
@@ -171,8 +196,8 @@ export function handleLearningAction(
           source,
           choice,
           correct,
-          durationMs: asOptionalNumber(body.durationMs) ?? null,
-          at: asOptionalNumber(body.at),
+          durationMs: durationMs.value ?? null,
+          at: at.value,
           examDate,
           speedBudgetSec,
           errorTags,
@@ -189,6 +214,13 @@ export function handleLearningAction(
       if (!courseKey || !questionId || !choice || correct === null) {
         return badRequest("recognition-attempt 缺少必要字段");
       }
+      const durationMs = parseOptionalNonNegativeFinite(
+        body.durationMs,
+        "durationMs",
+      );
+      if (!durationMs.ok) return badRequest(durationMs.error);
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       const { examDate } = readActiveExamContextSafe();
       const result = withLearningWriter((db) =>
         recordRecognitionAttempt(db, {
@@ -197,8 +229,8 @@ export function handleLearningAction(
           lessonId: asOptionalString(body.lessonId),
           choice,
           correct,
-          durationMs: asOptionalNumber(body.durationMs) ?? null,
-          at: asOptionalNumber(body.at),
+          durationMs: durationMs.value ?? null,
+          at: at.value,
           examDate,
         }),
       );
@@ -227,6 +259,8 @@ export function handleLearningAction(
       if (!blockId || !choice || correct === null) {
         return badRequest("interactive-block 缺少必要字段");
       }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       const saved = withLearningWriter((db) =>
         saveInteractiveBlockState(db, {
           courseKey,
@@ -236,7 +270,7 @@ export function handleLearningAction(
           correct,
           payloadJson:
             typeof body.payloadJson === "string" ? body.payloadJson : null,
-          at: asOptionalNumber(body.at),
+          at: at.value,
         }),
       );
       return Response.json({ ok: true, block: saved }, { headers: NO_STORE });
@@ -248,6 +282,8 @@ export function handleLearningAction(
       if (!courseKey || !questionId) {
         return badRequest("draft 缺少 courseKey 或 questionId");
       }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       withLearningWriter((db) =>
         saveQuestionDraft(db, {
           courseKey,
@@ -256,7 +292,7 @@ export function handleLearningAction(
           choice: asOptionalString(body.choice),
           excludedKeys: asStringArray(body.excludedKeys),
           payload: typeof body.payload === "string" ? body.payload : null,
-          at: asOptionalNumber(body.at),
+          at: at.value,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -280,6 +316,8 @@ export function handleLearningAction(
       if (!courseKey || !questionId || !Array.isArray(body.tags)) {
         return badRequest("error-tags 缺少必要字段");
       }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       const tags = asStringArray(body.tags).filter((tag): tag is LearningErrorTag =>
         ERROR_TAG_SET.has(tag),
       );
@@ -289,7 +327,7 @@ export function handleLearningAction(
           courseKey,
           questionId,
           tags,
-          at: asOptionalNumber(body.at),
+          at: at.value,
           examDate,
         }),
       );
@@ -322,13 +360,15 @@ export function handleLearningAction(
       if (!courseKey || !targetId || text === null) {
         return badRequest("note 缺少必要字段");
       }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       withLearningWriter((db) =>
         saveUserNote(db, {
           courseKey,
           targetId,
           lessonId: asOptionalString(body.lessonId),
           text,
-          at: asOptionalNumber(body.at),
+          at: at.value,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -342,13 +382,17 @@ export function handleLearningAction(
       if (!courseKey || !targetId || strokesJson === null) {
         return badRequest("annotation 缺少必要字段");
       }
+      const aspect = parseOptionalPositiveFinite(body.aspect, "aspect");
+      if (!aspect.ok) return badRequest(aspect.error);
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       withLearningWriter((db) =>
         saveUserAnnotation(db, {
           courseKey,
           targetId,
           strokesJson,
-          aspect: asOptionalNumber(body.aspect) ?? null,
-          at: asOptionalNumber(body.at),
+          aspect: aspect.value ?? null,
+          at: at.value,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -359,29 +403,23 @@ export function handleLearningAction(
       const id = asNonEmptyString(rawRun.id);
       const courseKey = asNonEmptyString(rawRun.courseKey);
       const kind = asNonEmptyString(rawRun.kind);
-      const size = asOptionalNumber(rawRun.size);
-      const correct = asOptionalNumber(rawRun.correct);
-      const durationMs = asOptionalNumber(rawRun.durationMs);
-      if (
-        !id ||
-        !courseKey ||
-        !kind ||
-        size === undefined ||
-        correct === undefined ||
-        durationMs === undefined
-      ) {
+      if (!id || !courseKey || !kind) {
         return badRequest("drill-run 缺少必要字段");
+      }
+      const metrics = validateDrillRunMetrics(rawRun);
+      if (!metrics.ok) {
+        return badRequest(metrics.error);
       }
       withLearningWriter((db) =>
         recordDrillRun(db, {
           id,
           courseKey,
           kind,
-          chapter: asOptionalNumber(rawRun.chapter) ?? null,
-          size,
-          correct,
-          durationMs,
-          at: asOptionalNumber(rawRun.at) ?? Date.now(),
+          chapter: metrics.value.chapter,
+          size: metrics.value.size,
+          correct: metrics.value.correct,
+          durationMs: metrics.value.durationMs,
+          at: metrics.value.at,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -403,21 +441,12 @@ export function handleLearningAction(
       const mode = asNonEmptyString(rawRun.mode);
       const practiceMode = asNonEmptyString(rawRun.practiceMode);
       const label = asNonEmptyString(rawRun.label);
-      const itemCount = asOptionalNumber(rawRun.itemCount);
-      const answeredCount = asOptionalNumber(rawRun.answeredCount);
-      const correctCount = asOptionalNumber(rawRun.correctCount);
-      const activeMs = asOptionalNumber(rawRun.activeMs);
-      if (
-        !id ||
-        !mode ||
-        !practiceMode ||
-        !label ||
-        itemCount === undefined ||
-        answeredCount === undefined ||
-        correctCount === undefined ||
-        activeMs === undefined
-      ) {
+      if (!id || !mode || !practiceMode || !label) {
         return badRequest("suansuan-run 缺少必要字段");
+      }
+      const metrics = validateSuansuanRunMetrics(rawRun);
+      if (!metrics.ok) {
+        return badRequest(metrics.error);
       }
       withLearningWriter((db) =>
         recordSuansuanRun(db, {
@@ -425,11 +454,11 @@ export function handleLearningAction(
           mode,
           practiceMode,
           label,
-          itemCount,
-          answeredCount,
-          correctCount,
-          activeMs,
-          at: asOptionalNumber(rawRun.at) ?? Date.now(),
+          itemCount: metrics.value.itemCount,
+          answeredCount: metrics.value.answeredCount,
+          correctCount: metrics.value.correctCount,
+          activeMs: metrics.value.activeMs,
+          at: metrics.value.at,
         }),
       );
       return Response.json({ ok: true }, { headers: NO_STORE });
@@ -439,12 +468,14 @@ export function handleLearningAction(
       if (!isRecord(body.state)) {
         return badRequest("suansuan-state 缺少合法 state 对象");
       }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
       const serialized = JSON.stringify(body.state);
       if (serialized.length > 2 * 1024 * 1024) {
         return badRequest("速算状态体积超出限制（最大 2MB）", 413);
       }
       const saved = withLearningWriter((db) =>
-        saveSuansuanStateJson(db, serialized, asOptionalNumber(body.at)),
+        saveSuansuanStateJson(db, serialized, at.value),
       );
       return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
     }

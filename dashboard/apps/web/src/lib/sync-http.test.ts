@@ -73,3 +73,36 @@ test("sync-http: timeout 504 / collector_failed 500 保留", () => {
     500,
   );
 });
+
+test("sync-http: collector_failed 在生产环境通过 safeErrorMessage 脱敏，不泄露 stderr 原始细节", () => {
+  const prev = process.env.NODE_ENV;
+  const rawStderr = "/Users/secret/dashboard/data/fenbi.db: SQLITE_CORRUPT stacktrace";
+  try {
+    (process.env as Record<string, string | undefined>).NODE_ENV = "production";
+    const prodMapped = syncResultToHttp({
+      kind: "collector_failed",
+      message: "collector 输出无法解析（exit 1）",
+      detail: rawStderr,
+    });
+    assert.equal(prodMapped.status, 500);
+    assert.equal(typeof prodMapped.body.detail, "string");
+    assert.equal(
+      String(prodMapped.body.detail).includes("/Users/secret"),
+      false,
+    );
+    assert.equal(
+      String(prodMapped.body.detail).includes("SQLITE_CORRUPT"),
+      false,
+    );
+
+    (process.env as Record<string, string | undefined>).NODE_ENV = "development";
+    const devMapped = syncResultToHttp({
+      kind: "collector_failed",
+      message: "collector 输出无法解析（exit 1）",
+      detail: rawStderr,
+    });
+    assert.equal(devMapped.body.detail, rawStderr);
+  } finally {
+    (process.env as Record<string, string | undefined>).NODE_ENV = prev;
+  }
+});

@@ -36,6 +36,7 @@ import {
   asStringArray as strArray,
   isRecord,
 } from "@/lib/api-params";
+import { validateShenlunPref } from "@/lib/api-validation";
 import { withLearningWriter } from "@/lib/learning-db";
 import { inferShenlunProvince } from "@/lib/shenlun2-types";
 
@@ -46,14 +47,6 @@ const ESSAY_REVIEW_STATUSES = new Set<string>([
   "needs-work",
 ]);
 const VALID_ANNOTATION_TAGS = new Set<string>(SHENLUN_ANNOTATION_TAGS);
-const VALID_PREF_KEYS = new Set<string>([
-  "province",
-  "arsenal_stars",
-  "arsenal_mastered",
-  "arsenal_srs",
-  "drills_done",
-  "drills_essay_outlines",
-]);
 
 function isValidStatusForKind(
   kind: ShenlunReviewItemKind,
@@ -428,24 +421,11 @@ export function handleShenlunAction(
 
   if (action === "setPref") {
     const key = str(body.key);
-    if (!key || !VALID_PREF_KEYS.has(key)) {
-      return badRequest("无效或未允许的 pref key");
+    const checked = validateShenlunPref(key, body.value);
+    if (!checked.ok || !key) {
+      return badRequest(checked.ok ? "无效或未允许的 pref key" : checked.error);
     }
-    if (
-      (key === "arsenal_stars" ||
-        key === "arsenal_mastered" ||
-        key === "drills_done") &&
-      !Array.isArray(body.value)
-    ) {
-      return badRequest(`${key} 必须为数组`);
-    }
-    if (
-      (key === "arsenal_srs" || key === "drills_essay_outlines") &&
-      !isRecord(body.value)
-    ) {
-      return badRequest(`${key} 必须为对象映射`);
-    }
-    withLearningWriter((db) => setShenlunPref(db, key, body.value));
+    withLearningWriter((db) => setShenlunPref(db, key, checked.value));
     return Response.json({ ok: true }, { headers: NO_STORE });
   }
 

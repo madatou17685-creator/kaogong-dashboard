@@ -4,6 +4,7 @@
  * 纯函数，路由只负责把返回值写成 JSON；单测覆盖
  * ok / partial / locked / auth_error / failed / busy / timeout。
  */
+import { safeErrorMessage } from "./api-body.ts";
 import type { ManualSyncResult } from "./manual-sync";
 
 export interface SyncHttpResult {
@@ -44,13 +45,19 @@ export function syncResultToHttp(result: ManualSyncResult): SyncHttpResult {
   }
 
   if (result.kind === "collector_failed") {
+    const safeDetail = result.detail
+      ? safeErrorMessage(
+          new Error(result.detail),
+          "同步进程异常，请查看服务端日志",
+        )
+      : undefined;
     return {
       status: 500,
       body: {
         ok: false,
         reason: "collector_failed",
         error: result.message,
-        ...(result.detail ? { detail: result.detail } : {}),
+        ...(safeDetail ? { detail: safeDetail } : {}),
       },
     };
   }

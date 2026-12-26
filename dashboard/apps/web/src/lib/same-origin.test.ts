@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isSameOrigin, parseAllowedHosts } from "./same-origin.ts";
+import {
+  buildServerActionAllowedOrigins,
+  isSameOrigin,
+  parseAllowedHosts,
+} from "./same-origin.ts";
 
 function makeRequest(url: string, headers: Record<string, string>): Request {
   return new Request(url, {
@@ -147,4 +151,28 @@ test("配置 KG_ALLOWED_HOSTS 后，未在白名单中的 X-Forwarded-Host 或�
     "sec-fetch-site": "cross-site",
   });
   assert.equal(isSameOrigin(crossSiteHeader, allowed), false);
+});
+
+test("[::1] IPv6 loopback 同源校验与 serverActions.allowedOrigins 保持一致", () => {
+  const allowedOrigins = buildServerActionAllowedOrigins(
+    "127.0.0.1:3199, [::1]:3199, https://kaogong.tail1234.ts.net",
+  );
+  assert.ok(allowedOrigins.includes("[::1]:3108"));
+  assert.ok(allowedOrigins.includes("[::1]:3107"));
+  assert.ok(allowedOrigins.includes("127.0.0.1:3108"));
+  assert.ok(allowedOrigins.includes("localhost:3108"));
+  assert.ok(allowedOrigins.includes("[::1]:3199"));
+  assert.ok(allowedOrigins.includes("kaogong.tail1234.ts.net"));
+
+  const ipv6SameOrigin = makeRequest("http://[::1]:3108/settings", {
+    host: "[::1]:3108",
+    origin: "http://[::1]:3108",
+  });
+  assert.equal(isSameOrigin(ipv6SameOrigin), true);
+
+  const ipv6CrossOrigin = makeRequest("http://[::1]:3108/settings", {
+    host: "[::1]:3108",
+    origin: "https://evil.example",
+  });
+  assert.equal(isSameOrigin(ipv6CrossOrigin), false);
 });

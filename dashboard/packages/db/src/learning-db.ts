@@ -21,26 +21,26 @@ export function learningDbPath(): string {
 }
 
 export function ensureLearningSchema(db: DatabaseSync): void {
-  db.exec(LEARNING_SCHEMA_SQL);
-  if (!hasColumn(db, "question_states", "fsrs_state_json")) {
-    db.exec("ALTER TABLE question_states ADD COLUMN fsrs_state_json TEXT");
-  }
-  if (!hasColumn(db, "question_states", "lapses")) {
-    db.exec(
-      "ALTER TABLE question_states ADD COLUMN lapses INTEGER NOT NULL DEFAULT 0",
-    );
-  }
-  if (!hasColumn(db, "question_states", "leech")) {
-    db.exec(
-      "ALTER TABLE question_states ADD COLUMN leech INTEGER NOT NULL DEFAULT 0",
-    );
-  }
-  db.exec(
-    `CREATE INDEX IF NOT EXISTS idx_question_states_leech
-       ON question_states (course_key, leech)
-       WHERE leech = 1`,
-  );
   withTransaction(db, () => {
+    db.exec(LEARNING_SCHEMA_SQL);
+    if (!hasColumn(db, "question_states", "fsrs_state_json")) {
+      db.exec("ALTER TABLE question_states ADD COLUMN fsrs_state_json TEXT");
+    }
+    if (!hasColumn(db, "question_states", "lapses")) {
+      db.exec(
+        "ALTER TABLE question_states ADD COLUMN lapses INTEGER NOT NULL DEFAULT 0",
+      );
+    }
+    if (!hasColumn(db, "question_states", "leech")) {
+      db.exec(
+        "ALTER TABLE question_states ADD COLUMN leech INTEGER NOT NULL DEFAULT 0",
+      );
+    }
+    db.exec(
+      `CREATE INDEX IF NOT EXISTS idx_question_states_leech
+         ON question_states (course_key, leech)
+         WHERE leech = 1`,
+    );
     db.prepare(
       `INSERT INTO schema_meta (key, value) VALUES ('schema_version', ?)
        ON CONFLICT(key) DO UPDATE SET value = excluded.value`,

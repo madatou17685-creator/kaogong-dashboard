@@ -1146,7 +1146,7 @@ export const ketuiGroup: CheckGroup = {
     },
     {
       id: "KT-03",
-      name: "85 道题 100% 标为真题、4 选项、340/340 选项诊断极性一致且含 50 张可读 SVG 示意图",
+      name: "75 道盲测题（71 真题 + 4 讲义微测）与 14 道母题均 4 选项、诊断极性一致且 50 张 SVG 示意图就绪",
       run: async () => {
         const manifest = loadCourseManifestIR("ketui", DASHBOARD_ROOT);
         if (!manifest || manifest.lessons.length !== 14) {
@@ -1155,11 +1155,27 @@ export const ketuiGroup: CheckGroup = {
             detail: `lessons=${manifest?.lessons.length ?? 0}，期望 14`,
           };
         }
+        let practiceTotal = 0;
+        let realExamCount = 0;
+        let handoutDrillCount = 0;
+        let workedExampleCount = 0;
         let opts = 0;
         let noted = 0;
+        let weOpts = 0;
+        let weNoted = 0;
         let svgQuestions = 0;
         const bad: string[] = [];
         const assetsDir = path.join(DASHBOARD_ROOT, "content", "ketui", "assets");
+
+        const verifySvg = (label: string, src: string) => {
+          svgQuestions += 1;
+          const name = path.basename(src);
+          if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
+            bad.push(`${label}: 非法 SVG 文件名 ${name}`);
+          } else if (!existsSync(path.join(assetsDir, name))) {
+            bad.push(`${label}: 缺少 SVG 文件 ${name}`);
+          }
+        };
 
         for (const item of manifest.lessons) {
           const lesson = loadLessonIR("ketui", item.lessonId, DASHBOARD_ROOT);
@@ -1168,16 +1184,23 @@ export const ketuiGroup: CheckGroup = {
             continue;
           }
           for (const q of lesson.practiceQuestions) {
-            if (!q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 true`);
+            practiceTotal += 1;
+            if (q.sourceTier === "real-exam") {
+              realExamCount += 1;
+              if (!q.isRealQuestion) {
+                bad.push(`${q.id}: real-exam 的 isRealQuestion 应为 true`);
+              }
+            } else if (q.sourceTier === "handout-drill") {
+              handoutDrillCount += 1;
+              if (q.isRealQuestion) {
+                bad.push(`${q.id}: handout-drill 的 isRealQuestion 应为 false`);
+              }
+            } else {
+              bad.push(`${q.id}: 意外 sourceTier=${String(q.sourceTier)}`);
+            }
             if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
             if (q.stemMedia) {
-              svgQuestions += 1;
-              const name = path.basename(q.stemMedia.src);
-              if (!/^[a-f0-9]{64}\.svg$/u.test(name)) {
-                bad.push(`${q.id}: 非法 SVG 文件名 ${name}`);
-              } else if (!existsSync(path.join(assetsDir, name))) {
-                bad.push(`${q.id}: 缺少 SVG 文件 ${name}`);
-              }
+              verifySvg(q.id, q.stemMedia.src);
             }
             for (const o of q.options) {
               opts += 1;
@@ -1187,18 +1210,46 @@ export const ketuiGroup: CheckGroup = {
               if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
             }
           }
+
+          for (const block of lesson.teachBlocks) {
+            if (block.type !== "worked-example") continue;
+            workedExampleCount += 1;
+            const wq = block.question;
+            if (wq.options.length !== 4) {
+              bad.push(`${block.sourceQuestionId}: 母题选项数 ${wq.options.length}`);
+            }
+            if (wq.stemMedia) {
+              verifySvg(block.sourceQuestionId, wq.stemMedia.src);
+            }
+            for (const o of wq.options) {
+              weOpts += 1;
+              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
+              if (txt.length > 0) weNoted += 1;
+              const exp = o.key === wq.answer ? "positive" : "negative";
+              if (o.noteTone !== exp) {
+                bad.push(`${block.sourceQuestionId}.${o.key}: 母题 tone mismatch`);
+              }
+            }
+          }
         }
 
         const ok =
           bad.length === 0 &&
-          opts === 340 &&
-          noted === 340 &&
+          practiceTotal === 75 &&
+          realExamCount === 71 &&
+          handoutDrillCount === 4 &&
+          workedExampleCount === 14 &&
+          opts === 300 &&
+          noted === 300 &&
+          weOpts === 56 &&
+          weNoted === 56 &&
           svgQuestions === 50;
         return {
           ok,
           detail: ok
-            ? `85 题 · ${noted}/${opts} 选项诊断一致 · ${svgQuestions} 张示意图 SVG 就绪`
-            : bad.slice(0, 5).join("；") || `opts=${opts}, noted=${noted}, svg=${svgQuestions}`,
+            ? `75 盲测题（${realExamCount} 真题 + ${handoutDrillCount} 讲义微测）· ${workedExampleCount} 母题 · ${noted + weNoted}/${opts + weOpts} 选项诊断一致 · ${svgQuestions} 张 SVG 就绪`
+            : bad.slice(0, 5).join("；") ||
+              `practice=${practiceTotal}(real=${realExamCount},drill=${handoutDrillCount}), we=${workedExampleCount}, opts=${noted}/${opts}, weOpts=${weNoted}/${weOpts}, svg=${svgQuestions}`,
         };
       },
     },

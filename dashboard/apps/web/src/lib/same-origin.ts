@@ -113,6 +113,26 @@ function matchesExpectedHost(rawUrl: string, expectedHosts: Set<string>): boolea
   }
 }
 
+export const DEFAULT_SERVER_ACTION_ORIGINS = [
+  "127.0.0.1:3108",
+  "localhost:3108",
+  "[::1]:3108",
+  "127.0.0.1:3107",
+  "localhost:3107",
+  "[::1]:3107",
+] as const;
+
+export function buildServerActionAllowedOrigins(
+  extraHostsRaw: string | undefined = process.env.KG_ALLOWED_HOSTS,
+): string[] {
+  return Array.from(
+    new Set([
+      ...DEFAULT_SERVER_ACTION_ORIGINS,
+      ...parseAllowedHosts(extraHostsRaw),
+    ]),
+  );
+}
+
 /**
  * 校验写入请求是否同源，防止跨站请求伪造与 DNS Rebinding，同时放行不带 Origin/Referer 的本地 CLI 请求。
  */
