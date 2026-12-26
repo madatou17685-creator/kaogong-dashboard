@@ -18,7 +18,8 @@
  *    attempt/session/perSection 计数正确；lastConfig 只在整套/单题型写
  *  - localStorage 抛错：saveState=error、错误可见、可复制备份、不显示「已保存」
  *  - 62期作业十三开始门显示「答案 PDF 缺失，47 题由公式计算」
- *  - 0 外部请求 / 0 非 GET（无 DB 写路径）/ 0 console error
+ *  - 0 外部请求 / 非 GET 与 API 仅允许同源 /api/learning（不碰 fenbi.db 或其他写接口） / 0 console error
+ *  - 强制要求隔离 KG_LEARNING_DB_PATH（禁止污染真实 data/learning.db）
  *  - 结束清理 localStorage 与临时 profile
  *
  * 说明：自动暂停（visibilitychange）不用合成事件伪造通过；E2E 只断言稳定的
@@ -46,6 +47,11 @@ import {
   type SuansuanStorageV1,
 } from "@kg/suansuan";
 import { readSuansuanBank } from "@kg/suansuan/bank";
+import {
+  DEFAULT_CDP_BASE,
+  assertIsolatedLearningDbPath,
+  resolveChromeBinary,
+} from "./cdp-common.ts";
 
 interface Args {
   base: string;
@@ -72,9 +78,6 @@ interface NetworkEntry {
   type: string;
 }
 
-const CHROME =
-  process.env.CHROME_BIN ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const KEY = SUANSUAN_STORAGE_KEY;
 
 const URL_SUM = "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=final";
@@ -94,7 +97,7 @@ const URL_SCRATCH =
   "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=scratch";
 
 function parseArgs(argv: string[]): Args {
-  let base = "http://127.0.0.1:3108";
+  let base = DEFAULT_CDP_BASE;
   let out = "docs/evidence/m20/e2e.json";
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -1779,17 +1782,42 @@ async function runBoundary(
   network: NetworkEntry[],
   consoleErrors: string[],
 ): Promise<void> {
-  const step = makeStep("global", "运行时边界：0 外部 / 0 非 GET / 0 console error");
+  const step = makeStep(
+    "global",
+    "运行时边界：0 外部 / 写路径仅限 /api/learning / 0 console error",
+  );
   steps.push(step);
 
   const origin = new URL(base).origin;
   const external = network.filter((entry) => !entry.url.startsWith(origin));
-  const nonGet = network.filter((entry) => entry.method !== "GET");
-  const apiCalls = network.filter((entry) => entry.url.includes("/api/"));
+  const isLearningApi = (url: string): boolean => {
+    try {
+      const parsed = new URL(url);
+      return parsed.origin === origin && parsed.pathname === "/api/learning";
+    } catch {
+      return false;
+    }
+  };
+  const nonGetOutsideLearning = network.filter(
+    (entry) => entry.method !== "GET" && !isLearningApi(entry.url),
+  );
+  const apiOutsideLearning = network.filter(
+    (entry) => entry.url.includes("/api/") && !isLearningApi(entry.url),
+  );
 
   check(step, "外部请求", external.map((entry) => entry.url), []);
-  check(step, "非 GET 请求（无 DB 写路径）", nonGet.map((entry) => `${entry.method} ${entry.url}`), []);
-  check(step, "API 请求（速算不写库）", apiCalls.map((entry) => entry.url), []);
+  check(
+    step,
+    "非 GET 请求仅限 /api/learning（不触碰其他写接口）",
+    nonGetOutsideLearning.map((entry) => `${entry.method} ${entry.url}`),
+    [],
+  );
+  check(
+    step,
+    "API 请求仅限 /api/learning（不触碰 /api/sync 或 /api/shenlun）",
+    apiOutsideLearning.map((entry) => entry.url),
+    [],
+  );
   check(step, "console error", consoleErrors, []);
   checkTrue(step, "记录到同源请求", network.length > 0);
 
@@ -1815,9 +1843,8 @@ async function cleanup(cdp: Cdp, base: string, steps: Step[]): Promise<void> {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  if (!existsSync(CHROME)) {
-    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
-  }
+  assertIsolatedLearningDbPath("e2e-suansuan.ts");
+  const chromeBin = resolveChromeBinary();
 
   const read = readSuansuanBank();
   if (read.bank === null) {
@@ -1836,7 +1863,7 @@ async function main(): Promise<void> {
   mkdirSync(userDataDir, { recursive: true });
 
   const chrome = spawn(
-    CHROME,
+    chromeBin,
     [
       "--headless=new",
       "--disable-gpu",

@@ -3,7 +3,7 @@
  *
  * 来源：sessions 表（由 --history 写入）
  */
-import { BASELINE, openReadOnlyDb, sqlCmd } from "./types.ts";
+import { openReadOnlyDb, sqlCmd } from "./types.ts";
 import type { CheckGroup } from "./types.ts";
 
 export const historyGroup: CheckGroup = {
@@ -59,7 +59,7 @@ export const historyGroup: CheckGroup = {
     },
     {
       id: "HIS-03",
-      name: "sheet_type 分布（8 组之和 = total，逐组 completed <= total）",
+      name: "sheet_type 分布（分组之和 = total，逐组 completed <= total）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
@@ -75,10 +75,9 @@ export const historyGroup: CheckGroup = {
             db.prepare("SELECT COUNT(*) AS n FROM sessions").get() as { n: number }
           ).n;
           const sum = rows.reduce((s, r) => s + r.total, 0);
-          // M39: exact → invariant。8 个已知 sheet_type 的分组和必须等于全量，
-          // 且每组完成数不能超过组内总数。
+          // P0-6: live 只锁分组和守恒与每组 completed <= total，不锁固定组数。
           const ok =
-            rows.length === 8 &&
+            rows.length >= 1 &&
             sum === total &&
             rows.every((r) => r.completed >= 0 && r.completed <= r.total);
           return {
@@ -135,23 +134,26 @@ export const historyGroup: CheckGroup = {
     },
     {
       id: "HIS-05",
-      name: "真题/模考已完成",
+      name: "真题/模考已完成（0 < exams <= completed）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
-          const n = (
-            db
-              .prepare(
-                "SELECT COUNT(*) AS n FROM sessions WHERE sheet_type IN (1, 2) AND status = 1",
-              )
-              .get() as { n: number }
-          ).n;
+          const r = db
+            .prepare(
+              `SELECT
+                 SUM(CASE WHEN sheet_type IN (1, 2) AND status = 1 THEN 1 ELSE 0 END) AS exams,
+                 SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END) AS completed
+               FROM sessions`,
+            )
+            .get() as { exams: number | null; completed: number | null };
+          const exams = r.exams ?? 0;
+          const completed = r.completed ?? 0;
           return {
-            ok: n === BASELINE.examSessions,
-            detail: `实际 ${n} / 期望 ${BASELINE.examSessions}`,
+            ok: exams > 0 && exams <= completed,
+            detail: `真题/模考完成 ${exams} / 总完成 ${completed}（要求 0 < exams <= completed）`,
             repro: sqlCmd(
-              "SELECT COUNT(*) FROM sessions WHERE sheet_type IN (1,2) AND status=1",
+              "SELECT SUM(CASE WHEN sheet_type IN (1,2) AND status=1 THEN 1 ELSE 0 END), SUM(CASE WHEN status=1 THEN 1 ELSE 0 END) FROM sessions",
             ),
           };
         } finally {

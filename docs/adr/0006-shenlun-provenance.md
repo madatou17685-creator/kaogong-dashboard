@@ -1,7 +1,7 @@
 # 0006 · 申论来源上屏（展示层 provenance）
 
-> 日期：2026-11-19 ｜ 状态：已定 ｜ 影响：`/shenlun`、`/shenlun/papers`、`/shenlun/papers/[paperId]`、`/shenlun/q/...`、`/shenlun/method`、`build-shenlun-bank`
-> 关联：`docs/shenlun-content-review.md`、`申论溯源与数据安全-任务书.md`（M62.1）、`docs/adr/0005-shenlun-multi-province.md`
+> 日期：2026-11-19 ｜ 状态：**Superseded**（展示层 provenance 机制保留并已融入申论 5.0 架构，旧 `/shenlun/papers*` 与 `/shenlun/method` 路由已于 2026-12-26 下线；详见 [`docs/architecture.md`](../architecture.md#6-申论工坊架构shenlun)）
+> 历史关联：[`docs/archive/shenlun-content-review.md`](../archive/shenlun-content-review.md)、[`docs/adr/0005-shenlun-multi-province.md`](0005-shenlun-multi-province.md)（原 M62.1 独立任务书已完结归档）
 
 ## 背景
 

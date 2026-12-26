@@ -106,16 +106,13 @@ if (args.contentDir) {
 }
 
 const results: Array<{ key: string; result: TutorialVerifyResult }> = [];
-const skipped: Array<{ key: string; contentDir: string }> = [];
+const missing: Array<{ key: string; contentDir: string }> = [];
 for (const target of targets) {
-  // `all` 模式下跳过尚未导入的教程（如 M12.1 的 lunzheng 空态），
-  // 避免第四教程没有 outline/manifest 时让三教程基线命令整体失败。
   if (
-    args.tutorial === "all" &&
     !existsSync(path.join(target.contentDir, "outline.json")) &&
     !existsSync(path.join(target.contentDir, "manifest.json"))
   ) {
-    skipped.push(target);
+    missing.push(target);
     continue;
   }
   results.push({
@@ -128,12 +125,21 @@ for (const target of targets) {
 }
 
 if (args.json) {
-  if (results.length === 1) {
+  if (results.length === 1 && missing.length === 0) {
     console.log(JSON.stringify(results[0]?.result ?? null, null, 2));
   } else {
     console.log(
       JSON.stringify(
-        Object.fromEntries(results.map((item) => [item.key, item.result])),
+        {
+          ok:
+            results.length > 0 &&
+            missing.length === 0 &&
+            results.every((item) => item.result.ok),
+          missing: missing.map((item) => item.key),
+          results: Object.fromEntries(
+            results.map((item) => [item.key, item.result]),
+          ),
+        },
         null,
         2,
       ),
@@ -141,17 +147,21 @@ if (args.json) {
   }
 } else {
   for (const item of results) {
-    if (results.length > 1) {
+    if (results.length > 1 || missing.length > 0) {
       console.log(`\n===== ${item.key} =====`);
     }
     console.log(formatTutorialVerify(item.result));
   }
-  for (const item of skipped) {
+  for (const item of missing) {
     console.log(`\n===== ${item.key} =====`);
     console.log(
-      `skip: 内容未导入（运行 npm run tutorial:build -- --tutorial ${item.key} --all）`,
+      `✗ missing: 内容目录缺失 outline.json / manifest.json（运行 npm run tutorial:build -- --tutorial ${item.key} --all）`,
     );
   }
 }
 
-process.exit(results.every((item) => item.result.ok) ? 0 : 1);
+const allOk =
+  results.length > 0 &&
+  missing.length === 0 &&
+  results.every((item) => item.result.ok);
+process.exit(allOk ? 0 : 1);

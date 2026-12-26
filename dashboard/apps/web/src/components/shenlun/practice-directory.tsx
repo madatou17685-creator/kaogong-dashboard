@@ -382,12 +382,13 @@ export function PracticeDirectory({
               {view === "papers" ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-2xs">
+                    <caption className="sr-only">各考区申论考场配速与硬红线</caption>
                     <thead>
                       <tr className="border-b border-line text-subtle">
-                        <th className="py-1 pr-3">考区</th>
-                        <th className="px-2 py-1">小题总预算</th>
-                        <th className="px-2 py-1">大作文预留（含列提纲）</th>
-                        <th className="px-2 py-1">考场硬红线</th>
+                        <th scope="col" className="py-1 pr-3">考区</th>
+                        <th scope="col" className="px-2 py-1">小题总预算</th>
+                        <th scope="col" className="px-2 py-1">大作文预留（含列提纲）</th>
+                        <th scope="col" className="px-2 py-1">考场硬红线</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-line/60 text-muted">

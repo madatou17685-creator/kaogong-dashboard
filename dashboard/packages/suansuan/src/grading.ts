@@ -1,7 +1,7 @@
 /**
  * 判分（M20 SS2 / SS-TOL）
  *
- * 口径见任务书 §7.1 与 docs/adr/0002-suansuan-tolerance.md：
+ * 口径见任务书 §7.1 与 docs/adr/0008-suansuan-tolerance.md：
  * - 求和/减法：整数精确
  * - 乘法：|user − exact| ≤ max(0.05, 1%·|exact|) + 1e-9
  * - 除法：|user − exactPct| ≤ max(0.005, 1%·|exactPct|) + 1e-9（输入是百分数）

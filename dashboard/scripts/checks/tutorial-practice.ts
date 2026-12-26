@@ -140,24 +140,25 @@ export const tutorialPracticeGroup: CheckGroup = {
     },
     {
       id: "PR-05",
-      name: "旧 /tutorials/review 保留申论且行测分流，drills 全 7 课统一收口",
+      name: "遗留 /tutorials/{review,shenlun-hub,[tutorialKey]/drills} 重定向已下线且新路由就绪",
       run: async () => {
-        const review = readWeb("app/(dashboard)/tutorials/review/page.tsx");
-        const drills = readWeb(
+        const retired = [
+          "app/(dashboard)/tutorials/review/page.tsx",
+          "app/(dashboard)/tutorials/shenlun-hub/page.tsx",
           "app/(dashboard)/tutorials/[tutorialKey]/drills/page.tsx",
-        );
-        const keepsShenlun =
-          review.includes("shenlun-fangfa") &&
-          (review.includes("ReviewCenter") || review.includes('redirect("/shenlun/review")'));
-        const redirectsXingce =
-          review.includes("redirect(`/tutorials/notebook") &&
-          review.includes("redirect(`/tutorials/practice") &&
-          drills.includes("getCourseManifestIR") &&
-          drills.includes("/tutorials/practice?mode=recognize");
+        ];
+        const lingering = retired.filter((p) => existsSync(path.join(WEB_ROOT, p)));
+        const activeOk =
+          existsSync(path.join(WEB_ROOT, "app/(dashboard)/tutorials/practice/page.tsx")) &&
+          existsSync(path.join(WEB_ROOT, "app/(dashboard)/tutorials/notebook/page.tsx")) &&
+          existsSync(path.join(WEB_ROOT, "app/(dashboard)/shenlun/review/page.tsx"));
 
         return {
-          ok: keepsShenlun && redirectsXingce,
-          detail: `keepsShenlun=${keepsShenlun}; redirectsXingce=${redirectsXingce}`,
+          ok: lingering.length === 0 && activeOk,
+          detail:
+            lingering.length === 0 && activeOk
+              ? "3 个教程遗留重定向路由已彻底下线，practice / notebook / shenlun/review 就绪"
+              : `残留=${lingering.join(",") || "无"}; activeOk=${activeOk}`,
         };
       },
     },

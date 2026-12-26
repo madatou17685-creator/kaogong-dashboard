@@ -1,7 +1,7 @@
 # 0004 · 申论整卷会话与目标卷
 
-> 日期：2026-11-06 ｜ 状态：已定 ｜ 影响：`/shenlun`、`/shenlun/papers/[paperId]`、`/shenlun/q/...`
-> 关联：`docs/shenlun-hub.md`、`docs/shenlun-module.md`、`apps/web/src/lib/shenlun-paper-session.ts`、`shenlun-target-paper.ts`
+> 日期：2026-11-06 ｜ 状态：**Superseded**（已被申论 5.0 架构与 `learning.db` Schema v10 `shenlun_paper_sessions` 取代；详见 [`docs/architecture.md`](../architecture.md#6-申论工坊架构shenlun)）
+> 历史关联：`docs/archive/shenlun-hub.md`、`docs/archive/shenlun-module.md`（原 `kg:shenlun-paper:v1` localStorage 方案已迁移入 `learning.db`）
 
 本文件记录 M24 为什么新增独立整卷会话、为什么不改 attempt schema，以及目标卷的优先级。
 

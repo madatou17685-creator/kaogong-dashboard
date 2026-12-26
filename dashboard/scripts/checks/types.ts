@@ -42,50 +42,6 @@ export interface CheckGroup {
   checks: Check[];
 }
 
-/** 任务书 §10 的基线值（跨组共用） */
-export const BASELINE = {
-  forecastScore: 68.29495193897563,
-  answerCount: 3230,
-  correctCount: 2305,
-  exerciseCount: 225,
-  exerciseDay: 59,
-  /**
-   * 2026-10-30 江苏A 快照：206420 / 739815 = 27.9015699871%。
-   * 旧国考基线 3.1569% 仅用于历史对照，不再参与断言。
-   */
-  rankPercentile: (206420 / 739815) * 100,
-  /** 本地快照（SNP-04）的百分位容差：快照值不变，应精确到 0.01pt */
-  rankPercentileTolerancePt: 0.01,
-  /**
-   * RPT-07 是 live API 检查：江苏A 池 739,815 人会随全站增长，
-   * 名次/总人数同步漂移，因此只做量级校验，容差 1.0pt。
-   */
-  liveRankPercentileTolerancePt: 1.0,
-  historyRecords: 375,
-  completedSessions: 151,
-  examSessions: 26,
-  wrongActive: 849,
-  noteCount: 3,
-  collectCount: 5,
-  activeDays: 98,
-  maxGapDays: 326,
-  coverageAnswered: 1811,
-  coverageTotal: 30510,
-  secondsPerQuestion: 69.3,
-} as const;
-
-/** 任务书 §1.3 实测的 sheetType 分布：总数 / 已完成 */
-export const SHEET_TYPE_BASELINE: ReadonlyArray<readonly [number, number, number]> = [
-  [1, 37, 18],
-  [2, 31, 8],
-  [3, 232, 64],
-  [64, 2, 0],
-  [151, 10, 4],
-  [253, 22, 18],
-  [3122, 40, 39],
-  [3253, 1, 0],
-];
-
 /** 浮点近似比较 */
 export function near(
   actual: number | undefined | null,

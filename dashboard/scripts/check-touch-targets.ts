@@ -22,6 +22,11 @@ import {
 import os from "node:os";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import {
+  CDP_VIEWPORT_MOBILE,
+  DEFAULT_CDP_BASE,
+  resolveChromeBinary,
+} from "./cdp-common.ts";
 
 const ROUTES = [
   { path: "/overview", slug: "overview" },
@@ -33,7 +38,8 @@ const ROUTES = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
-  { path: "/tutorials/review", slug: "tutorials-review" },
+  { path: "/tutorials/practice", slug: "tutorials-practice" },
+  { path: "/tutorials/notebook", slug: "tutorials-notebook" },
   { path: "/tutorials/ziliaofenxi", slug: "tutorials-detail" },
   {
     path: "/tutorials/ziliaofenxi/ziliaofenxi-c7-p3",
@@ -44,18 +50,22 @@ const ROUTES = [
     path: "/tutorials/tuxing/tuxing-c3-p2",
     slug: "tutorials-tuxing-deepening",
   },
-  { path: "/tutorials/tuxing/drills", slug: "tutorials-tuxing-drills" },
+  { path: "/tutorials/ketui", slug: "tutorials-ketui" },
+  { path: "/tutorials/ketui/ketui-c1-p1", slug: "tutorials-ketui-reading" },
+  { path: "/tutorials/shutui", slug: "tutorials-shutui" },
+  { path: "/tutorials/shutui/shutui-c1-p1", slug: "tutorials-shutui-reading" },
   { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun/practice", slug: "shenlun-practice" },
+  { path: "/shenlun/learn/sl-03-summary-single", slug: "shenlun-learn" },
+  { path: "/shenlun/review", slug: "shenlun-review" },
+  { path: "/shenlun/arsenal", slug: "shenlun-arsenal" },
   { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/suansuan", slug: "suansuan" },
 ] as const;
 
-const CHROME =
-  process.env.CHROME_BIN ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const OUT_DEFAULT =
   "docs/evidence/review-2026-11-13/rf-05/touch-targets.json";
-const VIEWPORT = { width: 390, height: 844, dpr: 2 } as const;
+const VIEWPORT = CDP_VIEWPORT_MOBILE;
 
 interface Args {
   base: string;
@@ -64,7 +74,7 @@ interface Args {
 }
 
 function parseArgs(argv: string[]): Args {
-  let base = "http://127.0.0.1:3107";
+  let base = DEFAULT_CDP_BASE;
   let out = OUT_DEFAULT;
   let only: string | undefined;
 
@@ -86,7 +96,7 @@ function parseArgs(argv: string[]): Args {
         [
           "用法：npm run a11y:touch -- [--base=<url>] [--out=<json>] [--only=<slug>]",
           "",
-          "  --base    默认 http://127.0.0.1:3107",
+          `  --base    默认 ${DEFAULT_CDP_BASE}`,
           `  --out     默认 ${OUT_DEFAULT}`,
           "  --only    只跑一条路由（调试用）",
           "",
@@ -384,9 +394,7 @@ async function main(): Promise<void> {
     ? ROUTES.filter((route) => route.slug === args.only)
     : ROUTES;
   if (routes.length === 0) throw new Error(`--only=${args.only} 没有匹配到路由`);
-  if (!existsSync(CHROME)) {
-    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
-  }
+  const chromeBin = resolveChromeBinary();
 
   const outFile = path.isAbsolute(args.out)
     ? args.out
@@ -395,7 +403,7 @@ async function main(): Promise<void> {
 
   const userDataDir = mkdtempSync(path.join(os.tmpdir(), "kg-touch-"));
   const chrome = spawn(
-    CHROME,
+    chromeBin,
     [
       "--headless=new",
       "--disable-gpu",

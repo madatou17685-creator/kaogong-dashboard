@@ -4,9 +4,9 @@
  * 全部是**行为断言**：要么查库，要么真的调用一次纯函数/写函数看它是否拒绝，
  * 不写 `source.includes("...")` 这类字符串检查。
  *
- * COL-03 用 `:memory:` + 最小 DDL，不碰生产库。
+ * COL-03 统一走 openTestDb（真实迁移脚本），不碰生产库。
  */
-import { DatabaseSync } from "node:sqlite";
+import type { DatabaseSync } from "node:sqlite";
 import {
   beginRun,
   findRunningWrite,
@@ -94,17 +94,9 @@ export const collectorGroup: CheckGroup = {
       name: "空 flat 拒绝写 catalog",
       run: async () => {
         const { upsertKeypointCatalog } = await import("../../packages/db/src/index.ts");
-        const db = new DatabaseSync(":memory:");
+        const db = openTestDb();
         try {
           db.exec(`
-            CREATE TABLE keypoint_catalog (
-              keypoint_id    INTEGER PRIMARY KEY,
-              parent_id      INTEGER,
-              name           TEXT NOT NULL,
-              path           TEXT NOT NULL,
-              depth          INTEGER NOT NULL,
-              question_count INTEGER
-            );
             INSERT INTO keypoint_catalog (keypoint_id, parent_id, name, path, depth, question_count)
             VALUES (1, NULL, '政治理论', '政治理论', 0, 8);
           `);

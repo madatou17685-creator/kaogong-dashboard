@@ -3,8 +3,8 @@
  * 数据基线校验（任务书 §10）— 编排器
  *
  * 运行：
- *   npm run verify                       全部 436 条（frozen 5 + live 431）
- *   npm run verify -- --mode=frozen      只跑 FRZ-01..05（/tmp 合成库）
+ *   npm run verify                       全部断言（frozen + live）
+ *   npm run verify -- --mode=frozen      只跑 FRZ（/tmp 合成库，公式/口径锁）
  *   npm run verify -- --mode=live        只跑生产库/实时接口
  *   npm run verify -- --only=RPT         只跑报告组
  *   npm run verify -- --only=RPT-03      只跑单条
@@ -95,7 +95,7 @@ function formatVerifyHelp(): string {
     "用法：npm run verify [-- --mode=<all|frozen|live>] [--only=<pattern>] [--allow-skip=<组前缀>] [--json]",
     "",
     "  --mode=all           先跑 frozen fixture，再跑 live（默认）",
-    "  --mode=frozen        只跑 FRZ-01..05（/tmp 合成库，不碰生产库）",
+    "  --mode=frozen        只跑 FRZ（/tmp 合成库，公式/口径锁，不碰生产库）",
     "  --mode=live          只跑生产库/实时接口不变量（不跑 FRZ）",
     "  --only=RPT           只跑报告组",
     "  --only=RPT-03        只跑单条",
@@ -104,7 +104,7 @@ function formatVerifyHelp(): string {
     "  --only=RPT,!RPT-03   报告组但排除 03",
     "  --only=FRZ           只跑 frozen fixture 组",
     "  --only=WB,PR,IR      只跑新教程工作台 / 错题本 / IR 组",
-    "  --only=DY,YTW,LB,KT 只跑定义判断 / 一拖五 / 类比推理 / 科学推理组",
+    "  --only=PD,KT,ST      只跑判断推理 / 科学推理 / 数字推理组",
     "  --only=SL2           只跑申论 2.0 组",
     "  --only=COL           只跑采集载荷完整性闸门组",
     "  --only=UI            只跑前端不变量组",

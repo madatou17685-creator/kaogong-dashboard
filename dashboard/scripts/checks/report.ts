@@ -196,23 +196,23 @@ export const reportGroup: CheckGroup = {
     },
     {
       id: "RPT-08",
-      name: "报告口径 == active blueprint",
+      name: "报告口径与最新本地快照一致（支持 4 考情预设独立切换）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const snap = await latestSnapshot();
         const active = await activeBlueprintName();
-        if (active === null) {
+        if (!snap?.quiz_name) {
           return {
             ok: false,
-            detail: "无 active blueprint，无法判定报告口径",
-            repro: "npm run db:migrate",
+            detail: "无本地快照 quiz_name，无法核对报告口径",
+            repro: "npm run sync -- --report-snapshot",
           };
         }
-        // M39: 保持「报告口径 == active blueprint name」，不许恒真/删除。
-        // 当前 active = 江苏省考（A类），粉笔报告也返回同名时通过。
+        const liveQuiz = r.data.userQuiz?.name?.trim() ?? "";
         return {
-          ok: r.data.userQuiz?.name === active,
-          detail: `报告 ${r.data.userQuiz?.name ?? "-"} / active ${active}`,
+          ok: liveQuiz.length > 0 && liveQuiz === snap.quiz_name,
+          detail: `报告 ${liveQuiz || "-"} / 快照 ${snap.quiz_name}（当前本地预设：${active ?? "-"}）`,
           repro: REPRO_REPORT,
         };
       },
@@ -275,6 +275,7 @@ type ReportFetch =
 let cached: ReportFetch | null = null;
 
 interface SnapshotRank {
+  quiz_name: string | null;
   forecast_score: number | null;
   score_rank: number | null;
   total_users: number | null;
@@ -282,12 +283,12 @@ interface SnapshotRank {
 
 async function latestSnapshot(): Promise<SnapshotRank | null> {
   const { openReadOnlyDb } = await import("./types.ts");
-  const { db, error } = await openReadOnlyDb();
+  const { db } = await openReadOnlyDb();
   if (!db) return null;
   try {
     const row = db
       .prepare(
-        `SELECT forecast_score, score_rank, total_users
+        `SELECT quiz_name, forecast_score, score_rank, total_users
            FROM report_snapshots
           ORDER BY captured_at DESC, id DESC
           LIMIT 1`,

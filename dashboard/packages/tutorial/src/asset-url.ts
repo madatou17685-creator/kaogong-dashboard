@@ -17,8 +17,6 @@ const TUTORIAL_BASE_PATHS: Record<string, string> = {
   shuliang: "/tutorials/shuliang",
   ketui: "/tutorials/ketui",
   shutui: "/tutorials/shutui",
-  shenlun: "/tutorials/shenlun",
-  "shenlun-fangfa": "/shenlun/method",
 };
 
 /** 教程 key → 路由前缀（客户端组件可安全调用，不引入 registry 的 node:path） */

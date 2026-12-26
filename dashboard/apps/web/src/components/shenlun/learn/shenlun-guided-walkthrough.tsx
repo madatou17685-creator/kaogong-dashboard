@@ -1821,13 +1821,16 @@ export function ShenlunGuidedWalkthrough({
                       {essayDiagnosis.keywordHits.length > 0 ? (
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-2xs">
+                            <caption className="sr-only">
+                              大作文防跑题关键词四维分布与段落配重
+                            </caption>
                             <thead>
                               <tr className="border-b border-line text-subtle">
-                                <th className="py-1 pr-2">核心关键词</th>
-                                <th className="px-2 py-1">标题</th>
-                                <th className="px-2 py-1">开头</th>
-                                <th className="px-2 py-1">主体段命中</th>
-                                <th className="px-2 py-1">结尾</th>
+                                <th scope="col" className="py-1 pr-2">核心关键词</th>
+                                <th scope="col" className="px-2 py-1">标题</th>
+                                <th scope="col" className="px-2 py-1">开头</th>
+                                <th scope="col" className="px-2 py-1">主体段命中</th>
+                                <th scope="col" className="px-2 py-1">结尾</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-line/60">

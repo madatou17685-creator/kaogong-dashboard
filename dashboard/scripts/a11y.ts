@@ -22,6 +22,13 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import {
+  CDP_VIEWPORT_DESKTOP,
+  CDP_VIEWPORT_MOBILE,
+  DEFAULT_CDP_BASE,
+  resolveChromeBinary,
+  type CdpViewport,
+} from "./cdp-common.ts";
 
 const ROUTES = [
   { path: "/overview", slug: "overview" },
@@ -34,119 +41,53 @@ const ROUTES = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
-  { path: "/tutorials/review", slug: "tutorials-review" },
-  { path: "/tutorials/ziliaofenxi", slug: "tutorials-ziliaofenxi-detail" },
-  { path: "/tutorials/yanyu", slug: "tutorials-yanyu-detail" },
-  { path: "/tutorials/panduan", slug: "tutorials-panduan-detail" },
-  { path: "/tutorials/tuxing", slug: "tutorials-tuxing-detail" },
-  { path: "/tutorials/shuliang", slug: "tutorials-shuliang-detail" },
-  { path: "/tutorials/shuliang/drills", slug: "tutorials-shuliang-drills" },
-  { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
+  { path: "/tutorials/practice", slug: "tutorials-practice" },
+  { path: "/tutorials/notebook", slug: "tutorials-notebook" },
+  { path: "/tutorials/ziliaofenxi", slug: "tutorials-ziliaofenxi" },
+  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c1-p3", slug: "tutorials-ziliaofenxi-c1-p3" },
+  { path: "/tutorials/yanyu", slug: "tutorials-yanyu" },
+  { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
+  { path: "/tutorials/panduan", slug: "tutorials-panduan" },
+  { path: "/tutorials/panduan/panduan-c1-p1", slug: "tutorials-panduan-c1-p1" },
+  { path: "/tutorials/tuxing", slug: "tutorials-tuxing" },
+  { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
+  { path: "/tutorials/tuxing/tuxing-c3-p2", slug: "tutorials-tuxing-c3-p2" },
+  { path: "/tutorials/shuliang", slug: "tutorials-shuliang" },
+  { path: "/tutorials/shuliang/shuliang-c1-p0", slug: "tutorials-shuliang-c1-p0" },
+  { path: "/tutorials/ketui", slug: "tutorials-ketui" },
+  { path: "/tutorials/ketui/ketui-c1-p1", slug: "tutorials-ketui-c1-p1" },
+  { path: "/tutorials/ketui/ketui-c2-p1", slug: "tutorials-ketui-c2-p1" },
+  { path: "/tutorials/shutui", slug: "tutorials-shutui" },
+  { path: "/tutorials/shutui/shutui-c1-p1", slug: "tutorials-shutui-c1-p1" },
+  { path: "/tutorials/shutui/shutui-c2-p1", slug: "tutorials-shutui-c2-p1" },
   { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun/practice", slug: "shenlun-practice" },
+  { path: "/shenlun/learn/sl-03-summary-single", slug: "shenlun-learn-sl-03" },
   { path: "/shenlun/review", slug: "shenlun-review" },
-  { path: "/shenlun/bank", slug: "shenlun-bank" },
-  { path: "/shenlun/q/jiangsu-a-2024/q3", slug: "shenlun-q-2024-q3" },
+  { path: "/shenlun/arsenal", slug: "shenlun-arsenal" },
+  { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/shenlun/q/jiangsu-a-2025/q4", slug: "shenlun-q-2025-q4" },
-  { path: "/shenlun/papers", slug: "shenlun-papers" },
-  { path: "/shenlun/papers/jiangsu-a-2025", slug: "shenlun-paper-2025" },
-  { path: "/shenlun/method", slug: "shenlun-method" },
-  { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
-  { path: "/shenlun/method/slm-06", slug: "shenlun-method-slm-06" },
-  { path: "/shenlun/method/slm-13", slug: "shenlun-method-slm-13" },
-  { path: "/shenlun/method/slm-14", slug: "shenlun-method-slm-14" },
-  { path: "/shenlun/essay", slug: "shenlun-essay" },
-  {
-    path: "/shenlun/essay/train?question=jiangsu-a-2025/q4",
-    slug: "shenlun-essay-train",
-  },
-  { path: "/shenlun?province=zhejiang-a", slug: "shenlun-zhejiang" },
-  {
-    path: "/shenlun/essay?province=zhejiang-a",
-    slug: "shenlun-essay-zhejiang",
-  },
-  {
-    path: "/shenlun/essay/train?province=zhejiang-a&question=zhejiang-a-2026/q3",
-    slug: "shenlun-essay-train-zhejiang",
-  },
-  {
-    path: "/shenlun/template?province=zhejiang-a&question=zhejiang-a-2026/q3",
-    slug: "shenlun-template-zhejiang",
-  },
-  { path: "/shenlun/sentences", slug: "shenlun-sentences" },
-  { path: "/shenlun/template", slug: "shenlun-template" },
   { path: "/suansuan", slug: "suansuan" },
   {
     path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=a11y",
     slug: "suansuan-drill",
   },
-  { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
-  { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
-  { path: "/tutorials/shenlun/c2-p4", slug: "tutorials-shenlun-c2-p4" },
-  { path: "/tutorials/shenlun/c3-p0", slug: "tutorials-shenlun-c3-p0" },
-  { path: "/tutorials/shenlun/m2-p1", slug: "tutorials-shenlun-m2-p1" },
-  { path: "/tutorials/shenlun/m2-p2", slug: "tutorials-shenlun-m2-p2" },
-  { path: "/tutorials/shenlun/r2-p1", slug: "tutorials-shenlun-r2-p1" },
-  { path: "/tutorials/shenlun-fangfa", slug: "tutorials-shenlun-fangfa" },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-01",
-    slug: "tutorials-shenlun-fangfa-slm-01",
-  },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-10",
-    slug: "tutorials-shenlun-fangfa-slm-10",
-  },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-16",
-    slug: "tutorials-shenlun-fangfa-slm-16",
-  },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-17",
-    slug: "tutorials-shenlun-fangfa-slm-17",
-  },
-  { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
-  { path: "/tutorials/tuxing/tuxing-c3-p2", slug: "tutorials-tuxing-c3-p2" },
-  { path: "/tutorials/tuxing/tuxing-c6-p7", slug: "tutorials-tuxing-c6-p7" },
-  { path: "/tutorials/shuliang/shuliang-c1-p0", slug: "tutorials-shuliang-c1-p0" },
-  { path: "/tutorials/shuliang/shuliang-c4-p3", slug: "tutorials-shuliang-c4-p3" },
-  { path: "/tutorials/shuliang/shuliang-c5-p3", slug: "tutorials-shuliang-c5-p3" },
-  { path: "/tutorials/shuliang/shuliang-c7-p1", slug: "tutorials-shuliang-c7-p1" },
-  { path: "/tutorials/shuliang/shuliang-c8-p1", slug: "tutorials-shuliang-c8-p1" },
-  { path: "/tutorials/shuliang/shuliang-c8-p3", slug: "tutorials-shuliang-c8-p3" },
-  { path: "/tutorials/shuliang/shuliang-c9-p2", slug: "tutorials-shuliang-c9-p2" },
-  { path: "/tutorials/shuliang/shuliang-c10-p2", slug: "tutorials-shuliang-c10-p2" },
-  { path: "/tutorials/shuliang/shuliang-c11-p1", slug: "tutorials-shuliang-c11-p1" },
-  { path: "/tutorials/shuliang/shuliang-c11-p2", slug: "tutorials-shuliang-c11-p2" },
-  { path: "/tutorials/shuliang/shuliang-c13-p2", slug: "tutorials-shuliang-c13-p2" },
-  { path: "/tutorials/shuliang/shuliang-c13-p3", slug: "tutorials-shuliang-c13-p3" },
-  { path: "/tutorials/panduan/panduan-c1-p1", slug: "tutorials-panduan-c1-p1" },
-  { path: "/tutorials/panduan/panduan-c1-p3", slug: "tutorials-panduan-c1-p3" },
-  { path: "/tutorials/panduan/panduan-c1-p6", slug: "tutorials-panduan-c1-p6" },
-  { path: "/tutorials/panduan/panduan-c2-p1", slug: "tutorials-panduan-c2-p1" },
-  { path: "/tutorials/panduan/panduan-c2-p4", slug: "tutorials-panduan-c2-p4" },
-  { path: "/tutorials/panduan/panduan-c2-p10", slug: "tutorials-panduan-c2-p10" },
-  { path: "/tutorials/panduan/panduan-c3-p1", slug: "tutorials-panduan-c3-p1" },
-  { path: "/tutorials/panduan/panduan-c4-p4", slug: "tutorials-panduan-c4-p4" },
-  { path: "/tutorials/panduan/panduan-c5-p1", slug: "tutorials-panduan-c5-p1" },
-  { path: "/tutorials/panduan/panduan-c6-p2", slug: "tutorials-panduan-c6-p2" },
-  { path: "/tutorials/panduan/panduan-c6-p6", slug: "tutorials-panduan-c6-p6" },
-  { path: "/tutorials/panduan/panduan-c6-p7", slug: "tutorials-panduan-c6-p7" },
-  { path: "/tutorials/panduan/panduan-c6-p8", slug: "tutorials-panduan-c6-p8" },
-  { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
-  { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
-  { path: "/tutorials/yanyu/yanyu-c4-p2", slug: "tutorials-yanyu-c4-p2" },
-  { path: "/tutorials/yanyu/yanyu-c5-p2", slug: "tutorials-yanyu-c5-p2" },
-  { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
-  { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
 ] as const;
 
 const THEMES = ["light", "dark"] as const;
 type Theme = (typeof THEMES)[number];
 
-const CHROME =
-  process.env.CHROME_BIN ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+interface AuditViewport extends CdpViewport {
+  label: string;
+  mobile: boolean;
+}
+
+const AUDIT_VIEWPORTS: readonly AuditViewport[] = [
+  { ...CDP_VIEWPORT_DESKTOP, label: "1440x900", mobile: false },
+  { ...CDP_VIEWPORT_MOBILE, label: "390x844", mobile: true },
+];
+
 const OUT_DEFAULT = "docs/evidence/m5/t56/a11y-before.json";
-const VIEWPORT = { width: 1440, height: 900, dpr: 1 };
 const TAB_COUNT = 20;
 
 interface Args {
@@ -154,13 +95,15 @@ interface Args {
   out: string;
   before?: string;
   only?: string;
+  viewports?: number[];
 }
 
 function parseArgs(argv: string[]): Args {
-  let base = "http://127.0.0.1:3108";
+  let base = DEFAULT_CDP_BASE;
   let out = OUT_DEFAULT;
   let before: string | undefined;
   let only: string | undefined;
+  let viewports: number[] | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -172,20 +115,27 @@ function parseArgs(argv: string[]): Args {
     const outValue = take("--out");
     const beforeValue = take("--before");
     const onlyValue = take("--only");
+    const vpValue = take("--viewports");
 
     if (baseValue) base = baseValue.replace(/\/+$/, "");
     else if (outValue) out = outValue;
     else if (beforeValue) before = beforeValue;
     else if (onlyValue) only = onlyValue;
-    else if (arg === "--help" || arg === "-h") {
+    else if (vpValue) {
+      viewports = vpValue
+        .split(",")
+        .map((v) => Number(v.trim()))
+        .filter((n) => Number.isFinite(n));
+    } else if (arg === "--help" || arg === "-h") {
       console.log(
         [
-          "用法：npm run a11y -- [--base=<url>] [--out=<json>] [--before=<json>] [--only=<slug>]",
+          "用法：npm run a11y -- [--base=<url>] [--out=<json>] [--before=<json>] [--only=<slug>] [--viewports=1440,390]",
           "",
-          `  --base    默认 http://127.0.0.1:3108`,
-          `  --out     默认 ${OUT_DEFAULT}`,
-          "  --before  可选，给 after JSON 附 before/after 对比",
-          "  --only    只跑一条路由（调试用）",
+          `  --base       默认 ${DEFAULT_CDP_BASE}`,
+          `  --out        默认 ${OUT_DEFAULT}`,
+          "  --before     可选，给 after JSON 附 before/after 对比",
+          "  --only       只跑一条路由（调试用）",
+          "  --viewports  视口宽度列表，默认 1440,390（覆盖桌面与 390×844 移动端深浅对比度）",
         ].join("\n"),
       );
       process.exit(0);
@@ -198,7 +148,7 @@ function parseArgs(argv: string[]): Args {
     throw new Error(`--base 不是合法 URL：${base}`);
   }
 
-  return { base, out, before, only };
+  return { base, out, before, only, viewports };
 }
 
 const sleep = (ms: number): Promise<void> =>
@@ -333,6 +283,7 @@ interface TableInfo {
 interface PageAudit {
   route: string;
   slug: string;
+  viewport: string;
   theme: Theme;
   contrast: {
     minNormal: number | null;
@@ -639,7 +590,19 @@ async function pressTab(cdp: Cdp): Promise<void> {
   await sleep(30);
 }
 
-async function auditPage(cdp: Cdp, theme: Theme): Promise<Omit<PageAudit, "route" | "slug" | "theme">> {
+async function auditPage(
+  cdp: Cdp,
+  theme: Theme,
+  withTabOrder: boolean,
+): Promise<Omit<PageAudit, "route" | "slug" | "viewport" | "theme">> {
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [
+      {
+        name: "prefers-color-scheme",
+        value: theme === "dark" ? "dark" : "light",
+      },
+    ],
+  });
   await evaluate(
     cdp,
     `(() => {
@@ -651,23 +614,24 @@ async function auditPage(cdp: Cdp, theme: Theme): Promise<Omit<PageAudit, "route
       return true;
     })()`,
   );
-  await sleep(300);
+  await sleep(200);
 
-  const base = await evaluate<Omit<PageAudit, "route" | "slug" | "theme">>(
-    cdp,
-    AUDIT_SCRIPT,
-  );
+  const base = await evaluate<
+    Omit<PageAudit, "route" | "slug" | "viewport" | "theme" | "tabOrder">
+  >(cdp, AUDIT_SCRIPT);
 
   const tabOrder: PageAudit["tabOrder"] = [];
-  for (let index = 1; index <= TAB_COUNT; index += 1) {
-    await pressTab(cdp);
-    const active = await evaluate<{
-      tag: string;
-      text: string;
-      ariaLabel: string | null;
-      href: string | null;
-    }>(cdp, ACTIVE_SCRIPT);
-    tabOrder.push({ index, ...active });
+  if (withTabOrder) {
+    for (let index = 1; index <= TAB_COUNT; index += 1) {
+      await pressTab(cdp);
+      const active = await evaluate<{
+        tag: string;
+        text: string;
+        ariaLabel: string | null;
+        href: string | null;
+      }>(cdp, ACTIVE_SCRIPT);
+      tabOrder.push({ index, ...active });
+    }
   }
 
   return { ...base, tabOrder };
@@ -679,9 +643,13 @@ async function main(): Promise<void> {
     ? ROUTES.filter((route) => route.slug === args.only)
     : ROUTES;
   if (routes.length === 0) throw new Error(`--only=${args.only} 没有匹配到路由`);
-  if (!existsSync(CHROME)) {
-    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
+  const viewports = args.viewports
+    ? AUDIT_VIEWPORTS.filter((vp) => args.viewports?.includes(vp.width))
+    : AUDIT_VIEWPORTS;
+  if (viewports.length === 0) {
+    throw new Error(`--viewports 没有匹配到预设（支持 1440 / 390）`);
   }
+  const chromeBin = resolveChromeBinary();
 
   const outFile = path.isAbsolute(args.out)
     ? args.out
@@ -696,7 +664,7 @@ async function main(): Promise<void> {
   mkdirSync(userDataDir, { recursive: true });
 
   const chrome = spawn(
-    CHROME,
+    chromeBin,
     [
       "--headless=new",
       "--disable-gpu",
@@ -732,52 +700,47 @@ async function main(): Promise<void> {
     await cdp.send("Page.enable");
     await cdp.send("Runtime.enable");
     await cdp.send("Page.bringToFront");
-    await cdp.send("Emulation.setDeviceMetricsOverride", {
-      width: VIEWPORT.width,
-      height: VIEWPORT.height,
-      deviceScaleFactor: VIEWPORT.dpr,
-      mobile: false,
-    });
 
-    for (const theme of THEMES) {
-      await cdp.send("Emulation.setEmulatedMedia", {
-        features: [
-          {
-            name: "prefers-color-scheme",
-            value: theme === "dark" ? "dark" : "light",
-          },
-        ],
+    for (const vp of viewports) {
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: vp.width,
+        height: vp.height,
+        deviceScaleFactor: vp.dpr,
+        mobile: vp.mobile,
       });
 
       for (const route of routes) {
         const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
         const querySeparator = route.path.includes("?") ? "&" : "?";
         await cdp.send("Page.navigate", {
-          url: `${args.base}${route.path}${querySeparator}t56=${theme}`,
+          url: `${args.base}${route.path}${querySeparator}t56=${vp.label}`,
         });
         await loaded;
         await evaluate(cdp, "document.fonts.ready.then(() => true)");
-        await sleep(900);
+        await sleep(500);
 
-        const audit = await auditPage(cdp, theme);
-        const page: PageAudit = {
-          route: route.path,
-          slug: route.slug,
-          theme,
-          ...audit,
-        };
-        pages.push(page);
+        for (const theme of THEMES) {
+          const audit = await auditPage(cdp, theme, !vp.mobile && theme === "light");
+          const page: PageAudit = {
+            route: route.path,
+            slug: route.slug,
+            viewport: vp.label,
+            theme,
+            ...audit,
+          };
+          pages.push(page);
 
-        console.log(
-          `${theme.padEnd(5)} ${route.path.padEnd(24)} ` +
-            `min=${audit.contrast.minNormal ?? "—"} ` +
-            `fail=${audit.contrast.failures.length} ` +
-            `img=${audit.images.total}/${audit.images.missingLabel} ` +
-            `imgText=${audit.contrast.roleImgTexts}/${audit.contrast.roleImgFailures} ` +
-            `table=${audit.tables.total}/${audit.tables.missingCaption}/${audit.tables.missingScope} ` +
-            `dupId=${audit.duplicateIds.length} ` +
-            `nameless=${audit.namelessControls.length}`,
-        );
+          console.log(
+            `${vp.label.padEnd(8)} ${theme.padEnd(5)} ${route.path.padEnd(36)} ` +
+              `min=${audit.contrast.minNormal ?? "—"} ` +
+              `fail=${audit.contrast.failures.length} ` +
+              `img=${audit.images.total}/${audit.images.missingLabel} ` +
+              `imgText=${audit.contrast.roleImgTexts}/${audit.contrast.roleImgFailures} ` +
+              `table=${audit.tables.total}/${audit.tables.missingCaption}/${audit.tables.missingScope} ` +
+              `dupId=${audit.duplicateIds.length} ` +
+              `nameless=${audit.namelessControls.length}`,
+          );
+        }
       }
     }
 
@@ -859,7 +822,13 @@ async function main(): Promise<void> {
     const payload = {
       generatedAt: new Date().toISOString(),
       base: args.base,
-      viewport: VIEWPORT,
+      viewports: viewports.map((vp) => ({
+        label: vp.label,
+        width: vp.width,
+        height: vp.height,
+        dpr: vp.dpr,
+        mobile: vp.mobile,
+      })),
       routes: routes.map((route) => route.path),
       themes: THEMES,
       summary,

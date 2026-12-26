@@ -311,7 +311,9 @@ function TableCore({
           style={minWidth ? { minWidth } : undefined}
         >
           <caption className="sr-only">
-            {plainTitle(table.title) ?? plainText(table.caption) ?? "数据表格"}
+            {plainTitle(table.title)?.trim() ||
+              plainText(table.caption).trim() ||
+              "数据表格"}
           </caption>
 
           {table.columnWidths && table.columnWidths.length > 0 ? (

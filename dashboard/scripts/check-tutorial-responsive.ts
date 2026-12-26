@@ -15,11 +15,9 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { DEFAULT_CDP_BASE, resolveChromeBinary } from "./cdp-common.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CHROME =
-  process.env.CHROME_BIN ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 interface Args {
   base: string;
@@ -68,11 +66,12 @@ const VIEWPORTS: Record<number, Viewport> = {
   1280: { width: 1280, height: 900, dpr: 1 },
   1440: { width: 1440, height: 900, dpr: 1 },
   1536: { width: 1536, height: 900, dpr: 1 },
+  1920: { width: 1920, height: 1080, dpr: 1 },
 };
 
 function parseArgs(argv: string[]): Args {
   const args: Args = {
-    base: "http://127.0.0.1:3108",
+    base: DEFAULT_CDP_BASE,
     tutorial: "tuxing",
     pages: "all",
     paths: null,
@@ -116,7 +115,7 @@ function parseArgs(argv: string[]): Args {
       args.out = path.isAbsolute(value) ? value : path.join(ROOT, value);
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing|all（6 个行测）] [--pages all|id,id] [--path /tutorials/shenlun-hub] [--viewports 390,768,1440] [--out path] [--base url]",
+        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing|all（7 个行测）] [--pages all|id,id] [--path /shenlun] [--viewports 390,768,1440] [--out path] [--base url]",
       );
       process.exit(0);
     } else {
@@ -372,10 +371,11 @@ async function main(): Promise<void> {
       });
   if (targets.length === 0) throw new Error("没有可检查的页面");
 
+  const chromeBin = resolveChromeBinary();
   const userDataDir = path.join(os.tmpdir(), `kg-responsive-${process.pid}`);
   rmSync(userDataDir, { recursive: true, force: true });
   const chrome = spawn(
-    CHROME,
+    chromeBin,
     [
       "--headless=new",
       "--disable-gpu",

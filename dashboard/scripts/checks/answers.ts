@@ -176,9 +176,17 @@ export const answersGroup: CheckGroup = {
               `)
               .get() as { n: number }
           ).n;
+          const expectedExamQ = (
+            db
+              .prepare(
+                `SELECT COALESCE(SUM(question_count), 0) AS n FROM sessions
+                  WHERE sheet_type IN (1, 2) AND report_fetched_at IS NOT NULL`,
+              )
+              .get() as { n: number }
+          ).n;
           return {
-            ok: rows === 2885 && timed === 0,
-            detail: `真题 ${rows} 行 / time>0 的 ${timed} 行（必须 0，D7）`,
+            ok: rows > 0 && rows === expectedExamQ && timed === 0,
+            detail: `真题 ${rows} 行（sessions Σq=${expectedExamQ}） / time>0 的 ${timed} 行（必须 0，D7）`,
             repro: sqlCmd(
               "SELECT COUNT(*) FROM answers a JOIN sessions s ON s.exercise_id=a.session_id WHERE s.sheet_type IN (1,2) AND a.time_sec>0",
             ),

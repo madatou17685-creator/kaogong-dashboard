@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DatabaseSync } from "node:sqlite";
+import { openTestDb } from "../testing.ts";
 import {
   isValidExam,
   listSessions,
@@ -32,22 +32,7 @@ test("populationStdDev: 锁定总体公式（÷n）", () => {
 });
 
 test("listSessions: score desc 按归一化分数排序，10/10 在 73.3/100 前", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE sessions (
-      exercise_id INTEGER PRIMARY KEY,
-      name TEXT NOT NULL,
-      sheet_type INTEGER,
-      status INTEGER,
-      updated_time INTEGER,
-      question_count INTEGER NOT NULL DEFAULT 0,
-      answer_count INTEGER NOT NULL DEFAULT 0,
-      correct_count INTEGER NOT NULL DEFAULT 0,
-      score REAL NOT NULL DEFAULT 0,
-      full_mark REAL NOT NULL DEFAULT 0,
-      paper_rank_pct REAL
-    )
-  `);
+  const db = openTestDb();
   const insert = db.prepare(
     `INSERT INTO sessions (
        exercise_id, name, sheet_type, status, updated_time,

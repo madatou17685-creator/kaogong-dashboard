@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DatabaseSync } from "node:sqlite";
+import { openTestDb } from "../testing.ts";
 import {
   getSlowAnswerCount,
   getSlowestAnswers,
@@ -39,22 +39,7 @@ test("percentile: 空数组返回 null", () => {
 });
 
 test("getSlowestAnswers: time_sec>0 降序、limit 边界、排除真题", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE sessions (
-      exercise_id INTEGER PRIMARY KEY,
-      name TEXT NOT NULL,
-      sheet_type INTEGER,
-      status INTEGER,
-      updated_time INTEGER
-    );
-    CREATE TABLE answers (
-      session_id INTEGER NOT NULL,
-      question_id INTEGER NOT NULL,
-      correct INTEGER,
-      time_sec INTEGER
-    )
-  `);
+  const db = openTestDb();
   db.prepare(
     "INSERT INTO sessions (exercise_id, name, sheet_type, status, updated_time) VALUES (?, ?, ?, ?, ?)",
   ).run(1, "AI 刷题班", 3, 1, 1000);

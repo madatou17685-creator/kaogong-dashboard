@@ -1,12 +1,10 @@
 /**
- * ERR — 错题清单（4 条）
+ * ERR — 错题清单不变量（4 条）
  *
  * 来源：wrong_questions（由 --errors 写入）
- *
- * 注意：错题树的父子重复按 questionId 去重（306 节点 / 3451 条记录 → 849 唯一题），
- * module 取 depth=0 的节点名，一题只归一个模块（D16）。
+ * P0-6：精确模块分布与负债率公式已迁入 FRZ-05，此处保留跨表与生命周期不变量。
  */
-import { BASELINE, openReadOnlyDb, sqlCmd } from "./types.ts";
+import { openReadOnlyDb, sqlCmd } from "./types.ts";
 import type { CheckGroup } from "./types.ts";
 
 export const errorsGroup: CheckGroup = {
@@ -15,7 +13,7 @@ export const errorsGroup: CheckGroup = {
   checks: [
     {
       id: "ERR-01",
-      name: "活跃错题",
+      name: "错题计数守恒（active + cleared = total）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
@@ -23,15 +21,18 @@ export const errorsGroup: CheckGroup = {
           const w = db
             .prepare(
               `SELECT COUNT(*) AS total,
-                      SUM(CASE WHEN cleared_at IS NULL THEN 1 ELSE 0 END) AS active
+                      SUM(CASE WHEN cleared_at IS NULL THEN 1 ELSE 0 END) AS active,
+                      SUM(CASE WHEN cleared_at IS NOT NULL THEN 1 ELSE 0 END) AS cleared
                  FROM wrong_questions`,
             )
-            .get() as { total: number; active: number | null };
+            .get() as { total: number; active: number | null; cleared: number | null };
+          const active = w.active ?? 0;
+          const cleared = w.cleared ?? 0;
           return {
-            ok: w.active === BASELINE.wrongActive && w.total === BASELINE.wrongActive,
-            detail: `活跃 ${w.active ?? 0} / 总 ${w.total} / 期望 ${BASELINE.wrongActive}`,
+            ok: w.total > 0 && active >= 0 && cleared >= 0 && active + cleared === w.total,
+            detail: `活跃 ${active} / 清除 ${cleared} / 总 ${w.total}（精确负债公式由 FRZ-05 锁）`,
             repro: sqlCmd(
-              "SELECT COUNT(*), SUM(CASE WHEN cleared_at IS NULL THEN 1 ELSE 0 END) FROM wrong_questions",
+              "SELECT COUNT(*), SUM(cleared_at IS NULL), SUM(cleared_at IS NOT NULL) FROM wrong_questions",
             ),
           };
         } finally {
@@ -41,32 +42,29 @@ export const errorsGroup: CheckGroup = {
     },
     {
       id: "ERR-02",
-      name: "错题模块分布",
+      name: "错题模块分布守恒（Σ 模块 = active）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
+          const active = (
+            db
+              .prepare("SELECT COUNT(*) AS n FROM wrong_questions WHERE cleared_at IS NULL")
+              .get() as { n: number }
+          ).n;
           const rows = db
             .prepare(
               `SELECT module, COUNT(*) AS n FROM wrong_questions
-                WHERE cleared_at IS NULL GROUP BY module`,
+                WHERE cleared_at IS NULL GROUP BY module ORDER BY n DESC`,
             )
-            .all() as unknown as Array<{ module: string; n: number }>;
-          const m = new Map(rows.map((r) => [r.module, r.n]));
-          const expected: ReadonlyArray<readonly [string, number]> = [
-            ["判断推理", 255],
-            ["言语理解与表达", 201],
-            ["常识判断", 95],
-            ["资料分析", 94],
-            ["数量关系", 91],
-            ["政治理论", 76],
-            ["非行测考试大纲的题目", 37],
-          ];
+            .all() as unknown as Array<{ module: string | null; n: number }>;
+          const sum = rows.reduce((acc, r) => acc + r.n, 0);
           const ok =
-            rows.length === expected.length && expected.every(([name, n]) => m.get(name) === n);
+            sum === active &&
+            rows.every((r) => typeof r.module === "string" && r.module.length > 0 && r.n > 0);
           return {
             ok,
-            detail: rows.map((r) => `${r.module}:${r.n}`).join(" | "),
+            detail: `Σ=${sum}/active=${active}; ` + rows.map((r) => `${r.module}:${r.n}`).join(" | "),
             repro: sqlCmd(
               "SELECT module, COUNT(*) FROM wrong_questions WHERE cleared_at IS NULL GROUP BY module ORDER BY COUNT(*) DESC",
             ),
@@ -93,8 +91,6 @@ export const errorsGroup: CheckGroup = {
               )
               .get() as { n: number }
           ).n;
-          // M39: NULL 盲区。原谓词在 module/full_path 为 NULL 时得到 NULL，
-          // NOT LIKE 不会把该行计入；显式补 IS NULL 分支。
           return {
             ok: n === 0,
             detail: `module/full_path 为 NULL 或不一致的行：${n}`,
@@ -109,23 +105,39 @@ export const errorsGroup: CheckGroup = {
     },
     {
       id: "ERR-04",
-      name: "错题生命周期初始态",
+      name: "错题生命周期不变量（时间戳单调、miss_count 非负）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
           const r = db
             .prepare(
-              `SELECT SUM(miss_count) AS s,
-                      SUM(CASE WHEN cleared_at IS NOT NULL THEN 1 ELSE 0 END) AS cleared
-                 FROM wrong_questions`,
+              `SELECT
+                 SUM(CASE WHEN miss_count IS NULL OR miss_count < 0 THEN 1 ELSE 0 END) AS bad_miss,
+                 SUM(CASE WHEN first_seen_at IS NULL OR last_seen_at IS NULL OR last_seen_at < first_seen_at THEN 1 ELSE 0 END) AS bad_time,
+                 SUM(CASE WHEN cleared_at IS NOT NULL AND cleared_at < first_seen_at THEN 1 ELSE 0 END) AS bad_cleared,
+                 SUM(COALESCE(miss_count, 0)) AS miss_sum,
+                 SUM(CASE WHEN cleared_at IS NOT NULL THEN 1 ELSE 0 END) AS cleared
+               FROM wrong_questions`,
             )
-            .get() as { s: number | null; cleared: number | null };
+            .get() as {
+            bad_miss: number | null;
+            bad_time: number | null;
+            bad_cleared: number | null;
+            miss_sum: number | null;
+            cleared: number | null;
+          };
+          const ok =
+            (r.bad_miss ?? 0) === 0 &&
+            (r.bad_time ?? 0) === 0 &&
+            (r.bad_cleared ?? 0) === 0;
           return {
-            ok: (r.s ?? 0) === 0 && (r.cleared ?? 0) === 0,
-            detail: `miss_count 合计 ${r.s ?? 0} / 已清除 ${r.cleared ?? 0}（首次同步后应全 0）`,
+            ok,
+            detail:
+              `miss_sum=${r.miss_sum ?? 0} cleared=${r.cleared ?? 0}; ` +
+              `异常 miss=${r.bad_miss ?? 0} time=${r.bad_time ?? 0} cleared=${r.bad_cleared ?? 0}`,
             repro: sqlCmd(
-              "SELECT SUM(miss_count), SUM(CASE WHEN cleared_at IS NOT NULL THEN 1 ELSE 0 END) FROM wrong_questions",
+              "SELECT question_id, miss_count, first_seen_at, last_seen_at, cleared_at FROM wrong_questions WHERE miss_count<0 OR last_seen_at<first_seen_at OR (cleared_at IS NOT NULL AND cleared_at<first_seen_at) LIMIT 5",
             ),
           };
         } finally {

@@ -47,7 +47,7 @@ export const AUDIT_ROLE_STYLE: Record<
   },
   requirement: {
     label: "形式要求",
-    cls: "bg-riso-coral/35 text-riso-ink border-b-2 border-negative font-semibold",
+    cls: "bg-riso-coral text-riso-ink border-b-2 border-negative font-semibold",
   },
   "word-limit": {
     label: "字数限制",
@@ -630,7 +630,7 @@ export function GuidedMaterialPane({
               type="button"
               onClick={togglePromptExpanded}
               aria-expanded={promptExpanded}
-              className="riso-tool tap-compact inline-flex h-7 items-center gap-0.5 whitespace-nowrap px-2 text-2xs font-medium text-muted hover:bg-surface hover:text-ink"
+              className="riso-tool inline-flex min-h-7 items-center gap-0.5 whitespace-nowrap px-2 text-2xs font-medium text-muted hover:bg-surface hover:text-ink"
             >
               {promptExpanded ? (
                 <>
@@ -653,7 +653,7 @@ export function GuidedMaterialPane({
                   ? "切换为上下对照视图"
                   : "全屏展开阅读材料"
               }
-              className="riso-tool tap-compact inline-flex h-7 items-center gap-1 whitespace-nowrap px-2 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink @[800px]/guided:hidden"
+              className="riso-tool inline-flex min-h-7 items-center gap-1 whitespace-nowrap px-2 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink @[800px]/guided:hidden"
             >
               {narrowMode === "material" ? (
                 <>
@@ -672,7 +672,7 @@ export function GuidedMaterialPane({
               type="button"
               onClick={onCloseMaterial}
               aria-label="收起题干与材料原文"
-              className="riso-tool tap-compact inline-flex h-7 items-center gap-1 whitespace-nowrap px-2 text-2xs font-medium text-muted hover:bg-surface-3 hover:text-ink"
+              className="riso-tool inline-flex min-h-7 items-center gap-1 whitespace-nowrap px-2 text-2xs font-medium text-muted hover:bg-surface-3 hover:text-ink"
             >
               <X className="size-3" aria-hidden />
               <span>收起</span>
@@ -777,7 +777,7 @@ export function GuidedMaterialPane({
                 aria-pressed={selectedMatId === "all"}
                 onClick={() => onSelectMatId("all")}
                 className={cn(
-                  "tap-compact shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
+                  "shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
                   selectedMatId === "all"
                     ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
@@ -792,7 +792,7 @@ export function GuidedMaterialPane({
                   aria-pressed={selectedMatId === m.materialId}
                   onClick={() => onSelectMatId(m.materialId)}
                   className={cn(
-                    "tap-compact shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
+                    "shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-2xs transition-colors",
                     selectedMatId === m.materialId
                       ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                       : "border-line bg-surface text-muted hover:text-ink",
@@ -815,7 +815,7 @@ export function GuidedMaterialPane({
               type="button"
               onClick={onToggleStep4Hints}
               className={cn(
-                "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
+                "riso-tool inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
                 step4ShowHints
                   ? "border-mark bg-mark/10 text-mark"
                   : "text-muted hover:text-ink",

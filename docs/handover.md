@@ -1,6 +1,6 @@
 # 交接手册
 
-> 最后校准：2026-12-25（以 `main` 真实代码与实测命令为准）
+> 最后校准：2026-12-26（以 `main` 真实代码与实测命令为准）
 > 目标：新人阅读 `AGENTS.md` + `docs/architecture.md` + `docs/metrics.md` + 本文件 + `dashboard/README.md` / `dashboard/apps/web/PRODUCT.md` / `dashboard/apps/web/DESIGN.md`，即可零歧义接手。
 > 若本机仓库路径含中文、空格或全角符号，**所有 shell 路径参数请加双引号**。
 
@@ -129,7 +129,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 | `AGENTS.md` | 仓库常驻项目守则（数据边界、UI 门禁、教研不变量、技能索引） |
 | `docs/architecture.md` | 双库架构、7 门行测 IR、申论工坊、FSRS-6、速算与部署拓扑 |
 | `docs/metrics.md` | 粉笔指标字典（公式 / 来源 / 样本口径 / ADR 链接） |
-| `docs/adr/0001-metrics.md` | D1–D30 口径决策（含 `#d1`…`#d30` 锚点）与其余 ADR（`0002`–`0007`） |
+| `docs/adr/0001-metrics.md` | D1–D31 口径决策（含 `#d1`…`#d31` 锚点）与其余 ADR（`0002`–`0008`，其中 `0004`–`0007` 已标 `Superseded`） |
 | `docs/backlog.md` | 当前仍真实存在的 P0–P2 待办（历史已完结项归档于 `docs/archive/backlog-history.md`） |
 | `dashboard/apps/web/PRODUCT.md` | 四大核心业务域与产品定位 |
 | `dashboard/apps/web/DESIGN.md` | Paper-and-Ink Risograph 唯一视觉事实源 |
@@ -140,7 +140,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 | `dashboard/packages/suansuan/src/` | 速算 61/62 期题库、判分容差与统计纯函数 |
 | `dashboard/apps/collector/src/` | 采集 CLI（`history`/`reports`/`details`/`errors`/`snapshot`/`incremental`/`watch`/`status`/`settings`）与载荷闸门 |
 | `dashboard/apps/web/src/` | Next.js 16 仪表盘、行测 7 门 IR 工作台、申论工坊、速算训练与同源 API |
-| `dashboard/scripts/verify.ts` | 动态基线与工程不变量校验器（29 组 / 362 条） |
+| `dashboard/scripts/verify.ts` | 动态基线与工程不变量校验器（29 组 / 372 条） |
 | `dashboard/deploy/` | macOS `launchd/` 与 Linux `linux/` 部署模板与安装/发布脚本 |
 
 ## 6. 标准验收基线
@@ -152,25 +152,25 @@ cd dashboard
 
 npm run lint                                    # ESLint + React 19 Compiler（要求 0 error / 0 warning）
 npm run typecheck                               # TypeScript 全量检查（0 error）
-npm test                                        # 844/844 通过（46 suites，node --test）
+npm test                                        # 891/891 通过（46 suites，node --test，含 HTTP API 集成测试）
 npm run build                                   # Next.js 16 生产构建
-npm run verify -- --mode=frozen                 # 5/5 离线合成库门禁（不碰生产库）
+npm run verify -- --mode=frozen                 # 13/13 离线合成库公式/口径锁（不碰生产库）
 npm run verify -- --only=FRZ,INV,COL,M5,UI,SL2,WB,PR,IR,SS
-npm run verify                                  # 29 组 / 362 条（RPT 需网络与有效 cookie）
+npm run verify                                  # 29 组 / 372 条（RPT 需网络与有效 cookie）
 ```
 
-实时分组以 `npm run verify -- --help` 为准，当前基线（**29 组 / 362 条**）：
+实时分组以 `npm run verify -- --help` 为准，当前基线（**29 组 / 372 条**）：
 
 ```text
-FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5
+FRZ 13 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5
 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 26 / PD 5 / TX 33 / SL 27
-/ KT 6 / ST 6 / IR 18 / WB 7 / PR 6 / SL2 20 / M15 5 / SS 14 / ZLX 7 = 362
+/ KT 6 / ST 6 / IR 20 / WB 7 / PR 6 / SL2 20 / M15 5 / SS 14 / ZLX 7 = 372
 ```
 
 教程、申论与 UI 专项验收命令：
 
 ```bash
-npm run tutorial:ir                             # 重编译 7 门行测 IR（193 讲 / 1,550 盲测题）
+npm run tutorial:ir                             # 重编译 7 门行测 IR（193 讲 / 2,269 教学块 / 1,540 盲测题）
 npm run tutorial:verify -- --tutorial all       # 校验行测教程内容基线
 npm run shenlun:bank:build -- --dry-run         # 申论 3 省题库（21 卷 / 61 题 / 447 采分依据）校验
 npm run shenlun:method:audit                    # 44 份小题方法模型审计（0 hard / 0 soft）

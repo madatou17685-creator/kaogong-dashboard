@@ -26,6 +26,11 @@ import {
   type ShenlunQuestion,
 } from "@kg/tutorial";
 import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
+import {
+  DEFAULT_CDP_BASE,
+  MAX_CDP_VIEWPORT_HEIGHT,
+  resolveChromeBinary,
+} from "./cdp-common.ts";
 
 interface ShenlunPointReview {
   status: "covered" | "partial" | "missed";
@@ -159,22 +164,28 @@ const OPTIONAL_VIEWPORTS: Viewport[] = [
   { width: 1024, height: 900, dpr: 1 },
   { width: 1280, height: 900, dpr: 1 },
   { width: 1536, height: 900, dpr: 1 },
+  { width: 1920, height: 1080, dpr: 1 },
 ];
 
 const ALL_VIEWPORTS = [...VIEWPORTS, ...OPTIONAL_VIEWPORTS];
 
 /**
- * 教程/方法论阅读页：必须有 .reader-grid 与 <article>。
+ * 教程/申论精学阅读页：必须有 .reader-grid 与 <article>。
  * 用路径判断，不依赖页面是否恰好渲染出 reader 对象（那会把「缺 article」
  * 和「不是阅读页」混为一谈）。
  */
 function isReaderRoute(routePath: string): boolean {
   const clean = routePath.split("?")[0] ?? routePath;
   const parts = clean.split("/").filter(Boolean);
-  if (parts[0] === "tutorials" && parts.length >= 3 && parts[1] !== "review") {
+  if (
+    parts[0] === "tutorials" &&
+    parts.length >= 3 &&
+    parts[1] !== "practice" &&
+    parts[1] !== "notebook"
+  ) {
     return true;
   }
-  if (parts[0] === "shenlun" && parts[1] === "method" && parts.length >= 3) {
+  if (parts[0] === "shenlun" && parts[1] === "learn" && parts.length >= 3) {
     return true;
   }
   return false;
@@ -191,135 +202,44 @@ const ROUTES: RouteDef[] = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
-  {
-    path: "/tutorials",
-    slug: "tutorials-shenlun-home",
-    seed: "shenlun",
-  },
-  { path: "/tutorials/review", slug: "tutorials-review" },
+  { path: "/tutorials/practice", slug: "tutorials-practice" },
+  { path: "/tutorials/notebook", slug: "tutorials-notebook" },
   { path: "/tutorials/ziliaofenxi", slug: "tutorials-ziliaofenxi-detail" },
   { path: "/tutorials/yanyu", slug: "tutorials-yanyu-detail" },
   { path: "/tutorials/panduan", slug: "tutorials-panduan-detail" },
   { path: "/tutorials/tuxing", slug: "tutorials-tuxing-detail" },
   { path: "/tutorials/shuliang", slug: "tutorials-shuliang-detail" },
-  { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
+  { path: "/tutorials/ketui", slug: "tutorials-ketui-detail" },
+  { path: "/tutorials/shutui", slug: "tutorials-shutui-detail" },
   { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun/practice", slug: "shenlun-practice" },
+  { path: "/shenlun/learn/sl-03-summary-single", slug: "shenlun-learn-sl-03" },
   { path: "/shenlun/review", slug: "shenlun-review" },
-  { path: "/shenlun?province=zhejiang-a", slug: "shenlun-zhejiang" },
-  { path: "/shenlun/bank", slug: "shenlun-bank" },
-  { path: "/shenlun/q/jiangsu-a-2024/q3", slug: "shenlun-q-2024-q3" },
+  { path: "/shenlun/arsenal", slug: "shenlun-arsenal" },
+  { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/shenlun/q/jiangsu-a-2025/q4", slug: "shenlun-q-2025-q4" },
-  { path: "/shenlun/papers", slug: "shenlun-papers" },
-  { path: "/shenlun/papers/jiangsu-a-2025", slug: "shenlun-paper-2025" },
-  { path: "/shenlun/method", slug: "shenlun-method" },
-  { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
-  { path: "/shenlun/essay", slug: "shenlun-essay" },
-  {
-    path: "/shenlun/essay/train?question=jiangsu-a-2025/q4",
-    slug: "shenlun-essay-train",
-  },
-  { path: "/shenlun/sentences", slug: "shenlun-sentences" },
-  { path: "/shenlun/template", slug: "shenlun-template" },
   { path: "/suansuan", slug: "suansuan" },
   {
     path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=screenshot",
     slug: "suansuan-drill",
   },
-  { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
-  { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
-  { path: "/tutorials/shenlun/m2-p1", slug: "tutorials-shenlun-m2-p1" },
-  { path: "/tutorials/shenlun/r2-p1", slug: "tutorials-shenlun-r2-p1" },
-  {
-    path: "/tutorials/shenlun/c2-p4",
-    slug: "tutorials-shenlun-c2-p4",
-    seed: "shenlun",
-  },
-  {
-    path: "/tutorials/shenlun/c3-p0",
-    slug: "tutorials-shenlun-c3-p0",
-    seed: "shenlun",
-  },
-  { path: "/tutorials/shenlun-fangfa", slug: "tutorials-shenlun-fangfa" },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-01",
-    slug: "tutorials-shenlun-fangfa-slm-01",
-  },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-10",
-    slug: "tutorials-shenlun-fangfa-slm-10",
-  },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-16",
-    slug: "tutorials-shenlun-fangfa-slm-16",
-  },
-  {
-    path: "/tutorials/shenlun-fangfa/slm-17",
-    slug: "tutorials-shenlun-fangfa-slm-17",
-  },
   { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
   { path: "/tutorials/tuxing/tuxing-c3-p2", slug: "tutorials-tuxing-c3-p2" },
   { path: "/tutorials/tuxing/tuxing-c6-p7", slug: "tutorials-tuxing-c6-p7" },
   { path: "/tutorials/shuliang/shuliang-c1-p0", slug: "tutorials-shuliang-c1-p0" },
-  { path: "/tutorials/shuliang/shuliang-c4-p3", slug: "tutorials-shuliang-c4-p3" },
-  { path: "/tutorials/shuliang/shuliang-c5-p3", slug: "tutorials-shuliang-c5-p3" },
-  { path: "/tutorials/shuliang/shuliang-c8-p1", slug: "tutorials-shuliang-c8-p1" },
-  { path: "/tutorials/shuliang/shuliang-c11-p2", slug: "tutorials-shuliang-c11-p2" },
-  { path: "/tutorials/shuliang/shuliang-c13-p3", slug: "tutorials-shuliang-c13-p3" },
   { path: "/tutorials/panduan/panduan-c1-p1", slug: "tutorials-panduan-c1-p1" },
-  { path: "/tutorials/panduan/panduan-c1-p3", slug: "tutorials-panduan-c1-p3" },
-  { path: "/tutorials/panduan/panduan-c1-p6", slug: "tutorials-panduan-c1-p6" },
-  { path: "/tutorials/panduan/panduan-c2-p1", slug: "tutorials-panduan-c2-p1" },
-  { path: "/tutorials/panduan/panduan-c2-p4", slug: "tutorials-panduan-c2-p4" },
-  { path: "/tutorials/panduan/panduan-c2-p10", slug: "tutorials-panduan-c2-p10" },
-  { path: "/tutorials/panduan/panduan-c3-p1", slug: "tutorials-panduan-c3-p1" },
-  { path: "/tutorials/panduan/panduan-c4-p4", slug: "tutorials-panduan-c4-p4" },
-  { path: "/tutorials/panduan/panduan-c5-p1", slug: "tutorials-panduan-c5-p1" },
-  { path: "/tutorials/panduan/panduan-c6-p2", slug: "tutorials-panduan-c6-p2" },
-  { path: "/tutorials/panduan/panduan-c6-p6", slug: "tutorials-panduan-c6-p6" },
-  { path: "/tutorials/panduan/panduan-c6-p7", slug: "tutorials-panduan-c6-p7" },
-  { path: "/tutorials/panduan/panduan-c6-p8", slug: "tutorials-panduan-c6-p8" },
-  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c1-p1", slug: "tutorials-c1-p1" },
   { path: "/tutorials/ziliaofenxi/ziliaofenxi-c1-p3", slug: "tutorials-c1-p3" },
-  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c17", slug: "tutorials-c17" },
-  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c9", slug: "tutorials-c9" },
   { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
-  { path: "/tutorials/yanyu/yanyu-c1-p2", slug: "tutorials-yanyu-c1-p2" },
-  { path: "/tutorials/yanyu/yanyu-c1-p3", slug: "tutorials-yanyu-c1-p3" },
-  { path: "/tutorials/yanyu/yanyu-c2-p1", slug: "tutorials-yanyu-c2-p1" },
-  { path: "/tutorials/yanyu/yanyu-c2-p2", slug: "tutorials-yanyu-c2-p2" },
-  { path: "/tutorials/yanyu/yanyu-c2-p3", slug: "tutorials-yanyu-c2-p3" },
-  { path: "/tutorials/yanyu/yanyu-c3-p1", slug: "tutorials-yanyu-c3-p1" },
-  { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
-  { path: "/tutorials/yanyu/yanyu-c4-p1", slug: "tutorials-yanyu-c4-p1" },
-  { path: "/tutorials/yanyu/yanyu-c4-p2", slug: "tutorials-yanyu-c4-p2" },
-  { path: "/tutorials/yanyu/yanyu-c5-p1", slug: "tutorials-yanyu-c5-p1" },
-  { path: "/tutorials/yanyu/yanyu-c5-p2", slug: "tutorials-yanyu-c5-p2" },
-  { path: "/tutorials/yanyu/yanyu-c5-p3", slug: "tutorials-yanyu-c5-p3" },
-  { path: "/tutorials/yanyu/yanyu-c6-p1", slug: "tutorials-yanyu-c6-p1" },
-  { path: "/tutorials/yanyu/yanyu-c6-p2", slug: "tutorials-yanyu-c6-p2" },
-  { path: "/tutorials/yanyu/yanyu-c6-p3", slug: "tutorials-yanyu-c6-p3" },
-  { path: "/tutorials/yanyu/yanyu-c7-p1", slug: "tutorials-yanyu-c7-p1" },
-  { path: "/tutorials/yanyu/yanyu-c7-p2", slug: "tutorials-yanyu-c7-p2" },
-  { path: "/tutorials/yanyu/yanyu-c7-p3", slug: "tutorials-yanyu-c7-p3" },
-  { path: "/tutorials/yanyu/yanyu-c8-p1", slug: "tutorials-yanyu-c8-p1" },
-  { path: "/tutorials/yanyu/yanyu-c8-p2", slug: "tutorials-yanyu-c8-p2" },
-  { path: "/tutorials/yanyu/yanyu-c9-p1", slug: "tutorials-yanyu-c9-p1" },
-  { path: "/tutorials/yanyu/yanyu-c9-p2", slug: "tutorials-yanyu-c9-p2" },
-  { path: "/tutorials/yanyu/yanyu-c10-p1", slug: "tutorials-yanyu-c10-p1" },
-  { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
-  { path: "/tutorials/yanyu/yanyu-c11-p1", slug: "tutorials-yanyu-c11-p1" },
-  { path: "/tutorials/yanyu/yanyu-c11-p2", slug: "tutorials-yanyu-c11-p2" },
-  { path: "/tutorials/yanyu/yanyu-c12-p1", slug: "tutorials-yanyu-c12-p1" },
-  { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
+  { path: "/tutorials/ketui/ketui-c1-p1", slug: "tutorials-ketui-c1-p1" },
+  { path: "/tutorials/ketui/ketui-c2-p1", slug: "tutorials-ketui-c2-p1" },
+  { path: "/tutorials/shutui/shutui-c1-p1", slug: "tutorials-shutui-c1-p1" },
+  { path: "/tutorials/shutui/shutui-c2-p1", slug: "tutorials-shutui-c2-p1" },
 ];
 
 const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m19/screenshots");
-const CHROME =
-  process.env.CHROME_BIN ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 function parseArgs(argv: string[]): Args {
-  let base = "http://127.0.0.1:3108";
+  let base = DEFAULT_CDP_BASE;
   let only: string | undefined;
   let out: string | undefined;
   let viewports: number[] | undefined;
@@ -693,7 +613,7 @@ async function fullPageScreenshot(
   const fullHeight = Math.min(Math.max(Math.ceil(contentHeight), 1), 30_000);
 
   // Chrome 纹理上限约 16384px：超长页面降低 DPR，保证截图不是 0 字节
-  const maxPixels = 16_000;
+  const maxPixels = MAX_CDP_VIEWPORT_HEIGHT;
   const scale = Math.min(
     viewport.dpr,
     Math.max(0.25, maxPixels / fullHeight),
@@ -861,9 +781,7 @@ async function main(): Promise<void> {
     throw new Error(`--only=${args.only ?? ""} 没有匹配到路由`);
   }
 
-  if (!existsSync(CHROME)) {
-    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
-  }
+  const chromeBin = resolveChromeBinary();
 
   const userDataDir = path.join(
     process.env.TMPDIR ?? "/tmp",
@@ -873,7 +791,7 @@ async function main(): Promise<void> {
   mkdirSync(userDataDir, { recursive: true });
 
   const chrome = spawn(
-    CHROME,
+    chromeBin,
     [
       "--headless=new",
       "--disable-gpu",

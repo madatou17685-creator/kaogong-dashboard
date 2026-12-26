@@ -380,11 +380,11 @@ function checkSL211(): CheckResult {
 function checkSL212(): CheckResult {
   const mustExist = [
     "apps/web/src/app/(dashboard)/shenlun/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/learn/[slug]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/practice/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/essay/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/q/[paperId]/[questionId]/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/(reader)/method/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/review/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/arsenal/page.tsx",
   ];
   const mustBeGone = [
     "apps/web/src/components/tutorial/shenlun-practice-card.tsx",
@@ -396,14 +396,16 @@ function checkSL212(): CheckResult {
     "apps/web/src/components/shenlun/xiaoti",
     "apps/web/src/components/shenlun/workspace/scaffold-drawer.tsx",
     "apps/web/src/components/shenlun/shenlun-elapsed-timer.tsx",
-  ];
-  const retiredRoutes = [
-    "apps/web/src/app/(dashboard)/shenlun/bank/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/papers/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/workbench/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/essay/train/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/template/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/sentences/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/(reader)",
+    "apps/web/src/app/(dashboard)/shenlun/bank",
+    "apps/web/src/app/(dashboard)/shenlun/course",
+    "apps/web/src/app/(dashboard)/shenlun/drills",
+    "apps/web/src/app/(dashboard)/shenlun/essay",
+    "apps/web/src/app/(dashboard)/shenlun/papers",
+    "apps/web/src/app/(dashboard)/shenlun/sentences",
+    "apps/web/src/app/(dashboard)/shenlun/template",
+    "apps/web/src/app/(dashboard)/shenlun/workbench",
+    "apps/web/src/app/(dashboard)/shenlun/xiaoti",
   ];
   const errs: string[] = [];
   for (const p of mustExist) {
@@ -412,14 +414,10 @@ function checkSL212(): CheckResult {
   for (const p of mustBeGone) {
     if (fs.existsSync(rel(p))) errs.push(`still-exists:${p}`);
   }
-  for (const p of retiredRoutes) {
-    const content = fs.existsSync(rel(p)) ? fs.readFileSync(rel(p), "utf8") : "";
-    if (!content.includes("permanentRedirect")) errs.push(`no-308:${p}`);
-  }
   if (errs.length > 0) {
-    return fail("SL2-12", "申论 3.0 路由收敛与旧债清理未完成", errs.join("; "));
+    return fail("SL2-12", "申论 5.0 路由收敛与遗留重定向清理未完成", errs.join("; "));
   }
-  return pass("申论 3.0 路由齐全、旧路由 308 兼容、历史 2.0 死组件彻底拆除");
+  return pass("申论 5.0 六个核心路由齐全、全部遗留重定向路由与历史死组件已彻底下线");
 }
 
 function checkSL213(): CheckResult {
@@ -598,9 +596,7 @@ function checkSL217(): CheckResult {
 function checkSL218(): CheckResult {
   const required = [
     "apps/web/src/app/(dashboard)/shenlun/learn/[slug]/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/course/[slug]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/arsenal/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/drills/page.tsx",
     "apps/web/src/components/shenlun/gongwen-grid-specimen-card.tsx",
     "apps/web/src/components/shenlun/essay-outline-trainer.tsx",
     "apps/web/src/components/shenlun/learn/shenlun-lesson-workbench.tsx",

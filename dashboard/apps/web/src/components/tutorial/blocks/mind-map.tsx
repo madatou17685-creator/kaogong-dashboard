@@ -31,12 +31,12 @@ const TONE_BORDER: Record<string, string> = {
 };
 
 const TONE_BADGE: Record<string, string> = {
-  blue: "border-accent/30 bg-accent/10 text-accent",
-  cyan: "border-accent/30 bg-accent/10 text-accent",
-  teal: "border-accent/30 bg-accent/10 text-accent",
-  purple: "border-accent/30 bg-accent/10 text-accent",
-  indigo: "border-accent/30 bg-accent/10 text-accent",
-  fuchsia: "border-accent/30 bg-accent/10 text-accent",
+  blue: "border-accent/40 bg-surface text-accent",
+  cyan: "border-accent/40 bg-surface text-accent",
+  teal: "border-accent/40 bg-surface text-accent",
+  purple: "border-accent/40 bg-surface text-accent",
+  indigo: "border-accent/40 bg-surface text-accent",
+  fuchsia: "border-accent/40 bg-surface text-accent",
   slate: "border-line bg-surface-2 text-muted",
   orange: "border-warning/30 bg-warning/10 text-warning",
   amber: "border-warning/30 bg-warning/10 text-warning",

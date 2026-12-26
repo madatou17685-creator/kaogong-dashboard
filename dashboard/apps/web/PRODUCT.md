@@ -1,6 +1,6 @@
 # PRODUCT.md · 公考备考学习台账与交互工作台
 
-> 本机构架于 macOS + `launchd`（`127.0.0.1:3108`），服务 **多省市 / 国考联合备考（国考地市执法 + 江苏 A + 浙江 A + 广东）** 的统一学习台账、教程精学、申论实战与速算训练系统。
+> 默认架构于 macOS + `launchd`（`127.0.0.1:3108`），亦可选 Linux `systemd` + Tailscale 私有组网（见 `dashboard/deploy/linux/`），服务 **多省市 / 国考联合备考（国考地市执法 + 江苏 A + 浙江 A + 广东）** 的统一学习台账、教程精学、申论实战与速算训练系统。
 
 ---
 
@@ -12,9 +12,9 @@
 2. **数据口径严格分栏，永不混算**：
    - `data/fenbi.db`（由 `apps/collector` 独占写入，`apps/web` 全程只读）：严格区分**报告口径**（粉笔整树预测分与知识点掌握度）与**单场口径**（`last60` 练习速度、最近场次正确率与按激活蓝图自算的加权折算分）；
    - `data/learning.db`（Schema **v10**，WAL 模式）：持久化教程阅读/刷题/间隔复习、笔记与手写批注、速算记录与设置，以及申论工坊全部作答、草稿、逐点诊断、外部 AI 批改归档与错因档案。
-3. **严格本机闭环运行**：
-   - Web 生产监听 `http://127.0.0.1:3108`（开发 `http://127.0.0.1:3107`）；无公网暴露、无 cloud/Tailscale 镜像部署；
-   - 写操作接口（`/api/learning`、`/api/shenlun`、`/api/sync` 与 Settings Server Actions）强制 loopback 同源校验（`isSameOrigin`）、JSON 请求体大小限制与生产环境错误脱敏。
+3. **严格本机闭环与私有组网边界**：
+   - 默认 macOS 本机 loopback 闭环：Web 生产监听 `http://127.0.0.1:3108`（开发 `http://127.0.0.1:3107`）；可选 Linux `systemd`（`dashboard/deploy/linux/`）+ Tailscale 私有组网 + `KG_ALLOWED_HOSTS` 白名单，**严禁暴露公网**；
+   - 写操作接口（`/api/learning`、`/api/shenlun`、`/api/sync` 与 Settings Server Actions）强制同源 `Host` / `Origin` 白名单校验（`isSameOrigin`，含 `127.0.0.1` / `localhost` / `[::1]` 与可选 `KG_ALLOWED_HOSTS`）、JSON 请求体大小限制与生产环境错误脱敏。
 
 ---
 
@@ -25,7 +25,7 @@
 - **采集守护**：`apps/collector` 通过 `--watch`（指数退避重试 + 心跳互斥锁 + WAL `TRUNCATE` 检点与历史日志裁剪）从粉笔 API 增量同步练习历史、单场报告、逐题明细、错题生命周期与报告快照。
 
 ### 2.2 行测 7 门统一 IR 精学工作台（`/tutorials`）
-- 覆盖 **资料分析、言语理解、判断推理（融合形式逻辑、论证推理、三段论、定义判断、类比推理与一拖五）、图形推理、数量关系、科学推理、数字推理** 共 7 门统一课程（193 节方法课），全部编译为结构化 `content/.ir/` 中间表示；
+- 覆盖 **资料分析、言语理解、判断推理（融合形式逻辑、论证推理、三段论、定义判断、类比推理与一拖五）、图形推理、数量关系、科学推理、数字推理** 共 7 门统一课程（193 讲 / 2,269 教学块 / 1,540 盲测题），全部编译为结构化 `content/.ir/` 中间表示；
 - 支持「1·学方法 ↔ 2·盲测练」双阶段工作台、分篇/子题型直达筛选、全局 100% IR 全文搜索（不剧透未作答解析）、FSRS-6 智能间隔复习与顽固错题预警队列（`/tutorials/practice`）与错题笔记汇总（`/tutorials/notebook`）。
 
 ### 2.3 申论工坊多省协同工作台（`/shenlun`）
@@ -43,6 +43,6 @@
 - **工程验收命令**：
   - `npm run lint`（ESLint + React 19 Compiler 检查，要求 0 错误 0 警告）
   - `npm run typecheck`（TypeScript 全量静态类型检查）
-  - `npm test`（`node --test` 纯函数与双 SQLite repo 单测，当前 844 条 / 46 suites）
+  - `npm test`（`node --test` 纯函数、双 SQLite repo 与 HTTP API 集成测试，当前 891 条 / 46 suites）
   - `npm run build`（Next.js 16 生产构建）
-  - `npm run verify`（`scripts/verify.ts`，覆盖 **29 组 / 362 条** 数据基线与前后端不变量校验）
+  - `npm run verify`（`scripts/verify.ts`，覆盖 **29 组 / 372 条**，其中 `FRZ` 13 条离线公式锁 + live 359 条不变量校验）

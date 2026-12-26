@@ -416,7 +416,7 @@ function SmallTheaterRight({
                     type="button"
                     onClick={() => onSelectChunkIdx(idx)}
                     className={cn(
-                      "tap-compact inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors",
+                      "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors",
                       isCurrent
                         ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                         : "border-line bg-surface-2/70 text-muted hover:border-line-sheet hover:text-ink",
@@ -1683,7 +1683,7 @@ export function ShenlunWorkedTheater({
             ) : null}
             <Link
               href={`/shenlun/q/${data.paperId}/${data.questionId}?returnTo=${encodeURIComponent(`/shenlun/learn/${lessonSlug}`)}`}
-              className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
+              className="riso-tool tap-control inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
             >
               <BookOpen className="size-3" aria-hidden />
               完整试卷
@@ -1712,7 +1712,7 @@ export function ShenlunWorkedTheater({
                     if (narrowView === "material") setNarrowView("stacked");
                   }}
                   className={cn(
-                    "tap-compact whitespace-nowrap rounded-control border px-3 py-1.5 text-xs transition-colors",
+                    "whitespace-nowrap rounded-control border px-3 py-1.5 text-xs transition-colors",
                     active
                       ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                       : passed
@@ -1796,7 +1796,7 @@ export function ShenlunWorkedTheater({
               <button
                 type="button"
                 onClick={() => setNarrowView("stacked")}
-                className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-2.5 py-1 text-xs font-bold text-riso-ink"
+                className="riso-pill inline-flex items-center gap-1 bg-riso-mint px-2.5 py-1 text-xs font-bold text-riso-ink"
               >
                 <PanelLeftOpen className="size-3" aria-hidden />
                 展开题干与材料

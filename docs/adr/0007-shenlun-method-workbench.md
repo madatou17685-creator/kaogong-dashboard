@@ -1,8 +1,8 @@
 # ADR 0007：申论小题方法工作台
 
-- 状态：已采纳（2026-11-19，M64 扩展 2026-11-20）
-- 任务：M63.1 / M63.2 / M64.1–M64.4
-- 相关：`docs/shenlun-method-workbench.md`、`docs/shenlun-fangfa.md`、`docs/shenlun-annotations.md`
+- 状态：**Superseded**（原 `kg:shenlun-method-workbench:v1` localStorage 半独立工作台与 `/shenlun/method*` 已演进为申论 5.0 `/shenlun/learn/[slug]` + `learning.db` v10 44/44 小题方法模型闭环；详见 [`docs/architecture.md`](../architecture.md#6-申论工坊架构shenlun)）
+- 任务：M63.1 / M63.2 / M64.1–M64.4（历史记录）
+- 历史相关：`docs/archive/shenlun-method-workbench.md`、`docs/archive/shenlun-fangfa.md`、`docs/archive/shenlun-annotations.md`
 
 ## 背景
 

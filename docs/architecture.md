@@ -1,6 +1,6 @@
 # 架构
 
-> 最后校准：2026-12-25 ｜ 对齐 `main` 真实架构（双 SQLite v10 + 7 门行测 IR + 申论工坊 + FSRS-6 + 速算训练）
+> 最后校准：2026-12-26 ｜ 对齐 `main` 真实架构（双 SQLite v10 + 7 门行测 IR + 申论工坊 + FSRS-6 + 速算训练）
 > 口径细节见 [`adr/0001-metrics.md`](adr/0001-metrics.md)，指标字典见 [`metrics.md`](metrics.md)，
 > 运维与验收见 [`handover.md`](handover.md)，产品与视觉事实源见 [`../dashboard/apps/web/PRODUCT.md`](../dashboard/apps/web/PRODUCT.md) 与 [`../dashboard/apps/web/DESIGN.md`](../dashboard/apps/web/DESIGN.md)。
 
@@ -34,7 +34,7 @@ flowchart LR
   end
 
   subgraph CONTENT["本地只读内容与编译产物（content/）"]
-    IR["content/.ir/*<br/>7 门行测 IR（193 讲 / 1,550 题）"]
+    IR["content/.ir/*<br/>7 门行测 IR（193 讲 / 1,540 题）"]
     SLB["content/shenlun/*<br/>3 省 21 卷 61 题 + 44 份方法模型"]
     SSB["content/suansuan/*<br/>61/62 期速算题库"]
   end
@@ -79,7 +79,7 @@ flowchart LR
 | `@kg/web` | `dashboard/apps/web` | Next.js 16 + React 19 仪表盘、7 门行测 IR 工作台、申论工坊、速算训练与同源 API | `fenbi.db` 只读；`learning.db` 经同源 API 读写 |
 
 核心工程脚本（`dashboard/scripts/`）：
-- `verify.ts`（`scripts/checks/*`）：**29 组 / 362 条**基线与工程不变量校验，支持 `--mode=frozen|live|all`、`--only=`、`--json`。
+- `verify.ts`（`scripts/checks/*`）：**29 组 / 372 条**（`FRZ` 13 条离线公式锁 + live 359 条不变量校验），支持 `--mode=frozen|live|all`、`--only=`、`--json`。
 - `backup.ts` / `restore.ts`：`VACUUM INTO` 双库（`fenbi.db` + `learning.db`）快照备份（各保留 14 份）与安全恢复（支持 `--target learning`）。
 - 内容构建与校验：`build-*.ts`、`build-tutorial-ir.ts`、`verify-tutorial.ts`、`build-shenlun-bank.ts`、`build-shenlun-method-models.ts`、`audit-shenlun-method-models.ts`、`build-suansuan.ts`。
 - 视觉与交互门禁：`check-tutorial-visual-tokens.ts`、`check-tutorial-responsive.ts`、`check-touch-targets.ts`、`a11y.ts`、`screenshots.ts`、`perf.ts`、`e2e-suansuan.ts`。
@@ -114,14 +114,14 @@ flowchart LR
 
 | `courseKey` | 课程名称 | 所属模块 | 课节数 | 教学块 | 盲测题池 | 说明 |
 |---|---|---|---:|---:|---:|---|
-| `ziliaofenxi` | 资料分析（花生十三） | 资料分析 | 30 | 410 | 252 | 149 真题 + 103 讲义精编；支持估算填空 |
+| `ziliaofenxi` | 资料分析（花生十三） | 资料分析 | 30 | 416 | 252 | 149 真题 + 103 讲义精编；支持估算填空 |
 | `yanyu` | 张弓言语十二箭 | 言语理解与表达 | 29 | 405 | 152 | 76 真题 + 76 讲义精编；附 70 页 PDF 原稿 |
 | `panduan` | 判断推理（程意＋薛睿＋聂佳） | 判断推理 | 38 | 415 | 428 | 融合形式/论证/三段论/定义/类比/一拖五；388 真题 + 38 精编 + 2 管综 |
 | `tuxing` | 图形推理 · 命题思维（刘义恒） | 判断推理 | 36 | 417 | 119 | 111 真题 + 8 精编；第 6 讲配 R3F v9 3D 空间实验室 |
 | `shuliang` | 数量关系（王炎＋小P） | 数量关系 | 32 | 340 | 425 | 372 真题 + 53 精编；数字推理独立拆分至 `shutui` |
-| `ketui` | 科学推理 · 广东省考突破 | 判断推理 | 14 | 139 | 85 | 85 道广东真题，配矢量原理/电路示意图 |
-| `shutui` | 数字推理 · 广东省考突破 | 数量关系 | 14 | 136 | 89 | 82 真题 + 7 精编，九大母题体系 |
-| **合计** | **7 门统一 IR 课程** | — | **193** | **2,262** | **1,550** | 原 `xingshi`/`lunzheng`/`dingyi`/`leibi`/`yituowu` 已 308 合并至 `panduan` |
+| `ketui` | 科学推理 · 广东省考突破 | 判断推理 | 14 | 140 | 75 | 71 盲测真题 + 4 讲义演练（母题已剥离），配矢量原理/电路示意图 |
+| `shutui` | 数字推理 · 广东省考突破 | 数量关系 | 14 | 136 | 89 | 82 真题 + 7 精编，全量母题去重与同构脱敏（`IR-12G`） |
+| **合计** | **7 门统一 IR 课程** | — | **193** | **2,269** | **1,540** | 全 7 门均纳入编译期防剧透去重与 `IR-12B..G` 门禁 |
 
 关键架构约束：
 - **零剧透与防虚假过关**：编译期将 `worked-example` 母题示范与盲测计分池隔离；无标签刷题模式（题型秒判 / 专项小测 / 薄弱诊断 / 到期复习）提交前隐藏课节名、考点标签与图片 `alt` 关键词；禁止看答案后原地重做绕过首答成绩触发虚假 `mastered`。
@@ -148,7 +148,7 @@ flowchart LR
   3. `/shenlun/review`：精修复盘中心与 12 类统一错因处方；
   4. `/shenlun/arsenal`：176 张素材武器卡 + FSRS-6 间隔闪卡 + 5 档公文格纸图鉴；
   5. `/shenlun/q/[paperId]/[questionId]`：统一双栏作答战区（25 格实时硬伤体检、写作期与考场锁定期间严禁剧透证据与透视 `SL2-08`、纸笔手写免打字交卷 `SL2-09`、同屏 10 秒快评、零 API 成本外部 AI 精批 Prompt 打包与 `shenlun_ai_feedback` 结构化回填、红笔二稿逐字 Diff）。
-- **旧路由兼容层**：原 `/shenlun/method*`、`/shenlun/course/[slug]`、`/shenlun/bank`、`/shenlun/papers*`、`/shenlun/workbench*`、`/shenlun/essay*`、`/shenlun/sentences`、`/shenlun/template`、`/shenlun/xiaoti`、`/shenlun/drills` 及 `/tutorials/shenlun*` 均已收敛为重定向路由，不再维护旧版 2.0 组件（由 `SL2-12` 守卫）。
+- **遗留路由彻底下线**：原 `/shenlun/method*`（含空壳 `(reader)/layout.tsx`）、`/shenlun/course/[slug]`、`/shenlun/bank`、`/shenlun/papers*`、`/shenlun/workbench*`、`/shenlun/essay*`、`/shenlun/sentences`、`/shenlun/template`、`/shenlun/xiaoti`、`/shenlun/drills` 及 `/tutorials/{review,shenlun-hub,[tutorialKey]/drills}` 等遗留重定向路由已全部下线移除（由 `SL2-12` 与 `PR-05` 守卫）。
 
 ## 7. FSRS-6 智能间隔复习体系（`ts-fsrs`）
 

@@ -90,42 +90,44 @@ export const m4Group: CheckGroup = {
   checks: [
     {
       id: "M4-01",
-      name: "总览 6 KPI 数字",
+      name: "总览 6 KPI 范围与口径不变量",
       run: () =>
         withDb((db) => {
           const snapshot = getLatestSnapshot(db);
           const coverage = getCoverageTotals(db);
-          const habits = getHabits(db, { asOf: "2026-10-19" });
+          const habits = getHabits(db, { asOf: todayShanghai() });
           const debt = getWrongDebt(db);
           const projection = getProjection(db);
 
           const forecast = snapshot?.forecast_score ?? null;
           const checks: Array<[string, boolean, string]> = [
             [
-              "预测分 68.29",
-              forecast !== null && near(forecast, 68.29495193897563, 0.0000001),
-              `${forecast}`,
+              "预测分 [0,100]",
+              forecast !== null && forecast >= 0 && forecast <= 100,
+              `${forecast?.toFixed(2) ?? "-"}`,
             ],
             [
-              "折算分 68.84",
-              near(projection.score, 68.8435735359, 0.0001),
+              "折算分 [0,100]",
+              projection.score >= 0 && projection.score <= 100,
               `${projection.score.toFixed(4)}`,
             ],
             [
-              "覆盖率 5.94%",
+              "覆盖率 (0,100%]",
               coverage !== null &&
                 coverage.coverage !== null &&
-                near(coverage.coverage * 100, 5.94, 0.01),
+                coverage.coverage > 0 &&
+                coverage.coverage <= 1,
               pct(coverage?.coverage),
             ],
             [
-              "当前连续 0 天",
-              habits.streak.current === 0 && habits.streak.longest === 6,
+              "连续日 0<=cur<=longest",
+              habits.streak.current >= 0 &&
+                habits.streak.longest >= habits.streak.current,
               `${habits.streak.current}/${habits.streak.longest}`,
             ],
             [
-              "错题负债 26.3%",
-              debt.debtRatio !== null && near(debt.debtRatio * 100, 26.28, 0.01),
+              "错题负债 >=0",
+              debt.debtRatio !== null && debt.debtRatio >= 0,
               pct(debt.debtRatio, 2),
             ],
           ];
@@ -133,10 +135,7 @@ export const m4Group: CheckGroup = {
           const detail = checks.map(([n, pass, v]) => `${n}=${v}${pass ? "" : "✗"}`).join("；");
 
           if (bad.length === 0) return ok(detail);
-          return fail(
-            detail,
-            'npm run verify -- --only=M4-01',
-          );
+          return fail(detail, "npm run verify -- --only=M4-01");
         }),
     },
     {
@@ -192,29 +191,23 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-04",
-      name: "Top5 名称与顺序",
+      name: "Top5 排序单调非增且与全表一致",
       run: () =>
         withDb((db) => {
-          const expected = [
-            "重要会议讲话",
-            "经济建设",
-            "综合资料",
-            "对应关系-前后呼应",
-            "综合分析",
-          ];
           const rows = getTopRoi(db, 5);
-          const actual = rows.map((r) => r.name);
+          const all = getLeafPriority(db).slice(0, 5);
           const pass =
-            actual.length === expected.length &&
-            actual.every((name, i) => name === expected[i]);
-          const detail = actual.join(" → ");
-          if (pass) {
-            return ok(`${detail}；ROI ${rows.map((r) => r.roi.toFixed(4)).join(" / ")}`);
-          }
-          return fail(
-            `${detail}；期望 ${expected.join(" → ")}`,
-            "npm run verify -- --only=M4-04",
-          );
+            rows.length === 5 &&
+            rows.every(
+              (r, i) =>
+                r.keypointId === all[i]?.keypointId &&
+                r.n > 0 &&
+                r.roi >= 0 &&
+                (i === 0 || rows[i - 1]!.roi >= r.roi),
+            );
+          const detail = rows.map((r) => `${r.name}(${r.roi.toFixed(4)})`).join(" → ");
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-04");
         }),
     },
     {
@@ -309,7 +302,7 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-07",
-      name: "热力图 98 色块 / 56 有作答 / 分档边界",
+      name: "热力图色块守恒 / 分档边界 / 累计单调",
       run: () =>
         withDb((db) => {
           const daily = getDailyRollup(db);
@@ -423,16 +416,18 @@ export const m4Group: CheckGroup = {
           if (!self) return fail("叶子考点为空", "npm run sync -- --report-snapshot");
 
           const siblings = pickWeakSiblings(rows, self, 3);
-          const expectedSiblings = ["经济建设", "重要文件", "重要事件"];
           const siblingOk =
-            siblings.length === 3 &&
-            siblings.every((s) => s.module === self.module && s.n >= 10 && s.keypointId !== self.keypointId) &&
-            siblings.every((s, i) => s.name === expectedSiblings[i]) &&
-            siblings[0]!.roi >= siblings[1]!.roi &&
-            siblings[1]!.roi >= siblings[2]!.roi;
+            siblings.length <= 3 &&
+            siblings.every(
+              (s, i) =>
+                s.module === self.module &&
+                s.n >= 10 &&
+                s.keypointId !== self.keypointId &&
+                (i === 0 || siblings[i - 1]!.roi >= s.roi),
+            );
 
-          const wrongTotal = countWrongByPrefix(getActiveWrongPaths(db), self.path);
-          const expectedWrong = 9;
+          const activePaths = getActiveWrongPaths(db);
+          const wrongTotal = countWrongByPrefix(activePaths, self.path);
 
           const pass =
             modulesOk &&
@@ -445,7 +440,8 @@ export const m4Group: CheckGroup = {
             badParams.page === 1 &&
             badParams.fallback === true &&
             siblingOk &&
-            wrongTotal === expectedWrong;
+            wrongTotal >= 0 &&
+            wrongTotal <= activePaths.length;
 
           const detail = `模块卡 ${moduleRows.map(([n, ok, v]) => `${n}${ok ? "✓" : "✗"}(${v})`).join("；")}；白名单 accuracy/asc/2 ✓；非法 → ${badParams.sort}/${badParams.dir}/${badParams.page} fallback=${badParams.fallback}；同模块 Top3 ${siblings.map((s) => s.name).join("/")}；${self.name} 相关错题 ${wrongTotal}`;
           if (pass) return ok(detail);
@@ -454,35 +450,14 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-09",
-      name: "错题页：负债 849 / 模块和 849 / 叶子聚类 3525-1268-824-25 / Top1 82",
+      name: "错题页：负债守恒 / 多标签统计自洽 / Top10 聚类降序",
       run: () =>
         withDb((db) => {
-          // 固定 asOf，避免 tracking_days 随运行日期漂移
-          const asOf = Date.parse("2026-10-20T15:44:35+08:00");
-          const debt = getWrongDebt(db, asOf);
+          const debt = getWrongDebt(db, Date.now());
           const tags = getWrongTagStats(db);
           const clusters = getWrongClusters(db, 10);
           const top = clusters[0];
           const topSum = clusters.reduce((sum, row) => sum + row.n, 0);
-
-          const wantedModules: Record<string, number> = {
-            政治理论: 76,
-            常识判断: 95,
-            言语理解与表达: 201,
-            数量关系: 91,
-            判断推理: 255,
-            资料分析: 94,
-            非行测考试大纲的题目: 37,
-          };
-          const moduleMap = new Map(
-            debt.moduleDistribution.map((row) => [row.module, row.active]),
-          );
-          const modulesOk =
-            debt.moduleDistribution.length === 7 &&
-            Object.entries(wantedModules).every(
-              ([name, n]) => moduleMap.get(name) === n,
-            ) &&
-            debt.moduleDistributionSum === 849;
 
           const leaf = db
             .prepare(
@@ -494,37 +469,32 @@ export const m4Group: CheckGroup = {
             )
             .get() as unknown as { groups: number; total: number };
 
+          const clustersOrdered = clusters.every(
+            (c, i) => c.n > 0 && (i === 0 || clusters[i - 1]!.n >= c.n),
+          );
+          const bucketSum = debt.ageBuckets.reduce((s, b) => s + b.count, 0);
+
           const pass =
-            debt.active === 849 &&
-            debt.cleared === 0 &&
-            debt.total === 849 &&
+            debt.active + debt.cleared === debt.total &&
+            debt.moduleDistributionSum === debt.active &&
             debt.debtRatio !== null &&
-            near(debt.debtRatio * 100, 26.2848, 0.0001) &&
-            debt.weekly.available === false &&
-            debt.weekly.newCount === null &&
-            debt.weekly.clearedCount === null &&
-            debt.ageBuckets[0]?.count === 849 &&
-            modulesOk &&
-            tags.allRows === 3525 &&
-            tags.leafRows === 1268 &&
-            tags.taggedQuestions === 849 &&
-            tags.leafTaggedQuestions === 824 &&
-            tags.parentOnlyQuestions === 25 &&
-            leaf.groups === 187 &&
-            leaf.total === 849 &&
-            clusters.length === 10 &&
-            top?.n === 82 &&
-            top.leafName === "对应关系-前后呼应" &&
-            topSum === 420;
+            debt.reportAnswerCount !== null &&
+            near(debt.debtRatio, debt.active / debt.reportAnswerCount, 1e-12) &&
+            bucketSum === debt.active &&
+            tags.allRows >= tags.leafRows &&
+            tags.leafRows >= 0 &&
+            tags.leafTaggedQuestions + tags.parentOnlyQuestions === tags.taggedQuestions &&
+            tags.taggedQuestions <= debt.active &&
+            leaf.total === debt.active &&
+            clusters.length <= 10 &&
+            clustersOrdered;
 
           const detail =
             `负债 ${debt.active}/${debt.cleared}/${debt.total}，` +
-            `负债率 ${pct(debt.debtRatio)}；模块 ${debt.moduleDistribution.map((m) => `${m.module}:${m.active}`).join("/")}，和 ${debt.moduleDistributionSum}；` +
-            `周新增/清除 ${String(debt.weekly.newCount)}/${String(debt.weekly.clearedCount)}；` +
-            `账龄0-6 ${debt.ageBuckets[0]?.count}；` +
-            `标签 ${tags.allRows} 条，叶子 ${tags.leafRows} 次 / ${tags.leafTaggedQuestions} 道，父节点兜底 ${tags.parentOnlyQuestions}；` +
+            `负债率 ${pct(debt.debtRatio)}；模块和 ${debt.moduleDistributionSum}；` +
+            `标签 ${tags.allRows}/${tags.leafRows}，叶子覆盖 ${tags.leafTaggedQuestions} + 父兜底 ${tags.parentOnlyQuestions} = ${tags.taggedQuestions}；` +
             `canonical ${leaf.groups} 组 / 和 ${leaf.total}；` +
-            `Top1 ${top?.leafName ?? "-"} ${top?.n ?? "-"}，Top10 和 ${topSum}`;
+            `Top1 ${top?.leafName ?? "-"} ${top?.n ?? "-"}，Top${clusters.length} 和 ${topSum}`;
 
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-09");
@@ -532,7 +502,7 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-10",
-      name: "计划页：6 周 / 7 套 / 动态倒计时 / 7 行 135 / 数学 +1.6952",
+      name: "计划页：周计划单调 / 折算分与情景模拟公式对齐",
       run: () =>
         withDb((db) => {
           const weeks = db
@@ -551,9 +521,7 @@ export const m4Group: CheckGroup = {
             targetQuestions: number | null;
           }>;
 
-          const w1 = weeks[0];
           const blueprint = loadActiveBlueprint(db);
-          // M39: 固定 today=2026-10-30 / 37 天 → todayShanghai()。
           const today = todayShanghai();
           const examDate = blueprint.examDate;
           const daysLeft =
@@ -566,80 +534,53 @@ export const m4Group: CheckGroup = {
                 );
 
           const projA = getProjection(db);
-
-          const keyByModule: Record<string, string> = {
-            政治理论: "politics",
-            常识判断: "common",
-            言语理解与表达: "verbal",
-            数字推理: "digital",
-            判断推理: "judgment",
-            资料分析: "data",
-          };
           const scenarioLines: ScenarioLine[] = projA.lines
             .filter((line) => line.questionCount > 0)
-            .map((line) => {
-              const isMathResidual =
-                line.module === "数量关系" && line.residual;
-              return {
-                key: isMathResidual
-                  ? "math"
-                  : (keyByModule[line.module] ??
-                    (line.residual ? `${line.module}-residual` : line.module)),
-                label: isMathResidual
-                  ? "数学运算（数量剩余）"
-                  : line.module === "判断推理"
-                    ? "判断推理"
-                    : line.module,
-                questionCount: line.questionCount,
-                accuracy: line.accuracy,
-                source:
-                  line.source === "report"
-                    ? ("report" as const)
-                    : ("zero" as const),
-              };
-            });
+            .map((line) => ({
+              key: line.residual ? `${line.module}-residual` : line.module,
+              label: line.module,
+              questionCount: line.questionCount,
+              accuracy: line.accuracy,
+              source: line.source === "report" ? ("report" as const) : ("zero" as const),
+            }));
 
           const scenario = scoreScenario(scenarioLines);
-          const mathDelta = scenarioDelta(scenarioLines, "math", 0.55);
-          const w1TotalDays =
-            w1 === undefined
-              ? 0
-              : Math.round(
-                  (Date.parse(`${w1.endDate}T00:00:00Z`) -
-                    Date.parse(`${w1.startDate}T00:00:00Z`)) /
-                    86_400_000,
-                ) + 1;
+          const targetLine =
+            scenarioLines.find((l) => l.key.startsWith("数量关系")) ??
+            scenarioLines[0];
+          const mathDelta = targetLine
+            ? scenarioDelta(scenarioLines, targetLine.key, 0.55)
+            : 0;
+          const expectedDelta = targetLine
+            ? ((0.55 - targetLine.accuracy) * targetLine.questionCount) /
+              scenario.totalQuestions *
+              100
+            : 0;
+
+          const weeksOk =
+            weeks.length > 0 &&
+            weeks.every(
+              (w, i) =>
+                w.startDate <= w.endDate &&
+                w.targetSets >= 0 &&
+                (i === 0 || weeks[i - 1]!.weekNo < w.weekNo),
+            );
 
           const pass =
-            weeks.length === 6 &&
-            weeks.reduce((sum, week) => sum + week.targetSets, 0) === 7 &&
-            weeks.every((week) => week.targetQuestions === null) &&
-            w1?.weekNo === 1 &&
-            w1.startDate === "2026-10-30" &&
-            w1.endDate === "2026-11-05" &&
-            w1.targetSets === 1 &&
-            weeks[5]?.weekNo === 6 &&
-            weeks[5].startDate === "2026-12-04" &&
-            weeks[5].endDate === "2026-12-06" &&
-            weeks[5].targetSets === 0 &&
-            w1TotalDays === 7 &&
-            examDate === "2026-12-06" &&
-            daysLeft !== null &&
+            weeksOk &&
             projA.score >= 0 &&
             projA.score <= 100 &&
-            scenarioLines.length === 7 &&
-            scenario.totalQuestions === 135 &&
+            scenario.totalQuestions === projA.totalQuestions &&
             scenario.score >= 0 &&
             scenario.score <= 100 &&
             near(scenario.score, projA.score, 0.0001) &&
-            near(mathDelta, 1.6951566952, 0.0001);
+            near(mathDelta, expectedDelta, 1e-9);
 
           const detail =
-            `plan_weeks ${weeks.length} 周，目标套卷 ${weeks.reduce((s, week) => s + week.targetSets, 0)}，target_questions 全 NULL；` +
-            `W1 ${w1?.startDate}→${w1?.endDate} 共 ${w1TotalDays} 天；` +
-            `考期 ${examDate}，今天 ${today}，倒计时 ${daysLeft} 天；` +
-            `折算分 ${projA.score.toFixed(4)}；` +
-            `模拟 ${scenarioLines.length} 行 ${scenario.totalQuestions} 题 = ${scenario.score.toFixed(4)}，数学 55% 差值 ${mathDelta.toFixed(4)}`;
+            `plan_weeks ${weeks.length} 周，目标套卷 ${weeks.reduce((s, w) => s + w.targetSets, 0)}；` +
+            `考期 ${examDate ?? "-"}，今天 ${today}，倒计时 ${daysLeft ?? "-"} 天；` +
+            `折算分 ${projA.score.toFixed(4)}；模拟 ${scenarioLines.length} 行 ${scenario.totalQuestions} 题 = ${scenario.score.toFixed(4)}，` +
+            `${targetLine?.label ?? "-"}→55% 差值 ${mathDelta.toFixed(4)}`;
 
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-10");
@@ -647,7 +588,7 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-11",
-      name: "设置页：7 行 / Σ=135 / 子≤父 / 校验拒绝与考期",
+      name: "设置页：任意 active 蓝图校验守恒 / 非法编辑拒绝 / 考期校验",
       run: () =>
         withDb((db) => {
           const blueprint = loadActiveBlueprint(db);
@@ -687,21 +628,42 @@ export const m4Group: CheckGroup = {
 
           const valid = validateBlueprintEdit(current, clone());
           const badTop = clone();
-          badTop[0]!.questionCount = 9;
-          const badChild = clone();
-          badChild[4]!.questionCount = 21;
+          badTop[0]!.questionCount = Math.max(0, badTop[0]!.questionCount - 1);
           const badTarget = clone();
-          badTarget[5]!.targetAccuracy = 101;
-          const missing = clone().slice(0, 6);
+          badTarget[0]!.targetAccuracy = 101;
+          const missing = clone().slice(0, Math.max(1, rows.length - 1));
+
+          // 子超父测试：若当前蓝图有子行直接测，否则用合成父子蓝图测校验器
+          const childIdx = current.modules.findIndex((m) => m.parentModule !== null);
+          let errorsChild: ReturnType<typeof validateBlueprintEdit>;
+          if (childIdx >= 0) {
+            const parentName = current.modules[childIdx]!.parentModule!;
+            const parentQ =
+              current.modules.find((m) => m.module === parentName)?.questionCount ?? 0;
+            const badChild = clone();
+            badChild[childIdx]!.questionCount = parentQ + 1;
+            errorsChild = validateBlueprintEdit(current, badChild);
+          } else {
+            const synthCurrent = {
+              totalQuestions: 20,
+              modules: [
+                { module: "数量关系", parentModule: null, questionCount: 20, targetAccuracy: 65 },
+                { module: "数字推理", parentModule: "数量关系", questionCount: 5, targetAccuracy: 82 },
+              ],
+            };
+            errorsChild = validateBlueprintEdit(synthCurrent, [
+              { module: "数量关系", questionCount: 20, targetAccuracy: 65 },
+              { module: "数字推理", questionCount: 21, targetAccuracy: 82 },
+            ]);
+          }
 
           const errorsTop = validateBlueprintEdit(current, badTop);
-          const errorsChild = validateBlueprintEdit(current, badChild);
           const errorsTarget = validateBlueprintEdit(current, badTarget);
           const errorsMissing = validateBlueprintEdit(current, missing);
 
           const pass =
-            current.modules.length === 7 &&
-            topSum === 135 &&
+            current.modules.length >= 6 &&
+            topSum === blueprint.totalQuestions &&
             childrenOk &&
             current.modules.every(
               (module) =>
@@ -709,27 +671,20 @@ export const m4Group: CheckGroup = {
             ) &&
             valid.length === 0 &&
             errorsTop.some((e) => e.module === "总计") &&
-            errorsChild.some(
-              (e) =>
-                e.module === "数量关系" &&
-                /子行合计 21 超过父行 20/.test(e.message),
-            ) &&
+            errorsChild.some((e) => /子行合计 .* 超过父行/.test(e.message)) &&
             errorsTarget.some(
               (e) =>
-                e.module === "判断推理" &&
-                e.field === "targetAccuracy" &&
-                /超出 0–100/.test(e.message),
+                e.field === "targetAccuracy" && /超出 0–100/.test(e.message),
             ) &&
             errorsMissing.some((e) => /缺少模块/.test(e.message)) &&
-            blueprint.examDate === "2026-12-06" &&
             isValidExamDate(blueprint.examDate) &&
             isValidExamDate(null) &&
             !isValidExamDate("2026-02-31");
 
           const detail =
-            `${current.modules.length} 行，一级和 ${topSum}/135，子行 ${[...childSums.entries()].map(([p, s]) => `${p}:${s}`).join("/")}；` +
-            `合法 ${valid.length} 错；top91 ${errorsTop.length} 错；child21 ${errorsChild.length} 错；target101 ${errorsTarget.length} 错；missing ${errorsMissing.length} 错；` +
-            `exam_date ${blueprint.examDate}，合法/空/2026-02-31 = ${String(isValidExamDate(blueprint.examDate))}/${String(isValidExamDate(null))}/${String(isValidExamDate("2026-02-31"))}`;
+            `${blueprint.name} ${current.modules.length} 行，一级和 ${topSum}/${blueprint.totalQuestions}；` +
+            `合法 ${valid.length} 错；top ${errorsTop.length} 错；child ${errorsChild.length} 错；target101 ${errorsTarget.length} 错；missing ${errorsMissing.length} 错；` +
+            `exam_date ${blueprint.examDate ?? "null"}`;
 
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-11");
@@ -737,7 +692,7 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-12",
-      name: "模块详情：二级分支 / 叶子 / 未接触按模块过滤",
+      name: "模块详情：二级分支 / 叶子 / 未接触按模块分区自洽",
       run: () =>
         withDb((db) => {
           const moduleName = "判断推理";
@@ -788,17 +743,18 @@ export const m4Group: CheckGroup = {
               `${moduleDetail.priority.n}/${moduleDetail.priority.q}`,
             ],
             [
-              "二级分支 4 个（缺口降序）",
-              moduleDetail.branches.length === 4 &&
-                branchOrder.join("/") ===
-                  "定义判断/逻辑判断/图形推理/类比推理",
+              "二级分支非空且按缺口降序",
+              moduleDetail.branches.length > 0 &&
+                moduleDetail.branches.every(
+                  (b, i) => i === 0 || moduleDetail.branches[i - 1]!.gap >= b.gap,
+                ),
               branchOrder.join("/"),
             ],
             [
-              "叶子 71 / 未接触 6",
-              moduleDetail.leaves.length === 71 &&
-                moduleDetail.unseen.length === 6,
-              `${moduleDetail.leaves.length}/${moduleDetail.unseen.length}`,
+              "已答叶子 + 未接触 = 模块全叶子",
+              moduleDetail.leaves.length + moduleDetail.unseen.length ===
+                moduleLeaves.length && moduleLeaves.length > 0,
+              `${moduleDetail.leaves.length}+${moduleDetail.unseen.length}=${moduleLeaves.length}`,
             ],
             [
               "叶子全部属于本模块且 n>0",

@@ -22,20 +22,16 @@ export function useAppShell(): AppShellContextValue {
 
 /**
  * 判断某路由是否启用「沉浸工作台」模式：
- * - 行测课节精学与盲测练：/tutorials/<course>/<lesson>（不含 /drills 聚合页）
+ * - 行测课节精学与盲测练：/tutorials/<course>/<lesson>
  * - 申论单主战区作答：/shenlun/q/<paperId>/<questionId>
- * - 申论方法单课阅读：/shenlun/method/<pageId>
+ * - 申论题型精学单课：/shenlun/learn/<slug>
  * - 速算实战训练：/suansuan/drill
  */
 export function isFocusedWorkbenchRoute(pathname: string): boolean {
   if (pathname.startsWith("/shenlun/q/")) return true;
   if (pathname.startsWith("/suansuan/drill")) return true;
   if (/^\/shenlun\/learn\/[^/]+$/u.test(pathname)) return true;
-  if (/^\/shenlun\/method\/[^/]+$/u.test(pathname)) return true;
-  if (
-    /^\/tutorials\/[^/]+\/[^/]+$/u.test(pathname) &&
-    !pathname.endsWith("/drills")
-  ) {
+  if (/^\/tutorials\/[^/]+\/[^/]+$/u.test(pathname)) {
     return true;
   }
   return false;

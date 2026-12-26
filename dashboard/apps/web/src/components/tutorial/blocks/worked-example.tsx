@@ -182,15 +182,22 @@ function CriteriaMatrixVisual({
 
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-xs">
+          <caption className="sr-only">
+            {visual.caption?.trim() || "选项判定矩阵"}
+          </caption>
           <thead>
             <tr className="border-b border-line text-left text-2xs text-subtle">
-              <th className="py-1.5 pr-2 font-medium">选项</th>
+              <th scope="col" className="py-1.5 pr-2 font-medium">选项</th>
               {visual.criteria.map((c, idx) => (
-                <th key={idx} className="px-2 py-1.5 text-center font-medium">
+                <th
+                  key={idx}
+                  scope="col"
+                  className="px-2 py-1.5 text-center font-medium"
+                >
                   {c}
                 </th>
               ))}
-              <th className="py-1.5 pl-2 font-medium">判定结论</th>
+              <th scope="col" className="py-1.5 pl-2 font-medium">判定结论</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">

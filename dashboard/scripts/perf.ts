@@ -3,8 +3,8 @@
  * T5.4 首屏性能基线。
  *
  * 用法：
- *   npm run perf -- --base=http://127.0.0.1:3112 --label=baseline
- *   npm run perf -- --base=http://127.0.0.1:3112 --label=final
+ *   npm run perf -- --base=http://127.0.0.1:3108 --label=baseline
+ *   npm run perf -- --base=http://127.0.0.1:3108 --label=final
  *
  * 只读：curl 取 TTFB，Chrome CDP 取 LCP / Script chunk；不写业务表。
  * 输出：docs/evidence/m5/t54/perf.json
@@ -19,6 +19,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import { DEFAULT_CDP_BASE, resolveChromeBinary } from "./cdp-common.ts";
 
 interface Args {
   base: string;
@@ -42,9 +43,6 @@ interface ScriptInfo {
 }
 
 const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t54");
-const CHROME =
-  process.env.CHROME_BIN ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 /** M39.3 首屏预算（常量，不引外部配置）。 */
 const PERF_BUDGET = {
@@ -57,7 +55,7 @@ const PERF_BUDGET = {
 const READER_PATH = "/tutorials/ziliaofenxi/ziliaofenxi-c1-p3";
 
 function parseArgs(argv: string[]): Args {
-  let base = "http://127.0.0.1:3112";
+  let base = DEFAULT_CDP_BASE;
   let label = "baseline";
   let runs = 5;
   let gate = true;
@@ -82,7 +80,7 @@ function parseArgs(argv: string[]): Args {
     else if (arg === "--no-gate") gate = false;
     else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run perf -- --base=http://127.0.0.1:3112 --label=baseline [--runs=5] [--gate|--no-gate]",
+        `用法：npm run perf -- --base=${DEFAULT_CDP_BASE} --label=baseline [--runs=5] [--gate|--no-gate]`,
       );
       process.exit(0);
     } else {
@@ -405,8 +403,9 @@ async function main(): Promise<void> {
   );
   rmSync(userDataDir, { recursive: true, force: true });
   mkdirSync(userDataDir, { recursive: true });
+  const chromeBin = resolveChromeBinary();
   const chrome = spawn(
-    CHROME,
+    chromeBin,
     [
       "--headless=new",
       "--disable-gpu",

@@ -307,7 +307,7 @@ export function ReviewCenterView({
           </div>
           <Link
             href="/shenlun/arsenal?mode=flashcard"
-            className="text-2xs font-semibold text-accent hover:underline"
+            className="tap-control inline-flex items-center text-2xs font-semibold text-accent hover:underline"
           >
             针对短板去规范词与压字默写 →
           </Link>
@@ -342,7 +342,7 @@ export function ReviewCenterView({
             </span>
             <Link
               href={practiceTypeHref("新闻短评", province)}
-              className="font-semibold text-mark hover:underline"
+              className="tap-control inline-flex items-center font-semibold text-mark hover:underline"
             >
               直达新闻短评真题 →
             </Link>
@@ -422,7 +422,7 @@ export function ReviewCenterView({
               type="button"
               onClick={() => setTab(item.id)}
               className={cn(
-                "tap-compact rounded-control px-3 py-1.5 text-xs font-medium transition-colors",
+                "rounded-control px-3 py-1.5 text-xs font-medium transition-colors",
                 tab === item.id
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",

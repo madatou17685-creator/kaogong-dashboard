@@ -1037,8 +1037,7 @@ export function SplitWorkspace({
   const backLabel =
     backHref === "/shenlun"
       ? "题型精学"
-      : backHref.startsWith("/shenlun/learn") ||
-          backHref.startsWith("/shenlun/course")
+      : backHref.startsWith("/shenlun/learn")
         ? "返回课节"
         : backHref.startsWith("/shenlun/review")
           ? "精修复盘"

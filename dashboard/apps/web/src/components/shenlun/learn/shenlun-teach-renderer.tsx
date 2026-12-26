@@ -250,11 +250,15 @@ function ReferenceBlockItem({ block }: { block: ShenlunReferenceBlock }) {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
+              <caption className="sr-only">
+                {block.title || block.caption || "申论方法对照表"}
+              </caption>
               <thead>
                 <tr className="border-b-2 border-line-strong bg-surface-2">
                   {block.columns.map((col, idx) => (
                     <th
                       key={idx}
+                      scope="col"
                       className="whitespace-nowrap px-3 py-2 font-bold text-ink"
                     >
                       {col}

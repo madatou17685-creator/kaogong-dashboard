@@ -1,0 +1,521 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, rmSync } from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import test, { after, before } from "node:test";
+import { openFileTestDb } from "../../../../../packages/db/src/testing.ts";
+import {
+  getNextCacheSpies,
+  installNextRouteTestHooks,
+  resetNextCacheSpies,
+} from "../../test-helpers/next-route-harness.ts";
+
+installNextRouteTestHooks();
+
+const TMP_DIR = path.join(
+  "/tmp",
+  `kaogong-api-int-${process.pid}-${Date.now()}`,
+);
+const FENBI_DB = path.join(TMP_DIR, "fenbi.db");
+const LEARNING_DB = path.join(TMP_DIR, "learning.db");
+const MISSING_FENBI_DB = path.join(TMP_DIR, "missing-fenbi.db");
+
+const SAVED_ENV = {
+  DB_PATH: process.env.DB_PATH,
+  KG_LEARNING_DB_PATH: process.env.KG_LEARNING_DB_PATH,
+  KG_ALLOWED_HOSTS: process.env.KG_ALLOWED_HOSTS,
+  NODE_ENV: process.env.NODE_ENV,
+};
+
+const BASE_ORIGIN = "http://127.0.0.1:3199";
+
+function sameOriginHeaders(extra?: Record<string, string>): Headers {
+  return new Headers({
+    host: "127.0.0.1:3199",
+    origin: BASE_ORIGIN,
+    "content-type": "application/json",
+    ...extra,
+  });
+}
+
+function makePost(
+  pathname: string,
+  body: unknown,
+  headers?: Headers,
+): Request {
+  return new Request(`${BASE_ORIGIN}${pathname}`, {
+    method: "POST",
+    headers: headers ?? sameOriginHeaders(),
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+}
+
+function makeGet(pathnameWithQuery: string): Request {
+  return new Request(`${BASE_ORIGIN}${pathnameWithQuery}`, {
+    method: "GET",
+    headers: { host: "127.0.0.1:3199" },
+  });
+}
+
+type LearningRouteMod = typeof import("./learning/route.ts");
+type ShenlunRouteMod = typeof import("./shenlun/route.ts");
+type PracticeQueueRouteMod = typeof import("./practice/queue/route.ts");
+type TutorialsSearchRouteMod = typeof import("./tutorials/search/route.ts");
+type SyncRouteMod = typeof import("./sync/route.ts");
+type SettingsActionsMod = typeof import("../(dashboard)/settings/actions.ts");
+
+let learningRoute: LearningRouteMod;
+let shenlunRoute: ShenlunRouteMod;
+let practiceQueueRoute: PracticeQueueRouteMod;
+let tutorialsSearchRoute: TutorialsSearchRouteMod;
+let syncRoute: SyncRouteMod;
+let settingsActions: SettingsActionsMod;
+
+before(async () => {
+  mkdirSync(TMP_DIR, { recursive: true });
+  const fenbi = openFileTestDb(FENBI_DB);
+  fenbi.close();
+
+  process.env.DB_PATH = FENBI_DB;
+  process.env.KG_LEARNING_DB_PATH = LEARNING_DB;
+  process.env.KG_ALLOWED_HOSTS = "127.0.0.1:3199,localhost:3199";
+
+  learningRoute = await import("./learning/route.ts");
+  shenlunRoute = await import("./shenlun/route.ts");
+  practiceQueueRoute = await import("./practice/queue/route.ts");
+  tutorialsSearchRoute = await import("./tutorials/search/route.ts");
+  syncRoute = await import("./sync/route.ts");
+  settingsActions = await import("../(dashboard)/settings/actions.ts");
+});
+
+after(() => {
+  for (const [key, val] of Object.entries(SAVED_ENV)) {
+    if (val === undefined) delete process.env[key];
+    else process.env[key] = val;
+  }
+  rmSync(TMP_DIR, { recursive: true, force: true });
+});
+
+// ---------------------------------------------------------------------------
+// 1. /api/practice/queue & /api/tutorials/search（只读 + 不触发建库）
+// ---------------------------------------------------------------------------
+
+test("GET /api/practice/queue: 非法 mode 返回 400；合法组卷返回 200 且不创建 learning.db", async () => {
+  const bad = await practiceQueueRoute.GET(
+    makeGet("/api/practice/queue?mode=bogus"),
+  );
+  assert.equal(bad.status, 400);
+  assert.equal(bad.headers.get("cache-control"), "no-store");
+
+  const ok = await practiceQueueRoute.GET(
+    makeGet(
+      "/api/practice/queue?mode=recognize&course=ziliaofenxi&size=4&seed=42",
+    ),
+  );
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get("cache-control"), "no-store");
+  const json = (await ok.json()) as {
+    mode: string;
+    courseKey: string;
+    poolTotal: number;
+    items: unknown[];
+  };
+  assert.equal(json.mode, "recognize");
+  assert.equal(json.courseKey, "ziliaofenxi");
+  assert.ok(json.poolTotal > 0);
+  assert.ok(json.items.length > 0 && json.items.length <= 4);
+  assert.equal(
+    existsSync(LEARNING_DB),
+    false,
+    "只读组卷不得触发创建空白 learning.db",
+  );
+});
+
+test("GET /api/tutorials/search: 空词返回空数组；单课与 scope=all 返回匹配结果", async () => {
+  const empty = await tutorialsSearchRoute.GET(
+    makeGet("/api/tutorials/search?q="),
+  );
+  assert.equal(empty.status, 200);
+  assert.deepEqual(((await empty.json()) as { results: unknown[] }).results, []);
+
+  const single = await tutorialsSearchRoute.GET(
+    makeGet("/api/tutorials/search?key=ziliaofenxi&q=%E5%9F%BA%E6%9C%9F"),
+  );
+  assert.equal(single.status, 200);
+  const singleJson = (await single.json()) as {
+    scope: string;
+    key: string;
+    results: unknown[];
+  };
+  assert.equal(singleJson.scope, "key");
+  assert.equal(singleJson.key, "ziliaofenxi");
+  assert.ok(singleJson.results.length > 0);
+
+  const globalRes = await tutorialsSearchRoute.GET(
+    makeGet(
+      "/api/tutorials/search?scope=all&q=%E5%A2%9E%E9%95%BF%E7%8E%87",
+    ),
+  );
+  assert.equal(globalRes.status, 200);
+  const globalJson = (await globalRes.json()) as {
+    scope: string;
+    key: string | null;
+    results: Array<{ tutorialKey?: string }>;
+  };
+  assert.equal(globalJson.scope, "all");
+  assert.equal(globalJson.key, null);
+  assert.ok(globalJson.results.length > 0);
+  assert.ok(typeof globalJson.results[0]?.tutorialKey === "string");
+});
+
+// ---------------------------------------------------------------------------
+// 2. /api/learning（同源校验 / 入参校验 / 写入持久化）
+// ---------------------------------------------------------------------------
+
+test("POST /api/learning: 跨源拒绝 403、畸形入参拒绝 400、合法写入持久化并可读回", async () => {
+  const crossOrigin = await learningRoute.POST(
+    makePost(
+      "/api/learning",
+      { action: "visit", courseKey: "ziliaofenxi", lessonId: "zl-c1-p1" },
+      new Headers({
+        host: "127.0.0.1:3199",
+        origin: "http://evil.example",
+        "content-type": "application/json",
+      }),
+    ),
+  );
+  assert.equal(crossOrigin.status, 403);
+
+  const missingAction = await learningRoute.POST(
+    makePost("/api/learning", { courseKey: "ziliaofenxi" }),
+  );
+  assert.equal(missingAction.status, 400);
+
+  const badDrill = await learningRoute.POST(
+    makePost("/api/learning", {
+      action: "drill-run",
+      id: "d-bad-1",
+      courseKey: "ziliaofenxi",
+      kind: "practice",
+      size: 5,
+      correct: 8,
+      durationMs: 1000,
+    }),
+  );
+  assert.equal(badDrill.status, 400);
+
+  const badFuture = await learningRoute.POST(
+    makePost("/api/learning", {
+      action: "answer",
+      courseKey: "ziliaofenxi",
+      questionId: "q-bad-ts",
+      choice: "A",
+      correct: true,
+      at: Date.UTC(2099, 0, 1),
+    }),
+  );
+  assert.equal(badFuture.status, 400);
+
+  // 合法写入：答题 + 笔记 + 速算状态
+  const ansRes = await learningRoute.POST(
+    makePost("/api/learning", {
+      action: "answer",
+      courseKey: "ziliaofenxi",
+      questionId: "int-q-1",
+      lessonId: "zl-c1-p1",
+      source: "lesson",
+      choice: "B",
+      correct: false,
+      durationMs: 18500,
+      errorTags: ["公式记错"],
+    }),
+  );
+  assert.equal(ansRes.status, 200);
+  const ansJson = (await ansRes.json()) as { ok: boolean };
+  assert.equal(ansJson.ok, true);
+
+  const noteRes = await learningRoute.POST(
+    makePost("/api/learning", {
+      action: "note",
+      courseKey: "ziliaofenxi",
+      targetId: "int-q-1",
+      lessonId: "zl-c1-p1",
+      text: "基期公式需看现期与增长率",
+    }),
+  );
+  assert.equal(noteRes.status, 200);
+
+  const ssRes = await learningRoute.POST(
+    makePost("/api/learning", {
+      action: "suansuan-state",
+      state: { version: 1, sessions: [{ id: "s1" }] },
+    }),
+  );
+  assert.equal(ssRes.status, 200);
+
+  // 读回校验
+  const missingKey = await learningRoute.GET(
+    makeGet("/api/learning?mode=snapshot"),
+  );
+  assert.equal(missingKey.status, 400);
+
+  const snapRes = await learningRoute.GET(
+    makeGet("/api/learning?mode=snapshot&courseKey=ziliaofenxi"),
+  );
+  assert.equal(snapRes.status, 200);
+  const snapJson = (await snapRes.json()) as {
+    snapshot: {
+      questions: Record<
+        string,
+        { currentChoice: string | null; currentCorrect: boolean | null }
+      >;
+      notes: Record<string, { noteText: string }>;
+    };
+  };
+  assert.equal(snapJson.snapshot.questions["int-q-1"]?.currentChoice, "B");
+  assert.equal(snapJson.snapshot.questions["int-q-1"]?.currentCorrect, false);
+  assert.equal(
+    snapJson.snapshot.notes["int-q-1"]?.noteText,
+    "基期公式需看现期与增长率",
+  );
+
+  const ssGet = await learningRoute.GET(
+    makeGet("/api/learning?mode=suansuan"),
+  );
+  assert.equal(ssGet.status, 200);
+  const ssJson = (await ssGet.json()) as {
+    state: { version?: number; sessions?: unknown[] } | null;
+  };
+  assert.equal(ssJson.state?.version, 1);
+  assert.equal(ssJson.state?.sessions?.length, 1);
+});
+
+// ---------------------------------------------------------------------------
+// 3. /api/shenlun（同源校验 / province 白名单 400 / 草稿持久化）
+// ---------------------------------------------------------------------------
+
+test("POST/GET /api/shenlun: 跨源 403、setPref(province) 非法值 400、草稿与偏好持久可读回", async () => {
+  const cross = await shenlunRoute.POST(
+    makePost(
+      "/api/shenlun",
+      { action: "setPref", key: "province", value: "jiangsu-a" },
+      new Headers({
+        host: "127.0.0.1:3199",
+        origin: "https://attacker.invalid",
+        "content-type": "application/json",
+      }),
+    ),
+  );
+  assert.equal(cross.status, 403);
+
+  const badPrefMissing = await shenlunRoute.POST(
+    makePost("/api/shenlun", { action: "setPref", key: "province" }),
+  );
+  assert.equal(badPrefMissing.status, 400);
+
+  const badPrefValue = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "setPref",
+      key: "province",
+      value: "unknown-province",
+    }),
+  );
+  assert.equal(badPrefValue.status, 400);
+
+  const badMode = await shenlunRoute.GET(makeGet("/api/shenlun?mode=bogus"));
+  assert.equal(badMode.status, 400);
+
+  const okPref = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "setPref",
+      key: "province",
+      value: "jiangsu-a",
+    }),
+  );
+  assert.equal(okPref.status, 200);
+
+  const okDraft = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "saveDraft",
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      answerText: "一、推动产业升级，完善配套服务。",
+      charCount: 16,
+      gridCells: 16,
+      elapsedSec: 120,
+    }),
+  );
+  assert.equal(okDraft.status, 200);
+
+  const wsRes = await shenlunRoute.GET(
+    makeGet(
+      "/api/shenlun?mode=workspace&questionKey=jiangsu-a-2026/q1&paperId=jiangsu-a-2026",
+    ),
+  );
+  assert.equal(wsRes.status, 200);
+  const wsJson = (await wsRes.json()) as {
+    draft: { answerText: string; elapsedSec: number } | null;
+  };
+  assert.equal(wsJson.draft?.answerText, "一、推动产业升级，完善配套服务。");
+  assert.equal(wsJson.draft?.elapsedSec, 120);
+
+  const overviewRes = await shenlunRoute.GET(
+    makeGet("/api/shenlun?mode=overview"),
+  );
+  assert.equal(overviewRes.status, 200);
+  const overviewJson = (await overviewRes.json()) as {
+    prefs?: { province?: string };
+  };
+  assert.equal(overviewJson.prefs?.province, "jiangsu-a");
+});
+
+// ---------------------------------------------------------------------------
+// 4. /api/sync（同源校验 / 429 互斥锁 / 503 生产错误脱敏）
+// ---------------------------------------------------------------------------
+
+test("POST /api/sync: 跨源 403、运行锁返回 429 + Retry-After、缺库返回 503 且生产态脱敏", async () => {
+  const cross = await syncRoute.POST(
+    makePost(
+      "/api/sync",
+      {},
+      new Headers({
+        host: "127.0.0.1:3199",
+        origin: "http://other.local",
+      }),
+    ),
+  );
+  assert.equal(cross.status, 403);
+  assert.deepEqual(await cross.json(), { ok: false, reason: "forbidden" });
+
+  // 在隔离 /tmp fenbi.db 插入一条进行中的非增量同步锁，触发 429 而不实际 spawn collector
+  const wdb = new DatabaseSync(FENBI_DB);
+  const now = Date.now();
+  wdb
+    .prepare(
+      `INSERT INTO sync_runs (mode, status, started_at, heartbeat_at, requests, failed)
+       VALUES ('history', 'running', ?, ?, 0, 0)`,
+    )
+    .run(now - 5_000, now - 1_000);
+  wdb.close();
+
+  const busy = await syncRoute.POST(makePost("/api/sync", {}));
+  assert.equal(busy.status, 429);
+  assert.ok(Number(busy.headers.get("retry-after")) >= 1);
+  const busyJson = (await busy.json()) as {
+    ok: boolean;
+    reason: string;
+    runningRunId?: number;
+  };
+  assert.equal(busyJson.ok, false);
+  assert.equal(busyJson.reason, "busy");
+  assert.ok(typeof busyJson.runningRunId === "number");
+
+  // 清除运行锁后测试缺失数据库时的 503 与生产态错误脱敏（不泄露路径）
+  const wdb2 = new DatabaseSync(FENBI_DB);
+  wdb2.exec("DELETE FROM sync_runs");
+  wdb2.close();
+
+  const env = process.env as Record<string, string | undefined>;
+  const prevNodeEnv = env.NODE_ENV;
+  const g = globalThis as { __kgResolvedPath?: string };
+  env.DB_PATH = MISSING_FENBI_DB;
+  delete g.__kgResolvedPath;
+  env.NODE_ENV = "production";
+  try {
+    const unavailable = await syncRoute.POST(makePost("/api/sync", {}));
+    assert.equal(unavailable.status, 503);
+    const body = (await unavailable.json()) as {
+      ok: boolean;
+      reason: string;
+      error: string;
+    };
+    assert.equal(body.ok, false);
+    assert.equal(body.reason, "db_unavailable");
+    assert.equal(body.error, "数据库不可用");
+    assert.ok(
+      !body.error.includes("/tmp/"),
+      "生产环境错误响应不得泄露内部文件路径",
+    );
+  } finally {
+    env.DB_PATH = FENBI_DB;
+    delete g.__kgResolvedPath;
+    if (prevNodeEnv === undefined) delete env.NODE_ENV;
+    else env.NODE_ENV = prevNodeEnv;
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 5. settings/actions.ts Server Actions（入参校验 / 持久化 / 缓存失效）
+// ---------------------------------------------------------------------------
+
+test("settings/actions: saveExamDateAction / saveBlueprintAction / applyExamPresetAction 端到端写隔离库", async () => {
+  const initialState = { status: "idle" as const };
+
+  // 1) 非法考期直接拦截，不触发 revalidate
+  resetNextCacheSpies();
+  const badDateForm = new FormData();
+  badDateForm.set("examDate", "2026-02-31");
+  const badDateRes = await settingsActions.saveExamDateAction(
+    initialState,
+    badDateForm,
+  );
+  assert.equal(badDateRes.status, "error");
+  assert.equal(getNextCacheSpies().revalidatedPaths.length, 0);
+
+  // 2) 合法考期经 collector/settings.ts 写入隔离 /tmp fenbi.db
+  resetNextCacheSpies();
+  const okDateForm = new FormData();
+  okDateForm.set("examDate", "2027-01-15");
+  const okDateRes = await settingsActions.saveExamDateAction(
+    initialState,
+    okDateForm,
+  );
+  assert.equal(okDateRes.status, "success");
+  assert.ok(getNextCacheSpies().updatedTags.includes("blueprint"));
+  assert.ok(getNextCacheSpies().revalidatedPaths.includes("/settings"));
+
+  // 3) 空蓝图表单拒绝
+  const emptyBpRes = await settingsActions.saveBlueprintAction(
+    initialState,
+    new FormData(),
+  );
+  assert.equal(emptyBpRes.status, "error");
+
+  // 4) 未知预设拒绝；合法预设 guangdong 写入 fenbi.db 并同步 learning.db 申论偏好
+  const badPresetForm = new FormData();
+  badPresetForm.set("presetId", "mars");
+  const badPresetRes = await settingsActions.applyExamPresetAction(
+    initialState,
+    badPresetForm,
+  );
+  assert.equal(badPresetRes.status, "error");
+
+  resetNextCacheSpies();
+  const okPresetForm = new FormData();
+  okPresetForm.set("presetId", "guangdong");
+  const okPresetRes = await settingsActions.applyExamPresetAction(
+    initialState,
+    okPresetForm,
+  );
+  assert.equal(okPresetRes.status, "success");
+  assert.ok(getNextCacheSpies().updatedTags.includes("blueprint"));
+
+  // 验证隔离库持久化状态
+  const rFenbi = new DatabaseSync(FENBI_DB, { readOnly: true });
+  const bp = rFenbi
+    .prepare(
+      "SELECT name, total_questions, exam_date FROM blueprints WHERE is_active = 1",
+    )
+    .get() as { name: string; total_questions: number; exam_date: string | null };
+  rFenbi.close();
+  assert.equal(bp.name, "广东省考");
+  assert.equal(bp.total_questions, 90);
+  assert.equal(bp.exam_date, "2027-01-15");
+
+  const rLearning = new DatabaseSync(LEARNING_DB, { readOnly: true });
+  const pref = rLearning
+    .prepare("SELECT value_json FROM shenlun_prefs WHERE key = 'province'")
+    .get() as { value_json: string } | undefined;
+  rLearning.close();
+  assert.equal(JSON.parse(pref?.value_json ?? "null"), "guangdong");
+});

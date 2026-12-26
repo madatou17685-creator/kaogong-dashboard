@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DatabaseSync } from "node:sqlite";
+import { openTestDb } from "../testing.ts";
 import {
   abandonedCutoff,
   computeGaps,
@@ -102,20 +102,14 @@ test("fillWeekdayDistribution: 0=周日，补 7 天、重复累加", () => {
 });
 
 test("getTimeOfDay/getWeekday: updated_time 按 Asia/Shanghai 归小时/星期", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(
-    `CREATE TABLE sessions (
-       exercise_id INTEGER PRIMARY KEY,
-       updated_time INTEGER
-     )`,
-  );
+  const db = openTestDb();
   const insert = db.prepare(
-    "INSERT INTO sessions (exercise_id, updated_time) VALUES (?, ?)",
+    "INSERT INTO sessions (exercise_id, name, updated_time) VALUES (?, ?, ?)",
   );
   // 2026-10-19 是周一；2026-10-18 是周日。
-  insert.run(1, Date.parse("2026-10-19T17:30:00+08:00"));
-  insert.run(2, Date.parse("2026-10-19T19:00:00+08:00"));
-  insert.run(3, Date.parse("2026-10-18T00:30:00+08:00"));
+  insert.run(1, "场次一", Date.parse("2026-10-19T17:30:00+08:00"));
+  insert.run(2, "场次二", Date.parse("2026-10-19T19:00:00+08:00"));
+  insert.run(3, "场次三", Date.parse("2026-10-18T00:30:00+08:00"));
 
   const hours = getTimeOfDay(db);
   assert.equal(hours.length, 24);
@@ -141,36 +135,17 @@ test("abandonedCutoff: asOf 上海日末往前 7 天，不是 UTC 零点", () =>
 });
 
 test("弃卷边界：cutoff±1、上海凌晨盲区不多算、status=1 不计", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE sessions (
-      exercise_id INTEGER PRIMARY KEY,
-      status INTEGER,
-      updated_time INTEGER
-    );
-    CREATE TABLE daily_rollup (
-      date TEXT PRIMARY KEY,
-      sessions INTEGER NOT NULL DEFAULT 0,
-      completed INTEGER NOT NULL DEFAULT 0,
-      answered INTEGER NOT NULL DEFAULT 0,
-      correct INTEGER NOT NULL DEFAULT 0,
-      minutes REAL NOT NULL DEFAULT 0,
-      by_module TEXT,
-      recomputed_at INTEGER NOT NULL DEFAULT 0,
-      seconds_known INTEGER NOT NULL DEFAULT 0,
-      timed_sessions INTEGER NOT NULL DEFAULT 0
-    );
-  `);
+  const db = openTestDb();
   const cutoff = abandonedCutoff("2026-10-19");
   const insert = db.prepare(
-    "INSERT INTO sessions (exercise_id, status, updated_time) VALUES (?, ?, ?)",
+    "INSERT INTO sessions (exercise_id, name, status, updated_time) VALUES (?, ?, ?, ?)",
   );
-  insert.run(1, 0, cutoff + 1); // 仍在 7 天内 → 不弃卷
-  insert.run(2, 0, cutoff - 1); // 超过 7 天 → 弃卷
+  insert.run(1, "进行中", 0, cutoff + 1); // 仍在 7 天内 → 不弃卷
+  insert.run(2, "弃卷", 0, cutoff - 1); // 超过 7 天 → 弃卷
   // 上海 10-13 04:00 落在 [新 cutoff, 旧 cutoff) 的 8 小时盲区：
   // 修复后不弃卷；旧实现会把它误算成弃卷（边界多算，不是漏算）。
-  insert.run(3, 0, Date.parse("2026-10-13T04:00:00+08:00"));
-  insert.run(4, 1, cutoff - 100 * 86_400_000); // 已完成，再老也不计入弃卷
+  insert.run(3, "上海凌晨", 0, Date.parse("2026-10-13T04:00:00+08:00"));
+  insert.run(4, "已完成", 1, cutoff - 100 * 86_400_000); // 已完成，再老也不计入弃卷
 
   const c = getHabits(db, { asOf: "2026-10-19" }).completion;
   assert.equal(c.total, 4);

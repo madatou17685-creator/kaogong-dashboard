@@ -43,14 +43,22 @@ export function PracticeModeTabs({
             className={cn(
               "riso-card-sm flex flex-col items-start justify-between p-3.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               active
-                ? "bg-riso-butter/45 text-ink"
+                ? "bg-riso-butter text-riso-ink"
                 : "bg-surface text-muted hover:bg-surface-2 hover:text-ink",
             )}
           >
             <div className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 text-sm font-medium",
+                  active ? "text-riso-ink" : "text-ink",
+                )}
+              >
                 <Icon
-                  className={cn("size-4", active ? "text-mark" : "text-accent")}
+                  className={cn(
+                    "size-4",
+                    active ? "text-riso-ink" : "text-accent",
+                  )}
                   aria-hidden
                 />
                 {opt.label}
@@ -61,7 +69,14 @@ export function PracticeModeTabs({
                 </span>
               ) : null}
             </div>
-            <p className="mt-1.5 text-xs leading-5 text-subtle">{opt.desc}</p>
+            <p
+              className={cn(
+                "mt-1.5 text-xs leading-5",
+                active ? "text-riso-ink" : "text-subtle",
+              )}
+            >
+              {opt.desc}
+            </p>
           </button>
         );
       })}

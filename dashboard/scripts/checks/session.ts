@@ -3,7 +3,7 @@
  *
  * 来源：sessions + session_chapters + session_keypoints（由 --reports 写入）
  */
-import { BASELINE, near, openReadOnlyDb, sqlCmd } from "./types.ts";
+import { openReadOnlyDb, sqlCmd } from "./types.ts";
 import type { CheckGroup } from "./types.ts";
 
 export const sessionGroup: CheckGroup = {
@@ -97,20 +97,27 @@ export const sessionGroup: CheckGroup = {
     },
     {
       id: "SES-04",
-      name: "真题套数（paper_id）",
+      name: "真题套数（paper_id 与已拉取真题一致）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
-          const n = (
-            db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE paper_id IS NOT NULL").get() as {
-              n: number;
-            }
-          ).n;
+          const r = db
+            .prepare(
+              `SELECT
+                 SUM(CASE WHEN paper_id IS NOT NULL THEN 1 ELSE 0 END) AS with_paper,
+                 SUM(CASE WHEN sheet_type IN (1, 2) AND status = 1 AND report_fetched_at IS NOT NULL THEN 1 ELSE 0 END) AS fetched_exams
+               FROM sessions`,
+            )
+            .get() as { with_paper: number | null; fetched_exams: number | null };
+          const withPaper = r.with_paper ?? 0;
+          const fetchedExams = r.fetched_exams ?? 0;
           return {
-            ok: n === BASELINE.examSessions,
-            detail: `实际 ${n} / 期望 ${BASELINE.examSessions}`,
-            repro: sqlCmd("SELECT COUNT(*) FROM sessions WHERE paper_id IS NOT NULL"),
+            ok: withPaper > 0 && withPaper === fetchedExams,
+            detail: `paper_id 非空 ${withPaper} / 已拉 report 真题 ${fetchedExams}`,
+            repro: sqlCmd(
+              "SELECT SUM(paper_id IS NOT NULL), SUM(sheet_type IN (1,2) AND status=1 AND report_fetched_at IS NOT NULL) FROM sessions",
+            ),
           };
         } finally {
           db.close();
@@ -272,42 +279,31 @@ export const sessionGroup: CheckGroup = {
     },
     {
       id: "SES-10",
-      name: "云南卷 3900638915",
+      name: "真题套卷字段范围不变量（score / correct / rank_pct / avg）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
-          const y = db
+          const r = db
             .prepare(
-              `SELECT score, correct_count, question_count, paper_rank_pct, paper_avg_score
-                 FROM sessions WHERE exercise_id = 3900638915`,
+              `SELECT
+                 COUNT(*) AS total,
+                 SUM(CASE WHEN question_count <= 0
+                            OR correct_count < 0 OR correct_count > question_count
+                            OR score < 0 OR score > full_mark
+                            OR (paper_rank_pct IS NOT NULL AND (paper_rank_pct < 0 OR paper_rank_pct > 100))
+                            OR (paper_avg_score IS NOT NULL AND (paper_avg_score < 0 OR paper_avg_score > full_mark))
+                          THEN 1 ELSE 0 END) AS invalid
+                 FROM sessions
+                WHERE paper_id IS NOT NULL AND report_fetched_at IS NOT NULL`,
             )
-            .get() as
-            | {
-                score: number;
-                correct_count: number;
-                question_count: number;
-                paper_rank_pct: number;
-                paper_avg_score: number;
-              }
-            | undefined;
-          if (!y) {
-            return {
-              ok: false,
-              detail: "该场不存在",
-              repro: sqlCmd("SELECT * FROM sessions WHERE exercise_id=3900638915"),
-            };
-          }
+            .get() as { total: number; invalid: number | null };
+          const invalid = r.invalid ?? 0;
           return {
-            ok:
-              near(y.score, 73.3, 0.01) &&
-              y.correct_count === 81 &&
-              y.question_count === 110 &&
-              near(y.paper_rank_pct, 77, 0.01) &&
-              near(y.paper_avg_score, 63.3, 0.01),
-            detail: `${y.score} / ${y.correct_count}/${y.question_count} / pct ${y.paper_rank_pct} / avg ${y.paper_avg_score}`,
+            ok: r.total > 0 && invalid === 0,
+            detail: `真题套卷 ${r.total} 套，越界异常 ${invalid} 套（精确单场口径由 FRZ-02 锁）`,
             repro: sqlCmd(
-              "SELECT score, correct_count, question_count, paper_rank_pct, paper_avg_score FROM sessions WHERE exercise_id=3900638915",
+              "SELECT exercise_id, score, full_mark, correct_count, question_count, paper_rank_pct, paper_avg_score FROM sessions WHERE paper_id IS NOT NULL AND report_fetched_at IS NOT NULL LIMIT 5",
             ),
           };
         } finally {

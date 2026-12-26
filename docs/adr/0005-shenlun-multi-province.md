@@ -1,7 +1,7 @@
 # 0005 · 申论多省题库与视图隔离
 
-> 日期：2026-11-12 ｜ 状态：已定 ｜ 影响：`/shenlun`、`/shenlun/bank`、`/shenlun/papers`、`/shenlun/q/...`、`/shenlun/essay*`、`/shenlun/template`
-> 关联：`docs/shenlun-zhejiang-plan.md`、`docs/shenlun-bank.md`、`docs/shenlun-module.md`、`docs/adr/0004-shenlun-paper-session.md`
+> 日期：2026-11-12 ｜ 状态：**Superseded**（已扩展为江/浙/粤三省 21 卷 61 题通用题型工作台与 `learning.db` v10；旧路由 `/shenlun/{bank,papers,essay,template}` 已于 2026-12-26 下线，详见 [`docs/architecture.md`](../architecture.md#6-申论工坊架构shenlun)）
+> 历史关联：`docs/archive/shenlun-zhejiang-plan.md`、`docs/archive/shenlun-bank.md`、`docs/archive/shenlun-module.md`、`docs/adr/0004-shenlun-paper-session.md`
 
 本文件记录 M30–M32 为什么把江苏单省题库扩成「一个题库 + province 维度」，以及哪些东西**没有**跟着扩。
 

@@ -2,7 +2,7 @@ import type { ShenlunMethodLesson } from "../types.ts";
 
 /**
  * 第三篇 · 大作文系统（10–13）
- * 统一申论 2.0 实战口径：去八股、扣材料、有论证深度，直连 /shenlun/essay
+ * 统一申论 2.0 实战口径：去八股、扣材料、有论证深度，直连 /shenlun/practice 大作文真题
  */
 export const PART3_ESSAY_LESSONS: readonly ShenlunMethodLesson[] = [
   {
@@ -121,7 +121,7 @@ export const PART3_ESSAY_LESSONS: readonly ShenlunMethodLesson[] = [
         focus: "并列句单主题多维度展开",
       },
     ],
-    essayStudioHref: "/shenlun/essay",
+    essayStudioHref: "/shenlun/practice?view=questions&type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C",
   },
   {
     slug: "11-essay-title-and-opening",
@@ -250,7 +250,7 @@ export const PART3_ESSAY_LESSONS: readonly ShenlunMethodLesson[] = [
         focus: "标题与开头末句总论点严格一致",
       },
     ],
-    essayStudioHref: "/shenlun/essay",
+    essayStudioHref: "/shenlun/practice?view=questions&type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C",
   },
   {
     slug: "12-essay-subpoints-and-argument",
@@ -357,7 +357,7 @@ export const PART3_ESSAY_LESSONS: readonly ShenlunMethodLesson[] = [
         focus: "浙江高分值大作文分论点拆解与扣材论证",
       },
     ],
-    essayStudioHref: "/shenlun/essay",
+    essayStudioHref: "/shenlun/practice?view=questions&type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C",
   },
   {
     slug: "13-essay-anatomy-and-drills",
@@ -595,6 +595,6 @@ export const PART3_ESSAY_LESSONS: readonly ShenlunMethodLesson[] = [
         focus: "文化类提纲拆解实战",
       },
     ],
-    essayStudioHref: "/shenlun/essay",
+    essayStudioHref: "/shenlun/practice?view=questions&type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C",
   },
 ];

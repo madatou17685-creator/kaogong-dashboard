@@ -365,6 +365,6 @@ export const PART4_EXAM_LESSONS: readonly ShenlunMethodLesson[] = [
         focus: "≤200 字县域农特产全链条做法提炼",
       },
     ],
-    essayStudioHref: "/shenlun/essay?province=guangdong-shishi",
+    essayStudioHref: "/shenlun/practice?view=questions&type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C&province=guangdong-shishi",
   },
 ];

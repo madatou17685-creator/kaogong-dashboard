@@ -1,257 +1,173 @@
 # 指标字典
 
-> 最后更新：2026-10-30 ｜ 当前考试：2026-12-06 江苏省考 A 类（快照 id=2）
-> 所有口径以 [`adr/0001-metrics.md`](adr/0001-metrics.md) 为准。本文只做「公式 / 来源 / 样本量 / 坑」的索引，
-> 不替代 ADR。ADR 原文已加 `#d1`…`#d31` 锚点（D11 编号跳过）。
+> 最后更新：2026-12-26 ｜ 适配 **4 套考情预设（国考 / 江苏 A / 浙江 A / 广东）** + `target_accuracy` 联动 + **7 门统一 IR 教程（193 讲 / 1,540 盲测题）** + FSRS-6 智能间隔复习。
+> 所有粉笔数据口径以 [`adr/0001-metrics.md`](adr/0001-metrics.md) 为准（含 `#d1`…`#d31` 锚点，D11 编号跳过）。本文为「公式 / 来源 / 口径边界 / 校验断言」索引；具体公式精确值由 `FRZ-01..13`（`dashboard/scripts/fixtures/frozen-seed.sql`）锁死，生产库 live 校验仅断言跨表一致性、单调性与范围不变量（不绑死历史快照数值）。
 
-## 0. 先分清四组数
+---
 
-| 组 | 当前值 | 分母 | 用在哪 |
+## 0. 先分清五组数据源（严禁混算）
+
+| 数据域 | 物理库与表 | 分母 / 语义 | 用在哪 |
 |---|---|---|---|
-| 报告口径 | 累计答题 **3,230** / 正确 **2,305** | 粉笔账号全部作答 | 预测分、覆盖率、错题负债 |
-| 大纲内 | 已答 **1,811** / 题库 **30,510** | 当前江苏A大纲考点树 | 覆盖率 5.94% |
-| 单场 sessions | 已答 **2,837** / 卷面 **4,109** | 151 场已完成（含 26 场真题） | 三个正确率、速度、套卷 |
-| 日汇总 | 已答 **2,837** / 正确 **1,985** | `daily_rollup` 按日聚合 | 趋势、习惯、周题量 |
+| **报告口径** | `fenbi.db` · `report_snapshots` | 粉笔账号全部历史作答（含大纲外） | 预测分、排名百分位、错题负债率分母 |
+| **大纲树口径** | `fenbi.db` · `keypoint_stats`（`depth=0`） | 当前考区 6 个一级模块题库量 | 覆盖率、模块掌握度、ROI、折算分 |
+| **单场 sessions** | `fenbi.db` · `sessions` / `answers` | 已完成单场记录（真题与智能练习分列） | 三个正确率、速度（中位数/P90）、有效套卷 |
+| **日汇总** | `fenbi.db` · `daily_rollup` | 按 `Asia/Shanghai` 归日聚合 | 趋势窗口、热力图、活跃日、连续日与双断档 |
+| **个人学习库** | `learning.db`（Schema v10） | 行测 7 门 IR、申论 5.0、速算本地记录 | 盲测过关率、FSRS-6 到期队列、Leech、申论复盘与速算汇总 |
 
-这四组**不是同一个分母**。3,230 ≠ 2,837 ≠ 1,811；任何跨组相加/替换都是错的。
+> 不同数据域的分母不可互换或相加（例如报告累计答题 ≠ 大纲内已答 ≠ 单场 `sessions.answer_count`）。
 
-## 1. 预测分（报告口径）
+---
 
-```
-预测分 = 粉笔 tikuReport.forecastScore
-```
+## 1. 四套考情预设与激活蓝图（`blueprints` / `blueprint_modules`）
 
-- 当前值：**68.29495193897563**（UI 显示 68.29，保留完整精度入库）。
-- 来源：`ke/api/v3/user/analysis` → `report_snapshots.forecast_score`。
-- 口径：**江苏省考（A类）**（quizId=31）；`quizId` 等参数被服务端忽略，不能切换。
-- 同快照：排名 206,420 / 739,815 = **27.9016%**（江苏A live 池）。
-- 坑：预测分不是江苏A折算分；折算分见 §4。不要用官方 trends 数组做时间序列。
-- 断言：RPT-02；ADR [D1](adr/0001-metrics.md#d1)（历史）、[D14](adr/0001-metrics.md#d14)、[D31](adr/0001-metrics.md#d31)。
+系统在 `packages/db/src/exam-presets-pure.ts` 内置 4 套考情预设，可在 `/settings` 一键切换（同步更新 `fenbi.db` 的唯一 `is_active = 1` 蓝图与 `learning.db` 的申论考区偏好）：
 
-## 2. 三个正确率（永不混算）
+| 预设 ID | 考情名称 | 总题量 | 时长 | 一级模块题量与默认 `target_accuracy` | 拆分子行 | 非本考区降权/过滤课程（`nonExamCourseKeys`） |
+|---|---|---:|---:|---|---|---|
+| `guokao` | 国家公务员（地市/执法） | 130 | 120m | 政治 20(70%) · 常识 15(65%) · 言语 30(82%) · 数量 10(70%) · 判断 35(78%) · 资料 20(88%) | 无 | `ketui`、`shutui` |
+| `jiangsu-a` | 江苏省考（A类） | 135 | 120m | 政治 15(65%) · 常识 5(65%) · 言语 30(82%) · 数量 20(65%) · 判断 45(75%) · 资料 20(88%) | 数字推理 5（归属数量，82%） | `ketui` |
+| `zhejiang-a` | 浙江省考（A类） | 120 | 120m | 政治 15(70%) · 常识 10(65%) · 言语 25(82%) · 数量 20(65%) · 判断 30(78%) · 资料 20(85%) | 数字推理 5（归属数量，80%） | `ketui` |
+| `guangdong` | 广东省考 | 90 | 90m | 政治 10(70%) · 常识 5(65%) · 言语 15(82%) · 数量 15(65%) · 判断 25(78%) · 资料 20(88%) | 数字推理 5（数量，82%）；科学推理 10（判断，78%） | 教程分组与刷题默认过滤非粤考区子题型 |
 
-| 指标 | 公式 | 整批 151 场 | 用途 |
-|---|---|---|---|
-| **作答正确率** | `correct_count / answer_count` | 1,985 / 2,837 = **70.0%** | 掌握度、与粉笔报告对齐 |
-| **卷面得分率** | `correct_count / question_count` | 1,985 / 4,109 = **48.3%** | **仅单场**拿分效率 |
-| **完成度** | `answer_count / question_count` | 2,837 / 4,109 = **69.0%** | 独立维度，不进正确率 |
+- **跨模块一致过滤**：`/overview`（Top ROI 与今日建议）、`/plan`（Top ROI）、`/tutorials`（核心/拓展分组）、`/tutorials/practice`（默认 `course=exam` 考区核心课与 `weakTargets`）以及 `/shenlun` 首页课表优先级均共用激活预设过滤函数，保证切预设后全站口径一致。
+- **断言**：`FRZ-10`、`M2-14`、`M2-17`、`M4-11`；ADR [D31](adr/0001-metrics.md#d31)。
 
-- 来源：`sessions`（单场）、`keypoint_stats`（报告树，有 `answer_count`）。
-- n：151 场已完成；`question_count` 合计 4,109，`answer_count` 合计 2,837。
-- 坑：
-  - 未作答在「作答正确率」里不出现，在「卷面得分率」里计 0，两者可差 20pt。
-  - 模块/考点掌握度用**作答正确率**（D26），不是 `correct/question_count`。
-  - `session_keypoints` 没有 `answer_count`，单场模块级只能算卷面得分率。
-  - 三个数禁止相加、平均、互相修正。
-- 断言：M2-07、M2-08、M4-01；ADR [D3](adr/0001-metrics.md#d3)、[D26](adr/0001-metrics.md#d26)。
+---
 
-## 3. 覆盖率
+## 2. 预测分与排名百分位（报告口径）
 
-```
-覆盖率 = 大纲内已答 / 大纲题库量 = 1,811 / 30,510 = 5.94%
-大纲外 = 报告累计答题 − 大纲内已答 = 3,230 − 1,811 = 1,419
+```text
+预测分       = report_snapshots.forecast_score          （0–100，保留原始浮点精度）
+排名百分位   = score_rank / total_users × 100%          （越小越靠前）
 ```
 
-- 来源：`report_snapshots` + `keypoint_stats`（depth=0 六模块）。
-- n：六个一级模块；当前 1,811 已答 / 30,510 题库。
-- 分模块：政治 2.07%（51/2,461）· 常识 3.29%（98/2,975）· 言语 6.97%（549/7,880）·
-  数量 2.42%（94/3,892）· 判断 7.89%（698/8,846）· 资料 7.20%（321/4,456）。
-- **live 题库**：当前与快照同为 30,510；RPT-09 只设 `>= 30,510` 下限，不追每日新增。
-  UI 分母固定 30,510，所以显示 **5.94%**。
-- 坑：父节点禁止 sum 子节点（报告树有交叉归类）；只有 depth=0 六模块可相加。
-- 断言：RPT-09、M2-07、M2-08、M2-09；ADR [D4](adr/0001-metrics.md#d4)、[D19](adr/0001-metrics.md#d19)。
+- **来源**：`ke/api/v3/user/analysis` → `report_snapshots`（append-only，查询取 `ORDER BY captured_at DESC, id DESC LIMIT 1`）。
+- **防坑**：预测分反映粉笔端当前绑定考区的整树模型，不等价于本地按激活预设自算的蓝图折算分；不用粉笔 `trends` 数组充当时间序列。
+- **断言**：`FRZ-12`、`RPT-02`、`RPT-07`、`SNP-02`..`SNP-04`；ADR [D1](adr/0001-metrics.md#d1)、[D14](adr/0001-metrics.md#d14)。
 
-## 4. 江苏省考 A 折算分（当前）
+---
 
-```
-折算分 = Σ(蓝图模块题量 × 模块正确率) / Σ(蓝图题量) × 100
-```
+## 3. 三个正确率（永不混算）
 
-- 蓝图：**135 题 / 120 分钟**（政治 15 · 常识 5 · 言语 30 · 数量 20 · 判断 45 · 资料 20）；
-  数字推理 5 从数量父行拆出，判断不再拆科学推理。
-- 当前：**68.8435735359**（页面 68.84）。
-- 7 行：政治 15 / 常识 5 / 言语 30 / **数量剩余 15** / 数字推理 5 / 判断 45 / 资料 20。
-  - 数字推理取报告树直接子节点：`n=16 / 87.50%`；
-  - 数学剩余用父减子：`(94×47.87% − 16×87.5%) / (94−16) = 31/78 = 39.7436%`；
-  - 判断 45 用报告模块正确率 76.93%。
-- 来源：`blueprints` / `blueprint_modules` + `keypoint_stats`；`sourceCounts.report=7`、`missing=[]`。
-- 坑：
-  - 禁止用「父正确率 × 剩余题量」代替减法，否则数推 87.5% 会被重复算进数学。
-  - 数字推理不是 0；江苏A 报告树有该子节点。
-  - 没有 A/B 方案、没有科学推理情景；旧广东口径仅作历史。
-- 断言：M2-15、M2-16、M2-17、M2-20、M4-10；ADR [D31](adr/0001-metrics.md#d31)。
+| 指标 | 公式 | 用途 |
+|---|---|---|
+| **作答正确率** | `correct_count / answer_count` | 掌握度、与粉笔报告对齐（D26） |
+| **卷面得分率** | `correct_count / question_count` | **仅单场**拿分效率（未答计 0） |
+| **完成度** | `answer_count / question_count` | 独立维度，用于判定有效套卷（≥ 0.9） |
 
-### 4.1 历史：广东 90 题折算分（2026-10-30 前）
+- **防坑**：`session_keypoints` 无 `answer_count`，单场模块级只算卷面得分率；三者严禁相加、平均或互相替代。
+- **断言**：`ANS-03`、`M2-06`、`M2-07`；ADR [D3](adr/0001-metrics.md#d3)、[D17](adr/0001-metrics.md#d17)、[D26](adr/0001-metrics.md#d26)。
 
-- 蓝图 90 题（政治 8 · 常识 7 · 言语 15 · 数量 15 · 判断 25 · 资料 20）。
-- A = **60.29879826705344**（数推/科推按 0）；B = **61.854353822609**（数推按单场 28%）；
-  B − A = **1.5555555555556**；数学 10 题 +55% 差值 +1.6066。
-- 该段只保留历史对照，不进入当前页面/断言；见 ADR [D2](adr/0001-metrics.md#d2)、[D29](adr/0001-metrics.md#d29)。
+---
 
-## 5. 错题负债与多标签
+## 4. 覆盖率与非分区树规则
 
-```
-错题负债率 = 活跃错题 / 最新报告累计答题 = 849 / 3,230 = 26.28%
+```text
+大纲内已答   = Σ keypoint_stats.answer_count   WHERE depth = 0
+大纲题库量   = Σ keypoint_stats.question_count WHERE depth = 0
+覆盖率       = 大纲内已答 / 大纲题库量
+大纲外答题   = max(0, report_snapshots.answer_count − 大纲内已答)
 ```
 
-- 来源：`wrong_questions`（`cleared_at IS NULL`）+ `report_snapshots.answer_count`。
-- n：活跃 849 / 总 849 / 已清除 0；模块 7 类之和 849。
-- 模块：判断 255 · 言语 201 · 常识 95 · 资料 94 · 数量 91 · 政治 76 · 非大纲 37。
-- 多标签：`wrong_question_tags` 共 **3,525** 条成员 / **849** 唯一题；
-  叶子 **1,268** 次覆盖 **824** 题；**25** 题只挂父节点；Top1=82、Top10 合计 420；
-  canonical `leaf_name` **187** 组、和 849。
-- 坑：
-  - 聚类 n **不可相加**当负债总数；负债只认 `wrong_questions` 去重 849。
-  - 账龄只能是「观测账龄」（首次同步 2026-10-19），不能叫错题实际账龄。
-  - 清除按自然日、连续 2 天未出现才清；空树一律视为失败，不写库。
-  - 分母用报告 3,230，不是 sessions.answer_count 2,837。
-- 断言：ERR-01、ERR-02、M2-31、M2-32、M4-09；ADR
-  [D8](adr/0001-metrics.md#d8)、[D15](adr/0001-metrics.md#d15)、
-  [D16](adr/0001-metrics.md#d16)、[D25](adr/0001-metrics.md#d25)、
-  [D28](adr/0001-metrics.md#d28)。
+- **防坑**：报告考点树存在交叉归类（部分父节点 `answer_count ≠ Σ 子节点`），**严禁把子节点相加代替父节点**；仅 `depth = 0` 六大一级模块允许相加。
+- **断言**：`FRZ-07`、`RPT-09`、`SNP-05`..`SNP-09`、`M2-07`..`M2-09`；ADR [D4](adr/0001-metrics.md#d4)、[D19](adr/0001-metrics.md#d19)。
 
-## 6. ROI / 优先级指数
+---
 
+## 5. 蓝图折算分与子行剩余反算（`projection.ts`）
+
+```text
+等权折算分       = Σ(行题量 × 行正确率) / Σ(蓝图总题量) × 100
+估算加权折算分   = Σ(行题量 × 估算单题分值 × 行正确率) / Σ(行题量 × 估算单题分值) × 100
+父行剩余正确率   = (parent.correct − Σ child.correct) / (parent.n − Σ child.n)
 ```
-prior   = 最近 n>=30 祖先的 correct_ratio/100，否则 0.60
-shrunk  = (correct_count + prior×20) / (answer_count + 20)
-gap     = max(0, target/100 − shrunk)
+
+- **规则**：
+  - 无子行的父模块直接使用报告树一级节点正确率（默认 `raw`，可选 `shrunk`）；
+  - 含子行（如江苏/浙江/广东的「数字推理」、广东的「科学推理」）时，子行直接取报告树同名直接子节点，父行扣除子行题量后的剩余部分用**父减子反算**，严禁用父模块总正确率直接乘剩余题量；
+  - 若报告树无该子专项或 `n = 0`，该行 `source = "zero"` 并记入 `missing`，不伪造非零成绩；
+  - 情景模拟差值 `scenarioDelta(lines, key, targetAcc)` 满足 `(targetAcc − line.accuracy) × line.q / totalQ × 100`。
+- **断言**：`FRZ-11`、`M2-15`..`M2-17`、`M2-20`、`M4-10`；ADR [D2](adr/0001-metrics.md#d2)、[D31](adr/0001-metrics.md#d31)。
+
+---
+
+## 6. 贝叶斯收缩、蓝图 `target_accuracy` 与 ROI 排序指数（`coverage.ts` / `priority.ts`）
+
+```text
+prior   = 最近 answer_count ≥ 30 祖先的 correct_ratio / 100，否则 DEFAULT_PRIOR = 0.60
+shrunk  = (correct_count + prior × 20) / (answer_count + 20)         （k = 20）
+target  = 激活蓝图对应子模块/一级模块 target_accuracy / 100（若 > 0），否则回退报告树 target_ratio / 100
+gap     = max(0, target − shrunk)
 share   = node.question_count / module.question_count
 unans   = max(0, node.question_count − node.answer_count)
-ROI     = gap × effective_q(module) × share / (1 + ln(1+unans))
+ROI     = gap × effective_q(module) × share / (1 + ln(1 + unans))
 ```
 
-- `effective_q`：政治 15 · 常识 5 · 言语 30 · 数量 **15** · 判断 **45** · 资料 20。
-- 来源：`keypoint_stats` + `blueprint_modules`；只取叶子、n>0。
-- 坑：
-  - ROI **只是排序指数**，不是提分预测；禁止跨模块相加或换算成分数。
-  - 数量用 effective_q 15（父 20 − 数推 5）；projection 才用完整 20。
-  - n<10 保留但打「样本不足」；n=0 单列「未接触」，不参与 Top10。
-- 断言：M2-10、M2-13、M2-19；ADR [D5](adr/0001-metrics.md#d5)、
-  [D20](adr/0001-metrics.md#d20)、[D21](adr/0001-metrics.md#d21)。
+- **`effective_q` 解析**：当某一级模块配置了蓝图子行且报告树**缺少**该子行直接节点时，扣除缺失子行题量；若报告树已存在该子行直接节点，保留父模块对应覆盖题量。
+- **达标截断与样本分栏**：当 `shrunk ≥ target` 时 `gap = 0` 且 `ROI = 0`；`n < 10` 的叶子打 `lowSample` 标记；`n = 0` 的叶子单列为「未接触」（`getUnseenKeypoints`），不参与 Top-N ROI。
+- **防坑**：ROI 仅作排序指数，不是提分预测，禁止跨模块相加。
+- **断言**：`FRZ-08`、`FRZ-09`、`FRZ-13`、`M2-10`..`M2-13`、`M2-19`、`M4-04`、`M4-08`、`M4-12`；ADR [D5](adr/0001-metrics.md#d5)、[D20](adr/0001-metrics.md#d20)、[D21](adr/0001-metrics.md#d21)。
 
-## 7. 速度
+---
 
-| 窗口 | 卷面 | 已答/正耗时 | 秒数 | 秒/卷面 | 秒/已答 |
-|---|---:|---:|---:|---:|---:|
-| last60 | 548 | 488 | 33,808 | **61.7** | **69.3** |
-| all125 | 1,224 | 983（sessions.answer_count） | 82,806 | — | **84.2** |
+## 7. 错题负债、观测账龄与多标签聚类（`errors.ts`）
 
-- 正耗时记录：all125 **948** 条 `time_sec > 0`；`82806 / 948 = 87.3` 秒/正耗时题。
-- 整体中位数/P90：**58 / 164**（948 条，线性插值）；last60 中位数/P90 **53 / 141.2**。
-- 来源：`answers.time_sec` + `session_keypoints`（模块级 time/question_count）。
-- 坑：
-  - 真题/模考 `time` 恒为 0，速度只统计智能练习（`sheet_type IN 3,151,253,3122`）。
-  - `recordsWithTimeField=988` ≠ `positiveTimeRecords=948`；分母必须写清。
-  - 模块级只给均值（`answers` 无 module/keypoint_id）；中位数/P90 只给整体与单场。
-  - 69.3 只属于 last60，不能拿去和 all125 的 84.2 比。
-- 断言：M2-21 ~ M2-25；ADR [D7](adr/0001-metrics.md#d7)、[D22](adr/0001-metrics.md#d22)。
-
-## 8. 活跃日、streak、断档
-
-- 活跃日三口径：**98 有记录 / 57 有完成 / 56 有作答**。
-- 「学习天数 59」是粉笔报告的 `exerciseDay`，**不是**活跃日 98。
-- streak：按 `answered > 0`，最长连续 **6 天**，当前连续 0（最近作答 2026-04-20）。
-- 断档：any-record **326 天**（2023-02-09→2024-01-01）；answered-day **400 天**（2024-10-15→2025-11-19）。
-- 来源：`daily_rollup` / `sessions.updated_time`，按 Asia/Shanghai 归日。
-- 坑：有记录 ≠ 有作答（打开卷子又退出）；两个断档不能互相替代。
-- 断言：M2-02、M2-26 ~ M2-28；ADR [D6](adr/0001-metrics.md#d6)、[D23](adr/0001-metrics.md#d23)。
-
-## 9. 套卷、完成率、有效套卷
-
-```
-完成率   = status=1 / 全部 = 151 / 375 = 40.3%
-未完成   = 224 / 375 = 59.7%
-弃卷     = status=0 且 updated_time 距 asOf > 7 天 = 223 / 375 = 59.5%
-有效套卷 = answer_count / question_count >= 0.9
+```text
+错题负债率 = active（cleared_at IS NULL） / 最新 report_snapshots.answer_count
 ```
 
-- 有效套卷 **15** 套：均值 **64.21**，总体标准差 **3.92**（÷15；样本口径 ≈4.06），min 57 / max 73.3。
-- 中断 11 套均值 14.20 仅参考，不参与 valid；all 统计算术均值不提供。
-- 来源：`sessions`；真题/模考单独成组（26 套已完成）。
-- 坑：`sessions.score/difficulty` 是可变状态，每次重拉 report 会覆盖；跨时间用快照（D18）。
-- 断言：M2-29、M2-34 ~ M2-38；ADR [D9](adr/0001-metrics.md#d9)、
-  [D18](adr/0001-metrics.md#d18)、[D24](adr/0001-metrics.md#d24)。
+- **生命周期**：连续 2 个自然日未出现在错题树才标记 `cleared_at`；空树由 `guardWrongTree` 阻断，不写库。
+- **观测账龄与周口径**：粉笔接口不提供错题真实产生时间，账龄以首次同步 `MIN(first_seen_at)` 为起点（`agingMode = "observed_since_tracking"`）；仅当 `trackingDays ≥ 7` 且 `wrong_questions` 成功观测 ≥ 2 次时才计算周新增/周清除，否则返回 `null`（不伪造 `0`）。
+- **多标签聚类**：`wrong_question_tags` 允许一题同时归属多个叶子，仅用于发现高频失分簇；负债总数只认 `wrong_questions` 按 `question_id` 去重计数，模块分布包含「非行测考试大纲的题目」且之和恒等于 `active`。
+- **断言**：`FRZ-05`、`ERR-01`..`ERR-04`、`M2-31`..`M2-33`、`M4-09`；ADR [D8](adr/0001-metrics.md#d8)、[D15](adr/0001-metrics.md#d15)、[D16](adr/0001-metrics.md#d16)、[D25](adr/0001-metrics.md#d25)、[D28](adr/0001-metrics.md#d28)。
 
-## 10. 计划（6 周 / 7 套）
+---
 
-- `plan_weeks`：**6 周**，目标套卷合计 **7**；`target_questions` 全 **NULL**，UI 显示「—」。
-- 周实际套卷：`status=1 AND sheet_type IN (1,2)`；周实际作答来自 `daily_rollup`（含专项），两者分列。
-- 考期：2026-12-06；距考期按 Asia/Shanghai 计算。
-- 坑：`target_questions` 是「计划未给」，不是 0；不要用估算值填充。
-- 断言：M4-10；ADR [D31](adr/0001-metrics.md#d31)（计划原口径见 [D29](adr/0001-metrics.md#d29) 历史）。
+## 8. 速度、习惯、双断档与有效套卷
 
-## 11. 快照、新鲜度与「实时」
+### 8.1 速度（`speed.ts`）
+- **过滤**：真题/模考（`sheet_type IN (1, 2)`）逐题 `time_sec` 恒 0（D7）；速度统计仅采智能练习（`sheet_type IN (3, 151, 253, 3122)`），分 `last60` 与 `all` 两窗口。
+- **分位算法**：中位数与 P90 仅对 `time_sec > 0` 记录按**线性插值**计算（`idx = (n − 1) × p`，非 nearest-rank）。模块级仅提供均值（秒/卷面题），不提供中位数/P90。
+- **断言**：`FRZ-03`、`ANS-05`..`ANS-12`、`M2-21`..`M2-25`；ADR [D7](adr/0001-metrics.md#d7)、[D22](adr/0001-metrics.md#d22)。
 
-| 字段 | 含义 | 当前 |
-|---|---|---|
-| `sync_runs.finished_at` | 本地采集完成时间 | 最后成功 2026-10-30 21:09:11 |
-| `dataAsOf` | 最后一次成功的数据写入（排除 rollup） | 同上 |
-| `report_snapshots.captured_at` | 报告快照抓取时间 | 2026-10-30 21:04:15（id=2） |
-| `daily_rollup.recomputed_at` | 汇总重算时间 | 不用于新鲜度 |
+### 8.2 习惯、连续日与双断档（`habits.ts`）
+- **归日时区**：全部按 `Asia/Shanghai`（UTC+8 固定偏移）。
+- **活跃日三口径**：`any（有记录） ≥ completed（有完成） ≥ answered（有作答）`；连续日（`streak`）严格基于 `answered > 0`。
+- **双断档并存**：`anyRecord` 断档与 `answeredDay` 断档同时保留，满足 `answeredGap ≥ anyRecordGap`。
+- **弃卷边界**：`status = 0` 且 `updated_time < endOfDayShanghai(asOf) − 7d`。
+- **断言**：`FRZ-01`、`FRZ-04`、`FRZ-06`、`M2-01`..`M2-05`、`M2-26`..`M2-30`、`M4-02`、`M4-03`、`M4-06`、`M4-07`；ADR [D6](adr/0001-metrics.md#d6)、[D9](adr/0001-metrics.md#d9)、[D23](adr/0001-metrics.md#d23)。
 
-- `dataAsOf` 回退：`sync_runs` → `report_snapshots` → `null`；`failed/partial/auth_error` 不算成功。
-- 采集节奏：collector `--watch` 300s；页面轮询 60s；手动刷新有 60s 防抖。
-- 禁止使用「实时」字样，除非距上次同步 <2 分钟。
-- 断言：M4-02；ADR [D10](adr/0001-metrics.md#d10)、[D14](adr/0001-metrics.md#d14)、
-  [D27](adr/0001-metrics.md#d27)。
+### 8.3 有效套卷与总体标准差（`sessions.ts`）
+- **有效判定**：`answer_count / question_count ≥ 0.9`（与分数解耦，防止循环剔除低分卷）。
+- **统计分组**：`valid` 提供均值、**总体标准差**（`sqrt(Σ(x−μ)² / n)`，除以 `n` 而非 `n−1`）、最小/最大与 `paper_rank_pct` 均值；`partial` 仅作参考且 `stdDev = null`；`all` 禁止算术均值（`stats = null`）。
+- **断言**：`FRZ-02`、`HIS-01`..`HIS-08`、`SES-01`..`SES-11`、`M2-34`..`M2-38`；ADR [D18](adr/0001-metrics.md#d18)、[D24](adr/0001-metrics.md#d24)。
 
-## 12. 两阶段写入与设置写路径
+---
 
-- `answers` 两阶段：`--reports` UPSERT 对错（`report.answers`）；`--details` 只 UPDATE
-  耗时/选项（`detail.userAnswers`）。阶段 2 绝不 INSERT/DELETE。
-- 真题永不拉 detail；`question_index` 只从 detail 取。
-- 设置：Server Action 只转发；collector settings writer 重新校验后单事务写库。
-- 断言：M5-02、M4-11；ADR [D13](adr/0001-metrics.md#d13)、[D30](adr/0001-metrics.md#d30)。
+## 9. 7 门统一 IR 教程、FSRS-6 与速算/申论学习口径（`learning.db` v10）
 
-## 13. ADR 索引（D1–D31）
+### 9.1 行测 7 门统一 IR 课程基线
+| `courseKey` | 课程名称 | 所属模块 | 课节数 | 教学块 | 盲测题池 |
+|---|---|---|---:|---:|---:|
+| `ziliaofenxi` | 资料分析（花生十三） | 资料分析 | 30 | 416 | 252 |
+| `yanyu` | 张弓言语十二箭 | 言语理解与表达 | 29 | 405 | 152 |
+| `panduan` | 判断推理（程意＋薛睿＋聂佳） | 判断推理 | 38 | 415 | 428 |
+| `tuxing` | 图形推理 · 命题思维（刘义恒） | 判断推理 | 36 | 417 | 119 |
+| `shuliang` | 数量关系（王炎＋小P） | 数量关系 | 32 | 340 | 425 |
+| `ketui` | 科学推理 · 广东省考突破 | 判断推理 | 14 | 140 | 75 |
+| `shutui` | 数字推理 · 广东省考突破 | 数量关系 | 14 | 136 | 89 |
+| **合计** | **7 门统一 IR 课程** | — | **193** | **2,269** | **1,540** |
 
-| ADR | 主题 | 本文位置 |
-|---|---|---|
-| [D1](adr/0001-metrics.md#d1) | 报告口径固定国考-行政执法（历史） | §1 |
-| [D2](adr/0001-metrics.md#d2) | 广东折算分自算（历史） | §4.1 |
-| [D3](adr/0001-metrics.md#d3) | 三个正确率永不混算 | §2 |
-| [D4](adr/0001-metrics.md#d4) | 累计答题 ≠ 大纲覆盖 | §0/§3 |
-| [D5](adr/0001-metrics.md#d5) | 小样本收缩 | §6 |
-| [D6](adr/0001-metrics.md#d6) | 时区与归日 | §8 |
-| [D7](adr/0001-metrics.md#d7) | 真题无耗时 | §7 |
-| [D8](adr/0001-metrics.md#d8) | 错题按 questionId 去重 | §5 |
-| [D9](adr/0001-metrics.md#d9) | 完成率与弃卷 | §9 |
-| [D10](adr/0001-metrics.md#d10) | 「实时」的定义 | §11 |
-| D11 | 编号跳过（ADR 无此条） | — |
-| [D12](adr/0001-metrics.md#d12) | 迁移不就地修改 | §14 |
-| [D13](adr/0001-metrics.md#d13) | answers 两阶段写入 | §12 |
-| [D14](adr/0001-metrics.md#d14) | 快照不存预测分趋势 | §1/§11 |
-| [D15](adr/0001-metrics.md#d15) | 错题清除按自然日 | §5 |
-| [D16](adr/0001-metrics.md#d16) | 错题模块只认 depth=0 | §5 |
-| [D17](adr/0001-metrics.md#d17) | correct_count 反算 | §2 |
-| [D18](adr/0001-metrics.md#d18) | sessions 是可变状态 | §9 |
-| [D19](adr/0001-metrics.md#d19) | 报告树禁止 sum 子节点 | §3 |
-| [D20](adr/0001-metrics.md#d20) | 收缩先验 n>=30 | §6 |
-| [D21](adr/0001-metrics.md#d21) | ROI 与 effective_q | §6 |
-| [D22](adr/0001-metrics.md#d22) | 速度分母与窗口 | §7 |
-| [D23](adr/0001-metrics.md#d23) | 习惯指标 | §8 |
-| [D24](adr/0001-metrics.md#d24) | 有效套卷与标准差 | §9 |
-| [D25](adr/0001-metrics.md#d25) | 错题负债/账龄 | §5 |
-| [D26](adr/0001-metrics.md#d26) | 掌握度=作答正确率 | §2 |
-| [D27](adr/0001-metrics.md#d27) | dataAsOf 不含 rollup | §11 |
-| [D28](adr/0001-metrics.md#d28) | 错题多标签聚类 | §5 |
-| [D29](adr/0001-metrics.md#d29) | 折算分 8 行/计划 NULL（历史） | §4.1/§10 |
-| [D30](adr/0001-metrics.md#d30) | 设置写路径 | §12 |
-| [D31](adr/0001-metrics.md#d31) | 江苏A 135/120 · 6 周 7 套 · 68.8436 | §0–§6/§10 |
+- **防剧透与首答过关口径**：全部 7 门课均纳入编译期母题去重（`DEDUPE_WORKED_EXAMPLE_COURSES`）与正课反剧透门禁（`IR-12B..G`）；课节 `mastered` 判定绑定独立首答表现，禁止查看答案后原地重做刷出虚假过关。
+- **FSRS-6 智能间隔复习（`packages/db/src/fsrs.ts`）**：答错按 `Again` 入队并 `lapses + 1`；答对但超速或带存疑错因标签自动降档 `Hard`；`lapses ≥ 3` 触发 Leech 顽固错题预警；间隔受激活蓝图考期倒计时钳制（上限 90 天）；按期连对 4 次且稳定度 ≥ 14 天毕业出队。
+- **速算判分与汇总**：加减/比较精确判分，乘/除/假设分配 A 与 X 采用 ±1% 相对容差（详见 [`adr/0008-suansuan-tolerance.md`](adr/0008-suansuan-tolerance.md)）；无限练与常规练同步入库 `suansuan_runs` / `suansuan_state` 并由 `/suansuan` 首页服务端汇总消费。
+- **申论工坊**：3 省 21 卷 61 题（16 套完整卷 + 5 套部分卷）、447 条原文采分依据、44/44 小题句级模型、17 篇大作文拆题、176 张零重叠素材武器卡（FSRS-6 闪卡上限 60 天）；不向行测粉笔报告树伪造节点。
 
-## 14. 其他硬规则
+---
 
-- 迁移文件一旦应用不再修改；schema 变更新建 `000N_*.sql`（D12）。
-- 报告树 `correct_count` 由 `round(answerCount × correctRatio / 100)` 反算，不是接口原值（D17）。
-- 小样本（n<10）只加灰标，不剔除；n=0 单列「未接触」。
-- 所有「来源 + n」必须能在页面或 tooltip 追溯；任务书验收数字不得为了对齐而改断言。
+## 10. 新鲜度、`dataAsOf` 与写路径边界
 
-## 15. 验收
-
-```bash
-npm run verify   # 223/223；RPT 需要网络 + 有效 cookie
-npm test         # 186/186
-```
-
-教程基线（论证逻辑 manifest）：**78/78 页 / 835 块 / 356 题 / 200 原稿 / 12+12 互动 / 0 unknown / 0 missing**。
+- **`dataAsOf`**：取最后一次成功的数据写入 `sync_runs.finished_at`（排除 `rollup`、`failed`、`partial`、`auth_error`、`locked`），无记录时回退 `report_snapshots.captured_at`；`daily_rollup.recomputed_at` 不代表数据新鲜度（ADR [D27](adr/0001-metrics.md#d27)）。
+- **两阶段与单写进程**：`fenbi.db` 仅 `apps/collector` 可写（`answers` 经 `--reports` 与 `--details` 两阶段写入，D13；设置页经 Server Action 转发给 `collector/src/settings.ts`，D30）；`learning.db` 由 `apps/web` 经同源校验 API 读写。
+- **ADR 总表**：[`0001-metrics.md`](adr/0001-metrics.md)（D1–D31） · [`0002-ink-canvas.md`](adr/0002-ink-canvas.md) · [`0003-suansuan-web-rubric.md`](adr/0003-suansuan-web-rubric.md) · [`0004`–`0007`](adr/)（历史申论早期决策，已标 `Superseded`） · [`0008-suansuan-tolerance.md`](adr/0008-suansuan-tolerance.md)。

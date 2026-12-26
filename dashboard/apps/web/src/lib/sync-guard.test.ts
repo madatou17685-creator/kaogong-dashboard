@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DatabaseSync } from "node:sqlite";
+import { openTestDb } from "../../../../packages/db/src/testing.ts";
 import {
   SYNC_DEBOUNCE_MS,
   SYNC_STALE_RUN_MS,
@@ -143,16 +143,7 @@ test("guard: heartbeat 也过期 → 不 busy", () => {
 });
 
 test("guard: DB 查询用 COALESCE(heartbeat_at, started_at) 判 running", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE sync_runs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      mode TEXT NOT NULL,
-      status TEXT NOT NULL,
-      started_at INTEGER NOT NULL,
-      heartbeat_at INTEGER
-    )
-  `);
+  const db = openTestDb();
 
   try {
     db.prepare(
@@ -194,16 +185,7 @@ test("guard: 60 秒前 completed → 放行", () => {
 });
 
 test("guard: 非增量模式 running（history/wrong_questions/settings）也必须拦锁", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE sync_runs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      mode TEXT NOT NULL,
-      status TEXT NOT NULL,
-      started_at INTEGER NOT NULL,
-      heartbeat_at INTEGER
-    )
-  `);
+  const db = openTestDb();
 
   try {
     db.prepare(
@@ -226,16 +208,7 @@ test("guard: 非增量模式 running（history/wrong_questions/settings）也必
 });
 
 test("guard: locked / auth_error 不误占 60s 冷却窗口", () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE sync_runs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      mode TEXT NOT NULL,
-      status TEXT NOT NULL,
-      started_at INTEGER NOT NULL,
-      heartbeat_at INTEGER
-    )
-  `);
+  const db = openTestDb();
 
   try {
     db.prepare(
