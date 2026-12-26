@@ -183,6 +183,11 @@ export function QbankSetWorkbench({
   const [mockPaused, setMockPaused] = useState(false);
   const [mockScratchpadOpen, setMockScratchpadOpen] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const [confirmLeaveMockOpen, setConfirmLeaveMockOpen] = useState(false);
+  const [abandoningMock, setAbandoningMock] = useState(false);
+  const [needsRevealedRefresh, setNeedsRevealedRefresh] = useState(
+    Boolean(initialData.activeMockSession),
+  );
   const [submittingMock, setSubmittingMock] = useState(false);
   const [reportSession, setReportSession] = useState<QbankSessionRecord | null>(
     null,
@@ -291,6 +296,7 @@ export function QbankSetWorkbench({
       // 重刷模考时清空客户端揭晓缓存，保证严密防剧透
       if (forceNew) {
         setRevealedMap({});
+        setNeedsRevealedRefresh(true);
       }
       setSessions((prev) => [
         sess,
@@ -327,6 +333,7 @@ export function QbankSetWorkbench({
       >;
       const nextSnap = res.snapshot as CourseLearningSnapshot;
       setRevealedMap(revealed);
+      setNeedsRevealedRefresh(false);
       setSnapshot(nextSnap);
       setActiveSession(null);
       setReportSession(completed);
@@ -340,6 +347,82 @@ export function QbankSetWorkbench({
       setActionError(error instanceof Error ? error.message : "交卷失败");
     } finally {
       setSubmittingMock(false);
+    }
+  };
+
+  const refreshMaterialRevealed = useCallback(async () => {
+    try {
+      const res = await fetch(
+        `/api/qbank?mode=set&bankKey=${encodeURIComponent(bankKey)}&setNo=${set.setNo}`,
+        { cache: "no-store" },
+      );
+      if (!res.ok) return;
+      const payload = (await res.json()) as QbankSetPageData;
+      setRevealedMap(payload.revealedByQuestionId);
+      setSnapshot(payload.snapshot);
+      setNeedsRevealedRefresh(false);
+    } catch {
+      // 刷新失败时保留当前视图，不阻塞切换
+    }
+  }, [bankKey, set.setNo]);
+
+  const handleRequestMaterialMode = useCallback(() => {
+    if (
+      mockStage === "running" &&
+      activeSession &&
+      activeSession.status === "in_progress"
+    ) {
+      setConfirmLeaveMockOpen(true);
+      return;
+    }
+    setMode("material");
+    const hasSubmittedWithoutRevealed =
+      Object.keys(revealedMap).length === 0 &&
+      flatEntries.some((entry) => {
+        const st = snapshot.questions[entry.question.id];
+        return st?.currentChoice !== null && st?.currentChoice !== undefined;
+      });
+    if (needsRevealedRefresh || hasSubmittedWithoutRevealed) {
+      void refreshMaterialRevealed();
+    }
+  }, [
+    activeSession,
+    flatEntries,
+    mockStage,
+    needsRevealedRefresh,
+    refreshMaterialRevealed,
+    revealedMap,
+    snapshot.questions,
+  ]);
+
+  const handleAbandonMockAndSwitchToMaterial = async () => {
+    if (!activeSession || abandoningMock) return;
+    setAbandoningMock(true);
+    setActionError(null);
+    try {
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+      }
+      const res = await postQbank({
+        action: "abandon-session",
+        sessionId: activeSession.id,
+      });
+      const abandoned = res.session as QbankSessionRecord;
+      setSessions((prev) => [
+        abandoned,
+        ...prev.filter((item) => item.id !== abandoned.id),
+      ]);
+      setActiveSession(null);
+      setMockStage("setup");
+      setConfirmLeaveMockOpen(false);
+      await refreshMaterialRevealed();
+      setMode("material");
+    } catch (error) {
+      setActionError(
+        error instanceof Error ? error.message : "放弃模考会话失败",
+      );
+    } finally {
+      setAbandoningMock(false);
     }
   };
 
@@ -693,7 +776,7 @@ export function QbankSetWorkbench({
                 type="button"
                 role="tab"
                 aria-selected={mode === "material"}
-                onClick={() => setMode("material")}
+                onClick={handleRequestMaterialMode}
                 className={cn(
                   "tap-compact rounded-full px-3 py-1 text-xs font-semibold transition-colors",
                   mode === "material"
@@ -913,7 +996,7 @@ export function QbankSetWorkbench({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMode("material")}
+                  onClick={handleRequestMaterialMode}
                   className="riso-pill tap-control inline-flex min-h-11 items-center gap-2 bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2"
                 >
                   <Layers className="size-4" aria-hidden />
@@ -959,17 +1042,37 @@ export function QbankSetWorkbench({
                         <button
                           type="button"
                           onClick={async () => {
-                            // 仅在点击查看历史已完成战报时才请求揭晓解析
-                            const res = await fetch(
-                              `/api/qbank?mode=set&bankKey=${encodeURIComponent(bankKey)}&setNo=${set.setNo}`,
-                              { cache: "no-store" },
-                            );
-                            if (res.ok) {
-                              const payload = (await res.json()) as QbankSetPageData;
+                            setActionError(null);
+                            try {
+                              const res = await fetch(
+                                `/api/qbank?mode=session&sessionId=${encodeURIComponent(s.id)}`,
+                                { cache: "no-store" },
+                              );
+                              if (!res.ok) {
+                                const err = (await res.json().catch(() => null)) as {
+                                  error?: string;
+                                } | null;
+                                throw new Error(
+                                  err?.error ?? `加载战报失败 (${res.status})`,
+                                );
+                              }
+                              const payload = (await res.json()) as {
+                                session: QbankSessionRecord;
+                                revealedByQuestionId: Record<
+                                  string,
+                                  QbankRevealedQuestion
+                                >;
+                              };
                               setRevealedMap(payload.revealedByQuestionId);
+                              setReportSession(payload.session);
+                              setMockStage("report");
+                            } catch (error) {
+                              setActionError(
+                                error instanceof Error
+                                  ? error.message
+                                  : "加载历史战报失败",
+                              );
                             }
-                            setReportSession(s);
-                            setMockStage("report");
                           }}
                           className="tap-compact rounded-full border border-line-sheet bg-surface px-3 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
                         >
@@ -1458,6 +1561,60 @@ export function QbankSetWorkbench({
                 );
               })()
             )}
+          </div>
+        ) : null}
+
+        {/* 模考中切换单篇精练拦截弹窗（bg-scrim 统一遮罩） */}
+        {confirmLeaveMockOpen ? (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div
+              aria-hidden
+              onClick={() => setConfirmLeaveMockOpen(false)}
+              className="absolute inset-0 bg-scrim"
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="leave-mock-title"
+              className="riso-card relative w-full max-w-md space-y-4 p-6"
+            >
+              <h2
+                id="leave-mock-title"
+                className="font-display text-lg font-bold text-ink"
+              >
+                当前整套模考尚未结束
+              </h2>
+              <p className="text-sm text-muted">
+                为防止重刷态缺解析或首刷态提前漏题，切换至「单篇精练」前请先交卷出战报，或放弃本次模考会话（历史已交卷记录不会受影响）。
+              </p>
+              <div className="flex flex-wrap justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmLeaveMockOpen(false)}
+                  className="riso-pill tap-control min-h-10 bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2"
+                >
+                  继续模考
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmLeaveMockOpen(false);
+                    setConfirmSubmitOpen(true);
+                  }}
+                  className="riso-pill tap-control min-h-10 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+                >
+                  去交卷
+                </button>
+                <button
+                  type="button"
+                  disabled={abandoningMock}
+                  onClick={() => void handleAbandonMockAndSwitchToMaterial()}
+                  className="riso-pill tap-control min-h-10 bg-accent px-4 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong disabled:opacity-50"
+                >
+                  {abandoningMock ? "切换中..." : "放弃本次并切精练"}
+                </button>
+              </div>
+            </div>
           </div>
         ) : null}
 

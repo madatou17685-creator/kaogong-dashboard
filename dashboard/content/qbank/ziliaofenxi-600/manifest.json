@@ -7,8 +7,8 @@
   "subject": "ziliaofenxi",
   "totalPlannedSets": 30,
   "totalPlannedQuestions": 600,
-  "readySetCount": 2,
-  "readyQuestionCount": 40,
+  "readySetCount": 10,
+  "readyQuestionCount": 200,
   "pitfallThreshold": 60,
   "sets": [
     {
@@ -77,138 +77,252 @@
     {
       "setNo": 3,
       "title": "练习题 03 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.3,
+        "peanutAvgWrong": 7.7
+      },
       "sourcePages": {
+        "questionPdf": [
+          11,
+          18
+        ],
         "answerPdf": [
           27,
           40
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "比重",
+        "其他",
+        "增长量",
+        "增长率",
+        "综合分析",
+        "基期",
+        "平均数与倍数"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 4,
       "title": "练习题 04 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.9,
+        "peanutAvgWrong": 7.1
+      },
       "sourcePages": {
+        "questionPdf": [
+          19,
+          24
+        ],
         "answerPdf": [
           41,
           54
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "基期",
+        "增长率",
+        "其他",
+        "比重",
+        "综合分析",
+        "增长量"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 5,
       "title": "练习题 05 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.8,
+        "peanutAvgWrong": 7.2
+      },
       "sourcePages": {
+        "questionPdf": [
+          25,
+          30
+        ],
         "answerPdf": [
           55,
           67
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "增长率",
+        "其他",
+        "平均数与倍数",
+        "比重",
+        "综合分析",
+        "增长量"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 6,
       "title": "练习题 06 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.6,
+        "peanutAvgWrong": 7.4
+      },
       "sourcePages": {
+        "questionPdf": [
+          31,
+          36
+        ],
         "answerPdf": [
           68,
           80
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "增长率",
+        "增长量",
+        "比重",
+        "综合分析",
+        "其他",
+        "基期"
+      ],
+      "pitfallCount": 7
     },
     {
       "setNo": 7,
       "title": "练习题 07 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.9,
+        "peanutAvgWrong": 7.1
+      },
       "sourcePages": {
+        "questionPdf": [
+          37,
+          42
+        ],
         "answerPdf": [
           81,
           92
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "增长率",
+        "平均数与倍数",
+        "比重",
+        "综合分析",
+        "其他",
+        "基期"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 8,
       "title": "练习题 08 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.8,
+        "peanutAvgWrong": 7.2
+      },
       "sourcePages": {
+        "questionPdf": [
+          43,
+          48
+        ],
         "answerPdf": [
           93,
           104
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "其他",
+        "增长率",
+        "比重",
+        "综合分析",
+        "增长量",
+        "平均数与倍数"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 9,
       "title": "练习题 09 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.6,
+        "peanutAvgWrong": 7.4
+      },
       "sourcePages": {
+        "questionPdf": [
+          49,
+          55
+        ],
         "answerPdf": [
           105,
           118
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "其他",
+        "增长量",
+        "平均数与倍数",
+        "增长率",
+        "综合分析",
+        "比重"
+      ],
+      "pitfallCount": 9
     },
     {
       "setNo": 10,
       "title": "练习题 10 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.5,
+        "peanutAvgWrong": 7.5
+      },
       "sourcePages": {
+        "questionPdf": [
+          56,
+          62
+        ],
         "answerPdf": [
           119,
           132
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "增长量",
+        "比重",
+        "增长率",
+        "综合分析",
+        "平均数与倍数",
+        "其他",
+        "基期"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 11,
@@ -553,32 +667,32 @@
   ],
   "categoryCounts": [
     {
-      "category": "比重",
-      "count": 11
-    },
-    {
       "category": "增长率",
-      "count": 9
+      "count": 46
     },
     {
-      "category": "增长量",
-      "count": 6
+      "category": "比重",
+      "count": 45
     },
     {
       "category": "综合分析",
-      "count": 6
-    },
-    {
-      "category": "基期",
-      "count": 5
-    },
-    {
-      "category": "平均数与倍数",
-      "count": 2
+      "count": 34
     },
     {
       "category": "其他",
-      "count": 1
+      "count": 26
+    },
+    {
+      "category": "增长量",
+      "count": 25
+    },
+    {
+      "category": "基期",
+      "count": 13
+    },
+    {
+      "category": "平均数与倍数",
+      "count": 11
     }
   ],
   "pitfallQuestionIds": [
@@ -599,7 +713,65 @@
     "zlx600-s02-q11",
     "zlx600-s02-q15",
     "zlx600-s02-q16",
-    "zlx600-s02-q19"
+    "zlx600-s02-q19",
+    "zlx600-s03-q01",
+    "zlx600-s03-q02",
+    "zlx600-s03-q03",
+    "zlx600-s03-q04",
+    "zlx600-s03-q05",
+    "zlx600-s03-q09",
+    "zlx600-s03-q16",
+    "zlx600-s03-q19",
+    "zlx600-s04-q05",
+    "zlx600-s04-q07",
+    "zlx600-s04-q08",
+    "zlx600-s04-q14",
+    "zlx600-s04-q15",
+    "zlx600-s04-q20",
+    "zlx600-s05-q09",
+    "zlx600-s05-q10",
+    "zlx600-s05-q11",
+    "zlx600-s05-q12",
+    "zlx600-s05-q16",
+    "zlx600-s05-q20",
+    "zlx600-s06-q01",
+    "zlx600-s06-q05",
+    "zlx600-s06-q11",
+    "zlx600-s06-q12",
+    "zlx600-s06-q15",
+    "zlx600-s06-q18",
+    "zlx600-s06-q20",
+    "zlx600-s07-q04",
+    "zlx600-s07-q05",
+    "zlx600-s07-q10",
+    "zlx600-s07-q14",
+    "zlx600-s07-q15",
+    "zlx600-s07-q17",
+    "zlx600-s07-q19",
+    "zlx600-s07-q20",
+    "zlx600-s08-q05",
+    "zlx600-s08-q06",
+    "zlx600-s08-q08",
+    "zlx600-s08-q15",
+    "zlx600-s08-q16",
+    "zlx600-s08-q20",
+    "zlx600-s09-q04",
+    "zlx600-s09-q06",
+    "zlx600-s09-q07",
+    "zlx600-s09-q10",
+    "zlx600-s09-q15",
+    "zlx600-s09-q17",
+    "zlx600-s09-q18",
+    "zlx600-s09-q19",
+    "zlx600-s09-q20",
+    "zlx600-s10-q03",
+    "zlx600-s10-q04",
+    "zlx600-s10-q05",
+    "zlx600-s10-q07",
+    "zlx600-s10-q10",
+    "zlx600-s10-q16",
+    "zlx600-s10-q17",
+    "zlx600-s10-q20"
   ],
-  "updatedAt": "2026-12-26T17:34:27.640Z"
+  "updatedAt": "2026-12-26T18:43:25.114Z"
 }

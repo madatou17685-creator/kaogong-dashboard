@@ -17,6 +17,7 @@ import type {
   LearningQuestionState,
   LessonStatus,
 } from "@kg/db";
+import { mergeLearningSnapshotOnSync } from "@/lib/learning-snapshot-merge";
 
 const STATUS_RANK: Record<LessonStatus, number> = {
   unstarted: 0,
@@ -158,7 +159,7 @@ export function LearningSessionProvider({
     useState<CourseLearningSnapshot>(initialSnapshot);
   if (prevInitialSnapshot !== initialSnapshot) {
     setPrevInitialSnapshot(initialSnapshot);
-    setSnapshot(initialSnapshot);
+    setSnapshot((prev) => mergeLearningSnapshotOnSync(prev, initialSnapshot));
   }
   const [syncError, setSyncError] = useState<string | null>(null);
   const annotationChainsRef = useRef<Map<string, Promise<void>>>(new Map());

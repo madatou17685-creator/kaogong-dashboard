@@ -4,6 +4,7 @@
  * GET /api/qbank（严格只读不建库，数据层防剧透剥离）：
  *  - ?mode=overview[&bankKey=ziliaofenxi-600]
  *  - ?mode=set&bankKey=ziliaofenxi-600&setNo=1
+ *  - ?mode=session&sessionId=...
  *  - ?mode=drill&bankKey=ziliaofenxi-600&filter=category|pitfall|due|wrong|favorite[&category=...]
  *
  * POST /api/qbank（同源校验 + 服务端判分 + 事务写入 learning.db）
@@ -15,6 +16,7 @@ import {
 } from "@/lib/api-body";
 import { NO_STORE, asNonEmptyString, asOptionalString, isRecord } from "@/lib/api-params";
 import {
+  loadQbankCompletedSessionReport,
   loadQbankDrillPageData,
   loadQbankHomeData,
   loadQbankSetPageData,
@@ -52,6 +54,24 @@ export async function GET(request: Request): Promise<Response> {
         );
       }
       return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "session") {
+      const sessionId = asOptionalString(url.searchParams.get("sessionId"));
+      if (!sessionId) {
+        return Response.json(
+          { error: "缺少 sessionId" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const report = loadQbankCompletedSessionReport(sessionId);
+      if (!report) {
+        return Response.json(
+          { error: "已完成战报不存在或会话尚未交卷" },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+      return Response.json(report, { headers: NO_STORE });
     }
 
     if (mode === "drill") {

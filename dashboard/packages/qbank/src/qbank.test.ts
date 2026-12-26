@@ -14,14 +14,29 @@ import {
   type QbankSetData,
 } from "./index.ts";
 
-test("qbank: ziliaofenxi-600 第 01-02 套全量通过强门禁校验（40 题）", () => {
+test("qbank: ziliaofenxi-600 第 01-10 套全量通过强门禁校验（200 题）", () => {
   const report = validateQbankBank("ziliaofenxi-600");
   assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
-  assert.equal(report.readySets, 2);
-  assert.equal(report.readyMaterials, 8);
-  assert.equal(report.readyQuestions, 40);
-  assert.equal(report.assetCount, 2);
+  assert.equal(report.readySets, 10);
+  assert.equal(report.readyMaterials, 40);
+  assert.equal(report.readyQuestions, 200);
+  assert.equal(report.assetCount, 61);
   assert.equal(report.issues.length, 0);
+
+  // 验证第 03 套第 10 题（zlx600-s03-q10）包含 4 张互不相同的独立选项图表
+  const set3 = loadQbankSet("ziliaofenxi-600", 3);
+  assert.ok(set3);
+  const q10 = set3.materials
+    .flatMap((m) => m.questions)
+    .find((q) => q.id === "zlx600-s03-q10");
+  assert.ok(q10);
+  assert.equal(q10.options.length, 4);
+  const optionSrcs = q10.options.map((opt) => {
+    assert.ok(opt.media, `选项 ${opt.key} 应包含独立图表 media`);
+    assert.match(opt.media.src, /^assets\/[a-f0-9]{64}\.png$/);
+    return opt.media.src;
+  });
+  assert.equal(new Set(optionSrcs).size, 4, "4 个图表选项应为互不相同的 PNG");
 });
 
 test("qbank: stripSetSpoilers 数据层严格剥离全部防剧透字段", () => {

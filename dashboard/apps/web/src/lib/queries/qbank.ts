@@ -9,6 +9,7 @@ import {
   emptyQbankBankStats,
   getCourseLearningSnapshot,
   getQbankBankStats,
+  getQbankSessionById,
   listQbankSessions,
   type CourseLearningSnapshot,
   type QbankBankStats,
@@ -242,6 +243,41 @@ export function loadQbankSetPageData(
     revealedByQuestionId,
     benchmark: fullSet.benchmark,
     totalQuestions,
+  };
+}
+
+export interface QbankCompletedSessionReport {
+  session: QbankSessionRecord;
+  revealedByQuestionId: Record<string, QbankRevealedQuestion>;
+}
+
+/**
+ * 读取已完成模考会话的完整解析（严格防剧透：仅 status === "completed" 放行）。
+ */
+export function loadQbankCompletedSessionReport(
+  sessionId: string,
+): QbankCompletedSessionReport | null {
+  const session = withLearningReader(
+    (db) => getQbankSessionById(db, sessionId),
+    null,
+  );
+  if (!session || session.status !== "completed") {
+    return null;
+  }
+
+  const fullSet = loadQbankSet(session.bankKey, session.setNo);
+  if (!fullSet) {
+    return null;
+  }
+
+  const courseKey = qbankCourseKey(session.bankKey);
+  return {
+    session,
+    revealedByQuestionId: buildRevealedMapForSet(
+      fullSet,
+      emptyCourseLearningSnapshot(courseKey),
+      true,
+    ),
   };
 }
 

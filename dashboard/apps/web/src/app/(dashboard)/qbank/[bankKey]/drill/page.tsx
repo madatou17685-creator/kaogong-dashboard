@@ -38,5 +38,10 @@ export default async function QbankDrillPage({
     notFound();
   }
 
-  return <QbankDrillWorkbench initialData={data} />;
+  return (
+    <QbankDrillWorkbench
+      key={`${bankKey}:${mode}:${data.category ?? ""}:${reviewTab}`}
+      initialData={data}
+    />
+  );
 }

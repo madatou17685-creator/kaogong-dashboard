@@ -165,6 +165,126 @@ test("POST /api/qbank: 跨源拒绝 403，服务端判分与多次模考历史�
   assert.equal(Object.keys(subJson.revealedByQuestionId).length, 20);
 });
 
+test("GET /api/qbank?mode=session: 仅放行已完成会话且在 redo 后仍完整返回解析", async () => {
+  // 缺少 sessionId -> 400
+  const missing = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=session`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  assert.equal(missing.status, 400);
+
+  // 新建一条进行中会话（基于已有作答记录的第 01 套）-> 404 防剧透
+  const startRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "start-session",
+        bankKey: "ziliaofenxi-600",
+        setNo: 1,
+        mode: "mock",
+        forceNew: true,
+      }),
+    }),
+  );
+  const { session: inProg } = (await startRes.json()) as {
+    session: { id: string };
+  };
+  const inProgGet = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=session&sessionId=${inProg.id}`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  assert.equal(inProgGet.status, 404);
+
+  // 放弃该会话 -> 404 防剧透，且 mode=set 恢复正常返回已作答解析
+  await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({ action: "abandon-session", sessionId: inProg.id }),
+    }),
+  );
+  const abandonedGet = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=session&sessionId=${inProg.id}`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  assert.equal(abandonedGet.status, 404);
+
+  const resumedSetGet = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=set&bankKey=ziliaofenxi-600&setNo=1`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  const resumedSetJson = (await resumedSetGet.json()) as {
+    revealedByQuestionId: Record<string, unknown>;
+  };
+  assert.ok(
+    Object.keys(resumedSetJson.revealedByQuestionId).length >= 1,
+    "放弃模考后 mode=set 应恢复返回已作答题目解析",
+  );
+
+  // 再开一次并交卷完成，随后 redo-questions 清空 currentChoice，mode=session 仍应返回全部 20 题解析
+  const start2 = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "start-session",
+        bankKey: "ziliaofenxi-600",
+        setNo: 2,
+        mode: "mock",
+        forceNew: true,
+      }),
+    }),
+  );
+  const { session: mock2 } = (await start2.json()) as {
+    session: { id: string };
+  };
+  await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "submit-mock-session",
+        sessionId: mock2.id,
+        bankKey: "ziliaofenxi-600",
+        setNo: 2,
+        answers: { "zlx600-s02-q01": "D" },
+        elapsedSec: 120,
+        materialDurationsSec: { "1": 120 },
+      }),
+    }),
+  );
+  await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "redo-questions",
+        bankKey: "ziliaofenxi-600",
+        questionIds: ["zlx600-s02-q01", "zlx600-s02-q02"],
+      }),
+    }),
+  );
+
+  const completedGet = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=session&sessionId=${mock2.id}`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  assert.equal(completedGet.status, 200);
+  const completedJson = (await completedGet.json()) as {
+    session: { status: string; correctCount: number };
+    revealedByQuestionId: Record<string, unknown>;
+  };
+  assert.equal(completedJson.session.status, "completed");
+  assert.equal(completedJson.session.correctCount, 1);
+  assert.equal(Object.keys(completedJson.revealedByQuestionId).length, 20);
+});
+
 test("GET /qbank/[bankKey]/assets: 拒绝路径穿越并安全提供本地裁切图", async () => {
   const traversal = await assetRoute.GET(
     new Request(`${BASE_ORIGIN}/qbank/ziliaofenxi-600/assets/../../manifest.json`),

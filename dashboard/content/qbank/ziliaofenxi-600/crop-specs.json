@@ -4,7 +4,12 @@
     "setNo": 1,
     "pdf": "question",
     "page": 2,
-    "box": [0.1, 0.376, 0.9, 0.7],
+    "box": [
+      0.1,
+      0.376,
+      0.9,
+      0.7
+    ],
     "trim": true,
     "trimPaddingPx": 18,
     "format": "png",
@@ -15,10 +20,959 @@
     "setNo": 2,
     "pdf": "question",
     "page": 6,
-    "box": [0.08, 0.22, 0.89, 0.5],
+    "box": [
+      0.08,
+      0.22,
+      0.89,
+      0.5
+    ],
     "trim": true,
     "trimPaddingPx": 18,
     "format": "png",
     "note": "图 2017~2021年重庆市人均可支配收入统计"
+  },
+  {
+    "id": "s03-m1-chart",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 11,
+    "box": [
+      0.1488,
+      0.3514,
+      0.8395,
+      0.6001
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2018~2022年我国农民工人数（单位：万人）"
+  },
+  {
+    "id": "s03-m2-chart",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 13,
+    "box": [
+      0.165,
+      0.1205,
+      0.825,
+      0.379
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2016~2020年G省社会消费品零售情况"
+  },
+  {
+    "id": "s03-m2-q10-optA",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 14,
+    "box": [
+      0.1557,
+      0.151,
+      0.583,
+      0.3081
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题 选项 A 统计图（2020年G省各季度社会消费品零售情况）"
+  },
+  {
+    "id": "s03-m2-q10-optB",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 14,
+    "box": [
+      0.1561,
+      0.328,
+      0.5842,
+      0.486
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题 选项 B 统计图（2020年G省各季度社会消费品零售情况）"
+  },
+  {
+    "id": "s03-m2-q10-optC",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 14,
+    "box": [
+      0.158,
+      0.506,
+      0.59,
+      0.664
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题 选项 C 统计图（2020年G省各季度社会消费品零售情况）"
+  },
+  {
+    "id": "s03-m2-q10-optD",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 14,
+    "box": [
+      0.156,
+      0.684,
+      0.59,
+      0.843
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题 选项 D 统计图（2020年G省各季度社会消费品零售情况）"
+  },
+  {
+    "id": "s03-m4-fig1",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 16,
+    "box": [
+      0.202,
+      0.478,
+      0.756,
+      0.712
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图1 2020年上半年六大洲进口额占比"
+  },
+  {
+    "id": "s03-m4-fig2",
+    "setNo": 3,
+    "pdf": "question",
+    "page": 17,
+    "box": [
+      0.2412,
+      0.131,
+      0.6504,
+      0.3954
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图2 2020年上半年六大洲出口额占比"
+  },
+  {
+    "id": "s04-m2-chart",
+    "setNo": 4,
+    "pdf": "question",
+    "page": 20,
+    "box": [
+      0.15,
+      0.53,
+      0.86,
+      0.764
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2018~2022年国有建设用地出让情况"
+  },
+  {
+    "id": "s04-m4-chart",
+    "setNo": 4,
+    "pdf": "question",
+    "page": 23,
+    "box": [
+      0.115,
+      0.324,
+      0.89,
+      0.596
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2016年分行业农民工月均收入及增速"
+  },
+  {
+    "id": "s05-m2-chart",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 26,
+    "box": [
+      0.1255,
+      0.3259,
+      0.8713,
+      0.5786
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2012~2020年职工医保参保人员结构（单位：万人）"
+  },
+  {
+    "id": "s05-m3-chart",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 28,
+    "box": [
+      0.1593,
+      0.1163,
+      0.8362,
+      0.3208
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2013~2020年全国软件和信息技术服务业完成业务收入"
+  },
+  {
+    "id": "s05-q14-opt-a",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 28,
+    "box": [
+      0.1593,
+      0.6655,
+      0.3104,
+      0.773
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项A饼图"
+  },
+  {
+    "id": "s05-q14-opt-b",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 28,
+    "box": [
+      0.5097,
+      0.6647,
+      0.662,
+      0.7722
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项B饼图"
+  },
+  {
+    "id": "s05-q14-opt-c",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 28,
+    "box": [
+      0.1601,
+      0.7779,
+      0.3112,
+      0.8851
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项C饼图"
+  },
+  {
+    "id": "s05-q14-opt-d",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 28,
+    "box": [
+      0.5105,
+      0.777,
+      0.6625,
+      0.8842
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项D饼图"
+  },
+  {
+    "id": "s05-q15-stem-chart",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 29,
+    "box": [
+      0.1186,
+      0.1349,
+      0.4016,
+      0.2065
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第15题题干折线图"
+  },
+  {
+    "id": "s05-m4-chart",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 29,
+    "box": [
+      0.3597,
+      0.6721,
+      0.6314,
+      0.8648
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2021年我国废有色金属中各类废金属回收重量占比情况"
+  },
+  {
+    "id": "s05-q19-opt-a",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 30,
+    "box": [
+      0.1597,
+      0.4596,
+      0.3439,
+      0.5227
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项A折线图"
+  },
+  {
+    "id": "s05-q19-opt-b",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 30,
+    "box": [
+      0.5105,
+      0.4377,
+      0.6923,
+      0.5207
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项B折线图"
+  },
+  {
+    "id": "s05-q19-opt-c",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 30,
+    "box": [
+      0.1605,
+      0.5463,
+      0.3435,
+      0.6265
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项C折线图"
+  },
+  {
+    "id": "s05-q19-opt-d",
+    "setNo": 5,
+    "pdf": "question",
+    "page": 30,
+    "box": [
+      0.5117,
+      0.5269,
+      0.6935,
+      0.6179
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项D折线图"
+  },
+  {
+    "id": "s06-q10-opt-a",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 33,
+    "box": [
+      0.148,
+      0.252,
+      0.348,
+      0.32
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题选项A 折线图（2017~2021年北京市集成电路产量同比增量变化趋势）"
+  },
+  {
+    "id": "s06-q10-opt-b",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 33,
+    "box": [
+      0.512,
+      0.249,
+      0.7,
+      0.329
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题选项B 折线图（2017~2021年北京市集成电路产量同比增量变化趋势）"
+  },
+  {
+    "id": "s06-q10-opt-c",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 33,
+    "box": [
+      0.16,
+      0.356,
+      0.342,
+      0.427
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题选项C 折线图（2017~2021年北京市集成电路产量同比增量变化趋势）"
+  },
+  {
+    "id": "s06-q10-opt-d",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 33,
+    "box": [
+      0.516,
+      0.355,
+      0.692,
+      0.415
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第10题选项D 折线图（2017~2021年北京市集成电路产量同比增量变化趋势）"
+  },
+  {
+    "id": "s06-q19-opt-a",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 36,
+    "box": [
+      0.158,
+      0.146,
+      0.56,
+      0.294
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项A 柱状图（2021年农林牧渔业各组成部分产值）"
+  },
+  {
+    "id": "s06-q19-opt-b",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 36,
+    "box": [
+      0.158,
+      0.3,
+      0.56,
+      0.448
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项B 柱状图（2021年农林牧渔业各组成部分产值）"
+  },
+  {
+    "id": "s06-q19-opt-c",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 36,
+    "box": [
+      0.158,
+      0.455,
+      0.56,
+      0.602
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项C 柱状图（2021年农林牧渔业各组成部分产值）"
+  },
+  {
+    "id": "s06-q19-opt-d",
+    "setNo": 6,
+    "pdf": "question",
+    "page": 36,
+    "box": [
+      0.158,
+      0.609,
+      0.56,
+      0.757
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第19题选项D 柱状图（2021年农林牧渔业各组成部分产值）"
+  },
+  {
+    "id": "s07-m2-fig1",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 38,
+    "box": [
+      0.1238,
+      0.3068,
+      0.881,
+      0.5629
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图1 2018年7月~2019年6月我国摩托车产量及同比增速"
+  },
+  {
+    "id": "s07-m2-fig2",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 38,
+    "box": [
+      0.125,
+      0.6185,
+      0.8827,
+      0.8705
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图2 2018年7月~2019年6月我国摩托车销量及同比增速"
+  },
+  {
+    "id": "s07-m3-chart",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 40,
+    "box": [
+      0.1266,
+      0.1474,
+      0.8867,
+      0.4274
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 全球与中国互联网投融资金额及案例数（已裁除下方扫描水印行，标题由 caption 呈现）"
+  },
+  {
+    "id": "s07-q14-opt-a",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 41,
+    "box": [
+      0.1565,
+      0.2139,
+      0.3427,
+      0.2968
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项A 饼图（2022年四季度中国互联网投融资轮次案例数占比）"
+  },
+  {
+    "id": "s07-q14-opt-b",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 41,
+    "box": [
+      0.5085,
+      0.2139,
+      0.6948,
+      0.2977
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项B 饼图（2022年四季度中国互联网投融资轮次案例数占比）"
+  },
+  {
+    "id": "s07-q14-opt-c",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 41,
+    "box": [
+      0.1556,
+      0.3054,
+      0.3423,
+      0.3849
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项C 饼图（2022年四季度中国互联网投融资轮次案例数占比）"
+  },
+  {
+    "id": "s07-q14-opt-d",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 41,
+    "box": [
+      0.5085,
+      0.3062,
+      0.6948,
+      0.3855
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项D 饼图（2022年四季度中国互联网投融资轮次案例数占比）"
+  },
+  {
+    "id": "s07-m4-chart",
+    "setNo": 7,
+    "pdf": "question",
+    "page": 42,
+    "box": [
+      0.1234,
+      0.1426,
+      0.8762,
+      0.3955
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2014~2020年全国人均可支配收入变化情况（单位：元）"
+  },
+  {
+    "id": "s08-q04-stem-chart",
+    "setNo": 8,
+    "pdf": "question",
+    "page": 44,
+    "box": [
+      0.13,
+      0.145,
+      0.715,
+      0.342
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第4题题干柱状图（甲、乙、丙 2021年与2022年利润总额对比）"
+  },
+  {
+    "id": "s08-m4-fig1",
+    "setNo": 8,
+    "pdf": "question",
+    "page": 47,
+    "box": [
+      0.142,
+      0.112,
+      0.842,
+      0.388
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图1 2012~2017年A省大陆游客人数及收入情况"
+  },
+  {
+    "id": "s08-m4-fig2",
+    "setNo": 8,
+    "pdf": "question",
+    "page": 47,
+    "box": [
+      0.142,
+      0.44,
+      0.842,
+      0.685
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图2 2012~2017年A省入境旅游人数及收入情况"
+  },
+  {
+    "id": "s09-m1-fig1",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 49,
+    "box": [
+      0.1444,
+      0.3154,
+      0.8286,
+      0.5572
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图1 2014~2021年全国零售药店终端药品销售额及同比增速"
+  },
+  {
+    "id": "s09-m1-fig2",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 49,
+    "box": [
+      0.1419,
+      0.6302,
+      0.827,
+      0.8691
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图2 2014~2021年全国实体药店市场药品销售额及同比增速"
+  },
+  {
+    "id": "s09-m2-fig1",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 50,
+    "box": [
+      0.131,
+      0.6612,
+      0.894,
+      0.8771
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图1 2016年9月~2017年8月我国日均原油产量"
+  },
+  {
+    "id": "s09-m2-fig2",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 51,
+    "box": [
+      0.1097,
+      0.1902,
+      0.8746,
+      0.4437
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图2 2016年9月~2017年8月我国原油进口量"
+  },
+  {
+    "id": "s09-q14-opt-a",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 53,
+    "box": [
+      0.1484,
+      0.2427,
+      0.3472,
+      0.3838
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项A 饼图（2020年前三季度分产业类型营业收入结构）"
+  },
+  {
+    "id": "s09-q14-opt-b",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 53,
+    "box": [
+      0.4988,
+      0.2429,
+      0.6972,
+      0.3844
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项B 饼图（2020年前三季度分产业类型营业收入结构）"
+  },
+  {
+    "id": "s09-q14-opt-c",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 53,
+    "box": [
+      0.146,
+      0.3926,
+      0.3448,
+      0.5338
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项C 饼图（2020年前三季度分产业类型营业收入结构）"
+  },
+  {
+    "id": "s09-q14-opt-d",
+    "setNo": 9,
+    "pdf": "question",
+    "page": 53,
+    "box": [
+      0.4988,
+      0.3932,
+      0.6972,
+      0.5341
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题选项D 饼图（2020年前三季度分产业类型营业收入结构）"
+  },
+  {
+    "id": "s10-m3-chart",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 59,
+    "box": [
+      0.112,
+      0.372,
+      0.876,
+      0.636
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2020年上半年~2022年下半年江苏省、设区市国资委监管企业部分财务数据"
+  },
+  {
+    "id": "s10-q14-opt-a",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 60,
+    "box": [
+      0.158,
+      0.226,
+      0.448,
+      0.268
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题 选项 A 分式算式"
+  },
+  {
+    "id": "s10-q14-opt-b",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 60,
+    "box": [
+      0.158,
+      0.273,
+      0.448,
+      0.315
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题 选项 B 分式算式"
+  },
+  {
+    "id": "s10-q14-opt-c",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 60,
+    "box": [
+      0.158,
+      0.32,
+      0.448,
+      0.362
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题 选项 C 分式算式"
+  },
+  {
+    "id": "s10-q14-opt-d",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 60,
+    "box": [
+      0.158,
+      0.367,
+      0.448,
+      0.409
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第14题 选项 D 分式算式（原书分母末位印作 89846）"
+  },
+  {
+    "id": "s10-m4-chart",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 61,
+    "box": [
+      0.142,
+      0.122,
+      0.842,
+      0.35
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "图 2016~2021年我国新能源汽车产销情况"
+  },
+  {
+    "id": "s10-q18-opt-a",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 61,
+    "box": [
+      0.165,
+      0.609,
+      0.36,
+      0.756
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第18题 选项 A 饼图"
+  },
+  {
+    "id": "s10-q18-opt-b",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 61,
+    "box": [
+      0.515,
+      0.609,
+      0.715,
+      0.756
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第18题 选项 B 饼图"
+  },
+  {
+    "id": "s10-q18-opt-c",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 61,
+    "box": [
+      0.165,
+      0.759,
+      0.36,
+      0.906
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第18题 选项 C 饼图"
+  },
+  {
+    "id": "s10-q18-opt-d",
+    "setNo": 10,
+    "pdf": "question",
+    "page": 61,
+    "box": [
+      0.515,
+      0.759,
+      0.715,
+      0.906
+    ],
+    "trim": true,
+    "trimPaddingPx": 18,
+    "format": "png",
+    "note": "第18题 选项 D 饼图"
   }
 ]

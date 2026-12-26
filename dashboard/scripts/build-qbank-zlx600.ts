@@ -127,18 +127,20 @@ function resolveMedia(
 ): QbankMedia {
   if (ref.cropId) {
     const entry = assetsManifest[ref.cropId];
-    if (!entry) {
-      throw new Error(`assets-manifest.json 中缺少 cropId=${ref.cropId}，请先运行 PDF 裁切`);
+    if (entry) {
+      return {
+        src: entry.src,
+        alt: ref.alt,
+        ...(ref.caption ? { caption: ref.caption } : {}),
+        ...(ref.maxWidth ? { maxWidth: ref.maxWidth } : {}),
+        width: entry.width,
+        height: entry.height,
+        mediaType: entry.mediaType,
+      };
     }
-    return {
-      src: entry.src,
-      alt: ref.alt,
-      ...(ref.caption ? { caption: ref.caption } : {}),
-      ...(ref.maxWidth ? { maxWidth: ref.maxWidth } : {}),
-      width: entry.width,
-      height: entry.height,
-      mediaType: entry.mediaType,
-    };
+    if (!ref.src) {
+      throw new Error(`assets-manifest.json 中缺少 cropId=${ref.cropId}，且未提供回退 src，请先运行 PDF 裁切`);
+    }
   }
   if (!ref.src) {
     throw new Error(`图片引用必须提供 cropId 或 src (alt=${ref.alt})`);

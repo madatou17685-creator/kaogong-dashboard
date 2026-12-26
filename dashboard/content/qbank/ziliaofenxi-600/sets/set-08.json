@@ -1,0 +1,1555 @@
+{
+  "bankKey": "ziliaofenxi-600",
+  "setNo": 8,
+  "title": "练习题 08 套",
+  "status": "ready",
+  "recommendedMinutes": 25,
+  "benchmark": {
+    "peanutAvgCorrect": 12.8,
+    "peanutAvgWrong": 7.2
+  },
+  "sourcePages": {
+    "questionPdf": [
+      43,
+      48
+    ],
+    "answerPdf": [
+      93,
+      104
+    ]
+  },
+  "materials": [
+    {
+      "id": "zlx600-s08-m1",
+      "materialNo": 1,
+      "title": "材料一",
+      "questionRange": [
+        1,
+        5
+      ],
+      "sourceExam": "2023年吉林省公务员录用考试",
+      "fullAnswerKey": "BBBAB",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2022年，规模以上工业企业实现营业收入137.91万亿元，同比增长5.9%；发生营业成本116.84万亿元，同比增长7.1%；营业收入利润率为6.09%，同比下降0.64个百分点。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2022年，规模以上工业企业中，分行业看：采矿业实现利润总额15573.6亿元，同比增长48.6%；制造业实现利润总额64150.2亿元，同比下降13.4%；电力、热力、燃气及水生产和供应业实现利润总额4314.7亿元，同比增长41.8%。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2022年，在41个工业大类行业中，利润总额由高到低的前十个行业的利润情况如下：煤炭开采和洗选业实现利润总额10202亿元，同比增长44.3%；计算机、通信和其他电子设备制造业实现利润总额7389.5亿元，同比下降13.1%；化学原料和化学制品制造业实现利润总额7302.6亿元，同比下降8.7%；电气机械和器材制造业实现利润总额5915.6亿元，同比增长31.2%；汽车制造业实现利润总额5319.6亿元，同比增长0.6%；非金属矿物制品业实现利润总额4759亿元，同比下降15.5%；医药制造业实现利润总额4288.7亿元，同比下降31.8%；石油和天然气开采业实现利润总额3545亿元，同比增长109.8%；通用设备制造业实现利润总额3250.3亿元，同比增长0.4%；电力、热力生产和供应业实现利润总额3154亿元，同比增长86.3%。"
+        }
+      ],
+      "locators": [
+        {
+          "questionNo": 1,
+          "paragraphIndex": 0,
+          "quote": "实现营业收入137.91万亿元，同比增长5.9%",
+          "label": "第1题数据"
+        },
+        {
+          "questionNo": 1,
+          "paragraphIndex": 0,
+          "quote": "营业收入利润率为6.09%",
+          "label": "第1题数据"
+        },
+        {
+          "questionNo": 2,
+          "optionKey": "A",
+          "paragraphIndex": 2,
+          "quote": "煤炭开采和洗选业实现利润总额10202亿元，同比增长44.3%",
+          "label": "第2题A选项"
+        },
+        {
+          "questionNo": 2,
+          "optionKey": "B",
+          "paragraphIndex": 2,
+          "quote": "石油和天然气开采业实现利润总额3545亿元，同比增长109.8%",
+          "label": "第2题B选项"
+        },
+        {
+          "questionNo": 2,
+          "optionKey": "C",
+          "paragraphIndex": 2,
+          "quote": "医药制造业实现利润总额4288.7亿元，同比下降31.8%",
+          "label": "第2题C选项"
+        },
+        {
+          "questionNo": 2,
+          "optionKey": "D",
+          "paragraphIndex": 2,
+          "quote": "电力、热力生产和供应业实现利润总额3154亿元，同比增长86.3%",
+          "label": "第2题D选项"
+        },
+        {
+          "questionNo": 3,
+          "paragraphIndex": 1,
+          "quote": "采矿业实现利润总额15573.6亿元，同比增长48.6%",
+          "label": "第3题数据"
+        },
+        {
+          "questionNo": 3,
+          "paragraphIndex": 2,
+          "quote": "石油和天然气开采业实现利润总额3545亿元，同比增长109.8%",
+          "label": "第3题数据"
+        },
+        {
+          "questionNo": 4,
+          "paragraphIndex": 2,
+          "quote": "电气机械和器材制造业实现利润总额5915.6亿元，同比增长31.2%",
+          "label": "第4题数据"
+        },
+        {
+          "questionNo": 4,
+          "paragraphIndex": 2,
+          "quote": "非金属矿物制品业实现利润总额4759亿元，同比下降15.5%",
+          "label": "第4题数据"
+        },
+        {
+          "questionNo": 4,
+          "paragraphIndex": 2,
+          "quote": "医药制造业实现利润总额4288.7亿元，同比下降31.8%",
+          "label": "第4题数据"
+        },
+        {
+          "questionNo": 5,
+          "optionKey": "A",
+          "paragraphIndex": 0,
+          "quote": "实现营业收入137.91万亿元，同比增长5.9%",
+          "label": "第5题A选项"
+        },
+        {
+          "questionNo": 5,
+          "optionKey": "A",
+          "paragraphIndex": 0,
+          "quote": "同比下降0.64个百分点",
+          "label": "第5题A选项"
+        },
+        {
+          "questionNo": 5,
+          "optionKey": "B",
+          "paragraphIndex": 0,
+          "quote": "发生营业成本116.84万亿元，同比增长7.1%",
+          "label": "第5题B选项"
+        },
+        {
+          "questionNo": 5,
+          "optionKey": "C",
+          "paragraphIndex": 1,
+          "quote": "电力、热力、燃气及水生产和供应业实现利润总额4314.7亿元，同比增长41.8%",
+          "label": "第5题C选项"
+        },
+        {
+          "questionNo": 5,
+          "optionKey": "D",
+          "paragraphIndex": 2,
+          "quote": "通用设备制造业实现利润总额3250.3亿元，同比增长0.4%",
+          "label": "第5题D选项"
+        }
+      ],
+      "questions": [
+        {
+          "id": "zlx600-s08-q01",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 1,
+          "questionNo": 1,
+          "globalNo": 141,
+          "stem": "2022年，规模以上工业企业利润总额约为：",
+          "options": [
+            {
+              "key": "A",
+              "text": "8.0万亿元"
+            },
+            {
+              "key": "B",
+              "text": "8.4万亿元"
+            },
+            {
+              "key": "C",
+              "text": "9.3万亿元"
+            },
+            {
+              "key": "D",
+              "text": "12.2万亿元"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 76,
+          "questionType": "简单计算",
+          "category": "其他",
+          "tags": [
+            "简单计算",
+            "利润总额",
+            "估算"
+          ],
+          "analysis": [
+            "定位材料第一段，已知“利润=利润率×营业收入”，则2022年规模以上工业企业利润总额=6.09%×137.91≈6%×140=8.4万亿元，答案为B选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "材料第一段：营业收入137.91万亿元，营业收入利润率6.09%"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 43,
+            "answerPdfPage": 94,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q02",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 1,
+          "questionNo": 2,
+          "globalNo": 142,
+          "stem": "2022年，规模以上工业企业利润总额由高到低的前十个行业中，同比增长率最高的行业是：",
+          "options": [
+            {
+              "key": "A",
+              "text": "煤炭开采和洗选业"
+            },
+            {
+              "key": "B",
+              "text": "石油和天然气开采业"
+            },
+            {
+              "key": "C",
+              "text": "医药制造业"
+            },
+            {
+              "key": "D",
+              "text": "电力、热力生产和供应业"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 86,
+          "questionType": "比较类之增速比较+简单查找",
+          "category": "增长率",
+          "tags": [
+            "增速比较",
+            "简单查找"
+          ],
+          "analysis": [
+            "定位材料第三段，四个选项增速依次为44.3%、109.8%、-31.8%、86.3%，显然石油和天然气开采业同比增速最快，答案为B选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "材料第三段：直接对比四个选项对应的利润总额同比增速"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 43,
+            "answerPdfPage": 94,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q03",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 1,
+          "questionNo": 3,
+          "globalNo": 143,
+          "stem": "2021年，石油和天然气开采业利润总额占采矿业利润总额的：",
+          "options": [
+            {
+              "key": "A",
+              "text": "不足10%"
+            },
+            {
+              "key": "B",
+              "text": "10%~20%之间"
+            },
+            {
+              "key": "C",
+              "text": "20%~30%之间"
+            },
+            {
+              "key": "D",
+              "text": "30%以上"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 62,
+          "questionType": "比重类之基期比重",
+          "category": "比重",
+          "tags": [
+            "基期比重",
+            "估算"
+          ],
+          "analysis": [
+            "定位材料第二、三段，采矿业利润总额为15573.6亿元，增速为48.6%，石油和天然气开采业利润总额3545亿元，增速为109.8%；",
+            "代入基期比重公式：(3545/15573.6)×(148.6/209.8)≈(35/155)×(149/210)≈1⁻×(35/210)≈17%，答案为B选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "材料第二、三段：采矿业15573.6亿元(+48.6%)，石油和天然气开采业3545亿元(+109.8%)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 43,
+            "answerPdfPage": 94,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q04",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 1,
+          "questionNo": 4,
+          "globalNo": 144,
+          "stem": "下面柱状图中，甲、乙、丙依次代表：",
+          "stemMedia": {
+            "src": "assets/ae88433ad52c98f2669de9e1d942e9099e7a57705cff749d61124b38fb84155d.png",
+            "alt": "甲、乙、丙2021年与2022年利润总额对比柱状图",
+            "width": 1437,
+            "height": 669,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "电气机械和器材制造业、非金属矿物制品业、医药制造业"
+            },
+            {
+              "key": "B",
+              "text": "化学原料和化学制品制造业、电气机械和器材制造业、汽车制造业"
+            },
+            {
+              "key": "C",
+              "text": "汽车制造业、电气机械和器材制造业、化学原料和化学制品制造业"
+            },
+            {
+              "key": "D",
+              "text": "医药制造业、非金属矿物制品业、电气机械和器材制造业"
+            }
+          ],
+          "answer": "A",
+          "referenceAccuracy": 86,
+          "questionType": "查找比较",
+          "category": "其他",
+          "tags": [
+            "查找比较",
+            "图表识别"
+          ],
+          "analysis": [
+            "观察题目图示，甲、乙、丙利润总额变化情况分别为上升、下降、下降；",
+            "定位材料第三段，2022年电气机械和器材制造业（对应甲）实现利润总额同比增长31.2%，则其利润总额应为上升；B、D选项甲均为下降，C选项甲基本不变，均可排除，答案为A选项①。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "①",
+              "title": "①花生批注",
+              "body": "验证：非金属矿物制品业利润总额增速为-15.5%；医药制造业利润总额增速为-31.8%，二者均符合乙、丙变化情况。"
+            }
+          ],
+          "materialHints": [
+            "题干柱状图：甲升、乙降、丙降；对照材料第三段各行业同比增减方向"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 44,
+            "answerPdfPage": 95,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q05",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 1,
+          "questionNo": 5,
+          "globalNo": 145,
+          "stem": "下列不能从上述材料中推出的是：",
+          "options": [
+            {
+              "key": "A",
+              "text": "2022年，规模以上工业企业利润总额低于2021年"
+            },
+            {
+              "key": "B",
+              "text": "2021年，规模以上工业企业每百元营业收入中的成本低于70元"
+            },
+            {
+              "key": "C",
+              "text": "2021年，电力、热力、燃气及水生产和供应业利润总额超过3000亿元"
+            },
+            {
+              "key": "D",
+              "text": "2022年，在41个工业大类行业中，利润总额由高到低的前十个行业中有6个行业呈正增长"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 37,
+          "questionType": "综合分析选非题（包含考点：乘积增长率、基期比重、基期）",
+          "category": "综合分析",
+          "tags": [
+            "综合分析",
+            "选非题",
+            "乘积增长率",
+            "基期比重",
+            "高频坑题"
+          ],
+          "analysis": [
+            "B选项，考察基期比重，定位材料第一段，可列式：(117/1.38)×(106/107)≈80⁺×(106/107)>70元/百元，错误，当选；",
+            "其他选项：",
+            "A选项，根据“利润总额=营业收入×利润率”，本题可通过判断乘积增长率正负来确定利润总额变化情况。定位材料第一段，规模以上工业企业实现营业收入增速为5.9%，利润率增速≈-64/673≈-9%，则利润总额增速=5.9%-9%+负数<0，2022年利润总额为下降，正确；",
+            "C选项，定位材料第二段，假设基期为3000亿元，则现期=3000+3000×41.8%=4254亿元，比实际现期量低，说明基期应超过3000亿元，正确；",
+            "D选项，简单查找，定位材料第三段，将利润总额由高到低的前十个行业的增速进行筛选，共有煤炭开采和洗选业（44.3%）、电气机械和器材制造业（31.2%）、汽车制造业（0.6%）、石油和天然气开采业（109.8%）、通用设备制造业（0.4%）、电力、热力生产和供应业（86.3%）6个行业呈正增长，正确。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "材料第一段：营业收入137.91(+5.9%)、营业成本116.84(+7.1%)、利润率6.09%(降0.64个百分点)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 44,
+            "answerPdfPage": 95,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4,
+            "notes": "解析跨第95~96页"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zlx600-s08-m2",
+      "materialNo": 2,
+      "title": "材料二",
+      "questionRange": [
+        6,
+        10
+      ],
+      "sourceExam": "2022年安徽事业单位考试",
+      "fullAnswerKey": "CBDBC",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2020年全国居民人均可支配收入32189元，比上年增长4.7%，扣除价格因素，实际增长2.1%。全国居民人均可支配收入中位数27540元增长3.8%。按常住地分，城镇居民人均可支配收入43834元，比上年增长3.5%，扣除价格因素，实际增长1.2%。城镇居民人均可支配收入中位数40378元，增长2.9%。农村居民人均可支配收入17131元，比上年增长6.9%，扣除价格因素，实际增长3.8%。农村居民人均可支配收入中位数15204元，增长5.7%。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2020年全国居民人均消费支出21210元，比上年下降1.6%，扣除价格因素，实际下降4.0%。其中，人均服务性消费支出9037元，比上年下降8.6%，占居民人均消费支出的比重为42.6%。按常住地分，城镇居民人均消费支出27007元，下降3.8%，扣除价格因素，实际下降6.0%；农村居民人均消费支出13713元，增长2.9%。扣除价格因素，实际下降0.1%。全国居民恩格尔系数为30.2%，其中城镇为29.2%，农村为32.7%。"
+        }
+      ],
+      "locators": [
+        {
+          "questionNo": 6,
+          "paragraphIndex": 0,
+          "quote": "2020年全国居民人均可支配收入32189元，比上年增长4.7%",
+          "label": "第6题数据"
+        },
+        {
+          "questionNo": 7,
+          "paragraphIndex": 0,
+          "quote": "城镇居民人均可支配收入43834元，比上年增长3.5%",
+          "label": "第7题数据"
+        },
+        {
+          "questionNo": 7,
+          "paragraphIndex": 0,
+          "quote": "农村居民人均可支配收入17131元，比上年增长6.9%",
+          "label": "第7题数据"
+        },
+        {
+          "questionNo": 8,
+          "paragraphIndex": 1,
+          "quote": "2020年全国居民人均消费支出21210元，比上年下降1.6%",
+          "label": "第8题数据"
+        },
+        {
+          "questionNo": 8,
+          "paragraphIndex": 1,
+          "quote": "人均服务性消费支出9037元，比上年下降8.6%",
+          "label": "第8题数据"
+        },
+        {
+          "questionNo": 9,
+          "paragraphIndex": 1,
+          "quote": "农村居民人均消费支出13713元，增长2.9%。扣除价格因素，实际下降0.1%",
+          "label": "第9题数据"
+        },
+        {
+          "questionNo": 10,
+          "optionKey": "A",
+          "paragraphIndex": 1,
+          "quote": "全国居民恩格尔系数为30.2%，其中城镇为29.2%，农村为32.7%",
+          "label": "第10题A选项"
+        },
+        {
+          "questionNo": 10,
+          "optionKey": "B",
+          "paragraphIndex": 1,
+          "quote": "城镇居民人均消费支出27007元",
+          "label": "第10题B选项"
+        },
+        {
+          "questionNo": 10,
+          "optionKey": "C",
+          "paragraphIndex": 0,
+          "quote": "城镇居民人均可支配收入43834元",
+          "label": "第10题C选项"
+        },
+        {
+          "questionNo": 10,
+          "optionKey": "C",
+          "paragraphIndex": 0,
+          "quote": "全国居民人均可支配收入32189元",
+          "label": "第10题C选项"
+        }
+      ],
+      "questions": [
+        {
+          "id": "zlx600-s08-q06",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 2,
+          "questionNo": 6,
+          "globalNo": 146,
+          "stem": "2020年全国居民人均可支配收入同比约增加：",
+          "options": [
+            {
+              "key": "A",
+              "text": "1100元"
+            },
+            {
+              "key": "B",
+              "text": "1305元"
+            },
+            {
+              "key": "C",
+              "text": "1445元"
+            },
+            {
+              "key": "D",
+              "text": "1500元"
+            }
+          ],
+          "answer": "C",
+          "referenceAccuracy": 45,
+          "questionType": "ABRX类之增长量",
+          "category": "增长量",
+          "tags": [
+            "增长量",
+            "假设分配",
+            "高频坑题"
+          ],
+          "analysis": [
+            "定位材料第一段，全国居民人均可支配收入B=32189元，R=4.7%，可采用假设分配②求出X=1400⁺元，答案为C选项③。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "②",
+              "title": "②花生批注",
+              "body": "假设分配法的计算过程如下：",
+              "diagramText": "B=32189  R=4.7%\n    322\n   /   \\\n300     14\n    略\n  X=1400⁺"
+            },
+            {
+              "ref": "③",
+              "title": "③花生批注",
+              "body": "题目未提及扣除价格因素，默认计算名义增长量。"
+            }
+          ],
+          "materialHints": [
+            "材料第一段：全国居民人均可支配收入32189元，比上年增长4.7%"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 45,
+            "answerPdfPage": 97,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q07",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 2,
+          "questionNo": 7,
+          "globalNo": 147,
+          "stem": "2019年，城镇居民人均可支配收入与农村居民人均可支配收入比值约为：",
+          "options": [
+            {
+              "key": "A",
+              "text": "1.56"
+            },
+            {
+              "key": "B",
+              "text": "2.64"
+            },
+            {
+              "key": "C",
+              "text": "2.96"
+            },
+            {
+              "key": "D",
+              "text": "3.12"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 77,
+          "questionType": "比重类之基期倍数",
+          "category": "比重",
+          "tags": [
+            "基期倍数",
+            "估算"
+          ],
+          "analysis": [
+            "定位材料第一段，2019年城镇居民和农村居民人均可支配收入比值（基期倍数）=2020年比值×(1+R₂)/(1+R₁)=(438/171)×(1069/1035)=((342+85+11)/171)×(1+34/1035)=2.56×1.03=2.64，答案为B选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "材料第一段：城镇43834元(+3.5%)，农村17131元(+6.9%)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 45,
+            "answerPdfPage": 97,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q08",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 2,
+          "questionNo": 8,
+          "globalNo": 148,
+          "stem": "相比2019年，2020年人均服务性消费支出占全国人均消费支出的比重约：",
+          "options": [
+            {
+              "key": "A",
+              "text": "上升了2.3个百分点"
+            },
+            {
+              "key": "B",
+              "text": "下降了2.3个百分点"
+            },
+            {
+              "key": "C",
+              "text": "上升了3.3个百分点"
+            },
+            {
+              "key": "D",
+              "text": "下降了3.3个百分点"
+            }
+          ],
+          "answer": "D",
+          "referenceAccuracy": 49,
+          "questionType": "比重类之比重差",
+          "category": "比重",
+          "tags": [
+            "比重差",
+            "假设分配",
+            "高频坑题"
+          ],
+          "analysis": [
+            "定位材料第二段，分子（人均服务性消费支出）增速=-8.6%，分母（全国人均消费支出）增速=-1.6%，分子增速小于分母增速，比重下降，数值小于增速差（-8.6%+1.6%=-7个百分点），无法秒杀；",
+            "代入比重差公式：去年的部分约为1000④（假设分配第一步），则比重差=(1000/2121)×7%=70/2121=3.3个百分点，答案为D选项。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "④",
+              "title": "④花生批注",
+              "body": "假设分配第一步过程：",
+              "diagramText": "   903   -8.6%\n  /   \\\n1000   -86"
+            }
+          ],
+          "materialHints": [
+            "材料第二段：人均消费支出21210元(-1.6%)，人均服务性消费支出9037元(-8.6%)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 45,
+            "answerPdfPage": 97,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q09",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 2,
+          "questionNo": 9,
+          "globalNo": 149,
+          "stem": "2020年农村居民消费价格：",
+          "options": [
+            {
+              "key": "A",
+              "text": "同比下降了"
+            },
+            {
+              "key": "B",
+              "text": "同比上升了"
+            },
+            {
+              "key": "C",
+              "text": "与上年持平"
+            },
+            {
+              "key": "D",
+              "text": "呈下降趋势"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 61,
+          "questionType": "简单判断",
+          "category": "其他",
+          "tags": [
+            "名义与实际增长率",
+            "价格变动"
+          ],
+          "analysis": [
+            "定位材料第二段，实际增长率为-0.1%，名义增长率为2.9%，名义增长率大于实际增长率，说明价格上涨⑤，答案为B选项。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "⑤",
+              "title": "⑤花生批注",
+              "body": "1+R名义=(1+R实际)×(1+π)。R名义为名义增长率，R实际为实际增长率，π为通货膨胀率（或价格指数升幅）。当通胀率较低时，可近似简化为：R名义≈R实际+π。"
+            }
+          ],
+          "materialHints": [
+            "材料第二段：农村居民人均消费支出名义增长2.9%，扣除价格因素实际下降0.1%"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 45,
+            "answerPdfPage": 98,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q10",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 2,
+          "questionNo": 10,
+          "globalNo": 150,
+          "stem": "2020年，结合材料以下说法，正确的是：",
+          "options": [
+            {
+              "key": "A",
+              "text": "城镇居民与农村居民恩格尔系数相差2.5个百分点"
+            },
+            {
+              "key": "B",
+              "text": "城镇居民人均消费支出约为农村居民人均消费支出的2.3倍"
+            },
+            {
+              "key": "C",
+              "text": "城镇居民人均可支配收入约为全国居民人均可支配收入的1.36倍"
+            },
+            {
+              "key": "D",
+              "text": "农村居民人均可支配收入和人均消费支出增长率均低于城镇居民"
+            }
+          ],
+          "answer": "C",
+          "referenceAccuracy": 65,
+          "questionType": "综合分析题（包含考点：现期倍数、简单计算、查找比较）",
+          "category": "综合分析",
+          "tags": [
+            "综合分析",
+            "现期倍数",
+            "查找比较"
+          ],
+          "analysis": [
+            "C选项，定位材料第一段，2020年城镇居民人均可支配收入为43834元，全国居民人均可支配收入32189元，438÷321≈1.36，正确，当选；",
+            "其他选项：",
+            "A选项，定位材料第二段，2020年城镇居民恩格尔系数为29.2%，农村为32.7%，则二者之差=32.7%-29.2%=3.5个百分点，错误；",
+            "B选项，定位材料第二段，2020年城镇、农村居民人均消费支出分别为27007元、13713元，270÷137<2，错误；",
+            "D选项，定位材料第一段，2020年城镇、农村居民人均可支配收入增长率分别为3.5%、6.9%，农村增速更高，“农村均低于城镇”错误。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "材料第一段：城镇43834元、全国32189元；第二段：恩格尔系数及人均消费支出"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 45,
+            "answerPdfPage": 98,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "zlx600-s08-m3",
+      "materialNo": 3,
+      "title": "材料三",
+      "questionRange": [
+        11,
+        15
+      ],
+      "sourceExam": "2023年江苏省公务员录用考试",
+      "fullAnswerKey": "ACBAC",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2021年，我国制作综艺益智类电视节目时长30.0万小时，比上年下降12.2%；播出综艺益智类电视节目时长109.5万小时，下降5.5%。制作广播剧类节目时长22.4万小时，比上年增长2.4%，播出广播剧类节目时长97.8万小时，增长0.4%。"
+        },
+        {
+          "type": "table",
+          "table": {
+            "title": "表 2016~2021年我国制作与播出影视剧类电视节目、综艺益智类广播节目时长",
+            "caption": "单位：万小时",
+            "columns": [
+              "年份",
+              "制作影视剧类电视节目时长",
+              "播出影视剧类电视节目时长",
+              "制作综艺益智类广播节目时长",
+              "播出综艺益智类广播节目时长"
+            ],
+            "rows": [
+              [
+                "2016",
+                "11.9",
+                "765.2",
+                "210.4",
+                "388.3"
+              ],
+              [
+                "2017",
+                "15.3",
+                "798.8",
+                "210.6",
+                "385.3"
+              ],
+              [
+                "2018",
+                "11.8",
+                "822.1",
+                "208.0",
+                "384.2"
+              ],
+              [
+                "2019",
+                "12.0",
+                "848.5",
+                "199.5",
+                "375.8"
+              ],
+              [
+                "2020",
+                "9.5",
+                "873.1",
+                "197.8",
+                "364.2"
+              ],
+              [
+                "2021",
+                "7.5",
+                "884.3",
+                "193.9",
+                "354.3"
+              ]
+            ]
+          }
+        }
+      ],
+      "locators": [
+        {
+          "questionNo": 11,
+          "quote": "表：2016~2021年播出影视剧类电视节目时长列",
+          "label": "第11题数据"
+        },
+        {
+          "questionNo": 12,
+          "quote": "表：2016~2021年播出综艺益智类广播节目时长列",
+          "label": "第12题数据"
+        },
+        {
+          "questionNo": 13,
+          "optionKey": "A",
+          "paragraphIndex": 0,
+          "quote": "制作综艺益智类电视节目时长30.0万小时，比上年下降12.2%",
+          "label": "第13题A选项"
+        },
+        {
+          "questionNo": 13,
+          "optionKey": "C",
+          "paragraphIndex": 0,
+          "quote": "播出综艺益智类电视节目时长109.5万小时，下降5.5%",
+          "label": "第13题C选项"
+        },
+        {
+          "questionNo": 13,
+          "quote": "表：2020年与2021年制作影视剧类电视节目时长、播出综艺益智类广播节目时长",
+          "label": "第13题B/D选项"
+        },
+        {
+          "questionNo": 14,
+          "quote": "表：2016~2021年制作综艺益智类广播节目时长列",
+          "label": "第14题数据"
+        },
+        {
+          "questionNo": 15,
+          "optionKey": "C",
+          "quote": "表：2021年制作影视剧类电视节目时长7.5与制作综艺益智类广播节目时长193.9",
+          "label": "第15题C选项"
+        }
+      ],
+      "questions": [
+        {
+          "id": "zlx600-s08-q11",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 3,
+          "questionNo": 11,
+          "globalNo": 151,
+          "stem": "2017~2021年我国播出影视剧类电视节目时长增加最多的年份是：",
+          "options": [
+            {
+              "key": "A",
+              "text": "2017年"
+            },
+            {
+              "key": "B",
+              "text": "2018年"
+            },
+            {
+              "key": "C",
+              "text": "2019年"
+            },
+            {
+              "key": "D",
+              "text": "2021年"
+            }
+          ],
+          "answer": "A",
+          "referenceAccuracy": 92,
+          "questionType": "ABRX类之增长量",
+          "category": "增长量",
+          "tags": [
+            "增长量",
+            "简单比较"
+          ],
+          "analysis": [
+            "定位统计表第二列，观察可得只有2017年增长量超过30万小时，答案为A选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "统计表第二列：2016~2021年播出影视剧类电视节目时长逐年差值"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 46,
+            "answerPdfPage": 99,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q12",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 3,
+          "questionNo": 12,
+          "globalNo": 152,
+          "stem": "2017~2021年我国播出综艺益智类广播节目时长年平均减少：",
+          "options": [
+            {
+              "key": "A",
+              "text": "5.7万小时"
+            },
+            {
+              "key": "B",
+              "text": "6.2万小时"
+            },
+            {
+              "key": "C",
+              "text": "6.8万小时"
+            },
+            {
+              "key": "D",
+              "text": "7.8万小时"
+            }
+          ],
+          "answer": "C",
+          "referenceAccuracy": 77,
+          "questionType": "平均类之年均增长量",
+          "category": "增长量",
+          "tags": [
+            "年均增长量",
+            "基期判定"
+          ],
+          "analysis": [
+            "定位统计表最后一列，本题考查的知识点为年均增量。",
+            "2017~2021年，我国播出综艺益智类广播节目时长年平均增加量=(354-388)/(2021-2016)=-34/5≈-6.8万小时⑥，答案为C选项。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "⑥",
+              "title": "⑥花生批注",
+              "body": "图表给出了2016~2021年，问题为2017~2021年，有意延后一年，基期为2016年。"
+            }
+          ],
+          "materialHints": [
+            "统计表最后一列：2016年388.3万小时，2021年354.3万小时（年均增量基期取2016年）"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 46,
+            "answerPdfPage": 99,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q13",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 3,
+          "questionNo": 13,
+          "globalNo": 153,
+          "stem": "下列各项中，2021年增速最小的是：",
+          "options": [
+            {
+              "key": "A",
+              "text": "制作综艺益智类电视节目时长"
+            },
+            {
+              "key": "B",
+              "text": "制作影视剧类电视节目时长"
+            },
+            {
+              "key": "C",
+              "text": "播出综艺益智类电视节目时长"
+            },
+            {
+              "key": "D",
+              "text": "播出综艺益智类广播节目时长"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 70,
+          "questionType": "ABRX类之增速大小比较",
+          "category": "增长率",
+          "tags": [
+            "增速比较",
+            "正负号判断"
+          ],
+          "analysis": [
+            "定位文字材料，2021年我国制作综艺益智类电视节目时长（A选项）、播出综艺益智类电视节目时长（C选项）分别比上年下降12.2%、下降5.5%；",
+            "定位统计表第一列和最后一列，制作影视剧类电视节目时长（B选项）同比增速=(7.5-9.5)/9.5=-2/9.5≈-20%，播出综艺益智类广播节目时长（D选项）同比增速=(354-364)/364=-10/364≈-3%。显然B选项增速最小，答案为B选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "文字材料给出A/C增速；统计表给出B(9.5→7.5)与D(364.2→354.3)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 46,
+            "answerPdfPage": 99,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4,
+            "notes": "解析跨第99~100页"
+          }
+        },
+        {
+          "id": "zlx600-s08-q14",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 3,
+          "questionNo": 14,
+          "globalNo": 154,
+          "stem": "2021年我国综艺益智类广播节目制作时长比“十三五”时期年均制作时长少：",
+          "options": [
+            {
+              "key": "A",
+              "text": "5.5%"
+            },
+            {
+              "key": "B",
+              "text": "6.9%"
+            },
+            {
+              "key": "C",
+              "text": "7.3%"
+            },
+            {
+              "key": "D",
+              "text": "8.0%"
+            }
+          ],
+          "answer": "A",
+          "referenceAccuracy": 80,
+          "questionType": "平均类之一般平均值+ABRX类之增长率",
+          "category": "增长率",
+          "tags": [
+            "平均值",
+            "增长率",
+            "十三五"
+          ],
+          "analysis": [
+            "定位统计表第三列，2021年我国综艺益智类广播节目制作时长为193.9万小时，“十三五”时期年均制作时长=(210+210+208+200+198)/5=1026/5≈205万小时；",
+            "前者比后者少=(193.9-205)/205≈-11/205≈-5.5%，答案为A选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "统计表第三列：“十三五”指2016~2020年，对比2021年193.9万小时"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 46,
+            "answerPdfPage": 100,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q15",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 3,
+          "questionNo": 15,
+          "globalNo": 155,
+          "stem": "能够从上述材料中推出的是：",
+          "options": [
+            {
+              "key": "A",
+              "text": "2016~2021年我国播出影视剧类电视节目时长每一年均增加"
+            },
+            {
+              "key": "B",
+              "text": "2021年我国播出当年制作综艺益智类电视节目时长为30.0万小时"
+            },
+            {
+              "key": "C",
+              "text": "2021年我国制作综艺益智类广播节目时长是制作影视剧类电视节目时长的25.9倍"
+            },
+            {
+              "key": "D",
+              "text": "“十三五”时期，我国制作综艺益智类广播节目时长与制作影视剧类节目时长之差逐年增大"
+            }
+          ],
+          "answer": "C",
+          "referenceAccuracy": 41,
+          "questionType": "综合分析题（包含考点：查找比较、简单计算）",
+          "category": "综合分析",
+          "tags": [
+            "综合分析",
+            "现期倍数",
+            "高频坑题"
+          ],
+          "analysis": [
+            "C选项，定位统计表第一列和第三列，2021年制作综艺益智类广播节目、制作影视剧类电视节目时长分别为193.9、7.5万小时，二者倍数≈194÷7.5≈25.9，正确，当选；",
+            "其他选项：",
+            "A选项，定位统计表第二列，无2015年播出影视剧类电视节目时长数据，无法确定2016年时长是否增加⑦，错误；",
+            "B选项，定位文字材料，并未给出“播出当年制作节目时长”相关数据，无法判断，错误；",
+            "D选项，定位统计表第一列和第三列，2017年，基期更大的“制作综艺益智类广播节目时长”增长了0.2万小时，基期更小的“制作影视剧类电视节目时长”增长了3.4万小时，差距被缩小，“差值逐年增大”表述错误。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "⑦",
+              "title": "⑦花生批注",
+              "body": "若表述为“2016~2021年每一年均增加”，需判断2016年是否增加；若表述为“2016~2021年逐年递增或持续增加”，一般无需判断2016年是否增加。"
+            }
+          ],
+          "materialHints": [
+            "统计表：2021年制作综艺益智类广播节目193.9万小时，制作影视剧类电视节目7.5万小时"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 46,
+            "answerPdfPage": 100,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4,
+            "notes": "解析跨第100~101页；原书题目页与解析页D项均印作“制作影视剧类节目时长”（省略“电视”）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zlx600-s08-m4",
+      "materialNo": 4,
+      "title": "材料四",
+      "questionRange": [
+        16,
+        20
+      ],
+      "sourceExam": "2019年中国人民银行招聘考试",
+      "fullAnswerKey": "CBDAA",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2017年A省全年共接待大陆游客6.26亿人次，来自于大陆游客的旅游收入6002.4亿元。全省全年入境旅游人数549.2万人次，比上年增长13.1%。其中，外国人321万人次，增长13.4%；港澳台同胞228.2万人次，增长12.6%。旅游外汇收入28.8亿美元。2017年，国际旅游文化示范区旅游收入3252.4亿元，增长25.4%。"
+        },
+        {
+          "type": "figure",
+          "media": {
+            "src": "assets/f4a8e8e202969121fe56517ee60d4e58b207766d1540b02e4ddbbd2b528da20f.png",
+            "alt": "2012至2017年A省大陆游客人数及收入组合图",
+            "caption": "图1 2012~2017年A省大陆游客人数及收入情况",
+            "width": 1721,
+            "height": 947,
+            "mediaType": "image/png"
+          }
+        },
+        {
+          "type": "figure",
+          "media": {
+            "src": "assets/b4c6b8d408962ffbbb8abc83203580f0570f45c079ac679ba11ccddc75b38842.png",
+            "alt": "2012至2017年A省入境旅游人数及收入组合图",
+            "caption": "图2 2012~2017年A省入境旅游人数及收入情况",
+            "width": 1721,
+            "height": 834,
+            "mediaType": "image/png"
+          }
+        }
+      ],
+      "locators": [
+        {
+          "questionNo": 16,
+          "paragraphIndex": 0,
+          "quote": "外国人321万人次，增长13.4%；港澳台同胞228.2万人次，增长12.6%",
+          "label": "第16题数据"
+        },
+        {
+          "questionNo": 17,
+          "quote": "图2：2012~2017年入境旅游人数折线",
+          "label": "第17题数据"
+        },
+        {
+          "questionNo": 18,
+          "quote": "图2：2012~2017年旅游外汇收入柱值；图1：2016年与2017年大陆游客旅游收入",
+          "label": "第18题数据"
+        },
+        {
+          "questionNo": 19,
+          "quote": "图1与图2：2014年大陆游客与入境游客人数及收入",
+          "label": "第19题数据"
+        },
+        {
+          "questionNo": 20,
+          "paragraphIndex": 0,
+          "quote": "国际旅游文化示范区旅游收入3252.4亿元，增长25.4%",
+          "label": "第20题数据"
+        },
+        {
+          "questionNo": 20,
+          "quote": "图1：2012~2017年大陆游客人数折线；图2：2012~2016年旅游外汇收入与2012~2013年入境旅游人数",
+          "label": "第20题数据"
+        }
+      ],
+      "questions": [
+        {
+          "id": "zlx600-s08-q16",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 4,
+          "questionNo": 16,
+          "globalNo": 156,
+          "stem": "2017年A省入境旅游人次中，外国人同比增量约是港澳台同胞的多少倍：",
+          "options": [
+            {
+              "key": "A",
+              "text": "1.1"
+            },
+            {
+              "key": "B",
+              "text": "1.3"
+            },
+            {
+              "key": "C",
+              "text": "1.5"
+            },
+            {
+              "key": "D",
+              "text": "1.7"
+            }
+          ],
+          "answer": "C",
+          "referenceAccuracy": 55,
+          "questionType": "ABRX类之增量倍数",
+          "category": "平均数与倍数",
+          "tags": [
+            "增量倍数",
+            "假设分配",
+            "415份数法"
+          ],
+          "analysis": [
+            "定位文字材料第一段，外国人入境旅游人次B=321万人次，R=13.4%，可利用假设分配法求得X≈38万人次⑧；",
+            "港澳台同胞入境旅游人次B=228万人次，R=12.6%，可利用415份数法求得⑨增长量X≈25万人次；",
+            "倍数=38÷25≈1.5，答案为C选项。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "⑧",
+              "title": "⑧花生批注",
+              "body": "假设分配法的计算过程如下：",
+              "diagramText": "B=321  R=13.4%\n    321\n   /   \\\n300     40\n    -19\n   /   \\\n-17     -2\n   X≈38"
+            },
+            {
+              "ref": "⑨",
+              "title": "⑨花生批注",
+              "body": "415份数法计算过程如下：",
+              "diagramText": "R=12.6%≈1/8\n份数比 = 8 : 1 : 9\n现期对应 9 份\nX = 1 份 = 228 / 9 ≈ 25"
+            }
+          ],
+          "materialHints": [
+            "文字材料：外国人321万人次(+13.4%)，港澳台同胞228.2万人次(+12.6%)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 47,
+            "answerPdfPage": 102,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q17",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 4,
+          "questionNo": 17,
+          "globalNo": 157,
+          "stem": "2013~2017年间，A省入境旅游人数同比增长10%以上的年份有几个：",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "answer": "B",
+          "referenceAccuracy": 68,
+          "questionType": "ABRX类之增长率",
+          "category": "增长率",
+          "tags": [
+            "增长率",
+            "折线图读数"
+          ],
+          "analysis": [
+            "定位图2，2013~2017年各年入境旅游人数增量（X）与基期（A）如下：",
+            "2013年：X=54，A=331，是否超过10%：是；",
+            "2014年：X=20，A=385，是否超过10%：否；",
+            "2015年：X=39，A=405，是否超过10%：否；",
+            "2016年：X=41，A=444，是否超过10%：否；",
+            "2017年：X=64，A=485，是否超过10%：是。",
+            "综上，只有2013年、2017年增速超过10%，答案为B选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "图2折线：逐年判断增量是否大于上一年人数的10%"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 47,
+            "answerPdfPage": 102,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4,
+            "notes": "解析跨第102~103页"
+          }
+        },
+        {
+          "id": "zlx600-s08-q18",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 4,
+          "questionNo": 18,
+          "globalNo": 158,
+          "stem": "2013~2017年间，A省旅游外汇收入同比增量最大的年份，当年来自于大陆游客的旅游收入同比约增长了：",
+          "options": [
+            {
+              "key": "A",
+              "text": "10%"
+            },
+            {
+              "key": "B",
+              "text": "15%"
+            },
+            {
+              "key": "C",
+              "text": "20%"
+            },
+            {
+              "key": "D",
+              "text": "26%"
+            }
+          ],
+          "answer": "D",
+          "referenceAccuracy": 63,
+          "questionType": "查找比较+ABRX类之增长率",
+          "category": "增长率",
+          "tags": [
+            "增量比较",
+            "增长率",
+            "双图联动"
+          ],
+          "analysis": [
+            "定位图2，2013~2017年间每年增长量分别约为1.7、2.3、3、2.8、3.4亿美元，可确定2017年为旅游外汇收入同比增量最大的年份；",
+            "定位图1，2017年大陆游客旅游收入增长率=(600-476)/476=124/476≈120/480=25%，答案为D选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "图2柱状图找外汇收入增量最大年份（2017年），再读图1柱状图2016与2017年值"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 48,
+            "answerPdfPage": 103,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "zlx600-s08-q19",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 4,
+          "questionNo": 19,
+          "globalNo": 159,
+          "stem": "2014年全年人民币兑美元平均汇率约为“6.143人民币=1美元”。如按此汇率计算，则当年平均每人次入境游客创造的旅游收入约是大陆游客的：",
+          "options": [
+            {
+              "key": "A",
+              "text": "不到5倍"
+            },
+            {
+              "key": "B",
+              "text": "5~7倍之间"
+            },
+            {
+              "key": "C",
+              "text": "7~10倍之间"
+            },
+            {
+              "key": "D",
+              "text": "10倍以上"
+            }
+          ],
+          "answer": "A",
+          "referenceAccuracy": 61,
+          "questionType": "平均类之一般平均值",
+          "category": "其他",
+          "tags": [
+            "平均值",
+            "单位换算",
+            "倍数"
+          ],
+          "analysis": [
+            "分别计算平均每人次入境游客创造的旅游收入和平均每人次大陆游客创造的旅游收入，应注意将美元转化为元，计算倍数时单位统一。",
+            "定位图2，2014年平均每人次入境游客创造的旅游收入=(19.6×6.143亿元)/405万人≈120亿元/405万人≈3000元/人次；",
+            "定位图1，2014年平均每人次大陆游客创造的旅游收入=3309亿元/3.8亿人≈900元/人次；",
+            "前者是后者的3⁺倍，答案为A选项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [
+            "图2：2014年19.6亿美元、405.1万人次（注意汇率换算）；图1：2014年3309.8亿元、3.80亿人次"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 48,
+            "answerPdfPage": 103,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4,
+            "notes": "解析跨第103~104页"
+          }
+        },
+        {
+          "id": "zlx600-s08-q20",
+          "bankKey": "ziliaofenxi-600",
+          "setNo": 8,
+          "materialNo": 4,
+          "questionNo": 20,
+          "globalNo": 160,
+          "stem": "关于2012~2017年A省旅游收入状况，下列信息能够从上述材料中推出的有几条：\n①2012~2017年全省来自大陆的游客总数超过25亿人次\n②2013年平均每人次入境游客创造外汇收入高于2012年水平\n③2012~2016年全省年均旅游外汇收入超过21亿美元\n④2017年国际旅游文化示范区旅游收入同比增长800多亿元",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "answer": "A",
+          "referenceAccuracy": 29,
+          "questionType": "综合分析题（包含考点：平均类之一般平均值、比较类之比值大小比较）",
+          "category": "综合分析",
+          "tags": [
+            "综合分析",
+            "高位叠加",
+            "比值趋势",
+            "415份数法",
+            "高频坑题"
+          ],
+          "analysis": [
+            "①定位图1，高位叠加计算可求得⑩2012~2017年来自大陆的游客总数超过25亿人次，正确；",
+            "②定位图2，2013年平均每人次入境游客创造外汇收入=173/385，2012年平均每人次入境游客创造外汇收入=156/331，可利用趋势法判断前者小于后者⑪，错误；",
+            "③定位图2，应注意时间段，题干中为2012~2016年，不包含2017年，年均旅游外汇收入=(15.6+17.3+19.6+22.6+25.4)/5≈20亿美元<21亿美元，错误；",
+            "④定位文字材料，国际旅游文化示范区旅游收入增长率R=25.4%，通过415份数法计算⑫可得收入同比增长小于800亿元，错误；",
+            "综上，只有①表述正确，答案为A选项。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "⑩",
+              "title": "⑩花生批注",
+              "body": "高位叠加法计算过程如下：",
+              "diagramText": "  23\n  28\n----\n 258"
+            },
+            {
+              "ref": "⑪",
+              "title": "⑪花生批注",
+              "body": "分子从156上涨到173，增长稍大于10%；分母从331上涨到385，增长远大于10%；分子长得慢，分数变小。"
+            },
+            {
+              "ref": "⑫",
+              "title": "⑫花生批注",
+              "body": "415份数法计算过程如下：",
+              "diagramText": "R=25.4%≈1/4\n份数比 = 4 : 1 : 5\n现期对应 5 份\nX = 1 份 = 3252 / 5 < 800"
+            }
+          ],
+          "materialHints": [
+            "图1折线求和、图2 2012~2013比值趋势、图2 2012~2016外汇收入均值、文字材料示范区3252.4(+25.4%)"
+          ],
+          "crossCheck": {
+            "questionPdfPage": 48,
+            "answerPdfPage": 104,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        }
+      ]
+    }
+  ]
+}

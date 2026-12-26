@@ -148,7 +148,7 @@ def main() -> int:
                 if page_no < 1 or page_no > len(doc):
                     continue
                 img_path = pages_dir / f"{label}_p{page_no:03d}.png"
-                render_page_if_needed(doc, page_no, img_path, dpi=200, force=args.force)
+                render_page_if_needed(doc, page_no, img_path, dpi=args.dpi, force=args.force)
                 txt_path = ocr_dir / f"{label}_p{page_no:03d}.txt"
                 run_ocr_if_needed(img_path, txt_path, force=args.force)
                 checkpoint["pages"][f"{label}_p{page_no:03d}"] = {"ocr": True}
