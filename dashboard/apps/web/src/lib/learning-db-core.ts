@@ -6,9 +6,33 @@ import { openLearningReadonly, openLearningWriter } from "@kg/db";
 const g = globalThis as unknown as {
   __kgLearningReader?: { path: string; ino: number; db: DatabaseSync };
   __kgLearningWriter?: { path: string; ino: number; db: DatabaseSync };
+  __kgLearningWriteEpoch?: number;
+  __kgLearningReadCache?: {
+    signature: string;
+    entries: Map<string, unknown>;
+  };
 };
 
+const MAX_READ_CACHE_ENTRIES = 64;
+
+function bumpWriteEpoch(): void {
+  g.__kgLearningWriteEpoch = (g.__kgLearningWriteEpoch ?? 0) + 1;
+  delete g.__kgLearningReadCache;
+}
+
+export function clearLearningReadCache(): void {
+  delete g.__kgLearningReadCache;
+}
+
+export function getLearningDataVersion(db: DatabaseSync): number {
+  const row = db.prepare("PRAGMA data_version").get() as
+    | { data_version?: number }
+    | undefined;
+  return typeof row?.data_version === "number" ? row.data_version : 0;
+}
+
 export function closeCachedLearningReader(): void {
+  delete g.__kgLearningReadCache;
   if (!g.__kgLearningReader) return;
   try {
     g.__kgLearningReader.db.close();
@@ -19,6 +43,7 @@ export function closeCachedLearningReader(): void {
 }
 
 export function closeCachedLearningWriter(): void {
+  delete g.__kgLearningReadCache;
   if (!g.__kgLearningWriter) return;
   try {
     g.__kgLearningWriter.db.close();
@@ -115,6 +140,55 @@ function getLearningWriterForPath(file: string): DatabaseSync {
   return db;
 }
 
+/**
+ * 带 PRAGMA data_version + inode + 进程内写版本号校验的只读缓存：
+ * - 底层库未发生外部或进程内写入时直接命中内存快照，消除同库重复全表扫描；
+ * - 任一连接提交写入后 data_version 或 writeEpoch 递增，自动失效并重读。
+ */
+export function withCachedLearningReaderForPath<T>(
+  file: string,
+  cacheKey: string,
+  fn: (db: DatabaseSync) => T,
+  fallback: T,
+): T {
+  try {
+    const db = getLearningReaderForPath(file);
+    if (!db) return fallback;
+
+    const readerMeta = g.__kgLearningReader;
+    const dataVersion = getLearningDataVersion(db);
+    const writeEpoch = g.__kgLearningWriteEpoch ?? 0;
+    const signature = `${readerMeta?.path ?? path.resolve(file)}:${readerMeta?.ino ?? 0}:${dataVersion}:${writeEpoch}`;
+
+    if (
+      !g.__kgLearningReadCache ||
+      g.__kgLearningReadCache.signature !== signature
+    ) {
+      g.__kgLearningReadCache = { signature, entries: new Map() };
+    }
+
+    const entries = g.__kgLearningReadCache.entries;
+    if (entries.has(cacheKey)) {
+      return entries.get(cacheKey) as T;
+    }
+
+    const result = fn(db);
+    if (entries.size >= MAX_READ_CACHE_ENTRIES) {
+      entries.clear();
+    }
+    entries.set(cacheKey, result);
+    return result;
+  } catch (error) {
+    if (isDegradableLearningDbError(error)) {
+      closeCachedLearningReader();
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`[learning-db] 只读缓存降级为 fallback: ${message}`);
+      return fallback;
+    }
+    throw error;
+  }
+}
+
 export function withLearningWriterForPath<T>(
   file: string,
   fn: (db: DatabaseSync) => T,
@@ -127,5 +201,7 @@ export function withLearningWriterForPath<T>(
       closeCachedLearningWriter();
     }
     throw error;
+  } finally {
+    bumpWriteEpoch();
   }
 }

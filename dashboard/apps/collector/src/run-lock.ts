@@ -64,6 +64,34 @@ export function finishRun(
 }
 
 /**
+ * 信号中断或异常退出时的幂等释放锁：
+ * 仅当行仍处于 status = 'running' 时才改写为 'failed'，不会覆盖已正常结束的记录。
+ */
+export function releaseRunningLock(
+  db: DatabaseSync,
+  id: number,
+  error: string,
+  requests = 0,
+): boolean {
+  let released = false;
+  withTransaction(db, () => {
+    const info = db
+      .prepare(
+        `UPDATE sync_runs
+            SET finished_at = ?,
+                status = 'failed',
+                requests = CASE WHEN requests > 0 THEN requests ELSE ? END,
+                failed = CASE WHEN failed > 0 THEN failed ELSE 1 END,
+                error = ?
+          WHERE id = ? AND status = 'running'`,
+      )
+      .run(Date.now(), requests, error, id);
+    released = Number(info.changes ?? 0) > 0;
+  });
+  return released;
+}
+
+/**
  * 找一条仍在运行的写任务（任意 mode）。
  *
  * @param selfRunId 本次运行自己的 id；传 null 表示不启用互斥（测试/单次调用）

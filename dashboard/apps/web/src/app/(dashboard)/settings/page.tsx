@@ -158,6 +158,41 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
         hint={`dataAsOf 来源：${sourceLabel}`}
       />
 
+      <div
+        id="cookie-guide"
+        className={cn(
+          "scroll-mt-20 rounded-control border p-3.5 text-2xs leading-5",
+          sync.lastRun?.status === "auth_error"
+            ? "border-negative/50 bg-riso-coral/15 text-ink"
+            : "border-line bg-surface-2/40 text-muted",
+        )}
+      >
+        <p className="text-xs font-semibold text-ink">
+          {sync.lastRun?.status === "auth_error"
+            ? "粉笔 Cookie 已失效 · 更新指引"
+            : "粉笔 Cookie 更新指引"}
+        </p>
+        <ol className="mt-1.5 list-decimal space-y-1 pl-4">
+          <li>
+            浏览器登录粉笔网页版，打开开发者工具 Network，复制任意接口请求头中的完整{" "}
+            <code className="font-mono text-ink">Cookie</code> 值；
+          </li>
+          <li>
+            覆盖写入本机{" "}
+            <code className="font-mono text-ink">dashboard/.secrets/cookie.txt</code>
+            （仅本机保存，严禁提交 Git）并确认权限为{" "}
+            <code className="font-mono text-ink">chmod 600</code>；
+          </li>
+          <li>
+            点击右上角同步按钮，或在终端执行{" "}
+            <code className="font-mono text-ink">
+              npm run sync -- --incremental
+            </code>{" "}
+            恢复采集。
+          </li>
+        </ol>
+      </div>
+
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-2xs num text-subtle">
         <span>报告快照 {formatDateTime(sync.reportSnapshotAt)}</span>
         <span>汇总重算 {formatDateTime(sync.rollupAt)}</span>

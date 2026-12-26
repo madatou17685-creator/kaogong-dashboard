@@ -425,7 +425,7 @@ function WorkbenchBody({
             aria-selected={mode === "study"}
             onClick={openStudyTab}
             className={cn(
-              "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "tap-expand inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               mode === "study"
                 ? "bg-riso-butter font-bold text-riso-ink"
                 : "font-medium text-muted hover:text-ink",
@@ -440,7 +440,7 @@ function WorkbenchBody({
               aria-selected={mode === "practice"}
               onClick={openPracticeTab}
               className={cn(
-                "tap-compact inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "tap-expand inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 mode === "practice"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "font-medium text-muted hover:text-ink",

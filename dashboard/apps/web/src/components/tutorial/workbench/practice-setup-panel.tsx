@@ -120,6 +120,12 @@ export function PracticeConfigConsole({
     keypointPath?: string | null;
   }) => void;
 }) {
+  const nonExamSet = new Set(homeData.nonExamCourseKeys);
+  const coreCourses = homeData.courses.filter((c) => !nonExamSet.has(c.courseKey));
+  const extraCourses = homeData.courses.filter((c) => nonExamSet.has(c.courseKey));
+  const coreQuestionCount = coreCourses.reduce((s, c) => s + c.questionCount, 0);
+  const isMultiCourse = courseKey === "all" || courseKey === "exam";
+
   return (
     <section className="riso-card-sm p-4">
       <div className="flex flex-wrap items-end gap-3">
@@ -130,13 +136,24 @@ export function PracticeConfigConsole({
             onChange={(e) => onChangeCourseKey(e.target.value)}
             className="h-9 rounded-control border-[1.5px] border-line-strong bg-surface-2 px-2.5 py-1.5 text-xs leading-5 text-ink"
           >
-            <option value="all">
-              全部 {homeData.courses.length} 门行测 ({homeData.totalQuestions} 题)
+            <option value="exam">
+              当前考区核心课 · {homeData.activePresetShortLabel}（{coreCourses.length} 门 / {coreQuestionCount} 题）
             </option>
-            {homeData.courses.map((c) => (
+            {extraCourses.length > 0 ? (
+              <option value="all">
+                全部 {homeData.courses.length} 门行测（含跨区拓展 {homeData.totalQuestions} 题）
+              </option>
+            ) : null}
+            {coreCourses.map((c) => (
               <option key={c.courseKey} value={c.courseKey}>
                 {c.title} ({c.questionCount} 题
                 {mode === "due" && c.dueCount > 0 ? ` · 到期 ${c.dueCount}` : ""})
+              </option>
+            ))}
+            {extraCourses.map((c) => (
+              <option key={c.courseKey} value={c.courseKey}>
+                {c.title}（跨区拓展 · {c.questionCount} 题
+                {mode === "due" && c.dueCount > 0 ? ` · 到期 ${c.dueCount}` : ""}）
               </option>
             ))}
           </select>
@@ -259,7 +276,7 @@ export function PracticeConfigConsole({
 
       {mode === "weak" && homeData.weakTargets.length > 0 ? (() => {
         const courseFiltered =
-          courseKey !== "all"
+          !isMultiCourse
             ? homeData.weakTargets.filter((t) => t.courseKey === courseKey)
             : homeData.weakTargets;
         const shownTargets =
@@ -267,9 +284,9 @@ export function PracticeConfigConsole({
         return (
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-2xs">
           <span className="text-subtle">
-            {courseKey !== "all" && courseFiltered.length > 0
+            {!isMultiCourse && courseFiltered.length > 0
               ? "本课粉笔高 ROI 缺口："
-              : "粉笔高 ROI 缺口参考："}
+              : `粉笔高 ROI 缺口参考（${homeData.activePresetShortLabel}）：`}
           </span>
           {shownTargets.slice(0, 4).map((t) => (
             <button
@@ -366,7 +383,9 @@ export function PracticeRecentRuns({
                 <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted">
                   {run.courseKey === "all"
                     ? "全站"
-                    : (courseTitleMap[run.courseKey] ?? run.courseKey)}
+                    : run.courseKey === "exam"
+                      ? "考区核心课"
+                      : (courseTitleMap[run.courseKey] ?? run.courseKey)}
                 </span>
                 <span className="font-medium text-ink">
                   {MODE_OPTIONS.find(

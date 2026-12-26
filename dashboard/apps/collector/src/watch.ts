@@ -8,6 +8,7 @@ import {
   beginRun,
   findRunningWrite,
   finishRun,
+  releaseRunningLock,
   withHeartbeat,
 } from "./run-lock.ts";
 import { localTime } from "./status.ts";
@@ -85,11 +86,28 @@ export interface IncrementalRunSummary {
   durationMs: number;
 }
 
+export interface SignalEmitterLike {
+  once(signal: NodeJS.Signals, listener: (signal: NodeJS.Signals) => void): unknown;
+  off(signal: NodeJS.Signals, listener: (signal: NodeJS.Signals) => void): unknown;
+}
+
 export interface IncrementalRunOptions {
   budget?: number;
   verbose?: boolean;
   /** 单次运行用：stdout 只留一行 JSON，进度日志走 stderr */
   json?: boolean;
+  /** 是否由本次调用直接接管 SIGINT/SIGTERM（--watch 模式下由外层统一接管） */
+  manageSignals?: boolean;
+  /** 外层（如 --watch 二次信号）触发强制中断释放锁的回调槽 */
+  abortHandle?: { current: ((signal: NodeJS.Signals) => void) | null };
+  /** 仅单测注入：自定义数据库打开器与信号/退出钩子 */
+  openDb?: () => DatabaseSync;
+  runSync?: (
+    db: DatabaseSync,
+    opts: { budget?: number; verbose?: boolean; selfRunId: number },
+  ) => Promise<SyncIncrementalResult>;
+  signalTarget?: SignalEmitterLike;
+  exitProcess?: (code: number) => void;
 }
 
 /**
@@ -99,6 +117,10 @@ export async function runIncrementalOnce(
   options: IncrementalRunOptions = {},
 ): Promise<IncrementalRunSummary> {
   const jsonMode = options.json === true;
+  const manageSignals = options.manageSignals !== false;
+  const signalTarget = options.signalTarget ?? process;
+  const exitProcess =
+    options.exitProcess ?? ((code: number) => process.exit(code));
   const startedAt = Date.now();
   const originalLog = console.log;
 
@@ -110,6 +132,7 @@ export async function runIncrementalOnce(
   let requests = 0;
   let error: string | null = null;
   let emitted = false;
+  let signalHandled = false;
 
   const emitJson = (): void => {
     if (emitted) return;
@@ -145,46 +168,68 @@ export async function runIncrementalOnce(
     }
   };
 
-  const onSignal = (signal: NodeJS.Signals): void => {
-    if (emitted) process.exit(signal === "SIGINT" ? 130 : 143);
+  const releaseOnSignal = (signal: NodeJS.Signals): void => {
+    if (signalHandled) {
+      exitProcess(signal === "SIGINT" ? 130 : 143);
+      return;
+    }
+    signalHandled = true;
 
     if (db !== null && runId !== null) {
       try {
-        finishRun(
+        releaseRunningLock(
           db,
           runId,
-          "failed",
-          result?.totalRequests ?? 0,
-          1,
           `收到 ${signal}`,
+          result?.totalRequests ?? 0,
         );
       } catch {
-        // 进程即将退出；sync_runs 留给下一次的 10 分钟僵尸窗口兜底
+        // 进程即将退出；sync_runs 留给下一次的 3 分钟僵尸窗口兜底
       }
+      runId = null;
+    }
+    if (db !== null) {
+      try {
+        db.close();
+      } catch {
+        // ignore close error on signal exit
+      }
+      db = null;
     }
 
     status = "failed";
     requests = result?.totalRequests ?? 0;
     error = `收到 ${signal}`;
-    emitJson();
-    process.exit(signal === "SIGINT" ? 130 : 143);
+    if (jsonMode) {
+      emitJson();
+    } else {
+      console.error(`\n收到 ${signal}，已释放写锁并退出`);
+    }
+    exitProcess(signal === "SIGINT" ? 130 : 143);
   };
+
+  if (options.abortHandle) {
+    options.abortHandle.current = releaseOnSignal;
+  }
 
   if (jsonMode) {
     console.log = (...data: unknown[]) => console.error(...data);
-    process.once("SIGINT", onSignal);
-    process.once("SIGTERM", onSignal);
+  }
+  if (manageSignals) {
+    signalTarget.once("SIGINT", releaseOnSignal);
+    signalTarget.once("SIGTERM", releaseOnSignal);
   }
 
   try {
-    const writer = openWriter();
+    const writer = (options.openDb ?? openWriter)();
     db = writer;
     const currentRunId = beginRun(writer, "incremental");
     runId = currentRunId;
 
     console.log("增量同步（history → reports → details，可反复重入）");
+    const syncFn = options.runSync ?? syncIncremental;
     result = await withHeartbeat(writer, currentRunId, () =>
-      syncIncremental(writer, {
+      syncFn(writer, {
         budget: options.budget,
         verbose: options.verbose,
         selfRunId: currentRunId,
@@ -198,12 +243,14 @@ export async function runIncrementalOnce(
     if (result.status === "locked") {
       console.log(`跳过：${result.error}`);
       finishRun(db, runId, "locked", 0, 0, result.error);
+      runId = null;
       status = "locked";
       requests = 0;
       error = result.error;
     } else if (result.status === "auth_error") {
       console.error(friendlyError(new AuthError(result.error ?? "登录已失效")));
       finishRun(db, runId, "auth_error", result.totalRequests, 1, result.error);
+      runId = null;
       status = "auth_error";
       requests = result.totalRequests;
       error = result.error;
@@ -217,6 +264,7 @@ export async function runIncrementalOnce(
         result.status === "ok" ? 0 : 1,
         result.error,
       );
+      runId = null;
       status = result.status;
       requests = result.totalRequests;
       error = result.error;
@@ -227,12 +275,20 @@ export async function runIncrementalOnce(
 
     if (db !== null && runId !== null) {
       finishRun(db, runId, "failed", result?.totalRequests ?? 0, 1, message);
+      runId = null;
     }
 
     status = "failed";
     requests = result?.totalRequests ?? 0;
     error = message;
   } finally {
+    if (options.abortHandle && options.abortHandle.current === releaseOnSignal) {
+      options.abortHandle.current = null;
+    }
+    if (manageSignals) {
+      signalTarget.off("SIGINT", releaseOnSignal);
+      signalTarget.off("SIGTERM", releaseOnSignal);
+    }
     if (db !== null) {
       if (needsRollup) recomputeRollupAfterWrite(db);
       try {
@@ -240,11 +296,10 @@ export async function runIncrementalOnce(
       } catch {
         // 关闭失败不覆盖真正的错误
       }
+      db = null;
     }
 
     if (jsonMode) {
-      process.off("SIGINT", onSignal);
-      process.off("SIGTERM", onSignal);
       emitJson();
       console.log = originalLog;
     }
@@ -276,6 +331,9 @@ export async function runWatch(options: {
   let wakeSleep: (() => void) | null = null;
   let wakePending = false;
   let rounds = 0;
+  const activeRoundAbort: { current: ((signal: NodeJS.Signals) => void) | null } = {
+    current: null,
+  };
 
   const sleep = (ms: number): Promise<void> =>
     new Promise((resolve) => {
@@ -301,7 +359,11 @@ export async function runWatch(options: {
 
   const onSignal = (signal: NodeJS.Signals): void => {
     if (stopSignal !== null) {
-      console.error(`\n再次收到 ${signal}，立即退出`);
+      console.error(`\n再次收到 ${signal}，释放当前写锁并立即退出`);
+      if (activeRoundAbort.current) {
+        activeRoundAbort.current(signal);
+        return;
+      }
       process.exit(signal === "SIGINT" ? 130 : 143);
     }
 
@@ -332,6 +394,8 @@ export async function runWatch(options: {
       const summary = await runIncrementalOnce({
         budget: options.budget,
         verbose: options.verbose,
+        manageSignals: false,
+        abortHandle: activeRoundAbort,
       });
       inRound = false;
 
@@ -383,6 +447,11 @@ export async function runLockedPhase(
   mode: string,
   state: { runExplicitRollup: boolean },
   execute: (runId: number) => Promise<"continue" | "stop">,
+  hooks?: {
+    signalTarget?: SignalEmitterLike;
+    exitProcess?: (code: number) => void;
+    closeDbOnSignal?: boolean;
+  },
 ): Promise<"continue" | "stop"> {
   const runId = beginRun(db, mode);
   const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
@@ -394,5 +463,35 @@ export async function runLockedPhase(
     process.exitCode = 2;
     return "stop";
   }
-  return execute(runId);
+
+  const signalTarget = hooks?.signalTarget ?? process;
+  const exitProcess =
+    hooks?.exitProcess ?? ((code: number) => process.exit(code));
+  const closeDbOnSignal = hooks?.closeDbOnSignal !== false;
+
+  const onSignal = (signal: NodeJS.Signals): void => {
+    try {
+      releaseRunningLock(db, runId, `收到 ${signal}`);
+    } catch {
+      // 信号退出前尽力释放锁
+    }
+    if (closeDbOnSignal) {
+      try {
+        db.close();
+      } catch {
+        // ignore close error on signal exit
+      }
+    }
+    console.error(`\n收到 ${signal}，已释放 ${mode} 写锁并退出`);
+    exitProcess(signal === "SIGINT" ? 130 : 143);
+  };
+
+  signalTarget.once("SIGINT", onSignal);
+  signalTarget.once("SIGTERM", onSignal);
+  try {
+    return await execute(runId);
+  } finally {
+    signalTarget.off("SIGINT", onSignal);
+    signalTarget.off("SIGTERM", onSignal);
+  }
 }

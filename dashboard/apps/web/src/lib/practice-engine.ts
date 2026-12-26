@@ -21,7 +21,9 @@ export interface RecognitionCategory {
 
 export interface PracticeQueueFilter {
   mode: PracticeMode;
-  courseKey: string | "all";
+  courseKey: string | "all" | "exam";
+  /** 当 courseKey 为 "exam"（或 "all" 显式传入）时排除的非本考区课程 key */
+  excludeCourseKeys?: readonly string[];
   chapterTitle: string | null;
   errorTag: string | null;
   onlyFourOption: boolean;
@@ -657,10 +659,21 @@ export function selectPracticeQueueWithMeta(
   const size = Math.min(40, Math.max(1, Math.round(filter.size || 10)));
   const rng = createRng(filter.seed ?? Date.now());
 
+  const excludedCourses =
+    filter.excludeCourseKeys && filter.excludeCourseKeys.length > 0
+      ? new Set(filter.excludeCourseKeys)
+      : null;
+
   const baseFiltered = candidates.filter((item) => {
+    const isMultiCourse =
+      filter.courseKey === "all" || filter.courseKey === "exam";
+    if (!isMultiCourse && item.question.courseKey !== filter.courseKey) {
+      return false;
+    }
     if (
-      filter.courseKey !== "all" &&
-      item.question.courseKey !== filter.courseKey
+      isMultiCourse &&
+      excludedCourses &&
+      excludedCourses.has(item.question.courseKey)
     ) {
       return false;
     }

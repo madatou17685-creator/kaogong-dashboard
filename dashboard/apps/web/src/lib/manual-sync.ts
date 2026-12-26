@@ -6,6 +6,7 @@ import { getDashboardRoot, withReader } from "@/lib/db";
 import {
   evaluateSyncGuard,
   readRecentIncrementalRunFromDb,
+  shouldRollbackManualSyncCooldown,
 } from "@/lib/sync-guard";
 import type { SyncGuardRun } from "@/lib/sync-guard";
 
@@ -266,13 +267,19 @@ export async function runManualSync(): Promise<ManualSyncResult> {
     };
   }
 
-  // d：查库通过后才置位，防止两个并发请求同时通过 c
+  // d：查库通过后才置位，防止两个并发请求同时通过 c；
+  // 若子进程返回撞锁或鉴权失效，则回滚 lastStartedAt 避免误占 60s 冷却。
+  const prevLastStartedAt = lastStartedAt;
   lastStartedAt = now;
   inFlight = true;
 
   try {
     // e
-    return await spawnCollector();
+    const result = await spawnCollector();
+    if (shouldRollbackManualSyncCooldown(result)) {
+      lastStartedAt = prevLastStartedAt;
+    }
+    return result;
   } finally {
     inFlight = false;
   }

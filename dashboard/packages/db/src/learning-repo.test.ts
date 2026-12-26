@@ -1195,3 +1195,69 @@ test("learning-repo: Leech 顽固错题、超时/蒙对降档 Hard、考期钳�
   });
 });
 
+test("learning-repo: getDueReviewQueue LEFT JOIN 聚合准确返回 0 次与多次作答统计", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const t0 = 1_750_000_000_000;
+    const DAY = 24 * 60 * 60 * 1000;
+
+    // 题目 1：多次作答（2 次），已到期
+    recordQuestionAttempt(db, {
+      courseKey: "tuxing",
+      questionId: "tx-due-1",
+      lessonId: "tuxing-c1-p1",
+      choice: "A",
+      correct: false,
+      at: t0,
+    });
+    recordQuestionAttempt(db, {
+      courseKey: "tuxing",
+      questionId: "tx-due-1",
+      lessonId: "tuxing-c1-p1",
+      choice: "B",
+      correct: false,
+      at: t0 + 5000,
+    });
+    // 题目 2：未来排期（includeScheduled 时出现）
+    recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yy-sched-1",
+      lessonId: "yanyu-c1-p1",
+      choice: "C",
+      correct: true,
+      at: t0 + 1000,
+    });
+    db.prepare(
+      `UPDATE question_states SET due_at = ? WHERE course_key = 'yanyu' AND question_id = 'yy-sched-1'`,
+    ).run(t0 + 5 * DAY);
+    // 题目 3：仅有 question_states 无 question_attempts（模拟迁移/导入态）
+    db.prepare(
+      `INSERT INTO question_states (course_key, question_id, lesson_id, due_at, streak)
+       VALUES ('tuxing', 'tx-zero-attempt', 'tuxing-c1-p2', ?, 0)`,
+    ).run(t0 - 1000);
+
+    const dueTuxing = getDueReviewQueue(db, {
+      courseKey: "tuxing",
+      now: t0 + 2 * DAY,
+    });
+    assert.equal(dueTuxing.length, 2);
+    assert.equal(dueTuxing[0]?.questionId, "tx-zero-attempt");
+    assert.equal(dueTuxing[0]?.attemptCount, 0);
+    assert.equal(dueTuxing[0]?.latestAttemptAt, null);
+    assert.equal(dueTuxing[1]?.questionId, "tx-due-1");
+    assert.equal(dueTuxing[1]?.attemptCount, 2);
+    assert.equal(dueTuxing[1]?.latestAttemptAt, t0 + 5000);
+
+    const allScheduled = getDueReviewQueue(db, {
+      now: t0 + 2 * DAY,
+      includeScheduled: true,
+    });
+    assert.equal(allScheduled.length, 3);
+    const yanyuItem = allScheduled.find((i) => i.questionId === "yy-sched-1");
+    assert.equal(yanyuItem?.attemptCount, 1);
+    assert.equal(yanyuItem?.isDue, false);
+
+    db.close();
+  });
+});
+

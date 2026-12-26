@@ -7,11 +7,14 @@ import {
   hasActiveBlueprint,
   isWithinPath,
   KEYPOINT_PAGE_SIZE,
+  loadActiveBlueprint,
   paginateKeypoints,
   parseKeypointListParams,
+  resolveExamPresetByName,
   sortKeypointRows,
 } from "@kg/db";
 import type {
+  ExamPresetId,
   KeypointListParams,
   KeypointPriorityRow,
   ModuleBranchRow,
@@ -69,6 +72,7 @@ export interface ModuleDetailPageData {
   } | null;
   /** 报告快照毫秒时间戳；页面用 formatDate 上屏 */
   snapshotCapturedAt: number | null;
+  activePresetId: ExamPresetId | null;
 }
 
 function firstParam(
@@ -193,6 +197,13 @@ export function readModuleDetail(
             matched: pathResult.rows.length,
           },
     snapshotCapturedAt: snapshot?.captured_at ?? null,
+    activePresetId: (() => {
+      try {
+        return resolveExamPresetByName(loadActiveBlueprint(db).name).id;
+      } catch {
+        return null;
+      }
+    })(),
   };
 }
 

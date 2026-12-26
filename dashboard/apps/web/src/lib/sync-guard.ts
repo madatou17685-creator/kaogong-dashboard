@@ -43,12 +43,14 @@ export function readRecentIncrementalRunFromDb(
     .prepare(
       `SELECT id, status, started_at, heartbeat_at
          FROM sync_runs
-        WHERE mode = 'incremental'
-          AND (
-            (status = 'running' AND COALESCE(heartbeat_at, started_at) > ?)
-            OR started_at > ?
-          )
-        ORDER BY id DESC LIMIT 1`,
+        WHERE (status = 'running' AND COALESCE(heartbeat_at, started_at) > ?)
+           OR (
+             mode = 'incremental'
+             AND status NOT IN ('locked', 'auth_error')
+             AND started_at > ?
+           )
+        ORDER BY CASE WHEN status = 'running' THEN 0 ELSE 1 END, id DESC
+        LIMIT 1`,
     )
     .get(now - SYNC_STALE_RUN_MS, now - SYNC_DEBOUNCE_MS) as
     | {
@@ -67,6 +69,17 @@ export function readRecentIncrementalRunFromDb(
         heartbeatAt: row.heartbeat_at,
       }
     : null;
+}
+
+/** 撞锁或鉴权失效不应误占 60s 冷却窗口，用户更新 Cookie 或锁释放后应允许立刻重试 */
+export function shouldRollbackManualSyncCooldown(result: {
+  kind: string;
+  reason?: string;
+  status?: string;
+}): boolean {
+  if (result.kind === "busy" && result.reason === "locked") return true;
+  if (result.kind === "done" && result.status === "auth_error") return true;
+  return false;
 }
 
 export type SyncGuardDecision =
@@ -112,6 +125,9 @@ export function evaluateSyncGuard(input: {
   }
 
   if (recentRun !== null) {
+    if (recentRun.status === "locked" || recentRun.status === "auth_error") {
+      return { ok: true };
+    }
     const heartbeatAt = recentRun.heartbeatAt ?? null;
     const startedAge = now - recentRun.startedAt;
     // running 用「最后一次心跳」判僵尸；completed 仍用 started_at 做 60s 防抖。
@@ -125,7 +141,7 @@ export function evaluateSyncGuard(input: {
     const running =
       recentRun.status === "running" && activeAge <= SYNC_STALE_RUN_MS;
 
-    // 查询本身已经按「running 3 分钟内 / 任意 run 60 秒内」过滤；
+    // 查询本身已经按「任意 mode running 3 分钟内 / incremental 非撞锁非鉴权失败 60 秒内」过滤；
     // 这里再判一次，防止调用方误传一条不匹配的行。
     if (running || startedAge < SYNC_DEBOUNCE_MS) {
       return {

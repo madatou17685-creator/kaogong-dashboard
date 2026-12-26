@@ -5,8 +5,11 @@ import {
   getWrongClusters,
   getWrongDebt,
   getWrongTagStats,
+  loadActiveBlueprint,
+  resolveExamPresetByName,
 } from "@kg/db";
 import type {
+  ExamPresetId,
   WrongClusterRow,
   WrongDebtModuleRow,
   WrongDebtSummary,
@@ -25,6 +28,8 @@ export interface ErrorsPageData {
   tagStats: WrongTagStats;
   /** 标签表有数据；false 时页面提示先跑 --errors */
   tagsReady: boolean;
+  /** 当前蓝图匹配的考情预设 ID（用于模块快捷子科入口） */
+  activePresetId: ExamPresetId | null;
 }
 
 /**
@@ -48,6 +53,13 @@ export function readErrorsPage(
   const clusters = getWrongClusters(db, 10);
   const tagStats = getWrongTagStats(db);
 
+  let activePresetId: ExamPresetId | null = null;
+  try {
+    activePresetId = resolveExamPresetByName(loadActiveBlueprint(db).name).id;
+  } catch {
+    activePresetId = null;
+  }
+
   return {
     asOf: now,
     debt,
@@ -56,5 +68,6 @@ export function readErrorsPage(
     clusterTopSum: clusters.reduce((sum, row) => sum + row.n, 0),
     tagStats,
     tagsReady: tagStats.leafRows > 0,
+    activePresetId,
   };
 }

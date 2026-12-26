@@ -163,6 +163,8 @@ export interface ShenlunUnifiedQuestionProjection {
   }>;
   /** 迁移推荐题标题映射（用于DiagnosisPanel可读标题显示） */
   nextQuestionTitles?: Readonly<Record<string, string>>;
+  /** 服务端匹配的主方法课入口（避免客户端打包全本课纲） */
+  matchedLesson?: { slug: string; title: string } | null;
 }
 
 export {

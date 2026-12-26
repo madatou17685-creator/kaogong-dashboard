@@ -7,7 +7,7 @@
  *   node --experimental-strip-types scripts/check-tutorial-visual-tokens.ts --json
  *
  * 规则：
- * - 教程组件里禁止 bg-[#...]、裸 bg-white、shadow-lg、rounded-xl、rounded-[8px]；
+ * - 教程组件里禁止 bg-[#...]、text-[#...]、border-[#...]、裸 bg-white、shadow-lg、rounded-xl、rounded-[8px]；
  * - 遮罩/白字（bg-white/xx、text-white、border-white/xx）不在规则内；
  * - 行尾 `token-allow:` 注释可逐行豁免（当前应为 0 条）；
  * - latex-theme 的映射值必须是 var(--formula-*) 或 var(--ink)，且不得残留 HSL 提亮。
@@ -33,6 +33,8 @@ const EXTRA_FILES = [
 
 const RULES: Array<{ id: string; label: string; pattern: RegExp }> = [
   { id: "bg-hex", label: "bg-[#hex]", pattern: /\bbg-\[#[0-9a-fA-F]{3,8}\]/g },
+  { id: "text-hex", label: "text-[#hex]", pattern: /\btext-\[#[0-9a-fA-F]{3,8}\]/g },
+  { id: "border-hex", label: "border-[#hex]", pattern: /\bborder-\[#[0-9a-fA-F]{3,8}\]/g },
   { id: "bg-white", label: "bg-white", pattern: /\bbg-white\b(?!\/)/g },
   { id: "shadow-lg", label: "shadow-lg", pattern: /\bshadow-lg\b/g },
   { id: "rounded-xl", label: "rounded-xl", pattern: /\brounded-xl\b/g },

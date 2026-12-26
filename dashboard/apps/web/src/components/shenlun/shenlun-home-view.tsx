@@ -88,18 +88,42 @@ function StatusBadge({ status }: { status: LessonStatus }) {
   );
 }
 
+function PriorityBadge({
+  priority,
+}: {
+  priority: "core" | "high-freq" | "extended";
+}) {
+  if (priority === "high-freq") {
+    return (
+      <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-line-strong bg-riso-coral/20 px-2 py-0.5 text-2xs font-semibold text-ink">
+        本考区高频
+      </span>
+    );
+  }
+  if (priority === "extended") {
+    return (
+      <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-surface-2 px-2 py-0.5 text-2xs font-medium text-subtle">
+        跨区拓展
+      </span>
+    );
+  }
+  return null;
+}
+
 export function ShenlunHomeView({
   manifest,
   overview,
   tracks,
   lessonRows,
   errorProfile = [],
+  activePresetLabel = null,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
   tracks: readonly ShenlunTrack[];
   lessonRows: readonly ShenlunHomeLessonRow[];
   errorProfile?: readonly ShenlunErrorCauseProfileEntry[];
+  activePresetLabel?: string | null;
 }) {
   const [selectedTrack, setSelectedTrack] = useState<ShenlunTrackId | "all">(
     "all",
@@ -299,7 +323,7 @@ export function ShenlunHomeView({
       eyebrow="学习 / 申论工坊"
       title="申论题型精学工作台"
       description="按题型分为 6 篇 15 讲：每讲先跟看真题双栏拆解，再换一道新真题亲手划线与成稿，最后进入 61 道真题考场实战。"
-      catalog={`通用全题型模式 · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道全真题`}
+      catalog={`${activePresetLabel ? `激活考情：${activePresetLabel}` : "通用全题型模式"} · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道全真题`}
     >
       {/* 1. 今日主焦点卡 */}
       <section className="riso-card-active p-5 sm:p-6">
@@ -321,6 +345,7 @@ export function ShenlunHomeView({
           <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             <Link
               href={primaryFocus.href}
+              prefetch={false}
               className="riso-pill tap-control inline-flex min-h-11 items-center gap-2 bg-riso-butter px-5 py-2.5 text-xs font-bold text-riso-ink transition-colors hover:bg-riso-coral"
             >
               {primaryFocus.cta}
@@ -329,6 +354,7 @@ export function ShenlunHomeView({
             {nextLessonRow?.trackId === "gongwen" ? (
               <Link
                 href="/shenlun/arsenal?view=gongwen"
+                prefetch={false}
                 className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
               >
                 <Grid3X3 className="size-3.5" aria-hidden />
@@ -337,6 +363,7 @@ export function ShenlunHomeView({
             ) : nextLessonRow?.trackId === "essay" ? (
               <Link
                 href="/shenlun/practice?view=outline"
+                prefetch={false}
                 className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
               >
                 <Sparkles className="size-3.5" aria-hidden />
@@ -345,6 +372,7 @@ export function ShenlunHomeView({
             ) : (
               <Link
                 href="/shenlun/practice?view=questions"
+                prefetch={false}
                 className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink"
               >
                 <BookOpen className="size-3.5" aria-hidden />
@@ -372,6 +400,7 @@ export function ShenlunHomeView({
 
         <Link
           href={`/shenlun/learn/${nextLessonRow.slug}?tab=practice`}
+          prefetch={false}
           className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">完整例题带练</span>
@@ -392,6 +421,7 @@ export function ShenlunHomeView({
 
         <Link
           href="/shenlun/practice?view=questions"
+          prefetch={false}
           className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">全真题实战</span>
@@ -410,6 +440,7 @@ export function ShenlunHomeView({
 
         <Link
           href="/shenlun/review"
+          prefetch={false}
           className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">红笔二稿精修</span>
@@ -564,7 +595,7 @@ export function ShenlunHomeView({
 
         <Link
           href="/shenlun/practice?view=papers"
-          className="text-2xs font-medium text-subtle hover:text-ink"
+          className="tap-control inline-flex items-center text-2xs font-medium text-subtle hover:text-ink"
         >
           全真考场支持 150 / 180 分钟模考 →
         </Link>
@@ -623,6 +654,7 @@ export function ShenlunHomeView({
                       <li key={row.slug}>
                         <Link
                           href={`/shenlun/learn/${row.slug}`}
+                          prefetch={false}
                           className={cn(
                             "flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-riso-butter/20",
                             isNext && "bg-today-surface/65",
@@ -637,6 +669,7 @@ export function ShenlunHomeView({
                               <span className="text-sm font-bold text-ink">
                                 {row.title}
                               </span>
+                              <PriorityBadge priority={row.priority} />
                               {isNext ? (
                                 <span className="rounded-full bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
                                   {nextRecommendation.reason === "error-cause"
@@ -706,6 +739,7 @@ export function ShenlunHomeView({
               <li key={row.slug}>
                 <Link
                   href={`/shenlun/learn/${row.slug}`}
+                  prefetch={false}
                   className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-riso-butter/20"
                 >
                   <div className="min-w-0 flex-1 space-y-1">
@@ -717,6 +751,7 @@ export function ShenlunHomeView({
                       <span className="text-sm font-bold text-ink">
                         {row.title}
                       </span>
+                      <PriorityBadge priority={row.priority} />
                       <span className="num inline-flex items-center gap-1 font-mono text-2xs text-subtle">
                         <Clock className="size-3" aria-hidden />
                         约 {row.durationMin} 分钟

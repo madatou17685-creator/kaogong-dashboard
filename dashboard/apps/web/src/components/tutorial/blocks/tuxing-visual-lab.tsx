@@ -56,11 +56,11 @@ const CUBE_NETS: CubeNetSpec[] = [
       { id: 6, row: 2, col: 1, opposite: 1, oppRule: "同列隔一个（6 隔 3 对 1）", leftAdj: 2, rightAdj: 4 },
     ],
     publicEdges: [
-      { color: "#E04F33", label: "90°直角边（1右=4上）", a: [0, 1, "right"], b: [1, 2, "top"] },
-      { color: "#1D4ED8", label: "90°直角边（1左=2上）", a: [0, 1, "left"], b: [1, 0, "top"] },
-      { color: "#15803D", label: "90°直角边（6左=2下）", a: [2, 1, "left"], b: [1, 0, "bottom"] },
-      { color: "#D97706", label: "90°直角边（6右=4下）", a: [2, 1, "right"], b: [1, 2, "bottom"] },
-      { color: "#7C3AED", label: "一行四面两端（2左=5右）", a: [1, 0, "left"], b: [1, 3, "right"] },
+      { color: "var(--accent)", label: "90°直角边（1右=4上）", a: [0, 1, "right"], b: [1, 2, "top"] },
+      { color: "var(--mark)", label: "90°直角边（1左=2上）", a: [0, 1, "left"], b: [1, 0, "top"] },
+      { color: "var(--positive)", label: "90°直角边（6左=2下）", a: [2, 1, "left"], b: [1, 0, "bottom"] },
+      { color: "var(--warning)", label: "90°直角边（6右=4下）", a: [2, 1, "right"], b: [1, 2, "bottom"] },
+      { color: "var(--ink)", label: "一行四面两端（2左=5右）", a: [1, 0, "left"], b: [1, 3, "right"] },
     ],
   },
   {
@@ -78,10 +78,10 @@ const CUBE_NETS: CubeNetSpec[] = [
       { id: 6, row: 2, col: 2, opposite: 2, oppRule: "Z 字形两端（6→4→3→2）", leftAdj: 3, rightAdj: 5 },
     ],
     publicEdges: [
-      { color: "#E04F33", label: "90°直角边（2右=4上）", a: [0, 1, "right"], b: [1, 2, "top"] },
-      { color: "#1D4ED8", label: "90°直角边（1下=3左）", a: [0, 0, "bottom"], b: [1, 1, "left"] },
-      { color: "#15803D", label: "90°直角边（6左=3下）", a: [2, 2, "left"], b: [1, 1, "bottom"] },
-      { color: "#D97706", label: "90°直角边（6右=5下）", a: [2, 2, "right"], b: [1, 3, "bottom"] },
+      { color: "var(--accent)", label: "90°直角边（2右=4上）", a: [0, 1, "right"], b: [1, 2, "top"] },
+      { color: "var(--mark)", label: "90°直角边（1下=3左）", a: [0, 0, "bottom"], b: [1, 1, "left"] },
+      { color: "var(--positive)", label: "90°直角边（6左=3下）", a: [2, 2, "left"], b: [1, 1, "bottom"] },
+      { color: "var(--warning)", label: "90°直角边（6右=5下）", a: [2, 2, "right"], b: [1, 3, "bottom"] },
     ],
   },
   {
@@ -99,10 +99,10 @@ const CUBE_NETS: CubeNetSpec[] = [
       { id: 6, row: 2, col: 3, opposite: 3, oppRule: "Z 字形两端（6→5→4→3）", leftAdj: 5, rightAdj: 2 },
     ],
     publicEdges: [
-      { color: "#E04F33", label: "90°直角边（2右=4上）", a: [0, 1, "right"], b: [1, 2, "top"] },
-      { color: "#1D4ED8", label: "90°直角边（1下=3左）", a: [0, 0, "bottom"], b: [1, 1, "left"] },
-      { color: "#15803D", label: "90°直角边（4右=6上）", a: [1, 2, "right"], b: [2, 3, "top"] },
-      { color: "#D97706", label: "90°直角边（3下=5左）", a: [1, 1, "bottom"], b: [2, 2, "left"] },
+      { color: "var(--accent)", label: "90°直角边（2右=4上）", a: [0, 1, "right"], b: [1, 2, "top"] },
+      { color: "var(--mark)", label: "90°直角边（1下=3左）", a: [0, 0, "bottom"], b: [1, 1, "left"] },
+      { color: "var(--positive)", label: "90°直角边（4右=6上）", a: [1, 2, "right"], b: [2, 3, "top"] },
+      { color: "var(--warning)", label: "90°直角边（3下=5左）", a: [1, 1, "bottom"], b: [2, 2, "left"] },
     ],
   },
   {
@@ -120,8 +120,8 @@ const CUBE_NETS: CubeNetSpec[] = [
       { id: 6, row: 1, col: 4, opposite: 4, oppRule: "同行隔一个（6 隔 5 对 4）", leftAdj: 5, rightAdj: 3 },
     ],
     publicEdges: [
-      { color: "#E04F33", label: "90°直角边（3右=5上）", a: [0, 2, "right"], b: [1, 3, "top"] },
-      { color: "#1D4ED8", label: "90°直角边（2下=4左）", a: [0, 1, "bottom"], b: [1, 2, "left"] },
+      { color: "var(--accent)", label: "90°直角边（3右=5上）", a: [0, 2, "right"], b: [1, 3, "top"] },
+      { color: "var(--mark)", label: "90°直角边（2下=4左）", a: [0, 1, "bottom"], b: [1, 2, "left"] },
     ],
   },
 ];
@@ -213,7 +213,7 @@ function CubeNetLab() {
 
       <div className="grid gap-4 md:grid-cols-[1fr_220px]">
         {/* 左：交互展开图 SVG */}
-        <div className="flex flex-col items-center justify-center rounded-card border border-line bg-media-paper p-3">
+        <div className="flex flex-col items-center justify-center rounded-card border border-line bg-canvas p-3">
           <svg
             viewBox={`0 0 ${svgW} ${svgH}`}
             className="h-auto w-full max-w-[360px] select-none"
@@ -226,20 +226,16 @@ function CubeNetLab() {
               const isSelected = face.id === selectedFace.id;
               const isOpp = face.id === selectedFace.opposite;
               const fill = isSelected
-                ? "#DBEAFE"
+                ? "var(--riso-butter)"
                 : isOpp
-                  ? "#FEE2E2"
-                  : "#DCFCE7";
+                  ? "var(--riso-coral)"
+                  : "var(--riso-mint)";
               const stroke = isSelected
-                ? "#1D4ED8"
+                ? "var(--line-strong)"
                 : isOpp
-                  ? "#DC2626"
-                  : "#15803D";
-              const textColor = isSelected
-                ? "#1E3A8A"
-                : isOpp
-                  ? "#991B1B"
-                  : "#14532D";
+                  ? "var(--negative)"
+                  : "var(--mark)";
+              const textColor = "var(--riso-ink)";
 
               return (
                 <g
@@ -336,7 +332,7 @@ function CubeNetLab() {
           </svg>
 
           {showPublicEdges ? (
-            <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-[#334155]">
+            <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-2xs text-muted">
               {net.publicEdges.map((edge, idx) => (
                 <span key={idx} className="inline-flex items-center gap-1">
                   <span
@@ -352,40 +348,40 @@ function CubeNetLab() {
 
         {/* 右：3D 折起预览 + 判定结论 */}
         <div className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface-2/40 p-3 text-xs">
-          <div className="flex flex-col items-center rounded-control border border-line bg-media-paper p-2.5">
+          <div className="flex flex-col items-center rounded-control border border-line bg-canvas p-2.5">
             <svg viewBox="0 0 150 135" className="h-[110px] w-[130px]" aria-hidden>
               {/* Top face = selectedFace */}
               <polygon
                 points="75,14 130,40 75,66 20,40"
-                fill="#DBEAFE"
-                stroke="#1D4ED8"
+                fill="var(--riso-butter)"
+                stroke="var(--line-strong)"
                 strokeWidth="2"
               />
               {/* Left face = leftAdj */}
               <polygon
                 points="20,40 75,66 75,120 20,94"
-                fill="#DCFCE7"
-                stroke="#15803D"
+                fill="var(--riso-mint)"
+                stroke="var(--mark)"
                 strokeWidth="1.8"
               />
               {/* Right face = rightAdj */}
               <polygon
                 points="130,40 75,66 75,120 130,94"
-                fill="#ECFDF5"
-                stroke="#15803D"
+                fill="var(--mark-soft)"
+                stroke="var(--mark)"
                 strokeWidth="1.8"
               />
-              <text x="75" y="43" textAnchor="middle" fontSize="15" fontWeight="700" fill="#1E3A8A">
+              <text x="75" y="43" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--riso-ink)">
                 {selectedFace.id}
               </text>
-              <text x="48" y="84" textAnchor="middle" fontSize="13" fontWeight="700" fill="#14532D">
+              <text x="48" y="84" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--riso-ink)">
                 {selectedFace.leftAdj}
               </text>
-              <text x="102" y="84" textAnchor="middle" fontSize="13" fontWeight="700" fill="#14532D">
+              <text x="102" y="84" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">
                 {selectedFace.rightAdj}
               </text>
             </svg>
-            <span className="mt-1 text-[11px] text-[#475569]">
+            <span className="mt-1 text-2xs text-muted">
               折起示意：面 {selectedFace.id} 在顶，面 {selectedFace.opposite} 在底不可见
             </span>
           </div>
@@ -635,58 +631,58 @@ const SOLID_SECTIONS: SolidSpec[] = [
 function Render2DSectionShape({ kind }: { kind: SectionPreset["sectionSvg"] }) {
   switch (kind) {
     case "square":
-      return <rect x="34" y="24" width="62" height="62" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />;
+      return <rect x="34" y="24" width="62" height="62" fill="var(--positive-soft)" stroke="var(--positive)" strokeWidth="2.4" />;
     case "rect":
-      return <rect x="40" y="18" width="50" height="74" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />;
+      return <rect x="40" y="18" width="50" height="74" fill="var(--positive-soft)" stroke="var(--positive)" strokeWidth="2.4" />;
     case "triangle-eq":
-      return <polygon points="65,18 104,88 26,88" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />;
+      return <polygon points="65,18 104,88 26,88" fill="var(--positive-soft)" stroke="var(--positive)" strokeWidth="2.4" />;
     case "triangle-iso":
-      return <polygon points="65,16 98,90 32,90" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />;
+      return <polygon points="65,16 98,90 32,90" fill="var(--positive-soft)" stroke="var(--positive)" strokeWidth="2.4" />;
     case "trapezoid":
-      return <polygon points="44,24 86,24 104,86 26,86" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />;
+      return <polygon points="44,24 86,24 104,86 26,86" fill="var(--positive-soft)" stroke="var(--positive)" strokeWidth="2.4" />;
     case "hexagon":
-      return <polygon points="65,16 98,35 98,73 65,92 32,73 32,35" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />;
+      return <polygon points="65,16 98,35 98,73 65,92 32,73 32,35" fill="var(--positive-soft)" stroke="var(--positive)" strokeWidth="2.4" />;
     case "circle":
-      return <circle cx="65" cy="55" r="34" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="2.4" />;
+      return <circle cx="65" cy="55" r="34" fill="var(--warning-soft)" stroke="var(--warning)" strokeWidth="2.4" />;
     case "ellipse":
-      return <ellipse cx="65" cy="55" rx="42" ry="26" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="2.4" />;
+      return <ellipse cx="65" cy="55" rx="42" ry="26" fill="var(--warning-soft)" stroke="var(--warning)" strokeWidth="2.4" />;
     case "arch":
-      return <path d="M 28,84 L 28,58 A 37,37 0 0,1 102,58 L 102,84 Z" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="2.4" />;
+      return <path d="M 28,84 L 28,58 A 37,37 0 0,1 102,58 L 102,84 Z" fill="var(--warning-soft)" stroke="var(--warning)" strokeWidth="2.4" />;
     case "ring":
       return (
         <>
-          <circle cx="65" cy="55" r="35" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="2.4" />
-          <circle cx="65" cy="55" r="16" fill="#FFFDF8" stroke="#7C3AED" strokeWidth="2.2" />
+          <circle cx="65" cy="55" r="35" fill="var(--mark-soft)" stroke="var(--mark)" strokeWidth="2.4" />
+          <circle cx="65" cy="55" r="16" fill="var(--canvas)" stroke="var(--mark)" strokeWidth="2.2" />
         </>
       );
     case "two-rects":
       return (
         <>
-          <rect x="26" y="20" width="26" height="70" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="2.4" />
-          <rect x="78" y="20" width="26" height="70" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="2.4" />
+          <rect x="26" y="20" width="26" height="70" fill="var(--mark-soft)" stroke="var(--mark)" strokeWidth="2.4" />
+          <rect x="78" y="20" width="26" height="70" fill="var(--mark-soft)" stroke="var(--mark)" strokeWidth="2.4" />
         </>
       );
     case "triangle-right-bad":
       return (
         <>
-          <polygon points="32,20 32,88 100,88" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2.4" strokeDasharray="5,3" />
-          <rect x="32" y="76" width="12" height="12" fill="none" stroke="#DC2626" strokeWidth="1.8" />
-          <line x1="22" y1="22" x2="108" y2="92" stroke="#DC2626" strokeWidth="3" />
+          <polygon points="32,20 32,88 100,88" fill="var(--negative-soft)" stroke="var(--negative)" strokeWidth="2.4" strokeDasharray="5,3" />
+          <rect x="32" y="76" width="12" height="12" fill="none" stroke="var(--negative)" strokeWidth="1.8" />
+          <line x1="22" y1="22" x2="108" y2="92" stroke="var(--negative)" strokeWidth="3" />
         </>
       );
     case "heptagon-bad":
       return (
         <>
-          <polygon points="65,16 95,28 104,58 88,88 42,88 26,58 35,28" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2.4" strokeDasharray="5,3" />
-          <line x1="22" y1="22" x2="108" y2="92" stroke="#DC2626" strokeWidth="3" />
+          <polygon points="65,16 95,28 104,58 88,88 42,88 26,58 35,28" fill="var(--negative-soft)" stroke="var(--negative)" strokeWidth="2.4" strokeDasharray="5,3" />
+          <line x1="22" y1="22" x2="108" y2="92" stroke="var(--negative)" strokeWidth="3" />
         </>
       );
     case "bend-bad":
       return (
         <>
-          <polyline points="26,86 58,52 104,68" fill="none" stroke="#DC2626" strokeWidth="3.5" strokeDasharray="5,3" />
-          <circle cx="58" cy="52" r="6" fill="#DC2626" />
-          <text x="65" y="34" textAnchor="middle" fontSize="11" fontWeight="700" fill="#991B1B">刀面拐弯 ✗</text>
+          <polyline points="26,86 58,52 104,68" fill="none" stroke="var(--negative)" strokeWidth="3.5" strokeDasharray="5,3" />
+          <circle cx="58" cy="52" r="6" fill="var(--negative)" />
+          <text x="65" y="34" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--negative)">刀面拐弯 ✗</text>
         </>
       );
   }
@@ -696,36 +692,36 @@ function RenderSolidWireframe({ solidId }: { solidId: string }) {
   if (solidId === "cube") {
     return (
       <>
-        <rect x="36" y="42" width="70" height="62" fill="none" stroke="#1C2230" strokeWidth="1.8" />
-        <polyline points="36,42 58,24 128,24 128,86 106,104" fill="none" stroke="#1C2230" strokeWidth="1.8" />
-        <line x1="106" y1="42" x2="128" y2="24" stroke="#1C2230" strokeWidth="1.8" />
-        <polyline points="58,24 58,86 36,104" fill="none" stroke="#94A3B8" strokeWidth="1.2" strokeDasharray="3,3" />
-        <line x1="58" y1="86" x2="128" y2="86" stroke="#94A3B8" strokeWidth="1.2" strokeDasharray="3,3" />
+        <rect x="36" y="42" width="70" height="62" fill="none" stroke="var(--ink)" strokeWidth="1.8" />
+        <polyline points="36,42 58,24 128,24 128,86 106,104" fill="none" stroke="var(--ink)" strokeWidth="1.8" />
+        <line x1="106" y1="42" x2="128" y2="24" stroke="var(--ink)" strokeWidth="1.8" />
+        <polyline points="58,24 58,86 36,104" fill="none" stroke="var(--subtle)" strokeWidth="1.2" strokeDasharray="3,3" />
+        <line x1="58" y1="86" x2="128" y2="86" stroke="var(--subtle)" strokeWidth="1.2" strokeDasharray="3,3" />
       </>
     );
   }
   if (solidId === "cone") {
     return (
       <>
-        <line x1="82" y1="20" x2="42" y2="104" stroke="#1C2230" strokeWidth="1.8" />
-        <line x1="82" y1="20" x2="122" y2="104" stroke="#1C2230" strokeWidth="1.8" />
-        <ellipse cx="82" cy="104" rx="40" ry="11" fill="none" stroke="#1C2230" strokeWidth="1.8" />
+        <line x1="82" y1="20" x2="42" y2="104" stroke="var(--ink)" strokeWidth="1.8" />
+        <line x1="82" y1="20" x2="122" y2="104" stroke="var(--ink)" strokeWidth="1.8" />
+        <ellipse cx="82" cy="104" rx="40" ry="11" fill="none" stroke="var(--ink)" strokeWidth="1.8" />
       </>
     );
   }
   // cylinder or hollow
   return (
     <>
-      <ellipse cx="82" cy="28" rx="40" ry="11" fill="none" stroke="#1C2230" strokeWidth="1.8" />
-      <line x1="42" y1="28" x2="42" y2="102" stroke="#1C2230" strokeWidth="1.8" />
-      <line x1="122" y1="28" x2="122" y2="102" stroke="#1C2230" strokeWidth="1.8" />
-      <path d="M 42,102 A 40,11 0 0,0 122,102" fill="none" stroke="#1C2230" strokeWidth="1.8" />
-      <path d="M 42,102 A 40,11 0 0,1 122,102" fill="none" stroke="#94A3B8" strokeWidth="1.2" strokeDasharray="3,3" />
+      <ellipse cx="82" cy="28" rx="40" ry="11" fill="none" stroke="var(--ink)" strokeWidth="1.8" />
+      <line x1="42" y1="28" x2="42" y2="102" stroke="var(--ink)" strokeWidth="1.8" />
+      <line x1="122" y1="28" x2="122" y2="102" stroke="var(--ink)" strokeWidth="1.8" />
+      <path d="M 42,102 A 40,11 0 0,0 122,102" fill="none" stroke="var(--ink)" strokeWidth="1.8" />
+      <path d="M 42,102 A 40,11 0 0,1 122,102" fill="none" stroke="var(--subtle)" strokeWidth="1.2" strokeDasharray="3,3" />
       {solidId === "hollow" ? (
         <>
-          <ellipse cx="82" cy="28" rx="18" ry="5" fill="#F1F5F9" stroke="#64748B" strokeWidth="1.4" />
-          <line x1="64" y1="28" x2="64" y2="102" stroke="#64748B" strokeWidth="1.2" strokeDasharray="3,3" />
-          <line x1="100" y1="28" x2="100" y2="102" stroke="#64748B" strokeWidth="1.2" strokeDasharray="3,3" />
+          <ellipse cx="82" cy="28" rx="18" ry="5" fill="var(--surface-2)" stroke="var(--muted)" strokeWidth="1.4" />
+          <line x1="64" y1="28" x2="64" y2="102" stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="3,3" />
+          <line x1="100" y1="28" x2="100" y2="102" stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="3,3" />
         </>
       ) : null}
     </>
@@ -800,29 +796,29 @@ function CrossSectionLab() {
 
       {/* 动态双图展示 + 判定卡片 */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex items-center justify-around gap-3 rounded-card border border-line bg-media-paper p-3">
+        <div className="flex items-center justify-around gap-3 rounded-card border border-line bg-canvas p-3">
           <div className="flex flex-col items-center">
             <svg viewBox="0 0 164 128" className="h-[116px] w-[148px]" aria-hidden>
               <RenderSolidWireframe solidId={solid.id} />
               {preset.planePath ? (
                 <path
                   d={preset.planePath}
-                  fill={preset.possible ? "rgba(29, 78, 216, 0.22)" : "rgba(220, 38, 38, 0.2)"}
-                  stroke={preset.possible ? "#1D4ED8" : "#DC2626"}
+                  fill={preset.possible ? "var(--mark-soft)" : "var(--negative-soft)"}
+                  stroke={preset.possible ? "var(--mark)" : "var(--negative)"}
                   strokeWidth="2"
                 />
               ) : null}
             </svg>
-            <span className="text-[11px] text-[#475569]">3D 切割示意</span>
+            <span className="text-2xs text-muted">3D 切割示意</span>
           </div>
 
-          <ArrowRight className="size-4 shrink-0 text-[#64748B]" aria-hidden />
+          <ArrowRight className="size-4 shrink-0 text-subtle" aria-hidden />
 
           <div className="flex flex-col items-center">
             <svg viewBox="0 0 130 110" className="h-[106px] w-[124px]" aria-hidden>
               <Render2DSectionShape kind={preset.sectionSvg} />
             </svg>
-            <span className="text-[11px] font-medium text-[#1C2230]">
+            <span className="text-2xs font-medium text-ink">
               {preset.shapeName}
             </span>
           </div>

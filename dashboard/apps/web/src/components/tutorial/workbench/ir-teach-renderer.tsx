@@ -378,7 +378,7 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
             <a
               key={item.id}
               href={`#ir-block-${item.targetBlockId}`}
-              className="tap-compact inline-flex min-h-7 items-center rounded-control border border-line bg-surface-2/70 px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
+              className="tap-expand inline-flex min-h-7 items-center rounded-control border border-line bg-surface-2/70 px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
             >
               {item.label}
             </a>

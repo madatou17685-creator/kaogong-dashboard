@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import { AlertTriangle, CalendarRange, Info } from "lucide-react";
-import { CumulativeChart } from "@/components/charts/cumulative-chart";
-import { DailyAreaChart } from "@/components/charts/daily-area-chart";
-import { MonthlyBarChart } from "@/components/charts/monthly-bar-chart";
+import {
+  CumulativeChart,
+  DailyAreaChart,
+  MonthlyBarChart,
+} from "@/components/charts/dynamic-charts";
 import { NoDataGuide, SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Heatmap } from "@/components/heatmap";

@@ -27,7 +27,7 @@ import {
   KEYPOINT_PAGE_SIZE,
   REPORT_MODULE_ORDER,
 } from "@kg/db";
-import { resolveModuleTutorialLink } from "@kg/tutorial";
+import { resolveModuleTutorialLinks } from "@kg/tutorial";
 import { loadModules } from "@/lib/queries/modules-loader";
 
 export const metadata: Metadata = {
@@ -117,16 +117,23 @@ async function ModulesContent({
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
         aria-label="模块掌握度"
       >
-        {data.cards.map((card) => (
-          <ModuleCard
-            key={card.module}
-            data={card}
-            href={card.present ? moduleHref(card.module) : undefined}
-            tutorialHref={
-              resolveModuleTutorialLink(card.module)?.href ?? undefined
-            }
-          />
-        ))}
+        {data.cards.map((card) => {
+          const tutorialLinks = resolveModuleTutorialLinks(
+            card.module,
+            data.activePresetId,
+          );
+          const primaryLink = tutorialLinks[0];
+          const subLinks = tutorialLinks.slice(1);
+          return (
+            <ModuleCard
+              key={card.module}
+              data={card}
+              href={card.present ? moduleHref(card.module) : undefined}
+              tutorialHref={primaryLink?.href ?? undefined}
+              subTutorialLinks={subLinks.length > 0 ? subLinks : undefined}
+            />
+          );
+        })}
       </section>
 
       {/* ── Treemap（只 depth=0；390 隐藏） ────────────────────────── */}

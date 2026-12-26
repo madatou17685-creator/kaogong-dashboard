@@ -372,11 +372,11 @@ export function KetuiCircuitLab() {
           </div>
           <div className="flex h-4 w-full overflow-hidden rounded-full border-2 border-line-strong bg-surface">
             <div
-              className="h-full bg-mark transition-all motion-reduce:transition-none"
+              className="h-full bg-mark transition-[width] motion-reduce:transition-none"
               style={{ width: `${(uFixed / uTotal) * 100}%` }}
             />
             <div
-              className="h-full bg-riso-butter transition-all motion-reduce:transition-none"
+              className="h-full bg-riso-butter transition-[width] motion-reduce:transition-none"
               style={{ width: `${(uVar / uTotal) * 100}%` }}
             />
           </div>

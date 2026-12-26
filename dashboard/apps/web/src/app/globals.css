@@ -578,7 +578,7 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
   }
 
-  /* 紧凑视觉图标按钮：保持视觉精致，通过透明伪元素向四周扩展点击热区至 ≥44px */
+  /* 紧凑视觉图标按钮：保持视觉精致，通过透明伪元素向四周扩展点击热区至 ≥44px（覆盖 h-7=28px → 44px） */
   .tap-expand {
     position: relative;
   }
@@ -586,7 +586,7 @@ input[type="range"]::-moz-range-thumb {
   .tap-expand::after {
     content: "";
     position: absolute;
-    inset: -6px;
+    inset: -8px;
   }
 
   /* 行内微角标（如上标 [1][2]）：不改行高、不撑爆排版，轻度扩展透明命中区 */
@@ -647,10 +647,10 @@ input[type="range"]::-moz-range-thumb {
     background: var(--riso-butter);
   }
 
-  /* 正文内联链接：只扩透明 padding，不改 display / 字号 / 行高 */
+  /* 正文内联链接：只扩透明 padding，不改 display / 字号 / 行高（确保 ≥44px 触控高度） */
   .tap-inline {
-    padding-block: 0.9375rem;
-    margin-block: -0.9375rem;
+    padding-block: 1rem;
+    margin-block: -1rem;
   }
 }
 

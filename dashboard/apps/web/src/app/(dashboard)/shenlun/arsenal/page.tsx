@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import {
   emptyShenlunEssayStudioSnapshot,
-  emptyShenlunOverviewSnapshot,
   getShenlunEssayStudioSnapshot,
-  getShenlunOverviewSnapshot,
   listShenlunErrorArchive,
   loadActiveBlueprint,
 } from "@kg/db";
@@ -14,7 +12,10 @@ import {
   type PersonalSrsReviewItem,
 } from "@/components/shenlun/arsenal/shenlun-arsenal-view";
 import { withReader } from "@/lib/db";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  readCachedShenlunOverviewSnapshot,
+  withLearningReader,
+} from "@/lib/learning-db";
 import type { ArsenalSrsEntry } from "@/lib/shenlun-arsenal-srs";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
@@ -80,14 +81,13 @@ export default async function ShenlunArsenalRoute({
         : "browse";
   const initialFocusId = typeof sp.focus === "string" ? sp.focus : null;
 
-  const { overview, essaySnap, errorArchive } = withLearningReader(
+  const overview = readCachedShenlunOverviewSnapshot();
+  const { essaySnap, errorArchive } = withLearningReader(
     (db) => ({
-      overview: getShenlunOverviewSnapshot(db),
       essaySnap: getShenlunEssayStudioSnapshot(db),
       errorArchive: listShenlunErrorArchive(db),
     }),
     {
-      overview: emptyShenlunOverviewSnapshot(),
       essaySnap: emptyShenlunEssayStudioSnapshot(),
       errorArchive: [],
     },

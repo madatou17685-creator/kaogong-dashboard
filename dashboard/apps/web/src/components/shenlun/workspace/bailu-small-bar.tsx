@@ -290,7 +290,7 @@ export function BailuSmallBar({
             data-shenlun-audit-toggle
             onClick={() => setAuditOpen((v) => !v)}
             className={cn(
-              "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
+              "riso-tool inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
               auditOpen
                 ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                 : auditFilledCount > 0
@@ -305,7 +305,7 @@ export function BailuSmallBar({
             type="button"
             onClick={() => setBasketOpen((v) => !v)}
             className={cn(
-              "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
+              "riso-tool inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
               basketOpen
                 ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                 : "text-muted hover:text-ink",
@@ -320,7 +320,7 @@ export function BailuSmallBar({
               type="button"
               onClick={() => setMatchOpen((v) => !v)}
               className={cn(
-                "riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
+                "riso-tool inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium",
                 matchOpen
                   ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -333,7 +333,7 @@ export function BailuSmallBar({
           <button
             type="button"
             onClick={onOpenArsenal}
-            className="riso-tool tap-compact inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-muted hover:text-ink"
+            className="riso-tool inline-flex items-center gap-1 px-2.5 py-1 text-2xs font-medium text-muted hover:text-ink"
           >
             <Sparkles className="size-3 text-mark" aria-hidden />
             口诀/规范词
@@ -341,7 +341,7 @@ export function BailuSmallBar({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="riso-tool tap-compact inline-flex items-center gap-0.5 px-2 py-1 text-2xs text-muted hover:text-ink"
+            className="riso-tool inline-flex items-center gap-0.5 px-2 py-1 text-2xs text-muted hover:text-ink"
           >
             {expanded ? (
               <ChevronDown className="size-3" aria-hidden />

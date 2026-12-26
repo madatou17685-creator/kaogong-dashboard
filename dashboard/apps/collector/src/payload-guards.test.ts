@@ -39,9 +39,14 @@ function sixModules(): Record<string, unknown>[] {
 // M36.1 报告树
 // ---------------------------------------------------------------------------
 
-test("inspectReportTree: 空数组 → flat=0 / depth0=0", () => {
+test("inspectReportTree: 空数组 → flat=0 / depth0=0 / missingId=0", () => {
   const stats = inspectReportTree([]);
-  assert.deepEqual(stats, { flatCount: 0, depth0Count: 0, duplicateIds: 0 });
+  assert.deepEqual(stats, {
+    flatCount: 0,
+    depth0Count: 0,
+    duplicateIds: 0,
+    missingId: 0,
+  });
 });
 
 test("guardReportTree: 空输入必须失败（不得清库）", () => {
@@ -59,7 +64,12 @@ test("guardReportTree: [null] → 失败", () => {
 
 test("guardReportTree: [null]×6 → depth0=0（槽位不计）→ 失败", () => {
   const stats = inspectReportTree([null, null, null, null, null, null]);
-  assert.deepEqual(stats, { flatCount: 0, depth0Count: 0, duplicateIds: 0 });
+  assert.deepEqual(stats, {
+    flatCount: 0,
+    depth0Count: 0,
+    duplicateIds: 0,
+    missingId: 0,
+  });
   assert.equal(guardReportTree(stats, 200).ok, false);
 });
 
@@ -82,8 +92,29 @@ test("guardReportTree: [{}] → 无可解析节点 → 失败", () => {
 test("guardReportTree: 合法 6 模块 → 通过", () => {
   const tree = sixModules();
   const stats = inspectReportTree(tree);
-  assert.deepEqual(stats, { flatCount: 12, depth0Count: 6, duplicateIds: 0 });
+  assert.deepEqual(stats, {
+    flatCount: 12,
+    depth0Count: 6,
+    duplicateIds: 0,
+    missingId: 0,
+  });
   assert.deepEqual(guardReportTree(stats, 12), { ok: true });
+});
+
+test("inspectReportTree + guardReportTree: 残缺子节点缺 id / NaN / Infinity 必须被 missingId 拦住", () => {
+  const tree = sixModules();
+  (tree[0]!.keypoints as unknown[]).push(
+    { name: "缺 id 子节点" },
+    { id: Number.NaN, name: "NaN id" },
+    { id: Number.POSITIVE_INFINITY, name: "Infinity id" },
+  );
+  const stats = inspectReportTree(tree);
+  assert.equal(stats.flatCount, 12);
+  assert.equal(stats.depth0Count, 6);
+  assert.equal(stats.missingId, 3);
+  const verdict = guardReportTree(stats, 12, { allowShrink: true });
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /缺少有效数字 id/);
 });
 
 test("guardReportTree: 节点数腰斩（40 → 12，<50%）→ 失败", () => {
@@ -129,7 +160,12 @@ test("guardReportTree: 6 个一级节点但子节点全为 null → 收缩规则
   // 单看 depth0 会通过，靠「节点数腰斩」拦住（371 → 6）。
   const tree = sixModules().map((m) => ({ ...m, keypoints: [null, null] }));
   const stats = inspectReportTree(tree);
-  assert.deepEqual(stats, { flatCount: 6, depth0Count: 6, duplicateIds: 0 });
+  assert.deepEqual(stats, {
+    flatCount: 6,
+    depth0Count: 6,
+    duplicateIds: 0,
+    missingId: 0,
+  });
   const verdict = guardReportTree(stats, 371);
   assert.equal(verdict.ok, false);
   assert.match(verdict.ok ? "" : verdict.reason, /从 371 降到 6/);
@@ -139,7 +175,12 @@ test("inspectReportTree: 非数组输入不抛错，按 0 节点处理", () => {
   // 接口偶尔回对象 / 字符串。契约是「拿 stats 去 guard」，不是「先 try/catch」。
   for (const bad of [{}, "x", 42, true] as const) {
     const stats = inspectReportTree(bad as never);
-    assert.deepEqual(stats, { flatCount: 0, depth0Count: 0, duplicateIds: 0 });
+    assert.deepEqual(stats, {
+      flatCount: 0,
+      depth0Count: 0,
+      duplicateIds: 0,
+      missingId: 0,
+    });
   }
 });
 
@@ -308,6 +349,24 @@ test("parseHistoryPage: null / 字符串 / 数组 page → 失败", () => {
   }
 });
 
+test("parseHistoryPage: historyItems 元素级结构校验拦截残缺项", () => {
+  const cases: Array<[unknown[], RegExp]> = [
+    [[null], /historyItems\[0\] 不是对象/],
+    [[{}], /exerciseId 不是有限数字/],
+    [[{ exerciseId: "123" }], /exerciseId 不是有限数字/],
+    [[{ exerciseId: Number.NaN }], /exerciseId 不是有限数字/],
+    [[{ exerciseId: 1, sheetName: null }], /sheetName 类型非法/],
+    [[{ exerciseId: 1, updatedTime: "2026-01-01" }], /updatedTime 不是有限数字/],
+    [[{ exerciseId: 1, updatedTime: Number.POSITIVE_INFINITY }], /updatedTime 不是有限数字/],
+    [[{ exerciseId: 1, status: "done" }], /status 不是有限数字/],
+  ];
+  for (const [items, pattern] of cases) {
+    const parsed = parseHistoryPage({ historyItems: items, cursor: null });
+    assert.equal(parsed.ok, false);
+    assert.match(parsed.ok ? "" : parsed.reason, pattern);
+  }
+});
+
 // ---------------------------------------------------------------------------
 // M36.4 单场 report 元素级完整性
 // ---------------------------------------------------------------------------
@@ -345,6 +404,14 @@ test("guardReportPayload: chapters 为空但 questionCount>0 → 失败", () => 
   const verdict = guardReportPayload(reportPayload({ chapters: [] }));
   assert.equal(verdict.ok, false);
   assert.match(verdict.ok ? "" : verdict.reason, /chapters 为空/);
+});
+
+test("guardReportPayload: questionCount 为 NaN/Infinity → 失败", () => {
+  for (const bad of [Number.NaN, Number.POSITIVE_INFINITY]) {
+    const verdict = guardReportPayload(reportPayload({ questionCount: bad }));
+    assert.equal(verdict.ok, false);
+    assert.match(verdict.ok ? "" : verdict.reason, /questionCount 不是有限数字/);
+  }
 });
 
 test("guardReportPayload: chapter.name 缺失 → 通过（走 keypoints 兜底）", () => {

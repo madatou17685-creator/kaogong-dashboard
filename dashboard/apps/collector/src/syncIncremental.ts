@@ -95,6 +95,14 @@ export interface SyncIncrementalOptions {
    * 不传则不做互斥检查（测试/单次调用场景）。
    */
   selfRunId?: number;
+  /** 仅单测注入：替换子阶段同步函数 */
+  deps?: {
+    syncHistory?: typeof syncHistory;
+    syncSession?: typeof syncSession;
+    syncDetail?: typeof syncDetail;
+    syncReport?: typeof syncReport;
+    syncErrors?: typeof syncErrors;
+  };
 }
 
 export interface SyncIncrementalResult {
@@ -223,6 +231,12 @@ export async function syncIncremental(
   }
 
   try {
+  const runHistory = options.deps?.syncHistory ?? syncHistory;
+  const runSession = options.deps?.syncSession ?? syncSession;
+  const runDetail = options.deps?.syncDetail ?? syncDetail;
+  const runReport = options.deps?.syncReport ?? syncReport;
+  const runErrors = options.deps?.syncErrors ?? syncErrors;
+
   // ── 1. history：翻到旧数据区即停 ────────────────────────────────────
   const newestInDb = (
     db.prepare("SELECT MAX(updated_time) AS t FROM sessions").get() as unknown as {
@@ -232,7 +246,7 @@ export async function syncIncremental(
 
   const hist = await (async () => {
     try {
-      return await syncHistory(db, {
+      return await runHistory(db, {
         incremental: true,
         maxPages,
         newestInDb,
@@ -272,7 +286,7 @@ export async function syncIncremental(
   }
 
   // ── 2. report：查库算差集，预算内处理 ──────────────────────────────
-  const rep = await syncSession(db, {
+  const rep = await runSession(db, {
     incremental: true,
     limit: budget,
     now,
@@ -298,7 +312,7 @@ export async function syncIncremental(
   }
 
   // ── 3. detail：只在 report 骨架就绪的场次上补 ──────────────────────
-  const det = await syncDetail(db, {
+  const det = await runDetail(db, {
     incremental: true,
     limit: budget,
     now,
@@ -341,7 +355,7 @@ export async function syncIncremental(
     result.snapshot.ran = true;
     const snapStartedAt = Date.now();
     try {
-      const snapRes = await syncReport(db, { verbose: options.verbose });
+      const snapRes = await runReport(db, { verbose: options.verbose });
       result.totalRequests += 1;
       result.snapshot.ok = snapRes.ok;
       result.snapshot.snapshotId = snapRes.snapshotId;
@@ -366,8 +380,17 @@ export async function syncIncremental(
         result.error = e.message;
         return result;
       }
+      const errMsg = e instanceof Error ? e.message : String(e);
       result.snapshot.ok = false;
-      result.snapshot.error = e instanceof Error ? e.message : String(e);
+      result.snapshot.error = errMsg;
+      try {
+        db.prepare(
+          `INSERT INTO sync_runs (mode, started_at, finished_at, status, requests, failed, error)
+           VALUES ('report_snapshot', ?, ?, 'failed', 1, 1, ?)`,
+        ).run(snapStartedAt, Date.now(), errMsg);
+      } catch {
+        // 写失败日志出错不覆盖原始结果
+      }
     }
   } else {
     result.snapshot.skippedReason = "距上次快照不足 6 小时且无新练习";
@@ -393,7 +416,7 @@ export async function syncIncremental(
     result.errors.ran = true;
     const errStartedAt = Date.now();
     try {
-      const errRes = await syncErrors(db, { verbose: options.verbose });
+      const errRes = await runErrors(db, { verbose: options.verbose });
       result.totalRequests += 2;
       result.errors.ok = errRes.ok;
       result.errors.present = errRes.present;
@@ -420,8 +443,17 @@ export async function syncIncremental(
         result.error = e.message;
         return result;
       }
+      const errMsg = e instanceof Error ? e.message : String(e);
       result.errors.ok = false;
-      result.errors.error = e instanceof Error ? e.message : String(e);
+      result.errors.error = errMsg;
+      try {
+        db.prepare(
+          `INSERT INTO sync_runs (mode, started_at, finished_at, status, requests, failed, error)
+           VALUES ('wrong_questions', ?, ?, 'failed', 2, 1, ?)`,
+        ).run(errStartedAt, Date.now(), errMsg);
+      } catch {
+        // 写失败日志出错不覆盖原始结果
+      }
     }
   } else {
     result.errors.skippedReason = "距上次错题本同步未到节流窗口";

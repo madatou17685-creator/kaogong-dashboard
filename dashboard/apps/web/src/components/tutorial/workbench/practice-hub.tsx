@@ -184,7 +184,7 @@ export function PracticeHub({
         params.set("mode", targetMode);
         params.set("course", targetCourse);
         params.set("size", String(targetSize));
-        if (chapterTitle && targetCourse !== "all") {
+        if (chapterTitle && targetCourse !== "all" && targetCourse !== "exam") {
           params.set("chapter", chapterTitle);
         }
         if (targetTag) params.set("errorTag", targetTag);
@@ -671,7 +671,7 @@ export function PracticeHub({
         eyebrow={
           <Link
             href="/tutorials"
-            className="inline-flex items-center gap-1 text-muted hover:text-ink"
+            className="tap-control inline-flex items-center gap-1 text-muted hover:text-ink"
           >
             <ArrowLeft className="size-3" aria-hidden />
             行测诊断学习台

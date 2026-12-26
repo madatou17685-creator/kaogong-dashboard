@@ -15,7 +15,9 @@ import {
 import {
   closeCachedLearningReader,
   closeCachedLearningWriter,
+  withCachedLearningReaderForPath,
   withLearningReaderForPath,
+  withLearningWriterForPath,
 } from "./learning-db-core.ts";
 
 function makeTempDir(): string {
@@ -151,5 +153,64 @@ test("ensureLearningSchema: 单事务建表原子性（成功写全版本号；�
     assert.equal(created, undefined);
   } finally {
     failDb.close();
+  }
+});
+
+test("withCachedLearningReaderForPath: 同 PRAGMA data_version 命中缓存；进程内与外部写入后自动失效", () => {
+  const dir = makeTempDir();
+  try {
+    const file = path.join(dir, "cached.db");
+    const writer = openLearningWriter(file);
+    writer.close();
+
+    let reads = 0;
+    const readCount = () =>
+      withCachedLearningReaderForPath(
+        file,
+        "test:notes-count",
+        (db) => {
+          reads += 1;
+          const row = db
+            .prepare("SELECT COUNT(*) AS c FROM user_notes")
+            .get() as { c: number };
+          return Number(row.c);
+        },
+        -1,
+      );
+
+    assert.equal(readCount(), 0);
+    assert.equal(readCount(), 0);
+    assert.equal(reads, 1, "未写入时应命中 data_version 缓存，不重复扫表");
+
+    // 1. 进程内通过 withLearningWriterForPath 写入应立即失效缓存
+    withLearningWriterForPath(file, (db) => {
+      db.prepare(
+        `INSERT INTO user_notes (course_key, target_id, lesson_id, note_text, updated_at)
+         VALUES ('tuxing', 'q1', 'l1', 'note-1', 1000)`,
+      ).run();
+    });
+    assert.equal(readCount(), 1);
+    assert.equal(reads, 2, "进程内写入后应重新查询");
+    assert.equal(readCount(), 1);
+    assert.equal(reads, 2, "新版本稳定后再次命中缓存");
+
+    // 2. 外部独立连接提交写入，PRAGMA data_version 变化应自动失效缓存
+    const external = new DatabaseSync(file);
+    try {
+      external
+        .prepare(
+          `INSERT INTO user_notes (course_key, target_id, lesson_id, note_text, updated_at)
+           VALUES ('tuxing', 'q2', 'l1', 'note-2', 2000)`,
+        )
+        .run();
+    } finally {
+      external.close();
+    }
+    assert.equal(readCount(), 2);
+    assert.equal(reads, 3, "外部写入改变 PRAGMA data_version 后应失效缓存");
+  } finally {
+    closeCachedLearningReader();
+    closeCachedLearningWriter();
+    rmSync(dir, { recursive: true, force: true });
   }
 });

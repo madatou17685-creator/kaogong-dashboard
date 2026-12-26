@@ -8,9 +8,11 @@ import {
   getWrongClusters,
   getWrongDebt,
   loadActiveBlueprint,
+  resolveExamPresetByName,
   todayShanghai,
 } from "@kg/db";
 import type {
+  ExamPresetId,
   HabitSummary,
   KeypointPriorityRow,
   ProjectionResult,
@@ -20,6 +22,10 @@ import type {
   ActiveBlueprint,
 } from "@kg/db";
 import { readLatestIncompleteSession } from "@/lib/queries/incomplete-session";
+import {
+  filterExamRelevantKeypoints,
+  getNonExamCourseKeys,
+} from "@/lib/exam-course-filter";
 import type { ScenarioLine, ScenarioSource } from "@/lib/projection-scenario";
 
 const DAY_MS = 86_400_000;
@@ -31,6 +37,8 @@ export interface PlanPageData {
   daysLeft: number | null;
   /** active 蓝图总题量 */
   totalQuestions: number;
+  /** 当前蓝图匹配的考情预设 ID */
+  activePresetId: ExamPresetId;
   topRoi: KeypointPriorityRow[];
   /** 错题叶子聚类 Top1，用于「待复习错题」的定点建议；不是负债总数 */
   clusters: WrongClusterRow[];
@@ -123,13 +131,19 @@ export function readPlan(
   }
 
   const latestIncomplete = readLatestIncompleteSession(db);
+  const activePresetId = resolveExamPresetByName(blueprint.name).id;
+  const filteredTopRoi = filterExamRelevantKeypoints(
+    getTopRoi(db, 24),
+    getNonExamCourseKeys(activePresetId),
+  ).slice(0, 3);
 
   return {
     today,
     examDate: blueprint.examDate,
     daysLeft: daysLeft(today, blueprint.examDate),
     totalQuestions: blueprint.totalQuestions,
-    topRoi: getTopRoi(db, 3),
+    activePresetId,
+    topRoi: filteredTopRoi,
     clusters: getWrongClusters(db, 1),
     debt: getWrongDebt(db, now),
     habits: getHabits(db, { asOf: today }),

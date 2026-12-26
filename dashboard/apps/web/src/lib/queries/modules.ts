@@ -7,12 +7,15 @@ import {
   getModulePriority,
   getSpeedSummary,
   KEYPOINT_PAGE_SIZE,
+  loadActiveBlueprint,
   parseKeypointFilterParams,
   parseKeypointListParams,
   paginateKeypoints,
+  resolveExamPresetByName,
   sortKeypointRows,
 } from "@kg/db";
 import type {
+  ExamPresetId,
   KeypointFilterParams,
   KeypointListParams,
   KeypointPriorityRow,
@@ -62,6 +65,7 @@ export interface ModulesPageData {
   lowSampleCount: number;
   totalLowSampleCount: number;
   hasSnapshot: boolean;
+  activePresetId: ExamPresetId | null;
 }
 
 const REQUESTED_ORDER = REPORT_MODULE_ORDER;
@@ -171,6 +175,13 @@ export function readModules(
       gap: card.gap,
     }));
 
+  let activePresetId: ExamPresetId | null = null;
+  try {
+    activePresetId = resolveExamPresetByName(loadActiveBlueprint(db).name).id;
+  } catch {
+    activePresetId = null;
+  }
+
   return {
     cards,
     treemap,
@@ -184,6 +195,7 @@ export function readModules(
     lowSampleCount: filteredLeaves.filter((row) => row.lowSample).length,
     totalLowSampleCount: leaves.filter((row) => row.lowSample).length,
     hasSnapshot: cards.some((card) => card.present),
+    activePresetId,
   };
 }
 

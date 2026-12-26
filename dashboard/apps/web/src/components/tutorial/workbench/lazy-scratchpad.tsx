@@ -20,7 +20,7 @@ const DynamicAnnotationCanvas = dynamic(
         aria-live="polite"
         className="pointer-events-none absolute inset-0 z-10 flex items-end justify-center p-3"
       >
-        <span className="rounded-control border border-line bg-canvas/95 px-2.5 py-1 text-xs text-subtle">
+        <span className="rounded-control border border-line bg-canvas px-2.5 py-1 text-xs text-subtle">
           正在初始化手写草稿...
         </span>
       </div>

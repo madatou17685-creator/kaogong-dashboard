@@ -1,4 +1,5 @@
 import { resolveKeypointTutorialLink } from "@kg/tutorial/keypoint-links";
+import { filterExamRelevantKeypoints } from "./exam-course-filter.ts";
 import { formatDateTime, formatInt, formatPercent } from "./format.ts";
 
 export interface TodayActionIncomplete {
@@ -144,25 +145,12 @@ function buildIncompleteAction(
   };
 }
 
-function filterExamRelevantTopRoi(
-  topRoi: readonly TodayActionKeypoint[],
-  nonExamCourseKeys?: readonly string[],
-): readonly TodayActionKeypoint[] {
-  if (!nonExamCourseKeys || nonExamCourseKeys.length === 0) return topRoi;
-  const excluded = new Set(nonExamCourseKeys);
-  return topRoi.filter((row) => {
-    if (!row.path) return true;
-    const link = resolveKeypointTutorialLink(row.path);
-    return !link || !excluded.has(link.courseKey);
-  });
-}
-
 /**
  * 生成多信号行动列表（最多 3 条），供总览今日建议卡片主推 + 备选入口。
  */
 export function pickTodayActions(input: TodayActionInput): TodayAction[] {
   const actions: TodayAction[] = [];
-  const eligibleTopRoi = filterExamRelevantTopRoi(
+  const eligibleTopRoi = filterExamRelevantKeypoints(
     input.topRoi,
     input.nonExamCourseKeys,
   );
@@ -263,7 +251,7 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
  * 总览「今天先做」的主推荐选择函数（保持单条调用与旧基线兼容）。
  */
 export function pickTodayAction(input: TodayActionInput): TodayAction | null {
-  const eligibleTopRoi = filterExamRelevantTopRoi(
+  const eligibleTopRoi = filterExamRelevantKeypoints(
     input.topRoi,
     input.nonExamCourseKeys,
   );

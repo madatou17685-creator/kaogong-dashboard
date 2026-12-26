@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { io } from "next/cache";
 import { cn } from "@/lib/cn";
 import { withReader } from "@/lib/db";
@@ -59,6 +60,7 @@ export async function TopbarMeta() {
 
   const now = meta.readAt;
   const tone = resolveFreshness(meta.dataAsOf, now);
+  const isAuthError = meta.lastRun?.status === "auth_error";
   const runNote = lastRunNote(meta.lastRun);
   const errorNote =
     meta.lastRun?.error
@@ -68,6 +70,31 @@ export async function TopbarMeta() {
     meta.dataAsOfSource === "report_snapshots"
       ? "（无成功采集记录，回退报告快照时间）"
       : "";
+
+  if (isAuthError) {
+    const stampText = meta.dataAsOf === null ? "—" : formatDateTime(meta.dataAsOf);
+    return (
+      <Link
+        href="/settings#cookie-guide"
+        prefetch={false}
+        data-topbar-auth-error="true"
+        className="tap-expand inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-strong bg-riso-coral/25 px-3 text-2xs leading-none text-ink transition-colors hover:bg-riso-coral/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        title={`粉笔 Cookie 已失效，同步暂停（数据截至 ${stampText}）；${runNote}${errorNote}；点击前往设置页查看更新指引`}
+        aria-label={`粉笔 Cookie 失效，点击前往设置页更新；数据截至 ${stampText}；${runNote}`}
+      >
+        <span
+          className="size-2.5 shrink-0 rounded-full border border-line-strong bg-riso-coral"
+          aria-hidden
+        />
+        <span className="truncate">
+          <span className="font-bold text-negative">Cookie 失效</span>
+          <span className="ml-1.5 hidden text-ink sm:inline">
+            · 点此更新
+          </span>
+        </span>
+      </Link>
+    );
+  }
 
   if (meta.dataAsOf === null) {
     const pillTone =

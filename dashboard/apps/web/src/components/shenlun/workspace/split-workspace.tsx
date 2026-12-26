@@ -1,8 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -16,10 +25,11 @@ import {
   Menu,
   Rows2,
 } from "lucide-react";
-import { getPrimaryLessonForQuestionType } from "@kg/tutorial/shenlun-curriculum";
 import { useAppShell } from "@/components/app-shell-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type {
+  ShenlunAnnotationRecord,
+  ShenlunAnnotationTag,
   ShenlunEssayAssetRecord,
   ShenlunInputMedium,
   ShenlunPaperSessionReport,
@@ -35,9 +45,6 @@ import {
   useShenlunWorkspace,
 } from "@/components/shenlun/workspace/use-shenlun-workspace";
 import { MaterialAnnotator } from "@/components/shenlun/workspace/material-annotator";
-import { BailuSmallBar } from "@/components/shenlun/workspace/bailu-small-bar";
-import { YuanDongEssayPanel } from "@/components/shenlun/workspace/yuandong-essay-panel";
-import { ArsenalSideDrawer } from "@/components/shenlun/workspace/arsenal-side-drawer";
 import {
   WritingEditor,
   countNonSpaceChars,
@@ -54,13 +61,79 @@ import {
   computeSingleQuestionBudgetMin,
 } from "@/lib/shenlun-pacing";
 import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
-import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
-import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
 import {
   buildReferenceTabLabels,
   computeHonestPointConsensus,
 } from "@/components/shenlun/workspace/diagnosis-panel-meta";
 import { cn } from "@/lib/cn";
+
+const DynamicBailuSmallBar = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/bailu-small-bar").then(
+      (mod) => mod.BailuSmallBar,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[44px] px-3 py-2 text-2xs text-subtle">
+        正在加载小题审题与要点工具栏…
+      </div>
+    ),
+  },
+);
+
+const DynamicYuanDongEssayPanel = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/yuandong-essay-panel").then(
+      (mod) => mod.YuanDongEssayPanel,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[44px] px-3 py-2 text-2xs text-subtle">
+        正在加载大作文立意与结构工具栏…
+      </div>
+    ),
+  },
+);
+
+const DynamicArsenalSideDrawer = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/arsenal-side-drawer").then(
+      (mod) => mod.ArsenalSideDrawer,
+    ),
+  { ssr: false },
+);
+
+const DynamicDiagnosisPanel = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/diagnosis-panel").then(
+      (mod) => mod.DiagnosisPanel,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[360px] p-4 text-xs text-subtle">
+        正在加载对照复盘与采分诊断面板…
+      </div>
+    ),
+  },
+);
+
+const DynamicDiagnosisReferenceViewer = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/diagnosis-reference-viewer").then(
+      (mod) => mod.DiagnosisReferenceViewer,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[180px] p-4 text-xs text-subtle">
+        正在加载参考答案对照视图…
+      </div>
+    ),
+  },
+);
 
 function formatClock(sec: number): string {
   const safe = Math.max(0, Math.floor(sec));
@@ -524,6 +597,10 @@ export function SplitWorkspace({
   };
 
   const hidePreSubmitEssayHints = inExamMode || ws.attempts.length === 0;
+  // 低风险编辑态隔离（决策 6）：用 useDeferredValue 延后实时硬伤正则体检与大作文结构分析，
+  // 保持输入响应流畅且不动整体状态机。
+  const deferredAnswerText = useDeferredValue(answerText);
+  const deferredGridCells = useDeferredValue(currentGridCells);
 
   const liveChecks = useMemo(() => {
     if (inExamMode) return undefined;
@@ -546,8 +623,8 @@ export function SplitWorkspace({
           }
         : null;
       return runShenlunEssayChecks({
-        answerText,
-        gridCells: currentGridCells,
+        answerText: deferredAnswerText,
+        gridCells: deferredGridCells,
         province: question.province,
         paperId: question.paperId,
         wordLimitMin: question.wordLimit?.min ?? null,
@@ -557,8 +634,8 @@ export function SplitWorkspace({
       });
     }
     return runShenlunSmallChecks({
-      answerText,
-      gridCells: currentGridCells,
+      answerText: deferredAnswerText,
+      gridCells: deferredGridCells,
       wordLimitMax: question.wordLimit?.max ?? null,
       wordLimitLabel: question.wordLimit?.label ?? null,
       questionType: question.questionType,
@@ -568,8 +645,8 @@ export function SplitWorkspace({
       checks: question.methodModel?.model.checks ?? null,
     });
   }, [
-    answerText,
-    currentGridCells,
+    deferredAnswerText,
+    deferredGridCells,
     hidePreSubmitEssayHints,
     inExamMode,
     question.essayDrill,
@@ -606,6 +683,44 @@ export function SplitWorkspace({
     ).physicalCellCount;
     handleChangeText(next, countNonSpaceChars(next), gridCells);
   };
+
+  // 稳定传给 MaterialAnnotator 的回调引用，避免每次按键导致左侧材料树重渲染
+  const insertTextLatestRef = useRef(handleInsertText);
+  useEffect(() => {
+    insertTextLatestRef.current = handleInsertText;
+  });
+
+  const upsertAnnotation = ws.upsertAnnotation;
+  const handleUpdateAnnotation = useCallback(
+    async (
+      ann: ShenlunAnnotationRecord,
+      patch: {
+        tag?: ShenlunAnnotationTag;
+        refinedPhrase?: string | null;
+        starred?: boolean;
+      },
+    ) => {
+      await upsertAnnotation({
+        id: ann.id,
+        materialId: ann.materialId,
+        paragraphId: ann.paragraphId,
+        startOffset: ann.startOffset,
+        endOffset: ann.endOffset,
+        quote: ann.quote,
+        tag: patch.tag ?? ann.tag,
+        refinedPhrase:
+          patch.refinedPhrase !== undefined
+            ? patch.refinedPhrase
+            : ann.refinedPhrase,
+        starred: patch.starred !== undefined ? patch.starred : ann.starred,
+      });
+    },
+    [upsertAnnotation],
+  );
+
+  const handleInsertPhraseStable = useCallback((phrase: string) => {
+    insertTextLatestRef.current(phrase, "cursor");
+  }, []);
 
   const handleChangeScaffold = (next: ShenlunScaffoldData) => {
     setScaffold(next);
@@ -929,13 +1044,7 @@ export function SplitWorkspace({
           ? "精修复盘"
           : "真题考场";
 
-  const matchedLesson = useMemo(() => {
-    const lesson = getPrimaryLessonForQuestionType(
-      question.questionType,
-      question.isShortReview,
-    );
-    return { slug: lesson.slug, title: lesson.shortTitle };
-  }, [question.isShortReview, question.questionType]);
+  const matchedLesson = question.matchedLesson ?? null;
 
   const { openMobileNav } = useAppShell();
   const [tabletStacked, setTabletStacked] = useState(false);
@@ -977,7 +1086,7 @@ export function SplitWorkspace({
         </div>
 
         <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5 text-2xs">
-          {!inExamMode ? (
+          {!inExamMode && matchedLesson ? (
             <Link
               href={`/shenlun/learn/${matchedLesson.slug}`}
               title={`回看本题型方法课：${matchedLesson.title}`}
@@ -1072,7 +1181,7 @@ export function SplitWorkspace({
               data-shenlun-peek-reference
               onClick={() => setPeekReference((v) => !v)}
               className={cn(
-                "riso-tool tap-compact inline-flex h-8 items-center gap-1 px-2.5 font-medium",
+                "riso-tool tap-expand inline-flex h-8 items-center gap-1 px-2.5 font-medium",
                 peekReference
                   ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -1097,7 +1206,7 @@ export function SplitWorkspace({
                 type="button"
                 onClick={() => setStage("write")}
                 className={cn(
-                  "tap-compact inline-flex h-7 items-center rounded-full px-2.5 font-medium",
+                  "tap-expand inline-flex h-7 items-center rounded-full px-2.5 font-medium",
                   stage === "write"
                     ? "bg-riso-butter font-bold text-riso-ink"
                     : "text-muted hover:text-ink",
@@ -1109,7 +1218,7 @@ export function SplitWorkspace({
                 type="button"
                 onClick={() => setStage("review")}
                 className={cn(
-                  "tap-compact inline-flex h-7 items-center rounded-full px-2.5 font-medium",
+                  "tap-expand inline-flex h-7 items-center rounded-full px-2.5 font-medium",
                   stage === "review"
                     ? "bg-riso-butter font-bold text-riso-ink"
                     : "text-muted hover:text-ink",
@@ -1303,29 +1412,11 @@ export function SplitWorkspace({
             focusedParagraphSeq={focusedParagraphState?.seq ?? 0}
             evidenceParagraphIds={allEvidenceParagraphIds}
             methodModel={question.methodModel}
-            onCreateAnnotation={(payload) => ws.upsertAnnotation(payload)}
-            onUpdateAnnotation={async (ann, patch) => {
-              await ws.upsertAnnotation({
-                id: ann.id,
-                materialId: ann.materialId,
-                paragraphId: ann.paragraphId,
-                startOffset: ann.startOffset,
-                endOffset: ann.endOffset,
-                quote: ann.quote,
-                tag: patch.tag ?? ann.tag,
-                refinedPhrase:
-                  patch.refinedPhrase !== undefined
-                    ? patch.refinedPhrase
-                    : ann.refinedPhrase,
-                starred:
-                  patch.starred !== undefined ? patch.starred : ann.starred,
-              });
-            }}
-            onDeleteAnnotation={(id) => ws.removeAnnotation(id)}
+            onCreateAnnotation={ws.upsertAnnotation}
+            onUpdateAnnotation={handleUpdateAnnotation}
+            onDeleteAnnotation={ws.removeAnnotation}
             onInsertPhrase={
-              stage === "write"
-                ? (phrase) => handleInsertText(phrase, "cursor")
-                : undefined
+              stage === "write" ? handleInsertPhraseStable : undefined
             }
           />
         </div>
@@ -1479,7 +1570,7 @@ export function SplitWorkspace({
                 </button>
               </div>
 
-              <DiagnosisReferenceViewer
+              <DynamicDiagnosisReferenceViewer
                 references={question.references}
                 refTabLabels={peekRefTabLabels}
                 paperId={question.paperId}
@@ -1622,7 +1713,7 @@ export function SplitWorkspace({
 
               {/* 白鹭小题引擎 / 袁东大作文引擎（考场模考模式下自动隐藏，零强迫） */}
               {!inExamMode && !question.isEssay && (
-                <BailuSmallBar
+                <DynamicBailuSmallBar
                   questionType={question.questionType}
                   isShortReview={question.isShortReview}
                   prompt={question.prompt}
@@ -1652,8 +1743,8 @@ export function SplitWorkspace({
                 )}
 
               {!inExamMode && question.isEssay && (
-                <YuanDongEssayPanel
-                  answerText={answerText}
+                <DynamicYuanDongEssayPanel
+                  answerText={deferredAnswerText}
                   wordLimit={question.wordLimit}
                   essayDrill={question.essayDrill}
                   prompt={question.prompt}
@@ -1697,7 +1788,7 @@ export function SplitWorkspace({
             </div>
           ) : (
             selectedAttempt && (
-              <DiagnosisPanel
+              <DynamicDiagnosisPanel
                 question={question}
                 attempts={ws.attempts}
                 selectedAttempt={selectedAttempt}
@@ -1724,9 +1815,9 @@ export function SplitWorkspace({
         </div>
       </div>
 
-      {/* 武器库侧栏抽屉（模考模式下禁用） */}
-      {!inExamMode && (
-        <ArsenalSideDrawer
+      {/* 武器库侧栏抽屉（模考模式下禁用；按需打开后才拉取动态分包） */}
+      {!inExamMode && arsenalDrawerOpen && (
+        <DynamicArsenalSideDrawer
           open={arsenalDrawerOpen}
           defaultCategory={
             question.isEssay ? "case-quote" : "phrase-convert"

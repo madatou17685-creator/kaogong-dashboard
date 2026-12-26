@@ -80,7 +80,7 @@ export function TodayActionPanel({
             <Link
               key={`${extra.kind}-${extra.href}`}
               href={extra.href}
-              className="group/extra flex items-center justify-between gap-2 rounded-control border border-transparent px-2.5 py-1.5 text-2xs text-today-muted transition-[background-color,border-color,color] duration-[150ms] hover:border-line-strong/40 hover:bg-surface/85 hover:text-today-ink"
+              className="tap-control group/extra flex items-center justify-between gap-2 rounded-control border border-transparent px-2.5 py-1.5 text-2xs text-today-muted transition-[background-color,border-color,color] duration-[150ms] hover:border-line-strong/40 hover:bg-surface/85 hover:text-today-ink"
             >
               <span className="truncate">
                 <span className="font-semibold text-accent">{extra.eyebrow}</span>

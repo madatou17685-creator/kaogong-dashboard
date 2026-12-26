@@ -537,12 +537,30 @@ async function PlanContent() {
         <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
           公式：Σ(题量 × 正确率) /{" "}
           {data.projection?.totalQuestions ?? data.totalQuestions} × 100。
-          {data.projection?.lines.some(
-            (line) =>
-              line.module === "数字推理" && line.parentModule === "数量关系",
-          )
-            ? "正确率来自报告口径；数字推理按报告子节点，数学运算是数量父行减去数字推理后的剩余。"
-            : "正确率来自报告口径（按一级模块直接加权）。"}
+          {(() => {
+            const hasShutuiSub =
+              data.projection?.lines.some(
+                (line) =>
+                  line.module === "数字推理" &&
+                  line.parentModule === "数量关系",
+              ) ?? false;
+            const hasKetuiSub =
+              data.projection?.lines.some(
+                (line) =>
+                  line.module === "科学推理" &&
+                  line.parentModule === "判断推理",
+              ) ?? false;
+            if (hasShutuiSub && hasKetuiSub) {
+              return "正确率来自报告口径；数字推理、科学推理按报告子节点计算，数学运算与判断推理（图推与逻辑）分别为数量关系、判断推理父行扣除对应子项后的剩余。";
+            }
+            if (hasShutuiSub) {
+              return "正确率来自报告口径；数字推理按报告子节点，数学运算是数量父行减去数字推理后的剩余。";
+            }
+            if (hasKetuiSub) {
+              return "正确率来自报告口径；科学推理按报告子节点，判断推理（图推与逻辑）是判断父行减去科学推理后的剩余。";
+            }
+            return "正确率来自报告口径（按一级模块直接加权）。";
+          })()}
         </p>
       </Panel>
     </div>

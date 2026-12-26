@@ -22,11 +22,14 @@ export function ModuleCard({
   data,
   href,
   tutorialHref,
+  subTutorialLinks,
 }: {
   data: ModuleCardData;
   /** 模块详情页链接；缺省时卡片不可点（详情页自身、报告缺模块） */
   href?: string;
   tutorialHref?: string;
+  /** 广东/江苏等考情下的子科快捷入口（非嵌套兄弟链接） */
+  subTutorialLinks?: ReadonlyArray<{ href: string; label: string }>;
 }) {
   if (!data.present) {
     return (
@@ -174,6 +177,9 @@ export function ModuleCard({
           </span>
         ) : null}
       </div>
+      {subTutorialLinks && subTutorialLinks.length > 0 ? (
+        <div className="mt-3 h-7 shrink-0" aria-hidden />
+      ) : null}
     </>
   );
 
@@ -207,6 +213,27 @@ export function ModuleCard({
           去学
           <ArrowRight className="size-3 transition-transform duration-[160ms] group-hover/tut:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
         </Link>
+      ) : null}
+
+      {subTutorialLinks && subTutorialLinks.length > 0 ? (
+        <div
+          className="absolute inset-x-6 bottom-4 z-10 flex flex-wrap items-center gap-1.5 border-t border-line pt-2"
+          aria-label={`${data.module}子科快捷入口`}
+        >
+          <span className="text-2xs text-subtle">子科</span>
+          {subTutorialLinks.map((sub) => (
+            <Link
+              key={sub.href}
+              href={sub.href}
+              prefetch={false}
+              data-inline-trigger="true"
+              className="inline-flex items-center gap-0.5 rounded-full border border-line-sheet bg-surface-2 px-2 py-0.5 text-2xs font-medium text-ink transition-colors hover:bg-riso-butter hover:text-riso-ink"
+            >
+              {sub.label}
+              <ArrowRight className="size-2.5" aria-hidden />
+            </Link>
+          ))}
+        </div>
       ) : null}
     </div>
   );

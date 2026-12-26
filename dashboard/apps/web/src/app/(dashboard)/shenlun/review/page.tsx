@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import {
-  emptyShenlunOverviewSnapshot,
   getShenlunEssayStudioSnapshot,
-  getShenlunOverviewSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
   listShenlunRevisionGrowthMap,
@@ -12,7 +10,10 @@ import {
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ReviewCenterView } from "@/components/shenlun/review-center-view";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  readCachedShenlunOverviewSnapshot,
+  withLearningReader,
+} from "@/lib/learning-db";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
@@ -58,9 +59,9 @@ export default async function ShenlunReviewRoute({
   }
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
+  const overview = readCachedShenlunOverviewSnapshot(expectedItemCounts);
 
   const {
-    overview,
     errorItems,
     starredAnnotations,
     initialPromotedAnnIds,
@@ -72,7 +73,6 @@ export default async function ShenlunReviewRoute({
         .filter((a) => a.id.startsWith("ann-"))
         .map((a) => a.id.slice(4));
       return {
-        overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
         errorItems: listShenlunErrorArchive(db),
         starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
         initialPromotedAnnIds: promotedIds,
@@ -80,7 +80,6 @@ export default async function ShenlunReviewRoute({
       };
     },
     {
-      overview: emptyShenlunOverviewSnapshot(),
       errorItems: [],
       starredAnnotations: [],
       initialPromotedAnnIds: [] as string[],

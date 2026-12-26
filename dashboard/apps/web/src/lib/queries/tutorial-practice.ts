@@ -17,6 +17,10 @@ import {
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import type { CourseManifestIR } from "@kg/tutorial/ir-types";
 import { withReader } from "@/lib/db";
+import {
+  filterExamRelevantKeypoints,
+  getNonExamCourseKeys,
+} from "@/lib/exam-course-filter";
 import { withLearningReader } from "@/lib/learning-db";
 import {
   selectPracticeQueueWithMeta,
@@ -50,6 +54,9 @@ export interface PracticeCourseMeta {
 
 export interface PracticeHomeData {
   activePresetId: ExamPresetId;
+  activePresetName: string;
+  activePresetShortLabel: string;
+  nonExamCourseKeys: readonly string[];
   courses: PracticeCourseMeta[];
   totalQuestions: number;
   totalDue: number;
@@ -68,22 +75,60 @@ const EMPTY_LEDGER: PracticeLedgerSnapshot = {
   recentRuns: [],
 };
 
+function readActivePresetInfo(): {
+  id: ExamPresetId;
+  name: string;
+  shortLabel: string;
+  nonExamCourseKeys: readonly string[];
+} {
+  const fallback = resolveExamPresetByName(null);
+  try {
+    return withReader((db) => {
+      const bp = loadActiveBlueprint(db);
+      const preset = resolveExamPresetByName(bp.name);
+      return {
+        id: preset.id,
+        name: preset.name,
+        shortLabel: preset.shortLabel,
+        nonExamCourseKeys: getNonExamCourseKeys(preset.id),
+      };
+    });
+  } catch {
+    return {
+      id: fallback.id,
+      name: fallback.name,
+      shortLabel: fallback.shortLabel,
+      nonExamCourseKeys: getNonExamCourseKeys(fallback.id),
+    };
+  }
+}
+
 function readFenbiWeakTargets(): {
   hasFenbiDb: boolean;
   weakTargets: WeakRecommendation[];
   activePresetId: ExamPresetId;
+  activePresetName: string;
+  activePresetShortLabel: string;
+  nonExamCourseKeys: readonly string[];
 } {
   try {
     return withReader((db) => {
       const bp = loadActiveBlueprint(db);
-      const activePresetId = resolveExamPresetByName(bp.name).id;
-      const topRoi = getTopRoi(db, 24);
+      const preset = resolveExamPresetByName(bp.name);
+      const activePresetId = preset.id;
+      const nonExamCourseKeys = getNonExamCourseKeys(activePresetId);
+      const excluded = new Set(nonExamCourseKeys);
+      const topRoi = filterExamRelevantKeypoints(
+        getTopRoi(db, 30),
+        nonExamCourseKeys,
+      );
       const seen = new Set<string>();
       const weakTargets: WeakRecommendation[] = [];
       for (const row of topRoi) {
         if (row.gap <= 0) continue;
         const target = resolveKeypointTutorialLink(row.path);
         if (!target || !target.pageId) continue;
+        if (excluded.has(target.courseKey)) continue;
         const key = `${target.courseKey}/${target.pageId}`;
         if (seen.has(key)) continue;
         seen.add(key);
@@ -103,13 +148,24 @@ function readFenbiWeakTargets(): {
         });
         if (weakTargets.length >= 6) break;
       }
-      return { hasFenbiDb: true, weakTargets, activePresetId };
+      return {
+        hasFenbiDb: true,
+        weakTargets,
+        activePresetId,
+        activePresetName: preset.name,
+        activePresetShortLabel: preset.shortLabel,
+        nonExamCourseKeys,
+      };
     });
   } catch {
+    const fallback = resolveExamPresetByName(null);
     return {
       hasFenbiDb: false,
       weakTargets: [],
-      activePresetId: resolveExamPresetByName(null).id,
+      activePresetId: fallback.id,
+      activePresetName: fallback.name,
+      activePresetShortLabel: fallback.shortLabel,
+      nonExamCourseKeys: getNonExamCourseKeys(fallback.id),
     };
   }
 }
@@ -184,6 +240,9 @@ export function loadPracticeHomeData(): PracticeHomeData {
 
   return {
     activePresetId: fenbi.activePresetId,
+    activePresetName: fenbi.activePresetName,
+    activePresetShortLabel: fenbi.activePresetShortLabel,
+    nonExamCourseKeys: fenbi.nonExamCourseKeys,
     courses,
     totalQuestions,
     totalDue,
@@ -254,9 +313,19 @@ export function buildPracticeQueue(
   poolTotal: number;
   notes: Record<string, string>;
 } {
+  const effectiveExcludeCourseKeys =
+    filter.excludeCourseKeys !== undefined
+      ? filter.excludeCourseKeys
+      : filter.courseKey === "exam"
+        ? readActivePresetInfo().nonExamCourseKeys
+        : [];
+  const excludedSet = new Set(effectiveExcludeCourseKeys);
+
   const targetManifests: CourseManifestIR[] =
-    filter.courseKey === "all"
-      ? getAllXingceCourseManifestsIR()
+    filter.courseKey === "all" || filter.courseKey === "exam"
+      ? getAllXingceCourseManifestsIR().filter(
+          (m) => !excludedSet.has(m.courseKey),
+        )
       : (() => {
           const single = getCourseManifestIR(filter.courseKey);
           return single ? [single] : [];
@@ -380,7 +449,10 @@ export function buildPracticeQueue(
 
   const effectivePool =
     targetKeypoint && keypointMatches.length > 0 ? keypointMatches : candidates;
-  const { items, poolTotal } = selectPracticeQueueWithMeta(effectivePool, filter);
+  const { items, poolTotal } = selectPracticeQueueWithMeta(effectivePool, {
+    ...filter,
+    excludeCourseKeys: effectiveExcludeCourseKeys,
+  });
   const courseKeysInQueue = [...new Set(items.map((item) => item.question.courseKey))];
   const notes: Record<string, string> = {};
   if (courseKeysInQueue.length > 0) {

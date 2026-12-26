@@ -3,7 +3,6 @@ import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import {
   getShenlunEssayStudioSnapshot,
-  getShenlunOverviewSnapshot,
   getShenlunPaperQuestionStages,
   getShenlunQuestionWorkspaceData,
   listMigratedStorageKeys,
@@ -13,7 +12,10 @@ import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { SplitWorkspace } from "@/components/shenlun/workspace/split-workspace";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  readCachedShenlunOverviewSnapshot,
+  withLearningReader,
+} from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
 
@@ -72,13 +74,27 @@ export default async function ShenlunQuestionRoute({
   }
 
   const question = result.data;
+  const overview = readCachedShenlunOverviewSnapshot();
+  const rawStars = overview.prefs.arsenal_stars;
+  const starredArsenalIds = Array.isArray(rawStars)
+    ? rawStars.filter((x): x is string => typeof x === "string")
+    : [];
+  const rawOutlines = overview.prefs.drills_essay_outlines;
+  const drillId = question.essayDrill?.drillId;
+  const savedOutlineForQuestion =
+    drillId &&
+    rawOutlines &&
+    typeof rawOutlines === "object" &&
+    !Array.isArray(rawOutlines)
+      ? ((rawOutlines as Record<string, SavedEssayOutlineDraft>)[drillId] ??
+        null)
+      : null;
+
   const {
     initialData,
     migratedKeys,
     paperQuestionStages,
     personalAssets,
-    starredArsenalIds,
-    savedOutlineForQuestion,
   } = withLearningReader(
     (db) => {
       const data = getShenlunQuestionWorkspaceData(
@@ -96,28 +112,11 @@ export default async function ShenlunQuestionRoute({
         }
       }
       const essaySnap = getShenlunEssayStudioSnapshot(db);
-      const overview = getShenlunOverviewSnapshot(db);
-      const rawStars = overview.prefs.arsenal_stars;
-      const stars = Array.isArray(rawStars)
-        ? rawStars.filter((x): x is string => typeof x === "string")
-        : [];
-      const rawOutlines = overview.prefs.drills_essay_outlines;
-      const drillId = question.essayDrill?.drillId;
-      const matchedOutline =
-        drillId &&
-        rawOutlines &&
-        typeof rawOutlines === "object" &&
-        !Array.isArray(rawOutlines)
-          ? ((rawOutlines as Record<string, SavedEssayOutlineDraft>)[drillId] ??
-            null)
-          : null;
       return {
         initialData: data,
         migratedKeys: listMigratedStorageKeys(db),
         paperQuestionStages: stages,
         personalAssets: essaySnap.assets,
-        starredArsenalIds: stars,
-        savedOutlineForQuestion: matchedOutline,
       };
     },
     {
@@ -136,8 +135,6 @@ export default async function ShenlunQuestionRoute({
       migratedKeys: [] as string[],
       paperQuestionStages: {} as Record<string, "submitted" | "draft" | "none">,
       personalAssets: [] as ShenlunEssayAssetRecord[],
-      starredArsenalIds: [] as string[],
-      savedOutlineForQuestion: null as SavedEssayOutlineDraft | null,
     },
   );
 

@@ -280,7 +280,7 @@ export function CourseWorkbenchOverview({
         eyebrow={
           <Link
             href="/tutorials"
-            className="inline-flex items-center gap-1 text-muted hover:text-ink"
+            className="tap-control inline-flex items-center gap-1 text-muted hover:text-ink"
           >
             <ArrowLeft className="size-3" aria-hidden />
             行测学习台

@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import {
   resolveKeypointTutorialLink,
   resolveModuleTutorialLink,
+  resolveModuleTutorialLinks,
 } from "./keypoint-links.ts";
 
 const DASHBOARD_ROOT = path.resolve(
@@ -26,6 +27,34 @@ test("resolveModuleTutorialLink 覆盖全部主要模块且不误标", () => {
   assert.equal(resolveModuleTutorialLink("判断推理")?.href, "/tutorials/panduan");
   assert.equal(resolveModuleTutorialLink("申论")?.href, "/shenlun");
   assert.equal(resolveModuleTutorialLink("常识判断"), null);
+});
+
+test("resolveModuleTutorialLinks 为广东/江苏考情补齐子科快捷入口", () => {
+  assert.deepEqual(
+    resolveModuleTutorialLinks("数量关系", "guangdong").map((l) => l.courseKey),
+    ["shuliang", "shutui"],
+  );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("判断推理", "guangdong").map((l) => l.courseKey),
+    ["panduan", "tuxing", "ketui"],
+  );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("数量关系", "jiangsu-a").map((l) => l.courseKey),
+    ["shuliang", "shutui"],
+  );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("判断推理", "jiangsu-a").map((l) => l.courseKey),
+    ["panduan", "tuxing"],
+  );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("数量关系", "zhejiang-a").map((l) => l.courseKey),
+    ["shuliang"],
+  );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("判断推理", "guokao").map((l) => l.courseKey),
+    ["panduan", "tuxing"],
+  );
+  assert.deepEqual(resolveModuleTutorialLinks("常识判断", "guangdong"), []);
 });
 
 test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {

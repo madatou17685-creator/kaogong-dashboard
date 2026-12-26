@@ -182,6 +182,38 @@ export function resolveModuleTutorialLink(
 }
 
 /**
+ * 考公一级模块 → 主教程 + 当前考情预设子科快捷入口（用于 /modules 与 /modules/[module] 与 /errors）。
+ * - 广东：数量关系补「数字推理」，判断推理补「图形推理」「科学推理」；
+ * - 江苏 A：数量关系补「数字推理」，判断推理补「图形推理」；
+ * - 浙江 A / 国考 / 未指定：判断推理补「图形推理」。
+ */
+export function resolveModuleTutorialLinks(
+  moduleName: string,
+  presetId?: string | null,
+): TutorialLinkTarget[] {
+  const primary = resolveModuleTutorialLink(moduleName);
+  if (!primary) return [];
+  const links: TutorialLinkTarget[] = [primary];
+  const normalized = moduleName.trim();
+
+  if (normalized === "数量关系") {
+    if (presetId === "guangdong" || presetId === "jiangsu-a") {
+      const shutui = toTarget("shutui", null, "数字推理");
+      if (shutui) links.push(shutui);
+    }
+  } else if (normalized === "判断推理") {
+    const tuxing = toTarget("tuxing", null, "图形推理");
+    if (tuxing) links.push(tuxing);
+    if (presetId === "guangdong") {
+      const ketui = toTarget("ketui", null, "科学推理");
+      if (ketui) links.push(ketui);
+    }
+  }
+
+  return links;
+}
+
+/**
  * 考点路径（来自 keypoint_catalog.path）→ 最匹配的方法教程页。
  *
  * 匹配策略（宁可返回 null 也不误导去无关课程）：

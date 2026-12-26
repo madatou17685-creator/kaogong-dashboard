@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
+import { Suspense } from "react";
 import {
   emptyCourseLearningSnapshot,
-  emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
-  getShenlunOverviewSnapshot,
   listShenlunErrorArchive,
   type LessonStatus,
 } from "@kg/db";
@@ -15,15 +14,21 @@ import {
   getLessonBlueprintPriority,
   guidedExampleQuestionId,
   resolveCurriculumLessonStatus,
+  type ShenlunExamBlueprint,
 } from "@kg/tutorial/shenlun-curriculum";
+import { getExamPreset } from "@kg/db/exam-presets";
 import { Panel } from "@/components/panel";
-import { EmptyState } from "@/components/states";
+import { EmptyState, Skeleton } from "@/components/states";
 import {
   ShenlunHomeView,
   type ShenlunHomeLessonRow,
 } from "@/components/shenlun/shenlun-home-view";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  readCachedShenlunOverviewSnapshot,
+  withLearningReader,
+} from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { resolveActiveExamBlueprintId } from "@/lib/shenlun-province-pref";
 import { buildShenlunErrorCauseProfile } from "@/lib/shenlun-review-helpers";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
@@ -34,9 +39,7 @@ export const metadata: Metadata = {
     "按考场题型分 6 篇 15 讲范例驱动精学：先看 1–2 道真题逐刀演示，再做全新真题自由划线与 25 格仿练，直连 61 道全真题双栏考场实战。",
 };
 
-export const instant = false;
-
-export default async function ShenlunHomeRoute() {
+async function ShenlunHomeContent() {
   await io();
   const { manifest, error } = await loadShenlunManifest();
 
@@ -62,16 +65,17 @@ export default async function ShenlunHomeRoute() {
   }
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
+  const overview = readCachedShenlunOverviewSnapshot(expectedItemCounts);
 
-  const { overview, courseSnapshot, errorItems } = withLearningReader(
-    (db) => {
-      const ov = getShenlunOverviewSnapshot(db, { expectedItemCounts });
-      const snap = getCourseLearningSnapshot(db, SHENLUN_CURRICULUM_COURSE_KEY);
-      const errs = listShenlunErrorArchive(db);
-      return { overview: ov, courseSnapshot: snap, errorItems: errs };
-    },
+  const { courseSnapshot, errorItems } = withLearningReader(
+    (db) => ({
+      courseSnapshot: getCourseLearningSnapshot(
+        db,
+        SHENLUN_CURRICULUM_COURSE_KEY,
+      ),
+      errorItems: listShenlunErrorArchive(db),
+    }),
     {
-      overview: emptyShenlunOverviewSnapshot(),
       courseSnapshot: emptyCourseLearningSnapshot(
         SHENLUN_CURRICULUM_COURSE_KEY,
       ),
@@ -80,6 +84,16 @@ export default async function ShenlunHomeRoute() {
   );
 
   const errorProfile = buildShenlunErrorCauseProfile(errorItems, 12);
+  const rawBlueprintId = resolveActiveExamBlueprintId();
+  const shenlunBlueprint: ShenlunExamBlueprint | null =
+    rawBlueprintId === "jiangsu-a" ||
+    rawBlueprintId === "zhejiang-a" ||
+    rawBlueprintId === "guangdong"
+      ? rawBlueprintId
+      : null;
+  const activePresetLabel = rawBlueprintId
+    ? (getExamPreset(rawBlueprintId)?.shortLabel ?? null)
+    : null;
 
   const lessonRows: ShenlunHomeLessonRow[] = SHENLUN_LESSONS.map((lesson) => {
     const status = resolveCurriculumLessonStatus(
@@ -113,7 +127,7 @@ export default async function ShenlunHomeRoute() {
       bankDone,
       bankTotal: lesson.practiceKeys.length,
       practiceKeys: lesson.practiceKeys,
-      priority: getLessonBlueprintPriority(lesson, null),
+      priority: getLessonBlueprintPriority(lesson, shenlunBlueprint),
     };
   });
 
@@ -124,6 +138,31 @@ export default async function ShenlunHomeRoute() {
       tracks={SHENLUN_TRACKS}
       lessonRows={lessonRows}
       errorProfile={errorProfile}
+      activePresetLabel={activePresetLabel}
     />
+  );
+}
+
+function ShenlunHomeSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy="true">
+      <Skeleton className="h-24 rounded-card" />
+      <Skeleton className="h-32 rounded-card" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <Skeleton key={index} className="h-24 rounded-card" />
+        ))}
+      </div>
+      <Skeleton className="h-28 rounded-card" />
+      <Skeleton className="h-72 rounded-card" />
+    </div>
+  );
+}
+
+export default function ShenlunHomeRoute() {
+  return (
+    <Suspense fallback={<ShenlunHomeSkeleton />}>
+      <ShenlunHomeContent />
+    </Suspense>
   );
 }

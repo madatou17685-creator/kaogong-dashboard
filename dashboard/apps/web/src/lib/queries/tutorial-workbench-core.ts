@@ -6,16 +6,9 @@ import type {
 } from "@kg/db";
 import type { ExamPresetId } from "@kg/db/exam-presets";
 import type { CourseManifestIR, LessonIR } from "@kg/tutorial/ir-types";
+import { XINGCE_NON_EXAM_COURSES_BY_PRESET } from "../exam-course-filter.ts";
 
-export const XINGCE_NON_EXAM_COURSES_BY_PRESET: Record<
-  ExamPresetId,
-  readonly string[]
-> = {
-  guangdong: [],
-  "jiangsu-a": ["ketui"],
-  "zhejiang-a": ["ketui", "shutui"],
-  guokao: ["ketui", "shutui"],
-};
+export { XINGCE_NON_EXAM_COURSES_BY_PRESET };
 
 export interface ActiveExamPresetSummary {
   id: ExamPresetId;

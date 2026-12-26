@@ -122,33 +122,46 @@ export const uiGroup: CheckGroup = {
     },
     {
       id: "UI-05",
-      name: "两个核心精学路由 first-load JS ≤ 900KB",
+      name: "核心精学/考场/看板路由 first-load JS 守门（教程 ≤900KB，考场与看板 ≤750KB）",
       run: async () => {
         if (!existsSync(ROUTE_STATS)) {
           return fail(
-            "route-bundle-stats.json 不存在；先 npm run build",
+            "未找到构建产物 apps/web/.next/diagnostics/route-bundle-stats.json；请先在 dashboard/ 下运行 npm run build",
             "npm run build",
           );
         }
         const stats = JSON.parse(
           readFileSync(ROUTE_STATS, "utf8"),
         ) as RouteBundleStat[];
-        const routes = [
-          "/tutorials/[tutorialKey]/[pageId]",
-          "/shenlun/learn/[slug]",
+        const budgets: ReadonlyArray<{ route: string; maxKb: number }> = [
+          { route: "/tutorials/[tutorialKey]/[pageId]", maxKb: 900 },
+          { route: "/shenlun/learn/[slug]", maxKb: 900 },
+          { route: "/shenlun/q/[paperId]/[questionId]", maxKb: 750 },
+          { route: "/overview", maxKb: 750 },
+          { route: "/speed", maxKb: 750 },
+          { route: "/trend", maxKb: 750 },
         ];
-        const rows = routes.map((route) => {
+        const rows = budgets.map(({ route, maxKb }) => {
           const row = stats.find((item) => item.route === route);
-          return { route, kb: row ? Math.round(row.firstLoadUncompressedJsBytes / 1024) : null };
+          return {
+            route,
+            maxKb,
+            kb: row ? Math.round(row.firstLoadUncompressedJsBytes / 1024) : null,
+          };
         });
-        const bad = rows.filter((row) => row.kb === null || row.kb > 900);
+        const bad = rows.filter(
+          (row) => row.kb === null || row.kb > row.maxKb,
+        );
         const detail = rows
-          .map((row) => `${row.route}=${row.kb ?? "missing"}KB`)
+          .map(
+            (row) =>
+              `${row.route}=${row.kb ?? "missing"}KB(≤${row.maxKb}KB)`,
+          )
           .join("；");
         return bad.length === 0
           ? ok(detail)
           : fail(
-              `${detail}（阈值 900KB）`,
+              detail,
               "node -e \"const d=require('./apps/web/.next/diagnostics/route-bundle-stats.json'); console.log(d)\"",
             );
       },

@@ -6,6 +6,7 @@ import {
   type ShenlunBankManifest,
 } from "@kg/tutorial";
 import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import { getPrimaryLessonForQuestionType } from "@kg/tutorial/shenlun-curriculum";
 import { readShenlunMethodModel } from "@kg/tutorial/shenlun-method-model-io";
 import {
   getShenlunBankManifest,
@@ -57,6 +58,16 @@ export async function loadShenlunUnifiedQuestion(
     isRecollection ? "回忆版整理" : null,
   ].filter((part): part is string => Boolean(part));
 
+  const isShortReview = isShenlunShortReviewTitle(q.title);
+  const primaryLesson = getPrimaryLessonForQuestionType(
+    q.questionType,
+    isShortReview,
+  );
+  const matchedLesson = {
+    slug: primaryLesson.slug,
+    title: primaryLesson.shortTitle,
+  };
+
   return {
     data: {
       questionKey,
@@ -69,7 +80,7 @@ export async function loadShenlunUnifiedQuestion(
       ordinal: q.ordinal,
       questionType: q.questionType,
       isEssay,
-      isShortReview: isShenlunShortReviewTitle(q.title),
+      isShortReview,
       title: q.title,
       prompt: q.prompt,
       requirements: q.requirements,
@@ -116,6 +127,7 @@ export async function loadShenlunUnifiedQuestion(
         }
         return map;
       })(),
+      matchedLesson,
     },
     error: null,
   };

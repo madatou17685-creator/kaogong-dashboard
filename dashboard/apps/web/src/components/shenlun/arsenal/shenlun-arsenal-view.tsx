@@ -578,7 +578,7 @@ export function ShenlunArsenalView({
               type="button"
               onClick={() => setMode("gongwen")}
               className={cn(
-                "tap-compact inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium",
+                "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium",
                 mode === "gongwen"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -591,7 +591,7 @@ export function ShenlunArsenalView({
               type="button"
               onClick={() => setMode("browse")}
               className={cn(
-                "tap-compact rounded-full px-3 py-1 text-xs font-medium",
+                "rounded-full px-3 py-1 text-xs font-medium",
                 mode === "browse"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -607,7 +607,7 @@ export function ShenlunArsenalView({
                 resetFlashcardSession();
               }}
               className={cn(
-                "tap-compact inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium",
+                "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium",
                 mode === "flashcard"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -661,7 +661,7 @@ export function ShenlunArsenalView({
             <button
               type="button"
               onClick={() => setCreating(false)}
-              className="riso-tool tap-compact px-3 py-1.5 text-xs text-muted hover:text-ink"
+              className="riso-tool px-3 py-1.5 text-xs text-muted hover:text-ink"
             >
               取消
             </button>
@@ -669,7 +669,7 @@ export function ShenlunArsenalView({
               type="button"
               disabled={savingAsset || !newTitle.trim() || !newBody.trim()}
               onClick={() => void handleCreateAsset()}
-              className="riso-pill tap-compact bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
+              className="riso-pill bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
             >
               {savingAsset ? "保存中…" : "存入素材武器库"}
             </button>
@@ -920,7 +920,7 @@ export function ShenlunArsenalView({
                     onClick={() => toggleStar(activeFlashcard.id)}
                     aria-label="星标收藏"
                     className={cn(
-                      "tap-compact inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs",
+                      "tap-expand inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs",
                       starredSet.has(activeFlashcard.id)
                         ? "bg-riso-butter font-bold text-riso-ink"
                         : "text-subtle hover:text-ink",
@@ -1116,14 +1116,14 @@ export function ShenlunArsenalView({
                     setOnlyDueOrUnmastered(false);
                     resetFlashcardSession();
                   }}
-                  className="riso-tool tap-compact px-3.5 py-1.5 text-xs font-medium text-ink"
+                  className="riso-tool px-3.5 py-1.5 text-xs font-medium text-ink"
                 >
                   浏览全部卡片
                 </button>
                 <button
                   type="button"
                   onClick={() => setMode("browse")}
-                  className="riso-pill tap-compact bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink"
+                  className="riso-pill bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink"
                 >
                   返回速查库
                 </button>
@@ -1148,7 +1148,7 @@ export function ShenlunArsenalView({
                     setMode("flashcard");
                     resetFlashcardSession();
                   }}
-                  className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-mint px-3 py-1 text-2xs font-bold text-riso-ink"
+                  className="riso-pill inline-flex items-center gap-1 bg-riso-mint px-3 py-1 text-2xs font-bold text-riso-ink"
                 >
                   <Layers className="size-3" aria-hidden />
                   专背个人漏点闪卡
@@ -1220,16 +1220,18 @@ export function ShenlunArsenalView({
                         <div className="flex items-center gap-1">
                           <button
                             type="button"
+                            data-inline-trigger="true"
                             onClick={() => handleCopy(asset.id, text)}
-                            className="riso-tool tap-compact px-2 py-1 text-2xs text-muted hover:text-ink"
+                            className="riso-tool px-2 py-1 text-2xs text-muted hover:text-ink"
                           >
                             {copiedId === asset.id ? "已复制" : "复制"}
                           </button>
                           <button
                             type="button"
+                            data-inline-trigger="true"
                             onClick={() => void handleDeleteAsset(asset.id)}
                             aria-label="删除个人卡片"
-                            className="riso-tool tap-compact p-1 text-subtle hover:text-negative"
+                            className="riso-tool p-1 text-subtle hover:text-negative"
                           >
                             <Trash2 className="size-3.5" aria-hidden />
                           </button>
@@ -1326,6 +1328,7 @@ export function ShenlunArsenalView({
                         <div className="flex shrink-0 items-center gap-1">
                           <button
                             type="button"
+                            data-inline-trigger="true"
                             onClick={() => toggleStar(card.id)}
                             aria-label={isStarred ? "取消星标" : "加入星标"}
                             title={
@@ -1334,7 +1337,7 @@ export function ShenlunArsenalView({
                                 : "星标收藏（加入个人 SRS）"
                             }
                             className={cn(
-                              "riso-tool tap-compact p-1.5",
+                              "riso-tool p-1.5",
                               isStarred
                                 ? "border-line-strong bg-riso-butter text-riso-ink"
                                 : "text-subtle hover:text-ink",
@@ -1345,13 +1348,14 @@ export function ShenlunArsenalView({
                           {isSrs ? (
                             <button
                               type="button"
+                              data-inline-trigger="true"
                               onClick={() => toggleMastered(card.id)}
                               aria-label={isMastered ? "取消记牢" : "标为已记牢"}
                               title={
                                 isMastered ? "已记牢（7 天内免复习）" : "标为已记牢"
                               }
                               className={cn(
-                                "riso-tool tap-compact p-1.5",
+                                "riso-tool p-1.5",
                                 isMastered
                                   ? "border-positive bg-positive/15 text-positive"
                                   : "text-subtle hover:text-ink",
@@ -1384,8 +1388,9 @@ export function ShenlunArsenalView({
                         <span className="truncate">{card.usageTip}</span>
                         <button
                           type="button"
+                          data-inline-trigger="true"
                           onClick={() => handleCopy(card.id, card.insertText)}
-                          className="riso-tool tap-compact inline-flex shrink-0 items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
+                          className="riso-tool inline-flex shrink-0 items-center gap-1 px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
                         >
                           {copiedId === card.id ? (
                             <>

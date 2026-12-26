@@ -7,6 +7,7 @@ import {
   evaluateSyncGuard,
   readRecentIncrementalRunFromDb,
   retryAfterSeconds,
+  shouldRollbackManualSyncCooldown,
 } from "./sync-guard.ts";
 
 const NOW = Date.parse("2026-10-20T12:00:00+08:00");
@@ -189,5 +190,87 @@ test("guard: 60 秒前 completed → 放行", () => {
       recentRun: { id: 46, status: "ok", startedAt: NOW - SYNC_DEBOUNCE_MS },
     }),
     { ok: true },
+  );
+});
+
+test("guard: 非增量模式 running（history/wrong_questions/settings）也必须拦锁", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`
+    CREATE TABLE sync_runs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      mode TEXT NOT NULL,
+      status TEXT NOT NULL,
+      started_at INTEGER NOT NULL,
+      heartbeat_at INTEGER
+    )
+  `);
+
+  try {
+    db.prepare(
+      `INSERT INTO sync_runs (mode, status, started_at, heartbeat_at)
+       VALUES ('history', 'running', ?, ?)`,
+    ).run(NOW - 30_000, NOW - 5_000);
+    const active = readRecentIncrementalRunFromDb(db, NOW);
+    assert.equal(active?.id, 1);
+    assert.equal(active?.status, "running");
+
+    const decision = guard({ recentRun: active });
+    assert.equal(decision.ok, false);
+    if (!decision.ok) {
+      assert.equal(decision.runningRunId, 1);
+      assert.match(decision.message, /正在进行/);
+    }
+  } finally {
+    db.close();
+  }
+});
+
+test("guard: locked / auth_error 不误占 60s 冷却窗口", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`
+    CREATE TABLE sync_runs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      mode TEXT NOT NULL,
+      status TEXT NOT NULL,
+      started_at INTEGER NOT NULL,
+      heartbeat_at INTEGER
+    )
+  `);
+
+  try {
+    db.prepare(
+      `INSERT INTO sync_runs (mode, status, started_at, heartbeat_at)
+       VALUES ('incremental', 'locked', ?, ?),
+              ('incremental', 'auth_error', ?, ?)`,
+    ).run(NOW - 10_000, NOW - 10_000, NOW - 5_000, NOW - 5_000);
+
+    assert.equal(readRecentIncrementalRunFromDb(db, NOW), null);
+    assert.deepEqual(
+      guard({
+        recentRun: { id: 1, status: "locked", startedAt: NOW - 10_000 },
+      }),
+      { ok: true },
+    );
+    assert.deepEqual(
+      guard({
+        recentRun: { id: 2, status: "auth_error", startedAt: NOW - 5_000 },
+      }),
+      { ok: true },
+    );
+  } finally {
+    db.close();
+  }
+
+  assert.equal(
+    shouldRollbackManualSyncCooldown({ kind: "busy", reason: "locked" }),
+    true,
+  );
+  assert.equal(
+    shouldRollbackManualSyncCooldown({ kind: "done", status: "auth_error" }),
+    true,
+  );
+  assert.equal(
+    shouldRollbackManualSyncCooldown({ kind: "done", status: "ok" }),
+    false,
   );
 });

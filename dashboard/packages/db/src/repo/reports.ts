@@ -96,6 +96,11 @@ export function flattenReportTree(nodes: readonly ReportTreeNode[]): FlatKeypoin
     for (let i = 0; i < list.length; i += 1) {
       const n = list[i];
       if (!n) continue;
+      if (typeof n.id !== "number" || !Number.isFinite(n.id)) {
+        throw new Error(
+          `flattenReportTree: 节点缺少有效数字 id（path=${pathPrefix || "<root>"}[${i}]）`,
+        );
+      }
       const path = pathPrefix === "" ? n.name : `${pathPrefix} > ${n.name}`;
 
       out.push({

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AlertTriangle, Info } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
-import { SessionScoreChart } from "@/components/charts/session-score-chart";
+import { SessionScoreChart } from "@/components/charts/dynamic-charts";
 import { SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";

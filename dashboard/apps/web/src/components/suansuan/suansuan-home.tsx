@@ -44,6 +44,26 @@ import {
 import { useSuansuanStorage } from "@/components/suansuan/use-suansuan-storage";
 import { EMPTY, formatDateTime, formatInt } from "@/lib/format";
 
+export interface SuansuanLearningSummaryProp {
+  totalRuns: number;
+  totalQuestions: number;
+  totalCorrect: number;
+  last7dRuns: number;
+  last7dQuestions: number;
+  last7dCorrect: number;
+  lastRunAt: number | null;
+}
+
+const EMPTY_LEARNING_SUMMARY: SuansuanLearningSummaryProp = {
+  totalRuns: 0,
+  totalQuestions: 0,
+  totalCorrect: 0,
+  last7dRuns: 0,
+  last7dQuestions: 0,
+  last7dCorrect: 0,
+  lastRunAt: null,
+};
+
 /**
  * 速算练习首页（M20 SS3）
  *
@@ -57,6 +77,7 @@ export interface SuansuanHomeProps {
   sourceLabel: string;
   generatedAt: string | null;
   error: string | null;
+  learningSummary?: SuansuanLearningSummaryProp;
 }
 
 const selectClass =
@@ -153,6 +174,7 @@ export function SuansuanHome({
   sourceLabel,
   generatedAt,
   error,
+  learningSummary = EMPTY_LEARNING_SUMMARY,
 }: SuansuanHomeProps) {
   const router = useRouter();
   const storage = useSuansuanStorage();
@@ -314,7 +336,7 @@ export function SuansuanHome({
         </summary>
         <div className="mt-4 border-t border-line pt-4">
           <p className="text-xs leading-5 text-muted">
-            来源固定为四海速算提升训练营 61/62 期；练习记录只保存在本机浏览器，不上传。
+            来源固定为四海速算提升训练营 61/62 期；练习记录在本机浏览器（localStorage）与本机 learning.db 双向同步，不上传云端。
           </p>
           <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs sm:grid-cols-2">
           <div className="flex gap-2">
@@ -777,7 +799,47 @@ export function SuansuanHome({
       <Panel
         title="资料分析高频速算无限练"
         description="按真题高频场景动态生成：截位直除、间隔增长率、混合增长率、两期比重差；完成后自动记录至 learning.db。"
+        actions={
+          <span
+            data-suansuan-learning-summary="true"
+            className="text-2xs num text-subtle"
+          >
+            {learningSummary.totalRuns > 0
+              ? `learning.db 累计 ${formatInt(learningSummary.totalRuns)} 组 · ${formatInt(learningSummary.totalQuestions)} 题`
+              : "learning.db 尚无记录"}
+          </span>
+        }
       >
+        {learningSummary.totalRuns > 0 ? (
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-control border border-line bg-surface-2 px-3 py-2 text-2xs text-muted">
+            <span className="num">
+              累计入库{" "}
+              <strong className="font-semibold text-ink">
+                {formatInt(learningSummary.totalRuns)}
+              </strong>{" "}
+              组 ·{" "}
+              <strong className="font-semibold text-ink">
+                {formatInt(learningSummary.totalQuestions)}
+              </strong>{" "}
+              题（正确率{" "}
+              <strong className="font-semibold text-ink">
+                {learningSummary.totalQuestions > 0
+                  ? `${((learningSummary.totalCorrect / learningSummary.totalQuestions) * 100).toFixed(1)}%`
+                  : EMPTY}
+              </strong>
+              ）
+            </span>
+            <span className="num">
+              近 7 天 {formatInt(learningSummary.last7dRuns)} 组 /{" "}
+              {formatInt(learningSummary.last7dQuestions)} 题
+            </span>
+            {learningSummary.lastRunAt !== null ? (
+              <span className="num text-subtle">
+                最近同步 {formatDateTime(learningSummary.lastRunAt)}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
         <InfiniteDrillPanel onRunSynced={() => router.refresh()} />
       </Panel>
 
@@ -980,7 +1042,7 @@ export function SuansuanHome({
       </Panel>
 
       <p className="text-2xs leading-5 text-subtle">
-        练习记录只在本机浏览器（kg:suansuan:v1）；建议单标签练习，避免多标签互相覆盖。
+        练习记录保存在本机浏览器（kg:suansuan:v1）并同步至本机 learning.db（suansuan_state / suansuan_runs）；建议单标签练习，避免多标签互相覆盖。
         本题库来自第三方训练营材料，仅作个人学习，不对外分发。
       </p>
 

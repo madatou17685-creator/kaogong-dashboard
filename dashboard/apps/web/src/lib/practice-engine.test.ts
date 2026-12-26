@@ -406,3 +406,65 @@ test("practice-engine: weak 模式在存在真题时自动过滤非真题教研�
     ["pd-real-1"],
   );
 });
+
+test("practice-engine: courseKey=exam 按 excludeCourseKeys 排除非本考区专项课", () => {
+  const candidates = [
+    makeStubCandidate({ id: "q-zlx", courseKey: "ziliaofenxi", lessonId: "zlx-c1-p1" }),
+    makeStubCandidate({ id: "q-kt", courseKey: "ketui", lessonId: "ketui-c1-p1" }),
+    makeStubCandidate({ id: "q-st", courseKey: "shutui", lessonId: "shutui-c1-p1" }),
+  ];
+
+  // 浙江 A / 国考排除 ketui + shutui
+  const zjPicked = selectPracticeQueue(candidates, {
+    mode: "timed",
+    courseKey: "exam",
+    excludeCourseKeys: ["ketui", "shutui"],
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: true,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 1,
+  });
+  assert.deepEqual(
+    zjPicked.map((i) => i.question.id),
+    ["q-zlx"],
+  );
+
+  // 江苏 A 仅排除 ketui，保留 shutui
+  const jsPicked = selectPracticeQueue(candidates, {
+    mode: "timed",
+    courseKey: "exam",
+    excludeCourseKeys: ["ketui"],
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: true,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 1,
+  });
+  assert.deepEqual(
+    jsPicked.map((i) => i.question.id).sort(),
+    ["q-st", "q-zlx"],
+  );
+
+  // 显式选定单个跨区拓展课（courseKey=ketui）不受 excludeCourseKeys 阻断
+  const explicitKetui = selectPracticeQueue(candidates, {
+    mode: "timed",
+    courseKey: "ketui",
+    excludeCourseKeys: ["ketui", "shutui"],
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: true,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 1,
+  });
+  assert.deepEqual(
+    explicitKetui.map((i) => i.question.id),
+    ["q-kt"],
+  );
+});

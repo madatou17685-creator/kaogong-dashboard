@@ -29,6 +29,10 @@ import type {
 } from "@kg/db";
 import { readTopbarMeta } from "./meta";
 import { readLatestIncompleteSession } from "./incomplete-session";
+import {
+  filterExamRelevantKeypoints,
+  getNonExamCourseKeys,
+} from "@/lib/exam-course-filter";
 import type { SyncRunSummary } from "@/lib/sync-types";
 
 /** 总览「近 30 天」图的固定窗口长度 */
@@ -156,6 +160,11 @@ export function readOverview(
     .reduce((sum, row) => sum + row.answered, 0);
 
   const lastAnsweredDate = habits.streak.lastAnsweredDate;
+  const nonExamCourseKeys = getNonExamCourseKeys(activePresetId);
+  const filteredRoiPool = filterExamRelevantKeypoints(
+    getTopRoi(db, 24),
+    nonExamCourseKeys,
+  );
 
   return {
     snapshot: snapshot
@@ -188,8 +197,8 @@ export function readOverview(
             answered: window.summary.answered,
             accuracy: window.summary.accuracy,
           },
-    topRoi: getTopRoi(db, 5),
-    actionTopRoi: getTopRoi(db, 15),
+    topRoi: filteredRoiPool.slice(0, 5),
+    actionTopRoi: filteredRoiPool.slice(0, 15),
     activePresetId,
     latestIncomplete: readLatestIncompleteSession(db),
     recentSessions: getRecentSessions(db, 5),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookMarked,
   Check,
@@ -299,7 +299,7 @@ function renderParagraphWithHighlights(input: {
   return nodes;
 }
 
-export function MaterialAnnotator({
+export const MaterialAnnotator = memo(function MaterialAnnotator({
   materials,
   questionMaterialIds,
   questionType = "",
@@ -1467,4 +1467,4 @@ export function MaterialAnnotator({
       </div>
     </div>
   );
-}
+});

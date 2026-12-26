@@ -194,7 +194,7 @@ export function RecognitionDrillCard({
       <div className="h-1 w-full overflow-hidden rounded-[4px] bg-surface-2">
         <div
           className={cn(
-            "h-full transition-all duration-300 motion-reduce:transition-none",
+            "h-full transition-[width] duration-300 motion-reduce:transition-none",
             answered
               ? answered.correct
                 ? "bg-positive"

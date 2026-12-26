@@ -458,8 +458,10 @@ export function getDueReviewQueue(
   const now = options.now ?? Date.now();
   const excluded = new Set(options.excludeCourseKeys ?? []);
   const whereCourse = options.courseKey ? "AND qs.course_key = ?" : "";
+  const whereAttemptCourse = options.courseKey ? "WHERE course_key = ?" : "";
   const whereDue = options.includeScheduled ? "qs.due_at IS NOT NULL" : "qs.due_at <= ?";
   const params: Array<string | number> = [];
+  if (options.courseKey) params.push(options.courseKey);
   if (!options.includeScheduled) params.push(now);
   if (options.courseKey) params.push(options.courseKey);
 
@@ -471,9 +473,15 @@ export function getDueReviewQueue(
     .prepare(
       `SELECT qs.course_key, qs.question_id, qs.lesson_id, qs.due_at, qs.streak, qs.error_tags_json,
               ${fsrsCols}
-              (SELECT COUNT(*) FROM question_attempts qa WHERE qa.course_key = qs.course_key AND qa.question_id = qs.question_id) AS attempt_count,
-              (SELECT MAX(qa.at) FROM question_attempts qa WHERE qa.course_key = qs.course_key AND qa.question_id = qs.question_id) AS latest_at
+              COALESCE(qa.attempt_count, 0) AS attempt_count,
+              qa.latest_at AS latest_at
        FROM question_states qs
+       LEFT JOIN (
+         SELECT course_key, question_id, COUNT(*) AS attempt_count, MAX(at) AS latest_at
+         FROM question_attempts
+         ${whereAttemptCourse}
+         GROUP BY course_key, question_id
+       ) qa ON qa.course_key = qs.course_key AND qa.question_id = qs.question_id
        WHERE ${whereDue} ${whereCourse}
        ORDER BY qs.due_at ASC, qs.course_key ASC, qs.question_id ASC`,
     )

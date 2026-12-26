@@ -3,7 +3,7 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Target } from "lucide-react";
-import { VolumeAccuracyChart } from "@/components/charts/volume-accuracy-chart";
+import { VolumeAccuracyChart } from "@/components/charts/dynamic-charts";
 import {
   BlueprintMissingState,
   DbErrorState,
@@ -273,7 +273,7 @@ async function OverviewContent() {
             <div className="flex items-center justify-between gap-2">
               <Link
                 href="/shenlun"
-                className="text-xs font-bold text-muted hover:text-ink"
+                className="tap-control inline-flex items-center text-xs font-bold text-muted hover:text-ink"
               >
                 申论工坊
               </Link>
@@ -571,7 +571,7 @@ async function OverviewContent() {
                     {tutorial ? (
                       <Link
                         href={tutorial.href}
-                        className="riso-pill mt-0.5 shrink-0 bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="riso-pill tap-expand mt-0.5 inline-flex min-h-7 shrink-0 items-center bg-surface px-3 py-1 text-2xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         title={`打开${tutorial.label}：${tutorial.pageId ?? tutorial.courseTitle}`}
                       >
                         学方法 →

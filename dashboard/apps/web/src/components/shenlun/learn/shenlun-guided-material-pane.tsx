@@ -1006,17 +1006,19 @@ export function GuidedMaterialPane({
                   const isActiveAnchor =
                     activeEssayAnchorParaId === para.paragraphId;
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={para.paragraphId}
                       id={`guided-essay-anchor-${para.paragraphId}`}
                       onClick={() => onSelectEssayAnchor?.(para.paragraphId)}
+                      aria-pressed={isActiveAnchor}
                       className={cn(
-                        "cursor-pointer space-y-1 transition-all",
+                        "block w-full cursor-pointer space-y-1 text-left transition-shadow motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         meta.borderCls,
                         isActiveAnchor && "ring-2 ring-line-strong/80",
                       )}
                     >
-                      <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+                      <span className="flex flex-wrap items-center gap-1.5 text-2xs">
                         <span
                           className={cn(
                             "rounded-full border px-2 py-0.5 font-bold",
@@ -1026,12 +1028,12 @@ export function GuidedMaterialPane({
                           {meta.label}
                         </span>
                         <span className="text-muted">{essayAnchor.note}</span>
-                      </div>
-                      <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5">
+                      </span>
+                      <span className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2.5">
                         {paraNo}
-                        <p>{para.text}</p>
-                      </div>
-                    </div>
+                        <span className="block">{para.text}</span>
+                      </span>
+                    </button>
                   );
                 }
 

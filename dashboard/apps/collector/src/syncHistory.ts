@@ -91,6 +91,47 @@ export interface SyncHistoryOptions {
    * 由调用方（syncIncremental）查好传入；null 表示空库（继续翻到底或到上限）。
    */
   newestInDb?: number | null;
+  /** 可注入的拉页函数（默认 getHistory；供离线单测验证翻页与乱序防早停） */
+  fetchPage?: (params: { limit: number; cursor?: string }) => Promise<unknown>;
+}
+
+/**
+ * 增量模式判断本页是否可安全提前停止翻页（防乱序早停）：
+ *  - 正常页按 updatedTime 严格/非严格降序排列，只要末条 updatedTime < newestInDb 即已进入旧数据区；
+ *  - 若本页出现乱序（后条 updatedTime > 前条）或缺失 updatedTime，禁止仅凭末条早停，
+ *    只有本页所有条目的最大 updatedTime 均 < newestInDb 时才允许停止。
+ */
+export function shouldStopIncrementalHistoryPage(
+  pageItems: readonly Pick<HistoryItem, "updatedTime">[],
+  newestInDb: number,
+): boolean {
+  if (pageItems.length === 0) return false;
+  let prevTime: number | null = null;
+  let maxTime = -Infinity;
+  let lastTime: number | null = null;
+  let isMonotonicDesc = true;
+  let timedCount = 0;
+
+  for (const item of pageItems) {
+    const t = item.updatedTime;
+    if (typeof t !== "number" || !Number.isFinite(t)) {
+      isMonotonicDesc = false;
+      continue;
+    }
+    timedCount += 1;
+    if (prevTime !== null && t > prevTime) {
+      isMonotonicDesc = false;
+    }
+    prevTime = t;
+    lastTime = t;
+    if (t > maxTime) maxTime = t;
+  }
+
+  if (timedCount === 0) return false;
+  if (isMonotonicDesc) {
+    return lastTime !== null && lastTime < newestInDb;
+  }
+  return maxTime < newestInDb;
 }
 
 export interface SyncHistoryResult {
@@ -185,7 +226,8 @@ export async function fetchAllHistory(
       return abort("too_many_pages", `已翻 ${pages} 页仍未结束（上限 ${MAX_PAGES}），疑似死循环`);
     }
 
-    const page = (await getHistory({
+    const fetcher = options.fetchPage ?? getHistory;
+    const page = (await fetcher({
       limit: PAGE_SIZE,
       cursor: cursor ?? undefined,
     })) as unknown;
@@ -236,10 +278,12 @@ export async function fetchAllHistory(
       break;
     }
 
-    // 增量模式：已进入库里旧数据区 → 停（用 < 而非 <=，避免同毫秒漏数据）
-    if (newestInDb !== null && pageItems.length > 0) {
-      const oldestInPage = pageItems[pageItems.length - 1]?.updatedTime;
-      if (oldestInPage !== undefined && oldestInPage < newestInDb) break;
+    // 增量模式：已进入库里旧数据区 → 停（乱序页仅在全页最大值 < newestInDb 时早停）
+    if (
+      newestInDb !== null &&
+      shouldStopIncrementalHistoryPage(pageItems, newestInDb)
+    ) {
+      break;
     }
 
     // 增量模式：页数上限兜底

@@ -45,14 +45,17 @@ export default async function TutorialPracticePage({
 
   const rawCourse = readString(params.course);
   const validCourse =
-    rawCourse && homeData.courses.some((c) => c.courseKey === rawCourse)
+    rawCourse === "all" || rawCourse === "exam"
       ? rawCourse
-      : "all";
+      : rawCourse && homeData.courses.some((c) => c.courseKey === rawCourse)
+        ? rawCourse
+        : "exam";
 
   const rawChapter = readString(params.chapter);
   const validChapter =
     rawChapter &&
     validCourse !== "all" &&
+    validCourse !== "exam" &&
     homeData.courses
       .find((c) => c.courseKey === validCourse)
       ?.chapters.some((ch) => ch.title === rawChapter)

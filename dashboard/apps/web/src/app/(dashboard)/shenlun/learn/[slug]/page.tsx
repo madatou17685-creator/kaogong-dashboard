@@ -3,9 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { io } from "next/cache";
 import {
   emptyCourseLearningSnapshot,
-  emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
-  getShenlunOverviewSnapshot,
   type LessonStatus,
   type ShenlunQuestionStage,
 } from "@kg/db";
@@ -39,7 +37,10 @@ import type {
 } from "@/components/shenlun/learn/shenlun-guided-types";
 import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { buildReferenceTabLabels } from "@/components/shenlun/workspace/diagnosis-panel-meta";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  readCachedShenlunOverviewSnapshot,
+  withLearningReader,
+} from "@/lib/learning-db";
 import {
   getShenlunBankPaper,
   getShenlunBankQuestion,
@@ -241,20 +242,10 @@ export default async function ShenlunLearnLessonRoute({
     ? buildShenlunExpectedItemCounts(manifest)
     : undefined;
 
-  const { courseSnapshot, overview } = withLearningReader(
-    (db) => ({
-      courseSnapshot: getCourseLearningSnapshot(
-        db,
-        SHENLUN_CURRICULUM_COURSE_KEY,
-      ),
-      overview: getShenlunOverviewSnapshot(db, { expectedItemCounts }),
-    }),
-    {
-      courseSnapshot: emptyCourseLearningSnapshot(
-        SHENLUN_CURRICULUM_COURSE_KEY,
-      ),
-      overview: emptyShenlunOverviewSnapshot(),
-    },
+  const overview = readCachedShenlunOverviewSnapshot(expectedItemCounts);
+  const courseSnapshot = withLearningReader(
+    (db) => getCourseLearningSnapshot(db, SHENLUN_CURRICULUM_COURSE_KEY),
+    emptyCourseLearningSnapshot(SHENLUN_CURRICULUM_COURSE_KEY),
   );
 
   const track = getShenlunTrack(lesson.trackId);

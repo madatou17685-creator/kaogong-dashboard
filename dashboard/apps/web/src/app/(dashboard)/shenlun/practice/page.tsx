@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import {
-  emptyShenlunOverviewSnapshot,
-  getShenlunOverviewSnapshot,
-} from "@kg/db";
 import { readShenlunMethodModelManifest } from "@kg/tutorial/shenlun-method-model-io";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { PracticeDirectory } from "@/components/shenlun/practice-directory";
 import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
-import { withLearningReader } from "@/lib/learning-db";
+import { readCachedShenlunOverviewSnapshot } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
@@ -55,10 +51,7 @@ export default async function ShenlunPracticeRoute({
 
   const expectedItemCounts = buildShenlunExpectedItemCounts(manifest);
 
-  const overview = withLearningReader(
-    (db) => getShenlunOverviewSnapshot(db, { expectedItemCounts }),
-    emptyShenlunOverviewSnapshot(),
-  );
+  const overview = readCachedShenlunOverviewSnapshot(expectedItemCounts);
   const mm = readShenlunMethodModelManifest();
   const methodModelKeys = mm.data?.models.map((m) => m.questionKey) ?? [];
 

@@ -25,7 +25,7 @@ import { KEYPOINT_PAGE_SIZE } from "@kg/db";
 import type { ModuleBranchRow } from "@kg/db";
 import {
   resolveKeypointTutorialLink,
-  resolveModuleTutorialLink,
+  resolveModuleTutorialLinks,
 } from "@kg/tutorial";
 
 // 动态模块名无法在构建期得知；允许该段阻塞在服务端渲染。
@@ -165,10 +165,21 @@ async function ModuleDetailContent({
 
       {/* ── 模块卡 + 二级考点构成 ─────────────────────────────────── */}
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
-        <ModuleCard
-          data={data.card}
-          tutorialHref={resolveModuleTutorialLink(moduleName)?.href ?? undefined}
-        />
+        {(() => {
+          const links = resolveModuleTutorialLinks(
+            moduleName,
+            data.activePresetId,
+          );
+          const primary = links[0];
+          const subs = links.slice(1);
+          return (
+            <ModuleCard
+              data={data.card}
+              tutorialHref={primary?.href ?? undefined}
+              subTutorialLinks={subs.length > 0 ? subs : undefined}
+            />
+          );
+        })()}
 
         <Panel
           title="二级考点构成"

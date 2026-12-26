@@ -8,6 +8,8 @@
  *   4. two_period_share —— 两期比重差 (A/B) × (a - b) / (1 + a)（单位 百分点）
  */
 
+import { normalizeSuansuanNumber } from "./grading.ts";
+
 export type InfiniteDrillKind =
   | "trunc_div"
   | "interval_growth"
@@ -139,24 +141,49 @@ function buildMixedGrowth(
   index: number,
   rng: () => number,
 ): InfiniteDrillQuestion {
-  const baseA = randInt(rng, 120, 680);
-  const baseB = randInt(rng, 120, 680);
+  const amountA = randInt(rng, 120, 680);
+  const amountB = randInt(rng, 120, 680);
   const rA = roundTo(randInt(rng, 20, 240) / 10, 1);
   const gap = roundTo(randInt(rng, 40, 160) / 10, 1);
   const rB = roundTo(rA + (rng() < 0.5 ? gap : -gap), 1);
-  // 近似按现期/基期加权估算（线段法）
-  const expected = (baseA * rA + baseB * rB) / (baseA + baseB);
+  const isCurrentPeriod = rng() < 0.5;
   const mid = (rA + rB) / 2;
+
+  if (!isCurrentPeriod) {
+    // 题干明确给基期量：总体增速严格等于基期量加权平均
+    const expected = (amountA * rA + amountB * rB) / (amountA + amountB);
+    return {
+      id: `inf-mg-${index}`,
+      kind: "mixed_growth",
+      title: "混合增长率估算（基期口径）",
+      prompt: `A 部分基期量 ${amountA}（增速 ${formatSignedPct(rA)}），B 部分基期量 ${amountB}（增速 ${formatSignedPct(rB)}）`,
+      subHint: "题干为基期量，求 A+B 总体混合增速（%），允许 ±0.5 个百分点",
+      unit: "%",
+      expected,
+      tolerance: { mode: "absolute", value: 0.5 },
+      explanation: `题干给基期量，直接按线段法基期量比 ${amountA}:${amountB} 加权（中点 ${mid.toFixed(1)}%，偏向基期更大一方）：(${amountA}×${rA.toFixed(1)}% + ${amountB}×${rB.toFixed(1)}%) ÷ (${amountA}+${amountB}) = ${expected.toFixed(2)}%。`,
+    };
+  }
+
+  // 题干明确给现期量：先还原基期量算精确混合增速，并按现期替代误差给出合理动态容差
+  const baseA = amountA / (1 + rA / 100);
+  const baseB = amountB / (1 + rB / 100);
+  const expected = ((amountA + amountB) / (baseA + baseB) - 1) * 100;
+  const approxByCurrent = (amountA * rA + amountB * rB) / (amountA + amountB);
+  const toleranceValue = roundTo(
+    Math.max(0.5, Math.abs(approxByCurrent - expected) + 0.2),
+    1,
+  );
   return {
     id: `inf-mg-${index}`,
     kind: "mixed_growth",
-    title: "混合增长率估算",
-    prompt: `A 部分 ${baseA}（增速 ${formatSignedPct(rA)}），B 部分 ${baseB}（增速 ${formatSignedPct(rB)}）`,
-    subHint: "求 A+B 总体混合增速（%），允许 ±0.5 个百分点",
+    title: "混合增长率估算（现期口径）",
+    prompt: `A 部分现期量 ${amountA}（增速 ${formatSignedPct(rA)}），B 部分现期量 ${amountB}（增速 ${formatSignedPct(rB)}）`,
+    subHint: `题干为现期量，按基期精确值判分，求 A+B 总体混合增速（%），允许 ±${toleranceValue.toFixed(1)} 个百分点`,
     unit: "%",
     expected,
-    tolerance: { mode: "absolute", value: 0.5 },
-    explanation: `混合居中且偏向基数更大的一方：中点 ${mid.toFixed(1)}%，按量比 ${baseA}:${baseB} 加权 ≈ ${expected.toFixed(2)}%。`,
+    tolerance: { mode: "absolute", value: toleranceValue },
+    explanation: `题干给现期量，还原基期量得 A₀ ≈ ${baseA.toFixed(1)}、B₀ ≈ ${baseB.toFixed(1)}，精确总体增速 = (${amountA}+${amountB}) ÷ (${baseA.toFixed(1)}+${baseB.toFixed(1)}) − 1 ≈ ${expected.toFixed(2)}%（若用现期量比近似得 ${approxByCurrent.toFixed(2)}%，中点 ${mid.toFixed(1)}%，考场动态容差 ±${toleranceValue.toFixed(1)}pp）。`,
   };
 }
 
@@ -217,13 +244,14 @@ export function generateInfiniteDrillSet(
   return list;
 }
 
+const EPSILON = 1e-9;
+
 export function gradeInfiniteAnswer(
   q: InfiniteDrillQuestion,
   rawInput: string,
 ): InfiniteGradeResult {
-  const cleaned = rawInput.trim().replace(/[%\s]+/g, "");
   const expectedDisplay = `${q.expected.toFixed(2)}${q.unit ? ` ${q.unit}` : ""}`;
-  if (cleaned === "") {
+  if (rawInput.trim() === "") {
     return {
       parsed: null,
       correct: false,
@@ -232,23 +260,24 @@ export function gradeInfiniteAnswer(
       detail: "请输入估算数值",
     };
   }
-  const parsed = Number(cleaned);
-  if (!Number.isFinite(parsed)) {
+  const parsed = normalizeSuansuanNumber(rawInput);
+  if (parsed === null) {
     return {
       parsed: null,
       correct: false,
       expectedDisplay,
       explanation: q.explanation,
-      detail: "格式不正确，请输入数字（可用负号 -）",
+      detail: "格式不正确，请输入十进制数字（可用负号 -，不接受 1e3 / NaN）",
     };
   }
 
   let correct: boolean;
   if (q.tolerance.mode === "relative") {
     const denom = Math.max(1e-6, Math.abs(q.expected));
-    correct = Math.abs(parsed - q.expected) / denom <= q.tolerance.value;
+    correct =
+      Math.abs(parsed - q.expected) / denom <= q.tolerance.value + EPSILON;
   } else {
-    correct = Math.abs(parsed - q.expected) <= q.tolerance.value;
+    correct = Math.abs(parsed - q.expected) <= q.tolerance.value + EPSILON;
   }
 
   return {

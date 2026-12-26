@@ -20,7 +20,7 @@ import { readOverviewLearningSummary } from "@/lib/queries/overview-learning";
 import { formatTopCluster } from "@/lib/top-cluster";
 import {
   resolveKeypointTutorialLink,
-  resolveModuleTutorialLink,
+  resolveModuleTutorialLinks,
 } from "@kg/tutorial";
 
 export const metadata: Metadata = {
@@ -101,25 +101,41 @@ function ModuleDistribution({ data }: { data: ErrorsPageData }) {
       <ul className="space-y-3">
         {rows.map((row) => {
           const pct = total > 0 ? row.active / total : 0;
-          const moduleTutorial = resolveModuleTutorialLink(row.module);
+          const moduleTutorials = resolveModuleTutorialLinks(
+            row.module,
+            data.activePresetId,
+          );
+          const primaryTutorial = moduleTutorials[0] ?? null;
+          const subTutorials = moduleTutorials.slice(1);
           return (
             <li key={row.module} className="min-w-0">
               <div className="flex items-baseline justify-between gap-3 text-xs">
-                <div className="flex min-w-0 items-baseline gap-2">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
                   <span
                     className="min-w-0 truncate text-ink"
                     title={row.module}
                   >
                     {moduleLabel(row.module)}
                   </span>
-                  {moduleTutorial ? (
+                  {primaryTutorial ? (
                     <Link
-                      href={moduleTutorial.href}
+                      href={primaryTutorial.href}
+                      data-inline-trigger="true"
                       className="shrink-0 text-2xs text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       学方法 →
                     </Link>
                   ) : null}
+                  {subTutorials.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      data-inline-trigger="true"
+                      className="shrink-0 text-2xs text-muted hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {sub.label} →
+                    </Link>
+                  ))}
                 </div>
                 <span className="shrink-0 num text-muted">
                   <span className="text-ink">{formatInt(row.active)}</span> 道
@@ -301,7 +317,7 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
                       {tutorial ? (
                         <Link
                           href={tutorial.href}
-                          className="shrink-0 rounded-control border border-line px-1.5 py-0.5 text-2xs text-accent hover:border-accent/50 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="tap-control inline-flex shrink-0 items-center rounded-control border border-line px-1.5 py-0.5 text-2xs text-accent hover:border-accent/50 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           title={`前往${tutorial.label}`}
                         >
                           教程 →
@@ -408,19 +424,19 @@ async function ErrorsContent() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/tutorials/notebook"
-            className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+            className="tap-control inline-flex items-center rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
           >
             行测教程错题与 SRS →
           </Link>
           <Link
             href="/tutorials/practice?mode=due"
-            className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+            className="tap-control inline-flex items-center rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
           >
             行测到期复习 →
           </Link>
           <Link
             href="/shenlun/review?tab=errors"
-            className="rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+            className="tap-control inline-flex items-center rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
           >
             申论错因档案
             {learningSummary.shenlun.weakItemCount > 0

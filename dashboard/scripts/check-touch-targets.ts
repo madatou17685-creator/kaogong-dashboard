@@ -306,9 +306,24 @@ const AUDIT_SCRIPT = `(() => {
       rect = hitEl.getBoundingClientRect();
     }
 
-    // .tap-expand 在粗指针下通过 ::after inset:-6px 扩展透明命中区（宽/高各 +12px）
-    const effectiveWidth = tapExpand ? rect.width + 12 : rect.width;
-    const effectiveHeight = tapExpand ? rect.height + 12 : rect.height;
+    // .tap-expand 在粗指针下通过 ::after 负 inset 扩展透明命中区（按实际 ::after 计算）
+    let expandX = 0;
+    let expandY = 0;
+    if (tapExpand) {
+      const afterStyle = getComputedStyle(hitEl, "::after");
+      const parseNeg = (v) => {
+        const n = Number.parseFloat(v);
+        return Number.isFinite(n) && n < 0 ? -n : 0;
+      };
+      const left = parseNeg(afterStyle.left);
+      const right = parseNeg(afterStyle.right);
+      const top = parseNeg(afterStyle.top);
+      const bottom = parseNeg(afterStyle.bottom);
+      expandX = left + right > 0 ? left + right : 16;
+      expandY = top + bottom > 0 ? top + bottom : 16;
+    }
+    const effectiveWidth = rect.width + expandX;
+    const effectiveHeight = rect.height + expandY;
 
     let hitTest = "not-needed";
     if (tapInline) {

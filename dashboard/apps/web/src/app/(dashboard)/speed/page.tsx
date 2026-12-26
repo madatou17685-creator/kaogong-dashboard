@@ -3,9 +3,11 @@ import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AlertTriangle, Info } from "lucide-react";
-import { SpeedScatterChart } from "@/components/charts/speed-scatter-chart";
-import { TimeOfDayChart } from "@/components/charts/time-of-day-chart";
-import { WeekdayRadarChart } from "@/components/charts/weekday-radar-chart";
+import {
+  SpeedScatterChart,
+  TimeOfDayChart,
+  WeekdayRadarChart,
+} from "@/components/charts/dynamic-charts";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
 import { PracticeSubnav } from "@/components/section-subnav";

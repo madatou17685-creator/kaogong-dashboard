@@ -31,7 +31,7 @@ export async function GET(request: Request): Promise<Response> {
     }
 
     const mode = rawMode as PracticeMode;
-    const rawCourse = url.searchParams.get("course")?.trim() || "all";
+    const rawCourse = url.searchParams.get("course")?.trim() || "exam";
     const chapterTitle = url.searchParams.get("chapter")?.trim() || null;
     const errorTag = url.searchParams.get("errorTag")?.trim() || null;
     const onlyFourOption =

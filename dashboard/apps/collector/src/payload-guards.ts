@@ -37,34 +37,36 @@ function describe(value: unknown): string {
 // ---------------------------------------------------------------------------
 
 export interface ReportTreeStats {
-  /** 可解析节点数（有数字 id 的非 null 对象；与 flattenReportTree 的产出一致） */
+  /** 可解析节点数（有有限数字 id 的非 null 对象；与 flattenReportTree 的产出一致） */
   flatCount: number;
   /** 一级数组里「非 null 且是对象」的元素个数（null / 原始值不计） */
   depth0Count: number;
   /** 重复出现的 keypointId 个数（= 节点数 − 唯一 id 数，>0 即异常） */
   duplicateIds: number;
+  /** 非 null 对象节点中缺少有效有限数字 id 的个数（>0 即异常，防止穿透到事务） */
+  missingId: number;
 }
 
 /**
  * 统计报告树形状。遍历语义与 `flattenReportTree` 保持一致：
  * 子节点字段名是 `keypoints`（错题树是 `children`），只有 `keypoints` 是非空数组时才下钻。
  *
- * 与 `flattenReportTree` 的唯一差别：没有数字 `id` 的节点**不计入 flatCount**。
- * 那种节点会让下游 `INSERT keypoint_catalog(keypoint_id, ...)` 绑到 undefined 而抛错，
- * 提前在这里判成「不可解析」，比在事务里崩掉更可读。
+ * 没有有效有限数字 `id` 的对象节点记入 `missingId` 且不计入 `flatCount`，
+ * 提前由 `guardReportTree` 拦截，避免残缺子节点穿透到事务中导致 SQLite 抛错。
  */
 export function inspectReportTree(nodes: readonly unknown[]): ReportTreeStats {
   // 非数组输入（接口偶尔会回对象 / 字符串）不抛错，按「一个节点都解析不出来」处理。
   // 调用方的契约是「拿 stats 去 guard」，而不是「先 try/catch 再 guard」；
   // 类型上已经要求数组，这里是运行期兜底。
   if (!Array.isArray(nodes)) {
-    return { flatCount: 0, depth0Count: 0, duplicateIds: 0 };
+    return { flatCount: 0, depth0Count: 0, duplicateIds: 0, missingId: 0 };
   }
 
   const ids = new Set<number>();
   let flatCount = 0;
   let duplicateIds = 0;
   let depth0Count = 0;
+  let missingId = 0;
 
   for (const node of nodes) {
     if (isRecord(node)) depth0Count += 1;
@@ -78,6 +80,8 @@ export function inspectReportTree(nodes: readonly unknown[]): ReportTreeStats {
         flatCount += 1;
         if (ids.has(id)) duplicateIds += 1;
         else ids.add(id);
+      } else {
+        missingId += 1;
       }
       const children = raw.keypoints;
       if (Array.isArray(children) && children.length > 0) walk(children);
@@ -85,18 +89,19 @@ export function inspectReportTree(nodes: readonly unknown[]): ReportTreeStats {
   };
   walk(nodes);
 
-  return { flatCount, depth0Count, duplicateIds };
+  return { flatCount, depth0Count, duplicateIds, missingId };
 }
 
 /**
- * 报告树闸门。五条判定按顺序求值，命中即失败：
+ * 报告树闸门。六条判定按顺序求值，命中即失败：
  *  1. `flatCount > 0`                     —— 非空树但一个节点都解析不出来
  *  2. `depth0Count >= 6`                  —— 一级模块缺失（部分树）
- *  3. `duplicateIds === 0`                —— keypointId 重复
- *  4. `previousCatalogCount === 0`        —— 空库首灌，跳过收缩规则
- *  5. `flatCount >= 上次 * 50%` 或 allowShrink —— 节点数腰斩
+ *  3. `missingId === 0`                   —— 存在缺少有效有限数字 id 的残缺节点
+ *  4. `duplicateIds === 0`                —— keypointId 重复
+ *  5. `previousCatalogCount === 0`        —— 空库首灌，跳过收缩规则
+ *  6. `flatCount >= 上次 * 50%` 或 allowShrink —— 节点数腰斩
  *
- * `allowShrink` 只放开第 5 条，其余四条不可绕过（逃生口语义收窄）。
+ * `allowShrink` 只放开第 6 条，其余五条不可绕过（逃生口语义收窄）。
  */
 export function guardReportTree(
   stats: ReportTreeStats,
@@ -110,6 +115,12 @@ export function guardReportTree(
     return {
       ok: false,
       reason: `一级节点只有 ${stats.depth0Count} 个（期望 >= ${MIN_DEPTH0}），疑似部分树`,
+    };
+  }
+  if (stats.missingId > 0) {
+    return {
+      ok: false,
+      reason: `报告树存在 ${stats.missingId} 个缺少有效数字 id 的节点`,
     };
   }
   if (stats.duplicateIds > 0) {
@@ -209,6 +220,57 @@ export function parseHistoryPage(page: unknown): HistoryPageParse {
   if (!Array.isArray(items)) {
     return { ok: false, reason: `historyItems 不是数组（实际 ${describe(items)}）` };
   }
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i];
+    if (!isRecord(item)) {
+      return {
+        ok: false,
+        reason: `historyItems[${i}] 不是对象（实际 ${describe(item)}）`,
+      };
+    }
+    if (typeof item.exerciseId !== "number" || !Number.isFinite(item.exerciseId)) {
+      return {
+        ok: false,
+        reason: `historyItems[${i}].exerciseId 不是有限数字（实际 ${describe(item.exerciseId)}）`,
+      };
+    }
+    if (item.sheetName !== undefined && typeof item.sheetName !== "string") {
+      return {
+        ok: false,
+        reason: `historyItems[${i}].sheetName 类型非法（实际 ${describe(item.sheetName)}，期望 string）`,
+      };
+    }
+    if (
+      item.updatedTime !== undefined &&
+      item.updatedTime !== null &&
+      (typeof item.updatedTime !== "number" || !Number.isFinite(item.updatedTime))
+    ) {
+      return {
+        ok: false,
+        reason: `historyItems[${i}].updatedTime 不是有限数字（实际 ${describe(item.updatedTime)}）`,
+      };
+    }
+    if (
+      item.status !== undefined &&
+      item.status !== null &&
+      (typeof item.status !== "number" || !Number.isFinite(item.status))
+    ) {
+      return {
+        ok: false,
+        reason: `historyItems[${i}].status 不是有限数字（实际 ${describe(item.status)}）`,
+      };
+    }
+    if (
+      item.sheetType !== undefined &&
+      item.sheetType !== null &&
+      (typeof item.sheetType !== "number" || !Number.isFinite(item.sheetType))
+    ) {
+      return {
+        ok: false,
+        reason: `historyItems[${i}].sheetType 不是有限数字（实际 ${describe(item.sheetType)}）`,
+      };
+    }
+  }
   if (!("cursor" in page) || page.cursor === undefined) {
     return { ok: false, reason: "cursor 字段缺失（undefined），疑似接口异常" };
   }
@@ -274,7 +336,18 @@ export function guardReportPayload(report: unknown): GuardResult {
   if (badKeypoint !== null) return badKeypoint;
 
   const questionCount = report.questionCount;
-  if (typeof questionCount === "number" && questionCount > 0 && chapters.length === 0) {
+  if (typeof questionCount === "number" && !Number.isFinite(questionCount)) {
+    return {
+      ok: false,
+      reason: `questionCount 不是有限数字（实际 ${String(questionCount)}）`,
+    };
+  }
+  if (
+    typeof questionCount === "number" &&
+    Number.isFinite(questionCount) &&
+    questionCount > 0 &&
+    chapters.length === 0
+  ) {
     return { ok: false, reason: `questionCount=${questionCount} 但 chapters 为空` };
   }
 

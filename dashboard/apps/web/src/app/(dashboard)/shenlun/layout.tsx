@@ -1,39 +1,19 @@
 import { Suspense, type ReactNode } from "react";
 import { io } from "next/cache";
-import {
-  getShenlunOverviewSnapshot,
-  getShenlunPaperQuestionStages,
-  listMigratedStorageKeys,
-} from "@kg/db";
+import { getShenlunPaperQuestionStages } from "@kg/db";
 import {
   ShenlunLayoutBanner,
   type ShenlunActiveExamSummary,
 } from "@/components/shenlun/shenlun-layout-banner";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  readCachedShenlunLayoutBannerData,
+  withLearningReader,
+} from "@/lib/learning-db";
 import { getShenlunBankPaper } from "@/lib/shenlun-bank";
 
 async function ShenlunLayoutBannerLoader() {
   await io();
-  const { migratedKeys, activeSession } = withLearningReader(
-    (db) => {
-      const overview = getShenlunOverviewSnapshot(db);
-      const running =
-        overview.sessions.find(
-          (session) =>
-            session.examMode &&
-            session.completedAt === null &&
-            session.abandonedAt === null,
-        ) ?? null;
-      return {
-        migratedKeys: listMigratedStorageKeys(db),
-        activeSession: running,
-      };
-    },
-    {
-      migratedKeys: [] as string[],
-      activeSession: null,
-    },
-  );
+  const { migratedKeys, activeSession } = readCachedShenlunLayoutBannerData();
 
   let activeExam: ShenlunActiveExamSummary | null = null;
   if (activeSession) {

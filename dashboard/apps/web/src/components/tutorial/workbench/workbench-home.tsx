@@ -265,7 +265,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
                   <Link
                     href={prescription.primaryWeak.href}
-                    className="riso-pill inline-flex items-center gap-2 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="riso-pill tap-control inline-flex items-center gap-2 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     进入对症课节（学方法 → 盲测）
                     <ArrowRight className="size-3.5" aria-hidden />
@@ -274,7 +274,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     <Link
                       key={`${item.courseKey}/${item.lessonId}`}
                       href={item.href}
-                      className="riso-pill inline-flex items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <span className="truncate">{item.title}</span>
                       <span className="font-mono text-2xs num text-muted">
@@ -315,7 +315,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               </h3>
               <Link
                 href={continueTarget.href}
-                className="riso-pill mt-4 inline-flex w-full items-center justify-between bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="riso-pill tap-control mt-4 inline-flex w-full items-center justify-between bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span>继续上次课节</span>
                 <ArrowRight className="size-3.5" aria-hidden />
@@ -359,7 +359,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               <dd className="mt-0.5">
                 <Link
                   href="/shenlun"
-                  className="text-xs font-bold text-accent hover:underline"
+                  className="tap-control inline-flex items-center text-xs font-bold text-accent hover:underline"
                 >
                   去申论 →
                 </Link>
@@ -381,7 +381,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
             </h2>
             <Link
               href="/settings"
-              className="font-mono text-2xs text-accent hover:underline"
+              className="tap-control inline-flex items-center font-mono text-2xs text-accent hover:underline"
             >
               当前蓝图：{data.activePreset.name} · 去切换
             </Link>
@@ -428,7 +428,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                       <h3 className="mt-2.5 font-display text-lg font-bold text-ink">
                         <Link
                           href={manifest.basePath}
-                          className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="tap-control inline-flex items-center hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           {manifest.title}
                         </Link>
@@ -537,7 +537,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                   ) ? (
                     <Link
                       href={manifest.capabilities.externalDrillHref}
-                      className="text-2xs font-semibold text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="tap-control inline-flex items-center text-2xs font-semibold text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {manifest.capabilities.externalDrillLabel ?? "专项练"} →
                     </Link>
@@ -601,7 +601,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     <h3 className="mt-2.5 font-display text-lg font-bold text-ink">
                       <Link
                         href={manifest.basePath}
-                        className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="tap-control inline-flex items-center hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {manifest.title}
                       </Link>
