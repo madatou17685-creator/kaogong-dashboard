@@ -917,7 +917,7 @@ export function QbankSetWorkbench({
               <Menu className="size-4" aria-hidden />
             </button>
             <Link
-              href="/qbank"
+              href={`/qbank?bank=${encodeURIComponent(bankKey)}`}
               className="tap-expand inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-line-sheet bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-2"
             >
               <ArrowLeft className="size-3.5" aria-hidden />

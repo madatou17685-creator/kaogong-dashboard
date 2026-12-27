@@ -1163,10 +1163,10 @@
               "title": "AB-C 平行切面与逐层白块核对",
               "body": "切面经过全部 5 个灰块，逐层白块排布与 C 项完全一致。",
               "diagramMedia": {
-                "src": "assets/3ea8ac5410378086158caa9f30c3f9541086aa325634eba1b715a4315b2716f1.png",
+                "src": "assets/7fb5bbd97db1b3c57433296fbd73d895773a921f63e33289787344759618bc1f.png",
                 "alt": "第 15 题截面图彩色标注",
-                "width": 873,
-                "height": 323,
+                "width": 914,
+                "height": 314,
                 "mediaType": "image/png"
               }
             }
@@ -1348,10 +1348,10 @@
               "title": "平移 C 点作平行截线标注",
               "body": "连接 AB 过 C 画平行线，并将 C 沿平行方向平移至 C' 连接 AC' 辅助判断。",
               "diagramMedia": {
-                "src": "assets/dcfde3e95c2a6c8f824743484e06cc1f50f25ec75083de59a02c658038cdcb10.png",
+                "src": "assets/eb422d15f55c88caeab11df5344b204c3e8f1512ff68a66359b68b81797f81b4.png",
                 "alt": "第 17 题截面辅助线彩色标注图",
-                "width": 801,
-                "height": 370,
+                "width": 776,
+                "height": 346,
                 "mediaType": "image/png"
               }
             }

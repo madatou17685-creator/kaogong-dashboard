@@ -177,10 +177,10 @@
               "title": "「都有曲线」思维导图",
               "body": "江苏、浙江等省曲直交点考频较高，见到生活化含曲线非圆图形务必优先验证。",
               "diagramMedia": {
-                "src": "assets/469f396949941b64a699c800f5e3a5daac508671e75321b4a6cac056345c59dc.png",
+                "src": "assets/0a4c99b1018272f86860b890d1d0f1da47d9290472c7f47269d50ff3c643f464.png",
                 "alt": "第 2 题都有曲线思维导图",
-                "width": 511,
-                "height": 151,
+                "width": 484,
+                "height": 117,
                 "mediaType": "image/png"
               }
             }
@@ -273,10 +273,10 @@
               "title": "「1黑+多白」模型定位表",
               "body": "注意：26 年国考也出现了同源考点；遇到 1黑+多白按对称→形状→图形关系依次排查。",
               "diagramMedia": {
-                "src": "assets/345f628a69e0f65ad31d0df87044c58928b8a97c6bf5f422b05f7eab8e2df77c.png",
+                "src": "assets/a2dd9b30ae76b44f480f0ecc6c0ab9aa2f2f028dc4683b27270dedd325d614b0.png",
                 "alt": "第 3 题 1黑+多白模型导图",
-                "width": 386,
-                "height": 276,
+                "width": 414,
+                "height": 327,
                 "mediaType": "image/png"
               }
             }
@@ -330,8 +330,7 @@
           "category": "黑白块",
           "tags": [
             "五星重点",
-            "复盘紫框",
-            "黑白运算"
+            "复盘紫框"
           ],
           "analysis": [
             "【思路】黑白块题先从黑、白两个角度观察：黑球分堆明显且数量较少，优先数黑色部分数。",
@@ -432,10 +431,10 @@
               "title": "灰块标记代入演示",
               "body": "先卡住带两个灰块的 ①，再看剩余位置与四个选项的灰块位置匹配。",
               "diagramMedia": {
-                "src": "assets/13fac736db9ad07b1d7960a3e5efaff44a4b331fe6367b4ca4a95442e05c76c3.png",
+                "src": "assets/6e4fd8b3df087a965efca2c3e6c98b51cf03dc7111d9bd753cad309f0dd4b14c.png",
                 "alt": "第 5 题立体拼合灰块标注图",
                 "width": 838,
-                "height": 219,
+                "height": 236,
                 "mediaType": "image/png"
               }
             }
@@ -1259,10 +1258,10 @@
               "title": "不动角与顺时针 90° 标注",
               "body": "橙色标出不变部分，红色箭头标出顺时针 90° 移动的三角块。",
               "diagramMedia": {
-                "src": "assets/784d52f3c23c048e008dc9a3b6b494d41f7735a647d3c9f7f91ac02255b46cf7.png",
+                "src": "assets/c3bbacc2bd0b9bc6426f8097c80cce7732a4daa43cea0510cbc3fb0cfc33052a.png",
                 "alt": "第 16 题相邻比较标注图",
-                "width": 634,
-                "height": 178,
+                "width": 623,
+                "height": 161,
                 "mediaType": "image/png"
               }
             }

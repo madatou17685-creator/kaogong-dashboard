@@ -317,7 +317,7 @@ export function QbankDrillWorkbench({
               <Menu className="size-4" aria-hidden />
             </button>
             <Link
-              href="/qbank"
+              href={`/qbank?bank=${encodeURIComponent(bankKey)}`}
               className="tap-expand inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-line-sheet bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-2"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
@@ -696,7 +696,7 @@ export function QbankDrillWorkbench({
                 </Link>
               ) : null}
               <Link
-                href="/qbank"
+                href={`/qbank?bank=${encodeURIComponent(bankKey)}`}
                 className="riso-pill tap-control inline-flex min-h-10 items-center bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2"
               >
                 返回题库首页

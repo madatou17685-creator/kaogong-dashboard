@@ -504,9 +504,15 @@ export function validateQbankBank(
           .replace(/\s+/g, "")
           .replace(/[：:？?。，、()（）]/g, "");
         if (!GENERIC_STEM_RE.test(normStem) && normStem.length >= 16) {
+          const optionMediaKey = q.options
+            .map((o) => o.media?.src ?? "")
+            .filter(Boolean)
+            .join("|");
           const stemKey = q.stemMedia
             ? `${normStem}::${q.stemMedia.src}`
-            : normStem;
+            : optionMediaKey
+              ? `${normStem}::opts:${optionMediaKey}`
+              : normStem;
           const prevId = seenNonGenericStems.get(stemKey);
           if (prevId) {
             issues.push({

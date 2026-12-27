@@ -27,11 +27,28 @@ function formatMinutes(sec: number | null): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export function QbankHome({ data }: { data: QbankHomeData }) {
+export function QbankHome({
+  data,
+  initialBankKey,
+}: {
+  data: QbankHomeData;
+  initialBankKey?: string;
+}) {
   const [selectedSubject, setSelectedSubject] = useState<QbankSubject | "all">(
     "all",
   );
-  const [selectedBankKey, setSelectedBankKey] = useState<string | null>(null);
+  const resolvedInitialBankKey =
+    initialBankKey &&
+    data.banks.some(
+      (b) =>
+        b.definition.status === "active" &&
+        b.definition.bankKey === initialBankKey,
+    )
+      ? initialBankKey
+      : null;
+  const [selectedBankKey, setSelectedBankKey] = useState<string | null>(
+    resolvedInitialBankKey,
+  );
 
   const visibleBanks =
     selectedSubject === "all"

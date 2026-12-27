@@ -59,7 +59,7 @@ export const QBANK_REGISTRY: readonly QbankBankDefinition[] = [
     subject: "tuxing",
     subjectLabel: "图形推理",
     title: "挑战图形推理 700 题",
-    subtitle: "刘义恒 · 35 套 × 20 题专项实战题库（第 01–02 套已开放，持续更新）",
+    subtitle: "刘义恒 · 35 套 × 20 题专项实战题库（第 01–12 套已开放，持续更新）",
     contentSubdir: "tuxing-700",
     status: "active",
     totalPlannedSets: 35,

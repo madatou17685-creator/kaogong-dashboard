@@ -479,16 +479,16 @@ test("qbank: tuxing-700 第 01–02 套（40 题）通过强门禁校验且无�
   const manifest = loadQbankManifest("tuxing-700");
   assert.ok(manifest, "tuxing-700 manifest.json 应存在");
   assert.equal(manifest.totalPlannedSets, 35);
-  assert.equal(manifest.readySetCount, 2);
-  assert.equal(manifest.readyQuestionCount, 40);
+  assert.equal(manifest.readySetCount, 12);
+  assert.equal(manifest.readyQuestionCount, 240);
   assert.equal(manifest.structure?.kind, "standalone-sets");
   assert.equal(manifest.structure?.hasBenchmark, false);
   assert.equal(manifest.structure?.hasReferenceAccuracy, false);
 
   const report = validateQbankBank("tuxing-700");
   assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
-  assert.equal(report.readySets, 2);
-  assert.equal(report.readyQuestions, 40);
+  assert.equal(report.readySets, 12);
+  assert.equal(report.readyQuestions, 240);
   assert.equal(report.issues.length, 0, JSON.stringify(report.issues, null, 2));
 
   const sets = loadAllReadyQbankSets("tuxing-700");
@@ -699,6 +699,137 @@ test("qbank: validator 拦截 UNEXPECTED_ACCURACY/思路泄露/超格水印/出�
     });
     assert.equal(good.ok, true, JSON.stringify(good.issues, null, 2));
     assert.equal(good.issues.length, 0);
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("qbank: validator 无 stemMedia 纯图形选项题按 options[].media.src 去重", () => {
+  const tmpDir = path.join(
+    "/tmp",
+    `kaogong-tx700-nostem-${process.pid}-${Date.now()}`,
+  );
+  mkdirSync(path.join(tmpDir, "sets"), { recursive: true });
+  mkdirSync(path.join(tmpDir, "assets"), { recursive: true });
+
+  try {
+    const mkAsset = (label: string) => {
+      const buf = Buffer.from(label);
+      const sha = createHash("sha256").update(buf).digest("hex");
+      writeFileSync(path.join(tmpDir, "assets", `${sha}.png`), buf);
+      return `assets/${sha}.png`;
+    };
+    const opts1 = [mkAsset("o1a"), mkAsset("o1b"), mkAsset("o1c"), mkAsset("o1d")];
+    const opts2 = [mkAsset("o2a"), mkAsset("o2b"), mkAsset("o2c"), mkAsset("o2d")];
+    const keys = ["A", "B", "C", "D"] as const;
+    const sharedStem = "哪一项可以由给定纸盒的外表面展开折合而成请认真观察四个选项";
+
+    const makeNoStemQ = (no: number, srcs: string[]): QbankSetData["materials"][number]["questions"][number] => ({
+      id: `tx700-s07-q${String(no).padStart(2, "0")}`,
+      bankKey: "tuxing-700",
+      setNo: 7,
+      materialNo: 1,
+      questionNo: no,
+      globalNo: no,
+      stem: sharedStem,
+      options: keys.map((k, idx) => ({
+        key: k,
+        media: { src: srcs[idx]!, alt: `选项 ${k} 图形` },
+      })),
+      sourceExam: "24 浙江",
+      answer: "A",
+      isPitfall: false,
+      questionType: "六面体",
+      category: "空间类",
+      tags: [],
+      analysis: ["【思路】示例"],
+      peanutNotes: [],
+      materialHints: [],
+      crossCheck: {
+        questionPdfPage: 50,
+        answerPdfPage: 269,
+        stemMatches: true,
+        optionsMatch: true,
+        optionCount: 4,
+      },
+    });
+
+    const txSet: QbankSetData = {
+      bankKey: "tuxing-700",
+      setNo: 7,
+      title: "无题干图去重测试",
+      status: "ready",
+      recommendedMinutes: 15,
+      benchmark: null,
+      sourcePages: { questionPdf: [50, 56], answerPdf: [269, 269] },
+      materials: [
+        {
+          id: "tx700-s07-m1",
+          materialNo: 1,
+          title: "无题干图去重测试",
+          questionRange: [1, 2],
+          sourceExam: "",
+          fullAnswerKey: "AA",
+          blocks: [],
+          locators: [],
+          questions: [makeNoStemQ(1, opts1), makeNoStemQ(2, opts2)],
+        },
+      ],
+    };
+    const manifest: QbankManifest = {
+      schemaVersion: 1,
+      bankKey: "tuxing-700",
+      courseKey: "qbank:tuxing-700",
+      title: "校验测试",
+      subtitle: "校验测试",
+      subject: "tuxing",
+      totalPlannedSets: 1,
+      totalPlannedQuestions: 2,
+      readySetCount: 1,
+      readyQuestionCount: 2,
+      pitfallThreshold: 60,
+      structure: {
+        kind: "standalone-sets",
+        questionsPerSet: 2,
+        hasBenchmark: false,
+        hasReferenceAccuracy: false,
+      },
+      sets: [
+        {
+          setNo: 7,
+          title: "无题干图去重测试",
+          status: "ready",
+          questionCount: 2,
+          materialCount: 1,
+          recommendedMinutes: 15,
+          benchmark: null,
+          sourcePages: { questionPdf: [50, 56], answerPdf: [269, 269] },
+          categories: ["空间类"],
+          pitfallCount: 0,
+        },
+      ],
+      categoryCounts: [{ category: "空间类", count: 2 }],
+      pitfallQuestionIds: [],
+      updatedAt: new Date().toISOString(),
+    };
+    writeFileSync(path.join(tmpDir, "manifest.json"), JSON.stringify(manifest));
+    writeFileSync(path.join(tmpDir, "sets", "set-07.json"), JSON.stringify(txSet));
+
+    const diffOk = validateQbankBank("tuxing-700", {
+      contentDir: tmpDir,
+      structure: manifest.structure,
+    });
+    assert.equal(diffOk.ok, true, JSON.stringify(diffOk.issues, null, 2));
+
+    // options[].media.src 也相同时仍应拦截 DUPLICATE_STEM
+    txSet.materials[0]!.questions[1] = makeNoStemQ(2, opts1);
+    writeFileSync(path.join(tmpDir, "sets", "set-07.json"), JSON.stringify(txSet));
+    const sameBad = validateQbankBank("tuxing-700", {
+      contentDir: tmpDir,
+      structure: manifest.structure,
+    });
+    assert.equal(sameBad.ok, false);
+    assert.ok(sameBad.issues.some((i) => i.code === "DUPLICATE_STEM"));
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }
