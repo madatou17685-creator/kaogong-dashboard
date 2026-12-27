@@ -9,11 +9,12 @@ import { cn } from "@/lib/cn";
 
 function highlightParagraph(
   text: string,
-  quotes: readonly string[],
+  quotes: readonly (string | undefined | null)[],
 ): ReactNode {
   if (quotes.length === 0) return text;
-  // 按最长匹配优先查找并高亮定位摘句（仅提交后传入）
+  // 按最长匹配优先查找并高亮定位摘句（仅提交后传入；防御缺 quote 运行时崩溃）
   const active = quotes
+    .filter((q): q is string => typeof q === "string")
     .map((q) => q.trim())
     .filter((q) => q.length >= 4 && text.includes(q))
     .sort((a, b) => b.length - a.length);
@@ -83,6 +84,7 @@ export function QbankMaterialBlocks({
 
   if (highlightEnabled && locators && locators.length > 0) {
     for (const loc of locators) {
+      if (!loc || typeof loc.quote !== "string") continue;
       if (loc.paragraphIndex !== undefined) {
         const list = quotesByParagraph.get(loc.paragraphIndex) ?? [];
         list.push(loc.quote);

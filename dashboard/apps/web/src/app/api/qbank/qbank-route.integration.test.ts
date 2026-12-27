@@ -328,3 +328,178 @@ test("qbank-adapter: 四图表选项(options[].media)中性防剧透转换", () 
   );
   assert.equal(ir.options[0]?.media?.alt, "选项 A 统计图");
 });
+
+test("Batch 1: 模考中 submit-question 与 reveal-attempted 均返回 409 防剧透，交卷单题超时降档 Hard", async () => {
+  // 对第 3 套开启进行中模考
+  const startRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "start-session",
+        bankKey: "ziliaofenxi-600",
+        setNo: 3,
+        mode: "mock",
+        forceNew: true,
+      }),
+    }),
+  );
+  assert.equal(startRes.status, 200);
+  const { session: mock3 } = (await startRes.json()) as {
+    session: { id: string };
+  };
+
+  // 模考进行中试图单题提交第 3 套题目 -> 409 MOCK_IN_PROGRESS
+  const blockedSubmit = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "submit-question",
+        bankKey: "ziliaofenxi-600",
+        questionId: "zlx600-s03-q01",
+        choice: "A",
+        durationMs: 12_000,
+      }),
+    }),
+  );
+  assert.equal(blockedSubmit.status, 409);
+  const blockedJson = (await blockedSubmit.json()) as {
+    code: string;
+    setNo: number;
+  };
+  assert.equal(blockedJson.code, "MOCK_IN_PROGRESS");
+  assert.equal(blockedJson.setNo, 3);
+
+  // 模考进行中试图通过 reveal-attempted 查看同套历史解析 -> 409
+  const blockedReveal = await qbankRoute.GET(
+    new Request(
+      `${BASE_ORIGIN}/api/qbank?mode=reveal-attempted&bankKey=ziliaofenxi-600&questionId=zlx600-s03-q01`,
+      { headers: { host: "127.0.0.1:3198" } },
+    ),
+  );
+  assert.equal(blockedReveal.status, 409);
+
+  // 先保存进度（含 questionDurationsMs），验证断点落盘
+  const saveRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "save-session",
+        sessionId: mock3.id,
+        currentIndex: 2,
+        elapsedSec: 215,
+        answers: { "zlx600-s03-q01": loadQbankSet("ziliaofenxi-600", 3)!.materials[0]!.questions[0]!.answer },
+        materialDurationsSec: { "1": 215 },
+        questionDurationsMs: { "zlx600-s03-q01": 180_000 },
+      }),
+    }),
+  );
+  assert.equal(saveRes.status, 200);
+  const savedJson = (await saveRes.json()) as {
+    session: { questionDurationsMs: Record<string, number> };
+  };
+  assert.equal(savedJson.session.questionDurationsMs["zlx600-s03-q01"], 180_000);
+
+  // 交卷：单题耗时 180s（超资料分析 75s 预算）答对 -> FSRS 降档 Hard
+  const correctAns = loadQbankSet("ziliaofenxi-600", 3)!.materials[0]!.questions[0]!.answer;
+  const subRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "submit-mock-session",
+        sessionId: mock3.id,
+        bankKey: "ziliaofenxi-600",
+        setNo: 3,
+        answers: { "zlx600-s03-q01": correctAns },
+        elapsedSec: 215,
+        materialDurationsSec: { "1": 215 },
+        questionDurationsMs: { "zlx600-s03-q01": 180_000 },
+      }),
+    }),
+  );
+  assert.equal(subRes.status, 200);
+  const subJson = (await subRes.json()) as {
+    session: { questionDurationsMs: Record<string, number> };
+    schedulesByQuestionId: Record<string, { rating: string }>;
+  };
+  assert.equal(subJson.session.questionDurationsMs["zlx600-s03-q01"], 180_000);
+  assert.equal(
+    subJson.schedulesByQuestionId["zlx600-s03-q01"]?.rating,
+    "hard",
+    "模考单题超 75s 预算答对应由 FSRS 降档为 Hard",
+  );
+});
+
+test("Batch 1: 错题本与收藏默认盲测防剧透，reveal-attempted 只读查看不新增尝试记录", async () => {
+  // 收藏第 1 套 Q1（已在前置测试提交过）
+  await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "toggle-favorite",
+        bankKey: "ziliaofenxi-600",
+        questionId: "zlx600-s01-q01",
+      }),
+    }),
+  );
+
+  // GET drill wrong / favorite 默认绝不泄露答案与解析
+  for (const filter of ["wrong", "favorite"]) {
+    const drillRes = await qbankRoute.GET(
+      new Request(
+        `${BASE_ORIGIN}/api/qbank?mode=drill&bankKey=ziliaofenxi-600&filter=${filter}`,
+        { headers: { host: "127.0.0.1:3198" } },
+      ),
+    );
+    assert.equal(drillRes.status, 200);
+    const drillText = await drillRes.text();
+    assert.equal(
+      drillText.includes('"revealed"'),
+      false,
+      `filter=${filter} 初始默认盲测态不得泄露 revealed`,
+    );
+  }
+
+  // 未作答题通过 reveal-attempted 请求 -> 403
+  const unattemptedRes = await qbankRoute.GET(
+    new Request(
+      `${BASE_ORIGIN}/api/qbank?mode=reveal-attempted&bankKey=ziliaofenxi-600&questionId=zlx600-s10-q01`,
+      { headers: { host: "127.0.0.1:3198" } },
+    ),
+  );
+  assert.equal(unattemptedRes.status, 403);
+
+  // 已作答题通过 reveal-attempted 只读查看：返回解析且 attemptCount 不变
+  const reveal1 = await qbankRoute.GET(
+    new Request(
+      `${BASE_ORIGIN}/api/qbank?mode=reveal-attempted&bankKey=ziliaofenxi-600&questionId=zlx600-s01-q01`,
+      { headers: { host: "127.0.0.1:3198" } },
+    ),
+  );
+  assert.equal(reveal1.status, 200);
+  const r1 = (await reveal1.json()) as {
+    revealed: { answer: string };
+    questionState: { attemptCount: number };
+  };
+  assert.equal(r1.revealed.answer, "C");
+  const beforeCount = r1.questionState.attemptCount;
+
+  const reveal2 = await qbankRoute.GET(
+    new Request(
+      `${BASE_ORIGIN}/api/qbank?mode=reveal-attempted&bankKey=ziliaofenxi-600&questionId=zlx600-s01-q01`,
+      { headers: { host: "127.0.0.1:3198" } },
+    ),
+  );
+  const r2 = (await reveal2.json()) as {
+    questionState: { attemptCount: number };
+  };
+  assert.equal(
+    r2.questionState.attemptCount,
+    beforeCount,
+    "只读查看历史解析绝不写入新的答题尝试记录",
+  );
+});

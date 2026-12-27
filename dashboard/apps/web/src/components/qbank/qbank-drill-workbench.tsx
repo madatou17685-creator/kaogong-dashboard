@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { ArrowLeft, ArrowRight, Menu } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Menu } from "lucide-react";
 import type {
   CourseLearningSnapshot,
   LearningErrorTag,
   LearningQuestionState,
 } from "@kg/db";
+import { padSetNo } from "@kg/qbank/client";
 import type { QbankRevealedQuestion } from "@kg/qbank/types";
 import { useAppShell } from "@/components/app-shell-context";
 import { QbankAnalysisCard } from "@/components/qbank/qbank-analysis-card";
@@ -54,16 +55,38 @@ function emptyState(
   };
 }
 
+class QbankDrillApiError extends Error {
+  status: number;
+  code?: string;
+  setNo?: number;
+
+  constructor(
+    message: string,
+    meta: { status: number; code?: string; setNo?: number },
+  ) {
+    super(message);
+    this.name = "QbankDrillApiError";
+    this.status = meta.status;
+    this.code = meta.code;
+    this.setNo = meta.setNo;
+  }
+}
+
 async function postQbank(payload: Record<string, unknown>) {
   const res = await fetch("/api/qbank", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  const data = (await res.json()) as Record<string, unknown>;
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
-    throw new Error(
+    throw new QbankDrillApiError(
       typeof data.error === "string" ? data.error : `请求失败 (${res.status})`,
+      {
+        status: res.status,
+        code: typeof data.code === "string" ? data.code : undefined,
+        setNo: typeof data.setNo === "number" ? data.setNo : undefined,
+      },
     );
   }
   return data;
@@ -94,7 +117,21 @@ export function QbankDrillWorkbench({
   const [cursor, setCursor] = useState(0);
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [peekingId, setPeekingId] = useState<string | null>(null);
+  const [historyPeekMap, setHistoryPeekMap] = useState<
+    Record<
+      string,
+      {
+        revealed: QbankRevealedQuestion;
+        questionState: LearningQuestionState;
+        noteText: string;
+      }
+    >
+  >({});
+  const [errorState, setErrorState] = useState<{
+    message: string;
+    mockSetNo?: number;
+  } | null>(null);
   const [locatorHighlights, setLocatorHighlights] = useState<
     Record<string, boolean>
   >({});
@@ -104,7 +141,7 @@ export function QbankDrillWorkbench({
   const handleServerSubmit = useCallback(
     async (questionId: string, choice: string, durationMs: number) => {
       setSubmittingId(questionId);
-      setErrorMsg(null);
+      setErrorState(null);
       try {
         const res = await postQbank({
           action: "submit-question",
@@ -116,6 +153,12 @@ export function QbankDrillWorkbench({
         const revealed = res.revealed as QbankRevealedQuestion;
         const qState = res.questionState as LearningQuestionState | null;
         setRevealedMap((prev) => ({ ...prev, [questionId]: revealed }));
+        setHistoryPeekMap((prev) => {
+          if (!(questionId in prev)) return prev;
+          const next = { ...prev };
+          delete next[questionId];
+          return next;
+        });
         if (qState) {
           setSnapshot((prev) => ({
             ...prev,
@@ -123,12 +166,75 @@ export function QbankDrillWorkbench({
           }));
         }
       } catch (error) {
-        setErrorMsg(error instanceof Error ? error.message : "提交失败");
+        if (error instanceof QbankDrillApiError && error.status === 409) {
+          setErrorState({ message: error.message, mockSetNo: error.setNo });
+        } else {
+          setErrorState({
+            message: error instanceof Error ? error.message : "提交失败",
+          });
+        }
       } finally {
         setSubmittingId(null);
       }
     },
     [bankKey],
+  );
+
+  const handleToggleHistoryPeek = useCallback(
+    async (questionId: string) => {
+      if (historyPeekMap[questionId]) {
+        setHistoryPeekMap((prev) => {
+          const next = { ...prev };
+          delete next[questionId];
+          return next;
+        });
+        return;
+      }
+      setPeekingId(questionId);
+      setErrorState(null);
+      try {
+        const res = await fetch(
+          `/api/qbank?mode=reveal-attempted&bankKey=${encodeURIComponent(bankKey)}&questionId=${encodeURIComponent(questionId)}`,
+          { cache: "no-store" },
+        );
+        const data = (await res.json().catch(() => ({}))) as Record<
+          string,
+          unknown
+        >;
+        if (!res.ok) {
+          throw new QbankDrillApiError(
+            typeof data.error === "string"
+              ? data.error
+              : `查看历史解析失败 (${res.status})`,
+            {
+              status: res.status,
+              code: typeof data.code === "string" ? data.code : undefined,
+              setNo: typeof data.setNo === "number" ? data.setNo : undefined,
+            },
+          );
+        }
+        setHistoryPeekMap((prev) => ({
+          ...prev,
+          [questionId]: {
+            revealed: data.revealed as QbankRevealedQuestion,
+            questionState: data.questionState as LearningQuestionState,
+            noteText: typeof data.noteText === "string" ? data.noteText : "",
+          },
+        }));
+      } catch (error) {
+        if (error instanceof QbankDrillApiError && error.status === 409) {
+          setErrorState({ message: error.message, mockSetNo: error.setNo });
+        } else {
+          setErrorState({
+            message:
+              error instanceof Error ? error.message : "查看历史解析失败",
+          });
+        }
+      } finally {
+        setPeekingId(null);
+      }
+    },
+    [bankKey, historyPeekMap],
   );
 
   const headingLabel =
@@ -229,12 +335,21 @@ export function QbankDrillWorkbench({
           ) : null}
         </nav>
 
-        {errorMsg ? (
+        {errorState ? (
           <div
             role="alert"
-            className="riso-sheet border-negative/60 bg-negative-soft px-4 py-2.5 text-xs text-negative"
+            className="riso-sheet flex flex-wrap items-center justify-between gap-2 border-negative/60 bg-negative-soft px-4 py-2.5 text-xs font-medium text-negative"
           >
-            {errorMsg}
+            <span>{errorState.message}</span>
+            {errorState.mockSetNo ? (
+              <Link
+                href={`/qbank/${bankKey}/set/${errorState.mockSetNo}?mode=mock`}
+                className="riso-pill tap-control inline-flex min-h-8 items-center gap-1 bg-riso-butter px-3 py-1 text-2xs font-bold text-riso-ink"
+              >
+                返回第 {padSetNo(errorState.mockSetNo)} 套继续模考
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+            ) : null}
           </div>
         ) : null}
 
@@ -257,17 +372,40 @@ export function QbankDrillWorkbench({
           </div>
         ) : (
           (() => {
-            const rev = revealedMap[current.question.id];
+            const submittedRev = revealedMap[current.question.id];
+            const peeked = !submittedRev
+              ? historyPeekMap[current.question.id]
+              : undefined;
+            const rev = submittedRev ?? peeked?.revealed;
             const qIR = qbankQuestionToIR(current.question, rev);
             const lessonId = qIR.lessonId;
             const rawState = snapshot.questions[current.question.id];
-            // 到期复习模式初始强制隐藏提交状态以支持盲测重做
-            const effectiveState =
-              mode === "review" && reviewTab === "due" && !rev
-                ? rawState
-                  ? { ...rawState, currentChoice: null, currentCorrect: null }
-                  : undefined
+            const hasHistoryAttempt = Boolean(
+              rawState &&
+                (rawState.attemptCount > 0 ||
+                  (rawState.currentChoice !== null &&
+                    rawState.currentChoice !== undefined)),
+            );
+            // 复习域（到期复习 / 错题本 / 收藏）默认统一以盲测重做态进入；
+            // 点击「查看历史解析/笔记」后只读展示历史状态（不写入新的答题尝试）
+            const isBlindReviewState =
+              mode === "review" && !submittedRev && !peeked;
+            const effectiveState = isBlindReviewState
+              ? rawState
+                ? { ...rawState, currentChoice: null, currentCorrect: null }
+                : undefined
+              : peeked
+                ? {
+                    ...peeked.questionState,
+                    currentChoice:
+                      peeked.questionState.currentChoice ?? "__GIVE_UP__",
+                  }
                 : rawState;
+            const effectiveNoteText = isBlindReviewState
+              ? ""
+              : (peeked?.noteText ??
+                snapshot.notes[current.question.id]?.noteText ??
+                "");
             const adapter = {
               questionState: effectiveState,
               submitAnswer: () => undefined,
@@ -283,6 +421,11 @@ export function QbankDrillWorkbench({
                 );
               },
               redoQuestions: (questionIds: string[]) => {
+                setHistoryPeekMap((prev) => {
+                  const next = { ...prev };
+                  for (const qId of questionIds) delete next[qId];
+                  return next;
+                });
                 setSnapshot((prev) => {
                   const nextQs = { ...prev.questions };
                   for (const qId of questionIds) {
@@ -345,7 +488,7 @@ export function QbankDrillWorkbench({
                   lessonId: lId ?? lessonId,
                 }).catch(() => undefined);
               },
-              noteText: snapshot.notes[current.question.id]?.noteText ?? "",
+              noteText: effectiveNoteText,
               onSaveNote: (qId: string, text: string, lId?: string) => {
                 setSnapshot((prev) => ({
                   ...prev,
@@ -403,8 +546,45 @@ export function QbankDrillWorkbench({
                 </aside>
 
                 <div className="min-w-0 space-y-3 lg:col-span-7">
+                  {mode === "review" && !submittedRev && hasHistoryAttempt ? (
+                    <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
+                      <span className="text-muted">
+                        {peeked
+                          ? "当前为只读历史复盘视图（不新增答题尝试记录）"
+                          : "已自动隐藏历史答案、解析与笔记，支持盲测主动回忆重做"}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={peekingId === current.question.id}
+                        onClick={() =>
+                          void handleToggleHistoryPeek(current.question.id)
+                        }
+                        className={cn(
+                          "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-50",
+                          peeked
+                            ? "border-line-strong bg-riso-butter text-riso-ink"
+                            : "border-line-sheet bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
+                        )}
+                      >
+                        {peeked ? (
+                          <>
+                            <EyeOff className="size-3.5" aria-hidden />
+                            返回盲测重做
+                          </>
+                        ) : (
+                          <>
+                            <Eye className="size-3.5" aria-hidden />
+                            {peekingId === current.question.id
+                              ? "加载中..."
+                              : "查看历史解析/笔记"}
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  ) : null}
+
                   <PracticeQuestionView
-                    key={current.question.id}
+                    key={`${current.question.id}:${peeked ? "peek" : "active"}`}
                     question={qIR}
                     indexLabel={`${current.setTitle} · 第 ${current.question.questionNo} 题`}
                     courseKey={courseKey}

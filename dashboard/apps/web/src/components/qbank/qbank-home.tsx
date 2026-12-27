@@ -521,12 +521,22 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                             : "整套模考"}
                         <ArrowRight className="size-3" aria-hidden />
                       </Link>
-                      <Link
-                        href={`/qbank/${primaryBank.definition.bankKey}/set/${s.setNo}?mode=material`}
-                        className="tap-control inline-flex min-h-9 w-full items-center justify-center rounded-full border border-line-sheet bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
-                      >
-                        单篇精练（一拖五）
-                      </Link>
+                      {activeMock ? (
+                        <span
+                          aria-disabled="true"
+                          title="当前套卷整套模考进行中，请先交卷或放弃模考后再进入单篇精练"
+                          className="inline-flex min-h-9 w-full cursor-not-allowed items-center justify-center rounded-full border border-dashed border-line bg-surface-2/60 px-3 py-1.5 text-2xs font-medium text-subtle"
+                        >
+                          模考中已锁定单篇精练
+                        </span>
+                      ) : (
+                        <Link
+                          href={`/qbank/${primaryBank.definition.bankKey}/set/${s.setNo}?mode=material`}
+                          className="tap-control inline-flex min-h-9 w-full items-center justify-center rounded-full border border-line-sheet bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
+                        >
+                          单篇精练（一拖五）
+                        </Link>
+                      )}
                     </div>
                   </article>
                 );

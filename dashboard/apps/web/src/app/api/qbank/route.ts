@@ -16,6 +16,7 @@ import {
 } from "@/lib/api-body";
 import { NO_STORE, asNonEmptyString, asOptionalString, isRecord } from "@/lib/api-params";
 import {
+  loadQbankAttemptedQuestionReveal,
   loadQbankCompletedSessionReport,
   loadQbankDrillPageData,
   loadQbankHomeData,
@@ -72,6 +73,50 @@ export async function GET(request: Request): Promise<Response> {
         );
       }
       return Response.json(report, { headers: NO_STORE });
+    }
+
+    if (mode === "reveal-attempted") {
+      const questionId = asOptionalString(url.searchParams.get("questionId"));
+      if (!questionId) {
+        return Response.json(
+          { error: "缺少 questionId" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const res = loadQbankAttemptedQuestionReveal(bankKey, questionId);
+      if (res.status === "not_found") {
+        return Response.json(
+          { error: "题目不存在" },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+      if (res.status === "mock_in_progress") {
+        return Response.json(
+          {
+            ok: false,
+            code: "MOCK_IN_PROGRESS",
+            setNo: res.setNo,
+            sessionId: res.sessionId,
+            error: `第 ${String(res.setNo).padStart(2, "0")} 套整套模考正在进行中，为防剧透暂不可查看历史解析，请先交卷或放弃模考。`,
+          },
+          { status: 409, headers: NO_STORE },
+        );
+      }
+      if (res.status === "not_attempted") {
+        return Response.json(
+          { error: "尚未作答该题，暂不可查看解析" },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      return Response.json(
+        {
+          ok: true,
+          revealed: res.revealed,
+          questionState: res.questionState,
+          noteText: res.noteText,
+        },
+        { headers: NO_STORE },
+      );
     }
 
     if (mode === "drill") {

@@ -88,18 +88,46 @@ function emptyQuestionState(
   };
 }
 
+class QbankApiError extends Error {
+  status: number;
+  code?: string;
+  setNo?: number;
+  sessionId?: string;
+
+  constructor(
+    message: string,
+    meta: { status: number; code?: string; setNo?: number; sessionId?: string },
+  ) {
+    super(message);
+    this.name = "QbankApiError";
+    this.status = meta.status;
+    this.code = meta.code;
+    this.setNo = meta.setNo;
+    this.sessionId = meta.sessionId;
+  }
+}
+
 async function postQbank(
   payload: Record<string, unknown>,
+  options?: { keepalive?: boolean },
 ): Promise<Record<string, unknown>> {
   const res = await fetch("/api/qbank", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
+    ...(options?.keepalive ? { keepalive: true } : {}),
   });
-  const data = (await res.json()) as Record<string, unknown>;
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
-    throw new Error(
+    throw new QbankApiError(
       typeof data.error === "string" ? data.error : `请求失败 (${res.status})`,
+      {
+        status: res.status,
+        code: typeof data.code === "string" ? data.code : undefined,
+        setNo: typeof data.setNo === "number" ? data.setNo : undefined,
+        sessionId:
+          typeof data.sessionId === "string" ? data.sessionId : undefined,
+      },
     );
   }
   return data;
@@ -113,7 +141,8 @@ export function QbankSetWorkbench({
   initialMode?: WorkbenchMode;
 }) {
   const { openMobileNav } = useAppShell();
-  const { definition, courseKey, set, benchmark, totalQuestions } = initialData;
+  const { definition, courseKey, set, benchmark, totalQuestions, hasNextSet } =
+    initialData;
   const bankKey = definition.bankKey;
   const lessonId = `set-${padSetNo(set.setNo)}`;
 
@@ -142,13 +171,19 @@ export function QbankSetWorkbench({
   const [sessions, setSessions] = useState<QbankSessionRecord[]>(
     initialData.sessions,
   );
-  const [actionError, setActionError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<{
+    message: string;
+    mockSetNo?: number;
+  } | null>(null);
   const [submittingQuestionId, setSubmittingQuestionId] = useState<
     string | null
   >(null);
 
-  // 模式与单篇精练状态
-  const [mode, setMode] = useState<WorkbenchMode>(initialMode);
+  // 模式与单篇精练状态（若有进行中模考，强制锁死初始 mode="mock" 防直链绕过剧透）
+  const hasInitialActiveMock = Boolean(initialData.activeMockSession);
+  const [mode, setMode] = useState<WorkbenchMode>(
+    hasInitialActiveMock ? "mock" : initialMode,
+  );
   const [materialIdx, setMaterialIdx] = useState(0);
   const [subCursor, setSubCursor] = useState(0);
   const [locatorHighlights, setLocatorHighlights] = useState<
@@ -180,10 +215,15 @@ export function QbankSetWorkbench({
   const [mockMaterialDurations, setMockMaterialDurations] = useState<
     Record<string, number>
   >(initialData.activeMockSession?.materialDurationsSec ?? {});
+  const [mockQuestionDurationsMs, setMockQuestionDurationsMs] = useState<
+    Record<string, number>
+  >(initialData.activeMockSession?.questionDurationsMs ?? {});
   const [mockPaused, setMockPaused] = useState(false);
   const [mockScratchpadOpen, setMockScratchpadOpen] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
-  const [confirmLeaveMockOpen, setConfirmLeaveMockOpen] = useState(false);
+  const [confirmLeaveMockOpen, setConfirmLeaveMockOpen] = useState(
+    hasInitialActiveMock && initialMode === "material",
+  );
   const [abandoningMock, setAbandoningMock] = useState(false);
   const [needsRevealedRefresh, setNeedsRevealedRefresh] = useState(
     Boolean(initialData.activeMockSession),
@@ -196,10 +236,39 @@ export function QbankSetWorkbench({
   const [reviewCursor, setReviewCursor] = useState(0);
   const [mockSaveHint, setMockSaveHint] = useState<string | null>(null);
 
+  const leaveDialogCancelRef = useRef<HTMLButtonElement | null>(null);
+  const submitDialogCancelRef = useRef<HTMLButtonElement | null>(null);
+  const pauseResumeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+
+  // 最新模考状态快照 Ref：解耦秒级计时与自动保存定时器，防止 15s setInterval 每秒重建失效
+  const latestMockRef = useRef<{
+    sessionId: string | null;
+    status: QbankSessionRecord["status"] | null;
+    cursor: number;
+    answers: Record<string, string>;
+    excluded: Record<string, string[]>;
+    elapsedSec: number;
+    materialDurationsSec: Record<string, number>;
+    questionDurationsMs: Record<string, number>;
+  }>({
+    sessionId: initialData.activeMockSession?.id ?? null,
+    status: initialData.activeMockSession?.status ?? null,
+    cursor: initialData.activeMockSession?.currentIndex ?? 0,
+    answers: initialData.activeMockSession?.answers ?? {},
+    excluded: initialData.activeMockSession?.excluded ?? {},
+    elapsedSec: initialData.activeMockSession?.elapsedSec ?? 0,
+    materialDurationsSec:
+      initialData.activeMockSession?.materialDurationsSec ?? {},
+    questionDurationsMs:
+      initialData.activeMockSession?.questionDurationsMs ?? {},
+  });
+
   const currentMockEntry = flatEntries[mockCursor] ?? flatEntries[0]!;
   const currentMockMaterialNo = currentMockEntry?.material.materialNo ?? 1;
+  const currentMockQuestionId = currentMockEntry?.question.id ?? "";
 
-  // 模考每秒递增总耗时 & 当前材料耗时
+  // 模考每秒递增总耗时、当前材料耗时与当前单题毫秒耗时（打通 FSRS-6 配速降档）
   useEffect(() => {
     if (
       mode !== "mock" ||
@@ -210,66 +279,166 @@ export function QbankSetWorkbench({
       return;
     }
     const id = window.setInterval(() => {
-      setMockElapsedSec((s) => s + 1);
-      setMockMaterialDurations((prev) => {
-        const key = String(currentMockMaterialNo);
-        return { ...prev, [key]: (prev[key] ?? 0) + 1 };
-      });
+      const nextElapsed = latestMockRef.current.elapsedSec + 1;
+      const matKey = String(currentMockMaterialNo);
+      const nextMatDur = {
+        ...latestMockRef.current.materialDurationsSec,
+        [matKey]: (latestMockRef.current.materialDurationsSec[matKey] ?? 0) + 1,
+      };
+      const nextQDur = currentMockQuestionId
+        ? {
+            ...latestMockRef.current.questionDurationsMs,
+            [currentMockQuestionId]:
+              (latestMockRef.current.questionDurationsMs[
+                currentMockQuestionId
+              ] ?? 0) + 1000,
+          }
+        : latestMockRef.current.questionDurationsMs;
+      latestMockRef.current.elapsedSec = nextElapsed;
+      latestMockRef.current.materialDurationsSec = nextMatDur;
+      latestMockRef.current.questionDurationsMs = nextQDur;
+      setMockElapsedSec(nextElapsed);
+      setMockMaterialDurations(nextMatDur);
+      setMockQuestionDurationsMs(nextQDur);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [activeSession, currentMockMaterialNo, mockPaused, mockStage, mode]);
+  }, [
+    activeSession,
+    currentMockMaterialNo,
+    currentMockQuestionId,
+    mockPaused,
+    mockStage,
+    mode,
+  ]);
 
-  // 防抖自动保存断点进度
+  // 串行落盘最新断点进度（零依赖秒级 state，避免定时器每秒重置）
   const saveTimerRef = useRef<number | null>(null);
-  const persistMockProgress = useCallback(
-    (overrides?: {
-      currentIndex?: number;
-      answers?: Record<string, string>;
-      excluded?: Record<string, string[]>;
-      elapsedSec?: number;
-      materialDurationsSec?: Record<string, number>;
-    }) => {
-      if (!activeSession || activeSession.status !== "in_progress") return;
+  const saveSeqRef = useRef(0);
+  const flushMockProgressNow = useCallback(
+    (options?: { keepalive?: boolean }) => {
+      const snap = latestMockRef.current;
+      if (!snap.sessionId || snap.status !== "in_progress") return;
       if (saveTimerRef.current !== null) {
         window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
       }
-      saveTimerRef.current = window.setTimeout(() => {
-        void postQbank({
+      const seq = ++saveSeqRef.current;
+      void postQbank(
+        {
           action: "save-session",
-          sessionId: activeSession.id,
-          currentIndex: overrides?.currentIndex ?? mockCursor,
-          answers: overrides?.answers ?? mockAnswers,
-          excluded: overrides?.excluded ?? mockExcluded,
-          elapsedSec: overrides?.elapsedSec ?? mockElapsedSec,
-          materialDurationsSec:
-            overrides?.materialDurationsSec ?? mockMaterialDurations,
-        })
-          .then(() => {
+          sessionId: snap.sessionId,
+          currentIndex: snap.cursor,
+          answers: snap.answers,
+          excluded: snap.excluded,
+          elapsedSec: snap.elapsedSec,
+          materialDurationsSec: snap.materialDurationsSec,
+          questionDurationsMs: snap.questionDurationsMs,
+        },
+        options,
+      )
+        .then(() => {
+          if (seq === saveSeqRef.current) {
             setMockSaveHint("已自动保存");
-          })
-          .catch(() => {
+          }
+        })
+        .catch(() => {
+          if (seq === saveSeqRef.current) {
             setMockSaveHint("保存失败，稍后重试");
-          });
-      }, 450);
+          }
+        });
     },
-    [
-      activeSession,
-      mockAnswers,
-      mockCursor,
-      mockElapsedSec,
-      mockExcluded,
-      mockMaterialDurations,
-    ],
+    [],
   );
 
-  // 每 15 秒定期落盘耗时断点
+  const scheduleMockSave = useCallback(() => {
+    const snap = latestMockRef.current;
+    if (!snap.sessionId || snap.status !== "in_progress") return;
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+    }
+    saveTimerRef.current = window.setTimeout(() => {
+      saveTimerRef.current = null;
+      flushMockProgressNow();
+    }, 150);
+  }, [flushMockProgressNow]);
+
+  const activeSessionId = activeSession?.id ?? null;
+
+  // 每 15 秒定期落盘耗时断点 + 页面隐藏/刷新时 keepalive 立即冲刷
   useEffect(() => {
-    if (mode !== "mock" || mockStage !== "running" || !activeSession) return;
+    if (mode !== "mock" || mockStage !== "running" || !activeSessionId) return;
     const id = window.setInterval(() => {
-      persistMockProgress();
+      flushMockProgressNow();
     }, 15_000);
-    return () => window.clearInterval(id);
-  }, [activeSession, mockStage, mode, persistMockProgress]);
+    const handleVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        flushMockProgressNow({ keepalive: true });
+      }
+    };
+    const handlePageHide = () => {
+      flushMockProgressNow({ keepalive: true });
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("pagehide", handlePageHide);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("pagehide", handlePageHide);
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+    };
+  }, [activeSessionId, flushMockProgressNow, mockStage, mode]);
+
+  // 弹窗与暂停遮罩统一键盘 Esc 关闭与焦点管理
+  useEffect(() => {
+    const openDialog = confirmSubmitOpen
+      ? "submit"
+      : confirmLeaveMockOpen
+        ? "leave"
+        : mode === "mock" && mockStage === "running" && mockPaused
+          ? "pause"
+          : null;
+    if (!openDialog) return;
+
+    prevFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const focusTarget =
+      openDialog === "submit"
+        ? submitDialogCancelRef.current
+        : openDialog === "leave"
+          ? leaveDialogCancelRef.current
+          : pauseResumeBtnRef.current;
+    focusTarget?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (openDialog === "submit" && !submittingMock) {
+        setConfirmSubmitOpen(false);
+      } else if (openDialog === "leave" && !abandoningMock) {
+        setConfirmLeaveMockOpen(false);
+      } else if (openDialog === "pause") {
+        setMockPaused(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      prevFocusRef.current?.focus();
+    };
+  }, [
+    abandoningMock,
+    confirmLeaveMockOpen,
+    confirmSubmitOpen,
+    mockPaused,
+    mockStage,
+    mode,
+    submittingMock,
+  ]);
 
   const handleStartMock = async (forceNew: boolean) => {
     setActionError(null);
@@ -283,12 +452,23 @@ export function QbankSetWorkbench({
         forceNew,
       });
       const sess = res.session as QbankSessionRecord;
+      latestMockRef.current = {
+        sessionId: sess.id,
+        status: sess.status,
+        cursor: sess.currentIndex,
+        answers: sess.answers,
+        excluded: sess.excluded,
+        elapsedSec: sess.elapsedSec,
+        materialDurationsSec: sess.materialDurationsSec,
+        questionDurationsMs: sess.questionDurationsMs,
+      };
       setActiveSession(sess);
       setMockCursor(sess.currentIndex);
       setMockAnswers(sess.answers);
       setMockExcluded(sess.excluded);
       setMockElapsedSec(sess.elapsedSec);
       setMockMaterialDurations(sess.materialDurationsSec);
+      setMockQuestionDurationsMs(sess.questionDurationsMs);
       setMockPaused(false);
       setMockStage("running");
       setMode("mock");
@@ -303,9 +483,9 @@ export function QbankSetWorkbench({
         ...prev.filter((item) => item.id !== sess.id),
       ]);
     } catch (error) {
-      setActionError(
-        error instanceof Error ? error.message : "启动模考会话失败",
-      );
+      setActionError({
+        message: error instanceof Error ? error.message : "启动模考会话失败",
+      });
     }
   };
 
@@ -316,15 +496,18 @@ export function QbankSetWorkbench({
     try {
       if (saveTimerRef.current !== null) {
         window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
       }
+      const snap = latestMockRef.current;
       const res = await postQbank({
         action: "submit-mock-session",
         sessionId: activeSession.id,
         bankKey,
         setNo: set.setNo,
-        answers: mockAnswers,
-        elapsedSec: mockElapsedSec,
-        materialDurationsSec: mockMaterialDurations,
+        answers: snap.answers,
+        elapsedSec: snap.elapsedSec,
+        materialDurationsSec: snap.materialDurationsSec,
+        questionDurationsMs: snap.questionDurationsMs,
       });
       const completed = res.session as QbankSessionRecord;
       const revealed = res.revealedByQuestionId as Record<
@@ -332,6 +515,7 @@ export function QbankSetWorkbench({
         QbankRevealedQuestion
       >;
       const nextSnap = res.snapshot as CourseLearningSnapshot;
+      latestMockRef.current.status = completed.status;
       setRevealedMap(revealed);
       setNeedsRevealedRefresh(false);
       setSnapshot(nextSnap);
@@ -344,7 +528,9 @@ export function QbankSetWorkbench({
         ...prev.filter((s) => s.id !== completed.id),
       ]);
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : "交卷失败");
+      setActionError({
+        message: error instanceof Error ? error.message : "交卷失败",
+      });
     } finally {
       setSubmittingMock(false);
     }
@@ -408,6 +594,7 @@ export function QbankSetWorkbench({
         sessionId: activeSession.id,
       });
       const abandoned = res.session as QbankSessionRecord;
+      latestMockRef.current.status = abandoned.status;
       setSessions((prev) => [
         abandoned,
         ...prev.filter((item) => item.id !== abandoned.id),
@@ -418,9 +605,9 @@ export function QbankSetWorkbench({
       await refreshMaterialRevealed();
       setMode("material");
     } catch (error) {
-      setActionError(
-        error instanceof Error ? error.message : "放弃模考会话失败",
-      );
+      setActionError({
+        message: error instanceof Error ? error.message : "放弃模考会话失败",
+      });
     } finally {
       setAbandoningMock(false);
     }
@@ -451,12 +638,21 @@ export function QbankSetWorkbench({
           }));
         }
       } catch (error) {
-        setActionError(error instanceof Error ? error.message : "提交判定失败");
+        if (error instanceof QbankApiError && error.status === 409) {
+          setActionError({
+            message: error.message,
+            mockSetNo: error.setNo ?? set.setNo,
+          });
+        } else {
+          setActionError({
+            message: error instanceof Error ? error.message : "提交判定失败",
+          });
+        }
       } finally {
         setSubmittingQuestionId(null);
       }
     },
-    [bankKey],
+    [bankKey, set.setNo],
   );
 
   // 构建适配器操作（收藏、笔记、错因、草稿、重做）均路由到 /api/qbank
@@ -833,9 +1029,18 @@ export function QbankSetWorkbench({
         {actionError ? (
           <div
             role="alert"
-            className="riso-sheet border-negative/60 bg-negative-soft px-4 py-2.5 text-xs font-medium text-negative"
+            className="riso-sheet flex flex-wrap items-center justify-between gap-2 border-negative/60 bg-negative-soft px-4 py-2.5 text-xs font-medium text-negative"
           >
-            {actionError}
+            <span>{actionError.message}</span>
+            {actionError.mockSetNo ? (
+              <Link
+                href={`/qbank/${bankKey}/set/${actionError.mockSetNo}?mode=mock`}
+                className="riso-pill tap-control inline-flex min-h-8 items-center gap-1 bg-riso-butter px-3 py-1 text-2xs font-bold text-riso-ink"
+              >
+                返回第 {padSetNo(actionError.mockSetNo)} 套继续模考
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+            ) : null}
           </div>
         ) : null}
 
@@ -942,6 +1147,21 @@ export function QbankSetWorkbench({
                 );
               }}
             />
+
+            {materialIdx === set.materials.length - 1 && hasNextSet ? (
+              <div className="riso-sheet flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <span className="text-xs text-muted">
+                  已是本套最后一篇材料（{currentMaterial.title}），完成本篇后可继续下一套：
+                </span>
+                <Link
+                  href={`/qbank/${bankKey}/set/${set.setNo + 1}?mode=material`}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink"
+                >
+                  进入第 {padSetNo(set.setNo + 1)} 套单篇精练
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </Link>
+              </div>
+            ) : null}
           </div>
         ) : null}
 
@@ -1067,11 +1287,12 @@ export function QbankSetWorkbench({
                               setReportSession(payload.session);
                               setMockStage("report");
                             } catch (error) {
-                              setActionError(
-                                error instanceof Error
-                                  ? error.message
-                                  : "加载历史战报失败",
-                              );
+                              setActionError({
+                                message:
+                                  error instanceof Error
+                                    ? error.message
+                                    : "加载历史战报失败",
+                              });
                             }
                           }}
                           className="tap-compact rounded-full border border-line-sheet bg-surface px-3 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
@@ -1087,192 +1308,285 @@ export function QbankSetWorkbench({
           </section>
         ) : null}
 
-        {/* ── 模式 B2：整套模考答题中（零剧透双栏 + 20 题答题卡） ── */}
+        {/* ── 模式 B2：整套模考答题中（零剧透双栏 + 20 题答题卡 + 暂停遮罩） ── */}
         {mode === "mock" && mockStage === "running" && activeSession ? (
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-            <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
-              <section className="riso-sheet relative space-y-3 p-4">
-                <LazyQuestionScratchpad
-                  questionId={`mat:${currentMockEntry.material.id}`}
-                  courseKey={courseKey}
-                  editing={mockScratchpadOpen}
-                  onExit={() => setMockScratchpadOpen(false)}
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
-                      {currentMockEntry.material.title}
-                    </span>
-                    <span className="font-mono text-2xs num text-muted">
-                      本篇用时{" "}
-                      {formatClockSec(
-                        mockMaterialDurations[String(currentMockMaterialNo)] ?? 0,
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    {mockSaveHint ? (
-                      <span className="text-2xs text-subtle">{mockSaveHint}</span>
-                    ) : null}
-                    <LazyQuestionScratchpadButton
-                      questionId={`mat:${currentMockEntry.material.id}`}
-                      courseKey={courseKey}
-                      editing={mockScratchpadOpen}
-                      onToggle={() => setMockScratchpadOpen((v) => !v)}
-                    />
-                  </div>
+          mockPaused ? (
+            <section
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="mock-pause-title"
+              data-testid="mock-pause-curtain"
+              className="mx-auto max-w-lg py-10"
+            >
+              <div className="riso-card-active space-y-4 p-8 text-center">
+                <div className="mx-auto inline-flex size-12 items-center justify-center rounded-full border-2 border-line-strong bg-riso-butter text-riso-ink">
+                  <Pause className="size-5" aria-hidden />
                 </div>
-
-                <QbankMaterialBlocks
-                  bankKey={bankKey}
-                  blocks={currentMockEntry.material.blocks}
-                  highlightEnabled={false}
-                />
-              </section>
-            </aside>
-
-            <div className="min-w-0 space-y-3 lg:col-span-7">
-              {/* 4 篇 × 5 题答题卡 */}
-              <div className="riso-sheet space-y-2 p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
-                  <span className="font-medium text-ink">
-                    答题卡（已答{" "}
-                    <span className="font-mono font-bold num">
-                      {mockAnsweredCount}/{totalQuestions}
-                    </span>
-                    ）
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmSubmitOpen(true)}
-                    className="font-semibold text-accent hover:underline"
-                  >
-                    统一交卷出战报
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {set.materials.map((mat) => (
-                    <div
-                      key={mat.id}
-                      className="flex items-center gap-1 rounded-control border border-line bg-surface-2/50 p-1.5"
-                    >
-                      {mat.questions.map((q) => {
-                        const globalIdx = flatEntries.findIndex(
-                          (e) => e.question.id === q.id,
-                        );
-                        const isCur = globalIdx === mockCursor;
-                        const answered = Boolean(
-                          mockAnswers[q.id] && mockAnswers[q.id] !== "__GIVE_UP__",
-                        );
-                        return (
-                          <button
-                            key={q.id}
-                            type="button"
-                            onClick={() => {
-                              setMockCursor(globalIdx);
-                              persistMockProgress({ currentIndex: globalIdx });
-                            }}
-                            aria-label={`跳至第 ${q.questionNo} 题`}
-                            aria-current={isCur ? "step" : undefined}
-                            className={cn(
-                              "tap-compact flex h-7 flex-1 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
-                              isCur
-                                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                                : answered
-                                  ? "border-mark/50 bg-mark text-mark-ink"
-                                  : "border-line bg-surface text-muted hover:text-ink",
-                            )}
-                          >
-                            {q.questionNo}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 当前模考题目（严格延迟判分态） */}
-              <PracticeQuestionView
-                key={`mock-${currentMockEntry.question.id}`}
-                question={qbankQuestionToIR(currentMockEntry.question, undefined, {
-                  hideAnswer: true,
-                })}
-                indexLabel={`第 ${currentMockEntry.question.questionNo} / ${totalQuestions} 题`}
-                courseKey={courseKey}
-                showScratchpad={false}
-                hideSharedMaterial={true}
-                globalShortcuts
-                hideSourceBeforeSubmit
-                sessionAdapter={makeAdapter(currentMockEntry.question.id, null, null)}
-                deferredSelection={{
-                  selectedChoice: mockAnswers[currentMockEntry.question.id] ?? null,
-                  excludedKeys: mockExcluded[currentMockEntry.question.id] ?? [],
-                  onSelectChoice: (choice) => {
-                    const next = { ...mockAnswers };
-                    if (choice === null) delete next[currentMockEntry.question.id];
-                    else next[currentMockEntry.question.id] = choice;
-                    setMockAnswers(next);
-                    persistMockProgress({ answers: next });
-                  },
-                  onToggleExclude: (key) => {
-                    const cur = new Set(
-                      mockExcluded[currentMockEntry.question.id] ?? [],
-                    );
-                    if (cur.has(key)) cur.delete(key);
-                    else if (currentMockEntry.question.options.length - cur.size > 1) {
-                      cur.add(key);
-                    }
-                    const nextEx = {
-                      ...mockExcluded,
-                      [currentMockEntry.question.id]: [...cur],
-                    };
-                    setMockExcluded(nextEx);
-                    persistMockProgress({ excluded: nextEx });
-                  },
-                }}
-              />
-
-              <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  disabled={mockCursor <= 0}
-                  onClick={() => {
-                    const nextIdx = Math.max(0, mockCursor - 1);
-                    setMockCursor(nextIdx);
-                    persistMockProgress({ currentIndex: nextIdx });
-                  }}
-                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
+                <h2
+                  id="mock-pause-title"
+                  className="font-display text-xl font-bold text-ink"
                 >
-                  <ArrowLeft className="size-3.5" aria-hidden />
-                  上一题
-                </button>
-                {mockCursor >= totalQuestions - 1 ? (
+                  模考计时已暂停
+                </h2>
+                <p className="text-xs leading-6 text-muted">
+                  为还原考场计时真实性，暂停期间已隐藏材料与题目内容。累计已答{" "}
+                  <span className="font-mono font-bold num text-ink">
+                    {mockAnsweredCount}/{totalQuestions}
+                  </span>{" "}
+                  题，已用时{" "}
+                  <span className="font-mono font-bold num text-ink">
+                    {formatClockSec(mockElapsedSec)}
+                  </span>
+                  。
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-1">
                   <button
+                    ref={pauseResumeBtnRef}
                     type="button"
-                    onClick={() => setConfirmSubmitOpen(true)}
-                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-5 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+                    onClick={() => setMockPaused(false)}
+                    className="riso-pill tap-control inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2 text-sm font-bold text-accent-ink hover:bg-accent-strong"
                   >
-                    <Send className="size-3.5" aria-hidden />
-                    交卷查看战报
+                    <Play className="size-4" aria-hidden />
+                    继续模考（Esc）
                   </button>
-                ) : (
                   <button
                     type="button"
                     onClick={() => {
-                      const nextIdx = Math.min(totalQuestions - 1, mockCursor + 1);
-                      setMockCursor(nextIdx);
-                      persistMockProgress({ currentIndex: nextIdx });
+                      setMockPaused(false);
+                      setConfirmSubmitOpen(true);
                     }}
-                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+                    className="riso-pill tap-control inline-flex min-h-11 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2"
                   >
-                    下一题
-                    <ArrowRight className="size-3.5" aria-hidden />
+                    <Send className="size-3.5" aria-hidden />
+                    直接交卷
                   </button>
-                )}
+                </div>
+              </div>
+            </section>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+              <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
+                <section className="riso-sheet relative space-y-3 p-4">
+                  <LazyQuestionScratchpad
+                    questionId={`mat:${currentMockEntry.material.id}`}
+                    courseKey={courseKey}
+                    editing={mockScratchpadOpen}
+                    onExit={() => setMockScratchpadOpen(false)}
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
+                        {currentMockEntry.material.title}
+                      </span>
+                      <span className="font-mono text-2xs num text-muted">
+                        本篇用时{" "}
+                        {formatClockSec(
+                          mockMaterialDurations[String(currentMockMaterialNo)] ??
+                            0,
+                        )}
+                      </span>
+                      <span className="font-mono text-2xs num text-subtle">
+                        本题{" "}
+                        {Math.round(
+                          (mockQuestionDurationsMs[currentMockQuestionId] ??
+                            0) / 1000,
+                        )}
+                        s
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {mockSaveHint ? (
+                        <span className="text-2xs text-subtle">
+                          {mockSaveHint}
+                        </span>
+                      ) : null}
+                      <LazyQuestionScratchpadButton
+                        questionId={`mat:${currentMockEntry.material.id}`}
+                        courseKey={courseKey}
+                        editing={mockScratchpadOpen}
+                        onToggle={() => setMockScratchpadOpen((v) => !v)}
+                      />
+                    </div>
+                  </div>
+
+                  <QbankMaterialBlocks
+                    bankKey={bankKey}
+                    blocks={currentMockEntry.material.blocks}
+                    highlightEnabled={false}
+                  />
+                </section>
+              </aside>
+
+              <div className="min-w-0 space-y-3 lg:col-span-7">
+                {/* 4 篇 × 5 题答题卡 */}
+                <div className="riso-sheet space-y-2 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
+                    <span className="font-medium text-ink">
+                      答题卡（已答{" "}
+                      <span className="font-mono font-bold num">
+                        {mockAnsweredCount}/{totalQuestions}
+                      </span>
+                      ）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmSubmitOpen(true)}
+                      className="font-semibold text-accent hover:underline"
+                    >
+                      统一交卷出战报
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {set.materials.map((mat) => (
+                      <div
+                        key={mat.id}
+                        className="flex items-center gap-1 rounded-control border border-line bg-surface-2/50 p-1.5"
+                      >
+                        {mat.questions.map((q) => {
+                          const globalIdx = flatEntries.findIndex(
+                            (e) => e.question.id === q.id,
+                          );
+                          const isCur = globalIdx === mockCursor;
+                          const answered = Boolean(
+                            mockAnswers[q.id] &&
+                              mockAnswers[q.id] !== "__GIVE_UP__",
+                          );
+                          return (
+                            <button
+                              key={q.id}
+                              type="button"
+                              onClick={() => {
+                                latestMockRef.current.cursor = globalIdx;
+                                setMockCursor(globalIdx);
+                                scheduleMockSave();
+                              }}
+                              aria-label={`跳至第 ${q.questionNo} 题`}
+                              aria-current={isCur ? "step" : undefined}
+                              className={cn(
+                                "tap-compact flex h-7 flex-1 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
+                                isCur
+                                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                                  : answered
+                                    ? "border-mark/50 bg-mark text-mark-ink"
+                                    : "border-line bg-surface text-muted hover:text-ink",
+                              )}
+                            >
+                              {q.questionNo}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 当前模考题目（严格延迟判分态） */}
+                <PracticeQuestionView
+                  key={`mock-${currentMockEntry.question.id}`}
+                  question={qbankQuestionToIR(
+                    currentMockEntry.question,
+                    undefined,
+                    {
+                      hideAnswer: true,
+                    },
+                  )}
+                  indexLabel={`第 ${currentMockEntry.question.questionNo} / ${totalQuestions} 题`}
+                  courseKey={courseKey}
+                  showScratchpad={false}
+                  hideSharedMaterial={true}
+                  globalShortcuts
+                  hideSourceBeforeSubmit
+                  sessionAdapter={makeAdapter(
+                    currentMockEntry.question.id,
+                    null,
+                    null,
+                  )}
+                  deferredSelection={{
+                    selectedChoice:
+                      mockAnswers[currentMockEntry.question.id] ?? null,
+                    excludedKeys:
+                      mockExcluded[currentMockEntry.question.id] ?? [],
+                    onSelectChoice: (choice) => {
+                      const next = { ...latestMockRef.current.answers };
+                      if (choice === null) {
+                        delete next[currentMockEntry.question.id];
+                      } else {
+                        next[currentMockEntry.question.id] = choice;
+                      }
+                      latestMockRef.current.answers = next;
+                      setMockAnswers(next);
+                      scheduleMockSave();
+                    },
+                    onToggleExclude: (key) => {
+                      const cur = new Set(
+                        latestMockRef.current.excluded[
+                          currentMockEntry.question.id
+                        ] ?? [],
+                      );
+                      if (cur.has(key)) cur.delete(key);
+                      else if (
+                        currentMockEntry.question.options.length - cur.size >
+                        1
+                      ) {
+                        cur.add(key);
+                      }
+                      const nextEx = {
+                        ...latestMockRef.current.excluded,
+                        [currentMockEntry.question.id]: [...cur],
+                      };
+                      latestMockRef.current.excluded = nextEx;
+                      setMockExcluded(nextEx);
+                      scheduleMockSave();
+                    },
+                  }}
+                />
+
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    disabled={mockCursor <= 0}
+                    onClick={() => {
+                      const nextIdx = Math.max(0, mockCursor - 1);
+                      latestMockRef.current.cursor = nextIdx;
+                      setMockCursor(nextIdx);
+                      scheduleMockSave();
+                    }}
+                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
+                  >
+                    <ArrowLeft className="size-3.5" aria-hidden />
+                    上一题
+                  </button>
+                  {mockCursor >= totalQuestions - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmSubmitOpen(true)}
+                      className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-5 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+                    >
+                      <Send className="size-3.5" aria-hidden />
+                      交卷查看战报
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextIdx = Math.min(
+                          totalQuestions - 1,
+                          mockCursor + 1,
+                        );
+                        latestMockRef.current.cursor = nextIdx;
+                        setMockCursor(nextIdx);
+                        scheduleMockSave();
+                      }}
+                      className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+                    >
+                      下一题
+                      <ArrowRight className="size-3.5" aria-hidden />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )
         ) : null}
 
         {/* ── 模式 B3：模考战报视图 ───────────────────────────── */}
@@ -1382,6 +1696,15 @@ export function QbankSetWorkbench({
                     <RotateCcw className="size-3.5" aria-hidden />
                     再刷一套模考
                   </button>
+                  {hasNextSet ? (
+                    <Link
+                      href={`/qbank/${bankKey}/set/${set.setNo + 1}?mode=mock`}
+                      className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink"
+                    >
+                      进入第 {padSetNo(set.setNo + 1)} 套模考
+                      <ArrowRight className="size-3.5" aria-hidden />
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -1497,14 +1820,33 @@ export function QbankSetWorkbench({
                 const rev = revealedMap[cur.question.id];
                 const picked = reportSession.answers[cur.question.id] ?? "__GIVE_UP__";
                 const isOk = Boolean(rev && picked === rev.answer);
+                const curDurationMs =
+                  reportSession.questionDurationsMs?.[cur.question.id] ?? null;
+                const curDurationSec =
+                  curDurationMs !== null ? Math.round(curDurationMs / 1000) : null;
                 const adapter = makeAdapter(cur.question.id, picked, isOk);
                 return (
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
                     <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
                       <section className="riso-sheet space-y-3 p-4">
-                        <p className="text-xs font-bold text-ink">
-                          {cur.material.title}
-                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-xs font-bold text-ink">
+                            {cur.material.title}
+                          </p>
+                          {curDurationSec !== null ? (
+                            <span
+                              className={cn(
+                                "rounded-full border px-2 py-0.5 font-mono text-2xs num",
+                                curDurationSec > 75
+                                  ? "border-negative/40 bg-negative-soft font-semibold text-negative"
+                                  : "border-line bg-surface-2 text-muted",
+                              )}
+                            >
+                              本题用时 {curDurationSec}s
+                              {curDurationSec > 75 ? " · 超 75s 预算" : ""}
+                            </span>
+                          ) : null}
+                        </div>
                         <QbankMaterialBlocks
                           bankKey={bankKey}
                           blocks={cur.material.blocks}
@@ -1514,22 +1856,64 @@ export function QbankSetWorkbench({
                       </section>
                     </aside>
                     <div className="min-w-0 space-y-3 lg:col-span-7">
-                      <div className="flex flex-wrap gap-1.5">
-                        {reviewEntries.map((e, i) => (
-                          <button
-                            key={e.question.id}
-                            type="button"
-                            onClick={() => setReviewCursor(i)}
-                            className={cn(
-                              "tap-compact inline-flex min-h-8 items-center rounded-[4px] border px-2 font-mono text-2xs num",
-                              i === reviewCursor
-                                ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                                : "border-line bg-surface text-muted hover:text-ink",
-                            )}
-                          >
-                            {e.question.questionNo}
-                          </button>
-                        ))}
+                      <div className="riso-sheet space-y-2 p-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
+                          <span className="font-medium text-ink">复盘答题卡</span>
+                          <span className="flex items-center gap-2.5">
+                            <span className="inline-flex items-center gap-1">
+                              <span className="size-2.5 rounded-[2px] border border-positive/50 bg-positive-soft" />
+                              答对
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <span className="size-2.5 rounded-[2px] border border-negative/50 bg-negative-soft" />
+                              答错
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <span className="size-2.5 rounded-[2px] border border-dashed border-line bg-surface-2" />
+                              未答
+                            </span>
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+                          {reviewEntries.map((e, i) => {
+                            const eRev = revealedMap[e.question.id];
+                            const ePicked = reportSession.answers[e.question.id];
+                            const eResult =
+                              !ePicked || ePicked === "__GIVE_UP__"
+                                ? "unanswered"
+                                : eRev && ePicked === eRev.answer
+                                  ? "correct"
+                                  : "wrong";
+                            const resultLabel =
+                              eResult === "correct"
+                                ? "答对"
+                                : eResult === "wrong"
+                                  ? "答错"
+                                  : "未答";
+                            return (
+                              <button
+                                key={e.question.id}
+                                type="button"
+                                data-result={eResult}
+                                aria-label={`第 ${e.question.questionNo} 题（${resultLabel}）`}
+                                aria-current={i === reviewCursor ? "step" : undefined}
+                                onClick={() => setReviewCursor(i)}
+                                className={cn(
+                                  "tap-compact inline-flex min-h-8 items-center justify-center rounded-[4px] border px-2 font-mono text-2xs font-medium num transition-colors",
+                                  eResult === "correct"
+                                    ? "border-positive/50 bg-positive-soft text-positive"
+                                    : eResult === "wrong"
+                                      ? "border-negative/50 bg-negative-soft text-negative"
+                                      : "border-dashed border-line bg-surface-2 text-subtle",
+                                  i === reviewCursor &&
+                                    "ring-2 ring-line-strong ring-offset-1 ring-offset-canvas font-bold",
+                                )}
+                              >
+                                {e.question.questionNo}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
                       <PracticeQuestionView
                         key={`rev-${cur.question.id}`}
@@ -1556,6 +1940,30 @@ export function QbankSetWorkbench({
                           ) : null
                         }
                       />
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          disabled={reviewCursor <= 0}
+                          onClick={() => setReviewCursor((c) => Math.max(0, c - 1))}
+                          className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
+                        >
+                          <ArrowLeft className="size-3.5" aria-hidden />
+                          上一题
+                        </button>
+                        <button
+                          type="button"
+                          disabled={reviewCursor >= reviewEntries.length - 1}
+                          onClick={() =>
+                            setReviewCursor((c) =>
+                              Math.min(reviewEntries.length - 1, c + 1),
+                            )
+                          }
+                          className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink disabled:opacity-40"
+                        >
+                          下一题
+                          <ArrowRight className="size-3.5" aria-hidden />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
@@ -1589,6 +1997,7 @@ export function QbankSetWorkbench({
               </p>
               <div className="flex flex-wrap justify-end gap-2">
                 <button
+                  ref={leaveDialogCancelRef}
                   type="button"
                   onClick={() => setConfirmLeaveMockOpen(false)}
                   className="riso-pill tap-control min-h-10 bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2"
@@ -1655,6 +2064,7 @@ export function QbankSetWorkbench({
               </p>
               <div className="flex justify-end gap-2">
                 <button
+                  ref={submitDialogCancelRef}
                   type="button"
                   onClick={() => setConfirmSubmitOpen(false)}
                   className="riso-pill tap-control min-h-10 bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2"

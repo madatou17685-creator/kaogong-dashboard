@@ -7,11 +7,13 @@
 import {
   emptyCourseLearningSnapshot,
   emptyQbankBankStats,
+  getActiveQbankSession,
   getCourseLearningSnapshot,
   getQbankBankStats,
   getQbankSessionById,
   listQbankSessions,
   type CourseLearningSnapshot,
+  type LearningQuestionState,
   type QbankBankStats,
   type QbankSessionRecord,
 } from "@kg/db";
@@ -19,6 +21,7 @@ import {
   QBANK_PITFALL_ACCURACY_THRESHOLD,
   QBANK_SUBJECTS,
   extractRevealedQuestion,
+  findQbankQuestion,
   listQbankDefinitions,
   loadAllReadyQbankSets,
   loadQbankManifest,
@@ -71,6 +74,8 @@ export interface QbankSetPageData {
   benchmark: QbankSetData["benchmark"];
   /** 整套参考题数 */
   totalQuestions: number;
+  /** 是否存在下一套可练习套卷（用于战报与末篇「进入下一套」入口） */
+  hasNextSet: boolean;
 }
 
 export type QbankDrillMode = "category" | "pitfall" | "review";
@@ -232,6 +237,7 @@ export function loadQbankSetPageData(
     (sum, m) => sum + m.questions.length,
     0,
   );
+  const hasNextSet = loadQbankSet(bankKey, setNo + 1) !== null;
 
   return {
     definition,
@@ -243,6 +249,86 @@ export function loadQbankSetPageData(
     revealedByQuestionId,
     benchmark: fullSet.benchmark,
     totalQuestions,
+    hasNextSet,
+  };
+}
+
+export type QbankAttemptedRevealResult =
+  | {
+      status: "ok";
+      revealed: QbankRevealedQuestion;
+      questionState: LearningQuestionState;
+      noteText: string;
+    }
+  | {
+      status: "mock_in_progress";
+      setNo: number;
+      sessionId: string;
+    }
+  | { status: "not_found" }
+  | { status: "not_attempted" };
+
+/**
+ * 只读查看「已作答过题目」的历史解析与笔记（绝不写入新的 question_attempts）：
+ * - 若该题所属套卷正有进行中的整套模考，拒绝泄露（防剧透）；
+ * - 若该题在 DB 中尚无历史作答记录，拒绝泄露。
+ */
+export function loadQbankAttemptedQuestionReveal(
+  bankKey: string,
+  questionId: string,
+): QbankAttemptedRevealResult {
+  const found = findQbankQuestion(bankKey, questionId);
+  if (!found) return { status: "not_found" };
+
+  type RevealReadState =
+    | { kind: "mock_in_progress"; setNo: number; sessionId: string }
+    | { kind: "ready"; qState: LearningQuestionState | null; noteText: string };
+
+  const courseKey = qbankCourseKey(bankKey);
+  const stateResult = withLearningReader<RevealReadState>(
+    (db) => {
+      const activeMock = getActiveQbankSession(db, {
+        bankKey,
+        setNo: found.set.setNo,
+        mode: "mock",
+      });
+      if (activeMock) {
+        return {
+          kind: "mock_in_progress",
+          setNo: found.set.setNo,
+          sessionId: activeMock.id,
+        };
+      }
+      const snapshot = getCourseLearningSnapshot(db, courseKey);
+      const qState = snapshot.questions[questionId] ?? null;
+      const noteText = snapshot.notes[questionId]?.noteText ?? "";
+      return { kind: "ready", qState, noteText };
+    },
+    { kind: "ready", qState: null, noteText: "" },
+  );
+
+  if (stateResult.kind === "mock_in_progress") {
+    return {
+      status: "mock_in_progress",
+      setNo: stateResult.setNo,
+      sessionId: stateResult.sessionId,
+    };
+  }
+
+  const qState = stateResult.qState;
+  const hasHistory =
+    qState !== null &&
+    (qState.attemptCount > 0 ||
+      (qState.currentChoice !== null && qState.currentChoice !== undefined));
+  if (!hasHistory || !qState) {
+    return { status: "not_attempted" };
+  }
+
+  return {
+    status: "ok",
+    revealed: extractRevealedQuestion(found.question, found.material),
+    questionState: qState,
+    noteText: stateResult.noteText,
   };
 }
 
@@ -371,15 +457,14 @@ export function loadQbankDrillPageData(
     );
   });
 
-  // 严格防剧透：专项刷题初始不泄露任何未提交答案
+  // 严格防剧透：专项刷题初始不泄露未提交答案；
+  // 复习域（到期复习 / 错题本 / 收藏）默认统一以盲测重做态进入，避免进门剧透答案与笔记；
+  // 若需只读回看历史解析/笔记，由前端显式调用 GET /api/qbank?mode=reveal-attempted 获取。
   const items: QbankDrillItem[] = filtered.map(({ set, material, question }) => {
     const st = snapshot.questions[question.id];
     const hasSubmitted =
       st?.currentChoice !== null && st?.currentChoice !== undefined;
-    // 在「到期复习」Tab 中即使过去提交过也先隐藏，避免提前剧透；其余仅已作答才揭晓
-    const shouldReveal = options.mode === "review" && reviewTab === "due"
-      ? false
-      : hasSubmitted;
+    const shouldReveal = options.mode === "review" ? false : hasSubmitted;
     const publicMat = stripMaterialSpoilers(material);
     return {
       question: stripQuestionSpoilers(question),

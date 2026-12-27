@@ -2,6 +2,7 @@ import {
   LEARNING_ERROR_TAGS,
   abandonQbankSession,
   createQbankSession,
+  getActiveQbankSession,
   getCourseLearningSnapshot,
   getCourseSpeedBudgetSec,
   getQbankSessionById,
@@ -312,7 +313,19 @@ export function handleQbankAction(
       const { examDate, preset } = readActiveExamContextSafe();
       const speedBudgetSec = getCourseSpeedBudgetSec(courseKey, preset);
 
-      const { schedule, snapshot } = withLearningWriter((db) => {
+      const writeOutcome = withLearningWriter((db) => {
+        const activeMock = getActiveQbankSession(db, {
+          bankKey,
+          setNo: found.set.setNo,
+          mode: "mock",
+        });
+        if (activeMock) {
+          return {
+            blocked: true as const,
+            setNo: found.set.setNo,
+            sessionId: activeMock.id,
+          };
+        }
         const sched = recordQuestionAttempt(db, {
           courseKey,
           questionId,
@@ -326,19 +339,33 @@ export function handleQbankAction(
           speedBudgetSec,
         });
         return {
+          blocked: false as const,
           schedule: sched,
           snapshot: getCourseLearningSnapshot(db, courseKey),
         };
       });
+
+      if (writeOutcome.blocked) {
+        return Response.json(
+          {
+            ok: false,
+            code: "MOCK_IN_PROGRESS",
+            setNo: writeOutcome.setNo,
+            sessionId: writeOutcome.sessionId,
+            error: `第 ${padSetNo(writeOutcome.setNo)} 套整套模考正在进行中，为防剧透请先交卷或放弃当前模考后再单题判分。`,
+          },
+          { status: 409, headers: NO_STORE },
+        );
+      }
 
       return Response.json(
         {
           ok: true,
           choice,
           correct,
-          schedule,
+          schedule: writeOutcome.schedule,
           revealed: extractRevealedQuestion(found.question, found.material),
-          questionState: snapshot.questions[questionId] ?? null,
+          questionState: writeOutcome.snapshot.questions[questionId] ?? null,
         },
         { headers: NO_STORE },
       );
