@@ -144,6 +144,38 @@ const DynamicZlxFractionCardsLab = dynamic(
   },
 );
 
+const DynamicZlxSplitBaoziLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-split-baozi-lab").then(
+      (mod) => mod.ZiliaofenxiSplitBaoziLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <LabSkeleton
+        minHeightClass="min-h-[600px]"
+        label="正在加载拆分法「切大块 + 买包子」分步沙盒…"
+      />
+    ),
+  },
+);
+
+const DynamicZlxRatioScaleLab = dynamic(
+  () =>
+    import("@/components/tutorial/blocks/ziliaofenxi-ratio-scale-lab").then(
+      (mod) => mod.ZiliaofenxiRatioScaleLab,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <LabSkeleton
+        minHeightClass="min-h-[600px]"
+        label="正在加载等比放缩「同比例天平」交互沙盒…"
+      />
+    ),
+  },
+);
+
 const DynamicZlxRoundingLab = dynamic(
   () =>
     import("@/components/tutorial/blocks/ziliaofenxi-rounding-lab").then(
@@ -153,8 +185,8 @@ const DynamicZlxRoundingLab = dynamic(
     ssr: false,
     loading: () => (
       <LabSkeleton
-        minHeightClass="min-h-[560px]"
-        label="正在加载截位直除误差实验室…"
+        minHeightClass="min-h-[660px]"
+        label="正在加载截位直除「ABCD 四选项落点红绿灯」实验室…"
       />
     ),
   },
@@ -763,12 +795,34 @@ export function VisualLabBlock({
       </ViewportLazyLab>
     );
   }
+  if (labKind === "zlx-split-baozi-lab") {
+    return (
+      <ViewportLazyLab
+        labKind={labKind}
+        minHeightClass="min-h-[600px]"
+        label="滚动至此处自动加载拆分法「切大块 + 买包子」分步沙盒…"
+      >
+        <DynamicZlxSplitBaoziLab />
+      </ViewportLazyLab>
+    );
+  }
+  if (labKind === "zlx-ratio-scale-lab") {
+    return (
+      <ViewportLazyLab
+        labKind={labKind}
+        minHeightClass="min-h-[600px]"
+        label="滚动至此处自动加载等比放缩「同比例天平」交互沙盒…"
+      >
+        <DynamicZlxRatioScaleLab />
+      </ViewportLazyLab>
+    );
+  }
   if (labKind === "zlx-rounding-lab") {
     return (
       <ViewportLazyLab
         labKind={labKind}
-        minHeightClass="min-h-[560px]"
-        label="滚动至此处自动加载截位直除误差实验室…"
+        minHeightClass="min-h-[660px]"
+        label="滚动至此处自动加载截位直除「ABCD 四选项落点红绿灯」实验室…"
       >
         <DynamicZlxRoundingLab />
       </ViewportLazyLab>

@@ -679,6 +679,8 @@ export type VisualLabKind =
   | "ortho-views"
   | "decision-tree-3x3"
   | "zlx-fraction-cards"
+  | "zlx-split-baozi-lab"
+  | "zlx-ratio-scale-lab"
   | "zlx-rounding-lab"
   | "zlx-div-to-mul"
   | "zlx-assume-assign"

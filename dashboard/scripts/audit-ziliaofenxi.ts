@@ -641,6 +641,14 @@ const labPresetSpecs: Array<{ file: string; pairRe: RegExp }> = [
     pairRe: /b:\s*([0-9.]+)\s*,\s*rPct:\s*(-?[0-9.]+)/gu,
   },
   {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-split-baozi-lab.tsx"),
+    pairRe: /a:\s*([0-9.]+)\s*,\s*b:\s*([0-9.]+)/gu,
+  },
+  {
+    file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-ratio-scale-lab.tsx"),
+    pairRe: /a:\s*([0-9.]+)\s*,\s*b:\s*([0-9.]+)/gu,
+  },
+  {
     file: path.join(DASHBOARD_ROOT, "apps/web/src/components/tutorial/blocks/ziliaofenxi-rounding-lab.tsx"),
     pairRe: /a:\s*([0-9.]+)\s*,\s*b:\s*([0-9.]+)/gu,
   },

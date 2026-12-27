@@ -180,6 +180,24 @@ test("2.3 c2-p3-calc11 独立等比放缩题数学验算", () => {
   assert.equal(val.toFixed(2), "21.14");
 });
 
+test("2.3 重构新增母题与近选项截位直除盲测题数学验算", () => {
+  const we1 = findQuestion("zlx-c2-p3-we-q1");
+  assert.equal(we1?.answer, "C");
+  assert.equal(((219 / 764) * 100).toFixed(1), "28.7");
+
+  const we3 = findQuestion("zlx-c2-p3-we-q3");
+  assert.equal(we3?.answer, "B");
+  assert.equal((76380 / 2456).toFixed(1), "31.1");
+
+  const q4 = findQuestion("zlx-c2-p3-q4");
+  assert.equal(q4?.answer, "B");
+  assert.equal((84625 / 2318).toFixed(1), "36.5");
+
+  const q5 = findQuestion("zlx-c2-p3-q5");
+  assert.equal(q5?.answer, "B");
+  assert.equal((43850 / 19360).toFixed(2), "2.26");
+});
+
 function findCalcInput(id: string) {
   for (const lesson of ZLX_LESSONS) {
     for (const block of lesson.page.blocks) {
