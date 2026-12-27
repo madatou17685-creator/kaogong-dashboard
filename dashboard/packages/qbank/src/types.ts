@@ -73,15 +73,19 @@ export interface QbankQuestion {
   materialNo: number;
   /** 套内题号（1..20） */
   questionNo: number;
-  /** 全书累计题号（1..600） */
+  /** 全书累计题号（1..600 / 1..700） */
   globalNo: number;
   stem: string;
   stemMedia?: QbankMedia;
   options: QbankOption[];
   // 以下为提交后揭晓的防剧透字段
+  /** 单题级真题出处（仅提交后揭晓，如「26 广东事业」） */
+  sourceExam?: string;
   answer: QbankOptionKey;
-  /** 参考正确率 0..100 整数 */
-  referenceAccuracy: number;
+  /** 参考正确率 0..100 整数（hasReferenceAccuracy === false 时禁止编造，不传） */
+  referenceAccuracy?: number;
+  /** 显式难题 / 重点题标记（提交前剥离） */
+  isPitfall?: boolean;
   /** 原文【题型分类】 */
   questionType: string;
   /** 归一化主分类 */
@@ -121,6 +125,8 @@ export interface QbankStructureSpec {
   questionsPerMaterial?: number;
   questionsPerSet: number;
   hasBenchmark: boolean;
+  /** 是否提供真实百分比参考正确率（默认 true；false 时禁止编造百分比，改用显式 isPitfall） */
+  hasReferenceAccuracy?: boolean;
 }
 
 export interface QbankSetData {
@@ -129,7 +135,7 @@ export interface QbankSetData {
   title: string;
   status: "ready";
   recommendedMinutes: number;
-  benchmark: QbankBenchmark;
+  benchmark: QbankBenchmark | null;
   sourcePages: {
     questionPdf: [number, number];
     answerPdf: [number, number];
@@ -143,8 +149,10 @@ export interface QbankSetData {
 
 export type QbankPublicQuestion = Omit<
   QbankQuestion,
+  | "sourceExam"
   | "answer"
   | "referenceAccuracy"
+  | "isPitfall"
   | "questionType"
   | "category"
   | "tags"
@@ -157,7 +165,8 @@ export type QbankPublicQuestion = Omit<
 export interface QbankRevealedQuestion {
   questionId: string;
   answer: QbankOptionKey;
-  referenceAccuracy: number;
+  referenceAccuracy?: number;
+  isPitfall?: boolean;
   questionType: string;
   category: string;
   tags: string[];
@@ -183,7 +192,7 @@ export interface QbankPublicSetData {
   title: string;
   status: "ready";
   recommendedMinutes: number;
-  benchmark: QbankBenchmark;
+  benchmark: QbankBenchmark | null;
   materials: QbankPublicMaterial[];
 }
 

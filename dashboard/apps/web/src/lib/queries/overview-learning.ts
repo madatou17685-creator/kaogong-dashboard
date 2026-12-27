@@ -12,6 +12,7 @@ import {
 } from "@kg/db";
 import {
   formatPeanutDelta,
+  listActiveQbankDefinitions,
   loadQbankManifest,
   padSetNo,
 } from "@kg/qbank";
@@ -67,6 +68,7 @@ export interface OverviewLearningSummary {
     lastRunAt: number | null;
   };
   qbank: {
+    activeBankCount: number;
     bankKey: string;
     title: string;
     totalQuestions: number;
@@ -77,7 +79,9 @@ export interface OverviewLearningSummary {
     completedMockSessions: number;
     latestDeltaLabel: string | null;
     latestDeltaTone: "positive" | "negative" | "neutral" | null;
+    activeMockBankKey: string | null;
     activeMockSetNo: number | null;
+    dueBankKey: string | null;
     nextSetNo: number;
   };
 }
@@ -117,9 +121,10 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     lastRunAt: null,
   },
   qbank: {
+    activeBankCount: 0,
     bankKey: "ziliaofenxi-600",
-    title: "资料分析 600 题",
-    totalQuestions: 600,
+    title: "独立题库",
+    totalQuestions: 0,
     answeredQuestions: 0,
     firstAttemptPct: null,
     dueReviews: 0,
@@ -127,7 +132,9 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     completedMockSessions: 0,
     latestDeltaLabel: null,
     latestDeltaTone: null,
+    activeMockBankKey: null,
     activeMockSetNo: null,
+    dueBankKey: null,
     nextSetNo: 1,
   },
 };
@@ -404,63 +411,102 @@ export function readOverviewLearningSummary(
 
     const suansuan = readSuansuanSummarySafe(db, nowMs);
 
-    const bankKey = "ziliaofenxi-600";
-    const qbManifest = loadQbankManifest(bankKey);
-    const qbStats = getQbankBankStats(db, bankKey, nowMs);
-    const qbFirstAttemptPct =
-      qbStats.firstAttemptSamples > 0
-        ? Math.round(
-            (qbStats.firstAttemptCorrect / qbStats.firstAttemptSamples) * 100,
-          )
-        : null;
+    const activeBanks = listActiveQbankDefinitions();
+    let totalQuestions = 0;
+    let totalAnswered = 0;
+    let totalFirstSamples = 0;
+    let totalFirstCorrect = 0;
+    let totalDueReviews = 0;
+    let totalWrongCount = 0;
+    let totalCompletedMockSessions = 0;
+    let activeMockBankKey: string | null = null;
     let activeMockSetNo: number | null = null;
-    let nextSetNo = 1;
+    let dueBankKey: string | null = null;
+    let maxDueCount = 0;
     let latestMockAt = -1;
     let latestDeltaLabel: string | null = null;
     let latestDeltaTone: "positive" | "negative" | "neutral" | null = null;
+    let nextSetNo = 1;
+    let primaryBankKey = activeBanks[0]?.bankKey ?? "ziliaofenxi-600";
 
-    if (qbManifest) {
-      const readySets = qbManifest.sets.filter((s) => s.status === "ready");
-      for (const s of readySets) {
-        const st = qbStats.bySet[s.setNo];
-        if (st?.activeMockSession && activeMockSetNo === null) {
-          activeMockSetNo = s.setNo;
+    for (const def of activeBanks) {
+      const qbManifest = loadQbankManifest(def.bankKey);
+      const qbStats = getQbankBankStats(db, def.bankKey, nowMs);
+      totalQuestions += qbManifest?.readyQuestionCount ?? 0;
+      totalAnswered += qbStats.totalAnswered;
+      totalFirstSamples += qbStats.firstAttemptSamples;
+      totalFirstCorrect += qbStats.firstAttemptCorrect;
+      totalDueReviews += qbStats.dueReviews;
+      totalWrongCount += qbStats.wrongCount;
+      totalCompletedMockSessions += qbStats.completedMockSessions;
+
+      if (qbStats.dueReviews > maxDueCount) {
+        maxDueCount = qbStats.dueReviews;
+        dueBankKey = def.bankKey;
+      }
+
+      if (qbManifest) {
+        const readySets = qbManifest.sets.filter((s) => s.status === "ready");
+        for (const s of readySets) {
+          const st = qbStats.bySet[s.setNo];
+          if (st?.activeMockSession && activeMockSetNo === null) {
+            activeMockBankKey = def.bankKey;
+            activeMockSetNo = s.setNo;
+          }
+          if (
+            st &&
+            st.latestMockCorrect !== null &&
+            st.latestMockAt !== null &&
+            st.latestMockAt > latestMockAt
+          ) {
+            latestMockAt = st.latestMockAt;
+            if (s.benchmark) {
+              const d = formatPeanutDelta(
+                st.latestMockCorrect,
+                s.benchmark.peanutAvgCorrect,
+              );
+              latestDeltaLabel = `第 ${padSetNo(s.setNo)} 套 ${d.label}`;
+              latestDeltaTone = d.tone;
+            } else {
+              latestDeltaLabel = `${def.subjectLabel}第 ${padSetNo(s.setNo)} 套 ${st.latestMockCorrect}/${s.questionCount}`;
+              latestDeltaTone = "neutral";
+            }
+          }
         }
-        if (
-          st &&
-          st.latestMockCorrect !== null &&
-          st.latestMockAt !== null &&
-          st.latestMockAt > latestMockAt &&
-          s.benchmark
-        ) {
-          latestMockAt = st.latestMockAt;
-          const d = formatPeanutDelta(
-            st.latestMockCorrect,
-            s.benchmark.peanutAvgCorrect,
-          );
-          latestDeltaLabel = `第 ${padSetNo(s.setNo)} 套 ${d.label}`;
-          latestDeltaTone = d.tone;
+        if (def.bankKey === primaryBankKey) {
+          const unfinished = readySets.find((s) => {
+            const st = qbStats.bySet[s.setNo];
+            return !st || st.answeredQuestions < s.questionCount;
+          });
+          nextSetNo = activeMockSetNo ?? unfinished?.setNo ?? 1;
         }
       }
-      const unfinished = readySets.find((s) => {
-        const st = qbStats.bySet[s.setNo];
-        return !st || st.answeredQuestions < s.questionCount;
-      });
-      nextSetNo = activeMockSetNo ?? unfinished?.setNo ?? 1;
     }
 
+    if (activeMockBankKey) {
+      primaryBankKey = activeMockBankKey;
+    }
+
+    const qbFirstAttemptPct =
+      totalFirstSamples > 0
+        ? Math.round((totalFirstCorrect / totalFirstSamples) * 100)
+        : null;
+
     const qbank: OverviewLearningSummary["qbank"] = {
-      bankKey,
-      title: qbManifest?.title ?? "资料分析 600 题",
-      totalQuestions: qbManifest?.readyQuestionCount ?? 600,
-      answeredQuestions: qbStats.totalAnswered,
+      activeBankCount: activeBanks.length,
+      bankKey: primaryBankKey,
+      title: activeBanks.length > 1 ? `独立题库（${activeBanks.length} 套）` : (activeBanks[0]?.title ?? "独立题库"),
+      totalQuestions,
+      answeredQuestions: totalAnswered,
       firstAttemptPct: qbFirstAttemptPct,
-      dueReviews: qbStats.dueReviews,
-      wrongCount: qbStats.wrongCount,
-      completedMockSessions: qbStats.completedMockSessions,
+      dueReviews: totalDueReviews,
+      wrongCount: totalWrongCount,
+      completedMockSessions: totalCompletedMockSessions,
       latestDeltaLabel,
       latestDeltaTone,
+      activeMockBankKey,
       activeMockSetNo,
+      dueBankKey,
       nextSetNo,
     };
 

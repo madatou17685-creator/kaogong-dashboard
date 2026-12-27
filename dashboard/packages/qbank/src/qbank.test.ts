@@ -4,8 +4,10 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import {
+  TUXING_QBANK_CATEGORY_SET,
   analyzeMaterialLocatorMatches,
   formatPeanutDelta,
+  isQbankPitfallQuestion,
   loadAllReadyQbankSets,
   normalizeQbankCategory,
   stripSetSpoilers,
@@ -468,6 +470,235 @@ test("qbank: validator 支持 standalone-sets 结构（适配未来言语/判断
     assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
     assert.equal(report.readyQuestions, 10);
     assert.equal(report.issues.length, 0);
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("qbank: tuxing-700 第 01–02 套（40 题）通过强门禁校验且无虚假正确率", () => {
+  const manifest = loadQbankManifest("tuxing-700");
+  assert.ok(manifest, "tuxing-700 manifest.json 应存在");
+  assert.equal(manifest.totalPlannedSets, 35);
+  assert.equal(manifest.readySetCount, 2);
+  assert.equal(manifest.readyQuestionCount, 40);
+  assert.equal(manifest.structure?.kind, "standalone-sets");
+  assert.equal(manifest.structure?.hasBenchmark, false);
+  assert.equal(manifest.structure?.hasReferenceAccuracy, false);
+
+  const report = validateQbankBank("tuxing-700");
+  assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
+  assert.equal(report.readySets, 2);
+  assert.equal(report.readyQuestions, 40);
+  assert.equal(report.issues.length, 0, JSON.stringify(report.issues, null, 2));
+
+  const sets = loadAllReadyQbankSets("tuxing-700");
+  const pitfallIds: string[] = [];
+  for (const s of sets) {
+    assert.equal(s.benchmark, null);
+    for (const m of s.materials) {
+      assert.equal(m.blocks.length, 0);
+      for (const q of m.questions) {
+        assert.equal(q.referenceAccuracy, undefined, `${q.id} 不应编造 referenceAccuracy`);
+        assert.equal(
+          TUXING_QBANK_CATEGORY_SET.has(q.category),
+          true,
+          `${q.id} 分类 "${q.category}" 应在规范 9 大类内`,
+        );
+        assert.ok(q.sourceExam && q.sourceExam.length > 0, `${q.id} 应保留 sourceExam`);
+        if (isQbankPitfallQuestion(q)) pitfallIds.push(q.id);
+      }
+    }
+  }
+  assert.deepEqual(
+    pitfallIds.sort(),
+    [...manifest.pitfallQuestionIds].sort(),
+    "isPitfall 集合必须与 manifest.pitfallQuestionIds 完全一致",
+  );
+});
+
+test("qbank: tuxing-700 stripSetSpoilers 严密剥离 sourceExam/isPitfall/answer/analysis", () => {
+  const full = loadQbankSet("tuxing-700", 1);
+  assert.ok(full);
+  const pub = stripSetSpoilers(full);
+  const serialized = JSON.stringify(pub);
+
+  for (const forbidden of [
+    '"answer"',
+    '"sourceExam"',
+    '"isPitfall"',
+    '"referenceAccuracy"',
+    '"questionType"',
+    '"category"',
+    '"analysis"',
+    '"peanutNotes"',
+    '"fullAnswerKey"',
+    "26 广东事业",
+    "24 内蒙古事业",
+    "DCABACACCDCBBCBCDDBA",
+    "【思路】",
+  ]) {
+    assert.equal(
+      serialized.includes(forbidden),
+      false,
+      `tuxing-700 脱敏结果不应包含 ${forbidden}`,
+    );
+  }
+});
+
+test("qbank: validator 拦截 UNEXPECTED_ACCURACY/思路泄露/超格水印/出处前缀，且不同 stemMedia 不误报 DUPLICATE_STEM", () => {
+  const tmpDir = path.join(
+    "/tmp",
+    `kaogong-tx700-val-${process.pid}-${Date.now()}`,
+  );
+  mkdirSync(path.join(tmpDir, "sets"), { recursive: true });
+  mkdirSync(path.join(tmpDir, "assets"), { recursive: true });
+
+  try {
+    const b1 = Buffer.from("fake-tuxing-stem-1");
+    const b2 = Buffer.from("fake-tuxing-stem-2");
+    const sha1 = createHash("sha256").update(b1).digest("hex");
+    const sha2 = createHash("sha256").update(b2).digest("hex");
+    writeFileSync(path.join(tmpDir, "assets", `${sha1}.png`), b1);
+    writeFileSync(path.join(tmpDir, "assets", `${sha2}.png`), b2);
+
+    const makeQ = (
+      no: number,
+      stem: string,
+      sha: string,
+      extra?: Partial<QbankSetData["materials"][number]["questions"][number]>,
+    ): QbankSetData["materials"][number]["questions"][number] => ({
+      id: `tx700-s01-q${String(no).padStart(2, "0")}`,
+      bankKey: "tuxing-700",
+      setNo: 1,
+      materialNo: 1,
+      questionNo: no,
+      globalNo: no,
+      stem,
+      stemMedia: { src: `assets/${sha}.png`, alt: `第 ${no} 题题干图` },
+      options: (["A", "B", "C", "D"] as const).map((k) => ({ key: k, text: k })),
+      sourceExam: "26 广东事业",
+      answer: "A",
+      isPitfall: false,
+      questionType: "立体拼合",
+      category: "空间类",
+      tags: [],
+      analysis: ["【思路】示例解析"],
+      peanutNotes: [],
+      materialHints: [],
+      crossCheck: {
+        questionPdfPage: 7,
+        answerPdfPage: 269,
+        stemMatches: true,
+        optionsMatch: true,
+        optionCount: 4,
+      },
+      ...extra,
+    });
+
+    const txSet: QbankSetData = {
+      bankKey: "tuxing-700",
+      setNo: 1,
+      title: "校验测试套",
+      status: "ready",
+      recommendedMinutes: 15,
+      benchmark: null,
+      sourcePages: { questionPdf: [7, 13], answerPdf: [269, 269] },
+      materials: [
+        {
+          id: "tx700-s01-m1",
+          materialNo: 1,
+          title: "校验测试套",
+          questionRange: [1, 2],
+          sourceExam: "",
+          fullAnswerKey: "AA",
+          blocks: [],
+          locators: [],
+          questions: [
+            makeQ(1, "（26 广东事业）超格学员专用：一个足够长的非通用图推题干文本在这里", sha1, {
+              referenceAccuracy: 55,
+            }),
+            makeQ(2, "思路：一个足够长的非通用图推题干文本在这里", sha2),
+          ],
+        },
+      ],
+    };
+
+    const manifest: QbankManifest = {
+      schemaVersion: 1,
+      bankKey: "tuxing-700",
+      courseKey: "qbank:tuxing-700",
+      title: "校验测试",
+      subtitle: "校验测试",
+      subject: "tuxing",
+      totalPlannedSets: 1,
+      totalPlannedQuestions: 2,
+      readySetCount: 1,
+      readyQuestionCount: 2,
+      pitfallThreshold: 60,
+      structure: {
+        kind: "standalone-sets",
+        questionsPerSet: 2,
+        hasBenchmark: false,
+        hasReferenceAccuracy: false,
+      },
+      sets: [
+        {
+          setNo: 1,
+          title: "校验测试套",
+          status: "ready",
+          questionCount: 2,
+          materialCount: 1,
+          recommendedMinutes: 15,
+          benchmark: null,
+          sourcePages: { questionPdf: [7, 13], answerPdf: [269, 269] },
+          categories: ["空间类"],
+          pitfallCount: 1,
+        },
+      ],
+      categoryCounts: [{ category: "空间类", count: 2 }],
+      pitfallQuestionIds: ["tx700-s01-q01"],
+      updatedAt: new Date().toISOString(),
+    };
+
+    writeFileSync(path.join(tmpDir, "manifest.json"), JSON.stringify(manifest));
+    writeFileSync(path.join(tmpDir, "sets", "set-01.json"), JSON.stringify(txSet));
+
+    const bad = validateQbankBank("tuxing-700", {
+      contentDir: tmpDir,
+      structure: manifest.structure,
+    });
+    assert.equal(bad.ok, false);
+    const codes = new Set(bad.issues.map((i) => i.code));
+    assert.ok(codes.has("UNEXPECTED_ACCURACY"));
+    assert.ok(codes.has("PRE_SUBMIT_SPOILER"));
+    assert.equal(
+      bad.issues.filter((i) => i.code === "PRE_SUBMIT_SPOILER").length >= 3,
+      true,
+      "应同时拦截出处前缀、超格水印与思路：",
+    );
+    assert.equal(codes.has("DUPLICATE_STEM"), false, "不同 stemMedia 不应误报 DUPLICATE_STEM");
+
+    // 修复后应全绿（含同文本不同 stemMedia 不误报）
+    txSet.materials[0]!.questions[0] = makeQ(
+      1,
+      "一个足够长的非通用图推题干文本在这里用于测试去重",
+      sha1,
+    );
+    txSet.materials[0]!.questions[1] = makeQ(
+      2,
+      "一个足够长的非通用图推题干文本在这里用于测试去重",
+      sha2,
+    );
+    manifest.pitfallQuestionIds = [];
+    manifest.sets[0]!.pitfallCount = 0;
+    writeFileSync(path.join(tmpDir, "manifest.json"), JSON.stringify(manifest));
+    writeFileSync(path.join(tmpDir, "sets", "set-01.json"), JSON.stringify(txSet));
+    const good = validateQbankBank("tuxing-700", {
+      contentDir: tmpDir,
+      structure: manifest.structure,
+    });
+    assert.equal(good.ok, true, JSON.stringify(good.issues, null, 2));
+    assert.equal(good.issues.length, 0);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }

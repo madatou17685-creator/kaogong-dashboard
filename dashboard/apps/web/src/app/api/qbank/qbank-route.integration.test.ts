@@ -326,7 +326,7 @@ test("qbank-adapter: 四图表选项(options[].media)中性防剧透转换", () 
     ir.options[0]?.media?.src,
     `/qbank/ziliaofenxi-600/assets/${fakeSha}.png`,
   );
-  assert.equal(ir.options[0]?.media?.alt, "选项 A 统计图");
+  assert.equal(ir.options[0]?.media?.alt, "选项 A 图形");
 });
 
 test("Batch 1: 模考中 submit-question 与 reveal-attempted 均返回 409 防剧透，交卷单题超时降档 Hard", async () => {
@@ -617,4 +617,124 @@ test("Batch 3: /drill 载荷按 materialId 去重 <= 760KB，API 严格拦截极
     false,
     "第 1 套页面不得下发第 2 套的手写笔迹",
   );
+});
+
+test("tuxing-700: 只读防剧透、submit-question 揭晓 sourceExam/isPitfall、会话级草稿隔离与难题队列", async () => {
+  // 1. 只读 GET set 不泄露 sourceExam / isPitfall / answer / analysis
+  const getRes = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=set&bankKey=tuxing-700&setNo=1`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  assert.equal(getRes.status, 200);
+  const rawSetText = await getRes.text();
+  for (const forbidden of [
+    '"answer"',
+    '"sourceExam"',
+    '"isPitfall"',
+    '"analysis"',
+    '"peanutNotes"',
+    "26 广东事业",
+    "24 内蒙古事业",
+    "【思路】",
+  ]) {
+    assert.equal(rawSetText.includes(forbidden), false, `tuxing-700 GET 泄露了 ${forbidden}`);
+  }
+
+  // 2. submit-question 服务端判分与揭晓（无 referenceAccuracy，含 sourceExam / isPitfall）
+  const subRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "submit-question",
+        bankKey: "tuxing-700",
+        questionId: "tx700-s01-q03",
+        choice: "A",
+        durationMs: 28_000,
+      }),
+    }),
+  );
+  assert.equal(subRes.status, 200);
+  const subJson = (await subRes.json()) as {
+    ok: boolean;
+    correct: boolean;
+    revealed: {
+      answer: string;
+      sourceExam?: string;
+      isPitfall?: boolean;
+      referenceAccuracy?: number;
+      category: string;
+    };
+  };
+  assert.equal(subJson.ok, true);
+  assert.equal(subJson.correct, true);
+  assert.equal(subJson.revealed.answer, "A");
+  assert.equal(subJson.revealed.sourceExam, "24 内蒙古事业");
+  assert.equal(subJson.revealed.isPitfall, true);
+  assert.equal(subJson.revealed.referenceAccuracy, undefined);
+  assert.equal(subJson.revealed.category, "黑白块");
+
+  // 3. 启动模考会话并写入会话级单题草稿 q:<id>:sess:<sessionId>
+  const startRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "start-session",
+        bankKey: "tuxing-700",
+        setNo: 2,
+        mode: "mock",
+        timeLimitSec: 900,
+      }),
+    }),
+  );
+  assert.equal(startRes.status, 200);
+  const startJson = (await startRes.json()) as { session: { id: string } };
+  const sessId = startJson.session.id;
+  const targetId = `q:tx700-s02-q01:sess:${sessId}`;
+
+  const annRes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "save-annotation",
+        bankKey: "tuxing-700",
+        targetId,
+        strokesJson: '[{"id":"tx-s1","points":[]}]',
+        aspect: 1.5,
+      }),
+    }),
+  );
+  assert.equal(annRes.status, 200);
+
+  const set2Res = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=set&bankKey=tuxing-700&setNo=2`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  const set2Json = (await set2Res.json()) as {
+    speedBudgetSec: number;
+    snapshot: { annotations: Record<string, unknown> };
+  };
+  assert.ok(targetId in set2Json.snapshot.annotations, "应返回会话级单题手写草稿");
+  assert.ok(
+    set2Json.speedBudgetSec === 52 || set2Json.speedBudgetSec === 55,
+    `图推配速预算应来自当前蓝图（52s 或 55s），实际为 ${set2Json.speedBudgetSec}`,
+  );
+
+  // 4. drill?filter=pitfall 仅返回显式 isPitfall 题目（01+02 套共 23 题）
+  const drillRes = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=drill&bankKey=tuxing-700&filter=pitfall`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  assert.equal(drillRes.status, 200);
+  const drillJson = (await drillRes.json()) as {
+    items: Array<{ question: { id: string } }>;
+    counts: { pitfall: number };
+  };
+  assert.equal(drillJson.counts.pitfall, 23);
+  assert.equal(drillJson.items.length, 23);
 });

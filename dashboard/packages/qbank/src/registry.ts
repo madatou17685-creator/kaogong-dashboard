@@ -23,7 +23,7 @@ export const QBANK_SUBJECTS: readonly QbankSubjectMeta[] = [
   {
     subject: "tuxing",
     label: "图形推理",
-    description: "平面规律与立体空间专项（待接入）",
+    description: "平面规律与立体空间专项（挑战图推 700 题）",
   },
   {
     subject: "shuliang",
@@ -50,6 +50,25 @@ export const QBANK_REGISTRY: readonly QbankBankDefinition[] = [
       questionsPerMaterial: 5,
       questionsPerSet: 20,
       hasBenchmark: true,
+      hasReferenceAccuracy: true,
+    },
+  },
+  {
+    bankKey: "tuxing-700",
+    courseKey: qbankCourseKey("tuxing-700"),
+    subject: "tuxing",
+    subjectLabel: "图形推理",
+    title: "挑战图形推理 700 题",
+    subtitle: "刘义恒 · 35 套 × 20 题专项实战题库（第 01–02 套已开放，持续更新）",
+    contentSubdir: "tuxing-700",
+    status: "active",
+    totalPlannedSets: 35,
+    totalPlannedQuestions: 700,
+    structure: {
+      kind: "standalone-sets",
+      questionsPerSet: 20,
+      hasBenchmark: false,
+      hasReferenceAccuracy: false,
     },
   },
 ];

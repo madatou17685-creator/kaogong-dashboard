@@ -48,6 +48,7 @@
     "tutorial:ir": "node --experimental-strip-types scripts/build-tutorial-ir.ts",
     "suansuan:build": "node --experimental-strip-types scripts/build-suansuan.ts",
     "qbank:build:zlx600": "node --experimental-strip-types scripts/build-qbank-zlx600.ts",
+    "qbank:build:tx700": "node --experimental-strip-types scripts/build-qbank-tx700.ts",
     "qbank:verify": "node --experimental-strip-types scripts/verify-qbank.ts",
     "shenlun:bank:build": "node --experimental-strip-types scripts/build-shenlun-bank.ts",
     "shenlun:method:build": "node --experimental-strip-types scripts/build-shenlun-method-models.ts",

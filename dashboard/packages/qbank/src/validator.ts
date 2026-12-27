@@ -20,7 +20,9 @@ import path from "node:path";
 import type { RawTableCell, RawTableData, RawTableHeader } from "@kg/tutorial";
 import {
   QBANK_PITFALL_ACCURACY_THRESHOLD,
+  TUXING_QBANK_CATEGORY_SET,
   analyzeMaterialLocatorMatches,
+  isQbankPitfallQuestion,
   normalizeQbankCategory,
 } from "./client.ts";
 import { loadQbankManifest, loadQbankSet, qbankContentDir } from "./loader.ts";
@@ -37,7 +39,7 @@ const SAFE_ASSET_SRC = /^assets\/([a-f0-9]{64})\.(png|webp|jpe?g)$/;
 const EXPECTED_OPTION_KEYS: readonly QbankOptionKey[] = ["A", "B", "C", "D"];
 const OVERSIZED_ASSET_BYTES = 200 * 1024;
 const GENERIC_STEM_RE =
-  /^(以下|下列|能够|不能|关于|根据上述|根据资料|由上述|下列说法)/u;
+  /^(以下|下列|能够|不能|关于|根据上述|根据资料|由上述|下列说法|把下面的六个图形分为两类|从所给的四个选项中|请从所给的四个选项中|从四个图中选出|左边给定的是|左图给定的是|下图为给定|下图给定)/u;
 
 const SPOILER_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
   { label: "【参考答案", pattern: /【\s*参考答案/u },
@@ -51,6 +53,9 @@ const SPOILER_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
     pattern: /答案\s*[为是：:]\s*[ABCD]|本题选\s*[ABCD]|故\s*选\s*[ABCD]/u,
   },
   { label: "正确率泄露", pattern: /正确率\s*[为是：:]?\s*\d+%/u },
+  { label: "思路/规律/点拨泄露", pattern: /(?:思路|规律|命题点拨)\s*[：:]/u },
+  { label: "超格水印", pattern: /超格学员专用/u },
+  { label: "真题出处前缀", pattern: /[（(]\s*2\d\s*[\u4e00-\u9fa5]+[^）)]*[）)]/u },
 ];
 
 const DEFAULT_STRUCTURE: QbankStructureSpec = {
@@ -224,7 +229,7 @@ function checkAsset(
         level: "warning",
         code: "OVERSIZED_ASSET",
         scope,
-        message: `图片超过 300KB（${Math.round(info.size / 1024)}KB）: ${media.src}`,
+        message: `图片超过 200KB（${Math.round(info.size / 1024)}KB）: ${media.src}`,
       });
     }
     seenAssets.add(media.src);
@@ -334,15 +339,24 @@ export function validateQbankBank(
     const expectedQCount = summary.questionCount || structure.questionsPerSet;
 
     if (structure.hasBenchmark) {
-      const benchSum =
-        setData.benchmark.peanutAvgCorrect + setData.benchmark.peanutAvgWrong;
-      if (benchSum < expectedQCount - 0.2 || benchSum > expectedQCount + 0.2) {
+      if (!setData.benchmark) {
         issues.push({
           level: "error",
           code: "INVALID_BENCHMARK",
           scope: setScope,
-          message: `基准对/错题数之和异常: ${setData.benchmark.peanutAvgCorrect} + ${setData.benchmark.peanutAvgWrong} = ${benchSum}（期望 ≈ ${expectedQCount}）`,
+          message: "题库要求包含基准分 benchmark，但当前为 null",
         });
+      } else {
+        const benchSum =
+          setData.benchmark.peanutAvgCorrect + setData.benchmark.peanutAvgWrong;
+        if (benchSum < expectedQCount - 0.2 || benchSum > expectedQCount + 0.2) {
+          issues.push({
+            level: "error",
+            code: "INVALID_BENCHMARK",
+            scope: setScope,
+            message: `基准对/错题数之和异常: ${setData.benchmark.peanutAvgCorrect} + ${setData.benchmark.peanutAvgWrong} = ${benchSum}（期望 ≈ ${expectedQCount}）`,
+          });
+        }
       }
     }
 
@@ -485,12 +499,15 @@ export function validateQbankBank(
         }
         seenSetQuestionNos.add(q.questionNo);
 
-        // 非通用题干重复检测
+        // 非通用题干重复检测（含图推 stemMedia 复合键，避免同文案不同图误报）
         const normStem = q.stem
           .replace(/\s+/g, "")
           .replace(/[：:？?。，、()（）]/g, "");
         if (!GENERIC_STEM_RE.test(normStem) && normStem.length >= 16) {
-          const prevId = seenNonGenericStems.get(normStem);
+          const stemKey = q.stemMedia
+            ? `${normStem}::${q.stemMedia.src}`
+            : normStem;
+          const prevId = seenNonGenericStems.get(stemKey);
           if (prevId) {
             issues.push({
               level: "error",
@@ -499,7 +516,7 @@ export function validateQbankBank(
               message: `疑似重复题干（与 ${prevId} 完全一致）: ${q.stem.slice(0, 48)}`,
             });
           } else {
-            seenNonGenericStems.set(normStem, q.id);
+            seenNonGenericStems.set(stemKey, q.id);
           }
         }
 
@@ -571,7 +588,17 @@ export function validateQbankBank(
             message: `非法参考答案: "${String(q.answer)}"`,
           });
         }
-        if (
+        if (structure.hasReferenceAccuracy === false) {
+          if (q.referenceAccuracy !== undefined) {
+            issues.push({
+              level: "error",
+              code: "UNEXPECTED_ACCURACY",
+              scope: qScope,
+              message: `该题库无真实参考正确率（hasReferenceAccuracy=false），严禁编造 referenceAccuracy=${String(q.referenceAccuracy)}`,
+            });
+          }
+        } else if (
+          typeof q.referenceAccuracy !== "number" ||
           !Number.isInteger(q.referenceAccuracy) ||
           q.referenceAccuracy < 0 ||
           q.referenceAccuracy > 100
@@ -580,7 +607,7 @@ export function validateQbankBank(
             level: "error",
             code: "INVALID_ACCURACY",
             scope: qScope,
-            message: `非法参考正确率: ${q.referenceAccuracy}`,
+            message: `非法参考正确率: ${String(q.referenceAccuracy)}`,
           });
         }
         if (!q.questionType || q.questionType.trim().length === 0) {
@@ -600,13 +627,23 @@ export function validateQbankBank(
               message: `category="${q.category}" 与 normalizeQbankCategory("${q.questionType}")="${expectedCategory}" 不一致`,
             });
           }
+        } else if (
+          def?.subject === "tuxing" &&
+          !TUXING_QBANK_CATEGORY_SET.has(q.category)
+        ) {
+          issues.push({
+            level: "error",
+            code: "INVALID_TUXING_CATEGORY",
+            scope: qScope,
+            message: `图推主分类 "${q.category}" 不在规范 9 大类中`,
+          });
         }
 
         actualCategoryCounts.set(
           q.category,
           (actualCategoryCounts.get(q.category) ?? 0) + 1,
         );
-        if (q.referenceAccuracy < pitfallThreshold) {
+        if (isQbankPitfallQuestion(q, pitfallThreshold)) {
           actualPitfallIds.add(q.id);
         }
 

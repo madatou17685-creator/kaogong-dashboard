@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "questions": {
+    "s01-q01": {
+      "page": 7,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "above-2x2-row",
+      "stem": {
+        "rect": [
+          194,
+          8,
+          312,
+          92
+        ],
+        "unit": "px"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            50,
+            128,
+            227,
+            255
+          ],
+          "unit": "px"
+        },
+        "B": {
+          "rect": [
+            271,
+            128,
+            433,
+            255
+          ],
+          "unit": "px"
+        },
+        "C": {
+          "rect": [
+            20,
+            290,
+            197,
+            417
+          ],
+          "unit": "px"
+        },
+        "D": {
+          "rect": [
+            264,
+            290,
+            426,
+            417
+          ],
+          "unit": "px"
+        }
+      }
+    },
+    "s01-q02": {
+      "page": 7,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          187.6,
+          346.5,
+          352.9,
+          477.2
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q03": {
+      "page": 7,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q04": {
+      "page": 8,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          185.9,
+          139.2,
+          355.2,
+          266.7
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q05": {
+      "page": 8,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q06": {
+      "page": 8,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          192.8,
+          511.5,
+          347.4,
+          634.1
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q07": {
+      "page": 9,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q08": {
+      "page": 9,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          199.2,
+          294.1,
+          341.7,
+          417.6
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q09": {
+      "page": 9,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          198.6,
+          512.9,
+          341.7,
+          629.5
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q10": {
+      "page": 10,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          201.2,
+          143.8,
+          339.6,
+          263.8
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q11": {
+      "page": 10,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "left-1x4",
+      "stem": {
+        "rect": [
+          0.0,
+          0.0,
+          0.2435,
+          0.76
+        ],
+        "unit": "norm"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            0.2435,
+            0.0,
+            0.4311,
+            0.76
+          ],
+          "unit": "norm"
+        },
+        "B": {
+          "rect": [
+            0.4311,
+            0.0,
+            0.6186,
+            0.76
+          ],
+          "unit": "norm"
+        },
+        "C": {
+          "rect": [
+            0.6186,
+            0.0,
+            0.8062,
+            0.76
+          ],
+          "unit": "norm"
+        },
+        "D": {
+          "rect": [
+            0.8062,
+            0.0,
+            0.9938,
+            0.76
+          ],
+          "unit": "norm"
+        }
+      }
+    },
+    "s01-q12": {
+      "page": 10,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "left-1x4",
+      "stem": {
+        "rect": [
+          0,
+          0,
+          102,
+          134
+        ],
+        "unit": "px"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            112,
+            0,
+            214,
+            134
+          ],
+          "unit": "px"
+        },
+        "B": {
+          "rect": [
+            240,
+            0,
+            342,
+            134
+          ],
+          "unit": "px"
+        },
+        "C": {
+          "rect": [
+            369,
+            0,
+            472,
+            134
+          ],
+          "unit": "px"
+        },
+        "D": {
+          "rect": [
+            499,
+            0,
+            600,
+            134
+          ],
+          "unit": "px"
+        }
+      }
+    },
+    "s01-q13": {
+      "page": 10,
+      "blockIndex": 3,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q14": {
+      "page": 11,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q15": {
+      "page": 11,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "left-1x4",
+      "stem": {
+        "rect": [
+          0.0,
+          0.0,
+          0.25,
+          0.77
+        ],
+        "unit": "norm"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            0.25,
+            0.0,
+            0.435,
+            0.77
+          ],
+          "unit": "norm"
+        },
+        "B": {
+          "rect": [
+            0.435,
+            0.0,
+            0.62,
+            0.77
+          ],
+          "unit": "norm"
+        },
+        "C": {
+          "rect": [
+            0.62,
+            0.0,
+            0.805,
+            0.77
+          ],
+          "unit": "norm"
+        },
+        "D": {
+          "rect": [
+            0.805,
+            0.0,
+            0.99,
+            0.77
+          ],
+          "unit": "norm"
+        }
+      }
+    },
+    "s01-q16": {
+      "page": 11,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q17": {
+      "page": 11,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          98.0,
+          556.0,
+          444.0,
+          628.0
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q18": {
+      "page": 12,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s01-q19": {
+      "page": 12,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          120.0,
+          311.7,
+          421.1,
+          382.2
+        ],
+        "unit": "pt"
+      }
+    },
+    "s01-q20": {
+      "page": 12,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          183.0,
+          478.4,
+          356.1,
+          601.5
+        ],
+        "unit": "pt"
+      }
+    },
+    "s02-q01": {
+      "page": 14,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          88.0,
+          171.0,
+          454.0,
+          226.0
+        ],
+        "unit": "pt"
+      }
+    },
+    "s02-q02": {
+      "page": 14,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q03": {
+      "page": 14,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q04": {
+      "page": 15,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          188.5,
+          144.1,
+          352.6,
+          273.6
+        ],
+        "unit": "pt"
+      }
+    },
+    "s02-q05": {
+      "page": 15,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          187.4,
+          373.0,
+          355.2,
+          508.5
+        ],
+        "unit": "pt"
+      }
+    },
+    "s02-q06": {
+      "page": 15,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "stem-only"
+    },
+    "s02-q07": {
+      "page": 16,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q08": {
+      "page": 16,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q09": {
+      "page": 16,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q10": {
+      "page": 17,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q11": {
+      "page": 17,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q12": {
+      "page": 17,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "left-1x4",
+      "stem": {
+        "rect": [
+          0.015,
+          0.0,
+          0.2079,
+          0.78
+        ],
+        "unit": "norm"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            0.2079,
+            0.0,
+            0.4007,
+            0.78
+          ],
+          "unit": "norm"
+        },
+        "B": {
+          "rect": [
+            0.4007,
+            0.0,
+            0.5921,
+            0.78
+          ],
+          "unit": "norm"
+        },
+        "C": {
+          "rect": [
+            0.5921,
+            0.0,
+            0.785,
+            0.78
+          ],
+          "unit": "norm"
+        },
+        "D": {
+          "rect": [
+            0.785,
+            0.0,
+            0.9779,
+            0.78
+          ],
+          "unit": "norm"
+        }
+      }
+    },
+    "s02-q13": {
+      "page": 18,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          185.1,
+          142.7,
+          355.8,
+          284.9
+        ],
+        "unit": "pt"
+      }
+    },
+    "s02-q14": {
+      "page": 18,
+      "blockIndex": 2,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q15": {
+      "page": 18,
+      "blockIndex": 3,
+      "source": "block",
+      "layout": "left-1x4",
+      "stem": {
+        "rect": [
+          0.0,
+          0.0,
+          0.245,
+          0.8
+        ],
+        "unit": "norm"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            0.245,
+            0.0,
+            0.4313,
+            0.8
+          ],
+          "unit": "norm"
+        },
+        "B": {
+          "rect": [
+            0.4313,
+            0.0,
+            0.6175,
+            0.8
+          ],
+          "unit": "norm"
+        },
+        "C": {
+          "rect": [
+            0.6175,
+            0.0,
+            0.8037,
+            0.8
+          ],
+          "unit": "norm"
+        },
+        "D": {
+          "rect": [
+            0.8037,
+            0.0,
+            0.99,
+            0.8
+          ],
+          "unit": "norm"
+        }
+      }
+    },
+    "s02-q16": {
+      "page": 19,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q17": {
+      "page": 19,
+      "blockIndex": 1,
+      "source": "block",
+      "layout": "left-1x4",
+      "stem": {
+        "rect": [
+          0,
+          0,
+          260,
+          236
+        ],
+        "unit": "px"
+      },
+      "options": {
+        "A": {
+          "rect": [
+            275,
+            0,
+            355,
+            190
+          ],
+          "unit": "px"
+        },
+        "B": {
+          "rect": [
+            365,
+            0,
+            462,
+            190
+          ],
+          "unit": "px"
+        },
+        "C": {
+          "rect": [
+            474,
+            0,
+            576,
+            190
+          ],
+          "unit": "px"
+        },
+        "D": {
+          "rect": [
+            592,
+            0,
+            696,
+            190
+          ],
+          "unit": "px"
+        }
+      }
+    },
+    "s02-q18": {
+      "page": 19,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          106.0,
+          493.0,
+          440.0,
+          570.0
+        ],
+        "unit": "pt"
+      }
+    },
+    "s02-q19": {
+      "page": 20,
+      "blockIndex": 0,
+      "source": "block",
+      "layout": "auto"
+    },
+    "s02-q20": {
+      "page": 20,
+      "source": "page",
+      "layout": "stem-only",
+      "stem": {
+        "rect": [
+          181.3,
+          402.6,
+          360.1,
+          543.4
+        ],
+        "unit": "pt"
+      }
+    }
+  }
+}

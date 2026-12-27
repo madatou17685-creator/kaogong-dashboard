@@ -1,14 +1,16 @@
 /**
  * QB — 独立题库（/qbank）内容、防剧透、定位与组件规范门禁
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
 import {
+  TUXING_QBANK_CATEGORY_SET,
   analyzeMaterialLocatorMatches,
   listActiveQbankDefinitions,
   loadAllReadyQbankSets,
   loadQbankManifest,
+  qbankContentDir,
   validateQbankBank,
 } from "@kg/qbank";
 import type { CheckGroup, CheckResult } from "./types.ts";
@@ -105,6 +107,48 @@ export const qbankGroup: CheckGroup = {
           `transition-all=[${badTransition.join(",")}], api/learning=[${badApi.join(",")}]`,
           "grep -rn 'transition-all\\|/api/learning' apps/web/src/components/qbank",
         );
+      },
+    },
+    {
+      id: "QB-04",
+      name: "tuxing-700 分类合规、零虚假正确率且资产图 ≤ 200KB",
+      run: async () => {
+        const manifest = loadQbankManifest("tuxing-700");
+        if (!manifest) {
+          return fail("缺少 tuxing-700 manifest.json", "npm run qbank:build:tx700 -- --skip-pdf");
+        }
+        if (manifest.readySetCount < 2 || manifest.readyQuestionCount < 40) {
+          return fail(
+            `已开放套数/题数不足: ${manifest.readySetCount} 套 / ${manifest.readyQuestionCount} 题`,
+            "npm run qbank:build:tx700 -- --skip-pdf",
+          );
+        }
+        const sets = loadAllReadyQbankSets("tuxing-700");
+        let fakeAcc = 0;
+        let badCat = 0;
+        for (const s of sets) {
+          for (const m of s.materials) {
+            for (const q of m.questions) {
+              if (q.referenceAccuracy !== undefined) fakeAcc += 1;
+              if (!TUXING_QBANK_CATEGORY_SET.has(q.category)) badCat += 1;
+            }
+          }
+        }
+        const dir = qbankContentDir("tuxing-700");
+        let oversized = 0;
+        if (dir) {
+          const assetsDir = path.join(dir, "assets");
+          for (const f of readdirSync(assetsDir)) {
+            if (f.startsWith(".")) continue;
+            if (statSync(path.join(assetsDir, f)).size > 200 * 1024) {
+              oversized += 1;
+            }
+          }
+        }
+        const detail = `tuxing-700=${manifest.readySetCount}套/${manifest.readyQuestionCount}题；虚假正确率=${fakeAcc}；越界分类=${badCat}；超200KB=${oversized}`;
+        return fakeAcc === 0 && badCat === 0 && oversized === 0
+          ? ok(detail)
+          : fail(detail, "npm run qbank:verify");
       },
     },
   ],

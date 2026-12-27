@@ -37,6 +37,14 @@ dashboard/content/qbank/ziliaofenxi-600/*
 !dashboard/content/qbank/ziliaofenxi-600/raw/
 !dashboard/content/qbank/ziliaofenxi-600/sets/
 !dashboard/content/qbank/ziliaofenxi-600/assets/
+!dashboard/content/qbank/tuxing-700/
+dashboard/content/qbank/tuxing-700/*
+!dashboard/content/qbank/tuxing-700/manifest.json
+!dashboard/content/qbank/tuxing-700/crop-specs.json
+!dashboard/content/qbank/tuxing-700/crop-overrides.json
+!dashboard/content/qbank/tuxing-700/raw/
+!dashboard/content/qbank/tuxing-700/sets/
+!dashboard/content/qbank/tuxing-700/assets/
 dashboard/content/qbank/**/.cache/
 dashboard/content/qbank/**/source/
 *.pdf

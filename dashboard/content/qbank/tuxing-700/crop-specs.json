@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "notesCrops": [
+    {
+      "id": "note-s01-q01",
+      "setNo": 1,
+      "notesPage": 1,
+      "unit": "norm",
+      "rect": [
+        0.18,
+        0.21,
+        0.94,
+        0.398
+      ]
+    },
+    {
+      "id": "note-s01-q02",
+      "setNo": 1,
+      "notesPage": 1,
+      "unit": "norm",
+      "rect": [
+        0.51,
+        0.56,
+        0.94,
+        0.635
+      ]
+    },
+    {
+      "id": "note-s01-q03",
+      "setNo": 1,
+      "notesPage": 1,
+      "unit": "norm",
+      "rect": [
+        0.68,
+        0.815,
+        0.96,
+        0.955
+      ]
+    },
+    {
+      "id": "note-s01-q05",
+      "setNo": 1,
+      "notesPage": 2,
+      "unit": "norm",
+      "rect": [
+        0.22,
+        0.495,
+        0.83,
+        0.605
+      ]
+    },
+    {
+      "id": "note-s01-q15",
+      "setNo": 1,
+      "notesPage": 5,
+      "unit": "norm",
+      "rect": [
+        0.02,
+        0.39,
+        0.6,
+        0.495
+      ]
+    },
+    {
+      "id": "note-s01-q16",
+      "setNo": 1,
+      "notesPage": 5,
+      "unit": "norm",
+      "rect": [
+        0.04,
+        0.585,
+        0.51,
+        0.678
+      ]
+    },
+    {
+      "id": "note-s01-q18",
+      "setNo": 1,
+      "notesPage": 6,
+      "unit": "norm",
+      "rect": [
+        0.08,
+        0.195,
+        0.56,
+        0.356
+      ]
+    },
+    {
+      "id": "note-s02-q03",
+      "setNo": 2,
+      "notesPage": 10,
+      "unit": "norm",
+      "rect": [
+        0.04,
+        0.65,
+        0.56,
+        0.83
+      ]
+    },
+    {
+      "id": "note-s02-q13",
+      "setNo": 2,
+      "notesPage": 14,
+      "unit": "norm",
+      "rect": [
+        0.12,
+        0.18,
+        0.47,
+        0.38
+      ]
+    },
+    {
+      "id": "note-s02-q15",
+      "setNo": 2,
+      "notesPage": 14,
+      "unit": "norm",
+      "rect": [
+        0.03,
+        0.74,
+        0.68,
+        0.92
+      ]
+    },
+    {
+      "id": "note-s02-q17",
+      "setNo": 2,
+      "notesPage": 15,
+      "unit": "norm",
+      "rect": [
+        0.09,
+        0.38,
+        0.7,
+        0.57
+      ]
+    },
+    {
+      "id": "note-s02-q18",
+      "setNo": 2,
+      "notesPage": 15,
+      "unit": "norm",
+      "rect": [
+        0.06,
+        0.655,
+        0.64,
+        0.768
+      ]
+    }
+  ]
+}

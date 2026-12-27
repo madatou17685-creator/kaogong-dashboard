@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "bankKey": "tuxing-700",
+  "courseKey": "qbank:tuxing-700",
+  "title": "挑战图形推理 700 题",
+  "subtitle": "刘义恒 · 35 套 × 20 题专项实战题库（第 01–02 套已开放，持续更新）",
+  "subject": "tuxing",
+  "totalPlannedSets": 35,
+  "totalPlannedQuestions": 700,
+  "readySetCount": 2,
+  "readyQuestionCount": 40,
+  "pitfallThreshold": 60,
+  "structure": {
+    "kind": "standalone-sets",
+    "questionsPerSet": 20,
+    "hasBenchmark": false,
+    "hasReferenceAccuracy": false
+  },
+  "sets": [
+    {
+      "setNo": 1,
+      "title": "挑战图推 700 题（一）",
+      "status": "ready",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          7,
+          13
+        ],
+        "answerPdf": [
+          269,
+          269
+        ]
+      },
+      "categories": [
+        "空间类",
+        "数量规律",
+        "黑白块",
+        "属性规律"
+      ],
+      "pitfallCount": 12
+    },
+    {
+      "setNo": 2,
+      "title": "挑战图推 700 题（二）",
+      "status": "ready",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          14,
+          21
+        ],
+        "answerPdf": [
+          269,
+          269
+        ]
+      },
+      "categories": [
+        "数量规律",
+        "复合考点",
+        "位置规律",
+        "属性规律",
+        "黑白块",
+        "样式规律",
+        "空间类"
+      ],
+      "pitfallCount": 11
+    },
+    {
+      "setNo": 3,
+      "title": "挑战图推 700 题（第 03 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          22,
+          27
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 4,
+      "title": "挑战图推 700 题（第 04 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          29,
+          34
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 5,
+      "title": "挑战图推 700 题（第 05 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          36,
+          41
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 6,
+      "title": "挑战图推 700 题（第 06 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          43,
+          48
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 7,
+      "title": "挑战图推 700 题（第 07 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          50,
+          55
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 8,
+      "title": "挑战图推 700 题（第 08 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          57,
+          62
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 9,
+      "title": "挑战图推 700 题（第 09 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          64,
+          69
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 10,
+      "title": "挑战图推 700 题（第 10 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          71,
+          77
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 11,
+      "title": "挑战图推 700 题（第 11 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          79,
+          85
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 12,
+      "title": "挑战图推 700 题（第 12 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          87,
+          92
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 13,
+      "title": "挑战图推 700 题（第 13 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          94,
+          100
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 14,
+      "title": "挑战图推 700 题（第 14 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          102,
+          107
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 15,
+      "title": "挑战图推 700 题（第 15 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          109,
+          114
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 16,
+      "title": "挑战图推 700 题（第 16 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          116,
+          121
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 17,
+      "title": "挑战图推 700 题（第 17 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          123,
+          129
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 18,
+      "title": "挑战图推 700 题（第 18 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          131,
+          137
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 19,
+      "title": "挑战图推 700 题（第 19 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          139,
+          145
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 20,
+      "title": "挑战图推 700 题（第 20 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          147,
+          153
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 21,
+      "title": "挑战图推 700 题（第 21 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          155,
+          161
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 22,
+      "title": "挑战图推 700 题（第 22 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          163,
+          169
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 23,
+      "title": "挑战图推 700 题（第 23 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          171,
+          177
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 24,
+      "title": "挑战图推 700 题（第 24 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          179,
+          184
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 25,
+      "title": "挑战图推 700 题（第 25 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          186,
+          192
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 26,
+      "title": "挑战图推 700 题（第 26 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          194,
+          200
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 27,
+      "title": "挑战图推 700 题（第 27 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          202,
+          208
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 28,
+      "title": "挑战图推 700 题（第 28 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          210,
+          215
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 29,
+      "title": "挑战图推 700 题（第 29 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          217,
+          222
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 30,
+      "title": "挑战图推 700 题（第 30 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          224,
+          230
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 31,
+      "title": "挑战图推 700 题（第 31 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          232,
+          237
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 32,
+      "title": "挑战图推 700 题（第 32 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          239,
+          244
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 33,
+      "title": "挑战图推 700 题（第 33 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          246,
+          252
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 34,
+      "title": "挑战图推 700 题（第 34 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          254,
+          260
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    },
+    {
+      "setNo": 35,
+      "title": "挑战图推 700 题（第 35 套）",
+      "status": "pending",
+      "questionCount": 20,
+      "materialCount": 1,
+      "recommendedMinutes": 15,
+      "benchmark": null,
+      "sourcePages": {
+        "questionPdf": [
+          262,
+          267
+        ],
+        "answerPdf": [
+          269,
+          271
+        ]
+      },
+      "categories": [],
+      "pitfallCount": 0
+    }
+  ],
+  "categoryCounts": [
+    {
+      "category": "数量规律",
+      "count": 12
+    },
+    {
+      "category": "空间类",
+      "count": 9
+    },
+    {
+      "category": "黑白块",
+      "count": 9
+    },
+    {
+      "category": "属性规律",
+      "count": 3
+    },
+    {
+      "category": "复合考点",
+      "count": 3
+    },
+    {
+      "category": "位置规律",
+      "count": 3
+    },
+    {
+      "category": "样式规律",
+      "count": 1
+    }
+  ],
+  "pitfallQuestionIds": [
+    "tx700-s01-q02",
+    "tx700-s01-q03",
+    "tx700-s01-q04",
+    "tx700-s01-q05",
+    "tx700-s01-q12",
+    "tx700-s01-q13",
+    "tx700-s01-q15",
+    "tx700-s01-q16",
+    "tx700-s01-q17",
+    "tx700-s01-q18",
+    "tx700-s01-q19",
+    "tx700-s01-q20",
+    "tx700-s02-q04",
+    "tx700-s02-q07",
+    "tx700-s02-q08",
+    "tx700-s02-q12",
+    "tx700-s02-q13",
+    "tx700-s02-q14",
+    "tx700-s02-q15",
+    "tx700-s02-q16",
+    "tx700-s02-q17",
+    "tx700-s02-q18",
+    "tx700-s02-q20"
+  ],
+  "updatedAt": "2026-12-27T15:18:04.835Z"
+}

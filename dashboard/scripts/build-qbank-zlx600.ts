@@ -20,6 +20,7 @@ import type { RawTableData } from "@kg/tutorial";
 import {
   QBANK_PITFALL_ACCURACY_THRESHOLD,
   getQbankDefinition,
+  isQbankPitfallQuestion,
   normalizeQbankCategory,
   padSetNo,
   validateQbankBank,
@@ -322,7 +323,7 @@ function main(): void {
           q.category,
           (categoryCountMap.get(q.category) ?? 0) + 1,
         );
-        if (q.referenceAccuracy < QBANK_PITFALL_ACCURACY_THRESHOLD) {
+        if (isQbankPitfallQuestion(q, QBANK_PITFALL_ACCURACY_THRESHOLD)) {
           pitfallQuestionIds.push(q.id);
         }
       }
@@ -344,8 +345,8 @@ function main(): void {
     if (compiled) {
       const allQs = compiled.materials.flatMap((m) => m.questions);
       const cats = [...new Set(allQs.map((q) => q.category))];
-      const pitfallCount = allQs.filter(
-        (q) => q.referenceAccuracy < QBANK_PITFALL_ACCURACY_THRESHOLD,
+      const pitfallCount = allQs.filter((q) =>
+        isQbankPitfallQuestion(q, QBANK_PITFALL_ACCURACY_THRESHOLD),
       ).length;
       return {
         setNo,

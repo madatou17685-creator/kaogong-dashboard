@@ -353,7 +353,7 @@ async function OverviewContent() {
               </Link>
               {learningSummary.qbank.activeMockSetNo !== null ? (
                 <Link
-                  href={`/qbank/${learningSummary.qbank.bankKey}/set/${learningSummary.qbank.activeMockSetNo}?mode=mock`}
+                  href={`/qbank/${learningSummary.qbank.activeMockBankKey ?? learningSummary.qbank.bankKey}/set/${learningSummary.qbank.activeMockSetNo}?mode=mock`}
                   className="transition-opacity hover:opacity-80"
                 >
                   <Badge tone="warning">
@@ -362,7 +362,7 @@ async function OverviewContent() {
                 </Link>
               ) : learningSummary.qbank.dueReviews > 0 ? (
                 <Link
-                  href={`/qbank/${learningSummary.qbank.bankKey}/drill?mode=review&tab=due`}
+                  href={`/qbank/${learningSummary.qbank.dueBankKey ?? learningSummary.qbank.bankKey}/drill?mode=review&tab=due`}
                   className="transition-opacity hover:opacity-80"
                 >
                   <Badge tone="warning">
@@ -370,7 +370,11 @@ async function OverviewContent() {
                   </Badge>
                 </Link>
               ) : (
-                <Badge tone="neutral">600 题库</Badge>
+                <Badge tone="neutral">
+                  {learningSummary.qbank.activeBankCount > 1
+                    ? `${learningSummary.qbank.activeBankCount} 套题库`
+                    : `${formatInt(learningSummary.qbank.totalQuestions)} 题`}
+                </Badge>
               )}
             </div>
             <Link href="/qbank" className="block">

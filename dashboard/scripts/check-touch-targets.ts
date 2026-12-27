@@ -74,6 +74,18 @@ const ROUTES = [
     path: "/qbank/ziliaofenxi-600/drill?mode=pitfall",
     slug: "qbank-drill-pitfall",
   },
+  {
+    path: "/qbank/tuxing-700/set/1?mode=mock",
+    slug: "qbank-tx700-mock",
+  },
+  {
+    path: "/qbank/tuxing-700/set/1?mode=material",
+    slug: "qbank-tx700-material",
+  },
+  {
+    path: "/qbank/tuxing-700/drill?mode=pitfall",
+    slug: "qbank-tx700-drill",
+  },
 ] as const;
 
 const OUT_DEFAULT =

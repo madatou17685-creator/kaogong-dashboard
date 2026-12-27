@@ -101,6 +101,9 @@ function parseArgs(argv: string[]): Args {
         "/qbank/ziliaofenxi-600/set/1?mode=mock",
         "/qbank/ziliaofenxi-600/set/2?mode=material",
         "/qbank/ziliaofenxi-600/drill?mode=pitfall",
+        "/qbank/tuxing-700/set/1?mode=mock",
+        "/qbank/tuxing-700/set/1?mode=material",
+        "/qbank/tuxing-700/drill?mode=pitfall",
       );
     } else if (arg === "--path") {
       paths.push(...next().split(",").map((value) => value.trim()).filter(Boolean));

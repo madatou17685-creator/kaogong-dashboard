@@ -9,11 +9,14 @@ import {
   emptyQbankBankStats,
   getActiveQbankSession,
   getCourseLearningSnapshot,
+  getCourseSpeedBudgetSec,
   getQbankBankStats,
   getQbankSessionById,
   getQuestionLearningState,
   getUserNoteText,
   listQbankSessions,
+  loadActiveBlueprint,
+  resolveExamPresetByName,
   type CourseLearningSnapshot,
   type LearningQuestionState,
   type QbankBankStats,
@@ -24,6 +27,7 @@ import {
   QBANK_SUBJECTS,
   extractRevealedQuestion,
   findQbankQuestion,
+  isQbankPitfallQuestion,
   listQbankDefinitions,
   loadAllReadyQbankSets,
   loadQbankManifest,
@@ -41,10 +45,23 @@ import {
   type QbankSetData,
   type QbankSubjectMeta,
 } from "@kg/qbank";
+import { withReader } from "@/lib/db";
 import {
   withCachedLearningReader,
   withLearningReader,
 } from "@/lib/learning-db";
+
+function readQbankSpeedBudgetSec(courseKey: string): number {
+  try {
+    return withReader((db) => {
+      const bp = loadActiveBlueprint(db);
+      const preset = resolveExamPresetByName(bp.name);
+      return getCourseSpeedBudgetSec(courseKey, preset);
+    });
+  } catch {
+    return getCourseSpeedBudgetSec(courseKey);
+  }
+}
 
 export interface QbankCategoryStat {
   category: string;
@@ -77,10 +94,12 @@ export interface QbankSetPageData {
   initialReportSession: QbankSessionRecord | null;
   /** 仅包含 DB 中已提交作答、且不在进行中模考内的题目解析 */
   revealedByQuestionId: Record<string, QbankRevealedQuestion>;
-  /** 供客户端显示「本套历史模考完成次数」等 */
+  /** 供客户端显示「本套历史模考完成次数」等（无基准分题库为 null） */
   benchmark: QbankSetData["benchmark"];
   /** 整套参考题数 */
   totalQuestions: number;
+  /** 动态单题配速预算（秒），如资料分析 75/80s、图形推理 52s */
+  speedBudgetSec: number;
   /** 是否存在下一套可练习套卷（用于战报与末篇「进入下一套」入口） */
   hasNextSet: boolean;
 }
@@ -160,6 +179,8 @@ export function loadQbankHomeData(now: number = Date.now()): QbankHomeData {
     );
 
     const catMap = new Map<string, QbankCategoryStat>();
+    const pitfallThreshold =
+      manifest?.pitfallThreshold ?? QBANK_PITFALL_ACCURACY_THRESHOLD;
     let pitfallTotal = 0;
     let pitfallAnswered = 0;
 
@@ -188,7 +209,7 @@ export function loadQbankHomeData(now: number = Date.now()): QbankHomeData {
               if (qState.firstAttemptCorrect) entry.firstAttemptCorrect += 1;
             }
           }
-          if (q.referenceAccuracy < QBANK_PITFALL_ACCURACY_THRESHOLD) {
+          if (isQbankPitfallQuestion(q, pitfallThreshold)) {
             pitfallTotal += 1;
             if (answered) pitfallAnswered += 1;
           }
@@ -230,7 +251,7 @@ export function loadQbankSetPageData(
   const { snapshot, sessions } = withLearningReader(
     (db) => {
       const setSessions = listQbankSessions(db, { bankKey, setNo, limit: 30 });
-      // 仅按当前套卷裁剪下发手写笔迹（含当前套卷材料级与会话级笔迹），绝不下发其余 29 套无用笔迹
+      // 仅按当前套卷裁剪下发手写笔迹（含材料级、单题级与模考会话隔离级），绝不下发其余套无用笔迹
       const annotationTargetIds: string[] = [];
       for (const mat of fullSet.materials) {
         annotationTargetIds.push(`mat:${mat.id}`);
@@ -239,6 +260,10 @@ export function loadQbankSetPageData(
         }
         for (const q of mat.questions) {
           annotationTargetIds.push(q.id);
+          annotationTargetIds.push(`q:${q.id}`);
+          for (const s of setSessions) {
+            annotationTargetIds.push(`q:${q.id}:sess:${s.id}`);
+          }
         }
       }
       return {
@@ -282,6 +307,7 @@ export function loadQbankSetPageData(
     0,
   );
   const hasNextSet = loadQbankSet(bankKey, setNo + 1) !== null;
+  const speedBudgetSec = readQbankSpeedBudgetSec(courseKey);
 
   return {
     definition,
@@ -294,6 +320,7 @@ export function loadQbankSetPageData(
     revealedByQuestionId,
     benchmark: fullSet.benchmark,
     totalQuestions,
+    speedBudgetSec,
     hasNextSet,
   };
 }
@@ -426,6 +453,9 @@ export function loadQbankDrillPageData(
 
   const now = options.now ?? Date.now();
   const courseKey = qbankCourseKey(bankKey);
+  const manifest = loadQbankManifest(bankKey);
+  const pitfallThreshold =
+    manifest?.pitfallThreshold ?? QBANK_PITFALL_ACCURACY_THRESHOLD;
   const readySets = loadAllReadyQbankSets(bankKey);
   const snapshot = withLearningReader(
     (db) => getCourseLearningSnapshot(db, courseKey),
@@ -448,7 +478,7 @@ export function loadQbankDrillPageData(
       for (const q of m.questions) {
         allEntries.push({ set: s, material: m, question: q });
         catSet.add(q.category);
-        if (q.referenceAccuracy < QBANK_PITFALL_ACCURACY_THRESHOLD) {
+        if (isQbankPitfallQuestion(q, pitfallThreshold)) {
           pitfallCount += 1;
         }
         const st = snapshot.questions[q.id];
@@ -484,7 +514,7 @@ export function loadQbankDrillPageData(
       return activeCategory ? question.category === activeCategory : true;
     }
     if (options.mode === "pitfall") {
-      return question.referenceAccuracy < QBANK_PITFALL_ACCURACY_THRESHOLD;
+      return isQbankPitfallQuestion(question, pitfallThreshold);
     }
     if (reviewTab === "due") {
       return st?.dueAt !== null && st?.dueAt !== undefined && st.dueAt <= now;

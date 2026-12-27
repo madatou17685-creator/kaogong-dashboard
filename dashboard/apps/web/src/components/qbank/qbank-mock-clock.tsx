@@ -109,18 +109,22 @@ export function MockDurationBadges({
   store,
   materialNo,
   questionId,
+  showMaterialDuration = true,
 }: {
   store: MockClockStore;
   materialNo: number;
   questionId: string;
+  showMaterialDuration?: boolean;
 }) {
   const { materialDurationsSec, questionDurationsMs } =
     useMockClockSnapshot(store);
   return (
     <>
-      <span className="font-mono text-2xs num text-muted">
-        本篇用时 {formatClockSec(materialDurationsSec[String(materialNo)] ?? 0)}
-      </span>
+      {showMaterialDuration ? (
+        <span className="font-mono text-2xs num text-muted">
+          本篇用时 {formatClockSec(materialDurationsSec[String(materialNo)] ?? 0)}
+        </span>
+      ) : null}
       <span className="font-mono text-2xs num text-subtle">
         本题 {Math.round((questionDurationsMs[questionId] ?? 0) / 1000)}s
       </span>

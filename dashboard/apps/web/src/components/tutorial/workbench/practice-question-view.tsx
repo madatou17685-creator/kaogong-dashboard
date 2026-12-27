@@ -41,6 +41,7 @@ import { RichText } from "@/components/tutorial/rich-text";
 import {
   LazyQuestionScratchpad,
   LazyQuestionScratchpadButton,
+  type CustomScratchpadStorage,
 } from "@/components/tutorial/workbench/lazy-scratchpad";
 import { useOptionalLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
@@ -274,6 +275,8 @@ export function PracticeQuestionView({
   lessonLabel,
   scheduleFeedback,
   showScratchpad = true,
+  customScratchpadStorage,
+  scratchpadTargetId,
   hideSharedMaterial = false,
   globalShortcuts = false,
   clockEpoch,
@@ -301,6 +304,10 @@ export function PracticeQuestionView({
   lessonLabel?: string;
   scheduleFeedback?: string | null;
   showScratchpad?: boolean;
+  /** 可选自定义手写草稿存储（如 /qbank 经 /api/qbank 写入并按模考会话隔离） */
+  customScratchpadStorage?: CustomScratchpadStorage;
+  /** 可选自定义手写草稿目标键（默认 question.id） */
+  scratchpadTargetId?: string;
   /** 在分屏 MaterialSetRunner 内嵌子问时设为 true，避免重复渲染共享材料 */
   hideSharedMaterial?: boolean;
   /** 单题专注视图可开启全局 A-E/1-5/Enter 快捷键 */
@@ -856,10 +863,11 @@ export function PracticeQuestionView({
 
             {showScratchpad ? (
               <LazyQuestionScratchpadButton
-                questionId={question.id}
+                questionId={scratchpadTargetId ?? question.id}
                 courseKey={courseKey}
                 editing={scratchpadEditing}
                 onToggle={() => setScratchpadEditing((v) => !v)}
+                customStorage={customScratchpadStorage}
               />
             ) : null}
 
@@ -1604,10 +1612,11 @@ export function PracticeQuestionView({
         {/* 按需懒加载整卡透明手写叠加层 */}
         {showScratchpad ? (
           <LazyQuestionScratchpad
-            questionId={question.id}
+            questionId={scratchpadTargetId ?? question.id}
             courseKey={courseKey}
             editing={scratchpadEditing}
             onExit={() => setScratchpadEditing(false)}
+            customStorage={customScratchpadStorage}
           />
         ) : null}
       </article>

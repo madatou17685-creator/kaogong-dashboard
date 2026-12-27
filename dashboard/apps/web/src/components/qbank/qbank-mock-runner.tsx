@@ -144,9 +144,139 @@ export function QbankMockRunner({
   }
 
   const currentEntry = flatEntries[mockCursor] ?? flatEntries[0]!;
-  // 决策项 #4（方案 A）：模考按 sessionId 隔离空白草稿层，彻底杜绝旧算式剧透
-  const sessionInkTargetId = `mat:${currentEntry.material.id}:sess:${activeSession.id}`;
+  const isStandalone = currentEntry.material.blocks.length === 0;
+  // 模考按 sessionId 隔离空白草稿层，彻底杜绝旧算式剧透
+  const sessionInkTargetId = isStandalone
+    ? `q:${currentEntry.question.id}:sess:${activeSession.id}`
+    : `mat:${currentEntry.material.id}:sess:${activeSession.id}`;
   const scratchpadStorage = getScratchpadStorage(sessionInkTargetId);
+
+  if (isStandalone) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-3">
+        {/* 20 题紧凑答题卡 + 单题用时 */}
+        <div className="riso-sheet space-y-2 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-medium text-ink">
+                答题卡（已答{" "}
+                <span className="font-mono font-bold num">
+                  {mockAnsweredCount}/{totalQuestions}
+                </span>
+                ）
+              </span>
+              <MockDurationBadges
+                store={clockStore}
+                materialNo={currentEntry.material.materialNo}
+                questionId={currentEntry.question.id}
+                showMaterialDuration={false}
+              />
+              {mockSaveHint ? (
+                <span className="text-2xs text-subtle">{mockSaveHint}</span>
+              ) : null}
+            </div>
+            <button
+              type="button"
+              onClick={onOpenSubmitModal}
+              className="tap-control font-semibold text-accent hover:underline"
+            >
+              统一交卷出战报
+            </button>
+          </div>
+          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+            {flatEntries.map((entry, globalIdx) => {
+              const isCur = globalIdx === mockCursor;
+              const answered = Boolean(
+                mockAnswers[entry.question.id] &&
+                  mockAnswers[entry.question.id] !== "__GIVE_UP__",
+              );
+              return (
+                <button
+                  key={entry.question.id}
+                  type="button"
+                  onClick={() => onJumpCursor(globalIdx)}
+                  aria-label={`跳至第 ${entry.question.questionNo} 题`}
+                  aria-current={isCur ? "step" : undefined}
+                  className={cn(
+                    "tap-control flex min-h-8 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
+                    isCur
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                      : answered
+                        ? "border-mark/50 bg-mark text-mark-ink"
+                        : "border-line bg-surface text-muted hover:text-ink",
+                  )}
+                >
+                  {entry.question.questionNo}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 当前独立模考题（居中宽画幅，直接覆盖题面手写草稿且按会话隔离） */}
+        <PracticeQuestionView
+          key={`mock-${currentEntry.question.id}`}
+          question={qbankQuestionToIR(currentEntry.question, undefined, {
+            hideAnswer: true,
+          })}
+          indexLabel={`第 ${currentEntry.question.questionNo} / ${totalQuestions} 题`}
+          courseKey={courseKey}
+          showScratchpad={true}
+          scratchpadTargetId={sessionInkTargetId}
+          customScratchpadStorage={scratchpadStorage}
+          hideSharedMaterial={true}
+          globalShortcuts
+          hideSourceBeforeSubmit
+          sessionAdapter={makeAdapter(currentEntry.question.id, null, null)}
+          deferredSelection={{
+            selectedChoice: mockAnswers[currentEntry.question.id] ?? null,
+            excludedKeys: mockExcluded[currentEntry.question.id] ?? [],
+            onSelectChoice: (choice) =>
+              onSelectChoice(currentEntry.question.id, choice),
+            onToggleExclude: (key) =>
+              onToggleExclude(
+                currentEntry.question.id,
+                key,
+                currentEntry.question.options.length,
+              ),
+          }}
+        />
+
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            disabled={mockCursor <= 0}
+            onClick={() => onJumpCursor(Math.max(0, mockCursor - 1))}
+            className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden />
+            上一题
+          </button>
+          {mockCursor >= totalQuestions - 1 ? (
+            <button
+              type="button"
+              onClick={onOpenSubmitModal}
+              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-5 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+            >
+              <Send className="size-3.5" aria-hidden />
+              交卷查看战报
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() =>
+                onJumpCursor(Math.min(totalQuestions - 1, mockCursor + 1))
+              }
+              className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+            >
+              下一题
+              <ArrowRight className="size-3.5" aria-hidden />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">

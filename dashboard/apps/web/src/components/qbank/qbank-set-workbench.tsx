@@ -10,8 +10,8 @@ import type {
   QbankSessionRecord,
 } from "@kg/db";
 import {
-  QBANK_PITFALL_ACCURACY_THRESHOLD,
   formatPeanutDelta,
+  isQbankPitfallQuestion,
   padSetNo,
 } from "@kg/qbank/client";
 import type { QbankRevealedQuestion } from "@kg/qbank/types";
@@ -61,9 +61,20 @@ export function QbankSetWorkbench({
   initialMode?: WorkbenchMode;
 }) {
   const { openMobileNav } = useAppShell();
-  const { definition, courseKey, set, benchmark, totalQuestions, hasNextSet } =
-    initialData;
+  const {
+    definition,
+    courseKey,
+    set,
+    benchmark,
+    totalQuestions,
+    speedBudgetSec,
+    hasNextSet,
+  } = initialData;
   const bankKey = definition.bankKey;
+  const isStandalone = definition.structure?.kind === "standalone-sets";
+  const hasRefAcc = definition.structure?.hasReferenceAccuracy !== false;
+  const notesHeading = definition.subject === "tuxing" ? "笔记点拨" : "花生批注";
+  const practiceModeLabel = isStandalone ? "逐题精练" : "单篇精练";
   const lessonId = `set-${padSetNo(set.setNo)}`;
 
   const flatEntries = useMemo<QbankFlatEntry[]>(() => {
@@ -823,48 +834,73 @@ export function QbankSetWorkbench({
 
     const byCategory = new Map<
       string,
-      { category: string; total: number; correct: number }
+      { category: string; total: number; correct: number; durationSec: number }
     >();
+    const slowQuestions: QbankMockReportBreakdown["slowQuestions"] = [];
     let pitfallTotal = 0;
     let pitfallCorrect = 0;
     for (const entry of flatEntries) {
       const rev = revealedMap[entry.question.id];
       const picked = reportSession.answers[entry.question.id];
       const ok = Boolean(rev && picked === rev.answer);
+      const durMs =
+        reportSession.questionDurationsMs?.[entry.question.id] ?? 0;
+      const durSec = Math.round(durMs / 1000);
       if (!rev) continue;
       const cat = byCategory.get(rev.category) ?? {
         category: rev.category,
         total: 0,
         correct: 0,
+        durationSec: 0,
       };
       cat.total += 1;
       if (ok) cat.correct += 1;
+      cat.durationSec += durSec;
       byCategory.set(rev.category, cat);
 
-      if (rev.referenceAccuracy < QBANK_PITFALL_ACCURACY_THRESHOLD) {
+      if (isQbankPitfallQuestion(rev)) {
         pitfallTotal += 1;
         if (ok) pitfallCorrect += 1;
       }
+
+      if (durSec > speedBudgetSec) {
+        slowQuestions.push({
+          questionId: entry.question.id,
+          questionNo: entry.question.questionNo,
+          category: rev.category,
+          questionType: rev.questionType,
+          durationSec: durSec,
+          correct: ok,
+        });
+      }
     }
+
+    slowQuestions.sort((a, b) => b.durationSec - a.durationSec);
 
     return {
       byMaterial,
       byCategory: [...byCategory.values()].sort(
         (a, b) => a.correct / a.total - b.correct / b.total,
       ),
+      slowQuestions,
       pitfallTotal,
       pitfallCorrect,
-      delta: formatPeanutDelta(
-        reportSession.correctCount,
-        benchmark.peanutAvgCorrect,
-      ),
+      delta:
+        benchmark && definition.structure?.hasBenchmark !== false
+          ? formatPeanutDelta(
+              reportSession.correctCount,
+              benchmark.peanutAvgCorrect,
+            )
+          : null,
     };
   }, [
-    benchmark.peanutAvgCorrect,
+    benchmark,
+    definition.structure?.hasBenchmark,
     flatEntries,
     reportSession,
     revealedMap,
     set.materials,
+    speedBudgetSec,
   ]);
 
   return (
@@ -887,8 +923,8 @@ export function QbankSetWorkbench({
               <ArrowLeft className="size-3.5" aria-hidden />
               <span className="hidden sm:inline">返回题库</span>
             </Link>
-            <div className="min-w-0">
-              <p className="truncate font-display text-sm font-bold text-ink">
+            <div className="hidden min-w-0 sm:block">
+              <p className="truncate whitespace-nowrap font-display text-sm font-bold text-ink">
                 {definition.title} · {set.title}
               </p>
             </div>
@@ -926,7 +962,7 @@ export function QbankSetWorkbench({
                     : "text-muted hover:text-ink",
                 )}
               >
-                单篇精练
+                {practiceModeLabel}
               </button>
             </div>
 
@@ -981,6 +1017,136 @@ export function QbankSetWorkbench({
         ) : null}
 
         {mode === "material" ? (
+          isStandalone ? (
+            <div className="mx-auto max-w-4xl space-y-3">
+              <div className="riso-sheet space-y-2 p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
+                  <span className="font-medium text-ink">
+                    逐题精练答题卡（共{" "}
+                    <span className="font-mono font-bold num">
+                      {currentMaterial.questions.length}
+                    </span>{" "}
+                    题）
+                  </span>
+                  <span className="text-subtle">
+                    提交前不显示答案、考点分类与真题出处
+                  </span>
+                </div>
+                <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+                  {currentMaterial.questions.map((q, idx) => {
+                    const st = snapshot.questions[q.id];
+                    const submitted =
+                      st?.currentChoice !== null &&
+                      st?.currentChoice !== undefined;
+                    const ok = submitted && st?.currentCorrect === true;
+                    const bad = submitted && st?.currentCorrect === false;
+                    const isCur = idx === subCursor;
+                    return (
+                      <button
+                        key={q.id}
+                        type="button"
+                        onClick={() => setSubCursor(idx)}
+                        aria-label={`跳至第 ${q.questionNo} 题`}
+                        aria-current={isCur ? "step" : undefined}
+                        className={cn(
+                          "tap-control flex min-h-8 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
+                          isCur
+                            ? "border-line-strong bg-riso-butter font-bold text-riso-ink ring-1 ring-line-strong"
+                            : ok
+                              ? "border-positive/50 bg-positive-soft text-positive"
+                              : bad
+                                ? "border-negative/50 bg-negative-soft text-negative"
+                                : "border-line bg-surface text-muted hover:text-ink",
+                        )}
+                      >
+                        {q.questionNo}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {activeSubQuestion ? (() => {
+                const qIR = currentMaterialQuestionsIR[subCursor]!;
+                const rev = revealedMap[activeSubQuestion.id];
+                const inkTargetId = `q:${activeSubQuestion.id}`;
+                return (
+                  <PracticeQuestionView
+                    key={activeSubQuestion.id}
+                    question={qIR}
+                    indexLabel={`第 ${activeSubQuestion.questionNo} / ${currentMaterial.questions.length} 题`}
+                    courseKey={courseKey}
+                    attemptSource="practice"
+                    sessionAdapter={makeAdapter(activeSubQuestion.id)}
+                    showScratchpad={true}
+                    scratchpadTargetId={inkTargetId}
+                    customScratchpadStorage={getScratchpadStorage(inkTargetId)}
+                    hideSharedMaterial={true}
+                    globalShortcuts
+                    hideSourceBeforeSubmit
+                    hideDefaultErrorTagLink
+                    hideDefaultAnalysis
+                    submittingServer={
+                      submittingQuestionId === activeSubQuestion.id
+                    }
+                    onServerSubmit={(choice, durationMs) =>
+                      handleSingleServerSubmit(
+                        activeSubQuestion.id,
+                        choice,
+                        durationMs,
+                      )
+                    }
+                    postSubmitExtra={
+                      rev ? (
+                        <QbankAnalysisCard
+                          bankKey={bankKey}
+                          revealed={rev}
+                          hasReferenceAccuracy={hasRefAcc}
+                          notesHeading={notesHeading}
+                        />
+                      ) : null
+                    }
+                  />
+                );
+              })() : null}
+
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  disabled={subCursor <= 0}
+                  onClick={() => setSubCursor((i) => Math.max(0, i - 1))}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
+                >
+                  <ArrowLeft className="size-3.5" aria-hidden />
+                  上一题
+                </button>
+                {subCursor >= currentMaterial.questions.length - 1 &&
+                hasNextSet ? (
+                  <Link
+                    href={`/qbank/${bankKey}/set/${set.setNo + 1}?mode=material`}
+                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink"
+                  >
+                    进入第 {padSetNo(set.setNo + 1)} 套逐题精练
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={subCursor >= currentMaterial.questions.length - 1}
+                    onClick={() =>
+                      setSubCursor((i) =>
+                        Math.min(currentMaterial.questions.length - 1, i + 1),
+                      )
+                    }
+                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink disabled:opacity-40"
+                  >
+                    下一题
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div
@@ -1074,6 +1240,8 @@ export function QbankSetWorkbench({
                         <QbankAnalysisCard
                           bankKey={bankKey}
                           revealed={rev}
+                          hasReferenceAccuracy={hasRefAcc}
+                          notesHeading={notesHeading}
                           locatorHighlighted={Boolean(locatorHighlights[qIR.id])}
                           locatorMatchKind={
                             analyzeMaterialLocatorMatches(
@@ -1110,6 +1278,7 @@ export function QbankSetWorkbench({
               </div>
             ) : null}
           </div>
+          )
         ) : null}
 
         {mode === "mock" && mockStage === "setup" ? (
@@ -1117,6 +1286,8 @@ export function QbankSetWorkbench({
             bankTitle={definition.title}
             setTitle={set.title}
             totalQuestions={totalQuestions}
+            recommendedMinutes={set.recommendedMinutes}
+            structure={definition.structure}
             benchmark={benchmark}
             selectedLimitSec={selectedLimitSec}
             onSelectLimitSec={setSelectedLimitSec}
@@ -1188,6 +1359,8 @@ export function QbankSetWorkbench({
             bankKey={bankKey}
             setNo={set.setNo}
             hasNextSet={hasNextSet}
+            structure={definition.structure}
+            speedBudgetSec={speedBudgetSec}
             benchmark={benchmark}
             reportSession={reportSession}
             reportBreakdown={reportBreakdown}
@@ -1209,6 +1382,9 @@ export function QbankSetWorkbench({
           <QbankMockReview
             bankKey={bankKey}
             courseKey={courseKey}
+            structure={definition.structure}
+            speedBudgetSec={speedBudgetSec}
+            notesHeading={notesHeading}
             reportSession={reportSession}
             reviewEntries={reviewEntries}
             reviewWrongOnly={reviewWrongOnly}
@@ -1251,7 +1427,7 @@ export function QbankSetWorkbench({
                 当前整套模考尚未结束
               </h2>
               <p className="text-sm text-muted">
-                为防止重刷态缺解析或首刷态提前漏题，切换至「单篇精练」前请先交卷出战报，或放弃本次模考会话（历史已交卷记录不会受影响）。
+                为防止重刷态缺解析或首刷态提前漏题，切换至「{practiceModeLabel}」前请先交卷出战报，或放弃本次模考会话（历史已交卷记录不会受影响）。
               </p>
               <div className="flex flex-wrap justify-end gap-2">
                 <button

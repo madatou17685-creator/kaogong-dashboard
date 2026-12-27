@@ -40,7 +40,7 @@ export function qbankOptionToIR(
   opt: QbankPublicQuestion["options"][number],
   revealed: boolean,
 ): PracticeOptionIR {
-  const neutralAlt = `选项 ${opt.key} 统计图`;
+  const neutralAlt = `选项 ${opt.key} 图形`;
   return {
     key: opt.key,
     ...(opt.text !== undefined ? { text: opt.text } : {}),
@@ -89,7 +89,7 @@ export function qbankQuestionToIR(
           stemMedia: toQbankRawMedia(
             question.bankKey,
             question.stemMedia,
-            showRevealed ? question.stemMedia.alt : `第 ${question.questionNo} 题图表`,
+            showRevealed ? question.stemMedia.alt : `第 ${question.questionNo} 题题干图`,
           ),
         }
       : {}),

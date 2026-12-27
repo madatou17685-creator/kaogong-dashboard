@@ -31,14 +31,33 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
   const [selectedSubject, setSelectedSubject] = useState<QbankSubject | "all">(
     "all",
   );
+  const [selectedBankKey, setSelectedBankKey] = useState<string | null>(null);
 
   const visibleBanks =
     selectedSubject === "all"
       ? data.banks
       : data.banks.filter((b) => b.definition.subject === selectedSubject);
 
+  const activeBanks = visibleBanks.filter(
+    (b) => b.definition.status === "active",
+  );
+
   const primaryBank =
-    visibleBanks.find((b) => b.definition.status === "active") ?? null;
+    activeBanks.find((b) => b.definition.bankKey === selectedBankKey) ??
+    activeBanks[0] ??
+    null;
+
+  const isStandalone =
+    primaryBank?.definition.structure?.kind === "standalone-sets";
+  const hasBenchmark =
+    primaryBank?.definition.structure?.hasBenchmark !== false;
+  const hasRefAcc =
+    primaryBank?.definition.structure?.hasReferenceAccuracy !== false;
+  const pitfallLabel = hasRefAcc ? "低正确率坑题" : "难题与重点题";
+  const practiceLabel = isStandalone ? "逐题精练" : "单篇精练（一拖五）";
+  const practiceLockedLabel = isStandalone
+    ? "模考中已锁定逐题精练"
+    : "模考中已锁定单篇精练";
 
   const placeholderSubjects = data.subjects.filter((s) =>
     selectedSubject === "all"
@@ -56,30 +75,56 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
         )
       : null;
 
-  // 计算已完成模考相对花生平均对题数的平均差值
+  // 计算已完成模考相对花生平均对题数的平均差值（仅 hasBenchmark === true 题库）
   let peanutDeltaSummary: {
     label: string;
     tone: "positive" | "negative" | "neutral";
   } | null = null;
+  let bestMockScore: number | null = null;
+  let latestMockScore: number | null = null;
+  let latestMockAt = -1;
   if (primaryBank && primaryBank.manifest) {
-    const completedMockSets = primaryBank.manifest.sets.filter((s) => {
-      if (s.status !== "ready" || !s.benchmark) return false;
+    const readySets = primaryBank.manifest.sets.filter(
+      (s) => s.status === "ready",
+    );
+    for (const s of readySets) {
       const st = primaryBank.stats.bySet[s.setNo];
-      return st && st.latestMockCorrect !== null;
-    });
-    if (completedMockSets.length > 0) {
-      const avgScore =
-        completedMockSets.reduce(
-          (sum, s) =>
-            sum + (primaryBank.stats.bySet[s.setNo]?.latestMockCorrect ?? 0),
-          0,
-        ) / completedMockSets.length;
-      const avgBench =
-        completedMockSets.reduce(
-          (sum, s) => sum + (s.benchmark?.peanutAvgCorrect ?? 12.6),
-          0,
-        ) / completedMockSets.length;
-      peanutDeltaSummary = formatPeanutDelta(avgScore, avgBench);
+      if (!st) continue;
+      if (
+        st.bestMockCorrect !== null &&
+        (bestMockScore === null || st.bestMockCorrect > bestMockScore)
+      ) {
+        bestMockScore = st.bestMockCorrect;
+      }
+      if (
+        st.latestMockCorrect !== null &&
+        st.latestMockAt !== null &&
+        st.latestMockAt > latestMockAt
+      ) {
+        latestMockAt = st.latestMockAt;
+        latestMockScore = st.latestMockCorrect;
+      }
+    }
+    if (hasBenchmark) {
+      const completedMockSets = readySets.filter((s) => {
+        if (!s.benchmark) return false;
+        const st = primaryBank.stats.bySet[s.setNo];
+        return st && st.latestMockCorrect !== null;
+      });
+      if (completedMockSets.length > 0) {
+        const avgScore =
+          completedMockSets.reduce(
+            (sum, s) =>
+              sum + (primaryBank.stats.bySet[s.setNo]?.latestMockCorrect ?? 0),
+            0,
+          ) / completedMockSets.length;
+        const avgBench =
+          completedMockSets.reduce(
+            (sum, s) => sum + (s.benchmark?.peanutAvgCorrect ?? 12.6),
+            0,
+          ) / completedMockSets.length;
+        peanutDeltaSummary = formatPeanutDelta(avgScore, avgBench);
+      }
     }
   }
 
@@ -128,7 +173,7 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
               题库刷题
             </h1>
             <p className="max-w-2xl text-sm text-muted">
-              独立于行测教程课节的整套实战题库，支持 20 题限时模考断点续做、一拖五单篇精练与智能间隔错题复习（FSRS-6 算法按遗忘曲线与配速自动排期）。
+              独立于行测教程课节的整套实战题库，支持限时模考断点续做、单篇/逐题精练与智能间隔错题复习（FSRS-6 算法按遗忘曲线与配速自动排期）。
             </p>
           </div>
           {primaryBank ? (
@@ -190,7 +235,15 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                     : `${sub.label}题库架构已预留，敬请期待`
                 }
                 onClick={() => {
-                  if (hasActive) setSelectedSubject(sub.subject);
+                  if (hasActive) {
+                    setSelectedSubject(sub.subject);
+                    const first = data.banks.find(
+                      (b) =>
+                        b.definition.subject === sub.subject &&
+                        b.definition.status === "active",
+                    );
+                    if (first) setSelectedBankKey(first.definition.bankKey);
+                  }
                 }}
                 className={cn(
                   "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3.5 py-1 text-xs font-medium transition-colors",
@@ -209,6 +262,51 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
             );
           })}
         </div>
+
+        {/* 多题库切换卡片区（全部科目下存在 ≥2 个激活题库时展示） */}
+        {selectedSubject === "all" && activeBanks.length > 1 ? (
+          <div
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            aria-label="切换已开放题库"
+          >
+            {activeBanks.map((bank) => {
+              const selected =
+                primaryBank?.definition.bankKey === bank.definition.bankKey;
+              return (
+                <button
+                  key={bank.definition.bankKey}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setSelectedBankKey(bank.definition.bankKey)}
+                  className={cn(
+                    "tap-control flex flex-col items-start gap-1.5 p-4 text-left transition-colors",
+                    selected ? "riso-card-active" : "riso-card hover:bg-surface-2/40",
+                  )}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
+                      {bank.definition.subjectLabel}
+                    </span>
+                    <span className="font-mono text-2xs num text-muted">
+                      已开放 {bank.manifest?.readySetCount ?? 0}/
+                      {bank.definition.totalPlannedSets} 套
+                    </span>
+                  </div>
+                  <p className="font-display text-lg font-bold text-ink">
+                    {bank.definition.title}
+                  </p>
+                  <p className="font-mono text-2xs num text-muted">
+                    已作答 {bank.stats.totalAnswered}/
+                    {bank.manifest?.readyQuestionCount ?? 0} 题
+                    {bank.stats.dueReviews > 0
+                      ? ` · 到期 ${bank.stats.dueReviews}`
+                      : ""}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
       </header>
 
       {/* 当前激活题库汇总卡 + 专项入口 */}
@@ -247,7 +345,7 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                   className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-bold text-ink hover:bg-surface-2"
                 >
                   <Flame className="size-3.5 text-negative" aria-hidden />
-                  低正确率坑题（
+                  {pitfallLabel}（
                   <span className="num">{primaryBank.pitfallTotal}</span>）
                 </Link>
               </div>
@@ -288,19 +386,31 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                 ) : null}
               </div>
               <div className="riso-sheet p-3">
-                <p className="text-2xs text-subtle">对比花生均分</p>
-                {peanutDeltaSummary ? (
-                  <p
-                    className={cn(
-                      "mt-1 font-mono text-sm font-bold num",
-                      peanutDeltaSummary.tone === "positive"
-                        ? "text-positive"
-                        : peanutDeltaSummary.tone === "negative"
-                          ? "text-negative"
-                          : "text-ink",
-                    )}
-                  >
-                    {peanutDeltaSummary.label}
+                <p className="text-2xs text-subtle">
+                  {hasBenchmark ? "对比花生均分" : "模考战绩"}
+                </p>
+                {hasBenchmark ? (
+                  peanutDeltaSummary ? (
+                    <p
+                      className={cn(
+                        "mt-1 font-mono text-sm font-bold num",
+                        peanutDeltaSummary.tone === "positive"
+                          ? "text-positive"
+                          : peanutDeltaSummary.tone === "negative"
+                            ? "text-negative"
+                            : "text-ink",
+                      )}
+                    >
+                      {peanutDeltaSummary.label}
+                    </p>
+                  ) : (
+                    <p className="mt-1 font-mono text-sm font-bold text-muted">
+                      待完成模考
+                    </p>
+                  )
+                ) : latestMockScore !== null ? (
+                  <p className="mt-1 font-mono text-sm font-bold num text-ink">
+                    最佳 {bestMockScore ?? latestMockScore} · 最近 {latestMockScore}
                   </p>
                 ) : (
                   <p className="mt-1 font-mono text-sm font-bold text-muted">
@@ -379,10 +489,19 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                   </span>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-ink">低正确率坑题</p>
+                  <p className="text-sm font-bold text-ink">{pitfallLabel}</p>
                   <p className="text-2xs text-muted">
-                    参考正确率 &lt; {primaryBank.manifest.pitfallThreshold}%（已练{" "}
-                    <span className="num">{primaryBank.pitfallAnswered}</span>）
+                    {hasRefAcc ? (
+                      <>
+                        参考正确率 &lt; {primaryBank.manifest.pitfallThreshold}%（已练{" "}
+                        <span className="num">{primaryBank.pitfallAnswered}</span>）
+                      </>
+                    ) : (
+                      <>
+                        难题清单 / 五星重点 / 复盘紫框题（已练{" "}
+                        <span className="num">{primaryBank.pitfallAnswered}</span>）
+                      </>
+                    )}
                   </p>
                 </div>
               </Link>
@@ -416,7 +535,7 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
                 <BookOpen className="size-4 text-accent" aria-hidden />
-                30 套练习题状态总览
+                {primaryBank.manifest.totalPlannedSets} 套练习题状态总览
               </h2>
               <span className="font-mono text-2xs num text-muted">
                 已就绪 {primaryBank.manifest.readySetCount} 套 · 待提取{" "}
@@ -461,8 +580,10 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                         </span>
                       </div>
                       <p className="font-mono text-2xs num text-subtle">
-                        解析页 p.{s.sourcePages.answerPdf[0]}–
-                        {s.sourcePages.answerPdf[1]} · {s.questionCount} 题
+                        {s.sourcePages.questionPdf
+                          ? `讲义页 p.${s.sourcePages.questionPdf[0]}–${s.sourcePages.questionPdf[1]}`
+                          : `解析页 p.${s.sourcePages.answerPdf[0]}–${s.sourcePages.answerPdf[1]}`}{" "}
+                        · {s.questionCount} 题
                       </p>
                     </div>
                   );
@@ -482,20 +603,20 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-sm font-bold num text-ink">
+                        <span className="truncate font-mono text-sm font-bold num text-ink">
                           {s.title}
                         </span>
                         {activeMock ? (
-                          <span className="rounded-full border border-line-strong bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
+                          <span className="shrink-0 whitespace-nowrap rounded-full border border-line-strong bg-riso-butter px-2 py-0.5 text-2xs font-bold text-riso-ink">
                             模考进行中
                           </span>
                         ) : answered >= s.questionCount ? (
-                          <span className="inline-flex items-center gap-0.5 rounded-full border border-positive/40 bg-positive-soft px-2 py-0.5 text-2xs font-medium text-positive">
+                          <span className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full border border-positive/40 bg-positive-soft px-2 py-0.5 text-2xs font-medium text-positive">
                             <CheckCircle2 className="size-3" aria-hidden />
                             已完成
                           </span>
                         ) : (
-                          <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
+                          <span className="shrink-0 whitespace-nowrap rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
                             可刷题
                           </span>
                         )}
@@ -514,12 +635,21 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                             {firstPct !== null ? `${firstPct}%` : "未作答"}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span>花生均分</span>
-                          <span className="font-mono num text-ink">
-                            {s.benchmark?.peanutAvgCorrect ?? "—"}/20
-                          </span>
-                        </div>
+                        {hasBenchmark ? (
+                          <div className="flex items-center justify-between">
+                            <span>花生均分</span>
+                            <span className="font-mono num text-ink">
+                              {s.benchmark?.peanutAvgCorrect ?? "—"}/{s.questionCount}
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="flex items-center justify-between">
+                            <span>难题 / 重点题</span>
+                            <span className="font-mono num text-ink">
+                              {s.pitfallCount} 道
+                            </span>
+                          </div>
+                        )}
                         {st && st.completedMockCount > 0 ? (
                           <div className="flex items-center justify-between">
                             <span>模考最佳/最近</span>
@@ -553,8 +683,8 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                         </p>
                       ) : (
                         <p className="rounded-control border border-line bg-surface-2 px-2 py-1 text-center text-2xs text-subtle num">
-                          坑题 {s.pitfallCount} 道 · 限时 {s.recommendedMinutes}{" "}
-                          分钟
+                          {hasRefAcc ? "坑题" : "重点"} {s.pitfallCount} 道 · 限时{" "}
+                          {s.recommendedMinutes} 分钟
                         </p>
                       )}
                     </div>
@@ -582,17 +712,17 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                       {activeMock ? (
                         <span
                           aria-disabled="true"
-                          title="当前套卷整套模考进行中，请先交卷或放弃模考后再进入单篇精练"
+                          title={`当前套卷整套模考进行中，请先交卷或放弃模考后再进入${practiceLabel}`}
                           className="inline-flex min-h-9 w-full cursor-not-allowed items-center justify-center rounded-full border border-dashed border-line bg-surface-2/60 px-3 py-1.5 text-2xs font-medium text-subtle"
                         >
-                          模考中已锁定单篇精练
+                          {practiceLockedLabel}
                         </span>
                       ) : (
                         <Link
                           href={`/qbank/${primaryBank.definition.bankKey}/set/${s.setNo}?mode=material`}
                           className="tap-control inline-flex min-h-9 w-full items-center justify-center rounded-full border border-line-sheet bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
                         >
-                          单篇精练（一拖五）
+                          {practiceLabel}
                         </Link>
                       )}
                     </div>

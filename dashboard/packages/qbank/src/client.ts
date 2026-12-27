@@ -14,6 +14,37 @@ import type {
 /** 默认低正确率坑题阈值（参考正确率 < 60%） */
 export const QBANK_PITFALL_ACCURACY_THRESHOLD = 60;
 
+/** 图形推理 700 题归一化主分类（9 大类） */
+export const TUXING_QBANK_CATEGORIES = [
+  "位置规律",
+  "样式规律",
+  "属性规律",
+  "数量规律",
+  "图形关系",
+  "黑白块",
+  "汉字字母数字",
+  "空间类",
+  "复合考点",
+] as const;
+
+export const TUXING_QBANK_CATEGORY_SET: ReadonlySet<string> = new Set(
+  TUXING_QBANK_CATEGORIES,
+);
+
+/**
+ * 判断题目是否属于「低正确率坑题 / 难题与重点题」队列。
+ */
+export function isQbankPitfallQuestion(
+  q: { isPitfall?: boolean; referenceAccuracy?: number },
+  threshold: number = QBANK_PITFALL_ACCURACY_THRESHOLD,
+): boolean {
+  if (q.isPitfall === true) return true;
+  if (typeof q.referenceAccuracy === "number") {
+    return q.referenceAccuracy < threshold;
+  }
+  return false;
+}
+
 /**
  * 题库命名空间前缀，用于在 learning.db 中与现有 7 门行测教程严格隔离。
  */
@@ -83,10 +114,14 @@ export function extractRevealedQuestion(
   q: QbankQuestion,
   mat: QbankMaterial,
 ): QbankRevealedQuestion {
+  const sourceExam = q.sourceExam || mat.sourceExam || undefined;
   return {
     questionId: q.id,
     answer: q.answer,
-    referenceAccuracy: q.referenceAccuracy,
+    ...(typeof q.referenceAccuracy === "number"
+      ? { referenceAccuracy: q.referenceAccuracy }
+      : {}),
+    isPitfall: isQbankPitfallQuestion(q),
     questionType: q.questionType,
     category: q.category,
     tags: q.tags,
@@ -96,7 +131,7 @@ export function extractRevealedQuestion(
     materialLocators: mat.locators.filter(
       (loc) => loc.questionNo === q.questionNo,
     ),
-    sourceExam: mat.sourceExam,
+    ...(sourceExam ? { sourceExam } : {}),
   };
 }
 

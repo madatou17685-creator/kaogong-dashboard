@@ -69,6 +69,9 @@ export function QbankDrillWorkbench({
     counts,
   } = initialData;
   const bankKey = definition.bankKey;
+  const hasRefAcc = definition.structure?.hasReferenceAccuracy !== false;
+  const pitfallLabel = hasRefAcc ? "低正确率坑题" : "难题与重点题";
+  const notesHeading = definition.subject === "tuxing" ? "笔记点拨" : "花生批注";
 
   const [snapshot, setSnapshot] = useState<CourseLearningSnapshot>(
     initialData.snapshot,
@@ -280,7 +283,9 @@ export function QbankDrillWorkbench({
     mode === "category"
       ? `题型专项 · ${category ?? "全部"}`
       : mode === "pitfall"
-        ? "低正确率坑题专项（< 60%）"
+        ? hasRefAcc
+          ? "低正确率坑题专项（< 60%）"
+          : `${pitfallLabel}专项`
         : reviewTab === "due"
           ? "FSRS-6 到期复习"
           : reviewTab === "favorite"
@@ -348,7 +353,7 @@ export function QbankDrillWorkbench({
               )}
             >
               <Flame className="size-3.5 text-negative" aria-hidden />
-              低正确率坑题
+              {pitfallLabel}
               <span className="font-mono num">{counts.pitfall}</span>
             </Link>
             <Link
@@ -658,7 +663,7 @@ export function QbankDrillWorkbench({
                 ? "可切换回「全部」筛选条件继续练习。"
                 : mode === "review" && reviewTab === "due" && counts.wrong > 0
                   ? `今日暂无 FSRS 到期题，但错题本已有 ${counts.wrong} 道活跃错题可直接盲测重做。`
-                  : "可先刷整套模考或按低正确率坑题 / 题型分类专项突破。"}
+                  : "可先刷整套模考或按" + pitfallLabel + " / 题型分类专项突破。"}
             </p>
             <div className="flex flex-wrap justify-center gap-2 pt-1">
               {items.length > 0 ? (
@@ -687,7 +692,7 @@ export function QbankDrillWorkbench({
                   href={`/qbank/${bankKey}/drill?mode=pitfall`}
                   className="riso-pill tap-control inline-flex min-h-10 items-center bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
                 >
-                  去练低正确率坑题（{counts.pitfall}）
+                  去练{pitfallLabel}（{counts.pitfall}）
                 </Link>
               ) : null}
               <Link
@@ -734,13 +739,18 @@ export function QbankDrillWorkbench({
               : (peeked?.noteText ??
                 snapshot.notes[current.question.id]?.noteText ??
                 "");
+            const isStandaloneMaterial = currentMaterial.blocks.length === 0;
             const hasTableInMaterial = currentMaterial.blocks.some(
               (b) => b.type === "table",
             );
-            // 盲测重做态下隐藏历史笔迹防剧透，仅用独立临时草稿键；非盲测态统一读写 mat:<materialId>
-            const inkTargetId = isBlindReviewState
-              ? `mat:${currentMaterial.id}:drill:${current.question.id}`
-              : `mat:${currentMaterial.id}`;
+            // 盲测重做态下隐藏历史笔迹防剧透，仅用独立临时草稿键
+            const inkTargetId = isStandaloneMaterial
+              ? isBlindReviewState
+                ? `q:${current.question.id}:drill`
+                : `q:${current.question.id}`
+              : isBlindReviewState
+                ? `mat:${currentMaterial.id}:drill:${current.question.id}`
+                : `mat:${currentMaterial.id}`;
             const savedInk = snapshot.annotations[inkTargetId];
             const scratchpadStorage: CustomScratchpadStorage = {
               strokesJson: savedInk?.strokesJson,
@@ -856,6 +866,105 @@ export function QbankDrillWorkbench({
               },
             };
 
+            const peekBanner =
+              mode === "review" && !submittedRev && hasHistoryAttempt ? (
+                <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
+                  <span className="text-muted">
+                    {peeked
+                      ? "当前为只读历史复盘视图（不新增答题尝试记录）"
+                      : "已自动隐藏历史答案、解析与笔记，支持盲测主动回忆重做"}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={peekingId === current.question.id}
+                    onClick={() =>
+                      void handleToggleHistoryPeek(current.question.id)
+                    }
+                    className={cn(
+                      "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-50",
+                      peeked
+                        ? "border-line-strong bg-riso-butter text-riso-ink"
+                        : "border-line-sheet bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
+                    )}
+                  >
+                    {peeked ? (
+                      <>
+                        <EyeOff className="size-3.5" aria-hidden />
+                        返回盲测重做
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="size-3.5" aria-hidden />
+                        {peekingId === current.question.id
+                          ? "加载中..."
+                          : "查看历史解析/笔记"}
+                      </>
+                    )}
+                  </button>
+                </div>
+              ) : null;
+
+            const navFooter = (
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  disabled={safeCursor <= 0}
+                  onClick={() => jumpToIndex(safeCursor - 1)}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
+                >
+                  <ArrowLeft className="size-3.5" aria-hidden />
+                  上一题
+                </button>
+                <button
+                  type="button"
+                  disabled={safeCursor >= visibleItems.length - 1}
+                  onClick={() => jumpToIndex(safeCursor + 1)}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink disabled:opacity-40"
+                >
+                  下一题
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </button>
+              </div>
+            );
+
+            if (isStandaloneMaterial) {
+              return (
+                <div className="mx-auto max-w-4xl space-y-3">
+                  {peekBanner}
+                  <PracticeQuestionView
+                    key={`${current.question.id}:${peeked ? "peek" : "active"}`}
+                    question={qIR}
+                    indexLabel={`${current.setTitle} · 第 ${current.question.questionNo} 题`}
+                    courseKey={courseKey}
+                    sessionAdapter={adapter}
+                    showScratchpad={true}
+                    scratchpadTargetId={inkTargetId}
+                    customScratchpadStorage={scratchpadStorage}
+                    hideSharedMaterial={true}
+                    globalShortcuts
+                    hideSourceBeforeSubmit
+                    hideDefaultAnalysis
+                    hideDefaultErrorTagLink
+                    submittingServer={submittingId === current.question.id}
+                    onServerSubmit={(choice, durationMs) =>
+                      handleServerSubmit(current.question.id, choice, durationMs)
+                    }
+                    postSubmitExtra={
+                      rev ? (
+                        <QbankAnalysisCard
+                          bankKey={bankKey}
+                          revealed={rev}
+                          hasReferenceAccuracy={hasRefAcc}
+                          notesHeading={notesHeading}
+                        />
+                      ) : null
+                    }
+                  />
+                  {navFooter}
+                </div>
+              );
+            }
+
             return (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
                 <aside
@@ -943,42 +1052,7 @@ export function QbankDrillWorkbench({
                     wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
                   )}
                 >
-                  {mode === "review" && !submittedRev && hasHistoryAttempt ? (
-                    <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
-                      <span className="text-muted">
-                        {peeked
-                          ? "当前为只读历史复盘视图（不新增答题尝试记录）"
-                          : "已自动隐藏历史答案、解析与笔记，支持盲测主动回忆重做"}
-                      </span>
-                      <button
-                        type="button"
-                        disabled={peekingId === current.question.id}
-                        onClick={() =>
-                          void handleToggleHistoryPeek(current.question.id)
-                        }
-                        className={cn(
-                          "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-50",
-                          peeked
-                            ? "border-line-strong bg-riso-butter text-riso-ink"
-                            : "border-line-sheet bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
-                        )}
-                      >
-                        {peeked ? (
-                          <>
-                            <EyeOff className="size-3.5" aria-hidden />
-                            返回盲测重做
-                          </>
-                        ) : (
-                          <>
-                            <Eye className="size-3.5" aria-hidden />
-                            {peekingId === current.question.id
-                              ? "加载中..."
-                              : "查看历史解析/笔记"}
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  ) : null}
+                  {peekBanner}
 
                   <PracticeQuestionView
                     key={`${current.question.id}:${peeked ? "peek" : "active"}`}
@@ -1000,6 +1074,8 @@ export function QbankDrillWorkbench({
                         <QbankAnalysisCard
                           bankKey={bankKey}
                           revealed={rev}
+                          hasReferenceAccuracy={hasRefAcc}
+                          notesHeading={notesHeading}
                           locatorHighlighted={Boolean(
                             locatorHighlights[current.question.id],
                           )}
@@ -1020,26 +1096,7 @@ export function QbankDrillWorkbench({
                     }
                   />
 
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      disabled={safeCursor <= 0}
-                      onClick={() => jumpToIndex(safeCursor - 1)}
-                      className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
-                    >
-                      <ArrowLeft className="size-3.5" aria-hidden />
-                      上一题
-                    </button>
-                    <button
-                      type="button"
-                      disabled={safeCursor >= visibleItems.length - 1}
-                      onClick={() => jumpToIndex(safeCursor + 1)}
-                      className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink disabled:opacity-40"
-                    >
-                      下一题
-                      <ArrowRight className="size-3.5" aria-hidden />
-                    </button>
-                  </div>
+                  {navFooter}
                 </div>
               </div>
             );
