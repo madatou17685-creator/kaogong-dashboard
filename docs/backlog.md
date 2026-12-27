@@ -1,14 +1,14 @@
 # 待办与范围外想法
 
-> 最后校准：2026-12-26（已按 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 第四节完成 **Batch 1A / 1B / 2 / 3 / 4 全 5 批闭环实施**；2026-10 至 2026-11 已完结历史条目归档于 [`archive/backlog-history.md`](archive/backlog-history.md)）。
+> 最后校准：2026-12-27（已按 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 完成全项目 5 批闭环，并按 [`docs/audit-qbank-zlx600-2026-12-27.md`](audit-qbank-zlx600-2026-12-27.md) 完成 `/qbank` 与 `ziliaofenxi-600` 全 4 批闭环实施；2026-10 至 2026-11 已完结历史条目归档于 [`archive/backlog-history.md`](archive/backlog-history.md)）。
 > 遵循 `AGENTS.md` §4：任务范围外的想法记录在此，不顺手做。
 
 ---
 
 ## P0（阻断 / 数据安全 / 回归红线）
 
-> **当前 0 项 P0**。2026-12-26 全景审计清单的全部 7 项 P0（`P0-1`..`P0-7`）与 34 项纳入 5 批计划的 P1/P2 已于 Batch 1A–Batch 4 全部清零：
-> - 实测工程基线：`npm run lint`（0 error / 0 warning）、`npm run typecheck`（0 error）、`npm test`（**891/891**，46 suites，含 HTTP API 与 Server Actions 集成测试）、`npm run build` 通过；`npm run verify` 共 **29 组 / 372 条**（`FRZ` **13/13** 离线公式锁 + live **359** 条数据增长安全不变量），7 门统一 IR 共 **193 讲 / 2,269 教学块 / 1,540 盲测题**。
+> **当前 0 项 P0**。2026-12-26 全景审计清单的全部 7 项 P0 与 2026-12-27 `/qbank` 深度审阅的全部 5 项 P0 / 13 项 P1 / 6 项 P2 均已清零：
+> - 实测工程基线：`npm run lint`（0 error / 0 warning）、`npm run typecheck`（0 error）、`npm test`（**910/910**，46 suites，含 HTTP API 与 Server Actions 集成测试）、`npm run build` 与 `npm run qbank:verify` 通过；`npm run verify` 共 **30 组 / 375 条**（`FRZ` **13/13** 离线公式锁 + live **362** 条数据增长安全不变量，含 `QB` 3 条独立题库门禁），7 门统一 IR 共 **193 讲 / 2,269 教学块 / 1,540 盲测题**，独立题库 `ziliaofenxi-600` 共 **30 套 / 120 篇 / 600 题**。
 
 ---
 
@@ -52,3 +52,9 @@
 ### 4. 速算训练与粉笔驾驶舱细化分析
 - **速算源答案差异复核**：`ss-61-06-assume-04` 与 `ss-62-05-compare-02` 两处源答案 PDF 存在算术/题干差异，当前标 `excluded` 并按公式值判分，待拿到勘误后再复核。
 - **模块考点下钻深化**：`/modules/[module]` 后续可按需增加单场口径「每考点秒/题（严禁与报告正确率混算）」与「二级分支 ROI 排序」；`/sessions/[id]` PPR 返回 HTTP 200+404 内容页与 standalone 构建 Turbopack dynamic fs tracing 警告按需评估。
+
+### 5. 独立题库（`/qbank`）长期演进（来自 2026-12-27 审阅报告 §6）
+- **模考成绩趋势图与分套配速雷达**：在 `/qbank` 积累 ≥3 套模考记录后，提供按套次折线图对比「我的得分 vs 花生均分」与「四篇平均配速趋势」（按 `next/dynamic({ ssr: false })` 懒加载 Recharts，严禁拉高 `/qbank` 首屏 JS）。
+- **单篇精练「四篇连刷」与单题键盘快捷键提示卡**：在单篇精练打通一键切到下一篇且支持 `?` 唤出快捷键速查（`1–4`/`A–D` 选答、`P` 草稿、`Enter` 提交）。
+- **专项刷题自定义组合队列与断点落库**：支持组合筛选（如「仅近 10 套 + 正确率 <55% + 未掌握」），并复用 `qbank_sessions` 已预留的 `topic`/`pitfall`/`review` 会话枚举持久化跨设备断点进度。
+- **未来四科（言语/判断/图推/数量）题库导入模板**：基于 Batch 4 已落地的 `QbankStructureSpec`（`standalone-sets` / `material-sets`），沉淀标准化 `qbank-authoring.md` 导入流水线与校验脚手架。

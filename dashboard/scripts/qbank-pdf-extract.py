@@ -204,7 +204,15 @@ def main() -> int:
             if fmt == "webp":
                 cropped.save(tmp_out, format="WEBP", quality=92, method=6)
             else:
-                cropped.convert("L").save(tmp_out, format="PNG", optimize=True)
+                gray_img = cropped.convert("L")
+                gray_img.save(tmp_out, format="PNG", optimize=True, compress_level=9)
+                if tmp_out.stat().st_size > 200 * 1024:
+                    pal_img = gray_img.convert("RGB").quantize(
+                        colors=64,
+                        method=Image.Quantize.FASTOCTREE,
+                        dither=Image.Dither.NONE,
+                    )
+                    pal_img.save(tmp_out, format="PNG", optimize=True, compress_level=9)
 
             raw_bytes = tmp_out.read_bytes()
             sha = hashlib.sha256(raw_bytes).hexdigest()

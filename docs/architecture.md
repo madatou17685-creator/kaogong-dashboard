@@ -1,6 +1,6 @@
 # 架构
 
-> 最后校准：2026-12-26 ｜ 对齐 `main` 真实架构（双 SQLite v10 + 7 门行测 IR + 申论工坊 + FSRS-6 + 速算训练）
+> 最后校准：2026-12-27 ｜ 对齐 `main` 真实架构（双 SQLite v11 + 7 门行测 IR + 独立题库 `/qbank` + 申论工坊 + FSRS-6 + 速算训练）
 > 口径细节见 [`adr/0001-metrics.md`](adr/0001-metrics.md)，指标字典见 [`metrics.md`](metrics.md)，
 > 运维与验收见 [`handover.md`](handover.md)，产品与视觉事实源见 [`../dashboard/apps/web/PRODUCT.md`](../dashboard/apps/web/PRODUCT.md) 与 [`../dashboard/apps/web/DESIGN.md`](../dashboard/apps/web/DESIGN.md)。
 
@@ -9,7 +9,7 @@
 一个 Node.js 24 进程运行 Next.js 16（App Router + RSC + Turbopack），一个独立 collector 进程按 ≥150ms 串行队列采集粉笔数据。
 系统采用**双 SQLite（WAL）** 物理隔离：
 - `dashboard/data/fenbi.db`（9 份迁移）：由 `apps/collector` 唯一写入，`apps/web` 以 `readonly: true` 只读打开；
-- `dashboard/data/learning.db`（Schema **v10**）：承接全站 7 门行测 IR 精学/FSRS-6 间隔复习/笔记批注、申论工坊全量作答与 AI 精批归档、速算训练记录，由 `apps/web` 通过同源 API（`/api/learning`、`/api/shenlun`）读写。
+- `dashboard/data/learning.db`（Schema **v11**）：承接全站 7 门行测 IR 精学/FSRS-6 间隔复习/笔记批注、独立题库（`/qbank`）整套模考会话与专项刷题、申论工坊全量作答与 AI 精批归档、速算训练记录，由 `apps/web` 通过同源 API（`/api/learning`、`/api/shenlun`、`/api/qbank`）读写。
 
 ## 2. 系统数据流与读写边界
 
@@ -27,27 +27,29 @@ flowchart LR
     FT["sessions / answers / report_snapshots<br/>keypoint_stats / keypoint_catalog<br/>wrong_questions / daily_rollup<br/>sync_runs / blueprints / plan_weeks"]
   end
 
-  subgraph LDB["SQLite data/learning.db（Schema v10 · WAL）"]
-    LT1["行测学习 + FSRS-6<br/>lesson_progress / question_states<br/>question_attempts / interactive_block_states<br/>user_notes / user_annotations / drill_runs"]
+  subgraph LDB["SQLite data/learning.db（Schema v11 · WAL）"]
+    LT1["行测学习 + 独立题库 + FSRS-6<br/>lesson_progress / question_states<br/>question_attempts / interactive_block_states<br/>user_notes / user_annotations / drill_runs<br/>qbank_sessions（qbank:* 隔离命名空间）"]
     LT2["申论工坊<br/>shenlun_attempts / shenlun_reviews<br/>shenlun_annotations / shenlun_paper_sessions<br/>shenlun_ai_feedback / essay & small work"]
     LT3["速算训练<br/>suansuan_runs / suansuan_state"]
   end
 
   subgraph CONTENT["本地只读内容与编译产物（content/）"]
     IR["content/.ir/*<br/>7 门行测 IR（193 讲 / 1,540 题）"]
+    QB["content/qbank/*<br/>独立成套题库（资料分析 600 题等）"]
     SLB["content/shenlun/*<br/>3 省 21 卷 61 题 + 44 份方法模型"]
     SSB["content/suansuan/*<br/>61/62 期速算题库"]
   end
 
   subgraph WEB["apps/web（Next.js 16 · 127.0.0.1:3108）"]
     RSC["RSC 页面 + 工作台"]
-    API_R["同源 API<br/>/api/health · /api/sync<br/>/api/learning · /api/shenlun<br/>/api/practice/queue · /api/tutorials/search"]
+    API_R["同源 API<br/>/api/health · /api/sync<br/>/api/learning · /api/shenlun · /api/qbank<br/>/api/practice/queue · /api/tutorials/search"]
     ACT["Server Action（设置写路径）"]
   end
 
   API --> SYNC_JOBS --> GUARDS --> FT
   FT -->|"readonly: true"| RSC
   IR --> RSC
+  QB --> RSC
   SLB --> RSC
   SSB --> RSC
   RSC <--> BROWSER["浏览器（仅 loopback / Tailscale）"]
@@ -62,8 +64,8 @@ flowchart LR
 核心边界：
 - **串行采集**：`packages/fenbi/src/http.ts` 维护全局串行队列，请求间隔 ≥150ms；重试也在同一队列槽位内，绝不并发打上游。
 - **双库隔离**：`apps/web/src/lib/db.ts` 带 `import "server-only"`，只以 `readonly: true` 打开 `fenbi.db`；设置写路径通过 Server Action 解析 FormData 后 `spawn` `apps/collector/src/settings.ts` 单事务落盘（ADR D30）。
-- **同源校验**：`/api/learning`、`/api/shenlun`、`/api/sync` 与 Settings Server Actions 强制同源 `Host` / `Origin` 校验（loopback + 可选 `KG_ALLOWED_HOSTS`）与请求体上限控制。
-- **零外部 CDN**：字体走本地 `@fontsource/{fraunces,plus-jakarta-sans,jetbrains-mono}`，教程与申论资产走本地静态路由，无第三方遥测或外链依赖。
+- **同源校验**：`/api/learning`、`/api/shenlun`、`/api/qbank`、`/api/sync` 与 Settings Server Actions 强制同源 `Host` / `Origin` 校验（loopback + 可选 `KG_ALLOWED_HOSTS`）与请求体上限控制。
+- **零外部 CDN**：字体走本地 `@fontsource/{fraunces,plus-jakarta-sans,jetbrains-mono}`，教程、独立题库（`/qbank/[bankKey]/assets/*`）与申论资产走本地静态路由，无第三方遥测或外链依赖。
 
 ## 3. Workspaces 与脚本
 
@@ -72,16 +74,17 @@ flowchart LR
 | 包 | 路径 | 职责 | 数据库权限 |
 |---|---|---|---|
 | `@kg/fenbi` | `dashboard/packages/fenbi` | 粉笔 HTTP 客户端：cookie、150ms 串行队列、重试、超时、`AuthError`（401/453） | 无 |
-| `@kg/db` | `dashboard/packages/db` | 双库 Schema/迁移（`fenbi.db` 9 迁移 + `learning.db` v10）、repo、指标纯函数、`fsrs.ts`（FSRS-6）、4 考情预设 | `fenbi.db` writer + `learning.db` repo |
+| `@kg/db` | `dashboard/packages/db` | 双库 Schema/迁移（`fenbi.db` 9 迁移 + `learning.db` v11）、repo（含 `qbank-repo.ts`）、指标纯函数、`fsrs.ts`（FSRS-6）、4 考情预设 | `fenbi.db` writer + `learning.db` repo |
 | `@kg/tutorial` | `dashboard/packages/tutorial` | 7 门行测教程定义与 IR 编译器（`ir/`）、考点映射、申论 3 省题库/15 讲课表/176 素材卡/44 份方法模型/Murphy MIT 方格引擎 | 无 |
 | `@kg/suansuan` | `dashboard/packages/suansuan` | 速算 61/62 期题库解析、容差判分与统计纯函数 | 无 |
+| `@kg/qbank` | `dashboard/packages/qbank` | 独立成套题库 schema / 注册表 / 定位高亮匹配（`locator.ts`）/ 结构驱动多科校验器（`validator.ts`） | 无 |
 | `@kg/collector` | `dashboard/apps/collector` | 粉笔采集 CLI（`history`/`reports`/`details`/`errors`/`snapshot`/`incremental`/`watch`/`status`/`settings`）与载荷闸门 | **`fenbi.db` 唯一写进程** |
-| `@kg/web` | `dashboard/apps/web` | Next.js 16 + React 19 仪表盘、7 门行测 IR 工作台、申论工坊、速算训练与同源 API | `fenbi.db` 只读；`learning.db` 经同源 API 读写 |
+| `@kg/web` | `dashboard/apps/web` | Next.js 16 + React 19 仪表盘、7 门行测 IR 工作台、独立题库（`/qbank`）、申论工坊、速算训练与同源 API | `fenbi.db` 只读；`learning.db` 经同源 API 读写 |
 
 核心工程脚本（`dashboard/scripts/`）：
-- `verify.ts`（`scripts/checks/*`）：**29 组 / 372 条**（`FRZ` 13 条离线公式锁 + live 359 条不变量校验），支持 `--mode=frozen|live|all`、`--only=`、`--json`。
+- `verify.ts`（`scripts/checks/*`）：**30 组 / 375 条**（`FRZ` 13 条离线公式锁 + live 362 条不变量校验，含 `QB` 独立题库门禁组），支持 `--mode=frozen|live|all`、`--only=`、`--json`。
 - `backup.ts` / `restore.ts`：`VACUUM INTO` 双库（`fenbi.db` + `learning.db`）快照备份（各保留 14 份）与安全恢复（支持 `--target learning`）。
-- 内容构建与校验：`build-*.ts`、`build-tutorial-ir.ts`、`verify-tutorial.ts`、`build-shenlun-bank.ts`、`build-shenlun-method-models.ts`、`audit-shenlun-method-models.ts`、`build-suansuan.ts`。
+- 内容构建与校验：`build-*.ts`、`build-tutorial-ir.ts`、`verify-tutorial.ts`、`build-qbank-zlx600.ts`、`verify-qbank.ts`、`build-shenlun-bank.ts`、`build-shenlun-method-models.ts`、`audit-shenlun-method-models.ts`、`build-suansuan.ts`。
 - 视觉与交互门禁：`check-tutorial-visual-tokens.ts`、`check-tutorial-responsive.ts`、`check-touch-targets.ts`、`a11y.ts`、`screenshots.ts`、`perf.ts`、`e2e-suansuan.ts`。
 
 ## 4. 双 SQLite 数据库与新鲜度边界
@@ -99,11 +102,12 @@ flowchart LR
 
 三个时间字段**严禁混用**：`sync_runs.finished_at`（本地采集完成）、`report_snapshots.captured_at`（报告快照抓取）、`daily_rollup.recomputed_at`（汇总重算）。顶栏只显示 `dataAsOf`。
 
-### 4.2 `learning.db`（Schema v10，`packages/db/src/learning-schema.ts`）
+### 4.2 `learning.db`（Schema v11，`packages/db/src/learning-schema.ts`）
 
 | 业务域 | 核心数据表 | 说明 |
 |---|---|---|
 | 行测精学与 FSRS-6 | `course_meta`、`lesson_progress`、`question_states`、`question_attempts`、`interactive_block_states`、`user_notes`、`user_annotations`、`drill_runs` | Schema v8 将正文互动块与盲测题池物理隔离；Schema v10 在 `question_states` 新增 `fsrs_state_json` / `lapses` / `leech` 支撑 `ts-fsrs` |
+| 独立题库（`/qbank`） | `qbank_sessions`（并复用 `question_states` / `question_attempts` / `user_notes` / `user_annotations` 的 `qbank:*` 隔离命名空间） | Schema v11 新增 `qbank_sessions` 记录整套模考/专项会话进度、逐题耗时、作答与排除快照；所有统计查询通过 `course_key = 'qbank:<bankKey>'` 与 7 门教程物理隔离 |
 | 申论工坊 | `shenlun_attempts`、`shenlun_reviews`、`shenlun_annotations`、`shenlun_paper_sessions`、`shenlun_prefs`、`shenlun_essay_work`、`shenlun_essay_assets`、`shenlun_small_work`、`shenlun_micro_drills`、`shenlun_ai_feedback` | 覆盖初稿/二稿/重测、12 类统一错因、段落批注、整卷模考、小题/大作文工坊状态与外部 AI 精批结构化回填（Schema v9） |
 | 速算训练 | `suansuan_runs`、`suansuan_state` | 记录速算组次成绩、耗时与跨端状态 |
 | 元数据与迁移 | `schema_meta`、`migration_log` | Schema 版本管理与旧 `localStorage` 一次性幂等迁移日志 |
@@ -154,7 +158,7 @@ flowchart LR
 
 全站间隔复习由共享纯函数模块 `packages/db/src/fsrs.ts` 统一驱动（基于 `ts-fsrs@^5.4.2` FSRS-6 参数，零 Node/SQLite/DOM 依赖，关闭 fuzz 以确保确定性与可测试性）：
 
-- **行测刷题侧**（`learning.db` v10：`question_states.{fsrs_state_json, lapses, leech}`）：
+- **行测与独立题库刷题侧**（`learning.db` v11：`question_states.{fsrs_state_json, lapses, leech}`）：
   - 首答正确且无存疑标签不入队；答错按 `Rating.Again` 排入次日重测队列并 `lapses + 1`。
   - **防虚假过关**：答对但超速或自标「不会 / 蒙对 / 大类定偏 / 方法不熟 / 公式题型误判 / 力度辨析 / 推理方向」时自动降档为 `Rating.Hard`。
   - **顽固错题（Leech）**：累计 `lapses ≥ 3` 触发 Leech 预警，需按期连对 3 次解除。

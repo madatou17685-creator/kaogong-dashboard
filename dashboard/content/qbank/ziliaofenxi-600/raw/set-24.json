@@ -386,7 +386,7 @@
           "cropId": "s24-m2-chart",
           "alt": "2022年1至12月S市实际使用外资金额（亿美元）柱状图与同比增速（%）折线组合图",
           "caption": "图 2022年1~12月S市实际使用外资金额情况",
-          "src": "assets/8d01d67fe07cc321049b0ef8af7009a189c9d41f98685cc21bcc5097f03181f3.png"
+          "src": "assets/d36c26960dd40385aff583081ce741b9b73b6e5ecd975df470d0d037bd9cdd7c.png"
         },
         {
           "type": "paragraph",
@@ -718,7 +718,7 @@
           "cropId": "s24-m3-chart",
           "alt": "2005至2012年社会服务事业费支出、基本建设投资总额与社会服务机构固定资产原值柱状图及附表（单位：亿元）",
           "caption": "2005~2012年社会服务事业费支出、基本建设投资总额及固定资产原值（单位：亿元）",
-          "src": "assets/59f90b0a559c4a3152d657c5b31acc6c496cd88352a56f70da7973e614e94a1b.png"
+          "src": "assets/a2954ea79fba21b27b28a1bc66c8c4223e839af6f62617cce790032454f360bd.png"
         },
         {
           "type": "table",
@@ -1135,7 +1135,7 @@
           "cropId": "s24-m4-chart",
           "alt": "2015至2021年国内旅游人次柱状图（单位：亿人次）",
           "caption": "图 2015~2021年国内旅游人变化趋势图（单位：亿人次）",
-          "src": "assets/3fa08371de6eae71d283d482cf0c5bb488ad5091d427bf3dababe3fe8d0c5da9.png"
+          "src": "assets/84ad6d64a0d0500215cb98dc0ade95209284f58f6802f7834c2b3055ac7f287d.png"
         }
       ],
       "locators": [

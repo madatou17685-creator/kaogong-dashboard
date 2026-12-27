@@ -11,14 +11,14 @@
    - 根据当前激活蓝图自动隐藏/降权非本考区模块（如广东跳过定义判断、类比推理、一拖五；浙江/国考跳过科学推理、数字推理），并在「今日作战台」与教程推荐中过滤非考区弱项。
 2. **数据口径严格分栏，永不混算**：
    - `data/fenbi.db`（由 `apps/collector` 独占写入，`apps/web` 全程只读）：严格区分**报告口径**（粉笔整树预测分与知识点掌握度）与**单场口径**（`last60` 练习速度、最近场次正确率与按激活蓝图自算的加权折算分）；
-   - `data/learning.db`（Schema **v10**，WAL 模式）：持久化教程阅读/刷题/间隔复习、笔记与手写批注、速算记录与设置，以及申论工坊全部作答、草稿、逐点诊断、外部 AI 批改归档与错因档案。
+   - `data/learning.db`（Schema **v11**，WAL 模式）：持久化教程阅读/刷题/间隔复习、独立题库模考会话（`qbank_sessions`）与作答记录（`qbank:*` 独立命名空间）、笔记与手写批注、速算记录与设置，以及申论工坊全部作答、草稿、逐点诊断、外部 AI 批改归档与错因档案。
 3. **严格本机闭环与私有组网边界**：
    - 默认 macOS 本机 loopback 闭环：Web 生产监听 `http://127.0.0.1:3108`（开发 `http://127.0.0.1:3107`）；可选 Linux `systemd`（`dashboard/deploy/linux/`）+ Tailscale 私有组网 + `KG_ALLOWED_HOSTS` 白名单，**严禁暴露公网**；
-   - 写操作接口（`/api/learning`、`/api/shenlun`、`/api/sync` 与 Settings Server Actions）强制同源 `Host` / `Origin` 白名单校验（`isSameOrigin`，含 `127.0.0.1` / `localhost` / `[::1]` 与可选 `KG_ALLOWED_HOSTS`）、JSON 请求体大小限制与生产环境错误脱敏。
+   - 写操作接口（`/api/learning`、`/api/shenlun`、`/api/qbank`、`/api/sync` 与 Settings Server Actions）强制同源 `Host` / `Origin` 白名单校验（`isSameOrigin`，含 `127.0.0.1` / `localhost` / `[::1]` 与可选 `KG_ALLOWED_HOSTS`）、JSON 请求体大小限制与生产环境错误脱敏。
 
 ---
 
-## 2. 四大核心业务域
+## 2. 五大核心业务域
 
 ### 2.1 粉笔数据驾驶舱（`/overview`、`/sessions`、`/modules`、`/errors`、`/plan`、`/settings`）
 - **今日作战台**：展示报告预测分、按激活预设加权折算分、近 60 天训练曲线、模块配速对比、Top ROI 弱项考点与基于考期倒计时（≤ 14 天进入冲刺）的多信号今日建议。
@@ -35,6 +35,14 @@
 ### 2.4 资料分析高频速算（`/suansuan`）
 - 与行测资料分析配速预警联动；内置阶梯题型训练、键盘快捷作答与共享 SVG 自由笔迹草稿板（笔迹内核 `ink.ts` 复用 `@fontsource` 与 Risograph 朱砂墨色）。
 
+### 2.5 独立题库刷题工坊（`/qbank`）
+- **定位与隔离**：面向独立成套真题的实战刷题工坊（`/qbank`、`/qbank/[bankKey]/set/[setNo]`、`/qbank/[bankKey]/drill`），在 `learning.db`（Schema v11）中使用 `qbank_sessions` 与 `qbank:*` 独立命名空间，与 7 门行测教程严格隔离；同时在 `/overview` 首页提供轻量只读「独立题库实战」摘要卡直达续刷与到期复习。
+- **首期题库（`ziliaofenxi-600`）**：花生十三资料分析 600 题（30 套 / 120 篇 / 600 题 / 178 张图表资产，600/600 定位高亮与 328 题花生结构化批注），内置三大实战形态：
+  - **整套 20 题模考**：自动断点续做、卸载 `keepalive` 冲刷、逐题耗时入 FSRS-6 配速降档、按会话隔离空白草稿板、暂停隐藏题面遮罩、对标花生均分战报与逐题材料定位高亮复盘；
+  - **单篇精练（一拖五）**：支持逐题盲测、首答不可篡改锁定、模考进行中防剧透锁定与宽表展开；
+  - **专项 5 队列（`/drill`）**：按题型分类、低正确率坑题（240 题）、FSRS-6 到期复习、默认盲测错题本与收藏（支持只读切换查看历史解析/笔记），配筛选器与分页跳题。
+- **多科扩展预留**：通过 `QbankStructureSpec`（`material-sets` / `standalone-sets`）驱动校验器，为后续接入言语、判断、图推、数量四科成套题库预留结构化底座。
+
 ---
 
 ## 3. 视觉系统与质量门禁
@@ -43,6 +51,7 @@
 - **工程验收命令**：
   - `npm run lint`（ESLint + React 19 Compiler 检查，要求 0 错误 0 警告）
   - `npm run typecheck`（TypeScript 全量静态类型检查）
-  - `npm test`（`node --test` 纯函数、双 SQLite repo 与 HTTP API 集成测试，当前 891 条 / 46 suites）
+  - `npm test`（`node --test` 纯函数、双 SQLite repo 与 HTTP API 集成测试，当前 910 条 / 46 suites）
   - `npm run build`（Next.js 16 生产构建）
-  - `npm run verify`（`scripts/verify.ts`，覆盖 **29 组 / 372 条**，其中 `FRZ` 13 条离线公式锁 + live 359 条不变量校验）
+  - `npm run qbank:verify`（独立题库结构、定位高亮、分类与资产门禁）
+  - `npm run verify`（`scripts/verify.ts`，覆盖 **30 组 / 375 条**，其中 `FRZ` 13 条离线公式锁 + live 362 条不变量校验，含 `QB` 3 条独立题库门禁）

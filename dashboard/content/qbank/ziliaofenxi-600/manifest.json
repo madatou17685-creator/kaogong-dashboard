@@ -10,6 +10,13 @@
   "readySetCount": 30,
   "readyQuestionCount": 600,
   "pitfallThreshold": 60,
+  "structure": {
+    "kind": "material-sets",
+    "materialsPerSet": 4,
+    "questionsPerMaterial": 5,
+    "questionsPerSet": 20,
+    "hasBenchmark": true
+  },
   "sets": [
     {
       "setNo": 1,
@@ -1234,5 +1241,5 @@
     "zlx600-s30-q14",
     "zlx600-s30-q16"
   ],
-  "updatedAt": "2026-12-27T07:58:35.398Z"
+  "updatedAt": "2026-12-27T08:25:05.656Z"
 }

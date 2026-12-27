@@ -395,6 +395,7 @@ function main(): void {
     readySetCount,
     readyQuestionCount,
     pitfallThreshold: QBANK_PITFALL_ACCURACY_THRESHOLD,
+    ...(def.structure ? { structure: def.structure } : {}),
     sets,
     categoryCounts: [...categoryCountMap.entries()]
       .map(([category, count]) => ({ category, count }))

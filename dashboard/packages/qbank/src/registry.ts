@@ -44,6 +44,13 @@ export const QBANK_REGISTRY: readonly QbankBankDefinition[] = [
     status: "active",
     totalPlannedSets: 30,
     totalPlannedQuestions: 600,
+    structure: {
+      kind: "material-sets",
+      materialsPerSet: 4,
+      questionsPerMaterial: 5,
+      questionsPerSet: 20,
+      hasBenchmark: true,
+    },
   },
 ];
 

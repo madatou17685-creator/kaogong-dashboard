@@ -37,14 +37,14 @@
           "cropId": "s30-m1-fig1",
           "alt": "调查样本年龄构成情况饼图",
           "caption": "图1 调查样本年龄构成情况图",
-          "src": "assets/a66d0ee930a285df61158b7ec60ece2c5a3e648cb0b461d36287387bfacea636.png"
+          "src": "assets/45d2b6bc055937cb590cf2e05f66a6b7c2322333e2d0ce18331b0442b911c249.png"
         },
         {
           "type": "figure",
           "cropId": "s30-m1-fig2",
           "alt": "网站各首选频道用户数比例饼图",
           "caption": "图2 网站各首选频道的用户数比例图",
-          "src": "assets/22f20e23df1a2923f5b5c2efb4e1b1b452b091e7be03c3b8c5546630530b4b59.png"
+          "src": "assets/64002ca073a6c1bb8bd24fb4be8d116f87103d6e53761fb20ef01baade1be552.png"
         },
         {
           "type": "table",
@@ -443,7 +443,7 @@
           "cropId": "s30-m2-chart",
           "alt": "某省2021年1~4月用电量及同比增速柱状折线组合图与数据表",
           "caption": "图 某省2021年1~4月用电量统计",
-          "src": "assets/00dedc56601041470b27c6cfefe7e993dde1987937ddfabc85bc0d6e3f1af97b.png"
+          "src": "assets/ae32f45b50102b6c5b5ecdd76b67019e11dd907d60c2e725e40df5f330162cc5.png"
         },
         {
           "type": "note",
@@ -784,7 +784,7 @@
           "cropId": "s30-m3-chart",
           "alt": "2022年城镇与农村居民人均可支配收入构成分组柱状图",
           "caption": "图 2022年全国居民人均可支配收入构成（元）",
-          "src": "assets/a889026dc28ac30cfe5e6ac4fb3027d0413c15a11ceb3601035fb24216b4e4e2.png"
+          "src": "assets/38b6c265792a5b9492fccd9e3b25325c13cdf4f012a0bd82619f84e2330e24c5.png"
         },
         {
           "type": "paragraph",

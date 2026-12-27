@@ -849,14 +849,14 @@
           "cropId": "s19-m3-fig1",
           "alt": "2021年至2023年1月汽车月度销量分组柱状图（单位：万辆）",
           "caption": "图 汽车月度销量",
-          "src": "assets/81d3b33ab2dede3d713cbd9b9dc6972efcb44733c328ad385871676a4f33c86d.png"
+          "src": "assets/356f7b9172d0a62f2eb64b40d9b20f3a72e64793d4e1e5346435fff759f7d59d.png"
         },
         {
           "type": "figure",
           "cropId": "s19-m3-fig2",
           "alt": "2021年至2023年1月乘用车月度销量分组柱状图（单位：万辆）",
           "caption": "图 乘用车月度销量",
-          "src": "assets/5e7ddb1ec3e903b20d8775f0683467b8258a661c4a7d93b54452343fb4164372.png"
+          "src": "assets/6cdbb57aaaaa97fad892d85aa0ee4d210a914e71c241e2ff085c81cba209f546.png"
         },
         {
           "type": "figure",
@@ -1180,7 +1180,7 @@
           "cropId": "s19-m4-chart",
           "alt": "2012至2021年全国11个沿海省市海水冷却用水量柱状图（单位：亿吨）",
           "caption": "图 2012~2021年全国11个沿海省市海水冷却用水量（亿吨）",
-          "src": "assets/0c303567d63deba23d7a01a095bfc87d2508cd50aad9f3a7471c6a6aefbf672e.png"
+          "src": "assets/5ee38021d1cd5107859ea61ddbda910343d83e4f58601a9eae8dc7fe933e9814.png"
         },
         {
           "type": "table",

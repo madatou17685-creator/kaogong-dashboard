@@ -5,7 +5,7 @@
 
 ## 1. 工程地图
 
-- **npm workspaces**（`dashboard/package.json`）：`dashboard/packages/{fenbi,db,tutorial,suansuan}`、`dashboard/apps/{collector,web}`。
+- **npm workspaces**（`dashboard/package.json`）：`dashboard/packages/{fenbi,db,tutorial,suansuan,qbank}`、`dashboard/apps/{collector,web}`。
 - **栈与边界**：Node.js `>= 24`（内置 `node:sqlite`、`--experimental-strip-types`、`node --test`）、Next.js `16`（Turbopack、`cacheComponents`）、React `19`（ESLint 含 React 19 Compiler 检查）、Tailwind v4（`next-themes` class 深色策略）。仅监听本机 loopback（`127.0.0.1:3107` 开发 / `127.0.0.1:3108` 生产），写接口与 Server Actions 强制同源 `Host`/`Origin` 校验。
 - **事实源索引**：[README.md](dashboard/README.md) · [PRODUCT.md](dashboard/apps/web/PRODUCT.md) · [DESIGN.md](dashboard/apps/web/DESIGN.md) · [ink-engine.md](dashboard/docs/ink-engine.md) · [backlog.md](docs/backlog.md)。
 - **保护文件**：`dashboard/apps/web/AGENTS.md` 由 Next.js 自动生成维护，**严禁删除或改动**。
@@ -13,7 +13,7 @@
 ## 2. 数据与安全边界
 
 - **`dashboard/data/fenbi.db`**（`DB_PATH` 覆盖）：仅 `dashboard/apps/collector` 可写；`dashboard/apps/web` 以 `readonly: true` 只读打开。
-- **`dashboard/data/learning.db`**（Schema **v10**，`dashboard/packages/db/src/learning-schema.ts`，`KG_LEARNING_DB_PATH` 覆盖）：经同源 API（`/api/learning`、`/api/shenlun`）读写。
+- **`dashboard/data/learning.db`**（Schema **v11**，`dashboard/packages/db/src/learning-schema.ts`，`KG_LEARNING_DB_PATH` 覆盖）：经同源 API（`/api/learning`、`/api/shenlun`、`/api/qbank`）读写。
 - **测试与审查隔离**：强制使用 `KG_LEARNING_DB_PATH` 指向临时沙盒库，或运行 `npm run verify -- --mode=frozen`；**严禁污染真实 `dashboard/data/*.db`**。
 - **保密与离线**：严禁读取、打印或提交 `dashboard/.secrets/cookie.txt` 与 `dashboard/.env`；**零外部 CDN 请求**（字体用本地 `@fontsource/*`，教程图走本地静态路径）。
 
@@ -26,7 +26,7 @@
 - **UI 门禁**：
   - `UI-01`：`dashboard/apps/web/src` 中 `outline-none` 出现次数必须为 `0`。
   - `UI-02`：`globals.css` 禁 `0.01ms` 全局动画压制。
-  - `UI-05`：`/tutorials/[tutorialKey]/[pageId]` 与 `/shenlun/learn/[slug]` 首屏未压缩 JS `≤ 900KB`；所有重型 3D/数学/动效教具强制经 `dashboard/apps/web/src/components/tutorial/blocks/visual-lab-block.tsx` 以 `next/dynamic({ ssr: false })` 懒加载。
+  - `UI-05`：`/tutorials/[tutorialKey]/[pageId]` 与 `/shenlun/learn/[slug]` 首屏未压缩 JS `≤ 900KB`，`/qbank`、`/qbank/[bankKey]/set/[setNo]`、`/qbank/[bankKey]/drill` 首屏未压缩 JS `≤ 750KB`；所有重型 3D/数学/动效教具强制经 `dashboard/apps/web/src/components/tutorial/blocks/visual-lab-block.tsx` 以 `next/dynamic({ ssr: false })` 懒加载。
   - `UI-06`：`behavior: "smooth"` 仅限 `dashboard/apps/web/src/lib/motion.ts`；所有新增动效必须尊重 `prefersReducedMotion()`。
 - **笔迹内核**：手写批注与速算草稿统一沿用原生 `ink-engine`（`dashboard/docs/ink-engine.md`、`dashboard/apps/web/src/lib/annotation/ink.ts`），禁止用第三方画布库替换。
 
@@ -46,10 +46,11 @@ npm run lint                                    # ESLint + React 19 Compiler
 npm run typecheck                               # 全量 TypeScript 检查
 npm test                                        # node --test 单测
 npm run build                                   # Next.js 16 生产构建
-npm run verify -- --only=UI                     # 或 --mode=frozen / --only=FRZ,INV,COL,M5,UI,SL2,WB,PR,IR,SS
+npm run verify -- --only=UI,QB                  # 或 --mode=frozen / --only=FRZ,INV,COL,M5,UI,QB,SL2,WB,PR,IR,SS
+npm run qbank:verify                            # 独立题库（/qbank）结构、定位与资产门禁
 npm run check:visual-tokens                     # 教程视觉令牌门禁
-npm run check:tutorial-responsive               # 390/768/1440 横向溢出检查
-npm run a11y:touch                              # 粗指针触控目标检查
+npm run check:tutorial-responsive               # 390/768/1440 横向溢出检查（含 --qbank 预设）
+npm run a11y:touch                              # 粗指针触控目标检查（含 /qbank* 路由）
 ```
 
 按需激活的项目技能（`.agents/skills/`）：

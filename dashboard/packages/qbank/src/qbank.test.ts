@@ -320,6 +320,154 @@ test("qbank: 校验器捕获缺题 / 五字母不一致 / 剧透 / 坏资产，�
     assert.ok(codes.has("PRE_SUBMIT_SPOILER"));
     assert.ok(codes.has("CROSSCHECK_STEM_MISMATCH"));
     assert.ok(codes.has("BAD_ASSET_PATH"));
+
+    // 3. Batch 4 新增 6 大盲区门禁：空 quote、越界 paragraphIndex、孤立资产、分类不匹配、缺表标题、重复题干
+    const blindBroken = makeValidSet();
+    blindBroken.materials[0]!.locators = [
+      { questionNo: 1, quote: "", label: "空定位" },
+      { questionNo: 2, paragraphIndex: 5, quote: "越界段号", label: "越界" },
+    ];
+    blindBroken.materials[0]!.blocks.push({
+      type: "table",
+      table: { columns: ["A", "B"], rows: [["1", "2"]] },
+    });
+    blindBroken.materials[0]!.questions[1]!.category = "增长率"; // questionType 为比重
+    blindBroken.materials[0]!.questions[2]!.stem =
+      "2023年某省高新技术产业增加值占规上工业增加值的比重约为多少：";
+    blindBroken.materials[0]!.questions[3]!.stem =
+      "2023年某省高新技术产业增加值占规上工业增加值的比重约为多少：";
+    writeFileSync(
+      path.join(tmpDir, "sets", "set-03.json"),
+      JSON.stringify(blindBroken),
+    );
+    writeFileSync(
+      path.join(tmpDir, "assets", `${"f".repeat(64)}.png`),
+      Buffer.from("orphan"),
+    );
+
+    const blindReport = validateQbankBank("ziliaofenxi-600", {
+      contentDir: tmpDir,
+    });
+    assert.equal(blindReport.ok, false);
+    const blindCodes = new Set(blindReport.issues.map((i) => i.code));
+    assert.ok(blindCodes.has("LOCATOR_EMPTY_QUOTE"));
+    assert.ok(blindCodes.has("LOCATOR_PARAGRAPH_OOB"));
+    assert.ok(blindCodes.has("TABLE_MISSING_TITLE"));
+    assert.ok(blindCodes.has("CATEGORY_MISMATCH"));
+    assert.ok(blindCodes.has("DUPLICATE_STEM"));
+    assert.ok(blindCodes.has("ORPHAN_ASSET"));
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("qbank: validator 支持 standalone-sets 结构（适配未来言语/判断/图推/数量单题型）", () => {
+  const tmpDir = path.join(
+    "/tmp",
+    `kaogong-qbank-standalone-${process.pid}-${Date.now()}`,
+  );
+  mkdirSync(path.join(tmpDir, "sets"), { recursive: true });
+  try {
+    const standaloneSet: QbankSetData = {
+      bankKey: "ziliaofenxi-600",
+      setNo: 1,
+      title: "言语理解模拟 01 套",
+      status: "ready",
+      recommendedMinutes: 15,
+      benchmark: { peanutAvgCorrect: 0, peanutAvgWrong: 0 },
+      sourcePages: { questionPdf: [1, 3], answerPdf: [1, 5] },
+      materials: [
+        {
+          id: "yanyu-s01-all",
+          materialNo: 1,
+          title: "独立单题",
+          questionRange: [1, 10],
+          sourceExam: "",
+          fullAnswerKey: "ABCDABCDAB",
+          blocks: [],
+          locators: [],
+          questions: Array.from({ length: 10 }, (_, idx) => {
+            const qNo = idx + 1;
+            const ans = (["A", "B", "C", "D"] as const)[idx % 4]!;
+            return {
+              id: `yy-s01-q${String(qNo).padStart(2, "0")}`,
+              bankKey: "ziliaofenxi-600",
+              setNo: 1,
+              materialNo: 1,
+              questionNo: qNo,
+              globalNo: qNo,
+              stem: `独立言语题干第 ${qNo} 题：下列哪一项最能概括这段文字的主旨含义`,
+              options: (["A", "B", "C", "D"] as const).map((k) => ({
+                key: k,
+                text: `选项 ${k}`,
+              })),
+              answer: ans,
+              referenceAccuracy: 70,
+              questionType: "中心理解题",
+              category: "中心理解",
+              tags: ["主旨"],
+              analysis: ["解析"],
+              peanutNotes: [],
+              materialHints: [],
+              crossCheck: {
+                questionPdfPage: 1,
+                answerPdfPage: 1,
+                stemMatches: true,
+                optionsMatch: true,
+                optionCount: 4,
+              },
+            };
+          }),
+        },
+      ],
+    };
+    const manifest: QbankManifest = {
+      schemaVersion: 1,
+      bankKey: "ziliaofenxi-600",
+      courseKey: "qbank:ziliaofenxi-600",
+      title: "言语测试",
+      subtitle: "言语测试",
+      subject: "yanyu",
+      totalPlannedSets: 1,
+      totalPlannedQuestions: 10,
+      readySetCount: 1,
+      readyQuestionCount: 10,
+      pitfallThreshold: 60,
+      structure: {
+        kind: "standalone-sets",
+        questionsPerSet: 10,
+        hasBenchmark: false,
+      },
+      sets: [
+        {
+          setNo: 1,
+          title: "言语理解模拟 01 套",
+          status: "ready",
+          questionCount: 10,
+          materialCount: 1,
+          recommendedMinutes: 15,
+          benchmark: null,
+          sourcePages: { questionPdf: [1, 3], answerPdf: [1, 5] },
+          categories: ["中心理解"],
+          pitfallCount: 0,
+        },
+      ],
+      categoryCounts: [{ category: "中心理解", count: 10 }],
+      pitfallQuestionIds: [],
+      updatedAt: new Date().toISOString(),
+    };
+    writeFileSync(path.join(tmpDir, "manifest.json"), JSON.stringify(manifest));
+    writeFileSync(
+      path.join(tmpDir, "sets", "set-01.json"),
+      JSON.stringify(standaloneSet),
+    );
+    const report = validateQbankBank("ziliaofenxi-600", {
+      contentDir: tmpDir,
+      structure: manifest.structure,
+    });
+    assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
+    assert.equal(report.readyQuestions, 10);
+    assert.equal(report.issues.length, 0);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }

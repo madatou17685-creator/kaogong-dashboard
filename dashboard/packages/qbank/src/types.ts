@@ -114,6 +114,15 @@ export interface QbankBenchmark {
   peanutAvgWrong: number;
 }
 
+export interface QbankStructureSpec {
+  /** material-sets: 资料分析/一拖五等成篇材料题；standalone-sets: 言语/判断/图推/数量等单题套卷 */
+  kind: "material-sets" | "standalone-sets";
+  materialsPerSet?: number;
+  questionsPerMaterial?: number;
+  questionsPerSet: number;
+  hasBenchmark: boolean;
+}
+
 export interface QbankSetData {
   bankKey: string;
   setNo: number;
@@ -206,6 +215,7 @@ export interface QbankManifest {
   readySetCount: number;
   readyQuestionCount: number;
   pitfallThreshold: number;
+  structure?: QbankStructureSpec;
   sets: QbankSetSummary[];
   categoryCounts: Array<{ category: string; count: number }>;
   pitfallQuestionIds: string[];
@@ -229,6 +239,7 @@ export interface QbankBankDefinition {
   status: "active" | "coming-soon";
   totalPlannedSets: number;
   totalPlannedQuestions: number;
+  structure?: QbankStructureSpec;
 }
 
 export interface QbankValidationIssue {
@@ -245,5 +256,6 @@ export interface QbankValidationReport {
   readyMaterials: number;
   readyQuestions: number;
   assetCount: number;
+  peanutNoteCount: number;
   issues: QbankValidationIssue[];
 }
