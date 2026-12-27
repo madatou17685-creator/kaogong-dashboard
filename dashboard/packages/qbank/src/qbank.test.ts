@@ -9,18 +9,30 @@ import {
   stripSetSpoilers,
   toQbankAssetUrl,
   validateQbankBank,
+  loadQbankManifest,
   loadQbankSet,
   type QbankManifest,
   type QbankSetData,
 } from "./index.ts";
 
-test("qbank: ziliaofenxi-600 第 01-20 套全量通过强门禁校验（400 题）", () => {
+test("qbank: ziliaofenxi-600 全量 01-30 套通过强门禁校验（600 题）", () => {
+  const manifest = loadQbankManifest("ziliaofenxi-600");
+  assert.ok(manifest, "manifest.json 应存在");
+  assert.equal(manifest.readySetCount, 30);
+  assert.equal(manifest.readyQuestionCount, 600);
+  assert.equal(manifest.sets.length, 30);
+  assert.equal(
+    manifest.sets.every((s) => s.status === "ready"),
+    true,
+    "全部 30 套应为 ready（0 套 pending）",
+  );
+
   const report = validateQbankBank("ziliaofenxi-600");
   assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
-  assert.equal(report.readySets, 20);
-  assert.equal(report.readyMaterials, 80);
-  assert.equal(report.readyQuestions, 400);
-  assert.equal(report.assetCount, 124);
+  assert.equal(report.readySets, 30);
+  assert.equal(report.readyMaterials, 120);
+  assert.equal(report.readyQuestions, 600);
+  assert.equal(report.assetCount, 178);
   assert.equal(report.issues.length, 0);
 
   // 验证第 03 套第 10 题（zlx600-s03-q10）包含 4 张互不相同的独立选项图表
@@ -55,6 +67,25 @@ test("qbank: ziliaofenxi-600 第 01-20 套全量通过强门禁校验（400 题�
     new Set(s16OptionSrcs).size,
     4,
     "第 16 套第 15 题 4 个饼图选项应为互不相同的 PNG",
+  );
+
+  // 验证第 27 套第 19 题（zlx600-s27-q19）包含 4 张互不相同的独立选项折线图
+  const set27 = loadQbankSet("ziliaofenxi-600", 27);
+  assert.ok(set27);
+  const s27q19 = set27.materials
+    .flatMap((m) => m.questions)
+    .find((q) => q.id === "zlx600-s27-q19");
+  assert.ok(s27q19);
+  assert.equal(s27q19.options.length, 4);
+  const s27OptionSrcs = s27q19.options.map((opt) => {
+    assert.ok(opt.media, `选项 ${opt.key} 应包含独立图表 media`);
+    assert.match(opt.media.src, /^assets\/[a-f0-9]{64}\.png$/);
+    return opt.media.src;
+  });
+  assert.equal(
+    new Set(s27OptionSrcs).size,
+    4,
+    "第 27 套第 19 题 4 个折线图选项应为互不相同的 PNG",
   );
 });
 

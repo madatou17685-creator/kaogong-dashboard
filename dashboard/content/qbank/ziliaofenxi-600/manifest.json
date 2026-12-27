@@ -3,12 +3,12 @@
   "bankKey": "ziliaofenxi-600",
   "courseKey": "qbank:ziliaofenxi-600",
   "title": "资料分析 600 题",
-  "subtitle": "花生十三 · 30 套 × 20 题实战题库（MVP 已开放第 01–02 套）",
+  "subtitle": "花生十三 · 30 套 × 20 题实战题库（30 套 / 600 题全量完结）",
   "subject": "ziliaofenxi",
   "totalPlannedSets": 30,
   "totalPlannedQuestions": 600,
-  "readySetCount": 20,
-  "readyQuestionCount": 400,
+  "readySetCount": 30,
+  "readyQuestionCount": 600,
   "pitfallThreshold": 60,
   "sets": [
     {
@@ -639,202 +639,345 @@
     {
       "setNo": 21,
       "title": "练习题 21 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.8,
+        "peanutAvgWrong": 7.2
+      },
       "sourcePages": {
+        "questionPdf": [
+          128,
+          133
+        ],
         "answerPdf": [
           265,
           276
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "比重",
+        "平均数与倍数",
+        "综合分析",
+        "增长率",
+        "增长量",
+        "基期",
+        "其他"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 22,
       "title": "练习题 22 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.5,
+        "peanutAvgWrong": 7.5
+      },
       "sourcePages": {
+        "questionPdf": [
+          134,
+          140
+        ],
         "answerPdf": [
           277,
           288
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "基期",
+        "比重",
+        "增长量",
+        "综合分析",
+        "其他",
+        "平均数与倍数",
+        "增长率"
+      ],
+      "pitfallCount": 9
     },
     {
       "setNo": 23,
       "title": "练习题 23 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.3,
+        "peanutAvgWrong": 7.7
+      },
       "sourcePages": {
+        "questionPdf": [
+          141,
+          146
+        ],
         "answerPdf": [
           289,
           302
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "基期",
+        "增长量",
+        "增长率",
+        "其他",
+        "比重",
+        "综合分析",
+        "平均数与倍数"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 24,
       "title": "练习题 24 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.5,
+        "peanutAvgWrong": 7.5
+      },
       "sourcePages": {
+        "questionPdf": [
+          147,
+          151
+        ],
         "answerPdf": [
           303,
           314
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "比重",
+        "基期",
+        "综合分析",
+        "增长率",
+        "增长量",
+        "其他"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 25,
       "title": "练习题 25 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.7,
+        "peanutAvgWrong": 7.3
+      },
       "sourcePages": {
+        "questionPdf": [
+          152,
+          157
+        ],
         "answerPdf": [
           315,
           326
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "其他",
+        "平均数与倍数",
+        "增长率",
+        "综合分析",
+        "增长量",
+        "比重",
+        "基期"
+      ],
+      "pitfallCount": 9
     },
     {
       "setNo": 26,
       "title": "练习题 26 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.6,
+        "peanutAvgWrong": 7.4
+      },
       "sourcePages": {
+        "questionPdf": [
+          158,
+          163
+        ],
         "answerPdf": [
           327,
           338
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "比重",
+        "其他",
+        "综合分析",
+        "增长量",
+        "增长率"
+      ],
+      "pitfallCount": 5
     },
     {
       "setNo": 27,
       "title": "练习题 27 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.4,
+        "peanutAvgWrong": 7.6
+      },
       "sourcePages": {
+        "questionPdf": [
+          164,
+          170
+        ],
         "answerPdf": [
           339,
           352
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "基期",
+        "其他",
+        "综合分析",
+        "增长量",
+        "增长率",
+        "比重"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 28,
       "title": "练习题 28 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.7,
+        "peanutAvgWrong": 7.3
+      },
       "sourcePages": {
+        "questionPdf": [
+          171,
+          175
+        ],
         "answerPdf": [
           353,
           364
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "比重",
+        "增长率",
+        "综合分析",
+        "增长量",
+        "其他",
+        "基期",
+        "平均数与倍数"
+      ],
+      "pitfallCount": 9
     },
     {
       "setNo": 29,
       "title": "练习题 29 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.8,
+        "peanutAvgWrong": 7.2
+      },
       "sourcePages": {
+        "questionPdf": [
+          176,
+          181
+        ],
         "answerPdf": [
           365,
           378
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "增长量",
+        "其他",
+        "比重",
+        "平均数与倍数",
+        "综合分析",
+        "基期",
+        "增长率"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 30,
       "title": "练习题 30 套",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 4,
       "recommendedMinutes": 25,
-      "benchmark": null,
+      "benchmark": {
+        "peanutAvgCorrect": 12.5,
+        "peanutAvgWrong": 7.5
+      },
       "sourcePages": {
+        "questionPdf": [
+          182,
+          188
+        ],
         "answerPdf": [
           379,
           392
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "比重",
+        "其他",
+        "综合分析",
+        "增长率"
+      ],
+      "pitfallCount": 9
     }
   ],
   "categoryCounts": [
     {
       "category": "比重",
-      "count": 82
+      "count": 123
     },
     {
       "category": "增长率",
-      "count": 78
+      "count": 113
     },
     {
       "category": "综合分析",
-      "count": 72
+      "count": 110
     },
     {
       "category": "其他",
-      "count": 67
+      "count": 101
     },
     {
       "category": "增长量",
-      "count": 52
+      "count": 74
     },
     {
       "category": "基期",
-      "count": 25
+      "count": 45
     },
     {
       "category": "平均数与倍数",
-      "count": 24
+      "count": 34
     }
   ],
   "pitfallQuestionIds": [
@@ -998,7 +1141,86 @@
     "zlx600-s20-q10",
     "zlx600-s20-q11",
     "zlx600-s20-q12",
-    "zlx600-s20-q20"
+    "zlx600-s20-q20",
+    "zlx600-s21-q01",
+    "zlx600-s21-q02",
+    "zlx600-s21-q03",
+    "zlx600-s21-q09",
+    "zlx600-s21-q13",
+    "zlx600-s21-q14",
+    "zlx600-s22-q04",
+    "zlx600-s22-q06",
+    "zlx600-s22-q09",
+    "zlx600-s22-q10",
+    "zlx600-s22-q13",
+    "zlx600-s22-q14",
+    "zlx600-s22-q18",
+    "zlx600-s22-q19",
+    "zlx600-s22-q20",
+    "zlx600-s23-q01",
+    "zlx600-s23-q03",
+    "zlx600-s23-q06",
+    "zlx600-s23-q10",
+    "zlx600-s23-q12",
+    "zlx600-s23-q14",
+    "zlx600-s23-q17",
+    "zlx600-s23-q20",
+    "zlx600-s24-q03",
+    "zlx600-s24-q04",
+    "zlx600-s24-q06",
+    "zlx600-s24-q08",
+    "zlx600-s24-q13",
+    "zlx600-s24-q14",
+    "zlx600-s24-q18",
+    "zlx600-s24-q20",
+    "zlx600-s25-q01",
+    "zlx600-s25-q04",
+    "zlx600-s25-q09",
+    "zlx600-s25-q10",
+    "zlx600-s25-q11",
+    "zlx600-s25-q12",
+    "zlx600-s25-q14",
+    "zlx600-s25-q16",
+    "zlx600-s25-q18",
+    "zlx600-s26-q04",
+    "zlx600-s26-q16",
+    "zlx600-s26-q18",
+    "zlx600-s26-q19",
+    "zlx600-s26-q20",
+    "zlx600-s27-q05",
+    "zlx600-s27-q06",
+    "zlx600-s27-q11",
+    "zlx600-s27-q12",
+    "zlx600-s27-q14",
+    "zlx600-s27-q15",
+    "zlx600-s27-q16",
+    "zlx600-s27-q20",
+    "zlx600-s28-q05",
+    "zlx600-s28-q06",
+    "zlx600-s28-q09",
+    "zlx600-s28-q10",
+    "zlx600-s28-q13",
+    "zlx600-s28-q15",
+    "zlx600-s28-q17",
+    "zlx600-s28-q19",
+    "zlx600-s28-q20",
+    "zlx600-s29-q04",
+    "zlx600-s29-q08",
+    "zlx600-s29-q09",
+    "zlx600-s29-q13",
+    "zlx600-s29-q14",
+    "zlx600-s29-q15",
+    "zlx600-s29-q19",
+    "zlx600-s29-q20",
+    "zlx600-s30-q02",
+    "zlx600-s30-q03",
+    "zlx600-s30-q04",
+    "zlx600-s30-q07",
+    "zlx600-s30-q08",
+    "zlx600-s30-q10",
+    "zlx600-s30-q13",
+    "zlx600-s30-q14",
+    "zlx600-s30-q16"
   ],
-  "updatedAt": "2026-12-26T19:15:03.626Z"
+  "updatedAt": "2026-12-27T06:47:06.792Z"
 }

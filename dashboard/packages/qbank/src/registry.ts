@@ -39,7 +39,7 @@ export const QBANK_REGISTRY: readonly QbankBankDefinition[] = [
     subject: "ziliaofenxi",
     subjectLabel: "资料分析",
     title: "资料分析 600 题",
-    subtitle: "花生十三 · 30 套 × 20 题实战题库（MVP 已开放第 01–02 套）",
+    subtitle: "花生十三 · 30 套 × 20 题实战题库（30 套 / 600 题全量完结）",
     contentSubdir: "ziliaofenxi-600",
     status: "active",
     totalPlannedSets: 30,
