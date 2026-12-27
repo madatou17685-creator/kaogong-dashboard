@@ -350,11 +350,11 @@
               "title": "双展开图特征面拆解",
               "body": "列出图 1 与图 2 的构成面差异，标注 C 项小三角与公共点位置不符。",
               "diagramMedia": {
-                "src": "assets/3c4faf91f459173e319a7b21c923f3b4832a68c5ba07b902d15184702adcd770.png",
+                "src": "assets/40daccbe5c33d41435ba598c8c6af3bc30e6f76c6765b6f083ac36a008c9b08b.png",
                 "alt": "第4题双展开图面拆解标注",
                 "caption": "笔记双展开图特征面对比",
-                "width": 609,
-                "height": 385,
+                "width": 1064,
+                "height": 479,
                 "mediaType": "image/png"
               }
             }
@@ -1068,11 +1068,11 @@
               "title": "分层颜色占位图",
               "body": "原题两块组件分别用绿、橙填入目标 3×3×3，右侧拆分三层展示剩余空格形状。",
               "diagramMedia": {
-                "src": "assets/2b6f62f7b382f282521b3ed98d5809dab176893394ea694fba7f63d765c3b08f.png",
+                "src": "assets/4ced71b108a838d6c92422a69aadaa87d213b5da6ea10ffba897ab74b186ebd4.png",
                 "alt": "第13题立体拼合分层标注图",
                 "caption": "笔记分层占位与剩余块标注",
-                "width": 718,
-                "height": 271,
+                "width": 834,
+                "height": 364,
                 "mediaType": "image/png"
               }
             }

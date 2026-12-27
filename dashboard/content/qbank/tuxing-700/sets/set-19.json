@@ -430,11 +430,11 @@
               "title": "图 1/图 2 视角与轮廓排除",
               "body": "标出图 1 视角与图 2 视角对应的灰块位置，直观排除轮廓错误的 C/D 和灰块被遮挡的 A。",
               "diagramMedia": {
-                "src": "assets/e42c8313c9d05f6ca9f2df2920d3227aa3c605fff304cb555d17869a572f944a.png",
+                "src": "assets/07766a6d8f90081a7b4bf31af8f842902c4133a85719c13ba40682668dd59c43.png",
                 "alt": "第5题双角度视图标注图",
                 "caption": "笔记双视角灰块对应标注",
                 "width": 500,
-                "height": 343,
+                "height": 354,
                 "mediaType": "image/png"
               }
             }
@@ -457,20 +457,20 @@
           "globalNo": 366,
           "stem": "下列选项中，符合所给图形变化规律的是：",
           "stemMedia": {
-            "src": "assets/95d0c5f0130bb731bc1055d3ec7fb6fe075689aae312d02d8b1ebbeb6f5a6a36.png",
+            "src": "assets/2e97a5149c07cd73b5ca22abf1f2861680f4714099da1545a495c39804557b16.png",
             "alt": "第 6 题题干图",
-            "width": 561,
-            "height": 116,
+            "width": 478,
+            "height": 90,
             "mediaType": "image/png"
           },
           "options": [
             {
               "key": "A",
               "media": {
-                "src": "assets/12ac28b455c918aaa2e154622f434d9115d4b41c028804a0d015185715b5f4bb.png",
+                "src": "assets/24806926d3dee5b807e7941f663089713663d18c16a5ae102eaf9928f9452145.png",
                 "alt": "选项 A 图形",
-                "width": 161,
-                "height": 117,
+                "width": 116,
+                "height": 81,
                 "mediaType": "image/png"
               }
             },
@@ -497,10 +497,10 @@
             {
               "key": "D",
               "media": {
-                "src": "assets/f81ea9b99ac1712b59703392675a255970120f2f62c6c8c65b9e1497094bae99.png",
+                "src": "assets/1d36a06f93d5d94dbaf72efd6f884ddb2aecffbe5e9b64d065f3dc20971a6315.png",
                 "alt": "选项 D 图形",
-                "width": 153,
-                "height": 117,
+                "width": 90,
+                "height": 95,
                 "mediaType": "image/png"
               }
             }

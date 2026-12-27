@@ -111,15 +111,20 @@ export const qbankGroup: CheckGroup = {
     },
     {
       id: "QB-04",
-      name: "tuxing-700 分类合规、零虚假正确率且资产图 ≤ 200KB",
+      name: "tuxing-700 全量 35 套 / 700 题（0 pending）、分类合规、零虚假正确率且资产图 ≤ 200KB",
       run: async () => {
         const manifest = loadQbankManifest("tuxing-700");
         if (!manifest) {
           return fail("缺少 tuxing-700 manifest.json", "npm run qbank:build:tx700 -- --skip-pdf");
         }
-        if (manifest.readySetCount < 24 || manifest.readyQuestionCount < 480) {
+        const pendingSets = manifest.sets.filter((s) => s.status !== "ready").length;
+        if (
+          manifest.readySetCount !== 35 ||
+          manifest.readyQuestionCount !== 700 ||
+          pendingSets > 0
+        ) {
           return fail(
-            `已开放套数/题数不足: ${manifest.readySetCount} 套 / ${manifest.readyQuestionCount} 题`,
+            `未达到全量完结基线: ${manifest.readySetCount} 套 / ${manifest.readyQuestionCount} 题（pending ${pendingSets} 套）`,
             "npm run qbank:build:tx700 -- --skip-pdf",
           );
         }

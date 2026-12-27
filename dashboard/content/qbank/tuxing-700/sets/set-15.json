@@ -1051,11 +1051,11 @@
               "title": "四选项观察方向排除",
               "body": "分别标注 A（下往上）、B（前往后）、C（上往下）、D（右往左）的轮廓对比，只有 B 项完全符合。",
               "diagramMedia": {
-                "src": "assets/0ad89e657660f7cc5b6aa3818b238f56489759bcd7866ad0be454615cdab2d64.png",
+                "src": "assets/538ffec879ea0e470ca3bb0da88775d5b424c02795015fae3c61c8fd78d7fdaf.png",
                 "alt": "第13题三视图方向标注图",
                 "caption": "笔记多角度视图排除标注",
                 "width": 967,
-                "height": 200,
+                "height": 217,
                 "mediaType": "image/png"
               }
             }
@@ -1492,20 +1492,20 @@
             {
               "key": "A",
               "media": {
-                "src": "assets/727ec33b1eb59b361f1e6c16cfa007ebb7e70901b54222a578174b58baf9c0ec.png",
+                "src": "assets/b3c20abee3a53397c79d28151702f65c21ae63a0d9f3d1314e95ce860de85df9.png",
                 "alt": "选项 A 图形",
-                "width": 100,
-                "height": 117,
+                "width": 69,
+                "height": 51,
                 "mediaType": "image/png"
               }
             },
             {
               "key": "B",
               "media": {
-                "src": "assets/ae235cefe638a3641237515cfe3301a4c4d66dde9716dbfa2ef0ce6ff690dc17.png",
+                "src": "assets/61c44735bbbaaa7d20dcada1be18501d32e6a2fbc447418c9532e5907ed5c266.png",
                 "alt": "选项 B 图形",
-                "width": 131,
-                "height": 117,
+                "width": 86,
+                "height": 51,
                 "mediaType": "image/png"
               }
             },
@@ -1522,10 +1522,10 @@
             {
               "key": "D",
               "media": {
-                "src": "assets/a8a8319117733617d54d9710e4ce0444afeb342c89be47ea0466db76edb058cb.png",
+                "src": "assets/77454ee1c0f088e4e52a0a9281bdd6a24e56c772e82b646ac776f041395f1596.png",
                 "alt": "选项 D 图形",
-                "width": 130,
-                "height": 117,
+                "width": 51,
+                "height": 86,
                 "mediaType": "image/png"
               }
             }
