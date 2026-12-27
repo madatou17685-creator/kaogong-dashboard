@@ -194,7 +194,7 @@
           "answer": "A",
           "referenceAccuracy": 86,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "基期增速"
@@ -634,7 +634,7 @@
           "answer": "C",
           "referenceAccuracy": 61,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "直除精算"
@@ -1507,7 +1507,7 @@
           "answer": "A",
           "referenceAccuracy": 76,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "估算",

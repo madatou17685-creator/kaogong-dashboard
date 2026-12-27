@@ -131,7 +131,7 @@
         },
         {
           "questionNo": 3,
-          "paragraphIndex": 2,
+          "paragraphIndex": 0,
           "quote": "城镇常住居民人均消费支出29850元，同比增长12.8%",
           "label": "第3题数据"
         },
@@ -143,7 +143,7 @@
         {
           "questionNo": 5,
           "optionKey": "A",
-          "paragraphIndex": 2,
+          "paragraphIndex": 0,
           "quote": "2021年重庆市全市居民人均消费支出24598元，比上年增长13.5%",
           "label": "第5题A选项"
         }
@@ -948,7 +948,7 @@
           "answer": "B",
           "referenceAccuracy": 92,
           "questionType": "查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "送分题"

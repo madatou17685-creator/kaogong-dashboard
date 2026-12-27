@@ -803,7 +803,7 @@
           "answer": "B",
           "referenceAccuracy": 81,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "比重差值"
@@ -1245,7 +1245,7 @@
           "answer": "B",
           "referenceAccuracy": 84,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "读数"
@@ -1295,7 +1295,7 @@
           "answer": "C",
           "referenceAccuracy": 85,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "不合格率",

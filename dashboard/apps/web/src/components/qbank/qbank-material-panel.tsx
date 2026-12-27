@@ -1,22 +1,36 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import type { RawRichToken } from "@kg/tutorial";
+import {
+  analyzeMaterialLocatorMatches,
+  type LocatorMatchKind,
+  type MaterialLocatorMatchSummary,
+} from "@kg/qbank/client";
 import type { QbankMaterialBlock, QbankMaterialLocator } from "@kg/qbank/types";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { Figure } from "@/components/tutorial/figure";
+import { RichText } from "@/components/tutorial/rich-text";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import { toQbankRawMedia } from "@/lib/qbank-adapter";
 import { cn } from "@/lib/cn";
 
-function highlightParagraph(
+export {
+  analyzeMaterialLocatorMatches,
+  type LocatorMatchKind,
+  type MaterialLocatorMatchSummary,
+};
+
+function highlightTextSegments(
   text: string,
   quotes: readonly (string | undefined | null)[],
+  minLen = 4,
 ): ReactNode {
   if (quotes.length === 0) return text;
-  // 按最长匹配优先查找并高亮定位摘句（仅提交后传入；防御缺 quote 运行时崩溃）
   const active = quotes
     .filter((q): q is string => typeof q === "string")
     .map((q) => q.trim())
-    .filter((q) => q.length >= 4 && text.includes(q))
+    .filter((q) => q.length >= minLen && text.includes(q))
     .sort((a, b) => b.length - a.length);
   if (active.length === 0) return text;
 
@@ -46,7 +60,8 @@ function highlightParagraph(
     nodes.push(
       <mark
         key={`loc-${i}`}
-        className="rounded-[4px] bg-riso-butter/75 px-0.5 text-riso-ink"
+        data-qbank-locator-hit="true"
+        className="rounded-[4px] bg-riso-butter/85 px-0.5 text-riso-ink"
       >
         {text.slice(range.start, range.end)}
       </mark>,
@@ -62,9 +77,9 @@ function highlightParagraph(
 /**
  * 独立题库材料正文渲染器：
  * - 按原卷阅读顺序渲染 paragraph / table / figure / note；
- * - 统计表直接复用 DataTable（原生支持 2 级合并表头与多行大表横向滚动）；
- * - 统计图走 Figure（bg-media-paper 护眼纸底，深色 Midnight 主题自动调暗不刺眼，支持点击放大）；
- * - 仅在提交后传入 locators 时才高亮定位句（提交前绝不泄露定位信息）。
+ * - 统计表复用 DataTable 并注入 renderText 高亮匹配单元格 + 块级高亮外框；
+ * - 统计图走 Figure 并支持块级高亮外框与定位徽章；
+ * - 仅提交后传入 locators 且 highlightEnabled=true 时高亮，并自动平滑/无动效滚动至首个命中位置。
  */
 export function QbankMaterialBlocks({
   bankKey,
@@ -79,75 +94,128 @@ export function QbankMaterialBlocks({
   highlightEnabled?: boolean;
   className?: string;
 }) {
-  const quotesByParagraph = new Map<number, string[]>();
-  const globalQuotes: string[] = [];
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  if (highlightEnabled && locators && locators.length > 0) {
-    for (const loc of locators) {
-      if (!loc || typeof loc.quote !== "string") continue;
-      if (loc.paragraphIndex !== undefined) {
-        const list = quotesByParagraph.get(loc.paragraphIndex) ?? [];
-        list.push(loc.quote);
-        quotesByParagraph.set(loc.paragraphIndex, list);
-      } else {
-        globalQuotes.push(loc.quote);
-      }
+  const matchSummary = useMemo(
+    () =>
+      highlightEnabled
+        ? analyzeMaterialLocatorMatches(blocks, locators)
+        : null,
+    [blocks, highlightEnabled, locators],
+  );
+
+  // 高亮开启时自动滚动至首个命中的原文或图表/表格块（遵循 prefersReducedMotion）
+  useEffect(() => {
+    if (!highlightEnabled || !matchSummary || matchSummary.kind === "none") {
+      return;
     }
-  }
+    const root = containerRef.current;
+    if (!root) return;
+    const hit = root.querySelector('[data-qbank-locator-hit="true"]');
+    if (hit) {
+      scrollIntoViewSafe(hit, { block: "center" });
+    }
+  }, [highlightEnabled, matchSummary]);
 
-  const indexedBlocks = blocks.reduce<
-    Array<{ block: QbankMaterialBlock; paragraphIdx: number | null }>
-  >((acc, block) => {
-    const prevCount = acc.filter((item) => item.paragraphIdx !== null).length;
-    acc.push({
-      block,
-      paragraphIdx: block.type === "paragraph" ? prevCount : null,
-    });
-    return acc;
-  }, []);
+  const indexedBlocks = useMemo(
+    () =>
+      blocks.reduce<
+        Array<{ block: QbankMaterialBlock; paragraphIdx: number | null }>
+      >((acc, block) => {
+        const prevCount = acc.filter((item) => item.paragraphIdx !== null).length;
+        acc.push({
+          block,
+          paragraphIdx: block.type === "paragraph" ? prevCount : null,
+        });
+        return acc;
+      }, []),
+    [blocks],
+  );
 
   return (
-    <div className={cn("space-y-3.5", className)}>
+    <div ref={containerRef} className={cn("space-y-3.5", className)}>
       {indexedBlocks.map(({ block, paragraphIdx }, index) => {
         if (block.type === "paragraph") {
           const quotes =
-            highlightEnabled && paragraphIdx !== null
-              ? [...(quotesByParagraph.get(paragraphIdx) ?? []), ...globalQuotes]
+            matchSummary && paragraphIdx !== null
+              ? (matchSummary.paragraphQuotes.get(paragraphIdx) ?? [])
               : [];
           return (
             <p
               key={`p-${index}`}
               className="indent-8 whitespace-pre-wrap text-[length:calc(14px*var(--wb-scale,1))] leading-[1.85] text-ink"
             >
-              {highlightParagraph(block.text, quotes)}
+              {highlightTextSegments(block.text, quotes, 4)}
             </p>
           );
         }
 
         if (block.type === "table") {
+          const tableHitLabels = matchSummary?.highlightedTableBlocks.get(index);
+          const cellQuotes = matchSummary?.tableQuotes.get(index) ?? [];
+          const renderTableText =
+            cellQuotes.length > 0
+              ? (tokens: RawRichToken[]) => {
+                  const full = tokens.map((t) => t.text ?? "").join("");
+                  if (cellQuotes.some((q) => full.includes(q))) {
+                    return highlightTextSegments(full, cellQuotes, 3);
+                  }
+                  return <RichText tokens={tokens} />;
+                }
+              : undefined;
+
           return (
-            <div key={`t-${index}`} className="min-w-0">
-              <DataTable table={block.table} />
+            <div
+              key={`t-${index}`}
+              data-qbank-locator-hit={tableHitLabels ? "true" : undefined}
+              className={cn(
+                "min-w-0",
+                tableHitLabels &&
+                  "rounded-card border-2 border-accent bg-riso-butter/15 p-2",
+              )}
+            >
+              {tableHitLabels ? (
+                <p className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+                  定位至本表：{tableHitLabels[0]}
+                </p>
+              ) : null}
+              <DataTable table={block.table} renderText={renderTableText} />
             </div>
           );
         }
 
         if (block.type === "figure") {
+          const figHitLabels = matchSummary?.highlightedFigureBlocks.get(index);
           return (
-            <Figure
+            <div
               key={`f-${index}`}
-              media={toQbankRawMedia(bankKey, block.media)}
-              zoomable
-            />
+              data-qbank-locator-hit={figHitLabels ? "true" : undefined}
+              className={cn(
+                "min-w-0",
+                figHitLabels &&
+                  "rounded-card border-2 border-accent bg-riso-butter/15 p-2",
+              )}
+            >
+              {figHitLabels ? (
+                <p className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+                  定位至本图：{figHitLabels[0]}
+                </p>
+              ) : null}
+              <Figure
+                media={toQbankRawMedia(bankKey, block.media)}
+                zoomable
+              />
+            </div>
           );
         }
 
+        const noteQuotes = matchSummary?.noteQuotes ?? [];
         return (
           <p
             key={`n-${index}`}
             className="rounded-control border border-line bg-surface-2 px-3 py-2 text-xs leading-6 text-muted"
           >
-            {block.text}
+            {highlightTextSegments(block.text, noteQuotes, 4)}
           </p>
         );
       })}

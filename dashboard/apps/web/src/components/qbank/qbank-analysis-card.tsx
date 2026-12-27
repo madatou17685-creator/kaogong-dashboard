@@ -4,6 +4,7 @@ import { AlertTriangle, Compass, Lightbulb, MapPin } from "lucide-react";
 import { QBANK_PITFALL_ACCURACY_THRESHOLD } from "@kg/qbank/client";
 import type { QbankRevealedQuestion } from "@kg/qbank/types";
 import { Figure } from "@/components/tutorial/figure";
+import type { LocatorMatchKind } from "@/components/qbank/qbank-material-panel";
 import { toQbankRawMedia } from "@/lib/qbank-adapter";
 import { cn } from "@/lib/cn";
 
@@ -19,11 +20,13 @@ export function QbankAnalysisCard({
   bankKey,
   revealed,
   locatorHighlighted = false,
+  locatorMatchKind = "text",
   onToggleLocatorHighlight,
 }: {
   bankKey: string;
   revealed: QbankRevealedQuestion;
   locatorHighlighted?: boolean;
+  locatorMatchKind?: LocatorMatchKind;
   onToggleLocatorHighlight?: () => void;
 }) {
   const isPitfall =
@@ -134,7 +137,9 @@ export function QbankAnalysisCard({
               <MapPin className="size-3.5 text-accent" aria-hidden />
               材料定位提示
             </span>
-            {onToggleLocatorHighlight && revealed.materialLocators.length > 0 ? (
+            {onToggleLocatorHighlight &&
+            revealed.materialLocators.length > 0 &&
+            locatorMatchKind !== "none" ? (
               <button
                 type="button"
                 onClick={onToggleLocatorHighlight}
@@ -146,7 +151,13 @@ export function QbankAnalysisCard({
                 )}
               >
                 <Compass className="size-3" aria-hidden />
-                {locatorHighlighted ? "已高亮材料原文" : "在材料中高亮定位"}
+                {locatorMatchKind === "block"
+                  ? locatorHighlighted
+                    ? "已定位到对应图表/表格"
+                    : "定位到对应图表/表格"
+                  : locatorHighlighted
+                    ? "已高亮材料原文"
+                    : "在材料中高亮定位"}
               </button>
             ) : null}
           </div>

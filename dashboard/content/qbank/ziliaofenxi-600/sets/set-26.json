@@ -336,7 +336,7 @@
           "answer": "A",
           "referenceAccuracy": 46,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "日均量"
@@ -887,7 +887,7 @@
           "answer": "A",
           "referenceAccuracy": 60,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "读图计数"
@@ -937,7 +937,7 @@
           "answer": "D",
           "referenceAccuracy": 89,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "月均量"
@@ -987,7 +987,7 @@
           "answer": "C",
           "referenceAccuracy": 86,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "累计减单月"

@@ -1550,7 +1550,7 @@
           "answer": "B",
           "referenceAccuracy": 70,
           "questionType": "查找比较+简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "趋势柱状图",
             "累积差值",

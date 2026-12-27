@@ -85,15 +85,18 @@ function HeaderCell({
   align,
   renderText,
   sticky,
+  stickyLeft = false,
 }: {
   cell: RawTableHeader;
   align: string;
   renderText: TableTextRenderer;
   sticky: boolean;
+  stickyLeft?: boolean;
 }) {
   const base = cn(
     "border-b border-line bg-surface-2 px-2 py-3 text-xs leading-5 font-medium text-muted lg:py-2",
     sticky ? "sticky top-0 z-10" : "",
+    stickyLeft ? "sticky left-0 z-20 border-r border-line" : "",
   );
 
   if (typeof cell === "string") {
@@ -142,11 +145,15 @@ function BodyRows({
   columnCount,
   cellClass,
   renderText,
+  stickyFirstCol = false,
+  transposedRowHeaders = false,
 }: {
   rows: RawTableCell[][];
   columnCount: number;
   cellClass: (index: number) => string;
   renderText: TableTextRenderer;
+  stickyFirstCol?: boolean;
+  transposedRowHeaders?: boolean;
 }) {
   const remaining = new Array<number>(columnCount).fill(0);
 
@@ -186,22 +193,46 @@ function BodyRows({
           cursor += span;
 
           const content = cellContent(cell);
+          const isStickyFirst = stickyFirstCol && classIndex === 0 && span === 1;
+          const isRowHeader = transposedRowHeaders && cellIndex === 0;
+          const sharedClass = cn(
+            "border-b border-line px-2 py-3 align-top text-ink lg:py-2",
+            cellClass(classIndex),
+            object?.noWrap ? "whitespace-nowrap" : "",
+            isStickyFirst
+              ? "sticky left-0 z-[1] border-r border-line bg-surface font-medium"
+              : "",
+            isRowHeader ? "bg-surface-2 font-medium text-muted" : "",
+          );
+          const renderedContent =
+            content === undefined
+              ? null
+              : typeof content === "string"
+                ? renderText([{ text: content }])
+                : renderText(content);
+
+          if (isRowHeader) {
+            return (
+              <th
+                key={cellIndex}
+                scope="row"
+                colSpan={span > 1 ? span : undefined}
+                rowSpan={object?.rowSpan}
+                className={sharedClass}
+              >
+                {renderedContent}
+              </th>
+            );
+          }
+
           return (
             <td
               key={cellIndex}
               colSpan={span > 1 ? span : undefined}
               rowSpan={object?.rowSpan}
-              className={cn(
-                "border-b border-line px-2 py-3 align-top text-ink lg:py-2",
-                cellClass(classIndex),
-                object?.noWrap ? "whitespace-nowrap" : "",
-              )}
+              className={sharedClass}
             >
-              {content === undefined
-                ? null
-                : typeof content === "string"
-                  ? renderText([{ text: content }])
-                  : renderText(content)}
+              {renderedContent}
             </td>
           );
         });
@@ -277,11 +308,13 @@ function TableCore({
     );
 
   const showColumnRow = columns.length > 0;
+  const transposedRowHeaders = columns.length === 0 && headerRows.length === 0;
+  const stickyFirstCol = columnCount >= 5 && !transposedRowHeaders;
   const minWidth =
     columnCount >= 6
-      ? `${Math.max(720, columnCount * 92)}px`
+      ? `${Math.max(640, columnCount * 80)}px`
       : columnCount > 4
-        ? `${Math.max(560, columnCount * 84)}px`
+        ? `${Math.max(520, columnCount * 76)}px`
         : undefined;
 
   return (
@@ -305,9 +338,12 @@ function TableCore({
         </p>
       ) : null}
 
-      <div className="w-full overflow-x-auto rounded-card border border-line">
+      <div
+        className="w-full overflow-x-auto rounded-card border border-line"
+        data-wide-table={columnCount >= 6 ? "true" : undefined}
+      >
         <table
-          className="w-full table-fixed border-collapse text-[13.5px]"
+          className="w-full table-fixed border-collapse text-[13px]"
           style={minWidth ? { minWidth } : undefined}
         >
           <caption className="sr-only">
@@ -327,46 +363,64 @@ function TableCore({
             </colgroup>
           ) : null}
 
-          <thead>
-            {headerRows.map((row, rowIndex) => {
-              const sticky =
-                !showColumnRow && rowIndex === headerRows.length - 1;
-              return (
-                <tr key={`header-${rowIndex}`}>
-                  {row.map((cell, cellIndex) => (
-                    <HeaderCell
-                      key={`header-${rowIndex}-${cellIndex}`}
-                      cell={cell}
-                      align={alignFor(cellIndex)}
-                      renderText={renderText}
-                      sticky={sticky}
-                    />
+          {headerRows.length > 0 || showColumnRow ? (
+            <thead>
+              {headerRows.map((row, rowIndex) => {
+                const sticky =
+                  !showColumnRow && rowIndex === headerRows.length - 1;
+                return (
+                  <tr key={`header-${rowIndex}`}>
+                    {row.map((cell, cellIndex) => {
+                      const isFirstSingle =
+                        stickyFirstCol &&
+                        rowIndex === 0 &&
+                        cellIndex === 0 &&
+                        !(
+                          typeof cell === "object" &&
+                          cell !== null &&
+                          !Array.isArray(cell) &&
+                          (cell.colSpan ?? 1) > 1
+                        );
+                      return (
+                        <HeaderCell
+                          key={`header-${rowIndex}-${cellIndex}`}
+                          cell={cell}
+                          align={alignFor(cellIndex)}
+                          renderText={renderText}
+                          sticky={sticky}
+                          stickyLeft={isFirstSingle}
+                        />
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+
+              {showColumnRow ? (
+                <tr>
+                  {columns.map((column, index) => (
+                    <th
+                      key={`column-${index}`}
+                      scope="col"
+                      className={cn(
+                        "sticky top-0 z-10 border-b border-line bg-surface-2 px-2 py-3 text-xs leading-5 font-medium text-muted lg:py-2",
+                        alignFor(index),
+                        numericClass(index),
+                        noWrapColumns.has(index)
+                          ? "whitespace-nowrap"
+                          : "break-words",
+                        stickyFirstCol && index === 0
+                          ? "left-0 z-20 border-r border-line"
+                          : "",
+                      )}
+                    >
+                      {renderText([{ text: column }])}
+                    </th>
                   ))}
                 </tr>
-              );
-            })}
-
-            {showColumnRow ? (
-              <tr>
-                {columns.map((column, index) => (
-                  <th
-                    key={`column-${index}`}
-                    scope="col"
-                    className={cn(
-                      "sticky top-0 z-10 border-b border-line bg-surface-2 px-2 py-3 text-xs leading-5 font-medium text-muted lg:py-2",
-                      alignFor(index),
-                      numericClass(index),
-                      noWrapColumns.has(index)
-                        ? "whitespace-nowrap"
-                        : "break-words",
-                    )}
-                  >
-                    {renderText([{ text: column }])}
-                  </th>
-                ))}
-              </tr>
-            ) : null}
-          </thead>
+              ) : null}
+            </thead>
+          ) : null}
 
           <tbody>
             <BodyRows
@@ -374,10 +428,17 @@ function TableCore({
               columnCount={columnCount}
               cellClass={cellClass}
               renderText={renderText}
+              stickyFirstCol={stickyFirstCol}
+              transposedRowHeaders={transposedRowHeaders}
             />
           </tbody>
         </table>
       </div>
+      {columnCount >= 6 ? (
+        <p className="text-right text-2xs text-subtle">
+          宽表已固定首列，可左右滑动查看全部 {columnCount} 列
+        </p>
+      ) : null}
     </div>
   );
 }

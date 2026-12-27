@@ -191,7 +191,7 @@
           "answer": "B",
           "referenceAccuracy": 95,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "简单读数"
@@ -661,7 +661,7 @@
           "answer": "B",
           "referenceAccuracy": 66,
           "questionType": "查找比较+简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "基期排序",
             "基期比重"
@@ -1340,7 +1340,7 @@
           "answer": "A",
           "referenceAccuracy": 80,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "除法速算"

@@ -113,7 +113,8 @@
                 "68",
                 "65"
               ]
-            ]
+            ],
+            "title": "表 2021~2022年我国各地区农民工人数（单位：万人）"
           }
         }
       ],
@@ -251,7 +252,7 @@
           "answer": "B",
           "referenceAccuracy": 59,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "基期比值"
@@ -1298,7 +1299,7 @@
           "answer": "C",
           "referenceAccuracy": 65,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "比例估算"

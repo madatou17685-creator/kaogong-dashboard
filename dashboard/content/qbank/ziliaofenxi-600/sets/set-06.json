@@ -1103,7 +1103,7 @@
           "answer": "A",
           "referenceAccuracy": 65,
           "questionType": "比较类之替代比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "降幅比较",
             "替代比较"
@@ -1534,7 +1534,7 @@
           "answer": "D",
           "referenceAccuracy": 91,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "增速排序"

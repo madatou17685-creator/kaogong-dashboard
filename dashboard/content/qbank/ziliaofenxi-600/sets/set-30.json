@@ -375,7 +375,7 @@
           "answer": "C",
           "referenceAccuracy": 19,
           "questionType": "比较类之乘积大小比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "乘积大小比较",
             "隔级比重"
@@ -585,7 +585,7 @@
           "answer": "D",
           "referenceAccuracy": 87,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "累计减当月"
@@ -1040,7 +1040,7 @@
           "answer": "B",
           "referenceAccuracy": 90,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "柱状图读数"
@@ -1089,7 +1089,7 @@
           "answer": "A",
           "referenceAccuracy": 91,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "混合平均数"
@@ -1200,7 +1200,7 @@
           "answer": "D",
           "referenceAccuracy": 46,
           "questionType": "盐水类之两部分量之比",
-          "category": "其他",
+          "category": "增长率",
           "tags": [
             "十字交叉",
             "盐水类",
@@ -1443,7 +1443,7 @@
           "answer": "D",
           "referenceAccuracy": 39,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "基期平均数",
             "单位换算"

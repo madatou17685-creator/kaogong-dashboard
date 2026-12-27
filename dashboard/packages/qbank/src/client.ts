@@ -29,6 +29,14 @@ export function isQbankCourseKey(courseKey: string): boolean {
 
 /**
  * 从原文【题型分类】归一化为主分类桶。
+ *
+ * 优先级：
+ *  1. 综合分析 / 比重
+ *  2. 盐水类（混合增长率/十字交叉）归入「增长率」
+ *  3. 平均数 / 平均类 / 平均值 / 倍数 / 比值 / 之比 → 「平均数与倍数」
+ *  4. 增长量 / 增长率 / 基期
+ *  5. 简单计算 / 查找比较 / 比较类 → 「简单计算与查找比较」
+ *  6. 其余长尾特殊考点（如容斥问题）→ 「其他」
  */
 export function normalizeQbankCategory(questionType: string): string {
   const text = questionType.trim();
@@ -36,10 +44,14 @@ export function normalizeQbankCategory(questionType: string): string {
   if (/比重/u.test(text)) return "比重";
   if (/平均数|倍数|比值/u.test(text)) return "平均数与倍数";
   if (/增长量|增量/u.test(text)) return "增长量";
-  if (/增长率|增速|年均增长|拉动增长|贡献率|混合增长/u.test(text)) {
+  if (/增长率|增速|年均增长|拉动增长|贡献率|混合增长|盐水/u.test(text)) {
     return "增长率";
   }
   if (/基期/u.test(text)) return "基期";
+  if (/平均类|平均值|之比/u.test(text)) return "平均数与倍数";
+  if (/简单计算|查找比较|简单查找|简单判断|比较类/u.test(text)) {
+    return "简单计算与查找比较";
+  }
   return "其他";
 }
 
@@ -153,3 +165,9 @@ export function formatPeanutDelta(
 export function padSetNo(setNo: number): string {
   return String(setNo).padStart(2, "0");
 }
+
+export {
+  analyzeMaterialLocatorMatches,
+  type LocatorMatchKind,
+  type MaterialLocatorMatchSummary,
+} from "./locator.ts";

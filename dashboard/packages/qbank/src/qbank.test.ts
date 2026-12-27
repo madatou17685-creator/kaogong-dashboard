@@ -4,7 +4,9 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import {
+  analyzeMaterialLocatorMatches,
   formatPeanutDelta,
+  loadAllReadyQbankSets,
   normalizeQbankCategory,
   stripSetSpoilers,
   toQbankAssetUrl,
@@ -34,6 +36,28 @@ test("qbank: ziliaofenxi-600 全量 01-30 套通过强门禁校验（600 题）"
   assert.equal(report.readyQuestions, 600);
   assert.equal(report.assetCount, 178);
   assert.equal(report.issues.length, 0);
+
+  // Batch 2: 全量 600 题「其他」占比 < 2%，且 600/600 题材料定位高亮（原文或表格/图表块级）100% 命中
+  const otherEntry = manifest.categoryCounts.find((c) => c.category === "其他");
+  assert.ok((otherEntry?.count ?? 0) <= 2, `「其他」应 <= 2 题，实际 ${otherEntry?.count}`);
+
+  const allSets = loadAllReadyQbankSets("ziliaofenxi-600");
+  let locText = 0;
+  let locBlock = 0;
+  let locNone = 0;
+  for (const s of allSets) {
+    for (const m of s.materials) {
+      for (const q of m.questions) {
+        const locs = m.locators.filter((l) => l.questionNo === q.questionNo);
+        const res = analyzeMaterialLocatorMatches(m.blocks, locs);
+        if (res.kind === "text") locText += 1;
+        else if (res.kind === "block") locBlock += 1;
+        else locNone += 1;
+      }
+    }
+  }
+  assert.equal(locNone, 0, "全部 600 题材料定位高亮必须 100% 命中（0 失配）");
+  assert.equal(locText + locBlock, 600);
 
   // 验证第 03 套第 10 题（zlx600-s03-q10）包含 4 张互不相同的独立选项图表
   const set3 = loadQbankSet("ziliaofenxi-600", 3);
@@ -124,6 +148,18 @@ test("qbank: 纯函数工具（分类归一化 / 花生均分对比 / 资产 URL
   assert.equal(normalizeQbankCategory("ABRX类之乘积增长率"), "增长率");
   assert.equal(normalizeQbankCategory("比重类之基期比重"), "比重");
   assert.equal(normalizeQbankCategory("平均类之一般平均数"), "平均数与倍数");
+  assert.equal(normalizeQbankCategory("平均类之一般平均值"), "平均数与倍数");
+  assert.equal(normalizeQbankCategory("平均类之时间平均值"), "平均数与倍数");
+  assert.equal(normalizeQbankCategory("查找比较+平均类之一般平均值"), "平均数与倍数");
+  assert.equal(normalizeQbankCategory("盐水类之两部分量之比"), "增长率");
+  assert.equal(normalizeQbankCategory("盐水类之三浓度排序问题"), "增长率");
+  assert.equal(normalizeQbankCategory("盐水类之定量分析"), "增长率");
+  assert.equal(normalizeQbankCategory("简单计算"), "简单计算与查找比较");
+  assert.equal(normalizeQbankCategory("比较类之查找比较"), "简单计算与查找比较");
+  assert.equal(normalizeQbankCategory("查找比较+简单计算"), "简单计算与查找比较");
+  assert.equal(normalizeQbankCategory("比较类之替代比较"), "简单计算与查找比较");
+  assert.equal(normalizeQbankCategory("简单判断"), "简单计算与查找比较");
+  assert.equal(normalizeQbankCategory("特殊考点之容斥问题"), "其他");
   assert.equal(normalizeQbankCategory("综合分析题（包含考点：基期）"), "综合分析");
 
   assert.equal(formatPeanutDelta(15, 12.6).tone, "positive");

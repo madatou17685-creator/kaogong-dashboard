@@ -297,7 +297,7 @@
           "answer": "C",
           "referenceAccuracy": 89,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "平均值",
             "查找计数"
@@ -426,7 +426,7 @@
           "answer": "B",
           "referenceAccuracy": 94,
           "questionType": "简单查找",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "折线图趋势",
             "柱状图查找"
@@ -1142,7 +1142,7 @@
           "answer": "D",
           "referenceAccuracy": 82,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "作差比较",
             "简单计算"
@@ -1193,7 +1193,7 @@
           "answer": "B",
           "referenceAccuracy": 65,
           "questionType": "比较类之特殊比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "增速阈值计数",
             "增量判断"
@@ -1493,7 +1493,7 @@
           "answer": "D",
           "referenceAccuracy": 88,
           "questionType": "查找比较+简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找计数",
             "包含关系"
@@ -1604,7 +1604,7 @@
           "answer": "B",
           "referenceAccuracy": 85,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "折线图作差",
             "计数"

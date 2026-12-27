@@ -557,7 +557,7 @@
           "answer": "B",
           "referenceAccuracy": 72,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "日均量折算月产量"
@@ -902,7 +902,7 @@
           "answer": "B",
           "referenceAccuracy": 66,
           "questionType": "平均类之时间平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "时间平均值",
             "基期计算",
@@ -1414,7 +1414,7 @@
           "answer": "D",
           "referenceAccuracy": 49,
           "questionType": "查找比较+分析判断",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "分析判断"
@@ -1467,7 +1467,7 @@
           "answer": "C",
           "referenceAccuracy": 62,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "单调性判断"

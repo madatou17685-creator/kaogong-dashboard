@@ -206,7 +206,7 @@
           "answer": "B",
           "referenceAccuracy": 92,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "百分点差值"
@@ -256,7 +256,7 @@
           "answer": "C",
           "referenceAccuracy": 68,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "百分点比较"
@@ -682,7 +682,7 @@
           "answer": "D",
           "referenceAccuracy": 79,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "折线图"
@@ -821,6 +821,10 @@
                 "抚恤、补助退役军人和其他优抚对象",
                 "861"
               ]
+            ],
+            "columns": [
+              "保障类别",
+              "人数（万人）"
             ]
           }
         },
@@ -1403,7 +1407,7 @@
           "answer": "D",
           "referenceAccuracy": 39,
           "questionType": "查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "加和比较"

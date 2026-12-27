@@ -83,6 +83,38 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
     }
   }
 
+  // 动态主 CTA：优先续做进行中模考 > 首个未完成套卷 > 全部完成后再刷第 01 套
+  const primaryHeroCta = (() => {
+    if (!primaryBank || !primaryBank.manifest) return null;
+    const readySets = primaryBank.manifest.sets.filter(
+      (s) => s.status === "ready",
+    );
+    const activeSet = readySets.find(
+      (s) => primaryBank.stats.bySet[s.setNo]?.activeMockSession !== null &&
+        primaryBank.stats.bySet[s.setNo]?.activeMockSession !== undefined,
+    );
+    if (activeSet) {
+      return {
+        href: `/qbank/${primaryBank.definition.bankKey}/set/${activeSet.setNo}?mode=mock`,
+        label: `继续第 ${padSetNo(activeSet.setNo)} 套模考`,
+      };
+    }
+    const nextUnfinished = readySets.find((s) => {
+      const st = primaryBank.stats.bySet[s.setNo];
+      return !st || st.answeredQuestions < s.questionCount;
+    });
+    if (nextUnfinished) {
+      return {
+        href: `/qbank/${primaryBank.definition.bankKey}/set/${nextUnfinished.setNo}?mode=mock`,
+        label: `开始第 ${padSetNo(nextUnfinished.setNo)} 套模考`,
+      };
+    }
+    return {
+      href: `/qbank/${primaryBank.definition.bankKey}/set/1?mode=mock`,
+      label: "再刷第 01 套模考",
+    };
+  })();
+
   return (
     <div className="space-y-6">
       {/* 标题与科目筛选 */}
@@ -96,16 +128,21 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
               题库刷题
             </h1>
             <p className="max-w-2xl text-sm text-muted">
-              独立于行测教程课节的整套实战题库，支持 20 题限时模考断点续做、一拖五单篇精练与 FSRS-6 智能错题复习。
+              独立于行测教程课节的整套实战题库，支持 20 题限时模考断点续做、一拖五单篇精练与智能间隔错题复习（FSRS-6 算法按遗忘曲线与配速自动排期）。
             </p>
           </div>
           {primaryBank ? (
             <Link
               href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=review`}
-              className="riso-pill tap-control inline-flex min-h-10 items-center gap-2 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
+              className={cn(
+                "riso-pill tap-control inline-flex min-h-10 items-center gap-2 px-4 py-2 text-xs font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transform-none",
+                primaryBank.stats.dueReviews > 0
+                  ? "bg-riso-butter text-riso-ink"
+                  : "bg-surface text-muted hover:text-ink",
+              )}
             >
               <RotateCcw className="size-3.5" aria-hidden />
-              到期复习
+              {primaryBank.stats.dueReviews > 0 ? "到期复习" : "暂无到期复习"}
               <span className="num rounded-full border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-2xs text-ink">
                 {primaryBank.stats.dueReviews}
               </span>
@@ -113,7 +150,7 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
           ) : null}
         </div>
 
-        {/* 科目筛选胶囊 */}
+        {/* 科目筛选胶囊（预留科目禁用防误点清空主视图） */}
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
@@ -144,13 +181,24 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                 key={sub.subject}
                 type="button"
                 role="tab"
+                disabled={!hasActive}
+                aria-disabled={!hasActive ? "true" : undefined}
                 aria-selected={selectedSubject === sub.subject}
-                onClick={() => setSelectedSubject(sub.subject)}
+                title={
+                  hasActive
+                    ? `筛选${sub.label}题库`
+                    : `${sub.label}题库架构已预留，敬请期待`
+                }
+                onClick={() => {
+                  if (hasActive) setSelectedSubject(sub.subject);
+                }}
                 className={cn(
                   "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3.5 py-1 text-xs font-medium transition-colors",
-                  selectedSubject === sub.subject
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
-                    : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
+                  !hasActive
+                    ? "cursor-not-allowed border-dashed border-line bg-surface-2/50 text-subtle opacity-75"
+                    : selectedSubject === sub.subject
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                      : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
                 )}
               >
                 {sub.label}
@@ -185,13 +233,15 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                 {primaryBank.definition.subtitle}
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
-                <Link
-                  href={`/qbank/${primaryBank.definition.bankKey}/set/1?mode=mock`}
-                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
-                >
-                  <Play className="size-3.5" aria-hidden />
-                  开始第 01 套模考
-                </Link>
+                {primaryHeroCta ? (
+                  <Link
+                    href={primaryHeroCta.href}
+                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+                  >
+                    <Play className="size-3.5" aria-hidden />
+                    {primaryHeroCta.label}
+                  </Link>
+                ) : null}
                 <Link
                   href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=pitfall`}
                   className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-bold text-ink hover:bg-surface-2"
@@ -521,6 +571,14 @@ export function QbankHome({ data }: { data: QbankHomeData }) {
                             : "整套模考"}
                         <ArrowRight className="size-3" aria-hidden />
                       </Link>
+                      {!activeMock && st && st.completedMockCount > 0 ? (
+                        <Link
+                          href={`/qbank/${primaryBank.definition.bankKey}/set/${s.setNo}?mode=mock&view=report`}
+                          className="tap-control inline-flex min-h-9 w-full items-center justify-center rounded-full border border-line-strong bg-riso-butter/60 px-3 py-1.5 text-xs font-semibold text-riso-ink hover:bg-riso-butter"
+                        >
+                          查看战报（{st.completedMockCount}）
+                        </Link>
+                      ) : null}
                       {activeMock ? (
                         <span
                           aria-disabled="true"

@@ -120,7 +120,7 @@
           "answer": "B",
           "referenceAccuracy": 78,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "高位叠加"
@@ -482,7 +482,7 @@
           "answer": "C",
           "referenceAccuracy": 44,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "日均换算",
@@ -597,7 +597,7 @@
           "answer": "B",
           "referenceAccuracy": 67,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "高位叠加"
@@ -1459,7 +1459,7 @@
           "answer": "B",
           "referenceAccuracy": 80,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "读表"

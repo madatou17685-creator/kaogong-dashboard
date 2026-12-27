@@ -68,6 +68,8 @@ export interface QbankSetPageData {
   snapshot: CourseLearningSnapshot;
   sessions: QbankSessionRecord[];
   activeMockSession: QbankSessionRecord | null;
+  /** 若由 ?view=report[&sessionId=...] 直达，服务端预加载对应的已完成历史战报 */
+  initialReportSession: QbankSessionRecord | null;
   /** 仅包含 DB 中已提交作答、且不在进行中模考内的题目解析 */
   revealedByQuestionId: Record<string, QbankRevealedQuestion>;
   /** 供客户端显示「本套历史模考完成次数」等 */
@@ -204,6 +206,7 @@ export function loadQbankHomeData(now: number = Date.now()): QbankHomeData {
 export function loadQbankSetPageData(
   bankKey: string,
   setNo: number,
+  options?: { view?: string | null; sessionId?: string | null },
 ): QbankSetPageData | null {
   const defs = listQbankDefinitions();
   const definition = defs.find((d) => d.bankKey === bankKey) ?? null;
@@ -228,10 +231,24 @@ export function loadQbankSetPageData(
     sessions.find((s) => s.mode === "mock" && s.status === "in_progress") ??
     null;
 
-  // 若存在未交卷的模考会话，服务端同样绝不泄露已做过题目的答案（防止重刷时提前剧透）
+  let initialReportSession: QbankSessionRecord | null = null;
+  if (!activeMockSession && options?.view === "report") {
+    const completed = sessions.filter(
+      (s) => s.mode === "mock" && s.status === "completed",
+    );
+    initialReportSession =
+      (options.sessionId
+        ? completed.find((s) => s.id === options.sessionId)
+        : undefined) ??
+      completed[0] ??
+      null;
+  }
+
+  // 若存在未交卷的模考会话，服务端同样绝不泄露已做过题目的答案（防止重刷时提前剧透）；
+  // 若直达已完成历史战报视图，则返回完整 20 题解析以支持直接复盘。
   const revealedByQuestionId = activeMockSession
     ? {}
-    : buildRevealedMapForSet(fullSet, snapshot, false);
+    : buildRevealedMapForSet(fullSet, snapshot, Boolean(initialReportSession));
 
   const totalQuestions = fullSet.materials.reduce(
     (sum, m) => sum + m.questions.length,
@@ -246,6 +263,7 @@ export function loadQbankSetPageData(
     snapshot,
     sessions,
     activeMockSession,
+    initialReportSession,
     revealedByQuestionId,
     benchmark: fullSet.benchmark,
     totalQuestions,

@@ -10,21 +10,30 @@ export default async function QbankSetPage({
   searchParams,
 }: {
   params: Promise<{ bankKey: string; setNo: string }>;
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; view?: string; sessionId?: string }>;
 }) {
   await io();
   const { bankKey, setNo: rawSetNo } = await params;
-  const { mode: rawMode } = await searchParams;
+  const { mode: rawMode, view, sessionId } = await searchParams;
   const setNo = Number(rawSetNo);
   if (!Number.isInteger(setNo) || setNo < 1) {
     notFound();
   }
 
-  const data = loadQbankSetPageData(bankKey, setNo);
+  const data = loadQbankSetPageData(bankKey, setNo, {
+    view: view ?? null,
+    sessionId: sessionId ?? null,
+  });
   if (!data) {
     notFound();
   }
 
   const initialMode = rawMode === "material" ? "material" : "mock";
-  return <QbankSetWorkbench initialData={data} initialMode={initialMode} />;
+  return (
+    <QbankSetWorkbench
+      key={`${bankKey}:${setNo}:${initialMode}:${view ?? ""}:${sessionId ?? ""}:${data.activeMockSession?.id ?? ""}`}
+      initialData={data}
+      initialMode={initialMode}
+    />
+  );
 }

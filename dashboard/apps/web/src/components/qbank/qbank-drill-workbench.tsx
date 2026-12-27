@@ -1,8 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState } from "react";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Menu } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Eye,
+  EyeOff,
+  Flame,
+  Grid2X2,
+  Layers,
+  Maximize2,
+  Menu,
+  Minimize2,
+  RotateCcw,
+} from "lucide-react";
 import type {
   CourseLearningSnapshot,
   LearningErrorTag,
@@ -11,8 +25,12 @@ import type {
 import { padSetNo } from "@kg/qbank/client";
 import type { QbankRevealedQuestion } from "@kg/qbank/types";
 import { useAppShell } from "@/components/app-shell-context";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { QbankAnalysisCard } from "@/components/qbank/qbank-analysis-card";
-import { QbankMaterialBlocks } from "@/components/qbank/qbank-material-panel";
+import {
+  QbankMaterialBlocks,
+  analyzeMaterialLocatorMatches,
+} from "@/components/qbank/qbank-material-panel";
 import {
   LazyQuestionScratchpad,
   LazyQuestionScratchpadButton,
@@ -22,6 +40,9 @@ import { LearningSessionProvider } from "@/components/tutorial/workbench/use-lea
 import { qbankQuestionToIR } from "@/lib/qbank-adapter";
 import type { QbankDrillPageData } from "@/lib/queries/qbank";
 import { cn } from "@/lib/cn";
+
+type QueueStatusFilter = "all" | "unanswered" | "wrong";
+const JUMP_PAGE_SIZE = 30;
 
 function emptyState(
   courseKey: string,
@@ -94,8 +115,10 @@ async function postQbank(payload: Record<string, unknown>) {
 
 export function QbankDrillWorkbench({
   initialData,
+  initialCursor = 0,
 }: {
   initialData: QbankDrillPageData;
+  initialCursor?: number;
 }) {
   const { openMobileNav } = useAppShell();
   const { definition, courseKey, mode, category, reviewTab, items, counts } =
@@ -114,7 +137,16 @@ export function QbankDrillWorkbench({
     }
     return map;
   });
-  const [cursor, setCursor] = useState(0);
+  const [statusFilter, setStatusFilter] = useState<QueueStatusFilter>("all");
+  const [setFilter, setSetFilter] = useState<number | "all">("all");
+  const [cursor, setCursor] = useState(initialCursor);
+  const [jumpInput, setJumpInput] = useState("");
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const [jumpPage, setJumpPage] = useState(
+    Math.floor(initialCursor / JUMP_PAGE_SIZE),
+  );
+  const [mobileMaterialOpen, setMobileMaterialOpen] = useState(true);
+  const [wideMaterialPane, setWideMaterialPane] = useState(false);
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [peekingId, setPeekingId] = useState<string | null>(null);
@@ -136,7 +168,42 @@ export function QbankDrillWorkbench({
     Record<string, boolean>
   >({});
 
-  const current = items[cursor] ?? items[0] ?? null;
+  const availableSetNos = useMemo(
+    () => [...new Set(items.map((it) => it.setNo))].sort((a, b) => a - b),
+    [items],
+  );
+
+  const visibleItems = useMemo(() => {
+    return items.filter((item) => {
+      if (setFilter !== "all" && item.setNo !== setFilter) return false;
+      if (statusFilter === "all") return true;
+      const st = snapshot.questions[item.question.id];
+      const answered = (st?.attemptCount ?? 0) > 0;
+      if (statusFilter === "unanswered") return !answered;
+      return Boolean(
+        st &&
+          (st.latestAttemptCorrect === false ||
+            st.firstAttemptCorrect === false ||
+            st.errorTags.length > 0),
+      );
+    });
+  }, [items, setFilter, snapshot.questions, statusFilter]);
+
+  const safeCursor =
+    visibleItems.length > 0
+      ? Math.min(cursor, visibleItems.length - 1)
+      : 0;
+  const current = visibleItems[safeCursor] ?? null;
+
+  const jumpToIndex = useCallback(
+    (nextIndex: number) => {
+      if (visibleItems.length === 0) return;
+      const clamped = Math.max(0, Math.min(visibleItems.length - 1, nextIndex));
+      setCursor(clamped);
+      setJumpPage(Math.floor(clamped / JUMP_PAGE_SIZE));
+    },
+    [visibleItems.length],
+  );
 
   const handleServerSubmit = useCallback(
     async (questionId: string, choice: string, durationMs: number) => {
@@ -248,6 +315,17 @@ export function QbankDrillWorkbench({
             ? "收藏题目复习"
             : "错题本复习";
 
+  const totalJumpPages = Math.max(
+    1,
+    Math.ceil(visibleItems.length / JUMP_PAGE_SIZE),
+  );
+  const clampedJumpPage = Math.min(jumpPage, totalJumpPages - 1);
+  const jumpSliceStart = clampedJumpPage * JUMP_PAGE_SIZE;
+  const jumpSlice = visibleItems.slice(
+    jumpSliceStart,
+    jumpSliceStart + JUMP_PAGE_SIZE,
+  );
+
   return (
     <LearningSessionProvider initialSnapshot={snapshot}>
       <div className="min-w-0 space-y-4">
@@ -272,38 +350,92 @@ export function QbankDrillWorkbench({
               {headingLabel}
             </h1>
           </div>
-          <span className="shrink-0 font-mono text-xs num text-muted">
-            {items.length > 0 ? `${cursor + 1} / ${items.length}` : "0 / 0"}
-          </span>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-mono text-xs num text-muted">
+              {visibleItems.length > 0
+                ? `${safeCursor + 1} / ${visibleItems.length}`
+                : "0 / 0"}
+            </span>
+            <ThemeToggle />
+          </div>
         </header>
 
-        {/* 专项切换导航 */}
-        <nav className="flex flex-wrap gap-2" aria-label="专项切换">
-          {mode === "category"
-            ? initialData.availableCategories.map((cat) => (
+        {/* 顶层 3 态专项模式切换（全模式常驻可见） */}
+        <div className="space-y-2.5">
+          <nav
+            className="flex flex-wrap items-center gap-2"
+            aria-label="专项模式切换"
+          >
+            <Link
+              href={`/qbank/${bankKey}/drill?mode=pitfall`}
+              className={cn(
+                "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-medium transition-colors",
+                mode === "pitfall"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              <Flame className="size-3.5 text-negative" aria-hidden />
+              低正确率坑题
+              <span className="font-mono num">{counts.pitfall}</span>
+            </Link>
+            <Link
+              href={`/qbank/${bankKey}/drill?mode=category`}
+              className={cn(
+                "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-medium transition-colors",
+                mode === "category"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              <Layers className="size-3.5" aria-hidden />
+              按题型分类
+            </Link>
+            <Link
+              href={`/qbank/${bankKey}/drill?mode=review&tab=${counts.due > 0 ? "due" : "wrong"}`}
+              className={cn(
+                "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-medium transition-colors",
+                mode === "review"
+                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                  : "border-line bg-surface text-muted hover:text-ink",
+              )}
+            >
+              <RotateCcw className="size-3.5" aria-hidden />
+              复习与错题
+              <span className="font-mono num">
+                {counts.due}/{counts.wrong}
+              </span>
+            </Link>
+          </nav>
+
+          {/* 二级子队列切换 */}
+          {mode === "category" ? (
+            <nav className="flex flex-wrap gap-2" aria-label="题型分类切换">
+              {initialData.availableCategories.map((cat) => (
                 <Link
                   key={cat}
                   href={`/qbank/${bankKey}/drill?mode=category&category=${encodeURIComponent(cat)}`}
                   className={cn(
-                    "tap-control inline-flex min-h-9 items-center rounded-full border-2 px-3 py-1 text-xs font-medium",
+                    "tap-control inline-flex min-h-9 items-center rounded-full border px-3 py-1 text-xs font-medium",
                     cat === category
-                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                      ? "border-line-strong bg-riso-mint font-bold text-riso-ink"
                       : "border-line bg-surface text-muted hover:text-ink",
                   )}
                 >
                   {cat}
                 </Link>
-              ))
-            : null}
+              ))}
+            </nav>
+          ) : null}
 
           {mode === "review" ? (
-            <>
+            <nav className="flex flex-wrap gap-2" aria-label="复习队列切换">
               <Link
                 href={`/qbank/${bankKey}/drill?mode=review&tab=due`}
                 className={cn(
-                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-medium",
+                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
                   reviewTab === "due"
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                    ? "border-line-strong bg-riso-mint font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
@@ -312,9 +444,9 @@ export function QbankDrillWorkbench({
               <Link
                 href={`/qbank/${bankKey}/drill?mode=review&tab=wrong`}
                 className={cn(
-                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-medium",
+                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
                   reviewTab === "wrong"
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                    ? "border-line-strong bg-riso-mint font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
@@ -323,17 +455,206 @@ export function QbankDrillWorkbench({
               <Link
                 href={`/qbank/${bankKey}/drill?mode=review&tab=favorite`}
                 className={cn(
-                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-medium",
+                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
                   reviewTab === "favorite"
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                    ? "border-line-strong bg-riso-mint font-bold text-riso-ink"
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
                 收藏 <span className="font-mono num">{counts.favorite}</span>
               </Link>
-            </>
+            </nav>
           ) : null}
-        </nav>
+
+          {/* 大队列筛选与快速跳题工具条 */}
+          {items.length > 0 ? (
+            <div className="riso-sheet space-y-2.5 px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      { key: "all", label: "全部" },
+                      { key: "unanswered", label: "仅未做" },
+                      { key: "wrong", label: "曾错/标错" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => {
+                        setStatusFilter(opt.key);
+                        setCursor(0);
+                        setJumpPage(0);
+                      }}
+                      className={cn(
+                        "tap-compact rounded-full border px-2.5 py-1 text-2xs font-medium transition-colors",
+                        statusFilter === opt.key
+                          ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                          : "border-line bg-surface text-muted hover:text-ink",
+                      )}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+
+                  {availableSetNos.length > 1 ? (
+                    <label className="inline-flex items-center gap-1 text-2xs text-muted">
+                      <span className="sr-only">按套卷筛选</span>
+                      <select
+                        aria-label="按套卷筛选"
+                        value={setFilter === "all" ? "all" : String(setFilter)}
+                        onChange={(e) => {
+                          const v = e.target.value;
+                          setSetFilter(v === "all" ? "all" : Number(v));
+                          setCursor(0);
+                          setJumpPage(0);
+                        }}
+                        className="rounded-control border border-line bg-surface px-2 py-1 font-mono text-2xs text-ink"
+                      >
+                        <option value="all">全部套卷（{items.length}题）</option>
+                        {availableSetNos.map((no) => (
+                          <option key={no} value={String(no)}>
+                            第 {padSetNo(no)} 套
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <form
+                    className="inline-flex items-center gap-1"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const target = Number(jumpInput.trim());
+                      if (
+                        Number.isInteger(target) &&
+                        target >= 1 &&
+                        target <= visibleItems.length
+                      ) {
+                        jumpToIndex(target - 1);
+                        setJumpInput("");
+                      }
+                    }}
+                  >
+                    <label htmlFor="drill-jump-input" className="text-2xs text-muted">
+                      跳至第
+                    </label>
+                    <input
+                      id="drill-jump-input"
+                      type="number"
+                      min={1}
+                      max={Math.max(1, visibleItems.length)}
+                      value={jumpInput}
+                      onChange={(e) => setJumpInput(e.target.value)}
+                      placeholder={String(safeCursor + 1)}
+                      className="w-16 rounded-control border border-line bg-surface px-2 py-1 font-mono text-2xs num text-ink"
+                    />
+                    <button
+                      type="submit"
+                      className="tap-compact rounded-control border border-line-sheet bg-surface px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
+                    >
+                      跳转
+                    </button>
+                  </form>
+
+                  <button
+                    type="button"
+                    aria-expanded={jumpOpen}
+                    onClick={() => setJumpOpen((v) => !v)}
+                    className={cn(
+                      "tap-compact inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-2xs font-medium",
+                      jumpOpen
+                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                        : "border-line bg-surface text-ink hover:bg-surface-2",
+                    )}
+                  >
+                    <Grid2X2 className="size-3" aria-hidden />
+                    题号跳板
+                  </button>
+                </div>
+              </div>
+
+              {jumpOpen && visibleItems.length > 0 ? (
+                <div className="space-y-2 border-t border-line pt-2.5">
+                  <div className="flex items-center justify-between gap-2 text-2xs text-muted">
+                    <span className="font-mono num">
+                      第 {jumpSliceStart + 1}–
+                      {Math.min(
+                        jumpSliceStart + JUMP_PAGE_SIZE,
+                        visibleItems.length,
+                      )}{" "}
+                      题（共 {visibleItems.length} 题）
+                    </span>
+                    {totalJumpPages > 1 ? (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={clampedJumpPage <= 0}
+                          onClick={() =>
+                            setJumpPage((p) => Math.max(0, p - 1))
+                          }
+                          className="tap-compact rounded-control border border-line bg-surface px-2 py-0.5 text-2xs text-ink disabled:opacity-40"
+                        >
+                          上一页
+                        </button>
+                        <span className="font-mono num">
+                          {clampedJumpPage + 1}/{totalJumpPages}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={clampedJumpPage >= totalJumpPages - 1}
+                          onClick={() =>
+                            setJumpPage((p) =>
+                              Math.min(totalJumpPages - 1, p + 1),
+                            )
+                          }
+                          className="tap-compact rounded-control border border-line bg-surface px-2 py-0.5 text-2xs text-ink disabled:opacity-40"
+                        >
+                          下一页
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+                  <div className="grid grid-cols-6 gap-1 sm:grid-cols-10">
+                    {jumpSlice.map((it, offset) => {
+                      const idx = jumpSliceStart + offset;
+                      const st = snapshot.questions[it.question.id];
+                      const answered = (st?.attemptCount ?? 0) > 0;
+                      const latestOk = st?.latestAttemptCorrect === true;
+                      const latestBad = st?.latestAttemptCorrect === false;
+                      return (
+                        <button
+                          key={it.question.id}
+                          type="button"
+                          onClick={() => {
+                            jumpToIndex(idx);
+                            setJumpOpen(false);
+                          }}
+                          className={cn(
+                            "tap-compact flex min-h-8 items-center justify-center rounded-[4px] border font-mono text-2xs num transition-colors",
+                            idx === safeCursor
+                              ? "border-line-strong bg-riso-butter font-bold text-riso-ink ring-1 ring-line-strong"
+                              : latestOk
+                                ? "border-positive/40 bg-positive-soft text-positive"
+                                : latestBad
+                                  ? "border-negative/40 bg-negative-soft text-negative"
+                                  : answered
+                                    ? "border-mark/40 bg-mark/20 text-ink"
+                                    : "border-line bg-surface text-muted hover:text-ink",
+                          )}
+                        >
+                          {idx + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
 
         {errorState ? (
           <div
@@ -354,17 +675,52 @@ export function QbankDrillWorkbench({
         ) : null}
 
         {!current ? (
-          <div className="riso-card space-y-2 p-8 text-center">
+          <div className="riso-card space-y-3 p-8 text-center">
             <p className="font-display text-lg font-bold text-ink">
-              当前队列暂无待练题目
+              {items.length > 0
+                ? "当前筛选条件下暂无匹配题目"
+                : "当前队列暂无待练题目"}
             </p>
             <p className="text-xs text-muted">
-              可返回题库首页做整套模考或按题型专项练习。
+              {items.length > 0
+                ? "可切换回「全部」筛选条件继续练习。"
+                : mode === "review" && reviewTab === "due" && counts.wrong > 0
+                  ? `今日暂无 FSRS 到期题，但错题本已有 ${counts.wrong} 道活跃错题可直接盲测重做。`
+                  : "可先刷整套模考或按低正确率坑题 / 题型分类专项突破。"}
             </p>
-            <div className="pt-2">
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter("all");
+                    setSetFilter("all");
+                    setCursor(0);
+                  }}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+                >
+                  重置筛选查看全部（{items.length}）
+                </button>
+              ) : null}
+              {mode === "review" && reviewTab === "due" && counts.wrong > 0 ? (
+                <Link
+                  href={`/qbank/${bankKey}/drill?mode=review&tab=wrong`}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center bg-accent px-4 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+                >
+                  去刷错题本（{counts.wrong}）
+                </Link>
+              ) : null}
+              {counts.pitfall > 0 && mode !== "pitfall" ? (
+                <Link
+                  href={`/qbank/${bankKey}/drill?mode=pitfall`}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+                >
+                  去练低正确率坑题（{counts.pitfall}）
+                </Link>
+              ) : null}
               <Link
                 href="/qbank"
-                className="riso-pill tap-control inline-flex min-h-10 items-center bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink"
+                className="riso-pill tap-control inline-flex min-h-10 items-center bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2"
               >
                 返回题库首页
               </Link>
@@ -386,8 +742,6 @@ export function QbankDrillWorkbench({
                   (rawState.currentChoice !== null &&
                     rawState.currentChoice !== undefined)),
             );
-            // 复习域（到期复习 / 错题本 / 收藏）默认统一以盲测重做态进入；
-            // 点击「查看历史解析/笔记」后只读展示历史状态（不写入新的答题尝试）
             const isBlindReviewState =
               mode === "review" && !submittedRev && !peeked;
             const effectiveState = isBlindReviewState
@@ -406,6 +760,9 @@ export function QbankDrillWorkbench({
               : (peeked?.noteText ??
                 snapshot.notes[current.question.id]?.noteText ??
                 "");
+            const hasTableInMaterial = current.material.blocks.some(
+              (b) => b.type === "table",
+            );
             const adapter = {
               questionState: effectiveState,
               submitAnswer: () => undefined,
@@ -515,7 +872,12 @@ export function QbankDrillWorkbench({
 
             return (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-                <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
+                <aside
+                  className={cn(
+                    "min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto",
+                    wideMaterialPane ? "lg:col-span-7" : "lg:col-span-5",
+                  )}
+                >
                   <section className="riso-sheet relative space-y-3 p-4">
                     <LazyQuestionScratchpad
                       questionId={`mat:${current.material.id}`}
@@ -523,29 +885,76 @@ export function QbankDrillWorkbench({
                       editing={scratchpadOpen}
                       onExit={() => setScratchpadOpen(false)}
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
+                    <div className="sticky top-[56px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5 lg:static lg:mx-0 lg:mt-0 lg:bg-transparent lg:px-0 lg:py-0 lg:pb-2.5">
                       <span className="text-xs font-bold text-ink">
                         {current.setTitle} · {current.material.title}
                       </span>
-                      <LazyQuestionScratchpadButton
-                        questionId={`mat:${current.material.id}`}
-                        courseKey={courseKey}
-                        editing={scratchpadOpen}
-                        onToggle={() => setScratchpadOpen((v) => !v)}
+                      <div className="flex items-center gap-1.5">
+                        {hasTableInMaterial ? (
+                          <button
+                            type="button"
+                            onClick={() => setWideMaterialPane((v) => !v)}
+                            aria-pressed={wideMaterialPane}
+                            className="hidden items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted hover:border-line-strong hover:text-ink lg:inline-flex"
+                          >
+                            {wideMaterialPane ? (
+                              <>
+                                <Minimize2 className="size-3" aria-hidden />
+                                恢复分栏
+                              </>
+                            ) : (
+                              <>
+                                <Maximize2 className="size-3" aria-hidden />
+                                宽栏看表
+                              </>
+                            )}
+                          </button>
+                        ) : null}
+                        <LazyQuestionScratchpadButton
+                          questionId={`mat:${current.material.id}`}
+                          courseKey={courseKey}
+                          editing={scratchpadOpen}
+                          onToggle={() => setScratchpadOpen((v) => !v)}
+                        />
+                        <button
+                          type="button"
+                          aria-expanded={mobileMaterialOpen}
+                          onClick={() => setMobileMaterialOpen((v) => !v)}
+                          className="tap-compact inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-ink lg:hidden"
+                        >
+                          {mobileMaterialOpen ? (
+                            <>
+                              <ChevronUp className="size-3" aria-hidden />
+                              收起材料
+                            </>
+                          ) : (
+                            <>
+                              <ChevronDown className="size-3" aria-hidden />
+                              展开材料
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div className={cn(!mobileMaterialOpen && "hidden lg:block")}>
+                      <QbankMaterialBlocks
+                        bankKey={bankKey}
+                        blocks={current.material.blocks}
+                        locators={rev?.materialLocators}
+                        highlightEnabled={Boolean(
+                          rev && locatorHighlights[current.question.id],
+                        )}
                       />
                     </div>
-                    <QbankMaterialBlocks
-                      bankKey={bankKey}
-                      blocks={current.material.blocks}
-                      locators={rev?.materialLocators}
-                      highlightEnabled={Boolean(
-                        rev && locatorHighlights[current.question.id],
-                      )}
-                    />
                   </section>
                 </aside>
 
-                <div className="min-w-0 space-y-3 lg:col-span-7">
+                <div
+                  className={cn(
+                    "min-w-0 space-y-3",
+                    wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
+                  )}
+                >
                   {mode === "review" && !submittedRev && hasHistoryAttempt ? (
                     <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
                       <span className="text-muted">
@@ -606,6 +1015,12 @@ export function QbankDrillWorkbench({
                           locatorHighlighted={Boolean(
                             locatorHighlights[current.question.id],
                           )}
+                          locatorMatchKind={
+                            analyzeMaterialLocatorMatches(
+                              current.material.blocks,
+                              rev.materialLocators,
+                            ).kind
+                          }
                           onToggleLocatorHighlight={() =>
                             setLocatorHighlights((prev) => ({
                               ...prev,
@@ -620,8 +1035,8 @@ export function QbankDrillWorkbench({
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      disabled={cursor <= 0}
-                      onClick={() => setCursor((c) => Math.max(0, c - 1))}
+                      disabled={safeCursor <= 0}
+                      onClick={() => jumpToIndex(safeCursor - 1)}
                       className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-semibold text-ink disabled:opacity-40"
                     >
                       <ArrowLeft className="size-3.5" aria-hidden />
@@ -629,10 +1044,8 @@ export function QbankDrillWorkbench({
                     </button>
                     <button
                       type="button"
-                      disabled={cursor >= items.length - 1}
-                      onClick={() =>
-                        setCursor((c) => Math.min(items.length - 1, c + 1))
-                      }
+                      disabled={safeCursor >= visibleItems.length - 1}
+                      onClick={() => jumpToIndex(safeCursor + 1)}
                       className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink disabled:opacity-40"
                     >
                       下一题

@@ -301,7 +301,7 @@
           "answer": "D",
           "referenceAccuracy": 48,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "单位换算"
@@ -610,7 +610,7 @@
           "answer": "C",
           "referenceAccuracy": 95,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "百分点"
@@ -712,7 +712,7 @@
           "answer": "C",
           "referenceAccuracy": 77,
           "questionType": "简单查找",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单查找",
             "审题"
@@ -1076,7 +1076,7 @@
           "answer": "D",
           "referenceAccuracy": 67,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "比重包含关系"
@@ -1509,7 +1509,7 @@
           "answer": "A",
           "referenceAccuracy": 75,
           "questionType": "查找比较+简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "折线图读数"

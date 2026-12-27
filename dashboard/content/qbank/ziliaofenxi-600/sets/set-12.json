@@ -1149,7 +1149,7 @@
           "answer": "B",
           "referenceAccuracy": 81,
           "questionType": "简单计算+排序",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "乘积比较",
             "估算",
@@ -1278,7 +1278,7 @@
           "answer": "C",
           "referenceAccuracy": 77,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "单产计算",
             "直除法",
@@ -1647,7 +1647,7 @@
           "answer": "D",
           "referenceAccuracy": 80,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "差值比较",

@@ -585,7 +585,7 @@
           "answer": "C",
           "referenceAccuracy": 80,
           "questionType": "查找比较+简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "基期计算",
@@ -1478,7 +1478,7 @@
           "answer": "C",
           "referenceAccuracy": 73,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "高位叠加",

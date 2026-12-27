@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   Clock,
   Layers,
+  Maximize2,
   Menu,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -29,8 +31,12 @@ import {
 } from "@kg/qbank/client";
 import type { QbankRevealedQuestion } from "@kg/qbank/types";
 import { useAppShell } from "@/components/app-shell-context";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { QbankAnalysisCard } from "@/components/qbank/qbank-analysis-card";
-import { QbankMaterialBlocks } from "@/components/qbank/qbank-material-panel";
+import {
+  QbankMaterialBlocks,
+  analyzeMaterialLocatorMatches,
+} from "@/components/qbank/qbank-material-panel";
 import { LazyQuestionScratchpad, LazyQuestionScratchpadButton } from "@/components/tutorial/workbench/lazy-scratchpad";
 import { MaterialSetRunner } from "@/components/tutorial/workbench/material-set-runner";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
@@ -195,8 +201,13 @@ export function QbankSetWorkbench({
     initialData.activeMockSession,
   );
   const [mockStage, setMockStage] = useState<MockStage>(() =>
-    initialData.activeMockSession ? "running" : "setup",
+    initialData.activeMockSession
+      ? "running"
+      : initialData.initialReportSession
+        ? "report"
+        : "setup",
   );
+  const [wideMaterialPane, setWideMaterialPane] = useState(false);
   const [selectedLimitSec, setSelectedLimitSec] = useState<number | null>(
     set.recommendedMinutes * 60,
   );
@@ -230,7 +241,7 @@ export function QbankSetWorkbench({
   );
   const [submittingMock, setSubmittingMock] = useState(false);
   const [reportSession, setReportSession] = useState<QbankSessionRecord | null>(
-    null,
+    initialData.initialReportSession,
   );
   const [reviewWrongOnly, setReviewWrongOnly] = useState(false);
   const [reviewCursor, setReviewCursor] = useState(0);
@@ -1023,6 +1034,7 @@ export function QbankSetWorkbench({
                 </button>
               </div>
             ) : null}
+            <ThemeToggle />
           </div>
         </header>
 
@@ -1134,6 +1146,12 @@ export function QbankSetWorkbench({
                           bankKey={bankKey}
                           revealed={rev}
                           locatorHighlighted={Boolean(locatorHighlights[qIR.id])}
+                          locatorMatchKind={
+                            analyzeMaterialLocatorMatches(
+                              currentMaterial.blocks,
+                              rev.materialLocators,
+                            ).kind
+                          }
                           onToggleLocatorHighlight={() =>
                             setLocatorHighlights((prev) => ({
                               ...prev,
@@ -1365,7 +1383,12 @@ export function QbankSetWorkbench({
             </section>
           ) : (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-              <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
+              <aside
+                className={cn(
+                  "min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto",
+                  wideMaterialPane ? "lg:col-span-7" : "lg:col-span-5",
+                )}
+              >
                 <section className="riso-sheet relative space-y-3 p-4">
                   <LazyQuestionScratchpad
                     questionId={`mat:${currentMockEntry.material.id}`}
@@ -1400,6 +1423,28 @@ export function QbankSetWorkbench({
                           {mockSaveHint}
                         </span>
                       ) : null}
+                      {currentMockEntry.material.blocks.some(
+                        (b) => b.type === "table",
+                      ) ? (
+                        <button
+                          type="button"
+                          onClick={() => setWideMaterialPane((v) => !v)}
+                          aria-pressed={wideMaterialPane}
+                          className="hidden items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted hover:border-line-strong hover:text-ink lg:inline-flex"
+                        >
+                          {wideMaterialPane ? (
+                            <>
+                              <Minimize2 className="size-3" aria-hidden />
+                              恢复分栏
+                            </>
+                          ) : (
+                            <>
+                              <Maximize2 className="size-3" aria-hidden />
+                              宽栏看表
+                            </>
+                          )}
+                        </button>
+                      ) : null}
                       <LazyQuestionScratchpadButton
                         questionId={`mat:${currentMockEntry.material.id}`}
                         courseKey={courseKey}
@@ -1417,7 +1462,12 @@ export function QbankSetWorkbench({
                 </section>
               </aside>
 
-              <div className="min-w-0 space-y-3 lg:col-span-7">
+              <div
+                className={cn(
+                  "min-w-0 space-y-3",
+                  wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
+                )}
+              >
                 {/* 4 篇 × 5 题答题卡 */}
                 <div className="riso-sheet space-y-2 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
@@ -1827,25 +1877,54 @@ export function QbankSetWorkbench({
                 const adapter = makeAdapter(cur.question.id, picked, isOk);
                 return (
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-                    <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
+                    <aside
+                      className={cn(
+                        "min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto",
+                        wideMaterialPane ? "lg:col-span-7" : "lg:col-span-5",
+                      )}
+                    >
                       <section className="riso-sheet space-y-3 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="text-xs font-bold text-ink">
                             {cur.material.title}
                           </p>
-                          {curDurationSec !== null ? (
-                            <span
-                              className={cn(
-                                "rounded-full border px-2 py-0.5 font-mono text-2xs num",
-                                curDurationSec > 75
-                                  ? "border-negative/40 bg-negative-soft font-semibold text-negative"
-                                  : "border-line bg-surface-2 text-muted",
-                              )}
-                            >
-                              本题用时 {curDurationSec}s
-                              {curDurationSec > 75 ? " · 超 75s 预算" : ""}
-                            </span>
-                          ) : null}
+                          <div className="flex items-center gap-1.5">
+                            {cur.material.blocks.some(
+                              (b) => b.type === "table",
+                            ) ? (
+                              <button
+                                type="button"
+                                onClick={() => setWideMaterialPane((v) => !v)}
+                                aria-pressed={wideMaterialPane}
+                                className="hidden items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-2xs font-medium text-muted hover:border-line-strong hover:text-ink lg:inline-flex"
+                              >
+                                {wideMaterialPane ? (
+                                  <>
+                                    <Minimize2 className="size-3" aria-hidden />
+                                    恢复分栏
+                                  </>
+                                ) : (
+                                  <>
+                                    <Maximize2 className="size-3" aria-hidden />
+                                    宽栏看表
+                                  </>
+                                )}
+                              </button>
+                            ) : null}
+                            {curDurationSec !== null ? (
+                              <span
+                                className={cn(
+                                  "rounded-full border px-2 py-0.5 font-mono text-2xs num",
+                                  curDurationSec > 75
+                                    ? "border-negative/40 bg-negative-soft font-semibold text-negative"
+                                    : "border-line bg-surface-2 text-muted",
+                                )}
+                              >
+                                本题用时 {curDurationSec}s
+                                {curDurationSec > 75 ? " · 超 75s 预算" : ""}
+                              </span>
+                            ) : null}
+                          </div>
                         </div>
                         <QbankMaterialBlocks
                           bankKey={bankKey}
@@ -1855,7 +1934,12 @@ export function QbankSetWorkbench({
                         />
                       </section>
                     </aside>
-                    <div className="min-w-0 space-y-3 lg:col-span-7">
+                    <div
+                      className={cn(
+                        "min-w-0 space-y-3",
+                        wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
+                      )}
+                    >
                       <div className="riso-sheet space-y-2 p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
                           <span className="font-medium text-ink">复盘答题卡</span>
@@ -1930,6 +2014,12 @@ export function QbankSetWorkbench({
                               bankKey={bankKey}
                               revealed={rev}
                               locatorHighlighted={Boolean(locatorHighlights[cur.question.id])}
+                              locatorMatchKind={
+                                analyzeMaterialLocatorMatches(
+                                  cur.material.blocks,
+                                  rev.materialLocators,
+                                ).kind
+                              }
                               onToggleLocatorHighlight={() =>
                                 setLocatorHighlights((prev) => ({
                                   ...prev,

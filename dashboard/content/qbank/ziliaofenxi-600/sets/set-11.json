@@ -336,7 +336,7 @@
           "answer": "D",
           "referenceAccuracy": 81,
           "questionType": "比较类之替代比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "增速比较",
             "替代比较",
@@ -1246,7 +1246,7 @@
           "answer": "A",
           "referenceAccuracy": 63,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "基期平均数",
             "单位换算",
@@ -1655,7 +1655,7 @@
           "answer": "A",
           "referenceAccuracy": 68,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "贸易顺差",
@@ -1760,7 +1760,7 @@
           "answer": "B",
           "referenceAccuracy": 72,
           "questionType": "盐水类之定量分析",
-          "category": "其他",
+          "category": "增长率",
           "tags": [
             "混合增长率",
             "盐水思想",

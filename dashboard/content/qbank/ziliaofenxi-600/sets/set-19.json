@@ -269,7 +269,7 @@
           "answer": "A",
           "referenceAccuracy": 97,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "同比增速"
@@ -367,7 +367,7 @@
           "answer": "B",
           "referenceAccuracy": 76,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "计数"
@@ -656,7 +656,7 @@
           "answer": "D",
           "referenceAccuracy": 82,
           "questionType": "比较类之查找比较+简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "现期倍数"
@@ -1145,7 +1145,7 @@
           "answer": "D",
           "referenceAccuracy": 88,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "读图判断"
@@ -1201,7 +1201,7 @@
           "answer": "C",
           "referenceAccuracy": 49,
           "questionType": "比较类之查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "趋势判别",
             "环比增量"
@@ -1503,7 +1503,7 @@
           "answer": "C",
           "referenceAccuracy": 95,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "翻番"
@@ -1660,7 +1660,7 @@
           "answer": "D",
           "referenceAccuracy": 20,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "逻辑推断",
             "加减估算"

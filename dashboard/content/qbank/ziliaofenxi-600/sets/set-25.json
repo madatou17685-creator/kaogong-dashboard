@@ -110,7 +110,7 @@
           "answer": "A",
           "referenceAccuracy": 56,
           "questionType": "查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "合并统计陷阱"
@@ -1588,7 +1588,7 @@
           "answer": "C",
           "referenceAccuracy": 69,
           "questionType": "简单计算+查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "查找比较",

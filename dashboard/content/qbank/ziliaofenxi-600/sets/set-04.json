@@ -350,7 +350,7 @@
           "answer": "B",
           "referenceAccuracy": 61,
           "questionType": "盐水类之三排序问题",
-          "category": "其他",
+          "category": "增长率",
           "tags": [
             "混合增长率",
             "三排序",
@@ -704,7 +704,7 @@
           "answer": "D",
           "referenceAccuracy": 49,
           "questionType": "查找比较+平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "平均值",
             "单位换算",
@@ -1650,7 +1650,7 @@
           "answer": "B",
           "referenceAccuracy": 36,
           "questionType": "盐水类之两部分量之比",
-          "category": "其他",
+          "category": "增长率",
           "tags": [
             "盐水思维",
             "混合平均数",

@@ -242,7 +242,7 @@
           "answer": "C",
           "referenceAccuracy": 91,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "累计值做差",
@@ -293,7 +293,7 @@
           "answer": "A",
           "referenceAccuracy": 82,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "部分量计算",
@@ -697,7 +697,7 @@
           "answer": "D",
           "referenceAccuracy": 42,
           "questionType": "盐水类之三浓度排序问题",
-          "category": "其他",
+          "category": "增长率",
           "tags": [
             "盐水思维",
             "累计与当月增速"
@@ -1436,7 +1436,7 @@
           "answer": "A",
           "referenceAccuracy": 59,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "化除为乘"
@@ -1494,7 +1494,7 @@
           "answer": "B",
           "referenceAccuracy": 55,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "一般平均值",
             "单位换算"
@@ -1549,7 +1549,7 @@
           "answer": "D",
           "referenceAccuracy": 56,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "尾数法"

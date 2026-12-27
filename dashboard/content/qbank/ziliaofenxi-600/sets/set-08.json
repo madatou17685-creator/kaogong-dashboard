@@ -180,7 +180,7 @@
           "answer": "B",
           "referenceAccuracy": 76,
           "questionType": "简单计算",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "简单计算",
             "利润总额",
@@ -336,7 +336,7 @@
           "answer": "A",
           "referenceAccuracy": 86,
           "questionType": "查找比较",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "查找比较",
             "图表识别"
@@ -707,7 +707,7 @@
           "answer": "B",
           "referenceAccuracy": 61,
           "questionType": "简单判断",
-          "category": "其他",
+          "category": "简单计算与查找比较",
           "tags": [
             "名义与实际增长率",
             "价格变动"
@@ -1450,7 +1450,7 @@
           "answer": "A",
           "referenceAccuracy": 61,
           "questionType": "平均类之一般平均值",
-          "category": "其他",
+          "category": "平均数与倍数",
           "tags": [
             "平均值",
             "单位换算",
