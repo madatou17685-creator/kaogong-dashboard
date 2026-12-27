@@ -3,12 +3,12 @@
   "bankKey": "tuxing-700",
   "courseKey": "qbank:tuxing-700",
   "title": "挑战图形推理 700 题",
-  "subtitle": "刘义恒 · 35 套 × 20 题专项实战题库（第 01–12 套已开放，持续更新）",
+  "subtitle": "刘义恒 · 35 套 × 20 题专项实战题库（第 01–24 套已开放，持续更新）",
   "subject": "tuxing",
   "totalPlannedSets": 35,
   "totalPlannedQuestions": 700,
-  "readySetCount": 12,
-  "readyQuestionCount": 240,
+  "readySetCount": 24,
+  "readyQuestionCount": 480,
   "pitfallThreshold": 60,
   "structure": {
     "kind": "standalone-sets",
@@ -365,7 +365,7 @@
     {
       "setNo": 13,
       "title": "挑战图推 700 题（第 13 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -373,20 +373,27 @@
       "sourcePages": {
         "questionPdf": [
           94,
-          100
+          101
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "数量规律",
+        "汉字字母数字",
+        "位置规律",
+        "属性规律",
+        "空间类",
+        "黑白块"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 14,
       "title": "挑战图推 700 题（第 14 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -394,20 +401,26 @@
       "sourcePages": {
         "questionPdf": [
           102,
-          107
+          108
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "空间类",
+        "数量规律",
+        "位置规律",
+        "属性规律",
+        "黑白块"
+      ],
+      "pitfallCount": 3
     },
     {
       "setNo": 15,
       "title": "挑战图推 700 题（第 15 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -415,20 +428,27 @@
       "sourcePages": {
         "questionPdf": [
           109,
-          114
+          115
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "数量规律",
+        "位置规律",
+        "属性规律",
+        "图形关系",
+        "空间类",
+        "黑白块"
+      ],
+      "pitfallCount": 8
     },
     {
       "setNo": 16,
       "title": "挑战图推 700 题（第 16 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -436,20 +456,27 @@
       "sourcePages": {
         "questionPdf": [
           116,
-          121
+          122
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "汉字字母数字",
+        "位置规律",
+        "属性规律",
+        "数量规律",
+        "空间类",
+        "黑白块"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 17,
       "title": "挑战图推 700 题（第 17 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -457,20 +484,27 @@
       "sourcePages": {
         "questionPdf": [
           123,
-          129
+          130
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "位置规律",
+        "空间类",
+        "数量规律",
+        "黑白块",
+        "样式规律",
+        "图形关系"
+      ],
+      "pitfallCount": 5
     },
     {
       "setNo": 18,
       "title": "挑战图推 700 题（第 18 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -478,20 +512,29 @@
       "sourcePages": {
         "questionPdf": [
           131,
-          137
+          138
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "位置规律",
+        "属性规律",
+        "样式规律",
+        "数量规律",
+        "空间类",
+        "黑白块",
+        "复合考点",
+        "图形关系"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 19,
       "title": "挑战图推 700 题（第 19 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -499,20 +542,28 @@
       "sourcePages": {
         "questionPdf": [
           139,
-          145
+          146
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "样式规律",
+        "属性规律",
+        "空间类",
+        "数量规律",
+        "位置规律",
+        "图形关系",
+        "复合考点"
+      ],
+      "pitfallCount": 3
     },
     {
       "setNo": 20,
       "title": "挑战图推 700 题（第 20 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -520,20 +571,27 @@
       "sourcePages": {
         "questionPdf": [
           147,
-          153
+          154
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "空间类",
+        "数量规律",
+        "样式规律",
+        "属性规律",
+        "复合考点",
+        "图形关系"
+      ],
+      "pitfallCount": 4
     },
     {
       "setNo": 21,
       "title": "挑战图推 700 题（第 21 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -541,20 +599,27 @@
       "sourcePages": {
         "questionPdf": [
           155,
-          161
+          162
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "数量规律",
+        "黑白块",
+        "样式规律",
+        "位置规律",
+        "空间类",
+        "汉字字母数字"
+      ],
+      "pitfallCount": 5
     },
     {
       "setNo": 22,
       "title": "挑战图推 700 题（第 22 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -562,20 +627,29 @@
       "sourcePages": {
         "questionPdf": [
           163,
-          169
+          170
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "复合考点",
+        "黑白块",
+        "样式规律",
+        "空间类",
+        "数量规律",
+        "图形关系",
+        "位置规律",
+        "汉字字母数字"
+      ],
+      "pitfallCount": 6
     },
     {
       "setNo": 23,
       "title": "挑战图推 700 题（第 23 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -583,20 +657,30 @@
       "sourcePages": {
         "questionPdf": [
           171,
-          177
+          178
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "汉字字母数字",
+        "图形关系",
+        "样式规律",
+        "数量规律",
+        "空间类",
+        "复合考点",
+        "黑白块",
+        "位置规律",
+        "属性规律"
+      ],
+      "pitfallCount": 5
     },
     {
       "setNo": 24,
       "title": "挑战图推 700 题（第 24 套）",
-      "status": "pending",
+      "status": "ready",
       "questionCount": 20,
       "materialCount": 1,
       "recommendedMinutes": 15,
@@ -604,15 +688,23 @@
       "sourcePages": {
         "questionPdf": [
           179,
-          184
+          185
         ],
         "answerPdf": [
-          269,
-          271
+          270,
+          270
         ]
       },
-      "categories": [],
-      "pitfallCount": 0
+      "categories": [
+        "数量规律",
+        "样式规律",
+        "属性规律",
+        "位置规律",
+        "空间类",
+        "黑白块",
+        "复合考点"
+      ],
+      "pitfallCount": 7
     },
     {
       "setNo": 25,
@@ -849,39 +941,39 @@
   "categoryCounts": [
     {
       "category": "数量规律",
-      "count": 64
+      "count": 132
     },
     {
       "category": "空间类",
-      "count": 62
-    },
-    {
-      "category": "属性规律",
-      "count": 29
+      "count": 117
     },
     {
       "category": "位置规律",
-      "count": 29
+      "count": 63
+    },
+    {
+      "category": "属性规律",
+      "count": 52
     },
     {
       "category": "黑白块",
-      "count": 26
-    },
-    {
-      "category": "复合考点",
-      "count": 9
-    },
-    {
-      "category": "图形关系",
-      "count": 9
+      "count": 46
     },
     {
       "category": "样式规律",
-      "count": 8
+      "count": 27
+    },
+    {
+      "category": "图形关系",
+      "count": 18
+    },
+    {
+      "category": "复合考点",
+      "count": 16
     },
     {
       "category": "汉字字母数字",
-      "count": 4
+      "count": 9
     }
   ],
   "pitfallQuestionIds": [
@@ -978,7 +1070,71 @@
     "tx700-s12-q14",
     "tx700-s12-q16",
     "tx700-s12-q18",
-    "tx700-s12-q19"
+    "tx700-s12-q19",
+    "tx700-s13-q04",
+    "tx700-s13-q07",
+    "tx700-s13-q12",
+    "tx700-s13-q14",
+    "tx700-s13-q18",
+    "tx700-s13-q20",
+    "tx700-s14-q03",
+    "tx700-s14-q18",
+    "tx700-s14-q20",
+    "tx700-s15-q01",
+    "tx700-s15-q02",
+    "tx700-s15-q03",
+    "tx700-s15-q06",
+    "tx700-s15-q11",
+    "tx700-s15-q16",
+    "tx700-s15-q18",
+    "tx700-s15-q20",
+    "tx700-s16-q03",
+    "tx700-s16-q05",
+    "tx700-s16-q11",
+    "tx700-s16-q16",
+    "tx700-s16-q18",
+    "tx700-s16-q20",
+    "tx700-s17-q03",
+    "tx700-s17-q07",
+    "tx700-s17-q18",
+    "tx700-s17-q19",
+    "tx700-s17-q20",
+    "tx700-s18-q01",
+    "tx700-s18-q03",
+    "tx700-s18-q13",
+    "tx700-s18-q18",
+    "tx700-s18-q19",
+    "tx700-s18-q20",
+    "tx700-s19-q01",
+    "tx700-s19-q16",
+    "tx700-s19-q18",
+    "tx700-s20-q06",
+    "tx700-s20-q09",
+    "tx700-s20-q11",
+    "tx700-s20-q13",
+    "tx700-s21-q05",
+    "tx700-s21-q13",
+    "tx700-s21-q16",
+    "tx700-s21-q18",
+    "tx700-s21-q19",
+    "tx700-s22-q03",
+    "tx700-s22-q04",
+    "tx700-s22-q05",
+    "tx700-s22-q06",
+    "tx700-s22-q08",
+    "tx700-s22-q18",
+    "tx700-s23-q02",
+    "tx700-s23-q03",
+    "tx700-s23-q04",
+    "tx700-s23-q14",
+    "tx700-s23-q18",
+    "tx700-s24-q01",
+    "tx700-s24-q03",
+    "tx700-s24-q08",
+    "tx700-s24-q11",
+    "tx700-s24-q15",
+    "tx700-s24-q16",
+    "tx700-s24-q18"
   ],
-  "updatedAt": "2026-12-27T17:20:51.285Z"
+  "updatedAt": "2026-12-27T18:33:34.088Z"
 }

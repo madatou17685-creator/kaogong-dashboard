@@ -1,0 +1,1655 @@
+{
+  "bankKey": "tuxing-700",
+  "setNo": 15,
+  "title": "挑战图推 700 题（第 15 套）",
+  "status": "ready",
+  "recommendedMinutes": 15,
+  "benchmark": null,
+  "sourcePages": {
+    "questionPdf": [
+      109,
+      115
+    ],
+    "answerPdf": [
+      270,
+      270
+    ]
+  },
+  "materials": [
+    {
+      "id": "tx700-s15-m1",
+      "materialNo": 1,
+      "title": "挑战图推 700 题（第 15 套）",
+      "questionRange": [
+        1,
+        20
+      ],
+      "sourceExam": "",
+      "fullAnswerKey": "DCDAADCDADDABAACCABB",
+      "blocks": [],
+      "locators": [],
+      "questions": [
+        {
+          "id": "tx700-s15-q01",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 1,
+          "globalNo": 281,
+          "stem": "请从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/86b286c6d6b4a4ac74208eff02fddb081ef6f8424e7ea96432d2cad742a496bc.png",
+            "alt": "第 1 题题干图",
+            "width": 695,
+            "height": 132,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/6f90463419334a58710a9610583a6ead6bea48498f1a8431ee5375fbbc4c4561.png",
+                "alt": "选项 A 图形",
+                "width": 125,
+                "height": 132,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/5738eacca6af21e30a9eb60ba6ec5956cbff37179b87c6c4ab54ffb92f82cfc0.png",
+                "alt": "选项 B 图形",
+                "width": 124,
+                "height": 132,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/d660745da1730be090385a0b7efd6136aadd09dda1751d86590b7ef3435e11b8.png",
+                "alt": "选项 C 图形",
+                "width": 126,
+                "height": 132,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/2d7a26e6bffaa0aa30eb5e75ce0ce16525615b177367355b691a44fa8145b66d.png",
+                "alt": "选项 D 图形",
+                "width": 124,
+                "height": 132,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "24 浙江事业",
+          "answer": "D",
+          "isPitfall": true,
+          "questionType": "直角数量",
+          "category": "数量规律",
+          "tags": [
+            "复盘紫框",
+            "直角数"
+          ],
+          "analysis": [
+            "【思路】图形各不相同且不对称，包含大量直角三角形与垂直结构，优先数直角（留意不要漏掉外直角）。",
+            "【规律】题干每幅图形中的直角数量均等于 2，选项中只有 D 项恰好包含 2 个直角。",
+            "【命题点拨】数直角务必「内外兼修」，外直角是最容易漏数的盲区。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 109,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q02",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 2,
+          "globalNo": 282,
+          "stem": "请从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/3257f83024e3293ae9967a328832a803383a73428ada3b45ef1e50a02795d10a.png",
+            "alt": "第 2 题题干图",
+            "width": 640,
+            "height": 141,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/817e9bba8abedb4851ef72c05628f62cc9d014d6301f9a0ca86009606b207481.png",
+                "alt": "选项 A 图形",
+                "width": 133,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/f6f4f17902e1aaf67c919528145e36df7c7609a631f8822e7ec2363078c124b3.png",
+                "alt": "选项 B 图形",
+                "width": 134,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/a02b448a467c94463b0e8845f86e08fbae6a27d8b1d0dc1e62bb35a06561fd37.png",
+                "alt": "选项 C 图形",
+                "width": 134,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/4820fb6cf42ef7d7919e1ea6d40384015da29127e0a1e4d174430a0ae1240d0a.png",
+                "alt": "选项 D 图形",
+                "width": 134,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "23 联考",
+          "answer": "C",
+          "isPitfall": true,
+          "questionType": "隔项看+旋转",
+          "category": "位置规律",
+          "tags": [
+            "复盘紫框",
+            "旋转"
+          ],
+          "analysis": [
+            "【思路】题干图形元素相同且呈奇偶交替变化，采用「跳着看」位置规律。",
+            "【规律】奇数位（图 1、3、5）与偶数位（图 2、4、6）分别成组：图 1/3/5 为顺时针顺序排掉 A；奇数位笑脸每次旋转 180°（排除 B、D），问号处对应偶数位旋转规律，选 C 项。",
+            "【命题点拨】联考中「跳着看（1-3-5 / 2-4-6）」出现频率较高，奇偶两组分别核查旋转角度与时针方向。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 109,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q03",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 3,
+          "globalNo": 283,
+          "stem": "根据所给图形的既有规律，选出一个最合理的答案：",
+          "stemMedia": {
+            "src": "assets/153781510389f9c2160a2dcbfdafbf278db967a56eb943d0240be04f293f49ed.png",
+            "alt": "第 3 题题干图",
+            "width": 665,
+            "height": 124,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/2175efb9b14b307a6653f0b6abfdfb9101d07897c3297bb206ac43ab7ab5a855.png",
+                "alt": "选项 A 图形",
+                "width": 118,
+                "height": 124,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/e9db0bc94d4677942af5a6804dc85a9d803e2815e62b7d6b24e58ee990729317.png",
+                "alt": "选项 B 图形",
+                "width": 112,
+                "height": 124,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/b9d6d7e24f5f63648de8d7d9defc8daa578cb858559ab98e895a76dc0fee33ad.png",
+                "alt": "选项 C 图形",
+                "width": 114,
+                "height": 124,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/3d2559c933f14044f35ca17e1dc648b05aba2bd517c33f7dc29715aa7bc12261.png",
+                "alt": "选项 D 图形",
+                "width": 114,
+                "height": 124,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "23 内蒙古事业",
+          "answer": "D",
+          "isPitfall": true,
+          "questionType": "隔项看+左右交替+旋转",
+          "category": "位置规律",
+          "tags": [
+            "复盘紫框",
+            "位置规律"
+          ],
+          "analysis": [
+            "【思路】卷轴内含相同圆环与箭头，同样采用「跳着看」与左右位置交替排查。",
+            "【规律】半圆在箭头的右、左交替出现（图 1 右、图 2 左、图 3 右、图 4 左、图 5 右），故问号处半圆应在左侧（排 A、B）；同时隔项箭头逆时针旋转 90°（排 C），选 D 项。",
+            "【命题点拨】复合位置题拆成「相对左右」与「箭头旋转」两维，两步即可排完三个错项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 109,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q04",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 4,
+          "globalNo": 284,
+          "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定规律性：",
+          "stemMedia": {
+            "src": "assets/8913cf7d2656da2f7011e1302f8c273eb254120d5a600c0b4ad4108993b46f85.png",
+            "alt": "第 4 题题干图",
+            "width": 303,
+            "height": 298,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/19e740e71c2a1e24e5f34e12e34d610c2e3183aa86a63c81215e0a286b2cfeed.png",
+                "alt": "选项 A 图形",
+                "width": 106,
+                "height": 111,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/b047daf106ff10a8d527b63a387724a2cfd7ca7aa48b865558150a3018815e22.png",
+                "alt": "选项 B 图形",
+                "width": 106,
+                "height": 111,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/bcf4ef6533b1d64a300a0330d44a03cb4ee4a89595a36ade2699b7994ce75293.png",
+                "alt": "选项 C 图形",
+                "width": 106,
+                "height": 111,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/819881ff98e8a1631c5111f7802cd391d028ecbae2c419884de6bda11643ffe0.png",
+                "alt": "选项 D 图形",
+                "width": 104,
+                "height": 111,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "22 四川",
+          "answer": "A",
+          "isPitfall": false,
+          "questionType": "翻转+黑白互换",
+          "category": "位置规律",
+          "tags": [
+            "九宫格",
+            "翻转"
+          ],
+          "analysis": [
+            "【思路】九宫格每行图案基本一致但线条虚实与黑白填充不同，考虑翻转与属性互换。",
+            "【规律】每行图 1 到图 3 中，中间与右侧两元素位置不动，实线与虚线互换，黑白颜色互换，问号处对应 A 项。",
+            "【命题点拨】图 2 和图 3 元素位置不变而仅样式翻转/互换时，优先对比实虚线与黑白反转。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 110,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q05",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 5,
+          "globalNo": 285,
+          "stem": "从下列所给四个选项中选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/1846d4f672d78dd57ca0854f9a2e7d67560615ede1f9e1509fd4d767f66c25d2.png",
+            "alt": "第 5 题题干图",
+            "width": 631,
+            "height": 140,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/63c3668c1dc30a8ccd5deba9970bfb2505de441ea64e92ca25f07b1218eacd2c.png",
+                "alt": "选项 A 图形",
+                "width": 132,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/1655f4ed6dff3b437a139f4d8953d0ee45468626c7b72b81f39c4a8930045446.png",
+                "alt": "选项 B 图形",
+                "width": 133,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/0f6096d1f1bb6c51fce3c478559cac75387aa22a2245fcac2a81189ce9bf8088.png",
+                "alt": "选项 C 图形",
+                "width": 133,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/6f71fdb1c8004c0d11f389f5b61cbb0ba25c81c233e9834f60f093d184bf99d3.png",
+                "alt": "选项 D 图形",
+                "width": 133,
+                "height": 141,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "22 湖北选调",
+          "answer": "A",
+          "isPitfall": false,
+          "questionType": "元素找相同（均有长方形）",
+          "category": "数量规律",
+          "tags": [
+            "元素",
+            "找相同"
+          ],
+          "analysis": [
+            "【思路】图 2–4 为多元素结构，考虑找每幅图共有的相同形状元素（亦可用笔画交替辅助验证）。",
+            "【规律】题干每幅图形中均包含一个长方形，选项中只有 A 项包含长方形（B/D 同为两笔画也无法仅凭笔画区分），选 A 项。",
+            "【命题点拨】元素大于 2 种且整体无对称时，盯住「每图共有哪一个简单几何形」。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 110,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q06",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 6,
+          "globalNo": 286,
+          "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/0a731a5e5fc27335e1ad60ec89ff98d68b0c830a77ba40dd4d64b5ea70896a10.png",
+            "alt": "第 6 题题干图",
+            "width": 317,
+            "height": 309,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/3b7760f28753f120d6021e55b449a57c1f06d4751b91d33edbaf9845dafa17b9.png",
+                "alt": "选项 A 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/dfba3db2be8bba231c224c7116e92625bbfcbc814ed7d62de338012c91d80fb9.png",
+                "alt": "选项 B 图形",
+                "width": 108,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/fb6a6b046a073653bdbf418576502e38d001bd51f86ef6c11521cf9c8166f1de.png",
+                "alt": "选项 C 图形",
+                "width": 110,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/3d97df86c48b359d7c0e02d630e66793b456f9afafd4f445fb869e7a83d45eb0.png",
+                "alt": "选项 D 图形",
+                "width": 110,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "25 安徽",
+          "answer": "D",
+          "isPitfall": true,
+          "questionType": "曲直性（按列）",
+          "category": "属性规律",
+          "tags": [
+            "复盘紫框",
+            "曲直性"
+          ],
+          "analysis": [
+            "【思路】九宫格为生活化体育用品图形，优先看曲线特征：大量图形为纯曲线或纯直线。",
+            "【规律】按列观察：第一列全为纯曲线图形，第二列全为纯直线图形，第三列为曲+直图形；问号处需选曲+直图形，选项中仅 D 项（羽毛球）符合。",
+            "【命题点拨】生活化图形出现明显 2/3 纯曲/纯直时，曲直性优先级高于面数与部分数。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 110,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q07",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 7,
+          "globalNo": 287,
+          "stem": "下列选项中，符合所给图形变化规律的是：",
+          "stemMedia": {
+            "src": "assets/578723ec7520fbdd2d43d9f85c4c6c9379305be070e9a7db581cfe512c786e4b.png",
+            "alt": "第 7 题题干图",
+            "width": 644,
+            "height": 132,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/34378c5dff53313b9bf5797be199336b1a59d18fa29cad287109000676aacb71.png",
+                "alt": "选项 A 图形",
+                "width": 110,
+                "height": 99,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/f555c5161e83508ce8745e4e035e73b64301f2874f042f6e6cbab52394b10efa.png",
+                "alt": "选项 B 图形",
+                "width": 110,
+                "height": 89,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/a0f7f588a306f63166e564832449d2e14629d48cb69340a0dd9809beb62e76c3.png",
+                "alt": "选项 C 图形",
+                "width": 113,
+                "height": 89,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/d405db52cfa7d97cb7325c6b5102d6be383c7c4484db85d8aa19d27e270def50.png",
+                "alt": "选项 D 图形",
+                "width": 110,
+                "height": 99,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "22 上海",
+          "answer": "C",
+          "isPitfall": false,
+          "questionType": "平移（圆点步长+内外交替）",
+          "category": "位置规律",
+          "tags": [
+            "平移"
+          ],
+          "analysis": [
+            "【思路】每幅图都有相同的辐射线、一个圆点和一个箭头，元素完全相同，考查位置平移。",
+            "【规律】黑圆点每次顺时针移动 3 步（排 A），且在射线端点与线段中间交替出现（排 B、D），选 C 项。",
+            "【命题点拨】辐射盘位置题分别追踪「角度步长」与「半径内外交替」即可秒定答案。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 111,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q08",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 8,
+          "globalNo": 288,
+          "stem": "请从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/3abe07522df48927b061bd33863f9784b5f861c41ece712919f8b713f4677b11.png",
+            "alt": "第 8 题题干图",
+            "width": 384,
+            "height": 376,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/6e0adacca35337044efa6644780f6c13bc777efb1bbe6929c5ddf7115c5c5aed.png",
+                "alt": "选项 A 图形",
+                "width": 131,
+                "height": 138,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/b9242c0e5069fc550032cc4345dd8873db7ef709703335d12ef9912ecb178a2a.png",
+                "alt": "选项 B 图形",
+                "width": 131,
+                "height": 138,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/8eac7dc80b1d2388a3a7c3562ecb4f51d875e014413c975b092d6bc638e81ffd.png",
+                "alt": "选项 C 图形",
+                "width": 132,
+                "height": 138,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/bf82a03998d3a25d00eb1aecfe9601c408e02fc7d273274023de547f885db1eb.png",
+                "alt": "选项 D 图形",
+                "width": 131,
+                "height": 138,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "21 联考",
+          "answer": "D",
+          "isPitfall": false,
+          "questionType": "曲直字母位置",
+          "category": "属性规律",
+          "tags": [
+            "字母",
+            "曲直性"
+          ],
+          "analysis": [
+            "【思路】九宫格英文三字母组合，每格都包含恰好一个含曲线的字母，优先看曲线字母位置。",
+            "【规律】每行含曲线的字母依次位于第 1 个、第 2 个、第 3 个（如 C/S/P、J/C/O、U/B/?），问号处第三个字母须含曲线，选 D 项（KHC）。",
+            "【命题点拨】字母题当每组都混入唯一曲线字母时，直接锁定它的顺序位置。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 111,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q09",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 9,
+          "globalNo": 289,
+          "stem": "请从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/50d3ecd2a35e92eb25096b03ef2e8674a363c8f6fe6120b81e0757d0f19de954.png",
+            "alt": "第 9 题题干图",
+            "width": 604,
+            "height": 115,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/da1248bce0d7f43093c3a336b1ea2f70b2e4d547483bf2d5d751f622e048ce6e.png",
+                "alt": "选项 A 图形",
+                "width": 108,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/ad028c0f3993626972a01303c43587007fd8a5b89e5364ccd8bea476d4ecdf10.png",
+                "alt": "选项 B 图形",
+                "width": 110,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/1cee03b2f2f50629f18404522cde78416dc78666ee6f4481061aff41b4999516.png",
+                "alt": "选项 C 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/39cf453299e198b9b753419f279306ac342a7aa94a20580d7802441dca513c46.png",
+                "alt": "选项 D 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "24 山西",
+          "answer": "A",
+          "isPitfall": false,
+          "questionType": "内外相同元素",
+          "category": "数量规律",
+          "tags": [
+            "元素",
+            "内外分开看"
+          ],
+          "analysis": [
+            "【思路】虚线圆明显把小元素分隔成「圆内」和「圆外」两部分，拆开对比找相同。",
+            "【规律】每幅图形中圆内与圆外均包含完全相同的 3 种元素，选项中只有 A 项圆内圆外均含三角形、五角星与圆。",
+            "【命题点拨】虚线框或内外分区符号本身就是「内外分开对比」的强提示。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 111,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q10",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 10,
+          "globalNo": 290,
+          "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/47e2a9acd5c067152fbd190085ecc876fae77b88787e988c6a399f00ae90778c.png",
+            "alt": "第 10 题题干图",
+            "width": 694,
+            "height": 123,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/bf11ff0d28ec8686ecfe8cd2005804d5e32a2a706fabb7b1423dd64efd4b6f36.png",
+                "alt": "选项 A 图形",
+                "width": 117,
+                "height": 123,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/5229afdc0eb8a1c04abe35a8c2f35ad6107f6c6eaba8c430243908a11f876ee1.png",
+                "alt": "选项 B 图形",
+                "width": 116,
+                "height": 123,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/765ac3581855be088954cf3c9b61e7104c962d7ef05b9c301bb8032186e7fa54.png",
+                "alt": "选项 C 图形",
+                "width": 117,
+                "height": 123,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/0edb4a849b1de8aa16bf0c2391718e1a29ce5bcee08f9cc6598c2ddf497acd64.png",
+                "alt": "选项 D 图形",
+                "width": 116,
+                "height": 123,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "21 联考",
+          "answer": "D",
+          "isPitfall": false,
+          "questionType": "平移（十字架+圆圈）",
+          "category": "位置规律",
+          "tags": [
+            "宫格平移"
+          ],
+          "analysis": [
+            "【思路】九宫格内均为 2 个十字架与 2 个圆圈，元素完全相同，考虑位置平移。",
+            "【规律】第一组十字架顺/逆时针每次移动 4 格（或始终处于对角位置，排 A、B），圆圈每次顺时针移动 2 格（排 C），问号处选 D 项。",
+            "【命题点拨】多元素宫格移动先定一种元素（如十字架），再定第二种元素步长。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 112,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q11",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 11,
+          "globalNo": 291,
+          "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+          "stemMedia": {
+            "src": "assets/644e9948031840e96b933aedc3f4b1c5664dfa812fdf1a5fd19dbdd79aa40d61.png",
+            "alt": "第 11 题题干图",
+            "width": 567,
+            "height": 459,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "①②④，③⑤⑥"
+            },
+            {
+              "key": "B",
+              "text": "①③⑤，②④⑥"
+            },
+            {
+              "key": "C",
+              "text": "①③⑥，②④⑤"
+            },
+            {
+              "key": "D",
+              "text": "①⑤⑥，②③④"
+            }
+          ],
+          "sourceExam": "21 国考",
+          "answer": "D",
+          "isPitfall": true,
+          "questionType": "相交于线数量",
+          "category": "图形关系",
+          "tags": [
+            "复盘紫框",
+            "图形关系",
+            "分组分类"
+          ],
+          "analysis": [
+            "【思路】每幅图仅由两个封闭面组成且不对称，面数量无规律，直接转看「图形间关系」中的公共相交线。",
+            "【规律】①⑤⑥ 两面之间的相交线段数量为 1，②③④ 两面之间的相交线段数量为 2，选 D 项。",
+            "【命题点拨】「只有 2 个面」且看起来简单时，立刻想到图形间关系（相交线数量/长短/位置）。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 112,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q12",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 12,
+          "globalNo": 292,
+          "stem": "左边给定的是纸盒外表面的展开图，右边哪一项能由它折叠而成？",
+          "stemMedia": {
+            "src": "assets/496ed5c5bfe8c9e38221ed000479bc76db83a970f73902c5af4b32a280056f5b.png",
+            "alt": "第 12 题题干图",
+            "width": 152,
+            "height": 112,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/cec8efde3e46104aea694764842441e16563d3b86b75b237aab5767c841753b2.png",
+                "alt": "选项 A 图形",
+                "width": 95,
+                "height": 77,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/e8608024c508841c8abd70005d7ca003f1570c8266752658d3d52573b367e009.png",
+                "alt": "选项 B 图形",
+                "width": 95,
+                "height": 77,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/f820cf1bce9cd66a7eabdf17f2b6a442c42c8a9f2dab4e86ddbc3fadc0a7bb96.png",
+                "alt": "选项 C 图形",
+                "width": 96,
+                "height": 77,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/e1eb3736c723eae1673b71a20e06370be16789c168c1ad14bb745e19790161f3.png",
+                "alt": "选项 D 图形",
+                "width": 96,
+                "height": 78,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "24 联考事业",
+          "answer": "A",
+          "isPitfall": false,
+          "questionType": "四面体展开图",
+          "category": "空间类",
+          "tags": [
+            "四面体"
+          ],
+          "analysis": [
+            "【思路】正四面体外表面展开图，以箭头法固定统一基准方向（从顶点向底边黑白面画蓝箭头）。",
+            "【规律】原展开图箭头尾部为空白区域，B、C、D 三项箭头尾部均不符合，排除后仅 A 项正确。",
+            "【命题点拨】箭头法核心在于「原图与选项画箭头标准完全一致」，优先选唯一非对称面画箭头。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 112,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q13",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 13,
+          "globalNo": 293,
+          "stem": "左图为给定的多面体，从任一角度观看，右边哪项可能是该多面体的视图？",
+          "stemMedia": {
+            "src": "assets/2219e3125fd4ce3535740febc5144ed85bce24181257b490ef263ff8ac74591a.png",
+            "alt": "第 13 题题干图",
+            "width": 154,
+            "height": 141,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/46f4d1d309f8ddf17461b4841d094ab4e4c1fdc25ec386b29eaffc2cd1f2d857.png",
+                "alt": "选项 A 图形",
+                "width": 110,
+                "height": 93,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/75a37f83813a6c03c9bc554d5cdc59e6fdde100963d8b09d637bf1e2e2537ef8.png",
+                "alt": "选项 B 图形",
+                "width": 91,
+                "height": 93,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/d1c68cbf34f7ca518000c3c79ab9c3b88a1fdaf7918f0585df2c91228d8dec86.png",
+                "alt": "选项 C 图形",
+                "width": 88,
+                "height": 106,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/54c37da88c77ec8a2b7fd9594a05ae25513e2a0a9ce87b6897f69a1cac5ee131.png",
+                "alt": "选项 D 图形",
+                "width": 140,
+                "height": 93,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "21 国考",
+          "answer": "B",
+          "isPitfall": false,
+          "questionType": "三视图",
+          "category": "空间类",
+          "tags": [
+            "三视图"
+          ],
+          "analysis": [
+            "【思路】利用外部轮廓与棱线方向排除不可见或形状错误的视角。",
+            "【规律】A 项从下往上看对应拐角应为尖角而非平角；C 项从上往下看对应位置应为尖角；D 项从右往左看对应面应为长方形；B 项为从前往后看的正视图，完全吻合，选 B 项。",
+            "【命题点拨】多角度视图题紧盯「尖角/直角」和「遮挡虚实棱线」，快速排掉 3 项。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "笔记标注",
+              "title": "四选项观察方向排除",
+              "body": "分别标注 A（下往上）、B（前往后）、C（上往下）、D（右往左）的轮廓对比，只有 B 项完全符合。",
+              "diagramMedia": {
+                "src": "assets/0ad89e657660f7cc5b6aa3818b238f56489759bcd7866ad0be454615cdab2d64.png",
+                "alt": "第13题三视图方向标注图",
+                "caption": "笔记多角度视图排除标注",
+                "width": 967,
+                "height": 200,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 112,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4,
+            "notes": "笔记 p.148 复盘页将该题标签笔误写作「第13题-截面」，实际为三视图"
+          }
+        },
+        {
+          "id": "tx700-s15-q14",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 14,
+          "globalNo": 294,
+          "stem": "左图给定的是正方体纸盒，右边哪项可能是其正确的外表面展开图？",
+          "stemMedia": {
+            "src": "assets/4d1ef337591d577954ff835d2b37c3188a48b1717004ac36ebf682e0aedf3073.png",
+            "alt": "第 14 题题干图",
+            "width": 69,
+            "height": 70,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/6af7e3ecc936de3b1c7553d65cd9fd1d4d0f7632983f2acbc0285ef54b7c944c.png",
+                "alt": "选项 A 图形",
+                "width": 145,
+                "height": 119,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/8643b6cbefc9d326fb41c8978ef2983ec5f91650e70e2e6a030eedddbc115996.png",
+                "alt": "选项 B 图形",
+                "width": 154,
+                "height": 120,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/c2fd42daf33d7fbe2be55c54e698e40188527695cf75e016355e2bae775da629.png",
+                "alt": "选项 C 图形",
+                "width": 154,
+                "height": 120,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/ab35f54af6c2c2bf919d357c13dac5c79421e29634059ebe779aa5a0c3372500.png",
+                "alt": "选项 D 图形",
+                "width": 155,
+                "height": 119,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "21 国考",
+          "answer": "A",
+          "isPitfall": false,
+          "questionType": "六面体展开图",
+          "category": "空间类",
+          "tags": [
+            "六面体"
+          ],
+          "analysis": [
+            "【思路】以原图右上方的黑色正方形面作为基准面画箭头确定公共边。",
+            "【规律】原图中白色长方形的长边紧靠公共边：B 项长方形短边靠公共边，C、D 项长方形远离公共边，均排除，故仅 A 项正确。",
+            "【命题点拨】面对黑白像素风六面体，先找面积最大的特征块（如长方形/L 形）看其长短边朝向。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 113,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q15",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 15,
+          "globalNo": 295,
+          "stem": "下列 4 个所给图形不经过旋转或翻转，可以拼接构成：",
+          "stemMedia": {
+            "src": "assets/2ccdb7aa2a12ec099563d52f2f8b12dc2d33fc26ccf1fa029b4c7ef08e484086.png",
+            "alt": "第 15 题题干图",
+            "width": 507,
+            "height": 139,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/7ecb196d389784afa4efe9a1b748f5c0330e848cd1420b1a46aa3b3a6b692302.png",
+                "alt": "选项 A 图形",
+                "width": 135,
+                "height": 139,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/8f3b4f905cf0aec354e73c4ec23c7960639f7401c85816c2b78220b8de7aeb8e.png",
+                "alt": "选项 B 图形",
+                "width": 134,
+                "height": 139,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/694ab55e2166d2d63acbaaa16976bdc266833fb4d721b82c9f2b6b9ad602f413.png",
+                "alt": "选项 C 图形",
+                "width": 136,
+                "height": 139,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/8958a15f65201f49cbbe5816521c03379cddbab754ee602551662db4127ff853.png",
+                "alt": "选项 D 图形",
+                "width": 135,
+                "height": 139,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "26 广东",
+          "answer": "A",
+          "isPitfall": false,
+          "questionType": "平面拼合",
+          "category": "空间类",
+          "tags": [
+            "平面拼合"
+          ],
+          "analysis": [
+            "【思路】不可旋转翻转平移拼合题，紧抓唯一凸角及等长边抵消。",
+            "【规律】题干中唯一的小凸角特征仅在 A、B 项保留（排 C、D）；再把图 4 放入 B 项时上方空间不够，排除 B，选 A 项。",
+            "【命题点拨】先用「特殊凸角/长边」秒排 2 项，再用尺寸最大的图形试塞剩余 2 项。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 113,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q16",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 16,
+          "globalNo": 296,
+          "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/eae7fa2762bbfa375d4e6d0156c3972671932a303042119e279c80853f489c53.png",
+            "alt": "第 16 题题干图",
+            "width": 1164,
+            "height": 202,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/5f650a498ac4f17b438be018069ea5d999cbd8658906c865a1a44ee9643198c1.png",
+                "alt": "选项 A 图形",
+                "width": 191,
+                "height": 201,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/aa4ff4c13fcea0568a98936e24b09fec0e3d8bf3cfe7786b04c932c64682b8b5.png",
+                "alt": "选项 B 图形",
+                "width": 196,
+                "height": 202,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/e4d3a253d8fc7f748add725f050a426c12cfc4cbab58ed8a310e37dcdf298a01.png",
+                "alt": "选项 C 图形",
+                "width": 199,
+                "height": 200,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/c2090d85006e2c721b21551a56fe979cd2ea62b4c5a82986c7bda0e89477cde0.png",
+                "alt": "选项 D 图形",
+                "width": 197,
+                "height": 202,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "24 天津事业",
+          "answer": "C",
+          "isPitfall": true,
+          "questionType": "面积占比",
+          "category": "黑白块",
+          "tags": [
+            "五星重点",
+            "复盘紫框",
+            "面积"
+          ],
+          "analysis": [
+            "【思路】网格轮廓花哨看似黑白运算，但第一组黑+黑在正方形区域抵消、在三角形区域未抵消，说明不是运算，果断切换看面积。",
+            "【规律】第一组每幅图黑色面积均等于 3 个小正方形，第二组前两幅图黑色面积均等于 3 个三角形（左右面积相等），问号处需选黑色面积为 3 个三角形的图形，选 C 项。",
+            "【命题点拨】当黑白运算出现「局部抵消、局部不抵消」时，立刻考虑黑色总面积相等。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 113,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q17",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 17,
+          "globalNo": 297,
+          "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/7d3b35f20baabde26c91f2e93d23cd87f17a959916cc482ca272382fb6931207.png",
+            "alt": "第 17 题题干图",
+            "width": 664,
+            "height": 124,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/4bba3bf3acd372d5cf9fa6e72349f8341897d12190a2eaf06172f1609b3f6dc6.png",
+                "alt": "选项 A 图形",
+                "width": 121,
+                "height": 125,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/c34454e493d6e508f1029cfb1449f9e6d271a353a35fa8dc9f0bf035c738c6bf.png",
+                "alt": "选项 B 图形",
+                "width": 120,
+                "height": 125,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/8e7c405fa378a8ab722cc7a0d97300b8137b11579327e17cfb7d78d8916ac620.png",
+                "alt": "选项 C 图形",
+                "width": 119,
+                "height": 125,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/1cf489177ba74e493a9d8f058c285fc730a6adb46370e9869565454615ed2162.png",
+                "alt": "选项 D 图形",
+                "width": 121,
+                "height": 125,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "25 天津事业",
+          "answer": "C",
+          "isPitfall": false,
+          "questionType": "面数量递增",
+          "category": "数量规律",
+          "tags": [
+            "面数量"
+          ],
+          "analysis": [
+            "【思路】前三图含多端点特征，试数笔画为 2、3、2、2、1 无规律，转看整体面数量。",
+            "【规律】题干每幅图形的面数量依次为 1、2、3、4、5，呈等差递增，故问号处应选 6 个面的图形，选 C 项。",
+            "【命题点拨】前几图弱特征分散、后几图整体感强时，优先把笔画和面数各数一遍。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 113,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q18",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 18,
+          "globalNo": 298,
+          "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+          "stemMedia": {
+            "src": "assets/6420044f6a61f109bd20a92f033566c1708cfbb8c51762dbc28298ceaac8abca.png",
+            "alt": "第 18 题题干图",
+            "width": 603,
+            "height": 115,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/6c40d68f1a11398259b5e734021eb023cbfff889a967fd0516b3dd8a36016032.png",
+                "alt": "选项 A 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/69b98c0fbeb14b3938e90fb13bde7615d554d570f3760ed9e706b2d78a1f960b.png",
+                "alt": "选项 B 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/826aa8aa5d45f222ac7474ff3405d2f84308e67f40d842e172666323db843b7c.png",
+                "alt": "选项 C 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/1f899f5a869c00be3595b1db627bc2d7ee6c27e37bfb5d65c51088035abe910c.png",
+                "alt": "选项 D 图形",
+                "width": 109,
+                "height": 115,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "26 天津",
+          "answer": "A",
+          "isPitfall": true,
+          "questionType": "1黑+多白（相同面+旋转）",
+          "category": "黑白块",
+          "tags": [
+            "复盘紫框",
+            "黑白块"
+          ],
+          "analysis": [
+            "【思路】典型「1 黑 + 多白」结构，图 1 黑面不对称但形状与白面相同，且图 2 黑面与图 3 外框形状一致，可结合「相同面数量」或「位置旋转」双路检验。",
+            "【规律】①按相同面：1黑1白形状相同、2白形状相同交替；②按位置：前图黑面旋转 180° 后成为后图外框（从图 3 到图 4 验证为旋转 180° 而非上下翻转），问号处对应 A 项。",
+            "【命题点拨】遇「1黑+多白」时同时留意「黑面与白面同形」以及「前黑转后框」的递推关系。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 114,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q19",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 19,
+          "globalNo": 299,
+          "stem": "左边图形恰好可以分割为右边的某三个图形（可以平移、旋转，但不能翻转），请找出不属于分割所得的图形。",
+          "stemMedia": {
+            "src": "assets/c4268455b1d574195b989654c385fddb04419a85013aaa04b41d8552711719e4.png",
+            "alt": "第 19 题题干图",
+            "width": 129,
+            "height": 129,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/727ec33b1eb59b361f1e6c16cfa007ebb7e70901b54222a578174b58baf9c0ec.png",
+                "alt": "选项 A 图形",
+                "width": 100,
+                "height": 117,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/ae235cefe638a3641237515cfe3301a4c4d66dde9716dbfa2ef0ce6ff690dc17.png",
+                "alt": "选项 B 图形",
+                "width": 131,
+                "height": 117,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/02ee39e5923b1f17ba53490190d15406cea6253511af3281ea4f483340f3bb3d.png",
+                "alt": "选项 C 图形",
+                "width": 51,
+                "height": 87,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/a8a8319117733617d54d9710e4ce0444afeb342c89be47ea0466db76edb058cb.png",
+                "alt": "选项 D 图形",
+                "width": 130,
+                "height": 117,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "24 江苏",
+          "answer": "B",
+          "isPitfall": false,
+          "questionType": "平面拼合（分割找不同）",
+          "category": "空间类",
+          "tags": [
+            "平面拼合"
+          ],
+          "analysis": [
+            "【思路】A、B 外形非常相似呈竞争关系，先从特征明确的 C、D 入手在原图上切割试摆。",
+            "【规律】将 D 放入直角侧、C 放入下方长侧后，原图剩下的是一小块类似 A 的梯形/L 形，B 项明显过长无法匹配，故不属于分割所得的是 B 项。",
+            "【命题点拨】遇「三同一异」且两选项高度相似时，先用另外两项把原图切出来，剩哪块一目了然。"
+          ],
+          "peanutNotes": [],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 114,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        },
+        {
+          "id": "tx700-s15-q20",
+          "bankKey": "tuxing-700",
+          "setNo": 15,
+          "materialNo": 1,
+          "questionNo": 20,
+          "globalNo": 300,
+          "stem": "左边为给定的多面体，现用经 P、Q、R 三个顶点的平面对其进行切割，问哪个选项是其切面？",
+          "stemMedia": {
+            "src": "assets/e4b5ccc6948b10117319dcf2db8e566cdc8917b2227d3115f5a3de66f7597075.png",
+            "alt": "第 20 题题干图",
+            "width": 139,
+            "height": 134,
+            "mediaType": "image/png"
+          },
+          "options": [
+            {
+              "key": "A",
+              "media": {
+                "src": "assets/e8a569e8937cfd8454104c039be449ebda6cb11d1c98bee471732607daddcc16.png",
+                "alt": "选项 A 图形",
+                "width": 87,
+                "height": 84,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "B",
+              "media": {
+                "src": "assets/a6f71dcc6e93a4a5c604b07a77096fe7139d92abf298e5ce7eb91e463756cf88.png",
+                "alt": "选项 B 图形",
+                "width": 57,
+                "height": 50,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "C",
+              "media": {
+                "src": "assets/3305fd8bf13e26eb19ea45dfb94d20debbe3bf41db27c60ea4be305e903a1d46.png",
+                "alt": "选项 C 图形",
+                "width": 88,
+                "height": 98,
+                "mediaType": "image/png"
+              }
+            },
+            {
+              "key": "D",
+              "media": {
+                "src": "assets/0dbcadb77b53db14f066f0c96f81e1bdc7d7ef3c7051c1e407200965f85923f9.png",
+                "alt": "选项 D 图形",
+                "width": 97,
+                "height": 90,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "sourceExam": "25 国考",
+          "answer": "B",
+          "isPitfall": true,
+          "questionType": "立体截面",
+          "category": "空间类",
+          "tags": [
+            "五星重点",
+            "复盘紫框",
+            "截面图"
+          ],
+          "analysis": [
+            "【思路】过 P、Q、R 三点作截面：连接 PQ，再过 R 作 PQ 的平行线延伸刀面（刀面可无限延伸）。",
+            "【规律】将 R 点沿平行线向左移至前棱交点 R1，连接 PR1 并延长，可见刀面直接穿出侧面、根本切不到下层长方体底面！因此截面仅在顶层小块内切出一个四边形，对应 B 项。",
+            "【命题点拨】判断「切没切到下层」的绝招：过 R 作平行线找交点 R1，延长 PR1 看是否直接穿出外棱。"
+          ],
+          "peanutNotes": [
+            {
+              "ref": "第 15 节答疑图",
+              "title": "橘色截面定位示意图",
+              "body": "在原立体图上用橘色标出经 P、Q、R 的实际有效截面（仅穿过上层区域），并对照四选项排除跨层切面。",
+              "diagramMedia": {
+                "src": "assets/071496a70fddc399e077f51e82a703d5a57bcc98ebbfbfdb571aada8b3b4af5b.png",
+                "alt": "第20题立体截面橘色标注图",
+                "caption": "答疑页立体截面标注",
+                "width": 1048,
+                "height": 277,
+                "mediaType": "image/png"
+              }
+            }
+          ],
+          "materialHints": [],
+          "crossCheck": {
+            "questionPdfPage": 114,
+            "answerPdfPage": 270,
+            "stemMatches": true,
+            "optionsMatch": true,
+            "optionCount": 4
+          }
+        }
+      ]
+    }
+  ]
+}

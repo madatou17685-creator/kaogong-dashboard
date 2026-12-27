@@ -724,7 +724,7 @@ test("tuxing-700: 只读防剧透、submit-question 揭晓 sourceExam/isPitfall�
     `图推配速预算应来自当前蓝图（52s 或 55s），实际为 ${set2Json.speedBudgetSec}`,
   );
 
-  // 4. drill?filter=pitfall 仅返回显式 isPitfall 题目（01–12 套共 94 题）
+  // 4. drill?filter=pitfall 仅返回显式 isPitfall 题目（01–24 套共 158 题）
   const drillRes = await qbankRoute.GET(
     new Request(`${BASE_ORIGIN}/api/qbank?mode=drill&bankKey=tuxing-700&filter=pitfall`, {
       headers: { host: "127.0.0.1:3198" },
@@ -735,6 +735,6 @@ test("tuxing-700: 只读防剧透、submit-question 揭晓 sourceExam/isPitfall�
     items: Array<{ question: { id: string } }>;
     counts: { pitfall: number };
   };
-  assert.equal(drillJson.counts.pitfall, 94);
-  assert.equal(drillJson.items.length, 94);
+  assert.equal(drillJson.counts.pitfall, 158);
+  assert.equal(drillJson.items.length, 158);
 });

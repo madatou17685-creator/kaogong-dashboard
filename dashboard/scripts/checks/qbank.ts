@@ -117,7 +117,7 @@ export const qbankGroup: CheckGroup = {
         if (!manifest) {
           return fail("缺少 tuxing-700 manifest.json", "npm run qbank:build:tx700 -- --skip-pdf");
         }
-        if (manifest.readySetCount < 12 || manifest.readyQuestionCount < 240) {
+        if (manifest.readySetCount < 24 || manifest.readyQuestionCount < 480) {
           return fail(
             `已开放套数/题数不足: ${manifest.readySetCount} 套 / ${manifest.readyQuestionCount} 题`,
             "npm run qbank:build:tx700 -- --skip-pdf",

@@ -1229,10 +1229,10 @@
               "title": "三模块代入着色验证",
               "body": "绿色 A(Z形)、橙红 B(L形)、蓝色 D 均严丝合缝，唯 C 项不匹配。",
               "diagramMedia": {
-                "src": "assets/f47cfc4fbcf19d4fe6156941d6fed11b5b1e1af2c3e9a15291dd252addd294e2.png",
+                "src": "assets/f97aa363489da16a8fc3ac78426a63734e5e7f20c23f97605402435a1bb1d748.png",
                 "alt": "第 15 题立体拼合着色图",
-                "width": 944,
-                "height": 251,
+                "width": 893,
+                "height": 169,
                 "mediaType": "image/png"
               }
             }

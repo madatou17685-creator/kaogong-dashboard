@@ -106,10 +106,10 @@
               "title": "立体拼合着色代入演示",
               "body": "先卡住 ①② 对应黑块位置，再以剩余黑块在左排除 B 项。",
               "diagramMedia": {
-                "src": "assets/24e1b08be7ab3aea4629511986bc68ef260eb17f69897e50a959c52318ecd2ff.png",
+                "src": "assets/210b6bbc2c35ec98c0c0cb26ac46b3ecd29be69b2919228543b91e214a777b8e.png",
                 "alt": "第 1 题立体拼合着色演示图",
-                "width": 1216,
-                "height": 188,
+                "width": 978,
+                "height": 112,
                 "mediaType": "image/png"
               }
             }
@@ -281,10 +281,10 @@
               "title": "黑块逐列编号追踪",
               "body": "将 4 个黑块按列编号 1–4，两两同向平移。",
               "diagramMedia": {
-                "src": "assets/f6948787c3046fd638e7cbccd4c66cb5dd18a77198c3158a6888b70d64c8fc4e.png",
+                "src": "assets/cc8e5e25adb3e3dd8057e8e457f8aa857fe3bdab284c03c64faf55b0fc3fb89f.png",
                 "alt": "第 3 题黑块编号图",
-                "width": 720,
-                "height": 163,
+                "width": 717,
+                "height": 138,
                 "mediaType": "image/png"
               }
             }

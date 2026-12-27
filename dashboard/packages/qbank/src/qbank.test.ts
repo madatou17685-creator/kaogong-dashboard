@@ -475,20 +475,20 @@ test("qbank: validator 支持 standalone-sets 结构（适配未来言语/判断
   }
 });
 
-test("qbank: tuxing-700 第 01–02 套（40 题）通过强门禁校验且无虚假正确率", () => {
+test("qbank: tuxing-700 第 01–24 套（480 题）通过强门禁校验且无虚假正确率", () => {
   const manifest = loadQbankManifest("tuxing-700");
   assert.ok(manifest, "tuxing-700 manifest.json 应存在");
   assert.equal(manifest.totalPlannedSets, 35);
-  assert.equal(manifest.readySetCount, 12);
-  assert.equal(manifest.readyQuestionCount, 240);
+  assert.equal(manifest.readySetCount, 24);
+  assert.equal(manifest.readyQuestionCount, 480);
   assert.equal(manifest.structure?.kind, "standalone-sets");
   assert.equal(manifest.structure?.hasBenchmark, false);
   assert.equal(manifest.structure?.hasReferenceAccuracy, false);
 
   const report = validateQbankBank("tuxing-700");
   assert.equal(report.ok, true, JSON.stringify(report.issues, null, 2));
-  assert.equal(report.readySets, 12);
-  assert.equal(report.readyQuestions, 240);
+  assert.equal(report.readySets, 24);
+  assert.equal(report.readyQuestions, 480);
   assert.equal(report.issues.length, 0, JSON.stringify(report.issues, null, 2));
 
   const sets = loadAllReadyQbankSets("tuxing-700");
