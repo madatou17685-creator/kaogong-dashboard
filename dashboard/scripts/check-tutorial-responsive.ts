@@ -95,6 +95,13 @@ function parseArgs(argv: string[]): Args {
     else if (arg === "--pages") {
       const value = next();
       args.pages = value === "all" ? "all" : value.split(",").map((v) => v.trim());
+    } else if (arg === "--qbank") {
+      paths.push(
+        "/qbank",
+        "/qbank/ziliaofenxi-600/set/1?mode=mock",
+        "/qbank/ziliaofenxi-600/set/2?mode=material",
+        "/qbank/ziliaofenxi-600/drill?mode=pitfall",
+      );
     } else if (arg === "--path") {
       paths.push(...next().split(",").map((value) => value.trim()).filter(Boolean));
     } else if (arg.startsWith("--path=")) {
@@ -115,7 +122,7 @@ function parseArgs(argv: string[]): Args {
       args.out = path.isAbsolute(value) ? value : path.join(ROOT, value);
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing|all（7 个行测）] [--pages all|id,id] [--path /shenlun] [--viewports 390,768,1440] [--out path] [--base url]",
+        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing|all（7 个行测）] [--pages all|id,id] [--qbank] [--path /shenlun] [--viewports 390,768,1440] [--out path] [--base url]",
       );
       process.exit(0);
     } else {

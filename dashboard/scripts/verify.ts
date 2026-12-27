@@ -37,6 +37,7 @@ import { m4Group } from "./checks/m4.ts";
 import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
 import { uiGroup } from "./checks/ui.ts";
+import { qbankGroup } from "./checks/qbank.ts";
 import { shenlun2Group } from "./checks/shenlun2.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
@@ -72,6 +73,7 @@ const ALL_GROUPS: readonly CheckGroup[] = [
   m5Group,
   webGroup,
   uiGroup,
+  qbankGroup,
   tutorialGroup,
   yanyuGroup,
   panduanGroup,
@@ -108,6 +110,7 @@ function formatVerifyHelp(): string {
     "  --only=SL2           只跑申论 2.0 组",
     "  --only=COL           只跑采集载荷完整性闸门组",
     "  --only=UI            只跑前端不变量组",
+    "  --only=QB            只跑独立题库（/qbank）门禁组",
     "  --only=SS            只跑速算练习题库组",
     "  --allow-skip=TUT,YAN 显式放行内容组的 skipped；默认 skipped 不算通过",
     "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",

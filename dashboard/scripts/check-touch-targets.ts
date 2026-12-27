@@ -61,6 +61,19 @@ const ROUTES = [
   { path: "/shenlun/arsenal", slug: "shenlun-arsenal" },
   { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/suansuan", slug: "suansuan" },
+  { path: "/qbank", slug: "qbank" },
+  {
+    path: "/qbank/ziliaofenxi-600/set/1?mode=mock",
+    slug: "qbank-set-mock",
+  },
+  {
+    path: "/qbank/ziliaofenxi-600/set/2?mode=material",
+    slug: "qbank-set-material",
+  },
+  {
+    path: "/qbank/ziliaofenxi-600/drill?mode=pitfall",
+    slug: "qbank-drill-pitfall",
+  },
 ] as const;
 
 const OUT_DEFAULT =

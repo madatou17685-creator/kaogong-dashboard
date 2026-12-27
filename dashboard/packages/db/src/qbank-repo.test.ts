@@ -231,3 +231,47 @@ test("qbank-repo: 命名空间 qbank:* 与现有行测教程严格隔离 + 配�
     rmSync(path.dirname(file), { recursive: true, force: true });
   }
 });
+
+test("qbank-repo: 解除 200 条会话聚合上限（250 条会话下保留最早最高分）且空库容错", () => {
+  const file = makeTempDbPath("over200");
+  try {
+    // 1. 缺表空库不崩
+    const emptyDb = new DatabaseSync(file);
+    const emptyStats = getQbankBankStats(emptyDb, "ziliaofenxi-600");
+    assert.equal(emptyStats.completedMockSessions, 0);
+    emptyDb.close();
+
+    // 2. 插入 250 条已完成模考，其中最早的第 1 条为满分 20/20，其余为 10/20
+    const db = openLearningWriter(file);
+    const t0 = 1_760_000_000_000;
+    const insertStmt = db.prepare(
+      `INSERT INTO qbank_sessions (
+         id, bank_key, set_no, mode, status, material_no,
+         time_limit_sec, elapsed_sec, current_index,
+         answers_json, excluded_json, material_durations_json, question_durations_json,
+         total_questions, answered_count, correct_count,
+         started_at, updated_at, completed_at
+       ) VALUES (?, 'ziliaofenxi-600', ?, 'mock', 'completed', NULL, 1500, 1200, 19, '{}', '{}', '{}', '{}', 20, 20, ?, ?, ?, ?)`,
+    );
+    db.exec("BEGIN");
+    for (let i = 0; i < 250; i += 1) {
+      const setNo = i === 0 ? 1 : (i % 30) + 1;
+      const score = i === 0 ? 20 : 10;
+      const ts = t0 + i * 1000;
+      insertStmt.run(`qbs-bulk-${i}`, setNo, score, ts, ts, ts);
+    }
+    db.exec("COMMIT");
+
+    const stats = getQbankBankStats(db, "ziliaofenxi-600");
+    assert.equal(stats.completedMockSessions, 250);
+    assert.equal(
+      stats.bySet[1]?.bestMockCorrect,
+      20,
+      "第 1 条满分记录不得被 limit:200 截断",
+    );
+    assert.equal(stats.recentSessions.length, 20);
+    db.close();
+  } finally {
+    rmSync(path.dirname(file), { recursive: true, force: true });
+  }
+});

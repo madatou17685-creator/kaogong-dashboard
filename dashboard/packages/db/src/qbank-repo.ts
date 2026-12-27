@@ -548,23 +548,25 @@ export function getQbankBankStats(
     return entry;
   };
 
-  // 1. question_states 聚合（收藏、FSRS 到期、顽固错题）
-  const stateRows = db
-    .prepare(
-      `SELECT question_id, lesson_id, favorite, due_at, streak,
-              first_attempt_untraceable, error_tags_json, leech
-       FROM question_states WHERE course_key = ?`,
-    )
-    .all(courseKey) as Array<{
-    question_id: string;
-    lesson_id: string | null;
-    favorite: number;
-    due_at: number | null;
-    streak: number;
-    first_attempt_untraceable: number;
-    error_tags_json: string | null;
-    leech: number;
-  }>;
+  // 1. question_states 聚合（收藏、FSRS 到期、顽固错题；带缺表守卫）
+  const stateRows = hasTable(db, "question_states")
+    ? (db
+        .prepare(
+          `SELECT question_id, lesson_id, favorite, due_at, streak,
+                  first_attempt_untraceable, error_tags_json, leech
+           FROM question_states WHERE course_key = ?`,
+        )
+        .all(courseKey) as Array<{
+        question_id: string;
+        lesson_id: string | null;
+        favorite: number;
+        due_at: number | null;
+        streak: number;
+        first_attempt_untraceable: number;
+        error_tags_json: string | null;
+        leech: number;
+      }>)
+    : [];
 
   const untraceable = new Set<string>();
   const stateMetaByQ = new Map<
@@ -602,19 +604,21 @@ export function getQbankBankStats(
     });
   }
 
-  // 2. question_attempts 按最早/最新聚合（保证首答口径不被重刷洗白）
-  const attemptRows = db
-    .prepare(
-      `SELECT question_id, lesson_id, correct
-       FROM question_attempts
-       WHERE course_key = ?
-       ORDER BY at ASC, id ASC`,
-    )
-    .all(courseKey) as Array<{
-    question_id: string;
-    lesson_id: string | null;
-    correct: number;
-  }>;
+  // 2. question_attempts 按最早/最新聚合（保证首答口径不被重刷洗白；带缺表守卫）
+  const attemptRows = hasTable(db, "question_attempts")
+    ? (db
+        .prepare(
+          `SELECT question_id, lesson_id, correct
+           FROM question_attempts
+           WHERE course_key = ?
+           ORDER BY at ASC, id ASC`,
+        )
+        .all(courseKey) as Array<{
+        question_id: string;
+        lesson_id: string | null;
+        correct: number;
+      }>)
+    : [];
 
   const perQ = new Map<
     string,
@@ -669,30 +673,69 @@ export function getQbankBankStats(
     }
   }
 
-  // 3. qbank_sessions 聚合（进行中续做 + 最佳/最近模考成绩）
-  const sessions = listQbankSessions(db, { bankKey, limit: 200 });
-  stats.recentSessions = sessions.slice(0, 20);
-  for (const sess of sessions) {
-    if (sess.mode !== "mock") continue;
-    const setEntry = ensureSet(sess.setNo);
-    if (sess.status === "in_progress" && !setEntry.activeMockSession) {
-      setEntry.activeMockSession = sess;
-    } else if (sess.status === "completed") {
-      stats.completedMockSessions += 1;
-      setEntry.completedMockCount += 1;
-      if (
-        setEntry.bestMockCorrect === null ||
-        sess.correctCount > setEntry.bestMockCorrect
-      ) {
-        setEntry.bestMockCorrect = sess.correctCount;
-      }
-      if (
-        setEntry.latestMockAt === null ||
-        (sess.completedAt ?? sess.updatedAt) > setEntry.latestMockAt
-      ) {
-        setEntry.latestMockAt = sess.completedAt ?? sess.updatedAt;
-        setEntry.latestMockCorrect = sess.correctCount;
-        setEntry.latestMockElapsedSec = sess.elapsedSec;
+  // 3. qbank_sessions 全量 SQL 聚合（解除 200 条上限，支持任意次数历史模考统计）
+  if (hasTable(db, "qbank_sessions")) {
+    stats.recentSessions = listQbankSessions(db, { bankKey, limit: 20 });
+
+    // 3a. 已完成整套模考：按套全量聚合次数与历史最高分
+    const aggRows = db
+      .prepare(
+        `SELECT set_no,
+                COUNT(*) AS completed_count,
+                MAX(correct_count) AS best_correct
+         FROM qbank_sessions
+         WHERE bank_key = ? AND mode = 'mock' AND status = 'completed'
+         GROUP BY set_no`,
+      )
+      .all(bankKey) as Array<{
+      set_no: number;
+      completed_count: number;
+      best_correct: number;
+    }>;
+    for (const row of aggRows) {
+      const setEntry = ensureSet(row.set_no);
+      setEntry.completedMockCount = row.completed_count;
+      setEntry.bestMockCorrect = row.best_correct;
+      stats.completedMockSessions += row.completed_count;
+    }
+
+    // 3b. 每套最近一次已完成模考成绩与耗时
+    const latestCompletedRows = db
+      .prepare(
+        `SELECT set_no, correct_count, elapsed_sec,
+                COALESCE(completed_at, updated_at) AS done_at
+         FROM qbank_sessions
+         WHERE bank_key = ? AND mode = 'mock' AND status = 'completed'
+         ORDER BY COALESCE(completed_at, updated_at) DESC, updated_at DESC`,
+      )
+      .all(bankKey) as Array<{
+      set_no: number;
+      correct_count: number;
+      elapsed_sec: number;
+      done_at: number;
+    }>;
+    const seenLatestSet = new Set<number>();
+    for (const row of latestCompletedRows) {
+      if (seenLatestSet.has(row.set_no)) continue;
+      seenLatestSet.add(row.set_no);
+      const setEntry = ensureSet(row.set_no);
+      setEntry.latestMockAt = row.done_at;
+      setEntry.latestMockCorrect = row.correct_count;
+      setEntry.latestMockElapsedSec = row.elapsed_sec;
+    }
+
+    // 3c. 每套进行中的模考会话（断点续做）
+    const activeRows = db
+      .prepare(
+        `SELECT * FROM qbank_sessions
+         WHERE bank_key = ? AND mode = 'mock' AND status = 'in_progress'
+         ORDER BY updated_at DESC`,
+      )
+      .all(bankKey) as unknown as RawSessionRow[];
+    for (const row of activeRows) {
+      const setEntry = ensureSet(row.set_no);
+      if (!setEntry.activeMockSession) {
+        setEntry.activeMockSession = mapSessionRow(row);
       }
     }
   }

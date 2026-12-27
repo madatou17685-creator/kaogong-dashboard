@@ -11,6 +11,8 @@ import {
   getCourseLearningSnapshot,
   getQbankBankStats,
   getQbankSessionById,
+  getQuestionLearningState,
+  getUserNoteText,
   listQbankSessions,
   type CourseLearningSnapshot,
   type LearningQuestionState,
@@ -39,7 +41,10 @@ import {
   type QbankSetData,
   type QbankSubjectMeta,
 } from "@kg/qbank";
-import { withLearningReader } from "@/lib/learning-db";
+import {
+  withCachedLearningReader,
+  withLearningReader,
+} from "@/lib/learning-db";
 
 export interface QbankCategoryStat {
   category: string;
@@ -85,7 +90,8 @@ export type QbankReviewTab = "due" | "wrong" | "favorite";
 
 export interface QbankDrillItem {
   question: QbankPublicQuestion;
-  material: QbankPublicMaterial;
+  /** 引用 materialsById 中的去重材料 ID，避免 240 题 RSC 载荷重复序列化整篇材料 */
+  materialId: string;
   setNo: number;
   setTitle: string;
   revealed?: QbankRevealedQuestion;
@@ -98,6 +104,8 @@ export interface QbankDrillPageData {
   category: string | null;
   reviewTab: QbankReviewTab;
   availableCategories: string[];
+  /** 按材料 ID 去重后的共享材料字典（一次序列化，多题复用） */
+  materialsById: Record<string, QbankPublicMaterial>;
   items: QbankDrillItem[];
   snapshot: CourseLearningSnapshot;
   counts: {
@@ -137,10 +145,13 @@ export function loadQbankHomeData(now: number = Date.now()): QbankHomeData {
         ? loadAllReadyQbankSets(definition.bankKey)
         : [];
 
-    const { stats, snapshot } = withLearningReader(
+    const { stats, snapshot } = withCachedLearningReader(
+      `qbank:home:${definition.bankKey}`,
       (db) => ({
         stats: getQbankBankStats(db, definition.bankKey, now),
-        snapshot: getCourseLearningSnapshot(db, courseKey),
+        snapshot: getCourseLearningSnapshot(db, courseKey, {
+          annotationTargetIds: [],
+        }),
       }),
       {
         stats: emptyQbankBankStats(definition.bankKey),
@@ -217,10 +228,26 @@ export function loadQbankSetPageData(
 
   const courseKey = qbankCourseKey(bankKey);
   const { snapshot, sessions } = withLearningReader(
-    (db) => ({
-      snapshot: getCourseLearningSnapshot(db, courseKey),
-      sessions: listQbankSessions(db, { bankKey, setNo, limit: 30 }),
-    }),
+    (db) => {
+      const setSessions = listQbankSessions(db, { bankKey, setNo, limit: 30 });
+      // 仅按当前套卷裁剪下发手写笔迹（含当前套卷材料级与会话级笔迹），绝不下发其余 29 套无用笔迹
+      const annotationTargetIds: string[] = [];
+      for (const mat of fullSet.materials) {
+        annotationTargetIds.push(`mat:${mat.id}`);
+        for (const s of setSessions) {
+          annotationTargetIds.push(`mat:${mat.id}:sess:${s.id}`);
+        }
+        for (const q of mat.questions) {
+          annotationTargetIds.push(q.id);
+        }
+      }
+      return {
+        snapshot: getCourseLearningSnapshot(db, courseKey, {
+          annotationTargetIds,
+        }),
+        sessions: setSessions,
+      };
+    },
     {
       snapshot: emptyCourseLearningSnapshot(courseKey),
       sessions: [] as QbankSessionRecord[],
@@ -317,9 +344,8 @@ export function loadQbankAttemptedQuestionReveal(
           sessionId: activeMock.id,
         };
       }
-      const snapshot = getCourseLearningSnapshot(db, courseKey);
-      const qState = snapshot.questions[questionId] ?? null;
-      const noteText = snapshot.notes[questionId]?.noteText ?? "";
+      const qState = getQuestionLearningState(db, courseKey, questionId);
+      const noteText = getUserNoteText(db, courseKey, questionId);
       return { kind: "ready", qState, noteText };
     },
     { kind: "ready", qState: null, noteText: "" },
@@ -475,18 +501,20 @@ export function loadQbankDrillPageData(
     );
   });
 
-  // 严格防剧透：专项刷题初始不泄露未提交答案；
-  // 复习域（到期复习 / 错题本 / 收藏）默认统一以盲测重做态进入，避免进门剧透答案与笔记；
-  // 若需只读回看历史解析/笔记，由前端显式调用 GET /api/qbank?mode=reveal-attempted 获取。
+  // 严格防剧透 + 按 materialId 去重材料以削减 RSC 载荷体积（pitfall 240 题立省 ~388 KB）
+  const materialsById: Record<string, QbankPublicMaterial> = {};
   const items: QbankDrillItem[] = filtered.map(({ set, material, question }) => {
     const st = snapshot.questions[question.id];
     const hasSubmitted =
       st?.currentChoice !== null && st?.currentChoice !== undefined;
     const shouldReveal = options.mode === "review" ? false : hasSubmitted;
-    const publicMat = stripMaterialSpoilers(material);
+    if (!materialsById[material.id]) {
+      const publicMat = stripMaterialSpoilers(material);
+      materialsById[material.id] = { ...publicMat, questions: [] };
+    }
     return {
       question: stripQuestionSpoilers(question),
-      material: { ...publicMat, questions: [] },
+      materialId: material.id,
       setNo: set.setNo,
       setTitle: set.title,
       ...(shouldReveal
@@ -502,6 +530,7 @@ export function loadQbankDrillPageData(
     category: activeCategory,
     reviewTab,
     availableCategories,
+    materialsById,
     items,
     snapshot,
     counts: {

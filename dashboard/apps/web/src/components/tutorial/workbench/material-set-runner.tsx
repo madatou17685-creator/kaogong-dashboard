@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Clock, Pause, Play, RotateCcw } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  RotateCcw,
+} from "lucide-react";
 import type { MaterialGroupIR, PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { Figure } from "@/components/tutorial/figure";
@@ -13,6 +22,7 @@ import {
 import {
   LazyQuestionScratchpad,
   LazyQuestionScratchpadButton,
+  type CustomScratchpadStorage,
 } from "@/components/tutorial/workbench/lazy-scratchpad";
 import { MaterialSlotScratchpad } from "@/components/tutorial/workbench/material-slot-scratchpad";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
@@ -44,6 +54,8 @@ export function MaterialSetRunner({
   onQuestionSubmitted,
   renderMaterialBody,
   renderQuestionView,
+  customScratchpadStorage,
+  showWideMaterialToggle = false,
 }: {
   materialGroup: MaterialGroupIR;
   questions: PracticeQuestionIR[];
@@ -65,6 +77,10 @@ export function MaterialSetRunner({
   renderMaterialBody?: () => ReactNode;
   /** 可选自定义右栏作答卡片（如独立题库服务端判分与防剧透解析插槽） */
   renderQuestionView?: (question: PracticeQuestionIR, index: number) => ReactNode;
+  /** 可选自定义手写草稿存储（如 /qbank 统一走 /api/qbank 写入） */
+  customScratchpadStorage?: CustomScratchpadStorage;
+  /** 桌面端显示「宽栏看表」切换按钮 */
+  showWideMaterialToggle?: boolean;
 }) {
   const { snapshot } = useLearningSession();
   const safeCursor = Math.min(Math.max(0, cursor), Math.max(0, questions.length - 1));
@@ -72,6 +88,7 @@ export function MaterialSetRunner({
 
   const [scratchpadEditing, setScratchpadEditing] = useState(false);
   const [mobileMaterialOpen, setMobileMaterialOpen] = useState(true);
+  const [wideMaterialPane, setWideMaterialPane] = useState(false);
   const [internalElapsedSeconds, setInternalElapsedSeconds] = useState(0);
   const [internalTimerPaused, setInternalTimerPaused] = useState(false);
   const isControlledTimer = controlledElapsedSeconds !== undefined;
@@ -141,7 +158,12 @@ export function MaterialSetRunner({
       )}
     >
       {/* ── 左栏：共享题干 + 整套计时 + 公共手写 & 结构化草稿 ─────────── */}
-      <aside className="min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:col-span-5 lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto">
+      <aside
+        className={cn(
+          "min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto",
+          wideMaterialPane ? "lg:col-span-7" : "lg:col-span-5",
+        )}
+      >
         <HintHighlightProvider>
           <section className="riso-sheet relative space-y-3 p-4">
             <LazyQuestionScratchpad
@@ -149,6 +171,7 @@ export function MaterialSetRunner({
               courseKey={courseKey}
               editing={scratchpadEditing}
               onExit={() => setScratchpadEditing(false)}
+              customStorage={customScratchpadStorage}
             />
 
             {/* 题组头部 + 计时器 + 手写草稿按钮 */}
@@ -181,7 +204,7 @@ export function MaterialSetRunner({
                     type="button"
                     onClick={handleTogglePause}
                     aria-label={timerPaused ? "继续整套计时" : "暂停整套计时"}
-                    className="tap-expand ml-0.5 inline-flex size-6 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
+                    className="tap-expand ml-0.5 inline-flex size-7 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
                   >
                     {timerPaused ? (
                       <Play className="size-3" strokeWidth={1.5} aria-hidden />
@@ -193,22 +216,44 @@ export function MaterialSetRunner({
                     type="button"
                     onClick={handleResetTimer}
                     aria-label="重置整套计时"
-                    className="tap-expand inline-flex size-6 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
+                    className="tap-expand inline-flex size-7 items-center justify-center rounded-[4px] text-muted hover:bg-surface hover:text-ink"
                   >
                     <RotateCcw className="size-3" strokeWidth={1.5} aria-hidden />
                   </button>
                 </div>
+
+                {showWideMaterialToggle ? (
+                  <button
+                    type="button"
+                    onClick={() => setWideMaterialPane((v) => !v)}
+                    aria-pressed={wideMaterialPane}
+                    className="hidden items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-muted hover:border-line-strong hover:text-ink lg:inline-flex"
+                  >
+                    {wideMaterialPane ? (
+                      <>
+                        <Minimize2 className="size-3" aria-hidden />
+                        恢复分栏
+                      </>
+                    ) : (
+                      <>
+                        <Maximize2 className="size-3" aria-hidden />
+                        宽栏看表
+                      </>
+                    )}
+                  </button>
+                ) : null}
 
                 <LazyQuestionScratchpadButton
                   questionId={matQuestionId}
                   courseKey={courseKey}
                   editing={scratchpadEditing}
                   onToggle={() => setScratchpadEditing((v) => !v)}
+                  customStorage={customScratchpadStorage}
                 />
                 <button
                   type="button"
                   onClick={() => setMobileMaterialOpen((v) => !v)}
-                  className="tap-expand inline-flex min-h-8 items-center rounded-control border border-line bg-surface-2 px-2 py-1 text-2xs font-medium text-muted hover:text-ink lg:hidden"
+                  className="tap-control inline-flex min-h-8 items-center rounded-control border border-line bg-surface-2 px-2 py-1 text-2xs font-medium text-muted hover:text-ink lg:hidden"
                 >
                   {mobileMaterialOpen ? "收起材料" : "展开材料"}
                 </button>
@@ -273,7 +318,12 @@ export function MaterialSetRunner({
       </aside>
 
       {/* ── 右栏：子问导航 + 独立作答区 ──────────────────────────────── */}
-      <div className="min-w-0 space-y-3 lg:col-span-7">
+      <div
+        className={cn(
+          "min-w-0 space-y-3",
+          wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
+        )}
+      >
         <div className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3 py-2">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="本套子问切换">
             {questions.map((sub, idx) => {

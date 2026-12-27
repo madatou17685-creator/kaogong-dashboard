@@ -62,6 +62,8 @@ export {
   getDueReviewQueue,
   getNotebookSnapshot,
   getPracticeLedgerSnapshot,
+  getQuestionLearningState,
+  getUserNoteText,
 } from "./learning-queries.ts";
 export {
   getSuansuanStateJson,

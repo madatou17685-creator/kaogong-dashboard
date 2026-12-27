@@ -503,3 +503,118 @@ test("Batch 1: 错题本与收藏默认盲测防剧透，reveal-attempted 只读
     "只读查看历史解析绝不写入新的答题尝试记录",
   );
 });
+
+test("Batch 3: /drill 载荷按 materialId 去重 <= 760KB，API 严格拦截极端输入，单套裁剪下发笔迹", async () => {
+  // 1. /drill pitfall 240 题按 materialsById 去重，总序列化字节数 <= 760 KB
+  const drillRes = await qbankRoute.GET(
+    new Request(
+      `${BASE_ORIGIN}/api/qbank?mode=drill&bankKey=ziliaofenxi-600&filter=pitfall`,
+      { headers: { host: "127.0.0.1:3198" } },
+    ),
+  );
+  assert.equal(drillRes.status, 200);
+  const rawText = await drillRes.text();
+  const payloadKb = Math.round(Buffer.byteLength(rawText, "utf8") / 1024);
+  assert.ok(
+    payloadKb <= 760,
+    `pitfall 240 题去重后载荷应 <= 760KB，实际 ${payloadKb}KB`,
+  );
+  const parsedDrill = JSON.parse(rawText) as {
+    materialsById: Record<string, unknown>;
+    items: Array<{ materialId: string }>;
+  };
+  assert.equal(parsedDrill.items.length, 240);
+  assert.ok(
+    Object.keys(parsedDrill.materialsById).length < 130,
+    "材料应按 materialId 去重而非重复 240 次",
+  );
+
+  // 2. 极端输入校验：非法 choice、超长 noteText、非数组 strokesJson、负 elapsedSec 均返回 400
+  const badChoice = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "submit-question",
+        bankKey: "ziliaofenxi-600",
+        questionId: "zlx600-s10-q01",
+        choice: "Z",
+      }),
+    }),
+  );
+  assert.equal(badChoice.status, 400);
+
+  const badNote = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "save-note",
+        bankKey: "ziliaofenxi-600",
+        targetId: "zlx600-s10-q01",
+        noteText: "x".repeat(20_005),
+      }),
+    }),
+  );
+  assert.equal(badNote.status, 400);
+
+  const badStrokes = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "save-annotation",
+        bankKey: "ziliaofenxi-600",
+        targetId: "mat:zlx600-s01-m1",
+        strokesJson: '{"not":"array"}',
+      }),
+    }),
+  );
+  assert.equal(badStrokes.status, 400);
+
+  // 3. 按当前套卷裁剪下发手写笔迹：保存第 1 套与第 2 套笔迹，请求第 1 套绝不下发第 2 套笔迹
+  const saveAnn1 = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "save-annotation",
+        bankKey: "ziliaofenxi-600",
+        targetId: "mat:zlx600-s01-m1",
+        strokesJson: '[{"id":"s1","points":[]}]',
+        aspect: 1,
+      }),
+    }),
+  );
+  assert.equal(saveAnn1.status, 200);
+
+  const saveAnn2 = await qbankRoute.POST(
+    new Request(`${BASE_ORIGIN}/api/qbank`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        action: "save-annotation",
+        bankKey: "ziliaofenxi-600",
+        targetId: "mat:zlx600-s02-m1",
+        strokesJson: '[{"id":"s2","points":[]}]',
+        aspect: 1,
+      }),
+    }),
+  );
+  assert.equal(saveAnn2.status, 200);
+
+  const set1Res = await qbankRoute.GET(
+    new Request(`${BASE_ORIGIN}/api/qbank?mode=set&bankKey=ziliaofenxi-600&setNo=1`, {
+      headers: { host: "127.0.0.1:3198" },
+    }),
+  );
+  const set1Json = (await set1Res.json()) as {
+    snapshot: { annotations: Record<string, unknown> };
+  };
+  assert.ok("mat:zlx600-s01-m1" in set1Json.snapshot.annotations);
+  assert.equal(
+    "mat:zlx600-s02-m1" in set1Json.snapshot.annotations,
+    false,
+    "第 1 套页面不得下发第 2 套的手写笔迹",
+  );
+});

@@ -144,7 +144,7 @@ export function QbankAnalysisCard({
                 type="button"
                 onClick={onToggleLocatorHighlight}
                 className={cn(
-                  "tap-compact inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5 py-0.5 text-2xs font-medium transition-colors",
+                  "tap-control inline-flex min-h-8 items-center gap-1 rounded-full border px-2.5 py-0.5 text-2xs font-medium transition-colors",
                   locatorHighlighted
                     ? "border-line-strong bg-riso-butter text-riso-ink"
                     : "border-line bg-surface-2 text-ink hover:border-line-strong",

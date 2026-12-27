@@ -218,6 +218,13 @@ function useStandaloneCourseAnnotation(
   return { record, onSave, saveError, retrySave };
 }
 
+export interface CustomScratchpadStorage {
+  strokesJson?: string;
+  aspect?: number | null;
+  updatedAt?: number;
+  onSave: (strokesJson: string, aspect: number | null) => void;
+}
+
 /**
  * 题目卡片右上角「手写草稿」开关按钮（位于用时旁、收藏星标前）。
  */
@@ -226,24 +233,29 @@ export function LazyQuestionScratchpadButton({
   courseKey,
   editing,
   onToggle,
+  customStorage,
 }: {
   questionId: string;
   courseKey?: string;
   editing: boolean;
   onToggle: () => void;
+  /** 可选自定义存储（如 /qbank 统一经 /api/qbank 写入并按模考会话隔离） */
+  customStorage?: CustomScratchpadStorage;
 }) {
   const session = useOptionalLearningSession();
   const standalone = useStandaloneCourseAnnotation(
-    !session && Boolean(courseKey),
+    !customStorage && !session && Boolean(courseKey),
     courseKey,
     questionId,
   );
 
-  if (!session && !courseKey) return null;
+  if (!customStorage && !session && !courseKey) return null;
 
-  const hasSavedStrokes = session
-    ? hasStrokes(session.snapshot.annotations[questionId]?.strokesJson)
-    : hasStrokes(standalone.record?.strokesJson);
+  const hasSavedStrokes = customStorage
+    ? hasStrokes(customStorage.strokesJson)
+    : session
+      ? hasStrokes(session.snapshot.annotations[questionId]?.strokesJson)
+      : hasStrokes(standalone.record?.strokesJson);
 
   return (
     <button
@@ -290,21 +302,32 @@ export function LazyQuestionScratchpad({
   courseKey,
   editing,
   onExit,
+  customStorage,
 }: {
   questionId: string;
   courseKey?: string;
   editing: boolean;
   onExit: () => void;
+  /** 可选自定义存储（如 /qbank 统一经 /api/qbank 写入并按模考会话隔离） */
+  customStorage?: CustomScratchpadStorage;
 }) {
   const session = useOptionalLearningSession();
   const standalone = useStandaloneCourseAnnotation(
-    !session && Boolean(courseKey),
+    !customStorage && !session && Boolean(courseKey),
     courseKey,
     questionId,
   );
 
   const sessionRecord = session?.snapshot.annotations[questionId];
-  const activeRecord = session ? sessionRecord : standalone.record;
+  const activeRecord = customStorage
+    ? {
+        strokesJson: customStorage.strokesJson,
+        aspect: customStorage.aspect ?? null,
+        updatedAt: customStorage.updatedAt,
+      }
+    : session
+      ? sessionRecord
+      : standalone.record;
   const parsedAnnotation = useMemo(
     () =>
       parseStrokesJson(
@@ -317,6 +340,10 @@ export function LazyQuestionScratchpad({
 
   const handleSave = useCallback(
     (strokes: TutorialStroke[], aspect?: number) => {
+      if (customStorage) {
+        customStorage.onSave(JSON.stringify(strokes), aspect ?? null);
+        return;
+      }
       if (session) {
         session.saveAnnotation(
           questionId,
@@ -327,7 +354,7 @@ export function LazyQuestionScratchpad({
       }
       standalone.onSave(strokes, aspect);
     },
-    [questionId, session, standalone],
+    [customStorage, questionId, session, standalone],
   );
 
   const externalStorage = useMemo(
@@ -338,7 +365,7 @@ export function LazyQuestionScratchpad({
     [handleSave, parsedAnnotation],
   );
 
-  if (!session && !courseKey) return null;
+  if (!customStorage && !session && !courseKey) return null;
 
   const open = editing || hasStrokes(activeRecord?.strokesJson);
 

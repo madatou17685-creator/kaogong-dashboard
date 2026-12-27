@@ -303,6 +303,114 @@ export function getCourseLearningSnapshot(
   };
 }
 
+/**
+ * 单题点查（避免 submit-question / reveal-attempted 扫描整门课程 600 题状态与笔迹）。
+ */
+export function getQuestionLearningState(
+  db: DatabaseSync,
+  courseKey: string,
+  questionId: string,
+): LearningQuestionState | null {
+  if (!hasTable(db, "question_states")) return null;
+  const row = db
+    .prepare(
+      `SELECT * FROM question_states WHERE course_key = ? AND question_id = ?`,
+    )
+    .get(courseKey, questionId) as
+    | {
+        course_key: string;
+        question_id: string;
+        lesson_id: string | null;
+        current_choice: string | null;
+        current_correct: number | null;
+        current_at: number | null;
+        draft_choice: string | null;
+        draft_excluded_json: string | null;
+        draft_payload: string | null;
+        favorite: number;
+        error_tags_json: string | null;
+        due_at: number | null;
+        streak: number;
+        first_attempt_untraceable: number;
+        fsrs_state_json?: string | null;
+        lapses?: number;
+        leech?: number;
+      }
+    | undefined;
+  if (!row) return null;
+
+  let count = 0;
+  let firstCorrect: boolean | null = null;
+  let latestCorrect: boolean | null = null;
+  let latestAt: number | null = null;
+  if (hasTable(db, "question_attempts")) {
+    const attemptRows = db
+      .prepare(
+        `SELECT correct, at FROM question_attempts
+         WHERE course_key = ? AND question_id = ?
+         ORDER BY at ASC, id ASC`,
+      )
+      .all(courseKey, questionId) as Array<{ correct: number; at: number }>;
+    for (const a of attemptRows) {
+      if (count === 0) firstCorrect = a.correct === 1;
+      count += 1;
+      latestCorrect = a.correct === 1;
+      latestAt = a.at;
+    }
+  }
+
+  const lapses = typeof row.lapses === "number" ? row.lapses : 0;
+  const fsrsMeta = extractXingceStabilityDays({
+    fsrsStateJson: row.fsrs_state_json ?? null,
+    dueAt: row.due_at,
+    streak: row.streak,
+    lastReviewAt: latestAt ?? row.current_at ?? null,
+    lapses,
+  });
+
+  return {
+    courseKey: row.course_key,
+    questionId: row.question_id,
+    lessonId: row.lesson_id,
+    currentChoice: row.current_choice,
+    currentCorrect:
+      row.current_correct === null ? null : row.current_correct === 1,
+    currentAt: row.current_at,
+    draftChoice: row.draft_choice,
+    draftExcludedKeys: parseJsonStringArray(row.draft_excluded_json),
+    draftPayload: row.draft_payload,
+    favorite: row.favorite === 1,
+    errorTags: normalizeErrorTags(parseJsonStringArray(row.error_tags_json)),
+    dueAt: row.due_at,
+    streak: row.streak,
+    firstAttemptUntraceable: row.first_attempt_untraceable === 1,
+    lapses,
+    leech: row.leech === 1,
+    fsrsStabilityDays: fsrsMeta.stabilityDays,
+    fsrsDifficulty: fsrsMeta.difficulty,
+    fsrsState: fsrsMeta.state,
+    attemptCount: count,
+    firstAttemptCorrect:
+      row.first_attempt_untraceable === 1 ? null : firstCorrect,
+    latestAttemptCorrect: latestCorrect,
+    latestAttemptAt: latestAt,
+  };
+}
+
+export function getUserNoteText(
+  db: DatabaseSync,
+  courseKey: string,
+  targetId: string,
+): string {
+  if (!hasTable(db, "user_notes")) return "";
+  const row = db
+    .prepare(
+      `SELECT note_text FROM user_notes WHERE course_key = ? AND target_id = ?`,
+    )
+    .get(courseKey, targetId) as { note_text: string } | undefined;
+  return row?.note_text ?? "";
+}
+
 export function getAllCourseSummaries(
   db: DatabaseSync,
   nowOrOptions: number | CourseQueryFilterOptions = Date.now(),

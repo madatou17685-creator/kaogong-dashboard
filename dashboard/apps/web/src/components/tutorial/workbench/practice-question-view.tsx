@@ -700,6 +700,7 @@ export function PracticeQuestionView({
     submittingServer,
   ]);
 
+  const isQbankCourse = courseKey.startsWith("qbank:");
   const toggleErrorTag = (tag: LearningErrorTag) => {
     const adding = !errorTags.includes(tag);
     const next = adding
@@ -707,7 +708,11 @@ export function PracticeQuestionView({
       : errorTags.filter((t) => t !== tag);
     setErrorTags(question.id, next);
     setTagFeedback(
-      adding ? `已标记「${tag}」并同步至讲义夹·错因清零` : `已取消「${tag}」`,
+      adding
+        ? isQbankCourse
+          ? `已标记「${tag}」并同步至题库错题本`
+          : `已标记「${tag}」并同步至讲义夹·错因清零`
+        : `已取消「${tag}」`,
     );
   };
 
@@ -740,9 +745,13 @@ export function PracticeQuestionView({
         : "";
     if (!isCorrect) {
       if (qState?.leech) {
-        return `顽固错题（累计错 ${qState.lapses} 次）已排入明日重测队列，建议回原课重学方法${stabilitySuffix}`;
+        return isQbankCourse
+          ? `顽固错题（累计错 ${qState.lapses} 次）已排入明日重测队列，建议优先复盘薄弱题型${stabilitySuffix}`
+          : `顽固错题（累计错 ${qState.lapses} 次）已排入明日重测队列，建议回原课重学方法${stabilitySuffix}`;
       }
-      return `已记入活跃错题并按 FSRS 排入次日重测队列；当天可随时在讲义夹原地清零${stabilitySuffix}`;
+      return isQbankCourse
+        ? `已记入题库活跃错题并按 FSRS 排入次日重测队列；可随时在题库「错题本」盲测清零${stabilitySuffix}`
+        : `已记入活跃错题并按 FSRS 排入次日重测队列；当天可随时在讲义夹原地清零${stabilitySuffix}`;
     }
     if (qState?.dueAt) {
       const refAt = qState.currentAt ?? qState.dueAt;
@@ -759,7 +768,7 @@ export function PracticeQuestionView({
       return `已答对 · 下次复习：${days} 天后（FSRS 间隔排期）${stabilitySuffix}`;
     }
     return `作答已同步至学习账本${stabilitySuffix}`;
-  }, [isCorrect, qState, scheduleFeedback, submitted]);
+  }, [isCorrect, isQbankCourse, qState, scheduleFeedback, submitted]);
 
   return (
     <HintHighlightProvider>

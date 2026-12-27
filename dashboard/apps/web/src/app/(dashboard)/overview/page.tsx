@@ -241,7 +241,7 @@ async function OverviewContent() {
               : "未设置考期"}
           </span>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Link
             href={
               learningSummary.tutorial.dueReviews > 0
@@ -342,6 +342,56 @@ async function OverviewContent() {
                 : " · 点击进入资料速算与无限练习"}
             </p>
           </Link>
+
+          <div className="riso-card-sm paper-card-interactive group flex flex-col justify-between p-5">
+            <div className="flex items-center justify-between gap-2">
+              <Link
+                href="/qbank"
+                className="tap-control inline-flex items-center text-xs font-bold text-muted hover:text-ink"
+              >
+                独立题库实战
+              </Link>
+              {learningSummary.qbank.activeMockSetNo !== null ? (
+                <Link
+                  href={`/qbank/${learningSummary.qbank.bankKey}/set/${learningSummary.qbank.activeMockSetNo}?mode=mock`}
+                  className="transition-opacity hover:opacity-80"
+                >
+                  <Badge tone="warning">
+                    继续第 {String(learningSummary.qbank.activeMockSetNo).padStart(2, "0")} 套 →
+                  </Badge>
+                </Link>
+              ) : learningSummary.qbank.dueReviews > 0 ? (
+                <Link
+                  href={`/qbank/${learningSummary.qbank.bankKey}/drill?mode=review&tab=due`}
+                  className="transition-opacity hover:opacity-80"
+                >
+                  <Badge tone="warning">
+                    到期复习 {formatInt(learningSummary.qbank.dueReviews)} →
+                  </Badge>
+                </Link>
+              ) : (
+                <Badge tone="neutral">600 题库</Badge>
+              )}
+            </div>
+            <Link href="/qbank" className="block">
+              <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+                已作答 {formatInt(learningSummary.qbank.answeredQuestions)}/
+                {formatInt(learningSummary.qbank.totalQuestions)} 题
+              </p>
+              <p className="mt-1.5 font-mono text-2xs num text-subtle">
+                首答率{" "}
+                {learningSummary.qbank.firstAttemptPct !== null
+                  ? `${learningSummary.qbank.firstAttemptPct}%`
+                  : "—"}
+                {learningSummary.qbank.latestDeltaLabel
+                  ? ` · ${learningSummary.qbank.latestDeltaLabel}`
+                  : ` · 模考 ${formatInt(learningSummary.qbank.completedMockSessions)} 次`}
+                {learningSummary.qbank.wrongCount > 0
+                  ? ` · 错题 ${formatInt(learningSummary.qbank.wrongCount)}`
+                  : ""}
+              </p>
+            </Link>
+          </div>
         </div>
       </section>
 

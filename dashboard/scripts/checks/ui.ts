@@ -140,6 +140,9 @@ export const uiGroup: CheckGroup = {
           { route: "/overview", maxKb: 750 },
           { route: "/speed", maxKb: 750 },
           { route: "/trend", maxKb: 750 },
+          { route: "/qbank", maxKb: 750 },
+          { route: "/qbank/[bankKey]/set/[setNo]", maxKb: 750 },
+          { route: "/qbank/[bankKey]/drill", maxKb: 750 },
         ];
         const rows = budgets.map(({ route, maxKb }) => {
           const row = stats.find((item) => item.route === route);

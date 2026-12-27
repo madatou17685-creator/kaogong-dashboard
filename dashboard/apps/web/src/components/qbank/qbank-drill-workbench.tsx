@@ -28,12 +28,18 @@ import { useAppShell } from "@/components/app-shell-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { QbankAnalysisCard } from "@/components/qbank/qbank-analysis-card";
 import {
+  QbankApiError,
+  emptyQbankQuestionState,
+  postQbank,
+} from "@/components/qbank/qbank-client-api";
+import {
   QbankMaterialBlocks,
   analyzeMaterialLocatorMatches,
 } from "@/components/qbank/qbank-material-panel";
 import {
   LazyQuestionScratchpad,
   LazyQuestionScratchpadButton,
+  type CustomScratchpadStorage,
 } from "@/components/tutorial/workbench/lazy-scratchpad";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
 import { LearningSessionProvider } from "@/components/tutorial/workbench/use-learning-session";
@@ -44,75 +50,6 @@ import { cn } from "@/lib/cn";
 type QueueStatusFilter = "all" | "unanswered" | "wrong";
 const JUMP_PAGE_SIZE = 30;
 
-function emptyState(
-  courseKey: string,
-  questionId: string,
-  lessonId: string,
-): LearningQuestionState {
-  return {
-    courseKey,
-    questionId,
-    lessonId,
-    currentChoice: null,
-    currentCorrect: null,
-    currentAt: null,
-    draftChoice: null,
-    draftExcludedKeys: [],
-    draftPayload: null,
-    favorite: false,
-    errorTags: [],
-    dueAt: null,
-    streak: 0,
-    firstAttemptUntraceable: false,
-    lapses: 0,
-    leech: false,
-    fsrsStabilityDays: null,
-    fsrsDifficulty: null,
-    fsrsState: null,
-    attemptCount: 0,
-    firstAttemptCorrect: null,
-    latestAttemptCorrect: null,
-    latestAttemptAt: null,
-  };
-}
-
-class QbankDrillApiError extends Error {
-  status: number;
-  code?: string;
-  setNo?: number;
-
-  constructor(
-    message: string,
-    meta: { status: number; code?: string; setNo?: number },
-  ) {
-    super(message);
-    this.name = "QbankDrillApiError";
-    this.status = meta.status;
-    this.code = meta.code;
-    this.setNo = meta.setNo;
-  }
-}
-
-async function postQbank(payload: Record<string, unknown>) {
-  const res = await fetch("/api/qbank", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!res.ok) {
-    throw new QbankDrillApiError(
-      typeof data.error === "string" ? data.error : `请求失败 (${res.status})`,
-      {
-        status: res.status,
-        code: typeof data.code === "string" ? data.code : undefined,
-        setNo: typeof data.setNo === "number" ? data.setNo : undefined,
-      },
-    );
-  }
-  return data;
-}
-
 export function QbankDrillWorkbench({
   initialData,
   initialCursor = 0,
@@ -121,8 +58,16 @@ export function QbankDrillWorkbench({
   initialCursor?: number;
 }) {
   const { openMobileNav } = useAppShell();
-  const { definition, courseKey, mode, category, reviewTab, items, counts } =
-    initialData;
+  const {
+    definition,
+    courseKey,
+    mode,
+    category,
+    reviewTab,
+    materialsById,
+    items,
+    counts,
+  } = initialData;
   const bankKey = definition.bankKey;
 
   const [snapshot, setSnapshot] = useState<CourseLearningSnapshot>(
@@ -233,7 +178,7 @@ export function QbankDrillWorkbench({
           }));
         }
       } catch (error) {
-        if (error instanceof QbankDrillApiError && error.status === 409) {
+        if (error instanceof QbankApiError && error.status === 409) {
           setErrorState({ message: error.message, mockSetNo: error.setNo });
         } else {
           setErrorState({
@@ -245,6 +190,33 @@ export function QbankDrillWorkbench({
       }
     },
     [bankKey],
+  );
+
+  const saveQbankAnnotation = useCallback(
+    (targetId: string, strokesJson: string, aspect: number | null) => {
+      const updatedAt = Date.now();
+      setSnapshot((prev) => ({
+        ...prev,
+        annotations: {
+          ...prev.annotations,
+          [targetId]: {
+            courseKey,
+            targetId,
+            strokesJson,
+            aspect,
+            updatedAt,
+          },
+        },
+      }));
+      void postQbank({
+        action: "save-annotation",
+        bankKey,
+        targetId,
+        strokesJson,
+        aspect,
+      }).catch(() => undefined);
+    },
+    [bankKey, courseKey],
   );
 
   const handleToggleHistoryPeek = useCallback(
@@ -269,7 +241,7 @@ export function QbankDrillWorkbench({
           unknown
         >;
         if (!res.ok) {
-          throw new QbankDrillApiError(
+          throw new QbankApiError(
             typeof data.error === "string"
               ? data.error
               : `查看历史解析失败 (${res.status})`,
@@ -289,7 +261,7 @@ export function QbankDrillWorkbench({
           },
         }));
       } catch (error) {
-        if (error instanceof QbankDrillApiError && error.status === 409) {
+        if (error instanceof QbankApiError && error.status === 409) {
           setErrorState({ message: error.message, mockSetNo: error.setNo });
         } else {
           setErrorState({
@@ -487,7 +459,7 @@ export function QbankDrillWorkbench({
                         setJumpPage(0);
                       }}
                       className={cn(
-                        "tap-compact rounded-full border px-2.5 py-1 text-2xs font-medium transition-colors",
+                        "tap-control rounded-full border px-2.5 py-1 text-2xs font-medium transition-colors",
                         statusFilter === opt.key
                           ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                           : "border-line bg-surface text-muted hover:text-ink",
@@ -553,7 +525,7 @@ export function QbankDrillWorkbench({
                     />
                     <button
                       type="submit"
-                      className="tap-compact rounded-control border border-line-sheet bg-surface px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
+                      className="tap-control rounded-control border border-line-sheet bg-surface px-2.5 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
                     >
                       跳转
                     </button>
@@ -564,7 +536,7 @@ export function QbankDrillWorkbench({
                     aria-expanded={jumpOpen}
                     onClick={() => setJumpOpen((v) => !v)}
                     className={cn(
-                      "tap-compact inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-2xs font-medium",
+                      "tap-control inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-2xs font-medium",
                       jumpOpen
                         ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                         : "border-line bg-surface text-ink hover:bg-surface-2",
@@ -728,6 +700,8 @@ export function QbankDrillWorkbench({
           </div>
         ) : (
           (() => {
+            const currentMaterial = materialsById[current.materialId];
+            if (!currentMaterial) return null;
             const submittedRev = revealedMap[current.question.id];
             const peeked = !submittedRev
               ? historyPeekMap[current.question.id]
@@ -760,9 +734,21 @@ export function QbankDrillWorkbench({
               : (peeked?.noteText ??
                 snapshot.notes[current.question.id]?.noteText ??
                 "");
-            const hasTableInMaterial = current.material.blocks.some(
+            const hasTableInMaterial = currentMaterial.blocks.some(
               (b) => b.type === "table",
             );
+            // 盲测重做态下隐藏历史笔迹防剧透，仅用独立临时草稿键；非盲测态统一读写 mat:<materialId>
+            const inkTargetId = isBlindReviewState
+              ? `mat:${currentMaterial.id}:drill:${current.question.id}`
+              : `mat:${currentMaterial.id}`;
+            const savedInk = snapshot.annotations[inkTargetId];
+            const scratchpadStorage: CustomScratchpadStorage = {
+              strokesJson: savedInk?.strokesJson,
+              aspect: savedInk?.aspect ?? null,
+              updatedAt: savedInk?.updatedAt,
+              onSave: (strokesJson, aspect) =>
+                saveQbankAnnotation(inkTargetId, strokesJson, aspect),
+            };
             const adapter = {
               questionState: effectiveState,
               submitAnswer: () => undefined,
@@ -812,7 +798,7 @@ export function QbankDrillWorkbench({
                 setSnapshot((prev) => {
                   const st =
                     prev.questions[qId] ??
-                    emptyState(courseKey, qId, lessonId);
+                    emptyQbankQuestionState(courseKey, qId, lessonId);
                   return {
                     ...prev,
                     questions: { ...prev.questions, [qId]: { ...st, errorTags: tags } },
@@ -829,7 +815,7 @@ export function QbankDrillWorkbench({
                 setSnapshot((prev) => {
                   const st =
                     prev.questions[qId] ??
-                    emptyState(courseKey, qId, lId ?? lessonId);
+                    emptyQbankQuestionState(courseKey, qId, lId ?? lessonId);
                   return {
                     ...prev,
                     questions: {
@@ -880,14 +866,15 @@ export function QbankDrillWorkbench({
                 >
                   <section className="riso-sheet relative space-y-3 p-4">
                     <LazyQuestionScratchpad
-                      questionId={`mat:${current.material.id}`}
+                      questionId={inkTargetId}
                       courseKey={courseKey}
                       editing={scratchpadOpen}
                       onExit={() => setScratchpadOpen(false)}
+                      customStorage={scratchpadStorage}
                     />
                     <div className="sticky top-[56px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5 lg:static lg:mx-0 lg:mt-0 lg:bg-transparent lg:px-0 lg:py-0 lg:pb-2.5">
                       <span className="text-xs font-bold text-ink">
-                        {current.setTitle} · {current.material.title}
+                        {current.setTitle} · {currentMaterial.title}
                       </span>
                       <div className="flex items-center gap-1.5">
                         {hasTableInMaterial ? (
@@ -911,16 +898,17 @@ export function QbankDrillWorkbench({
                           </button>
                         ) : null}
                         <LazyQuestionScratchpadButton
-                          questionId={`mat:${current.material.id}`}
+                          questionId={inkTargetId}
                           courseKey={courseKey}
                           editing={scratchpadOpen}
                           onToggle={() => setScratchpadOpen((v) => !v)}
+                          customStorage={scratchpadStorage}
                         />
                         <button
                           type="button"
                           aria-expanded={mobileMaterialOpen}
                           onClick={() => setMobileMaterialOpen((v) => !v)}
-                          className="tap-compact inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-ink lg:hidden"
+                          className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-ink lg:hidden"
                         >
                           {mobileMaterialOpen ? (
                             <>
@@ -939,7 +927,7 @@ export function QbankDrillWorkbench({
                     <div className={cn(!mobileMaterialOpen && "hidden lg:block")}>
                       <QbankMaterialBlocks
                         bankKey={bankKey}
-                        blocks={current.material.blocks}
+                        blocks={currentMaterial.blocks}
                         locators={rev?.materialLocators}
                         highlightEnabled={Boolean(
                           rev && locatorHighlights[current.question.id],
@@ -1017,7 +1005,7 @@ export function QbankDrillWorkbench({
                           )}
                           locatorMatchKind={
                             analyzeMaterialLocatorMatches(
-                              current.material.blocks,
+                              currentMaterial.blocks,
                               rev.materialLocators,
                             ).kind
                           }

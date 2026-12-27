@@ -6,6 +6,7 @@ import {
   getCourseLearningSnapshot,
   getCourseSpeedBudgetSec,
   getQbankSessionById,
+  getQuestionLearningState,
   loadActiveBlueprint,
   recordQuestionAttempt,
   redoQuestions,
@@ -52,6 +53,10 @@ const SESSION_MODES = new Set<QbankSessionMode>([
   "review",
 ]);
 const ERROR_TAG_SET = new Set<string>(LEARNING_ERROR_TAGS);
+const VALID_CHOICES = new Set<string>(["A", "B", "C", "D", "__GIVE_UP__"]);
+const MAX_RECORD_KEYS = 200;
+const MAX_NOTE_CHARS = 20_000;
+const MAX_STROKES_JSON_CHARS = 512_000;
 
 function readActiveExamContextSafe(): {
   examDate: string | null;
@@ -77,9 +82,12 @@ function badRequest(error: string, status = 400): Response {
 function sanitizeStringRecord(raw: unknown): Record<string, string> | undefined {
   if (!isRecord(raw)) return undefined;
   const out: Record<string, string> = {};
+  let count = 0;
   for (const [k, v] of Object.entries(raw)) {
+    if (count >= MAX_RECORD_KEYS) break;
     if (typeof v === "string" && k.length > 0 && k.length <= 120) {
       out[k] = v.slice(0, 32);
+      count += 1;
     }
   }
   return out;
@@ -90,9 +98,12 @@ function sanitizeStringArrayRecord(
 ): Record<string, string[]> | undefined {
   if (!isRecord(raw)) return undefined;
   const out: Record<string, string[]> = {};
+  let count = 0;
   for (const [k, v] of Object.entries(raw)) {
+    if (count >= MAX_RECORD_KEYS) break;
     if (Array.isArray(v) && k.length > 0 && k.length <= 120) {
       out[k] = asStringArray(v).slice(0, 8);
+      count += 1;
     }
   }
   return out;
@@ -101,9 +112,12 @@ function sanitizeStringArrayRecord(
 function sanitizeNumberRecord(raw: unknown): Record<string, number> | undefined {
   if (!isRecord(raw)) return undefined;
   const out: Record<string, number> = {};
+  let count = 0;
   for (const [k, v] of Object.entries(raw)) {
+    if (count >= MAX_RECORD_KEYS) break;
     if (typeof v === "number" && Number.isFinite(v) && v >= 0 && k.length <= 120) {
       out[k] = Math.round(v);
+      count += 1;
     }
   }
   return out;
@@ -219,12 +233,12 @@ export function handleQbankAction(
         sanitizeNumberRecord(body.materialDurationsSec) ?? {};
       const questionDurationsMs =
         sanitizeNumberRecord(body.questionDurationsMs) ?? {};
-      const elapsedSec =
-        typeof body.elapsedSec === "number" &&
-        Number.isFinite(body.elapsedSec) &&
-        body.elapsedSec >= 0
-          ? Math.round(body.elapsedSec)
-          : 0;
+      const parsedElapsed = parseOptionalNonNegativeFinite(
+        body.elapsedSec,
+        "elapsedSec",
+      );
+      if (!parsedElapsed.ok) return badRequest(parsedElapsed.error);
+      const elapsedSec = Math.round(parsedElapsed.value ?? 0);
 
       // 严格服务端判分：完全不信任客户端传来的 correct
       const gradedQuestions: Array<{
@@ -294,6 +308,9 @@ export function handleQbankAction(
       if (!bankKey || !getQbankDefinition(bankKey) || !questionId || !choice) {
         return badRequest("submit-question 缺少必要参数");
       }
+      if (!VALID_CHOICES.has(choice)) {
+        return badRequest("无效的选项 choice（仅允许 A/B/C/D 或 __GIVE_UP__）");
+      }
       const found = findQbankQuestion(bankKey, questionId);
       if (!found) {
         return badRequest("题目不存在", 404);
@@ -341,7 +358,7 @@ export function handleQbankAction(
         return {
           blocked: false as const,
           schedule: sched,
-          snapshot: getCourseLearningSnapshot(db, courseKey),
+          questionState: getQuestionLearningState(db, courseKey, questionId),
         };
       });
 
@@ -365,7 +382,7 @@ export function handleQbankAction(
           correct,
           schedule: writeOutcome.schedule,
           revealed: extractRevealedQuestion(found.question, found.material),
-          questionState: writeOutcome.snapshot.questions[questionId] ?? null,
+          questionState: writeOutcome.questionState,
         },
         { headers: NO_STORE },
       );
@@ -456,6 +473,9 @@ export function handleQbankAction(
         return badRequest("缺少 bankKey 或 targetId");
       }
       const noteText = typeof body.noteText === "string" ? body.noteText : "";
+      if (noteText.length > MAX_NOTE_CHARS) {
+        return badRequest(`笔记长度不能超过 ${MAX_NOTE_CHARS} 字`);
+      }
       const courseKey = qbankCourseKey(bankKey);
       withLearningWriter((db) =>
         saveUserNote(db, {
@@ -476,6 +496,17 @@ export function handleQbankAction(
       }
       const strokesJson =
         typeof body.strokesJson === "string" ? body.strokesJson : "[]";
+      if (strokesJson.length > MAX_STROKES_JSON_CHARS) {
+        return badRequest("手写草稿数据过大");
+      }
+      try {
+        const parsed: unknown = JSON.parse(strokesJson);
+        if (!Array.isArray(parsed)) {
+          return badRequest("strokesJson 必须为合法的 JSON 数组");
+        }
+      } catch {
+        return badRequest("strokesJson 不是合法的 JSON");
+      }
       const aspect =
         typeof body.aspect === "number" && Number.isFinite(body.aspect)
           ? body.aspect

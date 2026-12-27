@@ -5,10 +5,16 @@ import {
   getAllCourseSummaries,
   getCourseLearningSnapshot,
   getDueReviewQueue,
+  getQbankBankStats,
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   listShenlunErrorArchive,
 } from "@kg/db";
+import {
+  formatPeanutDelta,
+  loadQbankManifest,
+  padSetNo,
+} from "@kg/qbank";
 import {
   SHENLUN_ARSENAL_CARDS,
   isShenlunArsenalCardSrsEligible,
@@ -60,6 +66,20 @@ export interface OverviewLearningSummary {
     last7dCorrect: number;
     lastRunAt: number | null;
   };
+  qbank: {
+    bankKey: string;
+    title: string;
+    totalQuestions: number;
+    answeredQuestions: number;
+    firstAttemptPct: number | null;
+    dueReviews: number;
+    wrongCount: number;
+    completedMockSessions: number;
+    latestDeltaLabel: string | null;
+    latestDeltaTone: "positive" | "negative" | "neutral" | null;
+    activeMockSetNo: number | null;
+    nextSetNo: number;
+  };
 }
 
 const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
@@ -95,6 +115,20 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     last7dQuestions: 0,
     last7dCorrect: 0,
     lastRunAt: null,
+  },
+  qbank: {
+    bankKey: "ziliaofenxi-600",
+    title: "资料分析 600 题",
+    totalQuestions: 600,
+    answeredQuestions: 0,
+    firstAttemptPct: null,
+    dueReviews: 0,
+    wrongCount: 0,
+    completedMockSessions: 0,
+    latestDeltaLabel: null,
+    latestDeltaTone: null,
+    activeMockSetNo: null,
+    nextSetNo: 1,
   },
 };
 
@@ -370,13 +404,75 @@ export function readOverviewLearningSummary(
 
     const suansuan = readSuansuanSummarySafe(db, nowMs);
 
+    const bankKey = "ziliaofenxi-600";
+    const qbManifest = loadQbankManifest(bankKey);
+    const qbStats = getQbankBankStats(db, bankKey, nowMs);
+    const qbFirstAttemptPct =
+      qbStats.firstAttemptSamples > 0
+        ? Math.round(
+            (qbStats.firstAttemptCorrect / qbStats.firstAttemptSamples) * 100,
+          )
+        : null;
+    let activeMockSetNo: number | null = null;
+    let nextSetNo = 1;
+    let latestMockAt = -1;
+    let latestDeltaLabel: string | null = null;
+    let latestDeltaTone: "positive" | "negative" | "neutral" | null = null;
+
+    if (qbManifest) {
+      const readySets = qbManifest.sets.filter((s) => s.status === "ready");
+      for (const s of readySets) {
+        const st = qbStats.bySet[s.setNo];
+        if (st?.activeMockSession && activeMockSetNo === null) {
+          activeMockSetNo = s.setNo;
+        }
+        if (
+          st &&
+          st.latestMockCorrect !== null &&
+          st.latestMockAt !== null &&
+          st.latestMockAt > latestMockAt &&
+          s.benchmark
+        ) {
+          latestMockAt = st.latestMockAt;
+          const d = formatPeanutDelta(
+            st.latestMockCorrect,
+            s.benchmark.peanutAvgCorrect,
+          );
+          latestDeltaLabel = `第 ${padSetNo(s.setNo)} 套 ${d.label}`;
+          latestDeltaTone = d.tone;
+        }
+      }
+      const unfinished = readySets.find((s) => {
+        const st = qbStats.bySet[s.setNo];
+        return !st || st.answeredQuestions < s.questionCount;
+      });
+      nextSetNo = activeMockSetNo ?? unfinished?.setNo ?? 1;
+    }
+
+    const qbank: OverviewLearningSummary["qbank"] = {
+      bankKey,
+      title: qbManifest?.title ?? "资料分析 600 题",
+      totalQuestions: qbManifest?.readyQuestionCount ?? 600,
+      answeredQuestions: qbStats.totalAnswered,
+      firstAttemptPct: qbFirstAttemptPct,
+      dueReviews: qbStats.dueReviews,
+      wrongCount: qbStats.wrongCount,
+      completedMockSessions: qbStats.completedMockSessions,
+      latestDeltaLabel,
+      latestDeltaTone,
+      activeMockSetNo,
+      nextSetNo,
+    };
+
     const hasData =
       startedLessons > 0 ||
       answeredQuestions > 0 ||
       dueQueue.length > 0 ||
       shenlunTotalAttempts > 0 ||
       shenlunMasteredLessons > 0 ||
-      suansuan.totalRuns > 0;
+      suansuan.totalRuns > 0 ||
+      qbank.answeredQuestions > 0 ||
+      qbank.completedMockSessions > 0;
 
     return {
       hasData,
@@ -406,6 +502,7 @@ export function readOverviewLearningSummary(
         },
       },
       suansuan,
+      qbank,
     };
   }, EMPTY_LEARNING_SUMMARY);
 }
