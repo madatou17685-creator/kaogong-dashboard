@@ -241,12 +241,220 @@ export function suansuanStepDemo(question: SuansuanQuestion): string {
       return `实操第一步：直除首位或交叉相乘——左 ≈ ${leftPct}%，右 ≈ ${rightPct}%，故填「${question.answer}」。`;
     }
     case "assume": {
-      const r = question.ratePct / 100;
+      const rPct = question.ratePct;
+      const rAbs = Math.abs(rPct);
+      // 1. 负增长且 |R| <= 10% → 首选化除为乘（负加 r' = r + r²）
+      if (rPct < 0 && rAbs <= 10) {
+        const rSq = Number(((rAbs * rAbs) / 100).toFixed(2));
+        const rPrime = Number((rAbs + rSq).toFixed(2));
+        const xAbs = Math.round((question.current * rPrime) / 100);
+        const aEst = question.current + xAbs;
+        return `实操第一步（化除为乘 · 负加）：|R|=${rAbs}% ≤ 10%，r²≈${rSq}% → 修正率 r′=${rAbs}%+${rSq}%=${rPrime}%；|X|≈${question.current}×${rPrime}%≈${xAbs}，A≈${question.current}+${xAbs}=${aEst}（精算 A≈${question.answerA}、X≈${question.answerX}）。`;
+      }
+      // 2. |R| 贴近常见 1/n（n=3..15，误差 ≤ 0.35pp）→ 415 份数法
+      //    （避开把 6% 等常见假设分配教学例误归为 1/16）
+      let bestN = 0;
+      let bestGap = Infinity;
+      for (let n = 3; n <= 15; n += 1) {
+        const gap = Math.abs(rAbs - 100 / n);
+        if (gap < bestGap) {
+          bestGap = gap;
+          bestN = n;
+        }
+      }
+      if (bestN >= 3 && bestGap <= 0.35) {
+        const isNeg = rPct < 0;
+        const denomParts = isNeg ? bestN - 1 : bestN + 1;
+        const onePart = Math.round(question.current / denomParts);
+        return `实操第一步（415 份数法）：${rPct}% ≈ ${isNeg ? "-" : "+"}1/${bestN}，A:X:B=${bestN}:${isNeg ? "-1" : "+1"}:${denomParts}；1 份=${question.current}÷${denomParts}≈${onePart}，得 X≈${isNeg ? -onePart : onePart}、A≈${question.answerA}（精算 X≈${question.answerX}）。`;
+      }
+      // 3. 其余（一般正增长或远离 1/n）→ 假设分配抓大放小
+      const r = rPct / 100;
       const step = question.exactA >= 500 ? 100 : question.exactA >= 100 ? 50 : 10;
       const a1 = Math.max(step, Math.round(question.exactA / step) * step);
       const x1 = Math.round(a1 * r);
       const rem = question.current - a1 - x1;
-      return `实操第一步（假设分配）：先抓整 A₁=${a1}，X₁=${a1}×${question.ratePct}%≈${x1}；剩余 B₂=${question.current}−(${a1}${x1 >= 0 ? `+${x1}` : x1})=${rem} 再二次分配，得 A≈${question.answerA}、X≈${question.answerX}。`;
+      return `实操第一步（假设分配）：先抓整 A₁=${a1}，X₁=${a1}×${rPct}%≈${x1}；剩余 B₂=${question.current}−(${a1}${x1 >= 0 ? `+${x1}` : x1})=${rem} 再二次分配，得 A≈${question.answerA}、X≈${question.answerX}。`;
     }
   }
 }
+
+export interface InfiniteMethodCard {
+  kind:
+    | "div_to_mul"
+    | "method_415"
+    | "frac_convert"
+    | "trunc_div"
+    | "interval_growth"
+    | "mixed_growth"
+    | "two_period_share"
+    | "avg_growth";
+  title: string;
+  whenToUse: string;
+  steps: readonly string[];
+  example: {
+    prompt: string;
+    answer: string;
+    note: string;
+  };
+  tutorialHref: string;
+  drillHref: string;
+  source: string;
+}
+
+export const INFINITE_METHOD_SOURCE =
+  "花生十三 26下/27新版资料分析理论讲义与复盘笔记（个人学习整理）";
+
+/** 资料分析高频速算速查卡（独立导出，严禁混入 SUANSUAN_METHOD_CARDS 以守住 SS-12 = 6） */
+export const INFINITE_DRILL_METHOD_CARDS: readonly InfiniteMethodCard[] = [
+  {
+    kind: "div_to_mul",
+    title: "化除为乘（r′ = r ± r²）",
+    whenToUse: "求基期 A 或变化量 X，且 |R| ≤ 10%（负增长 [-10%, 0%] 第一首选）。",
+    steps: [
+      "r 一律取增长率绝对值，先 1 秒口算 r²（移两位小数）。",
+      "口诀「负加正减」：负增长 r′ = r + r²，正增长 r′ = r − r²。",
+      "算 |X| ≈ B × r′，再由 A = B ± |X|（负加正减）同时出基期与增量。",
+      "|R| > 10% 时三阶误差放大，立即切 415 或假设分配。",
+    ],
+    example: {
+      prompt: "B=1000，R=−5%",
+      answer: "|X|≈52.5，A≈1052.5（精确 52.6 / 1052.6）",
+      note: "示例：r²=0.25%，负加得 r′=5.25%；1000×5.25%=52.5。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c2-p4",
+    drillHref: "/suansuan/infinite?kind=div_to_mul&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "method_415",
+    title: "415 份数法",
+    whenToUse: "增长率 R 贴近常见百化分 ±1/n（如 ±25%、±20%、±16.7%、±14.3%）。",
+    steps: [
+      "一眼把 R 识别为 ±1/n（允许 ±0.3pp 微小扰动）。",
+      "正增长设 A:X:B = n : +1 : (n+1)；负增长设 A:X:B = n : −1 : (n−1)。",
+      "做一次极简除法得 1 份 = B ÷ (n±1) ≈ |X|。",
+      "再用 A = B − X 得出基期；若 R 略大于 1/n，真实 |X| 略偏大。",
+    ],
+    example: {
+      prompt: "B=4800，R=+20%",
+      answer: "X=800，A=4000",
+      note: "示例：20%=1/5，A:X:B=5:1:6；1 份=4800÷6=800。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c2-p4",
+    drillHref: "/suansuan/infinite?kind=method_415&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "frac_convert",
+    title: "百化分 / 小分互换",
+    whenToUse: "乘法求增量或除法转换时，把百分数化为 1/n 秒变简单除法。",
+    steps: [
+      "熟背 1/2~1/20 主表（1/6=16.7%、1/7=14.3%、1/8=12.5%、1/11=9.1%、1/13=7.7%）。",
+      "牢记高频非单位分数：3/8=37.5%、5/8=62.5%、2/7=28.6%、3/7=42.9%、2/9=22.2%。",
+      "遇到 B×14.3% 直接转化为 B÷7，省去两位乘法。",
+      "记口诀「8、12、13 互换，14、7、16 对称」加速检索。",
+    ],
+    example: {
+      prompt: "4830 × 14.3%",
+      answer: "≈690",
+      note: "示例：14.3%≈1/7，4830÷7=690。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c2-p2",
+    drillHref: "/suansuan/infinite?kind=frac_convert&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "trunc_div",
+    title: "截位直除",
+    whenToUse: "求一般基期 A/(1+r) 或一般比重 A/B，无特殊分数且 |R|>10% 时。",
+    steps: [
+      "先看选项间距：差距大留两位，差距小留三位。",
+      "分子不动或同比例截位，分母四舍五入截到 2~3 位。",
+      "从首位试商，每算一位回头看选项，能唯一排除即停笔。",
+      "注意量级与小数点位置，避免错位。",
+    ],
+    example: {
+      prompt: "48320 ÷ (1+24.6%)",
+      answer: "≈38,780",
+      note: "示例：截三位算 483 ÷ 1.25 ≈ 386.4，锁定 38,800 附近。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c2-p3",
+    drillHref: "/suansuan/infinite?kind=trunc_div&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "interval_growth",
+    title: "间隔增长率",
+    whenToUse: "已知连续两期增速 r₁、r₂，求跨期总增速 R。",
+    steps: [
+      "套公式 R = r₁ + r₂ + r₁×r₂。",
+      "先口算和 r₁+r₂，再算交叉项 r₁×r₂（注意百分号平方后缩小 100 倍）。",
+      "同正同负时交叉项为正；一正一负时交叉项为负。",
+      "若 |r₁|,|r₂| 均 ≤ 5%，交叉项 ≤ 0.25% 可快速估或忽略。",
+    ],
+    example: {
+      prompt: "r₁=+12%，r₂=+10%",
+      answer: "+23.2%",
+      note: "示例：12%+10%+1.2%=23.2%。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c3-p4",
+    drillHref: "/suansuan/infinite?kind=interval_growth&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "mixed_growth",
+    title: "混合增长率（线段法）",
+    whenToUse: "已知部分 A、B 及其增速 rA、rB，求整体 A+B 的混合增速。",
+    steps: [
+      "口诀「居于之间，偏向基期大的一方」。",
+      "先算算术中点 (rA+rB)/2，立刻排除一半选项。",
+      "按线段长度与基期量成反比精算（现期口径差不大时可近似替代）。",
+      "题干明确给现期量且增速差大时，略微向基期更大一侧修正。",
+    ],
+    example: {
+      prompt: "基期 A=200(+10%)，B=400(+22%)",
+      answer: "+18.0%",
+      note: "示例：基期比 1:2，距 rB 为 1 份，22%−(22−10)/3=18%。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c5-p1",
+    drillHref: "/suansuan/infinite?kind=mixed_growth&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "two_period_share",
+    title: "两期比重差",
+    whenToUse: "已知部分 A/增速 a、整体 B/增速 b，求现期比重 − 基期比重（百分点）。",
+    steps: [
+      "先判升降：a > b 上升，a < b 下降。",
+      "绝对值一定小于 |a − b|，先秒杀过大选项。",
+      "精算公式 (A/B) × (a−b) / (1+a)，注意结果单位是「百分点」。",
+    ],
+    example: {
+      prompt: "A=300(+15%)，B=1000(+5%)",
+      answer: "+2.61 个百分点",
+      note: "示例：0.3×10/1.15≈2.61pp。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c4-p4",
+    drillHref: "/suansuan/infinite?kind=two_period_share&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+  {
+    kind: "avg_growth",
+    title: "平均数增长率",
+    whenToUse: "已知分子增速 a、分母增速 b，求平均数的同比增速（%）。",
+    steps: [
+      "先判方向：a > b 上升，a < b 下降。",
+      "套公式 R = (a − b) / (1 + b)（分母是 1+b，与两期比重差 1+a 区分！）。",
+      "与两期比重差相比，少了前面 (A/B) 系数，结果单位是「%」。",
+    ],
+    example: {
+      prompt: "分子增速 a=+18%，分母增速 b=+8%",
+      answer: "+9.26%",
+      note: "示例：(18−8)÷1.08≈9.26%。",
+    },
+    tutorialHref: "/tutorials/ziliaofenxi/zlx-c3-p5",
+    drillHref: "/suansuan/infinite?kind=avg_growth&count=10",
+    source: INFINITE_METHOD_SOURCE,
+  },
+];

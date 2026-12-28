@@ -682,6 +682,7 @@ const LESSON_C2_P2: ZlxLessonPlan = {
         "站内每日提速联动 · 乘法与百化分直达",
         "百化分（1/2~1/20）和乘法拆分（50%±、100%±、1% 包子法）是资料分析一半以上题目的底层算力，点击直接开始专项速刷：",
         [
+          { label: "百化分速背与口算（10 题）", href: "/suansuan/infinite?kind=frac_convert&count=10" },
           { label: "去练乘法拆分专项（10 题）", type: "multiply", count: 10 },
           { label: "计时冲刺 20 题乘法", type: "multiply", practiceMode: "timed", count: 20 },
         ],
@@ -1472,6 +1473,7 @@ const LESSON_C2_P3: ZlxLessonPlan = {
         "站内每日提速联动 · 除法拆分与截位直除直达",
         "把两位/三位截位直除、拆分买包子与等比放缩练成肌肉记忆，点击下方按钮立即进入速算训练营除法专项：",
         [
+          { label: "截位直除无限练（10 题）", href: "/suansuan/infinite?kind=trunc_div&count=10" },
           { label: "去练除法拆分直除（10 题）", type: "divide", count: 10 },
           { label: "计时冲刺 20 题除法", type: "divide", practiceMode: "timed", count: 20 },
         ],
@@ -2032,11 +2034,13 @@ const LESSON_C2_P4: ZlxLessonPlan = {
 
       suansuanCtaBlock(
         "c2-p4-suansuan",
-        "站内每日提速联动 · 假设分配 / 415 专项直达",
-        "假设分配是花生体系的灵魂功法：每天 15~20 题坚持 7 天，心算速度反超直除两倍！点击直接开练：",
+        "站内每日提速联动 · 化除为乘 · 415 · 假设分配专项直达",
+        "把三套除法转换武器练成条件反射：负 10% 内秒切化除为乘（r′=r+r²），贴近 ±1/n 秒切 415，一般正增长用假设分配。点击直接开练：",
         [
-          { label: "去练假设分配 / 415（10 题）", type: "assume", count: 10 },
-          { label: "计时冲刺 20 题假设分配", type: "assume", practiceMode: "timed", count: 20 },
+          { label: "化除为乘专项（10 题）", href: "/suansuan/infinite?kind=div_to_mul&count=10" },
+          { label: "415 份数法专项（10 题）", href: "/suansuan/infinite?kind=method_415&count=10" },
+          { label: "三招选招 + 计算综合（10 题）", href: "/suansuan/infinite?kind=div_convert_route&count=10" },
+          { label: "四海假设分配 / 415 计时（20 题）", type: "assume", practiceMode: "timed", count: 20 },
         ],
       ),
 

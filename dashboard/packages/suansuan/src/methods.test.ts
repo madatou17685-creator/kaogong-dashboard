@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  INFINITE_DRILL_METHOD_CARDS,
   SUANSUAN_METHOD_CARDS,
   SUANSUAN_METHOD_TIPS,
   SUANSUAN_SECTION_LABELS,
   SUANSUAN_TYPE_LABELS,
   suansuanHintForType,
   suansuanMethodCard,
+  suansuanStepDemo,
 } from "./methods.ts";
 import { SUANSUAN_TYPES } from "./bank-index.ts";
 
@@ -47,4 +49,60 @@ test("题型/分节中文标签", () => {
   assert.equal(SUANSUAN_TYPE_LABELS.assume, "假设分配/415");
   assert.equal(SUANSUAN_SECTION_LABELS.basic, "练习一 基础运算");
   assert.equal(SUANSUAN_SECTION_LABELS.assume, "练习三 假设分配/415");
+});
+
+test("扩展高频速算方法卡 8 类齐全且不污染 SS-12 的 6 张基础卡", () => {
+  assert.equal(SUANSUAN_METHOD_CARDS.length, 6);
+  assert.equal(INFINITE_DRILL_METHOD_CARDS.length, 8);
+  for (const card of INFINITE_DRILL_METHOD_CARDS) {
+    assert.ok(card.steps.length >= 3 && card.steps.length <= 5, card.kind);
+    assert.ok(card.drillHref.startsWith("/suansuan/infinite?kind="), card.kind);
+    assert.ok(card.tutorialHref.startsWith("/tutorials/ziliaofenxi/"), card.kind);
+    assert.match(card.example.note, /示例/, card.kind);
+  }
+});
+
+test("suansuanStepDemo 对 assume 题按 |R| 智能分流（化除为乘 / 415 / 假设分配）", () => {
+  const base = {
+    cohort: 61 as const,
+    assignment: 1,
+    section: "assume" as const,
+    type: "assume" as const,
+    index: 1,
+    source: { workbookPdfPage: 3, workbookPrintedPage: 2, answerPdfPage: 1 },
+    keyStatus: "matched" as const,
+    answerSource: "key" as const,
+  };
+  const negDemo = suansuanStepDemo({
+    ...base,
+    id: "ss-61-01-assume-01",
+    current: 1000,
+    ratePct: -5,
+    answerA: 1053,
+    answerX: -53,
+    exactA: 1052.63,
+  });
+  assert.match(negDemo, /化除为乘/);
+
+  const m415Demo = suansuanStepDemo({
+    ...base,
+    id: "ss-61-01-assume-02",
+    current: 4800,
+    ratePct: 24.8,
+    answerA: 3846,
+    answerX: 954,
+    exactA: 3846.15,
+  });
+  assert.match(m415Demo, /415 份数法/);
+
+  const assumeDemo = suansuanStepDemo({
+    ...base,
+    id: "ss-61-01-assume-03",
+    current: 1350,
+    ratePct: 18.6,
+    answerA: 1138,
+    answerX: 212,
+    exactA: 1138.28,
+  });
+  assert.match(assumeDemo, /假设分配/);
 });

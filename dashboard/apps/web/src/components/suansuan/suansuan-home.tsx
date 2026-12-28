@@ -12,22 +12,29 @@ import {
   Timer,
 } from "lucide-react";
 import {
+  INFINITE_DRILL_KINDS,
+  INFINITE_DRILL_LABELS,
+  INFINITE_DRILL_METHOD_CARDS,
   SUANSUAN_METHOD_CARDS,
   SUANSUAN_RUBRIC,
   SUANSUAN_ASSIGNMENT_COUNT,
   SUANSUAN_GRADING_NOTE,
   SUANSUAN_TYPES,
   SUANSUAN_TYPE_LABELS,
+  buildInfiniteStats,
   buildSuansuanStats,
+  combineSuansuanHomeStats,
+  infiniteDrillHref,
+  localDateKey,
   parseSuansuanConfig,
   suansuanAssignmentLabel,
   suansuanDrillHref,
   typeFromQuestionId,
+  type InfiniteDrillKind,
   type SuansuanBankIndex,
   type SuansuanCohort,
   type SuansuanConfig,
   type SuansuanPracticeMode,
-  type SuansuanSession,
   type SuansuanType,
 } from "@kg/suansuan";
 import { Panel } from "@/components/panel";
@@ -41,7 +48,9 @@ import {
   SuansuanSaveBadge,
   SuansuanStorageErrorBanner,
 } from "@/components/suansuan/storage-status";
+import { useInfiniteStorage } from "@/components/suansuan/use-infinite-storage";
 import { useSuansuanStorage } from "@/components/suansuan/use-suansuan-storage";
+import { cn } from "@/lib/cn";
 import { EMPTY, formatDateTime, formatInt } from "@/lib/format";
 
 export interface SuansuanLearningSummaryProp {
@@ -86,25 +95,6 @@ const labelClass = "text-2xs font-bold text-muted";
 
 function createSeed(): string {
   return `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function sessionModeLabel(session: SuansuanSession): string {
-  const practice = session.practiceMode === "timed" ? "计时" : "练习";
-  if (session.mode === "assignment") {
-    const cohort = session.cohort === "mixed" ? "混合" : `${session.cohort}期`;
-    const assignment =
-      session.assignment === null
-        ? ""
-        : suansuanAssignmentLabel(session.assignment);
-    return `${cohort}${assignment} · 整套 · ${practice}`;
-  }
-  if (session.mode === "type") {
-    const cohort = session.cohort === "mixed" ? "混合" : `${session.cohort}期`;
-    const type =
-      session.type === null ? "单题型" : SUANSUAN_TYPE_LABELS[session.type];
-    return `${cohort} · ${type} · ${practice}`;
-  }
-  return `错题重练 · ${practice}`;
 }
 
 function RubricTable() {
@@ -178,7 +168,9 @@ export function SuansuanHome({
 }: SuansuanHomeProps) {
   const router = useRouter();
   const storage = useSuansuanStorage();
+  const infiniteStorage = useInfiniteStorage();
   const [now] = useState(() => Date.now());
+  const [statsTab, setStatsTab] = useState<"bank" | "infinite">("bank");
 
   const [cohort, setCohort] = useState<SuansuanCohort>(61);
   const [assignment, setAssignment] = useState(1);
@@ -236,8 +228,11 @@ export function SuansuanHome({
   const stats = storage.ready
     ? buildSuansuanStats(storage.value, index, now)
     : null;
+  const infStats = infiniteStorage.ready
+    ? buildInfiniteStats(infiniteStorage.value, now)
+    : null;
 
-  if (stats === null) {
+  if (stats === null || infStats === null) {
     return (
       <div className="space-y-4" aria-busy="true" data-suansuan-home data-suansuan-ready="false">
         <Skeleton className="h-24 w-full" />
@@ -272,16 +267,43 @@ export function SuansuanHome({
       .reduce((sum, row) => sum + row.byType[type].questions, 0);
   })();
 
-  const days = stats.last14Days;
+  const staticAttemptDates = Object.values(storage.value.attempts).flatMap(
+    (list) => list.map((item) => localDateKey(item.at)),
+  );
+  const combined = combineSuansuanHomeStats(
+    stats,
+    infStats,
+    storage.value.sessions,
+    infiniteStorage.value.sessions,
+    now,
+    staticAttemptDates,
+  );
+  const infWrongByKind: Partial<Record<InfiniteDrillKind, number>> = {};
+  for (const kind of INFINITE_DRILL_KINDS) {
+    infWrongByKind[kind] = infStats.byKind[kind].wrongCount;
+  }
+  const infWrongKindCounts = INFINITE_DRILL_KINDS.map((kind) => ({
+    kind,
+    count: infStats.byKind[kind].wrongCount,
+  })).filter((item) => item.count > 0);
+
+  const days = combined.last14Days;
   const maxDay = Math.max(1, ...days.map((day) => day.count));
   const total14 = days.reduce((sum, day) => sum + day.count, 0);
   const activeDays = days.filter((day) => day.count > 0).length;
-  const recentSessions = storage.value.sessions.slice(0, 5);
+  const recentSessions = combined.recentSessions;
   const selectedAssignment = index.byAssignment.find(
     (row) => row.cohort === cohort && row.assignment === assignment,
   );
 
+  const shouldPromoteInfiniteReview =
+    stats.nextAction.kind !== "review" && infStats.wrongCount > 0;
+
   const startNextAction = (): void => {
+    if (shouldPromoteInfiniteReview) {
+      router.push(infiniteDrillHref({ mode: "review", practiceMode: "practice" }));
+      return;
+    }
     const action = stats.nextAction;
     if (action.kind === "review") {
       router.push(action.href);
@@ -297,8 +319,9 @@ export function SuansuanHome({
     go({ ...parsed.config, seed: createSeed() });
   };
 
-  const nextActionLabel =
-    stats.nextAction.kind === "review"
+  const nextActionLabel = shouldPromoteInfiniteReview
+    ? "重练高频错题"
+    : stats.nextAction.kind === "review"
       ? "开始错题重练"
       : stats.nextAction.kind === "continue"
         ? "继续上次练习"
@@ -413,19 +436,29 @@ export function SuansuanHome({
       >
         <p
           className="text-sm leading-6 text-ink"
-          data-next-action-kind={stats.nextAction.kind}
-          data-next-action-href={stats.nextAction.href}
+          data-next-action-kind={
+            shouldPromoteInfiniteReview ? "review" : stats.nextAction.kind
+          }
+          data-next-action-href={
+            shouldPromoteInfiniteReview
+              ? infiniteDrillHref({ mode: "review", practiceMode: "practice" })
+              : stats.nextAction.href
+          }
         >
-          {stats.nextAction.reason}
+          {shouldPromoteInfiniteReview
+            ? `高频无限练待重练 ${formatInt(infStats.wrongCount)} 题（答对后自动移出）`
+            : stats.nextAction.reason}
         </p>
         <p className="mt-1 text-2xs leading-5 text-subtle">
-          {stats.nextAction.kind === "review"
-            ? "错题重练最多 50 题，最近错题优先；重练保持同一批题。"
-            : stats.nextAction.kind === "continue"
-              ? "继续上次配置时会换一个新种子，避免题目顺序完全相同。"
-              : "从求和开始建立基线；有足够样本后按正确率最低的题型推荐，并显示依据。"}
+          {shouldPromoteInfiniteReview
+            ? "点击立即进入高频速算错题重练，保留原题参数与步骤解析。"
+            : stats.nextAction.kind === "review"
+              ? "错题重练最多 50 题，最近错题优先；重练保持同一批题。"
+              : stats.nextAction.kind === "continue"
+                ? "继续上次配置时会换一个新种子，避免题目顺序完全相同。"
+                : "从求和开始建立基线，或直接点下方「高频速算无限练」攻克化除为乘与 415。"}
         </p>
-        {stats.totalAttempts === 0 ? (
+        {combined.totalAttempts === 0 ? (
           <EmptyState
             compact
             icon={<Calculator className="size-4" aria-hidden />}
@@ -439,41 +472,51 @@ export function SuansuanHome({
         <div data-suansuan-kpi="today">
           <Stat
             label="今日已练"
-            value={formatInt(stats.todayCount)}
+            value={formatInt(combined.todayCount)}
             unit="次"
-            note="按作答次数 · 本地日切"
+            note={
+              infStats.todayCount > 0
+                ? `静库 ${formatInt(stats.todayCount)} + 无限练 ${formatInt(infStats.todayCount)}`
+                : "按作答次数 · 本地日切"
+            }
           />
         </div>
         <div data-suansuan-kpi="accuracy">
           <Stat
             label="累计正确率"
             value={
-              stats.accuracy === null
+              combined.accuracy === null
                 ? EMPTY
-                : (stats.accuracy * 100).toFixed(1)
+                : (combined.accuracy * 100).toFixed(1)
             }
-            unit={stats.accuracy === null ? undefined : "%"}
-            note={`全部已作答 · n=${formatInt(stats.totalAttempts)}`}
+            unit={combined.accuracy === null ? undefined : "%"}
+            note={
+              infStats.totalAttempts > 0
+                ? `静库 n=${formatInt(stats.totalAttempts)} + 无限练 n=${formatInt(infStats.totalAttempts)}`
+                : `全部已作答 · n=${formatInt(combined.totalAttempts)}`
+            }
           />
         </div>
         <div data-suansuan-kpi="wrong">
           <Stat
             label="待重练"
-            value={formatInt(stats.wrongCount)}
+            value={formatInt(combined.wrongCount)}
             unit="题"
             note={
-              stats.unknownWrongCount > 0
-                ? `按最近一次作答 · 另有 ${formatInt(stats.unknownWrongCount)} 题不在当前题库`
-                : "按最近一次作答 · 当前题库内"
+              infStats.wrongCount > 0
+                ? `静库 ${formatInt(stats.wrongCount)} + 无限练 ${formatInt(infStats.wrongCount)}`
+                : stats.unknownWrongCount > 0
+                  ? `按最近一次作答 · 另有 ${formatInt(stats.unknownWrongCount)} 题不在当前题库`
+                  : "按最近一次作答 · 当前题库内"
             }
           />
         </div>
         <div data-suansuan-kpi="streak">
           <Stat
             label="连续天数"
-            value={formatInt(stats.streakDays)}
+            value={formatInt(combined.streakDays)}
             unit="天"
-            note="本机记录 · 从今天/昨天回溯"
+            note="合并静库与无限练 · 从今天/昨天回溯"
           />
         </div>
       </StatRibbon>
@@ -742,63 +785,105 @@ export function SuansuanHome({
 
       <Panel
         title="错题重练"
-        description="最近错题优先，最多 50 题；只含当前题库内的题。"
+        description="分别重练四海静库错题与高频无限练错题；答对后自动移出待重练。"
         actions={
-          <span className="text-2xs text-subtle">
-            可重练 {formatInt(reviewIds.length)} 题
+          <span className="text-2xs num text-subtle">
+            共 {formatInt(reviewIds.length + infStats.wrongCount)} 题可重练
           </span>
         }
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            {reviewIds.length > 0 ? (
-              <p className="text-sm text-ink">
-                {reviewTypeCounts
-                  .map(
-                    (item) =>
-                      `${SUANSUAN_TYPE_LABELS[item.type]} ${item.count}`,
-                  )
-                  .join(" · ")}
-              </p>
-            ) : (
-              <EmptyState
-                compact
-                title="暂无待重练"
-                description="先完成一组练习；答错的题会出现在这里。"
-              />
-            )}
-            {stats.unknownWrongCount > 0 ? (
-              <p className="mt-1 text-2xs leading-5 text-negative">
-                题库已更新，{formatInt(stats.unknownWrongCount)} 题不可用。
-              </p>
-            ) : null}
-          </div>
-          <button
-            type="button"
-            disabled={reviewIds.length === 0}
-            onClick={() =>
-              go({
-                mode: "review",
-                practiceMode: storage.value.settings.practiceMode,
-                cohort: "mixed",
-                assignment: null,
-                type: null,
-                count: reviewIds.length,
-                seed: createSeed(),
-                ids: reviewIds,
-              })
-            }
-            className="riso-pill inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 text-sm font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-subtle disabled:opacity-55"
-          >
-            <RotateCcw className="size-4" aria-hidden />
-            开始重练
-          </button>
+        <div className="space-y-3">
+          {reviewIds.length === 0 && infStats.wrongCount === 0 ? (
+            <EmptyState
+              compact
+              title="暂无待重练"
+              description="先完成一组练习；答错的四海题或高频无限练题会出现在这里。"
+            />
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2 px-3 py-2.5">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-ink">
+                    四海题库（<span className="num">{formatInt(reviewIds.length)}</span>）
+                  </p>
+                  <p className="mt-0.5 text-2xs text-muted">
+                    {reviewIds.length > 0
+                      ? reviewTypeCounts
+                          .map(
+                            (item) =>
+                              `${SUANSUAN_TYPE_LABELS[item.type]} ${item.count}`,
+                          )
+                          .join(" · ")
+                      : "暂无待重练"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={reviewIds.length === 0}
+                  onClick={() =>
+                    go({
+                      mode: "review",
+                      practiceMode: storage.value.settings.practiceMode,
+                      cohort: "mixed",
+                      assignment: null,
+                      type: null,
+                      count: reviewIds.length,
+                      seed: createSeed(),
+                      ids: reviewIds,
+                    })
+                  }
+                  className="riso-pill inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface disabled:text-subtle disabled:opacity-55"
+                >
+                  <RotateCcw className="size-3.5" aria-hidden />
+                  重练
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2 px-3 py-2.5">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-ink">
+                    高频无限练（<span className="num">{formatInt(infStats.wrongCount)}</span>）
+                  </p>
+                  <p className="mt-0.5 text-2xs text-muted">
+                    {infStats.wrongCount > 0
+                      ? infWrongKindCounts
+                          .map(
+                            (item) =>
+                              `${INFINITE_DRILL_LABELS[item.kind]} ${item.count}`,
+                          )
+                          .join(" · ")
+                      : "暂无待重练"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={infStats.wrongCount === 0}
+                  onClick={() =>
+                    router.push(
+                      infiniteDrillHref({
+                        mode: "review",
+                        practiceMode: "practice",
+                      }),
+                    )
+                  }
+                  className="riso-pill inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface disabled:text-subtle disabled:opacity-55"
+                >
+                  <RotateCcw className="size-3.5" aria-hidden />
+                  重练
+                </button>
+              </div>
+            </div>
+          )}
+          {stats.unknownWrongCount > 0 ? (
+            <p className="text-2xs leading-5 text-negative">
+              题库已更新，{formatInt(stats.unknownWrongCount)} 道四海题不可用。
+            </p>
+          ) : null}
         </div>
       </Panel>
 
       <Panel
         title="资料分析高频速算无限练"
-        description="按真题高频场景动态生成：截位直除、间隔增长率、混合增长率、两期比重差；完成后自动记录至 learning.db。"
+        description="覆盖化除为乘、415 份数法、选招+计算、百化分、截位直除、间隔/混合增长率、两期比重差、平均数增长率；进入沉浸专练页，支持暂停、草稿与错题重练。"
         actions={
           <span
             data-suansuan-learning-summary="true"
@@ -840,73 +925,181 @@ export function SuansuanHome({
             ) : null}
           </div>
         ) : null}
-        <InfiniteDrillPanel onRunSynced={() => router.refresh()} />
+        <InfiniteDrillPanel wrongByKind={infWrongByKind} />
       </Panel>
 
       <Panel
         title="分题型统计"
-        description="本机记录 · 按作答次数；中位用时只取有效作答（elapsedMs>0）。"
+        description="按作答次数统计；中位用时只取有效作答（elapsedMs>0）。"
+        actions={
+          <div className="flex items-center gap-1 rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
+            <button
+              type="button"
+              onClick={() => setStatsTab("bank")}
+              aria-pressed={statsTab === "bank"}
+              className={cn(
+                "rounded-control px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                statsTab === "bank"
+                  ? "bg-surface font-semibold text-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              四海 6 类
+            </button>
+            <button
+              type="button"
+              onClick={() => setStatsTab("infinite")}
+              aria-pressed={statsTab === "infinite"}
+              className={cn(
+                "rounded-control px-2.5 py-1 num transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                statsTab === "infinite"
+                  ? "bg-surface font-semibold text-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              高频 9 类（{formatInt(infStats.totalAttempts)}）
+            </button>
+          </div>
+        }
         bodyClassName="p-0"
       >
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-xs">
-            <caption className="border-b border-line px-4 py-2 text-left text-2xs leading-5 text-muted">
-              整体 n={formatInt(stats.totalAttempts)}（全部已作答）；待重练按最近一次作答判定。
-            </caption>
-            <thead>
-              <tr className="border-b border-line text-left text-2xs text-muted">
-                <th scope="col" className="px-4 py-2 font-medium">
-                  题型
-                </th>
-                <th scope="col" className="px-4 py-2 text-right font-medium">
-                  作答 n
-                </th>
-                <th scope="col" className="px-4 py-2 text-right font-medium">
-                  正确率
-                </th>
-                <th scope="col" className="px-4 py-2 text-right font-medium">
-                  中位用时
-                </th>
-                <th scope="col" className="px-4 py-2 text-right font-medium">
-                  待重练
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {SUANSUAN_TYPES.map((item) => {
-                const row = stats.byType[item];
-                return (
-                  <tr key={item} className="border-b border-line/60">
-                    <th
-                      scope="row"
-                      className="px-4 py-2 text-left font-normal text-ink"
-                    >
-                      {SUANSUAN_TYPE_LABELS[item]}
-                    </th>
-                    <td className="px-4 py-2 text-right num text-muted">
-                      {formatInt(row.attempts)}
-                    </td>
-                    <td className="px-4 py-2 text-right num text-ink">
-                      {row.accuracy === null
-                        ? EMPTY
-                        : `${(row.accuracy * 100).toFixed(1)}%`}
-                      <span className="ml-1 text-2xs text-subtle">
-                        n={formatInt(row.attempts)}
-                      </span>
-                    </td>
-                    <td className="px-4 py-2 text-right num text-muted">
-                      {row.medianElapsedMs === null
-                        ? EMPTY
-                        : formatSuansuanDuration(row.medianElapsedMs)}
-                    </td>
-                    <td className="px-4 py-2 text-right num text-muted">
-                      {formatInt(row.wrongCount)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          {statsTab === "bank" ? (
+            <table className="w-full min-w-[560px] border-collapse text-xs">
+              <caption className="border-b border-line px-4 py-2 text-left text-2xs leading-5 text-muted">
+                四海静库 n={formatInt(stats.totalAttempts)}（全部已作答）；待重练按最近一次作答判定。
+              </caption>
+              <thead>
+                <tr className="border-b border-line text-left text-2xs text-muted">
+                  <th scope="col" className="px-4 py-2 font-medium">
+                    题型
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    作答 n
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    正确率
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    中位用时
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    待重练
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {SUANSUAN_TYPES.map((item) => {
+                  const row = stats.byType[item];
+                  return (
+                    <tr key={item} className="border-b border-line/60">
+                      <th
+                        scope="row"
+                        className="px-4 py-2 text-left font-normal text-ink"
+                      >
+                        {SUANSUAN_TYPE_LABELS[item]}
+                      </th>
+                      <td className="px-4 py-2 text-right num text-muted">
+                        {formatInt(row.attempts)}
+                      </td>
+                      <td className="px-4 py-2 text-right num text-ink">
+                        {row.accuracy === null
+                          ? EMPTY
+                          : `${(row.accuracy * 100).toFixed(1)}%`}
+                        <span className="ml-1 text-2xs text-subtle">
+                          n={formatInt(row.attempts)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-2 text-right num text-muted">
+                        {row.medianElapsedMs === null
+                          ? EMPTY
+                          : formatSuansuanDuration(row.medianElapsedMs)}
+                      </td>
+                      <td className="px-4 py-2 text-right num text-muted">
+                        {formatInt(row.wrongCount)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          ) : (
+            <table className="w-full min-w-[600px] border-collapse text-xs">
+              <caption className="border-b border-line px-4 py-2 text-left text-2xs leading-5 text-muted">
+                高频速算无限练 n={formatInt(infStats.totalAttempts)}；答对错题后自动移出待重练。
+              </caption>
+              <thead>
+                <tr className="border-b border-line text-left text-2xs text-muted">
+                  <th scope="col" className="px-4 py-2 font-medium">
+                    题型
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    作答 n
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    正确率
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    中位用时
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    待重练
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                    操作
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {INFINITE_DRILL_KINDS.map((kind) => {
+                  const row = infStats.byKind[kind];
+                  return (
+                    <tr key={kind} className="border-b border-line/60">
+                      <th
+                        scope="row"
+                        className="px-4 py-2 text-left font-normal text-ink"
+                      >
+                        {INFINITE_DRILL_LABELS[kind]}
+                      </th>
+                      <td className="px-4 py-2 text-right num text-muted">
+                        {formatInt(row.attempts)}
+                      </td>
+                      <td className="px-4 py-2 text-right num text-ink">
+                        {row.accuracy === null
+                          ? EMPTY
+                          : `${(row.accuracy * 100).toFixed(1)}%`}
+                        <span className="ml-1 text-2xs text-subtle">
+                          n={formatInt(row.attempts)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-2 text-right num text-muted">
+                        {row.medianElapsedMs === null
+                          ? EMPTY
+                          : formatSuansuanDuration(row.medianElapsedMs)}
+                      </td>
+                      <td className="px-4 py-2 text-right num text-muted">
+                        {formatInt(row.wrongCount)}
+                      </td>
+                      <td className="px-4 py-2 text-right">
+                        <Link
+                          href={infiniteDrillHref({
+                            mode: "practice",
+                            kind,
+                            count: 10,
+                            practiceMode: "practice",
+                            seed: "random",
+                          })}
+                          className="text-2xs font-medium text-accent hover:underline"
+                        >
+                          去练 →
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
         </div>
       </Panel>
 
@@ -955,7 +1148,7 @@ export function SuansuanHome({
               </div>
             </div>
             <p className="mt-2 text-2xs leading-5 text-subtle">
-              今日 {formatInt(stats.todayCount)} 次；条高按 14 天内最大值归一。
+              今日 {formatInt(combined.todayCount)} 次；条高按 14 天内最大值归一（含静库与无限练）。
             </p>
           </>
         )}
@@ -1006,7 +1199,7 @@ export function SuansuanHome({
                       {formatDateTime(item.at)}
                     </td>
                     <td className="px-4 py-2 text-ink">
-                      {sessionModeLabel(item)}
+                      {item.modeLabel}
                     </td>
                     <td className="px-4 py-2 text-right num text-muted">
                       {formatInt(item.itemCount)}
@@ -1031,10 +1224,65 @@ export function SuansuanHome({
 
       <Panel
         title="方法速查"
-        description="6 类题型的要点与微例子；展开查看，例子标注「示例」。"
+        description="四海 6 类题型 + 资料分析高频 8 类速算要点与示例；展开查看。"
         bodyClassName="p-3"
       >
+        <p className="mb-2 text-2xs font-medium text-muted">
+          四海题库基础 6 类
+        </p>
         <MethodSheet cards={SUANSUAN_METHOD_CARDS} />
+        <p className="mb-2 mt-4 border-t border-line pt-4 text-2xs font-medium text-muted">
+          资料分析高频速算 8 类（含直达专练与教程回链）
+        </p>
+        <div className="grid gap-2 md:grid-cols-2">
+          {INFINITE_DRILL_METHOD_CARDS.map((card) => (
+            <details
+              key={card.kind}
+              className="group rounded-control border border-line bg-surface-2 px-3 py-2 open:border-accent/40"
+            >
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-ink">
+                <span>{card.title}</span>
+                <span className="text-xs text-subtle">
+                  {card.steps.length} 条要点
+                </span>
+              </summary>
+              <p className="mt-1 text-xs leading-5 text-muted">
+                何时用：{card.whenToUse}
+              </p>
+              <ol className="mt-2 space-y-1 pl-4 text-xs leading-5 text-ink">
+                {card.steps.map((step) => (
+                  <li key={step} className="list-decimal">
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-2 rounded-control border border-line bg-surface px-2.5 py-2 text-xs leading-5">
+                <p className="text-2xs tracking-wide text-accent">示例</p>
+                <p className="mt-0.5 font-mono num text-ink">
+                  {card.example.prompt} → {card.example.answer}
+                </p>
+                <p className="mt-1 text-muted">{card.example.note}</p>
+              </div>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-2xs">
+                <span className="text-subtle">来源：{card.source}</span>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href={card.drillHref}
+                    className="font-medium text-accent hover:underline"
+                  >
+                    直接开练 →
+                  </Link>
+                  <Link
+                    href={card.tutorialHref}
+                    className="text-muted hover:text-ink"
+                  >
+                    回教程 →
+                  </Link>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
         <p className="mt-3 flex items-center gap-1.5 text-2xs leading-5 text-subtle">
           <BookOpen className="size-3.5" aria-hidden />
           内容按讲义与笔记改写，未核实的规则不写具体步骤。

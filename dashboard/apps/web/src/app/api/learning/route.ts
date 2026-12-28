@@ -93,6 +93,25 @@ export async function GET(request: Request): Promise<Response> {
       );
     }
 
+    if (mode === "suansuan-infinite") {
+      const stored = withLearningReader(
+        (db) => getSuansuanStateJson(db, "infinite_v1"),
+        null,
+      );
+      let state: unknown = null;
+      if (stored) {
+        try {
+          state = JSON.parse(stored.valueJson);
+        } catch {
+          state = null;
+        }
+      }
+      return Response.json(
+        { state, updatedAt: stored?.updatedAt ?? null },
+        { headers: NO_STORE },
+      );
+    }
+
     if (mode === "export") {
       const payload = withLearningReader(
         (db) => exportAllLearningData(db),

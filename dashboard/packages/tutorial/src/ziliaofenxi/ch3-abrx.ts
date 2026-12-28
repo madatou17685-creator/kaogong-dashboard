@@ -1485,6 +1485,14 @@ const LESSON_C3_P4: ZlxLessonPlan = {
           "记住两条铁律：① 正算盯紧“回落 vs 降幅扩大”和双负乘积项；② 逆算背牢 R₂ = (R_间 − R₁)/(1 + R₁)，R₁ > 0 时用“正负 + |R₂| < |差|”秒杀！",
         ],
       }),
+      suansuanCtaBlock(
+        "c3p4-suansuan",
+        "站内高频无限练 · 间隔增长率专项",
+        "把 R = r₁ + r₂ + r₁×r₂ 练到 5 秒口算，支持练习/计时切换、草稿与错题自动重练：",
+        [
+          { label: "练间隔增长率（10 题）", href: "/suansuan/infinite?kind=interval_growth&count=10" },
+        ],
+      ),
       ctaNextLesson(
         "c3p4-cta-next",
         "下一讲：3.5 ABRX 类之“R”（下）比值增长率与乘积增长率",
@@ -2141,6 +2149,14 @@ const LESSON_C3_P5: ZlxLessonPlan = {
         },
         withToggle: true,
       }),
+      suansuanCtaBlock(
+        "c3p5-suansuan",
+        "站内高频无限练 · 平均数增长率专项",
+        "练熟 (a − b)/(1 + b) 的方向秒判与放缩估算，彻底区别于两期比重差：",
+        [
+          { label: "练平均数增长率（10 题）", href: "/suansuan/infinite?kind=avg_growth&count=10" },
+        ],
+      ),
       ctaNextLesson(
         "c3p5-cta-next",
         "进入第四章：高频考点之比重类",

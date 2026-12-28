@@ -14,6 +14,7 @@ import {
   p,
   q,
   stepDrillBlock,
+  suansuanCtaBlock,
   tableBlock,
   tipBlock,
   warningBlock,
@@ -1915,6 +1916,15 @@ const LESSON_C4_P4: ZlxLessonPlan = {
         "做两期比重趋势时，能把「一般趋势」「多一步反推基期」「逆运用反推增速」三向切换自如",
         "做两期比重差严格遵循「判方向 → 看 < |a-b| → 乘 A₀/B」三步走；做平均数差/比值差绝不误用 < |a-b| 秒杀",
       ]),
+
+      suansuanCtaBlock(
+        "c4p4-suansuan",
+        "站内高频无限练 · 两期比重差专项",
+        "练熟「判方向 → < |a−b| → (A/B)(a−b)/(1+a)」三步速算，注意结果单位是百分点：",
+        [
+          { label: "练两期比重差（10 题）", href: "/suansuan/infinite?kind=two_period_share&count=10" },
+        ],
+      ),
 
       ctaNextLesson(
         "c4p4-cta",

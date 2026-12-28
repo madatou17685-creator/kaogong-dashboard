@@ -288,6 +288,34 @@ test("POST /api/learning: 跨源拒绝 403、畸形入参拒绝 400、合法写�
   };
   assert.equal(ssJson.state?.version, 1);
   assert.equal(ssJson.state?.sessions?.length, 1);
+
+  const ssInfPost = await learningRoute.POST(
+    makePost("/api/learning", {
+      action: "suansuan-infinite-state",
+      state: { schemaVersion: 1, attempts: [], sessions: [], wrong: {}, lastConfig: null },
+    }),
+  );
+  assert.equal(ssInfPost.status, 200);
+
+  const ssInfGet = await learningRoute.GET(
+    makeGet("/api/learning?mode=suansuan-infinite"),
+  );
+  assert.equal(ssInfGet.status, 200);
+  const ssInfJson = (await ssInfGet.json()) as {
+    state: { schemaVersion?: number; attempts?: unknown[] } | null;
+  };
+  assert.equal(ssInfJson.state?.schemaVersion, 1);
+  assert.deepEqual(ssInfJson.state?.attempts, []);
+
+  // 确认 infinite_v1 不覆盖静库 v1 状态
+  const ssGetAfter = await learningRoute.GET(
+    makeGet("/api/learning?mode=suansuan"),
+  );
+  const ssJsonAfter = (await ssGetAfter.json()) as {
+    state: { version?: number; sessions?: unknown[] } | null;
+  };
+  assert.equal(ssJsonAfter.state?.version, 1);
+  assert.equal(ssJsonAfter.state?.sessions?.length, 1);
 });
 
 // ---------------------------------------------------------------------------

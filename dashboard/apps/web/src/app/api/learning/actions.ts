@@ -480,6 +480,22 @@ export function handleLearningAction(
       return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
     }
 
+    case "suansuan-infinite-state": {
+      if (!isRecord(body.state)) {
+        return badRequest("suansuan-infinite-state 缺少合法 state 对象");
+      }
+      const at = parseOptionalTimestampMs(body.at);
+      if (!at.ok) return badRequest(at.error);
+      const serialized = JSON.stringify(body.state);
+      if (serialized.length > 2 * 1024 * 1024) {
+        return badRequest("高频速算状态体积超出限制（最大 2MB）", 413);
+      }
+      const saved = withLearningWriter((db) =>
+        saveSuansuanStateJson(db, serialized, at.value, "infinite_v1"),
+      );
+      return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
+    }
+
     default:
       return badRequest(`未知 action：${action}`);
   }

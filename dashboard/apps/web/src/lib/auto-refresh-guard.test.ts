@@ -13,6 +13,7 @@ test("auto-refresh-guard: 专注学习/写作/计时路径跳过自动刷新，�
   assert.equal(shouldSkipAutoRefreshPath("/shenlun/arsenal"), true);
   assert.equal(shouldSkipAutoRefreshPath("/suansuan"), true);
   assert.equal(shouldSkipAutoRefreshPath("/suansuan/drill"), true);
+  assert.equal(shouldSkipAutoRefreshPath("/suansuan/infinite"), true);
 
   assert.equal(shouldSkipAutoRefreshPath("/overview"), false);
   assert.equal(shouldSkipAutoRefreshPath("/modules"), false);

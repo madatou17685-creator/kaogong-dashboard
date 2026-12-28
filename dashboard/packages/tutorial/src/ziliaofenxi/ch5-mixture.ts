@@ -16,6 +16,7 @@ import {
   proseBlock,
   q,
   stepDrillBlock,
+  suansuanCtaBlock,
   tableBlock,
   tipBlock,
   visualLabBlock,
@@ -509,6 +510,14 @@ export const CH5_LESSONS: readonly ZlxLessonPlan[] = [
             "【偏大排 D】出口现期 600 明显大于进口 400（且基期出口仍远大于进口），故混合点 9.2% 必须更偏向出口：出口 − 9.2% < 9.2% − 4.6% = 4.6% ⇒ 出口 < 13.8%。锁定 C！",
           ],
         }),
+        suansuanCtaBlock(
+          "c5-p1-suansuan",
+          "站内高频无限练 · 混合增长率专项",
+          "基期口径直接线段加权，现期口径自动还原基期并给动态容差，练熟居间偏大直觉：",
+          [
+            { label: "练混合增长率（10 题）", href: "/suansuan/infinite?kind=mixed_growth&count=10" },
+          ],
+        ),
         ctaNextLesson(
           "c5-p1-cta",
           "进入 5.2：已知三 R 求量之比",

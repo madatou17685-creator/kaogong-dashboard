@@ -25,11 +25,12 @@ export function useAppShell(): AppShellContextValue {
  * - 行测课节精学与盲测练：/tutorials/<course>/<lesson>
  * - 申论单主战区作答：/shenlun/q/<paperId>/<questionId>
  * - 申论题型精学单课：/shenlun/learn/<slug>
- * - 速算实战训练：/suansuan/drill
+ * - 速算实战训练：/suansuan/drill、/suansuan/infinite
  */
 export function isFocusedWorkbenchRoute(pathname: string): boolean {
   if (pathname.startsWith("/shenlun/q/")) return true;
   if (pathname.startsWith("/suansuan/drill")) return true;
+  if (pathname.startsWith("/suansuan/infinite")) return true;
   if (/^\/shenlun\/learn\/[^/]+$/u.test(pathname)) return true;
   if (/^\/tutorials\/[^/]+\/[^/]+$/u.test(pathname)) {
     return true;
