@@ -544,11 +544,11 @@
               "title": "笔记图示标注",
               "body": "在原展开图和选项上用箭头标注了 B/C/D 项的邻面错误。",
               "diagramMedia": {
-                "src": "assets/aaf0e49d82b0df014b207f981e99a78668f0fa8b953fefb94719cfa044bbc405.png",
+                "src": "assets/c3ed0a808e61030fa2bd1cf48010d5e565fb4a5d82a88235c36e8635e68246be.png",
                 "alt": "第 7 题六面体箭头排除图",
                 "caption": "特征面箭头定位排除 B/C/D",
                 "width": 1046,
-                "height": 227,
+                "height": 268,
                 "mediaType": "image/png"
               }
             }

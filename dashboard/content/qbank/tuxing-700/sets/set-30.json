@@ -915,11 +915,11 @@
               "title": "笔记图示标注",
               "body": "左侧汇总了圆锥/圆台四种经典截面，右侧标注了 A/C/D 错误原因。",
               "diagramMedia": {
-                "src": "assets/8ee4e27c501a85793344a3426f7e64ac72101df29ecd62b203c60b16345208ec.png",
+                "src": "assets/55ccc0a0842299042bb5ee923f69db18914a383e986acede86307b5cca7431dc.png",
                 "alt": "第 12 题空心立体截面图",
                 "caption": "圆锥圆台截面速记与排除标注",
                 "width": 1289,
-                "height": 209,
+                "height": 256,
                 "mediaType": "image/png"
               }
             }

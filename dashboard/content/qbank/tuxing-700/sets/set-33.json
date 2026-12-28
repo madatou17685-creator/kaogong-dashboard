@@ -877,11 +877,11 @@
               "title": "笔记图示标注",
               "body": "左侧列出了常见几何体截面对照，右侧标注 A 项为俯视图混淆陷阱。",
               "diagramMedia": {
-                "src": "assets/6971d86ae5b72ce2ba4a5cb27e1fd8c8357b55c9aed2e3f51e29f5be3743ece7.png",
+                "src": "assets/307eabcf0bd9598538c713ef6ce522d43752c85c7ab1cd13cc05c1da5924ffdd.png",
                 "alt": "第 12 题空心方台截面标注图",
                 "caption": "横切/竖切截面与俯视图混淆陷阱",
-                "width": 1473,
-                "height": 200,
+                "width": 1099,
+                "height": 260,
                 "mediaType": "image/png"
               }
             }

@@ -592,11 +592,11 @@
               "title": "笔记图示标注",
               "body": "在原展开图及四个选项上用箭头标注了 A、B、D 的错位处。",
               "diagramMedia": {
-                "src": "assets/ffe6939491f7e969c4970edbe1f7de11e92fc746a091c41233de24e9a29a4d79.png",
+                "src": "assets/917f37c419f42d77d652387f2a7e0b6ddec3c773ba342f4a3eeabacb79ee1076.png",
                 "alt": "第 7 题六面体箭头排除图",
                 "caption": "特征面箭头定位排除 A/B/D",
-                "width": 961,
-                "height": 248,
+                "width": 962,
+                "height": 303,
                 "mediaType": "image/png"
               }
             }
@@ -987,11 +987,11 @@
               "title": "笔记图示标注",
               "body": "标出了 9 个挖空位以及黑块 1、灰块遮挡排除 B/C/D 的过程。",
               "diagramMedia": {
-                "src": "assets/17d32796fd5f9f58ec937ea8d292a4607b8b98297cd73a392ce855970150b72b.png",
+                "src": "assets/02bec9e90e13ed1265e7a6038fe7b7cadfb5464d3695eba253518e41034579bb.png",
                 "alt": "第 12 题多色立体俯视图标注",
                 "caption": "左/主视图打 X 定位与灰黑块排除",
                 "width": 1060,
-                "height": 213,
+                "height": 241,
                 "mediaType": "image/png"
               }
             }

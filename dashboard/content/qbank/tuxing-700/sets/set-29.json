@@ -977,11 +977,11 @@
               "title": "笔记图示标注",
               "body": "标出了 A/B/C 三个合法拧动角度以及 D 项呈镜像翻转的错误。",
               "diagramMedia": {
-                "src": "assets/ec7ffbfa8803effaa2891216139c59c465d641e44f00a945cd060fef107f4caa.png",
+                "src": "assets/b81ecbd8fb012ab270639d9e1b0668ed3782287775d69bb7fb4d4944be224282.png",
                 "alt": "第 12 题魔方拧动视角标注",
                 "caption": "三阶魔方单次拧动视角与 D 项镜像对比",
-                "width": 1198,
-                "height": 243,
+                "width": 1194,
+                "height": 293,
                 "mediaType": "image/png"
               }
             }

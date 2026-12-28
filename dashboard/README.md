@@ -209,7 +209,7 @@ tail -n 50 logs/collector.log logs/collector.err.log
 - **多考情预设**：内置 `jiangsu-a`（江苏 A 135 题）、`zhejiang-a`（浙江 A 120 题）、`guangdong`（广东 90 题）、`guokao`（国考地市/执法 130 题），设置页一键切换后同步更新总览折算分、侧栏导航与教程工作台核心/拓展分组及「今日建议」过滤。
 - **申论工坊（`/shenlun`）**：采用通用全题型均衡模式，覆盖 3 省真题（`jiangsu-a` 10 卷 28 题含 2026 回忆参考卷 / `zhejiang-a` 5 卷 15 题 / `guangdong` 6 卷 18 题，共 21 卷 61 题、16 套完整真卷、44/44 小题句级透视与 17 篇大作文拆题），主航道收敛为 `/shenlun`（6 篇 15 讲统一题型课表与错因推荐）、`/shenlun/learn/[slug]`（1·学方法 ↔ 2·例题带练 ↔ 3·真题实战三题全局去重）、`/shenlun/practice`（真题考场：单题预算倒计时与 150/180 分钟整卷模考）、`/shenlun/arsenal`（176 张高 ROI 素材武器卡与个人星标间隔闪卡）、`/shenlun/review`（精修复盘与按小题/大作文分流错因处方）与 `/shenlun/q/[paperId]/[questionId]`（统一双栏实战工作台，含 25 格零 API 成本实时硬伤体检、同屏 10 秒快评、诚实来源/本地示范稿标注、外部 AI 精批回填与红笔二稿 Diff）；所有状态存入 `data/learning.db`（Schema v11），历史遗留重定向路由已全部下线。
 - **行测 7 门 IR 教程（193 讲 / 2,269 教学块 / 1,540 盲测题）**：`ziliaofenxi`、`yanyu`、`panduan`、`tuxing`、`shuliang`、`ketui`、`shutui` 统一走 `content/.ir/` + 新版「1·学方法 ↔ 2·盲测练」工作台，配合 100% IR 全文搜索、全局刷题中心 `/tutorials/practice`（含 FSRS-6 智能间隔复习、顽固错题 Leech 预警与错因即时清零）与错题/笔记汇总 `/tutorials/notebook`。
-- **独立题库刷题工坊（`/qbank`）**：独立于 7 门教程之外的成套真题实战体系（`packages/qbank` + `content/qbank/` + `learning.db` v11 `qbank_sessions` 与 `qbank:*` 命名空间），首期接入「花生十三 · 资料分析 600 题（30 套 / 120 篇 / 600 题 / 178 张图表资产）」，支持整套 20 题模考（断点续做、逐题耗时入 FSRS-6、按会话隔离空白草稿、暂停遮罩、对标花生均分战报与逐题材料定位高亮复盘）、单篇一拖五精练（模考进行中防剧透锁定）以及专项 5 队列（题型分类、低正确率坑题、到期复习、默认盲测错题本、收藏），并按 `QbankStructureSpec` 预留言语/判断/图推/数量单题型扩展。
+- **独立题库刷题工坊（`/qbank`）**：独立于 7 门教程之外的成套真题实战体系（`packages/qbank` + `content/qbank/` + `learning.db` v11 `qbank_sessions` 与 `qbank:*` 命名空间），当前已全量接入 **2 套题库（65 套 / 1,300 题）**：「花生十三 · 资料分析 600 题（`ziliaofenxi-600`，30 套 / 120 篇 / 600 题 / 178 张图表资产）」与「刘义恒 · 挑战图形推理 700 题（`tuxing-700`，35 套 / 700 题 / 3,003 张图像资产 / 235 道难题与重点题 / 89 张提交后彩色标注解析图）」。支持 `material-sets` 双栏材料与 `standalone-sets` 居中单栏宽画幅双工作台、整套模考（断点续做、逐题耗时入 FSRS-6、按会话隔离草稿、暂停遮罩、资料分析对标花生均分战报 / 图推 15 分钟模考与 52s 配速复盘）、单篇/逐题精练（模考进行中防剧透锁定）以及专项 5 队列（题型分类、低正确率坑题/难题与重点题、到期复习、默认盲测错题本、收藏），并按 `QbankStructureSpec` 预留言语/判断/数量后续扩展。
 - 题库构建：
 
 ```bash
@@ -217,6 +217,7 @@ npm run shenlun:bank:build -- --dry-run
 npm run shenlun:bank:build
 npm run tutorial:ir
 npm run qbank:build:zlx600 -- --skip-pdf
+npm run qbank:build:tx700 -- --skip-pdf
 npm run qbank:verify
 ```
 
@@ -232,11 +233,11 @@ npm run verify -- --only=SL2,WB,PR,IR,PD,QB
 
 ```bash
 npm run lint                                # ESLint + React 19 Compiler 全量检查
-npm test                                    # 纯函数、双库与 HTTP API 集成测试（910 条 / 46 suites）
+npm test                                    # 纯函数、双库与 HTTP API 集成测试（916 条 / 46 suites）
 npm run typecheck                           # TypeScript 全量检查
 npm run build                               # Next.js 16 生产构建
 npm run qbank:verify                        # 独立题库（/qbank）全量结构、定位与资产校验
-npm run verify -- --help                    # 查看当前动态分组列表与总条数（30 组 375 条）
+npm run verify -- --help                    # 查看当前动态分组列表与总条数（30 组 376 条）
 npm run verify -- --mode=frozen             # 13/13 离线合成库公式/口径锁（不碰生产库）
 npm run verify -- --only=FRZ,INV,COL,M5,UI,QB,SL2,WB,PR,IR,SS
 ```

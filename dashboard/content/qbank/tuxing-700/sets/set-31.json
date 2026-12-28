@@ -915,11 +915,11 @@
               "title": "笔记图示标注",
               "body": "标出了 A（斜切）、B（横切）、C（竖切）合法刀面与 D 项矛盾原因。",
               "diagramMedia": {
-                "src": "assets/5818a8d2caf1fc370046e014ea5bb417ee767740b6b75c0b89a3e520c6916ac5.png",
+                "src": "assets/4582fd8082cfb14e0783b5d22e84f3ac476b959ec48a54f75d4608b4ac2f692c.png",
                 "alt": "第 12 题空心圆锥台截面标注",
                 "caption": "横/竖/斜切面对应及 D 项错误",
-                "width": 1349,
-                "height": 205,
+                "width": 1382,
+                "height": 285,
                 "mediaType": "image/png"
               }
             }
@@ -1474,11 +1474,11 @@
               "title": "笔记图示标注",
               "body": "以「无」字面画箭头，对比展示 A/C/D 一致而 B 项左右颠倒。",
               "diagramMedia": {
-                "src": "assets/ca6bb6401ffe762b60bcd5e970a2a3b2df65cc86cab17ab413c2a112d21bdf93.png",
+                "src": "assets/bff25b1f87f56954ca6bba175ea54cf4caf8f76c1adebd19b0a12fdc12c97163.png",
                 "alt": "第 20 题四个展开图箭头对比",
                 "caption": "以「无」为参照箭头定位 B 项不同",
                 "width": 1166,
-                "height": 232,
+                "height": 381,
                 "mediaType": "image/png"
               }
             }
