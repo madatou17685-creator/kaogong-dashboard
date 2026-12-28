@@ -7,6 +7,7 @@ import {
   TUXING_QBANK_CATEGORY_SET,
   analyzeMaterialLocatorMatches,
   formatPeanutDelta,
+  formatQbankSetDisplayTitle,
   isQbankPitfallQuestion,
   loadAllReadyQbankSets,
   normalizeQbankCategory,
@@ -839,4 +840,27 @@ test("qbank: validator 无 stemMedia 纯图形选项题按 options[].media.src �
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("qbank: formatQbankSetDisplayTitle 去重与非重复套卷标题", () => {
+  assert.equal(
+    formatQbankSetDisplayTitle("挑战图形推理 700 题", "挑战图推 700 题（一）", 1),
+    "挑战图形推理 700 题 · 第 01 套",
+  );
+  assert.equal(
+    formatQbankSetDisplayTitle("挑战图形推理 700 题", "挑战图推 700 题（二）", 2),
+    "挑战图形推理 700 题 · 第 02 套",
+  );
+  assert.equal(
+    formatQbankSetDisplayTitle("挑战图形推理 700 题", "挑战图推 700 题（第 03 套）", 3),
+    "挑战图形推理 700 题 · 第 03 套",
+  );
+  assert.equal(
+    formatQbankSetDisplayTitle("资料分析 600 题", "练习题 01 套", 1),
+    "资料分析 600 题 · 练习题 01 套",
+  );
+  assert.equal(
+    formatQbankSetDisplayTitle("示例题库", "示例题库（第 05 套）", 5),
+    "示例题库 · 第 05 套",
+  );
 });

@@ -1,5 +1,5 @@
 /**
- * UI — 前端不变量（M38.4 / M40.5，7 条）
+ * UI — 前端不变量（M38.4 / M40.5，8 条）
  *
  * 全部是行为/不变量断言：读文件计数、读构建产物、导入纯常量/纯函数，
  * 不写 `source.includes("某句注释")` 这类字符串检查。
@@ -196,6 +196,73 @@ export const uiGroup: CheckGroup = {
               `SYNC_STALE_RUN_MS=${SYNC_STALE_RUN_MS}（期望 180000）`,
               "grep -n SYNC_STALE_RUN_MS apps/web/src/lib/sync-guard.ts",
             ),
+    },
+    {
+      id: "UI-08",
+      name: "globals.css 中 text-wrap 排版规则位于 @layer base（不覆盖 truncate / whitespace-nowrap）",
+      run: async () => {
+        const rawCss = readFileSync(
+          path.join(WEB_SRC, "app/globals.css"),
+          "utf8",
+        );
+        const css = rawCss.replace(/\/\*[\s\S]*?\*\//gu, "");
+
+        const baseBlocks: string[] = [];
+        let outside = "";
+        let cursor = 0;
+        const headerRe = /@layer\s+base\s*\{/gu;
+        let match: RegExpExecArray | null;
+        while ((match = headerRe.exec(css)) !== null) {
+          outside += css.slice(cursor, match.index);
+          const openBraceIdx = match.index + match[0].length - 1;
+          let depth = 0;
+          let endIdx = -1;
+          for (let i = openBraceIdx; i < css.length; i += 1) {
+            const ch = css[i];
+            if (ch === "{") depth += 1;
+            else if (ch === "}") {
+              depth -= 1;
+              if (depth === 0) {
+                endIdx = i;
+                break;
+              }
+            }
+          }
+          if (endIdx === -1) {
+            return fail(
+              "globals.css 中 @layer base 花括号未闭合",
+              "grep -n '@layer base' apps/web/src/app/globals.css",
+            );
+          }
+          baseBlocks.push(css.slice(openBraceIdx + 1, endIdx));
+          cursor = endIdx + 1;
+          headerRe.lastIndex = cursor;
+        }
+        outside += css.slice(cursor);
+
+        const problems: string[] = [];
+        const hasBaseTextWrap = baseBlocks.some((b) =>
+          /\btext-wrap\s*:/u.test(b),
+        );
+        if (baseBlocks.length === 0 || !hasBaseTextWrap) {
+          problems.push("@layer base 中未找到 text-wrap 规则");
+        }
+        if (/\btext-wrap\s*:/u.test(outside)) {
+          problems.push("@layer base 之外存在未分层的 text-wrap 声明");
+        }
+        if (/^\s*body\s*\{/mu.test(outside)) {
+          problems.push("@layer base 之外存在未分层的 body { 规则");
+        }
+
+        return problems.length === 0
+          ? ok(
+              `@layer base 共 ${baseBlocks.length} 块，text-wrap 与 body 规则均已正确分层`,
+            )
+          : fail(
+              problems.join("；"),
+              "grep -nE 'text-wrap|^body\\s*\\{' apps/web/src/app/globals.css",
+            );
+      },
     },
   ],
 };

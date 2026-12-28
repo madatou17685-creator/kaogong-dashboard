@@ -514,7 +514,10 @@ export function SuansuanDrill({
             <span className="hidden sm:inline">速算首页</span>
           </Link>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-sm font-bold tracking-tight text-ink sm:text-base">
+            <h1
+              title={suansuanConfigLabel(config)}
+              className="truncate font-display text-sm font-bold tracking-tight text-ink sm:text-base"
+            >
               {suansuanConfigLabel(config)}
             </h1>
             <p className="hidden text-2xs text-muted sm:block">

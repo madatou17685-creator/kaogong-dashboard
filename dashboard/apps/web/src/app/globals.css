@@ -229,43 +229,43 @@
   svg.lucide {
     stroke-width: 1.9;
   }
-}
 
-html {
-  scroll-padding-top: calc(var(--sticky-chrome-h, 60px) + 1rem);
-  -webkit-tap-highlight-color: transparent;
-}
+  html {
+    scroll-padding-top: calc(var(--sticky-chrome-h, 60px) + 1rem);
+    -webkit-tap-highlight-color: transparent;
+  }
 
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
-p {
-  text-wrap: pretty;
+  p {
+    text-wrap: pretty;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(var(--grain-a) 1px, transparent 1px),
+      radial-gradient(var(--grain-b) 1px, transparent 1px);
+    background-size: 24px 24px, 37px 37px;
+    background-position: 0 0, 11px 13px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
 /* 深色模式下对白底扫描件/线稿做轻度护眼调暗，不破坏深墨对比度 */
 .dark .bg-media-paper img {
   filter: brightness(0.92) contrast(1.03);
-}
-
-body {
-  min-height: 100%;
-  background-color: var(--canvas);
-  background-image:
-    radial-gradient(var(--grain-a) 1px, transparent 1px),
-    radial-gradient(var(--grain-b) 1px, transparent 1px);
-  background-size: 24px 24px, 37px 37px;
-  background-position: 0 0, 11px 13px;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-feature-settings: "kern", "liga", "calt";
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
@@ -527,6 +527,16 @@ input[type="range"]::-moz-range-thumb {
     animation: skeleton-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     pointer-events: none;
   }
+
+  /* 发丝分隔线 */
+  .rule {
+    border-top: 1px solid var(--line);
+  }
+
+  /* 粗指针设备的最小触控目标 */
+  .tap {
+    min-height: 2.75rem;
+  }
 }
 
 @keyframes skeleton-sweep {
@@ -536,16 +546,6 @@ input[type="range"]::-moz-range-thumb {
   to {
     transform: translateX(100%);
   }
-}
-
-/* 发丝分隔线 */
-.rule {
-  border-top: 1px solid var(--line);
-}
-
-/* 粗指针设备的最小触控目标 */
-.tap {
-  min-height: 2.75rem;
 }
 
 /* RF-05 / WCAG 2.5.8 分层触控命中区：

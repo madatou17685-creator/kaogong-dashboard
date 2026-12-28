@@ -11,6 +11,7 @@ import type {
 } from "@kg/db";
 import {
   formatPeanutDelta,
+  formatQbankSetDisplayTitle,
   isQbankPitfallQuestion,
   padSetNo,
 } from "@kg/qbank/client";
@@ -73,9 +74,15 @@ export function QbankSetWorkbench({
   const bankKey = definition.bankKey;
   const isStandalone = definition.structure?.kind === "standalone-sets";
   const hasRefAcc = definition.structure?.hasReferenceAccuracy !== false;
+  const hasBenchmark = definition.structure?.hasBenchmark !== false;
   const notesHeading = definition.subject === "tuxing" ? "笔记点拨" : "花生批注";
   const practiceModeLabel = isStandalone ? "逐题精练" : "单篇精练";
   const lessonId = `set-${padSetNo(set.setNo)}`;
+  const setDisplayTitle = formatQbankSetDisplayTitle(
+    definition.title,
+    set.title,
+    set.setNo,
+  );
 
   const flatEntries = useMemo<QbankFlatEntry[]>(() => {
     const out: QbankFlatEntry[] = [];
@@ -886,7 +893,7 @@ export function QbankSetWorkbench({
       pitfallTotal,
       pitfallCorrect,
       delta:
-        benchmark && definition.structure?.hasBenchmark !== false
+        benchmark && hasBenchmark
           ? formatPeanutDelta(
               reportSession.correctCount,
               benchmark.peanutAvgCorrect,
@@ -895,8 +902,8 @@ export function QbankSetWorkbench({
     };
   }, [
     benchmark,
-    definition.structure?.hasBenchmark,
     flatEntries,
+    hasBenchmark,
     reportSession,
     revealedMap,
     set.materials,
@@ -924,8 +931,11 @@ export function QbankSetWorkbench({
               <span className="hidden sm:inline">返回题库</span>
             </Link>
             <div className="hidden min-w-0 sm:block">
-              <p className="truncate whitespace-nowrap font-display text-sm font-bold text-ink">
-                {definition.title} · {set.title}
+              <p
+                title={setDisplayTitle}
+                className="truncate font-display text-sm font-bold text-ink"
+              >
+                {setDisplayTitle}
               </p>
             </div>
           </div>
@@ -1285,6 +1295,7 @@ export function QbankSetWorkbench({
           <QbankMockSetup
             bankTitle={definition.title}
             setTitle={set.title}
+            setNo={set.setNo}
             totalQuestions={totalQuestions}
             recommendedMinutes={set.recommendedMinutes}
             structure={definition.structure}

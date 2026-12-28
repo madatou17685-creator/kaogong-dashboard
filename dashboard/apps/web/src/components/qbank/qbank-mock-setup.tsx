@@ -2,7 +2,10 @@
 
 import { Layers, Play } from "lucide-react";
 import type { QbankSessionRecord } from "@kg/db";
-import { formatPeanutDelta } from "@kg/qbank/client";
+import {
+  formatPeanutDelta,
+  formatQbankSetDisplayTitle,
+} from "@kg/qbank/client";
 import type { QbankBenchmark, QbankStructureSpec } from "@kg/qbank/types";
 import { formatClockSec } from "@/lib/qbank-adapter";
 import { cn } from "@/lib/cn";
@@ -29,6 +32,7 @@ function buildTimeLimitOptions(
 export function QbankMockSetup({
   bankTitle,
   setTitle,
+  setNo,
   totalQuestions,
   recommendedMinutes,
   structure,
@@ -42,6 +46,7 @@ export function QbankMockSetup({
 }: {
   bankTitle: string;
   setTitle: string;
+  setNo?: number;
   totalQuestions: number;
   recommendedMinutes: number;
   structure?: QbankStructureSpec;
@@ -75,7 +80,9 @@ export function QbankMockSetup({
           )}
         </div>
         <h1 className="font-display text-2xl font-bold text-ink">
-          {bankTitle} · {setTitle}
+          {setNo !== undefined
+            ? formatQbankSetDisplayTitle(bankTitle, setTitle, setNo)
+            : `${bankTitle} · ${setTitle}`}
         </h1>
         <p className="text-sm leading-6 text-muted">
           {isStandalone

@@ -201,6 +201,32 @@ export function padSetNo(setNo: number): string {
   return String(setNo).padStart(2, "0");
 }
 
+/**
+ * 生成「题库名 · 套卷名」展示标题；
+ * 若 setTitle 已重复包含题库名或题量标识（如「挑战图推 700 题（一）」），
+ * 则精简为「{bankTitle} · 第 {padSetNo(setNo)} 套」，避免顶栏/准备卡重复拼接并防止窄屏截断套号。
+ */
+export function formatQbankSetDisplayTitle(
+  bankTitle: string,
+  setTitle: string,
+  setNo: number,
+): string {
+  const b = bankTitle.trim();
+  const s = setTitle.trim();
+  if (!b) return s;
+  if (!s) return `${b} · 第 ${padSetNo(setNo)} 套`;
+  const compactBank = b.replace(/\s+/gu, "");
+  const compactSet = s.replace(/\s+/gu, "");
+  const bankScaleMatch = compactBank.match(/\d+题/u);
+  const repeatsBank =
+    compactSet.startsWith(compactBank) ||
+    (bankScaleMatch !== null && compactSet.includes(bankScaleMatch[0]));
+  if (repeatsBank) {
+    return `${b} · 第 ${padSetNo(setNo)} 套`;
+  }
+  return `${b} · ${s}`;
+}
+
 export {
   analyzeMaterialLocatorMatches,
   type LocatorMatchKind,

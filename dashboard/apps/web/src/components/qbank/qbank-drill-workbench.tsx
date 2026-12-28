@@ -323,7 +323,10 @@ export function QbankDrillWorkbench({
               <ArrowLeft className="size-3.5" aria-hidden />
               <span className="hidden sm:inline">返回题库</span>
             </Link>
-            <h1 className="truncate font-display text-sm font-bold text-ink">
+            <h1
+              title={headingLabel}
+              className="truncate font-display text-sm font-bold text-ink"
+            >
               {headingLabel}
             </h1>
           </div>
