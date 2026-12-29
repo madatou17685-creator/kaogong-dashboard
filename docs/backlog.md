@@ -1,6 +1,6 @@
 # 待办与范围外想法
 
-> 最后校准：2026-12-28（已按 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 完成全项目 5 批闭环，按 [`docs/audit-qbank-zlx600-2026-12-27.md`](audit-qbank-zlx600-2026-12-27.md) 完成 `/qbank` 与 `ziliaofenxi-600` 全 4 批闭环，并完成第二套独立题库 `tuxing-700` 全部 35 套 / 700 题入库与收口终验；2026-10 至 2026-11 已完结历史条目归档于 [`archive/backlog-history.md`](archive/backlog-history.md)）。
+> 最后校准：2026-12-29（已完成申论工坊 **Batch 4 内容打磨 + 6 项高 ROI 体验跃迁** 并全量验真；此前已按 [`docs/audit-full-project-2026-12-26.md`](audit-full-project-2026-12-26.md) 完成全项目 5 批闭环、按 [`docs/audit-qbank-zlx600-2026-12-27.md`](audit-qbank-zlx600-2026-12-27.md) 完成 `/qbank` 全 4 批闭环并完成 `tuxing-700` 入库；2026-10 至 2026-11 已完结历史条目归档于 [`archive/backlog-history.md`](archive/backlog-history.md)）。
 > 遵循 `AGENTS.md` §4：任务范围外的想法记录在此，不顺手做。
 
 ---
@@ -8,7 +8,7 @@
 ## P0（阻断 / 数据安全 / 回归红线）
 
 > **当前 0 项 P0**。2026-12-26 全景审计清单的全部 7 项 P0 与 2026-12-27 `/qbank` 深度审阅的全部 5 项 P0 / 13 项 P1 / 6 项 P2 均已清零：
-> - 实测工程基线：`npm run lint`（0 error / 0 warning）、`npm run typecheck`（0 error）、`npm test`（**916/916**，46 suites，含 HTTP API 与 Server Actions 集成测试）、`npm run build` 与 `npm run qbank:verify` 通过；`npm run verify` 共 **30 组 / 376 条**（`FRZ` **13/13** 离线公式锁 + live **363** 条数据增长安全不变量，含 `QB` 4 条独立题库门禁），7 门统一 IR 共 **193 讲 / 2,269 教学块 / 1,540 盲测题**，独立题库 `ziliaofenxi-600`（30 套 / 120 篇 / 600 题）+ `tuxing-700`（35 套 / 700 题）共 **65 套 / 1,300 题**。
+> - 实测工程基线：`npm run lint`（0 error / 0 warning）、`npm run typecheck`（0 error）、`npm test`（**952/952**，48 suites，含 HTTP API、FSRS 闪卡原子写与 Batch 4 压字/光标/匹配/进化测试）、`npm run build` 与 `npm run qbank:verify` 通过；`npm run verify` 共 **30 组 / 376 条**（`FRZ` **13/13** 离线公式锁 + live **363** 条数据增长安全不变量，含 `QB` 4 条独立题库门禁与 `SL2` 20 条申论门禁），7 门统一 IR 共 **193 讲 / 2,269 教学块 / 1,540 盲测题**，独立题库 `ziliaofenxi-600`（30 套 / 120 篇 / 600 题）+ `tuxing-700`（35 套 / 700 题）共 **65 套 / 1,300 题**。
 
 ---
 
@@ -47,7 +47,7 @@
 ### 3. 申论工坊题库补源与高阶工作流
 - **卷源补全与校勘**：`jiangsu-a-2026` 当前为考后回忆整理参考卷，拿到正式官方卷与多机构解析后可替换校勘；浙江 2022 A 卷因源题库未收录保持缺卷，拿到授权完整原件后可补录。
 - **2025 江苏历史 hash 边界**：`jiangsu-a-2025/q3` 首条格式点前缀与 `q4` `materialIds` 仅列 `m7` 为保护历史 `questionHash` 兼容而保留；仅在明确授权迁移旧 `attempt` hash 时再统一规范。
-- **二稿语义提醒与打印导出**：二稿 Diff 目前提供逐字对比与人工要点勾选，未检测「表面换词未改实质」；原生 PDF/DOCX 导出与可打印 A4 空白 25 格工作纸留作可选增强。
+- **二稿语义提醒与原生导出**：Batch 4 已落地素材卡翻面去重与 56 组规范词短句对比、8 道原超格小题控格示范（零 `questionHash` 漂移）、外部 AI `revision-audit` 二稿对比精批、25 格纸双向光标定位、四刀压字教练、二稿三联工作台与进化卡、全卷 A4 空白 25 格打包打印与配速对比图、大作文 Top 8 素材推荐与分论点反交叉提醒、首页每日 10 卡微默写与复盘中心二稿收金句入卡；二稿 Diff 本地仍为逐字对比（未做离线语义「表面换词」检测），原生 PDF/DOCX 导出留作可选增强。
 
 ### 4. 速算训练与粉笔驾驶舱细化分析
 - **速算源答案差异复核**：`ss-61-06-assume-04` 与 `ss-62-05-compare-02` 两处源答案 PDF 存在算术/题干差异，当前标 `excluded` 并按公式值判分，待拿到勘误后再复核。

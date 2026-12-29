@@ -3,6 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { createDefaultProfile, layoutBlock } from "./shenlun-layout/index.ts";
+import {
+  SHENLUN_COMPACT_CONTROLLED_DEMOS,
+  getShenlunCompactDemo,
+} from "./shenlun-compact-demos.ts";
+import { readShenlunBankManifest, readShenlunBankQuestion } from "./shenlun-bank-io.ts";
+import { computeShenlunBankQuestionHash } from "./shenlun-bank.ts";
 
 const QUESTIONS_DIR = path.resolve(
   import.meta.dirname,
@@ -146,5 +152,61 @@ describe("shenlun bank local teacher demo & recollection hygiene", () => {
         `${ref.referenceId} must obey 一段话 requirement (got ${nonEmptyLines.length} paragraphs)`,
       );
     }
+  });
+
+  it("ensures all 44 small questions have >=1 reference within 25-grid physical limits with compact demos (P1-8) and zero questionHash drift", () => {
+    const manifestRes = readShenlunBankManifest();
+    assert.ok(manifestRes.data, manifestRes.error ?? "manifest unreadable");
+    const manifest = manifestRes.data;
+
+    // 1. 核查全部 61 题 questionHash 与已构建 manifest 完全一致（零漂移）
+    const hashDrifts: string[] = [];
+    for (const qm of manifest.questions) {
+      const qid = qm.questionKey.split("/")[1] ?? "";
+      const qRes = readShenlunBankQuestion(qm.paperId, qid);
+      assert.ok(qRes.data, `Failed to load ${qm.questionKey}`);
+      const computed = computeShenlunBankQuestionHash(qRes.data);
+      if (computed !== qm.questionHash) {
+        hashDrifts.push(`${qm.questionKey}: ${computed} !== ${qm.questionHash}`);
+      }
+    }
+    assert.deepEqual(hashDrifts, []);
+
+    // 2. 核查 8 份考场控格示范稿本身无套壳、严格 <= gridCap
+    assert.equal(SHENLUN_COMPACT_CONTROLLED_DEMOS.length, 8);
+    for (const demo of SHENLUN_COMPACT_CONTROLLED_DEMOS) {
+      const cells = computePhysicalCells(demo.answerText);
+      assert.ok(
+        cells <= demo.gridCap,
+        `${demo.questionKey} compact demo ${cells} > cap ${demo.gridCap}`,
+      );
+      assert.equal(
+        CLICHE_PATTERN.exec(demo.answerText),
+        null,
+        `${demo.questionKey} compact demo contains cliché`,
+      );
+    }
+
+    // 3. 核查全部 44 道小题（原参考 + 控格示范覆盖层）100% 至少有 1 份 ≤ 红线示范
+    const smallOver: string[] = [];
+    let smallCount = 0;
+    for (const qm of manifest.questions) {
+      if (qm.questionType === "综合写作") continue;
+      smallCount += 1;
+      const qid = qm.questionKey.split("/")[1] ?? "";
+      const q = readShenlunBankQuestion(qm.paperId, qid).data!;
+      const cap = resolveEffectiveGridCap(q.question.wordLimit, false);
+      const demo = getShenlunCompactDemo(qm.questionKey);
+      const texts = [
+        ...q.question.references.map((r) => r.answerText),
+        ...(demo ? [demo.answerText] : []),
+      ];
+      const anyOk = texts.some((t) => cap === null || computePhysicalCells(t) <= cap);
+      if (!anyOk) {
+        smallOver.push(`${qm.questionKey} (cap=${cap})`);
+      }
+    }
+    assert.equal(smallCount, 44);
+    assert.deepEqual(smallOver, []);
   });
 });

@@ -124,4 +124,35 @@ describe("diagnosis-panel-meta honest provenance & consensus", () => {
     assert.equal(consensus.isMultiSource, false);
     assert.equal(consensus.badgeLabel, "单源参考 + 本地示范");
   });
+
+  it("labels local-compact-demo references as 考场控格示范 and excludes them from multi-source consensus (P1-8)", () => {
+    const zjRefs = [
+      {
+        referenceId: "q1-r1",
+        organization: "粉笔题库",
+        sourceKind: "institution",
+        referenceGroup: "fenbi",
+      },
+      {
+        referenceId: "q1-compact-demo",
+        organization: "考场控格示范稿（本地）",
+        sourceKind: "teacher",
+        referenceGroup: "local-compact-demo",
+      },
+    ];
+    assert.equal(isLocalRewriteReference(zjRefs[1]!, "zhejiang-a-2026"), true);
+    assert.deepEqual(buildReferenceTabLabels(zjRefs, "zhejiang-a-2026"), [
+      "粉笔参考",
+      "考场控格示范",
+    ]);
+    const consensus = computeHonestPointConsensus(
+      ["q1-r1", "q1-compact-demo"],
+      zjRefs,
+      "zhejiang-a-2026",
+    );
+    assert.equal(consensus.isMultiSource, false);
+    assert.equal(consensus.independentSupportCount, 1);
+    assert.equal(consensus.localDemoSupportCount, 1);
+    assert.equal(consensus.badgeLabel, "单源参考 + 本地示范");
+  });
 });

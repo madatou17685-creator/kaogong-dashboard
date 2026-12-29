@@ -19,6 +19,8 @@ export interface GuidedReferenceAnswer {
   referenceId: string;
   label: string;
   organization?: string;
+  referenceGroup?: string | null;
+  notes?: string | null;
   answerText: string;
 }
 

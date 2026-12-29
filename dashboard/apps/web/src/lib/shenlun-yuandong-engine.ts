@@ -537,3 +537,93 @@ export function polishSubpointYuanDong(input: {
   }
   return `${t}，需${m}，${e}。`;
 }
+
+export interface SubpointOverlapPair {
+  indexA: number;
+  indexB: number;
+  overlapRatio: number;
+  sharedBigrams: string[];
+}
+
+export interface SubpointOverlapReport {
+  hasHighOverlap: boolean;
+  maxOverlapRatio: number;
+  pairs: SubpointOverlapPair[];
+}
+
+const SUBPOINT_STOP_BIGRAMS = new Set([
+  "我们", "推进", "推动", "加强", "强化", "提升", "提高", "完善", "健全",
+  "建立", "优化", "深化", "发展", "建设", "实现", "促进", "助力", "需要",
+  "关键", "在于", "抓实", "夯实", "筑牢", "唯有", "只有", "必须", "方能",
+  "从而", "进而", "以此", "持续", "有效", "切实", "全面", "不断", "工作",
+  "机制", "体系", "方面", "维度", "能力", "水平", "质量", "效率", "基础",
+  "支撑", "保障", "作用", "意义", "价值", "高质", "量发", "分论",
+]);
+
+/**
+ * 大作文分论点反交叉自检（跃迁 #5）：
+ * 剔除序数前缀、虚词及题干共享主关键词后，计算任意两条分论点的二字片段重叠率；
+ * 当重叠率 > 40% 时给出温和提醒，防止 3 条分论点写成车轱辘话。
+ */
+export function analyzeSubpointOverlap(
+  points: readonly string[],
+  topicKeywords: readonly string[] = [],
+): SubpointOverlapReport {
+  const topicBigrams = new Set<string>();
+  for (const kw of topicKeywords) {
+    const cleanKw = kw
+      .replace(/（.*?）|\(.*?\)/gu, "")
+      .replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "");
+    for (let i = 0; i <= cleanKw.length - 2; i += 1) {
+      topicBigrams.add(cleanKw.slice(i, i + 2));
+    }
+  }
+
+  const parsed = points.map((raw, index) => {
+    const stripped = raw
+      .replace(/^\s*(?:[一二三四五六七八九十\d]+[、.．:：]|分论点\s*\d+[：:])/u, "")
+      .replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "");
+    const grams = new Set<string>();
+    if (stripped.length >= 6) {
+      for (let i = 0; i <= stripped.length - 2; i += 1) {
+        const g = stripped.slice(i, i + 2);
+        if (SUBPOINT_STOP_BIGRAMS.has(g)) continue;
+        if (topicBigrams.has(g)) continue;
+        grams.add(g);
+      }
+    }
+    return { index, grams };
+  });
+
+  const pairs: SubpointOverlapPair[] = [];
+  let maxOverlapRatio = 0;
+
+  for (let i = 0; i < parsed.length; i += 1) {
+    for (let j = i + 1; j < parsed.length; j += 1) {
+      const a = parsed[i]!;
+      const b = parsed[j]!;
+      const minSize = Math.min(a.grams.size, b.grams.size);
+      if (minSize < 3) continue;
+      const shared: string[] = [];
+      for (const g of a.grams) {
+        if (b.grams.has(g)) shared.push(g);
+      }
+      const ratio = shared.length / minSize;
+      if (ratio > maxOverlapRatio) maxOverlapRatio = ratio;
+      if (ratio > 0.4) {
+        pairs.push({
+          indexA: a.index,
+          indexB: b.index,
+          overlapRatio: Math.round(ratio * 100) / 100,
+          sharedBigrams: shared.slice(0, 6),
+        });
+      }
+    }
+  }
+
+  return {
+    hasHighOverlap: pairs.length > 0,
+    maxOverlapRatio: Math.round(maxOverlapRatio * 100) / 100,
+    pairs,
+  };
+}

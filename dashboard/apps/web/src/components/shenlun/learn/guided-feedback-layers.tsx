@@ -244,13 +244,21 @@ export function GuidedFeedbackLayers({
                         type="button"
                         onClick={() => onSelectRefIdx(i)}
                         className={cn(
-                          "rounded-full border px-2 py-0.5 text-2xs",
+                          "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs",
                           i === refIdx % data.references.length
                             ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                             : "border-line bg-surface text-muted",
                         )}
                       >
-                        {r.label}
+                        <span>{r.label}</span>
+                        {r.referenceGroup === "local-compact-demo" ? (
+                          <span
+                            data-grid-controlled-badge
+                            className="rounded border border-positive/40 bg-positive/15 px-1 text-[10px] font-bold text-positive"
+                          >
+                            已控格
+                          </span>
+                        ) : null}
                       </button>
                     ))}
                   </div>

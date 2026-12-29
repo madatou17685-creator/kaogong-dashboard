@@ -181,3 +181,137 @@ export function diffShenlunDrafts(
     deletedChars,
   };
 }
+
+export type RevisionRedLineStatus =
+  | "recovered"
+  | "stayed-ok"
+  | "still-over"
+  | "newly-over"
+  | "none";
+
+export interface RevisionEvolutionSummary {
+  beforeChars: number;
+  afterChars: number;
+  charDelta: number;
+  beforeCells: number;
+  afterCells: number;
+  cellsDelta: number;
+  wordLimitMax: number | null;
+  redLineStatus: RevisionRedLineStatus;
+  beforeHitCount: number;
+  afterHitCount: number;
+  totalItems: number;
+  coverageSource: "reviewed" | "clue-preview" | "none";
+  beforeCoveragePct: number | null;
+  afterCoveragePct: number | null;
+  coverageDeltaPct: number | null;
+  beforeAiScore: number | null;
+  afterAiScore: number | null;
+  aiScoreDelta: number | null;
+}
+
+/**
+ * 计算一稿 → 二稿「命中率 + 压字控格」双维进化统计（跃迁 #3）。
+ */
+export function computeRevisionEvolution(input: {
+  beforeAttempt: { charCount: number; gridCells: number };
+  afterAttempt: { charCount: number; gridCells: number };
+  wordLimitMax: number | null;
+  totalItems: number;
+  beforeReviewed?: ReadonlyArray<{ status: string }>;
+  afterReviewed?: ReadonlyArray<{ status: string }>;
+  beforeClueHitCount?: number | null;
+  afterClueHitCount?: number | null;
+  beforeAiScore?: number | null;
+  afterAiScore?: number | null;
+}): RevisionEvolutionSummary {
+  const beforeChars = Math.max(0, input.beforeAttempt.charCount);
+  const afterChars = Math.max(0, input.afterAttempt.charCount);
+  const beforeCells = Math.max(0, input.beforeAttempt.gridCells || beforeChars);
+  const afterCells = Math.max(0, input.afterAttempt.gridCells || afterChars);
+  const limit = input.wordLimitMax && input.wordLimitMax > 0 ? input.wordLimitMax : null;
+
+  let redLineStatus: RevisionRedLineStatus = "none";
+  if (limit !== null) {
+    const beforeOver = beforeCells > limit;
+    const afterOver = afterCells > limit;
+    if (beforeOver && !afterOver) redLineStatus = "recovered";
+    else if (!beforeOver && !afterOver) redLineStatus = "stayed-ok";
+    else if (beforeOver && afterOver) redLineStatus = "still-over";
+    else redLineStatus = "newly-over";
+  }
+
+  const countHits = (rows: ReadonlyArray<{ status: string }>) =>
+    rows.filter((r) => r.status === "covered" || r.status === "strong").length;
+
+  let coverageSource: RevisionEvolutionSummary["coverageSource"] = "none";
+  let beforeHitCount = 0;
+  let afterHitCount = 0;
+  const totalItems = Math.max(0, input.totalItems);
+
+  if (
+    totalItems > 0 &&
+    input.beforeReviewed &&
+    input.beforeReviewed.length > 0 &&
+    input.afterReviewed &&
+    input.afterReviewed.length > 0
+  ) {
+    coverageSource = "reviewed";
+    beforeHitCount = countHits(input.beforeReviewed);
+    afterHitCount = countHits(input.afterReviewed);
+  } else if (
+    totalItems > 0 &&
+    typeof input.beforeClueHitCount === "number" &&
+    typeof input.afterClueHitCount === "number"
+  ) {
+    coverageSource = "clue-preview";
+    beforeHitCount = input.beforeClueHitCount;
+    afterHitCount = input.afterClueHitCount;
+  }
+
+  const beforeCoveragePct =
+    coverageSource !== "none" && totalItems > 0
+      ? Math.round((beforeHitCount / totalItems) * 100)
+      : null;
+  const afterCoveragePct =
+    coverageSource !== "none" && totalItems > 0
+      ? Math.round((afterHitCount / totalItems) * 100)
+      : null;
+  const coverageDeltaPct =
+    beforeCoveragePct !== null && afterCoveragePct !== null
+      ? afterCoveragePct - beforeCoveragePct
+      : null;
+
+  const beforeAiScore =
+    typeof input.beforeAiScore === "number" && Number.isFinite(input.beforeAiScore)
+      ? input.beforeAiScore
+      : null;
+  const afterAiScore =
+    typeof input.afterAiScore === "number" && Number.isFinite(input.afterAiScore)
+      ? input.afterAiScore
+      : null;
+
+  return {
+    beforeChars,
+    afterChars,
+    charDelta: afterChars - beforeChars,
+    beforeCells,
+    afterCells,
+    cellsDelta: afterCells - beforeCells,
+    wordLimitMax: limit,
+    redLineStatus,
+    beforeHitCount,
+    afterHitCount,
+    totalItems,
+    coverageSource,
+    beforeCoveragePct,
+    afterCoveragePct,
+    coverageDeltaPct,
+    beforeAiScore,
+    afterAiScore,
+    aiScoreDelta:
+      beforeAiScore !== null && afterAiScore !== null
+        ? Math.round((afterAiScore - beforeAiScore) * 10) / 10
+        : null,
+  };
+}

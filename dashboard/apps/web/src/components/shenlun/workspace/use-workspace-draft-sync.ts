@@ -307,6 +307,7 @@ export function useWorkspaceDraftSync({
     pinnedWeakLabels,
     allEvidenceParagraphIds,
     hidePreSubmitEssayHints,
+    materialCorpus,
     liveChecks,
     scheduleStudioSync,
     singleBudgetMin,

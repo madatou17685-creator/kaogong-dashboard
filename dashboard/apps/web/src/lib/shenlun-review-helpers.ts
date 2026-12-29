@@ -128,3 +128,32 @@ export function pickRecommendedNextShenlunLesson<
     errorCauseCount: 0,
   };
 }
+
+/**
+ * 从二稿（或最新提交稿）正文中切分可供一键收入个人闪卡的候选金句/规范句（10–120 字，去重，最多 maxCount 条）。
+ */
+export function extractCandidateGoldSentences(
+  answerText: string,
+  maxCount = 12,
+): string[] {
+  if (!answerText || !answerText.trim()) return [];
+  const rawParts = answerText.split(/[。！？\n]+/u);
+  const seen = new Set<string>();
+  const out: string[] = [];
+
+  for (const raw of rawParts) {
+    const cleaned = raw
+      .replace(/^\s*(?:[（(]?[一二三四五六七八九十\d]+[）)、.．:：]|[•·\-—]+)\s*/u, "")
+      .replace(/\s+/gu, " ")
+      .trim();
+    if (cleaned.length < 10 || cleaned.length > 120) continue;
+    // 跳过纯占位模板句
+    if (/^【[^】]+】$/u.test(cleaned)) continue;
+    if (seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    out.push(cleaned);
+    if (out.length >= maxCount) break;
+  }
+
+  return out;
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { diffShenlunDrafts } from "./shenlun2-diff.ts";
+import { computeRevisionEvolution, diffShenlunDrafts } from "./shenlun2-diff.ts";
 
 test("diffShenlunDrafts computes Chinese character edits and charDelta", () => {
   const before = "南京推出沉浸体验项目，吸引了非常多的年轻市民和游客前来参观游玩。";
@@ -25,6 +25,40 @@ test("diffShenlunDrafts computes Chinese character edits and charDelta", () => {
     .join("");
   assert.equal(rebuiltBefore, before);
   assert.equal(rebuiltAfter, after);
+});
+
+test("computeRevisionEvolution tracks hit-rate lift and 25-grid redline recovery (Leap #3)", () => {
+  const evo = computeRevisionEvolution({
+    beforeAttempt: { charCount: 215, gridCells: 230 },
+    afterAttempt: { charCount: 186, gridCells: 194 },
+    wordLimitMax: 200,
+    totalItems: 5,
+    beforeReviewed: [
+      { status: "covered" },
+      { status: "covered" },
+      { status: "missed" },
+      { status: "missed" },
+      { status: "partial" },
+    ],
+    afterReviewed: [
+      { status: "covered" },
+      { status: "covered" },
+      { status: "covered" },
+      { status: "covered" },
+      { status: "partial" },
+    ],
+    beforeAiScore: 13,
+    afterAiScore: 17,
+  });
+
+  assert.equal(evo.charDelta, -29);
+  assert.equal(evo.cellsDelta, -36);
+  assert.equal(evo.redLineStatus, "recovered");
+  assert.equal(evo.coverageSource, "reviewed");
+  assert.equal(evo.beforeCoveragePct, 40);
+  assert.equal(evo.afterCoveragePct, 80);
+  assert.equal(evo.coverageDeltaPct, 40);
+  assert.equal(evo.aiScoreDelta, 4);
 });
 
 test("diffShenlunDrafts handles identical and empty texts", () => {
@@ -59,4 +93,38 @@ test("diffShenlunDrafts falls back to sentence-level LCS on very long texts", ()
     .join("");
   assert.equal(rebuiltBefore, before);
   assert.equal(rebuiltAfter, after);
+});
+
+test("computeRevisionEvolution tracks hit-rate lift and 25-grid redline recovery (Leap #3)", () => {
+  const evo = computeRevisionEvolution({
+    beforeAttempt: { charCount: 215, gridCells: 230 },
+    afterAttempt: { charCount: 186, gridCells: 194 },
+    wordLimitMax: 200,
+    totalItems: 5,
+    beforeReviewed: [
+      { status: "covered" },
+      { status: "covered" },
+      { status: "missed" },
+      { status: "missed" },
+      { status: "partial" },
+    ],
+    afterReviewed: [
+      { status: "covered" },
+      { status: "covered" },
+      { status: "covered" },
+      { status: "covered" },
+      { status: "partial" },
+    ],
+    beforeAiScore: 13,
+    afterAiScore: 17,
+  });
+
+  assert.equal(evo.charDelta, -29);
+  assert.equal(evo.cellsDelta, -36);
+  assert.equal(evo.redLineStatus, "recovered");
+  assert.equal(evo.coverageSource, "reviewed");
+  assert.equal(evo.beforeCoveragePct, 40);
+  assert.equal(evo.afterCoveragePct, 80);
+  assert.equal(evo.coverageDeltaPct, 40);
+  assert.equal(evo.aiScoreDelta, 4);
 });

@@ -1,6 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
+  useCallback,
   useId,
   useImperativeHandle,
   useMemo,
@@ -11,12 +13,15 @@ import {
 import {
   AlertTriangle,
   CheckCircle2,
+  Crosshair,
   Grid3X3,
   Info,
   Keyboard,
   PenTool,
   Printer,
+  Scissors,
   Send,
+  X,
 } from "lucide-react";
 import {
   createDefaultProfile,
@@ -26,9 +31,29 @@ import {
 } from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
 import type { SmallCheckItem } from "@/lib/shenlun-small-checks";
+import {
+  findFirstOverflowRange,
+  findSentenceBoundsAtOffset,
+  resolveGridCellSelection,
+} from "@/lib/shenlun-grid-cursor";
 import type { SaveIndicator } from "@/components/shenlun/workspace/use-shenlun-workspace";
 import { printShenlunGridSheet } from "@/lib/shenlun-print";
 import { cn } from "@/lib/cn";
+
+const DynamicCompressionCoachPanel = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/compression-coach-panel").then(
+      (mod) => mod.CompressionCoachPanel,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet p-2.5 text-2xs text-subtle">
+        正在加载四刀压字教练…
+      </div>
+    ),
+  },
+);
 
 const GRID_COLUMNS = 25;
 const GRID_PROFILE = withProfile(createDefaultProfile(), {
@@ -129,6 +154,7 @@ export interface WritingEditorHandle {
     snippet: string,
     mode?: "cursor" | "append" | "replace",
   ) => void;
+  selectRange: (start: number, end: number, label?: string) => void;
 }
 
 export function WritingEditor({
@@ -143,6 +169,8 @@ export function WritingEditor({
   saveState = "idle",
   saveError = null,
   liveChecks,
+  materialCorpus = null,
+  customWaterWords,
   editorRef,
   viewMode: controlledViewMode,
   onChangeViewMode,
@@ -161,6 +189,8 @@ export function WritingEditor({
   saveState?: SaveIndicator;
   saveError?: string | null;
   liveChecks?: readonly SmallCheckItem[];
+  materialCorpus?: string | null;
+  customWaterWords?: readonly string[];
   editorRef?: Ref<WritingEditorHandle>;
   viewMode?: "text" | "grid";
   onChangeViewMode?: (next: "text" | "grid") => void;
@@ -172,16 +202,27 @@ export function WritingEditor({
     "text",
   );
   const viewMode = controlledViewMode ?? internalViewMode;
-  const setViewMode = (next: "text" | "grid" | ((v: "text" | "grid") => "text" | "grid")) => {
-    const resolved = typeof next === "function" ? next(viewMode) : next;
-    if (onChangeViewMode) {
-      onChangeViewMode(resolved);
-    } else {
-      setInternalViewMode(resolved);
-    }
-  };
+  const setViewMode = useCallback(
+    (next: "text" | "grid" | ((v: "text" | "grid") => "text" | "grid")) => {
+      const resolved = typeof next === "function" ? next(viewMode) : next;
+      if (onChangeViewMode) {
+        onChangeViewMode(resolved);
+      } else {
+        setInternalViewMode(resolved);
+      }
+    },
+    [onChangeViewMode, viewMode],
+  );
   const [paperChars, setPaperChars] = useState("");
   const [activeCheckId, setActiveCheckId] = useState<string | null>(null);
+  const [coachOpen, setCoachOpen] = useState(false);
+  const [cursorJumpNotice, setCursorJumpNotice] = useState<{
+    label: string;
+    start: number;
+    end: number;
+    sentenceStart: number;
+    sentenceEnd: number;
+  } | null>(null);
   const [printFeedback, setPrintFeedback] = useState<string | null>(null);
   const paperCharsInputId = useId();
   const paperOcrTextareaId = useId();
@@ -198,9 +239,55 @@ export function WritingEditor({
   );
   const gridCells = gridLayout.physicalCellCount;
 
+  const focusAndSelectRange = useCallback(
+    (start: number, end: number, label?: string) => {
+      const safeStart = Math.max(0, Math.min(answerText.length, start));
+      const safeEnd = Math.max(safeStart, Math.min(answerText.length, end));
+      const sent = findSentenceBoundsAtOffset(answerText, safeStart);
+      const wasGrid = viewMode === "grid";
+
+      if (inputMedium !== "keyboard") onChangeMedium("keyboard");
+      if (wasGrid) setViewMode("text");
+
+      if (label) {
+        setCursorJumpNotice({
+          label,
+          start: safeStart,
+          end: safeEnd,
+          sentenceStart: sent.start,
+          sentenceEnd: sent.end,
+        });
+      }
+
+      const applySelection = () => {
+        const el = textareaRef.current;
+        if (!el) return;
+        el.focus();
+        el.setSelectionRange(safeStart, safeEnd);
+        if (el.value.length > 0 && el.scrollHeight > el.clientHeight) {
+          const ratio = safeStart / el.value.length;
+          el.scrollTop = Math.max(
+            0,
+            Math.round((el.scrollHeight - el.clientHeight) * ratio),
+          );
+        }
+      };
+
+      if (wasGrid) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(applySelection);
+        });
+      } else {
+        window.requestAnimationFrame(applySelection);
+      }
+    },
+    [answerText, inputMedium, onChangeMedium, setViewMode, viewMode],
+  );
+
   useImperativeHandle(
     editorRef,
     () => ({
+      selectRange: focusAndSelectRange,
       insertAtCursor(snippet, mode = "cursor") {
         const trimmed = snippet.trim();
         if (!trimmed) return;
@@ -247,13 +334,49 @@ export function WritingEditor({
         }
       },
     }),
-    [answerText, capacity, inputMedium, onChangeText, viewMode],
+    [answerText, capacity, focusAndSelectRange, inputMedium, onChangeText, viewMode],
   );
 
   const limit = wordLimitMax ?? 0;
   const ratio = limit > 0 ? gridCells / limit : 0;
   const isOverflow = limit > 0 && gridCells > limit;
   const isSweetSpot = limit > 0 && ratio >= 0.85 && ratio <= 1.0;
+
+  const firstOverflow = useMemo(
+    () =>
+      isOverflow && limit > 0
+        ? findFirstOverflowRange(answerText, gridLayout.rows, limit, GRID_COLUMNS)
+        : null,
+    [answerText, gridLayout.rows, isOverflow, limit],
+  );
+
+  const showCoachTrigger = Boolean(
+    inputMedium === "keyboard" &&
+      answerText.trim().length >= 16 &&
+      liveChecks?.some(
+        (c) =>
+          c.id === "water-words" ||
+          c.id === "material-copy-heavy" ||
+          c.id === "word-limit-over" ||
+          c.id === "long-sentence",
+      ),
+  );
+
+  const handleApplyCoachReplacement = (
+    start: number,
+    end: number,
+    replacement: string,
+  ) => {
+    const next = `${answerText.slice(0, start)}${replacement}${answerText.slice(end)}`;
+    const c = countNonSpaceChars(next);
+    const g = layoutShenlunText(next, capacity).physicalCellCount;
+    onChangeText(next, c, g);
+    focusAndSelectRange(
+      start,
+      start + replacement.length,
+      replacement ? `已替换为「${replacement}」` : "已一键删去低效水词",
+    );
+  };
 
   // 仅渲染已占行 + 2 行缓冲（大作文 1200 字也保持流畅）
   const visibleRows = useMemo(() => {
@@ -433,9 +556,15 @@ export function WritingEditor({
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() =>
-                    setActiveCheckId(expanded ? null : item.id)
-                  }
+                  onClick={() => {
+                    if (
+                      item.id === "water-words" ||
+                      item.id === "material-copy-heavy"
+                    ) {
+                      setCoachOpen(true);
+                    }
+                    setActiveCheckId(expanded ? null : item.id);
+                  }}
                   className={cn(
                     "tap-compact inline-flex min-h-7 items-center gap-1 rounded-control border px-2 py-0.5 transition-colors motion-reduce:transition-none",
                     item.level === "warn"
@@ -451,6 +580,23 @@ export function WritingEditor({
                 </button>
               );
             })}
+            {showCoachTrigger ? (
+              <button
+                type="button"
+                data-shenlun-coach-toggle
+                aria-expanded={coachOpen}
+                onClick={() => setCoachOpen((v) => !v)}
+                className={cn(
+                  "tap-compact ml-auto inline-flex min-h-7 items-center gap-1 rounded-control border px-2 py-0.5 font-semibold transition-colors motion-reduce:transition-none",
+                  coachOpen
+                    ? "border-line-strong bg-riso-butter text-riso-ink"
+                    : "border-mark/40 bg-mark/10 text-mark hover:bg-mark/15",
+                )}
+              >
+                <Scissors className="size-3 shrink-0" aria-hidden />
+                {coachOpen ? "收起压字教练" : "四刀压字教练"}
+              </button>
+            ) : null}
           </div>
           {(() => {
             const activeItem = liveChecks.find((c) => c.id === activeCheckId);
@@ -463,6 +609,20 @@ export function WritingEditor({
           })()}
         </div>
       )}
+
+      {inputMedium === "keyboard" && coachOpen ? (
+        <DynamicCompressionCoachPanel
+          answerText={answerText}
+          materialCorpus={materialCorpus}
+          wordLimitMax={wordLimitMax}
+          customWaterWords={customWaterWords}
+          onLocateRange={(start, end, label) =>
+            focusAndSelectRange(start, end, `压字定位：${label}`)
+          }
+          onApplyReplacement={handleApplyCoachReplacement}
+          onClose={() => setCoachOpen(false)}
+        />
+      ) : null}
 
       {/* 主书写区 */}
       {inputMedium === "paper" ? (
@@ -543,6 +703,29 @@ export function WritingEditor({
         </div>
       ) : viewMode === "grid" ? (
         <div className="flex flex-1 flex-col justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-2xs">
+            <span className="inline-flex items-center gap-1 text-muted">
+              <Crosshair className="size-3 text-mark" aria-hidden />
+              点击任意格子或超红线句，一键切回编辑框定位选中
+            </span>
+            {firstOverflow ? (
+              <button
+                type="button"
+                data-shenlun-jump-overflow-sentence
+                onClick={() =>
+                  focusAndSelectRange(
+                    firstOverflow.start,
+                    firstOverflow.end,
+                    `已定位超红线句（始于第 ${firstOverflow.cellPos} 格）`,
+                  )
+                }
+                className="riso-pill tap-control inline-flex min-h-8 items-center gap-1 bg-riso-coral px-2.5 py-0.5 text-2xs font-bold text-riso-ink hover:bg-riso-butter"
+              >
+                <Crosshair className="size-3" aria-hidden />
+                定位超红线句 (+{gridCells - limit} 格)
+              </button>
+            ) : null}
+          </div>
           <div
             data-shenlun-grid-view
             className="max-h-[460px] flex-1 overflow-auto rounded-card border-2 border-line-strong bg-surface-2 p-2 shadow-card-sm"
@@ -569,20 +752,48 @@ export function WritingEditor({
                       {row.cells.map((cell) => {
                         const absCellPos = row.index * GRID_COLUMNS + cell.column + 1;
                         const isCellOverLimit = limit > 0 && absCellPos > limit;
+                        const isOverflowCell = !cell.empty && (isCellOverLimit || cell.overflow);
                         return (
-                          <span
+                          <button
                             key={`${row.index}-${cell.column}`}
-                            className={cn(
-                              "flex aspect-square items-center justify-center border text-[11px] leading-none",
+                            type="button"
+                            data-inline-trigger
+                            data-grid-cell-pos={absCellPos}
+                            data-grid-cell-overflow={isOverflowCell ? "1" : undefined}
+                            aria-label={
                               cell.empty
-                                ? "border-line text-transparent"
-                                : isCellOverLimit || cell.overflow
-                                  ? "border-negative bg-negative/15 text-negative"
-                                  : "border-line bg-surface text-ink",
+                                ? `第 ${absCellPos} 格（空格）`
+                                : isOverflowCell
+                                  ? `第 ${absCellPos} 格「${cell.display}」超红线，点击回编辑框选中整句`
+                                  : `第 ${absCellPos} 格「${cell.display}」，点击回编辑框定位`
+                            }
+                            onClick={() => {
+                              const sel = resolveGridCellSelection(
+                                answerText,
+                                cell,
+                                isOverflowCell,
+                              );
+                              focusAndSelectRange(
+                                sel.start,
+                                sel.end,
+                                isOverflowCell
+                                  ? `第 ${absCellPos} 格超红线 · 已选中所属整句`
+                                  : cell.empty
+                                    ? `已跳至第 ${absCellPos} 格对应位置`
+                                    : `已定位第 ${absCellPos} 格「${cell.display}」`,
+                              );
+                            }}
+                            className={cn(
+                              "flex aspect-square items-center justify-center border p-0 text-[11px] leading-none transition-colors hover:border-line-strong motion-reduce:transition-none",
+                              cell.empty
+                                ? "border-line text-transparent hover:bg-surface/60"
+                                : isOverflowCell
+                                  ? "border-negative bg-negative/15 font-semibold text-negative hover:bg-negative/25"
+                                  : "border-line bg-surface text-ink hover:bg-riso-butter/60 hover:text-riso-ink",
                             )}
                           >
                             {cell.empty ? "·" : cell.display}
-                          </span>
+                          </button>
                         );
                       })}
                     </div>
@@ -616,6 +827,45 @@ export function WritingEditor({
         </div>
       ) : (
         <div className="flex flex-1 flex-col gap-2">
+          {cursorJumpNotice ? (
+            <div
+              role="status"
+              data-shenlun-cursor-jump-notice
+              className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-mark/40 bg-riso-butter/40 px-2.5 py-1.5 text-2xs text-riso-ink"
+            >
+              <span className="inline-flex items-center gap-1 font-semibold">
+                <Crosshair className="size-3 shrink-0" aria-hidden />
+                {cursorJumpNotice.label}
+              </span>
+              <div className="flex items-center gap-2">
+                {cursorJumpNotice.sentenceEnd > cursorJumpNotice.sentenceStart &&
+                (cursorJumpNotice.start !== cursorJumpNotice.sentenceStart ||
+                  cursorJumpNotice.end !== cursorJumpNotice.sentenceEnd) ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      focusAndSelectRange(
+                        cursorJumpNotice.sentenceStart,
+                        cursorJumpNotice.sentenceEnd,
+                        "已选中所属整句",
+                      )
+                    }
+                    className="font-semibold underline"
+                  >
+                    选中整句
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  aria-label="关闭定位提示"
+                  onClick={() => setCursorJumpNotice(null)}
+                  className="text-riso-ink/80 hover:text-riso-ink"
+                >
+                  <X className="size-3.5" aria-hidden />
+                </button>
+              </div>
+            </div>
+          ) : null}
           <label htmlFor={keyboardTextareaId} className="sr-only">
             申论作答编辑框
           </label>

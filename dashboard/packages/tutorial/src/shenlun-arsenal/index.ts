@@ -141,7 +141,7 @@ const CASE_AND_QUOTE_CARDS: readonly ShenlunArsenalCard[] = [
     insertText: item.usageDemo,
     usageTip: `适合用于「${item.position}」，契合「${item.theme}」类大作文（星标后自动加入个人 SRS 闪卡）。`,
     flashcardFront: `【金句 · ${item.theme} / ${item.position}】出处「${item.source}」的经典名言是什么？`,
-    flashcardBack: `${item.quote}\n示范：${item.usageDemo}`,
+    flashcardBack: `${item.quote}（出处：${item.source} · 适用：${item.position}）`,
     tags: [item.theme, item.position, "金句", item.source],
     srsEligible: false,
   })),
@@ -171,6 +171,12 @@ const PHRASE_CONVERSION_CARDS: readonly ShenlunArsenalCard[] =
         ? `【公文/短评衔接】遇到「${item.colloquial}」如何写得克制有力？`
         : `【规范词转化 · ${item.theme}】材料口语「${item.colloquial}」如何压缩为申论规范词？`,
       flashcardBack: `${item.formal}（适用：${item.usage}）`,
+      ...(item.examSentenceDemo
+        ? { examSentenceDemo: item.examSentenceDemo }
+        : {}),
+      ...(item.beforeAfterContrast
+        ? { beforeAfterContrast: item.beforeAfterContrast }
+        : {}),
       tags: isGongwenConnector
         ? [item.theme, "公文衔接", "短评"]
         : [item.theme, "规范词", "压字", item.formal],
@@ -196,7 +202,7 @@ export const PARAGRAPH_COMPRESS_CARDS: readonly ShenlunArsenalCard[] =
     insertText: item.modelCompressed,
     usageTip: `目标把 ${item.rawMaterial.replace(/\s+/gu, "").length} 字长段压缩到 ${item.targetMaxChars} 字内，留核心动宾原词砍故事数字。`,
     flashcardFront: `【段落极限压字 · 限 ${item.targetMaxChars} 字】\n${item.rawMaterial}`,
-    flashcardBack: `${item.modelCompressed}\n\n关键改刀：\n• ${item.keyTransformations.join("\n• ")}`,
+    flashcardBack: `关键改刀：\n• ${item.keyTransformations.join("\n• ")}`,
     targetMaxChars: item.targetMaxChars,
     tags: [item.tag, item.source, "段落压字", "四刀法"],
     srsEligible: true,

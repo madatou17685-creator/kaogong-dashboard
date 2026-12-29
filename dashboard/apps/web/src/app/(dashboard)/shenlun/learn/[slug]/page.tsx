@@ -8,6 +8,10 @@ import {
   type ShenlunQuestionStage,
 } from "@kg/db";
 import { getShenlunArsenalCard } from "@kg/tutorial/shenlun-arsenal";
+import {
+  getShenlunCompactDemo,
+  toCompactDemoReference,
+} from "@kg/tutorial/shenlun-compact-demos";
 import { SHENLUN_ESSAY_DRILLS } from "@kg/tutorial/shenlun-essay-drills";
 import {
   SHENLUN_CHEATSHEET_TABS,
@@ -103,14 +107,17 @@ async function loadExampleData(
     })),
   }));
 
-  const refTabLabels = buildReferenceTabLabels(
-    bankQ.question.references,
-    bankQ.paperId,
-  );
-  const references = bankQ.question.references.map((r, idx) => ({
+  const compactDemo = kind === "small" ? getShenlunCompactDemo(questionKey) : null;
+  const rawReferences = compactDemo
+    ? [...bankQ.question.references, toCompactDemoReference(compactDemo)]
+    : bankQ.question.references;
+  const refTabLabels = buildReferenceTabLabels(rawReferences, bankQ.paperId);
+  const references = rawReferences.map((r, idx) => ({
     referenceId: r.referenceId,
     label: refTabLabels[idx] ?? (r.organization || `参考示范 ${idx + 1}`),
     organization: r.organization,
+    referenceGroup: r.referenceGroup,
+    notes: r.notes,
     answerText: r.answerText,
   }));
 

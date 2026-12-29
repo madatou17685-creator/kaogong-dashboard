@@ -19,6 +19,8 @@ export const SHENLUN_EXPRESSION_THEMES = [
 
 export type ShenlunExpressionTheme = (typeof SHENLUN_EXPRESSION_THEMES)[number];
 
+import { SHENLUN_PHRASE_CONTEXT_UPGRADES } from "./shenlun-expressions-upgrades.ts";
+
 export interface ShenlunPhraseConversion {
   id: string;
   theme: ShenlunExpressionTheme;
@@ -28,9 +30,13 @@ export interface ShenlunPhraseConversion {
   formal: string;
   /** 适用场景（小题压字 / 短评 / 大作文） */
   usage: string;
+  /** 高频规范词真题短句嵌入示范（P1-9） */
+  examSentenceDemo?: string;
+  /** 冗长病句 vs 压字高分句对比（P1-9） */
+  beforeAfterContrast?: { bloated: string; compact: string };
 }
 
-export const SHENLUN_PHRASE_CONVERSIONS: readonly ShenlunPhraseConversion[] = [
+const RAW_SHENLUN_PHRASE_CONVERSIONS: readonly ShenlunPhraseConversion[] = [
   // 产业升级 / 新质生产力
   {
     id: "conv-ind-01",
@@ -601,3 +607,14 @@ export const SHENLUN_PHRASE_CONVERSIONS: readonly ShenlunPhraseConversion[] = [
     usage: "广东省市/县镇 Q2（30 分 ≤300 字）高命中率并列句式",
   },
 ];
+
+export const SHENLUN_PHRASE_CONVERSIONS: readonly ShenlunPhraseConversion[] =
+  RAW_SHENLUN_PHRASE_CONVERSIONS.map((item) => {
+    const upgrade = SHENLUN_PHRASE_CONTEXT_UPGRADES[item.id];
+    if (!upgrade) return item;
+    return {
+      ...item,
+      examSentenceDemo: upgrade.examSentenceDemo,
+      beforeAfterContrast: upgrade.beforeAfterContrast,
+    };
+  });

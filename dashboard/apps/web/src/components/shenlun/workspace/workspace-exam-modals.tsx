@@ -6,6 +6,7 @@ import {
   formatShenlunDuration,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
+import { buildExamPacingComparison } from "@/lib/shenlun-pacing";
 import { cn } from "@/lib/cn";
 import type { ExamFinishChecklistItem } from "./use-exam-session";
 import { formatPauseMinutes, type ExamPauseState } from "./workspace-helpers";
@@ -134,6 +135,19 @@ export function ExamSummaryModal({
   onClose: () => void;
 }) {
   const paperQuestions = question.paperQuestions ?? [];
+  const pacingComparison = examReport
+    ? buildExamPacingComparison(
+        paperQuestions.map((pq) => ({
+          questionId: pq.questionId,
+          ordinal: pq.ordinal,
+          questionType: pq.questionType,
+          isShortReview: pq.isShortReview,
+          maxScore: pq.maxScore ?? null,
+        })),
+        examReport.items,
+        examDurationMin,
+      )
+    : null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div aria-hidden className="absolute inset-0 bg-scrim" />
@@ -198,6 +212,92 @@ export function ExamSummaryModal({
                 ? `中途暂停 ${completedPauseStats.pauseCount} 次 · 共 ${formatPauseMinutes(completedPauseStats.pausedTotalSec)}`
                 : "全程无暂停（标准闭卷模考）"}
             </p>
+            {pacingComparison && pacingComparison.rows.length > 0 && (
+              <div
+                data-shenlun-exam-pacing-chart
+                className="space-y-2 rounded-control border border-line bg-surface-2/60 p-3 text-2xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold text-ink">
+                    逐题配速对比（实际耗时 vs 建议预算）
+                  </span>
+                  <div className="flex items-center gap-3 text-[11px] text-subtle">
+                    <span className="inline-flex items-center gap-1">
+                      <span className="inline-block h-2 w-3 rounded-sm bg-surface-3 border border-line-strong/40" />
+                      预算
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <span className="inline-block h-2 w-3 rounded-sm bg-positive" />
+                      稳健
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <span className="inline-block h-2 w-3 rounded-sm bg-negative" />
+                      超时
+                    </span>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  {pacingComparison.rows.map((row) => {
+                    const budgetPct = Math.max(
+                      6,
+                      Math.min(100, Math.round((row.budgetMin / pacingComparison.maxMinutes) * 100)),
+                    );
+                    const actualPct =
+                      row.actualSec > 0
+                        ? Math.max(
+                            3,
+                            Math.min(100, Math.round((row.actualMin / pacingComparison.maxMinutes) * 100)),
+                          )
+                        : 0;
+                    return (
+                      <div key={row.questionId} className="space-y-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium text-ink">{row.label}</span>
+                          <span
+                            className={cn(
+                              "num font-mono text-[11px]",
+                              row.status === "over"
+                                ? "font-bold text-negative"
+                                : row.status === "fast"
+                                  ? "text-positive"
+                                  : "text-subtle",
+                            )}
+                          >
+                            {row.actualSec > 0
+                              ? `${formatShenlunDuration(row.actualSec)} / ${row.budgetMin}分`
+                              : `未计时 / 预算 ${row.budgetMin}分`}
+                          </span>
+                        </div>
+                        <div className="relative h-4 overflow-hidden rounded bg-surface">
+                          <div
+                            aria-hidden
+                            style={{ width: `${budgetPct}%` }}
+                            className="absolute inset-y-0 left-0 border-r-2 border-dashed border-line-strong/60 bg-surface-3/80"
+                          />
+                          {actualPct > 0 ? (
+                            <div
+                              aria-hidden
+                              style={{ width: `${actualPct}%` }}
+                              className={cn(
+                                "absolute inset-y-1 left-0 rounded-r-sm",
+                                row.status === "over"
+                                  ? "bg-negative"
+                                  : row.status === "fast"
+                                    ? "bg-riso-mint"
+                                    : "bg-positive",
+                              )}
+                            />
+                          ) : null}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="border-t border-line/70 pt-1.5 text-[11px] text-muted">
+                  {pacingComparison.insight}
+                </p>
+              </div>
+            )}
           </div>
         )}
 

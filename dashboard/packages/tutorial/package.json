@@ -32,6 +32,7 @@
     "./shenlun-gongwen-specimens": "./src/shenlun-gongwen-specimens.ts",
     "./shenlun-arsenal": "./src/shenlun-arsenal/index.ts",
     "./shenlun-arsenal-meta": "./src/shenlun-arsenal/types.ts",
+    "./shenlun-compact-demos": "./src/shenlun-compact-demos.ts",
     "./shenlun-curriculum": "./src/shenlun-curriculum/index.ts"
   }
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  buildExamPacingComparison,
   computePaperPacingPlan,
   computeSingleQuestionBudgetMin,
   formatPacingComparison,
@@ -82,4 +83,24 @@ test("formatPacingComparison classifies overtime, steady, and early finishes", (
   assert.match(fast!.label, /提前 7分/);
 
   assert.equal(formatPacingComparison(0, 25), null);
+});
+
+test("buildExamPacingComparison detects small-question overtime squeezing essay time (Leap #4)", () => {
+  const cmp = buildExamPacingComparison(
+    [
+      { questionId: "q1", ordinal: 1, questionType: "归纳概括", isShortReview: false, maxScore: 20 },
+      { questionId: "q2", ordinal: 2, questionType: "公文写作", isShortReview: false, maxScore: 30 },
+      { questionId: "q3", ordinal: 3, questionType: "综合写作", isShortReview: false, maxScore: 50 },
+    ],
+    [
+      { questionKey: "zhejiang-a-2025/q1", elapsedSec: 40 * 60 },
+      { questionKey: "zhejiang-a-2025/q2", elapsedSec: 50 * 60 },
+      { questionKey: "zhejiang-a-2025/q3", elapsedSec: 55 * 60 },
+    ],
+    150,
+  );
+  assert.equal(cmp.rows.length, 3);
+  assert.equal(cmp.rows[0]?.status, "over");
+  assert.equal(cmp.rows[2]?.status, "fast");
+  assert.match(cmp.insight, /挤压了大作文时间/);
 });

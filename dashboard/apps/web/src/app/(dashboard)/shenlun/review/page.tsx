@@ -4,6 +4,7 @@ import {
   getShenlunEssayStudioSnapshot,
   listShenlunAnnotations,
   listShenlunErrorArchive,
+  listShenlunLatestRevisionTexts,
   listShenlunRevisionGrowthMap,
   type ShenlunRevisionGrowthSummary,
 } from "@kg/db";
@@ -66,17 +67,32 @@ export default async function ShenlunReviewRoute({
     starredAnnotations,
     initialPromotedAnnIds,
     growthByQuestion,
+    revisionTextsByQuestion,
+    initialCollectedGoldTexts,
   } = withLearningReader(
     (db) => {
       const essaySnap = getShenlunEssayStudioSnapshot(db);
       const promotedIds = essaySnap.assets
         .filter((a) => a.id.startsWith("ann-"))
         .map((a) => a.id.slice(4));
+      const collectedTexts: string[] = [];
+      for (const a of essaySnap.assets) {
+        try {
+          const parsed = JSON.parse(a.payloadJson) as { text?: string };
+          if (typeof parsed.text === "string" && parsed.text.trim()) {
+            collectedTexts.push(parsed.text.trim());
+          }
+        } catch {
+          if (a.payloadJson.trim()) collectedTexts.push(a.payloadJson.trim());
+        }
+      }
       return {
         errorItems: listShenlunErrorArchive(db),
         starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
         initialPromotedAnnIds: promotedIds,
         growthByQuestion: listShenlunRevisionGrowthMap(db),
+        revisionTextsByQuestion: listShenlunLatestRevisionTexts(db),
+        initialCollectedGoldTexts: collectedTexts,
       };
     },
     {
@@ -84,6 +100,16 @@ export default async function ShenlunReviewRoute({
       starredAnnotations: [],
       initialPromotedAnnIds: [] as string[],
       growthByQuestion: {} as Record<string, ShenlunRevisionGrowthSummary>,
+      revisionTextsByQuestion: {} as Record<
+        string,
+        {
+          attemptId: string;
+          mode: string;
+          answerText: string;
+          submittedAt: number;
+        }
+      >,
+      initialCollectedGoldTexts: [] as string[],
     },
   );
 
@@ -124,6 +150,8 @@ export default async function ShenlunReviewRoute({
       errorItems={errorItems}
       pointLabelMap={pointLabelMap}
       growthByQuestion={growthByQuestion}
+      revisionTextsByQuestion={revisionTextsByQuestion}
+      initialCollectedGoldTexts={initialCollectedGoldTexts}
       starredAnnotations={starredAnnotations}
       initialPromotedAnnIds={initialPromotedAnnIds}
       initialProvince={initialProvince}

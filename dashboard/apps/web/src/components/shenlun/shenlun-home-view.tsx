@@ -1,7 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   ArrowRight,
   Bookmark,
@@ -16,18 +17,28 @@ import {
 } from "lucide-react";
 import type { LessonStatus, ShenlunOverviewSnapshot } from "@kg/db";
 import type { ShenlunBankManifest } from "@kg/tutorial";
+import type { ShenlunArsenalCard } from "@kg/tutorial/shenlun-arsenal-meta";
 import type {
   ShenlunTrack,
   ShenlunTrackId,
 } from "@kg/tutorial/shenlun-curriculum";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { Progress } from "@/components/ui/progress";
+import type { ArsenalSrsEntry } from "@/lib/shenlun-arsenal-srs";
 import {
   pickRecommendedNextShenlunLesson,
   type ShenlunErrorCauseProfileEntry,
 } from "@/lib/shenlun-review-helpers";
 import { shenlunPaperProvinceDisplay } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
+
+const DynamicHomeDailyMicroRecall = dynamic(
+  () =>
+    import("@/components/shenlun/home-daily-micro-recall").then(
+      (m) => m.HomeDailyMicroRecall,
+    ),
+  { ssr: false },
+);
 
 type HomeViewMode = "tracks" | "unmastered" | "pending-bank" | "bookmarked";
 
@@ -118,6 +129,10 @@ export function ShenlunHomeView({
   errorProfile = [],
   activePresetId = null,
   activePresetLabel = null,
+  dailyMicroCards = [],
+  dailyMicroDueTotal = 0,
+  initialDailySrsMap = {},
+  examDate = null,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
@@ -126,11 +141,43 @@ export function ShenlunHomeView({
   errorProfile?: readonly ShenlunErrorCauseProfileEntry[];
   activePresetId?: string | null;
   activePresetLabel?: string | null;
+  dailyMicroCards?: readonly ShenlunArsenalCard[];
+  dailyMicroDueTotal?: number;
+  initialDailySrsMap?: Readonly<Record<string, ArsenalSrsEntry>>;
+  examDate?: string | null;
 }) {
   const [selectedTrack, setSelectedTrack] = useState<ShenlunTrackId | "all">(
     "all",
   );
   const [viewMode, setViewMode] = useState<HomeViewMode>("tracks");
+  const [microRecallOpen, setMicroRecallOpen] = useState(false);
+  const [dailySrsMap, setDailySrsMap] = useState<
+    Record<string, ArsenalSrsEntry>
+  >(() => ({ ...initialDailySrsMap }));
+  const [clearedCardIds, setClearedCardIds] = useState<string[]>([]);
+
+  const handleDailyCardRated = useCallback(
+    (cardId: string, entry: ArsenalSrsEntry) => {
+      setDailySrsMap((prev) => ({ ...prev, [cardId]: entry }));
+      if (entry.level === 0) {
+        setClearedCardIds((prev) => prev.filter((id) => id !== cardId));
+      } else {
+        setClearedCardIds((prev) =>
+          prev.includes(cardId) ? prev : [...prev, cardId],
+        );
+      }
+    },
+    [],
+  );
+
+  const remainingDueTotal = Math.max(
+    0,
+    dailyMicroDueTotal - clearedCardIds.length,
+  );
+  const remainingDailyCards = useMemo(
+    () => dailyMicroCards.filter((c) => !clearedCardIds.includes(c.id)),
+    [clearedCardIds, dailyMicroCards],
+  );
 
   const stats = useMemo(() => {
     const mastered = lessonRows.filter((r) => r.status === "mastered").length;
@@ -489,6 +536,54 @@ export function ShenlunHomeView({
         </Link>
       </section>
 
+      {/* 2.5 今日 10 卡微默写入口（跃迁 #6：按需懒加载弹窗，不拖慢首屏 JS） */}
+      <section
+        data-shenlun-daily-micro-recall
+        className="riso-card-sm flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
+      >
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full border border-line-strong/40 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+              <Sparkles className="size-3 shrink-0" aria-hidden />
+              每日微默写
+            </span>
+            <span className="num font-mono text-2xs font-semibold text-ink">
+              今日待默写 {remainingDueTotal} 张
+            </span>
+            {clearedCardIds.length > 0 ? (
+              <span className="num rounded-full bg-positive/15 px-2 py-0.5 text-2xs font-semibold text-positive">
+                本次已清 {clearedCardIds.length} 张
+              </span>
+            ) : null}
+          </div>
+          <p className="text-xs text-muted">
+            每次只抽最多 10 张高 ROI 到期卡（个人金句、星标好句、规范词与压字对比），约 3 分钟利用碎片时间保持手感。
+          </p>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <Link
+            href="/shenlun/arsenal?mode=flashcard"
+            prefetch={false}
+            className="riso-tool tap-control inline-flex min-h-10 items-center px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
+          >
+            完整闪卡库 →
+          </Link>
+          <button
+            type="button"
+            data-shenlun-daily-micro-btn
+            disabled={remainingDailyCards.length === 0}
+            onClick={() => setMicroRecallOpen(true)}
+            className="riso-pill tap-control inline-flex min-h-11 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Sparkles className="size-3.5 shrink-0" aria-hidden />
+            {remainingDailyCards.length > 0
+              ? `开始今日 ${Math.min(10, remainingDailyCards.length)} 卡微默写`
+              : "今日微默写已清零"}
+          </button>
+        </div>
+      </section>
+
       {/* 3. 6 大题型模块直达胶囊 */}
       <section
         data-shenlun-track-filter
@@ -812,6 +907,17 @@ export function ShenlunHomeView({
           })}
         </ul>
       )}
+
+      {microRecallOpen ? (
+        <DynamicHomeDailyMicroRecall
+          cards={remainingDailyCards.length > 0 ? remainingDailyCards : dailyMicroCards}
+          totalDue={remainingDueTotal}
+          initialSrsMap={dailySrsMap}
+          examDate={examDate}
+          onClose={() => setMicroRecallOpen(false)}
+          onRated={handleDailyCardRated}
+        />
+      ) : null}
     </ShenlunPage>
   );
 }

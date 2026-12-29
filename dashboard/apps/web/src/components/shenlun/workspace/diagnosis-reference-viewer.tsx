@@ -60,18 +60,23 @@ export function DiagnosisReferenceViewer({
       references.map((ref) => {
         const chars = countNonSpaceChars(ref.answerText);
         const cells = layoutShenlunText(ref.answerText, 2400).physicalCellCount;
+        const isCompactDemo = ref.referenceGroup === "local-compact-demo";
         const isLocalDemo = isLocalRewriteReference(ref, paperId);
         const isPublicRecollection = ref.referenceGroup === "public-analysis";
         const exceedsGrid = gridCap !== null && cells > gridCap;
+        const isGridControlled = gridCap !== null && cells <= gridCap;
         const firstLine = ref.answerText.split("\n")[0]?.trim() ?? "";
         const hasClicheTitle = isEssay && CLICHE_TITLE_RE.test(firstLine);
         return {
           chars,
           cells,
+          isCompactDemo,
           isLocalDemo,
           isPublicRecollection,
           exceedsGrid,
+          isGridControlled,
           hasClicheTitle,
+          notes: ref.notes ?? null,
         };
       }),
     [gridCap, isEssay, paperId, references],
@@ -83,6 +88,16 @@ export function DiagnosisReferenceViewer({
 
   const renderProvenanceHint = (m: (typeof metrics)[number] | undefined) => {
     if (!m) return null;
+    if (m.isCompactDemo) {
+      return (
+        <p className="rounded-control border border-positive/35 bg-positive/10 px-2.5 py-1 text-[11px] text-ink">
+          <strong className="text-positive">考场控格示范稿（已控格 · 本地）</strong>
+          {" · "}
+          实测 {m.cells} 格{gridCap ? ` ≤ ${gridCap} 格红线` : ""}，不计入机构多源共识。
+          {m.notes ? ` ${m.notes}` : ""}
+        </p>
+      );
+    }
     if (m.isLocalDemo) {
       return (
         <p className="rounded-control border border-line-strong/30 bg-riso-butter/35 px-2.5 py-1 text-[11px] text-riso-ink">
@@ -119,30 +134,52 @@ export function DiagnosisReferenceViewer({
     <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1">
-          {references.map((ref, idx) => (
-            <button
-              key={ref.referenceId}
-              type="button"
-              onClick={() => {
-                setCompareSideBySide(false);
-                setActiveRefIndex(idx);
-              }}
-              className={cn(
-                "rounded-control border px-2 py-1 text-2xs font-medium transition-colors motion-reduce:transition-none",
-                !compareSideBySide && activeRefIndex === idx
-                  ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                  : "border-line text-muted hover:text-ink",
-              )}
-            >
-              {refTabLabels[idx] ?? `参考 ${idx + 1}`}
-            </button>
-          ))}
+          {references.map((ref, idx) => {
+            const m = metrics[idx];
+            const isControlled = Boolean(m?.isGridControlled);
+            return (
+              <button
+                key={ref.referenceId}
+                type="button"
+                onClick={() => {
+                  setCompareSideBySide(false);
+                  setActiveRefIndex(idx);
+                }}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs font-medium transition-colors motion-reduce:transition-none",
+                  !compareSideBySide && activeRefIndex === idx
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : "border-line text-muted hover:text-ink",
+                )}
+              >
+                <span>{refTabLabels[idx] ?? `参考 ${idx + 1}`}</span>
+                {m?.isCompactDemo && isControlled ? (
+                  <span
+                    data-grid-controlled-badge
+                    className="rounded border border-positive/40 bg-positive/15 px-1 py-0 text-[10px] font-bold text-positive"
+                  >
+                    已控格
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {!compareSideBySide && primaryMetric && (
-            <span className="font-mono text-[11px] text-subtle num">
-              {primaryMetric.chars} 字 / {primaryMetric.cells} 格
-            </span>
+            <>
+              {primaryMetric.isGridControlled ? (
+                <span
+                  data-grid-controlled-badge
+                  className="rounded-full border border-positive/35 bg-positive/15 px-2 py-0.5 text-[11px] font-bold text-positive"
+                >
+                  已控格
+                </span>
+              ) : null}
+              <span className="font-mono text-[11px] text-subtle num">
+                {primaryMetric.chars} 字 / {primaryMetric.cells} 格
+              </span>
+            </>
           )}
           {references.length > 1 && (
             <button

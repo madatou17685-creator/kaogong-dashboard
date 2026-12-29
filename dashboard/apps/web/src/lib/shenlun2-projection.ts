@@ -5,6 +5,10 @@ import {
   resolveShenlunPaperProvenance,
   type ShenlunBankManifest,
 } from "@kg/tutorial";
+import {
+  getShenlunCompactDemo,
+  toCompactDemoReference,
+} from "@kg/tutorial/shenlun-compact-demos";
 import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import { getPrimaryLessonForQuestionType } from "@kg/tutorial/shenlun-curriculum";
 import { readShenlunMethodModel } from "@kg/tutorial/shenlun-method-model-io";
@@ -91,7 +95,12 @@ export async function loadShenlunUnifiedQuestion(
       reviewMode: q.rubric.reviewMode,
       questionMaterialIds: entry.materials.map((m) => m.materialId),
       paperMaterials: paper.materials,
-      references: q.references,
+      references: (() => {
+        const compactDemo = isEssay ? null : getShenlunCompactDemo(questionKey);
+        return compactDemo
+          ? [...q.references, toCompactDemoReference(compactDemo)]
+          : q.references;
+      })(),
       points: q.rubric.points,
       essayCriteria: q.rubric.essayCriteria,
       answerNote: entry.answerNote,

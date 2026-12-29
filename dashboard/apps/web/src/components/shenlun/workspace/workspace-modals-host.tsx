@@ -55,6 +55,10 @@ export function WorkspaceModalsHost({
           personalAssets={personalAssets}
           starredIds={starredArsenalIds}
           contextHint={`${question.title} ${question.prompt}`}
+          materialContext={question.paperMaterials
+            .flatMap((m) => m.paragraphs.map((p) => p.text))
+            .join("\n")
+            .slice(0, 4000)}
           onClose={onCloseArsenal}
           onInsertText={onInsertArsenalText}
         />

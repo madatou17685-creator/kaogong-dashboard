@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { getGongwenFormatSpecimen } from "@kg/tutorial/shenlun-gongwen-specimens";
+import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
 import type {
   SmallGuidedExampleData,
   WorkedExampleLoadedItem,
@@ -39,6 +40,25 @@ export function SmallTheaterStep4({
     () => data.references[refIdx % Math.max(1, data.references.length)],
     [data.references, refIdx],
   );
+  const gridCap = useMemo(() => {
+    const wl = data.wordLimit;
+    if (!wl) return null;
+    if (typeof wl.max === "number" && wl.max > 0) {
+      return /(?:左右|约)/u.test(wl.label ?? "") ? Math.round(wl.max * 1.1) : wl.max;
+    }
+    const approx = /(?:约\s*(\d+)\s*字|(\d+)\s*字左右)/u.exec(wl.label ?? "");
+    return approx ? Math.round(Number(approx[1] ?? approx[2]) * 1.1) : null;
+  }, [data.wordLimit]);
+  const refCellCounts = useMemo(() => {
+    const profile = createDefaultProfile();
+    return data.references.map(
+      (r) =>
+        layoutBlock(
+          { blockId: r.referenceId, blockTitle: r.label, text: r.answerText, capacity: 2400 },
+          profile,
+        ).physicalCellCount,
+    );
+  }, [data.references]);
   const gongwenTier = item.config.gongwenTierId
     ? getGongwenFormatSpecimen(item.config.gongwenTierId)
     : null;
@@ -124,22 +144,34 @@ export function SmallTheaterStep4({
         {data.references.length > 1 ? (
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-muted">参考版本：</span>
-            {data.references.map((r, i) => (
-              <button
-                key={r.referenceId}
-                type="button"
-                aria-pressed={i === refIdx % data.references.length}
-                onClick={() => setRefIdx(i)}
-                className={cn(
-                  "tap-compact rounded-full border px-2.5 py-0.5 text-xs",
-                  i === refIdx % data.references.length
-                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                    : "border-line bg-surface text-muted hover:text-ink",
-                )}
-              >
-                {r.label}
-              </button>
-            ))}
+            {data.references.map((r, i) => {
+              const cells = refCellCounts[i] ?? 0;
+              const isControlled = gridCap !== null && cells <= gridCap;
+              return (
+                <button
+                  key={r.referenceId}
+                  type="button"
+                  aria-pressed={i === refIdx % data.references.length}
+                  onClick={() => setRefIdx(i)}
+                  className={cn(
+                    "tap-compact inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs",
+                    i === refIdx % data.references.length
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                      : "border-line bg-surface text-muted hover:text-ink",
+                  )}
+                >
+                  <span>{r.label}</span>
+                  {r.referenceGroup === "local-compact-demo" && isControlled ? (
+                    <span
+                      data-grid-controlled-badge
+                      className="rounded border border-positive/40 bg-positive/15 px-1 text-[10px] font-bold text-positive"
+                    >
+                      已控格
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
         ) : null}
 

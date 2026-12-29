@@ -24,6 +24,7 @@ import {
   type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
 import { hasEssayCliche } from "@/lib/shenlun-cliche-rules";
+import { analyzeSubpointOverlap } from "@/lib/shenlun-yuandong-engine";
 import { cn } from "@/lib/cn";
 
 export interface SavedEssayOutlineDraft {
@@ -253,6 +254,24 @@ export function EssayOutlineTrainer({
         filledPoints > 0,
     };
   }, [activeEssay.keywords, pts, thesis, title]);
+
+  const subpointOverlap = useMemo(() => {
+    const promptText = activeEssay.chunks.map((ch) => ch.text).join("");
+    const rawKeywords = [
+      activeEssay.keywords.a,
+      activeEssay.keywords.b,
+      activeEssay.keywords.c,
+    ].filter((k): k is string => Boolean(k && k.trim().length > 0));
+    const safeTopicKeywords = revealed
+      ? rawKeywords
+      : rawKeywords.filter((kw) => {
+          const clean = kw.replace(/（.*?）|\(.*?\)/gu, "").trim();
+          return clean
+            .split(/[/／、|]/u)
+            .some((v) => v.trim().length > 0 && promptText.includes(v.trim()));
+        });
+    return analyzeSubpointOverlap(pts, safeTopicKeywords);
+  }, [activeEssay.chunks, activeEssay.keywords, pts, revealed]);
 
   const saveCurrentOutline = useCallback(async () => {
     const draft: SavedEssayOutlineDraft = {
@@ -685,6 +704,34 @@ export function EssayOutlineTrainer({
                   · 检出八股套壳，建议换材料实词
                 </span>
               ) : null}
+            </div>
+          ) : null}
+
+          {subpointOverlap.hasHighOverlap ? (
+            <div
+              data-subpoint-overlap-warning
+              role="status"
+              className="flex items-start gap-2 rounded-control border border-warning/45 bg-warning-soft px-3 py-2 text-2xs leading-5 text-warning"
+            >
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              <div className="space-y-0.5">
+                <p className="font-bold">
+                  分论点反交叉温和提醒（最高重合率{" "}
+                  <span className="num">
+                    {Math.round(subpointOverlap.maxOverlapRatio * 100)}%
+                  </span>
+                  ）
+                </p>
+                <p className="text-ink/90">
+                  {subpointOverlap.pairs
+                    .map(
+                      (pair) =>
+                        `第 ${pair.indexA + 1} 条与第 ${pair.indexB + 1} 条重合 ${Math.round(pair.overlapRatio * 100)}%（${pair.sharedBigrams.join("、")}）`,
+                    )
+                    .join("；")}
+                  。建议换成互不交叉的不同切面（如制度供给、基层治理、市场赋能）。
+                </p>
+              </div>
             </div>
           ) : null}
 

@@ -37,6 +37,8 @@ import { cn } from "@/lib/cn";
 export function AiFeedbackCard({
   question,
   selectedAttempt,
+  previousAttempt = null,
+  missedPointTargets = [],
   savedFeedback,
   onSaveAiFeedback,
   onDeleteAiFeedback,
@@ -44,6 +46,8 @@ export function AiFeedbackCard({
 }: {
   question: ShenlunUnifiedQuestionProjection;
   selectedAttempt: ShenlunAttemptRecord;
+  previousAttempt?: ShenlunAttemptRecord | null;
+  missedPointTargets?: readonly string[];
   savedFeedback: ShenlunAiFeedbackRecord | null;
   onSaveAiFeedback: (payload: {
     attemptId: string;
@@ -155,8 +159,8 @@ export function AiFeedbackCard({
     }
   };
 
-  const handlePreviewPrompt = (style: ShenlunAiPromptStyle) => {
-    const text = buildShenlunAiGradingPrompt({
+  const buildPromptText = (style: ShenlunAiPromptStyle) =>
+    buildShenlunAiGradingPrompt({
       question,
       answerText: selectedAttempt.answerText,
       inputMedium: selectedAttempt.inputMedium,
@@ -164,8 +168,18 @@ export function AiFeedbackCard({
       gridCells: selectedAttempt.gridCells,
       style,
       outlineSummary: extractOutlineSummary(),
+      ...(style === "revision-audit" && previousAttempt
+        ? {
+            previousAnswerText: previousAttempt.answerText,
+            previousCharCount: previousAttempt.charCount,
+            previousGridCells: previousAttempt.gridCells,
+            missedPointTargets,
+          }
+        : {}),
     });
-    setFallbackPromptModal(text);
+
+  const handlePreviewPrompt = (style: ShenlunAiPromptStyle) => {
+    setFallbackPromptModal(buildPromptText(style));
   };
 
   const minimalSchemaExample = useMemo(() => {
@@ -182,15 +196,7 @@ export function AiFeedbackCard({
   }, [question.essayCriteria, question.isEssay, question.points]);
 
   const handleCopyPrompt = (style: ShenlunAiPromptStyle) => {
-    const text = buildShenlunAiGradingPrompt({
-      question,
-      answerText: selectedAttempt.answerText,
-      inputMedium: selectedAttempt.inputMedium,
-      charCount: selectedAttempt.charCount,
-      gridCells: selectedAttempt.gridCells,
-      style,
-      outlineSummary: extractOutlineSummary(),
-    });
+    const text = buildPromptText(style);
     if (!navigator.clipboard) {
       setFallbackPromptModal(text);
       return;
@@ -295,10 +301,31 @@ export function AiFeedbackCard({
             )}
             {copiedStyle === "standard" ? "已复制精批 Prompt" : "复制 AI 精批"}
           </button>
+          {previousAttempt ? (
+            <button
+              type="button"
+              data-shenlun-ai-prompt="revision-audit"
+              onClick={() => handleCopyPrompt("revision-audit")}
+              className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-mint px-2.5 py-1 text-2xs font-bold text-riso-ink hover:bg-riso-butter"
+            >
+              {copiedStyle === "revision-audit" ? (
+                <Check className="size-3" />
+              ) : (
+                <Sparkles className="size-3" />
+              )}
+              {copiedStyle === "revision-audit"
+                ? "已复制二稿对比精批"
+                : "复制二稿对比精批"}
+            </button>
+          ) : null}
           <button
             type="button"
             data-shenlun-ai-preview
-            onClick={() => handlePreviewPrompt("standard")}
+            onClick={() =>
+              handlePreviewPrompt(
+                previousAttempt ? "revision-audit" : "standard",
+              )
+            }
             className="riso-tool tap-control inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
           >
             <Eye className="size-3" aria-hidden />

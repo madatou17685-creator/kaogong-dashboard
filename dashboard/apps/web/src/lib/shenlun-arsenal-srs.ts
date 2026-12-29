@@ -360,3 +360,46 @@ export function evaluatePhraseRecall(
     ratio: tokens.length > 0 ? matchedTokens.length / tokens.length : 0,
   };
 }
+
+/**
+ * 渲染层去重（P1-9）：判断闪卡背面核心答案与「考场落地示范」是否高度重复，
+ * 避免翻面后上下两张框堆叠几乎相同的一句话。
+ */
+export function isFlashcardBackDuplicateOfInsert(
+  flashcardBack: string,
+  insertText: string,
+): boolean {
+  const clean = (raw: string) =>
+    raw
+      .replace(/（(?:适用|出处)[：:][^）]*）/gu, "")
+      .replace(/^(?:速记|示范|标准)[：:]/u, "")
+      .replace(/[\s，。；：、！？“”‘’「」『』（）()·—\-…]/gu, "")
+      .trim()
+      .toLowerCase();
+
+  const a = clean(flashcardBack);
+  const b = clean(insertText);
+  if (!a || !b) return true;
+  if (a === b) return true;
+
+  const shorter = Math.min(a.length, b.length);
+  const longer = Math.max(a.length, b.length);
+  if ((a.includes(b) || b.includes(a)) && shorter / longer >= 0.72) {
+    return true;
+  }
+
+  if (shorter < 2) return false;
+  const bigramsOf = (s: string) => {
+    const out = new Set<string>();
+    for (let i = 0; i <= s.length - 2; i += 1) out.add(s.slice(i, i + 2));
+    return out;
+  };
+  const ga = bigramsOf(a);
+  const gb = bigramsOf(b);
+  let overlap = 0;
+  for (const g of ga) {
+    if (gb.has(g)) overlap += 1;
+  }
+  const dice = (2 * overlap) / (ga.size + gb.size);
+  return dice >= 0.85;
+}

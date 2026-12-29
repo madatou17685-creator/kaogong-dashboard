@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   buildShenlunErrorCauseProfile,
+  extractCandidateGoldSentences,
   pickRecommendedNextShenlunLesson,
 } from "./shenlun-review-helpers.ts";
 
@@ -48,4 +49,29 @@ test("pickRecommendedNextShenlunLesson follows 01->15 sequence instead of jumpin
   const rec = pickRecommendedNextShenlunLesson(rows, []);
   assert.equal(rec.reason, "sequence");
   assert.equal(rec.lesson.slug, "sl-01-audit-reading");
+});
+
+test("extractCandidateGoldSentences strips numbering, filters bounds, skips placeholders, and deduplicates", () => {
+  const draft = [
+    "太短了。",
+    "1. 坚持产教深度融合，打通技能人才培养与产业发展之间的最后一公里。",
+    "【分论点占位句】",
+    "一、推动基层治理重心下移，依托数字化网格实现诉求快速响应与闭环处置！",
+    "1. 坚持产教深度融合，打通技能人才培养与产业发展之间的最后一公里。",
+    "唯有厚植耐心资本生态，方能引导长期资金投早投小、陪跑硬科技企业成长？",
+  ].join("\n");
+  const candidates = extractCandidateGoldSentences(draft);
+  assert.equal(candidates.length, 3);
+  assert.equal(
+    candidates[0],
+    "坚持产教深度融合，打通技能人才培养与产业发展之间的最后一公里",
+  );
+  assert.equal(
+    candidates[1],
+    "推动基层治理重心下移，依托数字化网格实现诉求快速响应与闭环处置",
+  );
+  assert.equal(
+    candidates[2],
+    "唯有厚植耐心资本生态，方能引导长期资金投早投小、陪跑硬科技企业成长",
+  );
 });

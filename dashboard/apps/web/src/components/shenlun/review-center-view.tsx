@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -44,6 +45,14 @@ import {
 import { EmptyState } from "@/components/states";
 import { cn } from "@/lib/cn";
 
+const DynamicReviewGoldSentencePicker = dynamic(
+  () =>
+    import("@/components/shenlun/review-gold-sentence-picker").then(
+      (m) => m.ReviewGoldSentencePicker,
+    ),
+  { ssr: false },
+);
+
 type ReviewTab = "pending" | "revised" | "errors";
 
 const PENDING_STAGE_PRIORITY: Record<string, number> = {
@@ -77,6 +86,8 @@ export function ReviewCenterView({
   errorItems,
   pointLabelMap = {},
   growthByQuestion = {},
+  revisionTextsByQuestion = {},
+  initialCollectedGoldTexts = [],
   starredAnnotations,
   initialPromotedAnnIds = [],
   initialProvince = "all",
@@ -87,6 +98,18 @@ export function ReviewCenterView({
   errorItems: readonly ShenlunErrorArchiveItem[];
   pointLabelMap?: Readonly<Record<string, string>>;
   growthByQuestion?: Readonly<Record<string, ShenlunRevisionGrowthSummary>>;
+  revisionTextsByQuestion?: Readonly<
+    Record<
+      string,
+      {
+        attemptId: string;
+        mode: string;
+        answerText: string;
+        submittedAt: number;
+      }
+    >
+  >;
+  initialCollectedGoldTexts?: readonly string[];
   starredAnnotations: readonly ShenlunAnnotationRecord[];
   initialPromotedAnnIds?: readonly string[];
   initialProvince?: ShenlunTrackFilter;
@@ -101,6 +124,15 @@ export function ReviewCenterView({
   const [promotedAnnIds, setPromotedAnnIds] = useState<string[]>(() => [
     ...initialPromotedAnnIds,
   ]);
+  const [collectedGoldTexts, setCollectedGoldTexts] = useState<Set<string>>(
+    () => new Set(initialCollectedGoldTexts),
+  );
+  const [goldPickerTarget, setGoldPickerTarget] = useState<{
+    questionKey: string;
+    questionTitle: string;
+    answerText: string;
+    sourceMode: string;
+  } | null>(null);
 
   const handlePromoteToArsenal = async (ann: ShenlunAnnotationRecord) => {
     if (promotedAnnIds.includes(ann.id)) return;
@@ -689,6 +721,26 @@ export function ReviewCenterView({
                   </div>
 
                   <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-2.5">
+                    {revisionTextsByQuestion[q.questionKey]?.answerText ? (
+                      <button
+                        type="button"
+                        data-collect-gold-sentence-btn={q.questionKey}
+                        onClick={() => {
+                          const rev = revisionTextsByQuestion[q.questionKey];
+                          if (!rev) return;
+                          setGoldPickerTarget({
+                            questionKey: q.questionKey,
+                            questionTitle: `${q.year} ${shenlunPaperProvinceDisplay(q.province, q.paperId)} · ${q.title}`,
+                            answerText: rev.answerText,
+                            sourceMode: rev.mode,
+                          });
+                        }}
+                        className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-semibold text-mark hover:bg-surface-2"
+                      >
+                        <Sparkles className="size-3.5" aria-hidden />
+                        收金句入卡
+                      </button>
+                    ) : null}
                     <Link
                       href={qHref(q.paperId, q.questionKey, "review", true)}
                       className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
@@ -851,6 +903,24 @@ export function ReviewCenterView({
             )}
           </section>
         </div>
+      ) : null}
+
+      {goldPickerTarget ? (
+        <DynamicReviewGoldSentencePicker
+          questionKey={goldPickerTarget.questionKey}
+          questionTitle={goldPickerTarget.questionTitle}
+          answerText={goldPickerTarget.answerText}
+          sourceMode={goldPickerTarget.sourceMode}
+          collectedTexts={collectedGoldTexts}
+          onCollected={(sentence) =>
+            setCollectedGoldTexts((prev) => {
+              const next = new Set(prev);
+              next.add(sentence);
+              return next;
+            })
+          }
+          onClose={() => setGoldPickerTarget(null)}
+        />
       ) : null}
     </ShenlunPage>
   );

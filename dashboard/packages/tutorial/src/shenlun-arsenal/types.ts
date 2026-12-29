@@ -54,6 +54,10 @@ export interface ShenlunArsenalCard {
   flashcardFront: string;
   /** 闪卡背诵：背面核心答案 */
   flashcardBack: string;
+  /** 规范词卡专用：真题短句嵌入示范（嵌入核心采分句语境） */
+  examSentenceDemo?: string;
+  /** 规范词卡专用：冗长病句 vs 压字高分句对比 */
+  beforeAfterContrast?: { bloated: string; compact: string };
   /** 段落压字卡片专用：建议目标字数上限 */
   targetMaxChars?: number;
   /** 额外标签，便于搜索 */

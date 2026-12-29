@@ -212,15 +212,16 @@ function seedShenlunSandboxDb(): void {
       }),
       now,
     });
-    // 6. 预置原子 SRS 与星标偏好
+    // 6. 预置原子 SRS 与星标偏好（使用真实 ArsenalSrsEntry 结构）
     setShenlunPref(db, "arsenal_stars", ["conv-ind-01"], now);
     upsertShenlunArsenalSrsCard(db, {
       cardId: "conv-ind-01",
       entry: {
-        due: now - 60_000,
-        lastReviewedAt: now - 86_400_000,
+        dueAt: now - 60_000,
+        intervalDays: 1,
         level: 1,
-        reps: 2,
+        stabilityDays: 1,
+        difficulty: 5,
         lapses: 0,
       },
       mastered: false,
@@ -229,10 +230,11 @@ function seedShenlunSandboxDb(): void {
     upsertShenlunArsenalSrsCard(db, {
       cardId: "conv-ind-02",
       entry: {
-        due: now + 7 * 86_400_000,
-        lastReviewedAt: now,
-        level: 3,
-        reps: 4,
+        dueAt: now + 7 * 86_400_000,
+        intervalDays: 7,
+        level: 2,
+        stabilityDays: 7,
+        difficulty: 4,
         lapses: 0,
       },
       mastered: true,

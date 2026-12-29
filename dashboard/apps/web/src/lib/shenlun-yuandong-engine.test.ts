@@ -10,6 +10,7 @@ import {
 } from "@kg/tutorial/shenlun-curriculum";
 import {
   analyzeEssayDraftYuanDong,
+  analyzeSubpointOverlap,
   polishSubpointYuanDong,
 } from "./shenlun-yuandong-engine.ts";
 
@@ -175,4 +176,32 @@ test("P0-2: 0-keyword 1100-char off-topic essay, dual-theme one-sided drop, and 
     resHalf.checks.some((c) => c.id === "topic-drift" && c.level === "danger"),
   );
   assert.ok(resHalf.estimatedTierHint.includes("漏双主题一端"));
+});
+
+test("analyzeSubpointOverlap flags >40% redundant subpoints while ignoring shared topic keywords", () => {
+  const high = analyzeSubpointOverlap(
+    [
+      "一、赋能乡村产业振兴，必须强化冷链仓储物流与电商直播带货渠道。",
+      "二、激活乡村产业振兴，必须依托冷链仓储物流及电商直播带货平台。",
+      "三、夯实乡村文化底蕴，注重非遗技艺传承与公共文化服务供给。",
+    ],
+    ["乡村产业"],
+  );
+  assert.equal(high.hasHighOverlap, true);
+  assert.ok(high.maxOverlapRatio > 0.4);
+  assert.equal(high.pairs.length, 1);
+  assert.equal(high.pairs[0]?.indexA, 0);
+  assert.equal(high.pairs[0]?.indexB, 1);
+  assert.ok(high.pairs[0]?.sharedBigrams.includes("冷链"));
+
+  const distinct = analyzeSubpointOverlap(
+    [
+      "新质生产力要求打通基础研究与中试转化链条。",
+      "新质生产力需要构建耐心资本投早投小金融生态。",
+      "新质生产力离不开高技能工匠培育与产教深度融合。",
+    ],
+    ["新质生产力"],
+  );
+  assert.equal(distinct.hasHighOverlap, false);
+  assert.equal(distinct.pairs.length, 0);
 });

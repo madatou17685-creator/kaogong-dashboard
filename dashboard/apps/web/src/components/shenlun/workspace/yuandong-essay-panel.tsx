@@ -17,6 +17,7 @@ import type { ShenlunScaffoldData } from "@/lib/shenlun2-types";
 import {
   YUANDONG_POLISH_STYLES,
   analyzeEssayDraftYuanDong,
+  analyzeSubpointOverlap,
   polishSubpointYuanDong,
   type YuanDongGenre,
   type YuanDongPolishStyle,
@@ -174,6 +175,12 @@ export function YuanDongEssayPanel({
 
   const pointCount =
     structureMode === "yd-6" ? 4 : structureMode === "bl-two-point" ? 2 : 3;
+
+  const subpointOverlap = useMemo(
+    () =>
+      analyzeSubpointOverlap(outline.points.slice(0, pointCount), keywords),
+    [keywords, outline.points, pointCount],
+  );
 
   const handleApplyPolish = () => {
     const nextPoints: string[] = [];
@@ -726,6 +733,33 @@ export function YuanDongEssayPanel({
                   </div>
                 ))}
               </div>
+              {subpointOverlap.hasHighOverlap ? (
+                <div
+                  data-subpoint-overlap-warning
+                  role="status"
+                  className="flex items-start gap-2 rounded-control border border-warning/45 bg-warning-soft px-3 py-2 text-2xs leading-5 text-warning"
+                >
+                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                  <div className="space-y-0.5">
+                    <p className="font-bold">
+                      分论点交叉提醒（最高二字重合率{" "}
+                      <span className="num">
+                        {Math.round(subpointOverlap.maxOverlapRatio * 100)}%
+                      </span>
+                      ）
+                    </p>
+                    <p className="text-ink/90">
+                      {subpointOverlap.pairs
+                        .map(
+                          (pair) =>
+                            `分论点 ${pair.indexA + 1} 与分论点 ${pair.indexB + 1}（重合 ${Math.round(pair.overlapRatio * 100)}%：${pair.sharedBigrams.join("、")}）`,
+                        )
+                        .join("；")}
+                      。建议改按不同维度切开（如主体 / 制度 / 技术 / 场景），避免观点车轱辘重复。
+                    </p>
+                  </div>
+                </div>
+              ) : null}
             </div>
           ) : (
             <p className="rounded-control border border-mark/30 bg-mark/8 px-3 py-2 text-2xs text-ink">

@@ -39,8 +39,10 @@ import {
   computeSingleQuestionBudgetMin,
   formatPacingComparison,
 } from "@/lib/shenlun-pacing";
+import { computeRevisionEvolution } from "@/lib/shenlun2-diff";
 import { AiFeedbackCard } from "@/components/shenlun/workspace/ai-feedback-card";
 import { RevisionDiffPanel } from "@/components/shenlun/workspace/revision-diff-panel";
+import { RevisionEvolutionCard } from "@/components/shenlun/workspace/revision-evolution-card";
 import {
   buildReferenceTabLabels,
   computeHonestPointConsensus,
@@ -54,7 +56,9 @@ export function DiagnosisPanel({
   attempts,
   selectedAttempt,
   reviews,
+  reviewsByAttempt = {},
   aiFeedback,
+  aiFeedbackByAttempt = {},
   initialShowDiff = false,
   onSelectAttempt,
   onUpsertReview,
@@ -69,7 +73,9 @@ export function DiagnosisPanel({
   attempts: readonly ShenlunAttemptRecord[];
   selectedAttempt: ShenlunAttemptRecord;
   reviews: readonly ShenlunReviewRecord[];
+  reviewsByAttempt?: Readonly<Record<string, readonly ShenlunReviewRecord[]>>;
   aiFeedback: ShenlunAiFeedbackRecord | null;
+  aiFeedbackByAttempt?: Readonly<Record<string, ShenlunAiFeedbackRecord>>;
   initialShowDiff?: boolean;
   onSelectAttempt: (id: string) => void;
   onUpsertReview: (input: {
@@ -284,6 +290,88 @@ export function DiagnosisPanel({
     return attempts[idx + 1] ?? null;
   }, [attempts, selectedAttempt.id]);
 
+  const previousMissedTargets = useMemo(() => {
+    if (!previousAttempt) return [];
+    const prevReviews = reviewsByAttempt[previousAttempt.id] ?? [];
+    const weakIds = new Set(
+      prevReviews
+        .filter(
+          (r) =>
+            r.status === "missed" ||
+            r.status === "partial" ||
+            r.status === "needs-work",
+        )
+        .map((r) => r.itemId),
+    );
+    if (weakIds.size === 0) return [];
+    if (question.isEssay) {
+      return question.essayCriteria
+        .filter((c) => weakIds.has(c.criterionId))
+        .map((c) => c.label);
+    }
+    return question.points
+      .filter((p) => weakIds.has(p.pointId))
+      .map((p) => p.label);
+  }, [previousAttempt, question.essayCriteria, question.isEssay, question.points, reviewsByAttempt]);
+
+  const revisionEvolution = useMemo(() => {
+    if (!previousAttempt) return null;
+    const totalItems = question.isEssay
+      ? question.essayCriteria.length
+      : question.points.length;
+    const beforeReviews = reviewsByAttempt[previousAttempt.id] ?? [];
+    const afterReviews = reviewsByAttempt[selectedAttempt.id] ?? reviews;
+    let beforeClueHitCount: number | null = null;
+    let afterClueHitCount: number | null = null;
+    if (!question.isEssay && totalItems > 0) {
+      const countClue = (text: string) =>
+        question.points.filter((pt) => {
+          const pointAnchors = anchorsByPoint.get(pt.pointId) ?? [];
+          const d = extractPointMatchDetails(
+            text,
+            pt.pointId,
+            pt.label,
+            pointAnchors.map((a) => a.quote),
+            { questionType: question.questionType, prompt: question.prompt },
+          );
+          return d.clue === "likely-covered";
+        }).length;
+      if (previousAttempt.answerText.trim() && selectedAttempt.answerText.trim()) {
+        beforeClueHitCount = countClue(previousAttempt.answerText);
+        afterClueHitCount = countClue(selectedAttempt.answerText);
+      }
+    }
+    return computeRevisionEvolution({
+      beforeAttempt: previousAttempt,
+      afterAttempt: selectedAttempt,
+      wordLimitMax: question.wordLimit?.max ?? null,
+      totalItems,
+      beforeReviewed: beforeReviews,
+      afterReviewed: afterReviews,
+      beforeClueHitCount,
+      afterClueHitCount,
+      beforeAiScore: aiFeedbackByAttempt[previousAttempt.id]?.estimatedScore ?? null,
+      afterAiScore:
+        aiFeedbackByAttempt[selectedAttempt.id]?.estimatedScore ??
+        aiFeedback?.estimatedScore ??
+        null,
+    });
+  }, [
+    aiFeedback?.estimatedScore,
+    aiFeedbackByAttempt,
+    anchorsByPoint,
+    previousAttempt,
+    question.essayCriteria.length,
+    question.isEssay,
+    question.points,
+    question.prompt,
+    question.questionType,
+    question.wordLimit?.max,
+    reviews,
+    reviewsByAttempt,
+    selectedAttempt,
+  ]);
+
   const smallShapes = !question.isEssay
     ? (question.methodModel?.model.shapes ?? [])
     : [];
@@ -478,6 +566,10 @@ export function DiagnosisPanel({
             ))}
         </div>
       </div>
+
+      {revisionEvolution && (
+        <RevisionEvolutionCard evolution={revisionEvolution} />
+      )}
 
       {showDiff && attempts.length > 1 && (
         <RevisionDiffPanel
@@ -893,10 +985,12 @@ export function DiagnosisPanel({
         </section>
       ) : null}
 
-      {/* 1. 外部 AI 零成本闭环精批卡（升级为白鹭/袁东双师阅卷口径） */}
+      {/* 1. 外部 AI 零成本闭环精批卡（升级为白鹭/袁东双师阅卷口径 + P2-10 二稿对比精批） */}
       <AiFeedbackCard
         question={question}
         selectedAttempt={selectedAttempt}
+        previousAttempt={previousAttempt}
+        missedPointTargets={previousMissedTargets}
         savedFeedback={aiFeedback}
         onSaveAiFeedback={onSaveAiFeedback}
         onDeleteAiFeedback={onDeleteAiFeedback}

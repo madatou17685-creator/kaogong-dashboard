@@ -498,14 +498,39 @@ export function handleShenlunAction(
       typeof v === "number" && Number.isFinite(v) && v >= 0;
     const isNonNegInt = (v: unknown): v is number =>
       typeof v === "number" && Number.isInteger(v) && v >= 0;
+    const isFsrsShape =
+      isNonNegFinite(e.dueAt) &&
+      isNonNegFinite(e.intervalDays) &&
+      isNonNegInt(e.level);
+    const isLegacyShape =
+      isNonNegFinite(e.due) &&
+      isNonNegFinite(e.lastReviewedAt) &&
+      isNonNegInt(e.level) &&
+      isNonNegInt(e.reps) &&
+      isNonNegInt(e.lapses);
+    if (!isFsrsShape && !isLegacyShape) {
+      return badRequest("SRS entry 数值字段不合法");
+    }
     if (
-      !isNonNegFinite(e.due) ||
-      !isNonNegFinite(e.lastReviewedAt) ||
-      !isNonNegInt(e.level) ||
-      !isNonNegInt(e.reps) ||
+      e.stabilityDays !== undefined &&
+      e.stabilityDays !== null &&
+      !isNonNegFinite(e.stabilityDays)
+    ) {
+      return badRequest("SRS entry.stabilityDays 必须为非负有限数值");
+    }
+    if (
+      e.difficulty !== undefined &&
+      e.difficulty !== null &&
+      !isNonNegFinite(e.difficulty)
+    ) {
+      return badRequest("SRS entry.difficulty 必须为非负有限数值");
+    }
+    if (
+      e.lapses !== undefined &&
+      e.lapses !== null &&
       !isNonNegInt(e.lapses)
     ) {
-      return badRequest("SRS entry 数值字段不合法");
+      return badRequest("SRS entry.lapses 必须为非负整数");
     }
     if (e.fsrs !== undefined && e.fsrs !== null && !isRecord(e.fsrs)) {
       return badRequest("SRS entry.fsrs 必须为对象");

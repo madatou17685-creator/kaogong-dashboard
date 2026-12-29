@@ -411,3 +411,35 @@ test("buildShenlunAiGradingPrompt provides dedicated gongwen and countermeasure 
   assert.match(gwPrompt, /公文格式（2–4 分）与受众语境逻辑（2–4 分）/);
   assert.match(gwPrompt, /items 数组必须完整包含下方全部 1 个待评项 ID/);
 });
+
+test("buildShenlunAiGradingPrompt builds revision-audit comparison prompt (P2-10)", () => {
+  const prompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "guangdong-shishi-2026/q1",
+      paperId: "guangdong-shishi-2026",
+      province: "guangdong",
+      questionType: "归纳概括",
+      isShortReview: false,
+      maxScore: 20,
+      wordLimit: { min: null, max: 200, label: "不超过200字" },
+    }),
+    answerText: "绿色工厂推进光伏供电、绿色设计与供应链低碳追溯，实现降碳增效。",
+    inputMedium: "keyboard",
+    charCount: 30,
+    gridCells: 30,
+    style: "revision-audit",
+    previousAnswerText: "工厂自己在屋顶装了光伏板，还管了上游的供货商提交很多环保数据，总体来说取得了比较显著的成效。",
+    previousCharCount: 45,
+    previousGridCells: 50,
+    missedPointTargets: ["绿色产品设计", "供应链低碳追溯"],
+  });
+  assert.match(prompt, /一稿 vs 二稿对照与精修目标/);
+  assert.match(prompt, /绿色产品设计/);
+  assert.match(prompt, /供应链低碳追溯/);
+  assert.match(prompt, /-15 字 \/ -20 格/);
+  assert.match(prompt, /工厂自己在屋顶装了光伏板/);
+  assert.match(prompt, /绿色工厂推进光伏供电/);
+  assert.match(prompt, /漏点实质补齐核验/);
+  assert.match(prompt, /压字刀法与防误删校验/);
+  assert.match(prompt, /shenlun-grading-json/);
+});

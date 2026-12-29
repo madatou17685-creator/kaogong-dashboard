@@ -48,6 +48,21 @@ const DynamicYuanDongEssayPanel = dynamic(
   },
 );
 
+const DynamicRevisionWorkbenchBar = dynamic(
+  () =>
+    import("@/components/shenlun/workspace/revision-workbench-bar").then(
+      (mod) => mod.RevisionWorkbenchBar,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="riso-sheet min-h-[40px] px-3 py-2 text-2xs text-subtle">
+        正在加载红笔二稿靶向三联工作台…
+      </div>
+    ),
+  },
+);
+
 export function WorkspaceWritePane({
   question,
   inExamMode,
@@ -56,12 +71,17 @@ export function WorkspaceWritePane({
   answerText,
   deferredAnswerText,
   deferredGridCells,
+  currentGridCells,
   inputMedium,
   wordLimitMax,
   editorViewMode,
   shortSubmitConfirmOpen,
   shortSubmitThreshold,
   pinnedWeakLabels,
+  baseAttempt = null,
+  baseReviews = [],
+  baseAiFeedback = null,
+  materialCorpus = null,
   initialImportedOutline,
   singleBudgetMin,
   hidePreSubmitEssayHints,
@@ -71,6 +91,7 @@ export function WorkspaceWritePane({
   saveState,
   saveError,
   liveChecks,
+  onLocateParagraph,
   onChangeViewMode,
   onDismissShortSubmit,
   onPeekReference,
@@ -89,12 +110,17 @@ export function WorkspaceWritePane({
   answerText: string;
   deferredAnswerText: string;
   deferredGridCells: number;
+  currentGridCells: number;
   inputMedium: ShenlunInputMedium;
   wordLimitMax: number | null;
   editorViewMode: "text" | "grid";
   shortSubmitConfirmOpen: boolean;
   shortSubmitThreshold: number;
   pinnedWeakLabels: readonly string[];
+  baseAttempt?: import("@kg/db").ShenlunAttemptRecord | null;
+  baseReviews?: readonly import("@kg/db").ShenlunReviewRecord[];
+  baseAiFeedback?: import("@kg/db").ShenlunAiFeedbackRecord | null;
+  materialCorpus?: string | null;
   initialImportedOutline: SavedEssayOutlineDraft | null;
   singleBudgetMin: number;
   hidePreSubmitEssayHints: boolean;
@@ -104,6 +130,7 @@ export function WorkspaceWritePane({
   saveState: "idle" | "saving" | "saved" | "error";
   saveError: string | null;
   liveChecks: readonly SmallCheckItem[] | undefined;
+  onLocateParagraph: (pid: string) => void;
   onChangeViewMode: (mode: "text" | "grid") => void;
   onDismissShortSubmit: () => void;
   onPeekReference: () => void;
@@ -156,7 +183,18 @@ export function WorkspaceWritePane({
         </div>
       )}
 
-      {pinnedWeakLabels.length > 0 && (
+      {!inExamMode && writeMode === "revision" && baseAttempt ? (
+        <DynamicRevisionWorkbenchBar
+          question={question}
+          baseAttempt={baseAttempt}
+          baseReviews={baseReviews}
+          baseAiFeedback={baseAiFeedback}
+          currentCharCount={countNonSpaceChars(answerText)}
+          currentGridCells={currentGridCells}
+          wordLimitMax={wordLimitMax}
+          onLocateParagraph={onLocateParagraph}
+        />
+      ) : pinnedWeakLabels.length > 0 ? (
         <div className="rounded-card border border-line-strong bg-riso-butter/40 px-3 py-2 text-2xs">
           <p className="font-bold text-riso-ink">
             二稿精修目标（优先补齐上一稿未达标项）：
@@ -167,7 +205,7 @@ export function WorkspaceWritePane({
             ))}
           </ul>
         </div>
-      )}
+      ) : null}
 
       {!inExamMode && !question.isEssay && (
         <DynamicBailuSmallBar
@@ -241,6 +279,8 @@ export function WorkspaceWritePane({
         saveState={saveState}
         saveError={saveError}
         liveChecks={liveChecks}
+        materialCorpus={materialCorpus}
+        customWaterWords={question.methodModel?.model.checks.waterWords}
         onChangeText={onChangeText}
         onChangeMedium={onChangeMedium}
         onSubmit={onSubmit}

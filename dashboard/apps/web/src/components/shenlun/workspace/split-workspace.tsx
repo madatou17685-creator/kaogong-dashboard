@@ -530,12 +530,25 @@ export function SplitWorkspace({
             answerText={answerText}
             deferredAnswerText={deferredAnswerText}
             deferredGridCells={deferredGridCells}
+            currentGridCells={currentGridCells}
             inputMedium={inputMedium}
             wordLimitMax={sync.resolvedWordLimit.max}
             editorViewMode={editorViewMode}
             shortSubmitConfirmOpen={shortSubmitConfirmOpen}
             shortSubmitThreshold={handlers.shortSubmitThreshold}
             pinnedWeakLabels={sync.pinnedWeakLabels}
+            baseAttempt={ws.attempts[0] ?? null}
+            baseReviews={
+              ws.attempts[0]
+                ? (ws.reviewsByAttempt[ws.attempts[0].id] ?? [])
+                : []
+            }
+            baseAiFeedback={
+              ws.attempts[0]
+                ? (ws.aiFeedbackByAttempt[ws.attempts[0].id] ?? null)
+                : null
+            }
+            materialCorpus={sync.materialCorpus}
             initialImportedOutline={initialImportedOutline}
             singleBudgetMin={sync.singleBudgetMin}
             hidePreSubmitEssayHints={sync.hidePreSubmitEssayHints}
@@ -545,6 +558,8 @@ export function SplitWorkspace({
             peekRefTabLabels={peekRefTabLabels}
             attempts={ws.attempts}
             selectedAttempt={selectedAttempt}
+            reviewsByAttempt={ws.reviewsByAttempt}
+            aiFeedbackByAttempt={ws.aiFeedbackByAttempt}
             currentReviews={currentReviews}
             currentAiFeedback={currentAiFeedback}
             autoOpenDiff={autoOpenDiff}

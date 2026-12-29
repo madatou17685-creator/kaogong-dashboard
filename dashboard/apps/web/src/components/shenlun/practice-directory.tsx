@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock3, Layers, PenLine, Play, Search } from "lucide-react";
+import { ArrowRight, Clock3, Layers, PenLine, Play, Printer, Search } from "lucide-react";
 import {
   resolveShenlunPaperProvenance,
   type ShenlunBankManifest,
@@ -104,7 +104,52 @@ export function PracticeDirectory({
     activePresetId === "guokao" ? 180 : 150,
   );
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
+  const [printingPaperId, setPrintingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
+
+  const handlePrintPaperPack = async (
+    paperTitle: string,
+    paperId: string,
+    pQs: ReadonlyArray<{
+      ordinal: number;
+      title: string;
+      questionType: string;
+      maxScore: number | null;
+      wordLimitLabel: string | null;
+    }>,
+  ) => {
+    setPrintingPaperId(paperId);
+    setSessionError(null);
+    try {
+      const [{ printShenlunPaperPack }, { resolveShenlunWordLimit }] =
+        await Promise.all([
+          import("@/lib/shenlun-print"),
+          import("@/lib/shenlun-small-checks"),
+        ]);
+      const packQuestions = pQs.map((q) => {
+        const isEssay = q.questionType === "综合写作";
+        const resolved = resolveShenlunWordLimit(
+          { min: null, max: null, label: q.wordLimitLabel ?? "" },
+          { isEssay },
+        );
+        return {
+          ordinal: q.ordinal,
+          questionType: isShenlunShortReviewTitle(q.title)
+            ? "新闻短评"
+            : q.questionType,
+          maxScore: q.maxScore,
+          wordLimitMax: resolved.max,
+          wordLimitLabel: q.wordLimitLabel,
+        };
+      });
+      const result = printShenlunPaperPack(paperTitle, packQuestions);
+      if (!result.ok) {
+        setSessionError("浏览器拦截了打印窗口，请允许本机站点弹窗后重试打印全卷格纸包。");
+      }
+    } finally {
+      setPrintingPaperId(null);
+    }
+  };
 
   useEffect(() => {
     if (!initialHighlightPaper) return;
@@ -799,35 +844,57 @@ export function PracticeDirectory({
                     eyebrow={`${paper.year} · ${shenlunPaperProvinceDisplay(paper.province, paper.paperId)} · ${paperKindLabel}`}
                     title={paper.title}
                     actions={
-                      paper.complete && firstQ ? (
-                        activeSid && nextUnansweredQ ? (
-                          <Link
-                            href={`${questionPath(paper.paperId, nextUnansweredQ.questionKey)}?mode=exam&returnTo=${encodeURIComponent(currentListPath)}`}
-                            className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-                          >
-                            继续考场模考
-                            <ArrowRight className="size-3.5" />
-                          </Link>
-                        ) : (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {pQs.length > 0 ? (
                           <button
                             type="button"
-                            disabled={startingPaperId === paper.paperId}
+                            data-shenlun-print-paper-pack={paper.paperId}
+                            disabled={printingPaperId === paper.paperId}
                             onClick={() =>
-                              void startExamSession(
+                              void handlePrintPaperPack(
+                                paper.title,
                                 paper.paperId,
-                                paper.province,
-                                firstQ.questionKey,
+                                pQs,
                               )
                             }
-                            className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
+                            className="riso-tool tap-control inline-flex min-h-9 items-center gap-1 px-2.5 text-2xs font-medium text-ink hover:bg-surface-2 disabled:opacity-40"
                           >
-                            <Play className="size-3" />
-                            {completed
-                              ? `再刷 ${examDurationMin} 分钟模考`
-                              : `开启 ${examDurationMin} 分钟考场模式`}
+                            <Printer className="size-3.5" aria-hidden />
+                            {printingPaperId === paper.paperId
+                              ? "准备中…"
+                              : "打印全卷格纸"}
                           </button>
-                        )
-                      ) : null
+                        ) : null}
+                        {paper.complete && firstQ ? (
+                          activeSid && nextUnansweredQ ? (
+                            <Link
+                              href={`${questionPath(paper.paperId, nextUnansweredQ.questionKey)}?mode=exam&returnTo=${encodeURIComponent(currentListPath)}`}
+                              className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+                            >
+                              继续考场模考
+                              <ArrowRight className="size-3.5" />
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={startingPaperId === paper.paperId}
+                              onClick={() =>
+                                void startExamSession(
+                                  paper.paperId,
+                                  paper.province,
+                                  firstQ.questionKey,
+                                )
+                              }
+                              className="riso-pill tap-control inline-flex min-h-9 items-center gap-1 bg-riso-butter px-3 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-40"
+                            >
+                              <Play className="size-3" />
+                              {completed
+                                ? `再刷 ${examDurationMin} 分钟模考`
+                                : `开启 ${examDurationMin} 分钟考场模式`}
+                            </button>
+                          )
+                        ) : null}
+                      </div>
                     }
                   >
                     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

@@ -18,6 +18,7 @@ import {
   evaluatePhraseRecall,
   getArsenalCardDaysUntilDue,
   getArsenalCardStabilityDays,
+  isFlashcardBackDuplicateOfInsert,
   previewArsenalSrsIntervals,
   type ArsenalSrsEntry,
   type ArsenalSrsQuality,
@@ -350,13 +351,75 @@ export function ArsenalFlashcardDeck({
                 <p className="mt-1 whitespace-pre-line text-sm leading-6 text-ink">
                   {activeFlashcard.flashcardBack}
                 </p>
+                {activeFlashcard.usageTip &&
+                !activeFlashcard.beforeAfterContrast &&
+                isFlashcardBackDuplicateOfInsert(
+                  activeFlashcard.flashcardBack,
+                  activeFlashcard.insertText,
+                ) ? (
+                  <p className="mt-2 border-t border-line/70 pt-2 text-2xs text-muted">
+                    {activeFlashcard.usageTip}
+                  </p>
+                ) : null}
               </div>
-              <div className="rounded-control border border-line bg-surface p-3.5 text-xs leading-6 text-muted">
-                <p className="font-semibold text-ink">考场直接落地示范：</p>
-                <p className="mt-1 whitespace-pre-line text-ink">
-                  {activeFlashcard.insertText}
-                </p>
-              </div>
+              {activeFlashcard.beforeAfterContrast ||
+              activeFlashcard.examSentenceDemo ? (
+                <div
+                  data-arsenal-phrase-context
+                  className="space-y-2.5 rounded-control border border-line bg-surface p-3.5 text-xs leading-6"
+                >
+                  <p className="text-2xs font-bold text-accent">
+                    真题短句嵌入示范 / 病句压缩对比
+                  </p>
+                  {activeFlashcard.beforeAfterContrast ? (
+                    <div className="space-y-1.5 rounded-control bg-surface-2/60 p-2.5 text-2xs leading-5">
+                      <p className="text-muted">
+                        <span className="mr-1.5 rounded bg-negative/12 px-1.5 py-0.5 font-semibold text-negative">
+                          冗长原句
+                        </span>
+                        <span className="line-through">
+                          {activeFlashcard.beforeAfterContrast.bloated}
+                        </span>
+                      </p>
+                      <p className="text-ink">
+                        <span className="mr-1.5 rounded bg-positive/15 px-1.5 py-0.5 font-semibold text-positive">
+                          压字高分
+                        </span>
+                        <strong className="font-semibold">
+                          {activeFlashcard.beforeAfterContrast.compact}
+                        </strong>
+                        <span className="num ml-1.5 font-mono text-positive">
+                          （省{" "}
+                          {Math.max(
+                            1,
+                            activeFlashcard.beforeAfterContrast.bloated.replace(/\s+/gu, "").length -
+                              activeFlashcard.beforeAfterContrast.compact.replace(/\s+/gu, "").length,
+                          )}{" "}
+                          字）
+                        </span>
+                      </p>
+                    </div>
+                  ) : null}
+                  {activeFlashcard.examSentenceDemo ? (
+                    <p className="text-ink">
+                      <span className="mr-1.5 font-semibold text-mark">
+                        考场句嵌：
+                      </span>
+                      {activeFlashcard.examSentenceDemo}
+                    </p>
+                  ) : null}
+                </div>
+              ) : !isFlashcardBackDuplicateOfInsert(
+                  activeFlashcard.flashcardBack,
+                  activeFlashcard.insertText,
+                ) ? (
+                <div className="rounded-control border border-line bg-surface p-3.5 text-xs leading-6 text-muted">
+                  <p className="font-semibold text-ink">考场直接落地示范：</p>
+                  <p className="mt-1 whitespace-pre-line text-ink">
+                    {activeFlashcard.insertText}
+                  </p>
+                </div>
+              ) : null}
               <div className="grid gap-2 pt-2 sm:grid-cols-4">
                 <button
                   type="button"

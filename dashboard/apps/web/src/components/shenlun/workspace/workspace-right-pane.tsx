@@ -51,12 +51,17 @@ export function WorkspaceRightPane({
   answerText,
   deferredAnswerText,
   deferredGridCells,
+  currentGridCells,
   inputMedium,
   wordLimitMax,
   editorViewMode,
   shortSubmitConfirmOpen,
   shortSubmitThreshold,
   pinnedWeakLabels,
+  baseAttempt = null,
+  baseReviews = [],
+  baseAiFeedback = null,
+  materialCorpus = null,
   initialImportedOutline,
   singleBudgetMin,
   hidePreSubmitEssayHints,
@@ -66,6 +71,8 @@ export function WorkspaceRightPane({
   peekRefTabLabels,
   attempts,
   selectedAttempt,
+  reviewsByAttempt = {},
+  aiFeedbackByAttempt = {},
   currentReviews,
   currentAiFeedback,
   autoOpenDiff,
@@ -105,12 +112,17 @@ export function WorkspaceRightPane({
   answerText: string;
   deferredAnswerText: string;
   deferredGridCells: number;
+  currentGridCells: number;
   inputMedium: ShenlunInputMedium;
   wordLimitMax: number | null;
   editorViewMode: "text" | "grid";
   shortSubmitConfirmOpen: boolean;
   shortSubmitThreshold: number;
   pinnedWeakLabels: readonly string[];
+  baseAttempt?: ShenlunAttemptRecord | null;
+  baseReviews?: readonly ShenlunReviewRecord[];
+  baseAiFeedback?: ShenlunAiFeedbackRecord | null;
+  materialCorpus?: string | null;
   initialImportedOutline: SavedEssayOutlineDraft | null;
   singleBudgetMin: number;
   hidePreSubmitEssayHints: boolean;
@@ -120,6 +132,8 @@ export function WorkspaceRightPane({
   peekRefTabLabels: readonly string[];
   attempts: readonly ShenlunAttemptRecord[];
   selectedAttempt: ShenlunAttemptRecord | null;
+  reviewsByAttempt?: Readonly<Record<string, readonly ShenlunReviewRecord[]>>;
+  aiFeedbackByAttempt?: Readonly<Record<string, ShenlunAiFeedbackRecord>>;
   currentReviews: readonly ShenlunReviewRecord[];
   currentAiFeedback: ShenlunAiFeedbackRecord | null;
   autoOpenDiff: boolean;
@@ -213,12 +227,17 @@ export function WorkspaceRightPane({
           answerText={answerText}
           deferredAnswerText={deferredAnswerText}
           deferredGridCells={deferredGridCells}
+          currentGridCells={currentGridCells}
           inputMedium={inputMedium}
           wordLimitMax={wordLimitMax}
           editorViewMode={editorViewMode}
           shortSubmitConfirmOpen={shortSubmitConfirmOpen}
           shortSubmitThreshold={shortSubmitThreshold}
           pinnedWeakLabels={pinnedWeakLabels}
+          baseAttempt={baseAttempt}
+          baseReviews={baseReviews}
+          baseAiFeedback={baseAiFeedback}
+          materialCorpus={materialCorpus}
           initialImportedOutline={initialImportedOutline}
           singleBudgetMin={singleBudgetMin}
           hidePreSubmitEssayHints={hidePreSubmitEssayHints}
@@ -228,6 +247,7 @@ export function WorkspaceRightPane({
           saveState={saveState}
           saveError={saveError}
           liveChecks={liveChecks}
+          onLocateParagraph={onLocateParagraph}
           onChangeViewMode={onChangeViewMode}
           onDismissShortSubmit={onDismissShortSubmit}
           onPeekReference={onPeekReference}
@@ -246,7 +266,9 @@ export function WorkspaceRightPane({
             attempts={attempts}
             selectedAttempt={selectedAttempt}
             reviews={currentReviews}
+            reviewsByAttempt={reviewsByAttempt}
             aiFeedback={currentAiFeedback}
+            aiFeedbackByAttempt={aiFeedbackByAttempt}
             initialShowDiff={autoOpenDiff}
             onSelectAttempt={onSelectAttempt}
             onUpsertReview={onUpsertReview}

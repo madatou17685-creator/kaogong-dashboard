@@ -79,7 +79,10 @@ export function isLocalRewriteReference(
   paperId?: string,
 ): boolean {
   if (ref.referenceGroup === "public-analysis") return false;
-  if (/本地整理|本地示范|袁东体系范文/u.test(ref.organization)) return true;
+  if (ref.referenceGroup === "local-compact-demo") return true;
+  if (/本地整理|本地示范|袁东体系范文|控格示范/u.test(ref.organization)) {
+    return true;
+  }
   if (
     ref.sourceKind === "teacher" &&
     (paperId?.startsWith("guangdong-") || paperId === "jiangsu-a-2026")
@@ -97,6 +100,9 @@ export function resolveBaseRefLabel(
   const meta: ShenlunReferenceMetaLike =
     typeof ref === "string" ? { organization: ref } : ref;
   const org = meta.organization;
+  if (meta.referenceGroup === "local-compact-demo" || /控格示范/u.test(org)) {
+    return "考场控格示范";
+  }
   const isLocal = isLocalRewriteReference(meta, paperId);
 
   if (isLocal) {

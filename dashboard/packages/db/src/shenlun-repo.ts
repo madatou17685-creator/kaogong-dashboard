@@ -59,6 +59,7 @@ export {
   getShenlunQuestionWorkspaceData,
   listShenlunAnnotations,
   listShenlunErrorArchive,
+  listShenlunLatestRevisionTexts,
   listShenlunRevisionGrowthMap,
   listShenlunSubmittedQuestionKeys,
 } from "./shenlun-queries.ts";

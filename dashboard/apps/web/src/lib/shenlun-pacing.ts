@@ -189,3 +189,82 @@ export function formatPacingComparison(
     label: `用时 ${usedStr} / 预算 ${budgetMin}分 · 控时稳健`,
   };
 }
+
+export interface ExamPacingComparisonRow {
+  questionId: string;
+  ordinal: number;
+  label: string;
+  isEssay: boolean;
+  budgetMin: number;
+  actualSec: number;
+  actualMin: number;
+  deltaMin: number;
+  status: "fast" | "ok" | "over" | "unanswered";
+}
+
+export interface ExamPacingComparison {
+  rows: ExamPacingComparisonRow[];
+  maxMinutes: number;
+  insight: string;
+}
+
+/**
+ * 整卷模考成绩单：逐题实际耗时 vs 建议预算条形对照（纯轻量计算，供 CSS/SVG 渲染）。
+ */
+export function buildExamPacingComparison(
+  questions: readonly PaperPacingQuestionInput[],
+  reportItems: ReadonlyArray<{ questionKey: string; elapsedSec: number }>,
+  examDurationMin: number,
+): ExamPacingComparison {
+  const plan = computePaperPacingPlan(questions, examDurationMin);
+  const actualByQid = new Map<string, number>();
+  for (const item of reportItems) {
+    const qid = item.questionKey.split("/")[1] ?? item.questionKey;
+    actualByQid.set(qid, Math.max(0, item.elapsedSec));
+  }
+  const qById = new Map(questions.map((q) => [q.questionId, q]));
+
+  const rows: ExamPacingComparisonRow[] = plan.items.map((pi) => {
+    const q = qById.get(pi.questionId);
+    const actualSec = actualByQid.get(pi.questionId) ?? 0;
+    const actualMin = Math.round((actualSec / 60) * 10) / 10;
+    const deltaMin = Math.round(actualMin - pi.budgetMin);
+    let status: ExamPacingComparisonRow["status"] = "unanswered";
+    if (actualSec > 0) {
+      if (actualSec > pi.budgetMin * 60 + 60) status = "over";
+      else if (actualSec <= pi.budgetMin * 60 - 300) status = "fast";
+      else status = "ok";
+    }
+    return {
+      questionId: pi.questionId,
+      ordinal: pi.ordinal,
+      label: q
+        ? `Q${pi.ordinal} · ${q.isShortReview ? "短评" : q.questionType === "综合写作" ? "大作文" : q.questionType}`
+        : `Q${pi.ordinal}`,
+      isEssay: pi.isEssay,
+      budgetMin: pi.budgetMin,
+      actualSec,
+      actualMin,
+      deltaMin,
+      status,
+    };
+  });
+
+  const maxMinutes = Math.max(
+    30,
+    ...rows.map((r) => Math.max(r.budgetMin, r.actualMin)),
+  );
+  const overSmall = rows.filter((r) => !r.isEssay && r.status === "over");
+  const essayRow = rows.find((r) => r.isEssay);
+
+  let insight = "各题配速整体均衡，考场可沿用此节奏。";
+  if (overSmall.length > 0 && essayRow && essayRow.status === "fast") {
+    insight = `${overSmall.map((r) => `Q${r.ordinal}`).join("、")} 超时挤压了大作文时间，下次建议设硬闹钟强行切题。`;
+  } else if (overSmall.length > 0) {
+    insight = `${overSmall.map((r) => `Q${r.ordinal}`).join("、")} 明显超时，复盘重点排查找点犹豫或压字反复重写。`;
+  } else if (rows.every((r) => r.status === "unanswered")) {
+    insight = "本场未记录单题计时数据，下次独立作答可对照建议预算控时。";
+  }
+
+  return { rows, maxMinutes, insight };
+}

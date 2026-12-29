@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildShenlunPrintSheetHtml } from "./shenlun-print.ts";
+import { buildShenlunPaperPackHtml, buildShenlunPrintSheetHtml } from "./shenlun-print.ts";
 
 test("buildShenlunPrintSheetHtml includes question title, 25-col red line marker, and supports blank & filled sheets", () => {
   const blankHtml = buildShenlunPrintSheetHtml({
@@ -23,4 +23,18 @@ test("buildShenlunPrintSheetHtml includes question title, 25-col red line marker
   });
   assert.ok(filledHtml.includes("已填作答复核稿"));
   assert.ok(filledHtml.includes("overflow-filled"));
+});
+
+test("buildShenlunPaperPackHtml builds paginated multi-question A4 blank grid pack (Leap #4)", () => {
+  const html = buildShenlunPaperPackHtml("2025年江苏省考申论（A卷）", [
+    { ordinal: 1, questionType: "归纳概括", maxScore: 20, wordLimitMax: 250, wordLimitLabel: "不超过250字" },
+    { ordinal: 2, questionType: "综合写作", maxScore: 40, wordLimitMax: 1000, wordLimitLabel: "1000字左右" },
+  ]);
+  assert.ok(html.includes("2025年江苏省考申论（A卷） · 第 1 题"));
+  assert.ok(html.includes("2025年江苏省考申论（A卷） · 第 2 题"));
+  assert.ok(html.includes("break-after: page"));
+  assert.ok(html.includes("红线第 250 格"));
+  assert.ok(html.includes("红线第 1000 格"));
+  assert.ok(html.includes("第 1/2 题"));
+  assert.ok(html.includes("last-section"));
 });

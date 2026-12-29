@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import test, { after, before } from "node:test";
+import { computeNextSrsEntry } from "../../lib/shenlun-arsenal-srs.ts";
 import { openFileTestDb } from "../../../../../packages/db/src/testing.ts";
 import {
   getNextCacheSpies,
@@ -653,6 +654,31 @@ test("POST /api/shenlun Batch 3: 边界校验 400（scaffoldJson/offset/duration
   assert.equal(ov.prefs.drills_essay_outlines?.["drill-a"]?.title, "并发标题-0");
   assert.equal(ov.prefs.drills_essay_outlines?.["drill-b"]?.title, "并发标题-1");
   assert.equal(ov.prefs.drills_essay_outlines?.["drill-c"]?.title, "并发标题-2");
+
+  // 5) 真实 FSRS ArsenalSrsEntry 结构（dueAt/intervalDays/level/fsrs）写入与持久化
+  const realEntry = computeNextSrsEntry(undefined, "good", now);
+  const realSrsRes = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "upsertArsenalSrsCard",
+      cardId: "phrase-conv-ind-01",
+      entry: realEntry,
+      mastered: true,
+    }),
+  );
+  assert.equal(realSrsRes.status, 200);
+  const ov2Res = await shenlunRoute.GET(makeGet("/api/shenlun?mode=overview"));
+  assert.equal(ov2Res.status, 200);
+  const ov2 = (await ov2Res.json()) as {
+    prefs: {
+      arsenal_srs?: Record<string, { dueAt?: number; intervalDays?: number; level?: number }>;
+      arsenal_mastered?: string[];
+    };
+  };
+  const savedReal = ov2.prefs.arsenal_srs?.["phrase-conv-ind-01"];
+  assert.ok(savedReal && typeof savedReal.dueAt === "number");
+  assert.equal(savedReal.intervalDays, realEntry.intervalDays);
+  assert.equal(savedReal.level, realEntry.level);
+  assert.ok(ov2.prefs.arsenal_mastered?.includes("phrase-conv-ind-01"));
 });
 
 // ---------------------------------------------------------------------------

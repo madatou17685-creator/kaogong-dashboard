@@ -5,7 +5,7 @@ import {
   type ShenlunUnifiedQuestionProjection,
 } from "./shenlun2-types.ts";
 
-export type ShenlunAiPromptStyle = "standard" | "upgrade";
+export type ShenlunAiPromptStyle = "standard" | "upgrade" | "revision-audit";
 
 const MAX_MATERIAL_CHARS = 12_000;
 const MAX_REFERENCE_TOTAL_CHARS = 6_500;
@@ -46,9 +46,14 @@ export function buildShenlunAiGradingPrompt(input: {
   style: ShenlunAiPromptStyle;
   outlineSummary?: string | null;
   materials?: readonly ShenlunMaterial[];
+  previousAnswerText?: string | null;
+  previousCharCount?: number | null;
+  previousGridCells?: number | null;
+  missedPointTargets?: readonly string[] | null;
 }): string {
   const { question, answerText, inputMedium, charCount, gridCells, style } =
     input;
+  const isRevisionAudit = style === "revision-audit";
   const isGuangdong = question.province === "guangdong";
   const isGdShishi = isGuangdong && question.paperId.includes("shishi");
   const isGdXianzhen = isGuangdong && question.paperId.includes("xianzhen");
@@ -88,7 +93,11 @@ export function buildShenlunAiGradingPrompt(input: {
   const lines: string[] = [];
   lines.push(
     `请你担任「${examLabel}」资深申论阅卷组长，按${standardNote}，对我的以下作答进行${
-      style === "upgrade" ? "深度提档精批与高分升格改写" : "逐项客观精批"
+      isRevisionAudit
+        ? "一稿 vs 二稿对比精批与改稿进化评估"
+        : style === "upgrade"
+          ? "深度提档精批与高分升格改写"
+          : "逐项客观精批"
     }。`,
   );
   lines.push("");
@@ -130,27 +139,72 @@ export function buildShenlunAiGradingPrompt(input: {
   }
 
   lines.push("");
-  lines.push("## 二、我的作答");
-  if (inputMedium === "paper" && answerText.trim().length === 0) {
-    lines.push(
-      `（本题为纸笔手写作答，约 ${charCount} 字；请在下方粘贴我的手写照片或 OCR 文本后再批改）`,
-    );
-    if (input.outlineSummary) {
+  if (isRevisionAudit && input.previousAnswerText !== undefined && input.previousAnswerText !== null) {
+    const prevText = input.previousAnswerText.trim();
+    const prevChars =
+      typeof input.previousCharCount === "number"
+        ? input.previousCharCount
+        : prevText.replace(/\s+/gu, "").length;
+    const prevCells =
+      typeof input.previousGridCells === "number" && input.previousGridCells > 0
+        ? input.previousGridCells
+        : prevChars;
+    const charDelta = charCount - prevChars;
+    const cellDelta = gridCells - prevCells;
+    const deltaText = `${charDelta >= 0 ? `+${charDelta}` : charDelta} 字${
+      gridCells > 0 || prevCells > 0
+        ? ` / ${cellDelta >= 0 ? `+${cellDelta}` : cellDelta} 格`
+        : ""
+    }`;
+
+    lines.push("## 二、一稿 vs 二稿对照与精修目标");
+    if (input.missedPointTargets && input.missedPointTargets.length > 0) {
+      lines.push("### 本次改稿重点漏点目标（请逐项核查二稿是否实质补齐）");
+      input.missedPointTargets.forEach((t, idx) => {
+        lines.push(`${idx + 1}. ${t}`);
+      });
       lines.push("");
-      lines.push("### 我的立意与提纲");
-      lines.push(input.outlineSummary);
     }
-  } else {
     lines.push(
-      `（实际字数：${charCount} 字${gridCells > 0 ? ` / 约占 ${gridCells} 格` : ""}）`,
+      `### 一稿原文（${prevChars} 字${prevCells > 0 ? ` / 约占 ${prevCells} 格` : ""}）`,
     );
-    if (input.outlineSummary) {
-      lines.push("");
-      lines.push("### 我的立意与提纲");
-      lines.push(input.outlineSummary);
-    }
+    lines.push(prevText || "（一稿为纸笔手写作答，未录入电子稿）");
     lines.push("");
-    lines.push(answerText.trim());
+    lines.push(
+      `### 二稿新稿（${charCount} 字${gridCells > 0 ? ` / 约占 ${gridCells} 格` : ""}，较一稿变化：${deltaText}）`,
+    );
+    if (input.outlineSummary) {
+      lines.push("#### 立意与提纲");
+      lines.push(input.outlineSummary);
+    }
+    lines.push(
+      inputMedium === "paper" && answerText.trim().length === 0
+        ? `（二稿为纸笔手写作答，约 ${charCount} 字；请在下方粘贴照片或 OCR 文本后再比对）`
+        : answerText.trim(),
+    );
+  } else {
+    lines.push("## 二、我的作答");
+    if (inputMedium === "paper" && answerText.trim().length === 0) {
+      lines.push(
+        `（本题为纸笔手写作答，约 ${charCount} 字；请在下方粘贴我的手写照片或 OCR 文本后再批改）`,
+      );
+      if (input.outlineSummary) {
+        lines.push("");
+        lines.push("### 我的立意与提纲");
+        lines.push(input.outlineSummary);
+      }
+    } else {
+      lines.push(
+        `（实际字数：${charCount} 字${gridCells > 0 ? ` / 约占 ${gridCells} 格` : ""}）`,
+      );
+      if (input.outlineSummary) {
+        lines.push("");
+        lines.push("### 我的立意与提纲");
+        lines.push(input.outlineSummary);
+      }
+      lines.push("");
+      lines.push(answerText.trim());
+    }
   }
 
   lines.push("");
@@ -213,7 +267,20 @@ export function buildShenlunAiGradingPrompt(input: {
 
   lines.push("");
   lines.push("## 四、请按真实省考阅卷官口径输出批改结果");
-  if (question.isEssay) {
+  if (isRevisionAudit) {
+    lines.push(
+      "1. **漏点实质补齐核验（严防表面换词未改实质）**：逐条对照上方一稿漏点目标与参考采分点，明确标注 ✅二稿已实质补齐 / ⚠️仅换措辞或沾边 / ❌仍遗漏，并指出具体新增得分句。",
+    );
+    lines.push(
+      "2. **压字刀法与防误删校验**：评估二稿删掉的内容是不是水词与过程铺垫，是否误删了一稿原本已经命中的得分实词，检查物理占格是否稳妥压回字数红线内。",
+    );
+    lines.push(
+      "3. **表达规范度与档位进化评估**：对比一稿与二稿的语言密度、前置提炼词/结构逻辑与阅卷估分变化（如预估提升几分或能否升档），诚实给出退步或副作用警示。",
+    );
+    lines.push(
+      "4. **终稿微调 3 条指令**：按提分 ROI 排序，给出定稿前最值得动刀的 3 处精准修改建议。",
+    );
+  } else if (question.isEssay) {
     const is50Pt = (question.maxScore ?? 40) >= 50;
     const scoreBandText = is50Pt
       ? `${tierScopeLabel} 50 分档位（一类 41–50 / 二类 31–40 / 三类 20–30 / 四类 0–19）`

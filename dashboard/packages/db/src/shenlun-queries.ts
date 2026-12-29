@@ -736,6 +736,58 @@ export function listShenlunRevisionGrowthMap(
   return out;
 }
 
+/** 提取每题最新一份二稿（无二稿则回退最新已提交稿）的正文，供复盘中心「一键收金句入卡」 */
+export function listShenlunLatestRevisionTexts(
+  db: DatabaseSync,
+): Record<
+  string,
+  {
+    attemptId: string;
+    mode: string;
+    answerText: string;
+    submittedAt: number;
+  }
+> {
+  if (!hasShenlunTables(db)) return {};
+  const rows = db
+    .prepare(
+      `SELECT id, question_key, mode, answer_text, COALESCE(submitted_at, updated_at) AS ts
+       FROM shenlun_attempts
+       WHERE mode != 'draft' AND TRIM(COALESCE(answer_text, '')) != ''
+       ORDER BY
+         CASE WHEN mode = 'revision' THEN 0 ELSE 1 END ASC,
+         ts DESC,
+         updated_at DESC`,
+    )
+    .all() as Array<{
+    id: string;
+    question_key: string;
+    mode: string;
+    answer_text: string;
+    ts: number;
+  }>;
+
+  const out: Record<
+    string,
+    {
+      attemptId: string;
+      mode: string;
+      answerText: string;
+      submittedAt: number;
+    }
+  > = {};
+  for (const row of rows) {
+    if (out[row.question_key]) continue;
+    out[row.question_key] = {
+      attemptId: row.id,
+      mode: row.mode,
+      answerText: row.answer_text,
+      submittedAt: Number(row.ts ?? 0),
+    };
+  }
+  return out;
+}
+
 export function getShenlunPref(db: DatabaseSync, key: string): unknown {
   if (!hasShenlunTables(db)) return undefined;
   const row = db

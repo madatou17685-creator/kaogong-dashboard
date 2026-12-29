@@ -9,11 +9,13 @@ import {
   getArsenalCardStabilityDays,
   isArsenalCardDue,
   isArsenalCardMastered,
+  isFlashcardBackDuplicateOfInsert,
   nextFlashcardIndexAfterRate,
   previewArsenalSrsIntervals,
   sortArsenalFlashcardDeck,
   type ArsenalSrsEntry,
 } from "./shenlun-arsenal-srs.ts";
+import { SHENLUN_ARSENAL_CARDS } from "@kg/tutorial/shenlun-arsenal";
 
 describe("shenlun-arsenal SRS flashcard scheduling", () => {
   const now = 1_800_000_000_000;
@@ -185,6 +187,53 @@ describe("shenlun-arsenal SRS flashcard scheduling", () => {
         removedFromDeck: false,
       }),
       2,
+    );
+  });
+
+  it("upgrades all 56 non-gongwen phrase cards with distinct demo & shorter before/after contrast and deduplicates flipped cards (P1-9)", () => {
+    const phraseSrsCards = SHENLUN_ARSENAL_CARDS.filter(
+      (c) => c.category === "phrase-convert" && c.srsEligible === true,
+    );
+    assert.equal(phraseSrsCards.length, 56);
+    for (const card of phraseSrsCards) {
+      assert.ok(
+        card.examSentenceDemo && card.examSentenceDemo.trim().length >= 16,
+        `${card.id} missing examSentenceDemo`,
+      );
+      assert.ok(card.beforeAfterContrast, `${card.id} missing beforeAfterContrast`);
+      const bLen = card.beforeAfterContrast.bloated.replace(/\s+/gu, "").length;
+      const cLen = card.beforeAfterContrast.compact.replace(/\s+/gu, "").length;
+      assert.ok(
+        cLen < bLen,
+        `${card.id} beforeAfterContrast compact (${cLen}) should be shorter than bloated (${bLen})`,
+      );
+    }
+
+    // 任意没有 examSentenceDemo 的卡片，不应同时展示重复的 flashcardBack 与 insertText
+    const remainingDupes = SHENLUN_ARSENAL_CARDS.filter(
+      (c) =>
+        !c.beforeAfterContrast &&
+        !c.examSentenceDemo &&
+        isFlashcardBackDuplicateOfInsert(c.flashcardBack, c.insertText),
+    );
+    // 24 组公文/短评衔接卡在渲染层会被去重 helper 跳过第二框
+    assert.ok(
+      remainingDupes.every((c) => c.category === "phrase-convert"),
+      `Unexpected duplicate non-phrase cards: ${remainingDupes.map((c) => c.id).join(", ")}`,
+    );
+    assert.equal(
+      isFlashcardBackDuplicateOfInsert(
+        "推动两业融合（适用：产业转型题）",
+        "推动两业融合",
+      ),
+      true,
+    );
+    assert.equal(
+      isFlashcardBackDuplicateOfInsert(
+        "关键改刀：\n• 删去举例数字",
+        "构建全生命周期接力式金融服务体系。",
+      ),
+      false,
     );
   });
 });
