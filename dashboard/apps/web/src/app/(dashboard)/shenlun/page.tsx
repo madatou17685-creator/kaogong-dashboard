@@ -138,6 +138,7 @@ async function ShenlunHomeContent() {
       tracks={SHENLUN_TRACKS}
       lessonRows={lessonRows}
       errorProfile={errorProfile}
+      activePresetId={rawBlueprintId}
       activePresetLabel={activePresetLabel}
     />
   );

@@ -233,3 +233,115 @@ export function evaluateGuidedPassGate(
     blockingReasons,
   };
 }
+
+export interface GuidedDraftPayloadState {
+  text: string;
+  checkedPoints: string[];
+  /** 首答未达标后用户主动放弃盲测查看示范复盘的本地日期（YYYY-MM-DD） */
+  blindAbandonedDate: string | null;
+}
+
+export function getLocalDateKey(nowMs: number = Date.now()): string {
+  const d = new Date(nowMs);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+export function decodeGuidedDraftPayload(raw: string): GuidedDraftPayloadState {
+  if (!raw) return { text: "", checkedPoints: [], blindAbandonedDate: null };
+  if (raw.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(raw) as {
+        v?: number;
+        text?: unknown;
+        checkedPoints?: unknown;
+        blindAbandonedDate?: unknown;
+      };
+      if (parsed && parsed.v === 2 && typeof parsed.text === "string") {
+        const pts = Array.isArray(parsed.checkedPoints)
+          ? parsed.checkedPoints.filter((x): x is string => typeof x === "string")
+          : [];
+        const blindAbandonedDate =
+          typeof parsed.blindAbandonedDate === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/u.test(parsed.blindAbandonedDate)
+            ? parsed.blindAbandonedDate
+            : null;
+        return { text: parsed.text, checkedPoints: pts, blindAbandonedDate };
+      }
+    } catch {
+      // fall back to raw plain string
+    }
+  }
+  return { text: raw, checkedPoints: [], blindAbandonedDate: null };
+}
+
+export function encodeGuidedDraftPayload(
+  text: string,
+  checkedPoints: readonly string[],
+  blindAbandonedDate: string | null = null,
+): string {
+  if (checkedPoints.length === 0 && !blindAbandonedDate) return text;
+  return JSON.stringify({
+    v: 2,
+    text,
+    checkedPoints,
+    ...(blindAbandonedDate ? { blindAbandonedDate } : {}),
+  });
+}
+
+export interface GuidedBlindGateDecision {
+  /** 是否允许提交后直接解锁参考答案与三层复盘（未命中要点或水字时不解锁，提示回看材料补写） */
+  canUnlockReference: boolean;
+  /** 是否允许在当前状态下点亮「已过关」（放弃盲测当日需先完成本讲 Tab 3 任意 1 道独立真题或隔日再写） */
+  canMarkMastered: boolean;
+  /** 若被门禁拦截，返回原因说明 */
+  reason: string | null;
+}
+
+/**
+ * 带练防剧透与防虚假过关门禁（方案 A）：
+ * 1. 首答未命中核心要点或疑似重复水字时，不解锁参考答案并提示回看材料补写；
+ * 2. 若主动点「放弃盲测，直接看示范复盘」，则仅记为「已学方法（对照复盘）」，
+ *    需完成本讲 Tab 3 任意 1 道独立真题或隔日独立重写才可标记已过关。
+ */
+export function evaluateGuidedBlindGate(input: {
+  passGate: Pick<
+    GuidedPassGateResult,
+    "notRepetitiveSpam" | "meetsPointCoverage" | "repetitionRatio"
+  >;
+  blindAbandonedDate: string | null;
+  practicedBankCount: number;
+  todayDateKey?: string;
+}): GuidedBlindGateDecision {
+  const { passGate, blindAbandonedDate, practicedBankCount } = input;
+  const todayKey = input.todayDateKey ?? getLocalDateKey();
+
+  const canUnlockReference =
+    passGate.notRepetitiveSpam && passGate.meetsPointCoverage;
+
+  if (!blindAbandonedDate) {
+    return {
+      canUnlockReference,
+      canMarkMastered: canUnlockReference,
+      reason: canUnlockReference
+        ? null
+        : !passGate.notRepetitiveSpam
+          ? `检测到高度重复文本（重复率 ${Math.round(passGate.repetitionRatio * 100)}%），参考答案暂未解锁，请回看材料独立作答`
+          : "首答暂未命中本题核心要点/主题词，参考答案暂未解锁，请先回看左侧材料补写实质要点",
+    };
+  }
+
+  const unlockedByBank = practicedBankCount >= 1;
+  const unlockedByNextDay = blindAbandonedDate !== todayKey;
+  const canMarkMastered = unlockedByBank || unlockedByNextDay;
+
+  return {
+    canUnlockReference: true,
+    canMarkMastered,
+    reason: canMarkMastered
+      ? null
+      : "你今日已主动放弃盲测查看示范复盘，本讲暂记为「已学方法（对照复盘）」；完成本讲「3 · 真题实战」任意 1 道独立真题，或隔日再独立重写后即可标为已过关。",
+  };
+}

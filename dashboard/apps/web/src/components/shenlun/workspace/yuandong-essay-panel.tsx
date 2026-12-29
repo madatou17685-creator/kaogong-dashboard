@@ -430,12 +430,12 @@ export function YuanDongEssayPanel({
           ) : null}
 
           {diagnosis.paragraphs.length > 0 ? (
-            <div className="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {diagnosis.paragraphs.map((p) => (
                 <div
                   key={p.index}
                   className={cn(
-                    "rounded-control border px-2 py-1.5",
+                    "min-w-0 rounded-control border px-2 py-1.5",
                     p.status === "ok"
                       ? "border-positive/35 bg-positive/8"
                       : p.status === "short"
@@ -443,11 +443,13 @@ export function YuanDongEssayPanel({
                         : "border-negative/35 bg-negative/8",
                   )}
                 >
-                  <div className="flex items-center justify-between font-semibold text-ink">
-                    <span>{p.role}</span>
-                    <span className="num font-mono">{p.charCount}字</span>
+                  <div className="flex items-center justify-between gap-1.5 font-semibold text-ink">
+                    <span className="whitespace-nowrap">{p.role}</span>
+                    <span className="num shrink-0 whitespace-nowrap font-mono">
+                      {p.charCount}字
+                    </span>
                   </div>
-                  <p className="mt-0.5 truncate text-subtle">
+                  <p className="mt-0.5 truncate whitespace-nowrap text-subtle">
                     参考 {p.targetMin}–{p.targetMax} 字
                   </p>
                 </div>
@@ -485,9 +487,12 @@ export function YuanDongEssayPanel({
         </div>
       ) : null}
 
-      {/* 大作文结构化提纲脚手架（仅输出骨架占位，不灌入套话废话） */}
+      {/* 大作文结构化提纲脚手架（紧凑抽屉限高，保证 1440 宽屏展开时下方写作框始终可见） */}
       {builderOpen ? (
-        <div className="space-y-3 border-t border-line pt-3 text-2xs">
+        <div
+          data-essay-outline-builder
+          className="max-h-[340px] space-y-3 overflow-y-auto border-t border-line pr-1 pt-3 text-2xs"
+        >
           {/* Step 1: 主题类型 & 结构 & 文体 */}
           <div className="grid gap-2.5 sm:grid-cols-3">
             <div className="space-y-1">
@@ -640,10 +645,39 @@ export function YuanDongEssayPanel({
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {Array.from({ length: pointCount }).map((_, idx) => (
-                  <div key={idx} className="space-y-1">
-                    <div className="grid gap-1.5 sm:grid-cols-[110px_110px_minmax(0,1fr)_150px]">
+                  <div
+                    key={idx}
+                    className="space-y-1.5 rounded-control border border-line/80 bg-surface/60 p-2"
+                  >
+                    <input
+                      type="text"
+                      data-essay-subpoint-input={idx}
+                      value={outline.points[idx] ?? ""}
+                      onChange={(e) => {
+                        const next = [...outline.points];
+                        next[idx] = e.target.value;
+                        updateOutline({
+                          points:
+                            pointCount === 4
+                              ? [
+                                  next[0] ?? "",
+                                  next[1] ?? "",
+                                  next[2] ?? "",
+                                  next[3] ?? "",
+                                ]
+                              : [
+                                  next[0] ?? "",
+                                  next[1] ?? "",
+                                  next[2] ?? "",
+                                ],
+                        });
+                      }}
+                      placeholder={`分论点 ${idx + 1} 完整段首句（整宽输入，直接用作主体段首句）`}
+                      className="w-full rounded-control border border-line-strong/60 bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-subtle"
+                    />
+                    <div className="grid gap-1.5 sm:grid-cols-3">
                       <input
                         type="text"
                         value={measureInput[idx] ?? ""}
@@ -652,8 +686,8 @@ export function YuanDongEssayPanel({
                             prev.map((v, i) => (i === idx ? e.target.value : v)),
                           )
                         }
-                        placeholder={`抓手词 ${idx + 1}`}
-                        className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
+                        placeholder={`抓手词 ${idx + 1}（可选）`}
+                        className="min-w-0 rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
                       />
                       <input
                         type="text"
@@ -663,33 +697,8 @@ export function YuanDongEssayPanel({
                             prev.map((v, i) => (i === idx ? e.target.value : v)),
                           )
                         }
-                        placeholder={`价值词 ${idx + 1}`}
-                        className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
-                      />
-                      <input
-                        type="text"
-                        value={outline.points[idx] ?? ""}
-                        onChange={(e) => {
-                          const next = [...outline.points];
-                          next[idx] = e.target.value;
-                          updateOutline({
-                            points:
-                              pointCount === 4
-                                ? [
-                                    next[0] ?? "",
-                                    next[1] ?? "",
-                                    next[2] ?? "",
-                                    next[3] ?? "",
-                                  ]
-                                : [
-                                    next[0] ?? "",
-                                    next[1] ?? "",
-                                    next[2] ?? "",
-                                  ],
-                          });
-                        }}
-                        placeholder={`分论点 ${idx + 1} 完整段首句`}
-                        className="rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
+                        placeholder={`价值词 ${idx + 1}（可选）`}
+                        className="min-w-0 rounded-control border border-line bg-surface px-2 py-1 text-2xs text-ink placeholder:text-subtle"
                       />
                       <select
                         value={selectedTheoryIds[idx] ?? ""}
@@ -704,7 +713,7 @@ export function YuanDongEssayPanel({
                           updateOutline({ theoryIds: nextIds });
                         }}
                         aria-label={`第 ${idx + 1} 段哲理或治理机理`}
-                        className="rounded-control border border-line bg-surface px-1.5 py-1 text-2xs text-muted"
+                        className="min-w-0 rounded-control border border-line bg-surface px-1.5 py-1 text-2xs text-muted"
                       >
                         <option value="">＋ 哲理/治理机理</option>
                         {BAILU_THEORY_CARDS.map((card) => (
@@ -729,14 +738,23 @@ export function YuanDongEssayPanel({
             <span className="text-subtle">
               提纲选项自动随草稿持久化；导出仅含结构占位与单换行（不浪费 25 格空行）
             </span>
-            <button
-              type="button"
-              onClick={handleAssembleIntoEditor}
-              className="riso-pill tap-compact inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
-            >
-              汇入提纲占位到稿纸
-              <ArrowRight className="size-3" aria-hidden />
-            </button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setBuilderOpen(false)}
+                className="riso-tool tap-compact px-2.5 py-1 text-2xs font-medium text-muted hover:text-ink"
+              >
+                收起提纲
+              </button>
+              <button
+                type="button"
+                onClick={handleAssembleIntoEditor}
+                className="riso-pill tap-compact inline-flex items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+              >
+                汇入提纲占位到稿纸
+                <ArrowRight className="size-3" aria-hidden />
+              </button>
+            </div>
           </div>
         </div>
       ) : null}

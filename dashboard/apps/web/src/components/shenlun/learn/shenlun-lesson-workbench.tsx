@@ -620,6 +620,8 @@ export function ShenlunLessonWorkbench({
               unifiedQuestion={guidedUnifiedQuestion}
               initialDraft={initialGuidedDraft}
               initialCompleted={guidedDone}
+              practicedBankCount={practicedBankCount}
+              onBlindAbandoned={() => persistLessonStatus("methods_read")}
               onCompleted={handleGuidedCompleted}
               onGoToBank={() => switchTab("bank")}
             />

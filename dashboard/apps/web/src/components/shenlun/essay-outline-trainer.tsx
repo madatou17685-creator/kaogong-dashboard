@@ -23,16 +23,21 @@ import {
   shenlunPaperProvinceDisplay,
   type ShenlunTrackFilter,
 } from "@/lib/shenlun2-types";
+import { hasEssayCliche } from "@/lib/shenlun-cliche-rules";
 import { cn } from "@/lib/cn";
 
 export interface SavedEssayOutlineDraft {
   pickedTheme: string;
+  pickedGenre?: string;
   title: string;
   thesis: string;
   pts: [string, string, string];
   updatedAt: number;
   elapsedSec?: number;
 }
+
+const OUTLINE_THEME_CHOICES = ["单主题", "双主题 AB", "多主题/关系型"] as const;
+const OUTLINE_GENRE_CHOICES = ["议论文", "策论文", "政论文"] as const;
 
 interface OutlineMaterialItem {
   materialId: string;
@@ -42,9 +47,6 @@ interface OutlineMaterialItem {
 }
 
 const OUTLINE_LIMIT_SEC = 600; // 10 分钟立意计时红线
-
-const CLICHE_PATTERN =
-  /以[^，。！？；\s]{1,8}为笔|绘就[^，。！？；\s]{0,8}画卷|谱写[^，。！？；\s]{0,8}新篇|答好[^，。！？；\s]{1,10}答卷|雄关漫道真如铁|追风赶月莫停留/u;
 
 function formatTimerClock(sec: number): string {
   const safe = Math.max(0, Math.floor(sec));
@@ -120,12 +122,19 @@ export function EssayOutlineTrainer({
 
   const initialActive = outlineDrafts[activeEssay.drillId];
   const [activeDrillId, setActiveDrillId] = useState(activeEssay.drillId);
+  const [pickedTheme, setPickedTheme] = useState(
+    initialActive?.pickedTheme ?? "",
+  );
+  const [pickedGenre, setPickedGenre] = useState(
+    initialActive?.pickedGenre ?? "",
+  );
   const [title, setTitle] = useState(initialActive?.title ?? "");
   const [thesis, setThesis] = useState(initialActive?.thesis ?? "");
   const [pts, setPts] = useState<[string, string, string]>(
     initialActive?.pts ?? ["", "", ""],
   );
   const [revealed, setRevealed] = useState(false);
+  const [browseOnlyReveal, setBrowseOnlyReveal] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
 
   // 真实 10:00 倒计时状态
@@ -146,10 +155,13 @@ export function EssayOutlineTrainer({
   if (activeDrillId !== activeEssay.drillId) {
     setActiveDrillId(activeEssay.drillId);
     const saved = outlineDrafts[activeEssay.drillId];
+    setPickedTheme(saved?.pickedTheme ?? "");
+    setPickedGenre(saved?.pickedGenre ?? "");
     setTitle(saved?.title ?? "");
     setThesis(saved?.thesis ?? "");
     setPts(saved?.pts ?? ["", "", ""]);
     setRevealed(false);
+    setBrowseOnlyReveal(false);
     setSavedNotice(false);
     setTimerRunning(false);
     setElapsedSec(saved?.elapsedSec ?? 0);
@@ -224,7 +236,7 @@ export function EssayOutlineTrainer({
       (kw) => !coveredKeywords.includes(kw),
     );
     const fullText = `${title} ${thesis} ${pts.join(" ")}`;
-    const hasCliche = CLICHE_PATTERN.test(fullText);
+    const hasCliche = hasEssayCliche(fullText);
     const filledPoints = pts.filter((p) => p.trim().length >= 4).length;
     return {
       reqKeywords,
@@ -243,7 +255,8 @@ export function EssayOutlineTrainer({
 
   const saveCurrentOutline = useCallback(async () => {
     const draft: SavedEssayOutlineDraft = {
-      pickedTheme: activeEssay.themeType,
+      pickedTheme: pickedTheme || "",
+      pickedGenre: pickedGenre || undefined,
       title: title.trim(),
       thesis: thesis.trim(),
       pts: [pts[0].trim(), pts[1].trim(), pts[2].trim()],
@@ -258,17 +271,29 @@ export function EssayOutlineTrainer({
     } catch {
       // ignore offline error
     }
-  }, [activeEssay.drillId, activeEssay.themeType, elapsedSec, outlineDrafts, pts, thesis, title]);
+  }, [
+    activeEssay.drillId,
+    elapsedSec,
+    outlineDrafts,
+    pickedGenre,
+    pickedTheme,
+    pts,
+    thesis,
+    title,
+  ]);
 
   const handleSave = useCallback(() => {
     void saveCurrentOutline();
   }, [saveCurrentOutline]);
 
   const handleReset = () => {
+    setPickedTheme("");
+    setPickedGenre("");
     setTitle("");
     setThesis("");
     setPts(["", "", ""]);
     setRevealed(false);
+    setBrowseOnlyReveal(false);
     setSavedNotice(false);
     setTimerRunning(false);
     setElapsedSec(0);
@@ -415,15 +440,17 @@ export function EssayOutlineTrainer({
         </div>
       </div>
 
-      {/* 真题题干 */}
+      {/* 真题题干（作答前零剧透：隐藏参考主题型与推荐文体，揭晓后对照） */}
       <div className="rounded-control border border-line bg-surface-2/65 p-3.5 text-xs leading-6 text-ink">
         <p className="font-medium">
           {activeEssay.chunks.map((ch) => ch.text).join("")}
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-2xs text-subtle">
-          <span>参考主题型：{activeEssay.themeType}</span>
-          <span>·</span>
-          <span>推荐文体：{activeEssay.genre}</span>
+          <span>
+            {revealed
+              ? `已揭晓参考判型与立意 · 可对照自查`
+              : "盲练防剧透保护中：请先独立判主题型、选文体并手拟提纲"}
+          </span>
           {paperId && questionId ? (
             <button
               type="button"
@@ -521,8 +548,61 @@ export function EssayOutlineTrainer({
           </div>
         ) : null}
 
-        {/* 纯输出区：标题 + 总论点 + 3 条分论点 */}
+        {/* 纯输出区：自判主题型/文体 + 标题 + 总论点 + 3 条分论点 */}
         <div className="space-y-3">
+          <div className="grid gap-2.5 rounded-control border border-line bg-surface-2/50 p-2.5 text-2xs sm:grid-cols-2">
+            <div className="space-y-1">
+              <span className="font-bold text-ink">0. 我判主题型（审题自判）</span>
+              <div className="flex flex-wrap gap-1.5">
+                {OUTLINE_THEME_CHOICES.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={pickedTheme === t}
+                    onClick={() => {
+                      if (!timerRunning && elapsedSec === 0) setTimerRunning(true);
+                      setPickedTheme(t);
+                      setSavedNotice(false);
+                    }}
+                    className={cn(
+                      "rounded-full border px-2.5 py-0.5 transition-colors",
+                      pickedTheme === t
+                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                        : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="space-y-1">
+              <span className="font-bold text-ink">0. 我选文体倾向</span>
+              <div className="flex flex-wrap gap-1.5">
+                {OUTLINE_GENRE_CHOICES.map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={pickedGenre === g}
+                    onClick={() => {
+                      if (!timerRunning && elapsedSec === 0) setTimerRunning(true);
+                      setPickedGenre(g);
+                      setSavedNotice(false);
+                    }}
+                    className={cn(
+                      "rounded-full border px-2.5 py-0.5 transition-colors",
+                      pickedGenre === g
+                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                        : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs">
               <span className="font-bold text-ink">1. 拟定克制政论标题</span>
@@ -629,25 +709,91 @@ export function EssayOutlineTrainer({
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setTimerRunning(false);
-                if (liveCheck.hasInput) handleSave();
-                setRevealed((v) => !v);
-              }}
-              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
-            >
-              <Eye className="size-3.5" aria-hidden />
-              {revealed ? "收起参考立意与多角度对照" : "核对参考立意与多角度方案"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {!revealed && !liveCheck.hasInput ? (
+                <button
+                  type="button"
+                  data-outline-skip-reveal
+                  onClick={() => {
+                    setTimerRunning(false);
+                    setBrowseOnlyReveal(true);
+                    setRevealed(true);
+                  }}
+                  className="tap-compact text-2xs font-medium text-subtle underline-offset-2 hover:text-ink hover:underline"
+                >
+                  跳过自拟，直接看参考思路
+                </button>
+              ) : null}
+              <button
+                type="button"
+                data-outline-reveal-btn
+                disabled={!revealed && !liveCheck.hasInput}
+                onClick={() => {
+                  setTimerRunning(false);
+                  if (!revealed) {
+                    setBrowseOnlyReveal(false);
+                    if (liveCheck.hasInput) handleSave();
+                    setRevealed(true);
+                  } else {
+                    setRevealed(false);
+                  }
+                }}
+                title={
+                  !revealed && !liveCheck.hasInput
+                    ? "请先至少手拟标题（≥3字）或总论点（≥6字）后再核对"
+                    : undefined
+                }
+                className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <Eye className="size-3.5" aria-hidden />
+                {revealed
+                  ? "收起参考立意与多角度对照"
+                  : liveCheck.hasInput
+                    ? "核对参考立意与多角度方案"
+                    : "先填标题/总论点解锁核对"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* 参考立意 + 多角度替代方案 */}
       {revealed ? (
-        <div className="space-y-3 rounded-control border-2 border-line-strong bg-surface-2/65 p-4 text-xs">
+        <div
+          data-outline-revealed-panel
+          className="space-y-3 rounded-control border-2 border-line-strong bg-surface-2/65 p-4 text-xs"
+        >
+          {browseOnlyReveal ? (
+            <p className="rounded-control border border-warning/45 bg-warning-soft px-3 py-1.5 text-2xs font-semibold text-warning">
+              纯浏览未盲练：本次跳过了独立审题自拟，建议下次先花 3 分钟手写标题与 3 条分论点再核对，记忆留存率更高。
+            </p>
+          ) : null}
+          <div className="flex flex-wrap items-center gap-2 rounded-control border border-line bg-surface px-3 py-2 text-2xs">
+            <span>
+              参考主题型：<strong className="text-ink">{activeEssay.themeType}</strong>
+              {pickedTheme ? (
+                <span className="ml-1 text-subtle">
+                  （你选：{pickedTheme}）
+                </span>
+              ) : null}
+            </span>
+            <span className="text-subtle">·</span>
+            <span>
+              推荐文体：<strong className="text-ink">{activeEssay.genre}</strong>
+              {pickedGenre ? (
+                <span
+                  className={cn(
+                    "ml-1 font-semibold",
+                    pickedGenre === activeEssay.genre
+                      ? "text-positive"
+                      : "text-warning",
+                  )}
+                >
+                  （你选：{pickedGenre}）
+                </span>
+              ) : null}
+            </span>
+          </div>
           <div className="space-y-1">
             <p className="font-bold text-mark">
               参考范文骨架（关键词：

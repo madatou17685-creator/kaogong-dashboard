@@ -6,10 +6,16 @@ import {
   estimatePointCoverageClue,
   extractPointMatchDetails,
   inspectCountermeasureLine,
+  measureMaterialVerbatimCopy,
   resolveShenlunWordLimit,
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "./shenlun-small-checks.ts";
+import {
+  detectCountermeasureOverreach,
+  detectEssayCliches,
+  detectHollowCountermeasures,
+} from "./shenlun-cliche-rules.ts";
 
 test("runShenlunSmallChecks flags one-paragraph violation, summary cap, and water words", () => {
   const items = runShenlunSmallChecks({
@@ -579,4 +585,156 @@ test("blind-audit regression (guangdong-shishi-2024/q1): catches bullet empty ca
   );
   assert.equal(missedDetail.clue, "likely-missed");
   assert.deepEqual(missedDetail.spans, []);
+});
+
+test("P1-4: single-source rules catch vacuous sub-caps, verbatim copying, hollow/overreach variants, detached gongwen voice, and distinguish net vs layout overflow", () => {
+  // 1. 空洞小帽识别
+  const vacuousCaps = runShenlunSmallChecks({
+    answerText: "一、加强建设。推动本地发展进步。\n二、推进发展。做好各项基础事务。\n三、制度方面：落实规章要求。",
+    gridCells: 60,
+    wordLimitMax: 200,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "概括A市推进乡村建设的主要做法。",
+    requirements: ["不超过200字"],
+  });
+  assert.ok(vacuousCaps.some((i) => i.id === "summary-cap-warn" && i.label.includes("空泛小帽")));
+
+  // 2. 原文连续照抄度预警（≥28 字连续重合且 >45%）
+  const corpus =
+    "近年来该市依托工业互联网平台整合上下游三百余家中小制造企业订单数据，建立了覆盖原料采购、排产调度、质检溯源与物流配送的全链路协同体系，帮助企业平均缩短交付周期十二天并降低库存资金占用率百分之十八。同时园区设立了公共中试验证实验室。";
+  const copyDraft =
+    "一、近年来该市依托工业互联网平台整合上下游三百余家中小制造企业订单数据，建立了覆盖原料采购、排产调度、质检溯源与物流配送的全链路协同体系，帮助企业平均缩短交付周期十二天并降低库存资金占用率百分之十八。";
+  const copyStats = measureMaterialVerbatimCopy(copyDraft, corpus, 28);
+  assert.ok(copyStats.maxRunLen >= 28);
+  assert.ok(copyStats.copyRatio > 0.45);
+  const copyChecks = runShenlunSmallChecks({
+    answerText: copyDraft,
+    gridCells: 110,
+    wordLimitMax: 200,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "概括该市赋能中小企业转型的做法。",
+    requirements: ["不超过200字"],
+    materialCorpus: corpus,
+  });
+  assert.ok(copyChecks.some((i) => i.id === "material-copy-heavy"));
+
+  // 3. 对策套话变体 & 越权变体（免征增值税 / 撤职处分 / 没收财产）
+  assert.ok(
+    detectHollowCountermeasures("要完善制度体系，建立健全长效机制。").length >= 2,
+  );
+  assert.ok(detectCountermeasureOverreach("直接免除企业增值税并给予补贴"));
+  assert.ok(detectCountermeasureOverreach("对涉事负责人直接撤职处分"));
+  assert.ok(detectCountermeasureOverreach("由街道办立即没收财产"));
+
+  // 4. 公文主体抽离提示（题干指派工作人员身份但正文写「该局应当…」「广大群众对此表示满意」）
+  const detachedGongwen = runShenlunSmallChecks({
+    answerText:
+      "关于优化政务服务的工作汇报\n各位领导：\n前期该局开展了多轮窗口调研，广大群众对此表示满意。下一步该部门应当继续压缩审批时限，政府应当统筹数据共享平台建设。",
+    gridCells: 120,
+    wordLimitMax: 350,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "假如你是S市行政审批局的一名工作人员，请起草一份工作汇报。",
+    requirements: ["不超过350字"],
+  });
+  assert.ok(detachedGongwen.some((i) => i.id === "gongwen-detached-voice"));
+
+  // 5. 超格提示区分「净字超限」vs「换行缩进吃格」
+  const layoutOver = runShenlunSmallChecks({
+    answerText: "一、搭建数字化对接平台。\n二、设立专项中试实验室。\n三、引育专业技术经理人。\n四、优化知识产权质押融资。".repeat(3),
+    gridCells: 235,
+    wordLimitMax: 200,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "概括主要举措。",
+    requirements: ["不超过200字"],
+  });
+  const layoutWarn = layoutOver.find((i) => i.id === "word-limit-over");
+  assert.ok(layoutWarn);
+  assert.match(layoutWarn.label, /换行吃格/);
+  assert.match(layoutWarn.detail, /净字未超限/);
+
+  const netOver = runShenlunSmallChecks({
+    answerText: "搭建工业互联网协同平台整合订单数据并设立公共中试验证实验室引育技术经理人优化知识产权质押融资服务赋能制造企业降本增效。".repeat(4),
+    gridCells: 260,
+    wordLimitMax: 200,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "概括主要举措。",
+    requirements: ["不超过200字"],
+  });
+  const netWarn = netOver.find((i) => i.id === "word-limit-over");
+  assert.ok(netWarn);
+  assert.match(netWarn.label, /净字超限/);
+
+  // 6. 单一事实源大作文套壳检测
+  assert.ok(detectEssayCliches("以实干为笔绘就时代画卷，答好民生答卷。").length >= 2);
+});
+
+test("P1-4 zero-false-positive regression: high-score reference answers across all 4 small types & essay trigger 0 false defect warnings", () => {
+  const highScoreSummary = [
+    "一、建强农技推广队伍：推行科技特派员驻村机制，定向培养本土农技骨干。",
+    "二、完善冷链物流体系：布局产地预冷库与镇村集配中心，降低生鲜损耗率。",
+    "三、打造区域公共品牌：统一品控分级标准，依托电商直播拓宽直供销路。",
+  ].join("\n");
+  const summaryCorpus =
+    "该县近年来选派了两百名农业科技特派员长期驻村指导种植技术，并依托职校定向培养本土农技骨干；同时投入资金在田间地头建成三十座产地预冷库和镇村集配中心，使果蔬损耗率下降十个百分点；还统一制定果品分级品控标准，借助电商直播间实现产销直供。";
+  const sChecks = runShenlunSmallChecks({
+    answerText: highScoreSummary,
+    gridCells: 145,
+    wordLimitMax: 200,
+    questionType: "归纳概括",
+    isShortReview: false,
+    prompt: "根据给定资料，概括该县推进农业提质增效的主要做法。",
+    requirements: ["不超过200字"],
+    materialCorpus: summaryCorpus,
+  });
+  assert.equal(sChecks.some((c) => c.id === "summary-cap-warn"), false);
+  assert.equal(sChecks.some((c) => c.id === "material-copy-heavy"), false);
+  assert.equal(sChecks.some((c) => c.id === "water-words"), false);
+
+  const highScoreCountermeasure = [
+    "一、存在问题：冷链预冷设施不足导致果蔬损耗高；技术经理人短缺使成果转化慢；小微企业缺乏抵押物融资难。",
+    "二、对策建议：",
+    "1. 农业农村局统筹布局产地预冷库与镇村集配点，补贴合作社购置移动预冷设备，把采后损耗率压至合理区间。",
+    "2. 科技局联合高校组建技术经理人协会，设立中试熟化专项券并推行转化收益向研发团队倾斜分配。",
+    "3. 金融监管与财政部门设立知识产权质押风险补偿池，引导农商行开发纯信用产业链订单贷，缓解小微企业周转压力。",
+  ].join("\n");
+  const cChecks = runShenlunSmallChecks({
+    answerText: highScoreCountermeasure,
+    gridCells: 270,
+    wordLimitMax: 300,
+    questionType: "提出对策",
+    isShortReview: false,
+    prompt: "梳理存在的问题，并提出针对性对策建议。",
+    requirements: ["不超过300字"],
+  });
+  assert.equal(cChecks.some((c) => c.id === "countermeasure-hollow"), false);
+  assert.equal(cChecks.some((c) => c.id === "countermeasure-overreach"), false);
+  assert.equal(cChecks.some((c) => c.id === "problem-countermeasure-ratio"), false);
+
+  const highScoreGongwen = [
+    "关于推进社区嵌入式养老服务的工作汇报",
+    "各位领导：",
+    "今年以来，我局聚焦老旧小区养老设施短板，盘活闲置物业建成十二处社区助餐与日间照料站点，并联动卫健部门推行家庭医生签约巡诊。下一步，我局将依托智慧养老调度平台精准匹配助浴护理需求，引入专业机构微利运营，确保服务可持续惠及辖区老人。",
+    "市民政局",
+    "2026年5月10日",
+  ].join("\n");
+  const gChecks = runShenlunSmallChecks({
+    answerText: highScoreGongwen,
+    gridCells: 195,
+    wordLimitMax: 350,
+    questionType: "公文写作",
+    isShortReview: false,
+    prompt: "假如你是市民政局工作人员，请起草一份推进社区嵌入式养老服务的工作汇报。",
+    requirements: ["不超过350字"],
+  });
+  assert.equal(gChecks.some((c) => c.id === "gongwen-detached-voice"), false);
+  assert.equal(gChecks.some((c) => c.id === "gongwen-journalist-voice"), false);
+
+  const highScoreEssay =
+    "做强生产性服务业 赋能新质生产力\n\n制造业迈向全球价值链中高端，离不开研发设计、中试验证、检验检测与现代物流等生产性服务业的深度耦合。唯有补齐生产性服务业短板，方能为培育新质生产力提供持久动能。";
+  assert.deepEqual(detectEssayCliches(highScoreEssay), []);
 });

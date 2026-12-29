@@ -116,6 +116,7 @@ export function ShenlunHomeView({
   tracks,
   lessonRows,
   errorProfile = [],
+  activePresetId = null,
   activePresetLabel = null,
 }: {
   manifest: ShenlunBankManifest;
@@ -123,6 +124,7 @@ export function ShenlunHomeView({
   tracks: readonly ShenlunTrack[];
   lessonRows: readonly ShenlunHomeLessonRow[];
   errorProfile?: readonly ShenlunErrorCauseProfileEntry[];
+  activePresetId?: string | null;
   activePresetLabel?: string | null;
 }) {
   const [selectedTrack, setSelectedTrack] = useState<ShenlunTrackId | "all">(
@@ -317,6 +319,12 @@ export function ShenlunHomeView({
       ? Math.round((stats.mastered / lessonRows.length) * 100)
       : 0;
 
+  const showGenericBlueprintNotice =
+    Boolean(activePresetId && activePresetLabel) &&
+    activePresetId !== "jiangsu-a" &&
+    activePresetId !== "zhejiang-a" &&
+    activePresetId !== "guangdong";
+
   return (
     <ShenlunPage
       active="home"
@@ -325,6 +333,29 @@ export function ShenlunHomeView({
       description="按题型分为 6 篇 15 讲：每讲先跟看真题双栏拆解，再换一道新真题亲手划线与成稿，最后进入 61 道真题考场实战。"
       catalog={`${activePresetLabel ? `激活考情：${activePresetLabel}` : "通用全题型模式"} · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道全真题`}
     >
+      {showGenericBlueprintNotice ? (
+        <div
+          data-shenlun-blueprint-bridge
+          className="riso-sheet flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-mark px-4 py-2.5 text-xs text-muted"
+        >
+          <span>
+            <strong className="text-ink">
+              当前激活考情：{activePresetLabel}
+            </strong>{" "}
+            · 本库精选江浙粤 61 道高质真题（16 套完整卷）覆盖全部申论通用题型，
+            {activePresetId === "guokao"
+              ? "国考建议按 180 分钟模考档训练，前 4 道小题严控 110 分钟硬红线。"
+              : "联考/省考建议参考 150 分钟标准配速，重点用江苏 A 卷 4 题节奏 + 广东对策题做全题型迁移训练。"}
+          </span>
+          <Link
+            href="/shenlun/practice?view=papers"
+            className="shrink-0 font-semibold text-mark hover:underline"
+          >
+            去真题考场 →
+          </Link>
+        </div>
+      ) : null}
+
       {/* 1. 今日主焦点卡 */}
       <section className="riso-card-active p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">

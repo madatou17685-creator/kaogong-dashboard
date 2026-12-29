@@ -506,12 +506,12 @@ export function DiagnosisPanel({
           </div>
 
           {essayDiagnosis.paragraphs.length > 0 ? (
-            <div className="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {essayDiagnosis.paragraphs.map((p) => (
                 <div
                   key={p.index}
                   className={cn(
-                    "rounded-control border px-2 py-1.5 text-2xs",
+                    "min-w-0 rounded-control border px-2 py-1.5 text-2xs",
                     p.status === "ok"
                       ? "border-positive/35 bg-positive/8"
                       : p.status === "short"
@@ -519,11 +519,15 @@ export function DiagnosisPanel({
                         : "border-negative/35 bg-negative/8",
                   )}
                 >
-                  <div className="flex items-center justify-between font-semibold text-ink">
-                    <span>{p.role}</span>
-                    <span className="num font-mono">{p.charCount}字</span>
+                  <div className="flex items-center justify-between gap-1.5 font-semibold text-ink">
+                    <span className="whitespace-nowrap">{p.role}</span>
+                    <span className="num shrink-0 whitespace-nowrap font-mono">
+                      {p.charCount}字
+                    </span>
                   </div>
-                  <p className="text-subtle">参考 {p.targetMin}–{p.targetMax}</p>
+                  <p className="truncate whitespace-nowrap text-subtle">
+                    参考 {p.targetMin}–{p.targetMax}
+                  </p>
                 </div>
               ))}
             </div>

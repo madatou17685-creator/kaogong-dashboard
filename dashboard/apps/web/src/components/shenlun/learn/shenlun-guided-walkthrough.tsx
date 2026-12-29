@@ -50,7 +50,14 @@ import {
   runShenlunEssayChecks,
   runShenlunSmallChecks,
 } from "@/lib/shenlun-small-checks";
-import { evaluateGuidedPassGate } from "@/lib/shenlun-guided-pass";
+import { hasEssayCliche } from "@/lib/shenlun-cliche-rules";
+import {
+  decodeGuidedDraftPayload,
+  encodeGuidedDraftPayload,
+  evaluateGuidedBlindGate,
+  evaluateGuidedPassGate,
+  getLocalDateKey,
+} from "@/lib/shenlun-guided-pass";
 import { analyzeEssayDraftYuanDong } from "@/lib/shenlun-yuandong-engine";
 import {
   buildShenlunAiGradingPrompt,
@@ -89,42 +96,6 @@ function formatAuditChipPreview(text: string): string {
   const cleaned = text.trim().replace(/^[，。、；：！？\s]+|[，。、；：！？\s]+$/gu, "");
   const display = cleaned || text.trim();
   return display.length > 18 ? `${display.slice(0, 18)}…` : display;
-}
-
-const CLICHE_PATTERN =
-  /以[^，。！？；\s]{1,8}为笔|绘就[^，。！？；\s]{0,8}画卷|谱写[^，。！？；\s]{0,8}新篇|雄关漫道真如铁|追风赶月莫停留/u;
-
-function decodeGuidedDraftPayload(raw: string): {
-  text: string;
-  checkedPoints: string[];
-} {
-  if (!raw) return { text: "", checkedPoints: [] };
-  if (raw.startsWith("{")) {
-    try {
-      const parsed = JSON.parse(raw) as {
-        v?: number;
-        text?: unknown;
-        checkedPoints?: unknown;
-      };
-      if (parsed && parsed.v === 2 && typeof parsed.text === "string") {
-        const pts = Array.isArray(parsed.checkedPoints)
-          ? parsed.checkedPoints.filter((x): x is string => typeof x === "string")
-          : [];
-        return { text: parsed.text, checkedPoints: pts };
-      }
-    } catch {
-      // fall back to raw plain string
-    }
-  }
-  return { text: raw, checkedPoints: [] };
-}
-
-function encodeGuidedDraftPayload(
-  text: string,
-  checkedPoints: readonly string[],
-): string {
-  if (checkedPoints.length === 0) return text;
-  return JSON.stringify({ v: 2, text, checkedPoints });
 }
 
 function scrollToDomId(id: string): void {
@@ -397,6 +368,8 @@ export function ShenlunGuidedWalkthrough({
   unifiedQuestion = null,
   initialDraft,
   initialCompleted,
+  practicedBankCount = 0,
+  onBlindAbandoned,
   onCompleted,
   onGoToBank,
 }: {
@@ -407,6 +380,8 @@ export function ShenlunGuidedWalkthrough({
   unifiedQuestion?: ShenlunUnifiedQuestionProjection | null;
   initialDraft: string;
   initialCompleted: boolean;
+  practicedBankCount?: number;
+  onBlindAbandoned?: () => void;
   onCompleted: () => void;
   onGoToBank: () => void;
 }) {
@@ -418,7 +393,11 @@ export function ShenlunGuidedWalkthrough({
   const stepsPaneRef = useRef<HTMLElement | null>(null);
   const editorRef = useRef<WritingEditorHandle | null>(null);
   const lastSavedRef = useRef<string>(
-    encodeGuidedDraftPayload(initialDecoded.text, initialDecoded.checkedPoints),
+    encodeGuidedDraftPayload(
+      initialDecoded.text,
+      initialDecoded.checkedPoints,
+      initialDecoded.blindAbandonedDate,
+    ),
   );
 
   // 小题 3 步：1=自己审题, 2=纯白原文自由划线找点, 3=25格/纸笔成稿与三层反馈
@@ -466,7 +445,13 @@ export function ShenlunGuidedWalkthrough({
   const [checkedPoints, setCheckedPoints] = useState<string[]>(
     initialDecoded.checkedPoints,
   );
-  const [compareOpen, setCompareOpen] = useState(initialCompleted);
+  const [blindAbandonedDate, setBlindAbandonedDate] = useState<string | null>(
+    initialDecoded.blindAbandonedDate,
+  );
+  const [firstAttemptBlocked, setFirstAttemptBlocked] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(
+    initialCompleted || initialDecoded.blindAbandonedDate !== null,
+  );
   const [completed, setCompleted] = useState(initialCompleted);
   const [refIdx, setRefIdx] = useState(0);
   const [saveState, setSaveState] = useState<
@@ -497,7 +482,11 @@ export function ShenlunGuidedWalkthrough({
     setEssayOutlineRevealed(false);
     setDraftText(initialDecoded.text);
     setCheckedPoints(initialDecoded.checkedPoints);
-    setCompareOpen(initialCompleted);
+    setBlindAbandonedDate(initialDecoded.blindAbandonedDate);
+    setFirstAttemptBlocked(false);
+    setCompareOpen(
+      initialCompleted || initialDecoded.blindAbandonedDate !== null,
+    );
     setCompleted(initialCompleted);
     setArchivedToBank(false);
     setSubmittedPaperChars(0);
@@ -508,8 +497,14 @@ export function ShenlunGuidedWalkthrough({
     lastSavedRef.current = encodeGuidedDraftPayload(
       initialDecoded.text,
       initialDecoded.checkedPoints,
+      initialDecoded.blindAbandonedDate,
     );
-  }, [initialDecoded.checkedPoints, initialDecoded.text, lessonSlug]);
+  }, [
+    initialDecoded.blindAbandonedDate,
+    initialDecoded.checkedPoints,
+    initialDecoded.text,
+    lessonSlug,
+  ]);
 
   const targetMax = config.writeTargetChars;
   const minPassChars =
@@ -578,11 +573,28 @@ export function ShenlunGuidedWalkthrough({
       totalCheckItems,
     ],
   );
+  const blindGate = useMemo(
+    () =>
+      evaluateGuidedBlindGate({
+        passGate,
+        blindAbandonedDate,
+        practicedBankCount,
+      }),
+    [blindAbandonedDate, passGate, practicedBankCount],
+  );
   const meetsCharFloor = passGate.meetsCharFloor;
   const hasSelfChecked = passGate.meetsSelfCheck;
-  const canConfirmPass = passGate.canPass;
+  const canConfirmPass = passGate.canPass && blindGate.canMarkMastered;
   const hasSmallAuditInput =
     auditObjectNote.trim().length >= 3 || auditFlags.length > 0;
+
+  const guidedMaterialCorpus = useMemo(
+    () =>
+      data.materials
+        .flatMap((m) => m.paragraphs.map((p) => p.text))
+        .join("\n"),
+    [data.materials],
+  );
 
   const gradedResult: HighlightMatchResult | null = useMemo(() => {
     if (data.kind !== "small" || !highlightGraded) return null;
@@ -605,6 +617,7 @@ export function ShenlunGuidedWalkthrough({
         prompt: data.prompt,
         requirements: data.requirements,
         checks: data.model.checks,
+        materialCorpus: guidedMaterialCorpus,
       });
     }
     return runShenlunEssayChecks({
@@ -619,7 +632,7 @@ export function ShenlunGuidedWalkthrough({
       scope: config.essayFocusSection ?? "full",
       minPassChars,
     });
-  }, [charCount, config.essayFocusSection, data, draftText, gridCells, minPassChars, targetMax]);
+  }, [charCount, config.essayFocusSection, data, draftText, gridCells, guidedMaterialCorpus, minPassChars, targetMax]);
 
   const essayDiagnosis = useMemo(() => {
     if (data.kind !== "essay" || charCount < 40) return null;
@@ -658,7 +671,7 @@ export function ShenlunGuidedWalkthrough({
       covered,
       missing,
       allCovered: reqKeywords.length > 0 && missing.length === 0,
-      hasCliche: CLICHE_PATTERN.test(full),
+      hasCliche: hasEssayCliche(full),
       filledPts: essayPts.filter((p) => p.trim().length >= 4).length,
       hasInput:
         essayTitle.trim().length >= 3 ||
@@ -668,8 +681,16 @@ export function ShenlunGuidedWalkthrough({
   }, [data, essayPts, essayThesis, essayTitle]);
 
   const persistDraft = useCallback(
-    (textVal: string, checkedVal: readonly string[] = checkedPoints) => {
-      const encoded = encodeGuidedDraftPayload(textVal, checkedVal);
+    (
+      textVal: string,
+      checkedVal: readonly string[] = checkedPoints,
+      abandonedVal: string | null = blindAbandonedDate,
+    ) => {
+      const encoded = encodeGuidedDraftPayload(
+        textVal,
+        checkedVal,
+        abandonedVal,
+      );
       lastSavedRef.current = encoded;
       setSaveState("saving");
       void fetch("/api/learning", {
@@ -686,23 +707,28 @@ export function ShenlunGuidedWalkthrough({
         .then((res) => setSaveState(res.ok ? "saved" : "error"))
         .catch(() => setSaveState("error"));
     },
-    [checkedPoints, courseKey, lessonSlug],
+    [blindAbandonedDate, checkedPoints, courseKey, lessonSlug],
   );
 
   useEffect(() => {
-    const encoded = encodeGuidedDraftPayload(draftText, checkedPoints);
+    const encoded = encodeGuidedDraftPayload(
+      draftText,
+      checkedPoints,
+      blindAbandonedDate,
+    );
     if (encoded === lastSavedRef.current) return;
     if (
       draftText.replace(/\s+/gu, "").length === 0 &&
-      checkedPoints.length === 0
+      checkedPoints.length === 0 &&
+      !blindAbandonedDate
     ) {
       return;
     }
     const timer = window.setTimeout(() => {
-      persistDraft(draftText, checkedPoints);
+      persistDraft(draftText, checkedPoints, blindAbandonedDate);
     }, 800);
     return () => window.clearTimeout(timer);
-  }, [checkedPoints, draftText, persistDraft]);
+  }, [blindAbandonedDate, checkedPoints, draftText, persistDraft]);
 
   const handleAddHighlight = useCallback(
     (h: Omit<UserMaterialHighlight, "id">) => {
@@ -783,9 +809,24 @@ export function ShenlunGuidedWalkthrough({
     if (inputMedium === "paper" && typeof paperEstimatedChars === "number") {
       setSubmittedPaperChars(Math.max(0, Math.round(paperEstimatedChars)));
     }
-    persistDraft(draftText, checkedPoints);
+    persistDraft(draftText, checkedPoints, blindAbandonedDate);
+    // 方案 A 防剧透门禁：首答未命中核心要点或疑似水字时，不解锁参考答案并提示先回看材料补写
+    if (!completed && !compareOpen && !blindGate.canUnlockReference) {
+      setFirstAttemptBlocked(true);
+      return;
+    }
+    setFirstAttemptBlocked(false);
     // 先解锁三层反馈与自检门禁，不跳过自查/控格红线直接标记过关
     setCompareOpen(true);
+  };
+
+  const handleAbandonBlindAndReveal = () => {
+    const todayKey = getLocalDateKey();
+    setBlindAbandonedDate(todayKey);
+    setFirstAttemptBlocked(false);
+    setCompareOpen(true);
+    persistDraft(draftText, checkedPoints, todayKey);
+    onBlindAbandoned?.();
   };
 
   const handleConfirmGuidedPass = () => {
@@ -1792,6 +1833,43 @@ export function ShenlunGuidedWalkthrough({
                 onSubmit={handleSubmitGuided}
               />
 
+              {/* 方案 A 防剧透拦截条：首答未命中要点或疑似水字时不解锁参考答案 */}
+              {firstAttemptBlocked && !compareOpen ? (
+                <div
+                  role="alert"
+                  data-guided-first-attempt-blocked
+                  className="space-y-2.5 rounded-card border-2 border-negative/60 bg-negative/8 p-3.5 text-xs"
+                >
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle
+                      className="mt-0.5 size-4 shrink-0 text-negative"
+                      aria-hidden
+                    />
+                    <div className="space-y-1">
+                      <p className="font-bold text-ink">
+                        首答尚未命中核心要点或疑似水字，参考答案暂未解锁
+                      </p>
+                      <p className="text-2xs leading-5 text-muted">
+                        {blindGate.reason}。请先回看左侧给定资料独立补写后再点提交（独立补写命中要点后即可正常解锁并一次过关）。
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-negative/25 pt-2">
+                    <span className="text-2xs text-subtle">
+                      若确实写不下去，可主动选择对照学习（不发放虚假过关）：
+                    </span>
+                    <button
+                      type="button"
+                      data-abandon-blind-reveal-btn
+                      onClick={handleAbandonBlindAndReveal}
+                      className="riso-tool tap-control px-3 py-1.5 text-2xs font-semibold text-negative hover:bg-negative/10"
+                    >
+                      放弃盲测，直接看示范复盘
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
               {/* ── 零成本三层反馈区 ─────────────────────────────────── */}
               {compareOpen ? (
                 <div
@@ -2046,7 +2124,11 @@ export function ShenlunGuidedWalkthrough({
                         过关验收门禁（完成自查后手动确认，杜绝水字与超格直通）
                       </p>
                       <span className="text-2xs text-subtle">
-                        {completed ? "已通过验收" : "4 项全绿即可标记过关"}
+                        {completed
+                          ? "已通过验收"
+                          : !blindGate.canMarkMastered
+                            ? "已学方法（对照复盘 · 暂不可直接过关）"
+                            : "4 项全绿即可标记过关"}
                       </span>
                     </div>
 
@@ -2106,13 +2188,21 @@ export function ShenlunGuidedWalkthrough({
                       </li>
                     </ul>
 
-                    {!completed && passGate.blockingReasons.length > 0 ? (
+                    {!completed &&
+                    (passGate.blockingReasons.length > 0 ||
+                      !blindGate.canMarkMastered) ? (
                       <p
                         role="status"
                         data-guided-pass-block-reason
                         className="rounded-control border border-negative/35 bg-negative/8 px-2.5 py-1.5 text-2xs font-medium text-negative"
                       >
-                        暂不可过关：{passGate.blockingReasons.join("；")}
+                        暂不可过关：
+                        {[
+                          ...passGate.blockingReasons,
+                          ...(!blindGate.canMarkMastered && blindGate.reason
+                            ? [blindGate.reason]
+                            : []),
+                        ].join("；")}
                       </p>
                     ) : null}
 

@@ -1,4 +1,5 @@
 import type { ShenlunWordLimit } from "@kg/tutorial";
+import { detectEssayCliches } from "./shenlun-cliche-rules.ts";
 import {
   resolveShenlunWordLimit,
   type EssayCheckScope,
@@ -388,17 +389,8 @@ export function analyzeEssayDraftYuanDong(input: {
     }
   }
 
-  // 6. 反八股套壳表达体检（与写中体检联动，避免复盘端失盲）
-  const clicheHits = [
-    { re: /以.{1,10}为笔.{0,8}绘就/u, label: "以…为笔绘就…" },
-    { re: /答好.{1,12}答卷/u, label: "答好…答卷" },
-    { re: /共创美好未来/u, label: "共创美好未来" },
-    { re: /谱写.{1,10}新篇/u, label: "谱写…新篇" },
-    { re: /绘就.{1,12}(?:壮美|美好|新)?画卷/u, label: "绘就…画卷" },
-    { re: /雄关漫道真如铁|扬帆起航正当时|追风赶月莫停留/u, label: "万金油过渡套句" },
-  ]
-    .filter((item) => item.re.test(answerText))
-    .map((item) => item.label);
+  // 6. 反八股套壳表达体检（走全仓唯一事实源，与写中体检严格同口径）
+  const clicheHits = detectEssayCliches(answerText);
   if (clicheHits.length > 0) {
     checks.push({
       id: "cliche",

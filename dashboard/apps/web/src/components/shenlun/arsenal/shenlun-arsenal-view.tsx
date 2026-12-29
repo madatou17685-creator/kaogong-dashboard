@@ -447,17 +447,20 @@ export function ShenlunArsenalView({
     [activeFlashcard, effectiveQueue, examDate, onlyDueOrUnmastered, srsMap],
   );
 
-  // 键盘快捷键：Space 翻面，1=生疏 2=模糊 3=记牢 4=秒背
+  // 键盘快捷键：Space 翻面，1=生疏 2=模糊 3=记牢 4=秒背（仅在文本输入控件中放行，复选框绝不劫持 Space）
   useEffect(() => {
     if (mode !== "flashcard" || !activeFlashcard) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
+      const isTextInput =
+        target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLInputElement &&
+          target.type !== "checkbox" &&
+          target.type !== "radio" &&
+          target.type !== "button" &&
+          target.type !== "submit") ||
+        Boolean(target?.isContentEditable);
+      if (isTextInput) {
         return;
       }
       if (e.code === "Space") {
@@ -833,6 +836,7 @@ export function ShenlunArsenalView({
                   onChange={(e) => {
                     setOnlyHighRoiSrs(e.target.checked);
                     resetFlashcardSession();
+                    e.currentTarget.blur();
                   }}
                 />
                 只背高 ROI 记忆卡
@@ -844,6 +848,7 @@ export function ShenlunArsenalView({
                   onChange={(e) => {
                     setOnlyDueOrUnmastered(e.target.checked);
                     resetFlashcardSession();
+                    e.currentTarget.blur();
                   }}
                 />
                 只背到期卡
@@ -852,7 +857,10 @@ export function ShenlunArsenalView({
                 <input
                   type="checkbox"
                   checked={clozeMode}
-                  onChange={(e) => setClozeMode(e.target.checked)}
+                  onChange={(e) => {
+                    setClozeMode(e.target.checked);
+                    e.currentTarget.blur();
+                  }}
                 />
                 <EyeOff className="size-3.5 text-mark" aria-hidden />
                 挖空自测

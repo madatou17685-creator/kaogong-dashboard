@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   computeText4GramRepetitionRatio,
+  decodeGuidedDraftPayload,
+  encodeGuidedDraftPayload,
+  evaluateGuidedBlindGate,
   evaluateGuidedPassGate,
 } from "./shenlun-guided-pass.ts";
 
@@ -185,4 +188,84 @@ test("P0-2: evaluateGuidedPassGate blocks off-topic 0-keyword and single-side du
   });
   assert.equal(passed.meetsPointCoverage, true);
   assert.equal(passed.canPass, true);
+});
+
+test("P1-3 (Scheme A): evaluateGuidedBlindGate locks reference on off-topic/spam first attempt and prevents same-day fake pass after abandon", () => {
+  // 1. 首答跑题未命中要点 → 不解锁参考答案
+  const offTopicGate = evaluateGuidedPassGate({
+    kind: "small",
+    inputMedium: "keyboard",
+    draftText:
+      "今天天气晴朗微风和煦，公园里市民慢跑散步打太极，湖面波光粼粼柳树摇曳，周末时光惬意温馨。",
+    effectiveSubmittedChars: 42,
+    minPassChars: 30,
+    isSmallOverRedLine: false,
+    checkedCount: 6,
+    totalCheckItems: 6,
+    points: SAMPLE_POINTS,
+  });
+  const firstAttemptDecision = evaluateGuidedBlindGate({
+    passGate: offTopicGate,
+    blindAbandonedDate: null,
+    practicedBankCount: 0,
+    todayDateKey: "2026-12-29",
+  });
+  assert.equal(firstAttemptDecision.canUnlockReference, false);
+  assert.equal(firstAttemptDecision.canMarkMastered, false);
+
+  // 2. 用户主动点「放弃盲测，直接看示范复盘」后当日即使改抄参考答案，无独立真题仍不可标已过关
+  const afterCopyGate = evaluateGuidedPassGate({
+    kind: "small",
+    inputMedium: "keyboard",
+    draftText:
+      "一、强化顶层谋划与政策引领，践行八八战略出台专项扶持方案；二、坚持市场化专业运营，明确政府引导与企业主体协同；三、聚焦诸暨珍珠、乐清电气与钱塘生物医药集群布局；四、推行数字赋能一站式服务。",
+    effectiveSubmittedChars: 92,
+    minPassChars: 30,
+    isSmallOverRedLine: false,
+    checkedCount: 6,
+    totalCheckItems: 6,
+    points: SAMPLE_POINTS,
+  });
+  assert.equal(afterCopyGate.canPass, true);
+  const sameDayLocked = evaluateGuidedBlindGate({
+    passGate: afterCopyGate,
+    blindAbandonedDate: "2026-12-29",
+    practicedBankCount: 0,
+    todayDateKey: "2026-12-29",
+  });
+  assert.equal(sameDayLocked.canUnlockReference, true);
+  assert.equal(sameDayLocked.canMarkMastered, false);
+  assert.ok(sameDayLocked.reason?.includes("已学方法（对照复盘）"));
+
+  // 3. 完成本讲 Tab 3 任意 1 道独立真题 → 立刻解锁过关
+  const unlockedByBank = evaluateGuidedBlindGate({
+    passGate: afterCopyGate,
+    blindAbandonedDate: "2026-12-29",
+    practicedBankCount: 1,
+    todayDateKey: "2026-12-29",
+  });
+  assert.equal(unlockedByBank.canMarkMastered, true);
+
+  // 4. 隔日再写 → 解锁过关
+  const unlockedNextDay = evaluateGuidedBlindGate({
+    passGate: afterCopyGate,
+    blindAbandonedDate: "2026-12-29",
+    practicedBankCount: 0,
+    todayDateKey: "2026-12-30",
+  });
+  assert.equal(unlockedNextDay.canMarkMastered, true);
+
+  // 5. Draft payload 编解码完整保留 blindAbandonedDate 且兼容旧纯文本
+  const encoded = encodeGuidedDraftPayload("测试草稿", ["p1", "p2"], "2026-12-29");
+  const decoded = decodeGuidedDraftPayload(encoded);
+  assert.deepEqual(decoded, {
+    text: "测试草稿",
+    checkedPoints: ["p1", "p2"],
+    blindAbandonedDate: "2026-12-29",
+  });
+  assert.deepEqual(decodeGuidedDraftPayload("纯文本旧草稿"), {
+    text: "纯文本旧草稿",
+    checkedPoints: [],
+    blindAbandonedDate: null,
+  });
 });

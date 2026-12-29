@@ -322,23 +322,32 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const isFocusedRoute = isFocusedWorkbenchRoute(pathname);
+  const isZenSidebarRoute = pathname.startsWith("/shenlun/q/");
   const [open, setOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
+  const [prevWasZenSidebar, setPrevWasZenSidebar] = useState(isZenSidebarRoute);
+  const [zenSidebarExpanded, setZenSidebarExpanded] = useState(false);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setOpen(false);
   }
-  const sidebarCollapsed = useSyncExternalStore(
+  if (prevWasZenSidebar !== isZenSidebarRoute) {
+    setPrevWasZenSidebar(isZenSidebarRoute);
+    setZenSidebarExpanded(false);
+  }
+  const storedSidebarCollapsed = useSyncExternalStore(
     subscribeSidebarCollapsed,
     readSidebarCollapsed,
     () => false,
   );
+  const sidebarCollapsed = isZenSidebarRoute ? false : storedSidebarCollapsed;
+  const hideDesktopSidebarForZen = isZenSidebarRoute && !zenSidebarExpanded;
   const menuRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
 
-  // `[` 收起/展开桌面侧栏；输入框、弹窗和禅模式下不抢键。
+  // `[` 收起/展开桌面侧栏；在考场路由下仅切换临时展开态，绝不覆盖用户全局侧栏偏好。
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (
@@ -362,11 +371,15 @@ export function AppShell({
         return;
       }
       event.preventDefault();
-      toggleStoredSidebarCollapsed();
+      if (isZenSidebarRoute) {
+        setZenSidebarExpanded((v) => !v);
+      } else {
+        toggleStoredSidebarCollapsed();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [isZenSidebarRoute]);
 
   // 打开时聚焦关闭按钮；关闭后焦点回菜单按钮。
   useEffect(() => {
@@ -443,6 +456,9 @@ export function AppShell({
       value={{
         openMobileNav: () => setOpen(true),
         isFocusedRoute,
+        isZenSidebarRoute,
+        zenSidebarExpanded,
+        toggleZenSidebar: () => setZenSidebarExpanded((v) => !v),
       }}
     >
       <div
@@ -463,16 +479,25 @@ export function AppShell({
         <aside
           id="desktop-sidebar"
           data-shell-chrome
+          data-zen-collapsed={hideDesktopSidebarForZen ? "true" : "false"}
           className={cn(
-            "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r-2 border-line-strong bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
-            sidebarCollapsed ? "w-16" : "w-[236px]",
+            "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r-2 border-line-strong bg-shell transition-[width] duration-150 motion-reduce:transition-none",
+            hideDesktopSidebarForZen
+              ? "lg:hidden"
+              : sidebarCollapsed
+                ? "lg:flex w-16"
+                : "lg:flex w-[236px]",
           )}
         >
           <Brand collapsed={sidebarCollapsed} brandSubtitle={brandSubtitle} />
           <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
           <SidebarFooter
             collapsed={sidebarCollapsed}
-            onToggle={toggleStoredSidebarCollapsed}
+            onToggle={
+              isZenSidebarRoute
+                ? () => setZenSidebarExpanded(false)
+                : toggleStoredSidebarCollapsed
+            }
           />
         </aside>
 

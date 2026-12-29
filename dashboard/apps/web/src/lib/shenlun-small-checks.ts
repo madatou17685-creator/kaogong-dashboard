@@ -1,4 +1,9 @@
 import type { ShenlunMethodChecks } from "@kg/tutorial/shenlun-method-model";
+import {
+  detectCountermeasureOverreach,
+  detectEssayCliches,
+  detectHollowCountermeasures,
+} from "./shenlun-cliche-rules.ts";
 
 export type SmallCheckCategory =
   | "format"
@@ -207,39 +212,24 @@ const SUMMARY_CAP_PATTERNS = [
 const BULLET_EMPTY_CAP_RE =
   /(?:^|\n)\s*(?:[一二三四五六七八九十\d]+[、.．)）]|（[一二三四五六七八九十\d]+）)\s*(?:关于.{4,26}(?:方面|工作|领域|情况)|在.{4,26}(?:方面|工作上))[：:]/u;
 
+/** 2–6 字空洞无实质对象总括小帽（如「一、加强建设。」「二、推进发展。」「1. 制度方面：」），不误伤带具体领域名词的动宾前置词 */
+const SHORT_VACUOUS_BULLET_CAP_RE =
+  /(?:^|\n)\s*(?:[一二三四五六七八九十\d]+[、.．)）]|（[一二三四五六七八九十\d]+）)\s*(?:(?:加强|推进|推动|促进|优化|深化|提升|完善|强化)(?:建设|发展|管理|治理|服务|工作|落实|创新|保障)|(?:制度|政策|管理|机制|服务|思想|宣传|工作|发展|建设)方面)(?:[：:。；]|\s|$)/u;
+
 const SUMMARY_EFFECT_DRIFT_RE =
   /取得了.{0,20}(?:辉煌成效|显著成效|丰硕成果|明显成效|新突破|新跨越)|连续.{0,6}年.{0,10}(?:居|位居|排名|第一|前列)|(?:开创|展现).{0,12}(?:新格局|新局面|新篇章)|作出更大贡献/u;
 
-const HOLLOW_COUNTERMEASURE_PHRASES = [
-  "加强顶层设计",
-  "完善体制机制",
-  "深化改革攻坚",
-  "加强宣传引导",
-  "加大宣传力度",
-  "提高思想认识",
-  "强化思想认识",
-  "强化组织领导",
-  "加强组织领导",
-  "完善监督机制",
-  "加大监督力度",
-  "加大投入力度",
-  "加大资金投入",
-  "高度重视",
-  "营造良好氛围",
-  "齐抓共管",
-  "形成工作合力",
-  "严厉打击",
-  "建立长效机制",
-  "完善相关制度",
-  "加强人才引进",
-  "提升服务水平",
-] as const;
-
-const OVERREACH_COUNTERMEASURE_RE =
-  /修订(?:国家)?[^，。！？；\n]{0,12}法|修改(?:宪法|法律|刑法|民法|[^，。！？；\n]{0,12}法)|全国统一立法|出台国家(?:级)?法律|(?:由|建议|要求)?(?:国务院|中央政府|全国人大)[^，。！？；\n]{0,12}(?:出台|取消|修改|统一|废除)|无限(?:度)?(?:财政)?兜底|财政全面兜底|强行吊销|强制关停所有|全部关停|一刀切关停|强制(?:要求)?(?:所有|全部)?[^，。！？；\n]{0,12}(?:辞职|创业|停业|搬迁|关停)|直接判刑|立即逮捕/u;
-
 const JOURNALIST_VOICE_RE =
   /据记者(?:了解|调查|采访|统计|悉)|记者[^。！？\n]{0,14}(?:采访|了解到|走访|发现|获悉|看到|得知)|向记者(?:介绍|表示|透露|反映|说)|受访(?:专家|者|群众|人士|代表|人员)(?:表示|认为|指出|称|介绍)|据悉|据报道|采访得知|本报记者/u;
+
+const GONGWEN_FIRST_PERSON_ROLE_PROMPT_RE =
+  /(?:假如|假设|如果)你是|以[^。！？\n]{0,14}(?:身份|名义)|代表[^。！？\n]{0,12}(?:撰写|起草|发言|汇报|致辞)/u;
+
+const GONGWEN_DETACHED_THIRD_PERSON_RE =
+  /该(?:局|部门|单位|委|办|厅|镇|县|市|区|社区|村|中心|机构)(?:应当|应该|要|需|开展|采取|已)?|政府应当|相关部门应当|广大群众对此表示满意|当地群众对此表示满意/gu;
+
+const GONGWEN_FIRST_PERSON_VOICE_RE =
+  /我(?:局|部|办|委|厅|镇|县|市|区|省|社区|村|单位|校|院|们)|本(?:局|部门|单位|人|镇|县|市|区|社区|村)/u;
 
 export interface CountermeasureLineInspection {
   status: "empty" | "overreach" | "hollow" | "short" | "ok";
@@ -257,16 +247,17 @@ export function inspectCountermeasureLine(
   if (!text) {
     return { status: "empty", message: "待填写对应实策（主体+具体抓手）" };
   }
-  const overreach = OVERREACH_COUNTERMEASURE_RE.exec(text);
+  const overreach = detectCountermeasureOverreach(text);
   if (overreach) {
     return {
       status: "overreach",
-      matched: overreach[0],
-      message: `疑似越权（${overreach[0]}）：请改写为本级可执行抓手`,
+      matched: overreach,
+      message: `疑似越权（${overreach}）：请改写为本级可执行抓手`,
     };
   }
   const compact = text.replace(/\s+/gu, "");
-  const hollow = HOLLOW_COUNTERMEASURE_PHRASES.find((p) => compact.includes(p));
+  const hollowHits = detectHollowCountermeasures(compact);
+  const hollow = hollowHits[0];
   if (hollow && compact.length < 22) {
     return {
       status: "hollow",
@@ -285,6 +276,59 @@ export function inspectCountermeasureLine(
     message: hollow
       ? `已展开抓手（建议把「${hollow}」进一步换为实词）`
       : "实策具象 · 可核销",
+  };
+}
+
+/**
+ * 检测考生作答与给定资料的连续照抄度（纯确定性滑动窗口，仅抓连续 ≥ minSpan 字整句照抄）。
+ */
+export function measureMaterialVerbatimCopy(
+  answerText: string,
+  materialCorpus: string,
+  minSpan = 28,
+): { copiedChars: number; totalChars: number; copyRatio: number; maxRunLen: number } {
+  const cleanAns = answerText
+    .normalize("NFKC")
+    .replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "");
+  const cleanCorpus = materialCorpus
+    .normalize("NFKC")
+    .replace(/[^\p{Script=Han}a-zA-Z0-9]/gu, "");
+
+  if (cleanAns.length < minSpan || cleanCorpus.length < minSpan) {
+    return {
+      copiedChars: 0,
+      totalChars: cleanAns.length,
+      copyRatio: 0,
+      maxRunLen: 0,
+    };
+  }
+
+  let copiedChars = 0;
+  let maxRunLen = 0;
+  let i = 0;
+  while (i <= cleanAns.length - minSpan) {
+    const seed = cleanAns.slice(i, i + minSpan);
+    if (cleanCorpus.includes(seed)) {
+      let len = minSpan;
+      while (
+        i + len < cleanAns.length &&
+        cleanCorpus.includes(cleanAns.slice(i, i + len + 1))
+      ) {
+        len += 1;
+      }
+      copiedChars += len;
+      if (len > maxRunLen) maxRunLen = len;
+      i += len;
+    } else {
+      i += 1;
+    }
+  }
+
+  return {
+    copiedChars,
+    totalChars: cleanAns.length,
+    copyRatio: cleanAns.length > 0 ? copiedChars / cleanAns.length : 0,
+    maxRunLen,
   };
 }
 
@@ -688,6 +732,7 @@ export function runShenlunSmallChecks(input: {
   prompt: string;
   requirements: readonly string[];
   checks?: ShenlunMethodChecks | null;
+  materialCorpus?: string | null;
 }): SmallCheckItem[] {
   const {
     answerText,
@@ -699,9 +744,11 @@ export function runShenlunSmallChecks(input: {
     prompt,
     requirements,
     checks,
+    materialCorpus,
   } = input;
 
   const trimmed = answerText.trim();
+  const netChars = trimmed.replace(/\s+/gu, "").length;
   const items: SmallCheckItem[] = [];
   const fullPrompt = `${prompt} ${requirements.join(" ")}`;
   const isOneParagraph =
@@ -715,18 +762,24 @@ export function runShenlunSmallChecks(input: {
   });
   const effectiveMax = resolvedLimit.max;
 
-  // 1. 占格字数检查
+  // 1. 占格字数检查（明确区分「净字超限」与「换行缩进吃格」）
   if (effectiveMax && effectiveMax > 0) {
     const ratio = gridCells / effectiveMax;
     if (gridCells > effectiveMax) {
+      const overheadCells = Math.max(0, gridCells - netChars);
+      const isLayoutInduced = netChars <= effectiveMax && overheadCells > 0;
       items.push({
         id: "word-limit-over",
         category: "word-limit",
         level: "warn",
-        label: `超红线 +${gridCells - effectiveMax} 格`,
-        detail: resolvedLimit.isApprox
-          ? `当前占 ${gridCells} 格（本题要求「${resolvedLimit.label}」，建议控在 ${resolvedLimit.min ?? ""}–${effectiveMax} 格内），请砍空话或删过程细节。`
-          : `当前占 ${gridCells}/${effectiveMax} 格，超格后部分阅卷可能截断不计分，请砍空话或删过程细节。`,
+        label: isLayoutInduced
+          ? `换行吃格超红线 +${gridCells - effectiveMax} 格`
+          : `净字超限 +${gridCells - effectiveMax} 格`,
+        detail: isLayoutInduced
+          ? `净字未超限（净字 ${netChars} ≤ ${effectiveMax}），但因多次分段换行与首行缩进额外吃掉 ${overheadCells} 个空尾格（共占 ${gridCells} 格）。建议合并碎段、去掉多余空行即可轻松回红线内！`
+          : resolvedLimit.isApprox
+            ? `净字已超上限（净字 ${netChars} 字，换行/缩进另占 ${overheadCells} 格，共占 ${gridCells} 格；本题要求「${resolvedLimit.label}」，建议控在 ${resolvedLimit.min ?? ""}–${effectiveMax} 格内），请优先砍空话或删过程细节。`
+            : `净字已超上限（净字 ${netChars} > ${effectiveMax}，换行/缩进另占 ${overheadCells} 格，共占 ${gridCells}/${effectiveMax} 格），超格后部分阅卷可能截断不计分，请优先砍空话或删过程细节。`,
       });
     } else if (ratio >= 0.85) {
       items.push({
@@ -898,6 +951,26 @@ export function runShenlunSmallChecks(input: {
           detail: `检出「${journalistHit[0]}」。本题须代入题干指定身份（如主办方、宣传部门、发言人或工作组）以第一人称或本单位口吻行文，切忌以旁观记者视角转述材料。`,
         });
       }
+
+      // 公文主体抽离检测（题干指派了具体部门/工作人员身份，却通篇写「该局应当…」「广大群众对此表示满意」且无第一人称）
+      if (
+        GONGWEN_FIRST_PERSON_ROLE_PROMPT_RE.test(fullPrompt) &&
+        netChars >= 40
+      ) {
+        const detachedHits = [...trimmed.matchAll(GONGWEN_DETACHED_THIRD_PERSON_RE)].map(
+          (m) => m[0],
+        );
+        const hasFirstPerson = GONGWEN_FIRST_PERSON_VOICE_RE.test(trimmed);
+        if (detachedHits.length >= 2 || (detachedHits.length >= 1 && !hasFirstPerson)) {
+          items.push({
+            id: "gongwen-detached-voice",
+            category: "format",
+            level: "warn",
+            label: "公文疑似第三人称主体抽离",
+            detail: `题干明确了你的单位/工作人员身份，但正文出现「${[...new Set(detachedHits)].slice(0, 3).join("」「")}」等旁观抽离表达。建议代入角色改用「我局/本单位/我们」第一人称口吻。`,
+          });
+        }
+      }
     }
 
     const looksLikeStandaloneTitle =
@@ -1010,9 +1083,7 @@ export function runShenlunSmallChecks(input: {
 
   let hasCountermeasureDefect = false;
   if (isCountermeasureTask && trimmed.length >= 30) {
-    const hitHollow = HOLLOW_COUNTERMEASURE_PHRASES.filter((p) =>
-      trimmed.includes(p),
-    );
+    const hitHollow = detectHollowCountermeasures(trimmed);
     if (hitHollow.length >= 2) {
       hasCountermeasureDefect = true;
       items.push({
@@ -1023,7 +1094,7 @@ export function runShenlunSmallChecks(input: {
         detail: `检出泛化口号：「${hitHollow.slice(0, 4).join("」「")}」。高分对策须落到「具体主体 + 动作抓手 + 对应痛点」，删掉万金油口号。`,
       });
     }
-    const overreachHit = trimmed.match(OVERREACH_COUNTERMEASURE_RE);
+    const overreachHit = detectCountermeasureOverreach(trimmed);
     if (overreachHit) {
       hasCountermeasureDefect = true;
       items.push({
@@ -1031,7 +1102,7 @@ export function runShenlunSmallChecks(input: {
         category: "structure",
         level: "warn",
         label: "疑似越权或超纲对策",
-        detail: `检出「${overreachHit[0]}」。申论提对策严守「主体权限与可行性」红线（基层/地方单位不可修国家法律、不可无限财政兜底或一刀切关停）。`,
+        detail: `检出「${overreachHit}」。申论提对策严守「主体权限与可行性」红线（基层/地方单位不可修国家法律、越权免征国税、跨级撤职或没收财产）。`,
       });
     }
   }
@@ -1110,18 +1181,27 @@ export function runShenlunSmallChecks(input: {
   if (summaryRule === "forbidden") {
     const capHit = SUMMARY_CAP_PATTERNS.some((re) => re.test(trimmed));
     const bulletCapMatch = BULLET_EMPTY_CAP_RE.exec(trimmed);
-    if (capHit || bulletCapMatch) {
+    const vacuousCapMatch = SHORT_VACUOUS_BULLET_CAP_RE.exec(trimmed);
+    if (capHit || bulletCapMatch || vacuousCapMatch) {
       const snippet = bulletCapMatch
         ? bulletCapMatch[0].trim().slice(0, 22)
-        : firstPart.slice(0, 20);
+        : vacuousCapMatch
+          ? vacuousCapMatch[0].trim().slice(0, 22)
+          : firstPart.slice(0, 20);
       items.push({
         id: "summary-cap-warn",
         category: "structure",
         level: "warn",
-        label: bulletCapMatch ? "疑含逐条长空帽" : "疑含空总括帽",
+        label: bulletCapMatch
+          ? "疑含逐条长空帽"
+          : vacuousCapMatch
+            ? "疑含空泛小帽"
+            : "疑含空总括帽",
         detail: bulletCapMatch
           ? `检出虚空长小标题「${snippet}…」，建议砍为 4–8 字动宾前置词（如「建强人才梯队：」），把格子全留给采分实词。`
-          : `首句「${snippet}…」疑似引入套话，归纳概括建议直接进第 1 条实分要点，省出 15–25 字。`,
+          : vacuousCapMatch
+            ? `检出无实质对象的空泛总括小帽「${snippet}」，建议换为带具体领域对象的 4–8 字前置词（如「盘活闲置农房：」），避免把核心概括词写成万金油。`
+            : `首句「${snippet}…」疑似引入套话，归纳概括建议直接进第 1 条实分要点，省出 15–25 字。`,
       });
     }
   } else if (summaryRule === "required" && trimmed.length >= 60) {
@@ -1200,17 +1280,22 @@ export function runShenlunSmallChecks(input: {
     });
   }
 
+  // 7.5 原文连续照抄度预警（连续 ≥28 字整句照抄且总照抄占比 > 45%）
+  if (materialCorpus && materialCorpus.length >= 60 && netChars >= 60) {
+    const copy = measureMaterialVerbatimCopy(trimmed, materialCorpus, 28);
+    if (copy.maxRunLen >= 28 && copy.copyRatio > 0.45) {
+      items.push({
+        id: "material-copy-heavy",
+        category: "density",
+        level: "warn",
+        label: `疑似大段照抄原文（${Math.round(copy.copyRatio * 100)}%）`,
+        detail: `检出与给定资料连续完全重合片段（最长连续 ${copy.maxRunLen} 字，整段照抄占比约 ${Math.round(copy.copyRatio * 100)}%）。建议删除举例细节与过程铺垫，压缩为高密度动宾短语。`,
+      });
+    }
+  }
+
   return items;
 }
-
-const ESSAY_CLICHE_PATTERNS: ReadonlyArray<{ re: RegExp; label: string }> = [
-  { re: /以.{1,10}为笔.{0,8}绘就/u, label: "以…为笔绘就…" },
-  { re: /答好.{1,12}答卷/u, label: "答好…答卷" },
-  { re: /共创美好未来/u, label: "共创美好未来" },
-  { re: /谱写.{1,10}新篇/u, label: "谱写…新篇" },
-  { re: /绘就.{1,12}(?:壮美|美好|新)?画卷/u, label: "绘就…画卷" },
-  { re: /雄关漫道真如铁|扬帆起航正当时|追风赶月莫停留/u, label: "万金油过渡套句" },
-];
 
 export type EssayCheckScope =
   | "full"
@@ -1399,9 +1484,7 @@ export function runShenlunEssayChecks(input: {
     }
   }
 
-  const hitCliches = ESSAY_CLICHE_PATTERNS.filter((p) =>
-    p.re.test(trimmed),
-  ).map((p) => p.label);
+  const hitCliches = detectEssayCliches(trimmed);
   if (hitCliches.length > 0) {
     items.push({
       id: "essay-cliche-warn",

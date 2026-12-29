@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Grid3X3, Info, ShieldAlert, X } from "lucide-react";
+import { Check, Grid3X3, Info, Printer, ShieldAlert, X } from "lucide-react";
 import {
   GONGWEN_FORMAT_SPECIMENS,
   getGongwenFormatSpecimen,
@@ -14,6 +14,7 @@ import {
   withProfile,
   type ParagraphMeta,
 } from "@kg/tutorial/shenlun-layout";
+import { printShenlunGridSheet } from "@/lib/shenlun-print";
 import { cn } from "@/lib/cn";
 
 const GRID_COLUMNS = 25;
@@ -243,40 +244,59 @@ export function GongwenGridSpecimenCard({
           ) : null}
         </div>
 
-        {/* 骨架 ↔ 真题示范 切换 */}
-        <div
-          role="tablist"
-          aria-label="公文格纸视图切换"
-          className="inline-flex rounded-full border border-line-strong bg-surface-2 p-0.5 text-2xs"
-        >
+        {/* 骨架 ↔ 真题示范 切换 + 打印空白 25 格模板 */}
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            role="tab"
-            aria-selected={viewMode === "skeleton"}
-            onClick={() => setViewMode("skeleton")}
-            className={cn(
-              "tap-compact rounded-full px-2.5 py-1 transition-colors",
-              viewMode === "skeleton"
-                ? "bg-riso-butter font-bold text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
+            data-gongwen-print-btn
+            onClick={() =>
+              printShenlunGridSheet({
+                title: `${tier.ordinal} · ${tier.shortLabel}（公文 25 格空白练习纸）`,
+                subtitle: tier.tierLabel,
+                wordLimitMax: Math.max(tier.skeletonCapacity, 350),
+                wordLimitLabel: `${Math.max(tier.skeletonCapacity, 350)} 格参考`,
+                blankSheet: true,
+              })
+            }
+            className="riso-tool tap-compact inline-flex h-8 items-center gap-1 px-2.5 text-2xs font-medium text-ink hover:bg-riso-butter hover:text-riso-ink"
           >
-            空白红笔占格骨架
+            <Printer className="size-3.5 shrink-0" aria-hidden />
+            打印本档空白 25 格模板
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={viewMode === "sample"}
-            onClick={() => setViewMode("sample")}
-            className={cn(
-              "tap-compact rounded-full px-2.5 py-1 transition-colors",
-              viewMode === "sample"
-                ? "bg-riso-butter font-bold text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
+          <div
+            role="tablist"
+            aria-label="公文格纸视图切换"
+            className="inline-flex rounded-full border border-line-strong bg-surface-2 p-0.5 text-2xs"
           >
-            真题满格示范
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "skeleton"}
+              onClick={() => setViewMode("skeleton")}
+              className={cn(
+                "tap-compact rounded-full px-2.5 py-1 transition-colors",
+                viewMode === "skeleton"
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              空白红笔占格骨架
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "sample"}
+              onClick={() => setViewMode("sample")}
+              className={cn(
+                "tap-compact rounded-full px-2.5 py-1 transition-colors",
+                viewMode === "sample"
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              真题满格示范
+            </button>
+          </div>
         </div>
       </div>
 

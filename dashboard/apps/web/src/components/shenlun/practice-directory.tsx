@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock3, Layers, PenLine, Play } from "lucide-react";
+import { ArrowRight, Clock3, Layers, PenLine, Play, Search } from "lucide-react";
 import {
   resolveShenlunPaperProvenance,
   type ShenlunBankManifest,
@@ -74,6 +74,8 @@ export function PracticeDirectory({
   initialProvince,
   initialHighlightPaper,
   initialOutlineDrafts = {},
+  activePresetId = null,
+  activePresetLabel = null,
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
@@ -84,6 +86,8 @@ export function PracticeDirectory({
   initialProvince?: ShenlunTrackFilter;
   initialHighlightPaper?: string;
   initialOutlineDrafts?: Readonly<Record<string, SavedEssayOutlineDraft>>;
+  activePresetId?: string | null;
+  activePresetLabel?: string | null;
 }) {
   const router = useRouter();
   const prefProv = overview.prefs.province;
@@ -93,8 +97,12 @@ export function PracticeDirectory({
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(initialType);
   const [stageFilter, setStageFilter] = useState<StageFilter>(initialStage);
+  const [yearFilter, setYearFilter] = useState<number | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [onlyCompletePapers, setOnlyCompletePapers] = useState(false);
-  const [examDurationMin, setExamDurationMin] = useState<150 | 180>(150);
+  const [examDurationMin, setExamDurationMin] = useState<150 | 180>(
+    activePresetId === "guokao" ? 180 : 150,
+  );
   const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
 
@@ -178,12 +186,38 @@ export function PracticeDirectory({
     [manifest.papers],
   );
 
+  const availableYears = useMemo(() => {
+    const years = new Set<number>();
+    for (const q of manifest.questions) years.add(q.year);
+    return [...years].sort((a, b) => b - a);
+  }, [manifest.questions]);
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+
   const allProvincePapers = useMemo(
     () =>
       manifest.papers
-        .filter((p) => matchesShenlunTrackFilter(p, province))
+        .filter((p) => {
+          if (!matchesShenlunTrackFilter(p, province)) return false;
+          if (yearFilter !== "all" && p.year !== yearFilter) return false;
+          if (!normalizedSearch) return true;
+          if (
+            `${p.year} ${p.title} ${p.paperId}`
+              .toLowerCase()
+              .includes(normalizedSearch)
+          ) {
+            return true;
+          }
+          return manifest.questions.some(
+            (q) =>
+              q.paperId === p.paperId &&
+              `${q.title} ${q.questionType}`
+                .toLowerCase()
+                .includes(normalizedSearch),
+          );
+        })
         .sort((a, b) => Number(b.complete) - Number(a.complete) || b.year - a.year),
-    [manifest.papers, province],
+    [manifest.papers, manifest.questions, normalizedSearch, province, yearFilter],
   );
 
   const completePaperCount = useMemo(
@@ -199,28 +233,72 @@ export function PracticeDirectory({
     [allProvincePapers, onlyCompletePapers],
   );
 
+  const baseQuestionsBeforeType = useMemo(() => {
+    return manifest.questions.filter((q) => {
+      if (!matchesShenlunTrackFilter(q, province)) return false;
+      if (yearFilter !== "all" && q.year !== yearFilter) return false;
+      const stage = overview.questions[q.questionKey]?.stage ?? "not-started";
+      if (stageFilter === "not-started" && stage !== "not-started") return false;
+      if (stageFilter === "drafting" && stage !== "drafting") return false;
+      if (
+        stageFilter === "needs-revision" &&
+        stage !== "needs-revision" &&
+        stage !== "reviewing"
+      ) {
+        return false;
+      }
+      if (stageFilter === "done" && stage !== "reviewed" && stage !== "revised") {
+        return false;
+      }
+      if (normalizedSearch) {
+        const hay = `${q.year} ${q.title} ${q.questionType} ${q.paperId} ${shenlunPaperProvinceDisplay(q.province, q.paperId)}`.toLowerCase();
+        if (!hay.includes(normalizedSearch)) return false;
+      }
+      return true;
+    });
+  }, [
+    manifest.questions,
+    normalizedSearch,
+    overview.questions,
+    province,
+    stageFilter,
+    yearFilter,
+  ]);
+
+  const typeCounts = useMemo(() => {
+    const counts: Record<TypeFilter, number> = {
+      all: baseQuestionsBeforeType.length,
+      归纳概括: 0,
+      综合分析: 0,
+      提出对策: 0,
+      公文写作: 0,
+      新闻短评: 0,
+      综合写作: 0,
+    };
+    for (const q of baseQuestionsBeforeType) {
+      if (isShenlunShortReviewTitle(q.title)) {
+        counts.新闻短评 += 1;
+      }
+      if (q.questionType in counts) {
+        counts[q.questionType as TypeFilter] += 1;
+      }
+    }
+    return counts;
+  }, [baseQuestionsBeforeType]);
+
   const filteredQuestions = useMemo(() => {
-    return manifest.questions
+    return baseQuestionsBeforeType
       .filter((q) => {
-        if (!matchesShenlunTrackFilter(q, province)) return false;
         if (typeFilter === "新闻短评") {
-          if (!isShenlunShortReviewTitle(q.title)) return false;
-        } else if (typeFilter !== "all" && q.questionType !== typeFilter) {
-          return false;
+          return isShenlunShortReviewTitle(q.title);
         }
-        const stage = overview.questions[q.questionKey]?.stage ?? "not-started";
-        if (stageFilter === "not-started" && stage !== "not-started") return false;
-        if (stageFilter === "drafting" && stage !== "drafting") return false;
-        if (stageFilter === "needs-revision" && stage !== "needs-revision" && stage !== "reviewing") {
-          return false;
-        }
-        if (stageFilter === "done" && stage !== "reviewed" && stage !== "revised") {
-          return false;
+        if (typeFilter !== "all") {
+          return q.questionType === typeFilter;
         }
         return true;
       })
       .sort((a, b) => b.year - a.year || a.ordinal - b.ordinal);
-  }, [manifest.questions, overview.questions, province, stageFilter, typeFilter]);
+  }, [baseQuestionsBeforeType, typeFilter]);
 
   const startExamSession = async (
     paperId: string,
@@ -331,7 +409,26 @@ export function PracticeDirectory({
         </div>
       }
     >
-      {/* 省份、题型与作答状态筛选条 */}
+      {/* 非江浙粤考情通用能力映射提示 */}
+      {activePresetId &&
+      activePresetLabel &&
+      activePresetId !== "jiangsu-a" &&
+      activePresetId !== "zhejiang-a" &&
+      activePresetId !== "guangdong" ? (
+        <div
+          data-shenlun-practice-blueprint-bridge
+          className="riso-sheet border-l-4 border-l-mark px-4 py-2.5 text-xs text-muted"
+        >
+          <strong className="text-ink">当前激活考情：{activePresetLabel}</strong>
+          {" · "}
+          本题库精选江浙粤 61 道高质真题作全题型通用训练；
+          {activePresetId === "guokao"
+            ? "已默认切至 180 分钟国考模考档，建议前 4 道小题控在 110 分钟内。"
+            : "建议按 150 分钟通用配速执行，对标江苏 A 卷 4 题节奏并搭配广东对策题专项。"}
+        </div>
+      ) : null}
+
+      {/* 省份、关键词搜索、年份、题型与作答状态筛选条 */}
       <div className="space-y-2.5">
         <ShenlunProvinceFilter
           value={province}
@@ -343,6 +440,59 @@ export function PracticeDirectory({
           showGuokaoHint={false}
           className="sm:items-start"
         />
+
+        {view !== "outline" && (
+          <div className="flex flex-wrap items-center gap-2 text-2xs">
+            <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+              <Search
+                className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-subtle"
+                aria-hidden
+              />
+              <input
+                type="search"
+                data-shenlun-practice-search
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="搜题干主题、试卷标题或题型关键词…"
+                aria-label="搜索申论真题或套卷"
+                className="w-full rounded-control border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-subtle"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="text-subtle">年份</span>
+              <button
+                type="button"
+                aria-pressed={yearFilter === "all"}
+                onClick={() => setYearFilter("all")}
+                className={cn(
+                  "rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+                  yearFilter === "all"
+                    ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                    : "border-line bg-surface text-muted hover:text-ink",
+                )}
+              >
+                全部
+              </button>
+              {availableYears.map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  aria-pressed={yearFilter === yr}
+                  onClick={() => setYearFilter(yr)}
+                  className={cn(
+                    "num rounded-control border px-2 py-1 font-mono transition-colors motion-reduce:transition-none",
+                    yearFilter === yr
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                      : "border-line bg-surface text-muted hover:text-ink",
+                  )}
+                >
+                  {yr}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {(view === "papers" || activeProvinceGuide) && (
           <details className="rounded-card border border-line bg-surface px-3.5 py-2.5 text-xs">
@@ -521,7 +671,10 @@ export function PracticeDirectory({
                     : "border-line bg-surface text-muted hover:text-ink",
                 )}
               >
-                {label}
+                {label}{" "}
+                <span className="num font-mono opacity-75">
+                  ({typeCounts[val]})
+                </span>
               </button>
             ))}
 

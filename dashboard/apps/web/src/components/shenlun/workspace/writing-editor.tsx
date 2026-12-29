@@ -647,7 +647,9 @@ export function WritingEditor({
               </span>
               {isOverflow ? (
                 <span className="font-medium text-negative">
-                  · 占格已超红线 {gridCells - limit} 格
+                  {charCount <= limit
+                    ? `· 换行缩进吃格超红线 +${gridCells - limit} 格（净字 ${charCount}≤${limit}，合并碎段可回线内）`
+                    : `· 净字超限 +${charCount - limit} 字（共超红线 ${gridCells - limit} 格）`}
                 </span>
               ) : isSweetSpot ? (
                 <span className="text-positive">

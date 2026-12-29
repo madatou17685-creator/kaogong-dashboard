@@ -7,11 +7,20 @@ export interface AppShellContextValue {
   openMobileNav: () => void;
   /** 当前是否处于沉浸工作台路由（自动收起全站「数据截至」顶栏，由页面自管 52–56px 单行合并栏） */
   isFocusedRoute: boolean;
+  /** 当前是否处于考场禅定路由（默认收起桌面端全局侧栏以释放宽度，不覆盖用户全局侧栏偏好） */
+  isZenSidebarRoute: boolean;
+  /** 考场禅定路由下桌面侧栏当前是否处于展开态 */
+  zenSidebarExpanded: boolean;
+  /** 在考场禅定路由下临时展开/收起桌面侧栏（不写入 localStorage） */
+  toggleZenSidebar: () => void;
 }
 
 const DEFAULT_VALUE: AppShellContextValue = {
   openMobileNav: () => undefined,
   isFocusedRoute: false,
+  isZenSidebarRoute: false,
+  zenSidebarExpanded: false,
+  toggleZenSidebar: () => undefined,
 };
 
 export const AppShellContext = createContext<AppShellContextValue>(DEFAULT_VALUE);

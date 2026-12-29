@@ -23,6 +23,8 @@ import {
   EyeOff,
   GripVertical,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Pause,
   Play,
   Rows2,
@@ -729,6 +731,18 @@ export function SplitWorkspace({
   const deferredAnswerText = useDeferredValue(answerText);
   const deferredGridCells = useDeferredValue(currentGridCells);
 
+  const materialCorpus = useMemo(() => {
+    const idSet = new Set(question.questionMaterialIds);
+    const scoped =
+      idSet.size > 0
+        ? question.paperMaterials.filter((m) => idSet.has(m.materialId))
+        : question.paperMaterials;
+    const source = scoped.length > 0 ? scoped : question.paperMaterials;
+    return source
+      .flatMap((m) => m.paragraphs.map((p) => p.text))
+      .join("\n");
+  }, [question.paperMaterials, question.questionMaterialIds]);
+
   const liveChecks = useMemo(() => {
     if (inExamMode) return undefined;
     if (question.isEssay) {
@@ -770,12 +784,14 @@ export function SplitWorkspace({
       prompt: question.prompt,
       requirements: question.requirements,
       checks: question.methodModel?.model.checks ?? null,
+      materialCorpus,
     });
   }, [
     deferredAnswerText,
     deferredGridCells,
     hidePreSubmitEssayHints,
     inExamMode,
+    materialCorpus,
     question.essayDrill,
     question.isEssay,
     question.isShortReview,
@@ -1297,7 +1313,7 @@ export function SplitWorkspace({
 
   const matchedLesson = question.matchedLesson ?? null;
 
-  const { openMobileNav } = useAppShell();
+  const { openMobileNav, zenSidebarExpanded, toggleZenSidebar } = useAppShell();
   const [tabletStacked, setTabletStacked] = useState(false);
   const [arsenalDrawerOpen, setArsenalDrawerOpen] = useState(false);
 
@@ -1317,6 +1333,25 @@ export function SplitWorkspace({
             className="riso-tool tap-expand inline-flex size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            data-shenlun-zen-sidebar-toggle
+            onClick={toggleZenSidebar}
+            aria-expanded={zenSidebarExpanded}
+            aria-label={zenSidebarExpanded ? "收起全局导航侧栏" : "展开全局导航侧栏"}
+            title={
+              zenSidebarExpanded
+                ? "收起全局导航侧栏（快捷键 [）"
+                : "展开全局导航侧栏（快捷键 [）"
+            }
+            className="riso-tool tap-expand hidden size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:inline-flex"
+          >
+            {zenSidebarExpanded ? (
+              <PanelLeftClose className="size-4" aria-hidden />
+            ) : (
+              <PanelLeftOpen className="size-4" aria-hidden />
+            )}
           </button>
           <Link
             href={backHref}

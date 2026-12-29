@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { readShenlunMethodModelManifest } from "@kg/tutorial/shenlun-method-model-io";
+import { getExamPreset } from "@kg/db/exam-presets";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { PracticeDirectory } from "@/components/shenlun/practice-directory";
 import type { SavedEssayOutlineDraft } from "@/components/shenlun/essay-outline-trainer";
 import { readCachedShenlunOverviewSnapshot } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
+import {
+  resolveActiveExamBlueprintId,
+  resolveDefaultShenlunProvince,
+} from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
@@ -103,6 +107,11 @@ export default async function ShenlunPracticeRoute({
       ? (rawOutlines as Record<string, SavedEssayOutlineDraft>)
       : {};
 
+  const activePresetId = resolveActiveExamBlueprintId();
+  const activePresetLabel = activePresetId
+    ? (getExamPreset(activePresetId)?.shortLabel ?? null)
+    : null;
+
   return (
     <PracticeDirectory
       manifest={manifest}
@@ -114,6 +123,8 @@ export default async function ShenlunPracticeRoute({
       initialProvince={initialProvince}
       initialHighlightPaper={initialHighlightPaper}
       initialOutlineDrafts={initialOutlineDrafts}
+      activePresetId={activePresetId}
+      activePresetLabel={activePresetLabel}
     />
   );
 }
