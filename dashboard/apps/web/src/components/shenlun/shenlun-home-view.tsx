@@ -349,7 +349,7 @@ export function ShenlunHomeView({
           </span>
           <Link
             href="/shenlun/practice?view=papers"
-            className="shrink-0 font-semibold text-mark hover:underline"
+            className="tap-control inline-flex shrink-0 items-center font-semibold text-mark hover:underline"
           >
             去真题考场 →
           </Link>

@@ -299,7 +299,7 @@ export function AiFeedbackCard({
             type="button"
             data-shenlun-ai-preview
             onClick={() => handlePreviewPrompt("standard")}
-            className="riso-tool tap-compact inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
+            className="riso-tool tap-control inline-flex items-center gap-1 bg-surface px-2.5 py-1 text-2xs font-medium text-ink hover:bg-surface-2"
           >
             <Eye className="size-3" aria-hidden />
             预览 Prompt

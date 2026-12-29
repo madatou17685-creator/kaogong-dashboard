@@ -883,7 +883,7 @@ export function DiagnosisPanel({
               <button
                 type="button"
                 onClick={() => onStartRevision("revision")}
-                className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1 font-bold text-riso-ink hover:bg-riso-coral"
+                className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3 py-1 font-bold text-riso-ink hover:bg-riso-coral"
               >
                 <PenLine className="size-3" aria-hidden />
                 立刻红笔二稿补漏
@@ -1094,7 +1094,7 @@ export function DiagnosisPanel({
                 key={nq}
                 href={`/shenlun/q/${nq}`}
                 prefetch={false}
-                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-ink hover:border-line-strong hover:bg-riso-butter hover:text-riso-ink"
+                className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-ink hover:border-line-strong hover:bg-riso-butter hover:text-riso-ink"
               >
                 {question.nextQuestionTitles?.[nq] ?? nq}
                 <ArrowRight className="size-3" />
