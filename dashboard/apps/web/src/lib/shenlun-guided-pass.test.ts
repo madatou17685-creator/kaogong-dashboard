@@ -130,3 +130,59 @@ test("evaluateGuidedPassGate supports paper medium without keyboard repetition f
   });
   assert.equal(res.canPass, true);
 });
+
+test("P0-2: evaluateGuidedPassGate blocks off-topic 0-keyword and single-side dual-theme guided essays", () => {
+  const offTopicEssay =
+    "农村垃圾分类是改善人居环境的重要举措。近年来各地通过推广分类垃圾桶、建立保洁员巡查队伍、开展村民宣传教育等方式，有效减少了白色污染和露天焚烧现象，让乡村面貌焕然一新，也为美丽乡村建设筑牢生态底色。";
+  const blockedZero = evaluateGuidedPassGate({
+    kind: "essay",
+    inputMedium: "keyboard",
+    draftText: offTopicEssay,
+    effectiveSubmittedChars: offTopicEssay.length,
+    minPassChars: 100,
+    isSmallOverRedLine: false,
+    checkedCount: 5,
+    totalCheckItems: 5,
+    essayKeywords: ["生产性服务业", "新质生产力"],
+  });
+  assert.equal(blockedZero.meetsPointCoverage, false);
+  assert.equal(blockedZero.canPass, false);
+  assert.ok(
+    blockedZero.blockingReasons.some((r) => r.includes("生产性服务业")),
+  );
+
+  // Dual-theme essay hitting only one side must still be blocked
+  const halfTopicEssay =
+    "发展生产性服务业是推动制造业迈向高端化的重要依托。当前研发设计、现代物流、检验检测等环节不断完善，为企业降本增效提供了有力支撑，推动产业链供应链韧性持续增强。";
+  const blockedHalf = evaluateGuidedPassGate({
+    kind: "essay",
+    inputMedium: "keyboard",
+    draftText: halfTopicEssay,
+    effectiveSubmittedChars: halfTopicEssay.length,
+    minPassChars: 80,
+    isSmallOverRedLine: false,
+    checkedCount: 5,
+    totalCheckItems: 5,
+    essayKeywords: ["生产性服务业", "新质生产力"],
+  });
+  assert.equal(blockedHalf.meetsPointCoverage, false);
+  assert.equal(blockedHalf.canPass, false);
+  assert.ok(blockedHalf.blockingReasons.some((r) => r.includes("新质生产力")));
+
+  // On-topic essay covering both keywords passes
+  const onTopicEssay =
+    "以生产性服务业升级赋能新质生产力发展。通过补齐研发设计、中试验证与科技金融短板，打通科技成果向现实生产力转化的堵点，既能提升制造业附加值，也能为新质生产力培育源源不断的内生动能。";
+  const passed = evaluateGuidedPassGate({
+    kind: "essay",
+    inputMedium: "keyboard",
+    draftText: onTopicEssay,
+    effectiveSubmittedChars: onTopicEssay.length,
+    minPassChars: 80,
+    isSmallOverRedLine: false,
+    checkedCount: 4,
+    totalCheckItems: 5,
+    essayKeywords: ["生产性服务业", "新质生产力"],
+  });
+  assert.equal(passed.meetsPointCoverage, true);
+  assert.equal(passed.canPass, true);
+});

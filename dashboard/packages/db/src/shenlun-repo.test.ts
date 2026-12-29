@@ -812,4 +812,118 @@ test("deleteShenlunAttempt 级联清理自评与 AI 批改并拒绝删除草稿"
   }
 });
 
+test("P0-1: 整卷模考未交卷阶段修改同题二次保存原位更新且交卷合并草稿不产生重复脏记录", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+    const paperId = "jiangsu-a-2025";
+    const q1 = `${paperId}/q1`;
+    const q2 = `${paperId}/q2`;
+
+    const session = startShenlunPaperSession(db, {
+      paperId,
+      province: "jiangsu-a",
+      examMode: true,
+      now: 10_000,
+    });
+
+    // Q1 首次保存
+    const firstSave = submitShenlunAttempt(db, {
+      questionKey: q1,
+      paperId,
+      paperSessionId: session.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "第一版 Q1 模考答卷，共八十字核心内容。",
+      charCount: 19,
+      gridCells: 21,
+      elapsedSec: 300,
+      now: 11_000,
+    });
+
+    // 切去 Q2 写草稿后再切回 Q1 修改并二次保存
+    saveShenlunDraft(db, {
+      questionKey: q2,
+      paperId,
+      paperSessionId: session.id,
+      inputMedium: "keyboard",
+      answerText: "Q2 模考草稿内容",
+      charCount: 7,
+      gridCells: 9,
+      elapsedSec: 200,
+      now: 12_000,
+    });
+    saveShenlunDraft(db, {
+      questionKey: q1,
+      paperId,
+      paperSessionId: session.id,
+      inputMedium: "keyboard",
+      answerText: "第二版 Q1 模考修改后答卷，补充了基层治理与数字赋能。",
+      charCount: 26,
+      gridCells: 28,
+      elapsedSec: 420,
+      now: 13_000,
+    });
+    const secondSave = submitShenlunAttempt(db, {
+      questionKey: q1,
+      paperId,
+      paperSessionId: session.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "第二版 Q1 模考修改后答卷，补充了基层治理与数字赋能。",
+      charCount: 26,
+      gridCells: 28,
+      elapsedSec: 420,
+      now: 14_000,
+    });
+
+    // 同场二次保存必须原位复用同一条 attempt id，绝不产生重复脏记录
+    assert.equal(secondSave.id, firstSave.id);
+    assert.equal(secondSave.answerText, "第二版 Q1 模考修改后答卷，补充了基层治理与数字赋能。");
+
+    const wsQ1 = getShenlunQuestionWorkspaceData(db, q1, paperId);
+    assert.equal(wsQ1.draft, null);
+    assert.equal(
+      wsQ1.attempts.filter((a) => a.paperSessionId === session.id).length,
+      1,
+    );
+
+    // 若 Q1 又改了草稿未手动点保存、直接统一交卷，也应原位更新而不重复插入
+    saveShenlunDraft(db, {
+      questionKey: q1,
+      paperId,
+      paperSessionId: session.id,
+      inputMedium: "keyboard",
+      answerText: "第三版 Q1 交卷前最终定稿。",
+      charCount: 13,
+      gridCells: 15,
+      elapsedSec: 480,
+      now: 15_000,
+    });
+    finishShenlunPaperSession(db, session.id, "complete", 16_000);
+
+    const wsQ1After = getShenlunQuestionWorkspaceData(db, q1, paperId);
+    assert.equal(wsQ1After.draft, null);
+    assert.equal(wsQ1After.attempts.length, 1);
+    assert.equal(wsQ1After.attempts[0]?.id, firstSave.id);
+    assert.equal(wsQ1After.attempts[0]?.answerText, "第三版 Q1 交卷前最终定稿。");
+
+    const report = getShenlunPaperSessionReport(db, session.id);
+    assert.ok(report);
+    assert.equal(report.items.length, 2);
+    assert.equal(
+      report.items.find((i) => i.questionKey === q1)?.charCount,
+      13,
+    );
+    assert.equal(
+      report.items.find((i) => i.questionKey === q2)?.charCount,
+      7,
+    );
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
 

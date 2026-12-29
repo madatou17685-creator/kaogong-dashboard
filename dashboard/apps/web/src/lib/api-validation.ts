@@ -12,6 +12,7 @@ export const VALID_SHENLUN_PREF_KEYS = new Set<string>([
   "arsenal_srs",
   "drills_done",
   "drills_essay_outlines",
+  "exam_session_pauses",
 ]);
 
 export type ValidationResult<T> =
@@ -44,7 +45,11 @@ export function validateShenlunPref(
     }
     return { ok: true, value };
   }
-  if (key === "arsenal_srs" || key === "drills_essay_outlines") {
+  if (
+    key === "arsenal_srs" ||
+    key === "drills_essay_outlines" ||
+    key === "exam_session_pauses"
+  ) {
     if (!isRecord(value)) {
       return { ok: false, error: `${key} 必须为对象映射` };
     }

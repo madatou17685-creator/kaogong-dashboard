@@ -19,6 +19,7 @@ export interface GuidedPassGateInput {
   totalCheckItems: number;
   points?: readonly GuidedPassPointRef[];
   coverageContext?: PointCoverageContext;
+  essayKeywords?: readonly string[];
 }
 
 export interface GuidedPassGateResult {
@@ -83,11 +84,23 @@ function extractSubstantiveBigrams(text: string): string[] {
   return [...out];
 }
 
+function matchesEssayKeywordStem(cleanDraft: string, kw: string): boolean {
+  const cleanKw = normalizeAlphaNumHan(kw);
+  if (cleanKw.length < 2) return true;
+  if (cleanDraft.includes(cleanKw)) return true;
+  if (cleanKw.length >= 4) {
+    for (let i = 0; i <= cleanKw.length - 3; i += 1) {
+      if (cleanDraft.includes(cleanKw.slice(i, i + 3))) return true;
+    }
+  }
+  return false;
+}
+
 /**
  * 申论课节例题带练「已过关」确定性守卫：
  * 1. 篇幅达标 + 小题不超红线；
  * 2. 电脑作答防重复水字（4-gram 重复率 ≤ 50%）；
- * 3. 小题电脑作答须命中至少 1 条核心采分点线索（或跨 ≥2 条要点命中实质词根），防完全跑题占位文直通；
+ * 3. 小题电脑作答须命中至少 1 条核心采分点线索（或跨 ≥2 条要点命中实质词根），大作文须命中核心主题词（双主题不可漏一端）；
  * 4. 自查清单须勾选至少 60%（而非仅勾 1 项）。
  */
 export function evaluateGuidedPassGate(
@@ -107,6 +120,7 @@ export function evaluateGuidedPassGate(
   let matchedPointCount = 0;
   let distinctPointStemHits = 0;
   let meetsPointCoverage = true;
+  let missingEssayKeywords: string[] = [];
 
   if (
     input.kind === "small" &&
@@ -133,6 +147,37 @@ export function evaluateGuidedPassGate(
     const minDistinct = Math.min(2, input.points.length);
     meetsPointCoverage =
       matchedPointCount >= 1 || distinctPointStemHits >= minDistinct;
+  } else if (
+    input.kind === "essay" &&
+    isKeyboard &&
+    input.essayKeywords &&
+    input.essayKeywords.length > 0
+  ) {
+    const cleanEssayKws = [
+      ...new Set(
+        input.essayKeywords
+          .map((k) => k.replace(/（.*?）|\(.*?\)/gu, "").trim())
+          .flatMap((k) => k.split(/[/／]/u).map((x) => x.trim()))
+          .filter((k) => k.length >= 2),
+      ),
+    ].slice(0, 4);
+
+    if (cleanEssayKws.length > 0) {
+      const cleanDraft = normalizeAlphaNumHan(input.draftText);
+      const hitKws = cleanEssayKws.filter((kw) =>
+        matchesEssayKeywordStem(cleanDraft, kw),
+      );
+      missingEssayKeywords = cleanEssayKws.filter(
+        (kw) => !hitKws.includes(kw),
+      );
+      matchedPointCount = hitKws.length;
+      distinctPointStemHits = hitKws.length;
+      const requiredHits =
+        cleanEssayKws.length <= 2
+          ? cleanEssayKws.length
+          : Math.min(2, cleanEssayKws.length);
+      meetsPointCoverage = hitKws.length >= requiredHits;
+    }
   }
 
   const requiredSelfCheckCount =
@@ -158,7 +203,9 @@ export function evaluateGuidedPassGate(
   }
   if (!meetsPointCoverage) {
     blockingReasons.push(
-      "作答尚未命中本题核心材料采分点（请对照材料补写实质要点，不可用无关占位文过关）",
+      input.kind === "essay" && missingEssayKeywords.length > 0
+        ? `作答未命中大作文核心主题词（缺失：「${missingEssayKeywords.join(" / ")}」），严防跑题或双主题漏一端`
+        : "作答尚未命中本题核心材料采分点（请对照材料补写实质要点，不可用无关占位文过关）",
     );
   }
   if (!meetsSelfCheck) {

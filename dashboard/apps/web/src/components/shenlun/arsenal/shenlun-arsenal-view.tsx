@@ -700,7 +700,11 @@ export function ShenlunArsenalView({
                   : "border-line bg-surface text-muted hover:text-ink",
               )}
             >
-              全部 ({SHENLUN_ARSENAL_CARDS.length})
+              全部 (
+              {mode === "flashcard" && onlyHighRoiSrs
+                ? highRoiPool.length
+                : SHENLUN_ARSENAL_CARDS.length}
+              )
             </button>
             {ARSENAL_CATEGORIES.map((cat) => (
               <button
@@ -860,6 +864,7 @@ export function ShenlunArsenalView({
             <p className="rounded-control border border-line bg-surface-2/60 px-3 py-2 text-2xs text-muted">
               高 ROI 队列仅含：<strong>个人真题漏点 &amp; 星标好句</strong>、
               <strong>56 组大白话→规范词</strong>、
+              <strong>8 组段落极限压字</strong>、
               <strong>34 组鲜活政策案例（含政治民生）</strong>与你手动星标的卡片；方法口诀与结构参考已自动排除（不占背诵精力）。
             </p>
           ) : null}
@@ -1158,9 +1163,9 @@ export function ShenlunArsenalView({
                 {initialPersonalSrsItems.slice(0, 12).map((item) => (
                   <article
                     key={item.id}
-                    className="riso-sheet flex flex-col justify-between gap-2.5 border-warning/35 p-4"
+                    className="riso-sheet flex min-w-0 flex-col justify-between gap-2.5 overflow-hidden border-warning/35 p-4"
                   >
-                    <div className="space-y-1.5">
+                    <div className="min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
                         <span
                           className={cn(
@@ -1175,16 +1180,16 @@ export function ShenlunArsenalView({
                         </span>
                         <Link
                           href={`/shenlun/q/${item.questionKey}?returnTo=/shenlun/arsenal`}
-                          className="inline-flex items-center gap-0.5 font-semibold text-mark hover:underline"
+                          className="tap-control inline-flex items-center gap-0.5 font-semibold text-mark hover:underline"
                         >
                           回原题
                           <ArrowRight className="size-3" aria-hidden />
                         </Link>
                       </div>
-                      <h3 className="text-xs font-bold text-ink">
+                      <h3 className="break-words text-xs font-bold text-ink">
                         {item.sourceLabel}
                       </h3>
-                      <p className="whitespace-pre-line text-xs leading-6 text-muted">
+                      <p className="whitespace-pre-line break-words text-xs leading-6 text-muted">
                         {item.back}
                       </p>
                     </div>
@@ -1206,14 +1211,14 @@ export function ShenlunArsenalView({
                   return (
                     <article
                       key={asset.id}
-                      className="riso-sheet space-y-2.5 border-mark/35 p-4"
+                      className="riso-sheet min-w-0 space-y-2.5 overflow-hidden border-mark/35 p-4"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
+                      <div className="flex min-w-0 items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
                           <span className="text-2xs font-semibold text-mark">
                             {asset.theme ?? "个人素材"}
                           </span>
-                          <h3 className="text-sm font-bold text-ink">
+                          <h3 className="break-words text-sm font-bold text-ink">
                             {asset.title}
                           </h3>
                         </div>
@@ -1277,13 +1282,13 @@ export function ShenlunArsenalView({
                     key={card.id}
                     id={`arsenal-${card.id}`}
                     className={cn(
-                      "riso-sheet flex flex-col justify-between gap-3 p-4",
+                      "riso-sheet flex min-w-0 flex-col justify-between gap-3 overflow-hidden p-4",
                       isFocused && "border-line-strong bg-today-surface",
                     )}
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="space-y-0.5">
+                    <div className="min-w-0 space-y-2">
+                      <div className="flex min-w-0 items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex flex-wrap items-center gap-1.5 text-2xs text-subtle">
                             <span className="font-semibold text-mark">
                               {card.master} · {card.subCategory}
@@ -1384,8 +1389,10 @@ export function ShenlunArsenalView({
                           {card.insertText}
                         </p>
                       </div>
-                      <div className="flex items-center justify-between gap-2 text-2xs text-subtle">
-                        <span className="truncate">{card.usageTip}</span>
+                      <div className="flex min-w-0 items-center justify-between gap-2 text-2xs text-subtle">
+                        <span className="min-w-0 flex-1 truncate">
+                          {card.usageTip}
+                        </span>
                         <button
                           type="button"
                           data-inline-trigger="true"

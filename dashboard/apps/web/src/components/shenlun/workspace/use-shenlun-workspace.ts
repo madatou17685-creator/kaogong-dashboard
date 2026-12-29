@@ -204,7 +204,10 @@ export function useShenlunWorkspace(input: {
         }
         const created = json.attempt;
         setDraft(null);
-        setAttempts((prev) => [created, ...prev]);
+        setAttempts((prev) => [
+          created,
+          ...prev.filter((a) => a.id !== created.id),
+        ]);
         setSaveState("saved");
         return created;
       } catch (err) {

@@ -368,13 +368,13 @@ export function ReviewCenterView({
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={ec.prescription.href}
-                    className="shrink-0 font-semibold text-mark hover:underline"
+                    className="tap-control inline-flex shrink-0 items-center font-semibold text-mark hover:underline"
                   >
                     {ec.prescription.label} →
                   </Link>
                   <Link
                     href={ec.prescription.practiceHref}
-                    className="shrink-0 rounded-control border border-line bg-surface-2 px-1.5 py-0.5 text-[11px] text-muted hover:text-ink"
+                    className="tap-control inline-flex shrink-0 items-center rounded-control border border-line bg-surface-2 px-2 py-1 text-[11px] text-muted hover:text-ink"
                   >
                     {ec.prescription.practiceLabel}
                   </Link>
@@ -528,17 +528,17 @@ export function ReviewCenterView({
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
+                        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-2.5">
                           <Link
                             href={qHref(q.paperId, q.questionKey, "review")}
-                            className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
+                            className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-2xs font-medium text-ink hover:bg-surface-2"
                           >
                             <ClipboardCheck className="size-3.5" aria-hidden />
                             10 秒快评对照
                           </Link>
                           <Link
                             href={qHref(q.paperId, q.questionKey, "revise")}
-                            className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                            className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
                           >
                             <PenLine className="size-3.5" aria-hidden />
                             红笔二稿
@@ -582,7 +582,7 @@ export function ReviewCenterView({
                       <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
                         <Link
                           href={qHref(q.paperId, q.questionKey, "write")}
-                          className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                          className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
                         >
                           <PenLine className="size-3.5" aria-hidden />
                           继续完成草稿
@@ -688,17 +688,17 @@ export function ReviewCenterView({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 border-t border-line pt-2.5">
+                  <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-2.5">
                     <Link
                       href={qHref(q.paperId, q.questionKey, "review", true)}
-                      className="riso-pill tap-compact inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
+                      className="riso-pill tap-control inline-flex items-center gap-1 bg-riso-butter px-3.5 py-1.5 text-2xs font-bold text-riso-ink hover:bg-riso-coral"
                     >
                       <FileDiff className="size-3.5" aria-hidden />
                       查看一稿 vs 二稿 Diff
                     </Link>
                     <Link
                       href={qHref(q.paperId, q.questionKey, "revise")}
-                      className="riso-tool tap-compact inline-flex items-center gap-1 px-3 py-1.5 text-2xs text-muted hover:text-ink"
+                      className="riso-tool tap-control inline-flex items-center gap-1 px-3 py-1.5 text-2xs text-muted hover:text-ink"
                     >
                       再磨一稿
                       <ArrowRight className="size-3" aria-hidden />
@@ -742,7 +742,7 @@ export function ReviewCenterView({
                         {q ? (
                           <Link
                             href={qHref(q.paperId, q.questionKey, "revise")}
-                            className="shrink-0 font-semibold text-accent hover:underline"
+                            className="tap-control inline-flex shrink-0 items-center font-semibold text-accent hover:underline"
                           >
                             去补漏 →
                           </Link>

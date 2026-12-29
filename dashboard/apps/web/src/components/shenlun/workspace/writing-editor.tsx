@@ -27,6 +27,7 @@ import {
 import type { ShenlunInputMedium } from "@kg/db";
 import type { SmallCheckItem } from "@/lib/shenlun-small-checks";
 import type { SaveIndicator } from "@/components/shenlun/workspace/use-shenlun-workspace";
+import { printShenlunGridSheet } from "@/lib/shenlun-print";
 import { cn } from "@/lib/cn";
 
 const GRID_COLUMNS = 25;
@@ -135,6 +136,7 @@ export function WritingEditor({
   inputMedium,
   wordLimitMax,
   wordLimitLabel,
+  printTitle,
   placeholder,
   submitLabel,
   submitting,
@@ -142,6 +144,8 @@ export function WritingEditor({
   saveError = null,
   liveChecks,
   editorRef,
+  viewMode: controlledViewMode,
+  onChangeViewMode,
   onChangeText,
   onChangeMedium,
   onSubmit,
@@ -150,6 +154,7 @@ export function WritingEditor({
   inputMedium: ShenlunInputMedium;
   wordLimitMax: number | null;
   wordLimitLabel: string | null;
+  printTitle?: string;
   placeholder: string;
   submitLabel: string;
   submitting: boolean;
@@ -157,13 +162,27 @@ export function WritingEditor({
   saveError?: string | null;
   liveChecks?: readonly SmallCheckItem[];
   editorRef?: Ref<WritingEditorHandle>;
+  viewMode?: "text" | "grid";
+  onChangeViewMode?: (next: "text" | "grid") => void;
   onChangeText: (text: string, charCount: number, gridCells: number) => void;
   onChangeMedium: (medium: ShenlunInputMedium) => void;
   onSubmit: (paperEstimatedChars?: number) => void;
 }) {
-  const [viewMode, setViewMode] = useState<"text" | "grid">("text");
+  const [internalViewMode, setInternalViewMode] = useState<"text" | "grid">(
+    "text",
+  );
+  const viewMode = controlledViewMode ?? internalViewMode;
+  const setViewMode = (next: "text" | "grid" | ((v: "text" | "grid") => "text" | "grid")) => {
+    const resolved = typeof next === "function" ? next(viewMode) : next;
+    if (onChangeViewMode) {
+      onChangeViewMode(resolved);
+    } else {
+      setInternalViewMode(resolved);
+    }
+  };
   const [paperChars, setPaperChars] = useState("");
   const [activeCheckId, setActiveCheckId] = useState<string | null>(null);
+  const [printFeedback, setPrintFeedback] = useState<string | null>(null);
   const paperCharsInputId = useId();
   const paperOcrTextareaId = useId();
   const keyboardTextareaId = useId();
@@ -263,91 +282,72 @@ export function WritingEditor({
       (!Number.isFinite(parsedPaperChars) || parsedPaperChars <= 0));
 
   const handlePrintGridSheet = (blankSheet: boolean) => {
-    if (typeof window === "undefined") return;
-    const totalRows = Math.max(
-      12,
-      Math.ceil((wordLimitMax ?? 1000) / GRID_COLUMNS) + 2,
-    );
-    const sourceRows = blankSheet ? [] : gridLayout.rows;
-    const rowsHtml = Array.from({ length: totalRows })
-      .map((_, rIdx) => {
-        const cellCount = (rIdx + 1) * GRID_COLUMNS;
-        const rowData = sourceRows[rIdx];
-        const cells = Array.from({ length: GRID_COLUMNS })
-          .map((__, cIdx) => {
-            const cell = rowData?.cells[cIdx];
-            const ch = !cell || cell.empty ? "" : cell.display;
-            const escaped = ch
-              .replace(/&/g, "&amp;")
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;");
-            return `<td class="cell">${escaped}</td>`;
-          })
-          .join("");
-        const showMark = cellCount % 100 === 0;
-        return `<tr>${cells}</tr>${
-          showMark
-            ? `<tr class="mark-row"><td colspan="${GRID_COLUMNS}">${cellCount} 字</td></tr>`
-            : ""
-        }`;
-      })
-      .join("");
-    const popup = window.open("", "_blank", "width=900,height=1000");
-    if (!popup) return;
-    popup.document.write(`<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<title>申论标准 25 格答题纸</title>
-<style>
-  @page { size: A4 portrait; margin: 14mm; }
-  body { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; color: #1a1a1a; margin: 0; padding: 12px; }
-  h1 { font-size: 14px; margin: 0 0 8px; display: flex; justify-content: space-between; }
-  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-  td.cell { border: 1px solid #888; height: 26px; text-align: center; vertical-align: middle; font-size: 13px; padding: 0; }
-  tr.mark-row td { border: none; text-align: right; font-size: 10px; color: #666; padding: 1px 2px 5px; }
-</style>
-</head>
-<body>
-  <h1><span>申论标准 25 格答题纸${blankSheet ? "（空白手写练习纸）" : "（已填作答复核稿）"}</span><span>${wordLimitLabel ?? `${wordLimitMax ?? 1000} 字`}</span></h1>
-  <table><tbody>${rowsHtml}</tbody></table>
-  <script>window.onload = function(){ window.print(); };</script>
-</body>
-</html>`);
-    popup.document.close();
+    setPrintFeedback(null);
+    const result = printShenlunGridSheet({
+      title: printTitle,
+      wordLimitMax,
+      wordLimitLabel,
+      blankSheet,
+      text: blankSheet ? undefined : answerText,
+      paragraphs: blankSheet ? undefined : detectShenlunParagraphMetas(answerText),
+    });
+    if (!result.ok) {
+      setPrintFeedback("浏览器拦截了打印窗口，请允许本机站点弹窗或直接按 Cmd/Ctrl + P 打印。");
+    }
   };
 
   return (
     <div data-shenlun-editor className="flex flex-1 flex-col space-y-2.5">
-      {/* 媒介切换 + 字数红线指示 */}
+      {/* 媒介切换 + 打印格纸 + 字数红线指示 */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
-        <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+            <button
+              type="button"
+              onClick={() => onChangeMedium("keyboard")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+                inputMedium === "keyboard"
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <Keyboard className="size-3" />
+              电脑作答
+            </button>
+            <button
+              type="button"
+              data-shenlun-paper-medium-btn
+              onClick={() => onChangeMedium("paper")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+                inputMedium === "paper"
+                  ? "bg-riso-butter font-bold text-riso-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <PenTool className="size-3" />
+              纸笔手写
+            </button>
+          </div>
+
           <button
             type="button"
-            onClick={() => onChangeMedium("keyboard")}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
-              inputMedium === "keyboard"
-                ? "bg-riso-butter font-bold text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
-          >
-            <Keyboard className="size-3" />
-            电脑作答
-          </button>
-          <button
-            type="button"
-            data-shenlun-paper-medium-btn
-            onClick={() => onChangeMedium("paper")}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+            data-shenlun-print-grid-btn
+            onClick={() =>
+              handlePrintGridSheet(
+                inputMedium === "paper" || answerText.trim().length === 0,
+              )
+            }
+            title={
               inputMedium === "paper"
-                ? "bg-riso-butter font-bold text-riso-ink"
-                : "text-muted hover:text-ink",
-            )}
+                ? "打印带题号与红线的 A4 25 格空白手写答题纸"
+                : "打印标准 A4 25 格申论答题纸（有字则打印作答复核稿，空稿则打印空白手写纸）"
+            }
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-line-strong hover:text-ink"
           >
-            <PenTool className="size-3" />
-            纸笔手写
+            <Printer className="size-3 shrink-0" aria-hidden />
+            {inputMedium === "paper" ? "打印空白格纸" : "打印格纸"}
           </button>
         </div>
 
@@ -355,6 +355,7 @@ export function WritingEditor({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              data-shenlun-grid-toggle
               onClick={() =>
                 setViewMode((v) => (v === "text" ? "grid" : "text"))
               }
@@ -367,15 +368,6 @@ export function WritingEditor({
             >
               <Grid3X3 className="size-3 shrink-0" />
               {viewMode === "grid" ? "返回编辑" : "25格答题纸"}
-            </button>
-            <button
-              type="button"
-              onClick={() => handlePrintGridSheet(answerText.trim().length === 0)}
-              title="打印标准 A4 25格申论答题纸（有字则打印作答复核稿，空稿则打印空白手写纸）"
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:text-ink"
-            >
-              <Printer className="size-3 shrink-0" aria-hidden />
-              打印格纸
             </button>
             <span
               className={cn(
@@ -394,6 +386,15 @@ export function WritingEditor({
           </div>
         )}
       </div>
+
+      {printFeedback && (
+        <p
+          role="status"
+          className="rounded-control border border-warning/45 bg-warning-soft px-2.5 py-1.5 text-2xs text-warning"
+        >
+          {printFeedback}
+        </p>
+      )}
 
       {/* 字数进度条 */}
       {inputMedium === "keyboard" && limit > 0 && (

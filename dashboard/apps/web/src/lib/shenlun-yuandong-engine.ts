@@ -79,6 +79,7 @@ export function analyzeEssayDraftYuanDong(input: {
   paperId?: string;
   scope?: EssayCheckScope;
   minPassChars?: number | null;
+  gridCells?: number | null;
 }): EssayYuanDongDiagnosis {
   const {
     answerText,
@@ -89,6 +90,7 @@ export function analyzeEssayDraftYuanDong(input: {
     paperId,
     scope = "full",
     minPassChars = null,
+    gridCells = null,
   } = input;
   const rawParas = splitNonEmptyParagraphs(answerText);
   const totalChars = cleanChars(answerText);
@@ -217,6 +219,28 @@ export function analyzeEssayDraftYuanDong(input: {
     }
   }
 
+  // 1.5 全文跑题 / 双主题漏一端硬伤检测（四维关键词全灭或双主题缺一端直接升级 danger）
+  if (uniqueKws.length > 0 && totalChars >= 40) {
+    const missingEverywhere = keywordHits.filter(
+      (k) => !k.inTitle && !k.inOpening && k.inBodyCount === 0 && !k.inEnding,
+    );
+    if (missingEverywhere.length === uniqueKws.length) {
+      checks.push({
+        id: "topic-drift",
+        level: "danger",
+        label: "严重跑题：全文未出现题干核心词",
+        detail: `标题、开头、主体与结尾均未回扣核心词「${uniqueKws.join(" / ")}」，存在落入三/四类文硬风险，请紧扣题干重写立意。`,
+      });
+    } else if (uniqueKws.length >= 2 && missingEverywhere.length > 0) {
+      checks.push({
+        id: "topic-drift",
+        level: "danger",
+        label: `双主题漏一端：全文缺失「${missingEverywhere.map((k) => k.keyword).join(" / ")}」`,
+        detail: `双主题/多主题大作文必须同时贯穿两端关系，全文缺失「${missingEverywhere.map((k) => k.keyword).join(" / ")}」易被判偏题落入三类文。`,
+      });
+    }
+  }
+
   // 2. 段数与均衡配重（定向微写时跳过整篇 5–6 段告警）
   if (!isMicroWrite) {
     const idealMinParas = 5;
@@ -335,12 +359,24 @@ export function analyzeEssayDraftYuanDong(input: {
         label: `字数不足（当前 ${totalChars} 字）`,
         detail: `目标 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}，不足下限易按每少 50 字扣 1 分甚至降档。`,
       });
-    } else if (totalChars > targetMaxTotal) {
+    } else if (
+      totalChars > targetMaxTotal ||
+      (typeof gridCells === "number" && gridCells > targetMaxTotal)
+    ) {
+      const effectiveOver = Math.max(
+        totalChars - targetMaxTotal,
+        typeof gridCells === "number" ? gridCells - targetMaxTotal : 0,
+      );
+      const isSevereOver = effectiveOver > 100;
       checks.push({
         id: "wordcount",
-        level: "warn",
-        label: `字数偏超（当前 ${totalChars} 字）`,
-        detail: `建议精简赘句，贴近 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}（防超出答题卡格线）。`,
+        level: isSevereOver ? "danger" : "warn",
+        label: isSevereOver
+          ? `严重超格（${typeof gridCells === "number" && gridCells > totalChars ? `占 ${gridCells} 格` : `${totalChars} 字`}，超上限 ${effectiveOver}）`
+          : `字数偏超（当前 ${totalChars} 字）`,
+        detail: isSevereOver
+          ? `已超出上限超过 100 格，考场答题卡格纸必然写不下或被迫挤写收尾，必须大幅压字至 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}。`
+          : `建议精简赘句，贴近 ${wordLimit?.label ?? `${targetMinTotal}–${targetMaxTotal}字`}（防超出答题卡格线）。`,
       });
     } else {
       checks.push({
@@ -374,19 +410,28 @@ export function analyzeEssayDraftYuanDong(input: {
 
   const dangerCount = checks.filter((c) => c.level === "danger").length;
   const warnCount = checks.filter((c) => c.level === "warn").length;
+  const hasTopicDriftDanger = checks.some(
+    (c) => c.id === "topic-drift" && c.level === "danger",
+  );
   const estimatedTierHint = isMicroWrite
-    ? dangerCount > 0
-      ? "本讲定向微写存在硬伤（先修复红色提示，再对照自检）"
-      : warnCount === 0
-        ? "本讲定向微写形式体检通过（可继续在同一格纸续写整篇大作文）"
-        : "本讲定向微写基本达标（建议处理黄色优化提醒）"
-    : totalChars < 200
-      ? "待成文后做形式体检"
+    ? hasTopicDriftDanger
+      ? "疑似严重跑题/漏双主题一端，存在落入三/四类文风险（先补扣题干核心词）"
       : dangerCount > 0
-        ? "形式体检存在硬伤（优先修复红色项，严防因缺题/字数/跑词被降档）"
+        ? "本讲定向微写存在硬伤（先修复红色提示，再对照自检）"
         : warnCount === 0
-          ? "形式体检通过（字数、分段与主题词回扣齐备；实际档位需结合立意与论证质量评判）"
-          : "形式框架基本齐备（建议先处理黄色提醒；实际档位请结合内容深度复核）";
+          ? "本讲定向微写形式体检通过（可继续在同一格纸续写整篇大作文）"
+          : "本讲定向微写基本达标（建议处理黄色优化提醒）"
+    : totalChars < 200
+      ? hasTopicDriftDanger
+        ? "疑似严重跑题/漏双主题一端，存在落入三/四类文风险（请先紧扣核心词起笔）"
+        : "待成文后做形式体检"
+      : hasTopicDriftDanger
+        ? "疑似严重跑题/漏双主题一端，存在落入三/四类文风险（必须回扣全部核心主题词）"
+        : dangerCount > 0
+          ? "形式体检存在硬伤（优先修复红色项，严防因缺题/严重超格/缺字被降档）"
+          : warnCount === 0
+            ? "形式体检通过（字数、分段与主题词回扣齐备；实际档位需结合立意与论证质量评判）"
+            : "形式框架基本齐备（建议先处理黄色提醒；实际档位请结合内容深度复核）";
 
   return {
     totalChars,

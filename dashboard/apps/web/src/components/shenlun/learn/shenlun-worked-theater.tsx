@@ -391,8 +391,12 @@ function SmallTheaterRight({
                 {FORM_ZH[audit.expected.answerForm] ?? audit.expected.answerForm}
               </dd>
               <dd className="num mt-0.5 text-xs text-mark">
-                建议 {audit.expected.sentenceRange[0]}–
-                {audit.expected.sentenceRange[1]} 句 · {pointLabel}
+                建议{" "}
+                {audit.expected.sentenceRange[0] ===
+                audit.expected.sentenceRange[1]
+                  ? `${audit.expected.sentenceRange[0]}`
+                  : `${audit.expected.sentenceRange[0]}–${audit.expected.sentenceRange[1]}`}{" "}
+                句 · {pointLabel}
               </dd>
             </div>
             <div>

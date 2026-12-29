@@ -392,9 +392,89 @@ test("POST/GET /api/shenlun: 跨源 403、setPref(province) 非法值 400、草�
   );
   assert.equal(overviewRes.status, 200);
   const overviewJson = (await overviewRes.json()) as {
-    prefs?: { province?: string };
+    prefs?: { province?: string; exam_session_pauses?: Record<string, unknown> };
   };
   assert.equal(overviewJson.prefs?.province, "jiangsu-a");
+
+  // P0-1 & P1-2: 整卷模考二次保存去重与暂停记录持久化
+  const startExamRes = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "startPaperSession",
+      paperId: "jiangsu-a-2025",
+      province: "jiangsu-a",
+      examMode: true,
+      durationLimitSec: 9000,
+    }),
+  );
+  assert.equal(startExamRes.status, 200);
+  const { session: examSession } = (await startExamRes.json()) as {
+    session: { id: string };
+  };
+
+  const pausePrefRes = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "setPref",
+      key: "exam_session_pauses",
+      value: {
+        [examSession.id]: {
+          pauseCount: 1,
+          pausedTotalSec: 90,
+          pausedAt: null,
+        },
+      },
+    }),
+  );
+  assert.equal(pausePrefRes.status, 200);
+
+  const att1Res = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "submitAttempt",
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      paperSessionId: examSession.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "首次保存的考场答卷",
+      charCount: 9,
+      gridCells: 11,
+      elapsedSec: 180,
+    }),
+  );
+  assert.equal(att1Res.status, 200);
+  const att1 = ((await att1Res.json()) as { attempt: { id: string } }).attempt;
+
+  const att2Res = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "submitAttempt",
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      paperSessionId: examSession.id,
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "修改后二次保存的考场答卷",
+      charCount: 12,
+      gridCells: 14,
+      elapsedSec: 260,
+    }),
+  );
+  assert.equal(att2Res.status, 200);
+  const att2 = ((await att2Res.json()) as { attempt: { id: string; answerText: string } }).attempt;
+  assert.equal(att2.id, att1.id);
+  assert.equal(att2.answerText, "修改后二次保存的考场答卷");
+
+  const finishRes = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "finishPaperSession",
+      sessionId: examSession.id,
+      outcome: "complete",
+    }),
+  );
+  assert.equal(finishRes.status, 200);
+  const finishJson = (await finishRes.json()) as {
+    report: { items: Array<{ questionKey: string; charCount: number }> } | null;
+  };
+  assert.equal(finishJson.report?.items.length, 1);
+  assert.equal(finishJson.report?.items[0]?.charCount, 12);
 });
 
 // ---------------------------------------------------------------------------

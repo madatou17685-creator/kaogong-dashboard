@@ -558,6 +558,14 @@ export function ShenlunGuidedWalkthrough({
           data.kind === "small"
             ? { questionType: data.questionType, prompt: data.prompt }
             : undefined,
+        essayKeywords:
+          data.kind === "essay"
+            ? [
+                data.drill.keywords.a,
+                data.drill.keywords.b,
+                data.drill.keywords.c,
+              ].filter((k): k is string => Boolean(k))
+            : undefined,
       }),
     [
       checkedPoints.length,
@@ -622,6 +630,7 @@ export function ShenlunGuidedWalkthrough({
     ].filter((k): k is string => Boolean(k));
     return analyzeEssayDraftYuanDong({
       answerText: draftText,
+      gridCells,
       wordLimit: data.wordLimit,
       keywords: kws,
       genre: data.drill.genre,
@@ -630,7 +639,7 @@ export function ShenlunGuidedWalkthrough({
       scope: config.essayFocusSection ?? "full",
       minPassChars,
     });
-  }, [charCount, config.essayFocusSection, data, draftText, minPassChars]);
+  }, [charCount, config.essayFocusSection, data, draftText, gridCells, minPassChars]);
 
   const essayOutlineLiveCheck = useMemo(() => {
     if (data.kind !== "essay") return null;
@@ -1768,6 +1777,7 @@ export function ShenlunGuidedWalkthrough({
                 inputMedium={inputMedium}
                 wordLimitMax={targetMax}
                 wordLimitLabel={data.wordLimit?.label ?? `${targetMax}字`}
+                printTitle={`${data.title}（${data.questionKey}）`}
                 placeholder={config.writePlaceholder}
                 submitLabel={
                   compareOpen
@@ -2036,7 +2046,7 @@ export function ShenlunGuidedWalkthrough({
                         过关验收门禁（完成自查后手动确认，杜绝水字与超格直通）
                       </p>
                       <span className="text-2xs text-subtle">
-                        {completed ? "已通过验收" : "3 项全绿即可标记过关"}
+                        {completed ? "已通过验收" : "4 项全绿即可标记过关"}
                       </span>
                     </div>
 
@@ -2124,7 +2134,7 @@ export function ShenlunGuidedWalkthrough({
                           data-confirm-guided-pass-btn
                           disabled={!canConfirmPass}
                           onClick={handleConfirmGuidedPass}
-                          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-positive px-4 py-1.5 text-xs font-bold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-mint px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-butter disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <CheckCircle2 className="size-3.5" />
                           确认自查无误 · 标记本讲过关

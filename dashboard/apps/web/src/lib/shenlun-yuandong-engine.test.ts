@@ -136,3 +136,43 @@ test("intentional-mistake regression #4 (2026 ZJ Q3 essay): off-topic cliche sho
     true,
   );
 });
+
+test("P0-2: 0-keyword 1100-char off-topic essay, dual-theme one-sided drop, and +100 grid overflow trigger danger", () => {
+  const offPara =
+    "农村人居环境整治关系农民切身利益。各地通过垃圾分类清运、污水管网改造、村容村貌美化，持续提升乡村宜居水平，增强群众获得感与幸福感。".repeat(
+      4,
+    );
+  const offTopicFull = `推进美丽乡村人居环境整治\n\n${offPara}\n\n${offPara}\n\n${offPara}\n\n${offPara}\n\n${offPara}`;
+  const resZero = analyzeEssayDraftYuanDong({
+    answerText: offTopicFull,
+    gridCells: 1425,
+    wordLimit: { min: 1000, max: 1200, label: "1000-1200字" },
+    keywords: ["生产性服务业", "新质生产力", "现代化产业体系"],
+    genre: "议论文",
+  });
+  assert.ok(
+    resZero.checks.some((c) => c.id === "topic-drift" && c.level === "danger"),
+  );
+  assert.ok(
+    resZero.checks.some((c) => c.id === "wordcount" && c.level === "danger"),
+  );
+  assert.ok(resZero.estimatedTierHint.includes("严重跑题"));
+  assert.equal(resZero.estimatedTierHint.includes("基本齐备"), false);
+
+  // Dual-theme essay missing one side across whole text must also be danger
+  const oneSidePara =
+    "生产性服务业涵盖研发设计、检验检测与现代物流，对制造强国建设具有关键支撑作用，必须持续扩大高水平对外开放。".repeat(
+      4,
+    );
+  const oneSideFull = `加快发展生产性服务业\n\n${oneSidePara}\n\n${oneSidePara}\n\n${oneSidePara}\n\n${oneSidePara}\n\n${oneSidePara}`;
+  const resHalf = analyzeEssayDraftYuanDong({
+    answerText: oneSideFull,
+    wordLimit: { min: 1000, max: 1200, label: "1000-1200字" },
+    keywords: ["生产性服务业", "新质生产力"],
+    genre: "议论文",
+  });
+  assert.ok(
+    resHalf.checks.some((c) => c.id === "topic-drift" && c.level === "danger"),
+  );
+  assert.ok(resHalf.estimatedTierHint.includes("漏双主题一端"));
+});

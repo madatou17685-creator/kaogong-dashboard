@@ -79,6 +79,7 @@ function resolveInitialStructure(
 
 export function YuanDongEssayPanel({
   answerText,
+  gridCells,
   wordLimit,
   essayDrill,
   prompt = "",
@@ -91,6 +92,7 @@ export function YuanDongEssayPanel({
   onOpenArsenal,
 }: {
   answerText: string;
+  gridCells?: number;
   wordLimit: ShenlunWordLimit | null;
   essayDrill: ShenlunEssayDrill | null;
   prompt?: string;
@@ -148,13 +150,14 @@ export function YuanDongEssayPanel({
     () =>
       analyzeEssayDraftYuanDong({
         answerText,
+        gridCells,
         wordLimit,
         keywords,
         genre,
         province,
         paperId,
       }),
-    [answerText, genre, keywords, paperId, province, wordLimit],
+    [answerText, genre, gridCells, keywords, paperId, province, wordLimit],
   );
 
   const updateOutline = (

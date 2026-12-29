@@ -89,6 +89,16 @@ export default async function ShenlunQuestionRoute({
       ? ((rawOutlines as Record<string, SavedEssayOutlineDraft>)[drillId] ??
         null)
       : null;
+  const rawExamPauses = overview.prefs.exam_session_pauses;
+  const examPausesMap =
+    rawExamPauses &&
+    typeof rawExamPauses === "object" &&
+    !Array.isArray(rawExamPauses)
+      ? (rawExamPauses as Record<
+          string,
+          { pauseCount?: number; pausedTotalSec?: number; pausedAt?: number | null }
+        >)
+      : {};
 
   const {
     initialData,
@@ -157,8 +167,32 @@ export default async function ShenlunQuestionRoute({
       ? query.returnTo
       : "/shenlun/practice";
 
+  const activeSessionPauseRaw = initialData.activePaperSession
+    ? examPausesMap[initialData.activePaperSession.id]
+    : undefined;
+  const initialExamPause = activeSessionPauseRaw
+    ? {
+        pauseCount:
+          typeof activeSessionPauseRaw.pauseCount === "number" &&
+          Number.isFinite(activeSessionPauseRaw.pauseCount)
+            ? Math.max(0, Math.round(activeSessionPauseRaw.pauseCount))
+            : 0,
+        pausedTotalSec:
+          typeof activeSessionPauseRaw.pausedTotalSec === "number" &&
+          Number.isFinite(activeSessionPauseRaw.pausedTotalSec)
+            ? Math.max(0, Math.round(activeSessionPauseRaw.pausedTotalSec))
+            : 0,
+        pausedAt:
+          typeof activeSessionPauseRaw.pausedAt === "number" &&
+          Number.isFinite(activeSessionPauseRaw.pausedAt)
+            ? activeSessionPauseRaw.pausedAt
+            : null,
+      }
+    : null;
+
   return (
     <SplitWorkspace
+      key={question.questionKey}
       question={question}
       initialData={initialData}
       migratedKeys={migratedKeys}
@@ -166,6 +200,7 @@ export default async function ShenlunQuestionRoute({
       initialShowDiff={initialShowDiff}
       initialTargetMin={initialTargetMin}
       initialImportedOutline={initialImportedOutline}
+      initialExamPause={initialExamPause}
       backHref={backHref}
       paperQuestionStages={paperQuestionStages}
       personalAssets={personalAssets}

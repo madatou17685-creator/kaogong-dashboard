@@ -23,6 +23,8 @@ import {
   EyeOff,
   GripVertical,
   Menu,
+  Pause,
+  Play,
   Rows2,
 } from "lucide-react";
 import { useAppShell } from "@/components/app-shell-context";
@@ -242,6 +244,92 @@ function hydrateInitialScaffold(
   return base;
 }
 
+export interface ExamPauseState {
+  pauseCount: number;
+  pausedTotalSec: number;
+  pausedAt: number | null;
+}
+
+function formatPauseMinutes(sec: number): string {
+  const safe = Math.max(0, Math.round(sec));
+  if (safe === 0) return "0 分钟";
+  if (safe < 60) return `${Math.max(0.1, Math.round((safe / 60) * 10) / 10)} 分钟（${safe} 秒）`;
+  const mins = Math.round((safe / 60) * 10) / 10;
+  return `${String(mins).replace(/\.0$/, "")} 分钟`;
+}
+
+/** 暂停遮罩内的独立计时显示，避免每秒触发整页重渲染 */
+function ExamPauseOverlay({
+  paperTitle,
+  pauseCount,
+  pausedTotalSec,
+  pausedAt,
+  onResume,
+}: {
+  paperTitle: string;
+  pauseCount: number;
+  pausedTotalSec: number;
+  pausedAt: number;
+  onResume: () => void;
+}) {
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const currentPauseSec = Math.max(0, Math.floor((nowMs - pausedAt) / 1000));
+  const cumulativeSec = pausedTotalSec + currentPauseSec;
+
+  return (
+    <div
+      data-shenlun-exam-pause-overlay
+      role="dialog"
+      aria-modal="true"
+      aria-label="整卷模考已暂停"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-canvas p-4"
+    >
+      <div className="riso-card w-full max-w-md space-y-4 bg-surface p-6 text-center">
+        <div className="mx-auto inline-flex size-12 items-center justify-center rounded-full border-2 border-line-strong bg-riso-butter text-riso-ink">
+          <Pause className="size-5" aria-hidden />
+        </div>
+        <div className="space-y-1.5">
+          <p className="text-2xs font-bold text-mark">{paperTitle}</p>
+          <h2 className="font-display text-lg font-bold text-ink">
+            整卷模考已临时暂停
+          </h2>
+          <p className="text-xs leading-6 text-muted">
+            题干、给定资料与编辑区已自动隐藏，防止占用免费审题时间；本次暂停次数与时长将如实记录在交卷成绩单中。
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 rounded-control border border-line bg-surface-2/80 p-3 text-xs">
+          <div>
+            <p className="text-2xs text-subtle">本次暂停</p>
+            <p className="num font-mono text-base font-bold text-ink">
+              {formatClock(currentPauseSec)}
+            </p>
+          </div>
+          <div>
+            <p className="text-2xs text-subtle">本场累计</p>
+            <p className="num font-mono text-base font-bold text-ink">
+              第 {pauseCount} 次 · {formatClock(cumulativeSec)}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          autoFocus
+          data-shenlun-exam-resume-btn
+          onClick={onResume}
+          className="riso-pill tap-control inline-flex min-h-11 w-full items-center justify-center gap-2 bg-riso-mint px-5 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter"
+        >
+          <Play className="size-4" aria-hidden />
+          恢复模考计时并继续作答
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** 隔离 1 秒计时状态，避免每秒触发整棵材料与编辑器重渲染 */
 function WorkspaceTimer({
   initialElapsedSec,
@@ -249,6 +337,8 @@ function WorkspaceTimer({
   resetToken,
   inExamMode,
   activePaperSession,
+  pausedTotalSec = 0,
+  pausedAt = null,
   singleBudgetMin,
   defaultSingleCountdown = false,
   essaySwitchThresholdSec = 3900,
@@ -262,6 +352,8 @@ function WorkspaceTimer({
   resetToken: number;
   inExamMode: boolean;
   activePaperSession: { startedAt: number; durationLimitSec: number } | null;
+  pausedTotalSec?: number;
+  pausedAt?: number | null;
   singleBudgetMin: number;
   defaultSingleCountdown?: boolean;
   essaySwitchThresholdSec?: number;
@@ -297,16 +389,23 @@ function WorkspaceTimer({
     return () => window.clearInterval(id);
   }, [elapsedSecRef, running]);
 
-  const examRemainingSec = activePaperSession
+  const activePauseSec =
+    pausedAt !== null ? Math.max(0, Math.floor((nowMs - pausedAt) / 1000)) : 0;
+  const effectiveWallElapsedSec = activePaperSession
     ? Math.max(
         0,
-        activePaperSession.durationLimitSec -
-          Math.floor((nowMs - activePaperSession.startedAt) / 1000),
+        Math.floor((nowMs - activePaperSession.startedAt) / 1000) -
+          pausedTotalSec -
+          activePauseSec,
       )
+    : 0;
+
+  const examRemainingSec = activePaperSession
+    ? Math.max(0, activePaperSession.durationLimitSec - effectiveWallElapsedSec)
     : null;
 
   useEffect(() => {
-    if (!inExamMode || examRemainingSec === null) return;
+    if (!inExamMode || examRemainingSec === null || pausedAt !== null) return;
     onWarnEssayPacing?.(
       examRemainingSec > 900 && examRemainingSec <= essaySwitchThresholdSec,
     );
@@ -322,6 +421,7 @@ function WorkspaceTimer({
     onExpired,
     onWarn15Min,
     onWarnEssayPacing,
+    pausedAt,
   ]);
 
   if (inExamMode && examRemainingSec !== null) {
@@ -379,6 +479,7 @@ export function SplitWorkspace({
   initialShowDiff = false,
   initialTargetMin = null,
   initialImportedOutline = null,
+  initialExamPause = null,
   backHref = "/shenlun/practice",
   paperQuestionStages = {},
   personalAssets = [],
@@ -391,6 +492,7 @@ export function SplitWorkspace({
   initialShowDiff?: boolean;
   initialTargetMin?: number | null;
   initialImportedOutline?: SavedEssayOutlineDraft | null;
+  initialExamPause?: ExamPauseState | null;
   backHref?: string;
   paperQuestionStages?: Readonly<Record<string, "submitted" | "draft" | "none">>;
   personalAssets?: readonly ShenlunEssayAssetRecord[];
@@ -408,6 +510,15 @@ export function SplitWorkspace({
   const inExamMode =
     ws.activePaperSession !== null && ws.activePaperSession.examMode;
 
+  const activeSessionAttempt = useMemo(() => {
+    if (!inExamMode || !ws.activePaperSession) return null;
+    return (
+      ws.attempts.find(
+        (a) => a.paperSessionId === ws.activePaperSession!.id,
+      ) ?? null
+    );
+  }, [inExamMode, ws.activePaperSession, ws.attempts]);
+
   const defaultStage = (): "write" | "review" => {
     if (initialStage === "revise") return "write";
     if (initialStage === "review" && ws.attempts.length > 0 && !inExamMode) {
@@ -421,40 +532,56 @@ export function SplitWorkspace({
   const [writeMode, setWriteMode] = useState<"initial" | "revision" | "retest">(
     initialStage === "revise" && ws.attempts.length > 0
       ? "revision"
-      : ws.attempts.length > 0
-        ? "revision"
-        : "initial",
+      : inExamMode
+        ? "initial"
+        : ws.attempts.length > 0
+          ? "revision"
+          : "initial",
   );
   const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(
     ws.attempts[0]?.id ?? null,
   );
   const [answerText, setAnswerText] = useState<string>(() => {
     if (ws.draft?.answerText) return ws.draft.answerText;
+    if (activeSessionAttempt) return activeSessionAttempt.answerText;
     if (initialStage === "revise" && ws.attempts[0]) {
       return ws.attempts[0].answerText;
     }
     return "";
   });
   const [inputMedium, setInputMedium] = useState<ShenlunInputMedium>(
-    ws.draft?.inputMedium ?? "keyboard",
+    ws.draft?.inputMedium ?? activeSessionAttempt?.inputMedium ?? "keyboard",
   );
+  const [editorViewMode, setEditorViewMode] = useState<"text" | "grid">("text");
   const [scaffold, setScaffold] = useState<ShenlunScaffoldData>(() =>
     hydrateInitialScaffold(
-      ws.draft?.scaffoldJson ?? null,
+      ws.draft?.scaffoldJson ?? activeSessionAttempt?.scaffoldJson ?? null,
       initialData,
       initialImportedOutline,
     ),
   );
-  const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
+  const elapsedSecRef = useRef<number>(
+    ws.draft?.elapsedSec ?? activeSessionAttempt?.elapsedSec ?? 0,
+  );
   const [timerResetToken, setTimerResetToken] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const submittingRef = useRef(false);
   const [finishingExam, setFinishingExam] = useState(false);
   const finishingExamRef = useRef(false);
   const lastSubmittedTextRef = useRef<string | null>(
-    ws.attempts[0]?.answerText ?? null,
+    activeSessionAttempt?.answerText ?? ws.attempts[0]?.answerText ?? null,
   );
   const [confirmAbandonExam, setConfirmAbandonExam] = useState(false);
+  const [confirmFinishExamOpen, setConfirmFinishExamOpen] = useState(false);
+  const [examPause, setExamPause] = useState<ExamPauseState>(() => ({
+    pauseCount: initialExamPause?.pauseCount ?? 0,
+    pausedTotalSec: initialExamPause?.pausedTotalSec ?? 0,
+    pausedAt: initialExamPause?.pausedAt ?? null,
+  }));
+  const [completedPauseStats, setCompletedPauseStats] = useState<{
+    pauseCount: number;
+    pausedTotalSec: number;
+  } | null>(null);
   const [examSavedFeedback, setExamSavedFeedback] = useState(false);
   const [examNearExpiry, setExamNearExpiry] = useState(false);
   const [examEssayPacingWarn, setExamEssayPacingWarn] = useState(false);
@@ -883,12 +1010,121 @@ export function SplitWorkspace({
     return true;
   };
 
+  const persistExamPause = useCallback(
+    (sessionId: string, nextState: ExamPauseState) => {
+      const body = JSON.stringify({
+        action: "setPref",
+        key: "exam_session_pauses",
+        value: { [sessionId]: nextState },
+      });
+      void fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: true,
+      }).catch(() => {});
+    },
+    [],
+  );
+
+  const handlePauseExam = useCallback(() => {
+    if (!inExamMode || !ws.activePaperSession || examPause.pausedAt !== null) {
+      return;
+    }
+    const nextState: ExamPauseState = {
+      pauseCount: examPause.pauseCount + 1,
+      pausedTotalSec: examPause.pausedTotalSec,
+      pausedAt: Date.now(),
+    };
+    setExamPause(nextState);
+    persistExamPause(ws.activePaperSession.id, nextState);
+  }, [examPause, inExamMode, persistExamPause, ws.activePaperSession]);
+
+  const handleResumeExam = useCallback(() => {
+    if (!ws.activePaperSession || examPause.pausedAt === null) return;
+    const addedSec = Math.max(
+      0,
+      Math.round((Date.now() - examPause.pausedAt) / 1000),
+    );
+    const nextState: ExamPauseState = {
+      pauseCount: examPause.pauseCount,
+      pausedTotalSec: examPause.pausedTotalSec + addedSec,
+      pausedAt: null,
+    };
+    setExamPause(nextState);
+    persistExamPause(ws.activePaperSession.id, nextState);
+  }, [examPause, persistExamPause, ws.activePaperSession]);
+
+  const isExamPaused = inExamMode && examPause.pausedAt !== null;
+
+  const examFinishChecklist = useMemo(() => {
+    const items = (question.paperQuestions ?? []).map((pq) => {
+      const isCurrent = pq.questionKey === question.questionKey;
+      let status: "submitted" | "draft" | "none" =
+        livePaperStages[pq.questionKey] ?? "none";
+      if (isCurrent) {
+        const hasUnsavedEdit =
+          answerText.trim().length > 0 &&
+          answerText !== (activeSessionAttempt?.answerText ?? null) &&
+          !examSavedFeedback;
+        if (hasUnsavedEdit) {
+          status = "draft";
+        } else if (
+          activeSessionAttempt ||
+          examSavedFeedback ||
+          status === "submitted"
+        ) {
+          status = "submitted";
+        } else if (answerText.trim().length > 0) {
+          status = "draft";
+        } else {
+          status = "none";
+        }
+      }
+      return { pq, status, isCurrent };
+    });
+    const submittedCount = items.filter((i) => i.status === "submitted").length;
+    const draftCount = items.filter((i) => i.status === "draft").length;
+    const emptyCount = items.filter((i) => i.status === "none").length;
+    return { items, submittedCount, draftCount, emptyCount };
+  }, [
+    activeSessionAttempt,
+    answerText,
+    examSavedFeedback,
+    livePaperStages,
+    question.paperQuestions,
+    question.questionKey,
+  ]);
+
   const handleFinishPaperExam = async () => {
     if (finishingExamRef.current) return;
     finishingExamRef.current = true;
     setFinishingExam(true);
+    setConfirmFinishExamOpen(false);
     setExamExpiredDialogOpen(false);
     try {
+      const finalPauseCount = examPause.pauseCount;
+      let finalPausedTotalSec = examPause.pausedTotalSec;
+      if (examPause.pausedAt !== null) {
+        finalPausedTotalSec += Math.max(
+          0,
+          Math.round((Date.now() - examPause.pausedAt) / 1000),
+        );
+        const closedPause: ExamPauseState = {
+          pauseCount: finalPauseCount,
+          pausedTotalSec: finalPausedTotalSec,
+          pausedAt: null,
+        };
+        setExamPause(closedPause);
+        if (ws.activePaperSession) {
+          persistExamPause(ws.activePaperSession.id, closedPause);
+        }
+      }
+      setCompletedPauseStats({
+        pauseCount: finalPauseCount,
+        pausedTotalSec: finalPausedTotalSec,
+      });
+
       let submittedNow = false;
       const sessionId = ws.activePaperSession?.id ?? null;
       const alreadySavedSameText =
@@ -1030,10 +1266,26 @@ export function SplitWorkspace({
     () => buildReferenceTabLabels(question.references, question.paperId),
     [question.paperId, question.references],
   );
-  const returnToQuery =
-    backHref && backHref !== "/shenlun/practice"
-      ? `?returnTo=${encodeURIComponent(backHref)}`
-      : "";
+  const buildQuestionHref = useCallback(
+    (targetQuestionId: string, extra?: Record<string, string>) => {
+      const sp = new URLSearchParams();
+      if (inExamMode && ws.activePaperSession) {
+        sp.set("mode", "exam");
+        sp.set("session", ws.activePaperSession.id);
+      }
+      if (backHref && backHref !== "/shenlun/practice") {
+        sp.set("returnTo", backHref);
+      }
+      if (extra) {
+        for (const [k, v] of Object.entries(extra)) {
+          sp.set(k, v);
+        }
+      }
+      const qs = sp.toString();
+      return `/shenlun/q/${question.paperId}/${targetQuestionId}${qs ? `?${qs}` : ""}`;
+    },
+    [backHref, inExamMode, question.paperId, ws.activePaperSession],
+  );
   const backLabel =
     backHref === "/shenlun"
       ? "题型精学"
@@ -1111,13 +1363,17 @@ export function SplitWorkspace({
             {tabletStacked ? "上下分屏" : "单栏"}
           </button>
 
-          {/* 计时器（独立子组件隔离每秒状态；支持单题建议预算倒计时 + 整卷动态节拍提醒） */}
+          {/* 计时器（独立子组件隔离每秒状态；支持单题建议预算倒计时 + 整卷动态节拍提醒 + 暂停冻结） */}
           <WorkspaceTimer
-            initialElapsedSec={ws.draft?.elapsedSec ?? 0}
-            running={stage === "write"}
+            initialElapsedSec={
+              ws.draft?.elapsedSec ?? activeSessionAttempt?.elapsedSec ?? 0
+            }
+            running={stage === "write" && !isExamPaused}
             resetToken={timerResetToken}
             inExamMode={inExamMode}
             activePaperSession={ws.activePaperSession}
+            pausedTotalSec={examPause.pausedTotalSec}
+            pausedAt={examPause.pausedAt}
             singleBudgetMin={singleBudgetMin}
             defaultSingleCountdown={initialTargetMin !== null}
             essaySwitchThresholdSec={paperPacing.essaySwitchRemainingSec}
@@ -1127,9 +1383,18 @@ export function SplitWorkspace({
             onExpired={() => setExamExpiredDialogOpen(true)}
           />
 
-          {/* 整卷考场模式下的一键交卷与放弃入口 */}
+          {/* 整卷考场模式下的临时暂停、一键交卷与放弃入口 */}
           {inExamMode && (
             <>
+              <button
+                type="button"
+                data-shenlun-exam-pause-btn
+                onClick={handlePauseExam}
+                className="tap-compact inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-line-strong hover:text-ink"
+              >
+                <Pause className="size-3" aria-hidden />
+                临时暂停
+              </button>
               {confirmAbandonExam ? (
                 <div className="inline-flex items-center gap-1 rounded-control border border-negative/40 bg-negative/10 px-2 py-0.5">
                   <span className="text-negative">确认放弃整卷模考？</span>
@@ -1164,8 +1429,9 @@ export function SplitWorkspace({
               )}
               <button
                 type="button"
+                data-shenlun-exam-finish-btn
                 disabled={finishingExam}
-                onClick={() => void handleFinishPaperExam()}
+                onClick={() => setConfirmFinishExamOpen(true)}
                 className="riso-pill tap-compact inline-flex h-8 items-center bg-riso-butter px-2.5 font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
               >
                 {finishingExam ? "交卷保存中…" : "交卷并解锁全部复盘"}
@@ -1232,7 +1498,7 @@ export function SplitWorkspace({
           <div className="inline-flex items-center gap-1">
             {question.neighbors.previousQuestionId ? (
               <Link
-                href={`/shenlun/q/${question.paperId}/${question.neighbors.previousQuestionId}${returnToQuery}`}
+                href={buildQuestionHref(question.neighbors.previousQuestionId)}
                 aria-label="上一题"
                 className="riso-tool tap-expand inline-flex size-7 items-center justify-center text-muted hover:text-ink"
                 title="上一题"
@@ -1245,7 +1511,7 @@ export function SplitWorkspace({
             </span>
             {question.neighbors.nextQuestionId ? (
               <Link
-                href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}${returnToQuery}`}
+                href={buildQuestionHref(question.neighbors.nextQuestionId)}
                 aria-label="下一题"
                 className="riso-tool tap-expand inline-flex size-7 items-center justify-center text-muted hover:text-ink"
                 title="下一题"
@@ -1267,7 +1533,10 @@ export function SplitWorkspace({
           </span>
           {question.paperQuestions?.find((pq) => pq.questionType === "综合写作") ? (
             <Link
-              href={`/shenlun/q/${question.paperId}/${question.paperQuestions.find((pq) => pq.questionType === "综合写作")!.questionId}${returnToQuery}`}
+              href={buildQuestionHref(
+                question.paperQuestions.find((pq) => pq.questionType === "综合写作")!
+                  .questionId,
+              )}
               className="riso-tool tap-compact px-2.5 py-0.5 text-2xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink"
             >
               直达本卷大作文 →
@@ -1285,7 +1554,7 @@ export function SplitWorkspace({
           <button
             type="button"
             disabled={finishingExam}
-            onClick={() => void handleFinishPaperExam()}
+            onClick={() => setConfirmFinishExamOpen(true)}
             className="riso-pill bg-surface px-2.5 py-0.5 text-2xs font-bold text-ink"
           >
             提前交卷
@@ -1309,7 +1578,7 @@ export function SplitWorkspace({
               return (
                 <Link
                   key={pq.questionId}
-                  href={`/shenlun/q/${question.paperId}/${pq.questionId}${returnToQuery}`}
+                  href={buildQuestionHref(pq.questionId)}
                   className={cn(
                     "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 font-mono transition-colors motion-reduce:transition-none",
                     isCurrent
@@ -1359,7 +1628,7 @@ export function SplitWorkspace({
               : "text-muted",
           )}
         >
-          给定资料 ({ws.annotations.length})
+          给定资料 ({visibleAnnotations.length})
         </button>
         <button
           type="button"
@@ -1530,7 +1799,7 @@ export function SplitWorkspace({
               <span>已保存本题答卷（模考锁定期间暂不揭示参考解析）</span>
               {question.neighbors.nextQuestionId ? (
                 <Link
-                  href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}${returnToQuery}`}
+                  href={buildQuestionHref(question.neighbors.nextQuestionId)}
                   className="inline-flex items-center gap-1 rounded-control bg-accent px-2.5 py-1 text-2xs font-medium text-accent-ink hover:bg-accent-strong"
                 >
                   前往下一题
@@ -1540,10 +1809,10 @@ export function SplitWorkspace({
                 <button
                   type="button"
                   disabled={finishingExam}
-                  onClick={() => void handleFinishPaperExam()}
+                  onClick={() => setConfirmFinishExamOpen(true)}
                   className="inline-flex items-center gap-1 rounded-control bg-accent px-2.5 py-1 text-2xs font-medium text-accent-ink hover:bg-accent-strong"
                 >
-                  已完成最后一题，立即交卷
+                  已完成最后一题，核对并交卷
                 </button>
               )}
             </div>
@@ -1744,6 +2013,7 @@ export function SplitWorkspace({
               {!inExamMode && question.isEssay && (
                 <DynamicYuanDongEssayPanel
                   answerText={deferredAnswerText}
+                  gridCells={deferredGridCells}
                   wordLimit={question.wordLimit}
                   essayDrill={question.essayDrill}
                   prompt={question.prompt}
@@ -1764,6 +2034,9 @@ export function SplitWorkspace({
                 inputMedium={inputMedium}
                 wordLimitMax={resolvedWordLimit.max}
                 wordLimitLabel={question.wordLimit?.label ?? null}
+                printTitle={`${question.year} ${question.provinceLabel} · 第 ${question.ordinal} 题 · ${question.isShortReview ? "新闻短评" : question.questionType}`}
+                viewMode={editorViewMode}
+                onChangeViewMode={setEditorViewMode}
                 placeholder={
                   question.isEssay
                     ? "结合左侧给定资料与立意提纲，直接起笔成文…"
@@ -1832,6 +2105,109 @@ export function SplitWorkspace({
         />
       )}
 
+      {/* 整卷模考暂停全遮罩（彻底隐藏题干、材料与编辑器，防止白嫖审题时间） */}
+      {isExamPaused && examPause.pausedAt !== null && (
+        <ExamPauseOverlay
+          paperTitle={question.paperTitle}
+          pauseCount={examPause.pauseCount}
+          pausedTotalSec={examPause.pausedTotalSec}
+          pausedAt={examPause.pausedAt}
+          onResume={handleResumeExam}
+        />
+      )}
+
+      {/* 整卷模考交卷二次确认清单弹窗 */}
+      {inExamMode && confirmFinishExamOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-scrim"
+            onClick={() => setConfirmFinishExamOpen(false)}
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="确认交卷并解锁全部复盘"
+            data-shenlun-exam-finish-confirm
+            className="riso-card relative z-10 w-full max-w-lg space-y-4 bg-surface p-5"
+          >
+            <div className="space-y-1">
+              <p className="text-2xs font-bold text-mark">交卷前二次核对</p>
+              <h2 className="font-display text-lg font-bold text-ink">
+                确认交卷并永久解锁全卷复盘？
+              </h2>
+              <p className="text-xs leading-5 text-muted">
+                交卷后本次整卷模考将立即结束并揭晓全部参考答案与采分点（不可撤销）。当前进度：
+                <strong className="num text-ink">
+                  {" "}
+                  已存 {examFinishChecklist.submittedCount} 题 · 草稿将自动提交{" "}
+                  {examFinishChecklist.draftCount} 题 · 未写{" "}
+                  {examFinishChecklist.emptyCount} 题
+                </strong>
+                。
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              {examFinishChecklist.items.map(({ pq, status, isCurrent }) => (
+                <div
+                  key={pq.questionKey}
+                  className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-2/60 px-3 py-2 text-xs"
+                >
+                  <span className="font-medium text-ink">
+                    Q{pq.ordinal} · {pq.isShortReview ? "新闻短评" : pq.questionType}
+                    {isCurrent ? "（当前题）" : ""}
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 text-2xs font-semibold",
+                      status === "submitted"
+                        ? "bg-positive/15 text-positive"
+                        : status === "draft"
+                          ? "bg-warning/15 text-warning"
+                          : "bg-surface text-subtle",
+                    )}
+                  >
+                    {status === "submitted"
+                      ? "已存答卷"
+                      : status === "draft"
+                        ? "草稿 · 交卷自动提交"
+                        : "未写"}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {examPause.pauseCount > 0 && (
+              <p className="rounded-control border border-warning/40 bg-warning-soft px-3 py-1.5 text-2xs text-warning num">
+                诚实记录提示：本场中途暂停 {examPause.pauseCount} 次 · 共{" "}
+                {formatPauseMinutes(examPause.pausedTotalSec)}，将同步写入成绩单。
+              </p>
+            )}
+
+            <div className="flex flex-wrap justify-end gap-2 pt-1">
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setConfirmFinishExamOpen(false)}
+                className="riso-pill tap-control bg-surface px-4 py-1.5 text-xs font-medium text-ink hover:bg-surface-2"
+              >
+                返回继续作答
+              </button>
+              <button
+                type="button"
+                data-shenlun-exam-finish-confirm-btn
+                disabled={finishingExam}
+                onClick={() => void handleFinishPaperExam()}
+                className="riso-pill tap-control bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50"
+              >
+                {finishingExam ? "交卷保存中…" : "确认交卷并解锁复盘"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 整卷模考交卷成绩单弹窗 */}
       {examSummaryOpen && question.paperQuestions && question.paperQuestions.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -1840,6 +2216,7 @@ export function SplitWorkspace({
             role="dialog"
             aria-modal="true"
             aria-label="整卷模考成绩单"
+            data-shenlun-exam-summary
             className="riso-card relative z-10 w-full max-w-xl space-y-4 bg-surface p-5"
           >
             <div className="space-y-1">
@@ -1855,25 +2232,47 @@ export function SplitWorkspace({
             </div>
 
             {examReport && (
-              <div className="grid grid-cols-3 gap-2 rounded-control border border-line bg-surface-2/70 p-3 text-center">
-                <div>
-                  <p className="text-[11px] text-subtle">已交题数</p>
-                  <p className="num font-display text-base font-bold text-ink">
-                    {examReport.items.length} / {question.paperQuestions.length} 题
-                  </p>
+              <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-2 rounded-control border border-line bg-surface-2/70 p-3 text-center">
+                  <div>
+                    <p className="text-[11px] text-subtle">已交题数</p>
+                    <p className="num font-display text-base font-bold text-ink">
+                      {examReport.items.length} / {question.paperQuestions.length} 题
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-subtle">净作答耗时 / 限时</p>
+                    <p className="num font-display text-base font-bold text-ink">
+                      {formatShenlunDuration(
+                        Math.max(
+                          0,
+                          examReport.wallElapsedSec -
+                            (completedPauseStats?.pausedTotalSec ?? 0),
+                        ),
+                      )}{" "}
+                      / {examDurationMin}分
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-subtle">全卷总字数</p>
+                    <p className="num font-display text-base font-bold text-ink">
+                      {examReport.totalChars} 字
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[11px] text-subtle">实际耗时 / 限时</p>
-                  <p className="num font-display text-base font-bold text-ink">
-                    {formatShenlunDuration(examReport.wallElapsedSec)} / {examDurationMin}分
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11px] text-subtle">全卷总字数</p>
-                  <p className="num font-display text-base font-bold text-ink">
-                    {examReport.totalChars} 字
-                  </p>
-                </div>
+                <p
+                  data-shenlun-exam-pause-record
+                  className={cn(
+                    "num rounded-control border px-3 py-1.5 text-2xs font-medium",
+                    completedPauseStats && completedPauseStats.pauseCount > 0
+                      ? "border-warning/40 bg-warning-soft text-warning"
+                      : "border-positive/35 bg-positive-soft text-positive",
+                  )}
+                >
+                  {completedPauseStats && completedPauseStats.pauseCount > 0
+                    ? `中途暂停 ${completedPauseStats.pauseCount} 次 · 共 ${formatPauseMinutes(completedPauseStats.pausedTotalSec)}`
+                    : "全程无暂停（标准闭卷模考）"}
+                </p>
               </div>
             )}
 

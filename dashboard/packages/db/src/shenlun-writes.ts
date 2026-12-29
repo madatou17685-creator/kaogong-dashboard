@@ -145,31 +145,74 @@ export function submitShenlunAttempt(
   const medium: ShenlunInputMedium =
     input.inputMedium === "paper" ? "paper" : "keyboard";
   return withTransaction(db, () => {
-    const id = makeId("slatt");
-    db.prepare(
-      `INSERT INTO shenlun_attempts (
-         id, question_key, paper_id, paper_session_id, mode, input_medium,
-         answer_text, char_count, grid_cells, elapsed_sec, scaffold_json,
-         question_hash, rubric_version, created_at, updated_at, submitted_at
-       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(
-      id,
-      input.questionKey,
-      input.paperId,
-      input.paperSessionId ?? null,
-      input.mode,
-      medium,
-      input.answerText,
-      Math.max(0, Math.round(input.charCount)),
-      Math.max(0, Math.round(input.gridCells)),
-      Math.max(0, Math.round(input.elapsedSec)),
-      input.scaffoldJson ?? null,
-      input.questionHash ?? null,
-      input.rubricVersion ?? null,
-      now,
-      now,
-      now,
-    );
+    let targetId: string | null = null;
+
+    // 整卷模考尚未交卷期间修改同题二次保存：原位更新该场次已有答卷，保证每题仅保留 1 份最新有效答卷且保留外键 id
+    if (input.paperSessionId) {
+      const existingActive = db
+        .prepare(
+          `SELECT a.id FROM shenlun_attempts a
+           JOIN shenlun_paper_sessions s ON s.id = a.paper_session_id
+           WHERE a.question_key = ? AND a.paper_session_id = ? AND a.mode != 'draft'
+             AND s.completed_at IS NULL AND s.abandoned_at IS NULL
+           ORDER BY a.updated_at DESC LIMIT 1`,
+        )
+        .get(input.questionKey, input.paperSessionId) as
+        | { id?: string }
+        | undefined;
+      if (existingActive?.id) {
+        targetId = existingActive.id;
+        db.prepare(
+          `UPDATE shenlun_attempts
+           SET mode = ?, input_medium = ?, answer_text = ?,
+               char_count = ?, grid_cells = ?, elapsed_sec = ?,
+               scaffold_json = ?, question_hash = ?, rubric_version = ?,
+               updated_at = ?, submitted_at = ?
+           WHERE id = ?`,
+        ).run(
+          input.mode,
+          medium,
+          input.answerText,
+          Math.max(0, Math.round(input.charCount)),
+          Math.max(0, Math.round(input.gridCells)),
+          Math.max(0, Math.round(input.elapsedSec)),
+          input.scaffoldJson ?? null,
+          input.questionHash ?? null,
+          input.rubricVersion ?? null,
+          now,
+          now,
+          targetId,
+        );
+      }
+    }
+
+    if (!targetId) {
+      targetId = makeId("slatt");
+      db.prepare(
+        `INSERT INTO shenlun_attempts (
+           id, question_key, paper_id, paper_session_id, mode, input_medium,
+           answer_text, char_count, grid_cells, elapsed_sec, scaffold_json,
+           question_hash, rubric_version, created_at, updated_at, submitted_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(
+        targetId,
+        input.questionKey,
+        input.paperId,
+        input.paperSessionId ?? null,
+        input.mode,
+        medium,
+        input.answerText,
+        Math.max(0, Math.round(input.charCount)),
+        Math.max(0, Math.round(input.gridCells)),
+        Math.max(0, Math.round(input.elapsedSec)),
+        input.scaffoldJson ?? null,
+        input.questionHash ?? null,
+        input.rubricVersion ?? null,
+        now,
+        now,
+        now,
+      );
+    }
 
     // 清除当前作用域草稿，避免提交后还残留旧草稿，同时保留自由/模考另一侧草稿
     if (input.paperSessionId) {
@@ -184,7 +227,7 @@ export function submitShenlunAttempt(
 
     const row = db
       .prepare(`SELECT * FROM shenlun_attempts WHERE id = ?`)
-      .get(id) as Record<string, unknown>;
+      .get(targetId) as Record<string, unknown>;
     return mapAttemptRow(row);
   });
 }
@@ -410,11 +453,17 @@ export function finishShenlunPaperSession(
         )
         .all(sessionId) as Record<string, unknown>[];
 
-      const checkDupStmt = db.prepare(
-        `SELECT 1 FROM shenlun_attempts
+      const findSessionSubmittedStmt = db.prepare(
+        `SELECT id, answer_text, char_count FROM shenlun_attempts
          WHERE paper_session_id = ? AND question_key = ? AND mode != 'draft'
-           AND answer_text = ? AND char_count = ?
-         LIMIT 1`,
+         ORDER BY updated_at DESC LIMIT 1`,
+      );
+      const updateExistingStmt = db.prepare(
+        `UPDATE shenlun_attempts
+         SET input_medium = ?, answer_text = ?, char_count = ?,
+             grid_cells = ?, elapsed_sec = ?, scaffold_json = ?,
+             question_hash = ?, rubric_version = ?, updated_at = ?, submitted_at = ?
+         WHERE id = ?`,
       );
       const insertStmt = db.prepare(
         `INSERT INTO shenlun_attempts (
@@ -437,13 +486,30 @@ export function finishShenlunPaperSession(
           (inputMedium === "paper" && charCount > 0);
 
         if (hasContent) {
-          const dup = checkDupStmt.get(
+          const existing = findSessionSubmittedStmt.get(
             sessionId,
             String(draftRow.question_key),
-            answerText,
-            charCount,
-          );
-          if (!dup) {
+          ) as { id?: string; answer_text?: string; char_count?: number } | undefined;
+          if (existing?.id) {
+            if (
+              existing.answer_text !== answerText ||
+              Number(existing.char_count ?? 0) !== charCount
+            ) {
+              updateExistingStmt.run(
+                inputMedium,
+                answerText,
+                Math.max(0, Math.round(charCount)),
+                Math.max(0, Math.round(Number(draftRow.grid_cells ?? 0))),
+                Math.max(0, Math.round(Number(draftRow.elapsed_sec ?? 0))),
+                draftRow.scaffold_json != null ? String(draftRow.scaffold_json) : null,
+                draftRow.question_hash != null ? String(draftRow.question_hash) : null,
+                draftRow.rubric_version != null ? String(draftRow.rubric_version) : null,
+                now,
+                now,
+                existing.id,
+              );
+            }
+          } else {
             insertStmt.run(
               makeId("slatt"),
               String(draftRow.question_key),

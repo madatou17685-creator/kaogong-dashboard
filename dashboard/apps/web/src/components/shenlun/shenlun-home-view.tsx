@@ -729,7 +729,13 @@ export function ShenlunHomeView({
         </div>
       ) : filteredList.length === 0 ? (
         <div className="riso-card-sm p-6 text-center text-sm text-muted">
-          当前筛选下已全部清零，干得漂亮！
+          {viewMode === "bookmarked"
+            ? "还没有收藏的课节，点开任意一讲顶部的「收藏本讲」即可加入。"
+            : viewMode === "unmastered"
+              ? "当前筛选下待过关课节已全部清零，干得漂亮！"
+              : viewMode === "pending-bank"
+                ? "当前筛选下待补实战真题已全部清零，干得漂亮！"
+                : "当前筛选下暂无匹配课节。"}
         </div>
       ) : (
         <ul className="riso-card-sm divide-y divide-line overflow-hidden">
