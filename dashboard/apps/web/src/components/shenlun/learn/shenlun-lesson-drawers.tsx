@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import type { LessonStatus } from "@kg/db";
 import type { ShenlunArsenalCard } from "@kg/tutorial/shenlun-arsenal";
-import type { ShenlunCheatsheetTab } from "@kg/tutorial/shenlun-method";
+import type { ShenlunCheatsheetTab } from "@kg/tutorial/shenlun-curriculum";
 import { cn } from "@/lib/cn";
 
 export type ShenlunDrawerTab = "outline" | "cheatsheet" | "notes" | null;

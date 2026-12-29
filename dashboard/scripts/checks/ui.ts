@@ -122,7 +122,7 @@ export const uiGroup: CheckGroup = {
     },
     {
       id: "UI-05",
-      name: "核心精学/考场/看板路由 first-load JS 守门（教程 ≤900KB，考场与看板 ≤750KB）",
+      name: "核心精学/申论全 6 路由/考场/看板 first-load JS 守门（教程 ≤900KB，/shenlun/arsenal ≤650KB，其余 ≤750KB）",
       run: async () => {
         if (!existsSync(ROUTE_STATS)) {
           return fail(
@@ -135,8 +135,12 @@ export const uiGroup: CheckGroup = {
         ) as RouteBundleStat[];
         const budgets: ReadonlyArray<{ route: string; maxKb: number }> = [
           { route: "/tutorials/[tutorialKey]/[pageId]", maxKb: 900 },
+          { route: "/shenlun", maxKb: 750 },
           { route: "/shenlun/learn/[slug]", maxKb: 900 },
+          { route: "/shenlun/practice", maxKb: 750 },
           { route: "/shenlun/q/[paperId]/[questionId]", maxKb: 750 },
+          { route: "/shenlun/review", maxKb: 750 },
+          { route: "/shenlun/arsenal", maxKb: 650 },
           { route: "/overview", maxKb: 750 },
           { route: "/speed", maxKb: 750 },
           { route: "/trend", maxKb: 750 },

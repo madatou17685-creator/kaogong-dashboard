@@ -1,15 +1,136 @@
 import type { GongwenFormatTierId } from "../shenlun-gongwen-specimens.ts";
-import type {
-  MethodCalloutBlock,
-  MethodCompareBlock,
-  MethodDraftDiffBlock,
-  MethodEssayAnatomyBlock,
-  MethodRuleCardsBlock,
-  MethodStepsBlock,
-  MethodTableBlock,
-  ShenlunCheatsheetTab,
-  ShenlunMethodErrorCause,
-} from "../shenlun-method/types.ts";
+
+export type ShenlunMethodErrorCause =
+  | "audit-drift"
+  | "material-miss"
+  | "process-as-result"
+  | "grouping-weak"
+  | "word-overflow"
+  | "format-defect";
+
+export interface MethodRuleItem {
+  label: string;
+  title: string;
+  detail: string;
+  example?: string;
+}
+
+export interface MethodRuleCardsBlock {
+  id: string;
+  type: "rule-cards";
+  title: string;
+  subtitle?: string;
+  columns?: 2 | 3;
+  items: readonly MethodRuleItem[];
+}
+
+export interface MethodStepItem {
+  title: string;
+  action: string;
+  tip?: string;
+}
+
+export interface MethodStepsBlock {
+  id: string;
+  type: "steps";
+  title: string;
+  subtitle?: string;
+  steps: readonly MethodStepItem[];
+}
+
+export interface MethodCompareBlock {
+  id: string;
+  type: "compare";
+  title: string;
+  subtitle?: string;
+  leftTitle: string;
+  rightTitle: string;
+  leftTone?: "positive" | "negative" | "neutral";
+  rightTone?: "positive" | "negative" | "neutral";
+  pairs: readonly {
+    label?: string;
+    left: string;
+    right: string;
+    why?: string;
+  }[];
+}
+
+export interface MethodTableBlock {
+  id: string;
+  type: "table";
+  title: string;
+  caption?: string;
+  columns: readonly string[];
+  rows: readonly (readonly string[])[];
+}
+
+export interface MethodCalloutBlock {
+  id: string;
+  type: "callout";
+  tone: "rule" | "warning" | "tip";
+  title: string;
+  points: readonly string[];
+}
+
+export interface MethodDraftDiffBlock {
+  id: string;
+  type: "draft-diff";
+  title: string;
+  subtitle?: string;
+  wordLimitNote: string;
+  beforeLabel: string;
+  afterLabel: string;
+  beforeText: string;
+  afterText: string;
+  cuts: readonly {
+    step: string;
+    detail: string;
+  }[];
+}
+
+export type EssayAnatomyDimension =
+  | "thesis"
+  | "opening"
+  | "subpoints"
+  | "evidence"
+  | "ending";
+
+export interface EssayAnatomyParagraph {
+  id: string;
+  roleLabel: string;
+  sentences: readonly {
+    text: string;
+    dimension?: EssayAnatomyDimension;
+    note?: string;
+  }[];
+}
+
+export interface MethodEssayAnatomyBlock {
+  id: string;
+  type: "essay-anatomy";
+  title: string;
+  sourceLabel: string;
+  essayTitle: string;
+  themeTypeLabel: string;
+  paragraphs: readonly EssayAnatomyParagraph[];
+  dimensionSummaries: Record<EssayAnatomyDimension, string>;
+}
+
+export interface ShenlunCheatsheetSection {
+  title: string;
+  rows: readonly {
+    left: string;
+    right: string;
+  }[];
+}
+
+export interface ShenlunCheatsheetTab {
+  id: "audit-reading" | "gongwen-format" | "compress-expr" | "essay-skeleton" | "exam-pace";
+  label: string;
+  shortLabel: string;
+  description: string;
+  sections: readonly ShenlunCheatsheetSection[];
+}
 
 export type ShenlunTrackId =
   | "foundation"

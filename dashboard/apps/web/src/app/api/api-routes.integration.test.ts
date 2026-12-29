@@ -477,6 +477,184 @@ test("POST/GET /api/shenlun: 跨源 403、setPref(province) 非法值 400、草�
   assert.equal(finishJson.report?.items[0]?.charCount, 12);
 });
 
+test("POST /api/shenlun Batch 3: 边界校验 400（scaffoldJson/offset/durationLimitSec）与单卡原子并发合并无丢失", async () => {
+  // 1) scaffoldJson 非法 JSON → 400；合法 JSON → 200
+  const badDraftScaffold = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "saveDraft",
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      answerText: "测试内容",
+      scaffoldJson: "{broken-json",
+    }),
+  );
+  assert.equal(badDraftScaffold.status, 400);
+
+  const badAttemptScaffold = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "submitAttempt",
+      questionKey: "jiangsu-a-2026/q2",
+      paperId: "jiangsu-a-2026",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "测试正式答卷内容",
+      scaffoldJson: "not-json",
+    }),
+  );
+  assert.equal(badAttemptScaffold.status, 400);
+
+  const okDraftScaffold = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "saveDraft",
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      answerText: "测试合法脚手架",
+      scaffoldJson: JSON.stringify({ audit: { object: "产业升级" } }),
+    }),
+  );
+  assert.equal(okDraftScaffold.status, 200);
+
+  // 2) upsertAnnotation 偏移边界校验
+  const negStart = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "upsertAnnotation",
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      materialId: "m1",
+      paragraphId: "m1-p1",
+      startOffset: -1,
+      endOffset: 5,
+      quote: "测试引用",
+      tag: "quote",
+    }),
+  );
+  assert.equal(negStart.status, 400);
+
+  const reversedOffset = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "upsertAnnotation",
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      materialId: "m1",
+      paragraphId: "m1-p1",
+      startOffset: 10,
+      endOffset: 4,
+      quote: "测试引用",
+      tag: "quote",
+    }),
+  );
+  assert.equal(reversedOffset.status, 400);
+
+  const okOffset = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "upsertAnnotation",
+      questionKey: "jiangsu-a-2026/q1",
+      paperId: "jiangsu-a-2026",
+      materialId: "m1",
+      paragraphId: "m1-p1",
+      startOffset: 0,
+      endOffset: 4,
+      quote: "测试引用",
+      tag: "quote",
+    }),
+  );
+  assert.equal(okOffset.status, 200);
+
+  // 3) startPaperSession durationLimitSec 范围 [600, 18000]
+  const tooShort = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "startPaperSession",
+      paperId: "zhejiang-a-2025",
+      durationLimitSec: 599,
+    }),
+  );
+  assert.equal(tooShort.status, 400);
+
+  const tooLong = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "startPaperSession",
+      paperId: "zhejiang-a-2025",
+      durationLimitSec: 18001,
+    }),
+  );
+  assert.equal(tooLong.status, 400);
+
+  const minDur = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "startPaperSession",
+      paperId: "zhejiang-a-2025",
+      durationLimitSec: 600,
+    }),
+  );
+  assert.equal(minDur.status, 200);
+
+  const maxDur = await shenlunRoute.POST(
+    makePost("/api/shenlun", {
+      action: "startPaperSession",
+      paperId: "zhejiang-a-2024",
+      durationLimitSec: 18000,
+    }),
+  );
+  assert.equal(maxDur.status, 200);
+
+  // 4) 并发单卡原子写：多 SRS 卡 + 多提纲 + 多暂停状态互不覆盖
+  const now = Date.now();
+  const srsRes = await Promise.all(
+    ["card-1", "card-2", "card-3", "card-4"].map((cardId, i) =>
+      shenlunRoute.POST(
+        makePost("/api/shenlun", {
+          action: "upsertArsenalSrsCard",
+          cardId,
+          entry: {
+            due: now + i * 1000,
+            lastReviewedAt: now,
+            level: i,
+            reps: i + 1,
+            lapses: 0,
+          },
+          mastered: i % 2 === 0,
+        }),
+      ),
+    ),
+  );
+  for (const r of srsRes) assert.equal(r.status, 200);
+
+  const outlineRes = await Promise.all(
+    ["drill-a", "drill-b", "drill-c"].map((drillId, i) =>
+      shenlunRoute.POST(
+        makePost("/api/shenlun", {
+          action: "upsertEssayOutline",
+          drillId,
+          outline: {
+            pickedTheme: "双主题 AB",
+            title: `并发标题-${i}`,
+            thesis: `并发论点-${i}`,
+            pts: ["一", "二", "三"],
+            updatedAt: now + i,
+          },
+        }),
+      ),
+    ),
+  );
+  for (const r of outlineRes) assert.equal(r.status, 200);
+
+  const ovRes = await shenlunRoute.GET(makeGet("/api/shenlun?mode=overview"));
+  assert.equal(ovRes.status, 200);
+  const ov = (await ovRes.json()) as {
+    prefs: {
+      arsenal_srs?: Record<string, unknown>;
+      arsenal_mastered?: string[];
+      drills_essay_outlines?: Record<string, { title: string }>;
+    };
+  };
+  assert.equal(Object.keys(ov.prefs.arsenal_srs ?? {}).length, 4);
+  assert.ok(ov.prefs.arsenal_mastered?.includes("card-1"));
+  assert.ok(ov.prefs.arsenal_mastered?.includes("card-3"));
+  assert.equal(ov.prefs.drills_essay_outlines?.["drill-a"]?.title, "并发标题-0");
+  assert.equal(ov.prefs.drills_essay_outlines?.["drill-b"]?.title, "并发标题-1");
+  assert.equal(ov.prefs.drills_essay_outlines?.["drill-c"]?.title, "并发标题-2");
+});
+
 // ---------------------------------------------------------------------------
 // 4. /api/sync（同源校验 / 429 互斥锁 / 503 生产错误脱敏）
 // ---------------------------------------------------------------------------

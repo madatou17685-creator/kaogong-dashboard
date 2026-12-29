@@ -419,7 +419,7 @@ export function startShenlunPaperSession(
       input.paperId,
       input.province,
       input.examMode === false ? 0 : 1,
-      Math.max(600, Math.round(input.durationLimitSec ?? 9000)),
+      Math.min(18000, Math.max(600, Math.round(input.durationLimitSec ?? 9000))),
       now,
     );
     const row = db
@@ -688,4 +688,172 @@ export function setShenlunPref(
        ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`,
     ).run(key, JSON.stringify(value), now);
   });
+}
+
+function readPrefMapInTx(
+  db: DatabaseSync,
+  prefKey: string,
+): Record<string, unknown> {
+  const row = db
+    .prepare(`SELECT value_json FROM shenlun_prefs WHERE key = ?`)
+    .get(prefKey) as { value_json: string } | undefined;
+  if (!row) return {};
+  try {
+    const parsed: unknown = JSON.parse(row.value_json);
+    if (
+      typeof parsed === "object" &&
+      parsed !== null &&
+      !Array.isArray(parsed)
+    ) {
+      return { ...(parsed as Record<string, unknown>) };
+    }
+  } catch {
+    // 损坏 JSON 安全回退为空对象
+  }
+  return {};
+}
+
+function readPrefStringArrayInTx(
+  db: DatabaseSync,
+  prefKey: string,
+): string[] {
+  const row = db
+    .prepare(`SELECT value_json FROM shenlun_prefs WHERE key = ?`)
+    .get(prefKey) as { value_json: string } | undefined;
+  if (!row) return [];
+  try {
+    const parsed: unknown = JSON.parse(row.value_json);
+    if (Array.isArray(parsed)) {
+      return parsed.filter((item): item is string => typeof item === "string");
+    }
+  } catch {
+    // 损坏 JSON 安全回退为空数组
+  }
+  return [];
+}
+
+function writePrefInTx(
+  db: DatabaseSync,
+  prefKey: string,
+  value: unknown,
+  now: number,
+): void {
+  db.prepare(
+    `INSERT INTO shenlun_prefs (key, value_json, updated_at)
+     VALUES (?, ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`,
+  ).run(prefKey, JSON.stringify(value), now);
+}
+
+function mergeShenlunPrefMapEntry<T>(
+  db: DatabaseSync,
+  prefKey: string,
+  entryKey: string,
+  entryValue: T,
+  now: number = Date.now(),
+): Record<string, unknown> {
+  return withTransaction(db, () => {
+    const map = readPrefMapInTx(db, prefKey);
+    map[entryKey] = entryValue;
+    writePrefInTx(db, prefKey, map, now);
+    return map;
+  });
+}
+
+/**
+ * 原子更新单条素材 SRS 记忆卡，并在传入 mastered 时于同一事务内同步更新 arsenal_mastered。
+ */
+export function upsertShenlunArsenalSrsCard(
+  db: DatabaseSync,
+  input: {
+    cardId: string;
+    entry: Record<string, unknown>;
+    mastered?: boolean;
+    now?: number;
+  },
+): { cardId: string; entry: Record<string, unknown>; mastered?: boolean } {
+  const now = input.now ?? Date.now();
+  return withTransaction(db, () => {
+    const map = readPrefMapInTx(db, "arsenal_srs");
+    map[input.cardId] = input.entry;
+    writePrefInTx(db, "arsenal_srs", map, now);
+
+    if (typeof input.mastered === "boolean") {
+      const list = readPrefStringArrayInTx(db, "arsenal_mastered");
+      const has = list.includes(input.cardId);
+      if (input.mastered && !has) {
+        list.push(input.cardId);
+        writePrefInTx(db, "arsenal_mastered", list, now);
+      } else if (!input.mastered && has) {
+        writePrefInTx(
+          db,
+          "arsenal_mastered",
+          list.filter((id) => id !== input.cardId),
+          now,
+        );
+      }
+    }
+    return {
+      cardId: input.cardId,
+      entry: input.entry,
+      ...(typeof input.mastered === "boolean"
+        ? { mastered: input.mastered }
+        : {}),
+    };
+  });
+}
+
+/**
+ * 原子更新单道大作文立意提纲草稿，避免整包覆盖并发写入丢失其它题目。
+ */
+export function upsertShenlunEssayOutline(
+  db: DatabaseSync,
+  input: {
+    drillId: string;
+    outline: Record<string, unknown>;
+    now?: number;
+  },
+): { drillId: string; outline: Record<string, unknown> } {
+  const now = input.now ?? Date.now();
+  mergeShenlunPrefMapEntry(
+    db,
+    "drills_essay_outlines",
+    input.drillId,
+    input.outline,
+    now,
+  );
+  return { drillId: input.drillId, outline: input.outline };
+}
+
+/**
+ * 原子更新单个整卷模考会话的暂停统计记录。
+ */
+export function upsertShenlunExamPause(
+  db: DatabaseSync,
+  input: {
+    sessionId: string;
+    pauseState: {
+      pauseCount: number;
+      pausedTotalSec: number;
+      pausedAt: number | null;
+    };
+    now?: number;
+  },
+): {
+  sessionId: string;
+  pauseState: {
+    pauseCount: number;
+    pausedTotalSec: number;
+    pausedAt: number | null;
+  };
+} {
+  const now = input.now ?? Date.now();
+  mergeShenlunPrefMapEntry(
+    db,
+    "exam_session_pauses",
+    input.sessionId,
+    input.pauseState,
+    now,
+  );
+  return { sessionId: input.sessionId, pauseState: input.pauseState };
 }

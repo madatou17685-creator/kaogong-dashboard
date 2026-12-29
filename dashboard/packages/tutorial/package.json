@@ -17,7 +17,6 @@
     "./interactive-blocks": "./src/interactive-blocks.ts",
     "./keypoint-links": "./src/keypoint-links.ts",
     "./shenlun-layout": "./src/shenlun-layout/index.ts",
-    "./shenlun-method": "./src/shenlun-method/index.ts",
     "./shenlun-bank-io": "./src/shenlun-bank-io.ts",
     "./shenlun-bank": "./src/shenlun-bank.ts",
     "./shenlun-bank-meta": "./src/shenlun-bank-meta.ts",
@@ -32,6 +31,7 @@
     "./shenlun-templates": "./src/shenlun-templates.ts",
     "./shenlun-gongwen-specimens": "./src/shenlun-gongwen-specimens.ts",
     "./shenlun-arsenal": "./src/shenlun-arsenal/index.ts",
+    "./shenlun-arsenal-meta": "./src/shenlun-arsenal/types.ts",
     "./shenlun-curriculum": "./src/shenlun-curriculum/index.ts"
   }
 }

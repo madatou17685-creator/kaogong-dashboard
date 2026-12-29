@@ -12,8 +12,6 @@ import {
 import type {
   EssayAnatomyDimension,
   MethodEssayAnatomyBlock,
-} from "@kg/tutorial/shenlun-method";
-import type {
   ShenlunLesson,
   ShenlunReferenceBlock,
 } from "@kg/tutorial/shenlun-curriculum";

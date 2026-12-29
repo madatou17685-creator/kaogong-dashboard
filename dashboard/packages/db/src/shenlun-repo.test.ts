@@ -32,7 +32,10 @@ import {
   submitShenlunAttempt,
   upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
+  upsertShenlunArsenalSrsCard,
   upsertShenlunEssayAsset,
+  upsertShenlunEssayOutline,
+  upsertShenlunExamPause,
   upsertShenlunReview,
 } from "./shenlun-repo.ts";
 
@@ -919,6 +922,90 @@ test("P0-1: 整卷模考未交卷阶段修改同题二次保存原位更新且�
       report.items.find((i) => i.questionKey === q2)?.charCount,
       7,
     );
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
+test("Batch 3: 原子单卡更新 upsertShenlunArsenalSrsCard / Outline / ExamPause 多 key 合并无丢失", () => {
+  const { file, cleanup } = makeTempDb();
+  const db = openLearningWriter(file);
+  try {
+    upsertShenlunArsenalSrsCard(db, {
+      cardId: "card-a",
+      entry: { due: 1000, lastReviewedAt: 900, level: 1, reps: 1, lapses: 0 },
+      mastered: true,
+      now: 1000,
+    });
+    upsertShenlunArsenalSrsCard(db, {
+      cardId: "card-b",
+      entry: { due: 2000, lastReviewedAt: 1800, level: 2, reps: 3, lapses: 0 },
+      mastered: false,
+      now: 1800,
+    });
+    upsertShenlunArsenalSrsCard(db, {
+      cardId: "card-a",
+      entry: { due: 3000, lastReviewedAt: 2500, level: 0, reps: 2, lapses: 1 },
+      mastered: false,
+      now: 2500,
+    });
+    upsertShenlunArsenalSrsCard(db, {
+      cardId: "card-c",
+      entry: { due: 4000, lastReviewedAt: 3500, level: 3, reps: 4, lapses: 0 },
+      mastered: true,
+      now: 3500,
+    });
+
+    upsertShenlunEssayOutline(db, {
+      drillId: "d1",
+      outline: {
+        pickedTheme: "双主题 AB",
+        title: "标题一",
+        thesis: "总论点一",
+        pts: ["分一", "分二", "分三"],
+        updatedAt: 1000,
+      },
+      now: 1000,
+    });
+    upsertShenlunEssayOutline(db, {
+      drillId: "d2",
+      outline: {
+        pickedTheme: "单主题",
+        title: "标题二",
+        thesis: "总论点二",
+        pts: ["甲", "乙", "丙"],
+        updatedAt: 2000,
+      },
+      now: 2000,
+    });
+
+    upsertShenlunExamPause(db, {
+      sessionId: "ses-1",
+      pauseState: { pauseCount: 1, pausedTotalSec: 60, pausedAt: null },
+      now: 1000,
+    });
+    upsertShenlunExamPause(db, {
+      sessionId: "ses-2",
+      pauseState: { pauseCount: 2, pausedTotalSec: 180, pausedAt: 2000 },
+      now: 2000,
+    });
+
+    const ov = getShenlunOverviewSnapshot(db);
+    const srs = ov.prefs.arsenal_srs as Record<string, { due: number }>;
+    assert.equal(srs["card-a"]?.due, 3000);
+    assert.equal(srs["card-b"]?.due, 2000);
+    assert.equal(srs["card-c"]?.due, 4000);
+    assert.deepEqual(ov.prefs.arsenal_mastered, ["card-c"]);
+
+    const outlines = ov.prefs.drills_essay_outlines as Record<string, { title: string }>;
+    assert.equal(outlines.d1?.title, "标题一");
+    assert.equal(outlines.d2?.title, "标题二");
+
+    const pauses = ov.prefs.exam_session_pauses as Record<string, { pauseCount: number }>;
+    assert.equal(pauses["ses-1"]?.pauseCount, 1);
+    assert.equal(pauses["ses-2"]?.pauseCount, 2);
 
     db.close();
   } finally {

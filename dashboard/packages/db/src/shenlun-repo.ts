@@ -74,6 +74,9 @@ export {
   submitShenlunAttempt,
   upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
+  upsertShenlunArsenalSrsCard,
+  upsertShenlunEssayOutline,
+  upsertShenlunExamPause,
   upsertShenlunReview,
 } from "./shenlun-writes.ts";
 export {

@@ -21,10 +21,21 @@ import {
 } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { PROJECT_ROOT } from "@kg/db";
+import {
+  PROJECT_ROOT,
+  openLearningWriter,
+  saveShenlunDraft,
+  setShenlunPref,
+  submitShenlunAttempt,
+  upsertShenlunAnnotation,
+  upsertShenlunArsenalSrsCard,
+  upsertShenlunEssayAsset,
+  upsertShenlunReview,
+} from "@kg/db";
 import {
   CDP_VIEWPORT_MOBILE,
   DEFAULT_CDP_BASE,
+  assertIsolatedLearningDbPath,
   resolveChromeBinary,
 } from "./cdp-common.ts";
 
@@ -96,12 +107,149 @@ interface Args {
   base: string;
   out: string;
   only?: string;
+  shenlunOnly: boolean;
+  seedShenlun: boolean;
+}
+
+const SHENLUN_SLUGS = new Set<string>([
+  "shenlun",
+  "shenlun-practice",
+  "shenlun-learn",
+  "shenlun-review",
+  "shenlun-arsenal",
+  "shenlun-q-2026-q1",
+]);
+
+function seedShenlunSandboxDb(): void {
+  const dbPath = assertIsolatedLearningDbPath(
+    "check-touch-targets --seed-shenlun",
+  );
+  const db = openLearningWriter(dbPath);
+  const now = Date.now();
+  try {
+    // 1. 预置 1 份未提交草稿
+    saveShenlunDraft(db, {
+      questionKey: "guangdong-shishi-2026/q1",
+      paperId: "guangdong-shishi-2026",
+      inputMedium: "keyboard",
+      answerText: "一、加强产学研协同攻关，搭建中试转化平台。",
+      charCount: 20,
+      gridCells: 22,
+      elapsedSec: 180,
+      now,
+    });
+    // 2. 预置 1 份带错因自评答卷（触发 /review 错因处方与红笔二稿入口）
+    const attReviewed = submitShenlunAttempt(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "推进产业升级，完善基础设施，提升群众满意度。",
+      charCount: 20,
+      gridCells: 22,
+      elapsedSec: 360,
+      now: now - 3600_000,
+    });
+    upsertShenlunReview(db, {
+      attemptId: attReviewed.id,
+      questionKey: "jiangsu-a-2025/q1",
+      itemKind: "point",
+      itemId: "q1-p1",
+      status: "missed",
+      errorCauses: ["material-miss", "grouping-weak"],
+      note: "遗漏末段保障机制",
+      now: now - 3500_000,
+    });
+    // 3. 预置 1 份待快评答卷（触发 /review 10 秒快评入口）
+    submitShenlunAttempt(db, {
+      questionKey: "zhejiang-a-2025/q1",
+      paperId: "zhejiang-a-2025",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "统筹文旅资源开发与基层治理服务效能提升。",
+      charCount: 19,
+      gridCells: 21,
+      elapsedSec: 300,
+      now: now - 1800_000,
+    });
+    // 4. 预置 2 条星标材料好句
+    upsertShenlunAnnotation(db, {
+      id: "seed-anno-1",
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      materialId: "m1",
+      paragraphId: "m1-p1",
+      startOffset: 0,
+      endOffset: 12,
+      quote: "推动制造业与服务业深度融合",
+      tag: "quote",
+      refinedPhrase: "两业融合降本增效",
+      starred: true,
+      now,
+    });
+    upsertShenlunAnnotation(db, {
+      id: "seed-anno-2",
+      questionKey: "zhejiang-a-2025/q1",
+      paperId: "zhejiang-a-2025",
+      materialId: "m1",
+      paragraphId: "m1-p2",
+      startOffset: 0,
+      endOffset: 10,
+      quote: "打通成果转化最后一公里",
+      tag: "measure",
+      refinedPhrase: "畅通转化链条",
+      starred: true,
+      now,
+    });
+    // 5. 预置 1 条个人自建素材卡
+    upsertShenlunEssayAsset(db, {
+      id: "seed-asset-1",
+      kind: "custom_material",
+      title: "有数据态回归测试专属素材卡",
+      theme: "科技创新",
+      payloadJson: JSON.stringify({
+        text: "坚持制造业当家，推动创新链产业链资金链人才链深度融合。",
+      }),
+      now,
+    });
+    // 6. 预置原子 SRS 与星标偏好
+    setShenlunPref(db, "arsenal_stars", ["conv-ind-01"], now);
+    upsertShenlunArsenalSrsCard(db, {
+      cardId: "conv-ind-01",
+      entry: {
+        due: now - 60_000,
+        lastReviewedAt: now - 86_400_000,
+        level: 1,
+        reps: 2,
+        lapses: 0,
+      },
+      mastered: false,
+      now,
+    });
+    upsertShenlunArsenalSrsCard(db, {
+      cardId: "conv-ind-02",
+      entry: {
+        due: now + 7 * 86_400_000,
+        lastReviewedAt: now,
+        level: 3,
+        reps: 4,
+        lapses: 0,
+      },
+      mastered: true,
+      now,
+    });
+  } finally {
+    db.close();
+  }
+  console.log(`✓ 已向隔离沙盒库预置申论有数据态：${dbPath}`);
 }
 
 function parseArgs(argv: string[]): Args {
   let base = DEFAULT_CDP_BASE;
   let out = OUT_DEFAULT;
   let only: string | undefined;
+  let shenlunOnly = false;
+  let seedShenlun = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -116,17 +264,20 @@ function parseArgs(argv: string[]): Args {
     if (baseValue) base = baseValue.replace(/\/+$/, "");
     else if (outValue) out = outValue;
     else if (onlyValue) only = onlyValue;
+    else if (arg === "--shenlun") shenlunOnly = true;
+    else if (arg === "--seed-shenlun") seedShenlun = true;
     else if (arg === "--help" || arg === "-h") {
       console.log(
         [
-          "用法：npm run a11y:touch -- [--base=<url>] [--out=<json>] [--only=<slug>]",
+          "用法：npm run a11y:touch -- [--base=<url>] [--out=<json>] [--only=<slug>] [--shenlun] [--seed-shenlun]",
           "",
-          `  --base    默认 ${DEFAULT_CDP_BASE}`,
-          `  --out     默认 ${OUT_DEFAULT}`,
-          "  --only    只跑一条路由（调试用）",
+          `  --base          默认 ${DEFAULT_CDP_BASE}`,
+          `  --out           默认 ${OUT_DEFAULT}`,
+          "  --only          只跑一条路由（调试用）",
+          "  --shenlun       仅跑全部 6 条 /shenlun* 路由",
+          "  --seed-shenlun  向隔离 KG_LEARNING_DB_PATH 预置申论草稿/错因/星标/自建素材/SRS 有数据态",
           "",
-          "规则：390×844、pointer: coarse；独立控件 ≥44×44；",
-          ".tap-inline 用真实 padding box + 44×44 中心命中测试。",
+          "规则：390×844、pointer: coarse；独立控件 ≥44×44；零横向溢出；/shenlun/arsenal 首屏控件 < 100。",
         ].join("\n"),
       );
       process.exit(0);
@@ -139,7 +290,7 @@ function parseArgs(argv: string[]): Args {
     throw new Error(`--base 不是合法 URL：${base}`);
   }
 
-  return { base, out, only };
+  return { base, out, only, shenlunOnly, seedShenlun };
 }
 
 const sleep = (ms: number): Promise<void> =>
@@ -415,9 +566,14 @@ const AUDIT_SCRIPT = `(() => {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
+  if (args.seedShenlun) {
+    seedShenlunSandboxDb();
+  }
   const routes = args.only
     ? ROUTES.filter((route) => route.slug === args.only)
-    : ROUTES;
+    : args.shenlunOnly
+      ? ROUTES.filter((route) => SHENLUN_SLUGS.has(route.slug))
+      : ROUTES;
   if (routes.length === 0) throw new Error(`--only=${args.only} 没有匹配到路由`);
   const chromeBin = resolveChromeBinary();
 
@@ -495,12 +651,20 @@ async function main(): Promise<void> {
       const page: PageAudit = { route: route.path, slug: route.slug, ...audit };
       pages.push(page);
 
-      const mark = audit.failures.length === 0 ? "✓" : "✗";
+      const hasOverflow = audit.scrollWidth > audit.innerWidth;
+      const arsenalOverBudget =
+        route.slug === "shenlun-arsenal" && audit.visibleControls >= 100;
+      const mark =
+        audit.failures.length === 0 && !hasOverflow && !arsenalOverBudget
+          ? "✓"
+          : "✗";
       console.log(
-        `${mark} 390 ${route.path.padEnd(18)} ` +
+        `${mark} 390 ${route.path.padEnd(28)} ` +
           `controls=${audit.visibleControls} ` +
           `fail=${audit.failures.length} ` +
-          `scroll=${audit.scrollWidth}/${audit.innerWidth}`,
+          `scroll=${audit.scrollWidth}/${audit.innerWidth}` +
+          (arsenalOverBudget ? " [控件超100!]" : "") +
+          (hasOverflow ? " [横向溢出!]" : ""),
       );
       for (const failure of audit.failures.slice(0, 8)) {
         console.log(
@@ -514,6 +678,13 @@ async function main(): Promise<void> {
     }
 
     const failures = pages.reduce((sum, page) => sum + page.failures.length, 0);
+    const overflowPages = pages.filter(
+      (page) => page.scrollWidth > page.innerWidth,
+    ).length;
+    const arsenalPage = pages.find((page) => page.slug === "shenlun-arsenal");
+    const arsenalControlBudgetPass = arsenalPage
+      ? arsenalPage.visibleControls < 100
+      : true;
     const summary = {
       pages: pages.length,
       visibleControls: pages.reduce(
@@ -521,7 +692,11 @@ async function main(): Promise<void> {
         0,
       ),
       failures,
+      overflowPages,
+      arsenalVisibleControls: arsenalPage?.visibleControls ?? null,
+      arsenalControlBudgetPass,
       pointerCoarse: pages.every((page) => page.pointerCoarse),
+      seededShenlun: args.seedShenlun,
       routes: routes.map((route) => route.path),
       viewport: VIEWPORT,
     };
@@ -537,7 +712,9 @@ async function main(): Promise<void> {
     console.log("");
     console.log(`summary: ${JSON.stringify(summary)}`);
     console.log(`json: ${path.relative(PROJECT_ROOT, outFile)}`);
-    if (failures > 0) process.exitCode = 1;
+    if (failures > 0 || overflowPages > 0 || !arsenalControlBudgetPass) {
+      process.exitCode = 1;
+    }
 
     await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(
       () => undefined,

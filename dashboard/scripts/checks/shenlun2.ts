@@ -29,10 +29,16 @@ import {
 } from "../../packages/tutorial/src/shenlun-method-model-io.ts";
 import { auditShenlunMethodModel } from "../../packages/tutorial/src/shenlun-method-model-audit.ts";
 import {
-  SHENLUN_METHOD_LESSONS,
-  SHENLUN_METHOD_PARTS,
-  getMicroPracticeBlocks,
-} from "../../packages/tutorial/src/shenlun-method/index.ts";
+  SHENLUN_CHEATSHEET_TABS,
+  SHENLUN_DRAFT_DIFF_BLOCKS,
+  SHENLUN_LESSONS,
+  SHENLUN_REFERENCE_BLOCKS,
+  SHENLUN_TRACKS,
+} from "../../packages/tutorial/src/shenlun-curriculum/index.ts";
+import {
+  evaluateGuidedBlindGate,
+  evaluateGuidedPassGate,
+} from "../../apps/web/src/lib/shenlun-guided-pass.ts";
 import {
   SHENLUN_EXPRESSION_THEMES,
   SHENLUN_PHRASE_CONVERSIONS,
@@ -118,29 +124,79 @@ function checkSL202(): CheckResult {
 }
 
 function checkSL203(): CheckResult {
-  const retiredDir = rel("content/shenlun-fangfa");
-  if (fs.existsSync(retiredDir)) {
-    return fail("SL2-03", "旧版 content/shenlun-fangfa 仍残留，应清理", retiredDir);
+  const retiredDirs = [
+    rel("content/shenlun-fangfa"),
+    rel("packages/tutorial/src/shenlun-method"),
+  ];
+  const lingering = retiredDirs.filter((d) => fs.existsSync(d));
+  if (lingering.length > 0) {
+    return fail("SL2-03", "旧版申论方法目录仍残留，应彻底清理", lingering.join(", "));
   }
-  const hasShortReview = SHENLUN_METHOD_LESSONS.some((l) =>
-    l.title.includes("短评"),
-  );
-  const hasGuangdongQ2 = SHENLUN_METHOD_LESSONS.some(
-    (l) => l.title.includes("对策") || l.title.includes("一步"),
-  );
+  if (SHENLUN_TRACKS.length !== 6 || SHENLUN_LESSONS.length !== 15) {
+    return fail(
+      "SL2-03",
+      "现役申论课程结构不符合 6 篇 15 讲基线",
+      `tracks=${SHENLUN_TRACKS.length}; lessons=${SHENLUN_LESSONS.length}`,
+    );
+  }
+  const slugs = new Set<string>();
+  const globalUsedKeys = new Map<string, string>();
+  const overlaps: string[] = [];
+  const recollections: string[] = [];
+  const diffMismatches: string[] = [];
+
+  for (let i = 0; i < SHENLUN_LESSONS.length; i += 1) {
+    const lesson = SHENLUN_LESSONS[i]!;
+    if (lesson.order !== i + 1 || lesson.code !== String(i + 1).padStart(2, "0")) {
+      return fail("SL2-03", "现役 15 讲序号不连续", `${lesson.slug}:${lesson.order}/${lesson.code}`);
+    }
+    if (slugs.has(lesson.slug)) {
+      return fail("SL2-03", "现役 15 讲存在重复 slug", lesson.slug);
+    }
+    slugs.add(lesson.slug);
+
+    const recordKey = (key: string, slot: string) => {
+      if (key.startsWith("jiangsu-a-2026/")) {
+        recollections.push(`${lesson.slug}:${slot}=${key}`);
+      }
+      const prev = globalUsedKeys.get(key);
+      if (prev) overlaps.push(`${key}(${prev} vs ${lesson.slug}:${slot})`);
+      else globalUsedKeys.set(key, `${lesson.slug}:${slot}`);
+    };
+
+    for (const we of lesson.workedExamples) {
+      recordKey(we.questionKey, "worked");
+      if (we.embeddedDiff && we.embeddedDiff.questionKey !== we.questionKey) {
+        diffMismatches.push(`${lesson.slug}:${we.questionKey}!=${we.embeddedDiff.questionKey}`);
+      }
+    }
+    recordKey(lesson.guidedExample.questionKey, "guided");
+    for (const pk of lesson.practiceKeys) {
+      recordKey(pk, "practice");
+    }
+  }
+
+  if (overlaps.length > 0 || recollections.length > 0 || diffMismatches.length > 0) {
+    return fail(
+      "SL2-03",
+      "现役 6 篇 15 讲零重叠/防回忆卷/防串题不变量被破坏",
+      `overlaps=${overlaps.join(",")}; recollections=${recollections.join(",")}; diffs=${diffMismatches.join(",")}`,
+    );
+  }
   if (
-    SHENLUN_METHOD_PARTS.length !== 4 ||
-    SHENLUN_METHOD_LESSONS.length !== 15 ||
-    !hasShortReview ||
-    !hasGuangdongQ2
+    SHENLUN_CHEATSHEET_TABS.length !== 5 ||
+    SHENLUN_REFERENCE_BLOCKS.length !== 15 ||
+    SHENLUN_DRAFT_DIFF_BLOCKS.length !== 3
   ) {
     return fail(
       "SL2-03",
-      "申论方法手册 2.0 结构不符合 4 篇 15 节基线",
-      `parts=${SHENLUN_METHOD_PARTS.length}; lessons=${SHENLUN_METHOD_LESSONS.length}; hasShortReview=${hasShortReview}`,
+      "迁入 shenlun-curriculum 的速查/参考积木基线异常",
+      `tabs=${SHENLUN_CHEATSHEET_TABS.length}; refs=${SHENLUN_REFERENCE_BLOCKS.length}; diffs=${SHENLUN_DRAFT_DIFF_BLOCKS.length}`,
     );
   }
-  return pass("申论方法手册 2.0 稳定（4 篇 15 节 · 含浙江短评与江浙粤专题 · 旧版已退场）");
+  return pass(
+    `现役 6 篇 15 讲零重叠稳定（${globalUsedKeys.size} 道唯一真题 · 5 栏速查 · 15+3 复用积木 · 旧版 shenlun-method 已退场）`,
+  );
 }
 
 function checkSL204(): CheckResult {
@@ -695,23 +751,96 @@ function checkSL219(): CheckResult {
     );
   }
 
-  const part2 = SHENLUN_METHOD_LESSONS.filter((l) => l.partId === "questions");
-  const gongwenLesson = part2.find((l) => l.slug === "07-gongwen-blueprint");
-  const matrix = gongwenLesson?.blocks.find((b) => b.type === "gongwen-matrix");
-  const genreCount = matrix && "genres" in matrix ? matrix.genres.length : 0;
-  const totalMicro = SHENLUN_METHOD_LESSONS.reduce(
-    (sum, lesson) => sum + getMicroPracticeBlocks(lesson).length,
-    0,
-  );
-  if (part2.some((l) => l.blocks.length < 4) || genreCount < 8 || totalMicro < 18) {
+  const essayKeySet = new Set(SHENLUN_ESSAY_DRILLS.map((d) => d.questionKey));
+  const missingLessonModels: string[] = [];
+  for (const lesson of SHENLUN_LESSONS) {
+    for (const we of lesson.workedExamples) {
+      const okModel =
+        we.kind === "small"
+          ? modelKeySet.has(we.questionKey)
+          : essayKeySet.has(we.questionKey);
+      if (!okModel) missingLessonModels.push(`${lesson.slug}:worked:${we.questionKey}`);
+    }
+    const ge = lesson.guidedExample;
+    const okGuided =
+      ge.kind === "small"
+        ? modelKeySet.has(ge.questionKey)
+        : essayKeySet.has(ge.questionKey);
+    if (!okGuided) missingLessonModels.push(`${lesson.slug}:guided:${ge.questionKey}`);
+  }
+  if (missingLessonModels.length > 0) {
     return fail(
       "SL2-19",
-      "方法手册第 2 篇小题实战扩充未达标",
-      `genres=${genreCount}, totalMicro=${totalMicro}`,
+      "现役 15 讲示范或带练题缺失对应方法/拆题模型",
+      missingLessonModels.join(", "),
+    );
+  }
+
+  // 校验过关门禁不变量：大作文 0 关键词禁过关、小题循环水字禁解锁、当日放弃盲测禁标 mastered
+  const offTopicEssayGate = evaluateGuidedPassGate({
+    kind: "essay",
+    inputMedium: "keyboard",
+    draftText:
+      "今天天气晴朗，我在小区楼下整理旧书与分类投放厨余垃圾，建议社区加强绿化保洁和垃圾桶日常清运工作，让居民生活环境更加整洁有序，大家共同维护美丽家园。",
+    effectiveSubmittedChars: 160,
+    minPassChars: 120,
+    isSmallOverRedLine: false,
+    checkedCount: 5,
+    totalCheckItems: 5,
+    essayKeywords: ["生产性服务业", "新质生产力"],
+  });
+  const spamSmallGate = evaluateGuidedPassGate({
+    kind: "small",
+    inputMedium: "keyboard",
+    draftText: "加强基层治理提升服务效率。".repeat(12),
+    effectiveSubmittedChars: 144,
+    minPassChars: 80,
+    isSmallOverRedLine: false,
+    checkedCount: 4,
+    totalCheckItems: 4,
+    points: [{ label: "完善科技金融支持体系", anchorQuotes: ["信贷投放"] }],
+  });
+  const spamBlind = evaluateGuidedBlindGate({
+    passGate: spamSmallGate,
+    blindAbandonedDate: null,
+    practicedBankCount: 0,
+    todayDateKey: "2026-12-29",
+  });
+  const abandonedToday = evaluateGuidedBlindGate({
+    passGate: { notRepetitiveSpam: true, meetsPointCoverage: true, repetitionRatio: 0 },
+    blindAbandonedDate: "2026-12-29",
+    practicedBankCount: 0,
+    todayDateKey: "2026-12-29",
+  });
+  const unlockedByPractice = evaluateGuidedBlindGate({
+    passGate: { notRepetitiveSpam: true, meetsPointCoverage: true, repetitionRatio: 0 },
+    blindAbandonedDate: "2026-12-29",
+    practicedBankCount: 1,
+    todayDateKey: "2026-12-29",
+  });
+  if (
+    offTopicEssayGate.meetsPointCoverage ||
+    offTopicEssayGate.canPass ||
+    spamSmallGate.notRepetitiveSpam ||
+    spamSmallGate.canPass ||
+    spamBlind.canUnlockReference ||
+    abandonedToday.canMarkMastered ||
+    !unlockedByPractice.canMarkMastered
+  ) {
+    return fail(
+      "SL2-19",
+      "带练过关/防剧透门禁不变量失效",
+      JSON.stringify({
+        offTopicEssayGate: { cov: offTopicEssayGate.meetsPointCoverage, pass: offTopicEssayGate.canPass },
+        spamSmallGate: { noSpam: spamSmallGate.notRepetitiveSpam, pass: spamSmallGate.canPass },
+        spamUnlock: spamBlind.canUnlockReference,
+        abandonedToday: abandonedToday.canMarkMastered,
+        unlockedByPractice: unlockedByPractice.canMarkMastered,
+      }),
     );
   }
   return pass(
-    `全部 44 道小题方法模型 100% 覆盖（hard=0, soft=0），第 2 篇公文图谱 ${genreCount} 文种、微判别共 ${totalMicro} 题`,
+    "44/44 小题模型零审计问题 + 15 讲示范/带练全覆盖 + 跑题/水字/盲测过关门禁全绿",
   );
 }
 
@@ -832,7 +961,7 @@ export const shenlun2Group: CheckGroup = {
   checks: [
     { id: "SL2-01", name: "61 题与 16 完整卷基线", run: async () => checkSL201() },
     { id: "SL2-02", name: "浙江 5 篇与广东 6 篇大作文结构点评", run: async () => checkSL202() },
-    { id: "SL2-03", name: "方法手册清洗与江浙专题", run: async () => checkSL203() },
+    { id: "SL2-03", name: "现役 6 篇 15 讲零重叠与旧版 shenlun-method 清理", run: async () => checkSL203() },
     { id: "SL2-04", name: "20 份方法透视模型", run: async () => checkSL204() },
     { id: "SL2-05", name: "规范词转化库覆盖", run: async () => checkSL205() },
     { id: "SL2-06", name: "learning.db v2 读写与错因档案", run: async () => checkSL206() },
@@ -848,7 +977,7 @@ export const shenlun2Group: CheckGroup = {
     { id: "SL2-16", name: "小题确定性实时体检与 60+ 规范词库", run: async () => checkSL216() },
     { id: "SL2-17", name: "learning.db v5 小题工作流与微练持久化", run: async () => checkSL217() },
     { id: "SL2-18", name: "申论 5.0 四格主航道、15 讲范例剧场与公文格纸图鉴", run: async () => checkSL218() },
-    { id: "SL2-19", name: "44 道小题方法模型全覆盖与方法手册扩充", run: async () => checkSL219() },
+    { id: "SL2-19", name: "44 道小题模型覆盖、15 讲模型映射与过关门禁", run: async () => checkSL219() },
     { id: "SL2-20", name: "Schema v9 AI 批改解析与一键批量回填闭环", run: async () => checkSL220() },
   ],
 };

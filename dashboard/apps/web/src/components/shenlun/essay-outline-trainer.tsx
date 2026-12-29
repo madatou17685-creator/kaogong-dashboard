@@ -55,16 +55,17 @@ function formatTimerClock(sec: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-async function persistOutlines(
-  outlines: Record<string, SavedEssayOutlineDraft>,
+async function persistSingleOutline(
+  drillId: string,
+  outline: SavedEssayOutlineDraft,
 ): Promise<void> {
   await fetch("/api/shenlun", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      action: "setPref",
-      key: "drills_essay_outlines",
-      value: outlines,
+      action: "upsertEssayOutline",
+      drillId,
+      outline,
     }),
   });
 }
@@ -267,7 +268,7 @@ export function EssayOutlineTrainer({
     setOutlineDrafts(next);
     setSavedNotice(true);
     try {
-      await persistOutlines(next);
+      await persistSingleOutline(activeEssay.drillId, draft);
     } catch {
       // ignore offline error
     }

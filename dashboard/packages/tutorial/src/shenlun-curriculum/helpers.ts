@@ -1,31 +1,28 @@
-import { SHENLUN_METHOD_LESSONS } from "../shenlun-method/index.ts";
-import type { ShenlunMethodBlock } from "../shenlun-method/types.ts";
+import {
+  SHENLUN_DRAFT_DIFF_BLOCKS,
+  SHENLUN_REFERENCE_BLOCKS,
+} from "./reference-blocks.ts";
 import type {
+  MethodDraftDiffBlock,
   ShenlunEmbeddedDiffBlock,
   ShenlunReferenceBlock,
 } from "./types.ts";
 
-const METHOD_BLOCK_MAP = new Map<string, ShenlunMethodBlock>();
-for (const lesson of SHENLUN_METHOD_LESSONS) {
-  for (const block of lesson.blocks) {
-    METHOD_BLOCK_MAP.set(block.id, block);
-  }
-}
+const REFERENCE_BLOCK_MAP = new Map<string, ShenlunReferenceBlock>(
+  SHENLUN_REFERENCE_BLOCKS.map((block) => [block.id, block]),
+);
 
-/** 仅抽取速查规格表 / 对照表 / 范文透视积木（彻底屏蔽 prose 长文说教与 micro-practice 选择题） */
+const DRAFT_DIFF_BLOCK_MAP = new Map<string, MethodDraftDiffBlock>(
+  SHENLUN_DRAFT_DIFF_BLOCKS.map((block) => [block.id, block]),
+);
+
+/** 仅抽取速查规格表 / 对照表 / 范文透视积木（彻底屏蔽长文说教与选择题） */
 export function pickReferenceBlock(
   blockId: string,
   overrideTitle?: string,
 ): ShenlunReferenceBlock {
-  const found = METHOD_BLOCK_MAP.get(blockId);
-  if (
-    !found ||
-    found.type === "micro-practice" ||
-    found.type === "prose" ||
-    found.type === "material-anatomy" ||
-    found.type === "draft-diff" ||
-    found.type === "gongwen-matrix"
-  ) {
+  const found = REFERENCE_BLOCK_MAP.get(blockId);
+  if (!found) {
     throw new Error(`Invalid Shenlun reference block: ${blockId}`);
   }
   return overrideTitle
@@ -39,8 +36,8 @@ export function pickMethodDiffBlock(
   questionKey: string,
   overrideTitle?: string,
 ): ShenlunEmbeddedDiffBlock {
-  const found = METHOD_BLOCK_MAP.get(blockId);
-  if (!found || found.type !== "draft-diff") {
+  const found = DRAFT_DIFF_BLOCK_MAP.get(blockId);
+  if (!found) {
     throw new Error(`Missing Shenlun draft-diff block: ${blockId}`);
   }
   return {

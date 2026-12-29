@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { buildUnifiedQuestionFromGuidedData } from "./shenlun-guided-projection.ts";
+import { buildShenlunAiGradingPrompt } from "./shenlun2-prompt.ts";
+import { parseShenlunAiFeedback } from "./shenlun2-ai-parser.ts";
 import {
   computeText4GramRepetitionRatio,
   decodeGuidedDraftPayload,
@@ -268,4 +271,109 @@ test("P1-3 (Scheme A): evaluateGuidedBlindGate locks reference on off-topic/spam
     checkedPoints: [],
     blindAbandonedDate: null,
   });
+});
+
+test("Batch 3: buildUnifiedQuestionFromGuidedData 零双份 RSC 也能生成合法 AI 精批 Prompt 并解析反馈", () => {
+  const smallProjection = buildUnifiedQuestionFromGuidedData({
+    kind: "small",
+    questionKey: "zhejiang-a-2025/q1",
+    paperId: "zhejiang-a-2025",
+    paperTitle: "2025年浙江省考申论（A卷）",
+    questionId: "q1",
+    year: 2025,
+    province: "zhejiang-a",
+    provinceDisplay: "浙江 A",
+    questionType: "归纳概括",
+    isShortReview: false,
+    maxScore: 20,
+    title: "概括产业创新做法",
+    prompt: "根据给定资料1，概括做法。",
+    requirements: ["不超过250字"],
+    wordLimit: { min: null, max: 250, label: "不超过250字" },
+    materials: [
+      {
+        materialId: "m1",
+        label: "给定资料1",
+        title: null,
+        paragraphs: [{ paragraphId: "m1-p1", text: "推动产学研深度融合。" }],
+      },
+    ],
+    points: [
+      {
+        pointId: "p1",
+        label: "深化产学研融合",
+        materialEvidence: [{ paragraphId: "m1-p1", quote: "推动产学研深度融合。" }],
+      },
+    ],
+    references: [
+      {
+        referenceId: "r1",
+        label: "参考示范",
+        organization: "参考机构",
+        answerText: "一、深化产学研融合。",
+      },
+    ],
+    model: {
+      schemaVersion: 1,
+      methodVersion: "2026-11-19.1",
+      questionKey: "zhejiang-a-2025/q1",
+      questionType: "归纳概括",
+      audit: {
+        chunks: [],
+        expected: {
+          questionType: "归纳概括",
+          scopeMaterialIds: ["m1"],
+          object: "做法",
+          answerForm: "bullets",
+          pointCountRange: [4, 5],
+          sentenceRange: [4, 5],
+        },
+        traps: [],
+      },
+      candidates: [],
+      buckets: [],
+      shapes: [],
+      referenceAnchors: [],
+      checks: {
+        summarySentence: "forbidden",
+        leadingWordChars: [4, 8],
+        maxSentenceChars: 45,
+        formRequirement: "分条",
+        waterWords: [],
+      },
+      commonTraps: [],
+      nextQuestions: [],
+    },
+  });
+
+  const prompt = buildShenlunAiGradingPrompt({
+    question: smallProjection,
+    answerText: "一、深化产学研融合。",
+    inputMedium: "keyboard",
+    charCount: 10,
+    gridCells: 10,
+    style: "standard",
+  });
+  assert.ok(prompt.includes("2025年浙江省考申论（A卷）"));
+  assert.ok(prompt.includes("推动产学研深度融合"));
+  assert.ok(prompt.includes("[p1] 深化产学研融合"));
+
+  const parsed = parseShenlunAiFeedback({
+    rawText: [
+      "评阅完成。",
+      "```shenlun-grading-json",
+      JSON.stringify({
+        estimatedScore: 17,
+        tier: "优秀",
+        summary: "核心命中。",
+        topActions: ["补全其余要点"],
+        items: [{ itemId: "p1", status: "covered", errorCauses: [], note: "精准" }],
+      }),
+      "```",
+    ].join("\n"),
+    question: smallProjection,
+  });
+  assert.equal(parsed.hasStructured, true);
+  assert.equal(parsed.estimatedScore, 17);
+  assert.equal(parsed.items[0]?.status, "covered");
 });

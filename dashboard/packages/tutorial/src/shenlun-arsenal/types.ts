@@ -108,3 +108,22 @@ export const ARSENAL_CATEGORIES: readonly ArsenalCategoryMeta[] = [
     master: "治理机理",
   },
 ];
+
+/**
+ * 高 ROI SRS 准入判定（纯函数，零静态卡片数据依赖，供客户端安全引入）：
+ * 仅允许「个人真题漏点 / 星标材料好句 / 个人自建 / 规范词转化 / 段落压字 / 鲜活案例 / 用户手动星标」进入 SRS。
+ */
+export function isShenlunArsenalCardSrsEligible(
+  card: Pick<ShenlunArsenalCard, "id" | "srsEligible">,
+  starredSet?: ReadonlySet<string>,
+): boolean {
+  if (card.srsEligible === true) return true;
+  if (
+    card.id.startsWith("personal-") ||
+    card.id.startsWith("mistake-") ||
+    card.id.startsWith("anno-")
+  ) {
+    return true;
+  }
+  return starredSet ? starredSet.has(card.id) : false;
+}

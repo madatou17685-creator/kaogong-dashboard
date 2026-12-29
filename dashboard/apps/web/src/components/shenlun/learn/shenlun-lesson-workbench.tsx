@@ -22,8 +22,8 @@ import {
 import type { LessonStatus, ShenlunQuestionStage } from "@kg/db";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import type { ShenlunArsenalCard } from "@kg/tutorial/shenlun-arsenal";
-import type { ShenlunCheatsheetTab } from "@kg/tutorial/shenlun-method";
 import type {
+  ShenlunCheatsheetTab,
   ShenlunLesson,
   ShenlunTrack,
 } from "@kg/tutorial/shenlun-curriculum";
@@ -42,10 +42,7 @@ import type {
   WorkedExampleLoadedItem,
 } from "@/components/shenlun/learn/shenlun-guided-types";
 import { ShenlunTeachRenderer } from "@/components/shenlun/learn/shenlun-teach-renderer";
-import {
-  shenlunPaperProvinceDisplay,
-  type ShenlunUnifiedQuestionProjection,
-} from "@/lib/shenlun2-types";
+import { shenlunPaperProvinceDisplay } from "@/lib/shenlun2-types";
 import { cn } from "@/lib/cn";
 import "@/components/shenlun/learn/shenlun-learn.css";
 
@@ -136,7 +133,6 @@ export function ShenlunLessonWorkbench({
   defaultWorkedExampleIndex,
   initialOutlineDrafts = {},
   guidedData,
-  guidedUnifiedQuestion = null,
   initialGuidedDraft,
   initialGuidedCompleted,
   practiceQuestions,
@@ -158,7 +154,6 @@ export function ShenlunLessonWorkbench({
   defaultWorkedExampleIndex: number;
   initialOutlineDrafts?: Readonly<Record<string, SavedEssayOutlineDraft>>;
   guidedData: GuidedExampleData | null;
-  guidedUnifiedQuestion?: ShenlunUnifiedQuestionProjection | null;
   initialGuidedDraft: string;
   initialGuidedCompleted: boolean;
   practiceQuestions: readonly ShenlunBankManifest["questions"][number][];
@@ -617,7 +612,6 @@ export function ShenlunLessonWorkbench({
               lessonSlug={lesson.slug}
               config={lesson.guidedExample}
               data={guidedData}
-              unifiedQuestion={guidedUnifiedQuestion}
               initialDraft={initialGuidedDraft}
               initialCompleted={guidedDone}
               practicedBankCount={practicedBankCount}

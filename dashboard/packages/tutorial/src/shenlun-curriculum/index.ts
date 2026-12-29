@@ -1,4 +1,3 @@
-import type { ShenlunMethodErrorCause } from "../shenlun-method/types.ts";
 import { P1_FOUNDATION_LESSONS } from "./tracks/p1-foundation.ts";
 import { P2_SUMMARY_LESSONS } from "./tracks/p2-summary.ts";
 import { P3_COUNTERMEASURE_LESSONS } from "./tracks/p3-countermeasure.ts";
@@ -8,11 +7,20 @@ import { P6_ESSAY_LESSONS } from "./tracks/p6-essay.ts";
 import type {
   ShenlunExamBlueprint,
   ShenlunLesson,
+  ShenlunMethodErrorCause,
   ShenlunTrack,
   ShenlunTrackId,
 } from "./types.ts";
 
 export * from "./types.ts";
+export {
+  SHENLUN_CHEATSHEET_TABS,
+  getCheatsheetTabForQuestionType,
+} from "./cheatsheet.ts";
+export {
+  SHENLUN_DRAFT_DIFF_BLOCKS,
+  SHENLUN_REFERENCE_BLOCKS,
+} from "./reference-blocks.ts";
 export { pickMethodDiffBlock, pickReferenceBlock } from "./helpers.ts";
 
 /** 与 learning.db 既有申论方法课程命名空间保持一致，零迁移无损继承历史进度 */

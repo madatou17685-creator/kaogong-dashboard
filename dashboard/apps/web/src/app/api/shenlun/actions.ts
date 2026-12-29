@@ -18,7 +18,10 @@ import {
   submitShenlunAttempt,
   upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
+  upsertShenlunArsenalSrsCard,
   upsertShenlunEssayAsset,
+  upsertShenlunEssayOutline,
+  upsertShenlunExamPause,
   upsertShenlunReview,
   type ShenlunAiFeedbackStyle,
   type ShenlunAnnotationTag,
@@ -81,6 +84,13 @@ export function handleShenlunAction(
     if (!questionKey || !paperId) {
       return badRequest("缺少 questionKey");
     }
+    if (
+      body.scaffoldJson !== undefined &&
+      body.scaffoldJson !== null &&
+      !isValidJsonString(body.scaffoldJson)
+    ) {
+      return badRequest("scaffoldJson 必须为合法 JSON");
+    }
     const draft = withLearningWriter((db) =>
       saveShenlunDraft(db, {
         questionKey,
@@ -116,6 +126,13 @@ export function handleShenlunAction(
       typeof body.answerText === "string" ? body.answerText : "";
     if (inputMedium === "keyboard" && answerText.trim().length === 0) {
       return badRequest("键盘作答模式提交内容不能为空");
+    }
+    if (
+      body.scaffoldJson !== undefined &&
+      body.scaffoldJson !== null &&
+      !isValidJsonString(body.scaffoldJson)
+    ) {
+      return badRequest("scaffoldJson 必须为合法 JSON");
     }
     const attempt = withLearningWriter((db) =>
       submitShenlunAttempt(db, {
@@ -343,6 +360,36 @@ export function handleShenlunAction(
     if (!VALID_ANNOTATION_TAGS.has(rawTag)) {
       return badRequest(`不支持的批注标签: ${rawTag}`);
     }
+    if (
+      body.startOffset !== undefined &&
+      body.startOffset !== null &&
+      (typeof body.startOffset !== "number" || !Number.isFinite(body.startOffset))
+    ) {
+      return badRequest("批注起止偏移必须满足 0 <= startOffset <= endOffset");
+    }
+    if (
+      body.endOffset !== undefined &&
+      body.endOffset !== null &&
+      (typeof body.endOffset !== "number" || !Number.isFinite(body.endOffset))
+    ) {
+      return badRequest("批注起止偏移必须满足 0 <= startOffset <= endOffset");
+    }
+    const startOffset =
+      body.startOffset === undefined || body.startOffset === null
+        ? 0
+        : Math.round(body.startOffset);
+    const endOffset =
+      body.endOffset === undefined || body.endOffset === null
+        ? startOffset + quote.length
+        : Math.round(body.endOffset);
+    if (
+      !Number.isFinite(startOffset) ||
+      !Number.isFinite(endOffset) ||
+      startOffset < 0 ||
+      endOffset < startOffset
+    ) {
+      return badRequest("批注起止偏移必须满足 0 <= startOffset <= endOffset");
+    }
     const annotation = withLearningWriter((db) =>
       upsertShenlunAnnotation(db, {
         id: str(body.id) ?? undefined,
@@ -350,8 +397,8 @@ export function handleShenlunAction(
         paperId,
         materialId,
         paragraphId,
-        startOffset: num(body.startOffset),
-        endOffset: num(body.endOffset, quote.length),
+        startOffset,
+        endOffset,
         quote,
         tag: rawTag as ShenlunAnnotationTag,
         refinedPhrase:
@@ -378,13 +425,25 @@ export function handleShenlunAction(
     if (!paperId) {
       return badRequest("缺少 paperId");
     }
+    let durationLimitSec = 9000;
+    if (body.durationLimitSec !== undefined && body.durationLimitSec !== null) {
+      if (
+        typeof body.durationLimitSec !== "number" ||
+        !Number.isFinite(body.durationLimitSec) ||
+        body.durationLimitSec < 600 ||
+        body.durationLimitSec > 18000
+      ) {
+        return badRequest("durationLimitSec 必须在 600–18000 秒范围内");
+      }
+      durationLimitSec = Math.round(body.durationLimitSec);
+    }
     const province = str(body.province) ?? inferShenlunProvince(paperId);
     const session = withLearningWriter((db) =>
       startShenlunPaperSession(db, {
         paperId,
         province,
         examMode: body.examMode !== false,
-        durationLimitSec: num(body.durationLimitSec, 9000),
+        durationLimitSec,
       }),
     );
     return Response.json({ ok: true, session }, { headers: NO_STORE });
@@ -427,6 +486,114 @@ export function handleShenlunAction(
     }
     withLearningWriter((db) => setShenlunPref(db, key, checked.value));
     return Response.json({ ok: true }, { headers: NO_STORE });
+  }
+
+  if (action === "upsertArsenalSrsCard") {
+    const cardId = str(body.cardId);
+    if (!cardId || cardId.length > 160 || !isRecord(body.entry)) {
+      return badRequest("缺少或非法的 cardId / entry");
+    }
+    const e = body.entry;
+    const isNonNegFinite = (v: unknown): v is number =>
+      typeof v === "number" && Number.isFinite(v) && v >= 0;
+    const isNonNegInt = (v: unknown): v is number =>
+      typeof v === "number" && Number.isInteger(v) && v >= 0;
+    if (
+      !isNonNegFinite(e.due) ||
+      !isNonNegFinite(e.lastReviewedAt) ||
+      !isNonNegInt(e.level) ||
+      !isNonNegInt(e.reps) ||
+      !isNonNegInt(e.lapses)
+    ) {
+      return badRequest("SRS entry 数值字段不合法");
+    }
+    if (e.fsrs !== undefined && e.fsrs !== null && !isRecord(e.fsrs)) {
+      return badRequest("SRS entry.fsrs 必须为对象");
+    }
+    if (body.mastered !== undefined && typeof body.mastered !== "boolean") {
+      return badRequest("mastered 必须为布尔值");
+    }
+    const saved = withLearningWriter((db) =>
+      upsertShenlunArsenalSrsCard(db, {
+        cardId,
+        entry: e,
+        mastered:
+          typeof body.mastered === "boolean" ? body.mastered : undefined,
+      }),
+    );
+    return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
+  }
+
+  if (action === "upsertEssayOutline") {
+    const drillId = str(body.drillId);
+    if (!drillId || drillId.length > 120 || !isRecord(body.outline)) {
+      return badRequest("缺少或非法的 drillId / outline");
+    }
+    const o = body.outline;
+    if (
+      typeof o.title !== "string" ||
+      typeof o.thesis !== "string" ||
+      typeof o.pickedTheme !== "string" ||
+      !Array.isArray(o.pts) ||
+      o.pts.length !== 3 ||
+      !o.pts.every((p) => typeof p === "string") ||
+      typeof o.updatedAt !== "number" ||
+      !Number.isFinite(o.updatedAt) ||
+      o.updatedAt < 0
+    ) {
+      return badRequest("outline 字段格式不合法");
+    }
+    if (o.pickedGenre !== undefined && typeof o.pickedGenre !== "string") {
+      return badRequest("outline.pickedGenre 必须为字符串");
+    }
+    if (
+      o.elapsedSec !== undefined &&
+      (typeof o.elapsedSec !== "number" ||
+        !Number.isFinite(o.elapsedSec) ||
+        o.elapsedSec < 0)
+    ) {
+      return badRequest("outline.elapsedSec 必须为非负有限数值");
+    }
+    const saved = withLearningWriter((db) =>
+      upsertShenlunEssayOutline(db, {
+        drillId,
+        outline: o,
+      }),
+    );
+    return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
+  }
+
+  if (action === "upsertExamPause") {
+    const sessionId = str(body.sessionId);
+    if (!sessionId || sessionId.length > 120 || !isRecord(body.pauseState)) {
+      return badRequest("缺少或非法的 sessionId / pauseState");
+    }
+    const { pauseCount, pausedTotalSec, pausedAt } = body.pauseState;
+    if (
+      typeof pauseCount !== "number" ||
+      !Number.isInteger(pauseCount) ||
+      pauseCount < 0 ||
+      typeof pausedTotalSec !== "number" ||
+      !Number.isFinite(pausedTotalSec) ||
+      pausedTotalSec < 0 ||
+      (pausedAt !== null &&
+        (typeof pausedAt !== "number" ||
+          !Number.isFinite(pausedAt) ||
+          pausedAt <= 0))
+    ) {
+      return badRequest("pauseState 字段格式不合法");
+    }
+    const saved = withLearningWriter((db) =>
+      upsertShenlunExamPause(db, {
+        sessionId,
+        pauseState: {
+          pauseCount,
+          pausedTotalSec,
+          pausedAt,
+        },
+      }),
+    );
+    return Response.json({ ok: true, ...saved }, { headers: NO_STORE });
   }
 
   if (action === "saveEssayWork") {

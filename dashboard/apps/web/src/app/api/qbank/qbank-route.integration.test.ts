@@ -14,6 +14,7 @@ const TMP_DIR = path.join(
 );
 const LEARNING_DB = path.join(TMP_DIR, "learning.db");
 const SAVED_ENV = {
+  DB_PATH: process.env.DB_PATH,
   KG_LEARNING_DB_PATH: process.env.KG_LEARNING_DB_PATH,
   KG_ALLOWED_HOSTS: process.env.KG_ALLOWED_HOSTS,
 };
@@ -34,6 +35,7 @@ let assetRoute: typeof import("../../qbank/[bankKey]/assets/[...path]/route.ts")
 
 before(async () => {
   mkdirSync(TMP_DIR, { recursive: true });
+  process.env.DB_PATH = path.join(TMP_DIR, "nonexistent-fenbi.db");
   process.env.KG_LEARNING_DB_PATH = LEARNING_DB;
   process.env.KG_ALLOWED_HOSTS = "127.0.0.1:3198,localhost:3198";
   qbankRoute = await import("./route.ts");

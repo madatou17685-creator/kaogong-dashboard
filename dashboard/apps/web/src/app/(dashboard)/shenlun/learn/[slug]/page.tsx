@@ -9,12 +9,8 @@ import {
 } from "@kg/db";
 import { getShenlunArsenalCard } from "@kg/tutorial/shenlun-arsenal";
 import { SHENLUN_ESSAY_DRILLS } from "@kg/tutorial/shenlun-essay-drills";
-import { SHENLUN_CHEATSHEET_TABS } from "@kg/tutorial/shenlun-method";
 import {
-  readShenlunMethodModel,
-  readShenlunMethodModelManifest,
-} from "@kg/tutorial/shenlun-method-model-io";
-import {
+  SHENLUN_CHEATSHEET_TABS,
   SHENLUN_CURRICULUM_COURSE_KEY,
   SHENLUN_TRACKS,
   getAdjacentShenlunLessons,
@@ -26,6 +22,10 @@ import {
   resolveCurriculumLessonStatus,
   type ShenlunExamBlueprint,
 } from "@kg/tutorial/shenlun-curriculum";
+import {
+  readShenlunMethodModel,
+  readShenlunMethodModelManifest,
+} from "@kg/tutorial/shenlun-method-model-io";
 import {
   ShenlunLessonWorkbench,
   type ShenlunWorkbenchTab,
@@ -46,10 +46,7 @@ import {
   getShenlunBankQuestion,
 } from "@/lib/shenlun-bank";
 import { resolveActiveExamBlueprintId } from "@/lib/shenlun-province-pref";
-import {
-  loadShenlunManifest,
-  loadShenlunUnifiedQuestion,
-} from "@/lib/shenlun2-projection";
+import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 import {
   buildShenlunExpectedItemCounts,
   isShenlunShortReviewTitle,
@@ -75,6 +72,7 @@ export async function generateMetadata({
 async function loadExampleData(
   questionKey: string,
   kind: "small" | "essay",
+  paperTitleMap?: ReadonlyMap<string, string>,
 ): Promise<GuidedExampleData | null> {
   const [paperId, questionId] = questionKey.split("/");
   if (!paperId || !questionId) return null;
@@ -84,9 +82,15 @@ async function loadExampleData(
   if (!bankQ) return null;
 
   let rawMaterials = bankQ.materials;
-  if (rawMaterials.length === 0) {
+  let resolvedPaperTitle = paperTitleMap?.get(bankQ.paperId) ?? "";
+  if (rawMaterials.length === 0 || !resolvedPaperTitle) {
     const paperRes = await getShenlunBankPaper(paperId);
-    rawMaterials = paperRes.data?.materials ?? [];
+    if (rawMaterials.length === 0) {
+      rawMaterials = paperRes.data?.materials ?? [];
+    }
+    if (!resolvedPaperTitle) {
+      resolvedPaperTitle = paperRes.data?.title ?? bankQ.paperId;
+    }
   }
 
   const materials = rawMaterials.map((m) => ({
@@ -106,6 +110,7 @@ async function loadExampleData(
   const references = bankQ.question.references.map((r, idx) => ({
     referenceId: r.referenceId,
     label: refTabLabels[idx] ?? (r.organization || `参考示范 ${idx + 1}`),
+    organization: r.organization,
     answerText: r.answerText,
   }));
 
@@ -123,11 +128,14 @@ async function loadExampleData(
       kind: "small",
       questionKey: bankQ.questionKey,
       paperId: bankQ.paperId,
+      paperTitle: resolvedPaperTitle,
       questionId: bankQ.question.questionId,
       year: bankQ.year,
+      province: bankQ.province,
       provinceDisplay,
       questionType: bankQ.question.questionType,
       isShortReview: isShenlunShortReviewTitle(bankQ.question.title),
+      maxScore: bankQ.question.maxScore,
       title: bankQ.question.title,
       prompt: bankQ.question.prompt,
       requirements: bankQ.question.requirements,
@@ -153,15 +161,23 @@ async function loadExampleData(
     kind: "essay",
     questionKey: bankQ.questionKey,
     paperId: bankQ.paperId,
+    paperTitle: resolvedPaperTitle,
     questionId: bankQ.question.questionId,
     year: bankQ.year,
+    province: bankQ.province,
     provinceDisplay,
+    maxScore: bankQ.question.maxScore,
     title: bankQ.question.title,
     prompt: bankQ.question.prompt,
     requirements: bankQ.question.requirements,
     wordLimit: bankQ.question.wordLimit,
     materials,
     references,
+    essayCriteria: bankQ.question.rubric.essayCriteria.map((c) => ({
+      criterionId: c.criterionId,
+      label: c.label,
+      description: c.description,
+    })),
     drill,
   };
 }
@@ -207,31 +223,28 @@ export default async function ShenlunLearnLessonRoute({
     redirect(`/shenlun/learn/${lesson.slug}`);
   }
 
-  const [guidedPaperId, guidedQuestionId] =
-    lesson.guidedExample.questionKey.split("/");
+  const { manifest } = await loadShenlunManifest();
+  const paperTitleMap = new Map<string, string>(
+    (manifest?.papers ?? []).map((p) => [p.paperId, p.title]),
+  );
 
-  const [
-    { manifest },
-    modelManifestRes,
-    workedLoadedRaw,
-    guidedData,
-    guidedUnifiedRes,
-  ] = await Promise.all([
-    loadShenlunManifest(),
+  const [modelManifestRes, workedLoadedRaw, guidedData] = await Promise.all([
     Promise.resolve(readShenlunMethodModelManifest()),
     Promise.all(
       lesson.workedExamples.map(async (cfg) => {
-        const loaded = await loadExampleData(cfg.questionKey, cfg.kind);
+        const loaded = await loadExampleData(
+          cfg.questionKey,
+          cfg.kind,
+          paperTitleMap,
+        );
         return loaded ? { config: cfg, data: loaded } : null;
       }),
     ),
     loadExampleData(
       lesson.guidedExample.questionKey,
       lesson.guidedExample.kind,
+      paperTitleMap,
     ),
-    guidedPaperId && guidedQuestionId
-      ? loadShenlunUnifiedQuestion(guidedPaperId, guidedQuestionId)
-      : Promise.resolve({ data: null, error: null }),
   ]);
 
   const workedExamples: WorkedExampleLoadedItem[] = workedLoadedRaw.filter(
@@ -335,7 +348,6 @@ export default async function ShenlunLearnLessonRoute({
       defaultWorkedExampleIndex={defaultWorkedExampleIndex}
       initialOutlineDrafts={initialOutlineDrafts}
       guidedData={guidedData}
-      guidedUnifiedQuestion={guidedUnifiedRes.data}
       initialGuidedDraft={initialGuidedDraft}
       initialGuidedCompleted={initialGuidedCompleted}
       practiceQuestions={practiceQuestions}

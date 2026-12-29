@@ -6,7 +6,10 @@ import {
   listShenlunErrorArchive,
   loadActiveBlueprint,
 } from "@kg/db";
-import type { ArsenalCategory } from "@kg/tutorial/shenlun-arsenal";
+import {
+  SHENLUN_ARSENAL_CARDS,
+  type ArsenalCategory,
+} from "@kg/tutorial/shenlun-arsenal";
 import {
   ShenlunArsenalView,
   type PersonalSrsReviewItem,
@@ -197,6 +200,7 @@ export default async function ShenlunArsenalRoute({
 
   return (
     <ShenlunArsenalView
+      builtInCards={SHENLUN_ARSENAL_CARDS}
       initialStarredIds={readStringArray(overview.prefs.arsenal_stars)}
       initialMasteredIds={readStringArray(overview.prefs.arsenal_mastered)}
       initialSrsMap={initialSrsMap}

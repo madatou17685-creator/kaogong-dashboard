@@ -16,9 +16,13 @@ import { readShenlunMethodModelManifest } from "../shenlun-method-model-io.ts";
 import {
   CURRICULUM_ERROR_CAUSE_PRESCRIPTIONS,
   LEGACY_SHENLUN_SLUG_MAP,
+  SHENLUN_CHEATSHEET_TABS,
+  SHENLUN_DRAFT_DIFF_BLOCKS,
   SHENLUN_LESSONS,
+  SHENLUN_REFERENCE_BLOCKS,
   SHENLUN_TRACKS,
   getAdjacentShenlunLessons,
+  getCheatsheetTabForQuestionType,
   getLessonBlueprintPriority,
   getLessonsForTrack,
   getPrimaryLessonForQuestionType,
@@ -293,4 +297,33 @@ test("申论工坊 v5：5 档公文 25 格视觉图鉴全部通过 shenlun-layou
       assert.ok(sampleLayout.physicalCellCount > 0);
     }
   }
+});
+
+test("申论工坊 v5：已迁入的 5 栏速查与 15+3 复用积木零死块", () => {
+  assert.equal(SHENLUN_CHEATSHEET_TABS.length, 5);
+  assert.equal(SHENLUN_REFERENCE_BLOCKS.length, 15);
+  assert.equal(SHENLUN_DRAFT_DIFF_BLOCKS.length, 3);
+
+  const usedRefIds = new Set<string>();
+  const usedDiffIds = new Set<string>();
+  for (const lesson of SHENLUN_LESSONS) {
+    for (const block of lesson.referenceBlocks ?? []) {
+      usedRefIds.add(block.id);
+    }
+    for (const we of lesson.workedExamples) {
+      if (we.embeddedDiff) usedDiffIds.add(we.embeddedDiff.id);
+    }
+  }
+
+  for (const block of SHENLUN_REFERENCE_BLOCKS) {
+    assert.ok(usedRefIds.has(block.id), `存在未被 15 讲引用的参考死积木: ${block.id}`);
+  }
+  for (const diff of SHENLUN_DRAFT_DIFF_BLOCKS) {
+    assert.ok(usedDiffIds.has(diff.id), `存在未被 15 讲引用的 diff 死积木: ${diff.id}`);
+  }
+
+  assert.equal(getCheatsheetTabForQuestionType("公文写作", true), "gongwen-format");
+  assert.equal(getCheatsheetTabForQuestionType("归纳概括", false), "compress-expr");
+  assert.equal(getCheatsheetTabForQuestionType("综合写作", false), "essay-skeleton");
+  assert.equal(getCheatsheetTabForQuestionType("提出对策", false), "audit-reading");
 });

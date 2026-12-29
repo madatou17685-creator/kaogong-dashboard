@@ -1,3 +1,4 @@
+import type { ShenlunBankProvince } from "@kg/tutorial";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunMethodModel } from "@kg/tutorial/shenlun-method-model";
 import type { ShenlunWorkedExampleConfig } from "@kg/tutorial/shenlun-curriculum";
@@ -17,7 +18,14 @@ export interface GuidedMaterial {
 export interface GuidedReferenceAnswer {
   referenceId: string;
   label: string;
+  organization?: string;
   answerText: string;
+}
+
+export interface GuidedEssayCriterion {
+  criterionId: string;
+  label: string;
+  description: string;
 }
 
 export interface GuidedPointEvidence {
@@ -36,11 +44,14 @@ export interface SmallGuidedExampleData {
   kind: "small";
   questionKey: string;
   paperId: string;
+  paperTitle: string;
   questionId: string;
   year: number;
+  province: ShenlunBankProvince;
   provinceDisplay: string;
   questionType: string;
   isShortReview: boolean;
+  maxScore: number | null;
   title: string;
   prompt: string;
   requirements: readonly string[];
@@ -55,15 +66,19 @@ export interface EssayGuidedExampleData {
   kind: "essay";
   questionKey: string;
   paperId: string;
+  paperTitle: string;
   questionId: string;
   year: number;
+  province: ShenlunBankProvince;
   provinceDisplay: string;
+  maxScore: number | null;
   title: string;
   prompt: string;
   requirements: readonly string[];
   wordLimit: { min: number | null; max: number | null; label: string } | null;
   materials: readonly GuidedMaterial[];
   references: readonly GuidedReferenceAnswer[];
+  essayCriteria: readonly GuidedEssayCriterion[];
   drill: ShenlunEssayDrill;
 }
 

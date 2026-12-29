@@ -220,21 +220,6 @@ export function getShenlunArsenalCard(id: string): ShenlunArsenalCard | null {
   return CARD_BY_ID.get(id) ?? LEGACY_CARD_BY_ID.get(id) ?? null;
 }
 
-export function isShenlunArsenalCardSrsEligible(
-  card: Pick<ShenlunArsenalCard, "id" | "srsEligible">,
-  starredSet?: ReadonlySet<string>,
-): boolean {
-  if (card.srsEligible === true) return true;
-  if (
-    card.id.startsWith("personal-") ||
-    card.id.startsWith("mistake-") ||
-    card.id.startsWith("anno-")
-  ) {
-    return true;
-  }
-  return starredSet ? starredSet.has(card.id) : false;
-}
-
 export function filterShenlunArsenal(options: {
   category?: ArsenalCategory | "all";
   domain?: ArsenalDomain | "all";
