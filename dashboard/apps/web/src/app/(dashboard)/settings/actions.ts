@@ -146,8 +146,14 @@ export async function applyExamPresetAction(
       return errorState(result.message, result.errors);
     }
     try {
+      const shenlunProvince =
+        preset.id === "jiangsu-a" ||
+        preset.id === "zhejiang-a" ||
+        preset.id === "guangdong"
+          ? preset.id
+          : "all";
       withLearningWriter((db) =>
-        setShenlunPref(db, "province", preset.id === "guokao" ? "all" : preset.id),
+        setShenlunPref(db, "province", shenlunProvince),
       );
     } catch {
       // learning.db 偏好同步失败不阻断考情预设切换

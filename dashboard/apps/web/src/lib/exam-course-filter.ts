@@ -13,6 +13,7 @@ export const XINGCE_NON_EXAM_COURSES_BY_PRESET: Record<
   "jiangsu-a": ["ketui"],
   "zhejiang-a": ["ketui", "shutui"],
   guokao: ["ketui", "shutui"],
+  yunnan: ["ketui", "shutui"],
 };
 
 /** 返回指定考情预设不考查的课程 key 列表；未知/缺失预设时返回空数组。 */

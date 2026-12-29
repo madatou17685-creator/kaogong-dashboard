@@ -39,8 +39,14 @@ test("exam-presets: resolveExamPresetByName 与 applyExamPreset 单事务切换�
   assert.equal(resolveExamPresetByName("广东省考").id, "guangdong");
   assert.equal(resolveExamPresetByName("浙江省考（A类）").id, "zhejiang-a");
   assert.equal(resolveExamPresetByName("2026国家公务员录用考试").id, "guokao");
+  assert.equal(resolveExamPresetByName("云南省考").id, "yunnan");
+  assert.equal(
+    resolveExamPresetByName("2025年云南省公务员录用考试《行测》题").id,
+    "yunnan",
+  );
   assert.equal(resolveExamPresetByName(undefined).id, "jiangsu-a");
   assert.equal(getExamPreset("guokao")?.totalQuestions, 130);
+  assert.equal(getExamPreset("yunnan")?.totalQuestions, 110);
   assert.equal(getExamPreset("guokao-zhifa"), null);
   assert.equal(getExamPreset("unknown"), null);
 
@@ -87,6 +93,30 @@ test("exam-presets: resolveExamPresetByName 与 applyExamPreset 单事务切换�
       ["科学推理", "判断推理", 5],
       ["资料分析", null, 20],
     ],
+  );
+
+  const yn = applyExamPreset(db, "yunnan");
+  assert.equal(yn.name, "云南省考");
+  assert.equal(yn.totalQuestions, 110);
+  const bpYn = loadActiveBlueprint(db);
+  assert.equal(bpYn.name, "云南省考");
+  assert.equal(bpYn.totalQuestions, 110);
+  assert.equal(bpYn.durationMin, 120);
+  assert.equal(bpYn.modules.length, 6);
+  assert.deepEqual(
+    bpYn.modules.map((m) => [m.module, m.questionCount, m.targetAccuracy]),
+    [
+      ["政治理论", 10, 75],
+      ["常识判断", 10, 70],
+      ["言语理解与表达", 30, 85],
+      ["数量关系", 10, 75],
+      ["判断推理", 35, 82],
+      ["资料分析", 15, 90],
+    ],
+  );
+  assert.equal(
+    bpYn.modules.some((m) => m.module === "数字推理" || m.module === "科学推理"),
+    false,
   );
 
   const js = applyExamPreset(db, "jiangsu-a");

@@ -54,6 +54,14 @@ test("resolveModuleTutorialLinks 为广东/江苏考情补齐子科快捷入口"
     resolveModuleTutorialLinks("判断推理", "guokao").map((l) => l.courseKey),
     ["panduan", "tuxing"],
   );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("数量关系", "yunnan").map((l) => l.courseKey),
+    ["shuliang"],
+  );
+  assert.deepEqual(
+    resolveModuleTutorialLinks("判断推理", "yunnan").map((l) => l.courseKey),
+    ["panduan", "tuxing"],
+  );
   assert.deepEqual(resolveModuleTutorialLinks("常识判断", "guangdong"), []);
 });
 

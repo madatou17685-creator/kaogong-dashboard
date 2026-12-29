@@ -8,14 +8,19 @@ import {
   isCourseIncludedInPreset,
 } from "./exam-course-filter.ts";
 
-test("exam-course-filter: 四套考情预设非考课程映射准确", () => {
+test("exam-course-filter: 五套考情预设非考课程映射准确", () => {
   assert.deepEqual(getNonExamCourseKeys("guangdong"), []);
   assert.deepEqual(getNonExamCourseKeys("jiangsu-a"), ["ketui"]);
   assert.deepEqual(getNonExamCourseKeys("zhejiang-a"), ["ketui", "shutui"]);
   assert.deepEqual(getNonExamCourseKeys("guokao"), ["ketui", "shutui"]);
+  assert.deepEqual(getNonExamCourseKeys("yunnan"), ["ketui", "shutui"]);
   assert.deepEqual(getNonExamCourseKeys(null), []);
   assert.deepEqual(
     XINGCE_NON_EXAM_COURSES_BY_PRESET["zhejiang-a"],
+    ["ketui", "shutui"],
+  );
+  assert.deepEqual(
+    XINGCE_NON_EXAM_COURSES_BY_PRESET.yunnan,
     ["ketui", "shutui"],
   );
 });
@@ -53,6 +58,12 @@ test("exam-course-filter: filterExamRelevantKeypoints 按预设剔除非考区�
     ),
     ["工程问题", "重要会议讲话"],
   );
+  assert.deepEqual(
+    filterExamRelevantKeypoints(rows, getNonExamCourseKeys("yunnan")).map(
+      (r) => r.name,
+    ),
+    ["工程问题", "重要会议讲话"],
+  );
 });
 
 test("exam-course-filter: filterCoreCourseKeys 与 isCourseIncludedInPreset 口径一致", () => {
@@ -81,8 +92,17 @@ test("exam-course-filter: filterCoreCourseKeys 与 isCourseIncludedInPreset 口�
     "tuxing",
     "shuliang",
   ]);
+  assert.deepEqual(filterCoreCourseKeys(all, "yunnan"), [
+    "ziliaofenxi",
+    "yanyu",
+    "panduan",
+    "tuxing",
+    "shuliang",
+  ]);
   assert.equal(isCourseIncludedInPreset("ketui", "guangdong"), true);
   assert.equal(isCourseIncludedInPreset("ketui", "jiangsu-a"), false);
   assert.equal(isCourseIncludedInPreset("shutui", "jiangsu-a"), true);
   assert.equal(isCourseIncludedInPreset("shutui", "zhejiang-a"), false);
+  assert.equal(isCourseIncludedInPreset("ketui", "yunnan"), false);
+  assert.equal(isCourseIncludedInPreset("shutui", "yunnan"), false);
 });

@@ -103,3 +103,41 @@ test("settings writer: modules 含 null 元素时安全拒绝", () => {
     assert.ok(out.errors[0]?.message.includes("无效"));
   });
 });
+
+test("settings writer: applyPreset 切换云南省考且保留现有考期", () => {
+  withTempMigratedDb((dbFile) => {
+    const res = runSettingsCli(
+      dbFile,
+      JSON.stringify({ action: "applyPreset", presetId: "yunnan" }),
+    );
+    assert.equal(res.status, 0);
+    const out = JSON.parse(res.stdout.trim()) as {
+      ok: boolean;
+      moduleCount: number;
+      examDate: string | null;
+    };
+    assert.equal(out.ok, true);
+    assert.equal(out.moduleCount, 6);
+    assert.equal(out.examDate, "2026-12-06");
+
+    const reader = openReader(dbFile);
+    try {
+      const bp = reader
+        .prepare(
+          "SELECT name, total_questions, duration_min, exam_date FROM blueprints WHERE is_active = 1",
+        )
+        .get() as {
+        name: string;
+        total_questions: number;
+        duration_min: number;
+        exam_date: string | null;
+      };
+      assert.equal(bp.name, "云南省考");
+      assert.equal(bp.total_questions, 110);
+      assert.equal(bp.duration_min, 120);
+      assert.equal(bp.exam_date, "2026-12-06");
+    } finally {
+      reader.close();
+    }
+  });
+});

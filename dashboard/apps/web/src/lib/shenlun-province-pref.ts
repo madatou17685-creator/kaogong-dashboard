@@ -4,6 +4,7 @@ import {
   getShenlunPref,
   loadActiveBlueprint,
   resolveExamPresetByName,
+  type ExamPresetId,
 } from "@kg/db";
 import { withReader } from "@/lib/db";
 import { withLearningReader } from "@/lib/learning-db";
@@ -44,23 +45,10 @@ export function isActiveBlueprintGuokao(): boolean {
   }
 }
 
-export function resolveActiveExamBlueprintId():
-  | "guokao"
-  | "jiangsu-a"
-  | "zhejiang-a"
-  | "guangdong"
-  | null {
+export function resolveActiveExamBlueprintId(): ExamPresetId | null {
   try {
     const bp = withReader(loadActiveBlueprint);
-    const id = resolveExamPresetByName(bp.name).id;
-    if (
-      id === "guokao" ||
-      id === "jiangsu-a" ||
-      id === "zhejiang-a" ||
-      id === "guangdong"
-    ) {
-      return id;
-    }
+    return resolveExamPresetByName(bp.name).id;
   } catch {
     // 无 fenbi.db 时退化为 null
   }

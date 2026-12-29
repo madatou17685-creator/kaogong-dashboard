@@ -31,7 +31,7 @@ export function ExamPresetPicker({
 
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {EXAM_PRESETS.map((preset) => {
           const presetId: ExamPresetId = preset.id;
           const active =

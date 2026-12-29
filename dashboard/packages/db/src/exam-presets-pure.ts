@@ -1,4 +1,9 @@
-export type ExamPresetId = "jiangsu-a" | "zhejiang-a" | "guangdong" | "guokao";
+export type ExamPresetId =
+  | "jiangsu-a"
+  | "zhejiang-a"
+  | "guangdong"
+  | "guokao"
+  | "yunnan";
 
 export interface ExamPresetModule {
   module: string;
@@ -354,6 +359,81 @@ export const EXAM_PRESETS: readonly ExamPreset[] = [
         questionCount: 20,
         targetAccuracy: 88,
         estimatedPointWeight: 0.85,
+        sortOrder: 60,
+        note: null,
+      },
+    ],
+  },
+  {
+    id: "yunnan",
+    name: "云南省考",
+    shortLabel: "云南",
+    description:
+      "110 题 / 120 分钟 · 政治 10 / 常识 10 / 言语 30 / 数量 10（无数推）/ 判断 35（无科推）/ 资料 15",
+    totalQuestions: 110,
+    examMinutes: 120,
+    defaultShenlunProvince: "联考通用",
+    sessionMatchKeywords: ["云南"],
+    moduleSpeedBudgetsSec: {
+      政治理论: 30,
+      常识判断: 30,
+      言语理解与表达: 52,
+      判断推理: 56,
+      资料分析: 82,
+      数量关系: 95,
+    },
+    modules: [
+      {
+        module: "政治理论",
+        parentModule: null,
+        questionCount: 10,
+        targetAccuracy: 75,
+        estimatedPointWeight: 0.9,
+        sortOrder: 10,
+        note: null,
+      },
+      {
+        module: "常识判断",
+        parentModule: null,
+        questionCount: 10,
+        targetAccuracy: 70,
+        estimatedPointWeight: 0.9,
+        sortOrder: 20,
+        note: null,
+      },
+      {
+        module: "言语理解与表达",
+        parentModule: null,
+        questionCount: 30,
+        targetAccuracy: 85,
+        estimatedPointWeight: 0.9,
+        sortOrder: 30,
+        note: null,
+      },
+      {
+        module: "数量关系",
+        parentModule: null,
+        questionCount: 10,
+        targetAccuracy: 75,
+        estimatedPointWeight: 1.0,
+        sortOrder: 40,
+        note: "25/26 云南省考 10 题（无单独数字推理）",
+      },
+      {
+        module: "判断推理",
+        parentModule: null,
+        questionCount: 35,
+        targetAccuracy: 82,
+        estimatedPointWeight: 0.9,
+        sortOrder: 50,
+        note: null,
+      },
+      {
+        module: "资料分析",
+        parentModule: null,
+        questionCount: 15,
+        targetAccuracy: 90,
+        estimatedPointWeight: 0.9,
         sortOrder: 60,
         note: null,
       },
