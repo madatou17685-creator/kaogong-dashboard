@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/motion";
+import {
+  computeAssumeAssignPlan,
+  defaultFirstA,
+  round1,
+} from "./ziliaofenxi-div-convert-math";
 
 // ============================================================================
 // 3. 假设分配步进拆解沙盒（2.4 除法转换第一主武器 · GSAP + Rough.js）
@@ -29,93 +34,15 @@ interface AssumeCase {
 const ASSUME_PRESETS: readonly AssumeCase[] = [
   { label: "B=588, R=12.8%（常规两层）", b: 588, rPct: 12.8 },
   { label: "B=1350, R=19%（笔记经典·三层）", b: 1350, rPct: 19, initialA1: 1000 },
-  { label: "B=634, R=9.2%（就近负余数）", b: 634, rPct: 9.2 },
+  { label: "B=634, R=9.2%（就近负余数）", b: 634, rPct: 9.2, initialA1: 600 },
   { label: "B=958, R=25.4%（25% 档 4:1）", b: 958, rPct: 25.4 },
   { label: "B=740, R=33.5%（33% 档 3:1）", b: 740, rPct: 33.5 },
   { label: "B=820, R=51%（50% 档 2:1）", b: 820, rPct: 51 },
   { label: "B=4260, R=-18.5%（负增速对照）", b: 4260, rPct: -18.5 },
 ];
 
-function round1(val: number): number {
-  return Number(val.toFixed(1));
-}
-
-function defaultFirstA(b: number, rPct: number): number {
-  const approxA = b / (1 + rPct / 100);
-  const step = b >= 2000 ? 500 : b >= 1200 ? 100 : 100;
-  return Math.max(step, Math.floor(approxA / step) * step);
-}
-
-interface LastStepRuleInfo {
-  tag: string;
-  formula: string;
-  estHint: string;
-}
-
-function describeLastStepRule(rem: number, rPct: number): LastStepRuleInfo {
-  if (rPct < 0) {
-    return {
-      tag: "负增速提醒",
-      formula: "负增速拆余数易错符号（R ∈ [-10%, 0%] 优先切化除为乘）",
-      estHint: `按符号核对：余数 ${rem}，X末 与 B' 反号，A末 = B' − X末`,
-    };
-  }
-  if (rPct < 20) {
-    const roughX = round1(rem * (rPct / 100));
-    const near20 =
-      rPct >= 17
-        ? `；近 20% 也可按 5:1（${rem} ÷ 6 ≈ ${round1(rem / 6)}）`
-        : "";
-    return {
-      tag: "R < 20% 速拆",
-      formula: "X末 ≈ B' × R，再倒减 A末 = B' − X末",
-      estHint: `口算 ${rem} × ${rPct}% ≈ ${roughX}${near20}`,
-    };
-  }
-  if (rPct < 29) {
-    return {
-      tag: "R ≈ 25% 档（4 : 1）",
-      formula: "X末 ≈ B' ÷ 5，再倒减 A末 = B' − X末",
-      estHint: `口算 ${rem} ÷ 5 ≈ ${round1(rem / 5)}，余下归基期`,
-    };
-  }
-  if (rPct < 42) {
-    return {
-      tag: "R ≈ 33% 档（3 : 1）",
-      formula: "X末 ≈ B' ÷ 4，再倒减 A末 = B' − X末",
-      estHint: `口算 ${rem} ÷ 4 ≈ ${round1(rem / 4)}，余下归基期`,
-    };
-  }
-  if (rPct < 58) {
-    return {
-      tag: "R ≈ 50% 档（2 : 1）",
-      formula: "X末 ≈ B' ÷ 3，再倒减 A末 = B' − X末",
-      estHint: `口算 ${rem} ÷ 3 ≈ ${round1(rem / 3)}，余下归基期`,
-    };
-  }
-  if (rPct < 78) {
-    return {
-      tag: "R ≈ 66% 档（3 : 2）",
-      formula: "X末 ≈ B' × 2/5（先 ÷5 再 ×2），再倒减 A末 = B' − X末",
-      estHint: `口算 ${rem} × 2/5 ≈ ${round1((rem * 2) / 5)}，余下归基期`,
-    };
-  }
-  const half = round1(rem / 2);
-  const bias =
-    rPct < 100
-      ? "R < 100%，平分后给 A 略多一点"
-      : rPct > 100
-        ? "R > 100%，平分后给 X 略多一点"
-        : "R = 100%，恰好 1:1 平分";
-  return {
-    tag: "R ≥ 80% 档（平分微调）",
-    formula: "先按 1 : 1 平分 B'，再据 R 与 100% 的大小微调",
-    estHint: `先平分 ${half} | ${half}，${bias}`,
-  };
-}
-
 const SVG_W = 640;
-const SVG_H = 168;
+const SVG_H = 184;
 const BAR_X = 24;
 const BAR_W = 592;
 const BAR_Y = 66;
@@ -125,14 +52,14 @@ export function ZiliaofenxiAssumeAssignLab() {
   const [cur, setCur] = useState<AssumeCase>(ASSUME_PRESETS[0]!);
   const [a1, setA1] = useState<number>(() => defaultFirstA(588, 12.8));
 
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(4);
   const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(100);
 
   const rootRef = useRef<HTMLElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   // 仅在 useEffect / 事件回调内读写，保持 Strict Mode 幂等且符合 React 19 Compiler 规则
-  const desiredStepRef = useRef<number>(0);
+  const desiredStepRef = useRef<number>(4);
 
   const roughBaseRef = useRef<SVGGElement | null>(null);
   const roughA1Ref = useRef<SVGGElement | null>(null);
@@ -146,27 +73,26 @@ export function ZiliaofenxiAssumeAssignLab() {
 
   const r = cur.rPct / 100;
   const isNegRate = r < 0;
-  const exactA = cur.b / (1 + r);
-  const exactX = cur.b - exactA;
-
-  const x1 = round1(a1 * r);
-  const consumed1 = round1(a1 + x1);
-  const rem1 = round1(cur.b - consumed1);
-
-  const hasMidLayer = r > 0 && Math.abs(rem1 / (1 + r)) >= 100;
-  const a2Mid = hasMidLayer
-    ? Math.sign(rem1) * Math.floor(Math.abs(rem1 / (1 + r)) / 100) * 100
-    : 0;
-  const x2Mid = hasMidLayer ? round1(a2Mid * r) : 0;
-  const remFinal = hasMidLayer ? round1(rem1 - a2Mid - x2Mid) : rem1;
-
-  const aFinal = round1(remFinal / (1 + r));
-  const xFinal = round1(remFinal - aFinal);
-
-  const totalA = round1(a1 + a2Mid + aFinal);
-  const totalX = round1(x1 + x2Mid + xFinal);
-
-  const lastRule = describeLastStepRule(remFinal, cur.rPct);
+  const plan = useMemo(
+    () => computeAssumeAssignPlan(cur.b, cur.rPct, a1),
+    [cur.b, cur.rPct, a1],
+  );
+  const {
+    exactA,
+    exactX,
+    x1,
+    consumed1,
+    rem1,
+    hasMidLayer,
+    a2Mid,
+    x2Mid,
+    remFinal,
+    aFinal,
+    xFinal,
+    totalA,
+    totalX,
+    lastRule,
+  } = plan;
 
   const stepUnit = cur.b >= 2000 ? 100 : 50;
   const baseMinA1 = Math.max(stepUnit, Math.floor((exactA * 0.5) / stepUnit) * stepUnit);
@@ -247,6 +173,8 @@ export function ZiliaofenxiAssumeAssignLab() {
       const a1W = toW(a1);
       const xAbsW = Math.min(a1W, toW(Math.abs(x1)));
       const netEndX = toX(Math.max(0, consumed1));
+      const after2Pos = hasMidLayer ? consumed1 + a2Mid + x2Mid : consumed1;
+      const after2X = toX(Math.max(0, after2Pos));
       return {
         mode: "neg-rate" as const,
         scaleMax,
@@ -259,13 +187,13 @@ export function ZiliaofenxiAssumeAssignLab() {
         remX: Math.min(netEndX, bEndX),
         remW: Math.abs(bEndX - netEndX),
         remNeg: rem1 < 0,
-        midAX: 0,
-        midAW: 0,
-        midXX: 0,
+        midAX: Math.min(netEndX, after2X),
+        midAW: hasMidLayer ? Math.abs(after2X - netEndX) : 0,
+        midXX: after2X,
         midXW: 0,
-        finX: 0,
-        finW: 0,
-        finNeg: false,
+        finX: Math.min(after2X, bEndX),
+        finW: Math.abs(bEndX - after2X),
+        finNeg: remFinal < 0,
       };
     }
 
@@ -366,11 +294,17 @@ export function ZiliaofenxiAssumeAssignLab() {
       }),
     ]);
 
+    // 负增速模式下采用上下双泳道分离，彻底消除 rem₁ 与 X₁ 扣减带的叠画冲突
+    const topY = isNegRate ? BAR_Y + 2 : BAR_Y + 2;
+    const topH = isNegRate ? 21 : BAR_H - 4;
+    const botY = isNegRate ? BAR_Y + 25 : BAR_Y + 2;
+    const botH = isNegRate ? 17 : BAR_H - 4;
+
     // Step 1: A₁ 整百基期
     drawTo(roughA1Ref.current, () =>
       geom.a1W > 1
         ? [
-            rc.rectangle(geom.a1X, BAR_Y + 2, geom.a1W, BAR_H - 4, {
+            rc.rectangle(geom.a1X, topY, geom.a1W, topH, {
               seed: 201,
               roughness: 0.8,
               stroke: "var(--accent)",
@@ -388,7 +322,7 @@ export function ZiliaofenxiAssumeAssignLab() {
     drawTo(roughX1Ref.current, () =>
       geom.x1W > 1
         ? [
-            rc.rectangle(geom.x1X, BAR_Y + 2, geom.x1W, BAR_H - 4, {
+            rc.rectangle(geom.x1X, topY, geom.x1W, topH, {
               seed: 301,
               roughness: 0.8,
               stroke: isNegRate ? "var(--negative)" : "var(--mark)",
@@ -403,11 +337,11 @@ export function ZiliaofenxiAssumeAssignLab() {
         : [],
     );
 
-    // Step 3: 剩余尾数 rem₁（负余数为珊瑚红超抓回扣）
+    // Step 3: 剩余尾数 rem₁（负增速走下泳道；正增速超抓为珊瑚红回扣）
     drawTo(roughRem1Ref.current, () => {
       if (geom.remW <= 1) return [];
       const els: SVGElement[] = [
-        rc.rectangle(geom.remX, BAR_Y + 2, geom.remW, BAR_H - 4, {
+        rc.rectangle(geom.remX, botY, geom.remW, botH, {
           seed: 401,
           roughness: 0.85,
           stroke: geom.remNeg ? "var(--negative)" : "var(--warning)",
@@ -437,9 +371,11 @@ export function ZiliaofenxiAssumeAssignLab() {
     drawTo(roughMidRef.current, () => {
       if (!hasMidLayer) return [];
       const els: SVGElement[] = [];
+      const midY = isNegRate ? botY + 1 : BAR_Y + 4;
+      const midH = isNegRate ? botH - 2 : BAR_H - 8;
       if (geom.midAW > 1) {
         els.push(
-          rc.rectangle(geom.midAX, BAR_Y + 4, geom.midAW, BAR_H - 8, {
+          rc.rectangle(geom.midAX, midY, geom.midAW, midH, {
             seed: 501,
             roughness: 0.8,
             stroke: "var(--accent)",
@@ -453,7 +389,7 @@ export function ZiliaofenxiAssumeAssignLab() {
       }
       if (geom.midXW > 1) {
         els.push(
-          rc.rectangle(geom.midXX, BAR_Y + 4, geom.midXW, BAR_H - 8, {
+          rc.rectangle(geom.midXX, midY, geom.midXW, midH, {
             seed: 502,
             roughness: 0.8,
             stroke: "var(--mark)",
@@ -472,14 +408,20 @@ export function ZiliaofenxiAssumeAssignLab() {
     drawTo(roughFinalRef.current, () =>
       geom.finW > 1
         ? [
-            rc.rectangle(geom.finX, BAR_Y + 1, geom.finW, BAR_H - 2, {
-              seed: 601,
-              roughness: 0.75,
-              stroke: geom.finNeg ? "var(--negative)" : "var(--positive)",
-              strokeWidth: 2.2,
-              fill: geom.finNeg ? "var(--riso-coral)" : "var(--riso-mint)",
-              fillStyle: "solid",
-            }),
+            rc.rectangle(
+              geom.finX,
+              isNegRate ? botY : BAR_Y + 1,
+              geom.finW,
+              isNegRate ? botH : BAR_H - 2,
+              {
+                seed: 601,
+                roughness: 0.75,
+                stroke: geom.finNeg ? "var(--negative)" : "var(--positive)",
+                strokeWidth: 2.2,
+                fill: geom.finNeg ? "var(--riso-coral)" : "var(--riso-mint)",
+                fillStyle: "solid",
+              },
+            ),
           ]
         : [
             rc.rectangle(BAR_X - 2, BAR_Y - 2, Math.max(8, geom.bEndX - BAR_X) + 4, BAR_H + 4, {
@@ -501,9 +443,12 @@ export function ZiliaofenxiAssumeAssignLab() {
       const tl = gsap.timeline({
         paused: true,
         onUpdate: () => {
+          const t = tl.time();
           const p = tl.progress() * 100;
           setProgress(p);
-          setStep(Math.min(maxStep, Math.floor(tl.time() + 0.08)));
+          // 与每步渐入起始点（0.1, 1.1, 2.1...）实时同步，避免字幕滞后画面
+          const nextStep = t < 0.05 ? 0 : Math.min(maxStep, Math.ceil(t - 0.05));
+          setStep(nextStep);
         },
         onComplete: () => {
           setPlaying(false);
@@ -604,12 +549,15 @@ export function ZiliaofenxiAssumeAssignLab() {
   }, [cur.b, cur.rPct, a1, hasMidLayer, maxStep]);
 
   const applyCase = (next: AssumeCase) => {
-    desiredStepRef.current = 0;
+    const nextA1 = next.initialA1 ?? defaultFirstA(next.b, next.rPct);
+    const nextPlan = computeAssumeAssignPlan(next.b, next.rPct, nextA1);
+    const nextMax = nextPlan.hasMidLayer ? 5 : 4;
+    desiredStepRef.current = nextMax;
     setPlaying(false);
-    setStep(0);
-    setProgress(0);
+    setStep(nextMax);
+    setProgress(100);
     setCur(next);
-    setA1(next.initialA1 ?? defaultFirstA(next.b, next.rPct));
+    setA1(nextA1);
   };
 
   const randomCase = () => {
@@ -619,11 +567,10 @@ export function ZiliaofenxiAssumeAssignLab() {
   };
 
   const handleA1Change = (nextA1: number) => {
-    desiredStepRef.current = 99;
+    const nextPlan = computeAssumeAssignPlan(cur.b, cur.rPct, nextA1);
+    const nextMax = nextPlan.hasMidLayer ? 5 : 4;
+    desiredStepRef.current = nextMax;
     setPlaying(false);
-    const nextRem1 = round1(cur.b - round1(nextA1 + round1(nextA1 * r)));
-    const nextHasMid = r > 0 && Math.abs(nextRem1 / (1 + r)) >= 100;
-    const nextMax = nextHasMid ? 5 : 4;
     setStep(nextMax);
     setProgress(100);
     setA1(nextA1);
@@ -897,11 +844,11 @@ export function ZiliaofenxiAssumeAssignLab() {
               <g ref={roughA1Ref} />
               {geom.a1W >= 54 ? (
                 <text
-                  x={geom.a1X + geom.a1W / 2}
-                  y={BAR_Y + 27}
+                  x={geom.a1X + (isNegRate ? Math.max(44, (geom.a1W - geom.x1W) / 2) : geom.a1W / 2)}
+                  y={isNegRate ? BAR_Y + 17 : BAR_Y + 27}
                   textAnchor="middle"
                   fill="var(--accent)"
-                  fontSize={13}
+                  fontSize={isNegRate ? 11.5 : 13}
                   fontWeight={700}
                   fontFamily="var(--font-mono)"
                   stroke="var(--surface)"
@@ -920,10 +867,10 @@ export function ZiliaofenxiAssumeAssignLab() {
               {geom.x1W >= 64 ? (
                 <text
                   x={geom.x1X + geom.x1W / 2}
-                  y={BAR_Y + 27}
+                  y={isNegRate ? BAR_Y + 17 : BAR_Y + 27}
                   textAnchor="middle"
                   fill="var(--riso-ink)"
-                  fontSize={12}
+                  fontSize={isNegRate ? 11 : 12}
                   fontWeight={700}
                   fontFamily="var(--font-mono)"
                   stroke={isNegRate ? "var(--riso-coral)" : "var(--riso-mint)"}
@@ -953,7 +900,7 @@ export function ZiliaofenxiAssumeAssignLab() {
               {!hasMidLayer && geom.remW >= 54 ? (
                 <text
                   x={geom.remX + geom.remW / 2}
-                  y={BAR_Y + 27}
+                  y={isNegRate ? BAR_Y + 37 : BAR_Y + 27}
                   textAnchor="middle"
                   fill="var(--riso-ink)"
                   fontSize={11}
@@ -969,7 +916,7 @@ export function ZiliaofenxiAssumeAssignLab() {
                     ? Math.min(612, geom.remX + geom.remW)
                     : Math.min(590, Math.max(96, geom.remX + geom.remW / 2))
                 }
-                y={BAR_Y + BAR_H + 34}
+                y={BAR_Y + BAR_H + 28}
                 textAnchor={
                   geom.remNeg || geom.remX + geom.remW / 2 > 490
                     ? "end"
@@ -986,14 +933,14 @@ export function ZiliaofenxiAssumeAssignLab() {
               </text>
             </g>
 
-            {/* Optional Step 4: 三层第 2 轮 */}
+            {/* Optional Step 4: 三层第 2 轮（独立基线 y=156，永不与末步汇总重叠） */}
             {hasMidLayer ? (
               <g data-stage-step="4">
                 <g ref={roughMidRef} />
                 <text
-                  x={Math.min(595, Math.max(100, geom.midAX + (geom.midAW + geom.midXW) / 2))}
-                  y={BAR_Y + BAR_H + 52}
-                  textAnchor={geom.midAX + (geom.midAW + geom.midXW) / 2 > 470 ? "end" : "middle"}
+                  x={Math.min(612, Math.max(120, geom.midAX + (geom.midAW + geom.midXW) / 2))}
+                  y={BAR_Y + BAR_H + 46}
+                  textAnchor={geom.midAX + (geom.midAW + geom.midXW) / 2 > 430 ? "end" : "middle"}
                   fill="var(--accent)"
                   fontSize={11}
                   fontWeight={700}
@@ -1004,18 +951,18 @@ export function ZiliaofenxiAssumeAssignLab() {
               </g>
             ) : null}
 
-            {/* 末步汇总高亮 */}
+            {/* 末步汇总高亮（独立底行 y=174） */}
             <g data-stage-step="final">
               <g ref={roughFinalRef} />
               <text
                 x={BAR_X}
-                y={SVG_H - 12}
+                y={SVG_H - 10}
                 fill="var(--positive)"
                 fontSize={12}
                 fontWeight={700}
                 fontFamily="var(--font-mono)"
               >
-                汇总：A = {totalA} ＋ X = {totalX} = {round1(totalA + totalX).toFixed(1)}
+                口算汇总：A = {totalA} ＋ X = {totalX} = {round1(totalA + totalX).toFixed(1)}（精算 {exactA.toFixed(1)} / {exactX.toFixed(1)}）
               </text>
             </g>
           </svg>
@@ -1114,7 +1061,7 @@ export function ZiliaofenxiAssumeAssignLab() {
             <p className="text-2xs num text-subtle">
               第 {hasMidLayer ? "3" : "2"} 轮 · 最后一步 B′ = {remFinal}
             </p>
-            <span className="rounded border border-accent/35 bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent">
+            <span className="rounded border border-accent/35 bg-accent-soft px-1.5 py-0.5 text-2xs font-medium text-accent">
               {lastRule.tag}
             </span>
           </div>

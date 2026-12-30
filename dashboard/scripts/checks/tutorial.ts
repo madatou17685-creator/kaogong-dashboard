@@ -2666,7 +2666,7 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
     },
     {
       id: "ZLX-05",
-      name: "65 个 calc-input 合法且零误杀全部进入 IR 题池",
+      name: "59 个 calc-input 合法且零误杀全部进入 IR 题池",
       run: async () => {
         const { pages } = loadZlxBuiltPages();
         const irManifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
@@ -2680,15 +2680,15 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
             }
           }
         }
-        if (calcs < 65) problems.push(`估算填空仅 ${calcs} 道，期望 ≥65 道`);
+        if (calcs < 59) problems.push(`估算填空仅 ${calcs} 道，期望 ≥59 道`);
         if (!irManifest) {
           problems.push("缺少 ziliaofenxi IR manifest");
         } else {
           if (irManifest.totals.removedDuplicateCalcInput !== 0) {
             problems.push(`IR 误删 ${irManifest.totals.removedDuplicateCalcInput} 道 calc-input`);
           }
-          if (irManifest.totals.convertedCalcInput < 65) {
-            problems.push(`IR convertedCalcInput=${irManifest.totals.convertedCalcInput} < 65`);
+          if (irManifest.totals.convertedCalcInput < 59) {
+            problems.push(`IR convertedCalcInput=${irManifest.totals.convertedCalcInput} < 59`);
           }
         }
         return problems.length > 0

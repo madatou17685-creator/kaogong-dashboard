@@ -372,3 +372,56 @@ test("Round 2 · 10 道新增速算热身（calc-input）数学验算", () => {
     );
   }
 });
+
+test("2.4 除法转换重构：6 道盲选招估算无剧透与容差门禁 + 3 道新增选择题数学验算", () => {
+  // 1. 6 道混排盲选招估算：精确值吻合、朴素 B×R / 一阶近似必判错、题干不泄招、hint 不泄最终数值
+  const c2p4Calcs: Array<{ id: string; exact: number; trapValue: number }> = [
+    { id: "c2-p4-calc1", exact: (3528 * 0.053) / 0.947, trapValue: 3528 * 0.053 },
+    { id: "c2-p4-calc2", exact: (725 * 0.181) / 1.181, trapValue: 725 * 0.181 },
+    { id: "c2-p4-calc3", exact: (6720 * 0.144) / 0.856, trapValue: 6720 * 0.144 },
+    { id: "c2-p4-calc4", exact: 942 / 1.225, trapValue: 942 * (1 - 0.225) },
+    { id: "c2-p4-calc5", exact: 5753 / 1.076, trapValue: 5753 * (1 - 0.076) },
+    { id: "c2-p4-calc6", exact: 3240 / 1.167, trapValue: 3240 * (1 - 0.167) },
+  ];
+  for (const item of c2p4Calcs) {
+    const block = findCalcInput(item.id);
+    assert.ok(block, `缺少 ${item.id}`);
+    assert.ok(
+      Math.abs(item.exact - block.answerValue) <= 0.1,
+      `${item.id}: answerValue=${block.answerValue} 与精确值 ${item.exact.toFixed(3)} 偏差过大`,
+    );
+    assert.ok(
+      Math.abs(item.trapValue - block.answerValue) > block.tolerance,
+      `${item.id}: 典型错误值 ${item.trapValue.toFixed(2)} 竟落入容差 ±${block.tolerance}`,
+    );
+    const promptStr = typeof block.prompt === "string" ? block.prompt : "";
+    assert.ok(
+      !/用化除为乘|用假设分配|用\s*415/u.test(promptStr),
+      `${item.id}: 题干泄密招式名`,
+    );
+    const hintStr = typeof block.hint === "string" ? block.hint : "";
+    const hintNums = (hintStr.match(/\d+(?:\.\d+)?/gu) ?? []).map(Number);
+    for (const n of hintNums) {
+      assert.ok(
+        Math.abs(n - block.answerValue) > block.tolerance,
+        `${item.id}: 算前 hint 出现落入容差区的剧透数值 ${n}`,
+      );
+    }
+  }
+
+  // 2. 新增 3 道 4 选精编题数学验算
+  const q9f = findQuestion("zlx-c2-q9f");
+  assert.equal(q9f?.answer, "B");
+  assert.equal(q9f?.isRealQuestion, false);
+  assert.equal(((5310 * 0.284) / 1.284).toFixed(1), "1174.5");
+
+  const q9d = findQuestion("zlx-c2-q9d");
+  assert.equal(q9d?.answer, "D");
+  assert.equal(q9d?.isRealQuestion, false);
+  assert.equal(((6580 * 0.126) / 0.874).toFixed(1), "948.6");
+
+  const q9e = findQuestion("zlx-c2-q9e");
+  assert.equal(q9e?.answer, "A");
+  assert.equal(q9e?.isRealQuestion, false);
+  assert.equal((54820 / 1.186 - 7630 / 1.074).toFixed(1), "39118.3");
+});

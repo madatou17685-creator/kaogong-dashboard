@@ -56,23 +56,39 @@ export function diagnoseCalcEstimateTrap(input: {
 
   // 情形 1：本题求增长量/减少量 X
   if (near(Math.abs(answerValue), Math.abs(exactDelta), 0.04)) {
-    const naiveBxR = B * Math.abs(r);
+    const asksMagnitude = answerValue > 0 && exactDelta < 0;
+    const displayDelta = asksMagnitude ? Math.abs(exactDelta) : exactDelta;
+    const formulaLabel = asksMagnitude ? "B×|R|/(1−|R|)" : "B×R/(1+R)";
+    const targetLabel = asksMagnitude ? "同比减少量 |X|" : "增长量";
+    const absR = Math.abs(r);
+    const methodAdvice =
+      r < 0 && absR <= 0.105
+        ? "建议首选化除为乘（r' = r + r²）"
+        : r < 0
+          ? "建议用 415 份数法 B/(n−1)"
+          : absR <= 0.105
+            ? "建议用假设分配或化除为乘（r' = r − r²）"
+            : "建议用假设分配或百化分 B/(n+1)";
+
+    const naiveBxR = B * absR;
     if (near(Math.abs(userValue), naiveBxR, 0.045) && !near(naiveBxR, Math.abs(exactDelta), 0.04)) {
-      return `疑似直接算了 B×|R| ≈ ${fmt(naiveBxR)}，漏除了 (1+R)！增长量应为 B×R/(1+R) ≈ ${fmt(exactDelta)}，建议用假设分配或百化分 B/(n±1)。`;
+      return `疑似直接算了 B×|R| ≈ ${fmt(naiveBxR)}，漏除了 (1+R)！${targetLabel}应为 ${formulaLabel} ≈ ${fmt(displayDelta)}，${methodAdvice}。`;
     }
     if (near(userValue, exactBase, 0.035)) {
-      return `疑似把「基期 A ≈ ${fmt(exactBase)}」当成了增长量 X！本题求的是变化量 X = B − A ≈ ${fmt(exactDelta)}。`;
+      return `疑似把「基期 A ≈ ${fmt(exactBase)}」当成了${targetLabel}！本题求的是变化量 ${asksMagnitude ? "|X| = A − B" : "X = B − A"} ≈ ${fmt(displayDelta)}。`;
     }
     if (Math.sign(answerValue) !== 0 && Math.sign(userValue) === -Math.sign(answerValue) && near(Math.abs(userValue), Math.abs(answerValue), 0.06)) {
-      return "数值量级已接近，但正负号反了！请核对题干是同比上升还是下降。";
+      return asksMagnitude
+        ? "数值量级已接近，但题干要求输入正数（同比减少量 |X|），去掉负号即可！"
+        : "数值量级已接近，但正负号反了！请核对题干是同比上升还是下降。";
     }
     // 百化分分母 n±1 记反（除成 n 或 n∓1）
-    const n = 1 / Math.abs(r);
+    const n = 1 / absR;
     if (n >= 2 && n <= 20) {
       const wrongDenom = r > 0 ? Math.max(1, n - 1) : n + 1;
       const wrongVal = B / wrongDenom;
       if (near(Math.abs(userValue), wrongVal, 0.04)) {
-        return `疑似百化分分母 n±1 用反（正增长应除 n+1，负增长应除 n-1，本题约除 ${(r > 0 ? n + 1 : n - 1).toFixed(1)}）。`;
+        return `疑似百化分分母 n±1 用反（正增长应除 n+1，负增长应除 n−1，本题约除 ${(r > 0 ? n + 1 : n - 1).toFixed(1)}）。`;
       }
     }
   }
@@ -89,10 +105,17 @@ export function diagnoseCalcEstimateTrap(input: {
       near(userValue, firstOrderOnly, 0.025) &&
       Math.abs(userValue - answerValue) > tolerance
     ) {
-      return `疑似只用了一阶近似 B×(1−R) ≈ ${fmt(firstOrderOnly)}，忽略了二阶修正 +r²！|R| > 5% 时请补 r' = r − r² 或改用假设分配/截位直除。`;
+      if (Math.abs(r) <= 0.105) {
+        const patchHint =
+          r < 0
+            ? "负增长请补 r' = r + r²（A ≈ B×(1 + r + r²)）"
+            : "正增长请补 r' = r − r²（A ≈ B×(1 − r + r²)）或改用假设分配";
+        return `疑似只用了一阶近似 ${r < 0 ? "B×(1+|R|)" : "B×(1−R)"} ≈ ${fmt(firstOrderOnly)}，忽略了二阶修正 +r²！|R| ∈ (5%, 10%] 求基期时，${patchHint}。`;
+      }
+      return `疑似直接用了一阶化除为乘 ${r < 0 ? "B×(1+|R|)" : "B×(1−R)"} ≈ ${fmt(firstOrderOnly)}！|R| 已超过 10% 化除为乘红线，请改用假设分配或 415 份数法。`;
     }
     if (near(Math.abs(userValue), Math.abs(exactDelta), 0.04)) {
-      return `疑似把「增长量 X ≈ ${fmt(exactDelta)}」当成了基期量 A！本题求基期 A = B/(1+R) ≈ ${fmt(exactBase)}。`;
+      return `疑似把「增长量 X ≈ ${fmt(Math.abs(exactDelta))}」当成了基期量 A！本题求基期 A = B/(1+R) ≈ ${fmt(exactBase)}。`;
     }
   }
 

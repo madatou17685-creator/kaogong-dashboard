@@ -230,35 +230,6 @@ const MIND_MAP_SPECS: Record<string, MindMapSpec> = {
       "只改分母时做误差方向反向拉回",
     ],
   },
-  "zlx-c2-p4": {
-    title: "本节思维导图 · 化除为乘、假设分配与 415",
-    rootTitle: "基期/增量三大神算",
-    rootSubtitle: "按 |R| 大小与是否贴近 1/n 自动分流选法",
-    branches: [
-      {
-        title: "|R| ≤ 10%：化除为乘（负增长首选）",
-        tone: "accent",
-        children: [
-          { title: "≤5% 可省 r² 直接 B×(1∓r)；5%–10% 带 r' = r ± r²（负加正减）" },
-        ],
-      },
-      {
-        title: "R 贴近 ±1/n：415 份数法",
-        tone: "mark",
-        children: [
-          { title: "A 占 n 份、X 占 1 份、B 占 n ± 1 份，一次除法双出 A 与 X" },
-        ],
-      },
-      {
-        title: "一般 R：假设分配（抓大放小）",
-        tone: "positive",
-        children: [
-          { title: "逐层抓整千/整百把大数分完，将剩余待分配数 B' 压成小数" },
-          { title: "最后一步速拆：R<20% 用 X≈B'R；25%/33%/50%/66% 按 4:1/3:1/2:1/3:2；≥80% 平分微调" },
-        ],
-      },
-    ],
-  },
   "zlx-c3-p1": {
     title: "本节思维导图 · 基期量 A 三类考法",
     rootTitle: "基期量 A 全模型",

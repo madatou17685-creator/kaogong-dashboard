@@ -11,6 +11,13 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import {
+  buildRSquaredTrick,
+  buildSplitMulSteps,
+  fmt1,
+  fmt2,
+  matchFractionAnchor,
+} from "./ziliaofenxi-div-convert-math";
 
 interface DivMulPreset {
   id: string;
@@ -63,134 +70,6 @@ const DIV_MUL_PRESETS: readonly DivMulPreset[] = [
     story: "|R| 超过 10% 后，三阶尾巴 r³ 开始发胖，升级版误差也超过 1.5%——此时应立刻改用 415 份数法（≈ -1/7）！",
   },
 ];
-
-interface FractionAnchor {
-  n: number;
-  pct: number;
-  label: string;
-}
-
-const FRACTION_ANCHORS: readonly FractionAnchor[] = [
-  { n: 6, pct: 16.67, label: "1/6" },
-  { n: 7, pct: 14.29, label: "1/7" },
-  { n: 8, pct: 12.5, label: "1/8" },
-  { n: 9, pct: 11.11, label: "1/9" },
-  { n: 10, pct: 10.0, label: "1/10" },
-  { n: 11, pct: 9.09, label: "1/11" },
-  { n: 12, pct: 8.33, label: "1/12" },
-  { n: 13, pct: 7.69, label: "1/13" },
-  { n: 14, pct: 7.14, label: "1/14" },
-  { n: 15, pct: 6.67, label: "1/15" },
-  { n: 16, pct: 6.25, label: "1/16" },
-  { n: 20, pct: 5.0, label: "1/20" },
-  { n: 25, pct: 4.0, label: "1/25" },
-  { n: 40, pct: 2.5, label: "1/40" },
-  { n: 50, pct: 2.0, label: "1/50" },
-];
-
-function fmt1(v: number): string {
-  return Number.isInteger(Number(v.toFixed(1))) ? v.toFixed(0) : v.toFixed(1);
-}
-
-function fmt2(v: number): string {
-  return v.toFixed(2);
-}
-
-function matchFractionAnchor(pct: number): FractionAnchor | null {
-  // 若已贴近好算的整百分比（如 7.02% ≈ 7%、6.01% ≈ 6%），直接乘比百化分除 14/16 更顺手
-  const nearestInt = Math.round(pct);
-  if (
-    nearestInt !== 5 &&
-    nearestInt !== 10 &&
-    nearestInt !== 4 &&
-    nearestInt !== 2 &&
-    Math.abs(pct - nearestInt) <= 0.08
-  ) {
-    return null;
-  }
-  let best: FractionAnchor | null = null;
-  let bestDiff = Infinity;
-  for (const a of FRACTION_ANCHORS) {
-    const diff = Math.abs(pct - a.pct);
-    if (diff <= 0.1 && diff < bestDiff) {
-      best = a;
-      bestDiff = diff;
-    }
-  }
-  return best;
-}
-
-/** 自动生成「一增一减」口算 r² 的人话拆解 */
-function buildRSquaredTrick(rAbsPct: number): {
-  exactPct: number;
-  roundedPct: number;
-  trickText: string;
-} {
-  const exactPct = (rAbsPct * rAbsPct) / 100;
-  const roundedPct = Number(exactPct.toFixed(2));
-  const nearestInt = Math.round(rAbsPct);
-  const diff = Math.abs(rAbsPct - nearestInt);
-
-  if (rAbsPct === 0) {
-    return { exactPct: 0, roundedPct: 0, trickText: "0%² = 0%" };
-  }
-  if (diff < 0.05) {
-    return {
-      exactPct,
-      roundedPct,
-      trickText: `${nearestInt} × ${nearestInt} = ${nearestInt * nearestInt} → 移两位小数得 ${fmt2(exactPct)}%`,
-    };
-  }
-  const partner = Number((2 * rAbsPct - nearestInt).toFixed(1));
-  const prod = Number((nearestInt * partner).toFixed(1));
-  return {
-    exactPct,
-    roundedPct,
-    trickText: `一增一减：${rAbsPct.toFixed(1)}² ≈ ${nearestInt} × ${partner.toFixed(1)} = ${prod} → 约 ${fmt2(prod / 100)}%（粗记 ${exactPct.toFixed(1)}%）`,
-  };
-}
-
-/** 自动把 B × r' 拆成最顺手的两步口算 */
-function buildSplitMulSteps(
-  b: number,
-  ratePct: number,
-): {
-  expr: string;
-  calcLine: string;
-  result: number;
-} {
-  const isQuarterStep = Math.abs(ratePct * 4 - Math.round(ratePct * 4)) < 0.04;
-  const rVal = isQuarterStep ? Number(ratePct.toFixed(2)) : Number(ratePct.toFixed(1));
-  if (rVal <= 0) {
-    return { expr: `${b} × 0%`, calcLine: "0", result: 0 };
-  }
-  // 优先靠齐常见好算锚点：10%, 5%, 或整百分比
-  const anchors = [10, 5, 15, 2, 1];
-  let bestAnchor = Math.round(rVal);
-  if (Math.abs(rVal - 10) <= 1.2) bestAnchor = 10;
-  else if (Math.abs(rVal - 5) <= 1.2) bestAnchor = 5;
-  else if (Math.abs(rVal - 15) <= 1.5) bestAnchor = 15;
-  else if (anchors.includes(Math.round(rVal))) bestAnchor = Math.round(rVal);
-
-  const rem = Number((rVal - bestAnchor).toFixed(2));
-  const part1 = (b * bestAnchor) / 100;
-  if (Math.abs(rem) < 0.04) {
-    return {
-      expr: `${b} × ${bestAnchor}%`,
-      calcLine: `${fmt1(part1)}`,
-      result: part1,
-    };
-  }
-  const part2 = (b * Math.abs(rem)) / 100;
-  const sign = rem > 0 ? "+" : "−";
-  const total = rem > 0 ? part1 + part2 : part1 - part2;
-  const remStr = isQuarterStep ? Math.abs(rem).toFixed(2) : Math.abs(rem).toFixed(1);
-  return {
-    expr: `${b} × (${bestAnchor}% ${sign} ${remStr}%)`,
-    calcLine: `${fmt1(part1)} ${sign} ${fmt1(part2)} = ${fmt1(total)}`,
-    result: total,
-  };
-}
 
 export function DivToMulSandbox() {
   const bSliderId = useId();
@@ -280,17 +159,19 @@ export function DivToMulSandbox() {
   const upgradedBarPct = isZero ? 0 : (xUpgraded / magMax) * 100;
   const patchWidthPct = Math.abs(upgradedBarPct - coarseBarPct);
 
-  // 3 步口算拆解
+  // 3 步口算拆解（超 10% 红线时关闭百化分联动，避免红灯区误导继续用 r′）
   const r2Info = useMemo(() => buildRSquaredTrick(rAbsPct), [rAbsPct]);
   const activeRateForMul = patchOn ? rPrimePct : rAbsPct;
   const fractionHit = useMemo(
-    () => (patchOn && !isZero ? matchFractionAnchor(rPrimePct) : null),
-    [patchOn, isZero, rPrimePct],
+    () => (patchOn && !isZero ? matchFractionAnchor(rPrimePct, rAbsPct) : null),
+    [patchOn, isZero, rPrimePct, rAbsPct],
   );
   const splitMul = useMemo(
     () => buildSplitMulSteps(b, activeRateForMul),
     [b, activeRateForMul],
   );
+  const xStep3 = fractionHit ? b / fractionHit.n : splitMul.result;
+  const aStep3 = isZero ? b : isNeg ? b + xStep3 : b - xStep3;
 
   // 红绿灯状态
   const zoneStatus: "sweet" | "safe" | "danger" =
@@ -415,7 +296,7 @@ export function DivToMulSandbox() {
             }}
             className="mt-1 min-h-[44px] w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
-          <div className="flex justify-between font-mono text-[11px] text-subtle">
+          <div className="flex justify-between font-mono text-2xs text-subtle">
             <span>100</span>
             <span>5000</span>
             <span>9500</span>
@@ -460,7 +341,7 @@ export function DivToMulSandbox() {
             }}
             className="mt-1 min-h-[44px] w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
-          <div className="flex justify-between font-mono text-[11px] text-subtle">
+          <div className="flex justify-between font-mono text-2xs text-subtle">
             <span className="text-negative">−15%</span>
             <span>−10%</span>
             <span>0%</span>
@@ -479,7 +360,7 @@ export function DivToMulSandbox() {
                   ? "+r² 零头补丁"
                   : "−r² 溢出切回"}
             </p>
-            <p className="text-[11px] leading-4 text-muted">
+            <p className="text-2xs leading-4 text-muted">
               {patchOn
                 ? isZero
                   ? "当前增速为 0%，无需修正"
@@ -530,7 +411,7 @@ export function DivToMulSandbox() {
             </h4>
             <span
               className={cn(
-                "shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold",
+                "shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-2xs font-semibold",
                 isZero
                   ? "bg-surface-2 text-muted"
                   : isNeg
@@ -604,7 +485,7 @@ export function DivToMulSandbox() {
             </div>
           </div>
 
-          <p className="rounded-control border border-line bg-surface-2/70 px-2.5 py-2 text-[11px] leading-5 text-muted">
+          <p className="rounded-control border border-line bg-surface-2/70 px-2.5 py-2 text-2xs leading-5 text-muted">
             {isZero ? (
               "增长率为 0% 时，现期与基期完全相等；把上方 R 滑杆往左或往右拖，观察哪一条更长。"
             ) : isNeg ? (
@@ -632,7 +513,7 @@ export function DivToMulSandbox() {
               <Search className="size-3.5 text-accent" aria-hidden="true" />
               ② 增量放大镜：把差额 {isNeg ? "|X|" : "X"} 放大 10 倍看补丁
             </h4>
-            <span className="font-mono text-[11px] num text-muted">
+            <span className="font-mono text-2xs num text-muted">
               真值标线 = <strong className="text-ink">{fmt2(xExact)}</strong>
             </span>
           </div>
@@ -671,7 +552,7 @@ export function DivToMulSandbox() {
                     <>
                       {/* 负增长：左侧主体 B×r */}
                       <div
-                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-accent/25 border-r border-accent/60 font-mono text-[11px] font-bold num text-ink motion-safe:transition-[width]"
+                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-accent/25 border-r border-accent/60 font-mono text-2xs font-bold num text-ink motion-safe:transition-[width]"
                         style={{ width: `${coarseBarPct}%` }}
                       >
                         {coarseBarPct >= 26 ? `粗算 B×r = ${fmt1(xCoarse)}` : ""}
@@ -717,9 +598,9 @@ export function DivToMulSandbox() {
                     </>
                   ) : (
                     <>
-                      {/* 正增长：开补丁时以升级版为界展示 −r² 切回；关补丁时以真值标线为界高亮珊瑚色多算溢出 */}
+                      {/* 正增长：开补丁时展示 升级版主体 + r³ 极小三阶残余 + 真值标线右侧被切回的 −r² 溢出 */}
                       <div
-                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-mark/28 border-r border-mark/65 font-mono text-[11px] font-bold num text-ink motion-safe:transition-[width]"
+                        className="absolute inset-y-0 left-0 flex items-center justify-center bg-mark/28 border-r border-mark/65 font-mono text-2xs font-bold num text-ink motion-safe:transition-[width]"
                         style={{ width: `${patchOn ? upgradedBarPct : exactPinPct}%` }}
                       >
                         {(patchOn ? upgradedBarPct : exactPinPct) >= 26
@@ -729,6 +610,22 @@ export function DivToMulSandbox() {
                           : ""}
                       </div>
 
+                      {patchOn && exactPinPct > upgradedBarPct + 0.25 ? (
+                        <div
+                          className={cn(
+                            "absolute inset-y-0 motion-safe:transition-[left,width]",
+                            zoneStatus === "danger"
+                              ? "bg-negative/45"
+                              : "bg-riso-butter/75",
+                          )}
+                          style={{
+                            left: `${upgradedBarPct}%`,
+                            width: `${Math.max(0, exactPinPct - upgradedBarPct)}%`,
+                          }}
+                          title={`三阶余项 +r³ ≈ +${fmt2(xResidual)}（升级版略低于真值的极小尾巴）`}
+                        />
+                      ) : null}
+
                       <div
                         className={cn(
                           "absolute inset-y-0 flex items-center justify-center font-mono text-2xs leading-none font-bold motion-safe:transition-[left,width]",
@@ -737,19 +634,19 @@ export function DivToMulSandbox() {
                             : "border-r border-negative bg-riso-coral/85 text-riso-ink",
                         )}
                         style={{
-                          left: `${patchOn ? upgradedBarPct : exactPinPct}%`,
+                          left: `${exactPinPct}%`,
                           width: `${Math.max(
-                            patchOn ? patchWidthPct : Math.max(0, coarseBarPct - exactPinPct),
+                            Math.max(0, coarseBarPct - exactPinPct),
                             2.2,
                           )}%`,
                         }}
                         title={
                           patchOn
-                            ? `已切回 −r² 多算溢出：−${fmt2(xPatchAbs)}`
+                            ? `已切回 −r²（总切回 −${fmt2(xPatchAbs)}，净消溢出 ${fmt2(xCoarse - xExact)}，余极小三阶项 +${fmt2(xResidual)}）`
                             : `未切回的溢出多算：约 +${fmt2(xCoarse - xExact)}`
                         }
                       >
-                        {(patchOn ? patchWidthPct : coarseBarPct - exactPinPct) >= 7
+                        {coarseBarPct - exactPinPct >= 7
                           ? patchOn
                             ? "−r²"
                             : "多算!"
@@ -761,7 +658,7 @@ export function DivToMulSandbox() {
 
                 {/* 当前落点下角标（w-0 防窄屏边界溢出） */}
                 <div
-                  className="pointer-events-none absolute bottom-0 z-30 flex w-0 justify-center whitespace-nowrap font-mono text-[11px] font-bold num motion-safe:transition-[left]"
+                  className="pointer-events-none absolute bottom-0 z-30 flex w-0 justify-center whitespace-nowrap font-mono text-2xs font-bold num motion-safe:transition-[left]"
                   style={{
                     left: `${Math.min(96, Math.max(4, patchOn ? upgradedBarPct : coarseBarPct))}%`,
                   }}
@@ -787,7 +684,7 @@ export function DivToMulSandbox() {
               </div>
 
               {/* 三段构成芯片：不管 r 多小都能清晰读出精准拆解 */}
-              <div className="grid gap-2 sm:grid-cols-3 text-[11px]">
+              <div className="grid gap-2 sm:grid-cols-3 text-2xs">
                 <div
                   className={cn(
                     "rounded-control border p-2 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
@@ -842,10 +739,14 @@ export function DivToMulSandbox() {
 
                 <div
                   className={cn(
-                    "rounded-control border p-2",
-                    zoneStatus === "danger"
-                      ? "border-negative/55 bg-negative-soft/45"
-                      : "border-line bg-surface-2/60",
+                    "rounded-control border p-2 transition-[border-color,background-color,opacity] motion-reduce:transition-none",
+                    focusStep === 2
+                      ? "border-2 border-line-strong bg-today-surface"
+                      : focusStep === 1 || focusStep === 3
+                        ? "border-line bg-surface-2/60 opacity-65"
+                        : zoneStatus === "danger"
+                          ? "border-negative/55 bg-negative-soft/45"
+                          : "border-line bg-surface-2/60",
                   )}
                 >
                   <p className="text-subtle">③ 三阶尾巴 B × r³</p>
@@ -901,7 +802,7 @@ export function DivToMulSandbox() {
             ))}
           </div>
           {fractionHit ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-[11px] font-bold text-riso-ink">
+            <span className="inline-flex items-center gap-1 rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
               <Sparkles className="size-3" aria-hidden="true" />
               惊喜联动百化分：r′ ≈ {fractionHit.pct}% = {fractionHit.label} → 可直接 {b} ÷ {fractionHit.n} ≈ {fmt1(b / fractionHit.n)}！
             </span>
@@ -920,13 +821,13 @@ export function DivToMulSandbox() {
                   : "border-line bg-surface-2/55 opacity-65",
             )}
           >
-            <p className="text-[11px] font-semibold text-subtle">
+            <p className="text-2xs font-semibold text-subtle">
               第 1 步 · 1 秒口算 r²
             </p>
             <p className="font-mono text-sm font-bold num text-ink">
               ({rAbsPct.toFixed(1)}%)² ≈ {fmt2(r2Info.exactPct)}%
             </p>
-            <p className="text-[11px] leading-4 text-muted">{r2Info.trickText}</p>
+            <p className="text-2xs leading-4 text-muted">{r2Info.trickText}</p>
           </div>
 
           {/* Step 2 */}
@@ -940,7 +841,7 @@ export function DivToMulSandbox() {
                   : "border-accent/35 bg-accent-soft/30 opacity-65",
             )}
           >
-            <p className="text-[11px] font-semibold text-subtle">
+            <p className="text-2xs font-semibold text-subtle">
               第 2 步 · 合成修正率 r′（{isNeg ? "负加" : "正减"}）
             </p>
             <p className="font-mono text-sm font-bold num text-accent">
@@ -950,7 +851,7 @@ export function DivToMulSandbox() {
                   ? `r′ = ${rAbsPct.toFixed(1)}% ${isNeg ? "+" : "−"} ${fmt2(r2Info.exactPct)}% = ${fmt2(rPrimePct)}%`
                   : `未贴补丁：r = ${rAbsPct.toFixed(1)}%`}
             </p>
-            <p className="text-[11px] leading-4 text-muted">
+            <p className="text-2xs leading-4 text-muted">
               {isZero
                 ? "无增减"
                 : isNeg
@@ -970,22 +871,30 @@ export function DivToMulSandbox() {
                   : "border-positive/40 bg-positive-soft/35 opacity-65",
             )}
           >
-            <p className="text-[11px] font-semibold text-subtle">
+            <p className="text-2xs font-semibold text-subtle">
               第 3 步 · 拆分乘 B 得 {isNeg ? "|X|" : "X"}，顺手出 A
             </p>
             <p className="font-mono text-xs font-bold num text-ink">
               {fractionHit
-                ? `${b} ÷ ${fractionHit.n} ≈ ${fmt1(b / fractionHit.n)}（百化分秒杀）`
+                ? `${b} ÷ ${fractionHit.n} ≈ ${fmt1(xStep3)}（百化分秒杀）`
                 : `${splitMul.expr}`}
             </p>
             <p className="font-mono text-xs font-bold num text-positive">
               {fractionHit
-                ? `拆分核对：${splitMul.calcLine}`
+                ? `基期 A = ${b} ${isNeg ? "+" : "−"} ${fmt1(xStep3)} ≈ ${fmt1(aStep3)}`
                 : `= ${splitMul.calcLine}`}
             </p>
-            <p className="font-mono text-[11px] num text-muted">
-              基期 A = {b} {isNeg ? "+" : "−"} {fmt1(xShown)} ≈{" "}
-              <strong className="text-ink">{fmt1(aShown)}</strong>（精算 {fmt1(aExact)}）
+            <p className="font-mono text-2xs num text-muted">
+              {fractionHit ? (
+                <>
+                  精算 A = <strong className="text-ink">{fmt1(aExact)}</strong>（拆分 {splitMul.expr} = {fmt1(splitMul.result)}）
+                </>
+              ) : (
+                <>
+                  基期 A = {b} {isNeg ? "+" : "−"} {fmt1(xStep3)} ≈{" "}
+                  <strong className="text-ink">{fmt1(aStep3)}</strong>（精算 {fmt1(aExact)}）
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -1005,7 +914,7 @@ export function DivToMulSandbox() {
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] num">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-2xs num">
             <span className="text-muted">
               粗算 B×r：<strong className="text-ink">{fmt1(xCoarse)}</strong>
               （基期 {fmt1(aCoarse)}，增量误差{" "}
@@ -1024,12 +933,12 @@ export function DivToMulSandbox() {
             </span>
           </div>
 
-          <span className="font-mono text-[11px] font-bold num text-ink">
+          <span className="font-mono text-2xs font-bold num text-ink">
             当前求基期误差：{activeBaseRelErrPct.toFixed(3)}%
           </span>
         </div>
 
-        <p className="mt-1.5 text-[11px] leading-5 text-muted">
+        <p className="mt-1.5 text-2xs leading-5 text-muted">
           {isZero ? (
             "拖动 R 滑杆对比「粗算 B×r」与「升级版 B×(r±r²)」的误差差距。"
           ) : zoneStatus === "danger" ? (

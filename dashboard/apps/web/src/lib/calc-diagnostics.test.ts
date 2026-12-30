@@ -29,6 +29,47 @@ test("diagnoseCalcEstimateTrap: 识别增长量漏除 (1+R) 与基期符号算�
   assert.ok(firstOrderOnly && firstOrderOnly.includes("二阶修正"));
 });
 
+test("diagnoseCalcEstimateTrap: 负增长减少量与超 10% 红线不给反教材处方", () => {
+  // 负增长 [-10%, 0%] 求减少量正数：应给正数并推荐化除为乘，绝不给负号或推荐假设分配
+  const negMag = diagnoseCalcEstimateTrap({
+    stemText: "现期 B = 3528，增长率 R = -5.3%，请自行选用最顺手的速算方法求同比减少量 |X|（输入正数）：",
+    answerValue: 197.4,
+    userValue: 187,
+    tolerance: 3,
+  });
+  assert.ok(negMag && negMag.includes("化除为乘"));
+  assert.ok(!negMag.includes("假设分配"));
+  assert.ok(!negMag.includes("-197"));
+
+  // 负增长题干要求输入正数但用户填了负号
+  const negSign = diagnoseCalcEstimateTrap({
+    stemText: "现期 B = 3528，增长率 R = -5.3%，求同比减少量 |X|（输入正数）：",
+    answerValue: 197.4,
+    userValue: -197.4,
+    tolerance: 3,
+  });
+  assert.ok(negSign && negSign.includes("输入正数"));
+
+  // |R| > 10% 时一阶化除为乘：应警告越过 10% 红线，不再推荐补 r' = r - r²
+  const over10 = diagnoseCalcEstimateTrap({
+    stemText: "现期 B = 942，增长率 R = +22.5%，求基期量 A：",
+    answerValue: 769,
+    userValue: 730,
+    tolerance: 3,
+  });
+  assert.ok(over10 && over10.includes("超过 10%"));
+  assert.ok(!over10.includes("r − r²"));
+
+  // 负增长 [-10%, -5%] 求基期填一阶近似：应提示 r' = r + r² 而非 r - r²
+  const negBase = diagnoseCalcEstimateTrap({
+    stemText: "现期 B = 2653，增长率 R = -8.4%，求基期量 A：",
+    answerValue: 2896.3,
+    userValue: 2876,
+    tolerance: 5,
+  });
+  assert.ok(negBase && negBase.includes("r + r²"));
+});
+
 test("suansuanStepDemo & suansuanTutorialLinkForType: 为假设分配输出具体首步与正确回链", () => {
   const demo = suansuanStepDemo({
     id: "q-assume-1",
