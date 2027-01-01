@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Menu,
   MinusCircle,
+  PanelLeftClose,
+  PanelLeftOpen,
   Pause,
   Pencil,
   Play,
@@ -108,7 +110,7 @@ export function SuansuanInfiniteDrill({
   config: InfiniteDrillConfig;
 }) {
   const router = useRouter();
-  const { openMobileNav } = useAppShell();
+  const { openMobileNav, zenSidebarExpanded, toggleZenSidebar } = useAppShell();
   const storage = useInfiniteStorage();
 
   const [phase, setPhase] = useState<Phase>("gate");
@@ -561,14 +563,31 @@ export function SuansuanInfiniteDrill({
           >
             <Menu className="size-4" aria-hidden />
           </button>
-          <Link
-            href="/suansuan"
+          <button
+            type="button"
+            onClick={toggleZenSidebar}
+            aria-expanded={zenSidebarExpanded}
+            aria-controls="desktop-sidebar"
+            aria-keyshortcuts="["
+            aria-label={zenSidebarExpanded ? "收起全局导航侧栏" : "展开全局导航侧栏"}
+            title={zenSidebarExpanded ? "收起侧栏（[）" : "展开侧栏（[）"}
+            className="riso-tool tap-expand hidden size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:inline-flex"
+          >
+            {zenSidebarExpanded ? (
+              <PanelLeftClose className="size-4" aria-hidden />
+            ) : (
+              <PanelLeftOpen className="size-4" aria-hidden />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={onExit}
             aria-label="返回速算首页"
             className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             <span className="hidden sm:inline">速算首页</span>
-          </Link>
+          </button>
           <div className="min-w-0">
             <h1
               title={label}
@@ -577,20 +596,13 @@ export function SuansuanInfiniteDrill({
               {label}
             </h1>
             <p className="hidden text-2xs text-muted sm:block">
-              <span className="num">{total}</span> 题 · {practiceModeLabel}模式 · 同步 learning.db
+              <span className="num">{total}</span> 题 · {practiceModeLabel}模式 · 自动保存至本机
             </p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
           <ThemeToggle />
-          <button
-            type="button"
-            onClick={onExit}
-            className="riso-tool tap-expand inline-flex h-8 items-center px-3 text-xs text-muted hover:text-ink"
-          >
-            退出
-          </button>
         </div>
       </header>
 
@@ -970,10 +982,10 @@ export function SuansuanInfiniteDrill({
             <p className="mt-1 text-xs text-muted">
               有效用时不含暂停与后台 ·{" "}
               {runSyncState === "synced"
-                ? "已同步 learning.db"
+                ? "已同步至本机记录"
                 : runSyncState === "error"
                   ? "本地已保存，整组汇总同步稍后重试"
-                  : "正在同步 learning.db…"}
+                  : "正在同步本机记录…"}
             </p>
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-control border border-line bg-surface-2 px-3 py-2">

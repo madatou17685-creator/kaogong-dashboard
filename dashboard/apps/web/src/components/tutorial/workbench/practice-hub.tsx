@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, ArrowLeft, ArrowRight, BookMarked } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  BookMarked,
+  ChevronDown,
+  ChevronUp,
+  Play,
+  SlidersHorizontal,
+} from "lucide-react";
 import type {
   AttemptSource,
   LearningDrillRunRecord,
@@ -17,7 +26,7 @@ import { RecognitionDrillCard } from "@/components/tutorial/workbench/recognitio
 import { PracticeCountdownBadge } from "@/components/tutorial/workbench/practice-countdown-badge";
 import {
   createEmptyQuestionState,
-  formatScheduleText,
+  MODE_OPTIONS,
 } from "@/components/tutorial/workbench/practice-hub-helpers";
 import {
   PracticeConfigConsole,
@@ -30,6 +39,49 @@ import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import type { PracticeMode, PracticeQueueItem } from "@/lib/practice-engine";
 import type { PracticeHomeData } from "@/lib/queries/tutorial-practice";
+
+function formatHumanScheduleNote(input: {
+  streak: number;
+  dueAt: number | null;
+  correct: boolean;
+  rating?: string;
+  intervalDays?: number | null;
+  leech?: boolean;
+  lapses?: number;
+  examClamped?: boolean;
+  graduated?: boolean;
+}): string {
+  const parts: string[] = [];
+  if (!input.correct) {
+    parts.push("已加入错题本 · 明天复测");
+  } else if (input.graduated || (input.dueAt === null && input.streak > 0)) {
+    parts.push("已熟练掌握 · 移出复习队列");
+  } else if (input.dueAt !== null) {
+    const days =
+      typeof input.intervalDays === "number" && input.intervalDays > 0
+        ? input.intervalDays
+        : Math.max(
+            1,
+            Math.round((input.dueAt - Date.now()) / (24 * 60 * 60 * 1000)),
+          );
+    const prefix = input.rating === "hard" ? "已记入复盘 · " : "";
+    parts.push(
+      `${prefix}${days} 天后复测${input.examClamped ? "（已按考期收紧）" : ""}`,
+    );
+  } else {
+    parts.push("本机已保存");
+  }
+
+  if (input.leech) {
+    const lapseText =
+      typeof input.lapses === "number" && input.lapses > 0
+        ? `（累计错 ${input.lapses} 次）`
+        : "";
+    parts.push(`顽固错题${lapseText}，建议回原课重学方法`);
+  }
+
+  return parts.join(" · ");
+}
 
 export function PracticeHub({
   homeData,
@@ -69,6 +121,7 @@ export function PracticeHub({
   const [queue, setQueue] = useState<PracticeQueueItem[]>([]);
   const [poolTotal, setPoolTotal] = useState<number>(0);
   const [hasFetched, setHasFetched] = useState<boolean>(false);
+  const [configExpanded, setConfigExpanded] = useState<boolean>(false);
   const [cursor, setCursor] = useState<number>(0);
 
   const [questionStates, setQuestionStates] = useState<
@@ -151,7 +204,7 @@ export function PracticeHub({
         onOk?.(data);
       } catch (err) {
         setSyncError(
-          `写入学习库失败（${err instanceof Error ? err.message : "网络错误"}）`,
+          `保存学习记录失败（${err instanceof Error ? err.message : "网络错误"}）`,
         );
       }
     },
@@ -244,6 +297,9 @@ export function PracticeHub({
         setRecogResults({});
         setCursor(0);
         setHasFetched(true);
+        if (nextItems.length > 0) {
+          setConfigExpanded(false);
+        }
         sessionStartedAtRef.current = Date.now();
         runRecordedRef.current = false;
         setCountdownInitialSec(Math.max(60, Math.round(budgetSec)));
@@ -455,13 +511,12 @@ export function PracticeHub({
 
             setScheduleNotes((prev) => ({
               ...prev,
-              [questionId]: formatScheduleText({
+              [questionId]: formatHumanScheduleNote({
                 streak: nextStreak,
                 dueAt: nextDueAt,
                 correct,
                 rating: nextRating,
                 intervalDays: nextIntervalDays,
-                stabilityDays: nextStabilityDays,
                 leech: nextLeech,
                 lapses: nextLapses,
                 examClamped: nextExamClamped,
@@ -591,13 +646,12 @@ export function PracticeHub({
             });
             setScheduleNotes((prev) => ({
               ...prev,
-              [questionId]: formatScheduleText({
+              [questionId]: formatHumanScheduleNote({
                 streak: nextStreak,
                 dueAt: nextDueAt,
                 correct: true,
                 rating: "hard",
                 intervalDays: nextIntervalDays,
-                stabilityDays: nextStabilityDays,
                 leech: nextLeech,
                 lapses: nextLapses,
                 examClamped: nextExamClamped,
@@ -665,39 +719,106 @@ export function PracticeHub({
     setCountdownResetKey((k) => k + 1);
   };
 
+  const isPracticeActive = hasFetched && queue.length > 0;
+  const activeModeLabel =
+    MODE_OPTIONS.find((m) => m.mode === mode)?.label ?? mode;
+  const activeScopeLabel =
+    courseKey === "exam"
+      ? `${homeData.activePresetShortLabel}核心课`
+      : courseKey === "all"
+        ? "全部行测"
+        : (courseTitleMap[courseKey] ?? courseKey);
+  const dueZeroHasUpcoming =
+    mode === "due" &&
+    homeData.totalDue === 0 &&
+    homeData.totalScheduled > 0;
+  const upcomingPullCount = Math.min(size, homeData.totalScheduled);
+
   return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow={
-          <Link
-            href="/tutorials"
-            className="tap-control inline-flex items-center gap-1 text-muted hover:text-ink"
-          >
-            <ArrowLeft className="size-3" aria-hidden />
-            行测诊断学习台
-          </Link>
-        }
-        title="统一刷题与复习引擎"
-        description={
-          <span className="num">
-            全 {homeData.courses.length} 门行测通用原地刷题 · 题库共{" "}
-            {homeData.totalQuestions} 题 · 今日到期 {homeData.totalDue} 题 · 已排期{" "}
-            {homeData.totalScheduled} 题
-            {homeData.totalLeeches > 0
-              ? ` · 顽固错题 ${homeData.totalLeeches} 题`
-              : ""}
-          </span>
-        }
-        actions={
-          <Link
-            href="/tutorials/notebook"
-            className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <BookMarked className="size-3.5 text-accent" aria-hidden />
-            个人讲义夹 ({homeData.totalWrongPool})
-          </Link>
-        }
-      />
+    <div className="space-y-4">
+      {isPracticeActive ? (
+        <div
+          data-practice-compact-bar
+          className="riso-card-sm flex min-h-11 flex-wrap items-center justify-between gap-2 px-3.5 py-2"
+        >
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs">
+            <Link
+              href="/tutorials"
+              aria-label="返回行测诊断学习台"
+              title="返回行测诊断学习台"
+              className="tap-expand inline-flex size-7 items-center justify-center rounded-control border border-line bg-surface text-muted hover:text-ink"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden />
+            </Link>
+            <span className="rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+              {activeModeLabel}
+            </span>
+            <span className="truncate font-medium text-ink">
+              {activeScopeLabel}
+              {chapterTitle ? ` · ${chapterTitle}` : ""}
+            </span>
+            <span className="font-mono text-2xs num text-muted">
+              进度 {summary.answered}/{summary.total}
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href="/tutorials/notebook"
+              className="tap-control hidden items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-muted hover:text-ink sm:inline-flex"
+            >
+              <BookMarked className="size-3 text-accent" aria-hidden />
+              错题与笔记 ({homeData.totalWrongPool})
+            </Link>
+            <button
+              type="button"
+              aria-expanded={configExpanded}
+              onClick={() => setConfigExpanded((v) => !v)}
+              className="riso-pill tap-control inline-flex items-center gap-1 bg-surface px-3 py-1 text-2xs font-semibold text-ink hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <SlidersHorizontal className="size-3" aria-hidden />
+              {configExpanded ? "收起筛选" : "切换模式 / 调整筛选"}
+              {configExpanded ? (
+                <ChevronUp className="size-3" aria-hidden />
+              ) : (
+                <ChevronDown className="size-3" aria-hidden />
+              )}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <PageHeader
+          eyebrow={
+            <Link
+              href="/tutorials"
+              className="tap-control inline-flex items-center gap-1 text-muted hover:text-ink"
+            >
+              <ArrowLeft className="size-3" aria-hidden />
+              行测诊断学习台
+            </Link>
+          }
+          title="统一刷题与复习引擎"
+          description={
+            <span className="num">
+              全 {homeData.courses.length} 门行测通用原地刷题 · 题库共{" "}
+              {homeData.totalQuestions} 题 · 今日到期 {homeData.totalDue} 题 · 近期待复习{" "}
+              {homeData.totalScheduled} 题
+              {homeData.totalLeeches > 0
+                ? ` · 顽固错题 ${homeData.totalLeeches} 题`
+                : ""}
+            </span>
+          }
+          actions={
+            <Link
+              href="/tutorials/notebook"
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <BookMarked className="size-3.5 text-accent" aria-hidden />
+              错题与笔记 ({homeData.totalWrongPool})
+            </Link>
+          }
+        />
+      )}
 
       {syncError ? (
         <div
@@ -708,45 +829,45 @@ export function PracticeHub({
         </div>
       ) : null}
 
-      <PracticeModeTabs
-        mode={mode}
-        homeData={homeData}
-        onSelectMode={(next) => {
-          setMode(next);
-          setHasFetched(false);
-          setQueue([]);
-        }}
-      />
+      {!isPracticeActive || configExpanded ? (
+        <>
+          <PracticeModeTabs
+            mode={mode}
+            homeData={homeData}
+            onSelectMode={(next) => {
+              setMode(next);
+              setIncludeScheduled(false);
+              setHasFetched(false);
+              setQueue([]);
+              setConfigExpanded(false);
+            }}
+          />
 
-      <PracticeConfigConsole
-        mode={mode}
-        homeData={homeData}
-        courseKey={courseKey}
-        onChangeCourseKey={setCourseKey}
-        activeCourseMeta={activeCourseMeta}
-        chapterTitle={chapterTitle}
-        onChangeChapterTitle={setChapterTitle}
-        errorTag={errorTag}
-        onChangeErrorTag={setErrorTag}
-        size={size}
-        onChangeSize={setSize}
-        onlyFourOption={onlyFourOption}
-        onChangeOnlyFourOption={setOnlyFourOption}
-        includeScheduled={includeScheduled}
-        onChangeIncludeScheduled={(next) => {
-          setIncludeScheduled(next);
-          if (hasFetched && mode === "due") {
-            void startQueue({ includeScheduled: next });
-          }
-        }}
-        favoritesOnly={favoritesOnly}
-        onChangeFavoritesOnly={setFavoritesOnly}
-        enableTimer={enableTimer}
-        onChangeEnableTimer={setEnableTimer}
-        loading={loading}
-        hasFetched={hasFetched}
-        onStartQueue={(override) => void startQueue(override)}
-      />
+          <PracticeConfigConsole
+            mode={mode}
+            homeData={homeData}
+            courseKey={courseKey}
+            onChangeCourseKey={setCourseKey}
+            activeCourseMeta={activeCourseMeta}
+            chapterTitle={chapterTitle}
+            onChangeChapterTitle={setChapterTitle}
+            errorTag={errorTag}
+            onChangeErrorTag={setErrorTag}
+            size={size}
+            onChangeSize={setSize}
+            onlyFourOption={onlyFourOption}
+            onChangeOnlyFourOption={setOnlyFourOption}
+            favoritesOnly={favoritesOnly}
+            onChangeFavoritesOnly={setFavoritesOnly}
+            enableTimer={enableTimer}
+            onChangeEnableTimer={setEnableTimer}
+            loading={loading}
+            hasFetched={hasFetched}
+            hideStartButton={dueZeroHasUpcoming && !hasFetched}
+            onStartQueue={(override) => void startQueue(override)}
+          />
+        </>
+      ) : null}
 
       {loadError ? (
         <div className="rounded-card border border-negative/40 bg-negative-soft p-4 text-xs text-negative">
@@ -755,19 +876,65 @@ export function PracticeHub({
       ) : null}
 
       {!hasFetched ? (
-        <PracticeReadyCard mode={mode} onStart={() => void startQueue()} />
+        dueZeroHasUpcoming ? (
+          <section className="riso-card-active flex flex-wrap items-center justify-between gap-4 p-5 text-today-ink">
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-today-ink">
+                今日到期复习已清零，明天/近期待复习{" "}
+                <span className="font-mono num">{homeData.totalScheduled}</span> 题
+              </p>
+              <p className="text-xs text-today-muted">
+                复习记录均保存在本机；想趁热打铁可直接把近期排期题提前拉入本组巩固。
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => {
+                setIncludeScheduled(true);
+                void startQueue({ mode: "due", includeScheduled: true });
+              }}
+              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Play className="size-3.5" aria-hidden />
+              提前巩固 {upcomingPullCount} 题
+            </button>
+          </section>
+        ) : (
+          <PracticeReadyCard mode={mode} />
+        )
       ) : queue.length === 0 ? (
-        <section className="riso-card-sm p-6 text-center">
+        <section className="riso-card-sm space-y-3 p-6 text-center">
           <p className="text-sm font-bold text-ink">
-            当前筛选条件下暂无符合条件的题目
+            {mode === "due" && homeData.totalScheduled > 0
+              ? `今日到期复习已清零 · 明天/近期待复习 ${homeData.totalScheduled} 题`
+              : "当前筛选条件下暂无符合条件的题目"}
           </p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="text-xs text-muted">
             {mode === "due"
-              ? "今日到期复习已清零！可勾选「含未到期已排期题」提前巩固，或切换到「题型秒判 / 薄弱诊断」。"
+              ? homeData.totalScheduled > 0
+                ? "可直接一键提前巩固近期排期题，或切换到「题型秒判 / 薄弱诊断」。"
+                : "目前还没有排期复习题，先去做题或切换到「题型秒判 / 薄弱诊断」开始积累。"
               : mode === "error-tag"
                 ? "该错因分类下还没有标记错题，先去做题或放宽筛选条件试试。"
                 : "请放宽章节或「仅刷 4 选项」条件后重新抽题。"}
           </p>
+          {mode === "due" && homeData.totalScheduled > 0 ? (
+            <div className="pt-1">
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => {
+                  setIncludeScheduled(true);
+                  void startQueue({ mode: "due", includeScheduled: true });
+                }}
+                className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <Play className="size-3.5" aria-hidden />
+                提前巩固 {upcomingPullCount} 题
+              </button>
+            </div>
+          ) : null}
         </section>
       ) : (
         <div className="space-y-4">

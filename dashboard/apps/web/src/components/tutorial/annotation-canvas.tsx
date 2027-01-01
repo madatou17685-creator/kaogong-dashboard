@@ -259,12 +259,14 @@ export function AnnotationCanvas({
   const historyRef = useRef<InkHistory>(history);
   const activeRef = useRef<ActiveGesture | null>(null);
   const wasEditingRef = useRef(false);
+  const loadedBlockIdRef = useRef<string | null>(null);
   const finishRef = useRef<() => void>(() => {});
   const saveTimerRef = useRef<number | null>(null);
   const pendingSaveRef = useRef<{
     targetId: string;
     strokes: TutorialStroke[];
     aspect?: number;
+    save: (id: string, nextStrokes: TutorialStroke[], aspect?: number) => void;
   } | null>(null);
 
   const clearSaveTimer = useCallback(() => {
@@ -279,8 +281,8 @@ export function AnnotationCanvas({
     const pending = pendingSaveRef.current;
     if (!pending) return;
     pendingSaveRef.current = null;
-    setAnnotation(pending.targetId, pending.strokes, pending.aspect);
-  }, [clearSaveTimer, setAnnotation]);
+    pending.save(pending.targetId, pending.strokes, pending.aspect);
+  }, [clearSaveTimer]);
 
   const scheduleAnnotationSave = useCallback(
     (nextStrokes: TutorialStroke[], aspect?: number) => {
@@ -288,6 +290,7 @@ export function AnnotationCanvas({
         targetId: blockId,
         strokes: nextStrokes,
         aspect,
+        save: setAnnotation,
       };
       clearSaveTimer();
       saveTimerRef.current = window.setTimeout(() => {
@@ -295,7 +298,7 @@ export function AnnotationCanvas({
         const pending = pendingSaveRef.current;
         if (!pending) return;
         pendingSaveRef.current = null;
-        setAnnotation(pending.targetId, pending.strokes, pending.aspect);
+        pending.save(pending.targetId, pending.strokes, pending.aspect);
       }, 400);
     },
     [blockId, clearSaveTimer, setAnnotation],
@@ -441,11 +444,13 @@ export function AnnotationCanvas({
   }, [canvasHeight, replay, size.width]);
 
   const [prevSync, setPrevSync] = useState<{
+    blockId: string;
     editing: boolean;
     savedStrokes: readonly TutorialStroke[] | undefined;
     savedUpdatedAt?: number;
     migrationAspect: number;
   }>({
+    blockId,
     editing,
     savedStrokes,
     savedUpdatedAt,
@@ -453,14 +458,22 @@ export function AnnotationCanvas({
   });
 
   if (
+    prevSync.blockId !== blockId ||
     prevSync.editing !== editing ||
     prevSync.savedStrokes !== savedStrokes ||
     prevSync.savedUpdatedAt !== savedUpdatedAt ||
     prevSync.migrationAspect !== migrationAspect
   ) {
+    const blockChanged = prevSync.blockId !== blockId;
     const enteringEdit = !prevSync.editing && editing;
-    setPrevSync({ editing, savedStrokes, savedUpdatedAt, migrationAspect });
-    if (!editing || enteringEdit) {
+    setPrevSync({
+      blockId,
+      editing,
+      savedStrokes,
+      savedUpdatedAt,
+      migrationAspect,
+    });
+    if (!editing || enteringEdit || blockChanged) {
       const next = prepareStrokes(savedStrokes, migrationAspect);
       setStrokes(next);
       setHistory(createHistory(next));
@@ -470,11 +483,13 @@ export function AnnotationCanvas({
   // 非编辑态：同步 ref 并重绘已保存数据。
   useEffect(() => {
     if (editing) return;
+    loadedBlockIdRef.current = blockId;
     const next = prepareStrokes(savedStrokes, migrationAspect);
     strokesRef.current = next;
     historyRef.current = createHistory(next);
     replay(next);
   }, [
+    blockId,
     editing,
     migrationAspect,
     replay,
@@ -482,19 +497,22 @@ export function AnnotationCanvas({
     savedUpdatedAt,
   ]);
 
-  // 进入编辑态：历史栈只包含本题已保存的笔画，不带上一题/上一状态
+  // 进入编辑态或切换 blockId：历史栈与画布干净重置为当前 blockId 的已存笔画，
+  // 杜绝编辑态跨材料切换时残留旧材料红线或误写入新材料。
   useEffect(() => {
     if (!editing) {
       wasEditingRef.current = false;
       return;
     }
-    if (wasEditingRef.current) return;
+    if (wasEditingRef.current && loadedBlockIdRef.current === blockId) return;
     wasEditingRef.current = true;
+    loadedBlockIdRef.current = blockId;
     const next = prepareStrokes(savedStrokes, migrationAspect);
     strokesRef.current = next;
     historyRef.current = createHistory(next);
     replay(next);
   }, [
+    blockId,
     editing,
     migrationAspect,
     replay,
@@ -586,6 +604,18 @@ export function AnnotationCanvas({
   useEffect(() => {
     finishRef.current = () => finishPointer();
   }, [finishPointer]);
+
+  // 切换 blockId 时先释放未完成手势并立即刷写旧 blockId 待存笔迹，
+  // 确保防抖期间切材料不丢笔、不串写到新 blockId。
+  useEffect(() => {
+    return () => {
+      if (activeRef.current) {
+        activeRef.current = null;
+        unlockDrawingScroll();
+      }
+      flushAnnotationSave();
+    };
+  }, [blockId, flushAnnotationSave, unlockDrawingScroll]);
 
   // 退出编辑/切题时结束当前笔并立即刷写待存笔画，避免“粘笔”或防抖丢笔
   useEffect(() => {

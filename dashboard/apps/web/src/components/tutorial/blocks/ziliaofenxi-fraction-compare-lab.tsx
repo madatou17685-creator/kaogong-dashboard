@@ -731,10 +731,10 @@ export function ZiliaofenxiFractionCompareLab() {
   return (
     <section
       data-visual-lab="zlx-fraction-compare-lab"
-      className="riso-sheet space-y-4 p-4"
+      className="riso-sheet space-y-3 p-3.5"
     >
       {/* 标题与双 Tab 主导航 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
           <Compass className="size-4 shrink-0 text-mark" aria-hidden="true" />
           <h3 className="text-sm font-semibold text-ink">
@@ -744,7 +744,7 @@ export function ZiliaofenxiFractionCompareLab() {
         <div
           role="tablist"
           aria-label="比值比较教具模式切换"
-          className="inline-flex flex-wrap gap-1 rounded-control border border-line-strong bg-surface-2 p-1"
+          className="inline-flex flex-wrap gap-1 rounded-control border border-line-strong bg-surface-2 p-0.5"
         >
           <button
             type="button"
@@ -755,7 +755,7 @@ export function ZiliaofenxiFractionCompareLab() {
               setActiveTab("ray");
             }}
             className={cn(
-              "inline-flex min-h-[44px] items-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              "inline-flex min-h-8 items-center gap-1.5 rounded-control px-2.5 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               activeTab === "ray"
                 ? "bg-riso-butter text-riso-ink"
                 : "text-muted hover:text-ink",
@@ -770,7 +770,7 @@ export function ZiliaofenxiFractionCompareLab() {
             aria-selected={activeTab === "double-line"}
             onClick={() => setActiveTab("double-line")}
             className={cn(
-              "inline-flex min-h-[44px] items-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              "inline-flex min-h-8 items-center gap-1.5 rounded-control px-2.5 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               activeTab === "double-line"
                 ? "bg-riso-butter text-riso-ink"
                 : "text-muted hover:text-ink",
@@ -783,9 +783,9 @@ export function ZiliaofenxiFractionCompareLab() {
       </div>
 
       {activeTab === "ray" ? (
-        <div className="space-y-3.5">
+        <div className="space-y-2.5">
           {/* 3 套原创无剧透预设 + 盲判开关 */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="典型比值比较预设">
               {RAY_PRESETS.map((p) => {
                 const active = activePresetId === p.id;
@@ -796,7 +796,7 @@ export function ZiliaofenxiFractionCompareLab() {
                     aria-pressed={active}
                     onClick={() => applyRayPreset(p)}
                     className={cn(
-                      "min-h-[44px] rounded-control border px-2.5 py-1.5 text-2xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "min-h-8 rounded-control border px-2 py-1 text-2xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       active
                         ? p.id === "anti-intuition"
                           ? "border-line-strong bg-riso-coral text-riso-ink"
@@ -818,7 +818,7 @@ export function ZiliaofenxiFractionCompareLab() {
               aria-pressed={blindMode}
               onClick={handleToggleBlind}
               className={cn(
-                "inline-flex min-h-[44px] items-center gap-1.5 rounded-control border px-3 py-1.5 text-2xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                "inline-flex min-h-8 items-center gap-1 rounded-control border px-2.5 py-1 text-2xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                 blindMode
                   ? "border-line-strong bg-riso-butter text-riso-ink"
                   : "border-line bg-surface-2 text-muted hover:text-ink",
@@ -829,11 +829,11 @@ export function ZiliaofenxiFractionCompareLab() {
               ) : (
                 <Eye className="size-3.5 shrink-0" aria-hidden="true" />
               )}
-              {blindMode ? "退出盲判模式" : "盲判试错模式"}
+              {blindMode ? "退出盲判" : "盲判试错"}
             </button>
           </div>
 
-          <p className="rounded-control border border-line bg-today-surface px-3 py-2 text-xs leading-5 text-today-ink">
+          <p className="rounded-control border border-line bg-today-surface px-3 py-1.5 text-xs leading-5 text-today-ink">
             <strong className="text-accent">几何同源直觉：</strong>
             {blindMode && !revealed
               ? "已隐藏商值与斜率差！观察两条从原点出发的射线陡缓，先猜谁更大与首选招式，再点揭晓。"
@@ -841,19 +841,19 @@ export function ZiliaofenxiFractionCompareLab() {
           </p>
 
           {/* 图层开关 + 5 档基准线胶囊 */}
-          <div className="flex flex-wrap items-center gap-2 text-2xs">
+          <div className="flex flex-wrap items-center gap-1.5 text-2xs">
             <button
               type="button"
               aria-pressed={showDiffVector}
               onClick={() => setShowDiffVector((v) => !v)}
               className={cn(
-                "min-h-[44px] rounded-control border px-3 py-1.5 font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                "min-h-8 rounded-control border px-2.5 py-1 font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                 showDiffVector
                   ? "border-positive bg-positive-soft text-positive"
                   : "border-line bg-surface-2 text-muted hover:text-ink",
               )}
             >
-              叠显差分向量 ΔA/ΔB
+              差分向量 ΔA/ΔB
             </button>
 
             <button
@@ -861,13 +861,13 @@ export function ZiliaofenxiFractionCompareLab() {
               aria-pressed={showBenchmark}
               onClick={() => setShowBenchmark((v) => !v)}
               className={cn(
-                "min-h-[44px] rounded-control border px-3 py-1.5 font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                "min-h-8 rounded-control border px-2.5 py-1 font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                 showBenchmark
                   ? "border-warning bg-warning-soft text-warning"
                   : "border-line bg-surface-2 text-muted hover:text-ink",
               )}
             >
-              叠显基准/王者荣耀斜线
+              基准斜线
             </button>
 
             {showBenchmark ? (
@@ -883,7 +883,7 @@ export function ZiliaofenxiFractionCompareLab() {
                     aria-pressed={benchmarkKey === b.key}
                     onClick={() => setBenchmarkKey(b.key)}
                     className={cn(
-                      "min-h-[44px] min-w-[44px] rounded-control border px-2.5 py-1 font-mono font-semibold num transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "min-h-8 rounded-control border px-2 py-1 font-mono font-semibold num transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       benchmarkKey === b.key
                         ? "border-line-strong bg-riso-butter text-riso-ink"
                         : "border-line bg-surface text-muted hover:text-ink",
@@ -897,7 +897,7 @@ export function ZiliaofenxiFractionCompareLab() {
           </div>
 
           {/* Mafs 第一象限画布 */}
-          <div className="kg-mafs-host space-y-1.5 rounded-control border border-line bg-surface-2/40 p-2.5">
+          <div className="kg-mafs-host space-y-1 rounded-control border border-line bg-surface-2/40 p-2">
             <div className="flex flex-wrap items-center justify-between gap-1 text-2xs">
               <span className="text-subtle">
                 拖动红点 P₁ 与绿点 P₂：斜率 A/B 越陡，比值越大（横轴分母 B，纵轴分子 A）
@@ -908,7 +908,7 @@ export function ZiliaofenxiFractionCompareLab() {
             </div>
 
             <Mafs
-              height={250}
+              height={220}
               pan={false}
               zoom={false}
               preserveAspectRatio={false}
@@ -1047,7 +1047,7 @@ export function ZiliaofenxiFractionCompareLab() {
           </div>
 
           {/* 窄屏友好步进微调面板 */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(
               [
                 {
@@ -1072,7 +1072,7 @@ export function ZiliaofenxiFractionCompareLab() {
             ).map((item) => (
               <div
                 key={item.key}
-                className="space-y-2 rounded-control border border-line bg-surface-2/55 p-3 text-xs"
+                className="space-y-1.5 rounded-control border border-line bg-surface-2/55 p-2.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
                   <strong className={item.colorClass}>{item.title}</strong>
@@ -1085,79 +1085,85 @@ export function ZiliaofenxiFractionCompareLab() {
                 </div>
 
                 {/* 分子 A */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-2xs text-muted">
-                    <label htmlFor={item.aLabelId}>分子 A（步长 ±5）</label>
-                    <span className="font-mono num text-ink">{item.a}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label={`${item.key === "p1" ? "P1" : "P2"} 分子减 5`}
-                      onClick={() => updatePoint(item.key, item.a - 5, item.b)}
-                      className="min-h-[44px] min-w-[44px] rounded-control border border-line-strong bg-surface font-mono text-sm font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    >
-                      −
-                    </button>
-                    <input
-                      id={item.aLabelId}
-                      type="range"
-                      min={A_MIN}
-                      max={A_MAX}
-                      step={1}
-                      value={item.a}
-                      onChange={(e) =>
-                        updatePoint(item.key, Number(e.target.value), item.b)
-                      }
-                      className="min-h-[44px] min-w-0 flex-1 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    />
-                    <button
-                      type="button"
-                      aria-label={`${item.key === "p1" ? "P1" : "P2"} 分子加 5`}
-                      onClick={() => updatePoint(item.key, item.a + 5, item.b)}
-                      className="min-h-[44px] min-w-[44px] rounded-control border border-line-strong bg-surface font-mono text-sm font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    >
-                      +
-                    </button>
-                  </div>
+                <div className="flex items-center gap-1.5">
+                  <label
+                    htmlFor={item.aLabelId}
+                    className="w-12 shrink-0 text-2xs text-muted"
+                  >
+                    分子 A
+                  </label>
+                  <button
+                    type="button"
+                    aria-label={`${item.key === "p1" ? "P1" : "P2"} 分子减 5`}
+                    onClick={() => updatePoint(item.key, item.a - 5, item.b)}
+                    className="min-h-7 min-w-7 rounded-control border border-line-strong bg-surface font-mono text-xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    −
+                  </button>
+                  <input
+                    id={item.aLabelId}
+                    type="range"
+                    min={A_MIN}
+                    max={A_MAX}
+                    step={1}
+                    value={item.a}
+                    onChange={(e) =>
+                      updatePoint(item.key, Number(e.target.value), item.b)
+                    }
+                    className="min-h-7 min-w-0 flex-1 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  />
+                  <button
+                    type="button"
+                    aria-label={`${item.key === "p1" ? "P1" : "P2"} 分子加 5`}
+                    onClick={() => updatePoint(item.key, item.a + 5, item.b)}
+                    className="min-h-7 min-w-7 rounded-control border border-line-strong bg-surface font-mono text-xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    +
+                  </button>
+                  <span className="w-8 shrink-0 text-right font-mono text-2xs num text-ink">
+                    {item.a}
+                  </span>
                 </div>
 
                 {/* 分母 B */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-2xs text-muted">
-                    <label htmlFor={item.bLabelId}>分母 B（步长 ±10）</label>
-                    <span className="font-mono num text-ink">{item.b}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label={`${item.key === "p1" ? "P1" : "P2"} 分母减 10`}
-                      onClick={() => updatePoint(item.key, item.a, item.b - 10)}
-                      className="min-h-[44px] min-w-[44px] rounded-control border border-line-strong bg-surface font-mono text-sm font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    >
-                      −
-                    </button>
-                    <input
-                      id={item.bLabelId}
-                      type="range"
-                      min={B_MIN}
-                      max={B_MAX}
-                      step={1}
-                      value={item.b}
-                      onChange={(e) =>
-                        updatePoint(item.key, item.a, Number(e.target.value))
-                      }
-                      className="min-h-[44px] min-w-0 flex-1 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    />
-                    <button
-                      type="button"
-                      aria-label={`${item.key === "p1" ? "P1" : "P2"} 分母加 10`}
-                      onClick={() => updatePoint(item.key, item.a, item.b + 10)}
-                      className="min-h-[44px] min-w-[44px] rounded-control border border-line-strong bg-surface font-mono text-sm font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    >
-                      +
-                    </button>
-                  </div>
+                <div className="flex items-center gap-1.5">
+                  <label
+                    htmlFor={item.bLabelId}
+                    className="w-12 shrink-0 text-2xs text-muted"
+                  >
+                    分母 B
+                  </label>
+                  <button
+                    type="button"
+                    aria-label={`${item.key === "p1" ? "P1" : "P2"} 分母减 10`}
+                    onClick={() => updatePoint(item.key, item.a, item.b - 10)}
+                    className="min-h-7 min-w-7 rounded-control border border-line-strong bg-surface font-mono text-xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    −
+                  </button>
+                  <input
+                    id={item.bLabelId}
+                    type="range"
+                    min={B_MIN}
+                    max={B_MAX}
+                    step={1}
+                    value={item.b}
+                    onChange={(e) =>
+                      updatePoint(item.key, item.a, Number(e.target.value))
+                    }
+                    className="min-h-7 min-w-0 flex-1 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  />
+                  <button
+                    type="button"
+                    aria-label={`${item.key === "p1" ? "P1" : "P2"} 分母加 10`}
+                    onClick={() => updatePoint(item.key, item.a, item.b + 10)}
+                    className="min-h-7 min-w-7 rounded-control border border-line-strong bg-surface font-mono text-xs font-bold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    +
+                  </button>
+                  <span className="w-8 shrink-0 text-right font-mono text-2xs num text-ink">
+                    {item.b}
+                  </span>
                 </div>
               </div>
             ))}
@@ -1270,11 +1276,11 @@ export function ZiliaofenxiFractionCompareLab() {
 
           {/* 三招同源对照算式卡 */}
           {showRayAnswers ? (
-            <div aria-live="polite" className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+            <div aria-live="polite" className="grid grid-cols-1 gap-2 md:grid-cols-3">
               {/* 趋势法 */}
               <div
                 className={cn(
-                  "space-y-1.5 rounded-control border p-3 text-xs",
+                  "space-y-1 rounded-control border p-2.5 text-xs",
                   rayAnalysis.recommended === "trend" || rayAnalysis.recommended === "reverse"
                     ? "border-accent bg-accent-soft/20"
                     : "border-line bg-surface-2/50",
@@ -1324,7 +1330,7 @@ export function ZiliaofenxiFractionCompareLab() {
               {/* 差分法 */}
               <div
                 className={cn(
-                  "space-y-1.5 rounded-control border p-3 text-xs",
+                  "space-y-1 rounded-control border p-2.5 text-xs",
                   rayAnalysis.recommended === "diff"
                     ? "border-accent bg-accent-soft/20"
                     : "border-line bg-surface-2/50",
@@ -1370,7 +1376,7 @@ export function ZiliaofenxiFractionCompareLab() {
               {/* 基准线 / 王者荣耀 */}
               <div
                 className={cn(
-                  "space-y-1.5 rounded-control border p-3 text-xs",
+                  "space-y-1 rounded-control border p-2.5 text-xs",
                   rayAnalysis.recommended === "benchmark"
                     ? "border-accent bg-accent-soft/20"
                     : "border-line bg-surface-2/50",
@@ -1402,7 +1408,7 @@ export function ZiliaofenxiFractionCompareLab() {
         </div>
       ) : (
         /* ── Tab 2: 双线法 5 年淘汰台 ── */
-        <div className="space-y-3.5">
+        <div className="space-y-2.5">
           {/* 3 套自洽 5 年序列预设 */}
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="双线法 5 年情景预设">
             {DOUBLE_LINE_PRESETS.map((preset) => {
@@ -1414,7 +1420,7 @@ export function ZiliaofenxiFractionCompareLab() {
                   aria-pressed={active}
                   onClick={() => applyDlPreset(preset)}
                   className={cn(
-                    "min-h-[44px] rounded-control border px-2.5 py-1.5 text-2xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                    "min-h-8 rounded-control border px-2.5 py-1 text-2xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                     active
                       ? preset.id === "dl-trap"
                         ? "border-line-strong bg-riso-coral text-riso-ink"
@@ -1431,7 +1437,7 @@ export function ZiliaofenxiFractionCompareLab() {
             })}
           </div>
 
-          <p className="rounded-control border border-line bg-today-surface px-3 py-2 text-xs leading-5 text-today-ink">
+          <p className="rounded-control border border-line bg-today-surface px-3 py-1.5 text-xs leading-5 text-today-ink">
             <strong className="text-accent">双线口诀：</strong>
             {dlData.preset.story}
           </p>
@@ -1663,7 +1669,7 @@ export function ZiliaofenxiFractionCompareLab() {
                   type="button"
                   onClick={handleDlPlayToggle}
                   aria-label={dlPlaying ? "暂停推演" : "播放推演"}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-control border border-line-strong bg-riso-butter px-3 text-xs font-semibold text-riso-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="inline-flex min-h-8 min-w-8 items-center justify-center gap-1 rounded-control border border-line-strong bg-riso-butter px-2.5 text-xs font-semibold text-riso-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   {dlPlaying ? (
                     <Pause className="size-3.5" aria-hidden="true" />
@@ -1677,7 +1683,7 @@ export function ZiliaofenxiFractionCompareLab() {
                   aria-label="上一步"
                   disabled={dlStep <= 0}
                   onClick={() => handleDlSeek(dlStep - 1)}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control border border-line-strong bg-surface text-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-control border border-line-strong bg-surface text-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <ChevronLeft className="size-4" aria-hidden="true" />
                 </button>
@@ -1686,7 +1692,7 @@ export function ZiliaofenxiFractionCompareLab() {
                   aria-label="下一步"
                   disabled={dlStep >= DL_MAX_STEP}
                   onClick={() => handleDlSeek(dlStep + 1)}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control border border-line-strong bg-surface text-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-control border border-line-strong bg-surface text-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <ChevronRight className="size-4" aria-hidden="true" />
                 </button>
@@ -1703,14 +1709,14 @@ export function ZiliaofenxiFractionCompareLab() {
                   value={dlStep}
                   onChange={(e) => handleDlSeek(Number(e.target.value))}
                   aria-label="推演步骤进度条"
-                  className="min-h-[44px] min-w-[100px] flex-1 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="min-h-8 min-w-[100px] flex-1 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 />
 
                 <button
                   type="button"
                   onClick={handleDlReplay}
                   aria-label="重播并清空已淘汰年份"
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-control border border-line bg-surface px-2.5 text-2xs font-semibold text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="inline-flex min-h-8 min-w-8 items-center justify-center gap-1 rounded-control border border-line bg-surface px-2.5 text-2xs font-semibold text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <RotateCcw className="size-3.5" aria-hidden="true" />
                   重播

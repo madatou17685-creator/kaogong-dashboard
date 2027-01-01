@@ -6,6 +6,7 @@ import {
   type LessonStatus,
   type NotebookSnapshot,
 } from "@kg/db";
+import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { richTextToPlain } from "@kg/tutorial/interactive-blocks";
 import type { CourseManifestIR, LessonIR } from "@kg/tutorial/ir-types";
 import { withLearningReader } from "@/lib/learning-db";
@@ -25,6 +26,7 @@ export interface NotebookQuestionEntry {
   lessonTitle: string | null;
   questionId: string;
   stemPreview: string;
+  stemMedia: { src: string; alt: string } | null;
   sourceLabel: string;
   answer: string | null;
   isDue: boolean;
@@ -168,6 +170,14 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
       ? lessonTitleMap.get(`${item.courseKey}::${lessonId}`)
       : undefined;
 
+    const rawStemMedia = question?.stemMedia ?? null;
+    const stemMedia = rawStemMedia
+      ? {
+          src: toAssetUrl(rawStemMedia.src, item.courseKey),
+          alt: rawStemMedia.alt || "题干配图",
+        }
+      : null;
+
     return {
       courseKey: item.courseKey,
       courseTitle: m.title,
@@ -177,6 +187,7 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
       stemPreview: question
         ? clipText(richTextToPlain(question.stem)) || "图形/表格题目（点进原课查看）"
         : `题目 ${item.questionId}`,
+      stemMedia,
       sourceLabel: question?.sourceLabel ?? "讲义练习",
       answer: question?.answer ?? null,
       isDue: item.isDue,
@@ -192,7 +203,7 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
       latestAttemptCorrect: item.latestAttemptCorrect,
       latestAttemptAt: item.latestAttemptAt,
       href: lessonId
-        ? `${m.basePath}/${lessonId}?tab=practice`
+        ? `${m.basePath}/${lessonId}?tab=practice&q=${encodeURIComponent(item.questionId)}`
         : m.basePath,
       methodHref: lessonId ? `${m.basePath}/${lessonId}` : m.basePath,
     };
@@ -236,7 +247,11 @@ export function loadTutorialNotebookData(): TutorialNotebookData {
       targetLabel,
       noteText: n.noteText,
       updatedAt: n.updatedAt,
-      href: lessonId ? `${m.basePath}/${lessonId}` : m.basePath,
+      href: lessonId
+        ? n.targetId.startsWith("lesson:")
+          ? `${m.basePath}/${lessonId}`
+          : `${m.basePath}/${lessonId}?tab=practice&q=${encodeURIComponent(n.targetId)}`
+        : m.basePath,
     });
   }
 

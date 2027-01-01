@@ -272,6 +272,63 @@ export function ReviewCenterView({
     [filteredErrors],
   );
 
+  const allProvinceSummary = useMemo(() => {
+    let otherPendingCount = 0;
+    let otherRevisedCount = 0;
+    let otherWrittenCount = 0;
+    let totalWrittenCount = 0;
+    for (const q of manifest.questions) {
+      const progress = overview.questions[q.questionKey];
+      if (!progress) continue;
+      const isPending =
+        progress.stage === "reviewing" ||
+        progress.stage === "needs-revision" ||
+        progress.stage === "drafting";
+      const isRevised = progress.revisionCount > 0;
+      const hasActivity = isPending || isRevised || progress.submittedCount > 0;
+      if (hasActivity) totalWrittenCount += 1;
+      if (province !== "all" && !matchesShenlunTrackFilter(q, province)) {
+        if (isPending) otherPendingCount += 1;
+        if (isRevised) otherRevisedCount += 1;
+        if (hasActivity) otherWrittenCount += 1;
+      }
+    }
+    const otherErrorsCount =
+      province === "all" ? 0 : Math.max(0, errorItems.length - filteredErrors.length);
+    const otherStarredCount =
+      province === "all" ? 0 : Math.max(0, starredList.length - filteredStarred.length);
+    return {
+      otherPendingCount,
+      otherRevisedCount,
+      otherWrittenCount,
+      totalWrittenCount,
+      otherErrorsAndStarredCount: otherErrorsCount + otherStarredCount,
+    };
+  }, [
+    errorItems.length,
+    filteredErrors.length,
+    filteredStarred.length,
+    manifest.questions,
+    overview.questions,
+    province,
+    starredList.length,
+  ]);
+
+  const hiddenOtherCountForActiveTab =
+    province === "all"
+      ? 0
+      : tab === "pending"
+        ? pendingQueue.length === 0
+          ? allProvinceSummary.otherPendingCount || allProvinceSummary.otherWrittenCount
+          : 0
+        : tab === "revised"
+          ? revisedArchive.length === 0
+            ? allProvinceSummary.otherRevisedCount || allProvinceSummary.otherWrittenCount
+            : 0
+          : filteredErrors.length + filteredStarred.length === 0
+            ? allProvinceSummary.otherErrorsAndStarredCount || allProvinceSummary.otherWrittenCount
+            : 0;
+
   const provinceCounts = useMemo(
     () => ({
       all: manifest.counts.questions,
@@ -466,8 +523,35 @@ export function ReviewCenterView({
         </div>
       </div>
 
-      {/* 精修三步闭环引导条（零记录或待练清零时展示，吸收原第 23 讲闭环心法） */}
-      {pendingQueue.length === 0 && revisedArchive.length === 0 ? (
+      {/* 当前筛选考区为空但其他考区有作答时，醒目提示一键查看全部 */}
+      {hiddenOtherCountForActiveTab > 0 ? (
+        <section
+          data-shenlun-other-province-banner
+          className="riso-card-sm flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-mark bg-riso-butter/35 px-4 py-3 text-xs"
+        >
+          <p className="font-medium text-ink">
+            当前考区筛选下暂无记录，但你还有{" "}
+            <strong className="num font-mono text-mark">
+              {hiddenOtherCountForActiveTab}
+            </strong>{" "}
+            篇其他考区作答未显示。
+          </p>
+          <button
+            type="button"
+            data-shenlun-show-all-provinces-btn
+            onClick={() => handleProvinceChange("all")}
+            className="riso-pill tap-control inline-flex min-h-10 shrink-0 items-center gap-1.5 bg-riso-butter px-3.5 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+          >
+            一键查看全部考区
+            <ArrowRight className="size-3.5" aria-hidden />
+          </button>
+        </section>
+      ) : null}
+
+      {/* 精修三步闭环引导条（仅全考区真正零记录时展示） */}
+      {allProvinceSummary.totalWrittenCount === 0 &&
+      pendingQueue.length === 0 &&
+      revisedArchive.length === 0 ? (
         <section className="riso-sheet grid gap-3 border-l-4 border-l-mark p-4 text-xs sm:grid-cols-3">
           <div className="space-y-0.5">
             <p className="font-bold text-mark">① 限时一稿出卷</p>

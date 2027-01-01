@@ -391,11 +391,24 @@ export function WorkedExampleBlock({
   const [viewMode, setViewMode] = useState<StudyStepViewMode>("all");
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [stepRevealEarly, setStepRevealEarly] = useState(false);
+  const [entryPointExpanded, setEntryPointExpanded] = useState(false);
+  const [optionNotesExpanded, setOptionNotesExpanded] = useState(false);
 
   const { question, steps } = block;
   const safeIdx = Math.min(activeStepIdx, Math.max(0, steps.length - 1));
   const currentStep = steps[safeIdx];
   const hasVisualOptions = question.options.some((opt) => Boolean(opt.media));
+  const showAnswerSection =
+    viewMode === "all" || safeIdx >= steps.length - 1 || stepRevealEarly;
+  const hasOptionVerifyStep = steps.some(
+    (step) =>
+      /逐一核验|逐项核对|逐项匹配|逐项对照|逐项排雷|逐项排除|验证其余|选项核验|四项/u.test(
+        step.title,
+      ) || step.visual?.kind === "criteria-matrix",
+  );
+  const notedOptions = question.options.filter((opt) => opt.note !== undefined);
+  const collapseDuplicateOptionNotes =
+    viewMode === "all" && hasOptionVerifyStep && notedOptions.length > 0;
 
   return (
     <section
@@ -443,7 +456,11 @@ export function WorkedExampleBlock({
             type="button"
             role="tab"
             aria-selected={viewMode === "step"}
-            onClick={() => setViewMode("step")}
+            onClick={() => {
+              setViewMode("step");
+              setStepRevealEarly(false);
+              setEntryPointExpanded(false);
+            }}
             className={cn(
               "rounded-[4px] px-2.5 py-1 transition-colors",
               viewMode === "step"
@@ -529,7 +546,7 @@ export function WorkedExampleBlock({
               )}
             >
               {question.options.map((opt) => {
-                const isAns = opt.key === question.answer;
+                const isAns = showAnswerSection && opt.key === question.answer;
                 return (
                   <li
                     key={opt.key}
@@ -592,17 +609,37 @@ export function WorkedExampleBlock({
 
       {/* ── 破题第一眼（切入点） ──────────────────────────────────── */}
       {block.entryPoint ? (
-        <div className="flex items-start gap-2 rounded-control border border-accent/30 bg-accent-soft/45 px-3.5 py-2.5 text-xs leading-5 text-ink">
-          <Compass
-            className="mt-0.5 size-3.5 shrink-0 text-accent"
-            strokeWidth={1.5}
-            aria-hidden
-          />
-          <div>
-            <span className="font-medium text-accent">破题第一眼：</span>
-            <span>{block.entryPoint}</span>
+        showAnswerSection || entryPointExpanded ? (
+          <div className="flex items-start gap-2 rounded-control border border-accent/30 bg-accent-soft/45 px-3.5 py-2.5 text-xs leading-5 text-ink">
+            <Compass
+              className="mt-0.5 size-3.5 shrink-0 text-accent"
+              strokeWidth={1.5}
+              aria-hidden
+            />
+            <div className="min-w-0 flex-1">
+              <span className="font-medium text-accent">破题第一眼：</span>
+              <span>{block.entryPoint}</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-dashed border-line-strong bg-surface-2/40 px-3.5 py-2 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <Compass
+                className="size-3.5 shrink-0 text-subtle"
+                strokeWidth={1.5}
+                aria-hidden
+              />
+              破题第一眼已收起（防提前剧透结论，推演至最后一步自动展开）
+            </span>
+            <button
+              type="button"
+              onClick={() => setEntryPointExpanded(true)}
+              className="inline-flex min-h-7 items-center rounded-control border border-line bg-surface px-2.5 py-0.5 text-2xs font-medium text-ink hover:border-accent/50 hover:text-accent"
+            >
+              查看破题提示
+            </button>
+          </div>
+        )
       ) : null}
 
       {/* ── 推演拆解区：全步精讲 vs 逐帧演练 ─────────────────────── */}
@@ -733,8 +770,6 @@ export function WorkedExampleBlock({
 
       {/* ── 图解 / 标注补充图（图形推理 & 资料分析） ─────────────── */}
       {(() => {
-        const showAnswerSection =
-          viewMode === "all" || safeIdx >= steps.length - 1 || stepRevealEarly;
         if (!showAnswerSection) {
           return (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-dashed border-line-strong bg-surface-2/40 px-3.5 py-2.5 text-xs text-muted">
@@ -766,18 +801,31 @@ export function WorkedExampleBlock({
             {/* ── 答案锁定与选项排雷 ───────────────────────────────────── */}
             <div className="rounded-control border border-line bg-surface-2/40 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-ink">
-                  答案锁定与选项排雷
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-medium text-ink">
+                    答案锁定与选项排雷
+                  </span>
+                  {collapseDuplicateOptionNotes ? (
+                    <button
+                      type="button"
+                      aria-expanded={optionNotesExpanded}
+                      onClick={() => setOptionNotesExpanded((v) => !v)}
+                      className="inline-flex min-h-7 items-center rounded-control border border-line bg-surface px-2 py-0.5 text-2xs text-muted hover:border-accent/50 hover:text-ink"
+                    >
+                      {optionNotesExpanded
+                        ? "收起逐项速览"
+                        : `上方步骤已核验 · 展开逐项速览（${notedOptions.length} 项）`}
+                    </button>
+                  ) : null}
+                </div>
                 <span className="rounded-[4px] border border-positive/40 bg-positive-soft px-2 py-0.5 font-mono text-2xs font-medium text-positive">
                   正确答案 {question.answer}
                 </span>
               </div>
 
-              <ul className="space-y-1.5 text-xs leading-5">
-                {question.options
-                  .filter((opt) => opt.note !== undefined)
-                  .map((opt) => {
+              {!collapseDuplicateOptionNotes || optionNotesExpanded ? (
+                <ul className="space-y-1.5 text-xs leading-5">
+                  {notedOptions.map((opt) => {
                     const isPos = opt.key === question.answer;
                     return (
                       <li
@@ -808,7 +856,8 @@ export function WorkedExampleBlock({
                       </li>
                     );
                   })}
-              </ul>
+                </ul>
+              ) : null}
             </div>
 
             {/* ── 考场迁移收口 ─────────────────────────────────────────── */}

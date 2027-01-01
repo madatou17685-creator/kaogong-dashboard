@@ -1,17 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
 import {
   ArrowRight,
   BookMarked,
   BookOpen,
   Clock,
-  Download,
   Flame,
+  HardDrive,
   Sparkles,
-  Upload,
   Zap,
 } from "lucide-react";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
@@ -28,13 +25,6 @@ function formatPct(value: number | null | undefined, digits = 1): string {
 }
 
 export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
-  const router = useRouter();
-  const [exporting, setExporting] = useState(false);
-  const [importing, setImporting] = useState(false);
-  const [exportError, setExportError] = useState<string | null>(null);
-  const [importMessage, setImportMessage] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
   // 严格只渲染行测课程（申论独立归口 /shenlun，绝不混入行测工作台）
   const visibleCourses = data.courses.filter(
     (c) =>
@@ -50,84 +40,11 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
     nonExamSet.has(c.manifest.courseKey),
   );
 
-  const handleExport = async () => {
-    setExporting(true);
-    setExportError(null);
-    try {
-      const res = await fetch("/api/learning?mode=export", {
-        cache: "no-store",
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const jsonText = await res.text();
-      const blob = new Blob([jsonText], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      setExportError(
-        err instanceof Error ? err.message : "导出失败，请稍后重试",
-      );
-    } finally {
-      setExporting(false);
-    }
-  };
-
-  const handleImportFile = async (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(
-        `确认从「${file.name}」恢复学习进度并合并写入本机 learning.db？`,
-      )
-    ) {
-      return;
-    }
-
-    setImporting(true);
-    setExportError(null);
-    setImportMessage(null);
-    try {
-      const text = await file.text();
-      const payload: unknown = JSON.parse(text);
-      const res = await fetch("/api/learning", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "import-backup", payload }),
-      });
-      const json = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        imported?: Record<string, number>;
-      };
-      if (!res.ok || !json.ok || !json.imported) {
-        throw new Error(json.error ?? `HTTP ${res.status}`);
-      }
-      const counts = json.imported;
-      const shenlunTotal =
-        (counts.shenlunAttempts ?? 0) +
-        (counts.shenlunAnnotations ?? 0) +
-        (counts.shenlunEssayAssets ?? 0);
-      setImportMessage(
-        `恢复成功：课时 ${counts.lessonProgress ?? 0} 条、题目状态 ${counts.questionStates ?? 0} 条、答题历史 ${counts.questionAttempts ?? 0} 条、笔记 ${counts.userNotes ?? 0} 条${shenlunTotal > 0 ? `、申论记录 ${shenlunTotal} 条` : ""}。`,
-      );
-      router.refresh();
-    } catch (err) {
-      setExportError(
-        err instanceof Error ? err.message : "恢复备份失败，请确认文件格式",
-      );
-    } finally {
-      setImporting(false);
-    }
-  };
+  const starterCourse =
+    coreCourses.find((c) => c.manifest.courseKey === "ziliaofenxi") ??
+    coreCourses[0] ??
+    visibleCourses[0] ??
+    null;
 
   const { prescription } = data;
   const continueTarget = prescription.continueTarget;
@@ -140,7 +57,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
         description={
           <span className="num">
             {visibleCourses.length} 门行测课程 · {formatInt(data.totalLessons)}{" "}
-            节方法课 · {formatInt(data.totalQuestions)} 道精练题。粉笔真实考情（只读）与本地学习进度（learning.db）分列对照，不混算。
+            节方法课 · {formatInt(data.totalQuestions)} 道精练题。粉笔真实考情与本机学习进度分列对照，不混算。
           </span>
         }
         actions={
@@ -163,47 +80,18 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <BookMarked className="size-3.5" aria-hidden />
-              讲义夹
+              错题与笔记
             </Link>
-            <button
-              type="button"
-              onClick={handleExport}
-              disabled={exporting}
-              className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-medium text-muted hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            <Link
+              href="/settings#backup"
+              className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-medium text-muted hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <Download className="size-3.5" aria-hidden />
-              {exporting ? "导出中..." : "备份进度"}
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/json"
-              className="hidden"
-              onChange={(event) => void handleImportFile(event)}
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={importing}
-              className="riso-tool tap-control inline-flex h-8 items-center gap-1.5 px-3 text-xs font-medium text-muted hover:bg-riso-mint hover:text-riso-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <Upload className="size-3.5" aria-hidden />
-              {importing ? "恢复中..." : "恢复备份"}
-            </button>
+              <HardDrive className="size-3.5" aria-hidden />
+              备份与恢复
+            </Link>
           </>
         }
       />
-
-      {exportError ? (
-        <p className="rounded-card border-2 border-line-strong bg-riso-coral/22 px-4 py-2.5 text-xs font-medium text-ink shadow-card-sm">
-          操作失败：{exportError}
-        </p>
-      ) : null}
-      {importMessage ? (
-        <p className="rounded-card border-2 border-line-strong bg-riso-mint/30 px-4 py-2.5 text-xs font-medium text-ink shadow-card-sm">
-          {importMessage}
-        </p>
-      ) : null}
 
       {/* ── 第 1 层：今日学习处方 ─────────────────────────────────────── */}
       <section
@@ -285,13 +173,42 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 </div>
               </div>
             ) : (
-              <div>
-                <h2 className="font-display text-xl font-bold text-today-ink">
-                  保持规律节奏，逐节推进盲测过关
-                </h2>
-                <p className="mt-1.5 text-xs text-today-muted">
-                  当前未检测到待补报告缺口或尚未同步粉笔报告；可直接按下方课程卡片进入学习。
-                </p>
+              <div className="space-y-3">
+                <div>
+                  <p className="font-mono text-2xs font-medium tracking-wide text-today-muted">
+                    零基础推荐起点 · 尚未同步粉笔报告时按高提分顺位开练
+                  </p>
+                  <h2 className="mt-1 font-display text-xl font-bold text-today-ink">
+                    {starterCourse?.manifest.courseKey === "ziliaofenxi"
+                      ? "从资料分析第 1 讲开始（提分最快）"
+                      : starterCourse
+                        ? `从「${starterCourse.manifest.title}」第 1 讲开始`
+                        : "按核心考纲顺位开启第 1 讲"}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-5 text-today-muted">
+                    推荐学习顺序：资料分析（拿分最稳）→ 图形 / 判断推理 → 言语理解 → 数量关系。
+                  </p>
+                </div>
+
+                {starterCourse ? (
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <Link
+                      href={starterCourse.firstLessonHref}
+                      className="riso-pill tap-control inline-flex items-center gap-2 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {starterCourse.manifest.courseKey === "ziliaofenxi"
+                        ? "从资料分析第 1 讲开始（提分最快）"
+                        : `开始「${starterCourse.manifest.title}」第 1 讲`}
+                      <ArrowRight className="size-3.5" aria-hidden />
+                    </Link>
+                    <Link
+                      href="/tutorials/practice?mode=recognize"
+                      className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      5 分钟题型秒判摸底
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             )}
           </div>
@@ -325,13 +242,13 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
             <div>
               <p className="flex items-center gap-1.5 font-mono text-2xs text-subtle">
                 <Sparkles className="size-3.5 text-accent" aria-hidden />
-                <span>本地学习账本已就绪</span>
+                <span>本机学习记录已就绪</span>
               </p>
               <h3 className="mt-2 font-display text-lg font-bold text-ink">
-                从薄弱模块开始第一讲
+                两步闭环：先方法卡，再盲测练
               </h3>
               <p className="mt-1 text-xs leading-5 text-muted">
-                推荐先看「今日处方」，每节先用 3–5 分钟读方法卡，再切入盲测练记入掌握度。
+                每节先用 3–5 分钟读透方法与母题，再切入盲测检验掌握度，错题会自动排入次日复习队列。
               </p>
             </div>
           )}

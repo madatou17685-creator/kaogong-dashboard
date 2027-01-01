@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Bookmark,
@@ -28,6 +29,7 @@ import {
   Target,
 } from "lucide-react";
 import type { CourseLearningSnapshot, LessonStatus } from "@kg/db";
+import { XINGCE_DOWNGRADE_ERROR_TAGS } from "@kg/db/fsrs";
 import type { CourseManifestIR, LessonIR } from "@kg/tutorial/ir-types";
 import { useAppShell } from "@/components/app-shell-context";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -82,12 +84,28 @@ function updateStoredScaleIdx(next: number): void {
   for (const listener of scaleListeners) listener();
 }
 
-function StatusPill({ status }: { status: LessonStatus }) {
+function StatusPill({
+  status,
+  testedNotMastered = false,
+  testedAccuracyPct = 0,
+}: {
+  status: LessonStatus;
+  testedNotMastered?: boolean;
+  testedAccuracyPct?: number;
+}) {
   if (status === "mastered") {
     return (
       <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
         <CheckCircle2 className="size-3 shrink-0" aria-hidden />
         已过关
+      </span>
+    );
+  }
+  if (testedNotMastered) {
+    return (
+      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-negative/55 bg-negative-soft px-2.5 py-0.5 text-2xs font-bold num text-negative">
+        <AlertCircle className="size-3 shrink-0" aria-hidden />
+        已测未过关（{testedAccuracyPct}%）
       </span>
     );
   }
@@ -217,6 +235,36 @@ function WorkbenchBody({
   const lessonState = snapshot.lessons[lesson.lessonId];
   const status: LessonStatus = lessonState?.status ?? "unstarted";
   const bookmarked = lessonState?.bookmarked ?? false;
+
+  const blindTestProgress = useMemo(() => {
+    const total = lesson.practiceQuestions.length;
+    if (total === 0) {
+      return { testedNotMastered: false, testedAccuracyPct: 0 };
+    }
+    let answered = 0;
+    let qualifiedCorrect = 0;
+    for (const q of lesson.practiceQuestions) {
+      const s = snapshot.questions[q.id];
+      if (!s || s.currentChoice === null) continue;
+      answered += 1;
+      const hasFailTag = s.errorTags.some((t) =>
+        XINGCE_DOWNGRADE_ERROR_TAGS.has(t),
+      );
+      if (
+        s.currentCorrect &&
+        !hasFailTag &&
+        (s.firstAttemptCorrect === true || s.streak >= 2)
+      ) {
+        qualifiedCorrect += 1;
+      }
+    }
+    const allAnswered = answered === total;
+    const testedAccuracyPct = Math.round((qualifiedCorrect / total) * 100);
+    return {
+      testedNotMastered: allAnswered && status !== "mastered",
+      testedAccuracyPct,
+    };
+  }, [lesson.practiceQuestions, snapshot.questions, status]);
 
   const lessonNotesCount = useMemo(() => {
     let count =
@@ -395,7 +443,7 @@ function WorkbenchBody({
           </span>
 
           <span className="hidden shrink-0 sm:inline-flex">
-            {status === "unstarted" ? (
+            {status === "unstarted" && !blindTestProgress.testedNotMastered ? (
               <button
                 type="button"
                 onClick={() =>
@@ -408,7 +456,11 @@ function WorkbenchBody({
                 <StatusPill status={status} />
               </button>
             ) : (
-              <StatusPill status={status} />
+              <StatusPill
+                status={status}
+                testedNotMastered={blindTestProgress.testedNotMastered}
+                testedAccuracyPct={blindTestProgress.testedAccuracyPct}
+              />
             )}
           </span>
         </div>
@@ -671,71 +723,73 @@ function WorkbenchBody({
         </div>
       ) : null}
 
-      {/* ── 标题与单一精简考情锚点 ─────────────────────────────────── */}
-      <div
-        className={cn(
-          "mx-auto max-w-[840px] border-b border-line",
-          mode === "practice" ? "space-y-1 pb-2.5 sm:space-y-2 sm:pb-4" : "space-y-2 pb-4",
-        )}
-      >
-        {lesson.chapterTitle ? (
-          <p
-            className={cn(
-              "text-2xs text-subtle",
-              mode === "practice" && "hidden sm:block",
-            )}
-          >
-            {lesson.chapterTitle}
-          </p>
-        ) : null}
-        <h1
-          className={cn(
-            "font-display leading-tight text-ink",
-            mode === "practice" ? "text-lg sm:text-2xl" : "text-2xl",
-          )}
-        >
-          {lesson.title}
-        </h1>
-        {lesson.subtitle ? (
-          <p
-            className={cn(
-              "text-sm text-muted",
-              mode === "practice" && "hidden sm:block",
-            )}
-          >
-            {lesson.subtitle}
-          </p>
-        ) : null}
-
-        {primaryDiag && primaryDiag.n !== null && primaryDiag.n > 0 ? (
-          <p
-            className={cn(
-              "flex-wrap items-center gap-x-3 gap-y-1 pt-1 font-mono text-2xs num text-muted",
-              mode === "practice" ? "hidden sm:flex" : "flex",
-            )}
-          >
-            <span className="inline-flex items-center gap-1 text-accent">
-              <Target className="size-3" aria-hidden />
-              考情对接：{primaryDiag.label}
-            </span>
-            <span>
-              粉笔正确率 {primaryDiag.accuracyPct?.toFixed(1)}% / 目标{" "}
-              {primaryDiag.targetPct?.toFixed(0)}%
-            </span>
-            <span>
-              样本 n {primaryDiag.n}
-              {primaryDiag.n < 5 ? "（小样本参考）" : ""}
-            </span>
-            {(primaryDiag.gapPt ?? 0) > 0 ? (
-              <span className="text-negative">
-                缺口 {primaryDiag.gapPt?.toFixed(1)}pt
+      {/* ── 标题与单一精简考情锚点（盲测练态压缩为紧凑单行释放视口） ─── */}
+      {mode === "practice" ? (
+        <div className="mx-auto flex max-w-[840px] flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line pb-2">
+          <div className="flex min-w-0 items-center gap-2">
+            {lesson.chapterTitle ? (
+              <span className="hidden shrink-0 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-subtle sm:inline">
+                {lesson.chapterTitle}
               </span>
-            ) : (
-              <span className="text-positive">已达目标</span>
-            )}
-          </p>
-        ) : null}
-      </div>
+            ) : null}
+            <h1 className="truncate font-display text-base font-bold leading-snug text-ink sm:text-lg">
+              {lesson.title}
+            </h1>
+          </div>
+          {primaryDiag && primaryDiag.n !== null && primaryDiag.n > 0 ? (
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-2xs num text-muted">
+              <Target className="size-3 text-accent" aria-hidden />
+              <span>
+                粉笔 {primaryDiag.accuracyPct?.toFixed(1)}% / 目标{" "}
+                {primaryDiag.targetPct?.toFixed(0)}%
+              </span>
+              {(primaryDiag.gapPt ?? 0) > 0 ? (
+                <span className="text-negative">
+                  -{primaryDiag.gapPt?.toFixed(1)}pt
+                </span>
+              ) : (
+                <span className="text-positive">已达标</span>
+              )}
+            </span>
+          ) : null}
+        </div>
+      ) : (
+        <div className="mx-auto max-w-[840px] space-y-2 border-b border-line pb-4">
+          {lesson.chapterTitle ? (
+            <p className="text-2xs text-subtle">{lesson.chapterTitle}</p>
+          ) : null}
+          <h1 className="font-display text-2xl leading-tight text-ink">
+            {lesson.title}
+          </h1>
+          {lesson.subtitle ? (
+            <p className="text-sm text-muted">{lesson.subtitle}</p>
+          ) : null}
+
+          {primaryDiag && primaryDiag.n !== null && primaryDiag.n > 0 ? (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 font-mono text-2xs num text-muted">
+              <span className="inline-flex items-center gap-1 text-accent">
+                <Target className="size-3" aria-hidden />
+                考情对接：{primaryDiag.label}
+              </span>
+              <span>
+                粉笔正确率 {primaryDiag.accuracyPct?.toFixed(1)}% / 目标{" "}
+                {primaryDiag.targetPct?.toFixed(0)}%
+              </span>
+              <span>
+                样本 n {primaryDiag.n}
+                {primaryDiag.n < 5 ? "（小样本参考）" : ""}
+              </span>
+              {(primaryDiag.gapPt ?? 0) > 0 ? (
+                <span className="text-negative">
+                  缺口 {primaryDiag.gapPt?.toFixed(1)}pt
+                </span>
+              ) : (
+                <span className="text-positive">已达目标</span>
+              )}
+            </p>
+          ) : null}
+        </div>
+      )}
 
       {/* ── 主工作区：学方法（服务端 RSC 槽） vs 盲测练 ──────────────── */}
       {mode === "study" ? (
@@ -753,7 +807,7 @@ function WorkbenchBody({
                     : "本讲为方法导学页，可直接标记过关并进入下一讲"}
                 </p>
                 <p className="mt-1 text-2xs text-today-muted">
-                  错题次日进入间隔复习（当天可随时「原地清零」），答对按 FSRS 遗忘曲线动态排期
+                  错题次日进入复测（当天可随时「原地清零」），答对按记忆曲线自动安排间隔复习
                 </p>
               </div>
 

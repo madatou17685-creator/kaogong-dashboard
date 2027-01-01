@@ -667,7 +667,8 @@ test("P1-4: single-source rules catch vacuous sub-caps, verbatim copying, hollow
   });
   const netWarn = netOver.find((i) => i.id === "word-limit-over");
   assert.ok(netWarn);
-  assert.match(netWarn.label, /净字超限/);
+  assert.match(netWarn.label, /纸面超红线/);
+  assert.match(netWarn.detail, /净字已超上限/);
 
   // 6. 单一事实源大作文套壳检测
   assert.ok(detectEssayCliches("以实干为笔绘就时代画卷，答好民生答卷。").length >= 2);

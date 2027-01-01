@@ -26,7 +26,7 @@ import {
   SHENLUN_LESSONS,
   resolveCurriculumLessonStatus,
 } from "@kg/tutorial/shenlun-curriculum";
-import { withLearningReader } from "@/lib/learning-db";
+import { withCachedLearningReader } from "@/lib/learning-db";
 import {
   isArsenalCardDue,
   type ArsenalSrsEntry,
@@ -281,7 +281,10 @@ function readShenlunWeeklyActivitySafe(
 export function readOverviewLearningSummary(
   nowMs: number = Date.now(),
 ): OverviewLearningSummary {
-  return withLearningReader((db) => {
+  const cacheBucket = Math.floor(nowMs / 60_000);
+  return withCachedLearningReader(
+    `overview:learning-summary:${cacheBucket}`,
+    (db) => {
     const excludeShenlun = ["shenlun-method", "shenlun-fangfa"];
     const courseSummaries = getAllCourseSummaries(db, {
       now: nowMs,

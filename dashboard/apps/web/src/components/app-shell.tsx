@@ -130,6 +130,19 @@ function isActive(pathname: string, item: NavItemDef): boolean {
   );
 }
 
+/**
+ * 考场禅定路由：所有活跃刷题/作答页默认收起 236px 桌面侧栏以释放作答宽度，
+ * 用户仍可通过快捷键 `[` 或展开按钮随时手动打开（不覆盖全局侧栏偏好）。
+ */
+function isZenSidebarPathname(pathname: string): boolean {
+  if (pathname.startsWith("/shenlun/q/")) return true;
+  if (pathname.startsWith("/suansuan/drill")) return true;
+  if (pathname.startsWith("/suansuan/infinite")) return true;
+  if (/^\/qbank\/[^/]+\/set\//u.test(pathname)) return true;
+  if (/^\/qbank\/[^/]+\/drill(?:\/|$)/u.test(pathname)) return true;
+  return false;
+}
+
 function SpotSwatches() {
   return (
     <span className="inline-flex items-center gap-1" aria-hidden>
@@ -322,7 +335,7 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const isFocusedRoute = isFocusedWorkbenchRoute(pathname);
-  const isZenSidebarRoute = pathname.startsWith("/shenlun/q/");
+  const isZenSidebarRoute = isZenSidebarPathname(pathname);
   const [open, setOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [prevWasZenSidebar, setPrevWasZenSidebar] = useState(isZenSidebarRoute);
@@ -500,6 +513,24 @@ export function AppShell({
             }
           />
         </aside>
+
+        {hideDesktopSidebarForZen &&
+        !pathname.startsWith("/shenlun/q/") &&
+        !pathname.startsWith("/suansuan/") ? (
+          <button
+            type="button"
+            data-shell-chrome
+            onClick={() => setZenSidebarExpanded(true)}
+            aria-label="展开全局导航侧栏"
+            aria-expanded={false}
+            aria-controls="desktop-sidebar"
+            aria-keyshortcuts="["
+            title="展开全局导航侧栏（[）"
+            className="riso-pill fixed bottom-4 left-3 z-40 hidden size-9 items-center justify-center bg-surface text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:transform-none lg:inline-flex"
+          >
+            <PanelLeftOpen className="size-4" aria-hidden />
+          </button>
+        ) : null}
 
         <div className="flex min-w-0 flex-1 flex-col">
           {!isFocusedRoute ? (

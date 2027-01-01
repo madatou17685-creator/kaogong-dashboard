@@ -173,16 +173,16 @@ async function SpeedContent({
         <p>
           <span className="font-medium text-ink">口径</span>
           <span className="mx-2 text-subtle">·</span>
-          last60 = 最近 60 套练习；all = 全部练习。当前窗口{" "}
+          统计范围可选「最近 60 套」或「全部练习」，当前窗口共{" "}
           <span className="num">{formatInt(summary.sessionCount)}</span> 套。
-          真题/模考永不计入速度统计（仅智能练习有逐题耗时，客户端计时可能包含中途离开）。
+          真题/模考不提供逐题计时，不计入速度统计（仅智能练习含单题耗时，计时可能包含中途离开）。
         </p>
       </div>
 
       {data.fallback ? (
         <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          <span>window 参数无效，已回退到 last60。</span>
+          <span>统计窗口参数无效，已恢复为「最近 60 套」。</span>
         </div>
       ) : null}
 
@@ -191,7 +191,7 @@ async function SpeedContent({
           label="有耗时题数"
           value={formatInt(timedTotal)}
           unit="题"
-          note={`当前窗口 ${formatInt(summary.sessionCount)} 套练习 · time_sec > 0`}
+          note={`当前窗口 ${formatInt(summary.sessionCount)} 套练习 · 仅计有有效计时的题目`}
         />
         <Stat
           label="单题耗时 中位数 / P90"
@@ -298,7 +298,7 @@ async function SpeedContent({
           title="时段分布"
           description={
             <span>
-              按 updated_time 的小时（Asia/Shanghai）聚合，仅统计已作答场次（answer_count &gt; 0）
+              按交卷/更新时段（北京时间）统计，仅含实际作答场次
               {peakHour ? (
                 <>
                   <span className="mx-1 text-subtle">·</span>
@@ -333,9 +333,7 @@ async function SpeedContent({
           title="每周节奏"
           description={
             <span>
-              按 updated_time 的星期聚合，仅统计已作答场次（answer_count &gt; 0）
-              <span className="mx-1 text-subtle">·</span>
-              0=周日
+              按星期分布统计，仅含实际作答场次
               <span className="mx-1 text-subtle">·</span>
               <span className="text-ink">
                 最多 周{WEEKDAY_LABELS[weekdayPeak.dow]} ·{" "}
@@ -354,7 +352,6 @@ async function SpeedContent({
                 星期分布：周{WEEKDAY_LABELS[weekdayPeak.dow]}最多（
                 {weekdayPeak.sessions} 场）；共{" "}
                 {data.weekday.reduce((sum, row) => sum + row.sessions, 0)} 场。
-                0=周日。
               </p>
             </>
           )}
@@ -365,9 +362,9 @@ async function SpeedContent({
         title="慢题 Top10"
         description={
           <span>
-            answers.time_sec &gt; 0 降序 · 全期，不受窗口切换影响
+            按单题耗时从高到低排序（覆盖全期智能练习，不受窗口切换影响）
             <span className="mx-1 text-subtle">·</span>
-            真题 time 恒为 0，自然排除
+            真题不含逐题计时，自然排除
           </span>
         }
         className="min-w-0"
@@ -378,7 +375,7 @@ async function SpeedContent({
             <EmptyState
               compact
               title="暂无逐题耗时数据"
-              description="仅智能练习有 time_sec > 0 的逐题记录。"
+              description="仅智能练习提供单题耗时记录。"
             />
           </div>
         ) : (
@@ -451,8 +448,7 @@ async function SpeedContent({
       </Panel>
 
       <footer className="border-t border-line pt-4 text-2xs leading-5 text-subtle">
-        慢题占比阈值 &gt;{SLOW_QUESTION_SECONDS}s；中位数/P90 用线性插值，分母为 time_sec &gt; 0
-        的题。真题/模考不参与散点、分位数与 Top10。
+        慢题占比阈值 &gt;{SLOW_QUESTION_SECONDS}s；中位数/P90 仅统计有有效计时的题目。真题/模考不参与散点、分位数与 Top10。
       </footer>
     </div>
   );

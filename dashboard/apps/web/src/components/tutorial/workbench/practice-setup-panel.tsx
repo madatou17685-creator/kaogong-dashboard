@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, History, Play, Sparkles } from "lucide-react";
+import { History, Play, Sparkles } from "lucide-react";
 import type { LearningDrillRunRecord } from "@kg/db";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
@@ -75,7 +75,9 @@ export function PracticeModeTabs({
                 active ? "text-riso-ink" : "text-subtle",
               )}
             >
-              {opt.desc}
+              {opt.mode === "due"
+                ? "按记忆曲线自动安排复测；答错次日巩固，顽固错题重点提醒"
+                : opt.desc}
             </p>
           </button>
         );
@@ -98,14 +100,13 @@ export function PracticeConfigConsole({
   onChangeSize,
   onlyFourOption,
   onChangeOnlyFourOption,
-  includeScheduled,
-  onChangeIncludeScheduled,
   favoritesOnly,
   onChangeFavoritesOnly,
   enableTimer,
   onChangeEnableTimer,
   loading,
   hasFetched,
+  hideStartButton = false,
   onStartQueue,
 }: {
   mode: PracticeMode;
@@ -121,14 +122,13 @@ export function PracticeConfigConsole({
   onChangeSize: (next: number) => void;
   onlyFourOption: boolean;
   onChangeOnlyFourOption: (next: boolean) => void;
-  includeScheduled: boolean;
-  onChangeIncludeScheduled: (next: boolean) => void;
   favoritesOnly: boolean;
   onChangeFavoritesOnly: (next: boolean) => void;
   enableTimer: boolean;
   onChangeEnableTimer: (next: boolean) => void;
   loading: boolean;
   hasFetched: boolean;
+  hideStartButton?: boolean;
   onStartQueue: (override?: {
     mode?: PracticeMode;
     courseKey?: string;
@@ -238,18 +238,6 @@ export function PracticeConfigConsole({
             仅刷 4 选项公考题
           </label>
 
-          {mode === "due" ? (
-            <label className="inline-flex cursor-pointer items-center gap-1.5">
-              <input
-                type="checkbox"
-                checked={includeScheduled}
-                onChange={(e) => onChangeIncludeScheduled(e.target.checked)}
-                className="accent-accent"
-              />
-              含未到期已排期题 ({homeData.totalScheduled})
-            </label>
-          ) : null}
-
           {mode === "timed" ? (
             <>
               <label className="inline-flex cursor-pointer items-center gap-1.5">
@@ -274,19 +262,21 @@ export function PracticeConfigConsole({
           ) : null}
         </div>
 
-        <button
-          type="button"
-          disabled={loading}
-          onClick={() => onStartQueue()}
-          className="riso-pill tap-control ml-auto inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <Play className="size-3.5" aria-hidden />
-          {loading
-            ? "正在组卷..."
-            : hasFetched
-              ? "重新抽题组卷"
-              : "开始本组练习"}
-        </button>
+        {!hideStartButton ? (
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => onStartQueue()}
+            className="riso-pill tap-control ml-auto inline-flex items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Play className="size-3.5" aria-hidden />
+            {loading
+              ? "正在组卷..."
+              : hasFetched
+                ? "重新抽题组卷"
+                : "开始本组练习"}
+          </button>
+        ) : null}
       </div>
 
       {mode === "weak" && homeData.weakTargets.length > 0 ? (() => {
@@ -334,39 +324,18 @@ export function PracticeConfigConsole({
 
 export function PracticeReadyCard({
   mode,
-  onStart,
 }: {
   mode: PracticeMode;
-  onStart: () => void;
 }) {
   return (
-    <section className="riso-card-active p-6 text-today-ink">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold text-accent">
-            <Sparkles className="size-3.5" aria-hidden />
-            按需组卷已就绪（{MODE_OPTIONS.find((m) => m.mode === mode)?.label}）
-          </p>
-          <h2 className="font-display text-lg font-bold text-today-ink">
-            选好上方条件后点击「开始本组练习」
-          </h2>
-          <p className="text-xs text-today-muted">
-            每次仅拉取当前一组题包，保持首屏轻快；所有提交与错因直接落入本机{" "}
-            <code className="rounded border border-line bg-surface px-1 py-0.5 font-mono text-2xs text-ink">
-              learning.db
-            </code>
-            。
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onStart}
-          className="riso-pill tap-control inline-flex items-center gap-1.5 bg-riso-mint px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-butter focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          立即抽题开练
-          <ArrowRight className="size-3.5" aria-hidden />
-        </button>
-      </div>
+    <section className="riso-card-sm px-4 py-3 text-xs text-muted">
+      <p className="flex flex-wrap items-center gap-1.5">
+        <Sparkles className="size-3.5 shrink-0 text-accent" aria-hidden />
+        <span className="font-medium text-ink">
+          当前模式：{MODE_OPTIONS.find((m) => m.mode === mode)?.label}
+        </span>
+        <span>· 选好上方范围后点击「开始本组练习」，作答与错因自动保存在本机。</span>
+      </p>
     </section>
   );
 }
@@ -383,7 +352,7 @@ export function PracticeRecentRuns({
     <section className="riso-card-sm p-4">
       <h2 className="flex items-center gap-1.5 text-xs font-semibold text-subtle">
         <History className="size-3.5" aria-hidden />
-        最近刷题记录（learning.db）
+        最近刷题记录（本机已保存）
       </h2>
       <ul className="mt-3 divide-y divide-line text-xs">
         {recentRuns.slice(0, 6).map((run) => {

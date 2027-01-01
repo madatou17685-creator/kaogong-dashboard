@@ -90,7 +90,9 @@ export function readSettings(db: DatabaseSync): SettingsPageData {
   const lastRow = db
     .prepare(
       `SELECT id, mode, status, started_at, finished_at, requests, failed, error
-         FROM sync_runs ORDER BY id DESC LIMIT 1`,
+         FROM sync_runs
+        WHERE mode != 'settings'
+        ORDER BY id DESC LIMIT 1`,
     )
     .get() as unknown as SyncRunDbRow | undefined;
 

@@ -47,7 +47,10 @@ import {
   buildReferenceTabLabels,
   computeHonestPointConsensus,
 } from "@/components/shenlun/workspace/diagnosis-panel-meta";
-import { DiagnosisReferenceViewer } from "@/components/shenlun/workspace/diagnosis-reference-viewer";
+import {
+  DiagnosisReferenceViewer,
+  sanitizeReferenceDisplayLabels,
+} from "@/components/shenlun/workspace/diagnosis-reference-viewer";
 import { DiagnosisChecklistCard } from "@/components/shenlun/workspace/diagnosis-checklist-card";
 import { cn } from "@/lib/cn";
 
@@ -130,7 +133,10 @@ export function DiagnosisPanel({
   }, [reviews]);
 
   const refTabLabels = useMemo(
-    () => buildReferenceTabLabels(question.references, question.paperId),
+    () =>
+      sanitizeReferenceDisplayLabels(
+        buildReferenceTabLabels(question.references, question.paperId),
+      ),
     [question.paperId, question.references],
   );
 
@@ -832,7 +838,10 @@ export function DiagnosisPanel({
                       >
                         <span className="font-medium text-ink">{pt.label}</span>
                         <span
-                          title={consensus.badgeTitle}
+                          title={consensus.badgeTitle
+                            .replace(/本地方法示范稿/gu, "方法示范参考")
+                            .replace(/原卷\/外部参考/gu, "多版本参考")
+                            .replace(/外部参考/gu, "原卷参考")}
                           className={cn(
                             "ml-1.5 inline-block rounded px-1 py-0.5 text-2xs font-medium align-middle",
                             consensus.isMultiSource
@@ -1022,28 +1031,30 @@ export function DiagnosisPanel({
         isEssay={question.isEssay}
       />
 
-      {/* 4. 我的当稿作答原文 */}
-      <section className="space-y-2 rounded-card border border-line bg-surface p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-xs font-semibold text-ink">
-            我的作答{" "}
-            <span className="ml-1 font-normal text-subtle num">
-              {selectedAttempt.inputMedium === "paper"
-                ? `纸笔作答 · ${selectedAttempt.charCount} 字`
-                : `${selectedAttempt.charCount} 字 / ${selectedAttempt.gridCells} 格`}
-            </span>
-          </h3>
-        </div>
-        {selectedAttempt.answerText.trim().length > 0 ? (
-          <p className="whitespace-pre-wrap text-[13.5px] leading-7 text-ink/90">
-            {selectedAttempt.answerText}
-          </p>
-        ) : (
-          <p className="text-xs text-subtle">
-            （纸笔手写提交，未录入电子稿；可对照上方参考答案与自评清单逐点打标）
-          </p>
-        )}
-      </section>
+      {/* 4. 我的当稿作答原文（小题已在顶部「同屏 10 秒快评」展示高亮作答，避免重复渲染两遍） */}
+      {(question.isEssay || question.points.length === 0) && (
+        <section className="space-y-2 rounded-card border border-line bg-surface p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold text-ink">
+              我的作答{" "}
+              <span className="ml-1 font-normal text-subtle num">
+                {selectedAttempt.inputMedium === "paper"
+                  ? `纸笔作答 · ${selectedAttempt.charCount} 字`
+                  : `${selectedAttempt.charCount} 字 / ${selectedAttempt.gridCells} 格`}
+              </span>
+            </h3>
+          </div>
+          {selectedAttempt.answerText.trim().length > 0 ? (
+            <p className="whitespace-pre-wrap text-[13.5px] leading-7 text-ink/90">
+              {selectedAttempt.answerText}
+            </p>
+          ) : (
+            <p className="text-xs text-subtle">
+              （纸笔手写提交，未录入电子稿；可对照上方参考答案与自评清单逐点打标）
+            </p>
+          )}
+        </section>
+      )}
 
       {question.isEssay && (question.essayDrill || question.answerNote) && (
         <section className="space-y-2.5 rounded-card border border-line bg-surface p-3.5">
@@ -1102,7 +1113,7 @@ export function DiagnosisPanel({
           >
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-xs font-semibold text-ink">
-                小题解题思路与名师结构对照
+                小题解题思路与结构对照
               </h3>
               <button
                 type="button"
@@ -1145,7 +1156,12 @@ export function DiagnosisPanel({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-ink">
-                            {shape.label}
+                            {shape.label
+                              .replace(
+                                /[（(][^）)]*(?:小马哥|白鹭|袁东|粉笔)[^）)]*[）)]/gu,
+                                "",
+                              )
+                              .trim() || shape.label}
                           </span>
                           <span className="font-mono text-subtle num">
                             {shape.wordCount} 字参考

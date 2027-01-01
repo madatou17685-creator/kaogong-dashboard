@@ -15,7 +15,7 @@ export function StatRibbon({
 }) {
   const columnClass =
     columns === 5
-      ? "grid-cols-2 xl:grid-cols-5"
+      ? "grid-cols-2 [&>*:last-child]:col-span-2 md:grid-cols-5 md:[&>*:last-child]:col-span-1 [&>*]:md:p-4 [&>*]:xl:p-6"
       : columns === 3
         ? "grid-cols-1 sm:grid-cols-3"
         : "grid-cols-2 xl:grid-cols-4";
@@ -58,7 +58,7 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col justify-between gap-4 bg-surface p-5 sm:p-6", className)}>
+    <div className={cn("flex min-w-0 flex-col justify-between gap-4 bg-surface p-5 sm:p-6", className)}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-semibold text-muted">{label}</p>
         {delta ? (

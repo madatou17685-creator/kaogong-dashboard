@@ -589,6 +589,18 @@ input[type="range"]::-moz-range-thumb {
     inset: -8px;
   }
 
+  /* 紧凑控件（工具栏胶囊、题号网格等）：粗指针下保障 ≥36px 高度并通过透明伪元素轻度扩区，不引发横向溢出 */
+  :where(.tap-compact) {
+    position: relative;
+    min-block-size: 2.25rem;
+  }
+
+  :where(.tap-compact:not(input))::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
   /* 行内微角标（如上标 [1][2]）：不改行高、不撑爆排版，轻度扩展透明命中区 */
   [data-inline-trigger] {
     position: relative;

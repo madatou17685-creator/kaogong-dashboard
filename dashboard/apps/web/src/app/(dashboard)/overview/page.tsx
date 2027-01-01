@@ -15,12 +15,12 @@ import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { ScoreBoard } from "@/components/score-board";
 import { Skeleton } from "@/components/states";
 import { SyncBanner } from "@/components/sync-banner";
-import { TodayActionPanel } from "@/components/today-action";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section";
 import { Stat, StatRibbon } from "@/components/ui/stat";
+import { formatExamCountdown } from "@/lib/exam-countdown";
 import { resolveSyncBanner } from "@/lib/sync-banner";
 import {
   EMPTY,
@@ -182,6 +182,8 @@ async function OverviewContent() {
           correctCount: snapshot.correctCount,
         };
 
+  const countdown = formatExamCountdown(data.examDate, data.daysLeft);
+
   return (
     <div className="space-y-8">
       <Header />
@@ -192,19 +194,6 @@ async function OverviewContent() {
         totalQuestions={projection?.totalQuestions ?? null}
         outlineBank={coverage?.outlineBank ?? null}
       />
-
-      {todayAction ? (
-        <div
-          data-today-action-compact={todayAction.kind}
-          className="lg:hidden"
-        >
-          <TodayActionPanel
-            action={todayAction}
-            secondaryActions={secondaryActions}
-            daysLeft={data.daysLeft}
-          />
-        </div>
-      ) : null}
 
       <ScoreBoard
         forecast={forecast}
@@ -231,15 +220,26 @@ async function OverviewContent() {
             >
               本机工坊进度
             </h2>
-            <span className="font-mono text-2xs text-subtle">
-              learning.db · 独立口径，不与粉笔采集混算
+            <span className="text-2xs text-subtle">
+              本机学习记录 · 独立口径，不与粉笔采集混算
             </span>
           </div>
-          <span className="font-mono text-2xs font-medium num text-subtle">
-            {data.daysLeft !== null && data.daysLeft >= 0
-              ? `距考 ${data.daysLeft} 天`
-              : "未设置考期"}
-          </span>
+          {countdown.status === "unset" || countdown.status === "passed" ? (
+            <Link
+              href="/settings#exam-date"
+              className="tap-control inline-flex items-center font-mono text-2xs font-semibold num text-accent transition-colors hover:text-accent-strong"
+              title={countdown.note}
+            >
+              {countdown.label} →
+            </Link>
+          ) : (
+            <span
+              className="font-mono text-2xs font-medium num text-subtle"
+              title={countdown.note}
+            >
+              {countdown.label}
+            </span>
+          )}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Link
@@ -257,7 +257,7 @@ async function OverviewContent() {
                   待复习 {formatInt(learningSummary.tutorial.dueReviews)}
                 </Badge>
               ) : (
-                <Badge tone="positive">SRS 已清</Badge>
+                <Badge tone="positive">复习已清</Badge>
               )}
             </div>
             <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
@@ -513,13 +513,13 @@ async function OverviewContent() {
               ariaLabel={`近 30 天日题量与正确率，${window.start} 至 ${window.end}，共 ${window.answered} 题`}
             />
             <p className="mt-3 text-2xs leading-5 text-subtle">
-              柱 = 当日作答数；线 = 当日正确率（correct/answered）。
+              柱形 = 当日作答数；折线 = 当日正确率（答对题数 ÷ 作答题数）。
             </p>
           </>
         ) : (
           <SectionEmpty
-            title="暂无日汇总"
-            description="daily_rollup 为空，先跑一次重算。"
+            title="暂无每日汇总"
+            description="每日练习汇总为空，请先同步或重算一次记录。"
             command="npm run sync -- --rollup"
           />
         )}
@@ -605,7 +605,9 @@ async function OverviewContent() {
                           </span>
                         </span>
                         <span>
-                          n <span className="font-semibold num text-ink">{row.n}</span>
+                          已答{" "}
+                          <span className="font-semibold num text-ink">{row.n}</span>{" "}
+                          题
                         </span>
                         <span>
                           正确率{" "}
@@ -657,7 +659,7 @@ async function OverviewContent() {
           {recentSessions.length === 0 ? (
             <SectionEmpty
               title="暂无练习记录"
-              description="sessions 为空，先回填练习历史。"
+              description="还没有同步到练习记录，先拉取一次历史记录。"
               command="npm run sync -- --history"
             />
           ) : (
@@ -709,9 +711,9 @@ async function OverviewContent() {
                         title={
                           done
                             ? session.score > 0
-                              ? "报告 score 原值"
-                              : "该类型无 score，显示 正确/卷面"
-                            : "status=0：未完成"
+                              ? "卷面原始得分"
+                              : "该练习类型无卷面分，显示答对题数/总题数"
+                            : "尚未交卷"
                         }
                       >
                         {scoreText}
@@ -734,9 +736,7 @@ async function OverviewContent() {
         <span className="font-mono num">
           报告快照 {formatDateTime(data.reportSnapshotAt)}
           <span className="mx-1">·</span>
-          汇总重算 {formatDateTime(data.rollupAt)}
-          <span className="mx-1">·</span>
-          append-only
+          汇总更新 {formatDateTime(data.rollupAt)}
         </span>
       </footer>
     </div>

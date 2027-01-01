@@ -7,7 +7,7 @@
 import { SHENLUN_PHRASE_CONVERSIONS } from "@kg/tutorial/shenlun-expressions";
 import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
 
-export type CompressionCutKind = "water" | "lexicon" | "verbatim";
+export type CompressionCutKind = "water" | "lexicon" | "verbatim" | "structure";
 
 export interface CompressionOpportunity {
   id: string;
@@ -29,6 +29,7 @@ export interface CompressionCoachReport {
   waterCount: number;
   lexiconCount: number;
   verbatimCount: number;
+  structureCount: number;
   totalEstimatedSavedCells: number;
   canReturnWithinRedLine: boolean;
 }
@@ -125,15 +126,23 @@ function overlapsExisting(
 }
 
 /**
- * 执行写中四刀压字分析（水词直删 + 80 组规范词替换 + 材料照抄定位）。
+ * 执行写中四刀压字分析（默认仅去通用水词 + 材料照抄与结构压字提示，绝不剧透官方规范词；
+ * 仅在交卷后复盘/精修等明确传入 `allowPhraseUpgrade: true` 时启用规范词库替换）。
  */
 export function analyzeCompressionOpportunities(input: {
   answerText: string;
   materialCorpus?: string | null;
   wordLimitMax?: number | null;
   customWaterWords?: readonly string[];
+  allowPhraseUpgrade?: boolean;
 }): CompressionCoachReport {
-  const { answerText, materialCorpus, wordLimitMax = null, customWaterWords = [] } = input;
+  const {
+    answerText,
+    materialCorpus,
+    wordLimitMax = null,
+    customWaterWords = [],
+    allowPhraseUpgrade = false,
+  } = input;
   const currentCells = computeCells(answerText);
 
   if (answerText.trim().length === 0) {
@@ -144,6 +153,7 @@ export function analyzeCompressionOpportunities(input: {
       waterCount: 0,
       lexiconCount: 0,
       verbatimCount: 0,
+      structureCount: 0,
       totalEstimatedSavedCells: 0,
       canReturnWithinRedLine: false,
     };
@@ -189,78 +199,81 @@ export function analyzeCompressionOpportunities(input: {
     }
   }
 
-  // 刀 2：80 组规范词库匹配（优先替换比句式更凝练的高频规范词）
+  // 刀 2：80 组规范词库匹配 —— 严格仅在 allowPhraseUpgrade=true（交卷后）启用，
+  // 交卷前（默认 false）彻底禁止匹配 SHENLUN_PHRASE_CONVERSIONS，杜绝剧透官方规范词及题源标签。
   const lexiconItems: CompressionOpportunity[] = [];
   const clauses = splitClausesWithOffsets(answerText).filter(
     (c) => c.text.replace(/\s+/gu, "").length >= 12,
   );
-  const usedLexiconIds = new Set<string>();
+  if (allowPhraseUpgrade) {
+    const usedLexiconIds = new Set<string>();
 
-  for (const clause of clauses) {
-    if (lexiconItems.length >= 4) break;
-    const cGrams = extractBigrams(clause.text);
-    if (cGrams.size < 3) continue;
+    for (const clause of clauses) {
+      if (lexiconItems.length >= 4) break;
+      const cGrams = extractBigrams(clause.text);
+      if (cGrams.size < 3) continue;
 
-    let best: {
-      id: string;
-      formal: string;
-      usage: string;
-      score: number;
-      hitCount: number;
-      savedCells: number;
-    } | null = null;
+      let best: {
+        id: string;
+        formal: string;
+        theme: string;
+        score: number;
+        hitCount: number;
+        savedCells: number;
+      } | null = null;
 
-    for (const conv of SHENLUN_PHRASE_CONVERSIONS) {
-      if (conv.theme === "公文与短评衔接") continue;
-      if (usedLexiconIds.has(conv.id)) continue;
-      const cleanFormal = conv.formal.replace(/[（(][^）)]*[）)]/gu, "").trim();
-      if (!cleanFormal || answerText.includes(cleanFormal)) continue;
-      const sourceText = [
-        conv.colloquial,
-        conv.beforeAfterContrast?.bloated ?? "",
-      ].join(" ");
-      const sGrams = extractBigrams(sourceText);
-      let hits = 0;
-      for (const g of cGrams) {
-        if (sGrams.has(g)) hits += 1;
+      for (const conv of SHENLUN_PHRASE_CONVERSIONS) {
+        if (conv.theme === "公文与短评衔接") continue;
+        if (usedLexiconIds.has(conv.id)) continue;
+        const cleanFormal = conv.formal.replace(/[（(][^）)]*[）)]/gu, "").trim();
+        if (!cleanFormal || answerText.includes(cleanFormal)) continue;
+        const sourceText = [
+          conv.colloquial,
+          conv.beforeAfterContrast?.bloated ?? "",
+        ].join(" ");
+        const sGrams = extractBigrams(sourceText);
+        let hits = 0;
+        for (const g of cGrams) {
+          if (sGrams.has(g)) hits += 1;
+        }
+        if (hits < 3) continue;
+        const score = hits / Math.min(cGrams.size, Math.max(4, sGrams.size));
+        if (score < 0.22) continue;
+
+        const candidateCompact = conv.beforeAfterContrast?.compact ?? cleanFormal;
+        const clauseLen = clause.text.replace(/\s+/gu, "").length;
+        const targetLen = candidateCompact.replace(/\s+/gu, "").length;
+        // 只有目标表述明显更精炼（或能高密度提炼时至少省 2 格）才推荐
+        const savedCells = Math.max(0, clauseLen - targetLen);
+        if (savedCells < 2 && score < 0.35) continue;
+
+        if (!best || hits > best.hitCount || (hits === best.hitCount && score > best.score)) {
+          best = {
+            id: conv.id,
+            formal: candidateCompact,
+            theme: conv.theme,
+            score,
+            hitCount: hits,
+            savedCells: Math.max(2, savedCells),
+          };
+        }
       }
-      if (hits < 3) continue;
-      const score = hits / Math.min(cGrams.size, Math.max(4, sGrams.size));
-      if (score < 0.22) continue;
 
-      const candidateCompact = conv.beforeAfterContrast?.compact ?? cleanFormal;
-      const clauseLen = clause.text.replace(/\s+/gu, "").length;
-      const targetLen = candidateCompact.replace(/\s+/gu, "").length;
-      // 只有目标表述明显更精炼（或能高密度提炼时至少省 2 格）才推荐
-      const savedCells = Math.max(0, clauseLen - targetLen);
-      if (savedCells < 2 && score < 0.35) continue;
-
-      if (!best || hits > best.hitCount || (hits === best.hitCount && score > best.score)) {
-        best = {
-          id: conv.id,
-          formal: candidateCompact,
-          usage: conv.usage,
-          score,
-          hitCount: hits,
-          savedCells: Math.max(2, savedCells),
-        };
+      if (best) {
+        usedLexiconIds.add(best.id);
+        lexiconItems.push({
+          id: `lex-${best.id}-${clause.start}`,
+          kind: "lexicon",
+          badge: "刀 2 · 换规范词",
+          title: `凝练表达（预计省 ${best.savedCells} 格）`,
+          originalSnippet: clause.text,
+          replacement: best.formal,
+          reason: `对应「${best.theme}」高频规范表达，精修对照时可酌情压缩改写`,
+          start: clause.start,
+          end: clause.end,
+          estimatedSavedCells: best.savedCells,
+        });
       }
-    }
-
-    if (best) {
-      usedLexiconIds.add(best.id);
-      lexiconItems.push({
-        id: `lex-${best.id}-${clause.start}`,
-        kind: "lexicon",
-        badge: "刀 2 · 换规范词",
-        title: `凝练表达（预计省 ${best.savedCells} 格）`,
-        originalSnippet: clause.text,
-        replacement: best.formal,
-        reason: `对应高频规范表达（${best.usage}）`,
-        start: clause.start,
-        end: clause.end,
-        estimatedSavedCells: best.savedCells,
-      });
     }
   }
 
@@ -306,11 +319,60 @@ export function analyzeCompressionOpportunities(input: {
     }
   }
 
+  // 刀 4：无剧透结构压字提示（换行吃格预警 + 过长单句提醒，绝不做破坏性整句覆盖）
+  const structureItems: CompressionOpportunity[] = [];
+  const netChars = answerText.replace(/\s+/gu, "").length;
+  const overheadCells = Math.max(0, currentCells - netChars);
+  const firstNewlineIdx = answerText.indexOf("\n");
+  if (
+    wordLimitMax &&
+    wordLimitMax > 0 &&
+    currentCells > wordLimitMax &&
+    overheadCells >= 15 &&
+    firstNewlineIdx >= 0
+  ) {
+    const estSaved = Math.max(8, Math.round(overheadCells * 0.6));
+    const lineStart = Math.max(0, firstNewlineIdx - 12);
+    const lineEnd = Math.min(answerText.length, firstNewlineIdx + 12);
+    structureItems.push({
+      id: `struct-newlines-${firstNewlineIdx}`,
+      kind: "structure",
+      badge: "刀 4 · 压结构",
+      title: `分段换行额外吃格 ${overheadCells} 格（合并碎段可省约 ${estSaved} 格）`,
+      originalSnippet: answerText.slice(lineStart, lineEnd).replace(/\n/g, "↵"),
+      replacement: null,
+      reason: "每多回车分段 1 次会吃掉尾行空格；合并同主题碎段或改用分号串联，可无损省格。",
+      start: firstNewlineIdx,
+      end: Math.min(answerText.length, firstNewlineIdx + 1),
+      estimatedSavedCells: estSaved,
+    });
+  }
+
+  for (const clause of clauses) {
+    if (structureItems.length >= 3) break;
+    const clauseLen = clause.text.replace(/\s+/gu, "").length;
+    if (clauseLen < 65) continue;
+    if (overlapsExisting(verbatimItems, clause.start, clause.end)) continue;
+    const estSaved = Math.max(8, Math.round(clauseLen * 0.25));
+    structureItems.push({
+      id: `struct-long-${clause.start}-${clause.end}`,
+      kind: "structure",
+      badge: "刀 4 · 压结构",
+      title: `单句偏长 ${clauseLen} 字（精简修饰可省约 ${estSaved} 格）`,
+      originalSnippet: clause.text,
+      replacement: null,
+      reason: "单句过长易混入过程铺垫与冗余定语：建议保留「主体 + 核心动宾 + 关键结果」，手动压短。",
+      start: clause.start,
+      end: clause.end,
+      estimatedSavedCells: estSaved,
+    });
+  }
+
   // 合计可省格数（规避重叠区间双倍计入）
-  const allItems = [...waterItems, ...lexiconItems, ...verbatimItems];
+  const allItems = [...waterItems, ...lexiconItems, ...verbatimItems, ...structureItems];
   const acceptedSpans: Array<{ start: number; end: number; saved: number }> = [];
-  // 优先级：verbatim / lexicon 整段压缩优先于单水词，保证预告值不虚高
-  for (const item of [...verbatimItems, ...lexiconItems, ...waterItems]) {
+  // 优先级：verbatim / lexicon / structure 整段压缩优先于单水词，保证预告值不虚高
+  for (const item of [...verbatimItems, ...lexiconItems, ...structureItems, ...waterItems]) {
     if (acceptedSpans.some((sp) => item.start < sp.end && item.end > sp.start)) {
       continue;
     }
@@ -335,6 +397,7 @@ export function analyzeCompressionOpportunities(input: {
     waterCount: waterItems.length,
     lexiconCount: lexiconItems.length,
     verbatimCount: verbatimItems.length,
+    structureCount: structureItems.length,
     totalEstimatedSavedCells,
     canReturnWithinRedLine,
   };

@@ -274,7 +274,7 @@ function KeypointDrawerPanel({
               {item?.name ?? "考点详情"}
             </h2>
             <p className="mt-1 break-words font-mono text-xs leading-5 text-subtle">
-              {item?.path ?? "数据未加载"}
+              {item ? item.path : null}
             </p>
           </div>
           <button
@@ -301,9 +301,9 @@ function KeypointDrawerPanel({
               <WrongSection item={item} />
               <AdviceSection advice={item.advice} item={item} />
             </div>
-          ) : (
-            <p className="text-sm text-muted">该考点的抽屉数据未加载。</p>
-          )}
+          ) : isOpen ? (
+            <p className="text-sm text-muted">暂未找到该考点的详细数据。</p>
+          ) : null}
         </div>
       </aside>
     </>
@@ -316,7 +316,7 @@ function Stats({ item }: { item: KeypointDrawerItem }) {
   return (
     <section aria-label="考点数字">
       <dl className="grid grid-cols-3 gap-[2px] overflow-hidden rounded-card border-2 border-line-strong bg-line shadow-card-sm">
-        <Stat label="n" hint="报告已答">
+        <Stat label="已答题数" hint="报告口径">
           <span
             className={cn(
               "num",
@@ -336,7 +336,7 @@ function Stats({ item }: { item: KeypointDrawerItem }) {
             {formatPercent(item.rawAccuracy, 1)}
           </span>
         </Stat>
-        <Stat label="收缩后" hint={`先验 n≥30 祖先`}>
+        <Stat label="平滑正确率" hint="小样本纠偏">
           <span className="num text-ink">
             {formatPercent(item.shrunkAccuracy, 1)}
           </span>
@@ -367,8 +367,8 @@ function Stats({ item }: { item: KeypointDrawerItem }) {
       </dl>
       <p className="mt-2 text-xs leading-4 text-subtle">
         {item.priorFrom
-          ? `收缩先验来自 ${item.priorFrom}（n=${item.priorN ?? "—"}）`
-          : "收缩先验为默认 60%（无 n≥30 的祖先）"}
+          ? `平滑基准参考 ${item.priorFrom}（已答 ${item.priorN ?? "—"} 题）`
+          : "平滑基准参考默认 60%（上级考点样本不足 30 题）"}
       </p>
     </section>
   );
@@ -538,7 +538,7 @@ function SiblingsSection({
   return (
     <DrawerSection title="同模块其他薄弱考点 Top3">
       {siblings.length === 0 ? (
-        <p className="text-xs text-muted">同模块暂无 n≥10 的其他考点。</p>
+        <p className="text-xs text-muted">同模块暂无已答满 10 题的其他考点。</p>
       ) : (
         <ul className="space-y-2">
           {siblings.map((sibling) => (
@@ -581,7 +581,7 @@ function WrongSection({ item }: { item: KeypointDrawerItem }) {
           <span className="ml-1 font-sans text-xs font-normal text-muted">道</span>
         </p>
         <p className="text-xs leading-4 text-subtle">
-          按 full_path 前缀匹配
+          按考点层级匹配
           {item.wrongCount === 0 ? "；当前没有活跃错题。" : "。"}
         </p>
       </div>

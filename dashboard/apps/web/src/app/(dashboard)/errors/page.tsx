@@ -9,7 +9,6 @@ import { Panel } from "@/components/panel";
 import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { WeaknessSubnav } from "@/components/section-subnav";
 import { EmptyState, Skeleton } from "@/components/states";
-import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { cn } from "@/lib/cn";
@@ -30,19 +29,9 @@ export const metadata: Metadata = {
 function Header() {
   return (
     <PageHeader
-      eyebrow="数据 / 错题"
+      eyebrow="备考 / 错题"
       title="错题"
       description="负债、模块分布与多标签聚类；聚类计数不可相加当负债总数。"
-      actions={
-        <>
-          <ButtonLink href="/modules" variant="secondary" size="sm">
-            模块考点
-          </ButtonLink>
-          <ButtonLink href="/plan" variant="secondary" size="sm">
-            计划
-          </ButtonLink>
-        </>
-      }
     />
   );
 }
@@ -51,8 +40,7 @@ function Header() {
 function ScopeNotice() {
   return (
     <SharedScopeNotice>
-      负债按 <code className="font-mono text-xs">wrong_questions</code>{" "}
-      去重；聚类按接口叶子标签多标签计数。两者不是同一个分母。
+      错题负债按唯一题目去重统计；下方聚类按细分子考点多标签计数（一道题可能归入多个考点），两者不可直接相加。
     </SharedScopeNotice>
   );
 }
@@ -158,8 +146,7 @@ function ModuleDistribution({ data }: { data: ErrorsPageData }) {
         })}
       </ul>
       <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
-        模块分布按 <code className="font-mono text-xs">wrong_questions.module</code>{" "}
-        分组，一题只归一个一级模块；7 类之和必须等于活跃错题数。
+        模块分布按一级学科归类，每道错题只归入一个模块；各模块之和等于全部活跃错题数。
       </p>
     </Panel>
   );
@@ -184,7 +171,7 @@ function WeeklyAndAging({ data }: { data: ErrorsPageData }) {
               {weekly.available ? formatInt(weekly.newCount) : EMPTY}
             </p>
             <p className="mt-1 text-2xs leading-4 text-subtle">
-              按 first_seen_at
+              按首次同步记录时间统计
             </p>
           </div>
           <div>
@@ -193,7 +180,7 @@ function WeeklyAndAging({ data }: { data: ErrorsPageData }) {
               {weekly.available ? formatInt(weekly.clearedCount) : EMPTY}
             </p>
             <p className="mt-1 text-2xs leading-4 text-subtle">
-              按 cleared_at
+              按移出错题本时间统计
             </p>
           </div>
         </div>
@@ -206,15 +193,14 @@ function WeeklyAndAging({ data }: { data: ErrorsPageData }) {
             />
             <span>
               {debt.trackingDays < 7
-                ? `自 ${debt.trackingSinceDate ?? EMPTY} 起跟踪，不足 7 天${debt.trackingDays > 0 ? `（tracking_days=${debt.trackingDays}）` : ""}；`
+                ? `自 ${debt.trackingSinceDate ?? EMPTY} 起跟踪，不足 7 天${debt.trackingDays > 0 ? `（已跟踪 ${debt.trackingDays} 天）` : ""}；`
                 : `自 ${debt.trackingSinceDate ?? EMPTY} 起已跟踪 ${debt.trackingDays} 天，当前仅成功观测 ${debt.observationCount} 次（需至少 2 次错题本同步）；`}
               本周新增/清除返回「—」，不返回 0。
             </span>
           </p>
         ) : (
           <p className="mt-4 text-2xs leading-5 num text-subtle">
-            成功观测 {debt.observationCount} 次；tracking_days=
-            {debt.trackingDays}。
+            已成功观测 {debt.observationCount} 次，连续跟踪 {debt.trackingDays} 天。
           </p>
         )}
       </Panel>
@@ -268,7 +254,7 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
     return (
       <SectionEmpty
         title="聚类标签尚未同步"
-        description="wrong_question_tags 为空；先跑一次错题同步回填接口树成员。"
+        description="错题考点标签尚未同步；先跑一次错题同步拉取细分子考点归属。"
         command="npm run sync -- --errors"
       />
     );
@@ -355,10 +341,10 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
           Top10 合计 {formatInt(data.clusterTopSum)} 次
         </p>
         <p>
-          标签表共 {formatInt(data.tagStats.allRows)} 条节点成员，整体覆盖{" "}
+          共记录 {formatInt(data.tagStats.allRows)} 条考点归属，整体覆盖{" "}
           {formatInt(data.tagStats.taggedQuestions)} 道唯一题；另有{" "}
-          {formatInt(data.tagStats.parentOnlyQuestions)} 道只挂父节点，不进入 Top
-          聚类。负债卡与模块分布仍按 wrong_questions 去重为{" "}
+          {formatInt(data.tagStats.parentOnlyQuestions)} 道仅归属上级分类，不计入细分
+          Top 聚类。上方负债卡与模块分布均按唯一错题去重为{" "}
           {formatInt(data.debt.active)} 道。
         </p>
       </div>
@@ -396,7 +382,7 @@ async function ErrorsContent() {
             title="当前没有活跃错题"
             description={
               <>
-                wrong_questions 里所有题的 cleared_at 都非空，或错题本尚未同步。
+                当前所有记录的错题都已清除，或错题本尚未同步。
                 先跑一次错题同步，再回来看负债与聚类。
               </>
             }
@@ -458,7 +444,7 @@ async function ErrorsContent() {
               {formatInt(debt.reportAnswerCount)} ={" "}
               {formatPercent(debt.debtRatio, 1)}
               <span className="mx-1 text-subtle">·</span>
-              分母是报告累计答题，不是 sessions.answer_count
+              分母为能力报告累计作答题数（不含未交卷暂存题）
             </span>
           }
         />

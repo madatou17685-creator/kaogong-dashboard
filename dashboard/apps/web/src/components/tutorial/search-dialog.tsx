@@ -120,6 +120,22 @@ function Highlighted({
   return <>{parts}</>;
 }
 
+const BLOCK_TYPE_LABELS: Readonly<Record<string, string>> = {
+  heading: "小节标题",
+  prose: "讲义正文",
+  "worked-example": "母题精讲",
+  callout: "要点提示",
+  formula: "公式定理",
+  table: "对照表格",
+  compare: "双栏对比",
+  diagram: "图示推导",
+  media: "图解配图",
+  "interactive-drill": "互动演练",
+  "example-reveal": "随堂例题",
+  practice: "练习题",
+  "pdf-page": "讲义原稿",
+};
+
 function matchLabel(match: TutorialSearchHit["match"]): string {
   if (match === "title") return "标题";
   if (match === "analysis") return "解析";
@@ -502,55 +518,49 @@ export function TutorialSearch({
                           </p>
                           {group.pages.map((page) => (
                             <div key={page.pageId} className="mt-1">
-                              <p className="flex flex-wrap items-baseline gap-2 px-3 py-0.5 text-2xs text-subtle">
-                                <span className="text-muted">{page.pageTitle}</span>
-                                <span>{page.pageId}</span>
+                              <p className="px-3 py-0.5 text-2xs font-medium text-muted">
+                                {page.pageTitle}
                               </p>
                               <ul>
-                                {page.hits.map((hit) => (
-                                  <li key={`${hit.pageId}-${hit.blockId}-${hit.match}`}>
-                                    <Link
-                                      href={
-                                        hit.href ??
-                                        `${hit.basePath}/${hit.pageId}#ir-block-${hit.blockId}`
-                                      }
-                                      prefetch={false}
-                                      onClick={() => {
-                                        remember(query.trim());
-                                        setOpen(false);
-                                      }}
-                                      className="block rounded-control px-2 py-2 hover:bg-surface-2"
-                                    >
-                                      <p className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
-                                        <span className="rounded border border-line bg-surface-2 px-1 py-0.5">
-                                          {hit.source === "scan" ? "原稿" : "讲义"}
-                                        </span>
-                                        <span>{matchLabel(hit.match)}命中</span>
-                                        {hit.blockType ? (
-                                          <span>
-                                            {({
-                                              heading: "小节标题",
-                                              prose: "讲义正文",
-                                              "worked-example": "母题精讲",
-                                              callout: "要点提示",
-                                              formula: "公式定理",
-                                              table: "对照表格",
-                                              compare: "双栏对比",
-                                              diagram: "图示推导",
-                                              "interactive-drill": "互动练习",
-                                              "example-reveal": "随堂例题",
-                                              practice: "练习题",
-                                              "pdf-page": "讲义原稿",
-                                            } as Record<string, string>)[hit.blockType] ?? hit.blockType}
+                                {page.hits.map((hit) => {
+                                  const category = classifySearchHit(hit);
+                                  const categoryLabel =
+                                    category === "scan"
+                                      ? "原稿"
+                                      : category === "question"
+                                        ? "题目"
+                                        : "讲义";
+                                  const blockLabel = hit.blockType
+                                    ? (BLOCK_TYPE_LABELS[hit.blockType] ?? null)
+                                    : null;
+                                  return (
+                                    <li key={`${hit.pageId}-${hit.blockId}-${hit.match}`}>
+                                      <Link
+                                        href={
+                                          hit.href ??
+                                          `${hit.basePath}/${hit.pageId}#ir-block-${hit.blockId}`
+                                        }
+                                        prefetch={false}
+                                        onClick={() => {
+                                          remember(query.trim());
+                                          setOpen(false);
+                                        }}
+                                        className="block rounded-control px-2 py-2 hover:bg-surface-2"
+                                      >
+                                        <p className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
+                                          <span className="rounded border border-line bg-surface-2 px-1 py-0.5">
+                                            {categoryLabel}
                                           </span>
-                                        ) : null}
-                                      </p>
-                                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
-                                        <Highlighted text={hit.snippet} query={query} />
-                                      </p>
-                                    </Link>
-                                  </li>
-                                ))}
+                                          <span>{matchLabel(hit.match)}命中</span>
+                                          {blockLabel ? <span>{blockLabel}</span> : null}
+                                        </p>
+                                        <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
+                                          <Highlighted text={hit.snippet} query={query} />
+                                        </p>
+                                      </Link>
+                                    </li>
+                                  );
+                                })}
                               </ul>
                             </div>
                           ))}

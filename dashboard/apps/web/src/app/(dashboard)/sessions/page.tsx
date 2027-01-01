@@ -112,11 +112,11 @@ function StatusBadge({ row }: { row: SessionListRow }) {
   }
 
   return row.isAbandoned ? (
-    <Badge tone="warning" title="status=0 且最后更新超过 7 天">
+    <Badge tone="warning" title="未交卷且超过 7 天未继续作答">
       弃卷
     </Badge>
   ) : (
-    <Badge tone="neutral" title="status=0">
+    <Badge tone="neutral" title="尚未交卷">
       未完成
     </Badge>
   );
@@ -131,7 +131,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
         <Link
           href={`/sessions/${row.exerciseId}`}
           title={row.name}
-          className="tap-control block max-w-[160px] truncate text-sm text-ink hover:text-accent hover:underline sm:max-w-[280px]"
+          className="tap-control block max-w-[160px] truncate text-sm text-ink transition-colors hover:text-accent hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:max-w-[280px]"
         >
           {row.name}
         </Link>
@@ -166,10 +166,10 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
           )}
           title={
             row.status !== 1
-              ? "status≠1：未完成场次不显示分数"
+              ? "未交卷场次不计分数"
               : row.fullMark > 0
-                ? "report score / full_mark"
-                : "无满分：显示正确/卷面题"
+                ? "报告得分 / 卷面满分"
+                : "专项练习无满分，显示答对题数/总题数"
           }
         >
           {scoreText(row)}
@@ -184,7 +184,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
       cell: (row) => (
         <span
           className="whitespace-nowrap num text-muted"
-          title="report paper_rank_pct（0–100）"
+          title="在全部作答考生中的击败率（0–100%）"
         >
           {rankPercent(row.paperRankPct)}
         </span>
@@ -307,13 +307,13 @@ async function SessionsContent({
               note="有效套卷区间"
             />
             <Stat
-              label="成绩稳定性（总体 σ）"
+              label="成绩波动幅度"
               value={
                 data.validStats.stdDev === null
                   ? "—"
                   : data.validStats.stdDev.toFixed(2)
               }
-              note="越小越稳定（总体标准差）"
+              note="标准差，越小代表发挥越稳定"
             />
             <Stat
               label="平均全站击败率"
@@ -347,7 +347,7 @@ async function SessionsContent({
         <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
-            view / sort / dir / page 中有非法参数，已回退到合法默认值。
+            筛选或排序参数无效，已恢复默认视图。
           </span>
         </div>
       ) : null}
@@ -373,7 +373,7 @@ async function SessionsContent({
           pageSize={SESSION_PAGE_SIZE}
           total={data.total}
           hrefFor={(next) => hrefFor(params, next)}
-          rowClassName=""
+          rowClassName="relative cursor-pointer"
           minWidthClass="min-w-[340px] sm:min-w-[560px]"
           caption="套卷列表：名称、类型、状态、分数、全站百分位、完成度与更新时间"
           empty={
@@ -388,7 +388,7 @@ async function SessionsContent({
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-2xs text-subtle">
         <span>
-          弃卷：status=0 且最后更新超过 7 天
+          弃卷：未交卷且超过 7 天未继续作答
           <span className="mx-1">·</span>
           有效套卷：完成度≥90%
         </span>
@@ -408,7 +408,7 @@ function SessionsSkeleton() {
     <div className="space-y-6">
       <Skeleton className="h-12" />
       <Skeleton className="h-10" />
-      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line grid-cols-2 md:grid-cols-5">
         {Array.from({ length: 5 }).map((_, index) => (
           <div key={index} className="bg-surface p-5">
             <Skeleton lines={1} />

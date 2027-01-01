@@ -130,6 +130,7 @@ export async function GET(request: Request): Promise<Response> {
           suansuanState: [],
           shenlunAttempts: [],
           shenlunReviews: [],
+          shenlunAiFeedback: [],
           shenlunAnnotations: [],
           shenlunPaperSessions: [],
           shenlunPrefs: [],

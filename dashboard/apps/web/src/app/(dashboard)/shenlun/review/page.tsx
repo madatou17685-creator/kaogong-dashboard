@@ -17,9 +17,12 @@ import {
 } from "@/lib/learning-db";
 import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { resolveDefaultShenlunProvince } from "@/lib/shenlun-province-pref";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
-import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
+import {
+  buildShenlunExpectedItemCounts,
+  isShenlunTrackFilter,
+  type ShenlunTrackFilter,
+} from "@/lib/shenlun2-types";
 
 export const metadata: Metadata = {
   title: "精修复盘 · 申论工坊",
@@ -138,10 +141,12 @@ export default async function ShenlunReviewRoute({
         ? "errors"
         : "pending";
 
-  const initialProvince = resolveDefaultShenlunProvince(
+  // 无显式 URL province 参数时默认展示全部考区，避免刚写的外省作答被历史省份偏好隐藏
+  const initialProvince: ShenlunTrackFilter = isShenlunTrackFilter(
     params.province,
-    overview.prefs.province,
-  );
+  )
+    ? params.province
+    : "all";
 
   return (
     <ReviewCenterView

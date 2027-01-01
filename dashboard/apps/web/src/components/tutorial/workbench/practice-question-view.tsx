@@ -46,6 +46,7 @@ import {
 import { useOptionalLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
 import { diagnoseCalcEstimateTrap } from "@/lib/calc-diagnostics";
+import { scrollIntoViewSafe } from "@/lib/motion";
 
 export interface PracticeQuestionSessionAdapter {
   questionState: LearningQuestionState | undefined;
@@ -259,7 +260,7 @@ function getNextPracticePrescription(
   }
   if (hideDefaultErrorTagLink) return null;
   return {
-    label: "去讲义夹按错因原地清零",
+    label: "去错题与笔记按错因原地清零",
     href: `/tutorials/practice?mode=error-tag&course=${courseKey}`,
   };
 }
@@ -407,8 +408,19 @@ export function PracticeQuestionView({
   const startedAtRef = useRef<number>(0);
   const hiddenAccumMsRef = useRef<number>(0);
   const hiddenStartRef = useRef<number | null>(null);
+  const feedbackBannerRef = useRef<HTMLDivElement | null>(null);
+  const justSubmittedRef = useRef<boolean>(false);
   const clockResetKey =
     clockEpoch !== undefined ? `${question.id}:list:${clockEpoch}` : question.id;
+
+  useEffect(() => {
+    if (!submitted || !justSubmittedRef.current) return;
+    justSubmittedRef.current = false;
+    const raf = window.requestAnimationFrame(() => {
+      scrollIntoViewSafe(feedbackBannerRef.current, { block: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [question.id, submitted]);
 
   const [prevQuestionId, setPrevQuestionId] = useState(question.id);
   const [prevAdapterNote, setPrevAdapterNote] = useState(adapterNoteText);
@@ -525,6 +537,7 @@ export function PracticeQuestionView({
 
   const handleSubmitChoice = useCallback(() => {
     if (isDeferred || submitted || submittingServer || !pendingChoice) return;
+    justSubmittedRef.current = true;
     const durationMs = computeElapsedMs();
     if (onServerSubmit) {
       void onServerSubmit(pendingChoice, durationMs);
@@ -625,6 +638,7 @@ export function PracticeQuestionView({
       cleaned,
     );
     if (analysis.value === null) return;
+    justSubmittedRef.current = true;
     const durationMs = computeElapsedMs();
     submitAnswer({
       questionId: question.id,
@@ -675,6 +689,7 @@ export function PracticeQuestionView({
 
   const handleGiveUpChoice = useCallback(() => {
     if (isDeferred || submitted || submittingServer) return;
+    justSubmittedRef.current = true;
     const durationMs = computeElapsedMs();
     if (onServerSubmit) {
       void onServerSubmit("__GIVE_UP__", durationMs);
@@ -718,7 +733,7 @@ export function PracticeQuestionView({
       adding
         ? isQbankCourse
           ? `已标记「${tag}」并同步至题库错题本`
-          : `已标记「${tag}」并同步至讲义夹·错因清零`
+          : `已标记「${tag}」并同步至错题与笔记`
         : `已取消「${tag}」`,
     );
   };
@@ -746,19 +761,15 @@ export function PracticeQuestionView({
   const defaultScheduleNote = useMemo(() => {
     if (scheduleFeedback) return scheduleFeedback;
     if (!submitted) return null;
-    const stabilitySuffix =
-      typeof qState?.fsrsStabilityDays === "number"
-        ? ` · 稳定度 ${qState.fsrsStabilityDays} 天`
-        : "";
     if (!isCorrect) {
       if (qState?.leech) {
         return isQbankCourse
-          ? `顽固错题（累计错 ${qState.lapses} 次）已排入明日重测队列，建议优先复盘薄弱题型${stabilitySuffix}`
-          : `顽固错题（累计错 ${qState.lapses} 次）已排入明日重测队列，建议回原课重学方法${stabilitySuffix}`;
+          ? `顽固错题（累计错 ${qState.lapses} 次）已排入明日复测，建议优先复盘薄弱题型`
+          : `顽固错题（累计错 ${qState.lapses} 次）已排入明日复测，建议回原课重学方法`;
       }
       return isQbankCourse
-        ? `已记入题库活跃错题并按 FSRS 排入次日重测队列；可随时在题库「错题本」盲测清零${stabilitySuffix}`
-        : `已记入活跃错题并按 FSRS 排入次日重测队列；当天可随时在讲义夹原地清零${stabilitySuffix}`;
+        ? "已加入题库错题本 · 明天复测，可随时盲测清零"
+        : "已加入错题本 · 明天复测，可随时在「错题与笔记」原地清零";
     }
     if (qState?.dueAt) {
       const refAt = qState.currentAt ?? qState.dueAt;
@@ -770,11 +781,11 @@ export function PracticeQuestionView({
         XINGCE_DOWNGRADE_ERROR_TAGS.has(t),
       );
       if (downgradeTag) {
-        return `已按「${downgradeTag}」降档为 Hard · 下次复习：${days} 天后（暂不计入过关分子）${stabilitySuffix}`;
+        return `已标记「${downgradeTag}」· ${days} 天后复测（暂不计入过关）`;
       }
-      return `已答对 · 下次复习：${days} 天后（FSRS 间隔排期）${stabilitySuffix}`;
+      return `已答对 · ${days} 天后复测`;
     }
-    return `作答已同步至学习账本${stabilitySuffix}`;
+    return "本机已保存";
   }, [isCorrect, isQbankCourse, qState, scheduleFeedback, submitted]);
 
   return (
@@ -1421,64 +1432,96 @@ export function PracticeQuestionView({
           </div>
         )}
 
-        {/* 提交后：排期反馈 + 完整解析 + 快捷错因标签 + 原课直达 / 重做 */}
+        {/* 提交后：醒目对错反馈条 + 完整解析 + 快捷错因标签 + 原课直达 / 重做 */}
         {submitted ? (
           <div className="space-y-4 border-t border-line pt-4">
-            {defaultScheduleNote ||
-            lessonHref ||
-            onBackToMethods ||
-            nextPrescription ||
-            (question.relatedLessonId && question.relatedMethodLabel) ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs">
-                <span className="text-muted num">
-                  {qState?.leech ? (
-                    <span className="mr-1.5 inline-flex items-center rounded-[4px] border border-negative/50 bg-negative-soft px-1.5 py-0.5 text-2xs font-bold text-negative">
-                      顽固错题 · 错 {qState.lapses} 次
-                    </span>
-                  ) : null}
-                  {defaultScheduleNote ?? "作答已同步至学习账本"}
+            <div
+              ref={feedbackBannerRef}
+              role="status"
+              aria-live="polite"
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-2 rounded-control border px-3.5 py-2.5 text-xs",
+                isCorrect
+                  ? "border-positive/45 bg-positive-soft text-ink"
+                  : "border-negative/45 bg-negative-soft text-ink",
+              )}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                {isCorrect ? (
+                  <CheckCircle2
+                    className="size-4 shrink-0 text-positive"
+                    aria-hidden
+                  />
+                ) : (
+                  <XCircle
+                    className="size-4 shrink-0 text-negative"
+                    aria-hidden
+                  />
+                )}
+                <span
+                  className={cn(
+                    "font-semibold",
+                    isCorrect ? "text-positive" : "text-negative",
+                  )}
+                >
+                  {isCorrect
+                    ? qState?.firstAttemptCorrect === false
+                      ? "重做答对（首答错）"
+                      : "回答正确"
+                    : submittedChoice === "__GIVE_UP__"
+                      ? `未选（不会）· 正确答案 ${question.answer}`
+                      : `回答错误 · 正确答案 ${question.answer}`}
                 </span>
-                <div className="flex flex-wrap items-center gap-3">
-                  {!isCorrect && onBackToMethods ? (
-                    <button
-                      type="button"
-                      onClick={onBackToMethods}
-                      className="inline-flex items-center gap-1 font-medium text-mark hover:underline"
-                    >
-                      回看本节方法
-                      <ArrowUpRight className="size-3.5" aria-hidden />
-                    </button>
-                  ) : null}
-                  {nextPrescription ? (
-                    <Link
-                      href={nextPrescription.href}
-                      className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-                    >
-                      下一步：{nextPrescription.label}
-                      <ArrowUpRight className="size-3.5" aria-hidden />
-                    </Link>
-                  ) : null}
-                  {question.relatedLessonId && question.relatedMethodLabel ? (
-                    <Link
-                      href={`/tutorials/${courseKey}/${question.relatedLessonId}`}
-                      className="inline-flex items-center gap-1 font-medium text-mark hover:underline"
-                    >
-                      对应方法：{question.relatedMethodLabel}
-                      <ArrowUpRight className="size-3.5" aria-hidden />
-                    </Link>
-                  ) : null}
-                  {lessonHref ? (
-                    <Link
-                      href={lessonHref}
-                      className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-                    >
-                      回原课看方法{lessonLabel ? ` · ${lessonLabel}` : ""}
-                      <ArrowUpRight className="size-3.5" aria-hidden />
-                    </Link>
-                  ) : null}
-                </div>
+                {qState?.leech ? (
+                  <span className="inline-flex items-center rounded-[4px] border border-negative/50 bg-surface px-1.5 py-0.5 text-2xs font-bold text-negative num">
+                    顽固错题 · 错 {qState.lapses} 次
+                  </span>
+                ) : null}
+                <span className="text-muted num">
+                  {defaultScheduleNote ?? "本机已保存"}
+                </span>
               </div>
-            ) : null}
+
+              <div className="flex flex-wrap items-center gap-3">
+                {!isCorrect && onBackToMethods ? (
+                  <button
+                    type="button"
+                    onClick={onBackToMethods}
+                    className="inline-flex items-center gap-1 font-medium text-mark hover:underline"
+                  >
+                    回看本节方法
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </button>
+                ) : null}
+                {nextPrescription ? (
+                  <Link
+                    href={nextPrescription.href}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    下一步：{nextPrescription.label}
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
+                ) : null}
+                {question.relatedLessonId && question.relatedMethodLabel ? (
+                  <Link
+                    href={`/tutorials/${courseKey}/${question.relatedLessonId}`}
+                    className="inline-flex items-center gap-1 font-medium text-mark hover:underline"
+                  >
+                    对应方法：{question.relatedMethodLabel}
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
+                ) : null}
+                {lessonHref ? (
+                  <Link
+                    href={lessonHref}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    回原课看方法{lessonLabel ? ` · ${lessonLabel}` : ""}
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
+                ) : null}
+              </div>
+            </div>
 
             {!hideDefaultAnalysis ? (
               <div className="space-y-2">

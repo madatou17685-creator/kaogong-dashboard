@@ -1,5 +1,14 @@
 /* Mafs 共享 Risograph 双主题变量映射（仅随使用 Mafs 的动态教具分片加载；严禁引入 mafs/font.css 或外部字体） */
 .kg-mafs-host {
+  font-family: var(--font-mono);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* 必须在 .kg-mafs-host .MafsView 上声明 --mafs-* 变量，覆盖 mafs/core.css 在 .MafsView 硬编码的 black/white */
+.kg-mafs-host .MafsView {
   --mafs-bg: var(--surface-2);
   --mafs-fg: var(--ink);
   --mafs-origin-color: var(--line-strong);
@@ -10,15 +19,9 @@
   --mafs-orange: var(--warning);
   --mafs-yellow: var(--riso-butter);
   --mafs-violet: var(--accent-strong);
+  --mafs-indigo: var(--accent-strong);
+  --mafs-pink: var(--accent);
   --grid-line-subdivision-color: var(--line);
-  font-family: var(--font-mono);
-  min-width: 0;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.kg-mafs-host .MafsView {
   border-radius: var(--radius-control);
   border: 1.5px solid var(--line-strong);
   background-color: var(--surface-2);
@@ -29,9 +32,19 @@
 }
 
 .kg-mafs-host .MafsView text {
+  fill: var(--mafs-fg);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
+}
+
+/* 用当前画布底色替代 mafs/core.css 的纯黑 3px 外描边，保证浅/深主题下刻度与标签均锐利清晰 */
+.kg-mafs-host .MafsView .mafs-shadow {
+  paint-order: stroke;
+  stroke: var(--surface-2);
+  stroke-width: 2.5px;
+  stroke-opacity: 0.92;
+  stroke-linejoin: round;
 }
 
 .kg-mafs-host .MafsView:focus-visible {

@@ -109,7 +109,7 @@ function UnfinishedEmpty() {
     <EmptyState
       compact
       title="该场未完成，暂无报告与逐题明细"
-      description="status=0：练习历史只记录了场次，没有报告、章节与作答明细。"
+      description="该场尚未交卷，因此暂无成绩报告、分模块统计与逐题明细。"
     />
   );
 }
@@ -265,10 +265,10 @@ function AnswerGrid({
     <div className="space-y-3">
       {isExam ? (
         <p className="rounded-control border border-line bg-surface-2/50 px-3 py-2 text-xs leading-5 text-muted">
-          真题未记录逐题序号，按题目 ID 排列。
+          真题未记录逐题序号，按题目编号排列。
         </p>
       ) : (
-        <p className="text-xs text-subtle">按 question_index 升序排列。</p>
+        <p className="text-xs text-subtle">按卷面题号顺序排列。</p>
       )}
 
       <div
@@ -344,7 +344,7 @@ function TimeHistogram({ answers }: { answers: readonly SessionAnswerRow[] }) {
         ))}
       </div>
       <p className="text-xs leading-4 text-subtle">
-        仅统计 time_sec &gt; 0 的 {times.length} 题；0 与 NULL 不计入。
+        仅统计有有效计时的 {times.length} 题，无耗时记录的题目不计入。
       </p>
     </div>
   );
@@ -419,14 +419,14 @@ async function SessionDetailContent({
             !completed
               ? "未完成场次无报告分"
               : session.fullMark > 0
-                ? "report score / full_mark"
+                ? "报告得分 / 卷面满分"
                 : "无满分，显示正确/卷面"
           }
         />
         <Metric
           label="全站百分位"
           value={rankPercent(session.paperRankPct)}
-          note="paper_rank_pct"
+          note="击败全站考生比例"
         />
         <Metric
           label="试卷平均分"
@@ -444,7 +444,7 @@ async function SessionDetailContent({
               ? "—"
               : formatScore(session.difficulty, 1)
           }
-          note="report difficulty"
+          note="报告标注难度系数"
         />
         <Metric
           label="完成度"
@@ -463,8 +463,8 @@ async function SessionDetailContent({
         description={
           completed
             ? session.fullMark > 0
-              ? `${chapters.length} 章 · 得分用 accurate_score（章节和为报告总分）`
-              : `${chapters.length} 章 · full_mark=0，报告未给章节分；顶部显示正确/卷面`
+              ? `${chapters.length} 章 · 按章节明细得分统计（各章合计为报告总分）`
+              : `${chapters.length} 章 · 该专项未设卷面满分，顶部显示答对/总题数`
             : "未完成场次没有章节数据"
         }
         className="min-w-0"
@@ -491,7 +491,7 @@ async function SessionDetailContent({
         title="逐题网格"
         description={
           completed
-            ? `${answers.length} 格 · ${isExam ? "按题目 ID" : "按 question_index"}`
+            ? `${answers.length} 格 · ${isExam ? "按题目编号" : "按卷面题号"}`
             : "未完成场次没有逐题明细"
         }
         className="min-w-0"
@@ -502,7 +502,7 @@ async function SessionDetailContent({
           <EmptyState
             compact
             title="暂无逐题明细"
-            description="该场没有 answers 行；可能是报告缺失或未拉取明细。"
+            description="该场暂无逐题作答记录，可能是原报告缺失或尚未拉取明细。"
           />
         ) : (
           <AnswerGrid answers={answers} isExam={isExam} />
@@ -520,7 +520,7 @@ async function SessionDetailContent({
           <EmptyState
             compact
             title="该场无逐题耗时数据"
-            description="真题/模考的逐题 time 恒为 0，已排除。"
+            description="真题与模考不含逐题计时数据，已自动排除。"
           />
         ) : (
           <TimeHistogram answers={answers} />

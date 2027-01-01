@@ -65,13 +65,13 @@ export function ScoreBoard({
     <div className="space-y-4">
       <div
         data-score-board
-        className="grid gap-5 lg:grid-cols-12 lg:items-stretch"
+        className="grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:items-stretch"
       >
         <section
           data-score-card="report"
           aria-label="报告口径分数"
           className={cn(
-            "riso-card flex h-full flex-col p-6",
+            "riso-card flex h-full flex-col p-6 md:col-span-1",
             scoreColumn,
           )}
         >
@@ -111,7 +111,7 @@ export function ScoreBoard({
           data-score-card="projection"
           aria-label="折算口径分数"
           className={cn(
-            "riso-card flex h-full flex-col p-6",
+            "riso-card flex h-full flex-col p-6 md:col-span-1",
             scoreColumn,
           )}
         >
@@ -128,6 +128,7 @@ export function ScoreBoard({
                     type="button"
                     onClick={() => setScoringMode("equal")}
                     aria-pressed={scoringMode === "equal"}
+                    title="按每道题分值相同等权折算（满分 100 分）"
                     className={cn(
                       "rounded-full px-2.5 py-0.5 transition-[color,background-color] duration-[150ms]",
                       scoringMode === "equal"
@@ -141,6 +142,7 @@ export function ScoreBoard({
                     type="button"
                     onClick={() => setScoringMode("weighted")}
                     aria-pressed={scoringMode === "weighted"}
+                    title="按行测常见模块分值权重估算（资料/言语/判断通常高于常识与数量）"
                     className={cn(
                       "rounded-full px-2.5 py-0.5 transition-[color,background-color] duration-[150ms]",
                       scoringMode === "weighted"
@@ -169,12 +171,12 @@ export function ScoreBoard({
           <p className="mt-3 text-xs font-medium text-muted">
             {blueprintName ?? "蓝图缺失"}
             <span className="mx-1.5 text-subtle">·</span>
-            {totalQuestions ?? "—"} 题{scoringMode === "weighted" ? "估算加权" : "自算"}
+            {totalQuestions ?? "—"} 题{scoringMode === "weighted" ? "估算加权" : "等权自算"}
           </p>
           <p className="mt-1 text-2xs leading-5 text-subtle">
             {scoringMode === "weighted" && projection
               ? projection.estimatedWeightNote
-              : "各模块 n 不同，不合计为总分样本"}
+              : "每题按相同分值折算；各模块练习量不同，不合计为总分样本"}
           </p>
 
           {projection ? (
@@ -210,7 +212,7 @@ export function ScoreBoard({
         </section>
 
         {todayAction ? (
-          <div className="hidden lg:flex lg:col-span-4">
+          <div className="order-first flex md:col-span-2 lg:order-last lg:col-span-4">
             <TodayActionPanel
               action={todayAction}
               secondaryActions={secondaryActions}

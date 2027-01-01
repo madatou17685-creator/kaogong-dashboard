@@ -313,7 +313,7 @@ function TableCore({
   const minWidth =
     columnCount >= 6
       ? `${Math.max(640, columnCount * 80)}px`
-      : columnCount > 4
+      : columnCount >= 4
         ? `${Math.max(520, columnCount * 76)}px`
         : undefined;
 
@@ -437,6 +437,10 @@ function TableCore({
       {columnCount >= 6 ? (
         <p className="text-right text-2xs text-subtle">
           宽表已固定首列，可左右滑动查看全部 {columnCount} 列
+        </p>
+      ) : columnCount >= 4 ? (
+        <p className="text-right text-2xs text-subtle sm:hidden">
+          可左右滑动查看完整 {columnCount} 列
         </p>
       ) : null}
     </div>

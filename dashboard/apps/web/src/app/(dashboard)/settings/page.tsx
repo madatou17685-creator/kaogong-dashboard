@@ -11,6 +11,7 @@ import { ExamDateForm } from "@/components/exam-date-form";
 import { ExamPresetPicker } from "@/components/exam-preset-picker";
 import { Panel } from "@/components/panel";
 import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
+import { LearningBackupPanel } from "@/components/settings/learning-backup-panel";
 import { EmptyState, Skeleton } from "@/components/states";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -27,8 +28,8 @@ function Header() {
   return (
     <PageHeader
       eyebrow="系统 / 设置"
-      title="设置"
-      description="蓝图、考期与同步状态；写库由 collector 执行，页面本身只读。"
+      title="设置与考情"
+      description="配置目标考情蓝图与考期、查看粉笔采集状态，并导出或恢复本机学习记录。"
       actions={
         <>
           <ButtonLink href="/plan" prefetch={false} variant="secondary" size="sm">
@@ -57,6 +58,35 @@ function runStatusClass(status: string): string {
   return "text-warning";
 }
 
+function runStatusLabel(status: string): string {
+  if (status === "ok") return "成功";
+  if (status === "auth_error") return "登录态失效";
+  if (status === "failed") return "失败";
+  if (status === "running") return "同步中";
+  return status;
+}
+
+function runModeLabel(mode: string): string {
+  switch (mode) {
+    case "incremental":
+      return "增量同步";
+    case "history":
+      return "练习历史";
+    case "session_report":
+      return "套卷报告";
+    case "session_detail":
+      return "逐题明细";
+    case "report_snapshot":
+      return "能力报告快照";
+    case "wrong_questions":
+      return "错题本同步";
+    case "rollup":
+      return "每日汇总重算";
+    default:
+      return mode;
+  }
+}
+
 function RunLine({
   label,
   run,
@@ -77,21 +107,23 @@ function RunLine({
               runStatusClass(run.status),
             )}
           >
-            {run.status}
+            {runStatusLabel(run.status)}
           </span>
         ) : null}
       </div>
       {run ? (
         <>
           <p className="mt-1 text-sm text-ink">
-            <code className="font-mono text-xs">{run.mode}</code>
+            <span className="font-medium" title={run.mode}>
+              {runModeLabel(run.mode)}
+            </span>
             <span className="mx-1 text-subtle">·</span>
             <span className="num">
               {formatDateTime(run.finishedAt ?? run.startedAt)}
             </span>
           </p>
           <p className="mt-1 text-2xs num text-subtle">
-            请求 {formatInt(run.requests)} · 失败 {formatInt(run.failed)}
+            请求 {formatInt(run.requests)} 次 · 失败 {formatInt(run.failed)} 次
           </p>
           {run.error ? (
             <p className="mt-1 line-clamp-2 text-2xs leading-4 text-negative" title={run.error}>
@@ -111,10 +143,10 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
   const { sync } = data;
   const sourceLabel =
     sync.dataAsOfSource === "sync_runs"
-      ? "最后成功数据写入"
+      ? "最近成功写入粉笔数据"
       : sync.dataAsOfSource === "report_snapshots"
-        ? "回退到报告快照"
-        : "还没有成功同步";
+        ? "能力报告快照时间"
+        : "尚未完成首次同步";
 
   return (
     <div className="space-y-4">
@@ -124,38 +156,37 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
           {formatDateTime(sync.dataAsOf)}
         </p>
         <p className="mt-1 text-2xs text-subtle">
-          {sourceLabel} · 不是汇总重算时间
+          {sourceLabel}（不含本地汇总重算）
         </p>
       </div>
 
       {sync.dataAsOf === null ? (
         <p className="rounded-control border border-warning/25 bg-warning-soft px-3 py-2 text-2xs leading-5 text-warning">
-          还没有成功同步过数据。首次请按总览页引导跑全量（history → reports →
-          details）；之后可用右上角刷新或{" "}
-          <code className="font-mono">npm run sync -- --incremental</code>。
+          还没有成功同步过数据。首次可先按总览页引导拉取全量练习历史，之后点右上角刷新按钮或运行{" "}
+          <code className="font-mono">npm run sync -- --incremental</code> 即可增量更新。
         </p>
       ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-control border border-line bg-surface-2/40 p-4">
-          <p className="text-xs text-muted">待处理 report</p>
+          <p className="text-xs text-muted">待同步报告</p>
           <p className="mt-1 text-2xl font-medium tracking-tight num text-ink">
             {formatInt(sync.pendingReport)}
           </p>
         </div>
         <div className="rounded-control border border-line bg-surface-2/40 p-4">
-          <p className="text-xs text-muted">待处理 detail</p>
+          <p className="text-xs text-muted">待同步逐题明细</p>
           <p className="mt-1 text-2xl font-medium tracking-tight num text-ink">
             {formatInt(sync.pendingDetail)}
           </p>
         </div>
       </div>
 
-      <RunLine label="最近 run" run={sync.lastRun} />
+      <RunLine label="最近一次采集" run={sync.lastRun} />
       <RunLine
-        label="上次成功数据写入"
+        label="上次成功写入数据"
         run={sync.lastDataWrite}
-        hint={`dataAsOf 来源：${sourceLabel}`}
+        hint={`数据截至依据：${sourceLabel}`}
       />
 
       <div
@@ -195,52 +226,38 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-2xs num text-subtle">
         <span>报告快照 {formatDateTime(sync.reportSnapshotAt)}</span>
-        <span>汇总重算 {formatDateTime(sync.rollupAt)}</span>
-        <span>活跃错题 {formatInt(sync.activeWrong)}</span>
+        <span>汇总更新 {formatDateTime(sync.rollupAt)}</span>
+        <span>活跃错题 {formatInt(sync.activeWrong)} 道</span>
       </div>
 
       <p className="text-2xs leading-5 text-subtle">
-        右上角刷新按钮触发增量同步；本面板只读展示。dataAsOf 取最后一次成功的数据写入，
-        <code className="font-mono">rollup</code> 被排除，见 ADR D27。
+        右上角刷新按钮触发增量同步；本地修改考情或考期不计入采集记录。
       </p>
     </div>
   );
 }
 
-function LocalDocs() {
-  const docs = [
-    {
-      label: "指标口径决策",
-      relPath: "docs/adr/0001-metrics.md",
-      note: "D1/D2/D3/D21/D25/D26/D27/D28/D29/D30",
-    },
-    {
-      label: "进展与偏差",
-      relPath: "docs/progress.md",
-      note: "每个任务的实际耗时与偏差",
-    },
-    {
-      label: "任务书",
-      relPath: "学习仪表盘-任务书.md",
-      note: "验收标准与数据基线",
-    },
-  ];
-
+function MetricNotes() {
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-control border border-line bg-surface">
-      {docs.map((doc) => (
-        <li
-          key={doc.relPath}
-          className="p-3.5"
-        >
-          <p className="text-xs font-medium text-ink">{doc.label}</p>
-          <code className="mt-1 block break-all font-mono text-2xs leading-5 text-accent">
-            {doc.relPath}
-          </code>
-          <p className="mt-0.5 text-2xs text-subtle">{doc.note}</p>
+    <details className="rounded-control border border-line bg-surface-2/40 px-4 py-3 text-xs">
+      <summary className="cursor-pointer select-none font-medium text-ink">
+        查看统计口径与数据隔离说明
+      </summary>
+      <ul className="mt-3 space-y-2 border-t border-line pt-3 text-2xs leading-5 text-muted">
+        <li>
+          <strong className="font-semibold text-ink">双口径分栏不混算：</strong>
+          粉笔能力报告与练习记录为只读统计；本机行测教程、申论工坊、独立题库与速算记录独立保存，不篡改粉笔历史成绩。
         </li>
-      ))}
-    </ul>
+        <li>
+          <strong className="font-semibold text-ink">预测分 vs 折算分：</strong>
+          预测分直接取粉笔报告原值；折算分按当前所选目标考情蓝图题量与各模块正确率自算，支持「等权」与「估算加权」两种视角。
+        </li>
+        <li>
+          <strong className="font-semibold text-ink">数据截至时间：</strong>
+          仅在真正拉取并写入粉笔练习、报告或错题数据时更新，本地重算汇总或修改考情不会刷新该时间。
+        </li>
+      </ul>
+    </details>
   );
 }
 
@@ -323,45 +340,57 @@ async function SettingsContent() {
             />
           </Panel>
 
-          <Panel
-            title="考期"
-            description="保存后计划页倒计时立即更新；留空表示未设置"
-            className="min-w-0"
-          >
-            <ExamDateForm examDate={data.blueprint.examDate} />
-          </Panel>
+          <div id="exam-date" className="scroll-mt-20">
+            <Panel
+              title="考期"
+              description="保存后侧栏、总览与计划页倒计时立即更新；留空表示未设置"
+              className="min-w-0"
+            >
+              <ExamDateForm examDate={data.blueprint.examDate} />
+            </Panel>
+          </div>
+
+          <div id="backup" className="scroll-mt-20">
+            <Panel
+              title="本机学习数据备份与恢复"
+              description="导出或合并恢复行测教程、申论工坊、独立题库与速算的全部本机记录"
+              className="min-w-0"
+            >
+              <LearningBackupPanel />
+            </Panel>
+          </div>
         </div>
 
         <div className="space-y-6">
           <Panel
-            title="同步状态（只读）"
-            description="最近 run / dataAsOf / 待处理队列"
+            title="粉笔采集状态"
+            description="最近采集、数据截至时间与待同步队列"
             className="min-w-0"
           >
             <SyncStatus data={data} />
           </Panel>
 
           <Panel
-            title="数据口径"
-            description="仓库相对路径，不新增 /docs 路由"
+            title="数据口径说明"
+            description="折算分、双库隔离与统计口径摘要"
             className="min-w-0"
           >
-            <LocalDocs />
+            <MetricNotes />
           </Panel>
 
           <Panel
             title="功能边界"
-            description="备份与恢复用 CLI（npm run backup / npm run restore），不在设置页提供按钮；恢复前先停 web。"
+            description="本机学习记录支持左侧 JSON 备份与恢复；粉笔历史库只读展示，不支持网页端清空或删库。"
             className="min-w-0"
           >
-            <ul className="space-y-1 text-xs leading-5 text-muted">
+            <ul className="space-y-1.5 text-xs leading-5 text-muted">
               <li className="flex items-start gap-2">
                 <RefreshCw className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
-                不提供删库 / 清空 / 重灌按钮。
+                不提供删库 / 清空 / 重灌按钮，避免误删历史练习与采集记录。
               </li>
               <li className="flex items-start gap-2">
                 <BookOpen className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
-                不提供导出 JSON；需要时从 SQLite 直接导出。
+                如需整盘冷备份本地数据库文件，可在终端执行 <code className="font-mono text-2xs text-ink">npm run backup</code>。
               </li>
             </ul>
           </Panel>

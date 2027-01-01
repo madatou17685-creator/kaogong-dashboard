@@ -14,10 +14,10 @@ import { ScopeNotice as SharedScopeNotice } from "@/components/scope-notice";
 import { WeaknessSubnav } from "@/components/section-subnav";
 import { Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { cn } from "@/lib/cn";
+import { formatExamCountdown } from "@/lib/exam-countdown";
 import {
   EMPTY,
   formatDateTime,
@@ -43,19 +43,9 @@ export const metadata: Metadata = {
 function Header() {
   return (
     <PageHeader
-      eyebrow="数据 / 计划"
+      eyebrow="备考 / 计划"
       title="计划"
       description="考期倒计时、今日建议与折算分情景模拟。"
-      actions={
-        <>
-          <ButtonLink href="/errors" variant="secondary" size="sm">
-            错题
-          </ButtonLink>
-          <ButtonLink href="/modules" variant="secondary" size="sm">
-            模块考点
-          </ButtonLink>
-        </>
-      }
     />
   );
 }
@@ -63,38 +53,32 @@ function Header() {
 function ScopeNotice() {
   return (
     <SharedScopeNotice>
-      折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
+      折算分按当前目标考情蓝图题量自算；模块正确率用报告口径（已答为分母）；
       今日建议基于报告考点优先级与活跃错题生成。
     </SharedScopeNotice>
   );
 }
 
 function CountdownCards({ data }: { data: PlanPageData }) {
-  const daysLeft = data.daysLeft;
-  const examText =
-    data.examDate === null
-      ? "考期未设置"
-      : daysLeft !== null && daysLeft >= 0
-        ? `距 ${data.examDate} 还有 ${daysLeft} 天`
-        : `考期 ${data.examDate} 已过 ${Math.abs(daysLeft ?? 0)} 天`;
+  const countdown = formatExamCountdown(data.examDate, data.daysLeft);
 
   return (
     <StatRibbon label="计划核心指标" columns={3}>
       <Stat
         label="距考期"
-        value={daysLeft === null ? EMPTY : String(daysLeft)}
-        unit={daysLeft === null ? undefined : "天"}
+        value={countdown.headline}
+        unit={countdown.unit}
         note={
           <span className="num">
-            {examText}
+            {countdown.note}
             <span className="mx-1 text-subtle">·</span>
             今天 {data.today}
             <span className="mx-1 text-subtle">·</span>
             <Link
-              href="/settings"
+              href="/settings#exam-date"
               className="tap-inline text-accent transition-colors hover:text-accent-strong"
             >
-              设置考期
+              {countdown.actionLabel}
             </Link>
           </span>
         }
@@ -168,7 +152,7 @@ function TodayAdvice({
         <div>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-medium text-ink">
-              Top3 ROI 考点
+              Top3 高优先级考点
             </h3>
             <span className="text-2xs text-subtle">
               排序指数，不是提分预测
@@ -214,7 +198,7 @@ function TodayAdvice({
                         </span>
                       </div>
                       <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 pl-8 text-2xs num text-muted">
-                        <span>n {row.n}</span>
+                        <span>已答 {row.n} 题</span>
                         <span>当前 {formatPercent(row.rawAccuracy, 1)}</span>
                         <span className="text-negative">
                           缺口 {(row.gap * 100).toFixed(1)}pt
@@ -314,8 +298,8 @@ function TodayAdvice({
       <div className="mt-5 border-t border-line pt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-xs font-medium text-ink">本机工坊待办</h3>
-          <span className="font-mono text-2xs text-subtle">
-            learning.db 独立口径，不与粉笔统计混算
+          <span className="text-2xs text-subtle">
+            本机学习记录独立口径，不与粉笔统计混算
           </span>
         </div>
         <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
@@ -530,7 +514,7 @@ async function PlanContent() {
         ) : (
           <SectionEmpty
             title="无法计算折算分"
-            description="蓝图为空或 projection 读取失败；先跑迁移并确认 blueprints 有 active 行。"
+            description="当前尚未配置目标考情蓝图，无法计算折算分；请先在设置页选择考情预设或初始化数据库。"
             command="npm run db:migrate"
           />
         )}

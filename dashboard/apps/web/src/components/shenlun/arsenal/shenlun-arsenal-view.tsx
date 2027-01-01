@@ -2,10 +2,18 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Grid3X3, Layers, Plus } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Grid3X3,
+  Layers,
+  Plus,
+  SlidersHorizontal,
+} from "lucide-react";
 import type { ShenlunEssayAssetRecord } from "@kg/db";
 import { computeDaysUntilExam } from "@kg/db/fsrs";
 import {
+  ARSENAL_CATEGORIES,
   isShenlunArsenalCardSrsEligible,
   type ShenlunArsenalCard,
 } from "@kg/tutorial/shenlun-arsenal-meta";
@@ -122,6 +130,7 @@ export function ShenlunArsenalView({
   const [onlyDueOrUnmastered, setOnlyDueOrUnmastered] = useState(true);
   const [onlyHighRoiSrs, setOnlyHighRoiSrs] = useState(true);
   const [clozeMode, setClozeMode] = useState(false);
+  const [flashcardFilterExpanded, setFlashcardFilterExpanded] = useState(false);
   const [nowTs, setNowTs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -376,13 +385,35 @@ export function ShenlunArsenalView({
   const mineTotalCount =
     initialPersonalSrsItems.length + starredIds.length + personalAssets.length;
 
+  const activeFilterSummary = useMemo(() => {
+    const parts: string[] = [];
+    if (tab === "mine") {
+      parts.push("我的漏点/星标");
+    } else if (tab !== "all") {
+      const cat = ARSENAL_CATEGORIES.find((c) => c.id === tab);
+      if (cat) parts.push(cat.label);
+    }
+    if (domain !== "all") parts.push(domain);
+    if (query.trim()) parts.push(`关键词「${query.trim()}」`);
+    return parts.length > 0 ? parts.join(" · ") : "全部核心记忆卡";
+  }, [domain, query, tab]);
+
   return (
     <ShenlunPage
       active="arsenal"
       eyebrow="学习 / 申论工坊 / 素材与速查"
       title="素材与速查"
-      description="公文 5 档 25 格标准视觉格式图鉴 + 高 ROI 主动默写 SRS（56 组大白话→规范词、8 组段落极限压字、34 组鲜活案例、个人真题漏点与星标好句）。"
-      catalog={`5 档公文格纸图鉴 · 高 ROI 记忆池 ${highRoiPool.length} 张 · 已记牢 ${highRoiMasteredCount} 张 · 待复习 ${highRoiDueCount} 张`}
+      description={
+        mode === "flashcard"
+          ? "沉浸背卡模式：Space 翻面，键盘 1–4 盲刷评分。"
+          : "公文 5 档 25 格标准视觉格式图鉴 + 核心素材主动默写（56 组大白话→规范词、8 组段落极限压字、34 组鲜活案例、个人真题漏点与星标好句）。"
+      }
+      catalog={
+        mode === "flashcard"
+          ? `记忆池 ${highRoiPool.length} 张 · 已记牢 ${highRoiMasteredCount} 张 · 待复习 ${highRoiDueCount} 张`
+          : `5 档公文格纸图鉴 · 核心记忆池 ${highRoiPool.length} 张 · 已记牢 ${highRoiMasteredCount} 张 · 待复习 ${highRoiDueCount} 张`
+      }
+      className={mode === "flashcard" ? "space-y-3" : undefined}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-line-sheet bg-surface-2 p-0.5">
@@ -416,6 +447,7 @@ export function ShenlunArsenalView({
               onClick={() => {
                 setNowTs(Date.now());
                 setMode("flashcard");
+                setFlashcardFilterExpanded(false);
                 resetFlashcardSession();
               }}
               className={cn(
@@ -458,7 +490,36 @@ export function ShenlunArsenalView({
         <DynamicGongwenGridSpecimenCard heading="公文与应用文 · 5 档 25 格标准格式图鉴（记 5 套版式通吃全题库）" />
       ) : null}
 
-      {mode !== "gongwen" ? (
+      {mode === "flashcard" ? (
+        <div
+          data-arsenal-flashcard-filter-bar
+          className="riso-sheet flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="num font-mono font-bold text-ink">
+              当前队列 {effectiveQueue.length} 张
+            </span>
+            <span className="text-2xs text-subtle">· {activeFilterSummary}</span>
+          </div>
+          <button
+            type="button"
+            data-arsenal-toggle-filter-btn
+            aria-expanded={flashcardFilterExpanded}
+            onClick={() => setFlashcardFilterExpanded((v) => !v)}
+            className="riso-tool tap-control inline-flex min-h-9 items-center gap-1.5 px-3 py-1 text-2xs font-semibold text-ink hover:bg-surface-2"
+          >
+            <SlidersHorizontal className="size-3.5" aria-hidden />
+            {flashcardFilterExpanded ? "收起筛选" : "调整筛选"}
+            {flashcardFilterExpanded ? (
+              <ChevronUp className="size-3.5" aria-hidden />
+            ) : (
+              <ChevronDown className="size-3.5" aria-hidden />
+            )}
+          </button>
+        </div>
+      ) : null}
+
+      {mode === "browse" || (mode === "flashcard" && flashcardFilterExpanded) ? (
         <ArsenalFilterBar
           mode={mode}
           tab={tab}
@@ -539,6 +600,7 @@ export function ShenlunArsenalView({
           onOpenPersonalFlashcards={() => {
             setTab("mine");
             setMode("flashcard");
+            setFlashcardFilterExpanded(false);
             resetFlashcardSession();
           }}
           onLoadMore={(step) => setVisibleCount((c) => c + step)}

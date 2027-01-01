@@ -145,7 +145,7 @@ async function ModulesContent({
             <span className="mx-1 text-subtle">·</span>
             颜色 = 缺口（越深越缺）
             <span className="mx-1 text-subtle">·</span>
-            只画 depth=0，子节点有交叉不重复计面积
+            仅按一级模块绘制，避免细分考点交叉重复计算面积
           </span>
         }
         className="min-w-0"
@@ -218,7 +218,7 @@ async function ModulesContent({
                 ? `筛选命中 ${data.filteredLeaves.length} / ${data.leaves.length} 个叶子考点`
                 : `叶子考点 ${data.leaves.length} 个`}
               <span className="mx-1 text-subtle">·</span>
-              n&lt;10 共 {data.lowSampleCount} 个（灰标，不剔除）
+              作答不足 10 题共 {data.lowSampleCount} 个（灰标提示，不剔除）
               <span className="mx-1 text-subtle">·</span>
               第 {data.params.page}/{data.totalPages} 页 · 每页{" "}
               {KEYPOINT_PAGE_SIZE} 行
@@ -245,7 +245,7 @@ async function ModulesContent({
               pageSize={KEYPOINT_PAGE_SIZE}
               total={data.filteredLeaves.length}
               hrefFor={hrefFor}
-              rowClassName="relative"
+              rowClassName="relative cursor-pointer"
               minWidthClass="min-w-[480px]"
               caption="考点优先级表：按报告口径的作答正确率与缺口排序"
               empty={
@@ -270,7 +270,7 @@ async function ModulesContent({
                 ) : (
                   <SectionEmpty
                     title="暂无已作答考点"
-                    description="当前快照里没有 answer_count>0 的叶子考点。"
+                    description="当前报告快照中还没有已作答的细分考点。"
                     command="npm run sync -- --report-snapshot"
                   />
                 )
@@ -282,7 +282,7 @@ async function ModulesContent({
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-2xs text-subtle">
         <span>
-          排序：优先级指数（ROI）降序 · 收缩 k=20 · 先验为最近 n≥30 祖先
+          排序：按提分优先级降序 · 小样本考点自动参考上级模块均值做平滑纠偏，避免虚高
         </span>
         <Link
           href="/overview"

@@ -910,6 +910,9 @@ export function QbankSetWorkbench({
     speedBudgetSec,
   ]);
 
+  const isMockRunning =
+    mode === "mock" && mockStage === "running" && Boolean(activeSession);
+
   return (
     <LearningSessionProvider initialSnapshot={snapshot}>
       <div className="min-w-0 space-y-4">
@@ -919,13 +922,14 @@ export function QbankSetWorkbench({
               type="button"
               onClick={openMobileNav}
               aria-label="打开导航"
-              className="riso-tool tap-expand inline-flex size-9 shrink-0 items-center justify-center text-ink lg:hidden"
+              className="riso-tool tap-expand inline-flex size-10 shrink-0 items-center justify-center text-ink sm:size-9 lg:hidden"
             >
               <Menu className="size-4" aria-hidden />
             </button>
             <Link
               href={`/qbank?bank=${encodeURIComponent(bankKey)}`}
-              className="tap-expand inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-line-sheet bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-2"
+              aria-label="返回题库"
+              className="tap-expand inline-flex size-10 shrink-0 items-center justify-center gap-1 rounded-full border border-line-sheet bg-surface text-xs font-medium text-ink hover:bg-surface-2 sm:h-9 sm:w-auto sm:px-2.5 sm:py-1"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               <span className="hidden sm:inline">返回题库</span>
@@ -942,7 +946,10 @@ export function QbankSetWorkbench({
 
           <div className="flex shrink-0 items-center gap-2">
             <div
-              className="inline-flex rounded-full border-2 border-line-strong bg-surface-2 p-0.5"
+              className={cn(
+                "rounded-full border-2 border-line-strong bg-surface-2 p-0.5",
+                isMockRunning ? "hidden md:inline-flex" : "inline-flex",
+              )}
               role="tablist"
               aria-label="套卷练习模式"
             >
@@ -976,8 +983,8 @@ export function QbankSetWorkbench({
               </button>
             </div>
 
-            {mode === "mock" && mockStage === "running" && activeSession ? (
-              <div className="flex items-center gap-1.5">
+            {isMockRunning && activeSession ? (
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <MockHeaderClock
                   store={clockStore}
                   timeLimitSec={activeSession.timeLimitSec}
@@ -986,25 +993,27 @@ export function QbankSetWorkbench({
                   type="button"
                   onClick={() => setMockPaused((p) => !p)}
                   aria-label={mockPaused ? "继续模考计时" : "暂停模考计时"}
-                  className="riso-tool tap-expand inline-flex size-8 items-center justify-center text-ink"
+                  className="riso-tool tap-expand inline-flex size-10 shrink-0 items-center justify-center text-ink sm:size-9"
                 >
                   {mockPaused ? (
-                    <Play className="size-3.5" aria-hidden />
+                    <Play className="size-4" aria-hidden />
                   ) : (
-                    <Pause className="size-3.5" aria-hidden />
+                    <Pause className="size-4" aria-hidden />
                   )}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmSubmitOpen(true)}
-                  className="riso-pill tap-control inline-flex min-h-8 items-center gap-1 bg-accent px-3 py-1 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+                  className="riso-pill tap-control inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap bg-accent px-3 py-1.5 text-xs font-bold text-accent-ink hover:bg-accent-strong sm:min-h-9"
                 >
-                  <Send className="size-3" aria-hidden />
+                  <Send className="size-3.5" aria-hidden />
                   交卷
                 </button>
               </div>
             ) : null}
-            <ThemeToggle />
+            <div className="hidden sm:inline-flex">
+              <ThemeToggle />
+            </div>
           </div>
         </header>
 
@@ -1202,6 +1211,7 @@ export function QbankSetWorkbench({
             </div>
 
             <MaterialSetRunner
+              key={currentMaterial.id}
               materialGroup={currentMaterialIR}
               questions={currentMaterialQuestionsIR}
               courseKey={courseKey}

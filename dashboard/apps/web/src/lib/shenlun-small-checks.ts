@@ -774,7 +774,7 @@ export function runShenlunSmallChecks(input: {
         level: "warn",
         label: isLayoutInduced
           ? `换行吃格超红线 +${gridCells - effectiveMax} 格`
-          : `净字超限 +${gridCells - effectiveMax} 格`,
+          : `纸面超红线 +${gridCells - effectiveMax} 格`,
         detail: isLayoutInduced
           ? `净字未超限（净字 ${netChars} ≤ ${effectiveMax}），但因多次分段换行与首行缩进额外吃掉 ${overheadCells} 个空尾格（共占 ${gridCells} 格）。建议合并碎段、去掉多余空行即可轻松回红线内！`
           : resolvedLimit.isApprox

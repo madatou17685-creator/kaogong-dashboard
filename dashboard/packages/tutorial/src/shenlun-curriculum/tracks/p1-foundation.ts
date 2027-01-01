@@ -54,7 +54,7 @@ export const P1_FOUNDATION_LESSONS: readonly ShenlunLesson[] = [
       minPassChars: 90,
       writePlaceholder: "1. 前置规范词：具体做法……\n2. ……",
     },
-    practiceKeys: ["zhejiang-a-2025/q1"],
+    practiceKeys: ["guangdong-xianzhen-2026/q1"],
     linkedArsenalIds: ["phrase-conv-sm-01", "phrase-conv-gov-04", "compress-cmp-01"],
     cheatsheetTabId: "audit-reading",
     highFreqFor: ALL_PROVINCES,
@@ -150,7 +150,7 @@ export const P1_FOUNDATION_LESSONS: readonly ShenlunLesson[] = [
       flawedDraftForRevision:
         "根据材料3，H电子作为D县的智能耳机生产企业，其绿色工厂的“绿”主要体现在以下几个方面：\n1.厂区环境方面，董事长陈先生从小认为房前屋后要多种树，所以工厂种了5000多株乡土阔叶树并搭配灌木花草和垂直绿墙，利用光合作用吸收二氧化碳，园区比外面凉快好多。\n2.能源方面，生产大楼屋顶排满了光伏板，年均发电91万千瓦时，满足自用还能把多余绿电送进电网。\n3.产品方面，研发工程师介绍第三代耳机开发了纳米涂层替代喷胶，方便拆解维修与配件循环利用，单只耳机还减重了2克，佩戴舒适又节能减碳。\n4.办公管理方面，不提供一次性纸杯和其他一次性用品，全流程网上无纸化办公，一年省几百万张A4纸。\n5.供应链方面，要求数百家供应商提供环保数据保证原料绿色低碳，鼓励回收利用包材和线圈。",
     },
-    practiceKeys: ["jiangsu-a-2022/q3"],
+    practiceKeys: ["guangdong-xianzhen-2024/q1"],
     linkedArsenalIds: [
       "compress-cmp-01",
       "compress-cmp-03",

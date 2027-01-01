@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  AlertTriangle,
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -16,7 +15,6 @@ import {
   Target,
 } from "lucide-react";
 import { formatPeanutDelta, padSetNo } from "@kg/qbank/client";
-import type { QbankSubject } from "@kg/qbank/types";
 import type { QbankHomeData } from "@/lib/queries/qbank";
 import { cn } from "@/lib/cn";
 
@@ -34,29 +32,16 @@ export function QbankHome({
   data: QbankHomeData;
   initialBankKey?: string;
 }) {
-  const [selectedSubject, setSelectedSubject] = useState<QbankSubject | "all">(
-    "all",
+  const activeBanks = data.banks.filter(
+    (b) => b.definition.status === "active",
   );
   const resolvedInitialBankKey =
     initialBankKey &&
-    data.banks.some(
-      (b) =>
-        b.definition.status === "active" &&
-        b.definition.bankKey === initialBankKey,
-    )
+    activeBanks.some((b) => b.definition.bankKey === initialBankKey)
       ? initialBankKey
       : null;
   const [selectedBankKey, setSelectedBankKey] = useState<string | null>(
     resolvedInitialBankKey,
-  );
-
-  const visibleBanks =
-    selectedSubject === "all"
-      ? data.banks
-      : data.banks.filter((b) => b.definition.subject === selectedSubject);
-
-  const activeBanks = visibleBanks.filter(
-    (b) => b.definition.status === "active",
   );
 
   const primaryBank =
@@ -75,13 +60,6 @@ export function QbankHome({
   const practiceLockedLabel = isStandalone
     ? "模考中已锁定逐题精练"
     : "模考中已锁定单篇精练";
-
-  const placeholderSubjects = data.subjects.filter((s) =>
-    selectedSubject === "all"
-      ? !data.banks.some((b) => b.definition.subject === s.subject)
-      : s.subject === selectedSubject &&
-        !data.banks.some((b) => b.definition.subject === s.subject),
-  );
 
   const firstAttemptPct =
     primaryBank && primaryBank.stats.firstAttemptSamples > 0
@@ -178,112 +156,53 @@ export function QbankHome({
   })();
 
   return (
-    <div className="space-y-6">
-      {/* 标题与科目筛选 */}
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <p className="eyebrow font-mono text-2xs uppercase tracking-[0.12em] text-subtle">
-              Question Bank · 独立题库工坊
-            </p>
-            <h1 className="font-display text-[length:var(--text-display)] font-bold tracking-tight text-ink">
+    <div className="space-y-4">
+      {/* 精简顶栏：标题 + 单一题库切换 + 主 CTA / 到期复习 */}
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[length:var(--text-display)]">
               题库刷题
             </h1>
-            <p className="max-w-2xl text-sm text-muted">
-              独立于行测教程课节的整套实战题库，支持限时模考断点续做、单篇/逐题精练与智能间隔错题复习（FSRS-6 算法按遗忘曲线与配速自动排期）。
-            </p>
+            <span className="font-mono text-2xs uppercase tracking-[0.1em] text-subtle">
+              限时模考 · 单篇精练 · FSRS 复习
+            </span>
           </div>
           {primaryBank ? (
-            <Link
-              href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=review`}
-              className={cn(
-                "riso-pill tap-control inline-flex min-h-10 items-center gap-2 px-4 py-2 text-xs font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transform-none",
-                primaryBank.stats.dueReviews > 0
-                  ? "bg-riso-butter text-riso-ink"
-                  : "bg-surface text-muted hover:text-ink",
-              )}
-            >
-              <RotateCcw className="size-3.5" aria-hidden />
-              {primaryBank.stats.dueReviews > 0 ? "到期复习" : "暂无到期复习"}
-              <span className="num rounded-full border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-2xs text-ink">
-                {primaryBank.stats.dueReviews}
-              </span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {primaryHeroCta ? (
+                <Link
+                  href={primaryHeroCta.href}
+                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
+                >
+                  <Play className="size-3.5" aria-hidden />
+                  {primaryHeroCta.label}
+                </Link>
+              ) : null}
+              <Link
+                href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=review`}
+                className={cn(
+                  "riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 px-3.5 py-2 text-xs font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transform-none",
+                  primaryBank.stats.dueReviews > 0
+                    ? "bg-riso-butter text-riso-ink"
+                    : "bg-surface text-muted hover:text-ink",
+                )}
+              >
+                <RotateCcw className="size-3.5" aria-hidden />
+                {primaryBank.stats.dueReviews > 0 ? "到期复习" : "暂无到期"}
+                <span className="num rounded-full border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-2xs text-ink">
+                  {primaryBank.stats.dueReviews}
+                </span>
+              </Link>
+            </div>
           ) : null}
         </div>
 
-        {/* 科目筛选胶囊（预留科目禁用防误点清空主视图） */}
-        <div
-          className="flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="题库科目筛选"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedSubject === "all"}
-            onClick={() => setSelectedSubject("all")}
-            className={cn(
-              "tap-control inline-flex min-h-9 items-center rounded-full border-2 px-3.5 py-1 text-xs font-medium transition-colors",
-              selectedSubject === "all"
-                ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
-                : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
-            )}
-          >
-            全部科目
-          </button>
-          {data.subjects.map((sub) => {
-            const hasActive = data.banks.some(
-              (b) =>
-                b.definition.subject === sub.subject &&
-                b.definition.status === "active",
-            );
-            return (
-              <button
-                key={sub.subject}
-                type="button"
-                role="tab"
-                disabled={!hasActive}
-                aria-disabled={!hasActive ? "true" : undefined}
-                aria-selected={selectedSubject === sub.subject}
-                title={
-                  hasActive
-                    ? `筛选${sub.label}题库`
-                    : `${sub.label}题库架构已预留，敬请期待`
-                }
-                onClick={() => {
-                  if (hasActive) {
-                    setSelectedSubject(sub.subject);
-                    const first = data.banks.find(
-                      (b) =>
-                        b.definition.subject === sub.subject &&
-                        b.definition.status === "active",
-                    );
-                    if (first) setSelectedBankKey(first.definition.bankKey);
-                  }
-                }}
-                className={cn(
-                  "tap-control inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 px-3.5 py-1 text-xs font-medium transition-colors",
-                  !hasActive
-                    ? "cursor-not-allowed border-dashed border-line bg-surface-2/50 text-subtle opacity-75"
-                    : selectedSubject === sub.subject
-                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
-                      : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
-                )}
-              >
-                {sub.label}
-                {!hasActive ? (
-                  <span className="font-mono text-2xs text-subtle">预留</span>
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 多题库切换卡片区（全部科目下存在 ≥2 个激活题库时展示） */}
-        {selectedSubject === "all" && activeBanks.length > 1 ? (
+        {/* 仅展示已开放题库的单一紧凑切换条（无未开放灰色预留项，避免与大卡重复） */}
+        {activeBanks.length > 1 ? (
           <div
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            className="flex flex-wrap gap-2"
+            role="tablist"
             aria-label="切换已开放题库"
           >
             {activeBanks.map((bank) => {
@@ -293,32 +212,24 @@ export function QbankHome({
                 <button
                   key={bank.definition.bankKey}
                   type="button"
-                  aria-pressed={selected}
+                  role="tab"
+                  aria-selected={selected}
                   onClick={() => setSelectedBankKey(bank.definition.bankKey)}
                   className={cn(
-                    "tap-control flex flex-col items-start gap-1.5 p-4 text-left transition-colors",
-                    selected ? "riso-card-active" : "riso-card hover:bg-surface-2/40",
+                    "tap-control inline-flex min-h-10 items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-xs font-medium transition-colors",
+                    selected
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                      : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
                   )}
                 >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
-                      {bank.definition.subjectLabel}
-                    </span>
-                    <span className="font-mono text-2xs num text-muted">
-                      已开放 {bank.manifest?.readySetCount ?? 0}/
-                      {bank.definition.totalPlannedSets} 套
-                    </span>
-                  </div>
-                  <p className="font-display text-lg font-bold text-ink">
-                    {bank.definition.title}
-                  </p>
-                  <p className="font-mono text-2xs num text-muted">
-                    已作答 {bank.stats.totalAnswered}/
-                    {bank.manifest?.readyQuestionCount ?? 0} 题
-                    {bank.stats.dueReviews > 0
-                      ? ` · 到期 ${bank.stats.dueReviews}`
-                      : ""}
-                  </p>
+                  <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
+                    {bank.definition.subjectLabel}
+                  </span>
+                  <span>{bank.definition.title}</span>
+                  <span className="font-mono text-2xs num opacity-80">
+                    {bank.stats.totalAnswered}/
+                    {bank.manifest?.readyQuestionCount ?? 0}
+                  </span>
                 </button>
               );
             })}
@@ -326,91 +237,94 @@ export function QbankHome({
         ) : null}
       </header>
 
-      {/* 当前激活题库汇总卡 + 专项入口 */}
+      {/* 精简统计条 + 合并专项入口（一屏直接露出下方套题列表） */}
       {primaryBank && primaryBank.manifest ? (
         <>
-          <section className="riso-card-active grid grid-cols-1 gap-5 p-5 lg:grid-cols-12">
-            <div className="space-y-2 lg:col-span-5">
+          <section className="riso-card-active space-y-3 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-line-strong bg-riso-mint px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
+                <span className="rounded-full border border-line-strong bg-riso-mint px-2 py-0.5 text-2xs font-bold text-riso-ink">
                   {primaryBank.definition.subjectLabel}
                 </span>
+                <h2 className="font-display text-lg font-bold text-ink">
+                  {primaryBank.definition.title}
+                </h2>
                 <span className="font-mono text-2xs num text-muted">
                   已开放 {primaryBank.manifest.readySetCount}/
-                  {primaryBank.manifest.totalPlannedSets} 套（
-                  {primaryBank.manifest.readyQuestionCount} 题）
+                  {primaryBank.manifest.totalPlannedSets} 套 ·{" "}
+                  {primaryBank.manifest.readyQuestionCount} 题
                 </span>
               </div>
-              <h2 className="font-display text-2xl font-bold text-ink">
-                {primaryBank.definition.title}
-              </h2>
-              <p className="text-xs leading-6 text-muted">
-                {primaryBank.definition.subtitle}
-              </p>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {primaryHeroCta ? (
-                  <Link
-                    href={primaryHeroCta.href}
-                    className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-accent px-4 py-2 text-xs font-bold text-accent-ink hover:bg-accent-strong"
-                  >
-                    <Play className="size-3.5" aria-hidden />
-                    {primaryHeroCta.label}
-                  </Link>
-                ) : null}
+
+              {/* 唯一合并的专项快捷入口（坑题/重点题 + 错题与收藏） */}
+              <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=pitfall`}
-                  className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-surface px-4 py-2 text-xs font-bold text-ink hover:bg-surface-2"
+                  className="riso-pill tap-control inline-flex min-h-9 items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-2"
                 >
                   <Flame className="size-3.5 text-negative" aria-hidden />
-                  {pitfallLabel}（
-                  <span className="num">{primaryBank.pitfallTotal}</span>）
+                  <span>{pitfallLabel}</span>
+                  <span className="font-mono text-2xs num text-muted">
+                    {primaryBank.pitfallAnswered}/{primaryBank.pitfallTotal}
+                  </span>
+                </Link>
+                <Link
+                  href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=review&tab=wrong`}
+                  className="riso-pill tap-control inline-flex min-h-9 items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-2"
+                >
+                  <Target className="size-3.5 text-accent" aria-hidden />
+                  <span>错题与收藏</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-2xs num text-muted">
+                    {primaryBank.stats.wrongCount}
+                    <Star className="size-3 text-mark" aria-hidden />
+                    {primaryBank.stats.favoritesCount}
+                  </span>
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
-              <div className="riso-sheet p-3">
-                <p className="text-2xs text-subtle">已作答 / 已开放</p>
-                <p className="mt-1 font-mono text-xl font-bold num text-ink">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="riso-sheet flex items-baseline justify-between gap-2 px-3 py-2">
+                <span className="text-2xs text-subtle">已作答</span>
+                <span className="font-mono text-sm font-bold num text-ink">
                   {primaryBank.stats.totalAnswered}
-                  <span className="text-xs font-normal text-muted">
+                  <span className="text-2xs font-normal text-muted">
                     /{primaryBank.manifest.readyQuestionCount}
                   </span>
-                </p>
+                </span>
               </div>
-              <div className="riso-sheet p-3">
-                <p className="text-2xs text-subtle">首答正确率</p>
-                <p className="mt-1 font-mono text-xl font-bold num text-ink">
+              <div className="riso-sheet flex items-baseline justify-between gap-2 px-3 py-2">
+                <span className="text-2xs text-subtle">首答正确率</span>
+                <span className="font-mono text-sm font-bold num text-ink">
                   {firstAttemptPct !== null ? `${firstAttemptPct}%` : "—"}
-                </p>
-                <p className="mt-0.5 text-2xs text-muted num">
-                  样本 {primaryBank.stats.firstAttemptSamples} 题
-                </p>
-              </div>
-              <div className="riso-sheet p-3">
-                <p className="text-2xs text-subtle">FSRS 到期 / 错题</p>
-                <p className="mt-1 font-mono text-xl font-bold num text-ink">
-                  {primaryBank.stats.dueReviews}
-                  <span className="text-xs font-normal text-muted">
-                    {" "}
-                    / {primaryBank.stats.wrongCount}
+                  <span className="ml-1 text-2xs font-normal text-muted">
+                    ({primaryBank.stats.firstAttemptSamples})
                   </span>
-                </p>
-                {primaryBank.stats.leechCount > 0 ? (
-                  <p className="mt-0.5 text-2xs font-medium text-negative num">
-                    顽固错题 {primaryBank.stats.leechCount}
-                  </p>
-                ) : null}
+                </span>
               </div>
-              <div className="riso-sheet p-3">
-                <p className="text-2xs text-subtle">
-                  {hasBenchmark ? "对比花生均分" : "模考战绩"}
-                </p>
+              <div className="riso-sheet flex items-baseline justify-between gap-2 px-3 py-2">
+                <span className="text-2xs text-subtle">到期 / 错题</span>
+                <span className="font-mono text-sm font-bold num text-ink">
+                  {primaryBank.stats.dueReviews}
+                  <span className="text-2xs font-normal text-muted">
+                    /{primaryBank.stats.wrongCount}
+                  </span>
+                  {primaryBank.stats.leechCount > 0 ? (
+                    <span className="ml-1 text-2xs font-medium text-negative">
+                      顽固 {primaryBank.stats.leechCount}
+                    </span>
+                  ) : null}
+                </span>
+              </div>
+              <div className="riso-sheet flex items-baseline justify-between gap-2 px-3 py-2">
+                <span className="text-2xs text-subtle">
+                  {hasBenchmark ? "花生均分" : "模考战绩"}
+                </span>
                 {hasBenchmark ? (
                   peanutDeltaSummary ? (
-                    <p
+                    <span
                       className={cn(
-                        "mt-1 font-mono text-sm font-bold num",
+                        "font-mono text-xs font-bold num",
                         peanutDeltaSummary.tone === "positive"
                           ? "text-positive"
                           : peanutDeltaSummary.tone === "negative"
@@ -419,131 +333,65 @@ export function QbankHome({
                       )}
                     >
                       {peanutDeltaSummary.label}
-                    </p>
+                    </span>
                   ) : (
-                    <p className="mt-1 font-mono text-sm font-bold text-muted">
-                      待完成模考
-                    </p>
+                    <span className="font-mono text-xs font-semibold text-muted">
+                      待模考
+                    </span>
                   )
                 ) : latestMockScore !== null ? (
-                  <p className="mt-1 font-mono text-sm font-bold num text-ink">
-                    最佳 {bestMockScore ?? latestMockScore} · 最近 {latestMockScore}
-                  </p>
+                  <span className="font-mono text-xs font-bold num text-ink">
+                    佳 {bestMockScore ?? latestMockScore} · 近 {latestMockScore}
+                  </span>
                 ) : (
-                  <p className="mt-1 font-mono text-sm font-bold text-muted">
-                    待完成模考
-                  </p>
+                  <span className="font-mono text-xs font-semibold text-muted">
+                    待模考
+                  </span>
                 )}
-                <p className="mt-0.5 text-2xs text-muted num">
-                  模考已完成 {primaryBank.stats.completedMockSessions} 次
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* 专项入口：按【题型分类】 / 低正确率坑题 / 错题与收藏 */}
-          <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="riso-card space-y-3 p-4 lg:col-span-7">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-                  <Layers className="size-4 text-accent" aria-hidden />
-                  按【题型分类】专项刷题
-                </h3>
-                <span className="font-mono text-2xs num text-subtle">
-                  共 {primaryBank.categoryStats.length} 大类
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {primaryBank.categoryStats.map((cat) => {
-                  const pct =
-                    cat.firstAttemptSamples > 0
-                      ? Math.round(
-                          (cat.firstAttemptCorrect / cat.firstAttemptSamples) *
-                            100,
-                        )
-                      : null;
-                  return (
-                    <Link
-                      key={cat.category}
-                      href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=category&category=${encodeURIComponent(cat.category)}`}
-                      className="riso-sheet tap-control inline-flex min-h-10 items-center gap-2 px-3 py-1.5 text-xs transition-colors hover:border-line-strong hover:bg-riso-butter/35"
-                    >
-                      <span className="font-semibold text-ink">
-                        {cat.category}
-                      </span>
-                      <span className="font-mono text-2xs num text-muted">
-                        {cat.answeredQuestions}/{cat.totalQuestions}
-                      </span>
-                      {pct !== null ? (
-                        <span
-                          className={cn(
-                            "rounded-full border px-1.5 py-0.5 font-mono text-2xs font-medium num",
-                            pct >= 70
-                              ? "border-positive/40 bg-positive-soft text-positive"
-                              : "border-warning/40 bg-warning-soft text-warning",
-                          )}
-                        >
-                          {pct}%
-                        </span>
-                      ) : null}
-                    </Link>
-                  );
-                })}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5">
-              <Link
-                href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=pitfall`}
-                className="riso-card flex flex-col justify-between gap-2 p-4 transition-transform hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transform-none"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-8 items-center justify-center rounded-full border-2 border-line-strong bg-riso-coral text-riso-ink">
-                    <AlertTriangle className="size-4" aria-hidden />
-                  </span>
-                  <span className="font-mono text-lg font-bold num text-ink">
-                    {primaryBank.pitfallTotal}
-                  </span>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-ink">{pitfallLabel}</p>
-                  <p className="text-2xs text-muted">
-                    {hasRefAcc ? (
-                      <>
-                        参考正确率 &lt; {primaryBank.manifest.pitfallThreshold}%（已练{" "}
-                        <span className="num">{primaryBank.pitfallAnswered}</span>）
-                      </>
-                    ) : (
-                      <>
-                        难题清单 / 五星重点 / 复盘紫框题（已练{" "}
-                        <span className="num">{primaryBank.pitfallAnswered}</span>）
-                      </>
-                    )}
-                  </p>
-                </div>
-              </Link>
-
-              <Link
-                href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=review&tab=wrong`}
-                className="riso-card flex flex-col justify-between gap-2 p-4 transition-transform hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transform-none"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-8 items-center justify-center rounded-full border-2 border-line-strong bg-riso-mint text-riso-ink">
-                    <Target className="size-4" aria-hidden />
-                  </span>
-                  <span className="font-mono text-lg font-bold num text-ink">
-                    {primaryBank.stats.wrongCount}
-                  </span>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-ink">错题与收藏复习</p>
-                  <p className="flex items-center gap-1.5 text-2xs text-muted">
-                    <Star className="size-3 text-mark" aria-hidden />
-                    收藏 <span className="num">{primaryBank.stats.favoritesCount}</span> · 到期{" "}
-                    <span className="num">{primaryBank.stats.dueReviews}</span>
-                  </p>
-                </div>
-              </Link>
+            {/* 紧凑题型分类专项条 */}
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-line pt-2.5">
+              <span className="inline-flex items-center gap-1 pr-1 text-2xs font-bold text-muted">
+                <Layers className="size-3.5 text-accent" aria-hidden />
+                按题型专项：
+              </span>
+              {primaryBank.categoryStats.map((cat) => {
+                const pct =
+                  cat.firstAttemptSamples > 0
+                    ? Math.round(
+                        (cat.firstAttemptCorrect / cat.firstAttemptSamples) *
+                          100,
+                      )
+                    : null;
+                return (
+                  <Link
+                    key={cat.category}
+                    href={`/qbank/${primaryBank.definition.bankKey}/drill?mode=category&category=${encodeURIComponent(cat.category)}`}
+                    className="riso-sheet tap-control inline-flex min-h-8 items-center gap-1.5 px-2.5 py-1 text-2xs transition-colors hover:border-line-strong hover:bg-riso-butter/35"
+                  >
+                    <span className="font-semibold text-ink">
+                      {cat.category}
+                    </span>
+                    <span className="font-mono text-2xs num text-muted">
+                      {cat.answeredQuestions}/{cat.totalQuestions}
+                    </span>
+                    {pct !== null ? (
+                      <span
+                        className={cn(
+                          "rounded-full border px-1.5 py-0.5 font-mono text-2xs font-medium num",
+                          pct >= 70
+                            ? "border-positive/40 bg-positive-soft text-positive"
+                            : "border-warning/40 bg-warning-soft text-warning",
+                        )}
+                      >
+                        {pct}%
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
             </div>
           </section>
 
@@ -749,31 +597,6 @@ export function QbankHome({
             </div>
           </section>
         </>
-      ) : null}
-
-      {/* 预留科目扩展占位卡 */}
-      {placeholderSubjects.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="font-display text-base font-bold text-muted">
-            后续扩展科目（架构已预留）
-          </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {placeholderSubjects.map((sub) => (
-              <div
-                key={sub.subject}
-                className="riso-sheet space-y-1 bg-surface-2/40 p-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-ink">{sub.label}</span>
-                  <span className="rounded-full border border-line bg-surface px-2 py-0.5 text-2xs text-subtle">
-                    待接入
-                  </span>
-                </div>
-                <p className="text-xs text-muted">{sub.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       ) : null}
     </div>
   );

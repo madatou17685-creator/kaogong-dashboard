@@ -1,9 +1,11 @@
 "use client";
 
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
+  ChevronUp,
   Maximize2,
   Minimize2,
   Pause,
@@ -90,6 +92,8 @@ export function QbankMockRunner({
   ) => PracticeQuestionSessionAdapter;
   getScratchpadStorage: (targetId: string) => CustomScratchpadStorage;
 }) {
+  const [standaloneSheetExpanded, setStandaloneSheetExpanded] = useState(false);
+
   if (mockPaused) {
     return (
       <section
@@ -152,18 +156,29 @@ export function QbankMockRunner({
   const scratchpadStorage = getScratchpadStorage(sessionInkTargetId);
 
   if (isStandalone) {
+    const progressPct = Math.round(
+      (mockAnsweredCount / Math.max(1, totalQuestions)) * 100,
+    );
     return (
-      <div className="mx-auto max-w-4xl space-y-3">
-        {/* 20 题紧凑答题卡 + 单题用时 */}
-        <div className="riso-sheet space-y-2 p-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
+      <div className="mx-auto max-w-4xl space-y-2.5">
+        {/* 20 题紧凑单行答题卡（默认收成进度条 + 单行题号条，可按需展开全部） */}
+        <div className="riso-sheet space-y-1.5 px-3 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-2xs text-muted">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-medium text-ink">
-                答题卡（已答{" "}
+                已答{" "}
                 <span className="font-mono font-bold num">
                   {mockAnsweredCount}/{totalQuestions}
                 </span>
-                ）
+              </span>
+              <span
+                aria-hidden
+                className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-surface-2 sm:inline-block"
+              >
+                <span
+                  className="block h-full rounded-full bg-mark transition-[width]"
+                  style={{ width: `${progressPct}%` }}
+                />
               </span>
               <MockDurationBadges
                 store={clockStore}
@@ -175,72 +190,128 @@ export function QbankMockRunner({
                 <span className="text-2xs text-subtle">{mockSaveHint}</span>
               ) : null}
             </div>
-            <button
-              type="button"
-              onClick={onOpenSubmitModal}
-              className="tap-control font-semibold text-accent hover:underline"
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setStandaloneSheetExpanded((v) => !v)}
+                aria-expanded={standaloneSheetExpanded}
+                className="tap-compact inline-flex min-h-7 items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-2xs font-medium text-ink hover:border-line-strong hover:bg-surface-2"
+              >
+                {standaloneSheetExpanded ? (
+                  <>
+                    收起答题卡
+                    <ChevronUp className="size-3" aria-hidden />
+                  </>
+                ) : (
+                  <>
+                    展开全部 {totalQuestions} 题
+                    <ChevronDown className="size-3" aria-hidden />
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={onOpenSubmitModal}
+                className="tap-compact font-semibold text-accent hover:underline"
+              >
+                统一交卷
+              </button>
+            </div>
+          </div>
+          {standaloneSheetExpanded ? (
+            <div className="grid grid-cols-5 gap-1.5 pt-0.5 sm:grid-cols-10">
+              {flatEntries.map((entry, globalIdx) => {
+                const isCur = globalIdx === mockCursor;
+                const answered = Boolean(
+                  mockAnswers[entry.question.id] &&
+                    mockAnswers[entry.question.id] !== "__GIVE_UP__",
+                );
+                return (
+                  <button
+                    key={entry.question.id}
+                    type="button"
+                    onClick={() => onJumpCursor(globalIdx)}
+                    aria-label={`跳至第 ${entry.question.questionNo} 题`}
+                    aria-current={isCur ? "step" : undefined}
+                    className={cn(
+                      "tap-control flex min-h-8 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
+                      isCur
+                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                        : answered
+                          ? "border-mark/50 bg-mark text-mark-ink"
+                          : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {entry.question.questionNo}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div
+              className="flex min-w-0 items-center gap-1 overflow-x-auto pb-0.5"
+              aria-label="题号快捷跳转条"
             >
-              统一交卷出战报
-            </button>
-          </div>
-          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
-            {flatEntries.map((entry, globalIdx) => {
-              const isCur = globalIdx === mockCursor;
-              const answered = Boolean(
-                mockAnswers[entry.question.id] &&
-                  mockAnswers[entry.question.id] !== "__GIVE_UP__",
-              );
-              return (
-                <button
-                  key={entry.question.id}
-                  type="button"
-                  onClick={() => onJumpCursor(globalIdx)}
-                  aria-label={`跳至第 ${entry.question.questionNo} 题`}
-                  aria-current={isCur ? "step" : undefined}
-                  className={cn(
-                    "tap-control flex min-h-8 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
-                    isCur
-                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
-                      : answered
-                        ? "border-mark/50 bg-mark text-mark-ink"
-                        : "border-line bg-surface text-muted hover:text-ink",
-                  )}
-                >
-                  {entry.question.questionNo}
-                </button>
-              );
-            })}
-          </div>
+              {flatEntries.map((entry, globalIdx) => {
+                const isCur = globalIdx === mockCursor;
+                const answered = Boolean(
+                  mockAnswers[entry.question.id] &&
+                    mockAnswers[entry.question.id] !== "__GIVE_UP__",
+                );
+                return (
+                  <button
+                    key={entry.question.id}
+                    type="button"
+                    onClick={() => onJumpCursor(globalIdx)}
+                    aria-label={`跳至第 ${entry.question.questionNo} 题`}
+                    aria-current={isCur ? "step" : undefined}
+                    className={cn(
+                      "tap-compact flex h-7 min-w-7 shrink-0 flex-1 items-center justify-center rounded-[4px] border font-mono text-2xs font-medium num transition-colors",
+                      isCur
+                        ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
+                        : answered
+                          ? "border-mark/50 bg-mark text-mark-ink"
+                          : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {entry.question.questionNo}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {/* 当前独立模考题（居中宽画幅，直接覆盖题面手写草稿且按会话隔离） */}
-        <PracticeQuestionView
-          key={`mock-${currentEntry.question.id}`}
-          question={qbankQuestionToIR(currentEntry.question, undefined, {
-            hideAnswer: true,
-          })}
-          indexLabel={`第 ${currentEntry.question.questionNo} / ${totalQuestions} 题`}
-          courseKey={courseKey}
-          showScratchpad={true}
-          scratchpadTargetId={sessionInkTargetId}
-          customScratchpadStorage={scratchpadStorage}
-          hideSharedMaterial={true}
-          globalShortcuts
-          hideSourceBeforeSubmit
-          sessionAdapter={makeAdapter(currentEntry.question.id, null, null)}
-          deferredSelection={{
-            selectedChoice: mockAnswers[currentEntry.question.id] ?? null,
-            excludedKeys: mockExcluded[currentEntry.question.id] ?? [],
-            onSelectChoice: (choice) =>
-              onSelectChoice(currentEntry.question.id, choice),
-            onToggleExclude: (key) =>
-              onToggleExclude(
-                currentEntry.question.id,
-                key,
-                currentEntry.question.options.length,
-              ),
-          }}
-        />
+        {/* 当前独立模考题（限制题干图上限高度使 1440×900 一屏完整露出题干与选项，点击灯箱仍看原图） */}
+        <div className="[&_figure_img]:max-h-[34vh] [&_figure_img]:w-auto [&_figure_img]:object-contain sm:[&_figure_img]:max-h-[36vh]">
+          <PracticeQuestionView
+            key={`mock-${currentEntry.question.id}`}
+            question={qbankQuestionToIR(currentEntry.question, undefined, {
+              hideAnswer: true,
+            })}
+            indexLabel={`第 ${currentEntry.question.questionNo} / ${totalQuestions} 题`}
+            courseKey={courseKey}
+            showScratchpad={true}
+            scratchpadTargetId={sessionInkTargetId}
+            customScratchpadStorage={scratchpadStorage}
+            hideSharedMaterial={true}
+            globalShortcuts
+            hideSourceBeforeSubmit
+            sessionAdapter={makeAdapter(currentEntry.question.id, null, null)}
+            deferredSelection={{
+              selectedChoice: mockAnswers[currentEntry.question.id] ?? null,
+              excludedKeys: mockExcluded[currentEntry.question.id] ?? [],
+              onSelectChoice: (choice) =>
+                onSelectChoice(currentEntry.question.id, choice),
+              onToggleExclude: (key) =>
+                onToggleExclude(
+                  currentEntry.question.id,
+                  key,
+                  currentEntry.question.options.length,
+                ),
+            }}
+          />
+        </div>
 
         <div className="flex items-center justify-between gap-2">
           <button
@@ -288,6 +359,7 @@ export function QbankMockRunner({
       >
         <section className="riso-sheet relative space-y-3 p-4">
           <LazyQuestionScratchpad
+            key={sessionInkTargetId}
             questionId={sessionInkTargetId}
             courseKey={courseKey}
             editing={mockScratchpadOpen}

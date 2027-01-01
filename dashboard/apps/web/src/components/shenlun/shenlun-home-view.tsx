@@ -178,6 +178,24 @@ export function ShenlunHomeView({
     () => dailyMicroCards.filter((c) => !clearedCardIds.includes(c.id)),
     [clearedCardIds, dailyMicroCards],
   );
+  const isZeroRecallUser = useMemo(() => {
+    const rawSrsPref = overview.prefs.arsenal_srs;
+    const hasStoredSrs = Boolean(
+      rawSrsPref &&
+        typeof rawSrsPref === "object" &&
+        !Array.isArray(rawSrsPref) &&
+        Object.keys(rawSrsPref).length > 0,
+    );
+    const rawMasteredPref = overview.prefs.arsenal_mastered;
+    const hasStoredMastered =
+      Array.isArray(rawMasteredPref) && rawMasteredPref.length > 0;
+    return (
+      !hasStoredSrs &&
+      !hasStoredMastered &&
+      Object.keys(dailySrsMap).length === 0 &&
+      clearedCardIds.length === 0
+    );
+  }, [clearedCardIds.length, dailySrsMap, overview.prefs.arsenal_mastered, overview.prefs.arsenal_srs]);
 
   const stats = useMemo(() => {
     const mastered = lessonRows.filter((r) => r.status === "mastered").length;
@@ -377,13 +395,15 @@ export function ShenlunHomeView({
       active="home"
       eyebrow="学习 / 申论工坊"
       title="申论题型精学工作台"
-      description="按题型分为 6 篇 15 讲：每讲先跟看真题双栏拆解，再换一道新真题亲手划线与成稿，最后进入 61 道真题考场实战。"
+      description="按题型分为 6 篇 15 讲：先看真题双栏拆解，再换新题亲手划线成稿，最后进入 61 道真题考场实战。"
       catalog={`${activePresetLabel ? `激活考情：${activePresetLabel}` : "通用全题型模式"} · 6 篇 ${lessonRows.length} 讲 · ${manifest.counts.questions} 道全真题`}
+      className="space-y-4"
     >
+      <div className="space-y-3.5">
       {showGenericBlueprintNotice ? (
         <div
           data-shenlun-blueprint-bridge
-          className="riso-sheet flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-mark px-4 py-2.5 text-xs text-muted"
+          className="riso-sheet flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-mark px-4 py-2 text-xs text-muted"
         >
           <span>
             <strong className="text-ink">
@@ -404,27 +424,27 @@ export function ShenlunHomeView({
       ) : null}
 
       {/* 1. 今日主焦点卡 */}
-      <section className="riso-card-active p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <div className="max-w-2xl space-y-1.5">
+      <section className="riso-card-active p-4 sm:p-5">
+        <div className="flex flex-col justify-between gap-3.5 lg:flex-row lg:items-center">
+          <div className="max-w-2xl space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center rounded-full border border-line-strong bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
                 {primaryFocus.badge}
               </span>
               <span className="text-xs text-today-muted">推荐下一步</span>
             </div>
-            <h2 className="font-display text-xl font-bold tracking-tight text-today-ink sm:text-2xl">
+            <h2 className="font-display text-lg font-bold tracking-tight text-today-ink sm:text-xl">
               {primaryFocus.title}
             </h2>
             <p className="text-sm leading-6 text-today-muted">
               {primaryFocus.detail}
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Link
               href={primaryFocus.href}
               prefetch={false}
-              className="riso-pill tap-control inline-flex min-h-11 items-center gap-2 bg-riso-butter px-5 py-2.5 text-xs font-bold text-riso-ink transition-colors hover:bg-riso-coral"
+              className="riso-pill tap-control inline-flex min-h-11 items-center gap-2 bg-riso-butter px-5 py-2 text-xs font-bold text-riso-ink transition-colors hover:bg-riso-coral"
             >
               {primaryFocus.cta}
               <ArrowRight className="size-3.5" aria-hidden />
@@ -462,8 +482,8 @@ export function ShenlunHomeView({
       </section>
 
       {/* 2. 四格学习账本 */}
-      <section className="riso-sheet grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-1.5">
+      <section className="riso-sheet grid gap-3 p-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-1">
           <div className="flex items-center justify-between text-2xs text-subtle">
             <span>题型课节过关</span>
             <span className="num font-mono font-bold text-ink">
@@ -479,11 +499,11 @@ export function ShenlunHomeView({
         <Link
           href={`/shenlun/learn/${nextLessonRow.slug}?tab=practice`}
           prefetch={false}
-          className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
+          className="group -m-1 space-y-0.5 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">完整例题带练</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="num font-display text-2xl font-bold text-ink">
+            <span className="num font-display text-xl font-bold text-ink">
               {stats.guidedCompleted}
             </span>
             <span className="num text-xs text-muted">
@@ -500,11 +520,11 @@ export function ShenlunHomeView({
         <Link
           href="/shenlun/practice?view=questions"
           prefetch={false}
-          className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
+          className="group -m-1 space-y-0.5 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">全真题实战</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="num font-display text-2xl font-bold text-ink">
+            <span className="num font-display text-xl font-bold text-ink">
               {stats.answeredBank}
             </span>
             <span className="num text-xs text-muted">
@@ -519,11 +539,11 @@ export function ShenlunHomeView({
         <Link
           href="/shenlun/review"
           prefetch={false}
-          className="group -m-1 space-y-1 rounded-control p-1 transition-colors hover:bg-surface-2"
+          className="group -m-1 space-y-0.5 rounded-control p-1 transition-colors hover:bg-surface-2"
         >
           <span className="text-2xs text-subtle">红笔二稿精修</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="num font-display text-2xl font-bold text-ink">
+            <span className="num font-display text-xl font-bold text-ink">
               {stats.revisedBank}
             </span>
             <span className="text-xs text-muted">题已改透</span>
@@ -531,24 +551,26 @@ export function ShenlunHomeView({
           <p className="text-2xs text-muted group-hover:text-ink">
             {overview.pendingReviewQuestionKeys.length > 0
               ? `另有 ${overview.pendingReviewQuestionKeys.length} 题待 10 秒快评`
-              : "查看一稿 vs 二稿 Diff 档案"}
+              : "查看一稿 vs 二稿逐字对比档案"}
           </p>
         </Link>
       </section>
 
-      {/* 2.5 今日 10 卡微默写入口（跃迁 #6：按需懒加载弹窗，不拖慢首屏 JS） */}
+      {/* 2.5 今日 10 卡微默写入口（按需懒加载弹窗，不拖慢首屏 JS） */}
       <section
         data-shenlun-daily-micro-recall
-        className="riso-card-sm flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
+        className="riso-card-sm flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5"
       >
-        <div className="min-w-0 space-y-1">
+        <div className="min-w-0 space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full border border-line-strong/40 bg-riso-butter px-2.5 py-0.5 text-2xs font-bold text-riso-ink">
               <Sparkles className="size-3 shrink-0" aria-hidden />
               每日微默写
             </span>
             <span className="num font-mono text-2xs font-semibold text-ink">
-              今日待默写 {remainingDueTotal} 张
+              {isZeroRecallUser
+                ? `今日推荐 ${Math.min(10, remainingDailyCards.length)} 张入门卡（共 ${remainingDueTotal} 张素材库）`
+                : `今日待默写 ${remainingDueTotal} 张`}
             </span>
             {clearedCardIds.length > 0 ? (
               <span className="num rounded-full bg-positive/15 px-2 py-0.5 text-2xs font-semibold text-positive">
@@ -557,7 +579,7 @@ export function ShenlunHomeView({
             ) : null}
           </div>
           <p className="text-xs text-muted">
-            每次只抽最多 10 张高 ROI 到期卡（个人金句、星标好句、规范词与压字对比），约 3 分钟利用碎片时间保持手感。
+            每次精选最多 10 张核心记忆卡（规范词转化、压字对比、个人金句与星标好句），约 3 分钟碎片时间保持手感。
           </p>
         </div>
 
@@ -574,7 +596,7 @@ export function ShenlunHomeView({
             data-shenlun-daily-micro-btn
             disabled={remainingDailyCards.length === 0}
             onClick={() => setMicroRecallOpen(true)}
-            className="riso-pill tap-control inline-flex min-h-11 items-center gap-1.5 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:cursor-not-allowed disabled:opacity-50"
+            className="riso-pill tap-control inline-flex min-h-10 items-center gap-1.5 bg-riso-butter px-4 py-1.5 text-xs font-bold text-riso-ink hover:bg-riso-coral disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Sparkles className="size-3.5 shrink-0" aria-hidden />
             {remainingDailyCards.length > 0
@@ -588,7 +610,7 @@ export function ShenlunHomeView({
       <section
         data-shenlun-track-filter
         aria-label="按申论题型筛选"
-        className="riso-card-sm space-y-3 p-4"
+        className="riso-card-sm space-y-2 p-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-2xs font-semibold uppercase tracking-wide text-subtle">
@@ -678,7 +700,7 @@ export function ShenlunHomeView({
       </section>
 
       {/* 4. 视图切入条 */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-line pb-2.5">
         <div
           role="tablist"
           aria-label="课节排序与筛选"
@@ -918,6 +940,7 @@ export function ShenlunHomeView({
           onRated={handleDailyCardRated}
         />
       ) : null}
+      </div>
     </ShenlunPage>
   );
 }

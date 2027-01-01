@@ -93,9 +93,9 @@ async function TrendContent({
 
   const header = (
     <PageHeader
-      eyebrow="数据 / 趋势"
+      eyebrow="备考 / 趋势"
       title="趋势"
-      description="日题量、正确率形状与学习热力图；口径为 daily_rollup（Asia/Shanghai 归日）。"
+      description="每日题量、正确率变化与全年学习热力图（按北京时间按日汇总）。"
       actions={<RangeTabs active={parsed.range} />}
     />
   );
@@ -115,7 +115,7 @@ async function TrendContent({
     return (
       <div className="space-y-6">
         {header}
-        <NoDataGuide scope="日汇总 daily_rollup" />
+        <NoDataGuide scope="每日练习汇总" />
       </div>
     );
   }
@@ -133,7 +133,7 @@ async function TrendContent({
         <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
-            区间参数无效，已回退到 30 天。可选值：7 / 30 / 90 / all。
+            区间参数无效，已恢复为 30 天（可选 7 天 / 30 天 / 90 天 / 全部）。
           </span>
         </div>
       ) : null}
@@ -174,7 +174,7 @@ async function TrendContent({
         <Stat
           label="区间正确率"
           value={formatPercent(window.summary.accuracy, 1)}
-          note={`correct/answered，${formatInt(window.summary.answered)} 题`}
+          note={`答对 ÷ 作答，共 ${formatInt(window.summary.answered)} 题`}
         />
         <Stat
           label="活跃日"
@@ -215,8 +215,7 @@ async function TrendContent({
               ariaLabel={`${rangeLabel}日题量与正确率面积图，${window.start} 至 ${window.end}`}
             />
             <p className="mt-3 text-2xs leading-5 text-subtle">
-              面积 = 当日作答数（左轴）；线 = 当日正确率{" "}
-              <span className="num">correct/answered</span>（右轴）；
+              面积 = 当日作答数（左轴）；折线 = 当日正确率（右轴）；
               无作答日断线，不补 0。
             </p>
           </>
@@ -226,7 +225,7 @@ async function TrendContent({
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel
           title="月度题量"
-          description="按 Asia/Shanghai 自然月聚合；区间内无记录的月份补 0"
+          description="按自然月汇总；区间内无练习的月份显示为 0"
           className="min-w-0"
         >
           {data.months.length === 0 ? (
@@ -248,24 +247,24 @@ async function TrendContent({
 
         <Panel
           title="断档"
-          description="最长间隔；只做文字标注，不往图上画箭头"
+          description="历史最长停刷间隔，辅助定位备考空窗期"
           className="min-w-0"
         >
           <div className="space-y-3">
             <GapCard
-              label="any-record 断档（有任意记录）"
+              label="最长未打开练习间隔（含仅开卷）"
               gap={habits.gaps.anyRecord}
-              description="两次「有任何练习记录」之间最长的空窗；用于解释热力图上的大段空白。"
+              description="两次打开练习之间的最长空窗期，对应热力图上的大段空白。"
             />
             <GapCard
-              label="answered-day 断档（有作答）"
+              label="最长停刷间隔（无实际作答）"
               gap={habits.gaps.answeredDay}
-              description="只算真正答了题的日子；比 any-record 更严格，也更能反映停摆。"
+              description="仅统计真正动笔作答的日子，比仅开卷统计更严格，更能反映备考停摆。"
             />
           </div>
           <p className="mt-4 flex items-start gap-1.5 text-2xs leading-5 text-subtle">
             <CalendarRange className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            两个口径不可互换：有记录但不作答（打开卷子又退出）只算 any-record。
+            说明：仅打开卷子未答题的日子只计入「有记录」，不计入「有作答」。
           </p>
         </Panel>
       </div>
@@ -325,7 +324,7 @@ async function TrendContent({
         {data.cumulative.length === 0 ? (
           <SectionEmpty
             title="暂无累计数据"
-            description="daily_rollup 为空，先跑一次重算。"
+            description="每日汇总为空，请先同步或重算一次数据。"
             command="npm run sync -- --rollup"
           />
         ) : (

@@ -6,7 +6,6 @@ import { useCallback, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
-  Calculator,
   ListChecks,
   RotateCcw,
   Timer,
@@ -359,7 +358,7 @@ export function SuansuanHome({
         </summary>
         <div className="mt-4 border-t border-line pt-4">
           <p className="text-xs leading-5 text-muted">
-            来源固定为四海速算提升训练营 61/62 期；练习记录在本机浏览器（localStorage）与本机 learning.db 双向同步，不上传云端。
+            来源固定为四海速算提升训练营 61/62 期；练习记录仅保存在本机并自动跨页同步，不上传云端。
           </p>
           <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs sm:grid-cols-2">
           <div className="flex gap-2">
@@ -414,7 +413,7 @@ export function SuansuanHome({
           </div>
           </dl>
           <p className="mt-3 text-2xs leading-5 text-subtle">
-            数字来自 bank index；excluded {index.excluded.length} 条已改用公式值判分，
+            其中 {index.excluded.length} 道答案存在偏差的题目已改用公式值判分，
             仍保留答案 PDF 页便于追溯。统计口径与粉笔错题不混算。
           </p>
         </div>
@@ -458,14 +457,6 @@ export function SuansuanHome({
                 ? "继续上次配置时会换一个新种子，避免题目顺序完全相同。"
                 : "从求和开始建立基线，或直接点下方「高频速算无限练」攻克化除为乘与 415。"}
         </p>
-        {combined.totalAttempts === 0 ? (
-          <EmptyState
-            compact
-            icon={<Calculator className="size-4" aria-hidden />}
-            title="还没有练习记录"
-            description="从一套或一个题型开始；记录只保存在本机。"
-          />
-        ) : null}
       </Panel>
 
       <StatRibbon label="速算关键指标" columns={4}>
@@ -890,8 +881,8 @@ export function SuansuanHome({
             className="text-2xs num text-subtle"
           >
             {learningSummary.totalRuns > 0
-              ? `learning.db 累计 ${formatInt(learningSummary.totalRuns)} 组 · ${formatInt(learningSummary.totalQuestions)} 题`
-              : "learning.db 尚无记录"}
+              ? `本机累计 ${formatInt(learningSummary.totalRuns)} 组 · ${formatInt(learningSummary.totalQuestions)} 题`
+              : "尚无本机记录"}
           </span>
         }
       >
@@ -930,7 +921,7 @@ export function SuansuanHome({
 
       <Panel
         title="分题型统计"
-        description="按作答次数统计；中位用时只取有效作答（elapsedMs>0）。"
+        description="按作答次数统计；中位用时仅统计有有效计时的作答。"
         actions={
           <div className="flex items-center gap-1 rounded-control border border-line bg-surface-2 p-0.5 text-2xs">
             <button
@@ -1290,7 +1281,7 @@ export function SuansuanHome({
       </Panel>
 
       <p className="text-2xs leading-5 text-subtle">
-        练习记录保存在本机浏览器（kg:suansuan:v1）并同步至本机 learning.db（suansuan_state / suansuan_runs）；建议单标签练习，避免多标签互相覆盖。
+        练习记录自动保存在本机并跨页同步，不上传云端；建议单标签页练习，避免多标签同时作答互相覆盖。
         本题库来自第三方训练营材料，仅作个人学习，不对外分发。
       </p>
 

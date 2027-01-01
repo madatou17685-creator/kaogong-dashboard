@@ -31,7 +31,7 @@ export default async function QbankSetPage({
   const initialMode = rawMode === "material" ? "material" : "mock";
   return (
     <QbankSetWorkbench
-      key={`${bankKey}:${setNo}:${initialMode}:${view ?? ""}:${sessionId ?? ""}:${data.activeMockSession?.id ?? ""}`}
+      key={`${bankKey}:${setNo}:${initialMode}:${view ?? ""}:${sessionId ?? ""}`}
       initialData={data}
       initialMode={initialMode}
     />

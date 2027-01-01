@@ -145,6 +145,9 @@ test("申论工坊 v5：15 讲所有示范题与带练题 100% 命中 44 份小�
   assert.ok(mm.data, "方法模型 manifest 未就绪");
 
   const bankKeys = new Set(bank.data.questions.map((q) => q.questionKey));
+  const bankQuestionTypeByKey = new Map(
+    bank.data.questions.map((q) => [q.questionKey, q.questionType]),
+  );
   const modelKeys = new Set(mm.data.models.map((m) => m.questionKey));
   const essayKeys = new Set(SHENLUN_ESSAY_DRILLS.map((d) => d.questionKey));
   const arsenalIds = new Set(SHENLUN_ARSENAL_CARDS.map((c) => c.id));
@@ -176,6 +179,14 @@ test("申论工坊 v5：15 讲所有示范题与带练题 100% 命中 44 份小�
     assert.ok(lesson.practiceKeys.length >= 1, `配套真题不足: ${lesson.slug}`);
     for (const qk of lesson.practiceKeys) {
       assert.ok(bankKeys.has(qk), `不存在的实战题 key: ${qk} (in ${lesson.slug})`);
+      if (lesson.trackId === "foundation") {
+        const qType = bankQuestionTypeByKey.get(qk);
+        assert.equal(
+          qType,
+          "归纳概括",
+          `篇 01 基础课实战题必须为纯归纳概括小题，严禁错挂公文题: ${lesson.slug} -> ${qk} (${qType})`,
+        );
+      }
     }
     for (const cid of lesson.linkedArsenalIds) {
       assert.ok(arsenalIds.has(cid), `不存在的素材卡 ID: ${cid} (in ${lesson.slug})`);

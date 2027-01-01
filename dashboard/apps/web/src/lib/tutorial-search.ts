@@ -7,6 +7,7 @@ import { loadCourseManifestIR, loadLessonIR } from "@kg/tutorial/ir";
 import { getDashboardRoot } from "@/lib/db";
 import { buildSearchSignature } from "@/lib/search-signature";
 import {
+  collectSearchText,
   dedupeAndRankSearchHits,
   type TutorialSearchHit,
   type TutorialSearchMatch,
@@ -41,41 +42,6 @@ function makeSearchDoc(doc: Omit<SearchDoc, "textLower">): SearchDoc {
   };
 }
 
-const EXCLUDED_KEYS = new Set([
-  "id",
-  "type",
-  "src",
-  "style",
-  "tone",
-  "variant",
-  "key",
-  "href",
-  "markerId",
-  "markerTone",
-  "mediaType",
-  "layout",
-  "gridLines",
-  "maxWidth",
-  "ratio",
-  "columnWidths",
-  "centerColumns",
-  "noWrapColumns",
-  "targetBlockId",
-  "targetPageId",
-  "accessLevel",
-  "nodeId",
-  "productCode",
-  "currency",
-  "accessMode",
-  // 申论：提交前不通过全文搜索旁路返回参考答案、评分点或复盘依据
-  "references",
-  "rubric",
-  "answerText",
-  "essayCriteria",
-  "materialEvidence",
-  "referenceIds",
-]);
-
 /** 互动块的答案/解析不进入全文索引，避免搜索旁路提前看到答案 */
 const INTERACTIVE_SKIP_KEYS = new Set([
   "answer",
@@ -84,26 +50,10 @@ const INTERACTIVE_SKIP_KEYS = new Set([
   "tolerance",
 ]);
 
-function collectText(
-  value: unknown,
-  out: string[],
-  key?: string,
-  skip?: ReadonlySet<string>,
-): void {
-  if (key && (EXCLUDED_KEYS.has(key) || skip?.has(key))) return;
-  if (typeof value === "string") {
-    if (!key || (!EXCLUDED_KEYS.has(key) && !skip?.has(key))) out.push(value);
-    return;
-  }
-  if (Array.isArray(value)) {
-    for (const item of value) collectText(item, out, key, skip);
-    return;
-  }
-  if (typeof value !== "object" || value === null) return;
-  for (const [childKey, child] of Object.entries(value)) {
-    collectText(child, out, childKey, skip);
-  }
-}
+const INTERACTIVE_DRILL_SKIP_KEYS = new Set([
+  ...INTERACTIVE_SKIP_KEYS,
+  "note",
+]);
 
 function irSignature(root: string, tutorialKey: string): string {
   try {
@@ -168,7 +118,14 @@ function irSearchDocs(
 
     for (const block of lesson.teachBlocks) {
       const parts: string[] = [];
-      collectText(block, parts, undefined, INTERACTIVE_SKIP_KEYS);
+      collectSearchText(
+        block,
+        parts,
+        undefined,
+        block.type === "interactive-drill"
+          ? INTERACTIVE_DRILL_SKIP_KEYS
+          : INTERACTIVE_SKIP_KEYS,
+      );
       const text = parts.join(" ").replace(/\s+/g, " ").trim();
       if (text.length > 0) {
         docs.push(
@@ -188,12 +145,11 @@ function irSearchDocs(
 
     for (const q of lesson.practiceQuestions) {
       const stemParts: string[] = [];
-      collectText(
+      collectSearchText(
         {
           stem: q.stem,
           stemTable: q.stemTable,
           options: q.options.map((opt) => ({
-            key: opt.key,
             text: opt.text,
           })),
         },

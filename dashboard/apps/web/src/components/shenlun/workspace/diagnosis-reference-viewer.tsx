@@ -12,6 +12,43 @@ import { isLocalRewriteReference } from "@/components/shenlun/workspace/diagnosi
 const CLICHE_TITLE_RE =
   /^(?:以.{1,12}为(?:笔|墨|翼|帆)|绘就.{0,12}(?:新画卷|新篇章|华章)|谱写.{0,12}(?:新篇|华章)|答好.{0,12}答卷)/u;
 
+const LETTER_SUFFIXES = ["A", "B", "C", "D", "E", "F"] as const;
+
+export function sanitizeReferenceDisplayLabels(
+  rawLabels: readonly string[],
+): string[] {
+  const localIndices: number[] = [];
+  const standardIndices: number[] = [];
+  const kinds = rawLabels.map((raw, idx) => {
+    if (/控格示范/u.test(raw)) return "compact" as const;
+    if (/公开解析|公开参考解析/u.test(raw)) return "public" as const;
+    if (
+      /^示范参考(?:\s+[A-Z0-9]+)?$/u.test(raw) ||
+      /示范\s*[（(]本地[）)]|本地示范|[（(]本地[）)]/u.test(raw)
+    ) {
+      localIndices.push(idx);
+      return "demo" as const;
+    }
+    standardIndices.push(idx);
+    return "standard" as const;
+  });
+
+  let localCursor = 0;
+  let stdCursor = 0;
+  return kinds.map((kind) => {
+    if (kind === "compact") return "考场控格示范";
+    if (kind === "public") return "公开参考解析";
+    if (kind === "demo") {
+      const letter = LETTER_SUFFIXES[localCursor] ?? String(localCursor + 1);
+      localCursor += 1;
+      return localIndices.length > 1 ? `示范参考 ${letter}` : "示范参考";
+    }
+    const letter = LETTER_SUFFIXES[stdCursor] ?? String(stdCursor + 1);
+    stdCursor += 1;
+    return standardIndices.length > 1 ? `参考答案 ${letter}` : "参考答案";
+  });
+}
+
 function resolveGridCap(
   wordLimitMax?: number | null,
   wordLimitLabel?: string | null,
@@ -49,6 +86,11 @@ export function DiagnosisReferenceViewer({
 }) {
   const [activeRefIndex, setActiveRefIndex] = useState(0);
   const [compareSideBySide, setCompareSideBySide] = useState(false);
+
+  const displayTabLabels = useMemo(
+    () => sanitizeReferenceDisplayLabels(refTabLabels),
+    [refTabLabels],
+  );
 
   const gridCap = useMemo(
     () => resolveGridCap(wordLimitMax, wordLimitLabel, isEssay),
@@ -91,9 +133,9 @@ export function DiagnosisReferenceViewer({
     if (m.isCompactDemo) {
       return (
         <p className="rounded-control border border-positive/35 bg-positive/10 px-2.5 py-1 text-[11px] text-ink">
-          <strong className="text-positive">考场控格示范稿（已控格 · 本地）</strong>
+          <strong className="text-positive">考场控格示范参考（已控格）</strong>
           {" · "}
-          实测 {m.cells} 格{gridCap ? ` ≤ ${gridCap} 格红线` : ""}，不计入机构多源共识。
+          实测 {m.cells} 格{gridCap ? ` ≤ ${gridCap} 格红线` : ""}，不计入多版本共识。
           {m.notes ? ` ${m.notes}` : ""}
         </p>
       );
@@ -101,7 +143,7 @@ export function DiagnosisReferenceViewer({
     if (m.isLocalDemo) {
       return (
         <p className="rounded-control border border-line-strong/30 bg-riso-butter/35 px-2.5 py-1 text-[11px] text-riso-ink">
-          <strong>本地方法示范稿</strong> · 供结构拆解与 25 格压字对照，不计入机构多源共识计数。
+          <strong>方法示范参考</strong> · 供结构拆解与 25 格压字对照，不计入多版本共识计数。
         </p>
       );
     }
@@ -152,7 +194,7 @@ export function DiagnosisReferenceViewer({
                     : "border-line text-muted hover:text-ink",
                 )}
               >
-                <span>{refTabLabels[idx] ?? `参考 ${idx + 1}`}</span>
+                <span>{displayTabLabels[idx] ?? `参考 ${idx + 1}`}</span>
                 {m?.isCompactDemo && isControlled ? (
                   <span
                     data-grid-controlled-badge
@@ -202,7 +244,7 @@ export function DiagnosisReferenceViewer({
             >
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <p className="font-semibold text-ink">
-                  {refTabLabels[idx] ?? `参考 ${idx + 1}`}
+                  {displayTabLabels[idx] ?? `参考 ${idx + 1}`}
                 </p>
                 <span className="font-mono text-[11px] text-subtle num">
                   {metrics[idx]?.chars ?? 0} 字 / {metrics[idx]?.cells ?? 0} 格

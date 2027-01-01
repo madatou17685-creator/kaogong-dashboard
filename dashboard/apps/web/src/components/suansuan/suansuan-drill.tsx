@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Menu,
   MinusCircle,
+  PanelLeftClose,
+  PanelLeftOpen,
   Pause,
   Pencil,
   Play,
@@ -487,7 +489,7 @@ export function SuansuanDrill({
     setInputError(null);
   }, []);
 
-  const { openMobileNav } = useAppShell();
+  const { openMobileNav, zenSidebarExpanded, toggleZenSidebar } = useAppShell();
   const practiceModeLabel = config.practiceMode === "timed" ? "计时" : "练习";
   const rubricSection = question?.section ?? null;
 
@@ -505,14 +507,31 @@ export function SuansuanDrill({
           >
             <Menu className="size-4" aria-hidden />
           </button>
-          <Link
-            href="/suansuan"
+          <button
+            type="button"
+            onClick={toggleZenSidebar}
+            aria-expanded={zenSidebarExpanded}
+            aria-controls="desktop-sidebar"
+            aria-keyshortcuts="["
+            aria-label={zenSidebarExpanded ? "收起全局导航侧栏" : "展开全局导航侧栏"}
+            title={zenSidebarExpanded ? "收起侧栏（[）" : "展开侧栏（[）"}
+            className="riso-tool tap-expand hidden size-8 shrink-0 items-center justify-center text-ink hover:bg-riso-butter hover:text-riso-ink lg:inline-flex"
+          >
+            {zenSidebarExpanded ? (
+              <PanelLeftClose className="size-4" aria-hidden />
+            ) : (
+              <PanelLeftOpen className="size-4" aria-hidden />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={onExit}
             aria-label="返回速算首页"
             className="riso-tool tap-expand inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs font-medium text-ink hover:bg-riso-mint hover:text-riso-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             <span className="hidden sm:inline">速算首页</span>
-          </Link>
+          </button>
           <div className="min-w-0">
             <h1
               title={suansuanConfigLabel(config)}
@@ -528,13 +547,6 @@ export function SuansuanDrill({
         <div className="flex shrink-0 items-center gap-1.5">
           <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
           <ThemeToggle />
-          <button
-            type="button"
-            onClick={onExit}
-            className="riso-tool tap-expand inline-flex h-8 items-center px-3 text-xs text-muted hover:text-ink"
-          >
-            退出
-          </button>
         </div>
       </header>
 

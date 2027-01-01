@@ -441,17 +441,21 @@ export function SplitWorkspace({
           type="button"
           onClick={() => setMobilePane("material")}
           className={cn(
-            "py-2 font-medium",
+            "min-h-10 py-2 font-medium",
             mobilePane === "material" ? "border-b-2 border-mark text-mark" : "text-muted",
           )}
         >
-          给定资料 ({visibleAnnotations.length})
+          {visibleAnnotations.length > 0
+            ? `给定资料 · ${visibleAnnotations.length} 批注`
+            : question.paperMaterials.length > 0
+              ? `给定资料（共 ${question.paperMaterials.length} 份）`
+              : "给定资料"}
         </button>
         <button
           type="button"
           onClick={() => setMobilePane("work")}
           className={cn(
-            "py-2 font-medium",
+            "min-h-10 py-2 font-medium",
             mobilePane === "work" ? "border-b-2 border-mark text-mark" : "text-muted",
           )}
         >

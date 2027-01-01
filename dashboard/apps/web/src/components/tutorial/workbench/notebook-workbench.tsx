@@ -271,8 +271,8 @@ export function NotebookWorkbench({
             行测诊断学习台
           </Link>
         }
-        title="个人讲义夹"
-        description={`沉淀错题档案、收藏母题、上下文随堂笔记与全 ${data.cheatsheetCourses.length} 门行测考前总速查手册（均持久化在 learning.db）。`}
+        title="错题与笔记"
+        description={`集中管理错题档案、收藏母题、随堂笔记与全 ${data.cheatsheetCourses.length} 门行测考前速查手册（均自动保存在本机）。`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -308,7 +308,7 @@ export function NotebookWorkbench({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
         <div
           role="tablist"
-          aria-label="讲义夹栏目"
+          aria-label="错题与笔记栏目"
           className="flex flex-wrap gap-2"
         >
           {(
@@ -429,50 +429,60 @@ export function NotebookWorkbench({
                     key={`${item.courseKey}/${item.questionId}`}
                     className="flex flex-wrap items-start justify-between gap-3 p-4"
                   >
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2 text-2xs">
-                        <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
-                          {item.courseTitle}
-                        </span>
-                        {item.lessonTitle ? (
-                          <span className="text-subtle">{item.lessonTitle}</span>
-                        ) : null}
-                        <span
-                          className={cn(
-                            "rounded-[4px] border px-1.5 py-0.5 font-mono num",
-                            badge.tone,
-                          )}
-                        >
-                          {badge.label}
-                        </span>
-                        {item.leech ? (
-                          <span className="inline-flex items-center gap-1 rounded-[4px] border border-negative/50 bg-negative-soft px-1.5 py-0.5 font-bold text-negative num">
-                            <AlertTriangle className="size-3" aria-hidden />
-                            顽固错题 · 错 {item.lapses} 次
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      {item.stemMedia ? (
+                        <div className="shrink-0 overflow-hidden rounded-control border border-line bg-media-paper p-1">
+                          <img
+                            src={item.stemMedia.src}
+                            alt={item.stemMedia.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-14 w-20 object-contain sm:h-16 sm:w-24"
+                          />
+                        </div>
+                      ) : null}
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2 text-2xs">
+                          <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
+                            {item.courseTitle}
                           </span>
-                        ) : null}
-                        {item.errorTags.map((t) => (
+                          {item.lessonTitle ? (
+                            <span className="text-subtle">{item.lessonTitle}</span>
+                          ) : null}
                           <span
-                            key={t}
-                            className="rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-ink"
+                            className={cn(
+                              "rounded-[4px] border px-1.5 py-0.5 font-mono num",
+                              badge.tone,
+                            )}
                           >
-                            {t}
+                            {badge.label}
                           </span>
-                        ))}
+                          {item.leech ? (
+                            <span className="inline-flex items-center gap-1 rounded-[4px] border border-negative/50 bg-negative-soft px-1.5 py-0.5 font-bold text-negative num">
+                              <AlertTriangle className="size-3" aria-hidden />
+                              顽固错题 · 错 {item.lapses} 次
+                            </span>
+                          ) : null}
+                          {item.errorTags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-[4px] border border-mark/40 bg-mark-soft px-1.5 py-0.5 text-ink"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                        <p className="text-sm font-medium text-ink">
+                          {item.stemPreview}
+                        </p>
+                        <p className="font-mono text-2xs num text-subtle">
+                          尝试 {item.attemptCount} 次 · 连续答对 {item.streak} 次 ·{" "}
+                          {item.sourceLabel}
+                          {item.latestAttemptAt
+                            ? ` · 最近作答 ${formatDateTime(item.latestAttemptAt)}`
+                            : ""}
+                        </p>
                       </div>
-                      <p className="text-sm font-medium text-ink">
-                        {item.stemPreview}
-                      </p>
-                      <p className="font-mono text-2xs num text-subtle">
-                        尝试 {item.attemptCount} 次 · 连续答对 {item.streak} 次
-                        {item.fsrsStabilityDays !== null
-                          ? ` · 稳定度 ${item.fsrsStabilityDays} 天`
-                          : ""}{" "}
-                        · {item.sourceLabel}
-                        {item.latestAttemptAt
-                          ? ` · 最近作答 ${formatDateTime(item.latestAttemptAt)}`
-                          : ""}
-                      </p>
                     </div>
 
                     <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -547,17 +557,30 @@ export function NotebookWorkbench({
                   key={`${item.courseKey}/${item.questionId}`}
                   className="flex flex-wrap items-start justify-between gap-3 p-4"
                 >
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
-                      <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
-                        {item.courseTitle}
-                      </span>
-                      {item.lessonTitle ? <span>{item.lessonTitle}</span> : null}
-                      <span>{item.sourceLabel}</span>
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    {item.stemMedia ? (
+                      <div className="shrink-0 overflow-hidden rounded-control border border-line bg-media-paper p-1">
+                        <img
+                          src={item.stemMedia.src}
+                          alt={item.stemMedia.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-14 w-20 object-contain sm:h-16 sm:w-24"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
+                        <span className="rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted">
+                          {item.courseTitle}
+                        </span>
+                        {item.lessonTitle ? <span>{item.lessonTitle}</span> : null}
+                        <span>{item.sourceLabel}</span>
+                      </div>
+                      <p className="text-sm font-medium text-ink">
+                        {item.stemPreview}
+                      </p>
                     </div>
-                    <p className="text-sm font-medium text-ink">
-                      {item.stemPreview}
-                    </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
