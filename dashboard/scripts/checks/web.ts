@@ -730,17 +730,21 @@ export const webGroup: CheckGroup = {
     },
     {
       id: "WEB-15",
-      name: "390 今日条目先于双分（总览）/ 速算下一步先于 KPI",
+      name: "390 今日条目先于双分（单份 TodayActionPanel + order-first）/ 速算下一步先于 KPI",
       run: async () => {
         const overviewFile = path.join(
           SRC_DIR,
           "app/(dashboard)/overview/page.tsx",
         );
+        const scoreBoardFile = path.join(
+          SRC_DIR,
+          "components/score-board.tsx",
+        );
         const suansuanFile = path.join(
           SRC_DIR,
           "components/suansuan/suansuan-home.tsx",
         );
-        const missing = [overviewFile, suansuanFile].filter(
+        const missing = [overviewFile, scoreBoardFile, suansuanFile].filter(
           (file) => !existsSync(file),
         );
         if (missing.length > 0) {
@@ -751,19 +755,20 @@ export const webGroup: CheckGroup = {
         }
 
         const overview = readFileSync(overviewFile, "utf8");
+        const scoreBoard = readFileSync(scoreBoardFile, "utf8");
         const suansuan = readFileSync(suansuanFile, "utf8");
-        const compactIdx = overview.indexOf("data-today-action-compact");
-        const boardIdx = overview.indexOf("<ScoreBoard");
-        const compactBlock =
-          compactIdx >= 0 && boardIdx > compactIdx
-            ? overview.slice(compactIdx, boardIdx)
-            : "";
-        const compactAction =
-          compactBlock.length > 0 &&
-          compactBlock.includes("lg:hidden") &&
-          /<TodayActionPanel\b[\s\S]*?action=\{todayAction\}/u.test(
-            compactBlock,
+
+        const noDuplicateCompact = !overview.includes(
+          "data-today-action-compact",
+        );
+        const wiredBoard = overview.includes("<ScoreBoard");
+        const singleMobileFirstPanel =
+          scoreBoard.includes("<TodayActionPanel") &&
+          /className="[^"]*\border-first\b[^"]*\blg:order-last\b[^"]*"[\s\S]*?<TodayActionPanel\b/u.test(
+            scoreBoard,
           );
+        const mobileFirstAction =
+          noDuplicateCompact && wiredBoard && singleMobileFirstPanel;
 
         const detailsIndex = suansuan.indexOf("题库口径");
         const nextIndex = suansuan.indexOf('title="下一步"');
@@ -774,9 +779,9 @@ export const webGroup: CheckGroup = {
           kpiIndex > nextIndex;
 
         const detail =
-          `compactAction=${compactAction}；` +
+          `singleMobileFirst=${mobileFirstAction}(noDup=${noDuplicateCompact},orderFirst=${singleMobileFirstPanel})；` +
           `details<next<kpi=${suansuanOrder}`;
-        if (compactAction && suansuanOrder) return ok(detail);
+        if (mobileFirstAction && suansuanOrder) return ok(detail);
         return fail(detail, "npm run verify -- --only=WEB-15");
       },
     },

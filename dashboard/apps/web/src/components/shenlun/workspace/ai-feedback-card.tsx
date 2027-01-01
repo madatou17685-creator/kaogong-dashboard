@@ -402,7 +402,7 @@ export function AiFeedbackCard({
           />
           <details className="rounded-control border border-line bg-surface px-2.5 py-1.5 text-[11px] text-muted">
             <summary className="cursor-pointer select-none font-medium text-ink">
-              查看最小 JSON 回填格式示例（兼容 items / points）
+              查看最小 JSON 回填格式示例（兼容 items/points · itemId/pointId/index/title · covered/hit）
             </summary>
             <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap font-mono text-[11px] leading-5 text-ink">
               {minimalSchemaExample}

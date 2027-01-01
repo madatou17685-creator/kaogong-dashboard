@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
   Play,
+  RotateCcw,
   SlidersHorizontal,
 } from "lucide-react";
 import type {
@@ -36,9 +37,98 @@ import {
 } from "@/components/tutorial/workbench/practice-setup-panel";
 import { PracticeSummaryPanel } from "@/components/tutorial/workbench/practice-summary-panel";
 import { PageHeader } from "@/components/ui/page-header";
+import {
+  HotkeyHelpButton,
+  type HotkeyHelpItem,
+} from "@/components/workbench/hotkey-help-button";
 import { cn } from "@/lib/cn";
+import { useDrillShortcuts } from "@/lib/hooks/use-drill-shortcuts";
 import type { PracticeMode, PracticeQueueItem } from "@/lib/practice-engine";
 import type { PracticeHomeData } from "@/lib/queries/tutorial-practice";
+
+interface PracticeHubResumeSnapshot {
+  v: 1;
+  mode: PracticeMode;
+  courseKey: string;
+  chapterTitle: string;
+  errorTag: string;
+  size: number;
+  onlyFourOption: boolean;
+  includeScheduled: boolean;
+  favoritesOnly: boolean;
+  queue: PracticeQueueItem[];
+  poolTotal: number;
+  cursor: number;
+  questionStates: Record<string, LearningQuestionState>;
+  questionNotes: Record<string, string>;
+  scheduleNotes: Record<string, string>;
+  recogResults: Record<
+    string,
+    { chosenKey: string; correct: boolean; durationMs: number }
+  >;
+  countdownInitialSec: number;
+  sessionStartedAt: number;
+  savedAt: number;
+}
+
+const PRACTICE_HOTKEYS: readonly HotkeyHelpItem[] = [
+  { keys: ["A–E", "1–5"], label: "选中选项", hint: "题型秒判支持 A–D / 1–4" },
+  { keys: ["Enter"], label: "提交判定 / 进下一题", hint: "未交先判，判后自动翻题" },
+  { keys: ["←", "→"], label: "上一题 / 下一题" },
+  { keys: ["P"], label: "开关手写草稿" },
+  { keys: ["?"], label: "打开 / 关闭本速查卡" },
+];
+
+function buildPracticeResumeKey(params: {
+  mode: PracticeMode;
+  courseKey: string;
+  chapterTitle: string;
+  errorTag: string;
+  favoritesOnly: boolean;
+}): string {
+  return `kg:practice:resume:v1:${params.mode}:${params.courseKey}:${params.chapterTitle}:${params.errorTag}:${params.favoritesOnly ? "fav" : "all"}`;
+}
+
+function readPracticeResume(key: string): PracticeHubResumeSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PracticeHubResumeSnapshot>;
+    if (
+      parsed.v !== 1 ||
+      !Array.isArray(parsed.queue) ||
+      parsed.queue.length === 0 ||
+      typeof parsed.cursor !== "number"
+    ) {
+      return null;
+    }
+    return parsed as PracticeHubResumeSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+function writePracticeResume(
+  key: string,
+  snapshot: PracticeHubResumeSnapshot,
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(key, JSON.stringify(snapshot));
+  } catch {
+    // sessionStorage 满或禁用时静默跳过
+  }
+}
+
+function clearPracticeResume(key: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(key);
+  } catch {
+    // 忽略
+  }
+}
 
 function formatHumanScheduleNote(input: {
   streak: number;
@@ -151,6 +241,19 @@ export function PracticeHub({
   const runRecordedRef = useRef<boolean>(false);
   const [countdownInitialSec, setCountdownInitialSec] = useState<number>(0);
   const [countdownResetKey, setCountdownResetKey] = useState<number>(0);
+  const [resumedNotice, setResumedNotice] = useState<boolean>(false);
+
+  const activeResumeKey = useMemo(
+    () =>
+      buildPracticeResumeKey({
+        mode,
+        courseKey,
+        chapterTitle,
+        errorTag,
+        favoritesOnly,
+      }),
+    [chapterTitle, courseKey, errorTag, favoritesOnly, mode],
+  );
 
   const activePreset = useMemo(
     () => getExamPreset(homeData.activePresetId) ?? undefined,
@@ -304,6 +407,7 @@ export function PracticeHub({
         runRecordedRef.current = false;
         setCountdownInitialSec(Math.max(60, Math.round(budgetSec)));
         setCountdownResetKey((k) => k + 1);
+        setResumedNotice(false);
       } catch (err) {
         setLoadError(
           err instanceof Error ? err.message : "组卷失败，请稍后重试",
@@ -327,12 +431,67 @@ export function PracticeHub({
   );
 
   useEffect(() => {
-    if (!autoStart) return;
+    const initialKey = buildPracticeResumeKey({
+      mode: initialMode,
+      courseKey: initialCourse,
+      chapterTitle: initialChapter ?? "",
+      errorTag: initialErrorTag ?? "",
+      favoritesOnly: initialFavoritesOnly,
+    });
     const timer = window.setTimeout(() => {
-      void startQueue();
+      const saved = readPracticeResume(initialKey);
+      if (saved && saved.queue.length > 0) {
+        const answeredCount =
+          saved.mode === "recognize"
+            ? Object.keys(saved.recogResults ?? {}).length
+            : saved.queue.filter(
+                (item) =>
+                  saved.questionStates?.[item.question.id]?.currentChoice !=
+                  null,
+              ).length;
+        if (answeredCount < saved.queue.length) {
+          sessionRunMetaRef.current = {
+            courseKey: saved.courseKey,
+            mode: saved.mode,
+          };
+          sessionStartedAtRef.current =
+            typeof saved.sessionStartedAt === "number" &&
+            saved.sessionStartedAt > 0
+              ? saved.sessionStartedAt
+              : Date.now();
+          runRecordedRef.current = false;
+          setMode(saved.mode);
+          setCourseKey(saved.courseKey);
+          setChapterTitle(saved.chapterTitle);
+          setErrorTag(saved.errorTag);
+          setSize(saved.size);
+          setOnlyFourOption(saved.onlyFourOption);
+          setIncludeScheduled(saved.includeScheduled);
+          setFavoritesOnly(saved.favoritesOnly);
+          setQueue(saved.queue);
+          setPoolTotal(saved.poolTotal);
+          setQuestionStates(saved.questionStates ?? {});
+          setQuestionNotes(saved.questionNotes ?? {});
+          setScheduleNotes(saved.scheduleNotes ?? {});
+          setRecogResults(saved.recogResults ?? {});
+          setCursor(
+            Math.max(0, Math.min(saved.queue.length - 1, saved.cursor)),
+          );
+          setCountdownInitialSec(saved.countdownInitialSec || 600);
+          setCountdownResetKey((k) => k + 1);
+          setHasFetched(true);
+          setConfigExpanded(false);
+          setResumedNotice(true);
+          return;
+        }
+        clearPracticeResume(initialKey);
+      }
+      if (autoStart) {
+        void startQueue();
+      }
     }, 0);
     return () => window.clearTimeout(timer);
-    // 仅在首次挂载按 URL 初始参数启动一次
+    // 仅在首次挂载按 URL 初始参数恢复进度或自动组卷一次
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -370,6 +529,56 @@ export function PracticeHub({
 
   const isCompleted =
     hasFetched && summary.total > 0 && summary.answered === summary.total;
+
+  // 刷新断点续做：进行中的组实时存入 sessionStorage，完成后清理
+  useEffect(() => {
+    if (!hasFetched) return;
+    if (queue.length === 0 || isCompleted) {
+      clearPracticeResume(activeResumeKey);
+      return;
+    }
+    writePracticeResume(activeResumeKey, {
+      v: 1,
+      mode,
+      courseKey,
+      chapterTitle,
+      errorTag,
+      size,
+      onlyFourOption,
+      includeScheduled,
+      favoritesOnly,
+      queue,
+      poolTotal,
+      cursor,
+      questionStates,
+      questionNotes,
+      scheduleNotes,
+      recogResults,
+      countdownInitialSec,
+      sessionStartedAt: sessionStartedAtRef.current,
+      savedAt: Date.now(),
+    });
+  }, [
+    activeResumeKey,
+    chapterTitle,
+    countdownInitialSec,
+    courseKey,
+    cursor,
+    errorTag,
+    favoritesOnly,
+    hasFetched,
+    includeScheduled,
+    isCompleted,
+    mode,
+    onlyFourOption,
+    poolTotal,
+    questionNotes,
+    questionStates,
+    queue,
+    recogResults,
+    scheduleNotes,
+    size,
+  ]);
 
   useEffect(() => {
     if (!isCompleted || runRecordedRef.current || summary.total === 0) return;
@@ -720,6 +929,26 @@ export function PracticeHub({
   };
 
   const isPracticeActive = hasFetched && queue.length > 0;
+
+  const handlePrevQuestion = useCallback(() => {
+    setCursor((c) => Math.max(0, c - 1));
+  }, []);
+
+  const handleNextQuestion = useCallback(() => {
+    setCursor((c) => Math.min(Math.max(0, queue.length - 1), c + 1));
+  }, [queue.length]);
+
+  useDrillShortcuts({
+    enabled: isPracticeActive,
+    onPrev: cursor > 0 ? handlePrevQuestion : undefined,
+    onNext: cursor < queue.length - 1 ? handleNextQuestion : undefined,
+  });
+
+  const handleRedrawQueue = useCallback(() => {
+    clearPracticeResume(activeResumeKey);
+    setResumedNotice(false);
+    void startQueue();
+  }, [activeResumeKey, startQueue]);
   const activeModeLabel =
     MODE_OPTIONS.find((m) => m.mode === mode)?.label ?? mode;
   const activeScopeLabel =
@@ -760,9 +989,23 @@ export function PracticeHub({
             <span className="font-mono text-2xs num text-muted">
               进度 {summary.answered}/{summary.total}
             </span>
+            {resumedNotice ? (
+              <span className="rounded-full border border-mark/40 bg-mark-soft px-2 py-0.5 text-2xs font-medium text-mark">
+                已续接上次进度
+              </span>
+            ) : null}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleRedrawQueue}
+              className="tap-control inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-muted hover:border-line-strong hover:text-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <RotateCcw className="size-3" aria-hidden />
+              重新抽组
+            </button>
             <Link
               href="/tutorials/notebook"
               className="tap-control hidden items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-muted hover:text-ink sm:inline-flex"
@@ -784,6 +1027,7 @@ export function PracticeHub({
                 <ChevronDown className="size-3" aria-hidden />
               )}
             </button>
+            <HotkeyHelpButton items={PRACTICE_HOTKEYS} compact />
           </div>
         </div>
       ) : (
@@ -809,13 +1053,16 @@ export function PracticeHub({
             </span>
           }
           actions={
-            <Link
-              href="/tutorials/notebook"
-              className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <BookMarked className="size-3.5 text-accent" aria-hidden />
-              错题与笔记 ({homeData.totalWrongPool})
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/tutorials/notebook"
+                className="riso-pill tap-control inline-flex items-center gap-1.5 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <BookMarked className="size-3.5 text-accent" aria-hidden />
+                错题与笔记 ({homeData.totalWrongPool})
+              </Link>
+              <HotkeyHelpButton items={PRACTICE_HOTKEYS} />
+            </div>
           }
         />
       )}
@@ -1148,6 +1395,9 @@ export function PracticeHub({
                   hideSourceBeforeSubmit
                   globalShortcuts
                   showScratchpad={true}
+                  onNextQuestion={
+                    cursor < queue.length - 1 ? handleNextQuestion : undefined
+                  }
                 />
               )}
             </div>

@@ -35,21 +35,44 @@ function CommandList({ commands }: { commands: readonly string[] }) {
   );
 }
 
+const FENBI_BIND_STEPS = [
+  "先获取粉笔 Cookie 并保存到 dashboard/.secrets/cookie.txt（仅本机存储，权限 chmod 600）",
+  "在终端进入 dashboard/ 执行：npm run db:migrate",
+  "执行一次历史与报告同步：npm run sync -- --history && npm run sync -- --report-snapshot && npm run sync -- --rollup",
+] as const;
+
 export function DbErrorState({ detail }: { detail?: string }) {
+  // 屏蔽内部绝对路径，避免直接泄露服务器目录结构
+  const safeDetail =
+    detail && !detail.includes("/") && !detail.includes("\\")
+      ? detail
+      : undefined;
   return (
     <ErrorState
-      title="数据库不可用"
-      message="页面没有读库，因为库文件不存在或无法打开。先建库并回填，再刷新本页。"
-      detail={detail}
+      title="当前尚未绑定粉笔数据"
+      message="本机 4 大备考工坊（行测教程 / 独立题库 / 申论工坊 / 速算练习）均可直接使用；如需解锁粉笔能力报告、预测分与历史套卷诊断，请先完成本机初始化与粉笔采集。"
+      detail={safeDetail}
       retry={
         <div className="space-y-3">
-          <CommandList commands={SYNC_COMMANDS.slice(0, 2)} />
-          <Link
-            href="/settings"
-            className="riso-pill inline-flex h-9 items-center bg-surface px-4 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
-          >
-            查看设置与数据口径
-          </Link>
+          <ol className="mx-auto mt-3 w-full max-w-lg list-decimal space-y-1.5 rounded-card border border-line-sheet bg-surface-2/70 px-6 py-3.5 text-left text-xs leading-5 text-muted">
+            {FENBI_BIND_STEPS.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Link
+              href="/overview"
+              className="riso-pill inline-flex h-9 items-center bg-riso-butter px-4 text-xs font-bold text-riso-ink hover:bg-riso-coral"
+            >
+              返回今日作战台
+            </Link>
+            <Link
+              href="/settings#fenbi-sync"
+              className="riso-pill inline-flex h-9 items-center bg-surface px-4 text-xs font-semibold text-ink hover:bg-surface-2"
+            >
+              查看绑定与同步指引
+            </Link>
+          </div>
         </div>
       }
     />

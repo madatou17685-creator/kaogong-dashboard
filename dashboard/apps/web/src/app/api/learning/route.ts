@@ -140,6 +140,7 @@ export async function GET(request: Request): Promise<Response> {
           shenlunMicroDrills: [],
           interactiveBlockStates: [],
           qbankSessions: [],
+          userExamPrefs: [],
         },
       );
       return Response.json(payload, { headers: NO_STORE });

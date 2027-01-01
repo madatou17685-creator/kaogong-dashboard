@@ -1,8 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
 import { withTransaction } from "./db.ts";
+import { getExamPreset } from "./exam-presets-pure.ts";
 import { parseFsrsCardJson } from "./fsrs.ts";
 import { hasTable } from "./learning-common.ts";
 import { LEARNING_SCHEMA_VERSION } from "./learning-schema.ts";
+import { isValidExamDate } from "./queries/blueprint-edit.ts";
 
 function exportTableIfPresent(db: DatabaseSync, tableName: string): unknown[] {
   if (!hasTable(db, tableName)) return [];
@@ -35,6 +37,7 @@ export function exportAllLearningData(db: DatabaseSync): Record<string, unknown>
     shenlunMicroDrills: exportTableIfPresent(db, "shenlun_micro_drills"),
     interactiveBlockStates: exportTableIfPresent(db, "interactive_block_states"),
     qbankSessions: exportTableIfPresent(db, "qbank_sessions"),
+    userExamPrefs: exportTableIfPresent(db, "user_exam_prefs"),
   };
 }
 
@@ -85,6 +88,7 @@ export interface LearningBackupImportResult {
     shenlunMicroDrills: number;
     interactiveBlockStates: number;
     qbankSessions: number;
+    userExamPrefs: number;
   };
 }
 
@@ -156,6 +160,7 @@ export function importAllLearningData(
     shenlunMicroDrills: 0,
     interactiveBlockStates: 0,
     qbankSessions: 0,
+    userExamPrefs: 0,
   };
 
   withTransaction(db, () => {
@@ -1012,6 +1017,49 @@ export function importAllLearningData(
             : null,
         );
         imported.qbankSessions += 1;
+      }
+    }
+
+    if (
+      Array.isArray(payload.userExamPrefs) &&
+      hasTable(db, "user_exam_prefs")
+    ) {
+      const stmt = db.prepare(
+        `INSERT INTO user_exam_prefs (
+           id, preset_key, exam_date, target_score, updated_at
+         ) VALUES (1, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET
+           preset_key = excluded.preset_key,
+           exam_date = excluded.exam_date,
+           target_score = excluded.target_score,
+           updated_at = excluded.updated_at`,
+      );
+      for (const raw of payload.userExamPrefs) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const rawPreset = asBackupNullableString(row.preset_key);
+        const presetKey =
+          rawPreset && getExamPreset(rawPreset.trim())
+            ? getExamPreset(rawPreset.trim())!.id
+            : null;
+        const rawExamDate = asBackupNullableString(row.exam_date);
+        const trimmedExamDate = rawExamDate ? rawExamDate.trim() : null;
+        const examDate =
+          trimmedExamDate && isValidExamDate(trimmedExamDate)
+            ? trimmedExamDate
+            : null;
+        const rawTargetScore = asBackupNullableNumber(row.target_score);
+        const targetScore =
+          rawTargetScore !== null && rawTargetScore >= 0 && rawTargetScore <= 200
+            ? Math.round(rawTargetScore * 100) / 100
+            : null;
+        stmt.run(
+          presetKey,
+          examDate,
+          targetScore,
+          asBackupInt(row.updated_at, Date.now()),
+        );
+        imported.userExamPrefs += 1;
       }
     }
   });

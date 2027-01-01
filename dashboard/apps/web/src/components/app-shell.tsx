@@ -298,7 +298,7 @@ function NavItems({
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     collapsed ? "justify-center px-0" : "gap-2.5 px-3.5",
                     active
-                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control"
+                      ? "border-line-strong bg-riso-butter font-bold text-riso-ink shadow-control dark:border-riso-butter/60 dark:bg-riso-butter/14 dark:text-riso-butter dark:shadow-none"
                       : "border-transparent text-shell-muted hover:border-line-strong/35 hover:bg-surface/85 hover:text-shell-ink",
                   )}
                 >
@@ -306,7 +306,7 @@ function NavItems({
                     className={cn(
                       "size-4 shrink-0 transition-colors duration-[150ms]",
                       active
-                        ? "text-riso-ink"
+                        ? "text-riso-ink dark:text-riso-butter"
                         : "text-shell-muted group-hover:text-shell-ink",
                     )}
                     aria-hidden
@@ -582,7 +582,7 @@ export function AppShell({
             <div
               aria-hidden
               onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-scrim"
+              className="overlay-scrim absolute inset-0"
             />
 
             <aside
@@ -592,7 +592,7 @@ export function AppShell({
               aria-modal="true"
               aria-labelledby="mobile-nav-title"
               tabIndex={-1}
-              className="relative flex h-full w-[min(86vw,300px)] flex-col border-r-2 border-line-strong bg-shell shadow-card"
+              className="relative flex h-full w-[min(86vw,300px)] flex-col border-r-2 border-line-strong bg-shell shadow-overlay"
             >
               <div className="flex h-[60px] items-center justify-between border-b-2 border-line-strong px-4">
                 <div className="flex items-center gap-3">

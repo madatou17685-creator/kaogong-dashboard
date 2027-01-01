@@ -57,6 +57,7 @@ export {
   toggleQuestionFavorite,
 } from "./learning-writes.ts";
 export {
+  getActiveQbankMockInfo,
   getAllCourseSummaries,
   getCourseLearningSnapshot,
   getDueReviewQueue,
@@ -64,6 +65,8 @@ export {
   getPracticeLedgerSnapshot,
   getQuestionLearningState,
   getUserNoteText,
+  isBlockedByActiveQbankMock,
+  type ActiveQbankMockInfo,
 } from "./learning-queries.ts";
 export {
   getSuansuanStateJson,
@@ -71,3 +74,9 @@ export {
   recordSuansuanRun,
   saveSuansuanStateJson,
 } from "./suansuan-repo.ts";
+export {
+  getUserExamPrefs,
+  upsertUserExamPrefs,
+  type UpsertUserExamPrefsInput,
+  type UserExamPrefsRecord,
+} from "./user-exam-prefs-repo.ts";

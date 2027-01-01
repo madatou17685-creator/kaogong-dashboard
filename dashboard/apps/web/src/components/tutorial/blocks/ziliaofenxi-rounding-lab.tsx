@@ -674,7 +674,7 @@ export function ZiliaofenxiRoundingLab() {
                     {opt.key}. {fmtAnswerValue(opt.val, preset)}
                   </span>
                   {opt.isAnswer ? (
-                    <span className="rounded bg-positive-soft px-1.5 py-0.5 text-[10px] font-semibold text-positive">
+                    <span className="rounded bg-positive-soft px-1.5 py-0.5 text-2xs font-semibold text-positive">
                       正解
                     </span>
                   ) : null}

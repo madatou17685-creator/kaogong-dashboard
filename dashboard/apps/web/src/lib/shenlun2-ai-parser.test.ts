@@ -125,3 +125,102 @@ test("parseShenlunAiFeedback supports points alias, Chinese status labels, and n
   assert.equal(res.items[1]?.itemId, "q4-e2");
   assert.equal(res.items[1]?.status, "adequate");
 });
+
+test("parseShenlunAiFeedback supports 1-based numeric index with hit/miss/partial_hit statuses", () => {
+  const fivePointQuestion = {
+    isEssay: false,
+    maxScore: 20,
+    points: [
+      { pointId: "q1-p1", label: "优化顶层设计", materialEvidence: [], referenceIds: [], note: null },
+      { pointId: "q1-p2", label: "推动数字赋能", materialEvidence: [], referenceIds: [], note: null },
+      { pointId: "q1-p3", label: "拓展多元融资", materialEvidence: [], referenceIds: [], note: null },
+      { pointId: "q1-p4", label: "强化人才引育", materialEvidence: [], referenceIds: [], note: null },
+      { pointId: "q1-p5", label: "健全督导考核", materialEvidence: [], referenceIds: [], note: null },
+    ],
+    essayCriteria: [],
+  };
+
+  const raw = `
+\`\`\`json
+{
+  "score": "15.5分",
+  "tier": "二类上",
+  "summary": "主体覆盖较好，缺少考核保障",
+  "points": [
+    { "index": 1, "status": "hit", "reason": "准确概括顶层规划" },
+    { "index": 2, "status": "hit" },
+    { "index": 3, "status": "partial_hit", "comment": "只写了资金未写多元渠道" },
+    { "index": 4, "status": "matched" },
+    { "index": 5, "status": "miss", "errorCauses": ["material-miss"] }
+  ]
+}
+\`\`\`
+`;
+  const res = parseShenlunAiFeedback({ rawText: raw, question: fivePointQuestion });
+  assert.equal(res.hasStructured, true);
+  assert.equal(res.parseWarning, null);
+  assert.equal(res.estimatedScore, 15.5);
+  assert.equal(res.items.length, 5);
+  assert.deepEqual(
+    res.items.map((it) => [it.itemId, it.status]),
+    [
+      ["q1-p1", "covered"],
+      ["q1-p2", "covered"],
+      ["q1-p3", "partial"],
+      ["q1-p4", "covered"],
+      ["q1-p5", "missed"],
+    ],
+  );
+  assert.equal(res.items[0]?.note, "准确概括顶层规划");
+  assert.deepEqual(res.items[4]?.errorCauses, ["material-miss"]);
+});
+
+test("parseShenlunAiFeedback supports 0-based numeric/string index, pointId, and fuzzy title/label matching", () => {
+  const zeroBasedRaw = `
+\`\`\`shenlun-grading-json
+{
+  "estimatedScore": 16,
+  "points": [
+    { "index": 0, "status": "hit" },
+    { "index": "1", "hit": false, "feedback": "未提及西安对诗" }
+  ]
+}
+\`\`\`
+`;
+  const zeroRes = parseShenlunAiFeedback({
+    rawText: zeroBasedRaw,
+    question: SMALL_QUESTION,
+  });
+  assert.equal(zeroRes.parseWarning, null);
+  assert.deepEqual(
+    zeroRes.items.map((it) => [it.itemId, it.status]),
+    [
+      ["q1-p1", "covered"],
+      ["q1-p2", "missed"],
+    ],
+  );
+  assert.equal(zeroRes.items[1]?.note, "未提及西安对诗");
+
+  const pointIdAndFuzzyRaw = `
+\`\`\`json
+{
+  "points": [
+    { "pointId": "q1-p1", "status": "covered" },
+    { "title": "2. 西安对诗与潮玩文创", "status": "partial" }
+  ]
+}
+\`\`\`
+`;
+  const fuzzyRes = parseShenlunAiFeedback({
+    rawText: pointIdAndFuzzyRaw,
+    question: SMALL_QUESTION,
+  });
+  assert.equal(fuzzyRes.parseWarning, null);
+  assert.deepEqual(
+    fuzzyRes.items.map((it) => [it.itemId, it.status]),
+    [
+      ["q1-p1", "covered"],
+      ["q1-p2", "partial"],
+    ],
+  );
+});

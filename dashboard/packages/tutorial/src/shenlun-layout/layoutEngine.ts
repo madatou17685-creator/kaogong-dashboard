@@ -77,6 +77,10 @@ export function resolveParagraphMeta(
 // 单元格构造辅助
 // ---------------------------------------------------------------------------
 
+function isPureBlankParagraph(group: readonly Token[]): boolean {
+  return group.length === 0 || group.every((t) => t.type === 'SPACE')
+}
+
 export function layoutBlock(input: BlockLayoutInput, profile: LayoutProfile): BlockLayoutResult {
   const text = normalizeText(input.text)
   const allTokens = tokenize(text, profile)
@@ -116,10 +120,28 @@ export function layoutBlock(input: BlockLayoutInput, profile: LayoutProfile): Bl
   // 最后一段的区间要等收尾换行之后再补记，见下面循环里的说明
   let lastParagraphInfo: ParagraphLayoutInfo | null = null
   let paragraphStartOffset = 0
+  let collapsedBlankLineCount = 0
 
   for (let p = 0; p < groups.length; p++) {
     const meta = metas[p]!
     const group = groups[p]!.slice()
+
+    // 考场格纸模式下，双回车产生的纯空白段落不白占一整行格数，同时保留精确的源文本 offset 映射
+    if (profile.collapseBlankLines && isPureBlankParagraph(group) && p < groups.length - 1) {
+      collapsedBlankLineCount += 1
+      paragraphInfos.push({
+        index: p,
+        text: paragraphTexts[p] ?? '',
+        meta,
+        startRow: state.rows.length,
+        endRow: state.rows.length,
+        tokenCount: 0,
+        cellWidth: 0,
+      })
+      paragraphStartOffset += (paragraphTexts[p]?.length ?? 0) + 1
+      continue
+    }
+
     state.paragraph = p
     state.kind = meta.kind
     state.align = meta.align
@@ -424,6 +446,7 @@ export function layoutBlock(input: BlockLayoutInput, profile: LayoutProfile): Bl
     overflowCells,
     physicalOverflow,
     physicalOverflowCells,
+    collapsedBlankLineCount,
     rules: state.events,
     text,
   }
@@ -446,6 +469,7 @@ export interface BlockLayoutResult {
   overflowCells: number
   physicalOverflow: boolean
   physicalOverflowCells: number
+  collapsedBlankLineCount?: number
   rules: RuleEvent[]
   /** 归一化后的文本（与 offsets 对应） */
   text: string

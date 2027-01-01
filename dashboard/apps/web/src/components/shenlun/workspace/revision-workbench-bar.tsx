@@ -217,16 +217,16 @@ export function RevisionWorkbenchBar({
             <p className="font-bold text-ink">③ 与一稿实时字/格差</p>
             <div className="grid grid-cols-2 gap-1.5">
               <div className="rounded bg-surface-2/70 px-2 py-1 text-center">
-                <p className="text-[10px] text-subtle">净字数差</p>
+                <p className="text-2xs text-subtle">净字数差</p>
                 <p className="num font-mono text-xs font-bold text-ink">
                   {charDelta >= 0 ? `+${charDelta}` : charDelta} 字
                 </p>
-                <p className="num text-[10px] text-subtle">
+                <p className="num text-2xs text-subtle">
                   {baseAttempt.charCount} → {currentCharCount}
                 </p>
               </div>
               <div className="rounded bg-surface-2/70 px-2 py-1 text-center">
-                <p className="text-[10px] text-subtle">物理格差</p>
+                <p className="text-2xs text-subtle">物理格差</p>
                 <p
                   className={cn(
                     "num font-mono text-xs font-bold",
@@ -239,7 +239,7 @@ export function RevisionWorkbenchBar({
                 >
                   {cellDelta >= 0 ? `+${cellDelta}` : cellDelta} 格
                 </p>
-                <p className="num text-[10px] text-subtle">
+                <p className="num text-2xs text-subtle">
                   {baseCells} → {currentGridCells}
                 </p>
               </div>

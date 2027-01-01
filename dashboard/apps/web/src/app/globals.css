@@ -64,16 +64,24 @@
   --grain-a: rgb(30 27 58 / 5.5%);
   --grain-b: rgb(255 123 107 / 4%);
 
-  --shadow-card: 4px 4px 0 #1e1b3a;
-  --shadow-card-sm: 3px 3px 0 #1e1b3a;
-  --shadow-card-hover: 5px 5px 0 #ff7b6b;
+  --shadow-card:
+    0 2px 0 rgb(30 27 58 / 12%),
+    0 8px 20px -14px rgb(30 27 58 / 22%);
+  --shadow-card-sm:
+    0 1.5px 0 rgb(30 27 58 / 11%),
+    0 4px 12px -8px rgb(30 27 58 / 18%);
+  --shadow-card-hover: 3px 3px 0 #ff7b6b;
   --shadow-control: 2px 2px 0 #1e1b3a;
+  --shadow-overlay:
+    0 20px 50px -12px rgb(30 27 58 / 32%),
+    0 0 0 1px rgb(30 27 58 / 10%);
   --skeleton-base: #ede3cf;
   --skeleton-sheen: rgb(255 253 247 / 75%);
   --scrim: rgb(25 22 48 / 45%);
 
-  /* 教程内容介质与语义 token（M35.3）
-   * media-paper 是线稿/PDF/图片底，两主题同值；table-stripe 深色单独覆盖。 */
+  /* 教程内容介质与语义 token（M35.3 / B5）
+   * media-paper 是白底扫描件/位图讲义的承托底纸，浅色暖棉纸、深色护眼暖灰；
+   * 兼容白底位图配合 .media-bitmap-blend（mix-blend-mode: multiply）融底，严禁 invert。 */
   --media-paper: #faf4e8;
   --table-stripe: rgb(30 27 58 / 3.5%);
   --annotation-ink: var(--accent);
@@ -132,16 +140,23 @@
   --grain-a: rgb(250 244 232 / 5%);
   --grain-b: rgb(255 134 118 / 4%);
 
-  --shadow-card: 4px 4px 0 #090716;
-  --shadow-card-sm: 3px 3px 0 #090716;
-  --shadow-card-hover: 5px 5px 0 #ff8676;
+  --shadow-card:
+    0 2px 0 rgb(5 4 14 / 65%),
+    0 10px 24px -14px rgb(5 4 14 / 75%);
+  --shadow-card-sm:
+    0 1.5px 0 rgb(5 4 14 / 55%),
+    0 6px 14px -10px rgb(5 4 14 / 65%);
+  --shadow-card-hover: 3px 3px 0 #ff8676;
   --shadow-control: 2px 2px 0 #090716;
+  --shadow-overlay:
+    0 24px 60px -12px rgb(4 3 12 / 78%),
+    0 0 0 1px rgb(250 244 232 / 14%);
   --skeleton-base: #2a264d;
   --skeleton-sheen: rgb(250 244 232 / 9%);
   --scrim: rgb(11 9 23 / 72%);
 
-  /* 深色下柔和暖灰底纸，避免白底讲义与线稿在夜间刺眼 */
-  --media-paper: #e3dccb;
+  /* 深色下护眼柔和暖灰底纸：压低夜间眩光，同时在 multiply 融底下保证黑白线稿与彩标清晰不吃色 */
+  --media-paper: #cac3b5;
   --table-stripe: rgb(250 244 232 / 4%);
 }
 
@@ -223,6 +238,7 @@
   --shadow-card-sm: var(--shadow-card-sm);
   --shadow-card-hover: var(--shadow-card-hover);
   --shadow-control: var(--shadow-control);
+  --shadow-overlay: var(--shadow-overlay);
 }
 
 @layer base {
@@ -263,9 +279,36 @@
   }
 }
 
-/* 深色模式下对白底扫描件/线稿做轻度护眼调暗，不破坏深墨对比度 */
-.dark .bg-media-paper img {
-  filter: brightness(0.92) contrast(1.03);
+/* 媒体承托纸面隔离混合上下文，确保 .media-bitmap-blend 只与纸面底色正片叠底 */
+.bg-media-paper {
+  isolation: isolate;
+}
+
+/* 仅对兼容白底位图启用正片叠底融底（严禁对 SVG 或图推使用 invert） */
+.media-bitmap-blend {
+  mix-blend-mode: multiply;
+}
+
+/* 深色模式下对未走正片叠底的扫描件做轻度护眼调暗（不反色、不误伤已融底位图） */
+.dark .bg-media-paper img:not(.media-bitmap-blend) {
+  filter: brightness(0.94) contrast(1.02);
+}
+
+/* Dark 模式下高饱和行动按钮禁用态去脏粉/泥黄：收敛为清晰低饱和深靛底，不误伤已提交题项正误色卡 */
+.dark :is(
+  button.riso-pill,
+  button.riso-tool,
+  button.bg-accent,
+  button.bg-riso-butter,
+  button.bg-riso-coral,
+  button.bg-riso-mint
+):disabled {
+  background-color: var(--surface-2);
+  border-color: var(--line-sheet);
+  color: var(--subtle);
+  box-shadow: none;
+  opacity: 0.85;
+  transform: none;
 }
 
 ::selection {
@@ -349,10 +392,18 @@ input[type="range"]::-moz-range-thumb {
 /* 自定义排版类放在 components 层：
  * Tailwind 的 text-* / border-* 工具类在 utilities 层，可以覆盖它们。 */
 @layer components {
-  /* 数字统一等宽对齐：台账里所有会变的数都必须对齐。 */
+  /* 数字统一现代无衬线等宽对齐：禁用带斜杠零 Ø 的 JetBrains Mono（代码片段仍用等宽） */
   .num {
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
+  }
+
+  /* 模态弹窗 / 手机侧边抽屉专用遮罩（仅限全屏浮层遮罩使用，粘性顶栏严禁模糊） */
+  .overlay-scrim {
+    background-color: var(--scrim);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
   }
 
   /* 小标题 / 栏目眉标 */
@@ -367,34 +418,36 @@ input[type="range"]::-moz-range-thumb {
 
   /* 样本量 / 辅助元数据：只做元数据，不承担正文 */
   :where(.catalog-no) {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     line-height: 1.45;
     letter-spacing: 0.02em;
     color: var(--subtle);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
   }
 
-  /* Risograph 标本卡表面 */
+  /* Risograph 常规内容卡：收轻厚黑框与重硬影，践行“一屏至多一处视觉焦点” */
   .riso-card {
     background-color: var(--surface);
-    border: 2px solid var(--line-strong);
+    border: 1.5px solid var(--line-sheet);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
   }
 
   .riso-card-sm {
     background-color: var(--surface);
-    border: 2px solid var(--line-strong);
+    border: 1.5px solid var(--line-sheet);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card-sm);
   }
 
+  /* 主焦卡保留鲜明 Risograph 印刷专色焦卡感 */
   .riso-card-active {
     background-color: var(--today-surface);
     border: 2px solid var(--line-strong);
     border-radius: var(--radius-card);
-    box-shadow: 6px 6px 0 var(--riso-coral);
+    box-shadow: 5px 5px 0 var(--riso-coral);
   }
 
   /* 精致化 Risograph 正文/工作区纸卡（外稳内静：有印刷秩序，久读不累眼） */
@@ -487,6 +540,14 @@ input[type="range"]::-moz-range-thumb {
     transform: translate(-1px, -1px);
   }
 
+  .dark .catalog-tab[data-active="true"],
+  .dark .catalog-tab:hover {
+    background: rgb(255 224 130 / 14%);
+    border-color: rgb(255 224 130 / 60%);
+    color: var(--riso-butter);
+    box-shadow: none;
+  }
+
   /* 纸面卡片质感与微交互 */
   .paper-card {
     box-shadow: var(--shadow-card);
@@ -536,6 +597,13 @@ input[type="range"]::-moz-range-thumb {
   /* 粗指针设备的最小触控目标 */
   .tap {
     min-height: 2.75rem;
+  }
+}
+
+@layer utilities {
+  /* 同时带 font-mono 与 .num 的 KPI/统计数字收敛为无衬线等宽，消除 JetBrains Mono 斜杠零 Ø；代码标签保持等宽 */
+  .font-mono.num:not(code):not(pre):not(kbd) {
+    font-family: var(--font-sans);
   }
 }
 
@@ -716,6 +784,7 @@ input[type="range"]::-moz-range-thumb {
       --shadow-card-sm: none !important;
       --shadow-card-hover: none !important;
       --shadow-control: none !important;
+      --shadow-overlay: none !important;
     }
 
     body {

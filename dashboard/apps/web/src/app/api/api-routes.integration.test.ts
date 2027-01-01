@@ -59,18 +59,22 @@ function makeGet(pathnameWithQuery: string): Request {
 }
 
 type LearningRouteMod = typeof import("./learning/route.ts");
+type HealthRouteMod = typeof import("./health/route.ts");
 type ShenlunRouteMod = typeof import("./shenlun/route.ts");
 type PracticeQueueRouteMod = typeof import("./practice/queue/route.ts");
 type TutorialsSearchRouteMod = typeof import("./tutorials/search/route.ts");
 type SyncRouteMod = typeof import("./sync/route.ts");
 type SettingsActionsMod = typeof import("../(dashboard)/settings/actions.ts");
+type UserExamPrefsMod = typeof import("../../lib/queries/user-exam-prefs.ts");
 
 let learningRoute: LearningRouteMod;
+let healthRoute: HealthRouteMod;
 let shenlunRoute: ShenlunRouteMod;
 let practiceQueueRoute: PracticeQueueRouteMod;
 let tutorialsSearchRoute: TutorialsSearchRouteMod;
 let syncRoute: SyncRouteMod;
 let settingsActions: SettingsActionsMod;
+let userExamPrefs: UserExamPrefsMod;
 
 before(async () => {
   mkdirSync(TMP_DIR, { recursive: true });
@@ -82,11 +86,13 @@ before(async () => {
   process.env.KG_ALLOWED_HOSTS = "127.0.0.1:3199,localhost:3199";
 
   learningRoute = await import("./learning/route.ts");
+  healthRoute = await import("./health/route.ts");
   shenlunRoute = await import("./shenlun/route.ts");
   practiceQueueRoute = await import("./practice/queue/route.ts");
   tutorialsSearchRoute = await import("./tutorials/search/route.ts");
   syncRoute = await import("./sync/route.ts");
   settingsActions = await import("../(dashboard)/settings/actions.ts");
+  userExamPrefs = await import("../../lib/queries/user-exam-prefs.ts");
 });
 
 after(() => {
@@ -828,6 +834,193 @@ test("settings/actions: saveExamDateAction / saveBlueprintAction / applyExamPres
   const pref = rLearning
     .prepare("SELECT value_json FROM shenlun_prefs WHERE key = 'province'")
     .get() as { value_json: string } | undefined;
+  const examPrefRow = rLearning
+    .prepare("SELECT preset_key, exam_date FROM user_exam_prefs WHERE id = 1")
+    .get() as { preset_key: string | null; exam_date: string | null } | undefined;
   rLearning.close();
   assert.equal(JSON.parse(pref?.value_json ?? "null"), "guangdong");
+  assert.equal(examPrefRow?.preset_key, "guangdong");
+  assert.equal(examPrefRow?.exam_date, "2027-01-15");
+});
+
+// ---------------------------------------------------------------------------
+// 6. B1 冷启动（无 fenbi.db）：/api/health 200、settings/actions 直写 learning.db、老用户继承 fenbi.db
+// ---------------------------------------------------------------------------
+
+test("B1 冷启动与老用户继承: /api/health 返回 200 unconfigured，冷态配置直写 learning.db，老用户未设时继承 fenbi.db", async () => {
+  const env = process.env as Record<string, string | undefined>;
+  const g = globalThis as { __kgResolvedPath?: string };
+
+  // 1) 老用户场景：learning.db 清空 user_exam_prefs，fenbi.db 已有「广东省考 / 2027-01-15」→ 必须继承！
+  const wLearn = new DatabaseSync(LEARNING_DB);
+  wLearn.exec("DELETE FROM user_exam_prefs");
+  wLearn.close();
+
+  const inherited = userExamPrefs.readEffectiveExamPrefs("2026-12-01");
+  assert.equal(inherited.source, "fenbi");
+  assert.equal(inherited.presetId, "guangdong");
+  assert.equal(inherited.examDate, "2027-01-15");
+
+  // 2) 冷启动场景（DB_PATH 指向不存在文件）：/api/health 返回 200 + unconfigured，且 settings/actions 直接写入 learning.db
+  env.DB_PATH = MISSING_FENBI_DB;
+  delete g.__kgResolvedPath;
+  try {
+    const healthRes = await healthRoute.GET();
+    assert.equal(healthRes.status, 200);
+    const healthJson = (await healthRes.json()) as {
+      ok: boolean;
+      db: string;
+      learningDb: string;
+      fenbiDb: string;
+      rows: { sessions: number | null };
+    };
+    assert.equal(healthJson.ok, true);
+    assert.equal(healthJson.db, "unconfigured");
+    assert.equal(healthJson.learningDb, "ok");
+    assert.equal(healthJson.fenbiDb, "unconfigured");
+    assert.equal(healthJson.rows.sessions, null);
+
+    // 冷启动下直接切换考情预设与考期（不依赖 fenbi.db）
+    const presetForm = new FormData();
+    presetForm.set("presetId", "zhejiang-a");
+    const presetRes = await settingsActions.applyExamPresetAction(
+      { status: "idle" },
+      presetForm,
+    );
+    assert.equal(presetRes.status, "success");
+
+    const dateForm = new FormData();
+    dateForm.set("examDate", "2027-03-20");
+    const dateRes = await settingsActions.saveExamDateAction(
+      { status: "idle" },
+      dateForm,
+    );
+    assert.equal(dateRes.status, "success");
+
+    const coldPrefs = userExamPrefs.readEffectiveExamPrefs("2027-03-10");
+    assert.equal(coldPrefs.source, "learning");
+    assert.equal(coldPrefs.presetId, "zhejiang-a");
+    assert.equal(coldPrefs.examDate, "2027-03-20");
+    assert.equal(coldPrefs.daysLeft, 10);
+  } finally {
+    env.DB_PATH = FENBI_DB;
+    delete g.__kgResolvedPath;
+  }
+
+  // 有 fenbi.db 时 /api/health 返回 200 + ok
+  const healthOkRes = await healthRoute.GET();
+  assert.equal(healthOkRes.status, 200);
+  const healthOkJson = (await healthOkRes.json()) as {
+    ok: boolean;
+    db: string;
+    learningDb: string;
+    fenbiDb: string;
+    rows: { sessions: number | null };
+  };
+  assert.equal(healthOkJson.ok, true);
+  assert.equal(healthOkJson.db, "ok");
+  assert.equal(healthOkJson.learningDb, "ok");
+  assert.equal(healthOkJson.fenbiDb, "ok");
+  assert.equal(typeof healthOkJson.rows.sessions, "number");
+});
+
+// ---------------------------------------------------------------------------
+// 7. B2 统一复习合流 + 防剧透端到端验证（/api/practice/queue?mode=due）
+// ---------------------------------------------------------------------------
+
+test("B2 端到端防剧透: /api/practice/queue?mode=due 严格过滤 in_progress 模考题，交卷后合流且含有效题干与选项", async () => {
+  const { createQbankSession, recordQuestionAttempt, submitQbankMockSession } =
+    await import("../../../../../packages/db/src/index.ts");
+  const { openLearningWriter } = await import(
+    "../../../../../packages/db/src/learning-db.ts"
+  );
+
+  const db = openLearningWriter(LEARNING_DB);
+  const pastTs = Date.now() - 3 * 86_400_000;
+  // 先清空之前用例写入的测试题目，避免干扰
+  db.exec("DELETE FROM question_states; DELETE FROM question_attempts; DELETE FROM qbank_sessions;");
+
+  // Set 1 开启进行中模考 + 写入历史错题（模拟正在重刷模考中的第 1 套）
+  recordQuestionAttempt(db, {
+    courseKey: "qbank:ziliaofenxi-600",
+    questionId: "zlx600-s01-q01",
+    lessonId: "set-01",
+    source: "drill",
+    choice: "A",
+    correct: false,
+    at: pastTs,
+  });
+  const inProgressMock = createQbankSession(db, {
+    bankKey: "ziliaofenxi-600",
+    setNo: 1,
+    mode: "mock",
+    totalQuestions: 20,
+    at: pastTs + 1000,
+  });
+
+  // Set 2 已交卷错题（无进行中模考）
+  recordQuestionAttempt(db, {
+    courseKey: "qbank:ziliaofenxi-600",
+    questionId: "zlx600-s02-q01",
+    lessonId: "set-02",
+    source: "drill",
+    choice: "B",
+    correct: false,
+    at: pastTs,
+  });
+  db.close();
+
+  // 1) 模考进行中：Set 1 题目不得出现在 /api/practice/queue?mode=due，Set 2 正常合流
+  const duringRes = await practiceQueueRoute.GET(
+    makeGet("/api/practice/queue?mode=due&course=all&size=10&seed=1"),
+  );
+  assert.equal(duringRes.status, 200);
+  const duringJson = (await duringRes.json()) as {
+    items: Array<{ question: { id: string; courseKey: string; options: unknown[] } }>;
+  };
+  const duringIds = duringJson.items.map((i) => i.question.id);
+  assert.equal(
+    duringIds.includes("zlx600-s01-q01"),
+    false,
+    "in_progress 模考中的套题严禁提前剧透进统一复习队列",
+  );
+  assert.equal(
+    duringIds.includes("zlx600-s02-q01"),
+    true,
+    "已交卷的题库到期错题应合流进入统一复习队列",
+  );
+  const mergedItem = duringJson.items.find((i) => i.question.id === "zlx600-s02-q01");
+  assert.equal(mergedItem?.question.courseKey, "qbank:ziliaofenxi-600");
+  assert.ok((mergedItem?.question.options.length ?? 0) >= 4);
+
+  // 2) 交卷结算 Set 1 模考（q02 答错、且强制把 due_at 拨到过去模拟到期）
+  const db2 = openLearningWriter(LEARNING_DB);
+  submitQbankMockSession(db2, {
+    sessionId: inProgressMock.id,
+    bankKey: "ziliaofenxi-600",
+    setNo: 1,
+    gradedQuestions: [
+      { questionId: "zlx600-s01-q01", choice: "C", correct: true, durationMs: 30_000 },
+      { questionId: "zlx600-s01-q02", choice: "D", correct: false, durationMs: 40_000 },
+    ],
+    elapsedSec: 90,
+    materialDurationsSec: {},
+    questionDurationsMs: {},
+    at: pastTs + 2000,
+  });
+  db2.close();
+
+  const afterRes = await practiceQueueRoute.GET(
+    makeGet("/api/practice/queue?mode=due&course=all&size=10&seed=1"),
+  );
+  assert.equal(afterRes.status, 200);
+  const afterJson = (await afterRes.json()) as {
+    items: Array<{ question: { id: string } }>;
+  };
+  const afterIds = afterJson.items.map((i) => i.question.id);
+  assert.equal(
+    afterIds.includes("zlx600-s01-q02"),
+    true,
+    "模考交卷后的错题到期后应正式进入统一复习队列",
+  );
 });

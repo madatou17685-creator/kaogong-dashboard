@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pickTodayAction, pickTodayActions } from "./today-action.ts";
+import {
+  buildTodayStudyFlow,
+  pickTodayAction,
+  pickTodayActions,
+} from "./today-action.ts";
 
 const TOP = {
   name: "和差倍比",
@@ -137,4 +141,50 @@ test("today action: 申论积压待二稿或连续 ≥5 天未练时浮现双核
     daysSinceLastShenlun: 6,
   });
   assert.ok(gapList.some((a) => a.kind === "shenlun-rhythm"));
+});
+
+test("today action & study flow: 接入 qbank 模考续做、统一到期复习、申论与速算热身（冷态与有数态均可 3-5 步）", () => {
+  // 1) 有进行中模考 + 教程/题库合流到期 + 申论规范词 + 速算错题
+  const activeFlow = buildTodayStudyFlow({
+    topRoi: [{ ...TOP, module: "资料分析", keypointId: 901 }],
+    latestIncomplete: null,
+    dueReviewCount: 3,
+    qbankDueReviewCount: 4,
+    activeQbankMockBankKey: "ziliaofenxi-600",
+    activeQbankMockSetNo: 2,
+    shenlunArsenalSrsDue: 6,
+    suansuanWrongCount: 5,
+  });
+  assert.ok(activeFlow.length >= 4 && activeFlow.length <= 5);
+  assert.equal(activeFlow[0]?.id, "qbank-mock");
+  assert.match(activeFlow[0]?.href ?? "", /\/qbank\/ziliaofenxi-600\/set\/2\?mode=mock/);
+  assert.equal(activeFlow[1]?.id, "unified-due");
+  assert.match(activeFlow[1]?.title ?? "", /7 道/);
+  assert.equal(activeFlow[2]?.id, "shenlun-arsenal");
+  assert.equal(activeFlow[3]?.id, "suansuan-warmup");
+  assert.equal(activeFlow[3]?.href, "/suansuan/infinite?mode=review");
+  assert.equal(activeFlow[4]?.id, "weak-keypoint");
+
+  // 主推也会优先续做进行中模考
+  const primaryMock = pickTodayAction({
+    topRoi: [TOP],
+    latestIncomplete: null,
+    activeQbankMockBankKey: "tuxing-700",
+    activeQbankMockSetNo: 3,
+  });
+  assert.equal(primaryMock?.kind, "qbank-mock");
+  assert.equal(primaryMock?.href, "/qbank/tuxing-700/set/3?mode=mock");
+
+  // 2) 全新冷启动（无 fenbi、无任何历史作答）也能编排 4 步可开练闭环
+  const coldFlow = buildTodayStudyFlow({
+    topRoi: [],
+    latestIncomplete: null,
+  });
+  assert.ok(coldFlow.length >= 3 && coldFlow.length <= 5);
+  assert.deepEqual(
+    coldFlow.map((s) => s.stepNo),
+    coldFlow.map((_, idx) => idx + 1),
+  );
+  assert.ok(coldFlow.some((s) => s.id === "starter-course"));
+  assert.ok(coldFlow.some((s) => s.id === "suansuan-warmup"));
 });

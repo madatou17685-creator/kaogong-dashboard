@@ -274,7 +274,7 @@ export function ZiliaofenxiSplitBaoziLab() {
                   {opt.label}
                   {rec ? " ★" : ""}
                 </span>
-                <span className="text-[10px] opacity-80">{opt.how}</span>
+                <span className="text-2xs opacity-80">{opt.how}</span>
               </button>
             );
           })}

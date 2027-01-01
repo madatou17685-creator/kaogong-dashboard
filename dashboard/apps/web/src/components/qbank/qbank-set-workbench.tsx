@@ -1,8 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Menu, Pause, Play, Send } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Menu,
+  Pause,
+  Pencil,
+  Play,
+  Send,
+} from "lucide-react";
 import type {
   CourseLearningSnapshot,
   LearningErrorTag,
@@ -47,9 +58,39 @@ import type { CustomScratchpadStorage } from "@/components/tutorial/workbench/la
 import { MaterialSetRunner } from "@/components/tutorial/workbench/material-set-runner";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
 import { LearningSessionProvider } from "@/components/tutorial/workbench/use-learning-session";
+import {
+  HotkeyHelpButton,
+  type HotkeyHelpItem,
+} from "@/components/workbench/hotkey-help-button";
+import { useDrillShortcuts } from "@/lib/hooks/use-drill-shortcuts";
 import { qbankMaterialToGroupIR, qbankQuestionToIR } from "@/lib/qbank-adapter";
 import type { QbankSetPageData } from "@/lib/queries/qbank";
 import { cn } from "@/lib/cn";
+
+const DynamicBlankScratchpadDrawer = dynamic(
+  () =>
+    import("@/components/workbench/blank-scratchpad-drawer").then(
+      (mod) => mod.BlankScratchpadDrawer,
+    ),
+  { ssr: false },
+);
+
+const QBANK_MOCK_HOTKEYS: readonly HotkeyHelpItem[] = [
+  { keys: ["A–D", "1–4"], label: "选中选项" },
+  { keys: ["Enter"], label: "已选答后进下一题" },
+  { keys: ["←", "→"], label: "上一题 / 下一题" },
+  { keys: ["P"], label: "开关空白演草纸 / 手写草稿" },
+  { keys: ["Space"], label: "暂停 / 继续模考计时" },
+  { keys: ["?"], label: "打开 / 关闭本速查卡" },
+];
+
+const QBANK_MATERIAL_HOTKEYS: readonly HotkeyHelpItem[] = [
+  { keys: ["A–D", "1–4"], label: "选中选项" },
+  { keys: ["Enter"], label: "提交判定 / 判后进下一题" },
+  { keys: ["←", "→"], label: "上一题 / 下一题" },
+  { keys: ["P"], label: "开关空白演草纸 / 手写草稿" },
+  { keys: ["?"], label: "打开 / 关闭本速查卡" },
+];
 
 type WorkbenchMode = "mock" | "material";
 type MockStage = "setup" | "running" | "report" | "review";
@@ -158,6 +199,11 @@ export function QbankSetWorkbench({
   );
   const [mockPaused, setMockPaused] = useState(false);
   const [mockScratchpadOpen, setMockScratchpadOpen] = useState(false);
+  const [blankPadOpen, setBlankPadOpen] = useState(false);
+  const [hideMaterialInk, setHideMaterialInk] = useState(false);
+  const [materialMobilePane, setMaterialMobilePane] = useState<
+    "split" | "material" | "question"
+  >("split");
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [confirmLeaveMockOpen, setConfirmLeaveMockOpen] = useState(
     hasInitialActiveMock && initialMode === "material",
@@ -913,9 +959,67 @@ export function QbankSetWorkbench({
   const isMockRunning =
     mode === "mock" && mockStage === "running" && Boolean(activeSession);
 
+  const jumpMockCursor = useCallback(
+    (idx: number) => {
+      const clamped = Math.max(0, Math.min(totalQuestions - 1, idx));
+      latestMockRef.current.cursor = clamped;
+      setMockCursor(clamped);
+      scheduleMockSave();
+    },
+    [scheduleMockSave, totalQuestions],
+  );
+
+  useDrillShortcuts({
+    enabled:
+      !confirmSubmitOpen &&
+      !confirmLeaveMockOpen &&
+      (isMockRunning || mode === "material"),
+    onPrev: isMockRunning
+      ? !mockPaused && mockCursor > 0
+        ? () => jumpMockCursor(mockCursor - 1)
+        : undefined
+      : subCursor > 0
+        ? () => setSubCursor((i) => Math.max(0, i - 1))
+        : undefined,
+    onNext: isMockRunning
+      ? !mockPaused && mockCursor < totalQuestions - 1
+        ? () => jumpMockCursor(mockCursor + 1)
+        : undefined
+      : subCursor < currentMaterial.questions.length - 1
+        ? () =>
+            setSubCursor((i) =>
+              Math.min(currentMaterial.questions.length - 1, i + 1),
+            )
+        : undefined,
+    onToggleScratchpad:
+      !isStandalone && (!isMockRunning || !mockPaused)
+        ? () => setBlankPadOpen((v) => !v)
+        : undefined,
+    onTogglePause: isMockRunning
+      ? () => setMockPaused((p) => !p)
+      : undefined,
+  });
+
+  const activeBlankSheetKey = isMockRunning
+    ? `mock:${activeSession?.id ?? "sess"}:${currentMockQuestionId}`
+    : `mat:${currentMaterial.id}:${activeSubQuestion?.id ?? subCursor}`;
+  const activeBlankSheetLabel = isMockRunning
+    ? `第 ${currentMockEntry.question.questionNo} 题 · 空白演草纸`
+    : `${currentMaterial.title} · 第 ${activeSubQuestion?.questionNo ?? subCursor + 1} 题演草纸`;
+  const currentMaterialInkRecord = snapshot.annotations[`mat:${currentMaterial.id}`];
+  const hasCurrentMaterialInk = Boolean(
+    currentMaterialInkRecord?.strokesJson &&
+      currentMaterialInkRecord.strokesJson !== "[]" &&
+      currentMaterialInkRecord.strokesJson.trim() !== "",
+  );
+  const materialRunnerScratchpadStorage = useMemo<CustomScratchpadStorage>(() => {
+    const base = getScratchpadStorage(`mat:${currentMaterial.id}`);
+    return hideMaterialInk ? { ...base, strokesJson: undefined } : base;
+  }, [currentMaterial.id, getScratchpadStorage, hideMaterialInk]);
+
   return (
     <LearningSessionProvider initialSnapshot={snapshot}>
-      <div className="min-w-0 space-y-4">
+      <div className={cn("min-w-0 space-y-4", blankPadOpen && "pb-72")}>
         <header className="sticky top-0 z-30 -mx-4 flex h-14 items-center justify-between gap-2 border-b-2 border-line-strong bg-canvas px-4 lg:-mx-10 lg:px-10">
           <div className="flex min-w-0 items-center gap-2">
             <button
@@ -1011,6 +1115,12 @@ export function QbankSetWorkbench({
                 </button>
               </div>
             ) : null}
+            <HotkeyHelpButton
+              items={
+                mode === "mock" ? QBANK_MOCK_HOTKEYS : QBANK_MATERIAL_HOTKEYS
+              }
+              compact
+            />
             <div className="hidden sm:inline-flex">
               <ThemeToggle />
             </div>
@@ -1105,6 +1215,17 @@ export function QbankSetWorkbench({
                     hideSourceBeforeSubmit
                     hideDefaultErrorTagLink
                     hideDefaultAnalysis
+                    onNextQuestion={
+                      subCursor < currentMaterial.questions.length - 1
+                        ? () =>
+                            setSubCursor((i) =>
+                              Math.min(
+                                currentMaterial.questions.length - 1,
+                                i + 1,
+                              ),
+                            )
+                        : undefined
+                    }
                     submittingServer={
                       submittingQuestionId === activeSubQuestion.id
                     }
@@ -1205,11 +1326,112 @@ export function QbankSetWorkbench({
                   );
                 })}
               </div>
-              <span className="text-2xs text-subtle">
-                提交前不显示答案、题型与材料定位标注
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {hasCurrentMaterialInk ? (
+                  <button
+                    type="button"
+                    onClick={() => setHideMaterialInk((v) => !v)}
+                    aria-pressed={hideMaterialInk}
+                    className={cn(
+                      "tap-control inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 text-2xs font-medium transition-colors",
+                      hideMaterialInk
+                        ? "border-mark bg-mark-soft text-mark"
+                        : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
+                    )}
+                  >
+                    {hideMaterialInk ? (
+                      <>
+                        <Eye className="size-3.5" aria-hidden />
+                        显示原文圈画
+                      </>
+                    ) : (
+                      <>
+                        <EyeOff className="size-3.5" aria-hidden />
+                        隐藏原文圈画
+                      </>
+                    )}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setBlankPadOpen((v) => !v)}
+                  aria-pressed={blankPadOpen}
+                  className={cn(
+                    "tap-control inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 text-2xs font-semibold transition-colors",
+                    blankPadOpen
+                      ? "border-line-strong bg-riso-butter text-riso-ink"
+                      : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
+                  )}
+                >
+                  <Pencil className="size-3.5" aria-hidden />
+                  空白演草纸 (P)
+                </button>
+                <span className="hidden text-2xs text-subtle xl:inline">
+                  提交前不显示答案、题型与材料定位标注
+                </span>
+              </div>
             </div>
 
+            {/* 移动端 (390px) & iPad 竖屏 (768px) 单篇精练快切条 */}
+            <div className="sticky top-[56px] z-20 -mx-4 flex items-center justify-between gap-2 border-b border-line bg-canvas px-4 py-1.5 lg:hidden">
+              <div
+                role="tablist"
+                aria-label="单篇精练视图切换"
+                className="inline-flex rounded-full border border-line-strong bg-surface-2 p-0.5"
+              >
+                {(
+                  [
+                    { key: "split", label: "上下双窗" },
+                    { key: "material", label: "看材料" },
+                    {
+                      key: "question",
+                      label: `做题 ${subCursor + 1}/${currentMaterial.questions.length}`,
+                    },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={materialMobilePane === tab.key}
+                    onClick={() => setMaterialMobilePane(tab.key)}
+                    className={cn(
+                      "tap-control min-h-9 rounded-full px-3 py-1 text-2xs font-semibold transition-colors",
+                      materialMobilePane === tab.key
+                        ? "bg-riso-butter text-riso-ink shadow-control"
+                        : "text-muted hover:text-ink",
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setBlankPadOpen((v) => !v)}
+                aria-pressed={blankPadOpen}
+                className={cn(
+                  "tap-control inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 text-2xs font-semibold",
+                  blankPadOpen
+                    ? "border-line-strong bg-riso-butter text-riso-ink"
+                    : "border-line bg-surface text-ink",
+                )}
+              >
+                <Pencil className="size-3.5" aria-hidden />
+                演草纸
+              </button>
+            </div>
+
+            <div
+              className={cn(
+                materialMobilePane === "split" &&
+                  "max-lg:[&_[data-testid=material-set-runner]>aside]:max-h-[38dvh] max-lg:[&_[data-testid=material-set-runner]>aside]:overflow-y-auto md:[&_[data-testid=material-set-runner]>aside]:max-h-[42dvh] md:[&_[data-testid=material-set-runner]>div]:max-h-[48dvh] md:[&_[data-testid=material-set-runner]>div]:overflow-y-auto lg:[&_[data-testid=material-set-runner]>aside]:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:[&_[data-testid=material-set-runner]>div]:max-h-none lg:[&_[data-testid=material-set-runner]>div]:overflow-visible",
+                materialMobilePane === "material" &&
+                  "max-lg:[&_[data-testid=material-set-runner]>div]:hidden",
+                materialMobilePane === "question" &&
+                  "max-lg:[&_[data-testid=material-set-runner]>aside]:hidden",
+              )}
+            >
             <MaterialSetRunner
               key={currentMaterial.id}
               materialGroup={currentMaterialIR}
@@ -1217,9 +1439,7 @@ export function QbankSetWorkbench({
               courseKey={courseKey}
               cursor={subCursor}
               onCursorChange={setSubCursor}
-              customScratchpadStorage={getScratchpadStorage(
-                `mat:${currentMaterial.id}`,
-              )}
+              customScratchpadStorage={materialRunnerScratchpadStorage}
               showWideMaterialToggle={currentMaterial.blocks.some(
                 (b) => b.type === "table",
               )}
@@ -1251,6 +1471,11 @@ export function QbankSetWorkbench({
                     hideSourceBeforeSubmit
                     hideDefaultErrorTagLink
                     hideDefaultAnalysis
+                    onNextQuestion={
+                      idx < currentMaterial.questions.length - 1
+                        ? () => setSubCursor(idx + 1)
+                        : undefined
+                    }
                     submittingServer={submittingQuestionId === qIR.id}
                     onServerSubmit={(choice, durationMs) =>
                       handleSingleServerSubmit(qIR.id, choice, durationMs)
@@ -1282,6 +1507,7 @@ export function QbankSetWorkbench({
                 );
               }}
             />
+            </div>
 
             {materialIdx === set.materials.length - 1 && hasNextSet ? (
               <div className="riso-sheet flex flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -1334,19 +1560,22 @@ export function QbankSetWorkbench({
             mockPaused={mockPaused}
             mockSaveHint={mockSaveHint}
             mockScratchpadOpen={mockScratchpadOpen}
+            blankPadOpen={blankPadOpen}
+            hideMaterialInk={hideMaterialInk}
             wideMaterialPane={wideMaterialPane}
             clockStore={clockStore}
             pauseResumeBtnRef={pauseResumeBtnRef}
             onResumeMock={() => setMockPaused(false)}
             onOpenSubmitModal={() => setConfirmSubmitOpen(true)}
-            onToggleScratchpad={() => setMockScratchpadOpen((v) => !v)}
-            onExitScratchpad={() => setMockScratchpadOpen(false)}
-            onToggleWideMaterialPane={() => setWideMaterialPane((v) => !v)}
-            onJumpCursor={(idx) => {
-              latestMockRef.current.cursor = idx;
-              setMockCursor(idx);
-              scheduleMockSave();
+            onToggleScratchpad={() => {
+              setHideMaterialInk(false);
+              setMockScratchpadOpen((v) => !v);
             }}
+            onExitScratchpad={() => setMockScratchpadOpen(false)}
+            onToggleBlankPad={() => setBlankPadOpen((v) => !v)}
+            onToggleHideMaterialInk={() => setHideMaterialInk((v) => !v)}
+            onToggleWideMaterialPane={() => setWideMaterialPane((v) => !v)}
+            onJumpCursor={jumpMockCursor}
             onSelectChoice={(qId, choice) => {
               const next = { ...latestMockRef.current.answers };
               if (choice === null) delete next[qId];
@@ -1533,6 +1762,17 @@ export function QbankSetWorkbench({
               </div>
             </div>
           </div>
+        ) : null}
+        {!isStandalone &&
+        (isMockRunning || mode === "material") &&
+        blankPadOpen &&
+        !(isMockRunning && mockPaused) ? (
+          <DynamicBlankScratchpadDrawer
+            open={true}
+            onClose={() => setBlankPadOpen(false)}
+            sheetKey={activeBlankSheetKey}
+            sheetLabel={activeBlankSheetLabel}
+          />
         ) : null}
       </div>
     </LearningSessionProvider>

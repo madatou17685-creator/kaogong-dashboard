@@ -46,7 +46,25 @@ import {
 import { useOptionalLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
 import { diagnoseCalcEstimateTrap } from "@/lib/calc-diagnostics";
+import {
+  isEditableTarget,
+  isInteractiveControlTarget,
+  resolveDrillShortcut,
+  resolveEnterModeAction,
+  useDrillShortcuts,
+} from "@/lib/hooks/use-drill-shortcuts";
 import { scrollIntoViewSafe } from "@/lib/motion";
+
+function isBlendableRasterMedia(media: RawMedia): boolean {
+  if (media.mediaType === "image/svg+xml") return false;
+  const cleanSrc = media.src.split(/[?#]/u)[0]?.toLowerCase() ?? "";
+  return (
+    cleanSrc.endsWith(".png") ||
+    cleanSrc.endsWith(".jpg") ||
+    cleanSrc.endsWith(".jpeg") ||
+    cleanSrc.endsWith(".webp")
+  );
+}
 
 export interface PracticeQuestionSessionAdapter {
   questionState: LearningQuestionState | undefined;
@@ -287,6 +305,7 @@ export function PracticeQuestionView({
   onOpenSourcePage,
   onBackToMethods,
   onSubmitted,
+  onNextQuestion,
   onServerSubmit,
   submittingServer = false,
   postSubmitExtra,
@@ -323,6 +342,8 @@ export function PracticeQuestionView({
   onOpenSourcePage?: (pageNumber: number) => void;
   onBackToMethods?: () => void;
   onSubmitted?: (correct: boolean, durationMs?: number) => void;
+  /** 统一 Enter 快捷键翻题钩子：即判模式提交后按 Enter，或延迟模考已选答按 Enter 进下一题 */
+  onNextQuestion?: () => void;
   /** 服务端判分钩子（如独立题库 /qbank，提交前前端零答案） */
   onServerSubmit?: (choice: string, durationMs: number) => Promise<void> | void;
   /** 服务端判分中禁用重复提交 */
@@ -568,63 +589,44 @@ export function PracticeQuestionView({
     submittingServer,
   ]);
 
-  const handleShortcutKey = useCallback(
-    (key: string, target: EventTarget | null, preventDefault: () => void) => {
-      if (
-        target instanceof HTMLElement &&
-        target.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')
-      ) {
-        return;
-      }
-      if (showScratchpad && key.toLowerCase() === "p") {
-        preventDefault();
-        setScratchpadEditing((v) => !v);
-        return;
-      }
-      if (submitted || question.kind === "numeric-estimate") return;
-      if (key === "Enter") {
-        if (!isDeferred && pendingChoice) {
-          preventDefault();
-          handleSubmitChoice();
-        }
-        return;
-      }
-      const upper = key.toUpperCase();
-      let matchedKey: string | null = null;
-      if (["A", "B", "C", "D", "E"].includes(upper)) {
-        if (question.options.some((opt) => opt.key === upper)) {
-          matchedKey = upper;
-        }
-      } else if (/^[1-5]$/.test(key)) {
-        const opt = question.options[Number(key) - 1];
-        if (opt) matchedKey = opt.key;
-      }
-      if (matchedKey) {
-        preventDefault();
-        selectChoice(matchedKey);
-      }
-    },
-    [
-      handleSubmitChoice,
-      isDeferred,
-      pendingChoice,
-      question.kind,
-      question.options,
-      selectChoice,
-      showScratchpad,
-      submitted,
-    ],
+  const optionKeys = useMemo(
+    () =>
+      !submitted && question.kind !== "numeric-estimate"
+        ? question.options.map((opt) => opt.key)
+        : undefined,
+    [question.kind, question.options, submitted],
   );
 
-  useEffect(() => {
-    if (!globalShortcuts) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      handleShortcutKey(event.key, event.target, () => event.preventDefault());
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [globalShortcuts, handleShortcutKey]);
+  const enterDecision = useMemo(
+    () =>
+      resolveEnterModeAction({
+        mode: isDeferred ? "deferred" : "immediate",
+        submitted,
+        hasSelection: Boolean(pendingChoice),
+        hasNext: Boolean(onNextQuestion),
+      }),
+    [isDeferred, onNextQuestion, pendingChoice, submitted],
+  );
+
+  const handleEnterShortcut = useCallback(() => {
+    if (enterDecision === "submit") {
+      if (question.kind !== "numeric-estimate") handleSubmitChoice();
+    } else if (enterDecision === "next") {
+      onNextQuestion?.();
+    }
+  }, [enterDecision, handleSubmitChoice, onNextQuestion, question.kind]);
+
+  const toggleScratchpadEditing = useCallback(() => {
+    setScratchpadEditing((v) => !v);
+  }, []);
+
+  useDrillShortcuts({
+    enabled: globalShortcuts,
+    optionKeys,
+    onSelectOption: optionKeys ? (key) => selectChoice(key) : undefined,
+    onEnter: enterDecision !== "noop" ? handleEnterShortcut : undefined,
+    onToggleScratchpad: showScratchpad ? toggleScratchpadEditing : undefined,
+  });
 
   const handleSubmitEstimate = () => {
     if (submitted || !question.estimateSpec) return;
@@ -794,8 +796,32 @@ export function PracticeQuestionView({
         tabIndex={-1}
         data-practice-question={question.id}
         onKeyDown={(e) => {
-          if (globalShortcuts || e.metaKey || e.ctrlKey || e.altKey) return;
-          handleShortcutKey(e.key, e.target, () => e.preventDefault());
+          if (globalShortcuts) return;
+          const action = resolveDrillShortcut(
+            {
+              key: e.key,
+              code: e.code,
+              shiftKey: e.shiftKey,
+              ctrlKey: e.ctrlKey,
+              metaKey: e.metaKey,
+              altKey: e.altKey,
+              defaultPrevented: e.defaultPrevented,
+              targetEditable: isEditableTarget(e.target),
+              targetInteractive: isInteractiveControlTarget(e.target),
+            },
+            {
+              optionKeys,
+              canEnter: enterDecision !== "noop",
+              canToggleScratchpad: showScratchpad,
+            },
+          );
+          if (!action) return;
+          e.preventDefault();
+          if (action.type === "select-option") selectChoice(action.optionKey);
+          else if (action.type === "enter") handleEnterShortcut();
+          else if (action.type === "toggle-scratchpad") {
+            toggleScratchpadEditing();
+          }
         }}
         className={cn(
           "riso-sheet relative p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
@@ -1223,9 +1249,15 @@ export function PracticeQuestionView({
                           onClick={() => selectChoice(opt.key)}
                           onKeyDown={(e) => {
                             if (e.key === "Enter" && isSelected && !submitted) {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              handleSubmitChoice();
+                              if (!isDeferred) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                handleSubmitChoice();
+                              } else if (onNextQuestion) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                onNextQuestion();
+                              }
                             }
                           }}
                           aria-pressed={isSelected}
@@ -1248,7 +1280,11 @@ export function PracticeQuestionView({
                                 }
                                 loading="lazy"
                                 decoding="async"
-                                className="mx-auto block max-h-36 w-auto max-w-full object-contain"
+                                className={cn(
+                                  "mx-auto block max-h-36 w-auto max-w-full object-contain",
+                                  isBlendableRasterMedia(opt.media) &&
+                                    "media-bitmap-blend",
+                                )}
                               />
                             </div>
                           ) : null}
@@ -1295,9 +1331,15 @@ export function PracticeQuestionView({
                         onClick={() => selectChoice(opt.key)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" && isSelected && !submitted) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleSubmitChoice();
+                            if (!isDeferred) {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleSubmitChoice();
+                            } else if (onNextQuestion) {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              onNextQuestion();
+                            }
                           }
                         }}
                         aria-pressed={isSelected}

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
+  Keyboard,
   Menu,
   MinusCircle,
   PanelLeftClose,
@@ -48,10 +49,97 @@ import {
   SuansuanStorageErrorBanner,
 } from "@/components/suansuan/storage-status";
 import { SuansuanElapsedClock } from "@/components/suansuan/suansuan-drill-chrome";
+import { TouchNumpad } from "@/components/suansuan/touch-numpad";
 import { useInfiniteStorage } from "@/components/suansuan/use-infinite-storage";
+import {
+  HotkeyHelpButton,
+  type HotkeyHelpItem,
+} from "@/components/workbench/hotkey-help-button";
 import { cn } from "@/lib/cn";
+import { useDrillShortcuts } from "@/lib/hooks/use-drill-shortcuts";
 
 type Phase = "gate" | "answering" | "feedback" | "paused" | "finished";
+
+const INFINITE_DRILL_HOTKEYS: readonly HotkeyHelpItem[] = [
+  { keys: ["Enter"], label: "提交判定 / 反馈后下一题", hint: "双空题 A 填完按 Enter 自动跳 X" },
+  { keys: ["→"], label: "反馈态进入下一题" },
+  { keys: ["1", "2", "3"], label: "选招题快速选择最优招式" },
+  { keys: ["P"], label: "开关题上手写草稿" },
+  { keys: ["Space", "Esc"], label: "暂停 / 继续计时", hint: "输入框内自动让出，不干扰输入" },
+  { keys: ["?"], label: "打开 / 关闭本速查卡" },
+];
+
+interface InfiniteResumeSnapshot {
+  v: 1;
+  phase: "answering" | "feedback" | "paused";
+  index: number;
+  questions: Array<{ question: InfiniteDrillQuestion; wrongKey: string }>;
+  submission: InfiniteDrillSubmission;
+  feedback: { grade: InfiniteGradeResult; skipped: boolean } | null;
+  results: ItemResult[];
+  activeMs: number;
+  questionActiveMs: number;
+  sessionId: string;
+  savedAt: number;
+}
+
+function buildInfiniteResumeKey(config: InfiniteDrillConfig): string {
+  return `kg:suansuan:infinite:v1:${config.mode}:${config.kind}:${config.count}:${config.practiceMode}:${config.seed ?? ""}`;
+}
+
+function readInfiniteResume(key: string): InfiniteResumeSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<InfiniteResumeSnapshot>;
+    if (
+      parsed.v !== 1 ||
+      (parsed.phase !== "answering" &&
+        parsed.phase !== "feedback" &&
+        parsed.phase !== "paused") ||
+      !Array.isArray(parsed.questions) ||
+      parsed.questions.length === 0 ||
+      typeof parsed.index !== "number"
+    ) {
+      return null;
+    }
+    return parsed as InfiniteResumeSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+function clearInfiniteResume(key: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(key);
+  } catch {
+    // 忽略
+  }
+}
+
+function appendInfiniteChar(
+  current: string,
+  char: string,
+  allowDecimal: boolean,
+  allowSlash: boolean,
+): string {
+  if (char === ".") {
+    if (!allowDecimal || current.includes(".")) return current;
+    return current.length === 0 || current === "-" ? `${current}0.` : `${current}.`;
+  }
+  if (char === "/") {
+    if (!allowSlash || current.includes("/")) return current;
+    return `${current}/`;
+  }
+  return `${current}${char}`;
+}
+
+function toggleInfiniteSign(raw: string): string {
+  const trimmed = raw.trimStart();
+  return trimmed.startsWith("-") ? trimmed.slice(1) : `-${trimmed}`;
+}
 
 interface ItemResult {
   question: InfiniteDrillQuestion;
@@ -133,9 +221,14 @@ export function SuansuanInfiniteDrill({
   const [scratchOpen, setScratchOpen] = useState(false);
   const [scratchStrokes, setScratchStrokes] = useState<ScratchStroke[]>([]);
   const [activeMsSnapshot, setActiveMsSnapshot] = useState(0);
+  const [numpadOpen, setNumpadOpen] = useState(false);
+  const [activePairField, setActivePairField] = useState<"a" | "x">("a");
+  const [resumedNotice, setResumedNotice] = useState(false);
   const [runSyncState, setRunSyncState] = useState<
     "idle" | "syncing" | "synced" | "error"
   >("idle");
+  const resumeKey = buildInfiniteResumeKey(config);
+  const resumeHydratedRef = useRef(false);
 
   const resultsRef = useRef<ItemResult[]>([]);
   const sessionIdRef = useRef("");
@@ -251,8 +344,10 @@ export function SuansuanInfiniteDrill({
 
     storage.recordSession(sessionRecord);
     void syncRunToServer(sessionRecord);
+    clearInfiniteResume(resumeKey);
+    setResumedNotice(false);
     setPhase("finished");
-  }, [config.kind, config.mode, config.practiceMode, questions.length, storage, syncRunToServer]);
+  }, [config.kind, config.mode, config.practiceMode, questions.length, resumeKey, storage, syncRunToServer]);
 
   const advance = useCallback(() => {
     if (index + 1 >= questions.length) {
@@ -265,6 +360,7 @@ export function SuansuanInfiniteDrill({
     setFeedback(null);
     setInputError(null);
     setScratchStrokes([]);
+    setActivePairField("a");
     setPhase("answering");
   }, [finish, index, questions]);
 
@@ -307,6 +403,8 @@ export function SuansuanInfiniteDrill({
       setInputError(null);
       setScratchStrokes([]);
       setScratchOpen(false);
+      setActivePairField("a");
+      setResumedNotice(false);
       setRunSyncState("idle");
       setPhase("answering");
       if (config.mode !== "review") storage.saveLastConfig(config);
@@ -420,15 +518,90 @@ export function SuansuanInfiniteDrill({
     };
   }, [phase]);
 
+  // 粗指针触屏设备默认展开内置数字小键盘
   useEffect(() => {
-    if (phase !== "answering" || !question || scratchOpen) return;
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      const id = window.setTimeout(() => setNumpadOpen(true), 0);
+      return () => window.clearTimeout(id);
+    }
+  }, []);
+
+  // 刷新断点续做：恢复进行中的无限练题目列表、进度与已答结果
+  useEffect(() => {
+    if (!storage.ready || resumeHydratedRef.current) return;
+    resumeHydratedRef.current = true;
+    const saved = readInfiniteResume(resumeKey);
+    if (!saved || saved.questions.length === 0) return;
+    const clampedIndex = Math.max(
+      0,
+      Math.min(saved.questions.length - 1, saved.index),
+    );
+    const entry = saved.questions[clampedIndex];
+    if (!entry) return;
+
+    const timer = window.setTimeout(() => {
+      sessionIdRef.current =
+        saved.sessionId || `ss-inf-${Date.now().toString(36)}`;
+      resultsRef.current = saved.results ?? [];
+      totalActiveRef.current = Math.max(0, saved.activeMs || 0);
+      questionActiveRef.current = Math.max(0, saved.questionActiveMs || 0);
+      finishedRef.current = false;
+      resumeAtRef.current = performance.now();
+      runningRef.current = saved.phase === "answering";
+
+      setQuestions(saved.questions);
+      setResults(saved.results ?? []);
+      setIndex(clampedIndex);
+      setSubmission(
+        saved.submission ?? createInitialSubmission(entry.question),
+      );
+      setFeedback(saved.feedback ?? null);
+      setActiveMsSnapshot(totalActiveRef.current);
+      setPhase(saved.phase);
+      setResumedNotice(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [resumeKey, storage.ready]);
+
+  // 持久化无限练进行中状态至 sessionStorage，完成/退出时清理
+  useEffect(() => {
+    if (!resumeHydratedRef.current) return;
+    if (phase === "gate" || phase === "finished" || questions.length === 0) {
+      clearInfiniteResume(resumeKey);
+      return;
+    }
+    try {
+      const snapshot: InfiniteResumeSnapshot = {
+        v: 1,
+        phase,
+        index,
+        questions,
+        submission,
+        feedback,
+        results: resultsRef.current,
+        activeMs: Math.round(totalActiveRef.current),
+        questionActiveMs: Math.round(questionActiveRef.current),
+        sessionId: sessionIdRef.current,
+        savedAt: Date.now(),
+      };
+      window.sessionStorage.setItem(resumeKey, JSON.stringify(snapshot));
+    } catch {
+      // 忽略
+    }
+  }, [feedback, index, phase, questions, results, resumeKey, submission]);
+
+  useEffect(() => {
+    if (phase !== "answering" || !question || scratchOpen || numpadOpen) return;
     // route_pair 不自动抢焦点到输入框，先让用户点选或按 1/2/3 选招
     if (question.answerMode === "route_pair") return;
     const target =
       question.answerMode === "pair" ? aRef.current : numberRef.current;
     const frame = requestAnimationFrame(() => target?.focus());
     return () => cancelAnimationFrame(frame);
-  }, [phase, index, question, scratchOpen]);
+  }, [phase, index, question, scratchOpen, numpadOpen]);
 
   useEffect(() => {
     const onVisibility = (): void => {
@@ -438,6 +611,29 @@ export function SuansuanInfiniteDrill({
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [pause, phase]);
+
+  useDrillShortcuts({
+    enabled:
+      !exitConfirm &&
+      (phase === "answering" || phase === "feedback" || phase === "paused"),
+    onNext: phase === "feedback" ? nextFromFeedback : undefined,
+    onEnter:
+      phase === "feedback"
+        ? nextFromFeedback
+        : phase === "answering"
+          ? submit
+          : undefined,
+    onToggleScratchpad:
+      phase === "answering" || phase === "feedback"
+        ? () => setScratchOpen((v) => !v)
+        : undefined,
+    onTogglePause:
+      phase === "answering"
+        ? () => pause("manual")
+        : phase === "paused"
+          ? resume
+          : undefined,
+  });
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -466,12 +662,6 @@ export function SuansuanInfiniteDrill({
           target.tagName === "TEXTAREA" ||
           target.isContentEditable);
 
-      if (phase === "feedback" && event.key === "Enter" && !inField) {
-        event.preventDefault();
-        nextFromFeedback();
-        return;
-      }
-
       if (
         phase === "answering" &&
         question?.answerMode === "route_pair" &&
@@ -490,13 +680,170 @@ export function SuansuanInfiniteDrill({
               prev.kind === "route_pair" || prev.kind === "pair" ? prev.x : "",
           }));
           setInputError(null);
-          requestAnimationFrame(() => aRef.current?.focus());
+          if (!numpadOpen) {
+            requestAnimationFrame(() => aRef.current?.focus());
+          }
         }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [exitConfirm, nextFromFeedback, pause, phase, question?.answerMode]);
+  }, [exitConfirm, numpadOpen, pause, phase, question?.answerMode]);
+
+  const isPairMode =
+    question?.answerMode === "pair" || question?.answerMode === "route_pair";
+  const isFractionMode = question?.answerMode === "fraction";
+  const numpadAllowDecimal =
+    question?.answerMode === "number" ||
+    (isPairMode && activePairField === "x");
+  const numpadAllowSign =
+    question?.answerMode === "number" ||
+    (isPairMode && activePairField === "x");
+
+  const handleNumpadDigit = useCallback(
+    (char: string) => {
+      if (!question) return;
+      setInputError(null);
+      setSubmission((prev) => {
+        if (question.answerMode === "fraction") {
+          const cur = prev.kind === "fraction" ? prev.value : "";
+          return {
+            kind: "fraction",
+            value: appendInfiniteChar(cur, char, false, true),
+          };
+        }
+        if (question.answerMode === "pair" || question.answerMode === "route_pair") {
+          const curA =
+            prev.kind === "pair" || prev.kind === "route_pair" ? prev.a : "";
+          const curX =
+            prev.kind === "pair" || prev.kind === "route_pair" ? prev.x : "";
+          const nextA =
+            activePairField === "a"
+              ? appendInfiniteChar(curA, char, false, false)
+              : curA;
+          const nextX =
+            activePairField === "x"
+              ? appendInfiniteChar(curX, char, true, false)
+              : curX;
+          if (question.answerMode === "route_pair") {
+            return {
+              kind: "route_pair",
+              method: prev.kind === "route_pair" ? prev.method : null,
+              a: nextA,
+              x: nextX,
+            };
+          }
+          return { kind: "pair", a: nextA, x: nextX };
+        }
+        const cur = prev.kind === "number" ? prev.value : "";
+        return {
+          kind: "number",
+          value: appendInfiniteChar(cur, char, true, false),
+        };
+      });
+    },
+    [activePairField, question],
+  );
+
+  const handleNumpadBackspace = useCallback(() => {
+    if (!question) return;
+    setInputError(null);
+    setSubmission((prev) => {
+      if (question.answerMode === "fraction") {
+        const cur = prev.kind === "fraction" ? prev.value : "";
+        return { kind: "fraction", value: cur.slice(0, -1) };
+      }
+      if (question.answerMode === "pair" || question.answerMode === "route_pair") {
+        const curA =
+          prev.kind === "pair" || prev.kind === "route_pair" ? prev.a : "";
+        const curX =
+          prev.kind === "pair" || prev.kind === "route_pair" ? prev.x : "";
+        const nextA = activePairField === "a" ? curA.slice(0, -1) : curA;
+        const nextX = activePairField === "x" ? curX.slice(0, -1) : curX;
+        if (question.answerMode === "route_pair") {
+          return {
+            kind: "route_pair",
+            method: prev.kind === "route_pair" ? prev.method : null,
+            a: nextA,
+            x: nextX,
+          };
+        }
+        return { kind: "pair", a: nextA, x: nextX };
+      }
+      const cur = prev.kind === "number" ? prev.value : "";
+      return { kind: "number", value: cur.slice(0, -1) };
+    });
+  }, [activePairField, question]);
+
+  const handleNumpadClear = useCallback(() => {
+    if (!question) return;
+    setInputError(null);
+    setSubmission((prev) => {
+      if (question.answerMode === "fraction") {
+        return { kind: "fraction", value: "" };
+      }
+      if (question.answerMode === "pair" || question.answerMode === "route_pair") {
+        const curA =
+          prev.kind === "pair" || prev.kind === "route_pair" ? prev.a : "";
+        const curX =
+          prev.kind === "pair" || prev.kind === "route_pair" ? prev.x : "";
+        const nextA = activePairField === "a" ? "" : curA;
+        const nextX = activePairField === "x" ? "" : curX;
+        if (question.answerMode === "route_pair") {
+          return {
+            kind: "route_pair",
+            method: prev.kind === "route_pair" ? prev.method : null,
+            a: nextA,
+            x: nextX,
+          };
+        }
+        return { kind: "pair", a: nextA, x: nextX };
+      }
+      return { kind: "number", value: "" };
+    });
+  }, [activePairField, question]);
+
+  const handleNumpadToggleSign = useCallback(() => {
+    if (!question) return;
+    setInputError(null);
+    setSubmission((prev) => {
+      if (question.answerMode === "pair" || question.answerMode === "route_pair") {
+        if (activePairField === "a") return prev;
+        const curA =
+          prev.kind === "pair" || prev.kind === "route_pair" ? prev.a : "";
+        const curX =
+          prev.kind === "pair" || prev.kind === "route_pair" ? prev.x : "";
+        if (question.answerMode === "route_pair") {
+          return {
+            kind: "route_pair",
+            method: prev.kind === "route_pair" ? prev.method : null,
+            a: curA,
+            x: toggleInfiniteSign(curX),
+          };
+        }
+        return { kind: "pair", a: curA, x: toggleInfiniteSign(curX) };
+      }
+      if (question.answerMode === "number") {
+        const cur = prev.kind === "number" ? prev.value : "";
+        return { kind: "number", value: toggleInfiniteSign(cur) };
+      }
+      return prev;
+    });
+  }, [activePairField, question]);
+
+  const handleNumpadSubmit = useCallback(() => {
+    if (
+      isPairMode &&
+      activePairField === "a" &&
+      (submission.kind === "pair" || submission.kind === "route_pair") &&
+      submission.a.trim().length > 0 &&
+      submission.x.trim().length === 0
+    ) {
+      setActivePairField("x");
+      return;
+    }
+    submit();
+  }, [activePairField, isPairMode, submission, submit]);
 
   const onExit = () => {
     if (phase === "answering") {
@@ -602,6 +949,7 @@ export function SuansuanInfiniteDrill({
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
+          <HotkeyHelpButton items={INFINITE_DRILL_HOTKEYS} compact />
           <ThemeToggle />
         </div>
       </header>
@@ -703,8 +1051,15 @@ export function SuansuanInfiniteDrill({
               <p className="text-xs font-medium text-accent">
                 {question?.title ?? "—"}
               </p>
-              <p className="mt-0.5 text-sm font-medium num text-ink">
-                第 {index + 1} 题，共 {total} 题
+              <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm font-medium num text-ink">
+                <span>
+                  第 {index + 1} 题，共 {total} 题
+                </span>
+                {resumedNotice ? (
+                  <span className="rounded-full border border-mark/40 bg-mark-soft px-2 py-0.5 text-2xs font-medium text-mark">
+                    已续接上次进度
+                  </span>
+                ) : null}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -751,7 +1106,13 @@ export function SuansuanInfiniteDrill({
             />
           </div>
 
-          <div className="mt-4">
+          <div
+            className="mt-4"
+            onFocusCapture={(event) => {
+              if (event.target === aRef.current) setActivePairField("a");
+              else if (event.target === xRef.current) setActivePairField("x");
+            }}
+          >
             {question ? (
               <InfiniteQuestionCard
                 key={`${question.id}-${index}`}
@@ -787,24 +1148,68 @@ export function SuansuanInfiniteDrill({
           ) : null}
 
           {phase === "answering" ? (
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={submit}
-                disabled={!question}
-                className="inline-flex min-h-11 items-center rounded-card bg-accent px-5 text-sm font-semibold text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
-              >
-                提交
-              </button>
-              <ScratchToggle
-                open={scratchOpen}
-                onToggle={() => setScratchOpen((v) => !v)}
-              />
-              <p className="text-xs text-subtle">
-                Enter 提交
-                {question?.answerMode === "pair" ? "；A 输入后 Enter 跳到 X" : ""}
-                {question?.answerMode === "route_pair" ? "；按 1/2/3 快速选招" : ""}
-              </p>
+            <div className="mt-4 space-y-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={submit}
+                  disabled={!question}
+                  className="inline-flex min-h-11 items-center rounded-card bg-accent px-5 text-sm font-semibold text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+                >
+                  提交
+                </button>
+                <ScratchToggle
+                  open={scratchOpen}
+                  onToggle={() => setScratchOpen((v) => !v)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setNumpadOpen((v) => !v)}
+                  aria-expanded={numpadOpen}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-card border border-line bg-surface px-3.5 text-sm text-muted hover:text-ink"
+                >
+                  <Keyboard className="size-4" aria-hidden />
+                  {numpadOpen ? "收起小键盘" : "小键盘"}
+                </button>
+                <p className="text-xs text-subtle">
+                  Enter 提交 · P 草稿 · ? 快捷键
+                  {question?.answerMode === "pair" ? "；A 填完 Enter 跳 X" : ""}
+                  {question?.answerMode === "route_pair" ? "；按 1/2/3 快速选招" : ""}
+                </p>
+              </div>
+              {question && numpadOpen ? (
+                <TouchNumpad
+                  allowDecimal={numpadAllowDecimal}
+                  allowSlash={isFractionMode}
+                  allowSign={numpadAllowSign}
+                  fieldTabs={
+                    isPairMode
+                      ? {
+                          activeField: activePairField,
+                          onSelectField: setActivePairField,
+                          aLabel: "前期 A",
+                          xLabel: "变化量 X",
+                        }
+                      : undefined
+                  }
+                  submitLabel={
+                    isPairMode &&
+                    activePairField === "a" &&
+                    (submission.kind === "pair" ||
+                      submission.kind === "route_pair") &&
+                    submission.a.trim().length > 0 &&
+                    submission.x.trim().length === 0
+                      ? "下一栏 X"
+                      : "确认提交"
+                  }
+                  onDigit={handleNumpadDigit}
+                  onBackspace={handleNumpadBackspace}
+                  onClear={handleNumpadClear}
+                  onToggleSign={handleNumpadToggleSign}
+                  onSubmit={handleNumpadSubmit}
+                  onClose={() => setNumpadOpen(false)}
+                />
+              ) : null}
             </div>
           ) : null}
 
@@ -931,7 +1336,10 @@ export function SuansuanInfiniteDrill({
                   <>
                     <button
                       type="button"
-                      onClick={() => router.push("/suansuan")}
+                      onClick={() => {
+                        clearInfiniteResume(resumeKey);
+                        router.push("/suansuan");
+                      }}
                       className="inline-flex min-h-11 items-center rounded-card border border-negative/40 bg-negative-soft px-4 text-sm font-medium text-negative"
                     >
                       确认退出

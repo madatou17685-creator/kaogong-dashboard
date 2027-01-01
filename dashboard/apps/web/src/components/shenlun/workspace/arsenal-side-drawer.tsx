@@ -176,7 +176,7 @@ export function ArsenalSideDrawer({
           <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-1.5 text-2xs text-subtle">
               {smartMeta && smartMeta.rank <= 8 ? (
-                <span className="rounded bg-riso-butter px-1.5 py-0.5 font-mono text-[10px] font-bold text-riso-ink num">
+                <span className="rounded bg-riso-butter px-1.5 py-0.5 font-mono text-2xs font-bold text-riso-ink num">
                   Top {smartMeta.rank}
                 </span>
               ) : null}

@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { io } from "next/cache";
-import { cn } from "@/lib/cn";
+import { TopbarMetaClient } from "@/components/topbar-meta-client";
 import { withReader } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
 import { resolveFreshness } from "@/lib/freshness";
 import { readTopbarMeta, type TopbarMeta as TopbarMetaData } from "@/lib/queries/meta";
+import { hasFenbiDbFile } from "@/lib/queries/user-exam-prefs";
 import type { SyncRunSummary } from "@/lib/sync-types";
 
 /** 「上次 incremental ok · 10-20 05:14 · 12 请求 / 0 失败」 */
@@ -29,33 +29,26 @@ export function TopbarMetaSkeleton() {
   );
 }
 
-function TopbarMetaError() {
-  return (
-    <span
-      className="inline-flex h-8 min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-strong bg-riso-coral/35 px-3 text-2xs leading-none text-ink"
-      title="数据库不可用"
-    >
-      <span
-        className="size-2.5 shrink-0 rounded-full border border-line-strong bg-riso-coral"
-        aria-hidden
-      />
-      <span className="truncate font-semibold">数据库不可用</span>
-    </span>
-  );
-}
-
 export async function TopbarMeta() {
   await io();
 
   let meta: TopbarMetaData | null = null;
-  try {
-    meta = withReader(readTopbarMeta);
-  } catch {
-    meta = null;
+  if (hasFenbiDbFile()) {
+    try {
+      meta = withReader(readTopbarMeta);
+    } catch {
+      meta = null;
+    }
   }
 
   if (meta === null) {
-    return <TopbarMetaError />;
+    return (
+      <TopbarMetaClient
+        mode="local"
+        title="当前为本机模式：行测教程、申论工坊、独立题库与速算均可直接使用；点击前往设置绑定粉笔（可选）"
+        ariaLabel="本机模式，点击前往设置绑定粉笔"
+      />
+    );
   }
 
   const now = meta.readAt;
@@ -74,61 +67,25 @@ export async function TopbarMeta() {
   if (isAuthError) {
     const stampText = meta.dataAsOf === null ? "—" : formatDateTime(meta.dataAsOf);
     return (
-      <Link
-        href="/settings#cookie-guide"
-        prefetch={false}
-        data-topbar-auth-error="true"
-        className="tap-expand inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-strong bg-riso-coral/25 px-3 text-2xs leading-none text-ink transition-colors hover:bg-riso-coral/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      <TopbarMetaClient
+        mode="auth_error"
+        stamp={stampText}
         title={`粉笔 Cookie 已失效，同步暂停（数据截至 ${stampText}）；${runNote}${errorNote}；点击前往设置页查看更新指引`}
-        aria-label={`粉笔 Cookie 失效，点击前往设置页更新；数据截至 ${stampText}；${runNote}`}
-      >
-        <span
-          className="size-2.5 shrink-0 rounded-full border border-line-strong bg-riso-coral"
-          aria-hidden
-        />
-        <span className="truncate">
-          <span className="font-bold text-negative">Cookie 失效</span>
-          <span className="ml-1.5 hidden text-ink sm:inline">
-            · 点此更新
-          </span>
-        </span>
-      </Link>
+        ariaLabel={`粉笔 Cookie 失效，点击前往设置页更新；数据截至 ${stampText}；${runNote}`}
+      />
     );
   }
 
   if (meta.dataAsOf === null) {
-    const pillTone =
-      tone.level === "stale"
-        ? "bg-riso-coral/14 text-ink"
-        : "bg-riso-butter/22 text-ink";
-
     return (
-      <span
-        className={cn(
-          "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-sheet px-3 text-2xs leading-none",
-          pillTone,
-        )}
+      <TopbarMetaClient
+        mode="no_data"
+        toneLevel={tone.level}
+        statusText={tone.statusText}
+        statusToneClass={tone.toneClass ?? undefined}
         title={`数据截至 —，${tone.statusLong}；${runNote}${errorNote}`}
-        aria-label={`数据截至 —，${tone.statusLong}；${runNote}`}
-      >
-        <span
-          className={cn(
-            "size-2.5 shrink-0 rounded-full border border-line-strong",
-            tone.level === "stale" ? "bg-riso-coral" : "bg-riso-butter",
-          )}
-          title={tone.statusLong}
-          aria-hidden
-        />
-        <span className="truncate text-muted">
-          <span className="hidden sm:inline">数据截至 </span>
-          <span className="font-mono font-medium num text-ink">—</span>
-          {tone.statusText ? (
-            <span className={cn("ml-1.5 font-semibold", tone.toneClass)}>
-              · {tone.statusText}
-            </span>
-          ) : null}
-        </span>
-      </span>
+        ariaLabel={`数据截至 —，${tone.statusLong}；${runNote}`}
+      />
     );
   }
 
@@ -146,55 +103,16 @@ export async function TopbarMeta() {
       ? "；错题本：尚未同步"
       : `；错题本：${formatDateTime(meta.wrongSyncAt)}`;
 
-  const isWarningState =
-    tone.level === "warning" ||
-    tone.level === "unknown" ||
-    (tone.level === "fresh" && snapshotStale);
-
-  const pillClass =
-    tone.level === "stale"
-      ? "bg-riso-coral/14 text-ink"
-      : isWarningState
-        ? "bg-riso-butter/22 text-ink"
-        : "bg-surface text-muted";
-
-  const dotFillClass =
-    tone.level === "stale"
-      ? "bg-riso-coral"
-      : isWarningState
-        ? "bg-riso-butter"
-        : "bg-riso-mint";
-
   return (
-    <span
-      className={cn(
-        "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border-[1.5px] border-line-sheet px-3 text-2xs leading-none",
-        pillClass,
-      )}
+    <TopbarMetaClient
+      mode="active"
+      stamp={stamp}
+      toneLevel={tone.level}
+      statusText={tone.statusText}
+      statusToneClass={tone.toneClass ?? undefined}
+      snapshotStale={snapshotStale}
       title={`${label}，${tone.statusLong}；${runNote}${snapshotNote}${wrongNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
-      aria-label={`${label}，${tone.statusLong}；${runNote}`}
-    >
-      <span
-        className={cn(
-          "size-2.5 shrink-0 rounded-full border border-line-strong",
-          dotFillClass,
-        )}
-        title={tone.statusLong}
-        aria-hidden
-      />
-      <span className="truncate text-muted">
-        <span className="hidden sm:inline">数据截至 </span>
-        <span className="font-mono font-medium num text-ink">{stamp}</span>
-        {tone.statusText ? (
-          <span className={cn("ml-1.5 font-semibold", tone.toneClass)}>
-            · {tone.statusText}
-          </span>
-        ) : snapshotStale ? (
-          <span className="ml-1.5 font-semibold text-warning">
-            · 快照待更新
-          </span>
-        ) : null}
-      </span>
-    </span>
+      ariaLabel={`${label}，${tone.statusLong}；${runNote}`}
+    />
   );
 }

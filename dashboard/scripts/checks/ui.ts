@@ -1,5 +1,5 @@
 /**
- * UI — 前端不变量（M38.4 / M40.5，8 条）
+ * UI — 前端不变量（M38.4 / M40.5 / B5，9 条）
  *
  * 全部是行为/不变量断言：读文件计数、读构建产物、导入纯常量/纯函数，
  * 不写 `source.includes("某句注释")` 这类字符串检查。
@@ -265,6 +265,81 @@ export const uiGroup: CheckGroup = {
           : fail(
               problems.join("；"),
               "grep -nE 'text-wrap|^body\\s*\\{' apps/web/src/app/globals.css",
+            );
+      },
+    },
+    {
+      id: "UI-09",
+      name: "backdrop-blur 仅限模态 .overlay-scrim / 粘性顶栏实底 / 图推零 invert",
+      run: async () => {
+        const problems: string[] = [];
+
+        // 1. 源码中禁止直接使用 backdrop-blur-* 工具类（含顶栏与正文；模态遮罩统一走语义类 .overlay-scrim）
+        const blurOffenders: string[] = [];
+        for (const file of walk(WEB_SRC)) {
+          const stripped = readFileSync(file, "utf8")
+            .replace(/\/\*[\s\S]*?\*\//gu, "")
+            .replace(/(^|[^:])\/\/.*$/gmu, "$1");
+          if (/\bbackdrop-blur(?:-[a-z0-9[\]]+)?\b/u.test(stripped)) {
+            blurOffenders.push(path.relative(PROJECT_ROOT, file));
+          }
+        }
+        if (blurOffenders.length > 0) {
+          problems.push(`非语义 backdrop-blur 命中：${blurOffenders.join(", ")}`);
+        }
+
+        // 2. globals.css 中 backdrop-filter 仅允许出现在 .overlay-scrim 块内，且禁止 invert(
+        const rawCss = readFileSync(
+          path.join(WEB_SRC, "app/globals.css"),
+          "utf8",
+        );
+        const css = rawCss.replace(/\/\*[\s\S]*?\*\//gu, "");
+        const hasOverlayScrim = /\.overlay-scrim\s*\{[^}]*backdrop-filter\s*:/u.test(
+          css,
+        );
+        const cssWithoutScrim = css.replace(/\.overlay-scrim\s*\{[^}]*\}/gu, "");
+        if (!hasOverlayScrim) {
+          problems.push("globals.css 缺少 .overlay-scrim 模态遮罩语义类");
+        }
+        if (/backdrop-filter\s*:/u.test(cssWithoutScrim)) {
+          problems.push("globals.css 在 .overlay-scrim 之外存在 backdrop-filter");
+        }
+
+        // 3. app-shell.tsx 粘性顶栏必须保持实底 bg-canvas（禁半透明 bg-canvas/xx）
+        const appShell = readFileSync(
+          path.join(WEB_SRC, "components/app-shell.tsx"),
+          "utf8",
+        );
+        const headerMatch = /<header\b[\s\S]*?>/u.exec(appShell);
+        if (!headerMatch) {
+          problems.push("app-shell.tsx 未找到 <header>");
+        } else if (
+          /\bbg-canvas\//u.test(headerMatch[0]) ||
+          !headerMatch[0].includes("bg-canvas")
+        ) {
+          problems.push("app-shell.tsx 粘性顶栏未使用实底 bg-canvas");
+        }
+
+        // 4. 暗色图片融底安全底线：globals.css / figure.tsx / zoomable-image.tsx 严禁 CSS invert
+        const mediaFiles = [
+          "app/globals.css",
+          "components/tutorial/figure.tsx",
+          "components/tutorial/zoomable-image.tsx",
+        ];
+        for (const relFile of mediaFiles) {
+          const text = readFileSync(path.join(WEB_SRC, relFile), "utf8")
+            .replace(/\/\*[\s\S]*?\*\//gu, "")
+            .replace(/(^|[^:])\/\/.*$/gmu, "$1");
+          if (/\binvert\s*\(|\b(?:dark:)?invert\b/u.test(text)) {
+            problems.push(`${relFile} 命中禁止的 CSS invert`);
+          }
+        }
+
+        return problems.length === 0
+          ? ok("仅 .overlay-scrim 含轻度模糊；粘性顶栏实底 bg-canvas；媒体融底 0 invert")
+          : fail(
+              problems.join("；"),
+              "npm run verify -- --only=UI-09",
             );
       },
     },

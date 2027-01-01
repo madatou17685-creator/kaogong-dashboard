@@ -14,8 +14,18 @@ import {
   type PracticeLedgerSnapshot,
   type PracticeQuestionLedgerItem,
 } from "@kg/db";
+import {
+  extractRevealedQuestion,
+  listActiveQbankDefinitions,
+  loadQbankSet,
+  padSetNo,
+  qbankCourseKey,
+  stripQuestionSpoilers,
+  type QbankMaterial,
+  type QbankQuestion,
+} from "@kg/qbank";
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
-import type { CourseManifestIR } from "@kg/tutorial/ir-types";
+import type { CourseManifestIR, PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { withReader } from "@/lib/db";
 import {
   filterExamRelevantKeypoints,
@@ -29,10 +39,12 @@ import {
   type PracticeQueueItem,
   type QuestionProgressMeta,
 } from "@/lib/practice-engine";
+import { qbankQuestionToIR } from "@/lib/qbank-adapter";
 import {
   COURSE_DIAGNOSTIC_MAP,
   type WeakRecommendation,
 } from "@/lib/queries/tutorial-workbench-core";
+import { readEffectiveExamPrefs } from "@/lib/queries/user-exam-prefs";
 import {
   getAllXingceCourseManifestsIR,
   getCourseManifestIR,
@@ -81,26 +93,13 @@ function readActivePresetInfo(): {
   shortLabel: string;
   nonExamCourseKeys: readonly string[];
 } {
-  const fallback = resolveExamPresetByName(null);
-  try {
-    return withReader((db) => {
-      const bp = loadActiveBlueprint(db);
-      const preset = resolveExamPresetByName(bp.name);
-      return {
-        id: preset.id,
-        name: preset.name,
-        shortLabel: preset.shortLabel,
-        nonExamCourseKeys: getNonExamCourseKeys(preset.id),
-      };
-    });
-  } catch {
-    return {
-      id: fallback.id,
-      name: fallback.name,
-      shortLabel: fallback.shortLabel,
-      nonExamCourseKeys: getNonExamCourseKeys(fallback.id),
-    };
-  }
+  const effective = readEffectiveExamPrefs();
+  return {
+    id: effective.preset.id,
+    name: effective.preset.name,
+    shortLabel: effective.preset.shortLabel,
+    nonExamCourseKeys: getNonExamCourseKeys(effective.preset.id),
+  };
 }
 
 function readFenbiWeakTargets(): {
@@ -111,10 +110,24 @@ function readFenbiWeakTargets(): {
   activePresetShortLabel: string;
   nonExamCourseKeys: readonly string[];
 } {
+  const effective = readEffectiveExamPrefs();
+  if (!effective.hasFenbiDb) {
+    return {
+      hasFenbiDb: false,
+      weakTargets: [],
+      activePresetId: effective.preset.id,
+      activePresetName: effective.preset.name,
+      activePresetShortLabel: effective.preset.shortLabel,
+      nonExamCourseKeys: getNonExamCourseKeys(effective.preset.id),
+    };
+  }
   try {
     return withReader((db) => {
       const bp = loadActiveBlueprint(db);
-      const preset = resolveExamPresetByName(bp.name);
+      const preset =
+        effective.source === "learning"
+          ? effective.preset
+          : resolveExamPresetByName(bp.name);
       const activePresetId = preset.id;
       const nonExamCourseKeys = getNonExamCourseKeys(activePresetId);
       const excluded = new Set(nonExamCourseKeys);
@@ -158,27 +171,30 @@ function readFenbiWeakTargets(): {
       };
     });
   } catch {
-    const fallback = resolveExamPresetByName(null);
     return {
       hasFenbiDb: false,
       weakTargets: [],
-      activePresetId: fallback.id,
-      activePresetName: fallback.name,
-      activePresetShortLabel: fallback.shortLabel,
-      nonExamCourseKeys: getNonExamCourseKeys(fallback.id),
+      activePresetId: effective.preset.id,
+      activePresetName: effective.preset.name,
+      activePresetShortLabel: effective.preset.shortLabel,
+      nonExamCourseKeys: getNonExamCourseKeys(effective.preset.id),
     };
   }
 }
 
 /**
  * 加载 `/tutorials/practice` 首屏轻量汇总数据（绝不透传全站 1,425 道题目正文）。
+ * B2 统一复习合流：totalDue / totalScheduled / totalWrongPool 纳入已交卷的 qbank:*（自动排除 in_progress 模考）。
  */
 export function loadPracticeHomeData(): PracticeHomeData {
   const manifests = getAllXingceCourseManifestsIR();
   const { summaries, ledger } = withLearningReader(
     (db) => ({
       summaries: getAllCourseSummaries(db, { excludeCoursePrefixes: ["qbank:"] }),
-      ledger: getPracticeLedgerSnapshot(db, { excludeCoursePrefixes: ["qbank:"] }),
+      ledger: getPracticeLedgerSnapshot(db, {
+        excludeCourseKeys: ["shenlun-method", "shenlun-fangfa"],
+        excludeActiveQbankMocks: true,
+      }),
     }),
     { summaries: {}, ledger: EMPTY_LEDGER },
   );
@@ -303,8 +319,152 @@ function toProgressMeta(item: PracticeQuestionLedgerItem): QuestionProgressMeta 
   };
 }
 
+function parseQbankSetNoFromLedger(item: PracticeQuestionLedgerItem): number | null {
+  if (item.lessonId) {
+    const m = /^set-(\d+)$/.exec(item.lessonId);
+    if (m) {
+      const n = Number(m[1]);
+      if (Number.isInteger(n) && n > 0) return n;
+    }
+  }
+  const m2 = /-s(\d+)-q\d+$/i.exec(item.questionId);
+  if (m2) {
+    const n = Number(m2[1]);
+    if (Number.isInteger(n) && n > 0) return n;
+  }
+  return null;
+}
+
+function buildQbankPracticeQuestionIR(
+  bankTitle: string,
+  q: QbankQuestion,
+  mat: QbankMaterial,
+): PracticeQuestionIR {
+  const pubQ = stripQuestionSpoilers(q);
+  const revealed = extractRevealedQuestion(q, mat);
+  const paragraphs: string[] = [];
+  let materialTable = undefined as PracticeQuestionIR["stemTable"];
+  for (const blk of mat.blocks) {
+    if (blk.type === "paragraph") paragraphs.push(blk.text);
+    else if (blk.type === "note") paragraphs.push(blk.text);
+    else if (blk.type === "table" && !materialTable) materialTable = blk.table;
+  }
+  const hasMaterialText = paragraphs.length > 0 || Boolean(materialTable);
+  const base = qbankQuestionToIR(pubQ, revealed, {
+    materialGroup: hasMaterialText
+      ? {
+          id: mat.id,
+          title: `${bankTitle} · 第 ${padSetNo(q.setNo)} 套 · ${mat.title}`,
+          stem: paragraphs.join("\n\n"),
+          ...(materialTable ? { stemTable: materialTable } : {}),
+          questionIndex: q.questionNo,
+          totalInGroup: mat.questions.length,
+          targetSeconds: mat.questions.length * 75,
+        }
+      : undefined,
+  });
+
+  const analysisParagraphs: string[] = [...revealed.analysis];
+  for (const note of revealed.peanutNotes) {
+    analysisParagraphs.push(
+      `【${note.title}】${note.body}${note.diagramText ? `\n${note.diagramText}` : ""}`,
+    );
+  }
+  if (revealed.materialHints.length > 0) {
+    analysisParagraphs.push(`材料定位：${revealed.materialHints.join("；")}`);
+  }
+
+  return {
+    ...base,
+    sourceLabel: `题库 · ${bankTitle} · 第 ${padSetNo(q.setNo)} 套 第 ${q.questionNo} 题`,
+    methodHintTitle: revealed.questionType || revealed.category || null,
+    analysis: analysisParagraphs.map((text) => [{ text }]),
+  };
+}
+
+function loadQbankMergeCandidates(
+  ledgerQuestions: readonly PracticeQuestionLedgerItem[],
+  progressMap: ReadonlyMap<string, QuestionProgressMeta>,
+  filter: PracticeQueueFilter,
+  excludedCourses: ReadonlySet<string>,
+): PracticeCandidate[] {
+  const activeDefs = listActiveQbankDefinitions();
+  if (activeDefs.length === 0) return [];
+  const defByCourseKey = new Map(
+    activeDefs.map((d) => [qbankCourseKey(d.bankKey), d]),
+  );
+
+  // 按 (bankKey, setNo) 分组只加载实际有待复习/错题的套卷 JSON
+  const neededByBankSet = new Map<string, { bankKey: string; setNo: number; qIds: Set<string> }>();
+  for (const q of ledgerQuestions) {
+    if (!q.courseKey.startsWith("qbank:")) continue;
+    const def = defByCourseKey.get(q.courseKey);
+    if (!def) continue;
+
+    // 若限定单科（如 ziliaofenxi / tuxing），仅合流同科题库；all / exam 排除非考区科目
+    if (filter.courseKey === "all" || filter.courseKey === "exam") {
+      if (excludedCourses.has(def.subject)) continue;
+    } else if (
+      filter.courseKey !== q.courseKey &&
+      filter.courseKey !== def.subject
+    ) {
+      continue;
+    }
+
+    const matchMode =
+      filter.mode === "due"
+        ? filter.includeScheduled
+          ? q.dueAt !== null
+          : q.isDue
+        : filter.mode === "error-tag"
+          ? q.errorTags.length > 0 ||
+            q.latestAttemptCorrect === false ||
+            q.firstAttemptCorrect === false
+          : false;
+    if (!matchMode) continue;
+    if (filter.favoritesOnly && !q.favorite) continue;
+
+    const setNo = parseQbankSetNoFromLedger(q);
+    if (!setNo) continue;
+    const mapKey = `${def.bankKey}::${setNo}`;
+    let entry = neededByBankSet.get(mapKey);
+    if (!entry) {
+      entry = { bankKey: def.bankKey, setNo, qIds: new Set<string>() };
+      neededByBankSet.set(mapKey, entry);
+    }
+    entry.qIds.add(q.questionId);
+  }
+
+  const out: PracticeCandidate[] = [];
+  for (const { bankKey, setNo, qIds } of neededByBankSet.values()) {
+    const def = activeDefs.find((d) => d.bankKey === bankKey);
+    if (!def) continue;
+    const setData = loadQbankSet(bankKey, setNo);
+    if (!setData) continue;
+    const cKey = qbankCourseKey(bankKey);
+
+    for (const mat of setData.materials) {
+      for (const q of mat.questions) {
+        if (!qIds.has(q.id)) continue;
+        const progress = progressMap.get(`${cKey}::${q.id}`) ?? null;
+        if (!progress) continue;
+        out.push({
+          question: buildQbankPracticeQuestionIR(def.title, q, mat),
+          lessonTitle: `${def.title} · 第 ${padSetNo(setNo)} 套`,
+          chapterTitle: q.category || def.subjectLabel,
+          maxGapPt: 0,
+          triggerSignals: [],
+          progress,
+        });
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * 按需组卷汇编器：根据过滤条件只加载所需课节 IR 并与只读 learning.db / fenbi.db 合并。
+ * B2 统一复习合流：mode=due / mode=error-tag 自动纳入已交卷的 qbank:* 到期/错题（严格过滤 in_progress 模考）。
  */
 export function buildPracticeQueue(
   filter: PracticeQueueFilter,
@@ -320,23 +480,33 @@ export function buildPracticeQueue(
         ? readActivePresetInfo().nonExamCourseKeys
         : [];
   const excludedSet = new Set(effectiveExcludeCourseKeys);
+  const supportsQbankMerge =
+    (filter.mode === "due" || filter.mode === "error-tag") &&
+    !filter.chapterTitle;
 
   const targetManifests: CourseManifestIR[] =
     filter.courseKey === "all" || filter.courseKey === "exam"
       ? getAllXingceCourseManifestsIR().filter(
           (m) => !excludedSet.has(m.courseKey),
         )
-      : (() => {
-          const single = getCourseManifestIR(filter.courseKey);
-          return single ? [single] : [];
-        })();
+      : filter.courseKey.startsWith("qbank:")
+        ? []
+        : (() => {
+            const single = getCourseManifestIR(filter.courseKey);
+            return single ? [single] : [];
+          })();
 
-  if (targetManifests.length === 0) {
+  if (targetManifests.length === 0 && !supportsQbankMerge) {
     return { items: [], poolTotal: 0, notes: {} };
   }
 
   const ledger = withLearningReader(
-    (db) => getPracticeLedgerSnapshot(db, { excludeCoursePrefixes: ["qbank:"] }),
+    (db) =>
+      getPracticeLedgerSnapshot(db, {
+        excludeCourseKeys: ["shenlun-method", "shenlun-fangfa"],
+        excludeCoursePrefixes: supportsQbankMerge ? [] : ["qbank:"],
+        excludeActiveQbankMocks: true,
+      }),
     EMPTY_LEDGER,
   );
   const progressMap = new Map<string, QuestionProgressMeta>();
@@ -346,6 +516,7 @@ export function buildPracticeQueue(
   for (const q of ledger.questions) {
     const key = `${q.courseKey}::${q.questionId}`;
     progressMap.set(key, toProgressMeta(q));
+    if (q.courseKey.startsWith("qbank:")) continue;
     if (filter.mode === "due") {
       if (filter.includeScheduled ? q.dueAt !== null : q.isDue) {
         if (q.lessonId) relevantLessonIds.add(`${q.courseKey}::${q.lessonId}`);
@@ -447,10 +618,28 @@ export function buildPracticeQueue(
     }
   }
 
+  if (supportsQbankMerge && !targetKeypoint) {
+    candidates.push(
+      ...loadQbankMergeCandidates(
+        ledger.questions,
+        progressMap,
+        filter,
+        excludedSet,
+      ),
+    );
+  }
+
   const effectivePool =
     targetKeypoint && keypointMatches.length > 0 ? keypointMatches : candidates;
   const { items, poolTotal } = selectPracticeQueueWithMeta(effectivePool, {
     ...filter,
+    courseKey:
+      supportsQbankMerge &&
+      filter.courseKey !== "all" &&
+      filter.courseKey !== "exam" &&
+      !filter.courseKey.startsWith("qbank:")
+        ? "all"
+        : filter.courseKey,
     excludeCourseKeys: effectiveExcludeCourseKeys,
   });
   const courseKeysInQueue = [...new Set(items.map((item) => item.question.courseKey))];

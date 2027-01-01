@@ -5,14 +5,30 @@ import { ZoomIn } from "lucide-react";
 import type { RawMedia } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { ImageLightbox } from "@/components/tutorial/image-lightbox";
+import { cn } from "@/lib/cn";
 import { clampMaxWidth } from "@/lib/media";
 
+const BITMAP_EXT_RE = /\.(?:png|jpe?g|webp)(?:[?#].*)?$/iu;
+
+function isBlendableBitmap(media: RawMedia, resolvedSrc: string): boolean {
+  if (media.mediaType === "image/svg+xml") return false;
+  if (/\.svg(?:[?#].*)?$/iu.test(resolvedSrc)) return false;
+  if (
+    media.mediaType === "image/png" ||
+    media.mediaType === "image/jpeg" ||
+    media.mediaType === "image/webp"
+  ) {
+    return true;
+  }
+  return BITMAP_EXT_RE.test(resolvedSrc);
+}
+
 /**
- * 可放大图片（M14.1 / M15.2）
+ * 可放大图片（M14.1 / M15.2 / B5）
  *
  * - 点击图片打开全屏 overlay；Esc / 关闭按钮 / 点背景关闭
  * - role=dialog + aria-modal，关闭后焦点回到触发按钮
- * - 题干图与选项图共用 ImageLightbox，但触发按钮仍由各自负责，避免嵌套 button
+ * - 仅对兼容白底位图启用 `.media-bitmap-blend` 融底，绝不对 SVG 误加或使用 invert
  */
 export function ZoomableImage({
   media,
@@ -25,6 +41,7 @@ export function ZoomableImage({
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const src = toAssetUrl(media.src, tutorialKey);
+  const blendBitmap = isBlendableBitmap(media, src);
 
   return (
     <>
@@ -40,7 +57,10 @@ export function ZoomableImage({
           alt={media.alt}
           loading={media.mediaType === "image/svg+xml" || src.endsWith(".svg") ? "eager" : "lazy"}
           decoding="async"
-          className="mx-auto block h-auto max-w-full"
+          className={cn(
+            "mx-auto block h-auto max-w-full",
+            blendBitmap && "media-bitmap-blend",
+          )}
           style={{ maxWidth: clampMaxWidth(media.maxWidth) }}
         />
         <span

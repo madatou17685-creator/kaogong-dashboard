@@ -540,7 +540,7 @@ export function CubeNet3DLab() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
         {/* 左：2D 交互展开图 + 判定卡片 */}
         <div className="flex min-w-0 flex-col justify-between gap-3">
-          <div className="flex flex-col items-center justify-center rounded-card border-2 border-line-strong bg-media-paper p-3">
+          <div className="flex flex-col items-center justify-center rounded-card border-2 border-line-strong bg-surface-2 p-3 text-ink">
             <svg
               viewBox={`0 0 ${svgW} ${svgH}`}
               className="h-auto w-full max-w-[340px] select-none"
@@ -553,16 +553,20 @@ export function CubeNet3DLab() {
                 const isSelected = face.id === selectedFace.id;
                 const isOpp = face.id === selectedFace.opposite;
                 const fill = isSelected
-                  ? "#ffd66b"
+                  ? palette.selectedFill
                   : isOpp
-                    ? "#ff7b6b"
-                    : "#daf6ee";
+                    ? palette.oppFill
+                    : palette.adjFill;
                 const stroke = isSelected
-                  ? "#1e1b3a"
+                  ? palette.selectedStroke
                   : isOpp
-                    ? "#982b20"
-                    : "#1a6654";
-                const textColor = isSelected || isOpp ? "#1e1b3a" : "#124d3f";
+                    ? palette.oppStroke
+                    : palette.adjStroke;
+                const textColor = isSelected
+                  ? palette.selectedInk
+                  : isOpp
+                    ? palette.oppInk
+                    : palette.adjInk;
                 const arrowAngle = getArrowAngleDeg(face.arrowDir);
 
                 return (
@@ -644,7 +648,12 @@ export function CubeNet3DLab() {
                             strokeLinecap="round"
                           />
                           <polygon points="15,0 4,-8 4,8" fill={textColor} />
-                          <circle cx={-10} cy={-6} r={2.8} fill="#bd3c2f" />
+                          <circle
+                            cx={-10}
+                            cy={-6}
+                            r={2.8}
+                            fill={isOpp ? palette.canvas : palette.coral}
+                          />
                         </g>
                       </>
                     )}
@@ -697,7 +706,7 @@ export function CubeNet3DLab() {
             </svg>
 
             {showPublicEdges ? (
-              <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-2xs text-riso-ink">
+              <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-2xs text-ink">
                 {net.publicEdges.map((edge, idx) => (
                   <span key={idx} className="inline-flex items-center gap-1">
                     <span

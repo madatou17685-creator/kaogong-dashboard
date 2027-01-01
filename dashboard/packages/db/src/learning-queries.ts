@@ -22,6 +22,93 @@ import {
   type PracticeQuestionLedgerItem,
 } from "./learning-types.ts";
 
+export interface ActiveQbankMockInfo {
+  activeSetKeys: Set<string>;
+  activeQuestionKeys: Set<string>;
+  activeBanks: Set<string>;
+}
+
+function parseQbankSetNo(
+  lessonId: string | null,
+  questionId: string,
+): number | null {
+  if (lessonId) {
+    const m = /^set-(\d+)$/.exec(lessonId);
+    if (m) {
+      const n = Number(m[1]);
+      if (Number.isInteger(n) && n > 0) return n;
+    }
+  }
+  const m2 = /-s(\d+)-q\d+$/i.exec(questionId);
+  if (m2) {
+    const n = Number(m2[1]);
+    if (Number.isInteger(n) && n > 0) return n;
+  }
+  return null;
+}
+
+/**
+ * 读取当前存在 `status = 'in_progress'` 的题库模考会话（防剧透红线）：
+ * 正在进行中的套题题目绝不能提前出现在统一到期复习队列或跨模块错题池中。
+ */
+export function getActiveQbankMockInfo(db: DatabaseSync): ActiveQbankMockInfo {
+  const activeSetKeys = new Set<string>();
+  const activeQuestionKeys = new Set<string>();
+  const activeBanks = new Set<string>();
+
+  if (!hasTable(db, "qbank_sessions")) {
+    return { activeSetKeys, activeQuestionKeys, activeBanks };
+  }
+
+  const rows = db
+    .prepare(
+      `SELECT bank_key, set_no, answers_json
+       FROM qbank_sessions
+       WHERE mode = 'mock' AND status = 'in_progress'`,
+    )
+    .all() as Array<{
+    bank_key: string;
+    set_no: number;
+    answers_json: string | null;
+  }>;
+
+  for (const row of rows) {
+    activeBanks.add(row.bank_key);
+    if (Number.isInteger(row.set_no) && row.set_no > 0) {
+      activeSetKeys.add(`${row.bank_key}::${row.set_no}`);
+    }
+    if (row.answers_json) {
+      try {
+        const parsed: unknown = JSON.parse(row.answers_json);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          for (const qId of Object.keys(parsed as Record<string, unknown>)) {
+            activeQuestionKeys.add(`${row.bank_key}::${qId}`);
+          }
+        }
+      } catch {
+        // 忽略损坏 JSON，仍按 set_no 拦截整套
+      }
+    }
+  }
+
+  return { activeSetKeys, activeQuestionKeys, activeBanks };
+}
+
+export function isBlockedByActiveQbankMock(
+  courseKey: string,
+  questionId: string,
+  lessonId: string | null,
+  mockInfo: ActiveQbankMockInfo,
+): boolean {
+  if (!courseKey.startsWith("qbank:")) return false;
+  const bankKey = courseKey.slice("qbank:".length);
+  if (!mockInfo.activeBanks.has(bankKey)) return false;
+  if (mockInfo.activeQuestionKeys.has(`${bankKey}::${questionId}`)) return true;
+  const setNo = parseQbankSetNo(lessonId, questionId);
+  if (setNo === null) return true;
+  return mockInfo.activeSetKeys.has(`${bankKey}::${setNo}`);
+}
+
 function isExcludedCourse(
   courseKey: string,
   excluded: ReadonlySet<string>,
@@ -572,11 +659,16 @@ export function getDueReviewQueue(
     excludeCourseKeys?: readonly string[];
     excludeCoursePrefixes?: readonly string[];
     validQuestionIdsByCourse?: ReadonlyMap<string, ReadonlySet<string>>;
+    excludeActiveQbankMocks?: boolean;
   } = {},
 ): DueReviewItem[] {
   const now = options.now ?? Date.now();
   const excluded = new Set(options.excludeCourseKeys ?? []);
   const excludedPrefixes = options.excludeCoursePrefixes ?? [];
+  const activeMocks =
+    options.excludeActiveQbankMocks === false
+      ? null
+      : getActiveQbankMockInfo(db);
   const whereCourse = options.courseKey ? "AND qs.course_key = ?" : "";
   const whereAttemptCourse = options.courseKey ? "WHERE course_key = ?" : "";
   const whereDue = options.includeScheduled ? "qs.due_at IS NOT NULL" : "qs.due_at <= ?";
@@ -623,6 +715,15 @@ export function getDueReviewQueue(
     .filter(
       (row) =>
         !isExcludedCourse(row.course_key, excluded, excludedPrefixes) &&
+        !(
+          activeMocks !== null &&
+          isBlockedByActiveQbankMock(
+            row.course_key,
+            row.question_id,
+            row.lesson_id,
+            activeMocks,
+          )
+        ) &&
         isAllowedQuestion(
           row.course_key,
           row.question_id,
@@ -764,6 +865,7 @@ export function getPracticeLedgerSnapshot(
         now?: number;
         excludeCourseKeys?: readonly string[];
         excludeCoursePrefixes?: readonly string[];
+        excludeActiveQbankMocks?: boolean;
       } = Date.now(),
 ): PracticeLedgerSnapshot {
   const opts =
@@ -771,8 +873,22 @@ export function getPracticeLedgerSnapshot(
   const now = opts.now ?? Date.now();
   const excluded = new Set(opts.excludeCourseKeys ?? []);
   const excludedPrefixes = opts.excludeCoursePrefixes ?? [];
+  const activeMocks =
+    opts.excludeActiveQbankMocks === false
+      ? null
+      : getActiveQbankMockInfo(db);
   const questions = loadAllQuestionLedgerItems(db, now).filter(
-    (q) => !isExcludedCourse(q.courseKey, excluded, excludedPrefixes),
+    (q) =>
+      !isExcludedCourse(q.courseKey, excluded, excludedPrefixes) &&
+      !(
+        activeMocks !== null &&
+        isBlockedByActiveQbankMock(
+          q.courseKey,
+          q.questionId,
+          q.lessonId,
+          activeMocks,
+        )
+      ),
   );
   const runRows = db
     .prepare(

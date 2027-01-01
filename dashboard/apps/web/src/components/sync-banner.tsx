@@ -7,13 +7,20 @@ import type { SyncBannerState } from "@/lib/sync-banner";
 /**
  * 总览页同步横幅。
  *
- * 服务端渲染，不轮询；T5.2 手动刷新成功后由 router.refresh() 重新计算。
- * role="status" 让读屏在页面加载后能读到这条状态，而不是只靠颜色。
+ * B1 收口策略：普通数据过期（stale，且有历史数据）已收口到顶栏胶囊，
+ * 不在正文堆放全宽黄色条；仅 auth_error / 同步失败 / partial / 首次无数据时在正文提示。
  */
 export function SyncBanner({ state }: { state: SyncBannerState | null }) {
   if (state === null) return null;
 
+  // 普通已同步库的数据过期（stale 且 dataAsOf 非空）收口至顶栏状态胶囊，避免正文重复告警
+  if (state.reason === "stale" && state.dataAsOf !== null) {
+    return null;
+  }
+
   const negative = state.tone === "negative";
+  const isAuthError =
+    state.reason === "failed" && state.run.status === "auth_error";
   const Icon = negative ? AlertTriangle : Clock3;
 
   let title: string;
@@ -21,16 +28,13 @@ export function SyncBanner({ state }: { state: SyncBannerState | null }) {
   let extra: string | null = null;
 
   if (state.reason === "stale") {
-    // 空库首次必须走全量：--incremental 的 history 每次最多 3 页（90 条），
-    // 375 场一次跑不完；这里不能引导用户先跑增量。
-    title =
-      state.dataAsOf === null
-        ? "还没有成功同步过数据"
-        : "数据已超过 24 小时未更新";
+    title = "还没有完成首次粉笔同步";
     detail =
-      state.dataAsOf === null
-        ? "dataAsOf 为空；先按下方引导跑一次全量采集（history → reports → details）。"
-        : `数据截至 ${formatDateTime(state.dataAsOf)}；可点右上角刷新，或运行 npm run sync -- --incremental。`;
+      "粉笔历史库已就绪但暂无记录；可前往设置页按指引更新 Cookie 并拉取一次历史数据。";
+  } else if (isAuthError) {
+    title = "粉笔登录态已失效";
+    detail = `同步已暂停（${formatDateTime(state.run.finishedAt ?? state.run.startedAt)}）；更新本机 Cookie 后即可恢复增量采集。`;
+    extra = state.run.error;
   } else {
     title =
       state.reason === "partial" ? "上次同步部分失败" : "上次同步失败";
@@ -63,10 +67,10 @@ export function SyncBanner({ state }: { state: SyncBannerState | null }) {
         </span>
         <span className="min-w-0 text-muted">{detail}</span>
         <Link
-          href="/settings"
+          href={isAuthError ? "/settings#cookie-guide" : "/settings#fenbi-sync"}
           className="ml-auto shrink-0 font-semibold text-accent hover:underline"
         >
-          查看同步状态
+          {isAuthError ? "更新 Cookie 指引 →" : "查看同步状态"}
         </Link>
       </div>
       {extra ? (

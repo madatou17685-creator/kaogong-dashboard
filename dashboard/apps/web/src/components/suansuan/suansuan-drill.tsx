@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
+  Keyboard,
   Menu,
   MinusCircle,
   PanelLeftClose,
@@ -53,8 +54,88 @@ import {
   SuansuanElapsedClock,
   SuansuanRubricTable,
 } from "@/components/suansuan/suansuan-drill-chrome";
+import { TouchNumpad } from "@/components/suansuan/touch-numpad";
+import {
+  HotkeyHelpButton,
+  type HotkeyHelpItem,
+} from "@/components/workbench/hotkey-help-button";
+import { useDrillShortcuts } from "@/lib/hooks/use-drill-shortcuts";
 
 export type { SuansuanDrillProps };
+
+const SUANSUAN_DRILL_HOTKEYS: readonly HotkeyHelpItem[] = [
+  { keys: ["Enter"], label: "提交判定 / 反馈后下一题", hint: "假设分配中 A 填完按 Enter 自动跳到 X" },
+  { keys: ["←", "→"], label: "比较题选 < / >；反馈态按 → 进下一题" },
+  { keys: ["P"], label: "开关题上手写草稿" },
+  { keys: ["Space", "Esc"], label: "暂停 / 继续计时", hint: "输入框内自动让出，不干扰输入" },
+  { keys: ["?"], label: "打开 / 关闭本速查卡" },
+];
+
+interface SuansuanDrillResumeSnapshot {
+  v: 1;
+  phase: "answering" | "feedback" | "paused";
+  pausedFrom: "answering" | "feedback";
+  index: number;
+  draft: SuansuanDraft;
+  feedback: FeedbackState | null;
+  results: SuansuanItemResult[];
+  activeMs: number;
+  questionActiveMs: number;
+  sessionId: string;
+  savedAt: number;
+}
+
+function buildSuansuanResumeKey(config: SuansuanDrillProps["config"]): string {
+  return `kg:suansuan:drill:v1:${config.mode}:${config.practiceMode}:${config.cohort}:${config.assignment ?? ""}:${config.type ?? ""}:${config.count}:${config.seed ?? ""}:${config.ids?.join(",") ?? ""}`;
+}
+
+function readSuansuanResume(key: string): SuansuanDrillResumeSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SuansuanDrillResumeSnapshot>;
+    if (
+      parsed.v !== 1 ||
+      (parsed.phase !== "answering" &&
+        parsed.phase !== "feedback" &&
+        parsed.phase !== "paused") ||
+      typeof parsed.index !== "number" ||
+      !Array.isArray(parsed.results)
+    ) {
+      return null;
+    }
+    return parsed as SuansuanDrillResumeSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+function clearSuansuanResume(key: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(key);
+  } catch {
+    // 忽略
+  }
+}
+
+function applyNumpadChar(
+  current: string,
+  char: string,
+  allowDecimal: boolean,
+): string {
+  if (char === ".") {
+    if (!allowDecimal || current.includes(".")) return current;
+    return current.length === 0 || current === "-" ? `${current}0.` : `${current}.`;
+  }
+  return `${current}${char}`;
+}
+
+function toggleSignText(raw: string): string {
+  const trimmed = raw.trimStart();
+  return trimmed.startsWith("-") ? trimmed.slice(1) : `-${trimmed}`;
+}
 
 function ScratchToggle({
   open,
@@ -111,6 +192,11 @@ export function SuansuanDrill({
   const [scratchOpen, setScratchOpen] = useState(false);
   const [scratchStrokes, setScratchStrokes] = useState<ScratchStroke[]>([]);
   const [activeMsSnapshot, setActiveMsSnapshot] = useState(0);
+  const [numpadOpen, setNumpadOpen] = useState(false);
+  const [activePairField, setActivePairField] = useState<"a" | "x">("a");
+  const [resumedNotice, setResumedNotice] = useState(false);
+  const resumeKey = buildSuansuanResumeKey(config);
+  const resumeHydratedRef = useRef(false);
 
   const resultsRef = useRef<SuansuanItemResult[]>([]);
   const sessionIdRef = useRef("");
@@ -186,8 +272,10 @@ export function SuansuanDrill({
         // IndexedDB 已落盘，后台写入 learning.db 失败不阻断界面
       });
     }
+    clearSuansuanResume(resumeKey);
+    setResumedNotice(false);
     setPhase("finished");
-  }, [config, questions, storage]);
+  }, [config, questions, resumeKey, storage]);
 
   const advance = useCallback(() => {
     if (index + 1 >= total) {
@@ -202,6 +290,7 @@ export function SuansuanDrill({
     setFeedback(null);
     setInputError(null);
     setScratchStrokes([]);
+    setActivePairField("a");
     setPhase("answering");
   }, [finish, index, questions, total]);
 
@@ -249,6 +338,8 @@ export function SuansuanDrill({
     setSession(null);
     setScratchStrokes([]);
     setScratchOpen(false);
+    setActivePairField("a");
+    setResumedNotice(false);
     setPhase("answering");
     storage.saveSettings({ practiceMode: config.practiceMode });
     if (config.mode !== "review") storage.saveConfig(config);
@@ -352,10 +443,81 @@ export function SuansuanDrill({
     };
   }, [phase]);
 
+  // 触屏设备（粗指针）默认展开内置数字小键盘，避免系统软键盘遮挡题目与草稿
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      const id = window.setTimeout(() => setNumpadOpen(true), 0);
+      return () => window.clearTimeout(id);
+    }
+  }, []);
+
+  // 刷新断点续做：从 sessionStorage 恢复进行中的速算进度
+  useEffect(() => {
+    if (!storage.ready || resumeHydratedRef.current) return;
+    resumeHydratedRef.current = true;
+    const saved = readSuansuanResume(resumeKey);
+    if (!saved || questions.length === 0) return;
+    const clampedIndex = Math.max(0, Math.min(questions.length - 1, saved.index));
+    const q = questions[clampedIndex];
+    if (!q) return;
+
+    const timer = window.setTimeout(() => {
+      sessionIdRef.current =
+        saved.sessionId || `ss-${Date.now().toString(36)}`;
+      resultsRef.current = saved.results;
+      totalActiveRef.current = Math.max(0, saved.activeMs || 0);
+      questionActiveRef.current = Math.max(0, saved.questionActiveMs || 0);
+      finishedRef.current = false;
+      sessionSavedRef.current = false;
+      resumeAtRef.current = performance.now();
+      runningRef.current = saved.phase === "answering";
+
+      setResults(saved.results);
+      setIndex(clampedIndex);
+      setDraft(saved.draft ?? createDraft(q));
+      setFeedback(saved.feedback ?? null);
+      setPausedFrom(saved.pausedFrom ?? "answering");
+      setActiveMsSnapshot(totalActiveRef.current);
+      setPhase(saved.phase === "paused" ? "paused" : saved.phase);
+      setResumedNotice(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [questions, resumeKey, storage.ready]);
+
+  // 实时同步进行中的 phase / index / results 至 sessionStorage，完成/退出时清理
+  useEffect(() => {
+    if (!resumeHydratedRef.current) return;
+    if (phase === "gate" || phase === "finished") {
+      clearSuansuanResume(resumeKey);
+      return;
+    }
+    try {
+      const snapshot: SuansuanDrillResumeSnapshot = {
+        v: 1,
+        phase,
+        pausedFrom,
+        index,
+        draft,
+        feedback,
+        results: resultsRef.current,
+        activeMs: Math.round(totalActiveRef.current),
+        questionActiveMs: Math.round(questionActiveRef.current),
+        sessionId: sessionIdRef.current,
+        savedAt: Date.now(),
+      };
+      window.sessionStorage.setItem(resumeKey, JSON.stringify(snapshot));
+    } catch {
+      // 忽略
+    }
+  }, [draft, feedback, index, pausedFrom, phase, results, resumeKey]);
+
   useEffect(() => {
     if (phase !== "answering" || question === undefined) return;
-    // 打开手写草稿板时不抢焦点，避免 iPadOS 切题反复弹出软键盘盖住草稿区
-    if (scratchOpen) return;
+    // 打开手写草稿板或内置数字小键盘时不抢焦点，避免移动/iPadOS 反复弹出系统软键盘
+    if (scratchOpen || numpadOpen) return;
     const target =
       question.type === "compare"
         ? compareRef.current
@@ -364,7 +526,7 @@ export function SuansuanDrill({
           : numberRef.current;
     const frame = requestAnimationFrame(() => target?.focus());
     return () => cancelAnimationFrame(frame);
-  }, [phase, index, question, scratchOpen]);
+  }, [phase, index, question, scratchOpen, numpadOpen]);
 
   useEffect(() => {
     const onVisibility = (): void => {
@@ -374,6 +536,36 @@ export function SuansuanDrill({
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [pause, phase]);
+
+  useDrillShortcuts({
+    enabled: !exitConfirm && (phase === "answering" || phase === "feedback" || phase === "paused"),
+    onPrev:
+      phase === "answering" && question?.type === "compare"
+        ? () => submit("<")
+        : undefined,
+    onNext:
+      phase === "answering" && question?.type === "compare"
+        ? () => submit(">")
+        : phase === "feedback"
+          ? nextFromFeedback
+          : undefined,
+    onEnter:
+      phase === "feedback"
+        ? nextFromFeedback
+        : phase === "answering"
+          ? () => submit()
+          : undefined,
+    onToggleScratchpad:
+      phase === "answering" || phase === "feedback"
+        ? () => setScratchOpen((v) => !v)
+        : undefined,
+    onTogglePause:
+      phase === "answering"
+        ? () => pause("manual")
+        : phase === "paused"
+          ? resume
+          : undefined,
+  });
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -397,53 +589,23 @@ export function SuansuanDrill({
         return;
       }
 
-      const target = event.target;
-      const inField =
-        target instanceof HTMLElement &&
-        target.closest("input, textarea, select, [contenteditable='true']") !== null;
-      const onControl =
-        target instanceof HTMLElement &&
-        target.closest("button, a, summary") !== null;
-
-      if (phase === "feedback") {
-        if (event.key === "Enter" && !onControl) {
-          event.preventDefault();
-          nextFromFeedback();
-        }
-        return;
-      }
-
       if (phase !== "answering" || question === undefined) return;
 
       if (question.type === "compare") {
-        if (event.key === "<" || event.key === "ArrowLeft") {
+        if (event.key === "<") {
           event.preventDefault();
           submit("<");
           return;
         }
-        if (event.key === ">" || event.key === "ArrowRight") {
+        if (event.key === ">") {
           event.preventDefault();
           submit(">");
-          return;
         }
-      }
-
-      if (event.key === "Enter" && !inField && !onControl) {
-        event.preventDefault();
-        submit();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    exitConfirm,
-    nextFromFeedback,
-    pause,
-    phase,
-    question,
-    resume,
-    submit,
-  ]);
+  }, [exitConfirm, pause, phase, question, submit]);
 
   const onExit = (): void => {
     if (phase === "gate" || phase === "finished") {
@@ -488,6 +650,100 @@ export function SuansuanDrill({
     setDraft(next);
     setInputError(null);
   }, []);
+
+  const canUseNumpad =
+    phase === "answering" &&
+    question !== undefined &&
+    question.type !== "compare";
+  const numpadAllowDecimal =
+    question?.type === "multiply" ||
+    question?.type === "divide" ||
+    (question?.type === "assume" && activePairField === "x");
+  const numpadAllowSign =
+    question?.type === "subtract" ||
+    (question?.type === "assume" && activePairField === "x");
+
+  const handleNumpadDigit = useCallback(
+    (char: string) => {
+      if (!question || question.type === "compare") return;
+      setInputError(null);
+      setDraft((prev) => {
+        if (question.type === "assume") {
+          const curA = prev.kind === "pair" ? prev.a : "";
+          const curX = prev.kind === "pair" ? prev.x : "";
+          return activePairField === "a"
+            ? { kind: "pair", a: applyNumpadChar(curA, char, false), x: curX }
+            : { kind: "pair", a: curA, x: applyNumpadChar(curX, char, true) };
+        }
+        const curVal = prev.kind === "number" ? prev.value : "";
+        return {
+          kind: "number",
+          value: applyNumpadChar(curVal, char, numpadAllowDecimal),
+        };
+      });
+    },
+    [activePairField, numpadAllowDecimal, question],
+  );
+
+  const handleNumpadBackspace = useCallback(() => {
+    if (!question || question.type === "compare") return;
+    setInputError(null);
+    setDraft((prev) => {
+      if (question.type === "assume") {
+        const curA = prev.kind === "pair" ? prev.a : "";
+        const curX = prev.kind === "pair" ? prev.x : "";
+        return activePairField === "a"
+          ? { kind: "pair", a: curA.slice(0, -1), x: curX }
+          : { kind: "pair", a: curA, x: curX.slice(0, -1) };
+      }
+      const curVal = prev.kind === "number" ? prev.value : "";
+      return { kind: "number", value: curVal.slice(0, -1) };
+    });
+  }, [activePairField, question]);
+
+  const handleNumpadClear = useCallback(() => {
+    if (!question || question.type === "compare") return;
+    setInputError(null);
+    setDraft((prev) => {
+      if (question.type === "assume") {
+        const curA = prev.kind === "pair" ? prev.a : "";
+        const curX = prev.kind === "pair" ? prev.x : "";
+        return activePairField === "a"
+          ? { kind: "pair", a: "", x: curX }
+          : { kind: "pair", a: curA, x: "" };
+      }
+      return { kind: "number", value: "" };
+    });
+  }, [activePairField, question]);
+
+  const handleNumpadToggleSign = useCallback(() => {
+    if (!question || question.type === "compare") return;
+    setInputError(null);
+    setDraft((prev) => {
+      if (question.type === "assume") {
+        const curA = prev.kind === "pair" ? prev.a : "";
+        const curX = prev.kind === "pair" ? prev.x : "";
+        if (activePairField === "a") return prev;
+        return { kind: "pair", a: curA, x: toggleSignText(curX) };
+      }
+      const curVal = prev.kind === "number" ? prev.value : "";
+      return { kind: "number", value: toggleSignText(curVal) };
+    });
+  }, [activePairField, question]);
+
+  const handleNumpadSubmit = useCallback(() => {
+    if (
+      question?.type === "assume" &&
+      activePairField === "a" &&
+      draft.kind === "pair" &&
+      draft.a.trim().length > 0 &&
+      draft.x.trim().length === 0
+    ) {
+      setActivePairField("x");
+      return;
+    }
+    submit();
+  }, [activePairField, draft, question?.type, submit]);
 
   const { openMobileNav, zenSidebarExpanded, toggleZenSidebar } = useAppShell();
   const practiceModeLabel = config.practiceMode === "timed" ? "计时" : "练习";
@@ -546,6 +802,7 @@ export function SuansuanDrill({
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
+          <HotkeyHelpButton items={SUANSUAN_DRILL_HOTKEYS} compact />
           <ThemeToggle />
         </div>
       </header>
@@ -672,8 +929,15 @@ export function SuansuanDrill({
                   </span>
                 )}
               </p>
-              <p className="mt-0.5 text-sm font-medium num text-ink">
-                第 {index + 1} 题，共 {total} 题
+              <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm font-medium num text-ink">
+                <span>
+                  第 {index + 1} 题，共 {total} 题
+                </span>
+                {resumedNotice ? (
+                  <span className="rounded-full border border-mark/40 bg-mark-soft px-2 py-0.5 text-2xs font-medium text-mark">
+                    已续接上次进度
+                  </span>
+                ) : null}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -720,7 +984,13 @@ export function SuansuanDrill({
             />
           </div>
 
-          <div className="mt-4">
+          <div
+            className="mt-4"
+            onFocusCapture={(event) => {
+              if (event.target === aRef.current) setActivePairField("a");
+              else if (event.target === xRef.current) setActivePairField("x");
+            }}
+          >
             {question === undefined ? (
               <p className="text-sm text-muted">本组没有题目。</p>
             ) : (
@@ -756,24 +1026,68 @@ export function SuansuanDrill({
           ) : null}
 
           {phase === "answering" ? (
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => submit()}
-                disabled={question === undefined}
-                className="inline-flex min-h-11 items-center rounded-card bg-accent px-5 text-sm font-semibold text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
-              >
-                提交
-              </button>
-              <ScratchToggle
-                open={scratchOpen}
-                onToggle={() => setScratchOpen((value) => !value)}
-              />
-              <p className="text-xs text-subtle">
-                Enter 提交
-                {question?.type === "assume" ? "；A 输入后 Enter 跳到 X" : ""}
-                {question?.type === "compare" ? "；也可直接按 < / >" : ""}
-              </p>
+            <div className="mt-4 space-y-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => submit()}
+                  disabled={question === undefined}
+                  className="inline-flex min-h-11 items-center rounded-card bg-accent px-5 text-sm font-semibold text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+                >
+                  提交
+                </button>
+                <ScratchToggle
+                  open={scratchOpen}
+                  onToggle={() => setScratchOpen((value) => !value)}
+                />
+                {canUseNumpad ? (
+                  <button
+                    type="button"
+                    onClick={() => setNumpadOpen((v) => !v)}
+                    aria-expanded={numpadOpen}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-card border border-line bg-surface px-3.5 text-sm text-muted hover:text-ink"
+                  >
+                    <Keyboard className="size-4" aria-hidden />
+                    {numpadOpen ? "收起小键盘" : "小键盘"}
+                  </button>
+                ) : null}
+                <p className="text-xs text-subtle">
+                  Enter 提交 · P 草稿 · ? 快捷键
+                  {question?.type === "assume" ? "；A 填完 Enter 跳 X" : ""}
+                  {question?.type === "compare" ? "；也可直接按 < / >" : ""}
+                </p>
+              </div>
+              {canUseNumpad && numpadOpen ? (
+                <TouchNumpad
+                  allowDecimal={numpadAllowDecimal}
+                  allowSign={numpadAllowSign}
+                  fieldTabs={
+                    question.type === "assume"
+                      ? {
+                          activeField: activePairField,
+                          onSelectField: setActivePairField,
+                          aLabel: "前期 A",
+                          xLabel: "变化量 X",
+                        }
+                      : undefined
+                  }
+                  submitLabel={
+                    question.type === "assume" &&
+                    activePairField === "a" &&
+                    draft.kind === "pair" &&
+                    draft.a.trim().length > 0 &&
+                    draft.x.trim().length === 0
+                      ? "下一栏 X"
+                      : "确认提交"
+                  }
+                  onDigit={handleNumpadDigit}
+                  onBackspace={handleNumpadBackspace}
+                  onClear={handleNumpadClear}
+                  onToggleSign={handleNumpadToggleSign}
+                  onSubmit={handleNumpadSubmit}
+                  onClose={() => setNumpadOpen(false)}
+                />
+              ) : null}
             </div>
           ) : null}
 
@@ -910,7 +1224,10 @@ export function SuansuanDrill({
                   <>
                     <button
                       type="button"
-                      onClick={() => router.push("/suansuan")}
+                      onClick={() => {
+                        clearSuansuanResume(resumeKey);
+                        router.push("/suansuan");
+                      }}
                       className="inline-flex min-h-11 items-center rounded-card border border-negative/40 bg-negative/10 px-4 text-sm font-medium text-negative hover:bg-negative/15"
                     >
                       确认退出

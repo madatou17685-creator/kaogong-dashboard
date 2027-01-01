@@ -17,6 +17,7 @@ interface PendingBackupPreview {
     shenlun: number;
     qbank: number;
     suansuan: number;
+    examPrefs: number;
   };
 }
 
@@ -55,6 +56,7 @@ function summarizeBackupPayload(
         arrayLen(obj, "shenlunEssayAssets"),
       qbank: arrayLen(obj, "qbankSessions"),
       suansuan: arrayLen(obj, "suansuanRuns") + arrayLen(obj, "suansuanState"),
+      examPrefs: arrayLen(obj, "userExamPrefs"),
     },
   };
 }
@@ -150,6 +152,7 @@ export function LearningBackupPanel() {
         (counts.shenlunEssayAssets ?? 0);
       const qbankTotal = counts.qbankSessions ?? 0;
       const suansuanTotal = counts.suansuanRuns ?? 0;
+      const examPrefsTotal = counts.userExamPrefs ?? 0;
       const segments = [
         `课时 ${formatInt(counts.lessonProgress ?? 0)} 条`,
         `题目状态 ${formatInt(counts.questionStates ?? 0)} 条`,
@@ -164,6 +167,9 @@ export function LearningBackupPanel() {
       }
       if (suansuanTotal > 0) {
         segments.push(`速算记录 ${formatInt(suansuanTotal)} 组`);
+      }
+      if (examPrefsTotal > 0) {
+        segments.push(`考情偏好 ${formatInt(examPrefsTotal)} 条`);
       }
       setMessage(`已合并恢复「${pending.fileName}」：${segments.join("、")}。`);
       setPending(null);

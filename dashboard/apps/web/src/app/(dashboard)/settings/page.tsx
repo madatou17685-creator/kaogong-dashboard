@@ -3,10 +3,7 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import { BookOpen, Database, RefreshCw } from "lucide-react";
 import { BlueprintForm } from "@/components/blueprint-form";
-import {
-  BlueprintMissingState,
-  DbErrorState,
-} from "@/components/db-states";
+import { BlueprintMissingState } from "@/components/db-states";
 import { ExamDateForm } from "@/components/exam-date-form";
 import { ExamPresetPicker } from "@/components/exam-preset-picker";
 import { Panel } from "@/components/panel";
@@ -18,7 +15,12 @@ import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatInt } from "@/lib/format";
 import { loadSettings } from "@/lib/queries/settings-loader";
-import type { SettingsPageData, SyncRunView } from "@/lib/queries/settings";
+import {
+  readLocalOnlySettings,
+  type SettingsPageData,
+  type SyncRunView,
+} from "@/lib/queries/settings";
+import { hasFenbiDbFile } from "@/lib/queries/user-exam-prefs";
 
 export const metadata: Metadata = {
   title: "设置",
@@ -261,25 +263,77 @@ function MetricNotes() {
   );
 }
 
+function LocalOnlySyncStatus() {
+  return (
+    <div className="space-y-4">
+      <div className="rounded-control border border-line bg-surface-2/40 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold text-ink">未绑定粉笔（可选）</p>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line-sheet bg-surface px-2.5 py-0.5 text-2xs font-medium text-ink">
+            <span className="size-2 rounded-full border border-line-strong bg-riso-mint" aria-hidden />
+            本机模式
+          </span>
+        </div>
+        <p className="mt-2 text-xs leading-5 text-muted">
+          当前已直接运行在纯本机模式：目标考区、考期倒计时、全库 JSON 备份以及行测教程 / 独立题库 / 申论工坊 / 速算练习 4 大工坊 100% 开箱即用，无需绑定粉笔。
+        </p>
+      </div>
+
+      <details
+        id="cookie-guide"
+        className="scroll-mt-20 rounded-control border border-line bg-surface-2/40 p-3.5 text-2xs leading-5 text-muted"
+      >
+        <summary className="cursor-pointer select-none text-xs font-semibold text-ink">
+          想要解锁粉笔能力报告与历史套卷诊断？展开绑定指引（可选）
+        </summary>
+        <ol className="mt-2.5 list-decimal space-y-1.5 border-t border-line pt-2.5 pl-4">
+          <li>
+            浏览器登录粉笔网页版，打开开发者工具 Network，复制任意接口请求头中的完整{" "}
+            <code className="font-mono text-ink">Cookie</code> 值；
+          </li>
+          <li>
+            写入本机{" "}
+            <code className="font-mono text-ink">dashboard/.secrets/cookie.txt</code>
+            （仅本机保存，严禁提交 Git）并确认权限为{" "}
+            <code className="font-mono text-ink">chmod 600</code>；
+          </li>
+          <li>
+            在 <code className="font-mono text-ink">dashboard/</code> 目录依次执行{" "}
+            <code className="font-mono text-ink">npm run db:migrate</code> 与{" "}
+            <code className="font-mono text-ink">
+              npm run sync -- --history &amp;&amp; npm run sync -- --report-snapshot &amp;&amp; npm run sync -- --rollup
+            </code>{" "}
+            即可自动解锁粉笔考情诊断。
+          </li>
+        </ol>
+      </details>
+    </div>
+  );
+}
+
 async function SettingsContent() {
   await io();
-  const result = loadSettings();
+  const fenbiExists = hasFenbiDbFile();
+  const result = fenbiExists ? loadSettings() : null;
 
-  if (!result.ok) {
+  let data: SettingsPageData;
+  if (!fenbiExists) {
+    data = readLocalOnlySettings();
+  } else if (result && result.ok) {
+    data = result.data;
+  } else if (result && result.kind === "blueprint-missing") {
     return (
       <div className="space-y-6">
         <Header />
         <ScopeNotice />
-        {result.kind === "blueprint-missing" ? (
-          <BlueprintMissingState />
-        ) : (
-          <DbErrorState detail={result.detail} />
-        )}
+        <BlueprintMissingState />
       </div>
     );
+  } else {
+    // fenbi.db 文件存在但读取异常时，仍允许配置本机考情与备份，不陷入死循环报错
+    data = readLocalOnlySettings();
   }
 
-  const data = result.data;
   if (data.blueprint.modules.length === 0) {
     return (
       <div className="space-y-6">
@@ -308,42 +362,46 @@ async function SettingsContent() {
 
       <div className="grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
-          <Panel
-            title="考情蓝图预设"
-            description="一键切换目标考区；同步更新总题量、模块题量目标、速度预算与申论默认考区"
-            className="min-w-0"
-          >
-            <ExamPresetPicker
-              currentBlueprintName={data.blueprint.name}
-              currentTotalQuestions={data.blueprint.totalQuestions}
-            />
-          </Panel>
+          <div id="exam-preset" className="scroll-mt-20">
+            <Panel
+              title="考情蓝图预设"
+              description="一键切换目标考区；同步更新总题量、模块题量目标、速度预算与申论默认考区"
+              className="min-w-0"
+            >
+              <ExamPresetPicker
+                currentBlueprintName={data.blueprint.name}
+                currentTotalQuestions={data.blueprint.totalQuestions}
+              />
+            </Panel>
+          </div>
 
-          <Panel
-            title={`${data.blueprint.name} · 蓝图模块`}
-            description={
-              <span className="num">
-                {data.blueprint.modules.length} 行
-                <span className="mx-1 text-subtle">·</span>
-                一级合计 {data.blueprint.totalQuestions} /{" "}
-                {data.blueprint.totalQuestions}
-                <span className="mx-1 text-subtle">·</span>
-                只改题量/目标，不改模块名与父子关系
-              </span>
-            }
-            className="min-w-0"
-          >
-            <BlueprintForm
-              key={`${data.blueprint.name}-${data.blueprint.totalQuestions}-${data.blueprint.modules.length}`}
-              rows={data.blueprint.modules}
-              totalQuestions={data.blueprint.totalQuestions}
-            />
-          </Panel>
+          {data.hasFenbiDb ? (
+            <Panel
+              title={`${data.blueprint.name} · 蓝图模块`}
+              description={
+                <span className="num">
+                  {data.blueprint.modules.length} 行
+                  <span className="mx-1 text-subtle">·</span>
+                  一级合计 {data.blueprint.totalQuestions} /{" "}
+                  {data.blueprint.totalQuestions}
+                  <span className="mx-1 text-subtle">·</span>
+                  只改题量/目标，不改模块名与父子关系
+                </span>
+              }
+              className="min-w-0"
+            >
+              <BlueprintForm
+                key={`${data.blueprint.name}-${data.blueprint.totalQuestions}-${data.blueprint.modules.length}`}
+                rows={data.blueprint.modules}
+                totalQuestions={data.blueprint.totalQuestions}
+              />
+            </Panel>
+          ) : null}
 
           <div id="exam-date" className="scroll-mt-20">
             <Panel
               title="考期"
-              description="保存后侧栏、总览与计划页倒计时立即更新；留空表示未设置"
+              description="保存后侧栏、总览与复习排期倒计时立即更新；留空表示未设置"
               className="min-w-0"
             >
               <ExamDateForm examDate={data.blueprint.examDate} />
@@ -353,7 +411,7 @@ async function SettingsContent() {
           <div id="backup" className="scroll-mt-20">
             <Panel
               title="本机学习数据备份与恢复"
-              description="导出或合并恢复行测教程、申论工坊、独立题库与速算的全部本机记录"
+              description="导出或合并恢复行测教程、申论工坊、独立题库、速算与考情偏好的全部本机记录"
               className="min-w-0"
             >
               <LearningBackupPanel />
@@ -362,13 +420,23 @@ async function SettingsContent() {
         </div>
 
         <div className="space-y-6">
-          <Panel
-            title="粉笔采集状态"
-            description="最近采集、数据截至时间与待同步队列"
-            className="min-w-0"
-          >
-            <SyncStatus data={data} />
-          </Panel>
+          <div id="fenbi-sync" className="scroll-mt-20">
+            <Panel
+              title="粉笔采集状态"
+              description={
+                data.hasFenbiDb
+                  ? "最近采集、数据截至时间与待同步队列"
+                  : "可选扩展：绑定粉笔解锁能力报告与预测分诊断"
+              }
+              className="min-w-0"
+            >
+              {data.hasFenbiDb ? (
+                <SyncStatus data={data} />
+              ) : (
+                <LocalOnlySyncStatus />
+              )}
+            </Panel>
+          </div>
 
           <Panel
             title="数据口径说明"

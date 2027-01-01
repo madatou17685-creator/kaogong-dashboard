@@ -15,7 +15,11 @@ import { cn } from "@/lib/cn";
 import { EMPTY, formatInt, formatPercent } from "@/lib/format";
 import { loadErrorsPage } from "@/lib/queries/errors-loader";
 import type { ErrorsPageData } from "@/lib/queries/errors";
-import { readOverviewLearningSummary } from "@/lib/queries/overview-learning";
+import {
+  readOverviewLearningSummary,
+  type OverviewLearningSummary,
+} from "@/lib/queries/overview-learning";
+import { hasFenbiDbFile } from "@/lib/queries/user-exam-prefs";
 import { formatTopCluster } from "@/lib/top-cluster";
 import {
   resolveKeypointTutorialLink,
@@ -352,8 +356,216 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
   );
 }
 
+function CrossModuleReviewHub({
+  learningSummary,
+  fenbiActiveWrong,
+}: {
+  learningSummary: OverviewLearningSummary;
+  fenbiActiveWrong: number | null;
+}) {
+  const unifiedDue =
+    learningSummary.tutorial.dueReviews + learningSummary.qbank.dueReviews;
+  const qbankBanks = learningSummary.qbank.banks;
+
+  return (
+    <section
+      aria-labelledby="cross-module-review-title"
+      className="space-y-3"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <h2
+            id="cross-module-review-title"
+            className="text-sm font-bold text-ink"
+          >
+            全站 5 大错题与复习资产
+          </h2>
+          <span className="text-2xs text-subtle">
+            独立口径聚合展示，不与粉笔错题混算
+          </span>
+        </div>
+        <Link
+          href="/tutorials/practice?mode=due"
+          className="tap-control inline-flex items-center text-2xs font-semibold text-accent hover:underline"
+        >
+          一键合流盲测到期复习（{formatInt(unifiedDue)} 题）→
+        </Link>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {/* 1. 粉笔错题 */}
+        <div className="riso-card-sm flex flex-col justify-between p-4">
+          <div>
+            <p className="text-xs font-bold text-muted">1 · 粉笔错题</p>
+            <p className="mt-2 font-display text-xl font-bold num text-ink">
+              {fenbiActiveWrong !== null
+                ? `${formatInt(fenbiActiveWrong)} 道`
+                : "未绑定"}
+            </p>
+            <p className="mt-1 text-2xs leading-4 text-subtle">
+              {fenbiActiveWrong !== null
+                ? "下方展示模块分布与多标签聚类"
+                : "绑定粉笔后自动同步云端错题本"}
+            </p>
+          </div>
+          {fenbiActiveWrong === null ? (
+            <Link
+              href="/settings#fenbi-sync"
+              className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+            >
+              绑定指引 →
+            </Link>
+          ) : (
+            <a
+              href="#fenbi-clusters"
+              className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+            >
+              查看聚类明细 →
+            </a>
+          )}
+        </div>
+
+        {/* 2. 行测教程错题与到期复习 */}
+        <div className="riso-card-sm flex flex-col justify-between p-4">
+          <div>
+            <p className="text-xs font-bold text-muted">2 · 行测教程复习</p>
+            <p className="mt-2 font-display text-xl font-bold num text-ink">
+              到期 {formatInt(learningSummary.tutorial.dueReviews)} 题
+            </p>
+            <p className="mt-1 text-2xs leading-4 num text-subtle">
+              当前未清错题 {formatInt(learningSummary.tutorial.wrongCount)} 题 · 含合流排期
+            </p>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-2xs font-semibold">
+            <Link
+              href="/tutorials/practice?mode=due"
+              className="text-accent hover:underline"
+            >
+              到期复习 →
+            </Link>
+            <Link
+              href="/tutorials/notebook"
+              className="text-muted hover:text-ink hover:underline"
+            >
+              错题与笔记 →
+            </Link>
+          </div>
+        </div>
+
+        {/* 3. 独立题库错题（资料 600 + 图推 700 实时计数与直达） */}
+        <div className="riso-card-sm flex flex-col justify-between p-4">
+          <div>
+            <p className="text-xs font-bold text-muted">3 · 独立题库错题</p>
+            <p className="mt-2 font-display text-xl font-bold num text-ink">
+              {formatInt(learningSummary.qbank.wrongCount)} 题
+            </p>
+            <p className="mt-1 text-2xs leading-4 num text-subtle">
+              到期 {formatInt(learningSummary.qbank.dueReviews)} 题（已排除进行中模考）
+            </p>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1 text-2xs font-semibold">
+            {qbankBanks.length > 0 ? (
+              qbankBanks.map((bank) => (
+                <Link
+                  key={bank.bankKey}
+                  href={`/qbank/${encodeURIComponent(bank.bankKey)}/drill?mode=review&tab=wrong`}
+                  className="text-accent hover:underline num"
+                >
+                  {bank.subjectLabel}({formatInt(bank.wrongCount)}) →
+                </Link>
+              ))
+            ) : (
+              <Link href="/qbank" className="text-accent hover:underline">
+                前往题库 →
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* 4. 速算待重练 */}
+        <div className="riso-card-sm flex flex-col justify-between p-4">
+          <div>
+            <p className="text-xs font-bold text-muted">4 · 速算待重练</p>
+            <p className="mt-2 font-display text-xl font-bold num text-ink">
+              {formatInt(learningSummary.suansuan.wrongCount)} 题
+            </p>
+            <p className="mt-1 text-2xs leading-4 num text-subtle">
+              近 7 天已练 {formatInt(learningSummary.suansuan.last7dQuestions)} 题
+            </p>
+          </div>
+          <Link
+            href={
+              learningSummary.suansuan.wrongCount > 0
+                ? "/suansuan/infinite?mode=review"
+                : "/suansuan"
+            }
+            className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+          >
+            {learningSummary.suansuan.wrongCount > 0
+              ? "重练速算错题 →"
+              : "进入速算训练 →"}
+          </Link>
+        </div>
+
+        {/* 5. 申论错因档案 */}
+        <div className="riso-card-sm flex flex-col justify-between p-4">
+          <div>
+            <p className="text-xs font-bold text-muted">5 · 申论错因档案</p>
+            <p className="mt-2 font-display text-xl font-bold num text-ink">
+              {formatInt(learningSummary.shenlun.weakItemCount)} 条
+            </p>
+            <p className="mt-1 text-2xs leading-4 num text-subtle">
+              待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} · 待二稿{" "}
+              {formatInt(learningSummary.shenlun.pendingRevision)}
+            </p>
+          </div>
+          <Link
+            href="/shenlun/review?tab=errors"
+            className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+          >
+            查看错因档案 →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 async function ErrorsContent() {
   await io();
+  const learningSummary = readOverviewLearningSummary();
+  const fenbiExists = hasFenbiDbFile();
+
+  if (!fenbiExists) {
+    return (
+      <div className="space-y-8">
+        <Header />
+        <WeaknessSubnav />
+        <ScopeNotice />
+        <CrossModuleReviewHub
+          learningSummary={learningSummary}
+          fenbiActiveWrong={null}
+        />
+        <section className="riso-sheet bg-surface px-5 py-8 text-center">
+          <p className="text-sm font-bold text-ink">
+            当前为本机模式（尚未绑定粉笔错题本）
+          </p>
+          <p className="mx-auto mt-1.5 max-w-lg text-xs leading-5 text-muted">
+            上方已实时聚合你的本机行测教程、独立题库、速算与申论错因档案；如需查看粉笔云端错题负债与多标签聚类，可在设置页查看绑定指引。
+          </p>
+          <div className="mt-4">
+            <Link
+              href="/settings#fenbi-sync"
+              className="riso-pill inline-flex h-9 items-center bg-surface-2 px-4 text-xs font-semibold text-ink hover:bg-riso-butter hover:text-riso-ink"
+            >
+              前往设置查看绑定指引 →
+            </Link>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const result = loadErrorsPage();
 
   if (!result.ok) {
@@ -361,13 +573,16 @@ async function ErrorsContent() {
       <div className="space-y-6">
         <Header />
         <ScopeNotice />
+        <CrossModuleReviewHub
+          learningSummary={learningSummary}
+          fenbiActiveWrong={null}
+        />
         <LoadErrorState failure={result} />
       </div>
     );
   }
 
   const data = result.data;
-  const learningSummary = readOverviewLearningSummary();
   const { debt } = data;
   const topCluster = data.clusters[0] ?? null;
 
@@ -375,14 +590,19 @@ async function ErrorsContent() {
     return (
       <div className="space-y-6">
         <Header />
+        <WeaknessSubnav />
         <ScopeNotice />
+        <CrossModuleReviewHub
+          learningSummary={learningSummary}
+          fenbiActiveWrong={0}
+        />
         <section className="rounded-card border border-line bg-surface px-5 py-10">
           <EmptyState
             icon={<Tags className="size-5" aria-hidden />}
-            title="当前没有活跃错题"
+            title="当前没有活跃粉笔错题"
             description={
               <>
-                当前所有记录的错题都已清除，或错题本尚未同步。
+                当前所有记录的粉笔错题都已清除，或错题本尚未同步。
                 先跑一次错题同步，再回来看负债与聚类。
               </>
             }
@@ -402,36 +622,10 @@ async function ErrorsContent() {
       <Header />
       <WeaknessSubnav />
       <ScopeNotice />
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3.5 py-2.5 text-xs">
-        <span className="text-muted">
-          跨模块复盘（<span className="font-medium text-ink">独立口径</span>
-          ，不与粉笔错题混算）
-        </span>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/tutorials/notebook"
-            className="tap-control inline-flex items-center rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            行测教程错题与 SRS →
-          </Link>
-          <Link
-            href="/tutorials/practice?mode=due"
-            className="tap-control inline-flex items-center rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            行测到期复习 →
-          </Link>
-          <Link
-            href="/shenlun/review?tab=errors"
-            className="tap-control inline-flex items-center rounded-control border border-line bg-surface-2/60 px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            申论错因档案
-            {learningSummary.shenlun.weakItemCount > 0
-              ? `（${formatInt(learningSummary.shenlun.weakItemCount)} 条待修）`
-              : ""}{" "}
-            →
-          </Link>
-        </div>
-      </div>
+      <CrossModuleReviewHub
+        learningSummary={learningSummary}
+        fenbiActiveWrong={debt.active}
+      />
 
       <StatRibbon label="错题负债指标" columns={3}>
         <Stat
@@ -468,20 +662,22 @@ async function ErrorsContent() {
         <WeeklyAndAging data={data} />
       </div>
 
-      <Panel
-        title="Top 错题聚类（多标签叶子）"
-        description={
-          <span>
-            按接口叶子考点统计；一题可进多个聚类
-            <span className="mx-1 text-subtle">·</span>
-            {topCluster ? formatTopCluster(topCluster) : "聚类标签未同步"}
-          </span>
-        }
-        className="min-w-0"
-        bodyClassName="p-0"
-      >
-        <ClusterTable data={data} />
-      </Panel>
+      <div id="fenbi-clusters" className="scroll-mt-20">
+        <Panel
+          title="Top 错题聚类（多标签叶子）"
+          description={
+            <span>
+              按接口叶子考点统计；一题可进多个聚类
+              <span className="mx-1 text-subtle">·</span>
+              {topCluster ? formatTopCluster(topCluster) : "聚类标签未同步"}
+            </span>
+          }
+          className="min-w-0"
+          bodyClassName="p-0"
+        >
+          <ClusterTable data={data} />
+        </Panel>
+      </div>
     </div>
   );
 }

@@ -482,3 +482,101 @@ describe("分页：Row → Panel → Page", () => {
     expect(panels.map((panel) => panel.rows.length)).toEqual([10, 24, 16]);
   });
 });
+
+describe("B4 考场 25 格段间空行收拢与小题顶格紧凑开关", () => {
+  it("collapseBlankLines=true 时双回车 \\n\\n 与纯空白行不白占整行 25 格，且保持源文本 offset 精确", () => {
+    const grid25 = withProfile(createDefaultProfile(), {
+      columns: 25,
+      autoIndentFirstLine: true,
+      collapseBlankLines: true,
+    });
+    const singleNewline = "第一段内容。\n第二段内容。\n第三段内容。";
+    const doubleNewline = "第一段内容。\n\n第二段内容。\n   \n\n第三段内容。";
+
+    const rSingle = layoutBlock(
+      { blockId: "s", blockTitle: "单换行", text: singleNewline, capacity: 100 },
+      grid25,
+    );
+    const rDouble = layoutBlock(
+      { blockId: "d", blockTitle: "双回车", text: doubleNewline, capacity: 100 },
+      grid25,
+    );
+
+    expect(rDouble.physicalCellCount).toBe(rSingle.physicalCellCount);
+    expect(rDouble.collapsedBlankLineCount).toBe(3);
+    expect(rSingle.collapsedBlankLineCount).toBe(0);
+    expect(rowContent(rDouble, 0)).toEqual(["第", "一", "段", "内", "容", "。"]);
+    expect(rowContent(rDouble, 1)).toEqual(["第", "二", "段", "内", "容", "。"]);
+    expect(rowContent(rDouble, 2)).toEqual(["第", "三", "段", "内", "容", "。"]);
+
+    // 验证被收拢空行后的后续段落 sourceStart/sourceEnd 仍严格指向原文位置
+    const thirdRowFirstChar = rDouble.rows[2]?.cells.find((c) => !c.empty);
+    expect(thirdRowFirstChar?.display).toBe("第");
+    expect(
+      doubleNewline.slice(
+        thirdRowFirstChar?.sourceStart ?? 0,
+        thirdRowFirstChar?.sourceEnd ?? 0,
+      ),
+    ).toBe("第");
+  });
+
+  it("大作文 5 段习惯双回车分段时不会虚增 100 格", () => {
+    const base25 = withProfile(createDefaultProfile(), {
+      columns: 25,
+      autoIndentFirstLine: true,
+    });
+    const collapsed25 = withProfile(base25, { collapseBlankLines: true });
+    const essay = [
+      "以实干兴邦破局。",
+      "第一段阐释背景，凝聚发展共识。",
+      "第二段深化改革，激发基层活力。",
+      "第三段完善保障，兜牢民生底线。",
+      "结尾回扣主题，书写时代新篇。",
+    ].join("\n\n");
+
+    const rawLayout = layoutBlock(
+      { blockId: "raw", blockTitle: "raw", text: essay, capacity: 1000 },
+      base25,
+    );
+    const collapsedLayout = layoutBlock(
+      { blockId: "col", blockTitle: "col", text: essay, capacity: 1000 },
+      collapsed25,
+    );
+
+    expect(collapsedLayout.collapsedBlankLineCount).toBe(4);
+    expect(rawLayout.physicalCellCount - collapsedLayout.physicalCellCount).toBe(100);
+  });
+
+  it("autoIndentFirstLine=false（顶格紧凑）让小题 1. 2. 3. 条目作答不再因强制缩进撑爆 200 格", () => {
+    // 构造 4 条每条约 46 字（共 ~188 字）的条目式小题参考稿
+    const sampleSmallAnswer = [
+      "1.完善顶层制度设计，出台专项扶持政策，明确部门权责分工，健全常态化考核激励机制。",
+      "2.强化数字技术赋能，搭建跨部门数据共享平台，推动政务服务一网通办，提升审批效率。",
+      "3.拓宽多元融资渠道，设立产业发展引导基金，降低小微企业信贷门槛，缓解资金周转压力。",
+      "4.加强专业人才引育，深化产教融合定向培养，完善住房医疗配套保障，留住一线骨干力量。",
+    ].join("\n");
+
+    const indented25 = withProfile(createDefaultProfile(), {
+      columns: 25,
+      autoIndentFirstLine: true,
+      collapseBlankLines: true,
+    });
+    const compact25 = withProfile(indented25, {
+      autoIndentFirstLine: false,
+    });
+
+    const rIndented = layoutBlock(
+      { blockId: "ind", blockTitle: "缩进", text: sampleSmallAnswer, capacity: 200 },
+      indented25,
+    );
+    const rCompact = layoutBlock(
+      { blockId: "cmp", blockTitle: "紧凑", text: sampleSmallAnswer, capacity: 200 },
+      compact25,
+    );
+
+    expect(firstUsedColumn(rIndented, 0)).toBe(2);
+    expect(firstUsedColumn(rCompact, 0)).toBe(0);
+    expect(rCompact.physicalCellCount).toBeLessThan(rIndented.physicalCellCount);
+    expect(rCompact.physicalCellCount).toBeLessThanOrEqual(200);
+  });
+});

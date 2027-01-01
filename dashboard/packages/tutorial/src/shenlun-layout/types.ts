@@ -229,6 +229,11 @@ export interface LayoutProfile {
   defaultIndentCells: number
   /** 全局开关：正文段首自动缩进 */
   autoIndentFirstLine: boolean
+  /**
+   * 收拢段间纯空白行（`\n\n` 或仅含空白的空行不再白占一整行格数）。
+   * 贴合真实申论考场「首行空两格自然分段、段间不空行」规则；默认 false 以兼容逐行原样模式。
+   */
+  collapseBlankLines?: boolean
 
   // ---- 标点表 ----
   punctuation: Record<string, PunctSpec>
@@ -409,6 +414,8 @@ export interface BlockLayoutResult {
   /** 按物理格位判定的超限状态与超限格数 */
   physicalOverflow: boolean
   physicalOverflowCells: number
+  /** 因 collapseBlankLines=true 被自动收拢的纯空白段落数 */
+  collapsedBlankLineCount?: number
   rules: RuleEvent[]
   /** 归一化后的文本（与所有 offset 对应） */
   text: string

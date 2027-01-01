@@ -6,9 +6,12 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
+  Eye,
+  EyeOff,
   Maximize2,
   Minimize2,
   Pause,
+  Pencil,
   Play,
   Send,
 } from "lucide-react";
@@ -47,6 +50,8 @@ export function QbankMockRunner({
   mockPaused,
   mockSaveHint,
   mockScratchpadOpen,
+  blankPadOpen,
+  hideMaterialInk,
   wideMaterialPane,
   clockStore,
   pauseResumeBtnRef,
@@ -54,6 +59,8 @@ export function QbankMockRunner({
   onOpenSubmitModal,
   onToggleScratchpad,
   onExitScratchpad,
+  onToggleBlankPad,
+  onToggleHideMaterialInk,
   onToggleWideMaterialPane,
   onJumpCursor,
   onSelectChoice,
@@ -74,6 +81,8 @@ export function QbankMockRunner({
   mockPaused: boolean;
   mockSaveHint: string | null;
   mockScratchpadOpen: boolean;
+  blankPadOpen: boolean;
+  hideMaterialInk: boolean;
   wideMaterialPane: boolean;
   clockStore: MockClockStore;
   pauseResumeBtnRef: RefObject<HTMLButtonElement | null>;
@@ -81,6 +90,8 @@ export function QbankMockRunner({
   onOpenSubmitModal: () => void;
   onToggleScratchpad: () => void;
   onExitScratchpad: () => void;
+  onToggleBlankPad: () => void;
+  onToggleHideMaterialInk: () => void;
   onToggleWideMaterialPane: () => void;
   onJumpCursor: (idx: number) => void;
   onSelectChoice: (questionId: string, choice: string | null) => void;
@@ -93,6 +104,9 @@ export function QbankMockRunner({
   getScratchpadStorage: (targetId: string) => CustomScratchpadStorage;
 }) {
   const [standaloneSheetExpanded, setStandaloneSheetExpanded] = useState(false);
+  const [mobilePane, setMobilePane] = useState<"split" | "material" | "question">(
+    "split",
+  );
 
   if (mockPaused) {
     return (
@@ -297,6 +311,11 @@ export function QbankMockRunner({
             hideSharedMaterial={true}
             globalShortcuts
             hideSourceBeforeSubmit
+            onNextQuestion={
+              mockCursor < totalQuestions - 1
+                ? () => onJumpCursor(Math.min(totalQuestions - 1, mockCursor + 1))
+                : undefined
+            }
             sessionAdapter={makeAdapter(currentEntry.question.id, null, null)}
             deferredSelection={{
               selectedChoice: mockAnswers[currentEntry.question.id] ?? null,
@@ -349,11 +368,79 @@ export function QbankMockRunner({
     );
   }
 
+  const hasMaterialStrokes = Boolean(
+    scratchpadStorage.strokesJson &&
+      scratchpadStorage.strokesJson !== "[]" &&
+      scratchpadStorage.strokesJson.trim() !== "",
+  );
+  const effectiveMaterialStorage: CustomScratchpadStorage =
+    hideMaterialInk && !mockScratchpadOpen
+      ? { ...scratchpadStorage, strokesJson: undefined }
+      : scratchpadStorage;
+
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+    <div className="space-y-3">
+      {/* 移动端 (390px) & iPad 竖屏 (768px) 吸顶看材料/做题/上下双窗快切条 */}
+      <div
+        data-testid="mock-mobile-pane-bar"
+        className="sticky top-[56px] z-20 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas px-4 py-1.5 lg:hidden"
+      >
+        <div
+          role="tablist"
+          aria-label="移动端材料与题目视图切换"
+          className="inline-flex rounded-full border border-line-strong bg-surface-2 p-0.5"
+        >
+          {(
+            [
+              { key: "split", label: "上下双窗" },
+              { key: "material", label: "看材料" },
+              {
+                key: "question",
+                label: `做题 ${currentEntry.question.questionNo}/${totalQuestions}`,
+              },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={mobilePane === tab.key}
+              onClick={() => setMobilePane(tab.key)}
+              className={cn(
+                "tap-control min-h-9 rounded-full px-3 py-1 text-2xs font-semibold transition-colors",
+                mobilePane === tab.key
+                  ? "bg-riso-butter text-riso-ink shadow-control"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={onToggleBlankPad}
+          aria-pressed={blankPadOpen}
+          className={cn(
+            "tap-control inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 text-2xs font-semibold transition-colors",
+            blankPadOpen
+              ? "border-line-strong bg-riso-butter text-riso-ink"
+              : "border-line bg-surface text-ink hover:border-line-strong",
+          )}
+        >
+          <Pencil className="size-3.5" aria-hidden />
+          演草纸
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
       <aside
         className={cn(
           "min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto",
+          mobilePane === "question" && "hidden lg:block",
+          mobilePane === "split" &&
+            "max-h-[38dvh] overflow-y-auto rounded-card border border-line-sheet md:max-h-[42dvh] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:border-0",
           wideMaterialPane ? "lg:col-span-7" : "lg:col-span-5",
         )}
       >
@@ -364,7 +451,7 @@ export function QbankMockRunner({
             courseKey={courseKey}
             editing={mockScratchpadOpen}
             onExit={onExitScratchpad}
-            customStorage={scratchpadStorage}
+            customStorage={effectiveMaterialStorage}
           />
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -377,7 +464,7 @@ export function QbankMockRunner({
                 questionId={currentEntry.question.id}
               />
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {mockSaveHint ? (
                 <span className="text-2xs text-subtle">{mockSaveHint}</span>
               ) : null}
@@ -401,13 +488,57 @@ export function QbankMockRunner({
                   )}
                 </button>
               ) : null}
-              <LazyQuestionScratchpadButton
-                questionId={sessionInkTargetId}
-                courseKey={courseKey}
-                editing={mockScratchpadOpen}
-                onToggle={onToggleScratchpad}
-                customStorage={scratchpadStorage}
-              />
+              <div className="inline-flex items-center gap-1">
+                <span className="sr-only">原文圈画工具</span>
+                <LazyQuestionScratchpadButton
+                  questionId={sessionInkTargetId}
+                  courseKey={courseKey}
+                  editing={mockScratchpadOpen}
+                  onToggle={onToggleScratchpad}
+                  customStorage={effectiveMaterialStorage}
+                />
+                {hasMaterialStrokes ? (
+                  <button
+                    type="button"
+                    onClick={onToggleHideMaterialInk}
+                    aria-pressed={hideMaterialInk}
+                    title={hideMaterialInk ? "显示原文圈画笔迹" : "暂时隐藏原文圈画笔迹"}
+                    className={cn(
+                      "tap-control inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs font-medium transition-colors",
+                      hideMaterialInk
+                        ? "border-mark bg-mark-soft text-mark"
+                        : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
+                    )}
+                  >
+                    {hideMaterialInk ? (
+                      <>
+                        <Eye className="size-3" aria-hidden />
+                        显示笔迹
+                      </>
+                    ) : (
+                      <>
+                        <EyeOff className="size-3" aria-hidden />
+                        隐藏笔迹
+                      </>
+                    )}
+                  </button>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                onClick={onToggleBlankPad}
+                aria-pressed={blankPadOpen}
+                title="打开独立空白演草纸抽屉，不遮挡数据表（快捷键 P）"
+                className={cn(
+                  "tap-control inline-flex items-center gap-1 rounded-control border px-2.5 py-1 text-xs font-semibold transition-colors",
+                  blankPadOpen
+                    ? "border-line-strong bg-riso-butter text-riso-ink"
+                    : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
+                )}
+              >
+                <Pencil className="size-3.5" aria-hidden />
+                空白演草纸 (P)
+              </button>
             </div>
           </div>
 
@@ -422,6 +553,9 @@ export function QbankMockRunner({
       <div
         className={cn(
           "min-w-0 space-y-3",
+          mobilePane === "material" && "hidden lg:block",
+          mobilePane === "split" &&
+            "md:max-h-[48dvh] md:overflow-y-auto md:pr-1 lg:max-h-none lg:overflow-visible lg:pr-0",
           wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
         )}
       >
@@ -494,6 +628,11 @@ export function QbankMockRunner({
           hideSharedMaterial={true}
           globalShortcuts
           hideSourceBeforeSubmit
+          onNextQuestion={
+            mockCursor < totalQuestions - 1
+              ? () => onJumpCursor(Math.min(totalQuestions - 1, mockCursor + 1))
+              : undefined
+          }
           sessionAdapter={makeAdapter(currentEntry.question.id, null, null)}
           deferredSelection={{
             selectedChoice: mockAnswers[currentEntry.question.id] ?? null,
@@ -541,6 +680,7 @@ export function QbankMockRunner({
             </button>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

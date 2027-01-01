@@ -1,10 +1,16 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { getExamPreset, isValidExamDate, setShenlunPref } from "@kg/db";
+import {
+  getExamPreset,
+  isValidExamDate,
+  setShenlunPref,
+  upsertUserExamPrefs,
+} from "@kg/db";
 import type { BlueprintEditError } from "@kg/db";
 import { safeErrorMessage } from "@/lib/api-body";
 import { withLearningWriter } from "@/lib/learning-db";
+import { hasFenbiDbFile } from "@/lib/queries/user-exam-prefs";
 import { runSettingsWriter } from "@/lib/settings-writer";
 import type { SettingsActionState } from "@/lib/settings-action-state";
 
@@ -18,8 +24,10 @@ function revalidateBlueprintPages(): void {
   revalidatePath("/plan");
   revalidatePath("/speed");
   revalidatePath("/sessions");
+  revalidatePath("/errors");
   revalidatePath("/shenlun", "layout");
   revalidatePath("/tutorials", "layout");
+  revalidatePath("/qbank", "layout");
 }
 
 function errorState(
@@ -61,6 +69,12 @@ export async function saveBlueprintAction(
     return errorState("没有收到任何蓝图模块，未保存");
   }
 
+  if (!hasFenbiDbFile()) {
+    return errorState(
+      "本机模式暂不支持自定义单模块题量，请使用上方考情预设卡片一键切换目标考区。",
+    );
+  }
+
   const modules = [...rows.entries()].map(([module, row]) => ({
     module,
     questionCount: row.questionCount ?? null,
@@ -87,7 +101,11 @@ export async function saveBlueprintAction(
   }
 }
 
-/** 只改考期；空字符串 → NULL（未设置） */
+/**
+ * 保存考期（空字符串 → NULL 表示未设置）。
+ * - 若 fenbi.db 存在：经 collector 写入 fenbi.db 并同步落盘 learning.db；
+ * - 若 fenbi.db 不存在（冷启动）：直接写入 learning.db `user_exam_prefs` 立即生效！
+ */
 export async function saveExamDateAction(
   _prev: SettingsActionState,
   formData: FormData,
@@ -105,18 +123,29 @@ export async function saveExamDateAction(
     ]);
   }
 
+  const normalized = examDate === "" ? null : examDate;
+
   try {
-    const result = await runSettingsWriter({
-      action: "updateExamDate",
-      examDate: examDate === "" ? null : examDate,
-    });
-    if (!result.ok) {
-      return errorState(result.message, result.errors);
+    if (hasFenbiDbFile()) {
+      const result = await runSettingsWriter({
+        action: "updateExamDate",
+        examDate: normalized,
+      });
+      if (!result.ok) {
+        return errorState(result.message, result.errors);
+      }
     }
+
+    withLearningWriter((db) =>
+      upsertUserExamPrefs(db, {
+        examDate: normalized,
+      }),
+    );
+
     revalidateBlueprintPages();
     return {
       status: "success",
-      message: examDate === "" ? "考期已清空。" : `考期已保存为 ${examDate}。`,
+      message: normalized === null ? "考期已清空。" : `考期已保存为 ${normalized}。`,
     };
   } catch (error) {
     return errorState(
@@ -125,7 +154,11 @@ export async function saveExamDateAction(
   }
 }
 
-/** 一键切换省考/国考考情蓝图预设 */
+/**
+ * 一键切换省考/国考考情蓝图预设。
+ * - 若 fenbi.db 存在：经 collector 写入 fenbi.db 并同步落盘 learning.db（含 user_exam_prefs 与申论默认考区）；
+ * - 若 fenbi.db 不存在（冷启动）：直接写入 learning.db 立即生效！
+ */
 export async function applyExamPresetAction(
   _prev: SettingsActionState,
   formData: FormData,
@@ -138,30 +171,35 @@ export async function applyExamPresetAction(
   }
 
   try {
-    const result = await runSettingsWriter({
-      action: "applyPreset",
-      presetId: preset.id,
+    const fenbiPresent = hasFenbiDbFile();
+    if (fenbiPresent) {
+      const result = await runSettingsWriter({
+        action: "applyPreset",
+        presetId: preset.id,
+      });
+      if (!result.ok) {
+        return errorState(result.message, result.errors);
+      }
+    }
+
+    const shenlunProvince =
+      preset.id === "jiangsu-a" ||
+      preset.id === "zhejiang-a" ||
+      preset.id === "guangdong"
+        ? preset.id
+        : "all";
+
+    withLearningWriter((db) => {
+      upsertUserExamPrefs(db, { presetKey: preset.id });
+      setShenlunPref(db, "province", shenlunProvince);
     });
-    if (!result.ok) {
-      return errorState(result.message, result.errors);
-    }
-    try {
-      const shenlunProvince =
-        preset.id === "jiangsu-a" ||
-        preset.id === "zhejiang-a" ||
-        preset.id === "guangdong"
-          ? preset.id
-          : "all";
-      withLearningWriter((db) =>
-        setShenlunPref(db, "province", shenlunProvince),
-      );
-    } catch {
-      // learning.db 偏好同步失败不阻断考情预设切换
-    }
+
     revalidateBlueprintPages();
     return {
       status: "success",
-      message: `已切换为「${preset.name}（${preset.totalQuestions} 题 / ${preset.examMinutes} 分钟）」，侧栏与折算模型已同步更新。`,
+      message: fenbiPresent
+        ? `已切换为「${preset.name}（${preset.totalQuestions} 题 / ${preset.examMinutes} 分钟）」，侧栏与折算模型已同步更新。`
+        : `已切换为「${preset.name}（${preset.totalQuestions} 题 / ${preset.examMinutes} 分钟）」，本机考情、侧栏与申论默认考区已生效。`,
     };
   } catch (error) {
     return errorState(

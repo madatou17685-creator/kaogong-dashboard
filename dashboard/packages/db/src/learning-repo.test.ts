@@ -16,6 +16,7 @@ import {
   getPracticeLedgerSnapshot,
   getSuansuanStateJson,
   getSuansuanSummary,
+  getUserExamPrefs,
   importAllLearningData,
   importLegacyLocalStorage,
   listMigratedStorageKeys,
@@ -35,7 +36,12 @@ import {
   setQuestionErrorTagsWithSchedule,
   toggleLessonBookmark,
   toggleQuestionFavorite,
+  upsertUserExamPrefs,
 } from "./learning-repo.ts";
+import {
+  createQbankSession,
+  submitQbankMockSession,
+} from "./qbank-repo.ts";
 import {
   getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
@@ -46,6 +52,7 @@ import {
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
+  upsertShenlunAiFeedback,
   upsertShenlunAnnotation,
   upsertShenlunEssayAsset,
   upsertShenlunReview,
@@ -1261,4 +1268,257 @@ test("learning-repo: getDueReviewQueue LEFT JOIN 聚合准确返回 0 次与多�
     db.close();
   });
 });
+
+test("learning-db: Schema v11 → v12 无缝自动迁移、零丢数据，且只读打开未迁移 v11 库不崩溃", () => {
+  withTempDb((file) => {
+    const t0 = 1_760_000_000_000;
+    // 1. 构造真实 v11 库（无 user_exam_prefs 表，schema_version = 11）
+    const legacy = new DatabaseSync(file);
+    legacy.exec(`
+      CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      CREATE TABLE course_meta (course_key TEXT PRIMARY KEY, last_lesson_id TEXT, last_visited_at INTEGER);
+      CREATE TABLE lesson_progress (
+        course_key TEXT NOT NULL, lesson_id TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'unstarted', read_percent INTEGER NOT NULL DEFAULT 0,
+        bookmarked INTEGER NOT NULL DEFAULT 0, last_visited_at INTEGER,
+        methods_read_at INTEGER, mastered_at INTEGER, PRIMARY KEY (course_key, lesson_id)
+      );
+      CREATE TABLE question_states (
+        course_key TEXT NOT NULL, question_id TEXT NOT NULL, lesson_id TEXT,
+        current_choice TEXT, current_correct INTEGER, current_at INTEGER,
+        draft_choice TEXT, draft_excluded_json TEXT, draft_payload TEXT, draft_updated_at INTEGER,
+        favorite INTEGER NOT NULL DEFAULT 0, error_tags_json TEXT, error_tags_updated_at INTEGER,
+        due_at INTEGER, streak INTEGER NOT NULL DEFAULT 0,
+        first_attempt_untraceable INTEGER NOT NULL DEFAULT 0,
+        fsrs_state_json TEXT, lapses INTEGER NOT NULL DEFAULT 0, leech INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (course_key, question_id)
+      );
+      CREATE TABLE question_attempts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, course_key TEXT NOT NULL,
+        question_id TEXT NOT NULL, lesson_id TEXT, source TEXT NOT NULL DEFAULT 'lesson',
+        choice TEXT NOT NULL, correct INTEGER NOT NULL, duration_ms INTEGER, at INTEGER NOT NULL
+      );
+      CREATE TABLE user_notes (
+        course_key TEXT NOT NULL, target_id TEXT NOT NULL, lesson_id TEXT,
+        note_text TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (course_key, target_id)
+      );
+      CREATE TABLE user_annotations (
+        course_key TEXT NOT NULL, target_id TEXT NOT NULL, strokes_json TEXT NOT NULL,
+        aspect REAL, updated_at INTEGER NOT NULL, PRIMARY KEY (course_key, target_id)
+      );
+      CREATE TABLE drill_runs (
+        id TEXT PRIMARY KEY, course_key TEXT NOT NULL, kind TEXT NOT NULL,
+        chapter INTEGER, size INTEGER NOT NULL, correct INTEGER NOT NULL,
+        duration_ms INTEGER NOT NULL, at INTEGER NOT NULL
+      );
+      CREATE TABLE migration_log (
+        storage_key TEXT PRIMARY KEY, migrated_at INTEGER NOT NULL, item_count INTEGER NOT NULL DEFAULT 0
+      );
+      INSERT INTO schema_meta (key, value) VALUES ('schema_version', '11');
+      INSERT INTO course_meta (course_key, last_lesson_id, last_visited_at) VALUES ('ziliaofenxi', 'zlx-c1-p1', ${t0});
+      INSERT INTO lesson_progress (course_key, lesson_id, status, read_percent, mastered_at)
+        VALUES ('ziliaofenxi', 'zlx-c1-p1', 'mastered', 100, ${t0});
+      INSERT INTO question_states (course_key, question_id, lesson_id, current_choice, current_correct, current_at, due_at, streak)
+        VALUES ('ziliaofenxi', 'zlx-q1', 'zlx-c1-p1', 'A', 0, ${t0}, ${t0 + 86_400_000}, 0);
+      INSERT INTO question_attempts (course_key, question_id, lesson_id, source, choice, correct, at)
+        VALUES ('ziliaofenxi', 'zlx-q1', 'zlx-c1-p1', 'lesson', 'A', 0, ${t0});
+      INSERT INTO user_notes (course_key, target_id, lesson_id, note_text, updated_at)
+        VALUES ('ziliaofenxi', 'zlx-q1', 'zlx-c1-p1', '老版本笔记必须保留', ${t0});
+    `);
+    legacy.close();
+
+    // 未迁移 v11 库只读打开时 getUserExamPrefs 安全返回 null
+    const roLegacy = openLearningReadonly(file);
+    assert.ok(roLegacy);
+    assert.equal(getUserExamPrefs(roLegacy), null);
+    roLegacy.close();
+
+    // 2. 执行 v12 自动迁移（openLearningWriter）
+    const migrated = openLearningWriter(file);
+    const ver = migrated
+      .prepare(`SELECT value FROM schema_meta WHERE key = 'schema_version'`)
+      .get() as { value: string };
+    assert.equal(ver.value, String(LEARNING_SCHEMA_VERSION));
+    assert.equal(LEARNING_SCHEMA_VERSION, 12);
+
+    // 断言所有既有 v11 表数据完整无损
+    const snap = getCourseLearningSnapshot(migrated, "ziliaofenxi");
+    assert.equal(snap.lastLessonId, "zlx-c1-p1");
+    assert.equal(snap.lessons["zlx-c1-p1"]?.status, "mastered");
+    assert.equal(snap.questions["zlx-q1"]?.currentChoice, "A");
+    assert.equal(snap.questions["zlx-q1"]?.firstAttemptCorrect, false);
+    assert.equal(snap.notes["zlx-q1"]?.noteText, "老版本笔记必须保留");
+
+    // 断言新表 user_exam_prefs 可读写、局部更新保留其他字段
+    assert.equal(getUserExamPrefs(migrated), null);
+    const saved1 = upsertUserExamPrefs(migrated, {
+      presetKey: "guokao",
+      examDate: "2026-11-29",
+      targetScore: 76.5,
+      at: t0 + 1000,
+    });
+    assert.equal(saved1.presetKey, "guokao");
+    assert.equal(saved1.examDate, "2026-11-29");
+    assert.equal(saved1.targetScore, 76.5);
+
+    const saved2 = upsertUserExamPrefs(migrated, {
+      presetKey: "zhejiang-a",
+      at: t0 + 2000,
+    });
+    assert.equal(saved2.presetKey, "zhejiang-a");
+    assert.equal(saved2.examDate, "2026-11-29");
+    assert.equal(saved2.targetScore, 76.5);
+
+    migrated.close();
+  });
+});
+
+test("learning-backup: user_exam_prefs 与 shenlun_ai_feedback 全量导出/导入往返 + 向下兼容旧版备份", () => {
+  withTempDb((fileA) => {
+    const dbA = openLearningWriter(fileA);
+    const t0 = 1_765_000_000_000;
+
+    upsertUserExamPrefs(dbA, {
+      presetKey: "guangdong",
+      examDate: "2027-03-15",
+      targetScore: 78,
+      at: t0,
+    });
+
+    const attempt = submitShenlunAttempt(dbA, {
+      questionKey: "gd-2025-q1",
+      paperId: "gd-2025",
+      mode: "initial",
+      answerText: "作答内容示例",
+      charCount: 6,
+      gridCells: 6,
+      elapsedSec: 600,
+      now: t0,
+    });
+    upsertShenlunAiFeedback(dbA, {
+      attemptId: attempt.id,
+      questionKey: "gd-2025-q1",
+      style: "standard",
+      rawText: "AI 精批原文",
+      estimatedScore: 15.5,
+      tier: "二类上",
+      summary: "要点较全",
+      topActions: ["补齐总括句"],
+      parsedJson: JSON.stringify({ score: 15.5 }),
+      now: t0 + 500,
+    });
+
+    const exported = exportAllLearningData(dbA);
+    assert.equal(Array.isArray(exported.userExamPrefs), true);
+    assert.equal((exported.userExamPrefs as unknown[]).length, 1);
+    assert.equal((exported.shenlunAiFeedback as unknown[]).length, 1);
+    dbA.close();
+
+    withTempDb((fileB) => {
+      const dbB = openLearningWriter(fileB);
+      const res = importAllLearningData(dbB, exported);
+      assert.equal(res.imported.userExamPrefs, 1);
+      assert.equal(res.imported.shenlunAiFeedback, 1);
+
+      const restoredPrefs = getUserExamPrefs(dbB);
+      assert.equal(restoredPrefs?.presetKey, "guangdong");
+      assert.equal(restoredPrefs?.examDate, "2027-03-15");
+      assert.equal(restoredPrefs?.targetScore, 78);
+
+      const aiRow = dbB
+        .prepare(`SELECT raw_text, estimated_score FROM shenlun_ai_feedback WHERE attempt_id = ?`)
+        .get(attempt.id) as { raw_text: string; estimated_score: number } | undefined;
+      assert.equal(aiRow?.raw_text, "AI 精批原文");
+      assert.equal(aiRow?.estimated_score, 15.5);
+
+      // 导入不含 userExamPrefs / shenlunAiFeedback 的旧版备份：不报错且不清空已有考情配置
+      const legacyImport = importAllLearningData(dbB, {
+        schemaVersion: 2,
+        courseMeta: [{ course_key: "yanyu", last_lesson_id: "yy-1", last_visited_at: t0 }],
+      });
+      assert.equal(legacyImport.imported.courseMeta, 1);
+      assert.equal(legacyImport.imported.userExamPrefs, 0);
+      assert.equal(getUserExamPrefs(dbB)?.presetKey, "guangdong");
+      dbB.close();
+    });
+  });
+});
+
+test("B2 防剧透: in_progress 模考会话中的 qbank:* 题目被统一复习队列严格过滤，交卷后才入队且不破坏首答口径", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const DAY = 24 * 60 * 60 * 1000;
+    const t0 = 1_760_000_000_000;
+
+    // 1. Set 2 已有提交错题（无进行中模考）→ 应当进入统一复习队列
+    recordQuestionAttempt(db, {
+      courseKey: "qbank:ziliaofenxi-600",
+      questionId: "zlx600-s02-q01",
+      lessonId: "set-02",
+      source: "drill",
+      choice: "A",
+      correct: false,
+      at: t0,
+    });
+
+    // 2. Set 1 已有历史错题记录，但此刻开启了一场 status = 'in_progress' 的整套模考
+    recordQuestionAttempt(db, {
+      courseKey: "qbank:ziliaofenxi-600",
+      questionId: "zlx600-s01-q01",
+      lessonId: "set-01",
+      source: "drill",
+      choice: "B",
+      correct: false,
+      at: t0,
+    });
+    const mockSession = createQbankSession(db, {
+      bankKey: "ziliaofenxi-600",
+      setNo: 1,
+      mode: "mock",
+      totalQuestions: 20,
+      at: t0 + 1000,
+    });
+    assert.equal(mockSession.status, "in_progress");
+
+    // 3. 模考进行中：Set 1 必须被 getDueReviewQueue 与 getPracticeLedgerSnapshot 严格过滤，Set 2 正常可见
+    const dueDuringMock = getDueReviewQueue(db, { now: t0 + 2 * DAY });
+    assert.deepEqual(
+      dueDuringMock.map((i) => i.questionId),
+      ["zlx600-s02-q01"],
+    );
+    const ledgerDuringMock = getPracticeLedgerSnapshot(db, { now: t0 + 2 * DAY });
+    assert.deepEqual(
+      ledgerDuringMock.questions.map((q) => q.questionId),
+      ["zlx600-s02-q01"],
+    );
+
+    // 4. 交卷后（status = 'completed'）：Set 1 错题正式进入统一复习队列，且首答错口径不受破坏
+    submitQbankMockSession(db, {
+      sessionId: mockSession.id,
+      bankKey: "ziliaofenxi-600",
+      setNo: 1,
+      gradedQuestions: [
+        { questionId: "zlx600-s01-q01", choice: "C", correct: true, durationMs: 45_000 },
+        { questionId: "zlx600-s01-q02", choice: "D", correct: false, durationMs: 60_000 },
+      ],
+      elapsedSec: 120,
+      materialDurationsSec: {},
+      questionDurationsMs: {},
+      at: t0 + 2 * DAY,
+    });
+
+    const dueAfterSubmit = getDueReviewQueue(db, { now: t0 + 5 * DAY });
+    const dueIds = dueAfterSubmit.map((i) => i.questionId).sort();
+    assert.ok(dueIds.includes("zlx600-s01-q02"), "交卷后的错题应进入统一复习队列");
+    assert.ok(dueIds.includes("zlx600-s02-q01"));
+
+    const ledgerAfterSubmit = getPracticeLedgerSnapshot(db, { now: t0 + 5 * DAY });
+    const q01 = ledgerAfterSubmit.questions.find((q) => q.questionId === "zlx600-s01-q01");
+    assert.equal(q01?.firstAttemptCorrect, false, "重刷模考答对绝不洗白历史首答错口径");
+    assert.equal(q01?.latestAttemptCorrect, true);
+
+    db.close();
+  });
+});
+
 

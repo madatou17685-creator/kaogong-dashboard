@@ -1,9 +1,10 @@
 import "server-only";
 
 import type { DatabaseSync } from "node:sqlite";
-import { loadActiveBlueprint } from "@kg/db";
+import { getExamPreset, loadActiveBlueprint, resolveExamPresetByName } from "@kg/db";
 import type { BlueprintFormRow } from "@/components/blueprint-form";
 import { readTopbarMeta } from "@/lib/queries/meta";
+import { readEffectiveExamPrefs } from "@/lib/queries/user-exam-prefs";
 
 const DATA_WRITE_MODES = [
   "history",
@@ -28,6 +29,7 @@ export interface SyncRunView {
 }
 
 export interface SettingsPageData {
+  hasFenbiDb: boolean;
   blueprint: {
     id: number;
     name: string;
@@ -140,6 +142,7 @@ export function readSettings(db: DatabaseSync): SettingsPageData {
   ).n;
 
   return {
+    hasFenbiDb: true,
     blueprint: {
       id: blueprint.id,
       name: blueprint.name,
@@ -165,6 +168,46 @@ export function readSettings(db: DatabaseSync): SettingsPageData {
       pendingReport: Number(pendingReport),
       pendingDetail: Number(pendingDetail),
       activeWrong: Number(activeWrong),
+    },
+  };
+}
+
+/**
+ * 冷启动（无 fenbi.db 或未初始化粉笔库）时的设置页取数：
+ * 从 learning.db `user_exam_prefs`（或默认考情预设）构造完整可读考情，不阻断设置页。
+ */
+export function readLocalOnlySettings(): SettingsPageData {
+  const effective = readEffectiveExamPrefs();
+  const preset =
+    getExamPreset(effective.presetId) ?? resolveExamPresetByName(null);
+
+  return {
+    hasFenbiDb: false,
+    blueprint: {
+      id: 0,
+      name: preset.name,
+      examDate: effective.examDate,
+      totalQuestions: preset.totalQuestions,
+      durationMin: preset.examMinutes,
+      modules: preset.modules.map((module) => ({
+        module: module.module,
+        parentModule: module.parentModule,
+        questionCount: module.questionCount,
+        targetAccuracy: module.targetAccuracy,
+        sortOrder: module.sortOrder,
+        note: module.note,
+      })),
+    },
+    sync: {
+      dataAsOf: null,
+      dataAsOfSource: "none",
+      reportSnapshotAt: null,
+      rollupAt: null,
+      lastRun: null,
+      lastDataWrite: null,
+      pendingReport: 0,
+      pendingDetail: 0,
+      activeWrong: 0,
     },
   };
 }

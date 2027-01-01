@@ -33,6 +33,17 @@ import {
 } from "@/lib/shenlun-arsenal-srs";
 import { buildShenlunExpectedItemCounts } from "@/lib/shenlun2-types";
 
+export interface QbankBankMiniSummary {
+  bankKey: string;
+  title: string;
+  subjectLabel: string;
+  totalQuestions: number;
+  answeredQuestions: number;
+  dueReviews: number;
+  wrongCount: number;
+  activeMockSetNo: number | null;
+}
+
 export interface OverviewLearningSummary {
   hasData: boolean;
   tutorial: {
@@ -40,6 +51,7 @@ export interface OverviewLearningSummary {
     startedLessons: number;
     answeredQuestions: number;
     dueReviews: number;
+    wrongCount: number;
     lastCourseKey: string | null;
     lastLessonId: string | null;
   };
@@ -66,6 +78,7 @@ export interface OverviewLearningSummary {
     last7dQuestions: number;
     last7dCorrect: number;
     lastRunAt: number | null;
+    wrongCount: number;
   };
   qbank: {
     activeBankCount: number;
@@ -83,6 +96,7 @@ export interface OverviewLearningSummary {
     activeMockSetNo: number | null;
     dueBankKey: string | null;
     nextSetNo: number;
+    banks: QbankBankMiniSummary[];
   };
 }
 
@@ -93,6 +107,7 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     startedLessons: 0,
     answeredQuestions: 0,
     dueReviews: 0,
+    wrongCount: 0,
     lastCourseKey: null,
     lastLessonId: null,
   },
@@ -119,6 +134,7 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     last7dQuestions: 0,
     last7dCorrect: 0,
     lastRunAt: null,
+    wrongCount: 0,
   },
   qbank: {
     activeBankCount: 0,
@@ -136,20 +152,50 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     activeMockSetNo: null,
     dueBankKey: null,
     nextSetNo: 1,
+    banks: [],
   },
 };
+
+function readSuansuanWrongCountSafe(db: DatabaseSync): number {
+  const exists = db
+    .prepare(
+      "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='suansuan_state'",
+    )
+    .get() as { ok: number } | undefined;
+  if (!exists) return 0;
+
+  let wrongCount = 0;
+  const rows = db
+    .prepare(`SELECT value_json FROM suansuan_state`)
+    .all() as Array<{ value_json: string }>;
+  for (const row of rows) {
+    try {
+      const parsed: unknown = JSON.parse(row.value_json);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const wrong = (parsed as { wrong?: unknown }).wrong;
+        if (wrong && typeof wrong === "object" && !Array.isArray(wrong)) {
+          wrongCount += Object.keys(wrong as Record<string, unknown>).length;
+        }
+      }
+    } catch {
+      // 忽略损坏 JSON
+    }
+  }
+  return wrongCount;
+}
 
 function readSuansuanSummarySafe(
   db: DatabaseSync,
   nowMs: number,
 ): OverviewLearningSummary["suansuan"] {
+  const wrongCount = readSuansuanWrongCountSafe(db);
   const exists = db
     .prepare(
       "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='suansuan_runs'",
     )
     .get() as { ok: number } | undefined;
   if (!exists) {
-    return EMPTY_LEARNING_SUMMARY.suansuan;
+    return { ...EMPTY_LEARNING_SUMMARY.suansuan, wrongCount };
   }
 
   const sinceMs = nowMs - 7 * 86_400_000;
@@ -178,6 +224,7 @@ function readSuansuanSummarySafe(
     last7dQuestions: Number(row?.last7dQuestions ?? 0),
     last7dCorrect: Number(row?.last7dCorrect ?? 0),
     lastRunAt: row?.lastRunAt ?? null,
+    wrongCount,
   };
 }
 
@@ -300,6 +347,7 @@ export function readOverviewLearningSummary(
     let masteredLessons = 0;
     let startedLessons = 0;
     let answeredQuestions = 0;
+    let tutorialWrongCount = 0;
     let lastCourseKey: string | null = null;
     let lastLessonId: string | null = null;
     let latestVisitedAt = -1;
@@ -308,6 +356,10 @@ export function readOverviewLearningSummary(
       masteredLessons += summary.masteredLessons;
       startedLessons += summary.methodsReadLessons + summary.masteredLessons;
       answeredQuestions += summary.answeredQuestions;
+      tutorialWrongCount += Math.max(
+        0,
+        summary.answeredQuestions - summary.latestCorrect,
+      );
       if (
         summary.lastLessonId &&
         summary.lastVisitedAt !== null &&
@@ -431,20 +483,33 @@ export function readOverviewLearningSummary(
     let latestDeltaTone: "positive" | "negative" | "neutral" | null = null;
     let nextSetNo = 1;
     let primaryBankKey = activeBanks[0]?.bankKey ?? "ziliaofenxi-600";
+    const banks: QbankBankMiniSummary[] = [];
+
+    // 复用 getDueReviewQueue（内置 in_progress 模考防剧透过滤）统计每个题库的真实可复习到期数
+    const safeQbankDueByBank = new Map<string, number>();
+    const allSafeDue = getDueReviewQueue(db, { now: nowMs });
+    for (const item of allSafeDue) {
+      if (!item.courseKey.startsWith("qbank:")) continue;
+      const bKey = item.courseKey.slice("qbank:".length);
+      safeQbankDueByBank.set(bKey, (safeQbankDueByBank.get(bKey) ?? 0) + 1);
+    }
 
     for (const def of activeBanks) {
       const qbManifest = loadQbankManifest(def.bankKey);
       const qbStats = getQbankBankStats(db, def.bankKey, nowMs);
+      const safeDue = safeQbankDueByBank.get(def.bankKey) ?? 0;
+      let bankActiveMockSetNo: number | null = null;
+
       totalQuestions += qbManifest?.readyQuestionCount ?? 0;
       totalAnswered += qbStats.totalAnswered;
       totalFirstSamples += qbStats.firstAttemptSamples;
       totalFirstCorrect += qbStats.firstAttemptCorrect;
-      totalDueReviews += qbStats.dueReviews;
+      totalDueReviews += safeDue;
       totalWrongCount += qbStats.wrongCount;
       totalCompletedMockSessions += qbStats.completedMockSessions;
 
-      if (qbStats.dueReviews > maxDueCount) {
-        maxDueCount = qbStats.dueReviews;
+      if (safeDue > maxDueCount) {
+        maxDueCount = safeDue;
         dueBankKey = def.bankKey;
       }
 
@@ -452,9 +517,12 @@ export function readOverviewLearningSummary(
         const readySets = qbManifest.sets.filter((s) => s.status === "ready");
         for (const s of readySets) {
           const st = qbStats.bySet[s.setNo];
-          if (st?.activeMockSession && activeMockSetNo === null) {
-            activeMockBankKey = def.bankKey;
-            activeMockSetNo = s.setNo;
+          if (st?.activeMockSession) {
+            if (bankActiveMockSetNo === null) bankActiveMockSetNo = s.setNo;
+            if (activeMockSetNo === null) {
+              activeMockBankKey = def.bankKey;
+              activeMockSetNo = s.setNo;
+            }
           }
           if (
             st &&
@@ -484,6 +552,17 @@ export function readOverviewLearningSummary(
           nextSetNo = activeMockSetNo ?? unfinished?.setNo ?? 1;
         }
       }
+
+      banks.push({
+        bankKey: def.bankKey,
+        title: def.title,
+        subjectLabel: def.subjectLabel,
+        totalQuestions: qbManifest?.readyQuestionCount ?? 0,
+        answeredQuestions: qbStats.totalAnswered,
+        dueReviews: safeDue,
+        wrongCount: qbStats.wrongCount,
+        activeMockSetNo: bankActiveMockSetNo,
+      });
     }
 
     if (activeMockBankKey) {
@@ -511,6 +590,7 @@ export function readOverviewLearningSummary(
       activeMockSetNo,
       dueBankKey,
       nextSetNo,
+      banks,
     };
 
     const hasData =
@@ -520,6 +600,7 @@ export function readOverviewLearningSummary(
       shenlunTotalAttempts > 0 ||
       shenlunMasteredLessons > 0 ||
       suansuan.totalRuns > 0 ||
+      suansuan.wrongCount > 0 ||
       qbank.answeredQuestions > 0 ||
       qbank.completedMockSessions > 0;
 
@@ -530,6 +611,7 @@ export function readOverviewLearningSummary(
         startedLessons,
         answeredQuestions,
         dueReviews: dueQueue.length,
+        wrongCount: tutorialWrongCount,
         lastCourseKey,
         lastLessonId,
       },

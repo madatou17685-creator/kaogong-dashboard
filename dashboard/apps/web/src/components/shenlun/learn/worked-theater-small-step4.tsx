@@ -164,7 +164,7 @@ export function SmallTheaterStep4({
                   {r.referenceGroup === "local-compact-demo" && isControlled ? (
                     <span
                       data-grid-controlled-badge
-                      className="rounded border border-positive/40 bg-positive/15 px-1 text-[10px] font-bold text-positive"
+                      className="rounded border border-positive/40 bg-positive/15 px-1 text-2xs font-bold text-positive"
                     >
                       已控格
                     </span>

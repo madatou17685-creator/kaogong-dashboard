@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 11;
+export const LEARNING_SCHEMA_VERSION = 12;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -353,4 +353,16 @@ CREATE INDEX IF NOT EXISTS idx_qbank_sessions_lookup
 
 CREATE INDEX IF NOT EXISTS idx_qbank_sessions_bank
   ON qbank_sessions (bank_key, updated_at DESC);
+
+-- ============================================================
+-- 用户考情与考期偏好表（Schema v12，冷启动无 fenbi.db 时独立落盘）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS user_exam_prefs (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  preset_key TEXT,
+  exam_date TEXT,
+  target_score REAL,
+  updated_at INTEGER NOT NULL
+);
 `;

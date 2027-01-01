@@ -10,6 +10,8 @@ type ToastTone = "positive" | "warning" | "negative";
 interface ToastState {
   tone: ToastTone;
   text: string;
+  actionHref?: string;
+  actionLabel?: string;
 }
 
 interface SyncApiResponse {
@@ -34,11 +36,33 @@ const REASON_LABEL: Record<string, string> = {
   failed: "同步失败",
 };
 
-function reasonText(reason: string | undefined, error: string | undefined, status: number): string {
+function reasonText(reason: string | undefined, error: string | undefined, status: number): ToastState {
+  if (reason === "db_unavailable") {
+    return {
+      tone: "warning",
+      text: "当前为本机模式，尚未初始化粉笔采集库。本机工坊无需同步即可直接使用；如需同步粉笔记录，请先在设置页查看绑定指引。",
+      actionHref: "/settings#fenbi-sync",
+      actionLabel: "查看绑定指引",
+    };
+  }
+  if (reason === "auth_error") {
+    return {
+      tone: "negative",
+      text: "粉笔 Cookie 已失效，请先更新本机 Cookie 后再试。",
+      actionHref: "/settings#cookie-guide",
+      actionLabel: "更新指引",
+    };
+  }
   const key = reason ?? `http_${status}`;
   const label = REASON_LABEL[key] ?? "同步请求失败";
   const detail = error?.trim();
-  return `${label}（${key}）${detail ? `：${detail}` : ""}`;
+  // 避免重复拼接与 label 相同的错误文本
+  const dedupedDetail =
+    detail && detail !== label && !detail.startsWith(label) ? detail : null;
+  return {
+    tone: "negative",
+    text: `${label}${dedupedDetail ? `：${dedupedDetail}` : ""}`,
+  };
 }
 
 /**
@@ -89,10 +113,7 @@ export function RefreshButton() {
       }
 
       if (!response.ok) {
-        setToast({
-          tone: "negative",
-          text: reasonText(body?.reason, body?.error ?? undefined, response.status),
-        });
+        setToast(reasonText(body?.reason, body?.error ?? undefined, response.status));
         return;
       }
 
@@ -168,7 +189,18 @@ export function RefreshButton() {
           ) : (
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           )}
-          <p className="min-w-0 flex-1 break-words font-medium">{toast.text}</p>
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <p className="break-words font-medium">{toast.text}</p>
+            {toast.actionHref && toast.actionLabel ? (
+              <a
+                href={toast.actionHref}
+                onClick={() => setToast(null)}
+                className="inline-flex items-center font-semibold underline underline-offset-2 hover:opacity-80"
+              >
+                {toast.actionLabel} →
+              </a>
+            ) : null}
+          </div>
           <button
             type="button"
             onClick={() => setToast(null)}

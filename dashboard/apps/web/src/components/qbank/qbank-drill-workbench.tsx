@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,6 +16,7 @@ import {
   Maximize2,
   Menu,
   Minimize2,
+  Pencil,
   RotateCcw,
 } from "lucide-react";
 import type {
@@ -43,12 +45,43 @@ import {
 } from "@/components/tutorial/workbench/lazy-scratchpad";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
 import { LearningSessionProvider } from "@/components/tutorial/workbench/use-learning-session";
+import {
+  HotkeyHelpButton,
+  type HotkeyHelpItem,
+} from "@/components/workbench/hotkey-help-button";
+import { useDrillShortcuts } from "@/lib/hooks/use-drill-shortcuts";
 import { qbankQuestionToIR } from "@/lib/qbank-adapter";
 import type { QbankDrillPageData } from "@/lib/queries/qbank";
 import { cn } from "@/lib/cn";
 
+const DynamicBlankScratchpadDrawer = dynamic(
+  () =>
+    import("@/components/workbench/blank-scratchpad-drawer").then(
+      (mod) => mod.BlankScratchpadDrawer,
+    ),
+  { ssr: false },
+);
+
 type QueueStatusFilter = "all" | "unanswered" | "wrong";
 const JUMP_PAGE_SIZE = 30;
+
+const QBANK_DRILL_HOTKEYS: readonly HotkeyHelpItem[] = [
+  { keys: ["A–D", "1–4"], label: "选中选项" },
+  { keys: ["Enter"], label: "提交判定 / 判后进下一题" },
+  { keys: ["←", "→"], label: "上一题 / 下一题" },
+  { keys: ["P"], label: "开关空白演草纸 / 手写草稿" },
+  { keys: ["?"], label: "打开 / 关闭本速查卡" },
+];
+
+interface QbankDrillResumeState {
+  statusFilter: QueueStatusFilter;
+  setFilter: number | "all";
+  cursor: number;
+}
+
+function isQueueStatusFilter(value: unknown): value is QueueStatusFilter {
+  return value === "all" || value === "unanswered" || value === "wrong";
+}
 
 export function QbankDrillWorkbench({
   initialData,
@@ -94,8 +127,20 @@ export function QbankDrillWorkbench({
     Math.floor(initialCursor / JUMP_PAGE_SIZE),
   );
   const [mobileMaterialOpen, setMobileMaterialOpen] = useState(true);
+  const [mobilePane, setMobilePane] = useState<"split" | "material" | "question">(
+    "split",
+  );
   const [wideMaterialPane, setWideMaterialPane] = useState(false);
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
+  const [blankPadOpen, setBlankPadOpen] = useState(false);
+  const [hideMaterialInk, setHideMaterialInk] = useState(false);
+  const resumeHydratedRef = useRef(false);
+
+  const drillResumeKey = useMemo(
+    () =>
+      `kg:qbank:drill:v1:${bankKey}:${mode}:${category ?? ""}:${reviewTab}`,
+    [bankKey, category, mode, reviewTab],
+  );
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [peekingId, setPeekingId] = useState<string | null>(null);
   const [historyPeekMap, setHistoryPeekMap] = useState<
@@ -152,6 +197,112 @@ export function QbankDrillWorkbench({
     },
     [visibleItems.length],
   );
+
+  // 刷新恢复 statusFilter / setFilter / cursor（优先读 URL searchParams，其次 sessionStorage）
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlStatus = params.get("status");
+        const urlSet = params.get("set");
+        const urlI = params.get("i");
+
+        const rawSaved = window.sessionStorage.getItem(drillResumeKey);
+        const saved = rawSaved
+          ? (JSON.parse(rawSaved) as Partial<QbankDrillResumeState>)
+          : null;
+
+        let nextStatus: QueueStatusFilter = "all";
+        if (isQueueStatusFilter(urlStatus)) nextStatus = urlStatus;
+        else if (saved && isQueueStatusFilter(saved.statusFilter)) {
+          nextStatus = saved.statusFilter;
+        }
+
+        let nextSet: number | "all" = "all";
+        if (urlSet !== null && urlSet !== "all") {
+          const parsedSet = Number(urlSet);
+          if (
+            Number.isInteger(parsedSet) &&
+            availableSetNos.includes(parsedSet)
+          ) {
+            nextSet = parsedSet;
+          }
+        } else if (
+          urlSet === null &&
+          saved &&
+          typeof saved.setFilter === "number" &&
+          availableSetNos.includes(saved.setFilter)
+        ) {
+          nextSet = saved.setFilter;
+        }
+
+        let nextCursor = initialCursor;
+        if (urlI !== null) {
+          const parsedI = Number(urlI);
+          if (Number.isInteger(parsedI) && parsedI >= 1) {
+            nextCursor = Math.max(0, parsedI - 1);
+          }
+        } else if (saved && typeof saved.cursor === "number" && saved.cursor >= 0) {
+          nextCursor = saved.cursor;
+        }
+
+        setStatusFilter(nextStatus);
+        setSetFilter(nextSet);
+        setCursor(nextCursor);
+        setJumpPage(Math.floor(nextCursor / JUMP_PAGE_SIZE));
+      } catch {
+        // 忽略无效存储
+      } finally {
+        resumeHydratedRef.current = true;
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // 仅在队列键切换或挂载时恢复一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drillResumeKey]);
+
+  // 将 statusFilter / setFilter / cursor 同步至 sessionStorage 与 URL（replaceState 不触发服务端重挂载）
+  useEffect(() => {
+    if (!resumeHydratedRef.current) return;
+    try {
+      const payload: QbankDrillResumeState = {
+        statusFilter,
+        setFilter,
+        cursor: safeCursor,
+      };
+      window.sessionStorage.setItem(drillResumeKey, JSON.stringify(payload));
+    } catch {
+      // 忽略
+    }
+    try {
+      const url = new URL(window.location.href);
+      if (statusFilter === "all") url.searchParams.delete("status");
+      else url.searchParams.set("status", statusFilter);
+      if (setFilter === "all") url.searchParams.delete("set");
+      else url.searchParams.set("set", String(setFilter));
+      if (safeCursor <= 0) url.searchParams.delete("i");
+      else url.searchParams.set("i", String(safeCursor + 1));
+      window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+    } catch {
+      // 忽略
+    }
+  }, [drillResumeKey, safeCursor, setFilter, statusFilter]);
+
+  const currentHasMaterialBlocks = Boolean(
+    current && (materialsById[current.materialId]?.blocks.length ?? 0) > 0,
+  );
+
+  useDrillShortcuts({
+    enabled: visibleItems.length > 0,
+    onPrev: safeCursor > 0 ? () => jumpToIndex(safeCursor - 1) : undefined,
+    onNext:
+      safeCursor < visibleItems.length - 1
+        ? () => jumpToIndex(safeCursor + 1)
+        : undefined,
+    onToggleScratchpad: currentHasMaterialBlocks
+      ? () => setBlankPadOpen((v) => !v)
+      : undefined,
+  });
 
   const handleServerSubmit = useCallback(
     async (questionId: string, choice: string, durationMs: number) => {
@@ -305,7 +456,7 @@ export function QbankDrillWorkbench({
 
   return (
     <LearningSessionProvider initialSnapshot={snapshot}>
-      <div className="min-w-0 space-y-4">
+      <div className={cn("min-w-0 space-y-4", blankPadOpen && "pb-72")}>
         <header className="sticky top-0 z-30 -mx-4 flex h-14 items-center justify-between gap-2 border-b-2 border-line-strong bg-canvas px-4 lg:-mx-10 lg:px-10">
           <div className="flex min-w-0 items-center gap-2">
             <button
@@ -336,6 +487,7 @@ export function QbankDrillWorkbench({
                 ? `${safeCursor + 1} / ${visibleItems.length}`
                 : "0 / 0"}
             </span>
+            <HotkeyHelpButton items={QBANK_DRILL_HOTKEYS} compact />
             <ThemeToggle />
           </div>
         </header>
@@ -948,6 +1100,11 @@ export function QbankDrillWorkbench({
                     hideSourceBeforeSubmit
                     hideDefaultAnalysis
                     hideDefaultErrorTagLink
+                    onNextQuestion={
+                      safeCursor < visibleItems.length - 1
+                        ? () => jumpToIndex(safeCursor + 1)
+                        : undefined
+                    }
                     submittingServer={submittingId === current.question.id}
                     onServerSubmit={(choice, durationMs) =>
                       handleServerSubmit(current.question.id, choice, durationMs)
@@ -968,11 +1125,71 @@ export function QbankDrillWorkbench({
               );
             }
 
+            const hasSavedMaterialStrokes = Boolean(
+              savedInk?.strokesJson &&
+                savedInk.strokesJson !== "[]" &&
+                savedInk.strokesJson.trim() !== "",
+            );
+            const effectiveMaterialStorage: CustomScratchpadStorage =
+              hideMaterialInk && !scratchpadOpen
+                ? { ...scratchpadStorage, strokesJson: undefined }
+                : scratchpadStorage;
+
             return (
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+              <div className="space-y-3">
+                <div className="sticky top-[56px] z-20 -mx-4 flex items-center justify-between gap-2 border-b border-line bg-canvas px-4 py-1.5 lg:hidden">
+                  <div
+                    role="tablist"
+                    aria-label="移动端材料与题目切换"
+                    className="inline-flex rounded-full border border-line-strong bg-surface-2 p-0.5"
+                  >
+                    {(
+                      [
+                        { key: "split", label: "上下双窗" },
+                        { key: "material", label: "看材料" },
+                        { key: "question", label: "做题" },
+                      ] as const
+                    ).map((tab) => (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={mobilePane === tab.key}
+                        onClick={() => setMobilePane(tab.key)}
+                        className={cn(
+                          "tap-control min-h-9 rounded-full px-3 py-1 text-2xs font-semibold transition-colors",
+                          mobilePane === tab.key
+                            ? "bg-riso-butter text-riso-ink shadow-control"
+                            : "text-muted hover:text-ink",
+                        )}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setBlankPadOpen((v) => !v)}
+                    aria-pressed={blankPadOpen}
+                    className={cn(
+                      "tap-control inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 text-2xs font-semibold",
+                      blankPadOpen
+                        ? "border-line-strong bg-riso-butter text-riso-ink"
+                        : "border-line bg-surface text-ink",
+                    )}
+                  >
+                    <Pencil className="size-3.5" aria-hidden />
+                    演草纸
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
                 <aside
                   className={cn(
                     "min-w-0 lg:sticky lg:top-[calc(var(--sticky-chrome-h,56px)+1rem)] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:overflow-y-auto",
+                    mobilePane === "question" && "hidden lg:block",
+                    mobilePane === "split" &&
+                      "max-h-[38dvh] overflow-y-auto rounded-card border border-line-sheet md:max-h-[42dvh] lg:max-h-[calc(100dvh-var(--sticky-chrome-h,56px)-2rem)] lg:border-0",
                     wideMaterialPane ? "lg:col-span-7" : "lg:col-span-5",
                   )}
                 >
@@ -982,13 +1199,13 @@ export function QbankDrillWorkbench({
                       courseKey={courseKey}
                       editing={scratchpadOpen}
                       onExit={() => setScratchpadOpen(false)}
-                      customStorage={scratchpadStorage}
+                      customStorage={effectiveMaterialStorage}
                     />
-                    <div className="sticky top-[56px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5 lg:static lg:mx-0 lg:mt-0 lg:bg-transparent lg:px-0 lg:py-0 lg:pb-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
                       <span className="text-xs font-bold text-ink">
                         {current.setTitle} · {currentMaterial.title}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         {hasTableInMaterial ? (
                           <button
                             type="button"
@@ -1013,9 +1230,51 @@ export function QbankDrillWorkbench({
                           questionId={inkTargetId}
                           courseKey={courseKey}
                           editing={scratchpadOpen}
-                          onToggle={() => setScratchpadOpen((v) => !v)}
-                          customStorage={scratchpadStorage}
+                          onToggle={() => {
+                            setHideMaterialInk(false);
+                            setScratchpadOpen((v) => !v);
+                          }}
+                          customStorage={effectiveMaterialStorage}
                         />
+                        {hasSavedMaterialStrokes ? (
+                          <button
+                            type="button"
+                            onClick={() => setHideMaterialInk((v) => !v)}
+                            aria-pressed={hideMaterialInk}
+                            className={cn(
+                              "tap-control inline-flex items-center gap-1 rounded-control border px-2 py-1 text-2xs font-medium",
+                              hideMaterialInk
+                                ? "border-mark bg-mark-soft text-mark"
+                                : "border-line bg-surface text-muted hover:text-ink",
+                            )}
+                          >
+                            {hideMaterialInk ? (
+                              <>
+                                <Eye className="size-3" aria-hidden />
+                                显示笔迹
+                              </>
+                            ) : (
+                              <>
+                                <EyeOff className="size-3" aria-hidden />
+                                隐藏笔迹
+                              </>
+                            )}
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => setBlankPadOpen((v) => !v)}
+                          aria-pressed={blankPadOpen}
+                          className={cn(
+                            "tap-control inline-flex items-center gap-1 rounded-control border px-2.5 py-1 text-xs font-semibold transition-colors",
+                            blankPadOpen
+                              ? "border-line-strong bg-riso-butter text-riso-ink"
+                              : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
+                          )}
+                        >
+                          <Pencil className="size-3.5" aria-hidden />
+                          空白演草纸 (P)
+                        </button>
                         <button
                           type="button"
                           aria-expanded={mobileMaterialOpen}
@@ -1025,12 +1284,12 @@ export function QbankDrillWorkbench({
                           {mobileMaterialOpen ? (
                             <>
                               <ChevronUp className="size-3" aria-hidden />
-                              收起材料
+                              收起
                             </>
                           ) : (
                             <>
                               <ChevronDown className="size-3" aria-hidden />
-                              展开材料
+                              展开
                             </>
                           )}
                         </button>
@@ -1052,6 +1311,9 @@ export function QbankDrillWorkbench({
                 <div
                   className={cn(
                     "min-w-0 space-y-3",
+                    mobilePane === "material" && "hidden lg:block",
+                    mobilePane === "split" &&
+                      "md:max-h-[48dvh] md:overflow-y-auto md:pr-1 lg:max-h-none lg:overflow-visible lg:pr-0",
                     wideMaterialPane ? "lg:col-span-5" : "lg:col-span-7",
                   )}
                 >
@@ -1068,6 +1330,11 @@ export function QbankDrillWorkbench({
                     hideSourceBeforeSubmit
                     hideDefaultAnalysis
                     hideDefaultErrorTagLink
+                    onNextQuestion={
+                      safeCursor < visibleItems.length - 1
+                        ? () => jumpToIndex(safeCursor + 1)
+                        : undefined
+                    }
                     submittingServer={submittingId === current.question.id}
                     onServerSubmit={(choice, durationMs) =>
                       handleServerSubmit(current.question.id, choice, durationMs)
@@ -1101,6 +1368,16 @@ export function QbankDrillWorkbench({
 
                   {navFooter}
                 </div>
+                </div>
+
+                {blankPadOpen ? (
+                  <DynamicBlankScratchpadDrawer
+                    open={true}
+                    onClose={() => setBlankPadOpen(false)}
+                    sheetKey={`drill:${current.question.id}`}
+                    sheetLabel={`${current.setTitle} · 第 ${current.question.questionNo} 题演草纸`}
+                  />
+                ) : null}
               </div>
             );
           })()

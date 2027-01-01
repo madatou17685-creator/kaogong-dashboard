@@ -469,18 +469,24 @@ function CrossSectionScene({
   );
 }
 
-function RenderBadSectionSvg({ kind }: { kind: SectionSvgFallbackKind }) {
+function RenderBadSectionSvg({
+  kind,
+  palette,
+}: {
+  kind: SectionSvgFallbackKind;
+  palette: Riso3DPalette;
+}) {
   if (kind === "heptagon-bad") {
     return (
       <>
         <polygon
           points="80,18 118,34 130,72 110,112 50,112 30,72 42,34"
-          fill="#ffe2dc"
-          stroke="#b83428"
+          fill={palette.coralSoft}
+          stroke={palette.accent}
           strokeWidth="2.5"
           strokeDasharray="6,4"
         />
-        <line x1="26" y1="22" x2="134" y2="118" stroke="#b83428" strokeWidth="3.5" />
+        <line x1="26" y1="22" x2="134" y2="118" stroke={palette.accent} strokeWidth="3.5" />
       </>
     );
   }
@@ -490,12 +496,12 @@ function RenderBadSectionSvg({ kind }: { kind: SectionSvgFallbackKind }) {
         <polyline
           points="26,108 72,62 132,82"
           fill="none"
-          stroke="#b83428"
+          stroke={palette.accent}
           strokeWidth="4"
           strokeDasharray="6,4"
         />
-        <circle cx="72" cy="62" r="7" fill="#b83428" />
-        <text x="80" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill="#982b20">
+        <circle cx="72" cy="62" r="7" fill={palette.accent} />
+        <text x="80" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill={palette.accent}>
           刀面拐弯 ✗
         </text>
       </>
@@ -505,13 +511,13 @@ function RenderBadSectionSvg({ kind }: { kind: SectionSvgFallbackKind }) {
     <>
       <polygon
         points="40,22 40,112 124,112"
-        fill="#ffe2dc"
-        stroke="#b83428"
+        fill={palette.coralSoft}
+        stroke={palette.accent}
         strokeWidth="2.5"
         strokeDasharray="6,4"
       />
-      <rect x="40" y="96" width="16" height="16" fill="none" stroke="#b83428" strokeWidth="2" />
-      <line x1="26" y1="22" x2="134" y2="118" stroke="#b83428" strokeWidth="3.5" />
+      <rect x="40" y="96" width="16" height="16" fill="none" stroke={palette.accent} strokeWidth="2" />
+      <line x1="26" y1="22" x2="134" y2="118" stroke={palette.accent} strokeWidth="3.5" />
     </>
   );
 }
@@ -788,7 +794,7 @@ export function CrossSection3DLab() {
 
         {/* 右：2D 同步正视截面投影 + 自由切刀滑杆 */}
         <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex flex-col items-center justify-center rounded-card border-2 border-line-strong bg-media-paper p-3">
+          <div className="flex flex-col items-center justify-center rounded-card border-2 border-line-strong bg-surface-2 p-3 text-ink">
             <svg
               viewBox="0 0 160 136"
               className="h-[132px] w-full max-w-[180px]"
@@ -796,26 +802,26 @@ export function CrossSection3DLab() {
               aria-label={isBadPreset ? `${preset.label}非法截面示意` : `${liveSection.shapeLabel} 2D 正视截面`}
             >
               {/* 轻底格辅助线 */}
-              <line x1="16" y1="68" x2="144" y2="68" stroke="#c9c0ae" strokeDasharray="3,3" strokeWidth="1" />
-              <line x1="80" y1="12" x2="80" y2="124" stroke="#c9c0ae" strokeDasharray="3,3" strokeWidth="1" />
+              <line x1="16" y1="68" x2="144" y2="68" stroke={palette.grid} strokeDasharray="3,3" strokeWidth="1" />
+              <line x1="80" y1="12" x2="80" y2="124" stroke={palette.grid} strokeDasharray="3,3" strokeWidth="1" />
               {isBadPreset ? (
-                <RenderBadSectionSvg kind={preset.sectionSvg} />
+                <RenderBadSectionSvg kind={preset.sectionSvg} palette={palette} />
               ) : liveSection.isEmpty ? (
-                <text x="80" y="72" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#595578">
+                <text x="80" y="72" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={palette.edgeSoft}>
                   未切到实体
                 </text>
               ) : (
                 <path
                   d={loopsToSvgPath(liveSection.loops)}
-                  fill="#6fd3b8"
+                  fill={palette.cutFill}
                   fillRule="evenodd"
-                  stroke="#1e1b3a"
+                  stroke={palette.edge}
                   strokeWidth="2.4"
                   strokeLinejoin="round"
                 />
               )}
             </svg>
-            <p className="mt-1 text-center text-xs font-semibold text-riso-ink">
+            <p className="mt-1 text-center text-xs font-semibold text-ink">
               {isBadPreset ? preset.shapeName : `2D 正视截面：${liveSection.shapeLabel}`}
             </p>
           </div>

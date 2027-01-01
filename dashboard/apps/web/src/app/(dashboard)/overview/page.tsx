@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles, Target } from "lucide-react";
 import { VolumeAccuracyChart } from "@/components/charts/dynamic-charts";
 import {
   BlueprintMissingState,
-  DbErrorState,
   NoDataGuide,
   SectionEmpty,
 } from "@/components/db-states";
@@ -32,9 +31,21 @@ import {
   percentValue,
 } from "@/lib/format";
 import { loadOverview } from "@/lib/queries/overview-loader";
-import { readOverviewLearningSummary } from "@/lib/queries/overview-learning";
+import {
+  readOverviewLearningSummary,
+  type OverviewLearningSummary,
+} from "@/lib/queries/overview-learning";
+import {
+  hasFenbiDbFile,
+  readEffectiveExamPrefs,
+} from "@/lib/queries/user-exam-prefs";
 import { sheetTypeLabel } from "@/lib/sheet-type";
-import { pickTodayAction, pickTodayActions } from "@/lib/today-action";
+import {
+  buildTodayStudyFlow,
+  pickTodayAction,
+  pickTodayActions,
+  type TodayStudyFlowStep,
+} from "@/lib/today-action";
 import { XINGCE_NON_EXAM_COURSES_BY_PRESET } from "@/lib/queries/tutorial-workbench-core";
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import { cn } from "@/lib/cn";
@@ -94,22 +105,414 @@ function ScopeNotice({
   );
 }
 
+function TodayStudyFlowSection({
+  steps,
+  compact = false,
+}: {
+  steps: readonly TodayStudyFlowStep[];
+  compact?: boolean;
+}) {
+  if (steps.length === 0) return null;
+  return (
+    <section aria-labelledby="today-flow-title" className="space-y-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h2
+            id="today-flow-title"
+            className="font-display text-[19px] font-bold tracking-tight text-ink"
+          >
+            今日备考任务流
+          </h2>
+          <span className="text-2xs text-subtle">
+            按优先级自动编排 {steps.length} 步闭环 · 一键按步开练
+          </span>
+        </div>
+        <Link
+          href="/errors"
+          className="tap-control inline-flex items-center gap-1 text-2xs font-semibold text-accent hover:text-accent-strong"
+        >
+          全站清错入口 →
+        </Link>
+      </div>
+      <ol
+        className={cn(
+          "grid gap-3",
+          compact
+            ? "sm:grid-cols-2 lg:grid-cols-4"
+            : "sm:grid-cols-2 xl:grid-cols-5",
+        )}
+      >
+        {steps.map((step) => {
+          const isFirst = step.stepNo === 1;
+          return (
+            <li key={step.id} className="flex">
+              <Link
+                href={step.href}
+                className={cn(
+                  "paper-card-interactive group flex w-full flex-col justify-between p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  isFirst && compact ? "riso-card-active" : "riso-card-sm",
+                )}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-2xs font-bold text-ink">
+                      <span
+                        className={cn(
+                          "grid size-5 place-items-center rounded-full border border-line-strong text-2xs font-bold num text-riso-ink",
+                          step.priority === "urgent"
+                            ? "bg-riso-coral"
+                            : step.priority === "core"
+                              ? "bg-riso-butter"
+                              : "bg-riso-mint",
+                        )}
+                      >
+                        {step.stepNo}
+                      </span>
+                      {step.tag}
+                    </span>
+                    <span className="text-2xs num text-subtle">
+                      {step.durationHint}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-sm font-bold leading-snug text-ink transition-colors group-hover:text-accent">
+                    {step.title}
+                  </p>
+                  <p className="mt-1.5 text-2xs leading-5 text-muted">
+                    {step.detail}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent group-hover:underline">
+                  {step.cta}
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function LocalWorkshopsGrid({
+  learningSummary,
+  countdown,
+}: {
+  learningSummary: OverviewLearningSummary;
+  countdown: ReturnType<typeof formatExamCountdown>;
+}) {
+  const unifiedDueCount =
+    learningSummary.tutorial.dueReviews + learningSummary.qbank.dueReviews;
+  return (
+    <section aria-labelledby="workshop-summary-title" className="space-y-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h2
+            id="workshop-summary-title"
+            className="font-display text-[19px] font-bold tracking-tight text-ink"
+          >
+            本机工坊进度
+          </h2>
+          <span className="text-2xs text-subtle">
+            本机学习记录 · 独立口径，不与粉笔采集混算
+          </span>
+        </div>
+        {countdown.status === "unset" || countdown.status === "passed" ? (
+          <Link
+            href="/settings#exam-date"
+            className="tap-control inline-flex items-center text-2xs font-semibold num text-accent transition-colors hover:text-accent-strong"
+            title={countdown.note}
+          >
+            {countdown.label} →
+          </Link>
+        ) : (
+          <Link
+            href="/settings#exam-date"
+            className="tap-control inline-flex items-center text-2xs font-medium num text-subtle transition-colors hover:text-ink"
+            title={countdown.note}
+          >
+            {countdown.label}
+          </Link>
+        )}
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Link
+          href={
+            unifiedDueCount > 0 ? "/tutorials/practice?mode=due" : "/tutorials"
+          }
+          className="riso-card-sm paper-card-interactive group p-5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-muted">行测教程</span>
+            {unifiedDueCount > 0 ? (
+              <Badge tone="warning">
+                待复习 {formatInt(unifiedDueCount)}
+              </Badge>
+            ) : (
+              <Badge tone="positive">复习已清</Badge>
+            )}
+          </div>
+          <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+            已掌握 {formatInt(learningSummary.tutorial.masteredLessons)} 课
+          </p>
+          <p className="mt-1.5 text-2xs num text-subtle">
+            已开启 {formatInt(learningSummary.tutorial.startedLessons)} 课 · 累计作答{" "}
+            {formatInt(learningSummary.tutorial.answeredQuestions)} 题
+          </p>
+        </Link>
+
+        <div className="riso-card-sm paper-card-interactive group flex flex-col justify-between p-5">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/shenlun"
+              className="tap-control inline-flex items-center text-xs font-bold text-muted hover:text-ink"
+            >
+              申论工坊
+            </Link>
+            {learningSummary.shenlun.pendingDiagnosis > 0 ? (
+              <Link
+                href="/shenlun/review?tab=pending"
+                className="transition-opacity hover:opacity-80"
+              >
+                <Badge tone="warning">
+                  待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题 →
+                </Badge>
+              </Link>
+            ) : learningSummary.shenlun.pendingRevision > 0 ? (
+              <Link
+                href="/shenlun/review?tab=pending"
+                className="transition-opacity hover:opacity-80"
+              >
+                <Badge tone="warning">
+                  待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 →
+                </Badge>
+              </Link>
+            ) : learningSummary.shenlun.daysSinceLastShenlun !== null &&
+              learningSummary.shenlun.daysSinceLastShenlun >= 5 ? (
+              <Badge tone="warning">
+                已 {formatInt(learningSummary.shenlun.daysSinceLastShenlun)} 天未练
+              </Badge>
+            ) : (
+              <Badge tone="neutral">闭环中</Badge>
+            )}
+          </div>
+          <Link href="/shenlun" className="block">
+            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+              已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题 · 课程{" "}
+              {formatInt(learningSummary.shenlun.masteredLessons)}/
+              {formatInt(learningSummary.shenlun.totalLessons)}
+            </p>
+            <p className="mt-1.5 text-2xs num text-subtle">
+              已提交作答 {formatInt(learningSummary.shenlun.totalAttempts)} 次 ·
+              待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·
+              素材待背 {formatInt(learningSummary.shenlun.arsenalSrsDue)} 张
+            </p>
+          </Link>
+        </div>
+
+        <Link
+          href="/suansuan"
+          className="riso-card-sm paper-card-interactive group p-5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-muted">速算练习</span>
+            <Badge tone="neutral">
+              近 7 天 {formatInt(learningSummary.suansuan.last7dRuns)} 轮
+            </Badge>
+          </div>
+          <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+            近 7 天 {formatInt(learningSummary.suansuan.last7dQuestions)} 题
+          </p>
+          <p className="mt-1.5 text-2xs num text-subtle">
+            累计 {formatInt(learningSummary.suansuan.totalRuns)} 轮
+            {learningSummary.suansuan.last7dQuestions > 0
+              ? ` · 近 7 天正确率 ${formatPercent(
+                  learningSummary.suansuan.last7dCorrect /
+                    learningSummary.suansuan.last7dQuestions,
+                  0,
+                )}`
+              : " · 点击进入资料速算与无限练习"}
+          </p>
+        </Link>
+
+        <div className="riso-card-sm paper-card-interactive group flex flex-col justify-between p-5">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/qbank"
+              className="tap-control inline-flex items-center text-xs font-bold text-muted hover:text-ink"
+            >
+              独立题库实战
+            </Link>
+            {learningSummary.qbank.activeMockSetNo !== null ? (
+              <Link
+                href={`/qbank/${learningSummary.qbank.activeMockBankKey ?? learningSummary.qbank.bankKey}/set/${learningSummary.qbank.activeMockSetNo}?mode=mock`}
+                className="transition-opacity hover:opacity-80"
+              >
+                <Badge tone="warning">
+                  继续第 {String(learningSummary.qbank.activeMockSetNo).padStart(2, "0")} 套 →
+                </Badge>
+              </Link>
+            ) : learningSummary.qbank.dueReviews > 0 ? (
+              <Link
+                href={`/qbank/${learningSummary.qbank.dueBankKey ?? learningSummary.qbank.bankKey}/drill?mode=review&tab=due`}
+                className="transition-opacity hover:opacity-80"
+              >
+                <Badge tone="warning">
+                  到期复习 {formatInt(learningSummary.qbank.dueReviews)} →
+                </Badge>
+              </Link>
+            ) : (
+              <Badge tone="neutral">
+                {learningSummary.qbank.activeBankCount > 1
+                  ? `${learningSummary.qbank.activeBankCount} 套题库`
+                  : `${formatInt(learningSummary.qbank.totalQuestions)} 题`}
+              </Badge>
+            )}
+          </div>
+          <Link href="/qbank" className="block">
+            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
+              已作答 {formatInt(learningSummary.qbank.answeredQuestions)}/
+              {formatInt(learningSummary.qbank.totalQuestions)} 题
+            </p>
+            <p className="mt-1.5 text-2xs num text-subtle">
+              首答率{" "}
+              {learningSummary.qbank.firstAttemptPct !== null
+                ? `${learningSummary.qbank.firstAttemptPct}%`
+                : "—"}
+              {learningSummary.qbank.latestDeltaLabel
+                ? ` · ${learningSummary.qbank.latestDeltaLabel}`
+                : ` · 模考 ${formatInt(learningSummary.qbank.completedMockSessions)} 次`}
+              {learningSummary.qbank.wrongCount > 0
+                ? ` · 错题 ${formatInt(learningSummary.qbank.wrongCount)}`
+                : ""}
+            </p>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LocalColdStartOverview({
+  learningSummary,
+}: {
+  learningSummary: OverviewLearningSummary;
+}) {
+  const prefs = readEffectiveExamPrefs();
+  const countdown = formatExamCountdown(prefs.examDate, prefs.daysLeft);
+  const nonExamCourseKeys = XINGCE_NON_EXAM_COURSES_BY_PRESET[prefs.presetId];
+  const flowSteps = buildTodayStudyFlow({
+    topRoi: [],
+    latestIncomplete: null,
+    daysLeft: prefs.daysLeft,
+    dueReviewCount: learningSummary.tutorial.dueReviews,
+    qbankDueReviewCount: learningSummary.qbank.dueReviews,
+    activeQbankMockBankKey: learningSummary.qbank.activeMockBankKey,
+    activeQbankMockSetNo: learningSummary.qbank.activeMockSetNo,
+    pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
+    pendingShenlunRevision: learningSummary.shenlun.pendingRevision,
+    shenlunArsenalSrsDue: learningSummary.shenlun.arsenalSrsDue,
+    daysSinceLastShenlun: learningSummary.shenlun.daysSinceLastShenlun,
+    suansuanLast7dRuns: learningSummary.suansuan.last7dRuns,
+    suansuanWrongCount: learningSummary.suansuan.wrongCount,
+    lastTutorialCourseKey: learningSummary.tutorial.lastCourseKey,
+    lastTutorialLessonId: learningSummary.tutorial.lastLessonId,
+    nonExamCourseKeys,
+  });
+
+  return (
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="作战台 / 本机模式"
+        title="今日作战台"
+        description="零依赖开箱即用：行测教程、独立题库、申论工坊与速算训练全部本机运行，随时按步开练。"
+        actions={
+          <>
+            <ButtonLink href="/settings#exam-preset" variant="secondary" size="sm">
+              {prefs.preset.shortLabel} · 切换考区
+            </ButtonLink>
+            <ButtonLink href="/tutorials" variant="mark" size="sm">
+              开始学课程
+              <ArrowUpRight className="size-3.5" aria-hidden />
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <section className="riso-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line-sheet bg-riso-mint/35 px-2.5 py-0.5 text-2xs font-bold text-ink">
+              <Sparkles className="size-3" aria-hidden />
+              开箱即用 · 当前目标：{prefs.preset.name}
+            </span>
+            <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+              {learningSummary.hasData
+                ? "欢迎回来，继续今天的本机备考闭环"
+                : "无需配置外部账号，现在即可开始第一轮高效备考"}
+            </h2>
+            <p className="max-w-2xl text-xs leading-5 text-muted">
+              当前处于本机模式（{countdown.label}）。所有行测方法课、独立套题模考、申论精批工作台与速算练习记录均自动保存在本机学习库，并可在设置页随时一键 JSON 备份。
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <ButtonLink href="/settings#exam-date" variant="secondary" size="sm">
+              {countdown.status === "unset" ? "设置考期" : countdown.label}
+            </ButtonLink>
+            <ButtonLink href="/errors" variant="secondary" size="sm">
+              全站清错入口
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <TodayStudyFlowSection steps={flowSteps} compact />
+      <LocalWorkshopsGrid learningSummary={learningSummary} countdown={countdown} />
+
+      <details className="riso-sheet bg-surface-2/50 px-4 py-3 text-xs text-muted">
+        <summary className="cursor-pointer select-none font-semibold text-ink">
+          绑定粉笔解锁考情诊断与预测分（可选）
+        </summary>
+        <div className="mt-3 space-y-2 border-t border-line pt-3 text-xs leading-5 text-muted">
+          <p>
+            本机 4 大备考工坊完全不依赖粉笔数据。如果你同时在粉笔刷题，可以按指引在本机配置粉笔 Cookie 并拉取一次历史记录，即可在作战台额外解锁预测分、蓝图折算分、Top5 提分考点与套卷配速分析。
+          </p>
+          <p>
+            <Link
+              href="/settings#fenbi-sync"
+              className="font-semibold text-accent hover:underline"
+            >
+              前往设置页查看分步绑定指引 →
+            </Link>
+          </p>
+        </div>
+      </details>
+    </div>
+  );
+}
+
 async function OverviewContent() {
   await io();
+
+  const learningSummary = readOverviewLearningSummary();
+  const fenbiExists = hasFenbiDbFile();
+
+  if (!fenbiExists) {
+    return <LocalColdStartOverview learningSummary={learningSummary} />;
+  }
 
   const result = loadOverview();
 
   if (!result.ok) {
-    return (
-      <div className="space-y-6">
-        <Header />
-        {result.kind === "blueprint-missing" ? (
+    if (result.kind === "blueprint-missing") {
+      return (
+        <div className="space-y-6">
+          <Header />
           <BlueprintMissingState />
-        ) : (
-          <DbErrorState detail={result.detail} />
-        )}
-      </div>
-    );
+        </div>
+      );
+    }
+    return <LocalColdStartOverview learningSummary={learningSummary} />;
   }
 
   const data = result.data;
@@ -124,6 +527,10 @@ async function OverviewContent() {
       <div className="space-y-6">
         <Header />
         <SyncBanner state={syncBanner} />
+        <LocalWorkshopsGrid
+          learningSummary={learningSummary}
+          countdown={formatExamCountdown(data.examDate, data.daysLeft)}
+        />
         <NoDataGuide scope="报告快照" />
       </div>
     );
@@ -150,18 +557,28 @@ async function OverviewContent() {
     projection === null
       ? "蓝图缺失，无法折算"
       : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`;
-  const learningSummary = readOverviewLearningSummary();
+  const effectivePrefs = readEffectiveExamPrefs();
+  const effectiveExamDate = data.examDate ?? effectivePrefs.examDate;
+  const effectiveDaysLeft = data.daysLeft ?? effectivePrefs.daysLeft;
   const nonExamCourseKeys = data.activePresetId
     ? XINGCE_NON_EXAM_COURSES_BY_PRESET[data.activePresetId]
     : undefined;
   const actionInput = {
     topRoi: data.actionTopRoi,
     latestIncomplete,
-    daysLeft: data.daysLeft,
+    daysLeft: effectiveDaysLeft,
     dueReviewCount: learningSummary.tutorial.dueReviews,
+    qbankDueReviewCount: learningSummary.qbank.dueReviews,
+    activeQbankMockBankKey: learningSummary.qbank.activeMockBankKey,
+    activeQbankMockSetNo: learningSummary.qbank.activeMockSetNo,
     pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
     pendingShenlunRevision: learningSummary.shenlun.pendingRevision,
+    shenlunArsenalSrsDue: learningSummary.shenlun.arsenalSrsDue,
     daysSinceLastShenlun: learningSummary.shenlun.daysSinceLastShenlun,
+    suansuanLast7dRuns: learningSummary.suansuan.last7dRuns,
+    suansuanWrongCount: learningSummary.suansuan.wrongCount,
+    lastTutorialCourseKey: learningSummary.tutorial.lastCourseKey,
+    lastTutorialLessonId: learningSummary.tutorial.lastLessonId,
     activeWrong: debt.active,
     dataAnalysisPaceRatio: data.dataAnalysisPaceRatio,
     nonExamCourseKeys,
@@ -173,6 +590,7 @@ async function OverviewContent() {
       item.kind !== todayAction.kind ||
       item.href !== todayAction.href,
   );
+  const studyFlowSteps = buildTodayStudyFlow(actionInput);
   const reportSample =
     snapshot === null
       ? null
@@ -182,7 +600,7 @@ async function OverviewContent() {
           correctCount: snapshot.correctCount,
         };
 
-  const countdown = formatExamCountdown(data.examDate, data.daysLeft);
+  const countdown = formatExamCountdown(effectiveExamDate, effectiveDaysLeft);
 
   return (
     <div className="space-y-8">
@@ -208,196 +626,11 @@ async function OverviewContent() {
         projection={projection}
         todayAction={todayAction}
         secondaryActions={secondaryActions}
-        daysLeft={data.daysLeft}
+        daysLeft={effectiveDaysLeft}
       />
 
-      <section aria-labelledby="workshop-summary-title" className="space-y-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-line pb-2.5">
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <h2
-              id="workshop-summary-title"
-              className="font-display text-[19px] font-bold tracking-tight text-ink"
-            >
-              本机工坊进度
-            </h2>
-            <span className="text-2xs text-subtle">
-              本机学习记录 · 独立口径，不与粉笔采集混算
-            </span>
-          </div>
-          {countdown.status === "unset" || countdown.status === "passed" ? (
-            <Link
-              href="/settings#exam-date"
-              className="tap-control inline-flex items-center font-mono text-2xs font-semibold num text-accent transition-colors hover:text-accent-strong"
-              title={countdown.note}
-            >
-              {countdown.label} →
-            </Link>
-          ) : (
-            <span
-              className="font-mono text-2xs font-medium num text-subtle"
-              title={countdown.note}
-            >
-              {countdown.label}
-            </span>
-          )}
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Link
-            href={
-              learningSummary.tutorial.dueReviews > 0
-                ? "/tutorials/practice?mode=due"
-                : "/tutorials"
-            }
-            className="riso-card-sm paper-card-interactive group p-5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-muted">行测教程</span>
-              {learningSummary.tutorial.dueReviews > 0 ? (
-                <Badge tone="warning">
-                  待复习 {formatInt(learningSummary.tutorial.dueReviews)}
-                </Badge>
-              ) : (
-                <Badge tone="positive">复习已清</Badge>
-              )}
-            </div>
-            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
-              已掌握 {formatInt(learningSummary.tutorial.masteredLessons)} 课
-            </p>
-            <p className="mt-1.5 font-mono text-2xs num text-subtle">
-              已开启 {formatInt(learningSummary.tutorial.startedLessons)} 课 · 累计作答{" "}
-              {formatInt(learningSummary.tutorial.answeredQuestions)} 题
-            </p>
-          </Link>
-
-          <div className="riso-card-sm paper-card-interactive group flex flex-col justify-between p-5">
-            <div className="flex items-center justify-between gap-2">
-              <Link
-                href="/shenlun"
-                className="tap-control inline-flex items-center text-xs font-bold text-muted hover:text-ink"
-              >
-                申论工坊
-              </Link>
-              {learningSummary.shenlun.pendingDiagnosis > 0 ? (
-                <Link
-                  href="/shenlun/review?tab=pending"
-                  className="transition-opacity hover:opacity-80"
-                >
-                  <Badge tone="warning">
-                    待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题 →
-                  </Badge>
-                </Link>
-              ) : learningSummary.shenlun.pendingRevision > 0 ? (
-                <Link
-                  href="/shenlun/review?tab=pending"
-                  className="transition-opacity hover:opacity-80"
-                >
-                  <Badge tone="warning">
-                    待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 →
-                  </Badge>
-                </Link>
-              ) : learningSummary.shenlun.daysSinceLastShenlun !== null &&
-                learningSummary.shenlun.daysSinceLastShenlun >= 5 ? (
-                <Badge tone="warning">
-                  已 {formatInt(learningSummary.shenlun.daysSinceLastShenlun)} 天未练
-                </Badge>
-              ) : (
-                <Badge tone="neutral">闭环中</Badge>
-              )}
-            </div>
-            <Link href="/shenlun" className="block">
-              <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
-                已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题 · 课程{" "}
-                {formatInt(learningSummary.shenlun.masteredLessons)}/
-                {formatInt(learningSummary.shenlun.totalLessons)}
-              </p>
-              <p className="mt-1.5 font-mono text-2xs num text-subtle">
-                已提交作答 {formatInt(learningSummary.shenlun.totalAttempts)} 次 ·
-                待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·
-                素材待背 {formatInt(learningSummary.shenlun.arsenalSrsDue)} 张
-              </p>
-            </Link>
-          </div>
-
-          <Link
-            href="/suansuan"
-            className="riso-card-sm paper-card-interactive group p-5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-muted">速算练习</span>
-              <Badge tone="neutral">
-                近 7 天 {formatInt(learningSummary.suansuan.last7dRuns)} 轮
-              </Badge>
-            </div>
-            <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
-              近 7 天 {formatInt(learningSummary.suansuan.last7dQuestions)} 题
-            </p>
-            <p className="mt-1.5 font-mono text-2xs num text-subtle">
-              累计 {formatInt(learningSummary.suansuan.totalRuns)} 轮
-              {learningSummary.suansuan.last7dQuestions > 0
-                ? ` · 近 7 天正确率 ${formatPercent(
-                    learningSummary.suansuan.last7dCorrect /
-                      learningSummary.suansuan.last7dQuestions,
-                    0,
-                  )}`
-                : " · 点击进入资料速算与无限练习"}
-            </p>
-          </Link>
-
-          <div className="riso-card-sm paper-card-interactive group flex flex-col justify-between p-5">
-            <div className="flex items-center justify-between gap-2">
-              <Link
-                href="/qbank"
-                className="tap-control inline-flex items-center text-xs font-bold text-muted hover:text-ink"
-              >
-                独立题库实战
-              </Link>
-              {learningSummary.qbank.activeMockSetNo !== null ? (
-                <Link
-                  href={`/qbank/${learningSummary.qbank.activeMockBankKey ?? learningSummary.qbank.bankKey}/set/${learningSummary.qbank.activeMockSetNo}?mode=mock`}
-                  className="transition-opacity hover:opacity-80"
-                >
-                  <Badge tone="warning">
-                    继续第 {String(learningSummary.qbank.activeMockSetNo).padStart(2, "0")} 套 →
-                  </Badge>
-                </Link>
-              ) : learningSummary.qbank.dueReviews > 0 ? (
-                <Link
-                  href={`/qbank/${learningSummary.qbank.dueBankKey ?? learningSummary.qbank.bankKey}/drill?mode=review&tab=due`}
-                  className="transition-opacity hover:opacity-80"
-                >
-                  <Badge tone="warning">
-                    到期复习 {formatInt(learningSummary.qbank.dueReviews)} →
-                  </Badge>
-                </Link>
-              ) : (
-                <Badge tone="neutral">
-                  {learningSummary.qbank.activeBankCount > 1
-                    ? `${learningSummary.qbank.activeBankCount} 套题库`
-                    : `${formatInt(learningSummary.qbank.totalQuestions)} 题`}
-                </Badge>
-              )}
-            </div>
-            <Link href="/qbank" className="block">
-              <p className="mt-3 font-display text-xl font-bold tracking-tight num text-ink transition-colors duration-[160ms] group-hover:text-accent">
-                已作答 {formatInt(learningSummary.qbank.answeredQuestions)}/
-                {formatInt(learningSummary.qbank.totalQuestions)} 题
-              </p>
-              <p className="mt-1.5 font-mono text-2xs num text-subtle">
-                首答率{" "}
-                {learningSummary.qbank.firstAttemptPct !== null
-                  ? `${learningSummary.qbank.firstAttemptPct}%`
-                  : "—"}
-                {learningSummary.qbank.latestDeltaLabel
-                  ? ` · ${learningSummary.qbank.latestDeltaLabel}`
-                  : ` · 模考 ${formatInt(learningSummary.qbank.completedMockSessions)} 次`}
-                {learningSummary.qbank.wrongCount > 0
-                  ? ` · 错题 ${formatInt(learningSummary.qbank.wrongCount)}`
-                  : ""}
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <TodayStudyFlowSection steps={studyFlowSteps} />
+      <LocalWorkshopsGrid learningSummary={learningSummary} countdown={countdown} />
 
       <StatRibbon label="核心指标" columns={4}>
         <Stat

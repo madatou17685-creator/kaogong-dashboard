@@ -50,7 +50,7 @@ test("qbank-repo: Schema v11 建表与 v10 向后兼容升级", () => {
       .prepare("SELECT value FROM schema_meta WHERE key = 'schema_version'")
       .get() as { value: string };
     assert.equal(meta.value, String(LEARNING_SCHEMA_VERSION));
-    assert.equal(LEARNING_SCHEMA_VERSION, 11);
+    assert.ok(LEARNING_SCHEMA_VERSION >= 11);
 
     const hasTbl = db
       .prepare(

@@ -385,14 +385,14 @@ export function TutorialSearch({
               <div
                 aria-hidden
                 onClick={() => setOpen(false)}
-                className="absolute inset-0 bg-scrim"
+                className="overlay-scrim absolute inset-0"
               />
               <div
                 ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label="搜索教程"
-                className="relative w-full max-w-xl overflow-hidden rounded-card border-2 border-line-strong bg-canvas shadow-card"
+                className="relative w-full max-w-xl overflow-hidden rounded-card border-[1.5px] border-line-strong bg-canvas shadow-overlay"
               >
                 <div className="flex items-center gap-2 border-b border-line px-3 py-2">
                   <Search className="size-4 text-subtle" aria-hidden />
