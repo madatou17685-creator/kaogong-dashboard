@@ -1256,16 +1256,16 @@ export function SuansuanHome({
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-2xs">
                 <span className="text-subtle">来源：{card.source}</span>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={card.drillHref}
-                    className="font-medium text-accent hover:underline"
+                    className="tap-control inline-flex min-h-11 sm:min-h-8 items-center rounded-control px-2 font-medium text-accent hover:bg-surface hover:underline"
                   >
                     直接开练 →
                   </Link>
                   <Link
                     href={card.tutorialHref}
-                    className="text-muted hover:text-ink"
+                    className="tap-control inline-flex min-h-11 sm:min-h-8 items-center rounded-control px-2 text-muted hover:bg-surface hover:text-ink"
                   >
                     回教程 →
                   </Link>

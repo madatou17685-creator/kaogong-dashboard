@@ -187,4 +187,24 @@ test("today action & study flow: 接入 qbank 模考续做、统一到期复习�
   );
   assert.ok(coldFlow.some((s) => s.id === "starter-course"));
   assert.ok(coldFlow.some((s) => s.id === "suansuan-warmup"));
+
+  // 3) 零背卡新用户（reviewedCount === 0 且 arsenalSrsDue === 98）不显示「98 张到期」焦虑，改为温和「入门默写 10 张」
+  const coldArsenalActions = pickTodayActions({
+    topRoi: [TOP],
+    latestIncomplete: null,
+    shenlunArsenalSrsDue: 98,
+    shenlunArsenalReviewedCount: 0,
+  });
+  const arsenalAct = coldArsenalActions.find((a) => a.kind === "shenlun-arsenal");
+  assert.equal(arsenalAct?.title, "入门默写 10 张申论规范词");
+  assert.match(arsenalAct?.detail ?? "", /98 张/);
+
+  const coldArsenalFlow = buildTodayStudyFlow({
+    topRoi: [TOP],
+    latestIncomplete: null,
+    shenlunArsenalSrsDue: 98,
+    shenlunArsenalReviewedCount: 0,
+  });
+  const arsenalStep = coldArsenalFlow.find((s) => s.id === "shenlun-arsenal");
+  assert.equal(arsenalStep?.title, "入门默写 10 张申论规范词");
 });

@@ -64,6 +64,7 @@ export interface OverviewLearningSummary {
     masteredLessons: number;
     totalLessons: number;
     arsenalSrsDue: number;
+    arsenalReviewedCount: number;
     weakItemCount: number;
     daysSinceLastShenlun: number | null;
     weeklyRhythm: {
@@ -120,6 +121,7 @@ const EMPTY_LEARNING_SUMMARY: OverviewLearningSummary = {
     masteredLessons: 0,
     totalLessons: SHENLUN_LESSONS.length,
     arsenalSrsDue: 0,
+    arsenalReviewedCount: 0,
     weakItemCount: 0,
     daysSinceLastShenlun: null,
     weeklyRhythm: {
@@ -452,6 +454,8 @@ export function readOverviewLearningSummary(
     const arsenalSrsDue = highRoiIds.filter((id) =>
       isArsenalCardDue(id, srsMap, masteredSet, nowMs),
     ).length;
+    const arsenalReviewedCount =
+      Object.keys(srsMap).length + masteredSet.size;
 
     const weekly = readShenlunWeeklyActivitySafe(
       db,
@@ -624,6 +628,7 @@ export function readOverviewLearningSummary(
         masteredLessons: shenlunMasteredLessons,
         totalLessons: SHENLUN_LESSONS.length,
         arsenalSrsDue,
+        arsenalReviewedCount,
         weakItemCount: errorArchive.length,
         daysSinceLastShenlun,
         weeklyRhythm: {

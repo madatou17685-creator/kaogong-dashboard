@@ -411,14 +411,14 @@ function CrossModuleReviewHub({
           {fenbiActiveWrong === null ? (
             <Link
               href="/settings#fenbi-sync"
-              className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+              className="tap-control mt-2 inline-flex items-center text-2xs font-semibold text-accent hover:underline"
             >
               绑定指引 →
             </Link>
           ) : (
             <a
               href="#fenbi-clusters"
-              className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+              className="tap-control mt-2 inline-flex items-center text-2xs font-semibold text-accent hover:underline"
             >
               查看聚类明细 →
             </a>
@@ -436,16 +436,16 @@ function CrossModuleReviewHub({
               当前未清错题 {formatInt(learningSummary.tutorial.wrongCount)} 题 · 含合流排期
             </p>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-2xs font-semibold">
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-2xs font-semibold">
             <Link
               href="/tutorials/practice?mode=due"
-              className="text-accent hover:underline"
+              className="tap-control inline-flex items-center text-accent hover:underline"
             >
               到期复习 →
             </Link>
             <Link
               href="/tutorials/notebook"
-              className="text-muted hover:text-ink hover:underline"
+              className="tap-control inline-flex items-center text-muted hover:text-ink hover:underline"
             >
               错题与笔记 →
             </Link>
@@ -463,19 +463,22 @@ function CrossModuleReviewHub({
               到期 {formatInt(learningSummary.qbank.dueReviews)} 题（已排除进行中模考）
             </p>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1 text-2xs font-semibold">
+          <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 text-2xs font-semibold">
             {qbankBanks.length > 0 ? (
               qbankBanks.map((bank) => (
                 <Link
                   key={bank.bankKey}
                   href={`/qbank/${encodeURIComponent(bank.bankKey)}/drill?mode=review&tab=wrong`}
-                  className="text-accent hover:underline num"
+                  className="tap-control inline-flex items-center text-accent hover:underline num"
                 >
                   {bank.subjectLabel}({formatInt(bank.wrongCount)}) →
                 </Link>
               ))
             ) : (
-              <Link href="/qbank" className="text-accent hover:underline">
+              <Link
+                href="/qbank"
+                className="tap-control inline-flex items-center text-accent hover:underline"
+              >
                 前往题库 →
               </Link>
             )}
@@ -499,7 +502,7 @@ function CrossModuleReviewHub({
                 ? "/suansuan/infinite?mode=review"
                 : "/suansuan"
             }
-            className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+            className="tap-control mt-2 inline-flex items-center text-2xs font-semibold text-accent hover:underline"
           >
             {learningSummary.suansuan.wrongCount > 0
               ? "重练速算错题 →"
@@ -521,7 +524,7 @@ function CrossModuleReviewHub({
           </div>
           <Link
             href="/shenlun/review?tab=errors"
-            className="mt-2.5 text-2xs font-semibold text-accent hover:underline"
+            className="tap-control mt-2 inline-flex items-center text-2xs font-semibold text-accent hover:underline"
           >
             查看错因档案 →
           </Link>

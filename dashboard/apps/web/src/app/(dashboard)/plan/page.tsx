@@ -76,7 +76,7 @@ function CountdownCards({ data }: { data: PlanPageData }) {
             <span className="mx-1 text-subtle">·</span>
             <Link
               href="/settings#exam-date"
-              className="tap-inline text-accent transition-colors hover:text-accent-strong"
+              className="tap-control inline-flex items-center text-accent transition-colors hover:text-accent-strong"
             >
               {countdown.actionLabel}
             </Link>
@@ -112,7 +112,7 @@ function CountdownCards({ data }: { data: PlanPageData }) {
             <span className="mx-1 text-subtle">·</span>
             <Link
               href="/errors"
-              className="tap-inline text-accent transition-colors hover:text-accent-strong"
+              className="tap-control inline-flex items-center text-accent transition-colors hover:text-accent-strong"
             >
               查看聚类
             </Link>
@@ -208,7 +208,7 @@ function TodayAdvice({
                     {tutorial ? (
                       <Link
                         href={tutorial.href}
-                        className="mt-0.5 shrink-0 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-accent transition-colors hover:border-accent/50 hover:bg-surface-2"
+                        className="tap-control mt-0.5 inline-flex shrink-0 items-center rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-accent transition-colors hover:border-accent/50 hover:bg-surface-2"
                       >
                         学方法 →
                       </Link>

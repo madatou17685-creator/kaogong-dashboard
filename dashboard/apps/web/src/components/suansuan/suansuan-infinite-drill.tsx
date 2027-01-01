@@ -83,8 +83,23 @@ interface InfiniteResumeSnapshot {
   savedAt: number;
 }
 
-function buildInfiniteResumeKey(config: InfiniteDrillConfig): string {
-  return `kg:suansuan:infinite:v1:${config.mode}:${config.kind}:${config.count}:${config.practiceMode}:${config.seed ?? ""}`;
+function buildInfiniteResumeKey(
+  config: InfiniteDrillConfig,
+  explicitUrlSeed?: string | null,
+): string {
+  const seedPart = explicitUrlSeed ? `:${explicitUrlSeed}` : "";
+  return `kg:suansuan:infinite:v1:${config.mode}:${config.kind}:${config.count}:${config.practiceMode}${seedPart}`;
+}
+
+function readExplicitUrlSeed(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = new URLSearchParams(window.location.search).get("seed");
+    if (!raw || raw.trim() === "" || raw.trim() === "random") return null;
+    return raw.trim();
+  } catch {
+    return null;
+  }
 }
 
 function readInfiniteResume(key: string): InfiniteResumeSnapshot | null {
@@ -227,7 +242,10 @@ export function SuansuanInfiniteDrill({
   const [runSyncState, setRunSyncState] = useState<
     "idle" | "syncing" | "synced" | "error"
   >("idle");
-  const resumeKey = buildInfiniteResumeKey(config);
+  const getResumeKey = useCallback(
+    () => buildInfiniteResumeKey(config, readExplicitUrlSeed()),
+    [config],
+  );
   const resumeHydratedRef = useRef(false);
 
   const resultsRef = useRef<ItemResult[]>([]);
@@ -344,10 +362,10 @@ export function SuansuanInfiniteDrill({
 
     storage.recordSession(sessionRecord);
     void syncRunToServer(sessionRecord);
-    clearInfiniteResume(resumeKey);
+    clearInfiniteResume(getResumeKey());
     setResumedNotice(false);
     setPhase("finished");
-  }, [config.kind, config.mode, config.practiceMode, questions.length, resumeKey, storage, syncRunToServer]);
+  }, [config.kind, config.mode, config.practiceMode, getResumeKey, questions.length, storage, syncRunToServer]);
 
   const advance = useCallback(() => {
     if (index + 1 >= questions.length) {
@@ -533,7 +551,8 @@ export function SuansuanInfiniteDrill({
   useEffect(() => {
     if (!storage.ready || resumeHydratedRef.current) return;
     resumeHydratedRef.current = true;
-    const saved = readInfiniteResume(resumeKey);
+    const activeKey = getResumeKey();
+    const saved = readInfiniteResume(activeKey);
     if (!saved || saved.questions.length === 0) return;
     const clampedIndex = Math.max(
       0,
@@ -564,13 +583,14 @@ export function SuansuanInfiniteDrill({
       setResumedNotice(true);
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [resumeKey, storage.ready]);
+  }, [getResumeKey, storage.ready]);
 
   // 持久化无限练进行中状态至 sessionStorage，完成/退出时清理
   useEffect(() => {
     if (!resumeHydratedRef.current) return;
+    const activeKey = getResumeKey();
     if (phase === "gate" || phase === "finished" || questions.length === 0) {
-      clearInfiniteResume(resumeKey);
+      clearInfiniteResume(activeKey);
       return;
     }
     try {
@@ -587,11 +607,11 @@ export function SuansuanInfiniteDrill({
         sessionId: sessionIdRef.current,
         savedAt: Date.now(),
       };
-      window.sessionStorage.setItem(resumeKey, JSON.stringify(snapshot));
+      window.sessionStorage.setItem(activeKey, JSON.stringify(snapshot));
     } catch {
       // 忽略
     }
-  }, [feedback, index, phase, questions, results, resumeKey, submission]);
+  }, [feedback, getResumeKey, index, phase, questions, results, submission]);
 
   useEffect(() => {
     if (phase !== "answering" || !question || scratchOpen || numpadOpen) return;
@@ -1337,7 +1357,7 @@ export function SuansuanInfiniteDrill({
                     <button
                       type="button"
                       onClick={() => {
-                        clearInfiniteResume(resumeKey);
+                        clearInfiniteResume(getResumeKey());
                         router.push("/suansuan");
                       }}
                       className="inline-flex min-h-11 items-center rounded-card border border-negative/40 bg-negative-soft px-4 text-sm font-medium text-negative"

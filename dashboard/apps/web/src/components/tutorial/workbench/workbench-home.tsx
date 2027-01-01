@@ -40,11 +40,12 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
     nonExamSet.has(c.manifest.courseKey),
   );
 
-  const starterCourse =
-    coreCourses.find((c) => c.manifest.courseKey === "ziliaofenxi") ??
-    coreCourses[0] ??
-    visibleCourses[0] ??
-    null;
+  // 按核心考纲顺位选取零基础推荐起点（不硬编码具体 courseKey，保持工作台与具体课程解耦）
+  const starterCourse = coreCourses[0] ?? visibleCourses[0] ?? null;
+  const starterRoadmap = coreCourses
+    .slice(0, 4)
+    .map((c) => c.manifest.moduleName ?? c.manifest.title)
+    .join(" → ");
 
   const { prescription } = data;
   const continueTarget = prescription.continueTarget;
@@ -179,14 +180,14 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     零基础推荐起点 · 尚未同步粉笔报告时按高提分顺位开练
                   </p>
                   <h2 className="mt-1 font-display text-xl font-bold text-today-ink">
-                    {starterCourse?.manifest.courseKey === "ziliaofenxi"
-                      ? "从资料分析第 1 讲开始（提分最快）"
-                      : starterCourse
-                        ? `从「${starterCourse.manifest.title}」第 1 讲开始`
-                        : "按核心考纲顺位开启第 1 讲"}
+                    {starterCourse
+                      ? `从「${starterCourse.manifest.moduleName ?? starterCourse.manifest.title}」第 1 讲开始（高提分优先）`
+                      : "按核心考纲顺位开启第 1 讲"}
                   </h2>
                   <p className="mt-1.5 text-xs leading-5 text-today-muted">
-                    推荐学习顺序：资料分析（拿分最稳）→ 图形 / 判断推理 → 言语理解 → 数量关系。
+                    {starterRoadmap
+                      ? `推荐学习顺序：${starterRoadmap}。`
+                      : "按核心模块由易到难逐讲攻克，每讲先学方法再做盲测。"}
                   </p>
                 </div>
 
@@ -196,9 +197,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                       href={starterCourse.firstLessonHref}
                       className="riso-pill tap-control inline-flex items-center gap-2 bg-riso-butter px-4 py-2 text-xs font-bold text-riso-ink hover:bg-riso-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      {starterCourse.manifest.courseKey === "ziliaofenxi"
-                        ? "从资料分析第 1 讲开始（提分最快）"
-                        : `开始「${starterCourse.manifest.title}」第 1 讲`}
+                      开始「{starterCourse.manifest.moduleName ?? starterCourse.manifest.title}」第 1 讲
                       <ArrowRight className="size-3.5" aria-hidden />
                     </Link>
                     <Link

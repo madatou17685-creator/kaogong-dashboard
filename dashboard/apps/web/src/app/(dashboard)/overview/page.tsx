@@ -304,8 +304,11 @@ function LocalWorkshopsGrid({
             </p>
             <p className="mt-1.5 text-2xs num text-subtle">
               已提交作答 {formatInt(learningSummary.shenlun.totalAttempts)} 次 ·
-              待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·
-              素材待背 {formatInt(learningSummary.shenlun.arsenalSrsDue)} 张
+              待二稿 {formatInt(learningSummary.shenlun.pendingRevision)} 题 ·{" "}
+              {learningSummary.shenlun.arsenalReviewedCount === 0 &&
+              learningSummary.shenlun.arsenalSrsDue >= 20
+                ? `规范词库 ${formatInt(learningSummary.shenlun.arsenalSrsDue)} 张（推荐首刷 10 张）`
+                : `素材待背 ${formatInt(learningSummary.shenlun.arsenalSrsDue)} 张`}
             </p>
           </Link>
         </div>
@@ -412,6 +415,7 @@ function LocalColdStartOverview({
     pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
     pendingShenlunRevision: learningSummary.shenlun.pendingRevision,
     shenlunArsenalSrsDue: learningSummary.shenlun.arsenalSrsDue,
+    shenlunArsenalReviewedCount: learningSummary.shenlun.arsenalReviewedCount,
     daysSinceLastShenlun: learningSummary.shenlun.daysSinceLastShenlun,
     suansuanLast7dRuns: learningSummary.suansuan.last7dRuns,
     suansuanWrongCount: learningSummary.suansuan.wrongCount,
@@ -574,6 +578,7 @@ async function OverviewContent() {
     pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
     pendingShenlunRevision: learningSummary.shenlun.pendingRevision,
     shenlunArsenalSrsDue: learningSummary.shenlun.arsenalSrsDue,
+    shenlunArsenalReviewedCount: learningSummary.shenlun.arsenalReviewedCount,
     daysSinceLastShenlun: learningSummary.shenlun.daysSinceLastShenlun,
     suansuanLast7dRuns: learningSummary.suansuan.last7dRuns,
     suansuanWrongCount: learningSummary.suansuan.wrongCount,

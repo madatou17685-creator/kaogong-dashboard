@@ -230,7 +230,7 @@ export function WorkspaceWritePane({
         onClick={() => setPromptCollapsed((v) => !v)}
         title={promptCollapsed ? "展开完整题干与作答要求" : "折叠题干为单行摘要，释放更多写稿空间"}
         className={cn(
-          "tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
+          "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
           promptCollapsed
             ? "border-mark/40 bg-mark/10 font-medium text-mark"
             : "border-line bg-surface text-muted hover:text-ink",
@@ -250,7 +250,7 @@ export function WorkspaceWritePane({
         aria-expanded={activeDrawer === "assistant"}
         onClick={() => toggleDrawer("assistant")}
         className={cn(
-          "tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+          "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
           activeDrawer === "assistant"
             ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
             : auditFilledCount > 0 || annotations.length > 0 || hasImportedOutline
@@ -274,7 +274,7 @@ export function WorkspaceWritePane({
           aria-expanded={activeDrawer === "revision"}
           onClick={() => toggleDrawer("revision")}
           className={cn(
-            "tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+            "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
             activeDrawer === "revision"
               ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
               : "border-warning/45 bg-warning/10 text-warning hover:bg-warning/15",
@@ -290,7 +290,7 @@ export function WorkspaceWritePane({
         type="button"
         data-shenlun-arsenal-btn
         onClick={onOpenArsenal}
-        className="tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-line-strong hover:text-ink"
+        className="tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-line-strong hover:text-ink"
       >
         <Sparkles className="size-3 shrink-0 text-mark" aria-hidden />
         {question.isEssay ? "素材库" : "口诀词库"}
@@ -302,7 +302,7 @@ export function WorkspaceWritePane({
       data-shenlun-prompt-collapse
       aria-expanded={!promptCollapsed}
       onClick={() => setPromptCollapsed((v) => !v)}
-      className="tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:text-ink"
+      className="tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:text-ink"
     >
       {promptCollapsed ? (
         <ChevronRight className="size-3 shrink-0" aria-hidden />
@@ -335,7 +335,7 @@ export function WorkspaceWritePane({
           <button
             type="button"
             onClick={() => setPromptCollapsed(false)}
-            className="tap-compact shrink-0 font-semibold text-mark hover:underline"
+            className="tap-control shrink-0 font-semibold text-mark hover:underline"
           >
             展开题干
           </button>
@@ -359,21 +359,21 @@ export function WorkspaceWritePane({
             <button
               type="button"
               onClick={onDismissShortSubmit}
-              className="riso-tool tap-compact px-2.5 py-1 font-semibold text-ink hover:bg-surface"
+              className="riso-tool tap-control px-2.5 py-1 font-semibold text-ink hover:bg-surface"
             >
               继续完善草稿
             </button>
             <button
               type="button"
               onClick={onPeekReference}
-              className="riso-tool tap-compact border-mark/40 px-2.5 py-1 font-semibold text-mark hover:bg-surface"
+              className="riso-tool tap-control border-mark/40 px-2.5 py-1 font-semibold text-mark hover:bg-surface"
             >
               仅看解析（不记作答）
             </button>
             <button
               type="button"
               onClick={onForceSubmitShort}
-              className="tap-compact rounded-control border border-negative/40 bg-negative/10 px-2.5 py-1 font-semibold text-negative hover:bg-negative/20"
+              className="tap-control rounded-control border border-negative/40 bg-negative/10 px-2.5 py-1 font-semibold text-negative hover:bg-negative/20"
             >
               仍要正式提交
             </button>
@@ -395,7 +395,7 @@ export function WorkspaceWritePane({
               type="button"
               aria-label="收起二稿参考面板"
               onClick={() => setActiveDrawer(null)}
-              className="riso-tool tap-compact inline-flex items-center gap-0.5 px-2 py-0.5 text-2xs text-muted hover:text-ink"
+              className="riso-tool tap-control inline-flex items-center gap-0.5 px-2 py-0.5 text-2xs text-muted hover:text-ink"
             >
               <X className="size-3" aria-hidden />
               收起
@@ -442,7 +442,7 @@ export function WorkspaceWritePane({
               type="button"
               aria-label="收起写作助手面板"
               onClick={() => setActiveDrawer(null)}
-              className="riso-tool tap-compact inline-flex items-center gap-0.5 px-2 py-0.5 text-2xs text-muted hover:text-ink"
+              className="riso-tool tap-control inline-flex items-center gap-0.5 px-2 py-0.5 text-2xs text-muted hover:text-ink"
             >
               <X className="size-3" aria-hidden />
               收起

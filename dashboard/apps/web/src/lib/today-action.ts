@@ -137,6 +137,8 @@ export interface TodayActionInput {
   pendingShenlunRevision?: number;
   /** 申论高 ROI 规范词/素材 SRS 到期卡数 */
   shenlunArsenalSrsDue?: number;
+  /** 申论规范词已背/已掌握卡数（0 表示零背卡新用户，避免直接抛「98 张到期」制造焦虑） */
+  shenlunArsenalReviewedCount?: number;
   /** 距离上次申论作答或微训的天数 */
   daysSinceLastShenlun?: number | null;
   /** 速算近 7 天训练轮次 */
@@ -312,12 +314,19 @@ export function pickTodayActions(input: TodayActionInput): TodayAction[] {
       cta: "去规范词默写",
     });
   } else if ((input.shenlunArsenalSrsDue ?? 0) >= 5) {
+    const due = input.shenlunArsenalSrsDue ?? 0;
+    const isColdArsenal =
+      (input.shenlunArsenalReviewedCount ?? 0) === 0 && due >= 20;
     actions.push({
       kind: "shenlun-arsenal",
       eyebrow: "规范词默写",
       href: "/shenlun/arsenal?mode=flashcard",
-      title: `默写 ${formatInt(input.shenlunArsenalSrsDue ?? 0)} 张到期申论规范词`,
-      detail: "高 ROI 漏点与星标规范表达已到期，5 分钟快刷强化采分敏感度。",
+      title: isColdArsenal
+        ? "入门默写 10 张申论规范词"
+        : `默写 ${formatInt(due)} 张到期申论规范词`,
+      detail: isColdArsenal
+        ? `共 ${formatInt(due)} 张精选素材库，每天 5 分钟快刷 10 张即可建立采分表达语感。`
+        : "高 ROI 漏点与星标规范表达已到期，5 分钟快刷强化采分敏感度。",
       cta: "开始默写",
     });
   }
@@ -438,15 +447,22 @@ export function buildTodayStudyFlow(
       priority: "core",
     });
   } else if ((input.shenlunArsenalSrsDue ?? 0) > 0) {
+    const due = input.shenlunArsenalSrsDue ?? 0;
+    const isColdArsenal =
+      (input.shenlunArsenalReviewedCount ?? 0) === 0 && due >= 20;
     steps.push({
       id: "shenlun-arsenal",
-      tag: "规范词默写",
-      title: `快刷 ${formatInt(input.shenlunArsenalSrsDue ?? 0)} 张申论规范词`,
-      detail: "高频规范表达与错因漏点已到复习节点，用闪卡保持申论语感。",
+      tag: isColdArsenal ? "申论入门" : "规范词默写",
+      title: isColdArsenal
+        ? "入门默写 10 张申论规范词"
+        : `快刷 ${formatInt(due)} 张申论规范词`,
+      detail: isColdArsenal
+        ? `共 ${formatInt(due)} 张素材库，每次快刷 10 张即可稳步积累申论规范表达。`
+        : "高频规范表达与错因漏点已到复习节点，用闪卡保持申论语感。",
       href: "/shenlun/arsenal?mode=flashcard",
       cta: "去默写",
       durationHint: "5 分钟",
-      priority: "core",
+      priority: isColdArsenal ? "warmup" : "core",
     });
   } else {
     steps.push({

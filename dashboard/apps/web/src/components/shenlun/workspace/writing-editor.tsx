@@ -578,7 +578,7 @@ export function WritingEditor({
               type="button"
               onClick={() => onChangeMedium("keyboard")}
               className={cn(
-                "tap-compact inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+                "tap-control inline-flex items-center justify-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
                 inputMedium === "keyboard"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -592,7 +592,7 @@ export function WritingEditor({
               data-shenlun-paper-medium-btn
               onClick={() => onChangeMedium("paper")}
               className={cn(
-                "tap-compact inline-flex items-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+                "tap-control inline-flex items-center justify-center gap-1 rounded-control px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
                 inputMedium === "paper"
                   ? "bg-riso-butter font-bold text-riso-ink"
                   : "text-muted hover:text-ink",
@@ -612,7 +612,7 @@ export function WritingEditor({
                 setViewMode((v) => (v === "text" ? "grid" : "text"))
               }
               className={cn(
-                "tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
+                "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
                 viewMode === "grid"
                   ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : "border-line bg-surface text-muted hover:text-ink",
@@ -635,7 +635,7 @@ export function WritingEditor({
                   : "当前：顶格紧凑（首行不空 2 格）。点击切换回标准首行缩进 2 格"
               }
               className={cn(
-                "tap-compact inline-flex shrink-0 whitespace-nowrap items-center rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
+                "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-control border px-2 py-1 transition-colors motion-reduce:transition-none",
                 !autoIndentFirstLine
                   ? "border-mark/45 bg-mark/10 font-semibold text-mark"
                   : "border-line bg-surface text-muted hover:text-ink",
@@ -658,7 +658,7 @@ export function WritingEditor({
                 ? "打印带题号与红线的 A4 25 格空白手写答题纸"
                 : "打印标准 A4 25 格申论答题纸（有字则打印作答复核稿，空稿则打印空白手写纸）"
             }
-            className="tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-line-strong hover:text-ink"
+            className="tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border border-line bg-surface px-2 py-1 text-muted hover:border-line-strong hover:text-ink"
           >
             <Printer className="size-3 shrink-0" aria-hidden />
             {inputMedium === "paper" ? "打印空白纸" : "打印"}
@@ -671,7 +671,7 @@ export function WritingEditor({
               aria-expanded={checksOpen}
               onClick={() => setChecksOpen(!checksOpen)}
               className={cn(
-                "tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
+                "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border px-2 py-1 font-medium transition-colors motion-reduce:transition-none",
                 checksOpen
                   ? "border-line-strong bg-riso-butter font-bold text-riso-ink"
                   : warnCheckCount > 0
@@ -695,7 +695,7 @@ export function WritingEditor({
               aria-expanded={coachOpen}
               onClick={() => setCoachOpen(!coachOpen)}
               className={cn(
-                "tap-compact inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-control border px-2 py-1 font-semibold transition-colors motion-reduce:transition-none",
+                "tap-control inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1 rounded-control border px-2 py-1 font-semibold transition-colors motion-reduce:transition-none",
                 coachOpen
                   ? "border-line-strong bg-riso-butter text-riso-ink"
                   : "border-mark/40 bg-mark/10 text-mark hover:bg-mark/15",
@@ -788,7 +788,7 @@ export function WritingEditor({
                       setActiveCheckId(expanded ? null : item.id);
                     }}
                     className={cn(
-                      "tap-compact inline-flex min-h-7 items-center gap-1 rounded-control border px-2 py-0.5 transition-colors motion-reduce:transition-none",
+                      "tap-control inline-flex items-center justify-center gap-1 rounded-control border px-2 py-0.5 transition-colors motion-reduce:transition-none",
                       item.level === "warn"
                         ? "border-warning/50 bg-warning/15 text-warning"
                         : item.level === "ok"
@@ -979,7 +979,7 @@ export function WritingEditor({
                         `已定位超红线句（始于第 ${firstOverflow.cellPos} 格）`,
                       )
                     }
-                    className="riso-pill tap-compact inline-flex min-h-7 items-center gap-1 bg-riso-coral px-2 py-0.5 text-[11px] font-bold text-riso-ink hover:bg-riso-butter"
+                    className="riso-pill tap-control inline-flex items-center justify-center gap-1 bg-riso-coral px-2 py-0.5 text-[11px] font-bold text-riso-ink hover:bg-riso-butter"
                   >
                     <Crosshair className="size-3" aria-hidden />
                     定位超红线句 (+{gridCells - limit} 格)

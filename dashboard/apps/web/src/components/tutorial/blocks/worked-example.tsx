@@ -570,17 +570,32 @@ export function WorkedExampleBlock({
                       {opt.key}
                       {isAns && hasVisualOptions ? " ✓" : "."}
                     </span>
-                    {opt.media ? (
-                      <div className="w-full rounded-[4px] border border-line bg-media-paper p-1.5">
-                        <img
-                          src={toAssetUrl(opt.media.src, courseKey)}
-                          alt={opt.media.alt || `选项 ${opt.key}`}
-                          loading="lazy"
-                          decoding="async"
-                          className="mx-auto block max-h-24 w-auto max-w-full object-contain"
-                        />
-                      </div>
-                    ) : null}
+                    {opt.media ? (() => {
+                      const optSrc = toAssetUrl(opt.media.src, courseKey);
+                      const isSvg =
+                        opt.media.mediaType === "image/svg+xml" ||
+                        /\.svg(?:[?#].*)?$/iu.test(optSrc);
+                      const isBlendableBitmap =
+                        !isSvg &&
+                        (opt.media.mediaType === "image/png" ||
+                          opt.media.mediaType === "image/jpeg" ||
+                          opt.media.mediaType === "image/webp" ||
+                          /\.(?:png|jpe?g|webp)(?:[?#].*)?$/iu.test(optSrc));
+                      return (
+                        <div className="w-full rounded-[4px] border border-line bg-media-paper p-1.5">
+                          <img
+                            src={optSrc}
+                            alt={opt.media.alt || `选项 ${opt.key}`}
+                            loading="lazy"
+                            decoding="async"
+                            className={cn(
+                              "mx-auto block max-h-24 w-auto max-w-full object-contain",
+                              isBlendableBitmap && "media-bitmap-blend",
+                            )}
+                          />
+                        </div>
+                      );
+                    })() : null}
                     {opt.text &&
                     (typeof opt.text === "string"
                       ? opt.text.trim().length > 0

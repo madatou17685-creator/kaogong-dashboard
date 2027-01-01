@@ -62,7 +62,7 @@ export function TodayActionPanel({
       {action.kind === "keypoint" && action.tutorialHref ? (
         <Link
           href={action.tutorialHref}
-          className="riso-pill group/sub mt-3 inline-flex items-center justify-between bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="riso-pill tap-control group/sub mt-3 inline-flex items-center justify-between bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-riso-mint hover:text-riso-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="truncate">
             去教程补方法：{action.tutorialLabel ?? "查看相关课时"}
